@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/registry/api-reference/sonilo/get-a-sonilo-task/
 title: Get a Sonilo task - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-27T17:19:58.069767+00:00
+fetched_at: 2026-11-28T16:01:18.152455+00:00
 ---
 
 # Get a Sonilo task - ComfyUI

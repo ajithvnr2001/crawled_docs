@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/byteplus/dreamina-seedance-2-0-260128/code/
 title: Use Dreamina Seedance 2.0 260128 with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-21T15:11:30.097059+00:00
+fetched_at: 2026-11-28T16:01:10.245985+00:00
 ---
 
 # Use Dreamina Seedance 2.0 260128 with Comfy Router - ComfyUI
@@ -205,9 +205,15 @@ This model is served by Comfy Router directly unless the request names another p
   * **Comfy** (default): `POST https://api.comfy.org/v2/models/byteplus/dreamina-seedance-2-0-260128`
   * **fal** , as `fal/fal-seedance-2.0`: `POST https://api.comfy.org/v2/models/byteplus/dreamina-seedance-2-0-260128?model_provider=fal`
   * **Higgsfield** , as `higgsfield/higgsfield-seedance-2.0`: `POST https://api.comfy.org/v2/models/byteplus/dreamina-seedance-2-0-260128?model_provider=higgsfield`
+    * Limits: 4–15 seconds (default 5)
+    * Fallback: if Higgsfield fails, the request retries once on BytePlus (the default provider). Send `fallback_provider=false` to opt out. Rejected inputs and BYOK requests don’t fall back.
   * **Pika** , as `pika/pika-seedance-2.0`: `POST https://api.comfy.org/v2/models/byteplus/dreamina-seedance-2-0-260128?model_provider=pika`
+    * Limits: aspect ratio 16:9, 4:3, 1:1, 3:4, 9:16, 21:9 or adaptive
+    * Fallback: if Pika fails, the request retries once on BytePlus (the default provider). Send `fallback_provider=false` to opt out. Rejected inputs and BYOK requests don’t fall back.
   * **Runware** , as `runware/runware-seedance-2.0`: `POST https://api.comfy.org/v2/models/byteplus/dreamina-seedance-2-0-260128?model_provider=runware`
   * **WaveSpeed** , as `wavespeed/wavespeed-seedance-2.0`: `POST https://api.comfy.org/v2/models/byteplus/dreamina-seedance-2-0-260128?model_provider=wavespeed`
+    * Limits: 480p; 4–5 seconds (default 5)
+    * Fallback: if WaveSpeed fails, the request retries once on BytePlus (the default provider). Send `fallback_provider=false` to opt out. Rejected inputs and BYOK requests don’t fall back.
 
 `strict_mode` defaults to false, so Router translates the native request body documented on this page into the provider’s own schema and translates the response back. See [`model_provider`, `strict_mode` and `fallback_provider`](https://docs.comfy.org/development/comfy-router/reference#post-v2modelsprovidermodel) in the API reference, and [Serving providers](https://docs.comfy.org/development/comfy-router/providers) for every model routed this way.
 
@@ -339,13 +345,13 @@ boolean
 
 default:"true"
 
-Supported by Seedance 2.5, 2.0, 2.0 fast, 2.0 mini, and 1.5 pro. Whether the generated video includes audio synchronized with the visuals. true: The model outputs a video with synchronized audio. false: The model outputs a silent video. On models that support it, the generated audio track is content-checked by the provider separately from the video; a refusal there is reported as `content_policy_violation` and, because the audio differs each run, can be intermittent for an input the provider otherwise accepts. Send `false` for a silent video if that happens; this helps only when the audio was the refused modality, which a synchronous Router response names as `refusal_subject: output_audio` (a queued request does not identify it yet). A Seedance 2.5 final render inherits `generate_audio` from its Draft task, so recreate the Draft with `false` instead.
+Supported by Seedance 2.5, 2.0, 2.0 fast, and 2.0 mini. Whether the generated video includes audio synchronized with the visuals. true: The model outputs a video with synchronized audio. false: The model outputs a silent video. On models that support it, the generated audio track is content-checked by the provider separately from the video; a refusal there is reported as `content_policy_violation` and, because the audio differs each run, can be intermittent for an input the provider otherwise accepts. Send `false` for a silent video if that happens; this helps only when the audio was the refused modality, which a synchronous Router response names as `refusal_subject: output_audio` (a queued request does not identify it yet). A Seedance 2.5 final render inherits `generate_audio` from its Draft task, so recreate the Draft with `false` instead.
 
 model
 
 string
 
-The ID of the model to call. Supported models: seedance-1-5-pro-251215, seedance-1-0-pro-250528, seedance-1-0-pro-fast-251015, dreamina-seedance-2-0-260128, dreamina-seedance-2-0-fast-260128, dreamina-seedance-2-0-mini and dreamina-seedance-2-5-260628. A direct v1 call to POST /proxy/byteplus/api/v3/contents/generations/tasks MUST supply it — the proxy refuses any other value, and an omitted one, with a 400. It is NOT in this schema’s `required` list because Comfy Router fills it from the `{model}` path segment of /v2/models/byteplus/{model}, so a Router caller omits it.
+The ID of the model to call. Supported models: seedance-1-0-pro-250528, seedance-1-0-pro-fast-251015, dreamina-seedance-2-0-260128, dreamina-seedance-2-0-fast-260128, dreamina-seedance-2-0-mini and dreamina-seedance-2-5-260628. A direct v1 call to POST /proxy/byteplus/api/v3/contents/generations/tasks MUST supply it — the proxy refuses any other value, and an omitted one, with a 400. It is NOT in this schema’s `required` list because Comfy Router fills it from the `{model}` path segment of /v2/models/byteplus/{model}, so a Router caller omits it.
 
 omni_reference_task_type
 
@@ -365,13 +371,13 @@ ratio
 
 string
 
-Aspect ratio of the generated video. Seedance 2.0, 2.0 fast & 2.0 mini, 1.5 pro default: adaptive. Seedance 2.5 first-frame / first-last-frame generation: the output follows the first frame’s aspect ratio, so only `adaptive` (or omitting the field) is accepted; a concrete ratio is refused with a 400 before dispatch. Seedance 2.0 accepts a concrete ratio in those modes.Possible values: `16:9`, `4:3`, `1:1`, `3:4`, `9:16`, `21:9`, `9:21`, `adaptive`
+Aspect ratio of the generated video. Seedance 2.0, 2.0 fast & 2.0 mini default: adaptive. Seedance 2.5 first-frame / first-last-frame generation: the output follows the first frame’s aspect ratio, so only `adaptive` (or omitting the field) is accepted; a concrete ratio is refused with a 400 before dispatch. Seedance 2.0 accepts a concrete ratio in those modes.Possible values: `16:9`, `4:3`, `1:1`, `3:4`, `9:16`, `21:9`, `9:21`, `adaptive`
 
 resolution
 
 string
 
-Video resolution. Seedance 2.5, 2.0, 2.0 fast & 2.0 mini, 1.5 pro, 1.0 lite default: 720p. Seedance 1.0 pro & pro-fast default: 1080p. Note: Seedance 2.0, 2.0 fast & 2.0 mini do not support 1080p. Seedance 2.5 supports 480p, 720p, 1080p, and 4k.Possible values: `480p`, `720p`, `1080p`, `4k`
+Video resolution. Seedance 2.5, 2.0, 2.0 fast & 2.0 mini, 1.0 lite default: 720p. Seedance 1.0 pro & pro-fast default: 1080p. Note: Seedance 2.0, 2.0 fast & 2.0 mini do not support 1080p. Seedance 2.5 supports 480p, 720p, 1080p, and 4k.Possible values: `480p`, `720p`, `1080p`, `4k`
 
 return_last_frame
 

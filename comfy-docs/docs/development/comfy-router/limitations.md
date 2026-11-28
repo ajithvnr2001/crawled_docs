@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/limitations/
 title: Comfy Router capabilities and limits - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T17:36:36.894845+00:00
+fetched_at: 2026-11-28T16:01:09.398079+00:00
 ---
 
 # Comfy Router capabilities and limits - ComfyUI
@@ -56,7 +56,7 @@ Send large media inline| The request body is capped, and base64-encoded media co
   
 ## Queued submission
 
-The synchronous route holds the connection while the model runs; for asynchronous providers, Router submits the job and polls internally. Queued delivery (submit, get a `request_id`, poll, collect) is the alternative: see [Queued delivery](https://docs.comfy.org/development/comfy-router/queue). It is scoped to the workspace behind the credential, so it needs a key created in your Comfy workspace. A legacy key with no workspace, a bring-your-own-key request, or a model the queue cannot run answers `403` with `not_enabled` on the submit route. Neither mode offers a callback or webhook. If your request cannot stay open long enough, queue it. Use a partner proxy when you need the provider’s own submit-and-poll controls. Five models are synchronous-only for now and are refused with `403` / `not_enabled` if you submit them to the queue: `elevenlabs/eleven_sfx_v2`, `elevenlabs/eleven_sfx_v3`, `elevenlabs/eleven_v3`, `elevenlabs/eleven_v4` and `elevenlabs/eleven_v4_turbo`. They answer raw audio bytes rather than a JSON result document, which queued delivery has nowhere to store. Run them on the synchronous route, which returns those bytes normally. Six models are queued-only and are refused with `403` / `not_enabled` on the synchronous route: `ltx/ltx-video-alpha-gen`, `ltx/ltx-video-to-video-hdr`, `ltx/ltx-video-to-video-reframe`, `ltx/ltx-video-upscale`, `pruna/p-video-2-pro-avatar` and `pruna/p-video-2-pro-reference`. Their jobs can outlast the time a synchronous call is held. Submit the same body to `POST /v2/models/{provider}/{model}/requests` and collect the result from the queue. The LTX v1 text-to-video and image-to-video operations answer raw video bytes for the same reason, and queued delivery cannot store them either — but they are reachable only through the partner proxy at `/proxy/ltx/v1/…`, not through a Router model id: every `ltx/*` catalog model resolves to the queueable v2 submit-and-poll operation.
+The synchronous route holds the connection while the model runs; for asynchronous providers, Router submits the job and polls internally. Queued delivery (submit, get a `request_id`, poll, collect) is the alternative: see [Queued delivery](https://docs.comfy.org/development/comfy-router/queue). It is scoped to the workspace behind the credential, so it needs a key created in your Comfy workspace. A legacy key with no workspace, a bring-your-own-key request, or a model the queue cannot run answers `403` with `not_enabled` on the submit route. Neither mode offers a callback or webhook. If your request cannot stay open long enough, queue it. Use a partner proxy when you need the provider’s own submit-and-poll controls. Five models are synchronous-only for now and are refused with `403` / `not_enabled` if you submit them to the queue: `elevenlabs/eleven_sfx_v2`, `elevenlabs/eleven_sfx_v3`, `elevenlabs/eleven_v3`, `elevenlabs/eleven_v4` and `elevenlabs/eleven_v4_turbo`. They answer raw audio bytes rather than a JSON result document, which queued delivery has nowhere to store. Run them on the synchronous route, which returns those bytes normally. Seven models are queued-only and are refused with `403` / `not_enabled` on the synchronous route: `ltx/ltx-video-alpha-gen`, `ltx/ltx-video-to-video-hdr`, `ltx/ltx-video-to-video-reframe`, `ltx/ltx-video-upscale`, `pruna/p-video-2-pro-avatar`, `pruna/p-video-2-pro-reference` and `pruna/p-video-upscale`. Their jobs can outlast the time a synchronous call is held. Submit the same body to `POST /v2/models/{provider}/{model}/requests` and collect the result from the queue. The LTX v1 text-to-video and image-to-video operations answer raw video bytes for the same reason, and queued delivery cannot store them either — but they are reachable only through the partner proxy at `/proxy/ltx/v1/…`, not through a Router model id: every `ltx/*` catalog model resolves to the queueable v2 submit-and-poll operation.
 
 ## Calls are cut off at a server deadline
 
@@ -98,7 +98,7 @@ Router cannot yet reliably price a call to the models below before it runs, so e
   * **heygen** : `heygen/starfish`
   * **ideogram** : `ideogram/ideogram-4-6`, `ideogram/ideogram-v3`, `ideogram/ideogram-v4`
   * **kelly** : `kelly/kelly-kling-4.0`, `kelly/kelly-seedance-2.0`, `kelly/kelly-seedance-2.0-fast`, `kelly/kelly-seedance-2.5`
-  * **kling** : `kling/kling-4.0`, `kling/kling-4.0-flash`, `kling/kling-image-4.0`, `kling/kling-long-image-4.0`, `kling/videos-avatar-image2video`, `kling/videos-lip-sync`
+  * **kling** : `kling/kling-4.0-flash`, `kling/kling-image-4.0`, `kling/kling-long-image-4.0`, `kling/videos-avatar-image2video`, `kling/videos-lip-sync`
   * **ltx** : `ltx/ltx-video-alpha-gen`, `ltx/ltx-video-to-video-hdr`, `ltx/ltx-video-to-video-reframe`, `ltx/ltx-video-upscale`
   * **meshy** : `meshy/meshy-n1`
   * **minimax** : `minimax/minimax-gpt-image-2`, `minimax/minimax-gpt-image-2.5-flare`, `minimax/minimax-gpt-image-2.5-sunburst`, `minimax/minimax-gpt-image-2.6-flare`, `minimax/minimax-gpt-image-2.6-sunburst`, `minimax/minimax-h3-image`, `minimax/minimax-h3-image-highspeed`
@@ -106,7 +106,7 @@ Router cannot yet reliably price a call to the models below before it runs, so e
   * **openrouter** : `openrouter/images`
   * **pika** : `pika/pika-music`, `pika/pika-nano-banana-2`, `pika/pika-nano-banana-pro`, `pika/pika-soundtrack`
   * **pixverse** : `pixverse/v3.5`, `pixverse/v6`, `pixverse/v6-max`
-  * **pruna** : `pruna/p-video-2-pro-avatar`, `pruna/p-video-2-pro-reference`
+  * **pruna** : `pruna/p-video-2-pro-avatar`, `pruna/p-video-2-pro-reference`, `pruna/p-video-upscale`
   * **quiver** : `quiver/arrow-2`, `quiver/arrow-2-telos`
   * **runware** : `runware/runware-gpt-image-2`, `runware/runware-gpt-image-2.5-flare`, `runware/runware-gpt-image-2.5-sunburst`, `runware/runware-nano-banana-2`, `runware/runware-nano-banana-pro`, `runware/runware-seedance-2.0`, `runware/runware-seedance-2.5`
   * **synclabs** : `synclabs/sync-3`
