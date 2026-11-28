@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits/
 title: Pricing & Rate Limits - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T15:33:43.067945+00:00
+fetched_at: 2026-11-28T16:18:44.502538+00:00
 ---
 
 # Pricing & Rate Limits - Fish Audio
@@ -36,7 +36,7 @@ Copy pageCopy page
 
 ## API Pricing
 
-The Fish Audio API uses pay-as-you-go pricing based on actual usage. There are no subscription fees or monthly minimums for API access.
+The Fish Audio API bills by actual usage. You can pay as you go with no monthly minimum, or subscribe to a monthly plan for a higher concurrency limit. A plan’s monthly fee becomes subscription credit of the same amount, which is used before your API credit and stays valid for its billing period and the next two.
 
 ### Text-to-Speech (TTS) Models
 
@@ -96,14 +96,17 @@ These limits help us ensure fair usage and maintain service quality for all user
 
 ### Concurrent Request Limits
 
-Tier| Spending Threshold| Concurrent Requests  
+Your concurrency limit follows your plan.
+
+Plan| Monthly Fee| Concurrent Requests  
 ---|---|---  
-Starter| < $100 paid| 5 requests  
-Elevated| ≥ $100 paid| 15 requests  
-High Volume| ≥ $1,000 paid| 50 requests  
+Pay as you go| $0| 5 requests  
+Starter| $20| 10 requests  
+Growth| $100| 15 requests  
+Scale| $500| 50 requests  
 Enterprise| Custom| Custom limits  
   
-Concurrency tiers unlock as soon as your total prepaid amount reaches the threshold. You do not need to spend the full balance first. If your workload needs a higher concurrency tier, you can top up in advance to unlock the next tier immediately.
+Topping up adds API credit but does not raise your concurrency limit. To get more concurrency, upgrade on the [Plans page](https://fish.audio/app/developers/billing/plans/). An upgrade applies as soon as the payment succeeds. If your account already has a higher limit, you keep it.
 
 Speech-to-text requests count against the same concurrency limit as your other API requests, shared by all API keys on your account. Each `/v1/asr` request holds one slot until its response is returned, which for long `transcribe-1-pro` recordings can be several minutes. When you are at the limit, the [native API](https://docs.fish.audio/api-reference/introduction), including `POST /v1/asr`, returns 429 without a `Retry-After` header. Retry with exponential backoff.
 
