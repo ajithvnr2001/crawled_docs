@@ -2,192 +2,218 @@
 url: https://docs.copilotkit.ai/human-in-the-loop/
 title: HITL Overview
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:03:56.980805+00:00
+fetched_at: 2026-11-29T11:46:19.643642+00:00
 ---
 
 # HITL Overview
 
 > Source: https://docs.copilotkit.ai/human-in-the-loop/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/)[Quickstart](https://docs.copilotkit.ai/quickstart)[Build with agents](https://docs.copilotkit.ai/build-with-agents)[Intelligence](https://docs.copilotkit.ai/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
 Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/webmcp)
-
-Agent capabilities
-
-Built-in Agent
-
-[Sub-agents](https://docs.copilotkit.ai/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/learning)
-
-[User Memories](https://docs.copilotkit.ai/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/intelligence/analytics)[Channels](https://docs.copilotkit.ai/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/telemetry)[Community frameworks](https://docs.copilotkit.ai/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-On this page
-
-InteractivityHuman-in-the-loop
 
 # HITL Overview
 
 Allow your agent and users to collaborate on complex tasks.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+Human In the Loop: In-chat
 
 DemoCode
 
-page.tsx
+[](https://showcase-built-in-agent-production.up.railway.app/demos/hitl-in-chat "Open in a new tab")[](https://github.com/CopilotKit/CopilotKit/tree/main/showcase/integrations/built-in-agent/src/app/demos/hitl-in-chat "View the code on GitHub")
 
-time-picker-card.tsx
-
-tanstack-factory.ts
-
-route.ts
-    
-    
-    "use client";import React from "react";import {  CopilotKit,  CopilotChat,  useHumanInTheLoop,  useConfigureSuggestions,} from "@copilotkit/react-core/v2";import { z } from "zod";import type { TimeSlot } from "./time-picker-card";import { TimePickerCard } from "./time-picker-card";const DEFAULT_SLOTS: TimeSlot[] = [  { label: "Tomorrow 10:00 AM", iso: "2026-04-19T10:00:00-07:00" },  { label: "Tomorrow 2:00 PM", iso: "2026-04-19T14:00:00-07:00" },  { label: "Monday 9:00 AM", iso: "2026-04-21T09:00:00-07:00" },  { label: "Monday 3:30 PM", iso: "2026-04-21T15:30:00-07:00" },];export default function HitlInChatDemo() {  return (    <CopilotKit runtimeUrl="/api/copilotkit" agent="hitl-in-chat">      <div className="flex justify-center items-center h-screen w-full">        <div className="h-full w-full max-w-4xl">          <Chat />        </div>      </div>    </CopilotKit>  );}function Chat() {  useConfigureSuggestions({    suggestions: [      {        title: "Book a call with sales",        message:          "Please book an intro call with the sales team to discuss pricing.",      },      {        title: "Schedule a 1:1 with Alice",        message: "Schedule a 1:1 with Alice next week to review Q2 goals.",      },    ],    available: "always",  });  useHumanInTheLoop({    agentId: "hitl-in-chat",    name: "book_call",    description:      "Ask the user to pick a time slot for a call. The picker UI presents fixed candidate slots; the user's choice is returned to the agent.",    parameters: z.object({      topic: z        .string()        .describe("What the call is about (e.g. 'Intro with sales')"),      attendee: z        .string()        .describe("Who the call is with (e.g. 'Alice from Sales')"),    }),    render: ({ args, status, respond }: any) => (      <TimePickerCard        topic={args?.topic ?? "a call"}        attendee={args?.attendee}        slots={DEFAULT_SLOTS}        status={status}        onSubmit={(result) => respond?.(result)}      />    ),  });  return <CopilotChat agentId="hitl-in-chat" className="h-full rounded-2xl" />;}
+Waking up the demo
 
 See this in Inspector
 
-Open Inspector on localhost. Go to **Agents** , then **Frontend Tools**. Your tool and its schema are listed.
+Open Inspector on localhost. Go to **Inspect** , then **Frontend Tools**. Your tool and its schema are listed.
 
 More detail: [Inspector](https://docs.copilotkit.ai/inspector).
 
-## What is this?#
+## What is this?Copy Anchor Link
 
 Human-in-the-loop (HITL) lets an agent pause mid-run to collect input, confirmation, or a choice from the user, then resume with that answer folded back into its reasoning. It's what turns an autonomous workflow into a collaborative one: the agent keeps its context, the user keeps the steering wheel.
 
-## When should I use this?#
+## When should I use this?Copy Anchor Link
 
 Use HITL when you need:
 
-  * **Quality control** — a human gate at high-stakes decision points
-  * **Edge cases** — graceful fallbacks when the agent's confidence is low
-  * **Expert input** — lean on the user for domain knowledge the model lacks
-  * **Reliability** — a more robust loop for real-world, production traffic
+  * **Quality control** : a human gate at high-stakes decision points.
+  * **Missing input** : the agent needs a value only the user knows, such as a meeting time.
+  * **Risky actions** : the agent must get a yes before it sends, pays, or deletes.
+  * **Expert input** : the user supplies domain knowledge the model lacks.
 
 
 
-## Two patterns for HITL in CopilotKit#
+## Two patterns for HITL in CopilotKitCopy Anchor Link
 
 CopilotKit ships two complementary ways to pause an agent turn and ask the human something. They look similar from the outside (the chat pauses, a custom component appears, the user answers, the run resumes) but they're wired differently on the backend, and each has its own niche.
 
 Pattern| Who decides to pause?| Backend surface  
 ---|---|---  
 `useHumanInTheLoop`| The **LLM** , by calling a registered client-side tool| A frontend-only tool description (Zod schema + `render`)  
-`useInterrupt`| The **graph** , by calling `interrupt(...)` during a node| A server-side `interrupt()` call in your LangGraph agent  
+`useInterrupt`| Your **agent code** , at a step that must stop for a person| An interrupt your agent emits, for example LangGraph `interrupt()` or Mastra `suspend()`  
   
-**Pick`useHumanInTheLoop`** when the pause is an _agent-initiated_ decision — the model chose to ask the user — and you want the picker UI inlined into the normal tool-call flow.
+**Pick`useHumanInTheLoop`** when the pause is an _agent-initiated_ decision (the model chose to ask the user) and you want the picker UI inlined into the normal tool-call flow.
 
-**Pick`useInterrupt`** when the pause is a _graph-enforced_ checkpoint — the code path deterministically requires a human answer — and you want `langgraph.interrupt()` as the server-side contract.
+**Pick`useInterrupt`** when the pause is a checkpoint in your agent code: the code path always requires a human answer, and the server-side contract is an interrupt. On the Built-in Agent, interrupts are temporarily unavailable, so use `useHumanInTheLoop` there.
 
-## Pattern 1 — `useHumanInTheLoop` (tool-based)#
+## Pattern 1: `useHumanInTheLoop` (tool-based)Copy Anchor Link
 
-The agent registers a HITL tool on the client with `useHumanInTheLoop`. When the LLM calls that tool, CopilotKit routes the call through your `render` function, which shows a custom component and calls `respond` with the user's answer. The agent sees the answer as the tool result and continues from there.
-
-page.tsx
-    
-    
-    import React from "react";import {  CopilotKit,  CopilotChat,  useHumanInTheLoop,  useConfigureSuggestions,} from "@copilotkit/react-core/v2";import { z } from "zod";import type { TimeSlot } from "./time-picker-card";import { TimePickerCard } from "./time-picker-card";const DEFAULT_SLOTS: TimeSlot[] = [  { label: "Tomorrow 10:00 AM", iso: "2026-04-19T10:00:00-07:00" },  { label: "Tomorrow 2:00 PM", iso: "2026-04-19T14:00:00-07:00" },  { label: "Monday 9:00 AM", iso: "2026-04-21T09:00:00-07:00" },  { label: "Monday 3:30 PM", iso: "2026-04-21T15:30:00-07:00" },];export default function HitlInChatDemo() {  return (    <CopilotKit runtimeUrl="/api/copilotkit" agent="hitl-in-chat">      <div className="flex justify-center items-center h-screen w-full">        <div className="h-full w-full max-w-4xl">          <Chat />        </div>      </div>    </CopilotKit>  );}function Chat() {  useConfigureSuggestions({    suggestions: [      {        title: "Book a call with sales",        message:          "Please book an intro call with the sales team to discuss pricing.",      },      {        title: "Schedule a 1:1 with Alice",        message: "Schedule a 1:1 with Alice next week to review Q2 goals.",      },    ],    available: "always",  });  useHumanInTheLoop({    agentId: "hitl-in-chat",    name: "book_call",    description:      "Ask the user to pick a time slot for a call. The picker UI presents fixed candidate slots; the user's choice is returned to the agent.",    parameters: z.object({      topic: z        .string()        .describe("What the call is about (e.g. 'Intro with sales')"),      attendee: z        .string()        .describe("Who the call is with (e.g. 'Alice from Sales')"),    }),    render: ({ args, status, respond }: any) => (      <TimePickerCard        topic={args?.topic ?? "a call"}        attendee={args?.attendee}        slots={DEFAULT_SLOTS}        status={status}        onSubmit={(result) => respond?.(result)}      />    ),  });
-
-The picker UI is fed a static list of candidate slots — this is just data the demo page owns, so you can swap in real availability, a calendar API, or anything else:
+Register a HITL tool in your React app with `useHumanInTheLoop`. When the LLM calls that tool, CopilotKit routes the call through your `render` function, which shows a custom component and calls `respond` with the user's answer. The agent sees the answer as the tool result and continues from there.
 
 page.tsx
+
+Copy Text
     
     
-    import React from "react";import {  CopilotKit,  CopilotChat,  useHumanInTheLoop,  useConfigureSuggestions,} from "@copilotkit/react-core/v2";import { z } from "zod";import type { TimeSlot } from "./time-picker-card";import { TimePickerCard } from "./time-picker-card";const DEFAULT_SLOTS: TimeSlot[] = [  { label: "Tomorrow 10:00 AM", iso: "2026-04-19T10:00:00-07:00" },  { label: "Tomorrow 2:00 PM", iso: "2026-04-19T14:00:00-07:00" },  { label: "Monday 9:00 AM", iso: "2026-04-21T09:00:00-07:00" },  { label: "Monday 3:30 PM", iso: "2026-04-21T15:30:00-07:00" },];
+    import React from "react";
+    import {
+      CopilotKit,
+      CopilotChat,
+      useHumanInTheLoop,
+      useConfigureSuggestions,
+    } from "@copilotkit/react-core/v2";
+    import { z } from "zod";
+    import type { TimeSlot } from "./time-picker-card";
+    import { TimePickerCard } from "./time-picker-card";
+    
+    const DEFAULT_SLOTS: TimeSlot[] = [
+      { label: "Tomorrow 10:00 AM", iso: "2026-04-19T10:00:00-07:00" },
+      { label: "Tomorrow 2:00 PM", iso: "2026-04-19T14:00:00-07:00" },
+      { label: "Monday 9:00 AM", iso: "2026-04-21T09:00:00-07:00" },
+      { label: "Monday 3:30 PM", iso: "2026-04-21T15:30:00-07:00" },
+    ];
+    
+    export default function HitlInChatDemo() {
+      return (
+        <CopilotKit runtimeUrl="/api/copilotkit" agent="hitl-in-chat">
+          <div className="flex justify-center items-center h-screen w-full">
+            <div className="h-full w-full max-w-4xl">
+              <Chat />
+            </div>
+          </div>
+        </CopilotKit>
+      );
+    }
+    
+    function Chat() {
+      useConfigureSuggestions({
+        suggestions: [
+          {
+            title: "Book a call with sales",
+            message:
+              "Please book an intro call with the sales team to discuss pricing.",
+          },
+          {
+            title: "Schedule a 1:1 with Alice",
+            message: "Schedule a 1:1 with Alice next week to review Q2 goals.",
+          },
+        ],
+        available: "always",
+      });
+    
+      useHumanInTheLoop({
+        agentId: "hitl-in-chat",
+        name: "book_call",
+        description:
+          "Ask the user to pick a time slot for a call. The picker UI presents fixed candidate slots; the user's choice is returned to the agent.",
+        parameters: z.object({
+          topic: z
+            .string()
+            .describe("What the call is about (e.g. 'Intro with sales')"),
+          attendee: z
+            .string()
+            .describe("Who the call is with (e.g. 'Alice from Sales')"),
+        }),
+        render: ({ args, status, respond }: any) => (
+          <TimePickerCard
+            topic={args?.topic ?? "a call"}
+            attendee={args?.attendee}
+            slots={DEFAULT_SLOTS}
+            status={status}
+            onSubmit={(result) => respond?.(result)}
+          />
+        ),
+      });
 
-## Pattern 2 — `useInterrupt` (graph-paused)#
+The sample imports `TimePickerCard` from its own file. The card renders the slots and calls `onSubmit` with the user's choice. These are its props:
 
-With LangGraph's `interrupt()` the pause is enforced by the graph itself: a node calls `interrupt({...})`, the run suspends, the client receives the payload, renders a UI, and resumes the run with the user's answer. CopilotKit's `useInterrupt` hook is the render contract.
+time-picker-card.tsx
+
+Copy Text
+    
+    
+    export interface TimePickerCardProps {
+      topic: string;
+      attendee?: string;
+      slots: TimeSlot[];
+      status: TimePickerStatus;
+      onSubmit: (
+        result: { chosen_time: string; chosen_label: string } | { cancelled: true },
+      ) => void;
+    }
+
+Each slot button calls `onSubmit({ chosen_time: s.iso, chosen_label: s.label })`. The "None of these work" button calls `onSubmit({ cancelled: true })`. The full file is in the Code view of the demo at the top of this page.
+
+The picker UI is fed a static list of candidate slots. This is just data the demo page owns, so you can swap in real availability, a calendar API, or anything else:
+
+page.tsx
+
+Copy Text
+    
+    
+    import React from "react";
+    import {
+      CopilotKit,
+      CopilotChat,
+      useHumanInTheLoop,
+      useConfigureSuggestions,
+    } from "@copilotkit/react-core/v2";
+    import { z } from "zod";
+    import type { TimeSlot } from "./time-picker-card";
+    import { TimePickerCard } from "./time-picker-card";
+    
+    const DEFAULT_SLOTS: TimeSlot[] = [
+      { label: "Tomorrow 10:00 AM", iso: "2026-04-19T10:00:00-07:00" },
+      { label: "Tomorrow 2:00 PM", iso: "2026-04-19T14:00:00-07:00" },
+      { label: "Monday 9:00 AM", iso: "2026-04-21T09:00:00-07:00" },
+      { label: "Monday 3:30 PM", iso: "2026-04-21T15:30:00-07:00" },
+    ];
+
+## Pattern 2: `useInterrupt` (agent-paused)Copy Anchor Link
+
+With an interrupt, your agent code enforces the pause, for example with LangGraph's `interrupt()`:
+
+  1. A node calls `interrupt({...})`, and the run stops.
+  2. The client receives the payload and renders your UI.
+  3. The user answers, and the run resumes with the answer.
+
+
+
+CopilotKit's `useInterrupt` hook is the render contract.
 
 See the [`useInterrupt` deep dive](https://docs.copilotkit.ai/human-in-the-loop/useInterrupt) for the full walkthrough, including the backend tool and render-prop wiring.
 
-Not supported on CopilotKit's Built-in Agent
+Human in the Loop: Interrupts
 
-CopilotKit's Built-in Agent doesn't support Human in the Loop: Interrupts. See [the framework grid](https://docs.copilotkit.ai/) for which integrations support this feature.
+DemoCode
 
-## Going headless#
+[](https://showcase-built-in-agent-production.up.railway.app/demos/gen-ui-interrupt "Open in a new tab")[](https://github.com/CopilotKit/CopilotKit/tree/main/showcase/integrations/built-in-agent/src/app/demos/gen-ui-interrupt "View the code on GitHub")
 
-Both patterns above ship with a `render` prop — CopilotKit handles the "when to show the picker" logic for you. If you want to drive interrupt resolution from a custom UI that lives anywhere in the tree (not necessarily inside a chat), see the [headless interrupts guide](https://docs.copilotkit.ai/human-in-the-loop/headless) — it shows how to compose `useAgent`, `agent.subscribe`, and `copilotkit.runAgent` to build your own `useInterrupt` equivalent.
+Waking up the demo
 
-## Choose your AI backend
+## Going headlessCopy Anchor Link
 
-See [Integrations](https://ssr-placeholder.invalid//integrations) for all available frameworks (human-in-the-loop).
+Both patterns above ship with a `render` prop. CopilotKit handles the "when to show the picker" logic for you. If you want to drive interrupt resolution from a custom UI that lives anywhere in the tree (not necessarily inside a chat), see the [headless interrupts guide](https://docs.copilotkit.ai/human-in-the-loop/headless). It shows how to compose `useAgent`, `agent.subscribe`, and `copilotkit.runAgent` to build your own `useInterrupt` equivalent.
 
-### On this page
+## Choose your AI backendCopy Anchor Link
 
-What is this?When should I use this?Two patterns for HITL in CopilotKitPattern 1 — useHumanInTheLoop (tool-based)Pattern 2 — useInterrupt (graph-paused)Going headless
+[![](https://docs.copilotkit.ai/logos/frameworks/langgraph.png)LangGraph (Python)](https://docs.copilotkit.ai/langgraph-python/human-in-the-loop)[![](https://docs.copilotkit.ai/logos/frameworks/langgraph.png)LangGraph (TypeScript)](https://docs.copilotkit.ai/langgraph-typescript/human-in-the-loop)[![](https://docs.copilotkit.ai/logos/frameworks/langgraph.png)LangGraph (FastAPI)](https://docs.copilotkit.ai/langgraph-fastapi/human-in-the-loop)### [Langchain DeepAgents](https://docs.copilotkit.ai/deepagents/human-in-the-loop)[![](https://docs.copilotkit.ai/logos/frameworks/google-adk.png)Google ADK](https://docs.copilotkit.ai/google-adk/human-in-the-loop)[![](https://docs.copilotkit.ai/logos/frameworks/mastra.svg)Mastra](https://docs.copilotkit.ai/mastra/human-in-the-loop)[![](https://docs.copilotkit.ai/logos/frameworks/crewai-crews.png)CrewAI Flows](https://docs.copilotkit.ai/crewai-crews/human-in-the-loop)[![](https://docs.copilotkit.ai/logos/frameworks/pydantic-ai.svg)PydanticAI](https://docs.copilotkit.ai/pydantic-ai/human-in-the-loop)[![](https://docs.copilotkit.ai/logos/frameworks/google-antigravity.png)Google Antigravity](https://docs.copilotkit.ai/google-antigravity/human-in-the-loop)### [OpenAI Agents SDK (Python)](https://docs.copilotkit.ai/openai-agents-python/human-in-the-loop)### [Claude Agent SDK (Python)](https://docs.copilotkit.ai/claude-sdk-python/human-in-the-loop)### [Claude Agent SDK (TypeScript)](https://docs.copilotkit.ai/claude-sdk-typescript/human-in-the-loop)[![](https://docs.copilotkit.ai/logos/frameworks/agno.png)Agno](https://docs.copilotkit.ai/agno/human-in-the-loop)[![](https://docs.copilotkit.ai/logos/frameworks/ag2-light.svg)![](https://docs.copilotkit.ai/logos/frameworks/ag2-dark.svg)AG2](https://docs.copilotkit.ai/ag2/human-in-the-loop)[![](https://docs.copilotkit.ai/logos/frameworks/llamaindex.png)LlamaIndex](https://docs.copilotkit.ai/llamaindex/human-in-the-loop)[![](https://docs.copilotkit.ai/logos/frameworks/strands.svg)AWS Strands (Python)](https://docs.copilotkit.ai/strands/human-in-the-loop)[![](https://docs.copilotkit.ai/logos/frameworks/strands.svg)AWS Strands (TypeScript)](https://docs.copilotkit.ai/strands-typescript/human-in-the-loop)[![](https://docs.copilotkit.ai/logos/frameworks/ms-agent-python.svg)MS Agent Framework (Python)](https://docs.copilotkit.ai/ms-agent-python/human-in-the-loop)[![](https://docs.copilotkit.ai/logos/frameworks/ms-agent-python.svg)MS Agent Framework (.NET)](https://docs.copilotkit.ai/ms-agent-dotnet/human-in-the-loop)[![](https://docs.copilotkit.ai/logos/frameworks/ms-agent-python.svg)MS Agent Harness (.NET)](https://docs.copilotkit.ai/ms-agent-harness-dotnet/human-in-the-loop)
+
+How is this guide?
+
+GoodBad
+
+[Previous PageAgent Read-Only Context](https://docs.copilotkit.ai/shared-state/agent-readonly)[Next PagePausing the Agent for Input](https://docs.copilotkit.ai/human-in-the-loop/useInterrupt)

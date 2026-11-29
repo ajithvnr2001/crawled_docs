@@ -3,8 +3,5 @@
   "file": "langgraph-typescript/prebuilt-components/sidebar.md",
   "title": "CopilotSidebar",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-08T09:11:59.093460+00:00",
-  "html_len": 213330,
-  "md_len": 14018,
-  "depth": 0
+  "fetched_at": "2026-11-29T11:46:12.824029+00:00"
 }

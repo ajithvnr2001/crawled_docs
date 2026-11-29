@@ -2,145 +2,43 @@
 url: https://docs.copilotkit.ai/model-selection/
 title: Model Selection
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:17:38.787101+00:00
+fetched_at: 2026-11-29T11:46:06.373249+00:00
 ---
 
 # Model Selection
 
 > Source: https://docs.copilotkit.ai/model-selection/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/)[Quickstart](https://docs.copilotkit.ai/quickstart)[Build with agents](https://docs.copilotkit.ai/build-with-agents)[Intelligence](https://docs.copilotkit.ai/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/webmcp)
-
-Agent capabilities
-
 Built-in Agent
-
-[Server Tools](https://docs.copilotkit.ai/server-tools)[MCP Servers](https://docs.copilotkit.ai/mcp-servers)[Model Selection](https://docs.copilotkit.ai/model-selection)[Advanced Configuration](https://docs.copilotkit.ai/advanced-configuration)
-
-[Sub-agents](https://docs.copilotkit.ai/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/learning)
-
-[User Memories](https://docs.copilotkit.ai/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/intelligence/analytics)[Channels](https://docs.copilotkit.ai/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/telemetry)[Community frameworks](https://docs.copilotkit.ai/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Model Selection
-
-Agent capabilitiesBuilt-in Agent
 
 # Model Selection
 
 Choose and configure models for your Built-in Agent.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
-
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+Copy MarkdownOpen
 
 The Built-in Agent uses the [Vercel AI SDK](https://sdk.vercel.ai), so you can use built-in model strings or pass any custom AI SDK model.
 
-## Supported Models#
+## Supported ModelsCopy Anchor Link
 
 Specify a model using the `"provider:model"` format. `"provider/model"` also works.
 
-The tables list the models these docs use. The quickstart uses `openai:gpt-5.4-mini`. The Built-in Agent sends the model id to the provider unchanged, so other model ids from the same provider also work.
+The tables list the models these docs use. The quickstart uses `openai:gpt-6-luna`. The Built-in Agent sends the model id to the provider unchanged, so other model ids from the same provider also work.
 
-### OpenAI#
+### OpenAICopy Anchor Link
 
 Model| Specifier  
 ---|---  
-GPT-5.5| `openai:gpt-5.5`  
-GPT-5.4| `openai:gpt-5.4`  
-GPT-5.4 Mini| `openai:gpt-5.4-mini`  
-GPT-5| `openai:gpt-5`  
-GPT-5 Mini| `openai:gpt-5-mini`  
-GPT-4.1| `openai:gpt-4.1`  
-GPT-4.1 Mini| `openai:gpt-4.1-mini`  
-GPT-4.1 Nano| `openai:gpt-4.1-nano`  
-GPT-4o| `openai:gpt-4o`  
-GPT-4o Mini| `openai:gpt-4o-mini`  
-o3| `openai:o3`  
-o3-mini| `openai:o3-mini`  
-o4-mini| `openai:o4-mini`  
-      
+GPT-6 Luna| `openai:gpt-6-luna`  
+  
+Copy Text
+    
     
     const agent = new BuiltInAgent({
-      model: "openai:gpt-5.4-mini",
+      model: "openai:gpt-6-luna",
     });
 
-### Anthropic#
+### AnthropicCopy Anchor Link
 
 Model| Specifier  
 ---|---  
@@ -148,40 +46,50 @@ Claude Opus 4.8| `anthropic:claude-opus-4-8`
 Claude Sonnet 4.6| `anthropic:claude-sonnet-4-6`  
 Claude Haiku 4.5| `anthropic:claude-haiku-4-5`  
 Claude Sonnet 4.5| `anthropic:claude-sonnet-4-5`  
-      
+  
+Copy Text
+    
     
     const agent = new BuiltInAgent({
       model: "anthropic:claude-sonnet-4-6",
     });
 
-### Google#
+### GoogleCopy Anchor Link
 
 Model| Specifier  
 ---|---  
-Gemini 2.5 Pro| `google:gemini-2.5-pro`  
-Gemini 2.5 Flash| `google:gemini-2.5-flash`  
-Gemini 2.5 Flash Lite| `google:gemini-2.5-flash-lite`  
-      
+Gemini 3.8 Flash| `google:gemini-3.8-flash`  
+Gemini 3.5 Flash| `google:gemini-3.5-flash`  
+Gemini 3.5 Flash Lite| `google:gemini-3.5-flash-lite`  
+  
+Copy Text
+    
     
     const agent = new BuiltInAgent({
-      model: "google:gemini-2.5-pro",
+      model: "google:gemini-3.8-flash",
     });
 
-### MiniMax#
+Use `gemini-3.5-flash-lite` for lower cost and latency. Google does not give new API keys access to the Gemini 2.5 models. A key that used them before can still call them, but a new key gets a 404. See Google's [model list](https://ai.google.dev/gemini-api/docs/models).
+
+### MiniMaxCopy Anchor Link
 
 Model| Specifier  
 ---|---  
 MiniMax M3| `minimax:MiniMax-M3`  
 MiniMax M2.7| `minimax:MiniMax-M2.7`  
-      
+  
+Copy Text
+    
     
     const agent = new BuiltInAgent({
       model: "minimax:MiniMax-M3",
     });
 
-## Environment Variables#
+## Environment VariablesCopy Anchor Link
 
 Set the API key for your chosen provider:
+
+Copy Text
     
     
     # OpenAI
@@ -199,17 +107,54 @@ Set the API key for your chosen provider:
     # Optional: use the China endpoint
     MINIMAX_BASE_URL=https://api.minimaxi.com/v1
 
+### OpenAI-compatible endpointsCopy Anchor Link
+
+To send `openai:` model strings to another OpenAI-compatible endpoint, set `OPENAI_BASE_URL`:
+
+Copy Text
+    
+    
+    OPENAI_BASE_URL=https://api.groq.com/openai/v1
+    OPENAI_API_KEY=gsk_...
+
+The Built-in Agent picks the OpenAI API from that host:
+
+  * OpenAI (`api.openai.com`, `*.api.openai.com`) and Azure OpenAI hosts use the Responses API.
+  * Any other host uses the Chat Completions API, because most OpenAI-compatible servers serve only `/chat/completions`. The runtime logs this on the first run.
+
+
+
+To choose the API yourself, set `COPILOTKIT_OPENAI_API` to `responses` or `chat`. For example, a proxy in front of OpenAI (such as LiteLLM or Portkey) needs `responses` to keep Responses-only features, such as reasoning summaries:
+
+Copy Text
+    
+    
+    OPENAI_BASE_URL=https://my-gateway.example.com/v1
+    COPILOTKIT_OPENAI_API=responses
+
 Alternatively, pass the API key directly in your configuration:
+
+Copy Text
     
     
     const agent = new BuiltInAgent({
-      model: "openai:gpt-5.4-mini",
-      apiKey: process.env.MY_OPENAI_KEY, 
+      model: "openai:gpt-6-luna",
+      apiKey: process.env.MY_OPENAI_KEY,
     });
 
-## Custom Models (AI SDK)#
+## Custom Models (AI SDK)Copy Anchor Link
 
-For models not in the built-in list, you can pass any Vercel AI SDK `LanguageModel` instance directly. First, install the provider package from its `ai-v6` release line:
+To use a provider that model strings do not cover, or to configure the provider yourself (for example, a custom base URL), pass any Vercel AI SDK `LanguageModel` instance directly. First, install the provider package from its `ai-v6` release line:
+
+npm
+
+pnpm
+
+yarn
+
+bun
+
+Copy Text
     
     
     npm install @ai-sdk/openai@ai-v6
@@ -217,21 +162,24 @@ For models not in the built-in list, you can pass any Vercel AI SDK `LanguageMod
 Install the ai-v6 version of each @ai-sdk provider
 
 The Built-in Agent runs on AI SDK 6 (`ai@6`), which needs `@ai-sdk/*` provider packages from the 3.x line. Add `@ai-v6` to every provider you install, for example `npm install @ai-sdk/azure@ai-v6`.
+
+Copy Text
     
     
     import { BuiltInAgent } from "@copilotkit/runtime/v2";
-    import { createOpenAI } from "@ai-sdk/openai"; 
+    import { createOpenAI } from "@ai-sdk/openai";
     
-    const customProvider = createOpenAI({
-      apiKey: process.env.MY_API_KEY, 
-      baseURL: "https://my-proxy.example.com/v1", 
-    }); 
+    const openai = createOpenAI({
+      apiKey: process.env.OPENAI_API_KEY,
+    });
     
     const agent = new BuiltInAgent({
-      model: customProvider("my-fine-tuned-model"), 
+      model: openai("my-fine-tuned-model"),
     });
 
-This works with any AI SDK provider, including Azure OpenAI, AWS Bedrock, Ollama, or any OpenAI-compatible endpoint:
+This works with any AI SDK provider, including Azure OpenAI, AWS Bedrock, and Ollama. For an OpenAI-compatible endpoint, read the next section first.
+
+Copy Text
     
     
     import { createAzure } from "@ai-sdk/azure";
@@ -245,26 +193,47 @@ This works with any AI SDK provider, including Azure OpenAI, AWS Bedrock, Ollama
       model: azure("my-deployment"),
     });
 
-## OpenRouter, proxies, and bring-your-own LLM#
+### OpenAI-compatible providers: use `provider.chat(model)`Copy Anchor Link
 
-Anything that exposes an **OpenAI-compatible** API, including [OpenRouter](https://openrouter.ai), a self-hosted gateway, an internal LLM proxy, [Ollama](https://ollama.com), [Together](https://together.ai), [Groq](https://groq.com), [Novita](https://novita.ai), or your own fine-tuned endpoint, works through the same `createOpenAI({ baseURL })` pattern shown in Custom Models above. Point `baseURL` at the provider's OpenAI-compatible route and pass your key:
+`@ai-sdk/openai` 3.x sends a bare `provider(model)` call to the OpenAI **Responses** API (`POST {baseURL}/responses`). Many OpenAI-compatible providers do not serve that endpoint. They serve only the Chat Completions API (`POST {baseURL}/chat/completions`). When you point `createOpenAI` at such a provider and call `provider(model)`, the agent run fails with an error from the provider, such as a 404.
 
-Novita: use provider.chat(model)
+Call `provider.chat(model)` instead. It sends the request to the Chat Completions API:
 
-Novita only implements the Chat Completions endpoint, not Responses. Call it as `provider.chat("model")` (not `provider("model")`) — the bare call form used in the example below routes through Responses and returns an error on Novita.
+Copy Text
     
     
     import { BuiltInAgent } from "@copilotkit/runtime/v2";
-    import { createOpenAI } from "@ai-sdk/openai"; 
+    import { createOpenAI } from "@ai-sdk/openai";
+    
+    const provider = createOpenAI({
+      apiKey: process.env.PROVIDER_API_KEY,
+      baseURL: "https://api.example-provider.com/v1",
+    });
+    
+    const agent = new BuiltInAgent({
+      model: provider.chat("provider-model-id"),
+    });
+
+Use the bare `provider(model)` form only when the host serves the Responses API, such as OpenAI itself or a proxy that forwards to OpenAI. The `"openai:..."` model strings do not have this problem: with `OPENAI_BASE_URL` set to a host that is not OpenAI or Azure, the Built-in Agent picks the Chat Completions API for you (see OpenAI-compatible endpoints).
+
+## OpenRouter, proxies, and bring-your-own LLMCopy Anchor Link
+
+Anything that exposes an **OpenAI-compatible** API, including [OpenRouter](https://openrouter.ai), a self-hosted gateway, an internal LLM proxy, [Ollama](https://ollama.com), [Together](https://together.ai), [Groq](https://groq.com), [Novita](https://novita.ai), or your own fine-tuned endpoint, works through the same `createOpenAI({ baseURL })` pattern shown in Custom Models above. Point `baseURL` at the provider's OpenAI-compatible route and pass your key:
+
+Copy Text
+    
+    
+    import { BuiltInAgent } from "@copilotkit/runtime/v2";
+    import { createOpenAI } from "@ai-sdk/openai";
     
     // OpenRouter: one key, hundreds of models behind an OpenAI-compatible API
     const openrouter = createOpenAI({
-      apiKey: process.env.OPENROUTER_API_KEY, 
-      baseURL: "https://openrouter.ai/api/v1", 
-    }); 
+      apiKey: process.env.OPENROUTER_API_KEY,
+      baseURL: "https://openrouter.ai/api/v1",
+    });
     
     const agent = new BuiltInAgent({
-      model: openrouter("anthropic/claude-sonnet-4-6"), 
+      model: openrouter.chat("anthropic/claude-sonnet-4-6"),
     });
 
 The same shape works for any OpenAI-compatible proxy. Swap the `baseURL` and key. There is no CopilotKit-specific provider to install. Install `@ai-sdk/openai@ai-v6` as shown in Custom Models. If the AI SDK can talk to it, the Built-in Agent can use it.
@@ -272,22 +241,24 @@ The same shape works for any OpenAI-compatible proxy. Swap the `baseURL` and key
 The model is set on the agent
 
 CopilotKit does **not** expose a cloud-hosted endpoint for choosing or switching the model at request time. The model is configured **on the agent** , either as a `"provider:model"` string or an AI SDK `LanguageModel` instance:
+
+Copy Text
     
     
-    new BuiltInAgent({ model: "openai:gpt-5.4-mini" }); // built-in string
-    new BuiltInAgent({ model: openrouter("...") }); // any LanguageModel
+    new BuiltInAgent({ model: "openai:gpt-6-luna" }); // built-in string
+    new BuiltInAgent({ model: openrouter.chat("...") }); // any LanguageModel
 
-To switch models per user, request, or feature flag, construct the agent with the desired `model` on your own backend. For full control over the runtime you can also use a [Custom Agent](https://docs.copilotkit.ai/backend/custom-agent).
+To let each request pick the model, add `overridableProperties: ["model"]` to the agent. The frontend then sends `model` in the provider's `properties`, which reach the agent as `forwardedProps`. See [Overridable properties](https://docs.copilotkit.ai/advanced-configuration#overridable-properties). The agent then runs any provider and model the browser names, on your server's keys. To limit the choice, check `forwardedProps.model` against your own list in a [factory](https://docs.copilotkit.ai/backend/custom-agent#with-forwardedprops) instead. Otherwise, construct the agent with the desired `model` on your own backend. For full control over the runtime you can also use a [Custom Agent](https://docs.copilotkit.ai/backend/custom-agent).
 
-## How it works#
+## How it worksCopy Anchor Link
 
 The Built-in Agent resolves model strings to AI SDK provider instances:
 
 Model string| AI SDK provider| Resolved call  
 ---|---|---  
-`"openai:gpt-5.4-mini"`| `@ai-sdk/openai`| `openai("gpt-5.4-mini")`  
+GPT-6 Luna| `openai:gpt-6-luna`|   
 `"anthropic:claude-sonnet-4-6"`| `@ai-sdk/anthropic`| `anthropic("claude-sonnet-4-6")`  
-`"google:gemini-2.5-pro"`| `@ai-sdk/google`| `google("gemini-2.5-pro")`  
+`"google:gemini-3.8-flash"`| `@ai-sdk/google`| `google("gemini-3.8-flash")`  
   
 Both `"provider:model"` and `"provider/model"` separators are supported and work identically.
 
@@ -295,6 +266,8 @@ Need a different AI SDK or full control?
 
 The [Custom Agent](https://docs.copilotkit.ai/backend/custom-agent) lets you bring your own AI SDK, TanStack AI, or any custom LLM backend while CopilotKit handles the rest.
 
-### On this page
+How is this guide?
 
-Supported ModelsOpenAIAnthropicGoogleMiniMaxEnvironment VariablesCustom Models (AI SDK)OpenRouter, proxies, and bring-your-own LLMHow it works
+GoodBad
+
+[Previous PageMCP Servers](https://docs.copilotkit.ai/mcp-servers)[Next PageAdvanced Configuration](https://docs.copilotkit.ai/advanced-configuration)

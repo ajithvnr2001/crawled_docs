@@ -1,147 +1,63 @@
 ---
 url: https://docs.copilotkit.ai/llamaindex/shared-state/workflow-execution/
-title: Workflow Execution
+title: State Inputs and Outputs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:15:31.586484+00:00
+fetched_at: 2026-11-29T11:46:11.009061+00:00
 ---
 
-# Workflow Execution
+# State Inputs and Outputs
 
 > Source: https://docs.copilotkit.ai/llamaindex/shared-state/workflow-execution/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
+LlamaIndex/Shared State
 
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendLlamaIndex
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/llamaindex)[Quickstart](https://docs.copilotkit.ai/llamaindex/quickstart)[Build with agents](https://docs.copilotkit.ai/llamaindex/build-with-agents)[Intelligence](https://docs.copilotkit.ai/llamaindex/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/llamaindex/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-[Reading agent state](https://docs.copilotkit.ai/llamaindex/shared-state/in-app-agent-read)[Writing agent state](https://docs.copilotkit.ai/llamaindex/shared-state/in-app-agent-write)[Workflow Execution](https://docs.copilotkit.ai/llamaindex/shared-state/workflow-execution)[Predictive state updates](https://docs.copilotkit.ai/llamaindex/shared-state/predictive-state-updates)
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/llamaindex/webmcp)
-
-Agent capabilities
-
-LlamaIndex
-
-[Sub-agents](https://docs.copilotkit.ai/llamaindex/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/llamaindex/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/llamaindex/learning)
-
-[User Memories](https://docs.copilotkit.ai/llamaindex/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/llamaindex/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/llamaindex/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/llamaindex/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/llamaindex/intelligence/analytics)[Channels](https://docs.copilotkit.ai/llamaindex/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Debugging
-
-Learn
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/llamaindex/telemetry)[Community frameworks](https://docs.copilotkit.ai/llamaindex/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Workflow Execution
-
-InteractivityShared state
-
-# Workflow Execution
+# State Inputs and Outputs
 
 Decide which state properties are received and returned to the frontend.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
+## What is this?Copy Anchor Link
 
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+Not all state properties are relevant for frontend-backend sharing.
 
-## What is this?#
-
-Not all state properties are relevant for frontend-backend sharing. This guide shows how to ensure only the right portion of state is communicated back and forth.
-
-## When should I use this?#
+## When should I use this?Copy Anchor Link
 
 Depending on your implementation, some properties are meant to be processed internally, while some others are the way for the UI to communicate user input. In addition, some state properties contain a lot of information. Syncing them back and forth between the agent and UI can be costly, while it might not have any practical benefit.
 
-## Implementation#
+## ImplementationCopy Anchor Link
 
-### Examine your state structure#
+### Examine your state structureCopy Anchor Link
 
-LlamaIndex agents using the AG-UI workflow router are stateful. As you execute tools and process messages, that state is updated and available throughout the session. For this example, let's assume that the state our agent should be using can be described like this:
+LlamaIndex agents using the AG-UI workflow router are stateful. As you execute tools and process messages, that state is updated and available throughout the session. For this example, assume that the agent's state looks like this:
 
 agent.py
+
+Copy Text
     
     
-    # Full state structure for the agent
+    # Shared state: the router sends these keys to the UI
     initial_state = {
         "question": "",         # Input from user
         "answer": "",           # Output to user
-        "resources": []         # Internal use only
     }
+    # Internal use only: the agent keeps "resources" under its own context key
 
-### Organize state by purpose#
+### Organize state by purposeCopy Anchor Link
 
 Our example case lists several state properties, each with its own purpose:
 
-  * The **question** is being asked by the user, expecting the LLM to answer
-  * The **answer** is what the LLM returns
-  * The **resources** list will be used by the LLM to answer the question, and should not be communicated to the user, or set by them
+  * **question** : the user asks it, and the LLM answers it.
+  * **answer** : the LLM returns it.
+  * **resources** : the LLM uses this list to answer. The user cannot see or set it.
 
 
 
 Here's a complete example showing how to structure your agent with these considerations:
 
 agent.py
+
+Copy Text
     
     
     from typing import Annotated, List
@@ -184,7 +100,7 @@ agent.py
         ctx: Context,
         resource: Annotated[str, "The resource URL or reference to add."]
     ) -> str:
-        """Adds a resource to the internal resources list in shared state.
+        """Adds a resource to the internal resources list.
     
         Args:
             ctx: The workflow context for state management.
@@ -193,21 +109,15 @@ agent.py
         Returns:
             str: A message indicating the resource was added.
         """
-        async with ctx.store.edit_state() as global_state:
-            state = global_state.get("state", {})
-            if state is None:
-                state = {}
-            
-            resources = state.get("resources", [])
-            resources.append(resource)
-            state["resources"] = resources
-            
-            global_state["state"] = state
-        
+        # The router sends only the "state" key to the UI, so a separate
+        # context key keeps the resources on the server.
+        resources = await ctx.store.get("resources", default=[])
+        await ctx.store.set("resources", [*resources, resource])
+    
         return f"Resource added: {resource}"
     
     # Initialize the LLM
-    llm = OpenAI(model="gpt-5.4")
+    llm = OpenAI(model="gpt-6-luna")
     
     # Create the AG-UI workflow router
     agentic_chat_router = get_ag_ui_workflow_router(
@@ -224,7 +134,6 @@ agent.py
         initial_state={
             "question": "",       # Input: received from frontend
             "answer": "",         # Output: sent to frontend
-            "resources": []       # Internal: tracking resources
         },
     )
     
@@ -247,17 +156,19 @@ agent.py
         import uvicorn
         uvicorn.run(app, host="localhost", port=8000)
 
-### Use the state in your frontend#
+### Use the state in your frontendCopy Anchor Link
 
 Now that we know which state properties our agent uses, we can work with them in the UI:
 
   * **question** : Set by the UI to ask the agent something
   * **answer** : Read from the agent's response
-  * **resources** : Not accessible to the UI (internal agent use only)
+  * **resources** : Not accessible to the UI. The agent keeps it under its own context key.
 
 
 
 ui/app/page.tsx
+
+Copy Text
     
     
     "use client";
@@ -272,7 +183,7 @@ ui/app/page.tsx
     }
     
     /* Example usage in a pseudo React component */
-    function YourMainContent() { 
+    function YourMainContent() {
       const [inputQuestion, setInputQuestion] = useState("What's the capital of France?");
       const [isLoading, setIsLoading] = useState(false);
     
@@ -322,7 +233,7 @@ ui/app/page.tsx
             />
             <button 
               onClick={() => askQuestion(inputQuestion)}
-    disabled={isLoading || !inputQuestion.trim()}
+              disabled={isLoading || !inputQuestion.trim()}
               style={{
                 padding: "0.5rem 1rem",
                 borderRadius: "4px",
@@ -337,8 +248,8 @@ ui/app/page.tsx
           </div>
     
           <div style={{ marginTop: "1.5rem" }}>
-    <p><strong>Question:</strong> {agent.state?.question || "(none yet)"}</p>
-    <p><strong>Answer:</strong> {agent.state?.answer || (isLoading ? "Thinking..." : "Waiting for question...")}</p>
+            <p><strong>Question:</strong> {agent.state?.question || "(none yet)"}</p>
+            <p><strong>Answer:</strong> {agent.state?.answer || (isLoading ? "Thinking..." : "Waiting for question...")}</p>
           </div>
         </div>
       );
@@ -346,18 +257,14 @@ ui/app/page.tsx
 
 Important
 
-The `name` parameter must exactly match the agent name you defined in your CopilotRuntime configuration (e.g., `my_agent` from the quickstart).
+The `agentId` that you pass to `useAgent` must match the agent name in your CopilotRuntime `agents` configuration (for example, `my_agent` from the quickstart).
 
-### Give it a try!#
+### Give it a tryCopy Anchor Link
 
-Now that we've organized state by purpose:
+Start the agent and the app. Then click **Ask Question** in the React sample, or **Ask agent** in the Angular sample. The answer that the agent stored in state appears on the page, and the agent state has no `resources` key.
 
-  * The UI can set `question` and read `answer`
-  * The agent uses `resources` internally without exposing it to the frontend
-  * State updates flow efficiently between frontend and backend
+How is this guide?
 
+GoodBad
 
-
-### On this page
-
-What is this?When should I use this?Implementation
+[Previous PageWebMCP](https://docs.copilotkit.ai/llamaindex/webmcp)[Next PageMulti-Agent Flows](https://docs.copilotkit.ai/llamaindex/multi-agent-flows)

@@ -1,119 +1,25 @@
 ---
 url: https://docs.copilotkit.ai/langgraph-python/agent-app-context/
-title: Readables
+title: Agent App Context
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:06:57.552481+00:00
+fetched_at: 2026-11-29T11:46:16.891473+00:00
 ---
 
-# Readables
+# Agent App Context
 
 > Source: https://docs.copilotkit.ai/langgraph-python/agent-app-context/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendLangGraph (Python)
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/langgraph-python)[Quickstart](https://docs.copilotkit.ai/langgraph-python/quickstart)[Build with agents](https://docs.copilotkit.ai/langgraph-python/build-with-agents)[Intelligence](https://docs.copilotkit.ai/langgraph-python/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/langgraph-python/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/langgraph-python/webmcp)
-
-Agent capabilities
-
 LangGraph (Python)
 
-[Readables](https://docs.copilotkit.ai/langgraph-python/agent-app-context)[Configurable](https://docs.copilotkit.ai/langgraph-python/configurable)[Subgraphs](https://docs.copilotkit.ai/langgraph-python/subgraphs)[Guardrails & DLP](https://docs.copilotkit.ai/langgraph-python/guardrails)[AWS AgentCore](https://docs.copilotkit.ai/langgraph-python/deploy-agentcore)[LangSmith Platform](https://docs.copilotkit.ai/langgraph-python/deploy-langsmith)
-
-[Sub-agents](https://docs.copilotkit.ai/langgraph-python/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/langgraph-python/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/langgraph-python/learning)
-
-[User Memories](https://docs.copilotkit.ai/langgraph-python/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/langgraph-python/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/langgraph-python/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/langgraph-python/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/langgraph-python/intelligence/analytics)[Channels](https://docs.copilotkit.ai/langgraph-python/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/langgraph-python/telemetry)[Community frameworks](https://docs.copilotkit.ai/langgraph-python/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Agent capabilitiesLangGraph (Python)
-
-# Readables
+# Agent App Context
 
 Share app specific context with your agent.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
+Your agent can answer only about data it can see. The signed-in user and the rows on screen live in your React app. Register them with `useAgentContext`, and CopilotKit sends them to your LangGraph agent on every run.
 
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
-
-One of the most common use cases for CopilotKit is to register app state and context using `useAgentContext`. This way, you can notify CopilotKit of what is going on in your app in real time. Some examples might be: the current user, the current page, etc.
-
-This context can then be shared with your LangGraph agent.
-
-## Implementation#
-
-Check out the [Frontend Data documentation](https://docs.copilotkit.ai/langgraph-python/agent-app-context) to understand what this is and how to use it.
+## ImplementationCopy Anchor Link
 
 Context values arrive as JSON strings
 
@@ -122,3 +28,126 @@ The AG-UI protocol defines a context value as a string. Therefore `useAgentConte
 Parse the value before you read a field from it. Use `json.loads(item["value"])` in Python, or `JSON.parse(item.value)` in TypeScript. If you skip the parse step, an index such as `colleagues[0]` returns a single character, and a shape check such as `isinstance(value, list)` can never pass.
 
 Do not stringify the value again, because that produces double encoding. A `value` that is already a string is sent unchanged, so no parse step is needed for it.
+
+Custom graph
+
+I'm using a custom graph, where I define the nodes and edges myself.
+
+Prebuilt agent
+
+I'm using a prebuilt agent like "create_agent" by LangGraph
+
+### Add the data to the CopilotCopy Anchor Link
+
+The `useAgentContext` hook adds data as context to the agent.
+
+YourComponent.tsx
+
+Copy Text
+    
+    
+    "use client" // only necessary if you are using Next.js with the App Router.
+    import { useAgentContext } from "@copilotkit/react-core/v2";
+    import { useState } from 'react';
+    
+    export function YourComponent() {
+      // Create colleagues state with some sample data
+      const [colleagues, setColleagues] = useState([
+        { id: 1, name: "John Doe", role: "Developer" },
+        { id: 2, name: "Jane Smith", role: "Designer" },
+        { id: 3, name: "Bob Wilson", role: "Product Manager" }
+      ]);
+    
+      // Share context with the agent
+      useAgentContext({
+        description: "The current user's colleagues",
+        value: colleagues,
+      });
+      return (
+        // Your custom UI component
+        <>...</>
+      );
+    }
+
+### Set up your agent stateCopy Anchor Link
+
+Make sure that your agent state includes the CopilotKit state: inherit from `CopilotKitState` in Python, or spread `CopilotKitStateSchema.fields` in TypeScript.
+
+PythonTypeScript
+
+agent.py
+
+Copy Text
+    
+    
+    # ...
+    from copilotkit import CopilotKitState # extends MessagesState
+    # ...
+    
+    # This is the state of the agent.
+    # It inherits from the CopilotKitState properties from CopilotKit.
+    class AgentState(CopilotKitState):
+        # ... Your defined state properties
+
+### Consume the data in your LangGraph agentCopy Anchor Link
+
+CopilotKit writes the context entries to `copilotkit.context` in your agent state. Read them from there.
+
+PythonTypeScript
+
+agent.py
+
+Copy Text
+    
+    
+    import json 
+    
+    from langchain_core.runnables import RunnableConfig
+    from langchain_core.messages import SystemMessage
+    from langchain_openai import ChatOpenAI
+    from copilotkit import CopilotKitState
+    
+    # add the agent state definition from the previous step
+    class AgentState(CopilotKitState):
+        # ... Your defined state properties
+    
+    def chat_node(state: AgentState, config: RunnableConfig):
+        # Extract the colleagues from CopilotKit context
+        colleagues_context_item = next(
+            (item for item in state["copilotkit"]["context"] if item.get("description") == "The current user's colleagues"),
+            None
+        )
+    
+        # The value is a JSON string, so parse it to read the fields
+        colleagues = []
+        if colleagues_context_item:
+            colleagues = json.loads(colleagues_context_item["value"])
+    
+        # Now each entry is a dict, so colleague["name"] works
+        colleague_list = ", ".join(f"{c['name']} ({c['role']})" for c in colleagues)
+    
+        # Provide the list of colleagues to the LLM
+        system_message = SystemMessage(
+            content=f"""You are a helpful assistant that can help emailing colleagues.
+            The user's colleagues are: {colleague_list}"""
+        )
+    
+        response = ChatOpenAI(model="gpt-6-luna", reasoning_effort="none").invoke(
+            [system_message, *state["messages"]],
+            config
+        )
+    
+        return {
+            **state,
+            "messages": response,
+        }
+
+### Give it a tryCopy Anchor Link
+
+Ask "Who are my colleagues?". The agent names John Doe, Jane Smith, and Bob Wilson with their roles.
+
+How is this guide?
+
+GoodBad
+
+[Previous PageAdd to Existing Threads](https://docs.copilotkit.ai/langgraph-python/threads-import)[Next PageConfigurable](https://docs.copilotkit.ai/langgraph-python/configurable)

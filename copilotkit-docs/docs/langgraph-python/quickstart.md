@@ -2,112 +2,28 @@
 url: https://docs.copilotkit.ai/langgraph-python/quickstart/
 title: Quickstart
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:08:46.512887+00:00
+fetched_at: 2026-11-29T11:46:14.847662+00:00
 ---
 
 # Quickstart
 
 > Source: https://docs.copilotkit.ai/langgraph-python/quickstart/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendLangGraph (Python)
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/langgraph-python)[Quickstart](https://docs.copilotkit.ai/langgraph-python/quickstart)[Build with agents](https://docs.copilotkit.ai/langgraph-python/build-with-agents)[Intelligence](https://docs.copilotkit.ai/langgraph-python/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/langgraph-python/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/langgraph-python/webmcp)
-
-Agent capabilities
-
-LangGraph (Python)
-
-[Sub-agents](https://docs.copilotkit.ai/langgraph-python/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/langgraph-python/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/langgraph-python/learning)
-
-[User Memories](https://docs.copilotkit.ai/langgraph-python/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/langgraph-python/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/langgraph-python/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/langgraph-python/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/langgraph-python/intelligence/analytics)[Channels](https://docs.copilotkit.ai/langgraph-python/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/langgraph-python/telemetry)[Community frameworks](https://docs.copilotkit.ai/langgraph-python/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
 # Quickstart
 
 Turn your LangGraph agent into an agent-native application in 10 minutes.
 
-## Start with your coding agent#
+Copy MarkdownOpen
+
+## Start with your coding agentCopy Anchor Link
 
 Use this prompt to connect your LangGraph agent to CopilotKit and verify a working conversation. Your coding agent will follow this guide in your project, or you can work through the manual steps below.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
-
-View prompt
+Copy prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)View prompt
 
 Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
 
-## Prerequisites#
+## PrerequisitesCopy Anchor Link
 
 Before you begin, you'll need the following:
 
@@ -118,85 +34,182 @@ Before you begin, you'll need the following:
 
 
 
-Zod version for TypeScript agents
+## Getting startedCopy Anchor Link
 
-When adding `@copilotkit/sdk-js` 1.71.0 to a TypeScript agent, install Zod 3 alongside it:
-    
-    
-    npm install @copilotkit/sdk-js@1.71.0 zod@3
+### Set up CopilotKit IntelligenceCopy Anchor Link
 
-An unversioned `zod` install selects Zod 4, which does not satisfy this SDK release's peer dependency. Use `zod@3` with pnpm or Yarn too. If your agent already requires Zod 4, check SDK compatibility before changing its dependencies; do not bypass the conflict with `--force` or `--legacy-peer-deps`.
+[Sign in to cloud-hosted Intelligence](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=docs_langgraph_quickstart_step1&utm_frontend=react&utm_backend=langgraph-python). Cloud-hosted setup uses a server-side project API key and does not issue `COPILOTKIT_LICENSE_TOKEN`. You will connect the app after you create it below.
 
-## Getting started#
+Run Intelligence locally instead
 
-### Set up CopilotKit Intelligence#
+You can also run Intelligence in Docker on your own machine. The CopilotKit CLI sets up the local stack and connects your app to it. Read [Evaluate Intelligence locally](https://docs.copilotkit.ai/langgraph-python/intelligence/self-hosting-local) for the steps and the supported preview scope.
 
-[Sign in to cloud-hosted Intelligence](https://ssr-placeholder.invalid/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=docs_langgraph_quickstart_step1&utm_frontend=react&utm_backend=langgraph-python). Cloud-hosted setup uses a server-side project API key and does not issue `COPILOTKIT_LICENSE_TOKEN`. You will connect the app after you create it below.
-
-### Choose your starting point#
+### Choose your starting pointCopy Anchor Link
 
 You can either start fresh with our starter template or integrate CopilotKit into your existing LangGraph agent.
 
-### 🎉 Start chatting!#
+Start from scratch
 
-Your AI agent is now ready to use! Try asking it some questions:
+Get started quickly with our ready-to-go starter application.
+
+Use an existing agent
+
+I already have a LangGraph agent and want to add CopilotKit.
+
+### Run our CLICopy Anchor Link
+
+Copy Text
+    
+    
+    npx copilotkit@latest create
+
+The CLI walks you through:
+
+  * **Project name**
+  * **CopilotKit Intelligence** : persistent threads and the inspector. Choose **Yes** to scaffold a project pre-wired for the platform (the CLI walks you through sign-up, or you can [create an account](https://dashboard.operations.copilotkit.ai/?utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=docs_cli_prompt) first), or **No** for a standard LangGraph setup.
+  * **Framework** : pick **LangGraph (Python)** or **LangGraph (JavaScript)**.
+
+
+
+### Install dependenciesCopy Anchor Link
+
+npm
+
+pnpm
+
+yarn
+
+bun
+
+Copy Text
+    
+    
+    npm install
+
+### Configure your environmentCopy Anchor Link
+
+Copy the example file in the project root. The agent reads this file too, because its `langgraph.json` points at `../.env`.
+
+Copy Text
+    
+    
+    cp .env.example .env
+
+Then add your OpenAI API key to `.env`:
+
+.env
+
+Copy Text
+    
+    
+    OPENAI_API_KEY=your_openai_api_key
+
+Get your [OpenAI API key](https://platform.openai.com/api-keys)
+
+Using Anthropic or Google instead
+
+Both starters (Python and JavaScript) read the model from `COPILOTKIT_AGENT_MODEL` as `<provider>:<model>`. The provider is `openai`, `anthropic` or `google`. The starters already install the Anthropic and Google model packages, so you do not change any code. To use Claude, set these two values in `.env`:
+
+.env
+
+Copy Text
+    
+    
+    ANTHROPIC_API_KEY=your_anthropic_api_key
+    COPILOTKIT_AGENT_MODEL=anthropic:claude-sonnet-4-6
+
+Get your [Anthropic API key](https://console.anthropic.com/)
+
+For Google, set `GOOGLE_API_KEY` and use `google:<model>`. `COPILOTKIT_AGENT_MODEL` applies to every model call in the agent.
+
+### Start the development serverCopy Anchor Link
+
+npmpnpmyarnbun
+
+Copy Text
+    
+    
+    npm run dev
+
+This will start both the UI and agent servers concurrently.
+
+### Start chattingCopy Anchor Link
+
+Your AI agent is now ready to use. Try asking it some questions:
+
+Copy Text
     
     
     Can you tell me a joke?
+
+Copy Text
     
     
     Can you help me understand AI?
+
+Copy Text
     
     
     What do you think about React?
 
-Troubleshooting
+### Troubleshooting
 
-  * **Connection issues? Keep`localhost`, don't swap in a literal IP.** Which loopback address reaches the agent depends on the runtime, and `0.0.0.0` is a bind-all address for a server, never a valid target in a client URL.
+**Connection refused from the runtime**
+
+  * Check the port. Without `--port`, the LangGraph CLI listens on `2024`. This guide pins `8123` with `--port 8123`. The `LANGGRAPH_DEPLOYMENT_URL` of the runtime (or its fallback) must name the port that the agent uses.
+
+  * Keep `localhost` in the URL. Do not use a literal IP. The loopback address that reaches the agent depends on the CLI. `0.0.0.0` is a bind-all address for a server, never a valid target in a client URL.
 
 PythonTypeScript
 
-`langgraph dev` (the Python CLI) defaults to `--host 127.0.0.1`, so both `http://127.0.0.1:8123` and `http://localhost:8123` reach it. `http://[::1]:8123` does not — the server is not listening on IPv6.
-
-`@langchain/langgraph-cli` (the `langgraphjs` binary) defaults to `--host localhost`, which Node resolves to IPv6 on a dual-stack machine, binding `::1` **only**. So `http://localhost:8123` and `http://[::1]:8123` reach it, while `http://127.0.0.1:8123` is refused by that same running server — switching to `127.0.0.1` is what breaks it. If you need IPv4, bind it explicitly with `langgraphjs dev --host 127.0.0.1`.
-
-  * Make sure your agent folder contains a `langgraph.json` file
-
-  * In the `langgraph.json` file, reference the path to a `.env` file
-
-  * Check that your OpenAI API key is correctly set in the `.env` file
-
-  * If using an existing agent, ensure your LangSmith API key is also configured
-
-  * Make sure you're in the same folder as your `langgraph.json` file when running the `langgraph dev` command
-
-  * **Connection refused from the runtime?** Check the port. A bare `langgraph dev` listens on `2024`; this guide's start command pins `8123` with `--port 8123`. The runtime's `LANGGRAPH_DEPLOYMENT_URL` (or its fallback) has to name the port the agent actually bound.
-
-  * **"graph is nullish" error (JavaScript starters):** This means the LangGraph CLI couldn't load your graph. Ensure the export name in your `langgraph.json` matches your code (e.g., `"starterAgent": "./src/agent.ts:graph"` requires `export const graph = ...` in `agent.ts`). Also verify all dependencies are installed with `npm install` in your agent directory.
-
-  * Make sure the runtime endpoint path matches the `runtimeUrl` in your CopilotKit provider
+`langgraph dev` (the Python `langgraph-cli` package) defaults to `--host 127.0.0.1`, so both `http://127.0.0.1:8123` and `http://localhost:8123` reach it. `http://[::1]:8123` does not reach it, because the server does not listen on IPv6.
 
 
 
 
-### Open Inspector and confirm setup#
+**"graph is nullish" (TypeScript agents)**
+
+The LangGraph CLI fails to load your graph.
+
+  * Run `npx @langchain/langgraph-cli dev` from the folder that holds `langgraph.json`.
+  * Make sure that the export name in `langgraph.json` matches your code. For example, `"sample_agent": "./src/agent.ts:graph"` needs `export const graph = ...` in `src/agent.ts`.
+  * Run `npm install` in your agent directory.
+
+
+
+**The agent does not answer**
+
+  * Make sure that the `env` field in `langgraph.json` points to your `.env` file.
+  * Make sure that `OPENAI_API_KEY` is set in the `.env` file.
+  * If you use an existing agent, set your LangSmith API key too.
+  * Make sure that the runtime endpoint path matches the `runtimeUrl` in your CopilotKit provider.
+
+
+
+### Open Inspector and confirm setupCopy Anchor Link
 
 On localhost, click the Inspector button in the corner of the app.
 
-  1. Open **Agents** , then **Agent**. Your agent is listed.
-  2. Send a chat message. Open **Agents** , then **AG-UI Events**. Events are moving.
-  3. Open **Rich Threads**. The list is unlocked (Intelligence is on), or locked with Enable Intelligence (Intelligence is off).
+  1. Open **Inspect** , then **Agent**. Your agent is listed.
+  2. Send a chat message. Open **Inspect** , then **AG-UI Events**. Events are moving.
+  3. Open **Rich Threads**. The list is unlocked (Intelligence is on), or locked with **Copy setup prompt** (Intelligence is off).
 
 
 
 More detail: [Inspector](https://docs.copilotkit.ai/langgraph-python/inspector).
 
-## Deploying to AWS?#
+## Deploying to AWS?Copy Anchor Link
 
-If you're planning to deploy your LangGraph agent to AWS Bedrock AgentCore, see the [AgentCore deploy guide](https://docs.copilotkit.ai/langgraph-python/deploy-agentcore).
+If you're planning to deploy your LangGraph agent to AWS Bedrock AgentCore, see the [AgentCore deploy guide](https://docs.copilotkit.ai/langgraph-python/deploy/agentcore).
 
-## What's next?#
+## What's next?Copy Anchor Link
 
 Now that you have your basic agent setup, explore these advanced features:
 
-[👤Implement Human in the LoopAllow your users and agents to collaborate together on tasks.](https://docs.copilotkit.ai/langgraph/human-in-the-loop)[🔄Utilize Shared StateLearn how to synchronize your agent's state with your UI's state, and vice versa.](https://docs.copilotkit.ai/langgraph/shared-state)[🎨Add some generative UIRender your agent's progress and output in the UI.](https://docs.copilotkit.ai/langgraph/generative-ui/tool-rendering)[🔧Setup frontend actionsGive your agent the ability to call frontend tools, directly updating your application.](https://docs.copilotkit.ai/langgraph/frontend-tools)
+### [Implement Human in the LoopAllow your users and agents to collaborate together on tasks.](https://docs.copilotkit.ai/langgraph-python/human-in-the-loop)### [Utilize Shared StateLearn how to synchronize your agent's state with your UI's state, and vice versa.](https://docs.copilotkit.ai/langgraph-python/shared-state)### [Add some generative UIRender your agent's progress and output in the UI.](https://docs.copilotkit.ai/langgraph-python/generative-ui/tool-rendering)### [Setup frontend actionsGive your agent the ability to call frontend tools, directly updating your application.](https://docs.copilotkit.ai/langgraph-python/frontend-tools)
+
+How is this guide?
+
+GoodBad
+
+[Next PageBuild with agents](https://docs.copilotkit.ai/langgraph-python/build-with-agents)

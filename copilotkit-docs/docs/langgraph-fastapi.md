@@ -1,142 +1,29 @@
 ---
 url: https://docs.copilotkit.ai/langgraph-fastapi/
-title: Introduction
+title: LangGraph
 method: scrapling+scrapegraph
-fetched_at: 2026-11-17T11:40:56.402737+00:00
+fetched_at: 2026-11-29T11:46:19.189583+00:00
 ---
 
-# Introduction
+# LangGraph
 
 > Source: https://docs.copilotkit.ai/langgraph-fastapi/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
+![](https://docs.copilotkit.ai/logos/frameworks/langgraph.png)CopilotKit + LangGraph
 
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendLangGraph (FastAPI)
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/langgraph-fastapi)[Quickstart](https://docs.copilotkit.ai/langgraph-fastapi/quickstart)[Build with agents](https://docs.copilotkit.ai/langgraph-fastapi/build-with-agents)[Intelligence](https://docs.copilotkit.ai/langgraph-fastapi/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/langgraph-fastapi/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/langgraph-fastapi/webmcp)
-
-Agent capabilities
-
-LangGraph (FastAPI)
-
-[Sub-agents](https://docs.copilotkit.ai/langgraph-fastapi/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/langgraph-fastapi/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/langgraph-fastapi/learning)
-
-[User Memories](https://docs.copilotkit.ai/langgraph-fastapi/intelligence/memories)
-
-[Trajectories](https://docs.copilotkit.ai/langgraph-fastapi/intelligence/trajectories)
-
-[Standalone collector](https://docs.copilotkit.ai/langgraph-fastapi/intelligence/standalone-collector)[Product Analytics](https://docs.copilotkit.ai/langgraph-fastapi/intelligence/analytics)[Channels](https://docs.copilotkit.ai/langgraph-fastapi/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/langgraph-fastapi/telemetry)[Community frameworks](https://docs.copilotkit.ai/langgraph-fastapi/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-CopilotKit + LangGraph
-
-# Bring your LangGraph agents  
-into any app
+# Bring your LangGraph agentsinto any app
 
 CopilotKit is an open-source framework that connects your app to LangGraph agents. Give your agents chat, generative UI, human-in-the-loop, AG-UI Streams, Automatic Learning and more.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
-
-View prompt
-
 [Quickstart](https://docs.copilotkit.ai/langgraph-fastapi/quickstart)
 
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+ChatAG-UI StreamsAutomatic LearningGenerative UIDeclarative UIHuman-in-the-loopFrontend toolsShared stateHeadless UISub-agents
 
-**Loading Chat…**
+Chat[](https://showcase-langgraph-fastapi-production.up.railway.app/demos/agentic-chat "Open in a new tab")[](https://github.com/CopilotKit/CopilotKit/tree/main/showcase/integrations/langgraph-fastapi/src/app/demos/agentic-chat "View the code on GitHub")
 
-Previous slide
+Waking up the demo
 
-Chat
-
-AG-UI Streams
-
-Automatic Learning
-
-Generative UI
-
-Declarative UI
-
-Human-in-the-loop
-
-Frontend tools
-
-Shared state
-
-Headless UI
-
-Sub-agents
-
-Next slide
+Talk to your agent in a ready-made chat interface. [Open in the showcase](https://showcase.copilotkit.ai/react/langgraph-fastapi/agentic-chat)
 
 LangGraph and CopilotKit running together, in the React frontend. Every demo below is the same integration with one capability turned on.
 
@@ -148,50 +35,40 @@ LangGraph gives you the graph: nodes, edges, one state object, and interrupts th
 
 Your nodes return state updates and tool calls as they run. CopilotKit streams both to the browser by default and renders them as React components your users watch update while the graph works.
 
-[Read the docs ](https://docs.copilotkit.ai/langgraph-fastapi/generative-ui)
+[Read the docs](https://docs.copilotkit.ai/langgraph-fastapi/generative-ui)
 
 ### Human-in-the-loop
 
 A node calls interrupt() and stops mid-execution. CopilotKit catches that event, renders your own UI for the decision, and resumes the graph with the answer.
 
-[Read the docs ](https://docs.copilotkit.ai/langgraph-fastapi/human-in-the-loop/interrupt-flow)
+[Read the docs](https://docs.copilotkit.ai/langgraph-python/human-in-the-loop/useInterrupt)
 
 ### Shared state
 
 Your graph carries one state object from node to node. CopilotKit mirrors it into your app and back, so a user edit and a node write land in the same place.
 
-[Read the docs ](https://docs.copilotkit.ai/langgraph-fastapi/shared-state)
+[Read the docs](https://docs.copilotkit.ai/langgraph-fastapi/shared-state)
 
 Chat surfaces, headless UI, frontend tools and subagent flows work with LangGraph too. [And more](https://docs.copilotkit.ai/langgraph-fastapi/build-with-agents)
 
 ## Start building
 
-Connect an existing agent or build a new one. Get a tailored setup prompt.
+Scaffold a new app with the CLI, or follow the quickstart to connect the LangGraph agent you already run.
 
-Your setup
+Copy Text
+    
+    
+    npx copilotkit@latest init
 
-  1. 1Setup
-  2. 2Frontend
-  3. 3Features
-  4. 4Prompt
-
-
-
-Step 1 of 4
-
-Step 1 of 4Setup
-
-### What are you building?
-
-Tell us what you already have. We’ll tailor your setup.
-
-Existing projectAdd a LangGraph (FastAPI) agent to your appExisting agentConnect your LangGraph (FastAPI) agent to your appNew projectBuild an app and agent from scratch
-
-Step 1 of 4Setup
+[Read the quickstart](https://docs.copilotkit.ai/langgraph-fastapi/quickstart)
 
 ## Connect your agent
 
 Your graph stays where it runs today: LangGraph Platform, LangSmith, or your own FastAPI service. CopilotKit reaches it over AG-UI, so nothing inside the graph changes.
+
+app/api/copilotkit/[[...slug]]/route.ts
+
+Copy Text
     
     
     import { CopilotRuntime, createCopilotRuntimeHandler } from "@copilotkit/runtime/v2";
@@ -216,6 +93,9 @@ Your graph stays where it runs today: LangGraph Platform, LangSmith, or your own
     export const POST = handler;
     export const PATCH = handler;
     export const DELETE = handler;
-    
 
-[Read the setup guide ](https://docs.copilotkit.ai/langgraph-fastapi/quickstart)[Bring your LangGraph agents to productionAdd persistent threads, observability, and the inspector with CopilotKit Intelligence.Create a free account](https://ssr-placeholder.invalid/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=docs_langgraph_overview&utm_frontend=react&utm_backend=langgraph-fastapi)[View on GitHub](https://github.com/CopilotKit/CopilotKit)Start building 
+[Read the setup guide](https://docs.copilotkit.ai/langgraph-fastapi/quickstart)[Bring your LangGraph agents to productionAdd persistent threads, observability, and the inspector with CopilotKit Intelligence.Create a free account](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=docs_langgraph_overview&utm_frontend=react&utm_backend=langgraph-fastapi)[View on GitHub](https://github.com/CopilotKit/CopilotKit)Start building
+
+How is this guide?
+
+GoodBad

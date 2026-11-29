@@ -1,10 +1,7 @@
 {
   "url": "https://docs.copilotkit.ai/langgraph-python/agent-app-context/",
   "file": "langgraph-python/agent-app-context.md",
-  "title": "Readables",
+  "title": "Agent App Context",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-08T09:06:57.552659+00:00",
-  "html_len": 327426,
-  "md_len": 4585,
-  "depth": 0
+  "fetched_at": "2026-11-29T11:46:16.891751+00:00"
 }

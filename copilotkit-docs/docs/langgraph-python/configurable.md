@@ -2,116 +2,24 @@
 url: https://docs.copilotkit.ai/langgraph-python/configurable/
 title: Configurable
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:07:34.007668+00:00
+fetched_at: 2026-11-29T11:46:16.586022+00:00
 ---
 
 # Configurable
 
 > Source: https://docs.copilotkit.ai/langgraph-python/configurable/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendLangGraph (Python)
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/langgraph-python)[Quickstart](https://docs.copilotkit.ai/langgraph-python/quickstart)[Build with agents](https://docs.copilotkit.ai/langgraph-python/build-with-agents)[Intelligence](https://docs.copilotkit.ai/langgraph-python/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/langgraph-python/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/langgraph-python/webmcp)
-
-Agent capabilities
-
 LangGraph (Python)
-
-[Readables](https://docs.copilotkit.ai/langgraph-python/agent-app-context)[Configurable](https://docs.copilotkit.ai/langgraph-python/configurable)[Subgraphs](https://docs.copilotkit.ai/langgraph-python/subgraphs)[Guardrails & DLP](https://docs.copilotkit.ai/langgraph-python/guardrails)[AWS AgentCore](https://docs.copilotkit.ai/langgraph-python/deploy-agentcore)[LangSmith Platform](https://docs.copilotkit.ai/langgraph-python/deploy-langsmith)
-
-[Sub-agents](https://docs.copilotkit.ai/langgraph-python/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/langgraph-python/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/langgraph-python/learning)
-
-[User Memories](https://docs.copilotkit.ai/langgraph-python/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/langgraph-python/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/langgraph-python/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/langgraph-python/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/langgraph-python/intelligence/analytics)[Channels](https://docs.copilotkit.ai/langgraph-python/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/langgraph-python/telemetry)[Community frameworks](https://docs.copilotkit.ai/langgraph-python/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Configurable
-
-Agent capabilitiesLangGraph (Python)
 
 # Configurable
 
 Choose the supported channel for LangGraph runtime values and execution settings.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
+## Choose the right channelCopy Anchor Link
 
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
-
-## Choose the right channel#
-
-Some LangGraph adapters merge browser-supplied `forwardedProps.config` into LangGraph's `RunnableConfig`. Those values remain browser-controlled and untrusted, even when a LangGraph config schema accepts them. Never use them for credentials, tenant identity, authorization, or server execution controls. Keep the trust boundary explicit and use the channel that matches the value:
+Your graph can need values from outside the graph: a user preference, the signed-in user, or an execution setting such as a recursion limit. Each kind of value has one safe channel:
 
 Value| Supported channel  
 ---|---  
@@ -119,21 +27,21 @@ UI preferences the model should see| Publish them with your frontend's agent-con
 Authentication and authorization| Send an `Authorization` header and validate it for every request; see [Authentication](https://docs.copilotkit.ai/langgraph-python/auth).  
 Graph execution settings| Set them in the trusted backend that invokes or serves the graph.  
   
-Do not send credentials as run properties
+Do not send credentials as forwarded properties
 
-Run properties are application payload, not an authentication or LangGraph configuration channel. Validate credentials at the server boundary and pass only the resolved identity to the graph.
+Some LangGraph adapters merge browser-supplied forwarded properties (`forwardedProps.config`) into LangGraph's `RunnableConfig`. Those values remain browser-controlled and untrusted, even when a LangGraph config schema accepts them. Never use them for credentials, tenant identity, authorization, or server execution controls. Validate credentials at the server boundary and pass only the resolved identity to the graph.
 
-## Model-visible UI preferences#
+## Model-visible UI preferencesCopy Anchor Link
 
 For tone, expertise level, response length, selected records, or other non-secret values that should influence the model, publish them as agent context. The [Agent Config guide](https://docs.copilotkit.ai/langgraph-python/agent-config) shows the complete pattern and how CopilotKit middleware exposes the latest values on every turn.
 
 In React, publish the values with [`useAgentContext`](https://docs.copilotkit.ai/reference/v2/hooks/useAgentContext).
 
-## Authentication#
+## AuthenticationCopy Anchor Link
 
-Authentication belongs in request headers, not graph state or runtime properties. The [Authentication guide](https://docs.copilotkit.ai/langgraph-python/auth) covers both LangGraph Platform and self-hosted AG-UI endpoints. In both cases, validate the current request before the graph runs and inject only a resolved user or tenant identifier.
+Authentication belongs in request headers, not graph state or forwarded properties (`forwardedProps`). The [Authentication guide](https://docs.copilotkit.ai/langgraph-python/auth) covers both LangGraph Platform and self-hosted AG-UI endpoints. In both cases, validate the current request before the graph runs and inject only a resolved user or tenant identifier.
 
-## Trusted graph execution settings#
+## Trusted graph execution settingsCopy Anchor Link
 
 Set graph configuration in backend code after validating any input that influences it. Do not accept a browser-supplied configuration object wholesale.
 
@@ -142,6 +50,8 @@ PythonTypeScript
 For a self-hosted AG-UI endpoint, construct a request-local `LangGraphAGUIAgent` with backend-owned configuration:
 
 main.py
+
+Copy Text
     
     
     from copilotkit import LangGraphAGUIAgent
@@ -158,6 +68,8 @@ main.py
         )
 
 A node can then read the validated value from the configuration supplied by the server:
+
+Copy Text
     
     
     from langchain_core.runnables import RunnableConfig
@@ -168,19 +80,7 @@ A node can then read the validated value from the configuration supplied by the 
 
 Create the agent after authentication for each request, as shown in the [self-hosted authentication guide](https://docs.copilotkit.ai/langgraph-python/auth).
 
-Set runtime context and execution controls where your trusted backend invokes the graph. `recursionLimit` is a top-level execution setting; your application values belong in `context`:
-
-agent.ts
-    
-    
-    const result = await graph.invoke(input, {
-      context: { tenantId: verifiedTenantId },
-      recursionLimit: 50,
-    });
-
-Read the validated context through the node's LangGraph runtime. See [LangGraph's runtime configuration guide](https://docs.langchain.com/oss/javascript/langgraph/use-graph-api#add-runtime-configuration) for the matching context schema and node signature.
-
-## What not to do#
+## What not to doCopy Anchor Link
 
   * Do not put raw credentials in model-visible context or graph state.
   * Do not persist credentials merely to make them available on later turns.
@@ -190,6 +90,8 @@ Read the validated context through the node's LangGraph runtime. See [LangGraph'
 
 
 
-### On this page
+How is this guide?
 
-Choose the right channelModel-visible UI preferencesAuthenticationTrusted graph execution settingsWhat not to do
+GoodBad
+
+[Previous PageReadables](https://docs.copilotkit.ai/langgraph-python/agent-app-context)[Next PageSubgraphs](https://docs.copilotkit.ai/langgraph-python/subgraphs)

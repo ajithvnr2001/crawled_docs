@@ -2,112 +2,22 @@
 url: https://docs.copilotkit.ai/human-in-the-loop/governed-actions/
 title: Governed Action Approval UI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:03:57.571116+00:00
+fetched_at: 2026-11-29T11:46:19.457045+00:00
 ---
 
 # Governed Action Approval UI
 
 > Source: https://docs.copilotkit.ai/human-in-the-loop/governed-actions/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/)[Quickstart](https://docs.copilotkit.ai/quickstart)[Build with agents](https://docs.copilotkit.ai/build-with-agents)[Intelligence](https://docs.copilotkit.ai/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
 Human-in-the-loop
-
-[HITL Overview](https://docs.copilotkit.ai/human-in-the-loop/index)[Pausing the Agent for Input](https://docs.copilotkit.ai/human-in-the-loop/useInterrupt)[Headless Interrupts](https://docs.copilotkit.ai/human-in-the-loop/headless)[Governed Action Approval UI](https://docs.copilotkit.ai/human-in-the-loop/governed-actions)
-
-[WebMCP](https://docs.copilotkit.ai/webmcp)
-
-Agent capabilities
-
-Built-in Agent
-
-[Sub-agents](https://docs.copilotkit.ai/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/learning)
-
-[User Memories](https://docs.copilotkit.ai/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/intelligence/analytics)[Channels](https://docs.copilotkit.ai/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/telemetry)[Community frameworks](https://docs.copilotkit.ai/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-InteractivityHuman-in-the-loop
 
 # Governed Action Approval UI
 
 Gate side-effecting agent actions with an approval UI before they execute.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
-
-## What is this?#
+## What is this?Copy Anchor Link
 
 Some agent actions are safe to run immediately, while others should be blocked or paused for user approval before they create side effects. A governed action approval UI gives the user a clear checkpoint:
 
@@ -120,9 +30,11 @@ Some agent actions are safe to run immediately, while others should be blocked o
 
 Use this pattern when the agent proposes an action such as sending an email, updating a record, creating a ticket, applying a discount, or calling any write API.
 
-## Action envelope#
+## Action envelopeCopy Anchor Link
 
 Keep the approval payload small, serializable, and vendor-neutral. The agent or backend can attach any policy engine result to the action as long as the UI receives the same basic envelope:
+
+Copy Text
     
     
     type GovernedAction = {
@@ -139,12 +51,14 @@ The frontend should handle each verdict deterministically:
 Verdict| UI behavior  
 ---|---  
 `allow`| Execute the action without asking again, optionally showing an audit note.  
-`deny`| Do not execute the action. Show the reason or reference and ask the agent to choose a safer path.  
+`deny`| Do not execute the action. Close the request without asking the user.  
 `require_approval`| Render a user approval card. Execute only if the user approves.  
   
-## Inline approval with `useInterrupt`#
+## Inline approval with `useInterrupt`Copy Anchor Link
 
 If your runtime can pause an agent run, model the approval as an interrupt. The agent proposes the action, the UI renders the checkpoint, and the run resumes with the user's decision:
+
+Copy Text
     
     
     import { useEffect } from "react";
@@ -152,8 +66,9 @@ If your runtime can pause an agent run, model the approval as an interrupt. The 
     
     function GovernedActionApproval() {
       useInterrupt({
-        render: ({ interrupt, resolve, cancel }) => {
-          const action = interrupt?.metadata?.action as GovernedAction | undefined;
+        render: ({ event, interrupt, resolve, cancel }) => {
+          const action = (interrupt?.metadata?.action ??
+            parseInterruptValue(event.value)?.action) as GovernedAction | undefined;
     
           if (!action) {
             return null;
@@ -183,6 +98,16 @@ If your runtime can pause an agent run, model the approval as an interrupt. The 
       });
     
       return null;
+    }
+    
+    // A custom-event interrupt can send its value as a JSON string.
+    function parseInterruptValue(value: unknown): { action?: unknown } | undefined {
+      if (typeof value !== "string") return value as { action?: unknown } | undefined;
+      try {
+        return JSON.parse(value);
+      } catch {
+        return undefined;
+      }
     }
     
     function GovernedActionCard({
@@ -237,33 +162,61 @@ If your runtime can pause an agent run, model the approval as an interrupt. The 
       );
     }
 
-On resume, the agent should execute only when it receives an approved response for the same action id and reference:
-    
-    
-    type ApprovalResponse = {
-      approved: boolean;
-      actionId: string;
-      reference: string;
-    };
-    
-    async function handleApproval(action: GovernedAction, response: ApprovalResponse) {
-      if (
-        response.approved &&
-        response.actionId === action.id &&
-        response.reference === action.reference
-      ) {
-        return executeSideEffect(action.tool, action.arguments);
-      }
-    
-      return {
-        skipped: true,
-        reason: "The user did not approve this action.",
-      };
-    }
+The sample reads the action from either interrupt shape:
 
-## Tool-call approval with `useHumanInTheLoop`#
+  * A standard AG-UI interrupt: the agent puts the action in `interrupt.metadata.action`.
+  * A custom `on_interrupt` event: `interrupt` is `null`, and `event.value` holds the value from the agent. A LangGraph agent sends this event by default, with the value that the graph passed to `interrupt()` as JSON.
 
-For LLM-initiated pauses, register the approval checkpoint as a human-in-the-loop tool. The model asks to call `approve_governed_action`, your UI renders the card, and the tool result tells the agent whether it may continue:
+
+
+On resume, the agent executes only when it receives an approved response for the same action id and reference. In a LangGraph Python agent, the tool calls `interrupt()` with the action and checks the resume value:
+
+agent.py
+
+Copy Text
+    
+    
+    import hashlib
+    import json
+    
+    from langchain_core.tools import tool
+    from langgraph.types import interrupt
+    
+    
+    @tool
+    def send_email(to: str, subject: str, body: str) -> str:
+        """Send an email. The user must approve it first."""
+        arguments = {"to": to, "subject": subject, "body": body}
+        action = {
+            # Derive the id from the arguments: LangGraph runs the tool again on resume.
+            "id": hashlib.sha256(json.dumps(arguments, sort_keys=True).encode()).hexdigest()[:16],
+            "summary": f"Send an email to {to}",
+            "tool": "send_email",
+            "reference": "policy:outbound-email",
+            "verdict": "require_approval",
+            "arguments": arguments,
+        }
+    
+        response = interrupt({"action": action})
+    
+        if (
+            isinstance(response, dict)
+            and response.get("approved")
+            and response.get("actionId") == action["id"]
+            and response.get("reference") == action["reference"]
+        ):
+            deliver_email(to, subject, body)  # your own email client
+            return f"Email sent to {to}."
+    
+        return "The user did not approve this action. The email was not sent."
+
+For other agent frameworks, see [Pausing the Agent for Input](https://docs.copilotkit.ai/useInterrupt) for how each one emits an interrupt.
+
+## Tool-call approval with `useHumanInTheLoop`Copy Anchor Link
+
+For LLM-initiated pauses, register the approval checkpoint as a human-in-the-loop [frontend tool](https://docs.copilotkit.ai/frontend-tools). To compare this pattern with interrupts, see the [HITL Overview](https://docs.copilotkit.ai/human-in-the-loop). The model asks to call `approve_governed_action`, your UI renders the card, and the tool result tells the agent whether it may continue:
+
+Copy Text
     
     
     import { ToolCallStatus, useHumanInTheLoop } from "@copilotkit/react-core/v2";
@@ -324,7 +277,9 @@ For LLM-initiated pauses, register the approval checkpoint as a human-in-the-loo
       return null;
     }
 
-## Recommended guardrails#
+Ask the agent to send an email. The approval card shows the tool, the reference, and the arguments. Click **Reject** , and the agent replies that it did not send the email.
+
+## Recommended guardrailsCopy Anchor Link
 
   * Check policy on the server before presenting the approval, not only in the browser.
   * Include a stable `action.id` and `reference` so the approval cannot be replayed for a different action.
@@ -334,10 +289,8 @@ For LLM-initiated pauses, register the approval checkpoint as a human-in-the-loo
 
 
 
-## Going further#
+How is this guide?
 
-  * [Pausing the Agent for Input](https://docs.copilotkit.ai/human-in-the-loop/governed-actions/useInterrupt) — use graph-enforced interrupts when the backend must stop before a side effect.
-  * [HITL Overview](https://docs.copilotkit.ai/human-in-the-loop/human-in-the-loop) — compare tool-based and interrupt-based human-in-the-loop patterns.
-  * [Frontend Tools](https://docs.copilotkit.ai/human-in-the-loop/frontend-tools) — register browser-side tools that can display approval UI or update application state.
+GoodBad
 
-
+[Previous PageHeadless Interrupts](https://docs.copilotkit.ai/human-in-the-loop/headless)[Next PageWebMCP](https://docs.copilotkit.ai/webmcp)

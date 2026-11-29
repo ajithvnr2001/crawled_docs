@@ -3,8 +3,5 @@
   "file": "pydantic-ai/human-in-the-loop/useInterrupt.md",
   "title": "Pausing the Agent for Input",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-08T09:24:11.074274+00:00",
-  "html_len": 222494,
-  "md_len": 10279,
-  "depth": 0
+  "fetched_at": "2026-11-29T11:45:56.297520+00:00"
 }

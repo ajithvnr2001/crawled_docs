@@ -2,144 +2,53 @@
 url: https://docs.copilotkit.ai/langgraph-python/guardrails/
 title: Guardrails & DLP
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:08:17.676341+00:00
+fetched_at: 2026-11-29T11:46:16.433991+00:00
 ---
 
 # Guardrails & DLP
 
 > Source: https://docs.copilotkit.ai/langgraph-python/guardrails/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendLangGraph (Python)
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/langgraph-python)[Quickstart](https://docs.copilotkit.ai/langgraph-python/quickstart)[Build with agents](https://docs.copilotkit.ai/langgraph-python/build-with-agents)[Intelligence](https://docs.copilotkit.ai/langgraph-python/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/langgraph-python/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/langgraph-python/webmcp)
-
-Agent capabilities
-
 LangGraph (Python)
-
-[Readables](https://docs.copilotkit.ai/langgraph-python/agent-app-context)[Configurable](https://docs.copilotkit.ai/langgraph-python/configurable)[Subgraphs](https://docs.copilotkit.ai/langgraph-python/subgraphs)[Guardrails & DLP](https://docs.copilotkit.ai/langgraph-python/guardrails)[AWS AgentCore](https://docs.copilotkit.ai/langgraph-python/deploy-agentcore)[LangSmith Platform](https://docs.copilotkit.ai/langgraph-python/deploy-langsmith)
-
-[Sub-agents](https://docs.copilotkit.ai/langgraph-python/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/langgraph-python/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/langgraph-python/learning)
-
-[User Memories](https://docs.copilotkit.ai/langgraph-python/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/langgraph-python/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/langgraph-python/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/langgraph-python/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/langgraph-python/intelligence/analytics)[Channels](https://docs.copilotkit.ai/langgraph-python/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/langgraph-python/telemetry)[Community frameworks](https://docs.copilotkit.ai/langgraph-python/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Guardrails & DLP
-
-Agent capabilitiesLangGraph (Python)
 
 # Guardrails & DLP
 
-Screen agent input and output with LangChain middleware — PII redaction, prompt-injection blocking, and custom policy checks — ordered correctly alongside CopilotKitMiddleware.
+Screen agent input and output with LangChain middleware (PII redaction, prompt-injection blocking, and custom policy checks), ordered correctly alongside CopilotKitMiddleware.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
+Anything a user types reaches your model, and anything the model produces reaches your user. In LangGraph, you screen both with middleware. `AgentMiddleware` has hooks around the agent, the model call, and each tool call. `CopilotKitMiddleware` is also a middleware, so your checks sit next to it in the same list.
 
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
-
-Anything a user types reaches your model, and anything the model produces reaches your user. Screening both is a middleware concern in LangGraph: `AgentMiddleware` gives you hooks around the agent, the model call, and every tool call, and `CopilotKitMiddleware` is itself one of these — so your checks compose with it rather than wrapping around the whole runtime.
-
-This page covers input screening, output and DLP screening, and how to order the two against CopilotKit's own middleware.
-
-## Where the hooks sit#
+## Where the hooks sitCopy Anchor Link
 
 A run passes through these hooks in order:
 
 Hook| Runs| Use it for  
 ---|---|---  
-`before_agent`| Once, before the run starts| Rejecting a whole conversation — rate limits, a blocked tenant  
+`before_agent`| Once, before the run starts| Rejecting a whole conversation (rate limits, a blocked tenant)  
 `before_model`| Before every model call| Input screening on the latest user message  
 `wrap_model_call`| Around every model call| Output screening; you see the request going in and the response coming back  
 `wrap_tool_call`| Around every tool call| Screening tool arguments and tool results  
 `after_model`| After every model call| Post-hoc inspection that doesn't need to modify the response  
   
-`before_*` hooks return a state-update dict (or `None`). `wrap_*` hooks receive a `handler` they must call to continue the chain — which is what lets them inspect and rewrite the result.
+`before_*` hooks return a state-update dict (or `None`). `wrap_*` hooks receive a `handler` they must call to continue the chain. This is what lets them inspect and rewrite the result.
 
-## Start with the built-in PII middleware#
+## Start with the built-in PII middlewareCopy Anchor Link
 
 Before writing anything custom, check whether `PIIMiddleware` already covers you. It ships with LangChain and handles the common DLP cases in both directions:
 
 agent.py
+
+Copy Text
     
     
+    from langchain_openai import ChatOpenAI
     from langchain.agents import create_agent
     from langchain.agents.middleware import PIIMiddleware
     from copilotkit import CopilotKitMiddleware
     
     agent = create_agent(
-        model="openai:gpt-4o",
+        model=ChatOpenAI(model="gpt-6-luna", reasoning_effort="none"),
         tools=[...],
         middleware=[
             # Redact emails the user sends in.
@@ -157,17 +66,30 @@ agent.py
         ],
     )
 
-Built-in types are `email`, `credit_card`, `ip`, `mac_address`, and `url`; any other name becomes a custom type driven by the `detector` you supply (a regex or a callable). Strategies are `block` (raises `PIIDetectionError`), `redact`, `mask`, and `hash`.
+Built-in types are `email`, `credit_card`, `ip`, `mac_address`, and `url`. Any other name is a custom type that uses your `detector` (a regex or a callable).
+
+Strategies:
+
+  * `block`: raises `PIIDetectionError`.
+  * `redact`: replaces the match with a placeholder, such as `[REDACTED_EMAIL]`.
+  * `mask`: hides the match except for its last characters.
+  * `hash`: replaces the match with a hash.
+
+
+
+To change the agent per request, see [agent configuration](https://docs.copilotkit.ai/langgraph-python/configurable).
 
 apply_to_output is off by default
 
-`PIIMiddleware` screens **input** unless you say otherwise. Pass `apply_to_output=True` to screen model output and `apply_to_tool_results=True` to screen what tools return — a frequent source of leaked data, since tool results come from your own systems.
+`PIIMiddleware` screens **input** unless you say otherwise. Pass `apply_to_output=True` to screen model output and `apply_to_tool_results=True` to screen what tools return. Tool results are a frequent source of leaked data, since they come from your own systems.
 
-## Input screening#
+## Input screeningCopy Anchor Link
 
-For anything PII detection doesn't express — topic restrictions, prompt-injection heuristics, per-tenant policy — implement `before_model` and end the run when the check fails.
+For anything PII detection doesn't express (topic restrictions, prompt-injection heuristics, per-tenant policy), implement `before_model` and end the run when the check fails.
 
 guardrails.py
+
+Copy Text
     
     
     from typing import Any
@@ -214,11 +136,13 @@ Two things worth knowing:
 
 
 
-## Output and DLP screening#
+## Output and DLP screeningCopy Anchor Link
 
 Output screening belongs in `wrap_model_call`, because that's the only hook that can rewrite what the model produced before anything downstream sees it. Call `handler(request)`, inspect the result, and return either the original response or a replacement.
 
 guardrails.py
+
+Copy Text
     
     
     from dataclasses import replace
@@ -263,18 +187,22 @@ guardrails.py
 
 Streaming bypasses a naive output filter
 
-`wrap_model_call` sees the completed response. When the model streams, tokens have already reached the browser by then — so a scrub applied here fixes the stored message while the user may have briefly seen the original. `PIIMiddleware` handles this by installing a stream transformer alongside its state-level check. If your custom rule must hold during streaming too, either express it as a `PIIMiddleware` custom detector, or don't stream the screened agent.
+`wrap_model_call` sees the completed response. When the model streams, tokens have already reached the browser by then, so a scrub applied here fixes the stored message while the user may have briefly seen the original. `PIIMiddleware` handles this by installing a stream transformer alongside its state-level check. If your custom rule must hold during streaming too, either express it as a `PIIMiddleware` custom detector, or don't stream the screened agent.
 
-Implement the `a`-prefixed variant (`awrap_model_call`, `abefore_model`) for async agents — the sync method is not used on the async path.
+CopilotKit runs your agent on the async path. For every `wrap_*` hook, implement the `a`-prefixed variant (`awrap_model_call`, `awrap_tool_call`). A `wrap_*` hook with only the sync method raises `NotImplementedError` on the async path. Node hooks such as `before_model` run on both paths.
 
-## Screening tool calls#
+## Screening tool callsCopy Anchor Link
 
 Tools are the other boundary worth guarding: arguments carry user-influenced data outward, results carry system data back.
+
+Copy Text
     
+    
+    from typing import Awaitable, Callable
     
     from langgraph.types import Command
     from langchain_core.messages import ToolMessage
-    from langchain.agents.middleware import ToolCallRequest
+    from langchain.agents.middleware import AgentMiddleware, ToolCallRequest
     
     
     class ToolFirewall(AgentMiddleware):
@@ -289,14 +217,28 @@ Tools are the other boundary worth guarding: arguments carry user-influenced dat
                     tool_call_id=request.tool_call["id"],
                 )
             return handler(request)
+    
+        async def awrap_tool_call(
+            self,
+            request: ToolCallRequest,
+            handler: Callable[[ToolCallRequest], Awaitable[ToolMessage | Command]],
+        ) -> ToolMessage | Command:
+            if not tool_call_allowed(request):  # your policy
+                return ToolMessage(
+                    content="This action is not permitted.",
+                    tool_call_id=request.tool_call["id"],
+                )
+            return await handler(request)
 
-Returning a `ToolMessage` without calling `handler` blocks execution while keeping the conversation coherent — the model sees a refusal it can respond to.
+Returning a `ToolMessage` without calling `handler` blocks execution while keeping the conversation coherent: the model sees a refusal it can respond to.
 
-## Ordering against `CopilotKitMiddleware`#
+## Ordering against `CopilotKitMiddleware`Copy Anchor Link
 
 Middleware compose with **the first entry as the outermost layer**. For `wrap_*` hooks that means the first-listed middleware sees the request earliest and the response latest.
 
 `CopilotKitMiddleware` merges frontend tools into the request and intercepts frontend tool calls on the way back. Put your guardrails **before** it in the list:
+
+Copy Text
     
     
     middleware=[
@@ -305,29 +247,32 @@ Middleware compose with **the first entry as the outermost layer**. For `wrap_*`
         CopilotKitMiddleware(), # innermost: frontend tools, state exposure
     ]
 
-That ordering matters for a specific reason: `CopilotKitMiddleware` adds the browser's frontend tools to the model request. A guardrail placed _after_ it would be inspecting a request that already contains tools your policy layer didn't approve, and — more importantly — an output filter placed after it would run before CopilotKit finished assembling the response the frontend actually receives.
+That ordering matters because `CopilotKitMiddleware` adds the browser's frontend tools to the model request:
+
+  * A guardrail after it sees a request that already holds frontend tools your policy did not approve.
+  * An output filter after it runs before CopilotKit builds the response that the frontend receives.
+
+
 
 The list order is the only ordering control. There is no priority field, and a middleware cannot declare that it must run before another.
 
-## What this doesn't cover#
+## Try itCopy Anchor Link
 
-Middleware guards the agent. It does not guard the runtime around it — authenticating the caller, rate-limiting by user, or rejecting a request outright before an agent run starts belongs at the runtime layer instead:
+Send `My email is jane@example.com` in the chat. With `PIIMiddleware("email", strategy="redact")`, the model sees `[REDACTED_EMAIL]`, not the address.
 
-  * [Authentication](https://docs.copilotkit.ai/langgraph-python/auth) — `onRequest` and `onBeforeHandler` hooks on the runtime handler
-  * [Thread authorization](https://docs.copilotkit.ai/langgraph-python/auth#thread-authorization) — stopping one user reaching another's conversation
+## What this doesn't coverCopy Anchor Link
 
+Middleware guards the agent. It does not guard the runtime around it. Authenticating the caller, rate-limiting by user, or rejecting a request outright before an agent run starts belongs at the runtime layer instead:
 
-
-And for actions that should require a human rather than a policy check, [Human in the loop](https://docs.copilotkit.ai/langgraph-python/human-in-the-loop) is the better tool: surface the action for approval instead of silently blocking it.
-
-## Related#
-
-  * [LangGraph agent configuration](https://docs.copilotkit.ai/integrations/langgraph/configurable)
-  * [Human in the loop](https://docs.copilotkit.ai/langgraph-python/human-in-the-loop)
-  * [Authentication](https://docs.copilotkit.ai/langgraph-python/auth)
+  * [Authentication](https://docs.copilotkit.ai/langgraph-python/auth): `onRequest` and `onBeforeHandler` hooks on the runtime handler
+  * [Thread authorization](https://docs.copilotkit.ai/langgraph-python/auth#thread-authorization): stopping one user reaching another's conversation
 
 
 
-### On this page
+And for actions that should require a human rather than a policy check, [Human in the loop](https://docs.copilotkit.ai/langgraph-python/human-in-the-loop) is the better tool: surface the action for approval rather than silently blocking it.
 
-Where the hooks sitStart with the built-in PII middlewareInput screeningOutput and DLP screeningScreening tool callsOrdering against CopilotKitMiddlewareWhat this doesn't coverRelated
+How is this guide?
+
+GoodBad
+
+[Previous PageSubgraphs](https://docs.copilotkit.ai/langgraph-python/subgraphs)[Next PageAWS AgentCore](https://docs.copilotkit.ai/langgraph-python/deploy-agentcore)

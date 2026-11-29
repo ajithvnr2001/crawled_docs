@@ -1,229 +1,235 @@
 ---
 url: https://docs.copilotkit.ai/llamaindex/human-in-the-loop/
-title: Human-in-the-Loop
+title: HITL Overview
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:14:56.240071+00:00
+fetched_at: 2026-11-29T11:46:12.756437+00:00
 ---
 
-# Human-in-the-Loop
+# HITL Overview
 
 > Source: https://docs.copilotkit.ai/llamaindex/human-in-the-loop/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendLlamaIndex
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/llamaindex)[Quickstart](https://docs.copilotkit.ai/llamaindex/quickstart)[Build with agents](https://docs.copilotkit.ai/llamaindex/build-with-agents)[Intelligence](https://docs.copilotkit.ai/llamaindex/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/llamaindex/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
 Human-in-the-loop
 
-[WebMCP](https://docs.copilotkit.ai/llamaindex/webmcp)
+# HITL Overview
 
-Agent capabilities
+Allow your agent and users to collaborate on complex tasks.
 
-LlamaIndex
+Copy MarkdownOpen
 
-[Sub-agents](https://docs.copilotkit.ai/llamaindex/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/llamaindex/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/llamaindex/learning)
-
-[User Memories](https://docs.copilotkit.ai/llamaindex/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/llamaindex/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/llamaindex/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/llamaindex/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/llamaindex/intelligence/analytics)[Channels](https://docs.copilotkit.ai/llamaindex/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Debugging
-
-Learn
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/llamaindex/telemetry)[Community frameworks](https://docs.copilotkit.ai/llamaindex/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-On this page
-
-InteractivityHuman-in-the-loop
-
-# Human-in-the-Loop
-
-Create frontend tools and use them within your LlamaIndex agent for human-in-the-loop interactions.
-
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
-
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+In-Chat HITL (useHumanInTheLoop)
 
 DemoCode
 
-## What is this?#
+[](https://showcase-llamaindex-production.up.railway.app/demos/hitl-in-chat "Open in a new tab")[](https://github.com/CopilotKit/CopilotKit/tree/main/showcase/integrations/llamaindex/src/app/demos/hitl-in-chat "View the code on GitHub")
 
-Frontend tools enable you to define client-side functions that your LlamaIndex agent can invoke, with execution happening entirely in the user's browser. When your agent calls a frontend tool, the logic runs on the client side, giving you direct access to the frontend environment.
+Waking up the demo
 
-This can be utilized to let [your agent control the UI](https://docs.copilotkit.ai/llamaindex/frontend-tools), [generative UI](https://docs.copilotkit.ai/llamaindex/frontend-tools), or for Human-in-the-loop interactions.
+See this in Inspector
 
-In this guide, we cover the use of frontend tools for Human-in-the-loop.
+Open Inspector on localhost. Go to **Inspect** , then **Frontend Tools**. Your tool and its schema are listed.
 
-## When should I use this?#
+More detail: [Inspector](https://docs.copilotkit.ai/llamaindex/inspector).
 
-Use frontend tools when you need your agent to interact with client-side primitives such as:
+## What is this?Copy Anchor Link
 
-  * Reading or modifying React component state
-  * Accessing browser APIs like localStorage, sessionStorage, or cookies
-  * Triggering UI updates or animations
-  * Interacting with third-party frontend libraries
-  * Performing actions that require the user's immediate browser context
+Human-in-the-loop (HITL) lets an agent pause mid-run to collect input, confirmation, or a choice from the user, then resume with that answer folded back into its reasoning. It's what turns an autonomous workflow into a collaborative one: the agent keeps its context, the user keeps the steering wheel.
+
+## When should I use this?Copy Anchor Link
+
+Use HITL when you need:
+
+  * **Quality control** : a human gate at high-stakes decision points.
+  * **Missing input** : the agent needs a value only the user knows, such as a meeting time.
+  * **Risky actions** : the agent must get a yes before it sends, pays, or deletes.
+  * **Expert input** : the user supplies domain knowledge the model lacks.
 
 
 
-## Implementation#
+## Two patterns for HITL in CopilotKitCopy Anchor Link
 
-### Run and connect your agent#
+CopilotKit ships two complementary ways to pause an agent turn and ask the human something. They look similar from the outside (the chat pauses, a custom component appears, the user answers, the run resumes) but they're wired differently on the backend, and each has its own niche.
 
-You'll need to run your agent and connect it to CopilotKit before proceeding. If you haven't done so already, you can follow the instructions in the [Getting Started](https://docs.copilotkit.ai/langgraph/quickstart) guide.
+Pattern| Who decides to pause?| Backend surface  
+---|---|---  
+`useHumanInTheLoop`| The **LLM** , by calling a registered client-side tool| A frontend-only tool description (Zod schema + `render`)  
+`useInterrupt`| Your **agent code** , at a step that must stop for a person| An interrupt your agent emits, for example LangGraph `interrupt()` or Mastra `suspend()`  
+  
+**Pick`useHumanInTheLoop`** when the pause is an _agent-initiated_ decision (the model chose to ask the user) and you want the picker UI inlined into the normal tool-call flow.
 
-If you don't already have an agent, you can use the [coagent starter](https://github.com/copilotkit/copilotkit/tree/main/examples/coagents-starter) as a starting point as this guide uses it as a starting point.
+**Pick`useInterrupt`** when the pause is a checkpoint in your agent code: the code path always requires a human answer, and the server-side contract is an interrupt. On the Built-in Agent, interrupts are temporarily unavailable, so use `useHumanInTheLoop` there.
 
-### Add a tool to your agent#
+### Add a stub for each `useHumanInTheLoop` toolCopy Anchor Link
 
-Add a tool to your agent that will be used to write an essay. Since the tool will be used in the frontend, we'll add it to the `frontend_tools` list.
+The LlamaIndex AG-UI router gives the model only the tools in `frontend_tools`. It does not pick up the tools your page registers, so each tool you register with `useHumanInTheLoop` also needs a stub with the same name and arguments in `frontend_tools`:
 
 agent.py
+
+Copy Text
     
     
-    from fastapi import FastAPI
     from llama_index.llms.openai import OpenAI
     from llama_index.protocols.ag_ui.router import get_ag_ui_workflow_router
+    
     
     def offerOptions(option_1: str, option_2: str) -> str:
         """Give the user a choice between two options and have them select one."""
         return f"Presenting options: {option_1} or {option_2}"
     
-    # Initialize the LLM
-    llm = OpenAI(model="gpt-5.4")
     
-    # Create the AG-UI workflow router
     agentic_chat_router = get_ag_ui_workflow_router(
-        llm=llm,
+        llm=OpenAI(model="gpt-6-luna"),
         frontend_tools=[offerOptions],
-        system_prompt="You are a helpful AI assistant that can write essays. When the user asks you to choose between two options or when you need to present them with a choice, you MUST use the offerOptions tool to let them select between the options.",
+        system_prompt=(
+            "You are a helpful AI assistant. When the user asks you to choose "
+            "between two options or when you need to present them with a choice, "
+            "you MUST use the offerOptions tool to let them select between the options."
+        ),
     )
-    
-    # Create FastAPI app
-    app = FastAPI(
-        title="LlamaIndex Agent",
-        description="A LlamaIndex agent integrated with CopilotKit",
-        version="1.0.0"
-    )
-    
-    # Include the router
-    app.include_router(agentic_chat_router)
-    
-    # Health check endpoint
-    @app.get("/health")
-    async def health_check():
-        return {"status": "healthy", "agent": "llamaindex"}
-    
-    if __name__ == "__main__":
-        import uvicorn
-        uvicorn.run(app, host="localhost", port=8000)
 
-### Create a frontend human-in-the-loop tool#
+The stub gives the model the tool's name and arguments. It is never called: the browser runs the tool, and the user's answer returns to the agent as the tool result. Without the stub, nothing fails. The model never sees the tool, and the picker never appears.
 
-Frontend tools can be leveraged in a variety of ways. One of those ways is to have a human-in-the-loop flow where the response of the tool is gated by a user's decision.
+## Pattern 1: `useHumanInTheLoop` (tool-based)Copy Anchor Link
 
-In this example we will simulate an "approval" flow for executing a command. First, use the `useHumanInTheLoop` hook to create a tool that prompts the user for approval.
+Register a HITL tool in your React app with `useHumanInTheLoop`. When the LLM calls that tool, CopilotKit routes the call through your `render` function, which shows a custom component and calls `respond` with the user's answer. The agent sees the answer as the tool result and continues from there.
 
 page.tsx
+
+Copy Text
     
     
-    import { useHumanInTheLoop } from "@copilotkit/react-core/v2"
-    import { z } from "zod"
+    import React from "react";
+    import {
+      CopilotKit,
+      CopilotChat,
+      useHumanInTheLoop,
+      useConfigureSuggestions,
+    } from "@copilotkit/react-core/v2";
+    import { z } from "zod";
+    import { TimePickerCard, TimeSlot } from "./time-picker-card";
     
-    export function Page() {
-      // ...
+    const DEFAULT_SLOTS: TimeSlot[] = [
+      { label: "Tomorrow 10:00 AM", iso: "2026-04-19T10:00:00-07:00" },
+      { label: "Tomorrow 2:00 PM", iso: "2026-04-19T14:00:00-07:00" },
+      { label: "Monday 9:00 AM", iso: "2026-04-21T09:00:00-07:00" },
+      { label: "Monday 3:30 PM", iso: "2026-04-21T15:30:00-07:00" },
+    ];
     
-      useHumanInTheLoop({
-        name: "offerOptions",
-        description: "Give the user a choice between two options and have them select one.",
-        parameters: z.object({
-          option_1: z.string().describe("The first option"),
-          option_2: z.string().describe("The second option"),
-        }),
-        render: ({ args, respond }) => {
-          if (!respond) return <></>;
-          return (
-            <div>
-              <button onClick={() => respond(`${args.option_1} was selected`)}>{args.option_1}</button>
-              <button onClick={() => respond(`${args.option_2} was selected`)}>{args.option_2}</button>
+    export default function HitlInChatDemo() {
+      return (
+        <CopilotKit runtimeUrl="/api/copilotkit" agent="hitl-in-chat">
+          <div className="flex justify-center items-center h-screen w-full">
+            <div className="h-full w-full max-w-4xl">
+              <Chat />
             </div>
-          );
-        },
+          </div>
+        </CopilotKit>
+      );
+    }
+    
+    function Chat() {
+      useConfigureSuggestions({
+        suggestions: [
+          {
+            title: "Book a call with sales",
+            message:
+              "Please book an intro call with the sales team to discuss pricing.",
+          },
+          {
+            title: "Schedule a 1:1 with Alice",
+            message: "Schedule a 1:1 with Alice next week to review Q2 goals.",
+          },
+        ],
+        available: "always",
       });
     
-      // ...
+      useHumanInTheLoop({
+        agentId: "hitl-in-chat",
+        name: "book_call",
+        description:
+          "Ask the user to pick a time slot for a call. The picker UI presents fixed candidate slots; the user's choice is returned to the agent.",
+        parameters: z.object({
+          topic: z
+            .string()
+            .describe("What the call is about (e.g. 'Intro with sales')"),
+          attendee: z
+            .string()
+            .describe("Who the call is with (e.g. 'Alice from Sales')"),
+        }),
+        render: ({ args, status, respond }: any) => (
+          <TimePickerCard
+            topic={args?.topic ?? "a call"}
+            attendee={args?.attendee}
+            slots={DEFAULT_SLOTS}
+            status={status}
+            onSubmit={(result) => respond?.(result)}
+          />
+        ),
+      });
+
+The sample imports `TimePickerCard` from its own file. The card renders the slots and calls `onSubmit` with the user's choice. These are its props:
+
+time-picker-card.tsx
+
+Copy Text
+    
+    
+    export interface TimePickerCardProps {
+      topic: string;
+      attendee?: string;
+      slots: TimeSlot[];
+      status: TimePickerStatus;
+      onSubmit: (
+        result: { chosen_time: string; chosen_label: string } | { cancelled: true },
+      ) => void;
     }
 
-That's it! Your agent will automatically have access to all human-in-the-loop tools you've defined using `useHumanInTheLoop` in your React components.
+Each slot button calls `onSubmit({ chosen_time: s.iso, chosen_label: s.label })`. The "None of these work" button calls `onSubmit({ cancelled: true })`. The full file is in the Code view of the demo at the top of this page.
 
-Human-in-the-loop tools registered with `useHumanInTheLoop` are automatically forwarded to your agent through the AG-UI protocol.
+The picker UI is fed a static list of candidate slots. This is just data the demo page owns, so you can swap in real availability, a calendar API, or anything else:
 
-### Try it out!#
+page.tsx
 
-You've now given your agent the ability to show the user two options and have them select one. The agent will then be aware of the user's choice and can use it in subsequent steps.
+Copy Text
     
     
-    Can you show me two good options for a restaurant name?
+    import React from "react";
+    import {
+      CopilotKit,
+      CopilotChat,
+      useHumanInTheLoop,
+      useConfigureSuggestions,
+    } from "@copilotkit/react-core/v2";
+    import { z } from "zod";
+    import { TimePickerCard, TimeSlot } from "./time-picker-card";
+    
+    const DEFAULT_SLOTS: TimeSlot[] = [
+      { label: "Tomorrow 10:00 AM", iso: "2026-04-19T10:00:00-07:00" },
+      { label: "Tomorrow 2:00 PM", iso: "2026-04-19T14:00:00-07:00" },
+      { label: "Monday 9:00 AM", iso: "2026-04-21T09:00:00-07:00" },
+      { label: "Monday 3:30 PM", iso: "2026-04-21T15:30:00-07:00" },
+    ];
 
-### On this page
+## Pattern 2: `useInterrupt` (agent-paused)Copy Anchor Link
 
-What is this?When should I use this?Implementation
+With an interrupt, your agent code enforces the pause, for example with LangGraph's `interrupt()`:
+
+  1. A node calls `interrupt({...})`, and the run stops.
+  2. The client receives the payload and renders your UI.
+  3. The user answers, and the run resumes with the answer.
+
+
+
+CopilotKit's `useInterrupt` hook is the render contract.
+
+See the [`useInterrupt` deep dive](https://docs.copilotkit.ai/human-in-the-loop/useInterrupt) for the full walkthrough, including the backend tool and render-prop wiring.
+
+## Going headlessCopy Anchor Link
+
+Both patterns above ship with a `render` prop. CopilotKit handles the "when to show the picker" logic for you. If you want to drive interrupt resolution from a custom UI that lives anywhere in the tree (not necessarily inside a chat), see the [headless interrupts guide](https://docs.copilotkit.ai/human-in-the-loop/headless). It shows how to compose `useAgent`, `agent.subscribe`, and `copilotkit.runAgent` to build your own `useInterrupt` equivalent.
+
+How is this guide?
+
+GoodBad
+
+[Previous PageAgent Read-Only Context](https://docs.copilotkit.ai/llamaindex/shared-state/agent-readonly)[Next PageGoverned Action Approval UI](https://docs.copilotkit.ai/llamaindex/human-in-the-loop/governed-actions)

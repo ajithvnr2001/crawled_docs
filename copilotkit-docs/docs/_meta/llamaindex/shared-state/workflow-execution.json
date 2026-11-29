@@ -1,10 +1,7 @@
 {
   "url": "https://docs.copilotkit.ai/llamaindex/shared-state/workflow-execution/",
   "file": "llamaindex/shared-state/workflow-execution.md",
-  "title": "Workflow Execution",
+  "title": "State Inputs and Outputs",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-08T09:15:31.586680+00:00",
-  "html_len": 322277,
-  "md_len": 11928,
-  "depth": 0
+  "fetched_at": "2026-11-29T11:46:11.009312+00:00"
 }

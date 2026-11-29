@@ -2,118 +2,26 @@
 url: https://docs.copilotkit.ai/mcp-servers/
 title: MCP Servers
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:17:38.904532+00:00
+fetched_at: 2026-11-29T11:46:06.579542+00:00
 ---
 
 # MCP Servers
 
 > Source: https://docs.copilotkit.ai/mcp-servers/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/)[Quickstart](https://docs.copilotkit.ai/quickstart)[Build with agents](https://docs.copilotkit.ai/build-with-agents)[Intelligence](https://docs.copilotkit.ai/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/webmcp)
-
-Agent capabilities
-
 Built-in Agent
-
-[Server Tools](https://docs.copilotkit.ai/server-tools)[MCP Servers](https://docs.copilotkit.ai/mcp-servers)[Model Selection](https://docs.copilotkit.ai/model-selection)[Advanced Configuration](https://docs.copilotkit.ai/advanced-configuration)
-
-[Sub-agents](https://docs.copilotkit.ai/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/learning)
-
-[User Memories](https://docs.copilotkit.ai/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/intelligence/analytics)[Channels](https://docs.copilotkit.ai/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/telemetry)[Community frameworks](https://docs.copilotkit.ai/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-MCP Servers
-
-Agent capabilitiesBuilt-in Agent
 
 # MCP Servers
 
 Connect MCP servers to your Built-in Agent, with support for persistent clients, tool caching, and dynamic auth.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
-
-## What are MCP Servers?#
+## What are MCP Servers?Copy Anchor Link
 
 MCP (Model Context Protocol) servers provide additional tools and capabilities to your agent. The Built-in Agent supports connecting to MCP servers via **HTTP** or **SSE** transports.
 
-## When should I use this?#
+## When should I use this?Copy Anchor Link
 
   * You want to connect your agent to existing MCP-compatible tool servers
   * You need to add capabilities from third-party MCP providers
@@ -121,53 +29,59 @@ MCP (Model Context Protocol) servers provide additional tools and capabilities t
 
 
 
-## SSE transport#
+## SSE transportCopy Anchor Link
 
-The SSE (Server-Sent Events) transport is the most common option:
+Connect a server that serves the SSE (Server-Sent Events) transport:
 
 src/copilotkit.ts
+
+Copy Text
     
     
     import { BuiltInAgent } from "@copilotkit/runtime/v2";
     
     const builtInAgent = new BuiltInAgent({
-      model: "openai:gpt-5.4-mini",
+      model: "openai:gpt-6-luna",
       mcpServers: [
         {
-          type: "sse", 
+          type: "sse",
           url: "https://my-mcp-server.example.com/sse",
         },
       ],
     });
 
-### Authentication headers#
+### Authentication headersCopy Anchor Link
 
 Pass custom headers for authentication:
+
+Copy Text
     
     
     const builtInAgent = new BuiltInAgent({
-      model: "openai:gpt-5.4-mini",
+      model: "openai:gpt-6-luna",
       mcpServers: [
         {
           type: "sse",
           url: "https://my-mcp-server.example.com/sse",
-          headers: { 
+          headers: {
             Authorization: `Bearer ${process.env.MCP_API_KEY}`,
           },
         },
       ],
     });
 
-## HTTP transport#
+## HTTP transportCopy Anchor Link
 
 The HTTP (Streamable HTTP) transport uses standard HTTP requests:
+
+Copy Text
     
     
     const builtInAgent = new BuiltInAgent({
-      model: "openai:gpt-5.4-mini",
+      model: "openai:gpt-6-luna",
       mcpServers: [
         {
-          type: "http", 
+          type: "http",
           url: "https://my-mcp-server.example.com/mcp",
         },
       ],
@@ -175,13 +89,15 @@ The HTTP (Streamable HTTP) transport uses standard HTTP requests:
 
 The HTTP transport also accepts optional `options` for advanced configuration of the underlying `StreamableHTTPClientTransport`.
 
-## Multiple servers#
+## Multiple serversCopy Anchor Link
 
-Connect multiple MCP servers — tools from all servers are available to the agent:
+Connect multiple MCP servers. Tools from all servers are available to the agent:
+
+Copy Text
     
     
     const builtInAgent = new BuiltInAgent({
-      model: "openai:gpt-5.4-mini",
+      model: "openai:gpt-6-luna",
       mcpServers: [
         {
           type: "sse",
@@ -199,16 +115,20 @@ Connect multiple MCP servers — tools from all servers are available to the age
       ],
     });
 
-### Tool name collisions#
+If a server cannot connect, or its tool list fails, the agent skips that server for the run. The server log shows a `[CopilotKit] MCP server ... failed to connect` error. The run continues with the other tools.
+
+### Tool name collisionsCopy Anchor Link
 
 Two servers can expose tools with the same name. For example, a staging server and a production server expose the same tools. The agent keeps every copy. When a name collides, each MCP copy gets a prefix, and the agent logs a warning:
+
+Copy Text
     
     
     const builtInAgent = new BuiltInAgent({
-      model: "openai:gpt-5.4-mini",
+      model: "openai:gpt-6-luna",
       mcpServers: [
-        { type: "http", url: "https://staging.example.com/mcp", name: "staging" }, 
-        { type: "http", url: "https://prod.example.com/mcp", name: "production" }, 
+        { type: "http", url: "https://staging.example.com/mcp", name: "staging" },
+        { type: "http", url: "https://prod.example.com/mcp", name: "production" },
       ],
     });
     // Both servers expose `search`, so the model sees `staging_search` and `production_search`.
@@ -222,9 +142,11 @@ Two servers can expose tools with the same name. For example, a staging server a
 
 
 
-## Combining with server tools#
+## Combining with server toolsCopy Anchor Link
 
-MCP servers work alongside `defineTool` server tools — the agent sees all tools from both sources:
+MCP servers work alongside `defineTool` server tools. The agent sees all tools from both sources:
+
+Copy Text
     
     
     import { BuiltInAgent, defineTool } from "@copilotkit/runtime/v2";
@@ -240,16 +162,18 @@ MCP servers work alongside `defineTool` server tools — the agent sees all tool
     });
     
     const builtInAgent = new BuiltInAgent({
-      model: "openai:gpt-5.4-mini",
+      model: "openai:gpt-6-luna",
       tools: [customTool], // Your custom tools
       mcpServers: [        // Plus tools from MCP servers
         { type: "sse", url: "https://search-mcp.example.com/sse" },
       ],
     });
 
-## User-managed MCP clients#
+## User-managed MCP clientsCopy Anchor Link
 
-The `mcpServers` approach creates a fresh MCP connection on every agent run. For latency-sensitive setups — or when you need persistent connections, dynamic auth, or tool caching — use `mcpClients` instead. You create and manage the MCP client yourself; the agent just calls `.tools()` to get tool definitions.
+The `mcpServers` approach creates a fresh MCP connection on every agent run. For latency-sensitive setups (or when you need persistent connections, dynamic auth, or tool caching), use `mcpClients` instead. You create and manage the MCP client yourself; the agent just calls `.tools()` to get tool definitions.
+
+Copy Text
     
     
     import { BuiltInAgent } from "@copilotkit/runtime/v2";
@@ -263,20 +187,22 @@ The `mcpServers` approach creates a fresh MCP connection on every agent run. For
     const client = await createMCPClient({ transport });
     
     const builtInAgent = new BuiltInAgent({
-      model: "openai:gpt-5.4-mini",
-      mcpClients: [client], 
+      model: "openai:gpt-6-luna",
+      mcpClients: [client],
     });
 
-Unlike `mcpServers`, the agent **never** creates or closes these clients — you control the full lifecycle.
+Unlike `mcpServers`, the agent **never** creates or closes these clients. You control the full lifecycle.
 
-### Tool caching#
+### Tool cachingCopy Anchor Link
 
 By default, `.tools()` fetches from the MCP server on every agent run. To cache tools at startup:
+
+Copy Text
     
     
     const client = await createMCPClient({ transport });
     
-    let cachedTools: ToolSet | null = null;
+    let cachedTools: Awaited<ReturnType<typeof client.tools>> | null = null;
     const warmupPromise = client.tools().then(tools => { cachedTools = tools; });
     
     const provider = {
@@ -288,15 +214,17 @@ By default, `.tools()` fetches from the MCP server on every agent run. To cache 
     };
     
     const builtInAgent = new BuiltInAgent({
-      model: "openai:gpt-5.4-mini",
-      mcpClients: [provider], 
+      model: "openai:gpt-6-luna",
+      mcpClients: [provider],
     });
 
 Tool discovery runs once in the background. The first request waits only if warmup hasn't finished yet; subsequent requests return instantly from cache.
 
-### Dynamic authentication#
+### Dynamic authenticationCopy Anchor Link
 
 When using a persistent client, auth tokens may expire between requests. Handle this inside your provider:
+
+Copy Text
     
     
     const provider = {
@@ -312,34 +240,38 @@ When using a persistent client, auth tokens may expire between requests. Handle 
     };
     
     const builtInAgent = new BuiltInAgent({
-      model: "openai:gpt-5.4-mini",
+      model: "openai:gpt-6-luna",
       mcpClients: [provider],
     });
 
 You only pay the reconnection cost when the token actually expires, not on every request.
 
-### Combining with mcpServers#
+### Combining with mcpServersCopy Anchor Link
 
-`mcpClients` and `mcpServers` can be used together. Tools from both are merged — on name collision, `mcpServers` tools take precedence:
+`mcpClients` and `mcpServers` can be used together. The agent merges the tools from both. On a name collision, both tools stay and each gets a prefix, as Tool name collisions describes:
+
+Copy Text
     
     
     const builtInAgent = new BuiltInAgent({
-      model: "openai:gpt-5.4-mini",
+      model: "openai:gpt-6-luna",
       mcpClients: [persistentClient],  // User-managed, persistent
       mcpServers: [                     // Agent-managed, per-request
         { type: "sse", url: "https://other-mcp.example.com/sse" },
       ],
     });
 
-## Transport reference#
+## Transport referenceCopy Anchor Link
 
 Property| SSE| HTTP| Description  
 ---|---|---|---  
 `type`| `"sse"`| `"http"`| Transport type  
 `url`| string| string| MCP server URL  
-`headers`| `Record<string, string>`| —| Custom HTTP headers (SSE only)  
-`options`| —| `StreamableHTTPClientTransportOptions`| Transport options (HTTP only)  
+`headers`| `Record<string, string>`| not supported| Custom HTTP headers (SSE only)  
+`options`| not supported| `StreamableHTTPClientTransportOptions`| Transport options (HTTP only)  
   
-### On this page
+How is this guide?
 
-What are MCP Servers?When should I use this?SSE transportAuthentication headersHTTP transportMultiple serversTool name collisionsCombining with server toolsUser-managed MCP clientsTool cachingDynamic authenticationCombining with mcpServersTransport reference
+GoodBad
+
+[Previous PageServer Tools](https://docs.copilotkit.ai/server-tools)[Next PageModel Selection](https://docs.copilotkit.ai/model-selection)

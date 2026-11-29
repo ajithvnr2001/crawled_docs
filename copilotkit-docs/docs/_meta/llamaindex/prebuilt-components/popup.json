@@ -3,8 +3,5 @@
   "file": "llamaindex/prebuilt-components/popup.md",
   "title": "CopilotPopup",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-08T09:15:20.565649+00:00",
-  "html_len": 185152,
-  "md_len": 6363,
-  "depth": 0
+  "fetched_at": "2026-11-29T11:46:11.360727+00:00"
 }

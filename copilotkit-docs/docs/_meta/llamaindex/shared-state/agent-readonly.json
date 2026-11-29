@@ -3,8 +3,5 @@
   "file": "llamaindex/shared-state/agent-readonly.md",
   "title": "Agent Read-Only Context",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-08T09:15:28.313015+00:00",
-  "html_len": 179796,
-  "md_len": 9082,
-  "depth": 0
+  "fetched_at": "2026-11-29T11:46:10.760968+00:00"
 }

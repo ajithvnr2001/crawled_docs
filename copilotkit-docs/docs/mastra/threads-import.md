@@ -2,116 +2,28 @@
 url: https://docs.copilotkit.ai/mastra/threads-import/
 title: Add AG-UI Streams to Mastra Conversations
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:17:13.549308+00:00
+fetched_at: 2026-11-29T11:46:08.764406+00:00
 ---
 
 # Add AG-UI Streams to Mastra Conversations
 
 > Source: https://docs.copilotkit.ai/mastra/threads-import/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendMastra
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/mastra)[Quickstart](https://docs.copilotkit.ai/mastra/quickstart)[Build with agents](https://docs.copilotkit.ai/mastra/build-with-agents)[Intelligence](https://docs.copilotkit.ai/mastra/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/mastra/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/mastra/webmcp)
-
-Agent capabilities
-
-Mastra
-
-[Sub-agents](https://docs.copilotkit.ai/mastra/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/mastra/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Overview](https://docs.copilotkit.ai/mastra/threads)[Bring your own thread system](https://docs.copilotkit.ai/mastra/intelligence/bring-your-own-thread-system)[Add to Existing Threads](https://docs.copilotkit.ai/mastra/threads-import)[Thread & History Lifecycle](https://docs.copilotkit.ai/mastra/threads-lifecycle)[Streams & Framework Threads](https://docs.copilotkit.ai/mastra/intelligence/threads-explained)
-
-[Automatic Learning](https://docs.copilotkit.ai/mastra/learning)
-
-[User Memories](https://docs.copilotkit.ai/mastra/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/mastra/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/mastra/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/mastra/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/mastra/intelligence/analytics)[Channels](https://docs.copilotkit.ai/mastra/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Debugging
-
-Learn
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/mastra/telemetry)[Community frameworks](https://docs.copilotkit.ai/mastra/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Add to Existing Threads
-
-IntelligenceFeaturesAG-UI Streams
+Mastra/AG-UI Streams
 
 # Add AG-UI Streams to Mastra Conversations
 
 Add Intelligence’s AG-UI streams to your existing agent conversations, with optional historical import for supported stores.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
-
-## Add Intelligence to your existing app#
+## Add Intelligence to your existing appCopy Anchor Link
 
 Give users reconnection, catch-up, and delivery across devices around your Mastra agent. Follow the [Intelligence quickstart](https://docs.copilotkit.ai/mastra/intelligence/quickstart) to connect your existing CopilotKit app and Runtime, then verify that a new conversation is saved. This enables AG-UI streams for runs through CopilotKit; no historical import is required.
 
 Keep your Mastra agent and its durable storage connected so you can continue the same conversations after importing them. See [how streams work with framework storage](https://docs.copilotkit.ai/mastra/intelligence/threads-explained#how-threads-work-with-framework-storage).
 
-## Include earlier conversations (optional)#
+## Include earlier conversations (optional)Copy Anchor Link
 
 To let users reopen conversations recorded before Intelligence was connected, use the importer below to copy supported historical content. Importing does not enable live delivery or establish ongoing database replication, and it cannot recover history the source no longer exposes.
 
@@ -119,7 +31,7 @@ The Mastra importer reads saved conversations from a local LibSQL database or a 
 
 The following prerequisites and commands apply only to that historical import. Use Threads Drawer or [Headless Threads](https://docs.copilotkit.ai/mastra/headless-threads) to open imported and new conversations through the same UI.
 
-## Prerequisites#
+## PrerequisitesCopy Anchor Link
 
   * A CopilotKit app with CopilotKit Intelligence enabled.
   * Saved Mastra conversations in a persistent store. In-memory conversations cannot be imported.
@@ -127,24 +39,28 @@ The following prerequisites and commands apply only to that historical import. U
 
 
 
-## Confirm the target project#
+## Confirm the target projectCopy Anchor Link
 
 Choose the Intelligence project that will receive the history. Its app-api URL and project-scoped runtime key select the destination. You will export those values before importing.
 
 For a CLI-created app, you can select a cloud-hosted project:
 
 Terminal
+
+Copy Text
     
     
     npx copilotkit@latest project select
 
 The command updates the project selected for the current directory and writes its project-scoped runtime key to the app's generated `.env`.
 
-## Configure the source#
+## Configure the sourceCopy Anchor Link
 
 Set the agent and resource whose conversations you want to import:
 
 Terminal
+
+Copy Text
     
     
     export MASTRA_IMPORT_SOURCE_ID="my-mastra-app"
@@ -161,6 +77,8 @@ Choose how to read the saved conversations:
 DatabaseServer
 
 Terminal
+
+Copy Text
     
     
     export MASTRA_IMPORT_BACKEND="database"
@@ -170,33 +88,28 @@ Local database import supports file-backed LibSQL and requires Node.js 22.13 or 
 
 Working memory defaults to resource scope. If your agent uses thread-scoped working memory, set `MASTRA_IMPORT_WORKING_MEMORY_SCOPE="thread"`.
 
-Terminal
-    
-    
-    export MASTRA_IMPORT_BACKEND="server"
-    export MASTRA_IMPORT_API_URL="https://your-mastra-server/api"
-    export MASTRA_IMPORT_API_TOKEN="..."
-
-Include your server's API prefix in the URL. Omit `MASTRA_IMPORT_API_TOKEN` if your server does not require a bearer token.
-
 Run the import while these conversations are idle.
 
-## Run a dry run#
+## Run a dry runCopy Anchor Link
 
 Preview the import before writing anything.
 
 Terminal
+
+Copy Text
     
     
     npx copilotkit@latest import --source mastra --dry-run
 
 The dry run counts conversations, reports conversations that cannot be imported, and estimates upload size. It does not need a CopilotKit Intelligence URL or API key.
 
-## Map Mastra agents to CopilotKit agent IDs#
+## Map Mastra agents to CopilotKit agent IDsCopy Anchor Link
 
 Map the Mastra agent ID you set in `MASTRA_IMPORT_AGENT_ID` to the `agentId` your live CopilotKit runtime uses.
 
 agent-map.json
+
+Copy Text
     
     
     {
@@ -205,13 +118,15 @@ agent-map.json
 
 Using the same `agentId` as live traffic keeps imported history and future conversations grouped together.
 
-## Prepare the CopilotKit Intelligence destination#
+## Prepare the CopilotKit Intelligence destinationCopy Anchor Link
 
 A real import needs the destination app-api URL and project-scoped runtime key. A CLI-created starter writes them to `.env`, but the importer reads the current process environment and does not load `.env` or `.copilotkit/project.json` automatically.
 
 Copy the generated values into your shell before importing:
 
 Terminal
+
+Copy Text
     
     
     export INTELLIGENCE_API_URL="https://..."
@@ -219,11 +134,13 @@ Terminal
 
 You can also pass the destination directly with `--api-url` and `--api-key` instead.
 
-## Import the conversations#
+## Import the conversationsCopy Anchor Link
 
 Run the import after the dry run and agent map look right.
 
 Terminal
+
+Copy Text
     
     
     npx copilotkit@latest import \
@@ -233,6 +150,8 @@ Terminal
 For self-hosted CopilotKit Intelligence, pass the target connection explicitly:
 
 Terminal
+
+Copy Text
     
     
     npx copilotkit@latest import \
@@ -244,17 +163,19 @@ Terminal
 
 Conversations without an end-user ID are omitted by default. Set `MASTRA_IMPORT_END_USER_ID` before importing.
 
-## Verify the imported conversations#
+## Verify the imported conversationsCopy Anchor Link
 
 Open the Threads Drawer, select an imported Mastra conversation, and confirm that its history appears in the chat.
 
-## Re-run or replace#
+## Re-run or replaceCopy Anchor Link
 
 Already-imported conversations are skipped by default.
 
 Use `--replace` to refresh them; running or continued conversations are left unchanged:
 
 Terminal
+
+Copy Text
     
     
     npx copilotkit@latest import \
@@ -262,11 +183,11 @@ Terminal
       --agent-map ./agent-map.json \
       --replace
 
-## Continue using Mastra persistence#
+## Continue using Mastra persistenceCopy Anchor Link
 
 Importing copies supported history; it does not establish ongoing database replication. Intelligence rename, archive, and delete operations affect only Intelligence records, leaving the native Mastra records unchanged.
 
-Your app sends future conversations through CopilotKit to CopilotKit Intelligence. Keep the original Mastra agent and its durable storage connected, and reopen the imported conversation from the Threads Drawer to pick up where you left off, including supported pending approvals and requests for input.
+Your app sends future conversations through CopilotKit to CopilotKit Intelligence. Keep the original Mastra agent and its durable storage connected. To continue a conversation, open it from the Threads Drawer. Supported pending approvals and requests for input continue too.
 
   * **Threads Drawer:** already included in CLI-created starters. Use the [Threads Drawer guide](https://docs.copilotkit.ai/mastra/prebuilt-components/copilot-threads-drawer) to customize its ready-made thread UI.
   * **Headless Threads:** use the [Headless Threads guide](https://docs.copilotkit.ai/mastra/headless-threads) only when you need a custom UI. Select a thread with `useThreads`, store its `thread.id`, and pass that value to your chat component as `threadId`.
@@ -275,6 +196,8 @@ Your app sends future conversations through CopilotKit to CopilotKit Intelligenc
 
 Open an imported conversation and send a follow-up to continue it.
 
-### On this page
+How is this guide?
 
-Add Intelligence to your existing appInclude earlier conversations (optional)PrerequisitesConfirm the target projectConfigure the sourceRun a dry runMap Mastra agents to CopilotKit agent IDsPrepare the CopilotKit Intelligence destinationImport the conversationsVerify the imported conversationsRe-run or replaceContinue using Mastra persistence
+GoodBad
+
+[Previous PageWebMCP](https://docs.copilotkit.ai/mastra/webmcp)[Next PageBackground Tasks](https://docs.copilotkit.ai/mastra/background-tasks)

@@ -2,159 +2,154 @@
 url: https://docs.copilotkit.ai/ms-agent-harness-dotnet/quickstart/
 title: Quickstart
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:21:00.347460+00:00
+fetched_at: 2026-11-29T11:45:59.375363+00:00
 ---
 
 # Quickstart
 
 > Source: https://docs.copilotkit.ai/ms-agent-harness-dotnet/quickstart/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendMS Agent Harness (.NET)
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/ms-agent-harness-dotnet)[Quickstart](https://docs.copilotkit.ai/ms-agent-harness-dotnet/quickstart)[Build with agents](https://docs.copilotkit.ai/ms-agent-harness-dotnet/build-with-agents)[Intelligence](https://docs.copilotkit.ai/ms-agent-harness-dotnet/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/ms-agent-harness-dotnet/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/ms-agent-harness-dotnet/webmcp)
-
-Agent capabilities
-
-MS Agent Harness (.NET)
-
-[Sub-agents](https://docs.copilotkit.ai/ms-agent-harness-dotnet/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/ms-agent-harness-dotnet/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/ms-agent-harness-dotnet/learning)
-
-[User Memories](https://docs.copilotkit.ai/ms-agent-harness-dotnet/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/ms-agent-harness-dotnet/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/ms-agent-harness-dotnet/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/ms-agent-harness-dotnet/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/ms-agent-harness-dotnet/intelligence/analytics)[Channels](https://docs.copilotkit.ai/ms-agent-harness-dotnet/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/ms-agent-harness-dotnet/telemetry)[Community frameworks](https://docs.copilotkit.ai/ms-agent-harness-dotnet/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
 # Quickstart
 
 Turn your Microsoft Agent Framework agent into an agent-native application in 10 minutes.
 
-## Start with your coding agent#
+Copy MarkdownOpen
+
+## Start with your coding agentCopy Anchor Link
 
 Use this prompt to connect your Microsoft Agent Framework agent to CopilotKit and verify a working conversation. Your coding agent will follow this guide in your project, or you can work through the manual steps below.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
-
-View prompt
+Copy prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)View prompt
 
 Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
 
-## Prerequisites#
+## PrerequisitesCopy Anchor Link
 
 Before you begin, you'll need the following:
 
   * An [OpenAI API key](https://platform.openai.com/api-keys) for the .NET starter
-  * .NET 9.0 SDK or later
+  * .NET 9.0 SDK or later, for a .NET agent
+  * Python 3.12 or later and [uv](https://docs.astral.sh/uv/), for a Python agent
   * Node.js 20+
   * Your favorite package manager (npm, pnpm, yarn, or bun)
 
 
 
-## Getting started#
+## Getting startedCopy Anchor Link
 
-### Set up CopilotKit Intelligence#
+### Set up CopilotKit IntelligenceCopy Anchor Link
 
-[Sign in to cloud-hosted Intelligence](https://ssr-placeholder.invalid/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=docs_microsoft_agent_framework_quickstart_step1&utm_frontend=react&utm_backend=ms-agent-harness-dotnet). Cloud-hosted setup uses a server-side project API key and does not issue `COPILOTKIT_LICENSE_TOKEN`. You will connect the app after you create it below.
+[Sign in to cloud-hosted Intelligence](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=docs_microsoft_agent_framework_quickstart_step1&utm_frontend=react&utm_backend=ms-agent-harness-dotnet). You will connect the app after you create it below.
 
-### Choose your starting point#
+### Choose your starting pointCopy Anchor Link
 
 You can either start fresh with our starter template or integrate CopilotKit into your existing Microsoft Agent Framework agent.
 
-### 🎉 Start chatting!#
+Start from scratch
 
-Your AI agent is now ready to use! Try asking it some questions:
-    
-    
-    Can you tell me a joke?
-    
-    
-    Can you help me understand AI?
-    
-    
-    What do you think about .NET?
+Get started quickly with our ready-to-go starter application.
 
-Troubleshooting
+Use an existing agent
+
+I already have a Microsoft Agent Framework agent and want to add CopilotKit.
+
+### Run our CLICopy Anchor Link
+
+Copy Text
+    
+    
+    npx copilotkit@latest create
+
+The CLI walks you through:
+
+  * **Project name**
+  * **CopilotKit Intelligence** : persistent threads and the Inspector. Choose **Yes** for a project that is wired to Intelligence. Choose **No** for a standard Microsoft Agent Framework setup.
+  * **Framework** : pick **Microsoft Agent Framework (.NET)** or **Microsoft Agent Framework (Python)**.
+
+
+
+### Install dependenciesCopy Anchor Link
+
+The starter includes a `postinstall` script that automatically installs both your npm and agent dependencies.
+
+npm
+
+pnpm
+
+yarn
+
+bun
+
+Copy Text
+    
+    
+    npm install
+
+Manual setup
+
+.NETPython
+
+If you have issues with automatic .NET package installation, you can manually restore them:
+
+Copy Text
+    
+    
+    npm run install:agent
+
+### Configure your environmentCopy Anchor Link
+
+.NETPython
+
+The .NET starter uses OpenAI. Save your API key as a .NET user secret:
+
+Copy Text
+    
+    
+    cd agent
+    dotnet user-secrets set OPENAI_API_KEY "<your-openai-api-key>"
+    cd ..
+
+Want to use a different model provider?
+
+Edit `agent/Program.cs` to use Azure OpenAI or another [Microsoft Agent Framework model provider](https://learn.microsoft.com/en-us/agent-framework/integrations/by-component/model-providers/).
+
+### Start the development serverCopy Anchor Link
+
+npmpnpmyarnbun
+
+Copy Text
+    
+    
+    npm run dev
+
+This will start both the Next.js UI (port 3000) and agent server (port 8000) concurrently.
+
+### Start chattingCopy Anchor Link
+
+Open <http://localhost:3000> and open the sidebar. Send one of these messages, and the agent replies in the sidebar:
+
+  * Can you tell me a joke?
+  * Can you help me understand AI?
+  * What do you think about .NET?
+
+
+
+### Troubleshooting
 
 **Agent Connection Issues**
 
   * If you see "I'm having trouble connecting to my tools", make sure: 
-    * The C# agent is running on port 8000
-    * Your OpenAI API key is set via .NET user secrets
+    * The agent is running on port 8000
+    * Your OpenAI API key is set: in .NET user secrets for a .NET agent, or in the `.env` file of a Python agent
     * Both servers started successfully (check terminal output)
 
 
 
 **OpenAI API Key Issues**
 
-  * If the agent fails with "OPENAI_API_KEY not found": 
+  * If the .NET agent fails with "OPENAI_API_KEY not found": 
+
+Copy Text
         
         cd agent
         dotnet user-secrets set OPENAI_API_KEY "<your-openai-api-key>"
@@ -165,10 +160,14 @@ Troubleshooting
 **.NET SDK Issues**
 
   * Verify .NET SDK is installed: 
+
+Copy Text
         
         dotnet --version  # Should be 9.0.x or higher
 
   * Restore packages manually if needed: 
+
+Copy Text
         
         cd agent
         dotnet restore
@@ -180,25 +179,32 @@ Troubleshooting
 **Port Conflicts**
 
   * If port 8000 is already in use, you can change it in: 
-    * `agent/Properties/launchSettings.json` \- Update `applicationUrl`
-    * `src/app/api/copilotkit/route.ts` \- Update the remote endpoint URL
+    * .NET agent: `agent/Properties/launchSettings.json` \- Update `applicationUrl`
+    * Python agent: `agent/.env` \- Set `AGENT_PORT`
+    * Frontend: `.env` \- Set `AGENT_URL` to the new agent URL (read in `src/agent.ts`)
 
 
 
-### Open Inspector and confirm setup#
+### Open Inspector and confirm setupCopy Anchor Link
 
 On localhost, click the Inspector button in the corner of the app.
 
-  1. Open **Agents** , then **Agent**. Your agent is listed.
-  2. Send a chat message. Open **Agents** , then **AG-UI Events**. Events are moving.
-  3. Open **Rich Threads**. The list is unlocked (Intelligence is on), or locked with Enable Intelligence (Intelligence is off).
+  1. Open **Inspect** , then **Agent**. Your agent is listed.
+  2. Send a chat message. Open **Inspect** , then **AG-UI Events**. Events are moving.
+  3. Open **Rich Threads**. The list is unlocked (Intelligence is on), or locked with **Copy setup prompt** (Intelligence is off).
 
 
 
 More detail: [Inspector](https://docs.copilotkit.ai/ms-agent-harness-dotnet/inspector).
 
-## What's next?#
+## What's next?Copy Anchor Link
 
 Now that you have your basic agent setup, explore these advanced features:
 
-[👤Implement Human in the LoopAllow your users and agents to collaborate together on tasks.](https://docs.copilotkit.ai/microsoft-agent-framework/human-in-the-loop)[🔄Utilize Shared StateLearn how to synchronize your agent's state with your UI's state, and vice versa.](https://docs.copilotkit.ai/microsoft-agent-framework/shared-state)[🎨Add some generative UIRender your agent's progress and output in the UI.](https://docs.copilotkit.ai/microsoft-agent-framework/generative-ui/tool-rendering)[🔧Setup frontend actionsGive your agent the ability to call frontend tools, directly updating your application.](https://docs.copilotkit.ai/microsoft-agent-framework/frontend-tools)
+### [Implement Human in the LoopAllow your users and agents to collaborate together on tasks.](https://docs.copilotkit.ai/ms-agent-harness-dotnet/human-in-the-loop)### [Utilize Shared StateLearn how to synchronize your agent's state with your UI's state, and vice versa.](https://docs.copilotkit.ai/ms-agent-harness-dotnet/shared-state)### [Add some generative UIRender your agent's progress and output in the UI.](https://docs.copilotkit.ai/ms-agent-harness-dotnet/generative-ui/tool-rendering)### [Add frontend toolsGive your agent the ability to call frontend tools, directly updating your application.](https://docs.copilotkit.ai/ms-agent-harness-dotnet/frontend-tools)
+
+How is this guide?
+
+GoodBad
+
+[Next PageBuild with agents](https://docs.copilotkit.ai/ms-agent-harness-dotnet/build-with-agents)

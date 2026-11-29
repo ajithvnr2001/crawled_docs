@@ -1,115 +1,25 @@
 ---
 url: https://docs.copilotkit.ai/ms-agent-python/agent-app-context/
-title: Readables
+title: Agent App Context
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:21:23.005494+00:00
+fetched_at: 2026-11-29T11:45:59.459788+00:00
 ---
 
-# Readables
+# Agent App Context
 
 > Source: https://docs.copilotkit.ai/ms-agent-python/agent-app-context/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
+Microsoft Agent Framework (Python)
 
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendMS Agent Framework (Python)
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/ms-agent-python)[Quickstart](https://docs.copilotkit.ai/ms-agent-python/quickstart)[Build with agents](https://docs.copilotkit.ai/ms-agent-python/build-with-agents)[Intelligence](https://docs.copilotkit.ai/ms-agent-python/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/ms-agent-python/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/ms-agent-python/webmcp)
-
-Agent capabilities
-
-Microsoft Agent Framework
-
-[Sub-agents](https://docs.copilotkit.ai/ms-agent-python/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/ms-agent-python/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/ms-agent-python/learning)
-
-[User Memories](https://docs.copilotkit.ai/ms-agent-python/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/ms-agent-python/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/ms-agent-python/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/ms-agent-python/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/ms-agent-python/intelligence/analytics)[Channels](https://docs.copilotkit.ai/ms-agent-python/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Debugging
-
-Learn
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/ms-agent-python/telemetry)[Community frameworks](https://docs.copilotkit.ai/ms-agent-python/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-On this page
-
-[MS Agent Framework (Python)](https://docs.copilotkit.ai/ms-agent-python)
-
-# Readables
+# Agent App Context
 
 Share app specific context with your agent.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
+Your agent can answer only about data it can see. Register page data, such as the current user or the current page, with `useAgentContext`. Then add that data to the agent's messages in your AG-UI server, as shown below.
 
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
-
-One of the most common use cases for CopilotKit is to register app state and context using `useAgentContext`. This way, you can notify CopilotKit of what is going in your app in real time. Some examples might be: the current user, the current page, etc.
-
-This context can then be shared with your AG-UI server and agent logic.
-
-## Implementation#
-
-Check out the [Frontend Data documentation](https://docs.copilotkit.ai/integrations/langgraph/agent-app-context) to understand what this is and how to use it.
+## ImplementationCopy Anchor Link
 
 Context values arrive as JSON strings
 
@@ -119,18 +29,22 @@ Parse the value before you read a field from it. Use `json.loads(item["value"])`
 
 Do not stringify the value again, because that produces double encoding. A `value` that is already a string is sent unchanged, so no parse step is needed for it.
 
-You'll need to run your agent and connect it to CopilotKit before proceeding. If you haven't done so already, you can follow the instructions in the [Getting Started](https://docs.copilotkit.ai/langgraph/quickstart) guide.
+You'll need to run your agent and connect it to CopilotKit before proceeding. If you haven't done so already, you can follow the instructions in the [quickstart](https://docs.copilotkit.ai/ms-agent-python/quickstart) guide.
 
-If you don't already have an agent, you can use the [coagent starter](https://github.com/copilotkit/copilotkit/tree/main/examples/coagents-starter) as a starting point as this guide uses it as a starting point.
+If you do not have an agent yet, the quickstart shows how to create one.
 
-### Add the data to the Copilot#
+### Add the data to the CopilotCopy Anchor Link
 
-The [`useAgentContext` hook](https://docs.copilotkit.ai/reference/v2/hooks/useAgentContext) is used to add data as context to the Copilot.
+The [`useAgentContext` hook](https://docs.copilotkit.ai/reference/v2/hooks/useAgentContext) adds data as context to the Copilot.
 
 YourComponent.tsx
+
+Copy Text
     
     
     "use client" // only necessary if you are using Next.js with the App Router.
+    import { useAgentContext } from "@copilotkit/react-core/v2";
+    import { useState } from "react";
     
     export function YourComponent() {
         // Create colleagues state with some sample data
@@ -151,85 +65,15 @@ YourComponent.tsx
         );
     }
 
-### Consume the data in your AG-UI server#
+### Consume the data in your AG-UI serverCopy Anchor Link
 
 The `context` you register on the frontend is forwarded in the AG-UI `RunAgentInput`. Use middleware to read it and inject it into the agent's conversation.
 
 .NETPython
 
-Program.cs
-    
-    
-    using System.Runtime.CompilerServices;
-    using System.Text;
-    using AGUI.Abstractions;
-    using AGUI.Server;
-    using Microsoft.Agents.AI;
-    using Microsoft.Agents.AI.Hosting.AGUI.AspNetCore;
-    using Microsoft.AspNetCore.Builder;
-    using Microsoft.Extensions.AI;
-    using OpenAI;
-    using OpenAI.Chat;
-    using AIChatMessage = Microsoft.Extensions.AI.ChatMessage;
-    
-    var builder = WebApplication.CreateBuilder(args);
-    builder.Services.AddAGUIServer();
-    var app = builder.Build();
-    
-    string openAiApiKey = builder.Configuration["OPENAI_API_KEY"]
-        ?? throw new InvalidOperationException("Set OPENAI_API_KEY");
-    
-    // Create the base agent
-    AIAgent baseAgent = new OpenAIClient(openAiApiKey)
-        .GetChatClient("gpt-5.4-mini")
-        .AsAIAgent(
-            name: "AGUIAssistant",
-            instructions: "You are a helpful assistant. Use the provided context about colleagues to answer questions.");
-    
-    // Wrap the agent with middleware to inject context
-    AIAgent agent = baseAgent
-        .AsBuilder()
-        .Use(runFunc: null, runStreamingFunc: InjectContextMiddleware)
-        .Build();
-    
-    // Map the AG-UI endpoint
-    app.MapAGUIServer("/", agent);
-    await app.RunAsync();
-    
-    // Middleware to inject useAgentContext context as a system message
-    async IAsyncEnumerable<AgentResponseUpdate> InjectContextMiddleware(
-        IEnumerable<AIChatMessage> messages,
-        AgentSession? session,
-        AgentRunOptions? options,
-        AIAgent innerAgent,
-        [EnumeratorCancellation] CancellationToken cancellationToken)
-    {
-        // Recover the AG-UI request and inject its context if present
-        if (options is ChatClientAgentRunOptions { ChatOptions: { } chatOptions } &&
-            chatOptions.TryGetRunAgentInput(out RunAgentInput? input) &&
-            input?.Context is { Count: > 0 } context)
-        {
-            var contextBuilder = new StringBuilder();
-            contextBuilder.AppendLine("The following context from the user's application is available:");
-            foreach (AGUIContext item in context)
-            {
-                contextBuilder.AppendLine($"- {item.Description}: {item.Value}");
-            }
-    
-            var contextMessage = new AIChatMessage(
-                ChatRole.System,
-                [new TextContent(contextBuilder.ToString())]);
-    
-            messages = messages.Append(contextMessage);
-        }
-    
-        await foreach (var update in innerAgent.RunStreamingAsync(messages, session, options, cancellationToken))
-        {
-            yield return update;
-        }
-    }
-
 main.py (excerpt)
+
+Copy Text
     
     
     import json
@@ -318,14 +162,16 @@ main.py (excerpt)
             require_confirmation=False,
         )
 
-Context registered with `useAgentContext` is forwarded in `RunAgentInput.Context` as `AGUIContext` entries. `TryGetRunAgentInput` recovers the request without depending on hosting-layer keys.
+Context registered with `useAgentContext` is forwarded in `RunAgentInput.Context` as `AGUIContext` entries. `TryGetRunAgentInput` reads that `RunAgentInput` from the chat options.
 
-**Configuration & Error Handling**: This example uses `OPENAI_API_KEY` for configuration. Set it with user secrets or an environment variable. For production deployments, add appropriate error handling and consider using the [Quickstart](https://docs.copilotkit.ai/microsoft-agent-framework/quickstart) or [Authentication](https://docs.copilotkit.ai/microsoft-agent-framework/auth) guides for complete setup patterns.
+**Configuration & Error Handling**: This example uses `OPENAI_API_KEY` for configuration. Set it with user secrets or an environment variable. For production deployments, add appropriate error handling and consider using the [Quickstart](https://docs.copilotkit.ai/ms-agent-python/quickstart) or [Authentication](https://docs.copilotkit.ai/ms-agent-python/auth) guides for complete setup patterns.
 
-### Give it a try!#
+### Give it a tryCopy Anchor Link
 
-Ask your agent a question about the context (e.g., "Who are my colleagues?"). The agent will use the forwarded context to answer!
+Ask your agent a question about the context (e.g., "Who are my colleagues?"). The agent will use the forwarded context to answer.
 
-### On this page
+How is this guide?
 
-Implementation
+GoodBad
+
+[Previous PageWebMCP](https://docs.copilotkit.ai/ms-agent-python/webmcp)[Next PageSub-agents](https://docs.copilotkit.ai/ms-agent-python/multi-agent/subagents)

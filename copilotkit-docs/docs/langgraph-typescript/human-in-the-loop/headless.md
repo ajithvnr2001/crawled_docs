@@ -2,151 +2,71 @@
 url: https://docs.copilotkit.ai/langgraph-typescript/human-in-the-loop/headless/
 title: Headless Interrupts
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T09:11:30.678305+00:00
+fetched_at: 2026-11-29T11:46:14.769253+00:00
 ---
 
 # Headless Interrupts
 
 > Source: https://docs.copilotkit.ai/langgraph-typescript/human-in-the-loop/headless/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendLangGraph (TypeScript)
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/langgraph-typescript)[Quickstart](https://docs.copilotkit.ai/langgraph-typescript/quickstart)[Build with agents](https://docs.copilotkit.ai/langgraph-typescript/build-with-agents)[Intelligence](https://docs.copilotkit.ai/langgraph-typescript/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/langgraph-typescript/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
 Human-in-the-loop
-
-[HITL Overview](https://docs.copilotkit.ai/langgraph-typescript/human-in-the-loop/index)[Pausing the Agent for Input](https://docs.copilotkit.ai/langgraph-typescript/human-in-the-loop/useInterrupt)[Headless Interrupts](https://docs.copilotkit.ai/langgraph-typescript/human-in-the-loop/headless)[Governed Action Approval UI](https://docs.copilotkit.ai/langgraph-typescript/human-in-the-loop/governed-actions)
-
-[WebMCP](https://docs.copilotkit.ai/langgraph-typescript/webmcp)
-
-Agent capabilities
-
-LangGraph (TypeScript)
-
-[Sub-agents](https://docs.copilotkit.ai/langgraph-typescript/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/langgraph-typescript/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/langgraph-typescript/learning)
-
-[User Memories](https://docs.copilotkit.ai/langgraph-typescript/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/langgraph-typescript/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/langgraph-typescript/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/langgraph-typescript/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/langgraph-typescript/intelligence/analytics)[Channels](https://docs.copilotkit.ai/langgraph-typescript/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/langgraph-typescript/telemetry)[Community frameworks](https://docs.copilotkit.ai/langgraph-typescript/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-InteractivityHuman-in-the-loop
 
 # Headless Interrupts
 
 Resolve agent interrupts from any UI, without a useInterrupt render slot.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
+Human in the Loop: Headless Interrupts
 
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+DemoCode
 
-Not supported on LangGraph (TypeScript)
+[](https://showcase-langgraph-typescript-production.up.railway.app/demos/interrupt-headless "Open in a new tab")[](https://github.com/CopilotKit/CopilotKit/tree/main/showcase/integrations/langgraph-typescript/src/app/demos/interrupt-headless "View the code on GitHub")
 
-LangGraph (TypeScript) doesn't support Human in the Loop: Headless Interrupts. See [the framework grid](https://docs.copilotkit.ai/) for which integrations support this feature.
+Waking up the demo
 
-## What is this?#
+## What is this?Copy Anchor Link
 
-`useInterrupt`'s `render` callback is the 80% path: it keeps the UI glued to a `<CopilotChat>` transcript and handles "when to show the picker" logic for you. This page covers the escape hatch: a **render-less** interrupt resolver you assemble from the same primitives `useInterrupt` uses internally — a pattern that lives anywhere in your React tree, takes any shape you like (button grid, form, modal, keyboard shortcut), and resolves the interrupt without mounting a chat at all.
+Sometimes the agent's question belongs outside the chat, in a dashboard, a side panel, or a modal. A headless interrupt lets any component show the question and resume the run with the answer. No chat needs to be mounted.
 
-The underlying primitive is the framework's own interrupt call. How it reaches the client depends on the bridge, and there are two headless shapes to match:
+This page shows how to resolve an interrupt without the chat. You build the resolver from the same hooks that `useInterrupt` uses. It can be a button grid, a form, a modal, or a keyboard shortcut.
 
-  * A bridge that surfaces the pause as an `on_interrupt` custom event (LangGraph): subscribe to that event and resume the run by calling `copilotkit.runAgent({...})` with the matching `resume` payload.
-  * A bridge that finishes the run with a standard AG-UI interrupt outcome (AWS Strands): the run's final `RUN_FINISHED` carries `outcome: { type: "interrupt", interrupts: [...] }`. Call `useInterrupt` with `renderInChat: false` and place the element it returns wherever you like; `resolve(...)` resumes the run.
+The underlying primitive is the interrupt call of your agent framework. How it reaches the client depends on the agent framework, and there are two headless shapes to match:
+
+  * An agent framework that surfaces the pause as an `on_interrupt` custom event (LangGraph): subscribe to that event and resume the run by calling `copilotkit.runAgent({...})` with the matching `resume` payload.
+  * An agent framework that finishes the run with a standard AG-UI interrupt outcome (AWS Strands): the run's final `RUN_FINISHED` carries `outcome: { type: "interrupt", interrupts: [...] }`. Call `useInterrupt` with `renderInChat: false` and place the element it returns wherever you like; `resolve(...)` resumes the run.
 
 
 
 Either way, no chat surface is required.
 
-## When should I use this?#
+## When should I use this?Copy Anchor Link
 
-  * **Testing / Playwright fixtures** — a deterministic, chat-less button grid is easier to drive than a chat surface where the picker only appears after an LLM call.
-  * **Non-chat UIs** — dashboards, side panels, inspector surfaces, or any place where you want the _agent's interrupt_ without the _chat transcript_.
-  * **Custom flow control** — when you need to know exactly when the interrupt arrived (e.g. to gate other UI) and when it was resolved.
-  * **Research / debugging** — when you want to observe the raw AG-UI custom events without the abstraction layer.
+  * **Testing / Playwright fixtures** : a deterministic, chat-less button grid is easier to drive than a chat surface where the picker only appears after an LLM call.
+  * **Non-chat UIs** : dashboards, side panels, inspector surfaces, or any place where you want the _agent's interrupt_ without the _chat transcript_.
+  * **Custom flow control** : when you need to know exactly when the interrupt arrived (e.g. to gate other UI) and when it was resolved.
+  * **Research / debugging** : when you want to observe the raw AG-UI custom events without the abstraction layer.
 
 
 
-If you just want "a picker in chat", just use [`useInterrupt`](https://docs.copilotkit.ai/langgraph-typescript/human-in-the-loop/headless/useInterrupt).
+If you just want "a picker in chat", just use [`useInterrupt`](https://docs.copilotkit.ai/useInterrupt). For pauses that the model decides on, use [`useHumanInTheLoop`](https://docs.copilotkit.ai/human-in-the-loop).
 
-## The primitives#
+## Use `useInterrupt` without the chatCopy Anchor Link
 
-### Install the CopilotKit LangGraph SDK
+### Install the CopilotKit LangGraph SDKCopy Anchor Link
+
+Copy Text
     
     
     npm install @copilotkit/sdk-js
 
-### Wire CopilotKit state + tools into your graph
+### Wire CopilotKit state + tools into your graphCopy Anchor Link
 
 Programmatic control (`copilotkit.runAgent`, `agent.subscribe`, `agent.addMessage`) drives runs through the same agent your chat UI uses, so the backend wiring is the same `CopilotKitStateAnnotation` setup.
 
 frontend-tools.ts
+
+Copy Text
     
     
     import type { RunnableConfig } from "@langchain/core/runnables";
@@ -189,7 +109,11 @@ frontend-tools.ts
       return runChatNode(
         state,
         config,
-        new ChatOpenAI({ temperature: 0, model: "gpt-5-mini" }),
+        new ChatOpenAI({
+          modelKwargs: { reasoning_effort: "none" },
+          temperature: 0,
+          model: "gpt-6-luna",
+        }),
       );
     }
     
@@ -203,54 +127,15 @@ frontend-tools.ts
     
     export const graph = compileGraph(chatNode);
 
-The simplest headless pattern uses `useInterrupt` with `renderInChat: false`. Instead of publishing the element into `<CopilotChat>`, the hook returns the interrupt element directly so you can place it anywhere in your tree:
+The simplest headless pattern uses `useInterrupt` with `renderInChat: false`. Instead of publishing the element into `<CopilotChat>`, the hook returns the interrupt element directly so you can place it anywhere in your tree. This panel starts the run itself and shows the slot buttons while the agent waits:
+
+Copy Text
     
     
-    function ApprovalPanel() {
-      const element = useInterrupt({
-        renderInChat: false,
-        render: ({ interrupt, resolve, cancel }) => (
-          <div className="p-3 border rounded">
-            <p>{interrupt?.message ?? "Approve this action?"}</p>
-            <div className="mt-2 flex gap-2">
-              <button onClick={() => resolve({ approved: true })}>Approve</button>
-              <button onClick={() => cancel()}>Cancel</button>
-            </div>
-          </div>
-        ),
-      });
-    
-      // `element` is null while no interrupt is active; render it wherever you like.
-      return <div className="approval-panel">{element}</div>;
-    }
-
-`interrupt` carries the primary AG-UI `Interrupt` object (`{ id, reason, message?, responseSchema?, expiresAt?, ... }`). `resolve(payload)` submits the user's response and resumes the agent. `cancel()` cancels the interrupt and resumes. Both return a `Promise<RunAgentResult | void>` — void while waiting on further interrupts when more than one is open.
-
-Under the hood, `useInterrupt` composes two public APIs:
-
-  1. **`agent.subscribe({ onCustomEvent, onRunStartedEvent, onRunFinishedEvent, onRunFinalized, onRunFailed })`** — every `AbstractAgent` exposes an AG-UI event subscription. Standard interrupts arrive on `onRunFinishedEvent` with `{ outcome: { type: "interrupt", interrupts: [...] } }`; legacy LangGraph interrupts arrive as a custom event named `on_interrupt`.
-  2. **`copilotkit.runAgent({ agent, resume })`** (standard) or **`copilotkit.runAgent({ agent, forwardedProps: { command: { resume, interruptEvent } } })`** (legacy) — the same call `useInterrupt`'s `resolve()` / `cancel()` makes to resume a paused run.
-
-
-
-What that region shows depends on the framework. Where the framework pauses with a legacy custom event, it is a hand-rolled hook over the raw subscription; where it pauses with a standard AG-UI interrupt, the same `useInterrupt` call with `renderInChat: false` is all that is needed, and the snippet shows that instead. Either way, the raw primitives remain available when you want full control (testing fixtures, custom accumulation logic):
-
-Not supported on LangGraph (TypeScript)
-
-LangGraph (TypeScript) doesn't support Human in the Loop: Headless Interrupts. See [the framework grid](https://docs.copilotkit.ai/) for which integrations support this feature.
-
-A few things the hand-rolled variant is careful about:
-
-  * It stages the incoming event in a local ref and only commits it to React state on `onRunFinalized`, mirroring `useInterrupt`, which doesn't surface the interrupt until the run has actually paused (not just when the event fires mid-stream).
-  * `onRunStartedEvent` clears any stale pending state, so kicking off a new turn always starts from a clean slate.
-  * `onRunFailed` drops the staged event so a transport hiccup doesn't leave the UI stuck showing a picker for a run that never paused.
-
-
-
-## Driving it from plain UI#
-
-The preferred approach uses `useInterrupt` with `renderInChat: false` — no hand-rolled subscription, no `<CopilotChat>`, no render prop:
-    
+    const SLOTS = [
+      { iso: "2026-11-03T15:00:00Z", label: "Tue 3 PM" },
+      { iso: "2026-11-04T10:00:00Z", label: "Wed 10 AM" },
+    ];
     
     function HeadlessInterruptPanel() {
       const { copilotkit } = useCopilotKit();
@@ -283,9 +168,176 @@ The preferred approach uses `useInterrupt` with `renderInChat: false` — no han
       return <button onClick={() => kickOff("Book a call with sales.")}>Book call</button>;
     }
 
-If you need full control over the subscription (e.g. for a custom `useHeadlessInterrupt` fixture used in Playwright tests), you can still use the raw primitives from `useHeadlessInterrupt` defined above:
+`interrupt` carries the primary AG-UI `Interrupt` object (`{ id, reason, message?, responseSchema?, expiresAt?, ... }`). `resolve(payload)` submits the user's response and resumes the agent. `cancel()` cancels the interrupt and resumes. Both return a `Promise<RunAgentResult | void>`. They resolve to void while waiting on further interrupts when more than one is open.
+
+Click **Book call**. When the agent pauses, the slot buttons replace the button. Pick a slot. The run resumes, and the **Book call** button comes back.
+
+## Subscribe to the interrupt yourselfCopy Anchor Link
+
+Internally, `useInterrupt` composes two public APIs:
+
+  1. **`agent.subscribe({ onCustomEvent, onRunStartedEvent, onRunFinishedEvent, onRunFinalized, onRunFailed })`** : every `AbstractAgent` exposes an AG-UI event subscription. Standard interrupts arrive on `onRunFinishedEvent` with `{ outcome: { type: "interrupt", interrupts: [...] } }`. Custom-event interrupts (the LangGraph default) arrive as a custom event named `on_interrupt`.
+  2. **`copilotkit.runAgent({ agent, resume })`** (standard) or **`copilotkit.runAgent({ agent, forwardedProps: { command: { resume, interruptEvent } } })`** (custom event): the same call `useInterrupt`'s `resolve()` / `cancel()` makes to resume a paused run.
+
+
+
+The code below depends on how your agent pauses. Where the agent framework pauses with a custom event, it is a hand-rolled hook over the raw subscription; where it pauses with a standard AG-UI interrupt, the same `useInterrupt` call with `renderInChat: false` is all that is needed, and the snippet shows that instead. Either way, the raw primitives remain available when you want full control (testing fixtures, custom accumulation logic):
+
+page.tsx
+
+Copy Text
     
     
+    import React, { useEffect, useMemo, useRef, useState } from "react";
+    import {
+      CopilotKit,
+      CopilotChat,
+      useAgent,
+      useConfigureSuggestions,
+      useCopilotKit,
+    } from "@copilotkit/react-core/v2";
+    import { generateFallbackSlots } from "../_shared/interrupt-fallback-slots";
+    import type { TimeSlot } from "../_shared/interrupt-fallback-slots";
+    
+    const INTERRUPT_EVENT_NAME = "on_interrupt";
+    
+    type InterruptPayload = {
+      topic?: string;
+      attendee?: string;
+      slots?: TimeSlot[];
+    };
+    
+    type InterruptEvent = {
+      name: string;
+      value: InterruptPayload;
+    };
+    
+    export default function InterruptHeadlessDemo() {
+      return (
+        <CopilotKit runtimeUrl="/api/copilotkit" agent="interrupt-headless">
+          <Layout />
+        </CopilotKit>
+      );
+    }
+    
+    function Layout() {
+      const { pending, resolve } = useHeadlessInterrupt("interrupt-headless");
+    
+      useConfigureSuggestions({
+        suggestions: [
+          {
+            title: "Book a call with sales",
+            message: "Book an intro call with the sales team to discuss pricing.",
+          },
+          {
+            title: "Schedule a 1:1 with Alice",
+            message: "Schedule a 1:1 with Alice next week to review Q2 goals.",
+          },
+        ],
+        available: "always",
+      });
+    
+      return (
+        <div className="grid h-screen grid-cols-[1fr_420px] bg-[#FAFAFC] dark:bg-background">
+          <AppSurface pending={pending} resolve={resolve} />
+          <div className="border-l border-[#DBDBE5] bg-white dark:border-border dark:bg-background">
+            <CopilotChat agentId="interrupt-headless" className="h-full" />
+          </div>
+        </div>
+      );
+    }
+    
+    function useHeadlessInterrupt(agentId: string): {
+      pending: InterruptEvent | null;
+      resolve: (response: unknown) => Promise<unknown>;
+    } {
+      const { copilotkit } = useCopilotKit();
+      const { agent } = useAgent({ agentId });
+      const [pending, setPending] = useState<InterruptEvent | null>(null);
+      const pendingRef = useRef<InterruptEvent | null>(null);
+      pendingRef.current = pending;
+    
+      useEffect(() => {
+        let local: InterruptEvent | null = null;
+        const sub = agent.subscribe({
+          onCustomEvent: ({ event }) => {
+            if (event.name === INTERRUPT_EVENT_NAME) {
+              // The AG-UI adapter JSON-stringifies interrupt values, so
+              // parse when the value arrives as a string.
+              const raw = event.value ?? {};
+              local = {
+                name: event.name,
+                value: (typeof raw === "string"
+                  ? JSON.parse(raw)
+                  : raw) as InterruptPayload,
+              };
+            }
+          },
+          onRunStartedEvent: () => {
+            local = null;
+            setPending(null);
+          },
+          onRunFinalized: () => {
+            if (local) {
+              setPending(local);
+              local = null;
+            }
+          },
+          onRunFailed: () => {
+            local = null;
+            setPending(null);
+          },
+        });
+        return () => sub.unsubscribe();
+      }, [agent]);
+    
+      const resolve = useMemo(
+        () => async (response: unknown) => {
+          const snapshot = pendingRef.current;
+          try {
+            return await copilotkit.runAgent({
+              agent,
+              forwardedProps: {
+                command: {
+                  resume: response,
+                  interruptEvent: snapshot?.value,
+                },
+              },
+            });
+          } catch (err) {
+            // Catastrophic rejection (network error, auth failure, validation
+            // reject) may fire before the run starts, so onRunFailed never runs.
+            // Clear pending here so the popup unmounts. Symmetric with the
+            // framework resolve catch + onRunFailed handler — all write null,
+            // no race. Caller still sees the rethrow.
+            console.error(
+              "[interrupt-headless] resume runAgent rejected; clearing pending + rethrowing",
+              err,
+            );
+            setPending(null);
+            throw err;
+          }
+        },
+        [agent, copilotkit],
+      );
+    
+      return { pending, resolve };
+    }
+
+A few things the hand-rolled variant is careful about:
+
+  * It stages the incoming event in a local ref and only commits it to React state on `onRunFinalized`, mirroring `useInterrupt`, which doesn't surface the interrupt until the run has actually paused (not just when the event fires mid-stream).
+  * `onRunStartedEvent` clears any stale pending state, so kicking off a new turn always starts from a clean slate.
+  * `onRunFailed` drops the staged event so a transport hiccup doesn't leave the UI stuck showing a picker for a run that never paused.
+
+
+
+The same panel, built on the `useHeadlessInterrupt` hook from the snippet:
+
+Copy Text
+    
+    
+    // SLOTS is the list from the previous sample.
     function HeadlessInterruptPanelRaw() {
       const { copilotkit } = useCopilotKit();
       const { agent } = useAgent({ agentId: "interrupt-headless" });
@@ -313,9 +365,8 @@ If you need full control over the subscription (e.g. for a custom `useHeadlessIn
       return <button onClick={() => kickOff("Book a call with sales.")}>Book call</button>;
     }
 
-## Going further#
+How is this guide?
 
-  * [Tool-based HITL with `useHumanInTheLoop`](https://docs.copilotkit.ai/langgraph-typescript/human-in-the-loop/human-in-the-loop) — for LLM-initiated pauses where the model decides on the fly to ask the user, rather than the runtime forcing the pause itself.
-  * [`useInterrupt`](https://docs.copilotkit.ai/langgraph-typescript/human-in-the-loop/headless/useInterrupt) — the render-prop version of this page, with `enabled` gating and `handler` preprocessing.
+GoodBad
 
-
+[Previous PagePausing the Agent for Input](https://docs.copilotkit.ai/langgraph-typescript/human-in-the-loop/useInterrupt)[Next PageGoverned Action Approval UI](https://docs.copilotkit.ai/langgraph-typescript/human-in-the-loop/governed-actions)

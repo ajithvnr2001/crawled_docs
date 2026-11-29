@@ -1,10 +1,7 @@
 {
   "url": "https://docs.copilotkit.ai/pydantic-ai/human-in-the-loop/",
   "file": "pydantic-ai/human-in-the-loop.md",
-  "title": "Human-in-the-Loop",
+  "title": "HITL Overview",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-08T09:24:05.930803+00:00",
-  "html_len": 213564,
-  "md_len": 6813,
-  "depth": 0
+  "fetched_at": "2026-11-29T11:45:56.489175+00:00"
 }

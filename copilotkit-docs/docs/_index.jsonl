@@ -1335,7 +1335,7 @@
 {"url": "https://docs.copilotkit.ai/intelligence/threads-explained/", "file": "intelligence/threads-explained.md", "title": "AG-UI Streams & Framework Threads", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/langgraph-fastapi/advanced/disabling-state-streaming/", "file": "langgraph-fastapi/advanced/disabling-state-streaming.md", "title": "Disabling state streaming", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/intelligence/standalone-collector/", "file": "intelligence/standalone-collector.md", "title": "Standalone collector", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/langgraph-fastapi/", "file": "langgraph-fastapi.md", "title": "Introduction", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/langgraph-fastapi/", "file": "langgraph-fastapi.md", "title": "LangGraph", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/langgraph-fastapi/advanced/emit-api-hook-mapping/", "file": "langgraph-fastapi/advanced/emit-api-hook-mapping.md", "title": "Connecting Backend Emit APIs to Frontend Hooks", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/intelligence/self-hosting/", "file": "intelligence/self-hosting.md", "title": "Self-host CopilotKit Intelligence", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/langgraph-fastapi/advanced/persistence/message-persistence/", "file": "langgraph-fastapi/advanced/persistence/message-persistence.md", "title": "Message Persistence", "method": "scrapling+scrapegraph"}
@@ -1539,7 +1539,7 @@
 {"url": "https://docs.copilotkit.ai/langgraph-fastapi/whats-new/generative-ui-spec-support/", "file": "langgraph-fastapi/whats-new/generative-ui-spec-support.md", "title": "Generative UI Spec Support", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/langgraph-fastapi/whats-new/langgraph-deep-agents/", "file": "langgraph-fastapi/whats-new/langgraph-deep-agents.md", "title": "LangGraph Deep Agents in CopilotKit", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/langgraph-fastapi/whats-new/v1-50/", "file": "langgraph-fastapi/whats-new/v1-50.md", "title": "CopilotKit v1.50", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/langgraph-python/", "file": "langgraph-python.md", "title": "Introduction", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/langgraph-python/", "file": "langgraph-python.md", "title": "LangGraph", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/langgraph-python/advanced/persistence/loading-agent-state/", "file": "langgraph-python/advanced/persistence/loading-agent-state.md", "title": "Loading Agent State", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/langgraph-python/advanced/emit-messages/", "file": "langgraph-python/advanced/emit-messages.md", "title": "Manually emitting messages", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/langgraph-python/advanced/disabling-state-streaming/", "file": "langgraph-python/advanced/disabling-state-streaming.md", "title": "Disabling state streaming", "method": "scrapling+scrapegraph"}
@@ -1549,7 +1549,7 @@
 {"url": "https://docs.copilotkit.ai/langgraph-python/agent-config/", "file": "langgraph-python/agent-config.md", "title": "Agent Config", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/langgraph-python/advanced/persistence/loading-message-history/", "file": "langgraph-python/advanced/persistence/loading-message-history.md", "title": "Threads", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/langgraph-python/ag-ui/", "file": "langgraph-python/ag-ui.md", "title": "AG-UI", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/langgraph-python/agent-app-context/", "file": "langgraph-python/agent-app-context.md", "title": "Readables", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/langgraph-python/agent-app-context/", "file": "langgraph-python/agent-app-context.md", "title": "Agent App Context", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/langgraph-python/advanced/persistence/message-persistence/", "file": "langgraph-python/advanced/persistence/message-persistence.md", "title": "Message Persistence", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/langgraph-python/agentic-chat-ui/", "file": "langgraph-python/agentic-chat-ui.md", "title": "Chat Components", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/langgraph-python/agent-spec/human-in-the-loop/", "file": "langgraph-python/agent-spec/human-in-the-loop.md", "title": "Human-in-the-Loop", "method": "scrapling+scrapegraph"}
@@ -1738,7 +1738,7 @@
 {"url": "https://docs.copilotkit.ai/langgraph-python/vs-code-extension/", "file": "langgraph-python/vs-code-extension.md", "title": "VS Code Extension", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/langgraph-python/webmcp/", "file": "langgraph-python/webmcp.md", "title": "WebMCP", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/langgraph-python/voice/", "file": "langgraph-python/voice.md", "title": "Voice", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/langgraph-typescript/", "file": "langgraph-typescript.md", "title": "Introduction", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/langgraph-typescript/", "file": "langgraph-typescript.md", "title": "LangGraph", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/langgraph-python/whats-new/mcp-apps-support/", "file": "langgraph-python/whats-new/mcp-apps-support.md", "title": "Full MCP Apps Support", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/langgraph-python/whats-new/generative-ui-spec-support/", "file": "langgraph-python/whats-new/generative-ui-spec-support.md", "title": "Generative UI Spec Support", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/langgraph-python/whats-new/langgraph-deep-agents/", "file": "langgraph-python/whats-new/langgraph-deep-agents.md", "title": "LangGraph Deep Agents in CopilotKit", "method": "scrapling+scrapegraph"}
@@ -2022,7 +2022,7 @@
 {"url": "https://docs.copilotkit.ai/llamaindex/generative-ui/tool-rendering/", "file": "llamaindex/generative-ui/tool-rendering.md", "title": "Tool Rendering", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/llamaindex/generative-ui/state-rendering/", "file": "llamaindex/generative-ui/state-rendering.md", "title": "State Rendering", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/llamaindex/human-in-the-loop/headless/", "file": "llamaindex/human-in-the-loop/headless.md", "title": "Headless Interrupts", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/llamaindex/human-in-the-loop/", "file": "llamaindex/human-in-the-loop.md", "title": "Human-in-the-Loop", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/llamaindex/human-in-the-loop/", "file": "llamaindex/human-in-the-loop.md", "title": "HITL Overview", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/llamaindex/headless/", "file": "llamaindex/headless.md", "title": "Headless UI", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/llamaindex/human-in-the-loop/useInterrupt/", "file": "llamaindex/human-in-the-loop/useInterrupt.md", "title": "Pausing the Agent for Input", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/llamaindex/human-in-the-loop/governed-actions/", "file": "llamaindex/human-in-the-loop/governed-actions.md", "title": "Governed Action Approval UI", "method": "scrapling+scrapegraph"}
@@ -2075,7 +2075,7 @@
 {"url": "https://docs.copilotkit.ai/llamaindex/shared-state/streaming/", "file": "llamaindex/shared-state/streaming.md", "title": "State Streaming", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/llamaindex/threads-import/", "file": "llamaindex/threads-import.md", "title": "Add AG-UI Streams to Existing Threads", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/llamaindex/shared-state/state-inputs-outputs/", "file": "llamaindex/shared-state/state-inputs-outputs.md", "title": "Workflow Execution", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/llamaindex/shared-state/workflow-execution/", "file": "llamaindex/shared-state/workflow-execution.md", "title": "Workflow Execution", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/llamaindex/shared-state/workflow-execution/", "file": "llamaindex/shared-state/workflow-execution.md", "title": "State Inputs and Outputs", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/llamaindex/threads-lifecycle/", "file": "llamaindex/threads-lifecycle.md", "title": "Thread & History Lifecycle", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/llamaindex/threads/", "file": "llamaindex/threads.md", "title": "AG-UI Streams", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/llamaindex/troubleshooting/common-issues/", "file": "llamaindex/troubleshooting/common-issues.md", "title": "Common Copilot Issues", "method": "scrapling+scrapegraph"}
@@ -2188,7 +2188,7 @@
 {"url": "https://docs.copilotkit.ai/mastra/generative-ui/tool-rendering/", "file": "mastra/generative-ui/tool-rendering.md", "title": "Tool Rendering", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/mastra/generative-ui/tool-based/", "file": "mastra/generative-ui/tool-based.md", "title": "Tool Rendering", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/mastra/headless-threads/", "file": "mastra/headless-threads.md", "title": "Headless Threads", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/mastra/human-in-the-loop/", "file": "mastra/human-in-the-loop.md", "title": "Human-in-the-Loop", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/mastra/human-in-the-loop/", "file": "mastra/human-in-the-loop.md", "title": "HITL Overview", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/mastra/human-in-the-loop/tool-based/", "file": "mastra/human-in-the-loop/tool-based.md", "title": "Tool-based", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/mastra/human-in-the-loop/interrupt-flow/", "file": "mastra/human-in-the-loop/interrupt-flow.md", "title": "Interrupts (Not Supported)", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/mastra/human-in-the-loop/useInterrupt/", "file": "mastra/human-in-the-loop/useInterrupt.md", "title": "Pausing the Agent for Input", "method": "scrapling+scrapegraph"}
@@ -2356,7 +2356,7 @@
 {"url": "https://docs.copilotkit.ai/ms-agent-dotnet/generative-ui/json-render/", "file": "ms-agent-dotnet/generative-ui/json-render.md", "title": "JSON Render", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/ms-agent-dotnet/generative-ui/your-components/display-only/", "file": "ms-agent-dotnet/generative-ui/your-components/display-only.md", "title": "Display-only", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/ms-agent-dotnet/generative-ui/tool-rendering/", "file": "ms-agent-dotnet/generative-ui/tool-rendering.md", "title": "Tool Rendering", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/ms-agent-dotnet/human-in-the-loop/", "file": "ms-agent-dotnet/human-in-the-loop.md", "title": "Human-in-the-Loop", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/ms-agent-dotnet/human-in-the-loop/", "file": "ms-agent-dotnet/human-in-the-loop.md", "title": "HITL Overview", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/ms-agent-dotnet/generative-ui/your-components/interactive/", "file": "ms-agent-dotnet/generative-ui/your-components/interactive.md", "title": "Interactive", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/ms-agent-dotnet/headless/", "file": "ms-agent-dotnet/headless.md", "title": "Headless UI", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/ms-agent-dotnet/human-in-the-loop/headless/", "file": "ms-agent-dotnet/human-in-the-loop/headless.md", "title": "Headless Interrupts", "method": "scrapling+scrapegraph"}
@@ -2612,7 +2612,7 @@
 {"url": "https://docs.copilotkit.ai/ms-agent-python/agent-config/", "file": "ms-agent-python/agent-config.md", "title": "Agent Config", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/ms-agent-python/agent-spec/langgraph/", "file": "ms-agent-python/agent-spec/langgraph.md", "title": "Agent Spec LangGraph Integration with AG-UI", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/ms-agent-python/agent-spec/human-in-the-loop/", "file": "ms-agent-python/agent-spec/human-in-the-loop.md", "title": "Human-in-the-Loop", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/ms-agent-python/agent-app-context/", "file": "ms-agent-python/agent-app-context.md", "title": "Readables", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/ms-agent-python/agent-app-context/", "file": "ms-agent-python/agent-app-context.md", "title": "Agent App Context", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/ms-agent-python/agent-spec/quickstart/", "file": "ms-agent-python/agent-spec/quickstart.md", "title": "Quickstart", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/ms-agent-python/agentic-protocols/ag-ui/", "file": "ms-agent-python/agentic-protocols/ag-ui.md", "title": "AG-UI", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/ms-agent-python/agent-spec/wayflow/", "file": "ms-agent-python/agent-spec/wayflow.md", "title": "Agent Spec WayFlow Integration with AG-UI", "method": "scrapling+scrapegraph"}
@@ -2684,7 +2684,7 @@
 {"url": "https://docs.copilotkit.ai/ms-agent-python/headless-threads/", "file": "ms-agent-python/headless-threads.md", "title": "Headless Threads", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/ms-agent-python/generative-ui/state-rendering/", "file": "ms-agent-python/generative-ui/state-rendering.md", "title": "State Rendering", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/ms-agent-python/human-in-the-loop/headless/", "file": "ms-agent-python/human-in-the-loop/headless.md", "title": "Headless Interrupts", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/ms-agent-python/human-in-the-loop/", "file": "ms-agent-python/human-in-the-loop.md", "title": "Human-in-the-Loop", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/ms-agent-python/human-in-the-loop/", "file": "ms-agent-python/human-in-the-loop.md", "title": "HITL Overview", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/ms-agent-python/headless/", "file": "ms-agent-python/headless.md", "title": "Headless UI", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/ms-agent-python/human-in-the-loop/interrupt-flow/", "file": "ms-agent-python/human-in-the-loop/interrupt-flow.md", "title": "Interrupt-based", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/ms-agent-python/human-in-the-loop/tool-based/", "file": "ms-agent-python/human-in-the-loop/tool-based.md", "title": "Tool-based", "method": "scrapling+scrapegraph"}
@@ -2854,7 +2854,7 @@
 {"url": "https://docs.copilotkit.ai/pydantic-ai/generative-ui/your-components/interactive/", "file": "pydantic-ai/generative-ui/your-components/interactive.md", "title": "Interactive", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/pydantic-ai/headless/", "file": "pydantic-ai/headless.md", "title": "Headless UI", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/pydantic-ai/human-in-the-loop/agent/", "file": "pydantic-ai/human-in-the-loop/agent.md", "title": "Pydantic AI Agents", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/pydantic-ai/human-in-the-loop/", "file": "pydantic-ai/human-in-the-loop.md", "title": "Human-in-the-Loop", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/pydantic-ai/human-in-the-loop/", "file": "pydantic-ai/human-in-the-loop.md", "title": "HITL Overview", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/pydantic-ai/human-in-the-loop/governed-actions/", "file": "pydantic-ai/human-in-the-loop/governed-actions.md", "title": "Governed Action Approval UI", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/pydantic-ai/headless-threads/", "file": "pydantic-ai/headless-threads.md", "title": "Headless Threads", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/pydantic-ai/human-in-the-loop/headless/", "file": "pydantic-ai/human-in-the-loop/headless.md", "title": "Headless Interrupts", "method": "scrapling+scrapegraph"}
