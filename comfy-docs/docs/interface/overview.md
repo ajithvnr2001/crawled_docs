@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/interface/overview/
 title: ComfyUI Interface Overview: Sidebar, Canvas, and Panels - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-23T19:03:23.457815+00:00
+fetched_at: 2026-11-29T16:04:39.021905+00:00
 ---
 
 # ComfyUI Interface Overview: Sidebar, Canvas, and Panels - ComfyUI
@@ -59,6 +59,10 @@ ComfyUI supports English, Chinese, Russian, French, Japanese, and Korean. Open *
 ### Left sidebar
 
 The left rail icons, top to bottom. **Job History** appears at the top only when `Comfy.Queue.QPOV2` is enabled: ![Left sidebar icon order: Job History \(when enabled\), Assets, Nodes, Models, Workflows, Apps](https://mintcdn.com/dripart/svxMC8DHZXobTT5E/images/interface/overview/sidebar_order.png?fit=max&auto=format&n=svxMC8DHZXobTT5E&q=85&s=660e8ca23ca81dbf9a3daf5c8a518f0d)
+
+## Comfy Menu
+
+File, Edit, View, and Help entries, plus the memory cleanup commands
 
 ## Assets
 
@@ -191,4 +195,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/interface/overview.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/interface/overview)
 
-[Dependencies](https://docs.comfy.org/basic-concepts/dependencies)[Assets](https://docs.comfy.org/interface/assets)
+[Dependencies](https://docs.comfy.org/basic-concepts/dependencies)[Comfy Menu](https://docs.comfy.org/interface/comfy-menu)

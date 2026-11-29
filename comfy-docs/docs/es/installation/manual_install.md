@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/installation/manual_install/
 title: Instalar ComfyUI manualmente (Windows, macOS, Linux) - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-03T14:55:26.809906+00:00
+fetched_at: 2026-11-29T16:04:47.253778+00:00
 ---
 
 # Instalar ComfyUI manualmente (Windows, macOS, Linux) - ComfyUI
@@ -45,11 +45,7 @@ La instalación de ComfyUI se divide principalmente en varios pasos:
 
 También puedes consultar [ComfyUI CLI](https://docs.comfy.org/es/comfy-cli/getting-started) para instalar ComfyUI. Es una herramienta de línea de comandos que permite instalar ComfyUI y administrar sus dependencias fácilmente.
 
-## 
-
-​
-
-Crear un entorno virtual
+## Crear un entorno virtual
 
 Los entornos virtuales independientes son necesarios porque las dependencias de ComfyUI pueden entrar en conflicto con otras dependencias del sistema, y también permiten evitar contaminar el entorno de Python a nivel de sistema.
 
@@ -60,11 +56,7 @@ Los entornos virtuales independientes son necesarios porque las dependencias de 
     conda activate comfyenv
     
 
-## 
-
-​
-
-Clona el repositorio de código de ComfyUI
+## Clona el repositorio de código de ComfyUI
 
 Asegúrate de tener [Git](https://git-scm.com/downloads) instalado en tu sistema. Primero abre la terminal (línea de comandos) y luego clona el repositorio.
 
@@ -87,11 +79,7 @@ Abre la [aplicación Terminal](https://support.apple.com/guide/terminal/open-or-
     git clone https://github.com/Comfy-Org/ComfyUI.git
     
 
-## 
-
-​
-
-Instala las dependencias de GPU y de ComfyUI
+## Instala las dependencias de GPU y de ComfyUI
 
 1
 
@@ -190,11 +178,7 @@ Ejecuta `python main.py --help` para ver la ayuda integrada, o consulta la [Refe
 
 Para la configuración avanzada del servidor (puerto personalizado, acceso a la LAN, modos de VRAM y más), consulta la [referencia de flags de inicio](https://docs.comfy.org/es/development/comfyui-server/startup-flags).
 
-## 
-
-​
-
-Cómo actualizar ComfyUI
+## Cómo actualizar ComfyUI
 
 1
 
@@ -219,11 +203,7 @@ Debes asegurarte de que el entorno de Python actual sea el entorno virtual de Co
         pip install -r requirements.txt
     
 
-## 
-
-​
-
-Agregar rutas de modelos adicionales
+## Agregar rutas de modelos adicionales
 
 Si quieres gestionar tus archivos de modelo fuera de `ComfyUI/models`, puede que tengas alguno de estos motivos:
 
@@ -233,11 +213,7 @@ Si quieres gestionar tus archivos de modelo fuera de `ComfyUI/models`, puede que
 
 Ofrecemos una forma de agregar rutas de búsqueda de modelos adicionales mediante el archivo de configuración `extra_model_paths.yaml`.
 
-### 
-
-​
-
-Abrir el archivo de configuración
+### Abrir el archivo de configuración
 
   * Instalación portable/manual
 
@@ -254,7 +230,7 @@ En el caso de las versiones de ComfyUI como la [portable](https://docs.comfy.org
 
 Cópialo y cámbiale el nombre a `extra_model_paths.yaml` para usarlo. Déjalo en el directorio raíz de ComfyUI, en `ComfyUI/extra_model_paths.yaml`. También puedes encontrar el archivo de ejemplo de configuración [aquí](https://github.com/Comfy-Org/ComfyUI/blob/master/extra_model_paths.yaml.example)
 
-Si usas la aplicación [Comfy Desktop](https://docs.comfy.org/es/installation/desktop/windows), haz clic en el menú de la cápsula en la parte superior de la aplicación de escritorio, luego abre la pestaña **Almacenamiento** y agrega allí tus directorios de modelos. La cápsula solo existe en la aplicación de escritorio, no cuando ComfyUI se ejecuta en el navegador.![Menú de la cápsula de Comfy Desktop: pestaña Almacenamiento con la configuración de directorios de modelos](https://mintcdn.com/dripart/p_8CHAm1Eb5_A3Ke/images/concepts/models_desktop_storage_tab.png?fit=max&auto=format&n=p_8CHAm1Eb5_A3Ke&q=85&s=423692fae08989a704da0a4c2143ef3b)O ábrelo directamente en:
+Si usas la aplicación [Comfy Desktop](https://docs.comfy.org/es/installation/desktop/overview#instalar-comfy-desktop-para-tu-sistema-operativo), haz clic en el menú de la cápsula en la parte superior de la aplicación de escritorio, luego abre la pestaña **Almacenamiento** y agrega allí tus directorios de modelos. La cápsula solo existe en la aplicación de escritorio, no cuando ComfyUI se ejecuta en el navegador.![Menú de la cápsula de Comfy Desktop: pestaña Almacenamiento con la configuración de directorios de modelos](https://mintcdn.com/dripart/p_8CHAm1Eb5_A3Ke/images/concepts/models_desktop_storage_tab.png?fit=max&auto=format&n=p_8CHAm1Eb5_A3Ke&q=85&s=423692fae08989a704da0a4c2143ef3b)O ábrelo directamente en:
 
   * Windows
 
@@ -275,11 +251,7 @@ Debes mantener el archivo en el mismo directorio, no muevas estos archivos a otr
 
 Si el archivo no existe, puedes crearlo tú mismo con cualquier editor de texto.
 
-### 
-
-​
-
-Estructura de ejemplo
+### Estructura de ejemplo
 
 Supongamos que quieres agregar las siguientes rutas de modelos a ComfyUI:
     
@@ -393,11 +365,7 @@ Por ejemplo, si tu WebUI está en `D:\stable-diffusion-webui\`, puedes modificar
         controlnet: models/ControlNet
     
 
-### 
-
-​
-
-Agregar rutas de nodos personalizados adicionales
+### Agregar rutas de nodos personalizados adicionales
 
 Además de agregar modelos externos, también puedes agregar rutas de nodos personalizados que no estén en la ruta predeterminada de ComfyUI.
 
@@ -410,19 +378,11 @@ Abajo hay un ejemplo de configuración simple (MacOS); modifícalo según tu sit
       custom_nodes: /Users/your_username/Documents/extra_custom_nodes
     
 
-## 
-
-​
-
-Preguntas frecuentes
+## Preguntas frecuentes
 
 **Docker:** ComfyUI no proporciona una imagen oficial de Docker. Si quieres ejecutar ComfyUI en un contenedor, puedes usar las imágenes mantenidas por la comunidad en [Docker Hub](https://hub.docker.com/search?q=comfyui). Estas imágenes **no están mantenidas oficialmente por Comfy-Org** y no cuentan con el soporte del equipo de ComfyUI. Úsalas bajo tu propio riesgo.
 
-### 
-
-​
-
-Cómo detener o salir de ComfyUI
+### Cómo detener o salir de ComfyUI
 
 Presiona **Ctrl+C** en la ventana de terminal donde se está ejecutando ComfyUI, o simplemente cierra la ventana de terminal.
 

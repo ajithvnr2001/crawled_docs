@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/changelog/
 title: Registro de cambios - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-22T15:07:52.628348+00:00
+fetched_at: 2026-11-29T16:04:39.581624+00:00
 ---
 
 # Registro de cambios - ComfyUI
@@ -13,6 +13,8 @@ fetched_at: 2026-11-22T15:07:52.628348+00:00
 
 Volver arriba
 
+  * v0.46.4
+  * v0.46.3
   * v0.46.2
   * v0.46.1
   * v0.46.0
@@ -178,6 +180,39 @@ Copiar páginaCopiar página
 Historial de ComfyUI: novedades, mejoras y correcciones de cada versión, actualizado a medida que se publican.
 
 Copiar páginaCopiar página
+
+v0.46.4
+
+28 de noviembre de 2026
+
+**Actualizaciones de nodos socios**
+
+  * [**MAGI-2**](https://github.com/Comfy-Org/ComfyUI/pull/18030): nodos Text to Video, Image to Video y Reference to Video a 1080p con audio nativo
+  * [**OpenAI ChatGPT**](https://github.com/Comfy-Org/ComfyUI/pull/17855): nuevo nodo con GPT-6.2 Astra y Sol, hasta 16 imágenes y esfuerzo de razonamiento por modelo; el nodo ChatGPT anterior y su nodo Advanced Options quedan obsoletos
+  * [**Tripo v2.5 eliminado**](https://github.com/Comfy-Org/ComfyUI/pull/18009): v2.5-20250123 se retira de las listas de modelos de geometría y textura; v3.1 y v3.0 se mantienen
+
+
+
+v0.46.3
+
+24 de noviembre de 2026
+
+**Actualizaciones de nodos de socios**
+
+  * [**Meshy N1 e Image to Relief**](https://github.com/Comfy-Org/ComfyUI/pull/17918): modelo de textura N1 a partir de hasta cuatro vistas de referencia, y un nodo Image to Relief que exporta GLB, STL, OBJ, FBX, USDZ o un mapa de profundidad
+  * [**Google Gemini 4 Neon**](https://github.com/Comfy-Org/ComfyUI/pull/17859): nueva opción de modelo en el nodo de texto de Gemini
+  * [**Nodos de decisión TypeSafe Jev**](https://github.com/Comfy-Org/ComfyUI/pull/17912): nodos Yes/No, Choice, Pick Image y Score
+  * [**ElevenLabs Sound Effects v3**](https://github.com/Comfy-Org/ComfyUI/pull/17875): `eleven_sfx_v3` es el nuevo modelo predeterminado y el texto está limitado a 450 caracteres
+  * [**Pruna P-Video-2 Pro**](https://github.com/Comfy-Org/ComfyUI/pull/17864): Reference to Video con hasta 12 referencias, además de un nodo Avatar controlado por un guion o un clip de audio
+  * [**HeyGen Voice 1.0 Instant Clone Text to Speech**](https://github.com/Comfy-Org/ComfyUI/pull/17887): nodo Text to Speech clonado a partir de una grabación de 10 segundos; el nodo Instant Clone queda obsoleto
+  * [**Anthropic Claude en Comfy Router**](https://github.com/Comfy-Org/ComfyUI/pull/17883): ahora usa el backend de Router, con límites de longitud para el prompt y el system prompt
+
+**Correcciones de errores**
+
+  * [**Subidas y cajas delimitadoras de Rodin**](https://github.com/Comfy-Org/ComfyUI/pull/17885): las imágenes RGBA ahora se suben, las cajas delimitadoras de Gen-2.5 se envían por caja y el límite del prompt es de 1,024 caracteres
+  * [**Tareas fallidas de Rodin**](https://github.com/Comfy-Org/ComfyUI/pull/17882): las tareas con error ahora devuelven failed en lugar de lanzar una excepción
+
+
 
 v0.46.2
 

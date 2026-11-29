@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/troubleshooting/overview/
 title: C\u00f3mo solucionar problemas de ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-03T14:55:28.353242+00:00
+fetched_at: 2026-11-29T16:04:46.797449+00:00
 ---
 
 # Cómo solucionar problemas de ComfyUI - ComfyUI
@@ -61,19 +61,11 @@ Recibimos muchos comentarios sobre problemas y hemos notado que la mayoría de l
 
 Consulta cómo solucionar los problemas causados por nodos personalizados.
 
-## 
-
-​
-
-Problemas comunes y soluciones rápidas
+## Problemas comunes y soluciones rápidas
 
 Antes de entrar en la solución de problemas detallada, prueba estas soluciones habituales:
 
-### 
-
-​
-
-ComfyUI no inicia
+### ComfyUI no inicia
 
 **Síntomas:** la aplicación se cierra al iniciar, muestra una pantalla negra o no carga **Soluciones rápidas:**
 
@@ -82,11 +74,7 @@ ComfyUI no inicia
 
 
 
-### 
-
-​
-
-La generación falla o produce errores
+### La generación falla o produce errores
 
 **Síntomas:** aparece el diálogo “La ejecución del prompt falló” con el botón “Mostrar informe” y el flujo de trabajo deja de ejecutarse **Soluciones rápidas:**
 
@@ -97,11 +85,7 @@ La generación falla o produce errores
 
 
 
-### 
-
-​
-
-Rendimiento lento
+### Rendimiento lento
 
 **Síntomas:** tiempos de generación muy lentos, el sistema se congela, errores de memoria insuficiente **Soluciones rápidas:**
 
@@ -149,19 +133,11 @@ Para la gestión de memoria:
     python main.py --cache-classic   # Use the old style (aggressive) caching. 
     
 
-## 
+## Problemas específicos de instalación
 
-​
+### Problemas de la aplicación de escritorio
 
-Problemas específicos de instalación
-
-### 
-
-​
-
-Problemas de la aplicación de escritorio
-
-Para una guía completa de solución de problemas de instalación en escritorio, consulta la [Guía de instalación de escritorio](https://docs.comfy.org/es/installation/desktop/windows).
+Para una guía completa de solución de problemas de instalación en escritorio, consulta la [Guía de instalación de escritorio](https://docs.comfy.org/es/installation/desktop/overview#instalar-comfy-desktop-para-tu-sistema-operativo).
 
   * Windows
 
@@ -174,7 +150,7 @@ Para una guía completa de solución de problemas de instalación en escritorio,
 
   * **Dispositivo no compatible** : Comfy Desktop para Windows solo admite GPU NVIDIA con CUDA. Usa [ComfyUI Portable](https://docs.comfy.org/es/installation/comfyui_portable_windows) o la [instalación manual](https://docs.comfy.org/es/installation/manual_install) para otras GPU
   * **La instalación falla** : Ejecuta el instalador como administrador y asegúrate de tener al menos 15 GB de espacio en disco
-  * **Página de Mantenimiento** : Revisa las [Configuraciones de Espejo](https://docs.comfy.org/es/installation/desktop/usage/settings#avanzado) si fallan las descargas
+  * **Página de Mantenimiento** : Revisa las [Configuraciones de Espejo](https://docs.comfy.org/es/installation/desktop/usage/settings#advanced) si fallan las descargas
   * **Modelos faltantes** : Los modelos no se copian durante la migración, solo se vinculan. Verifica las rutas de los modelos
 
 
@@ -190,11 +166,7 @@ Para una guía completa de solución de problemas de instalación en escritorio,
 
 
 
-### 
-
-​
-
-Problemas de la instalación manual
+### Problemas de la instalación manual
 
 Es posible que la documentación esté un poco desactualizada. Si surge un problema, verifica manualmente si existe una versión estable más reciente de pytorch o de cualquiera de las librerías mencionadas. Consulta recursos como la [matriz de instalación de pytorch](https://pytorch.org/get-started/locally/) o el [sitio web de ROCm](https://rocm.docs.amd.com/projects/install-on-linux/en/develop/install/3rd-party/pytorch-install.html#using-a-wheels-package).
 
@@ -226,11 +198,7 @@ Es posible que la documentación esté un poco desactualizada. Si surge un probl
     pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/rocm7.2
     
 
-### 
-
-​
-
-Problemas específicos de Linux
+### Problemas específicos de Linux
 
 **Errores de LD_LIBRARY_PATH:** Síntomas comunes:
 
@@ -314,25 +282,13 @@ Problemas específicos de Linux
     python -c "import torch; print('CUDA available:', torch.cuda.is_available()); print('CUDA version:', torch.version.cuda)"
     
 
-## 
-
-​
-
-Problemas relacionados con los modelos
+## Problemas relacionados con los modelos
 
 Para un diagnóstico completo de problemas con modelos, incluidas las incompatibilidades de arquitectura, los modelos faltantes y los errores de carga, consulta la página dedicada [Problemas de modelos](https://docs.comfy.org/es/troubleshooting/model-issues).
 
-## 
+## Problemas de red y API
 
-​
-
-Problemas de red y API
-
-### 
-
-​
-
-Los nodos asociados no funcionan
+### Los nodos asociados no funcionan
 
 **Síntomas:** fallos en las llamadas a la API, errores de tiempo de espera, cuota excedida **Soluciones:**
 
@@ -343,11 +299,7 @@ Los nodos asociados no funcionan
 
 
 
-### 
-
-​
-
-Problemas de conexión
+### Problemas de conexión
 
 **Síntomas:** “No se pudo conectar al servidor”, errores de tiempo de espera **Soluciones:**
 
@@ -358,11 +310,7 @@ Problemas de conexión
 
 
 
-### 
-
-​
-
-Problemas del frontend
+### Problemas del frontend
 
 **“El paquete de frontend o de plantillas no está actualizado”:**
     
@@ -388,17 +336,9 @@ Problemas del frontend
 
 
 
-## 
+## Problemas específicos de hardware
 
-​
-
-Problemas específicos de hardware
-
-### 
-
-​
-
-Problemas con GPU NVIDIA
+### Problemas con GPU NVIDIA
 
 **Error “Torch not compiled with CUDA enabled”:**
     
@@ -446,11 +386,7 @@ Deshabilitar el backend SDPA de cuDNN mediante programación antes del inicio, p
 
 _Esta entrada se añadió en[PR #1491](https://github.com/Comfy-Org/docs/pull/1491)._
 
-### 
-
-​
-
-Problemas con GPU AMD
+### Problemas con GPU AMD
 
 **Soporte de ROCm (solo Linux):**
     
@@ -482,11 +418,7 @@ Problemas con GPU AMD
     PYTORCH_TUNABLEOP_ENABLED=1 python main.py
     
 
-### 
-
-​
-
-Problemas con Apple Silicon (M1/M2/M3)
+### Problemas con Apple Silicon (M1/M2/M3)
 
 Los pasos de esta sección se aplican a una instalación manual o desde el código fuente, donde ComfyUI se ejecuta en un entorno de Python que configuras tú mismo. Consulta [Requisitos del sistema](https://docs.comfy.org/es/installation/system_requirements) para conocer las versiones de Python compatibles y [Instalación manual](https://docs.comfy.org/es/installation/manual_install) para los pasos de configuración.**Comfy Desktop** en Apple Silicon no necesita una instalación separada de Python: la aplicación gestiona su propio entorno de Python para cada instancia. Consulta [Comfy Desktop para macOS](https://docs.comfy.org/es/installation/desktop/macos).
 
@@ -513,11 +445,7 @@ Los pasos de esta sección se aplican a una instalación manual o desde el códi
     python main.py --force-fp16 --cpu
     
 
-### 
-
-​
-
-Problemas con GPU Intel
+### Problemas con GPU Intel
 
 **Error “Torch not compiled with CUDA enabled”:** En las GPU Intel, este error significa que ComfyUI intentó usar CUDA porque el backend XPU no estaba disponible. No sigas los pasos de reinstalación de CUDA para NVIDIA indicados arriba. Las GPU Intel usan XPU, no CUDA. Comprueba si PyTorch puede detectar la GPU Intel:
     
@@ -552,33 +480,17 @@ Si imprime `True`, ComfyUI usa el backend XPU automáticamente. Si imprime `Fals
     pip install torch==2.3.1.post0+cxx11.abi torchvision==0.18.1.post0+cxx11.abi torchaudio==2.3.1.post0+cxx11.abi intel-extension-for-pytorch==2.3.110.post0+xpu --extra-index-url https://pytorch-extension.intel.com/release-whl/stable/xpu/us/
     
 
-## 
+## Preguntas frecuentes
 
-​
-
-Preguntas frecuentes
-
-### 
-
-​
-
-¿Cómo ejecuto ComfyUI con Docker?
+### ¿Cómo ejecuto ComfyUI con Docker?
 
 **Docker:** ComfyUI no proporciona una imagen oficial de Docker. Si quieres ejecutar ComfyUI en un contenedor, puedes usar las imágenes mantenidas por la comunidad en [Docker Hub](https://hub.docker.com/search?q=comfyui). Estas imágenes **no están mantenidas oficialmente por Comfy-Org** y no cuentan con el soporte del equipo de ComfyUI. Úsalas bajo tu propio riesgo.
 
 Para instalar localmente en Linux, sigue la [Guía de instalación manual](https://docs.comfy.org/es/installation/manual_install). Para usarlo en la nube, consulta [Comfy Cloud](https://docs.comfy.org/es/get_started/cloud).
 
-## 
+## Obtener ayuda y reportar errores
 
-​
-
-Obtener ayuda y reportar errores
-
-### 
-
-​
-
-Antes de reportar un error
+### Antes de reportar un error
 
   1. **Comprueba si es un problema conocido:**
      * Busca en los [Problemas de GitHub](https://github.com/Comfy-Org/ComfyUI/issues)
@@ -592,49 +504,25 @@ Antes de reportar un error
 
 
 
-### 
+### Cómo reportar errores de forma eficaz
 
-​
-
-Cómo reportar errores de forma eficaz
-
-#### 
-
-​
-
-Para problemas del núcleo de ComfyUI
+#### Para problemas del núcleo de ComfyUI
 
 **Dónde reportar:** [Problemas de GitHub](https://github.com/Comfy-Org/ComfyUI/issues)
 
-#### 
-
-​
-
-Para problemas de la aplicación de escritorio
+#### Para problemas de la aplicación de escritorio
 
 **Dónde reportar:** [Problemas de GitHub de Desktop](https://github.com/Comfy-Org/Comfy-Desktop/issues)
 
-#### 
-
-​
-
-Para problemas del frontend
+#### Para problemas del frontend
 
 **Dónde reportar:** [Problemas de GitHub del frontend](https://github.com/Comfy-Org/ComfyUI_frontend/issues)
 
-#### 
-
-​
-
-Para problemas de nodos personalizados
+#### Para problemas de nodos personalizados
 
 **Dónde reportar:** Contacta al desarrollador específico del nodo personalizado
 
-### 
-
-​
-
-Información requerida
+### Información requerida
 
 Al reportar cualquier problema, incluye:
 
@@ -735,11 +623,7 @@ Contexto adicional
 
 
 
-## 
-
-​
-
-Recursos de la comunidad
+## Recursos de la comunidad
 
   * **Foro oficial:** [forum.comfy.org](https://forum.comfy.org/)
   * **Discord:** [Servidor de Discord de ComfyUI](https://discord.com/invite/comfyorg)

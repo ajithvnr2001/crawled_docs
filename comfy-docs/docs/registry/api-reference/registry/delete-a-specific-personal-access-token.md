@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/registry/api-reference/registry/delete-a-specific-personal-access-token/
 title: Delete a specific personal access token - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-12T15:52:18.435996+00:00
+fetched_at: 2026-11-29T16:04:44.043144+00:00
 ---
 
 # Delete a specific personal access token - ComfyUI
@@ -293,8 +293,6 @@ cURL
 
 #### Authorizations
 
-​
-
 Authorization
 
 string
@@ -307,15 +305,11 @@ Bearer token authentication. Normally a Firebase or Cloud JWT. A 'comfyui-' pref
 
 #### Path Parameters
 
-​
-
 publisherId
 
 string
 
 required
-
-​
 
 tokenId
 

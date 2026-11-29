@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/interface/assets/
 title: Recursos - Biblioteca de recursos multimedia de ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T16:18:18.088573+00:00
+fetched_at: 2026-11-29T16:04:47.053720+00:00
 ---
 
 # Recursos - Biblioteca de recursos multimedia de ComfyUI - ComfyUI
@@ -37,7 +37,7 @@ Encuentra, previsualiza y gestiona las imágenes, videos, audio y archivos 3D qu
 
 Copiar páginaCopiar página
 
-El panel **Recursos** es la biblioteca de ComfyUI para los recursos multimedia que producen y consumen tus flujos de trabajo. Recopila cada archivo que guarda una ejecución y cada archivo que importas, para que puedas buscarlo, previsualizarlo, reutilizarlo en otro flujo de trabajo, descargarlo o eliminarlo sin salir del gráfico. El panel se abre desde la entrada **Recursos** de la barra lateral izquierda y lleva el título **Recursos multimedia**. La disponibilidad varía según la versión:
+El panel **Recursos** es la biblioteca de ComfyUI para los recursos multimedia que producen y consumen tus flujos de trabajo. Recopila cada archivo que guarda una ejecución y cada archivo que importas, para que puedas buscarlo, previsualizarlo, reutilizarlo en otro flujo de trabajo, descargarlo o eliminarlo sin salir del gráfico. El panel se abre desde la entrada **Recursos** de la barra lateral izquierda y lleva el título **Recursos multimedia**. En Comfy Desktop, la entrada **Recursos** de la barra lateral de la propia aplicación abre una página aparte que explora las salidas de todas tus compilaciones y de Comfy Cloud: consulta [Recursos de Comfy Desktop](https://docs.comfy.org/es/installation/desktop/usage/assets). La disponibilidad varía según la versión:
 
   * **Comfy Cloud** : el panel de Recursos está habilitado de forma predeterminada.
   * **ComfyUI autoalojado** : inicia el servidor con [`--enable-assets`](https://docs.comfy.org/es/development/comfyui-server/startup-flags) para activar el sistema de recursos. La opción requiere una conexión funcional a la base de datos, así que conserva la ubicación predeterminada de la base de datos o pasa `--database-url`. Sin la opción, el panel aún se abre, pero muestra archivos de las carpetas locales de historial y salida en lugar de la biblioteca de recursos.
@@ -144,4 +144,4 @@ SíNo
 
 [Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/interface/assets.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/interface/assets)
 
-[Resumen de la interfaz](https://docs.comfy.org/es/interface/overview)[Biblioteca de nodos](https://docs.comfy.org/es/interface/node-library)
+[Menú Comfy](https://docs.comfy.org/es/interface/comfy-menu)[Biblioteca de nodos](https://docs.comfy.org/es/interface/node-library)

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/tutorials/image/sensenova/sensenova-u1-6/
 title: SenseNova U1.6 en ComfyUI: texto a imagen y edici\u00f3n de im\u00e1genes - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-24T18:44:29.340927+00:00
+fetched_at: 2026-11-29T16:04:46.336173+00:00
 ---
 
 # SenseNova U1.6 en ComfyUI: texto a imagen y edición de imágenes - ComfyUI
@@ -47,7 +47,7 @@ Copiar páginaCopiar página
 
   * **Un backbone, dos direcciones** : el mismo modelo `mot` de 8B se encarga de interpretar y de renderizar, tanto en texto a imagen como en ediciones guiadas por una imagen de origen.
   * **Autocorrección autónoma** : el modelo compara su propia salida con el prompt y regenera, hasta 5 pasadas.
-  * **Dos modos de muestreo** : Turbo con el LoRA de 8 pasos a 8 pasos y CFG 1.0, o Quality sin el LoRA a 50 pasos y CFG 4.0.
+  * **Dos modos de muestreo** : Turbo con el LoRA de 8 pasos (8 pasos, CFG 1.0), o Quality sin el LoRA a 50 pasos y CFG 4.0.
   * **Estética más fina, expresión más rica** : **10% de mejora en calidad estética global frente a U1.5** en evaluaciones subjetivas, con modelos de recompensa estética entrenados por separado para retratos y escenas fotorrealistas, obra artística e infografías.
   * **Reflexión autónoma** : en tareas densas de infografía de UltraTextBench, el bucle de autocorrección logra una **mejora relativa media del 7% sobre la generación de una sola pasada**.
   * **Reescritura de prompt PE opcional** : un codificador de texto PE Qwen Image 2.1 expande un prompt corto en una descripción visual completa y rellena el texto exacto que aparece en la imagen.
@@ -63,33 +63,33 @@ Ambas plantillas requieren ComfyUI 0.46.0 o una versión posterior.
 
 ## Muestras
 
-Seis ejemplos oficiales de SenseNova, que cubren las direcciones creativas a las que apunta el modelo; no son resultados generados con estos flujos de trabajo. La propuesta oficial combina dos objetivos: expresión visual creativa y autocorrección nativa, para entregar belleza y precisión a la vez.
+Seis ejemplos oficiales de SenseNova que cubren las direcciones creativas a las que apunta el modelo: los publica el equipo de SenseNova, no los generan estos flujos de trabajo. El equipo plantea el modelo en torno a dos objetivos a la vez, la expresión visual creativa y la autocorrección nativa, de modo que la precisión y la belleza vayan juntas.
 
 ### Fotografía, ilustración y pósteres
 
-![Obturación lenta: el sujeto queda nítido y la multitud se estira.](https://mintcdn.com/dripart/0MQZqNdYRIECbRVF/images/tutorial/image/sensenova/sensenova-u1-6/case-slow-shutter.webp?fit=max&auto=format&n=0MQZqNdYRIECbRVF&q=85&s=e3f928499b6cdfb6b866f3fbe5042c3b)
+![Obturación lenta: el sujeto queda nítido mientras la multitud se desdibuja a su paso.](https://mintcdn.com/dripart/0MQZqNdYRIECbRVF/images/tutorial/image/sensenova/sensenova-u1-6/case-slow-shutter.webp?fit=max&auto=format&n=0MQZqNdYRIECbRVF&q=85&s=e3f928499b6cdfb6b866f3fbe5042c3b)
 
-Obturación lenta: el sujeto queda nítido y la multitud se estira.
+Obturación lenta: el sujeto queda nítido mientras la multitud se desdibuja a su paso.
 
-![Foto de producto de alta velocidad: una jarra suspendida con su salpicadura.](https://mintcdn.com/dripart/0MQZqNdYRIECbRVF/images/tutorial/image/sensenova/sensenova-u1-6/case-glass-mug.webp?fit=max&auto=format&n=0MQZqNdYRIECbRVF&q=85&s=6a5960442733eb4c41a825c47660f02d)
+![Foto de producto de alta velocidad: una jarra de vidrio congelada en el aire con su salpicadura.](https://mintcdn.com/dripart/0MQZqNdYRIECbRVF/images/tutorial/image/sensenova/sensenova-u1-6/case-glass-mug.webp?fit=max&auto=format&n=0MQZqNdYRIECbRVF&q=85&s=6a5960442733eb4c41a825c47660f02d)
 
-Foto de producto de alta velocidad: una jarra suspendida con su salpicadura.
+Foto de producto de alta velocidad: una jarra de vidrio congelada en el aire con su salpicadura.
 
 ![Ilustración: una niña de azul entre flores y gatos.](https://mintcdn.com/dripart/0MQZqNdYRIECbRVF/images/tutorial/image/sensenova/sensenova-u1-6/case-blue-girl.webp?fit=max&auto=format&n=0MQZqNdYRIECbRVF&q=85&s=2c0eeb7171e1d772fbb8470a6e0f35a0)
 
 Ilustración: una niña de azul entre flores y gatos.
 
-![Ilustración: montañas brumosas bajo luz naranja.](https://mintcdn.com/dripart/0MQZqNdYRIECbRVF/images/tutorial/image/sensenova/sensenova-u1-6/case-orange-mountains.webp?fit=max&auto=format&n=0MQZqNdYRIECbRVF&q=85&s=b83c457b55cb66443204095befbe1bd4)
+![Ilustración: montañas brumosas bajo una luz naranja.](https://mintcdn.com/dripart/0MQZqNdYRIECbRVF/images/tutorial/image/sensenova/sensenova-u1-6/case-orange-mountains.webp?fit=max&auto=format&n=0MQZqNdYRIECbRVF&q=85&s=b83c457b55cb66443204095befbe1bd4)
 
-Ilustración: montañas brumosas bajo luz naranja.
+Ilustración: montañas brumosas bajo una luz naranja.
 
 ![Póster con tipografía de titular: «Tasty ideas. Fresh design.»](https://mintcdn.com/dripart/0MQZqNdYRIECbRVF/images/tutorial/image/sensenova/sensenova-u1-6/case-tasty-ideas.webp?fit=max&auto=format&n=0MQZqNdYRIECbRVF&q=85&s=f11375c552eb2f3809903573d6fb9e8f)
 
 Póster con tipografía de titular: «Tasty ideas. Fresh design.»
 
-![Póster: festival de moda Y2K, tipografía de bloques de píxeles sobre un set plano.](https://mintcdn.com/dripart/0MQZqNdYRIECbRVF/images/tutorial/image/sensenova/sensenova-u1-6/case-y2k-poster.webp?fit=max&auto=format&n=0MQZqNdYRIECbRVF&q=85&s=04d9d37c49b5ae4f26df7e03be574460)
+![Póster: festival de moda Y2K, tipografía en bloques de píxeles sobre una escena de estudio plana.](https://mintcdn.com/dripart/0MQZqNdYRIECbRVF/images/tutorial/image/sensenova/sensenova-u1-6/case-y2k-poster.webp?fit=max&auto=format&n=0MQZqNdYRIECbRVF&q=85&s=04d9d37c49b5ae4f26df7e03be574460)
 
-Póster: festival de moda Y2K, tipografía de bloques de píxeles sobre un set plano.
+Póster: festival de moda Y2K, tipografía en bloques de píxeles sobre una escena de estudio plana.
 
 ## La autocorrección en la práctica
 
@@ -177,7 +177,7 @@ Los interruptores del lienzo seleccionan el pipeline, el LoRA Turbo y los valore
 
   * [sensenova_u1.6_8b_mot_8step_lora_bf16.safetensors](https://huggingface.co/Comfy-Org/SenseNova-U1/resolve/main/loras/sensenova_u1.6_8b_mot_8step_lora_bf16.safetensors)
 
-**Codificador de texto (PE)**
+**Codificador de texto (PE opcional)**
 
   * [qwen3.5_9b_qwen_image_2.1_pe_t2i.int8_convrot.safetensors](https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/text_encoders/qwen3.5_9b_qwen_image_2.1_pe_t2i.int8_convrot.safetensors) (8.82 GB)
 
@@ -211,7 +211,7 @@ Modo| Pasos| CFG
 #### Consejos de prompting
 
   * Pon entre comillas cada palabra que deba aparecer en la imagen. El texto entrecomillado se renderiza tal cual, y el texto sin comillas es donde surgen los errores.
-  * Con PE desactivado, escribes tú la descripción visual completa. Una petición de una línea no aprovecha la tipografía ni las dotes de maquetación del modelo.
+  * Con PE desactivado, escribes tú la descripción visual completa. Una solicitud de una línea no aprovecha la tipografía ni las dotes de maquetación del modelo.
 
 
 
@@ -219,7 +219,7 @@ Modo| Pasos| CFG
 
 ### SenseNova U1.6: Image Edit
 
-Edita una foto adjuntándola como referencia y describiendo el cambio. El mismo backbone de 8B lee la imagen de origen, la reelabora y devuelve la edición con la resolución y la relación de aspecto de la propia imagen de origen. ![Vista previa del flujo de trabajo de edición de imágenes de SenseNova U1.6](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/image_sensenova_u16_image_edit-1.webp)
+Para editar una foto, adjúntala como referencia y describe el cambio. El mismo backbone de 8B lee la imagen de origen, la reelabora y devuelve la edición con la resolución y la relación de aspecto de la propia imagen de origen. ![Vista previa del flujo de trabajo de edición de imágenes de SenseNova U1.6](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/image_sensenova_u16_image_edit-1.webp)
 
 ## Ejecutar en Comfy Cloud
 
@@ -255,7 +255,7 @@ Después de actualizar ComfyUI, abre la plantilla desde la Biblioteca de plantil
 
   * [sensenova_u1.6_8b_mot_8step_lora_bf16.safetensors](https://huggingface.co/Comfy-Org/SenseNova-U1/resolve/main/loras/sensenova_u1.6_8b_mot_8step_lora_bf16.safetensors)
 
-**Codificador de texto (PE, edición de imágenes)**
+**Codificador de texto (PE opcional, edición de imágenes)**
 
   * [qwen3.5_9b_qwen_image_2.1_pe_i2i.int8_convrot.safetensors](https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/text_encoders/qwen3.5_9b_qwen_image_2.1_pe_i2i.int8_convrot.safetensors) (8.82 GB)
 
@@ -282,13 +282,13 @@ Modo| Pasos| CFG
   * **Turbo Mode?** carga u omite el LoRA de 8 pasos. Déjalo activo mientras iteras y desactívalo para obtener la máxima fidelidad de texto y detalle fino.
   * **Self-Correction** añade el bucle de editar, revisar y refinar, que rinde más cuando la maqueta lleva texto.
   * **Enable PE** lee la imagen de origen junto con tu instrucción y la expande en un prompt de edición completo.
-  * **Imágenes de referencia** fijan el encuadre. El tamaño de salida sigue a la imagen de origen, así que recorta o redimensiona la referencia antes de encolar si necesitas otra forma.
+  * **Imágenes de referencia** fijan el encuadre. El tamaño de salida sigue a la imagen de origen, así que recorta o redimensiona la referencia antes de ponerla en cola si necesitas otra forma.
 
 
 
 #### Consejos de prompting
 
-  * Di qué cambiar y enumera qué debe permanecer igual. La identidad, el encuadre, la iluminación y el fondo son los detalles que conviene nombrar.
+  * Di qué quieres cambiar y enumera qué debe permanecer igual. La identidad, el encuadre, la iluminación y el fondo son los detalles que conviene nombrar.
   * Pon entre comillas cada palabra que deba aparecer en la imagen editada. El texto entrecomillado se renderiza tal cual.
   * Con PE desactivado, escribes tú la instrucción de edición completa, tanto el cambio como la lista de elementos que se conservan.
 
@@ -296,7 +296,7 @@ Modo| Pasos| CFG
 
 #### Edición multiturno
 
-Esta versión todavía no incluye edición multiturno. Cada ejecución aplica una sola instrucción sobre la imagen de referencia que cargas y el modelo no mantiene un historial de conversación entre ejecuciones. Más adelante podría llegar como LoRA o como una rama específica. Por ahora, encadena tú las ediciones: guarda el resultado, cárgalo como siguiente referencia y describe el cambio siguiente.
+Esta versión no incluye edición multiturno. Cada pasada es una sola instrucción aplicada a la imagen de referencia que cargas, y el modelo no mantiene un historial de conversación entre pasadas. Más adelante podría llegar una LoRA o una rama dedicada a la edición multiturno. Por ahora, encadena tú las ediciones: guarda el resultado, cárgalo como siguiente referencia y describe el cambio siguiente.
 
 ## Sobre el ampliador de prompts
 

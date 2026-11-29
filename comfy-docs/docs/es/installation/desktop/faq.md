@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/installation/desktop/faq/
 title: Preguntas frecuentes de Comfy Desktop - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-25T12:24:48.039599+00:00
+fetched_at: 2026-11-29T16:04:47.317822+00:00
 ---
 
 # Preguntas frecuentes de Comfy Desktop - ComfyUI
@@ -10,6 +10,8 @@ fetched_at: 2026-10-25T12:24:48.039599+00:00
 > Source: https://docs.comfy.org/es/installation/desktop/faq/
 
 ## En esta página
+
+Volver arriba
 
   * Preguntas generales
   * Instalación y configuración
@@ -29,11 +31,7 @@ Preguntas comunes y consejos para solucionar problemas en Comfy Desktop
 
 Copiar páginaCopiar página
 
-## 
-
-​
-
-Preguntas generales
+## Preguntas generales
 
 ¿Cuál es la diferencia entre Comfy Desktop y Legacy Desktop?
 
@@ -45,22 +43,18 @@ Sí. El código fuente está en [GitHub](https://github.com/Comfy-Org/Comfy-Desk
 
 ¿Comfy Desktop reemplaza la instalación Portable/Manual?
 
-Comfy Desktop es una de varias opciones de instalación. Aún puedes usar la instalación **Portable (Windows)** , la **Instalación manual** o **Comfy Cloud** según tus necesidades. Desktop es la opción RECOMENDADO para la mayoría de los usuarios por su facilidad de uso y funciones como las actualizaciones con un solo clic y la gestión de instantáneas.
+Comfy Desktop es una de varias opciones de instalación. Aún puedes usar la instalación **Portable (Windows)** , la **Instalación manual** o **Comfy Cloud** según tus necesidades. Desktop es la opción **recomendada** para la mayoría de los usuarios por su facilidad de uso y por funciones como las actualizaciones con un clic y la gestión de instantáneas.
 
 ¿Puedo desactivar las comprobaciones de actualizaciones?
 
 No. Comfy Desktop comprueba si hay una nueva versión poco después de iniciarse y luego cada 10 minutos, y esa comprobación no se puede desactivar. La única configuración de actualización es **Instalar automáticamente las actualizaciones de Desktop** en **Configuraciones de Escritorio → Actualizaciones** , y está activada de forma predeterminada.
 
-  * **Activada** : una nueva versión se descarga en segundo plano y se instala sin preguntar. La barra de título muestra **Descargando actualización…** mientras se descarga, y luego **Actualización de Desktop lista** cuando la actualización está lista para aplicarse.
-  * **Desactivada** : Comfy Desktop sigue comprobando y te avisa, pero deja de descargar por su cuenta. En su lugar, la barra de título muestra un indicador **Actualización de Desktop** , y al hacer clic en él se descarga la actualización y se ofrece reiniciar.
+  * **Activada** : una nueva versión se descarga en segundo plano y se instala sin preguntar. La barra de título muestra **Downloading update…** mientras se descarga, y luego **Desktop Update Ready** cuando la actualización está lista para aplicarse.
+  * **Desactivada** : la barra de título muestra **Desktop Update** y la tarjeta Updates muestra **Update … available**. La actualización se sigue descargando en segundo plano, pero no se instala sola — no se aplica al cerrar la app ni en el siguiente arranque. Cuando esté lista, haz clic en **Desktop Update Ready** y elige **Restart & Update**.
 
 La versión de ComfyUI dentro de una instancia se actualiza por separado. Usa la pestaña **Actualizar** de la instancia y elige allí el canal **Estable** o **Última en GitHub**.En Linux, el actualizador integrado no se aplica a las instalaciones con `.deb`. Descarga el nuevo paquete con el [enlace de descarga universal](https://dl.todesktop.com/241130tqe9q3y) e instálalo con `sudo apt install ./*.deb`.
 
-## 
-
-​
-
-Instalación y configuración
+## Instalación y configuración
 
 ¿Cuáles son los requisitos del sistema?
 
@@ -80,17 +74,13 @@ En **Windows** , la instalación independiente no requiere permisos de administr
 
 ¿Cómo descargo Comfy Desktop?
 
-Descarga la última versión para Windows o macOS desde la [página oficial de descarga de ComfyUI](https://comfy.org/download). En Linux, descarga el `.deb` o el AppImage con el [enlace de descarga universal](https://dl.todesktop.com/241130tqe9q3y) del [repositorio de Comfy Desktop](https://github.com/Comfy-Org/Comfy-Desktop). Si prefieres ejecutarlo desde la fuente, consulta la [guía de instalación en Linux](https://docs.comfy.org/es/installation/desktop/linux).
+Descarga la última versión para Windows o macOS desde la [página oficial de descarga de ComfyUI](https://comfy.org/download). En Linux, descarga el `.deb` o el AppImage con el [enlace de descarga universal](https://dl.todesktop.com/241130tqe9q3y) del [repositorio de Comfy Desktop](https://github.com/Comfy-Org/Comfy-Desktop). Si prefieres ejecutarlo desde la fuente, consulta la [guía de instalación en Linux](https://docs.comfy.org/es/installation/desktop/overview#instalar-comfy-desktop-para-tu-sistema-operativo).
 
 ¿Puedo tener instalados tanto Legacy Desktop como Comfy Desktop?
 
 Sí, pueden coexistir. Sin embargo, recomendamos migrar tus instalaciones al nuevo Comfy Desktop y, con el tiempo, desinstalar Legacy Desktop. Consulta la [guía de migración](https://docs.comfy.org/es/installation/desktop/usage/migrate).
 
-## 
-
-​
-
-Uso
+## Uso
 
 ¿Cómo agrego una nueva instalación de ComfyUI?
 
@@ -108,7 +98,7 @@ En el Panel, haz clic en **Nueva Instancia** para crear una instancia independie
 
 ¿Dónde se guardan mis modelos, nodos personalizados y configuraciones?
 
-Los modelos se comparten entre instancias de forma predeterminada. Configura las carpetas compartidas en [Configuraciones de Escritorio → Almacenamiento](https://docs.comfy.org/es/installation/desktop/usage/settings#almacenamiento).
+Los modelos se comparten entre instancias de forma predeterminada. Configura las carpetas compartidas en [Configuraciones de Escritorio → Almacenamiento](https://docs.comfy.org/es/installation/desktop/usage/settings#storage).
 
   * **Independiente:** la instalación en sí vive en su carpeta de instalación. Los nodos personalizados y el entorno de Python son por instalación. Los modelos normalmente provienen de los directorios de modelos compartidos.
   * **Clon de git / portable (rastreado):** los datos permanecen en esa carpeta existente (`models/`, `custom_nodes/`, `user/`). Aún puedes optar por modelos, entradas y salidas compartidos.
@@ -117,15 +107,11 @@ Los modelos se comparten entre instancias de forma predeterminada. Configura las
 
 ¿Cómo funcionan las instantáneas?
 
-Comfy Desktop crea instantáneas automáticamente en eventos clave: en cada arranque y reinicio, antes y después de una actualización, y después de una restauración. Una instantánea registra la versión de ComfyUI de la instancia, los nodos personalizados con sus versiones y todos los paquetes pip del entorno. Los archivos de modelos, las entradas y las salidas no forman parte de una instantánea.Puedes explorar, restaurar, exportar y compartir instantáneas desde la pestaña **Snapshots** de la instancia. Consulta [Instantáneas](https://docs.comfy.org/es/installation/desktop/usage/snapshots).
+Comfy Desktop crea instantáneas automáticamente en eventos clave: en cada arranque y reinicio, antes y después de una actualización, y después de una restauración. Una instantánea registra la versión de ComfyUI de la instancia, los nodos personalizados con sus versiones y todos los paquetes pip del entorno. Los archivos de modelos, las entradas y las salidas no forman parte de una instantánea.Puedes explorar, restaurar, exportar y compartir instantáneas desde la pestaña **Snapshots** de la instancia. Consulta [Guardar y restaurar instantáneas](https://docs.comfy.org/es/installation/desktop/usage/instance-management#save-and-restore-snapshots).
 
-### 
+### Cómo detener/salir de Comfy Desktop
 
-​
-
-Cómo detener/salir de Comfy Desktop
-
-Para detener una instancia de ComfyUI en ejecución (detener el backend de Python manteniendo la aplicación abierta):
+Para detener una instancia de ComfyUI en ejecución (detener el backend de Python mientras mantienes la aplicación abierta):
 
   1. Haz clic en el **menú ⋮ (kebab)** de la tarjeta de la instancia
   2. Selecciona **Detener**
@@ -133,17 +119,13 @@ Para detener una instancia de ComfyUI en ejecución (detener el backend de Pytho
 
 Esto detiene el proceso de Python de ComfyUI pero deja abierta la ventana de la aplicación de escritorio para que puedas relanzarla en cualquier momento. Para salir completamente de la aplicación de escritorio, abre el **menú ☰** en la esquina superior izquierda y selecciona **Salir de Desktop** (o usa el comando de salida equivalente del sistema operativo). Al cerrar la última ventana vuelves al Panel, a menos que salgas de la aplicación.
 
-## 
-
-​
-
-Solución de problemas
+## Solución de problemas
 
 La aplicación no inicia después de la instalación
 
   1. **Windows:** intenta ejecutarla como administrador una vez
   2. **macOS:** si ves una advertencia de seguridad, ve a **Configuración del Sistema → Privacidad y seguridad** y haz clic en **Abrir de todos modos**
-  3. **Linux:** asegúrate de que FUSE 2 esté instalado (`sudo apt install libfuse2`)
+  3. **Linux:** instala FUSE 2: `libfuse2t64` en Ubuntu 24.04 y posteriores, `libfuse2` en 22.04
   4. Revisa la [página de Descargas](https://comfy.org/download) para obtener la última versión
 
 
@@ -174,9 +156,19 @@ Una instalación no se actualiza
 
 
 
+La instalación o actualización muestra Operation failed
+
+La pantalla de progreso permanece abierta con **Operation failed** , el error y (cuando esté disponible) el panel **View logs** que se abre automáticamente.
+
+  * **Reboot** vuelve a ejecutar la misma operación (**Restart ComfyUI** si falló el arranque).
+  * **Back** vuelve al panel sin preguntar y deja la instalación fallida en disco.
+  * Salir mientras los pasos siguen en marcha cancela: **Return to Dashboard** pregunta **Cancel current operation?**. Cancelar una instalación intenta borrar la carpeta a medio crear (pueden quedar archivos si el borrado falla).
+
+Si sigue fallando, revisa la red y luego recoge `app.log` (y cualquier `app.log_*.log`) desde **Configuraciones de Escritorio → Registros → Diagnóstico → Abrir carpeta de registros**. En una primera instalación el menú puede ofrecer solo **Skip Onboarding** : elige **Back** primero y luego abre Configuraciones desde el Panel. Ver también ¿Cómo reviso los registros de inicio de Comfy Desktop?.
+
 Veo Low Disk Space o Not Enough Space for Template Models
 
-Durante **New Instance** , Comfy Desktop verifica el espacio libre en la unidad de instalación. **Low Disk Space** es una advertencia: selecciona **Continue Anyway** para continuar, o elige otra ruta. **Not Enough Space for Template Models** bloquea esa plantilla; elige un flujo de trabajo más ligero o libera espacio. Los discos muy pequeños pueden omitir el paso de la plantilla. Consulta [Crear una nueva instancia](https://docs.comfy.org/es/installation/desktop/usage/instance-management#crear-una-nueva-instancia).
+Durante **New Instance** , Comfy Desktop verifica el espacio libre en la unidad de instalación. **Low Disk Space** es una advertencia: selecciona **Continue Anyway** para continuar, o elige otra ruta. **Not Enough Space for Template Models** bloquea esa plantilla; elige un flujo de trabajo más ligero o libera espacio. Los discos muy pequeños pueden omitir el paso de la plantilla. Consulta [Crear una nueva instancia](https://docs.comfy.org/es/installation/desktop/usage/instance-management#install-a-new-build).
 
 ¿Cómo reviso los registros de inicio de Comfy Desktop?
 
@@ -186,7 +178,7 @@ La aplicación de Escritorio escribe un archivo `app.log` rotativo. La forma má
   * **macOS:** `~/Library/Logs/Comfy Desktop`
   * **Linux:** `~/.config/Comfy Desktop/logs`
 
-Busca `app.log`. Las sesiones anteriores rotan a archivos `app.log_*.log` con marca de tiempo.Para ver la salida del proceso de ComfyUI (no la de la aplicación de Escritorio en sí), abre el panel **Administrar** de la instancia y usa la pestaña **Terminal**. Consulta [Administrar](https://docs.comfy.org/es/installation/desktop/usage/manage).
+Busca `app.log`. Las sesiones anteriores rotan a archivos `app.log_*.log` con marca de tiempo.Para ver la salida del proceso de ComfyUI (no la de la aplicación de Escritorio en sí), abre el panel **Administrar** de la instancia y usa la pestaña **Terminal**. Consulta [Administrar](https://docs.comfy.org/es/installation/desktop/usage/instance-management#manage-builds).
 
 ¿Puedo usar Ollama con ComfyUI?
 
@@ -203,7 +195,7 @@ Eso no elimina las configuraciones de la aplicación, los registros, los modelos
 
 ¿Puedo ejecutar Comfy Desktop en modo headless o de servidor?
 
-No. Comfy Desktop está diseñado como una aplicación GUI local y no admite modos de operación headless, solo servidor ni remotos. Requiere un entorno de escritorio gráfico para iniciar y administrar instancias de ComfyUI.Para despliegues headless o de servidor, usa una **instalación manual de ComfyUI** o la compilación **Windows Portable** en su lugar.
+No. Comfy Desktop está diseñado como una aplicación GUI local y no admite modos de operación headless, de solo servidor ni remotos. Requiere un entorno de escritorio gráfico para iniciar y administrar instancias de ComfyUI.Para despliegues headless o de servidor, usa una **instalación manual de ComfyUI** o la compilación **Windows Portable** en su lugar.
 
 ¿Esta página le ayudó?
 

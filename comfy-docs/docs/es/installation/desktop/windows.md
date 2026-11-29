@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/installation/desktop/windows/
 title: Comfy Desktop para Windows - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-25T12:24:48.832376+00:00
+fetched_at: 2026-11-29T16:04:47.177678+00:00
 ---
 
 # Comfy Desktop para Windows - ComfyUI
@@ -11,11 +11,13 @@ fetched_at: 2026-10-25T12:24:48.832376+00:00
 
 ## En esta página
 
+Volver arriba
+
   * Requisitos del sistema
   * Instalación
   * Actualizar Comfy Desktop
-  * Actualización rápida
-  * Actualización manual desde Configuraciones
+  * Actualizaciones automáticas
+  * Actualización manual
   * Desinstalación
     * Eliminar Comfy Desktop
     * Lo que la desinstalación de la aplicación NO elimina
@@ -28,17 +30,13 @@ Instalación
 
 Copiar páginaCopiar página
 
-Instala Comfy Desktop en Windows: requisitos del sistema, pasos de configuración, actualizaciones y una desinstalación limpia para ejecutar ComfyUI localmente en Windows 10 y versiones posteriores.
+Instala Comfy Desktop en Windows: requisitos, pasos de configuración, actualizaciones y desinstalación limpia en Windows 10 y posteriores.
 
 Copiar páginaCopiar página
 
 **Comfy Desktop** es un administrador de instalaciones múltiples que te permite ejecutar varias instancias de ComfyUI desde un solo lanzador. Esta guía explica cómo instalar y desinstalar Comfy Desktop en Windows.
 
-## 
-
-​
-
-Requisitos del sistema
+## Requisitos del sistema
 
   * **SO:** Windows 10 o posterior
   * **Arquitectura:** x64 o ARM64
@@ -51,90 +49,41 @@ Requisitos del sistema
 
 Descarga el instalador más reciente para Windows. La página detectará tu plataforma automáticamente.
 
-## 
+## Instalación
 
-​
-
-Instalación
-
-Ejecuta el instalador `.exe` descargado (instalador NSIS) y sigue las instrucciones en pantalla. Después de la instalación, inicia Comfy Desktop desde el Menú Inicio o el acceso directo del escritorio. ![Configuración de Windows](https://mintcdn.com/dripart/cAVuyhdaebQHS2CS/images/desktop/installation/windows_1_install.png?fit=max&auto=format&n=cAVuyhdaebQHS2CS&q=85&s=2f32d2b272b240371c7b2290343cf400) La primera vez que abras la aplicación, la configuración inicial te pregunta cómo quieres ejecutar Comfy: en Comfy Cloud o instalado localmente en esta máquina. Consulta [Primer inicio](https://docs.comfy.org/es/installation/desktop/overview#primer-inicio) para conocer las opciones que recopila.
+Ejecuta el instalador `.exe` descargado (instalador NSIS) y sigue las indicaciones. Después de la instalación, inicia Comfy Desktop desde el Menú Inicio o el acceso directo del escritorio. ![Configuración de Windows](https://mintcdn.com/dripart/cAVuyhdaebQHS2CS/images/desktop/installation/windows_1_install.png?fit=max&auto=format&n=cAVuyhdaebQHS2CS&q=85&s=2f32d2b272b240371c7b2290343cf400) Cuando abras la aplicación por primera vez, la pantalla de configuración selecciona una compilación local para este equipo. Consulta [Confirmar la pantalla de configuración](https://docs.comfy.org/es/installation/desktop/overview#confirmar-la-pantalla-de-configuraci%C3%B3n) para ver los ajustes que muestra.
 
 **¿Ya usas el Comfy Desktop Clásico?** Comfy Desktop puede detectar y migrar automáticamente tu instalación existente. Tus nodos personalizados, flujos de trabajo, modelos y configuraciones se conservan, y Comfy Desktop respalda tu estado Clásico antes de iniciarse. La migración reutiliza tu carpeta de datos y tu entorno de Python existentes tal como están, así que haz tu propia copia de seguridad si necesitas una copia intacta.Aprende más en la guía [Migrar desde la versión Clásica](https://docs.comfy.org/es/installation/desktop/usage/migrate).
 
 ## Siguiente paso: usar Comfy Desktop
 
-Una vez instalado, aprende a crear instancias, administrar instalaciones y configurar los ajustes.
+Una vez instalado, aprende a crear instancias, administrar instalaciones y ajustar las configuraciones.
 
-## 
+## Actualizar Comfy Desktop
 
-​
+Comfy Desktop busca actualizaciones al arrancar y cada 10 minutos mientras se ejecuta, y cada búsqueda descarga lo que encuentra. Ninguna de las dos cosas se puede desactivar. El único ajuste decide si la actualización se instala después sin preguntar.
 
-Actualizar Comfy Desktop
+## Actualizaciones automáticas
 
-Comfy Desktop busca actualizaciones automáticamente y te permite administrarlas de dos maneras.
+**Automatically install Desktop updates** está activada de forma predeterminada. La barra de título muestra el progreso: primero **Downloading update…** y después **Desktop Update Ready**. Con el ajuste activado, Comfy Desktop aplica la actualización sin preguntar: al cerrar la aplicación en macOS y en el siguiente arranque en Windows. Haz clic en ese botón de la barra de título para reiniciar antes. **Restart & Update** cierra Comfy Desktop y lo vuelve a abrir con la nueva versión, así que lo que esté ejecutándose en la app se cierra con ella. **Later** solo cierra el aviso y deja que la actualización se aplique sola: esa aplicación automática solo ocurre con este ajuste activado.
 
-## 
+## Actualización manual
 
-​
+  1. Haz clic en ☰ y elige **Desktop Settings**.
+  2. Abre la pestaña **Updates**.
 
-Actualización rápida
+La tarjeta muestra primero el estado, por ejemplo **Comfy Desktop is up to date** o **Update v1.2.0 ready to install** , y después la versión instalada, la última comprobación y la versión más reciente cuando existe una nueva. El botón principal cambia con ese estado: **Check for updates** , **Download** o **Restart & Update**. Mientras se descarga, hacer clic en el botón de la barra de título abre Desktop Settings y la pestaña **Updates** muestra el progreso. ![Configuraciones de Escritorio con la pestaña Updates abierta: el estado al día, la versión instalada y el interruptor de instalación automática](https://mintcdn.com/dripart/dM34-wjShsrIze7H/images/desktop/installation/install_update_2-2.png?fit=max&auto=format&n=dM34-wjShsrIze7H&q=85&s=b0a77bed7db9639c2c2eb4d1508f3da6) Si desactivas **Automatically install Desktop updates** , la actualización no se instala sola. La barra de título muestra **Desktop Update** y la tarjeta Updates muestra **Update … available**. El archivo se sigue descargando; cuando esté lista, haz clic en **Desktop Update Ready** y elige **Restart & Update**.
 
-Cuando hay una actualización disponible, aparece un botón **Desktop Update Ready** en la parte superior de la ventana: ![Botón Desktop Update Ready](https://mintcdn.com/dripart/gG5z6ITsBp8xzLix/images/desktop/installation/install_update_1.png?fit=max&auto=format&n=gG5z6ITsBp8xzLix&q=85&s=fc104f738021e738dd56c9b4f8fa64e5) Solo haz clic en el botón ① Desktop Update Ready y Comfy Desktop se reiniciará e instalará la actualización automáticamente.
+## Desinstalación
 
-## 
-
-​
-
-Actualización manual desde Configuraciones
-
-También puedes buscar y administrar actualizaciones desde el panel de Configuraciones:
-
-1
-
-Abre las Configuraciones de Escritorio
-
-![Abrir el menú de Configuraciones de Escritorio](https://mintcdn.com/dripart/gG5z6ITsBp8xzLix/images/desktop/installation/install_update_2-1.png?fit=max&auto=format&n=gG5z6ITsBp8xzLix&q=85&s=a43d379acfb8f89a4d4adab5ce63a920)
-
-  1. **①** Haz clic en el menú de hamburguesa (arriba a la izquierda)
-  2. **②** Selecciona **Configuraciones de Escritorio**
-
-
-
-2
-
-Panel de Actualizaciones
-
-![Panel de Actualizaciones en Configuraciones de Escritorio](https://mintcdn.com/dripart/gG5z6ITsBp8xzLix/images/desktop/installation/install_update_2-2.png?fit=max&auto=format&n=gG5z6ITsBp8xzLix&q=85&s=f5e9af07392438b02f41d0a2211b6bd1)En el panel **Updates** :
-
-  1. **① Updates** : haz clic en la pestaña Updates de la barra lateral
-  2. **② Check for updates** : busca manualmente las actualizaciones disponibles
-  3. **③ Restart & Update**: aparece cuando hay una nueva versión disponible; haz clic para reiniciar y actualizar
-  4. **④ Automatically install Desktop updates** : actívalo o desactívalo para controlar las actualizaciones automáticas
-
-
-
-## 
-
-​
-
-Desinstalación
-
-### 
-
-​
-
-Eliminar Comfy Desktop
+### Eliminar Comfy Desktop
 
   1. Ve a **Configuración → Aplicaciones → Aplicaciones instaladas**
   2. Busca **Comfy Desktop** y haz clic en **Desinstalar**
 
 ![Desinstalar Comfy Desktop en Windows](https://mintcdn.com/dripart/cAVuyhdaebQHS2CS/images/desktop/installation/windows_2_uninstall.png?fit=max&auto=format&n=cAVuyhdaebQHS2CS&q=85&s=53de7983e9318d6aecad6e76a25c5efe)
 
-### 
-
-​
-
-Lo que la desinstalación de la aplicación NO elimina
+### Lo que la desinstalación de la aplicación NO elimina
 
 Desinstalar Comfy Desktop solo elimina la aplicación lanzadora en sí. Los siguientes datos **no** se eliminan y debes eliminarlos manualmente si quieres una limpieza completa:
 

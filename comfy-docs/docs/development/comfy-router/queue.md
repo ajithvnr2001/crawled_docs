@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/queue/
 title: Queue Comfy Router requests - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-17T10:50:53.397396+00:00
+fetched_at: 2026-11-29T16:04:44.752289+00:00
 ---
 
 # Queue Comfy Router requests - ComfyUI
@@ -10,6 +10,8 @@ fetched_at: 2026-10-17T10:50:53.397396+00:00
 > Source: https://docs.comfy.org/development/comfy-router/queue/
 
 ## On this page
+
+Back to top
 
   * Choose a delivery mode
   * Queue routes
@@ -38,11 +40,7 @@ Copy pageCopy page
 
 `POST /v2/models/{provider}/{model}` holds the connection until the model finishes. Queued delivery takes the same model ID and the same native request body, but returns as soon as Router has admitted the run. You get a `request_id` back at once and collect the result when it is ready, from the same process or another one. **The synchronous route is bounded at 10 minutes.** Router’s default deadline is configurable per deployment. A synchronous call that reaches it is cut off with `504` / `deadline_exceeded`, whether or not the provider is still working. Queue a run if it may exceed the deadline or your caller cannot hold a connection open that long. See [Calls are cut off at a server deadline](https://docs.comfy.org/development/comfy-router/limitations#calls-are-cut-off-at-a-server-deadline) for what the deadline does and does not tell you about billing. Use the queue when a generation can outlast the connection you can hold, when a web request has to return now, when you submit in one process and collect in another, or when you want many generations in flight at once. Ordering, admission, retries, timeouts, billing and expiry are all decided on the server. The SDKs add polling and ergonomics on top, nothing else.
 
-## 
-
-​
-
-Choose a delivery mode
+## Choose a delivery mode
 
 | Synchronous| Queued  
 ---|---|---  
@@ -61,11 +59,7 @@ Both ids are needed everywhere because both address the request: the route is `/
 
 `events()` here is **not** the Comfy Cloud client’s `job.events()`. This one polls the status route and yields queue observations (status and queue position) for a Router request. The Cloud one is a live SSE stream of a ComfyUI workflow job carrying progress, previews and outputs. `subscribe()` is a third thing again: not an iterator at all, but submit, poll and collect folded into one call. See [`events()` is not `subscribe()`](https://docs.comfy.org/development/api-development/sdks#events-is-not-subscribe).
 
-## 
-
-​
-
-Queue routes
+## Queue routes
 
 Route| Answer  
 ---|---  
@@ -76,11 +70,7 @@ Route| Answer
   
 `status` is one of `IN_QUEUE`, `IN_PROGRESS` or `COMPLETED`. There is no separate failed or cancelled status: a request that did not succeed is `COMPLETED` carrying an `error_type`, so branch on the presence of that field, not on a fourth status value. The SDKs do this for you: `get()` raises or rejects with the typed Router error instead of handing the failure back as a result. There are no progress events, webhooks or priority levels: the status route is how you follow a request. The [API reference](https://docs.comfy.org/development/comfy-router/reference#endpoints) carries the full contract for each route.
 
-## 
-
-​
-
-Submit and collect a request
+## Submit and collect a request
 
 This queues the same request the [quickstart](https://docs.comfy.org/development/comfy-router/quickstart) sends and collects the image. Export your key as `COMFY_API_KEY` first.
 
@@ -159,11 +149,7 @@ cURL
 
 Every [model page](https://docs.comfy.org/development/comfy-router/models) carries this shape for its own model under **Queue and collect later** , beside the synchronous snippet.
 
-### 
-
-​
-
-Follow progress and collect in one call
+### Follow progress and collect in one call
 
 When you do want to wait but also want to show progress, `subscribe` folds submit, poll and collect into one call:
 
@@ -196,11 +182,7 @@ TypeScript
 
 The timeout is a client-side bound with no server-side meaning. When it runs out, `subscribe` makes one best-effort cancel before raising. A cancel only takes effect on a request that has not started running: a generation already in flight at the partner completes and is charged whether or not anyone collects it. Use `submit` when the request should outlive the caller.
 
-### 
-
-​
-
-Collect from another process
+### Collect from another process
 
 Store the `request_id` next to the model ID. Both are needed to rebuild a handle, and no call is made until you use it.
 
@@ -218,11 +200,7 @@ TypeScript
     const result = await handle.get();
     
 
-### 
-
-​
-
-Check status or cancel
+### Check status or cancel
 
 `status()` is one poll and returns the current state. `cancel()` asks the server to stop a request that has not finished. It is a request, not a guarantee: a run already on the wire at the partner may complete anyway, and the next `status()` is what is true.
 
@@ -244,11 +222,7 @@ TypeScript
     await handle.cancel();
     
 
-### 
-
-​
-
-Async Python
+### Async Python
 
 `AsyncComfy` mirrors every name, argument and argument order. There is no `submit_async`, for the same reason there is no `run_async`.
     
@@ -265,19 +239,11 @@ Async Python
         result = await handle.get()
     
 
-### 
-
-​
-
-Errors the SDKs raise
+### Errors the SDKs raise
 
 A request that finished without succeeding is reported as `COMPLETED` with an `error_type`. `get()` and `subscribe()` turn that into the typed Router error for the bucket: the classes in `comfy_sdk.router_exceptions` in Python, and `routerErrors.*` in TypeScript. The event iterator does not raise for that case, because it is a view of the queue’s progress: a completion carrying an `error_type` is yielded as the last observation, and `get()` is what collects. A `403` `not_enabled` on submit arrives as `NotEnabled` and is terminal, so the SDKs do not retry it.
 
-## 
-
-​
-
-Queue response shapes
+## Queue response shapes
 
 **Submit,`201`.** `status` is always `IN_QUEUE` at this point. The three URLs are absolute and are authenticated with the same key as the submit.
     
@@ -320,11 +286,7 @@ A request that finished without succeeding is `COMPLETED` with an `error_type`, 
 
 **Result.** `200` carries the model’s own native output, byte for byte what the synchronous route returns for the same model and input, under the provider’s own `Content-Type`. While the request is not finished the read answers `202` with the status body above, so a client that only polls the result URL parses one type. A request that failed comes back as an error response with `X-Comfy-Error-Type` set, the same buckets as the synchronous route. **Cancel.** `202` with `CANCELLATION_REQUESTED` means the ask was accepted, not that the run has stopped. A run already on the wire at the partner may complete anyway, and a partner generation that completes is charged whether or not anyone collects it. Read the status afterwards: a cancellation that took effect shows as `COMPLETED` with `error_type: cancelled`. A request that aged out before it could run shows `queue_timeout` the same way. A request that had already finished answers `409` with `ALREADY_COMPLETED`.
 
-## 
-
-​
-
-Idempotency and billing
+## Idempotency and billing
 
   * **Same charge as the synchronous route.** You are billed when the provider bills Comfy. Time spent waiting in the queue is not charged.
   * **One`Idempotency-Key` per submit.** The SDK mints a fresh key per `submit` call, so two deliberate submits of the same input are two requests. A retry of the same call under the same key does not queue a second run: it returns the original handle with `Idempotent-Replayed: true`. Pass your own key when a lost response could have cost you the `request_id`. See [Headers](https://docs.comfy.org/development/comfy-router/headers).
@@ -333,11 +295,7 @@ Idempotency and billing
 
 
 
-## 
-
-​
-
-Queue error responses
+## Queue error responses
 
 Status| `X-Comfy-Error-Type`| Meaning  
 ---|---|---  
@@ -353,11 +311,7 @@ Status| `X-Comfy-Error-Type`| Meaning
   
 Every error response carries `X-Comfy-Request-Id`. Quote it when you contact support.
 
-## 
-
-​
-
-Next
+## Next
 
   * [Errors and retries](https://docs.comfy.org/development/comfy-router/errors): read error responses and retry without a second charge.
   * [API reference](https://docs.comfy.org/development/comfy-router/reference#endpoints): the full contract for each queue route.
@@ -370,26 +324,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/development/comfy-router/queue.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/development/comfy-router/queue)
 
-[Comfy Router model schemas and resultsPrevious](https://docs.comfy.org/development/comfy-router/schemas)[Comfy Router errors and retriesNext](https://docs.comfy.org/development/comfy-router/errors)
-
-⌘I
-
-[ComfyUI home page![light logo](https://mintcdn.com/dripart/WCFdTagRdhtvk9-o/logo/light.svg?fit=max&auto=format&n=WCFdTagRdhtvk9-o&q=85&s=ec112de87239058f5a931a7e4b594965)![dark logo](https://mintcdn.com/dripart/QzWbjSCBG7w61rR3/logo/dark.svg?fit=max&auto=format&n=QzWbjSCBG7w61rR3&q=85&s=62b4d879fb3aadbd7a468d1539032d6f)](https://docs.comfy.org/)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-Resources
-
-[installation](https://docs.comfy.org/installation/system_requirements)[Tutorials](https://docs.comfy.org/tutorials/basic/text-to-image)[Development](https://docs.comfy.org/development/overview)
-
-Products
-
-[Features](https://www.comfy.org/?utm_source=docs)[Gallery](https://www.comfy.org/gallery?utm_source=docs)[Download](https://www.comfy.org/download?utm_source=docs)
-
-Company
-
-[About](https://www.comfy.org/about?utm_source=docs)[Careers](https://www.comfy.org/careers?utm_source=docs)[Terms of Service](https://www.comfy.org/terms-of-service?utm_source=docs)[Privacy Policy](https://www.comfy.org/privacy-policy?utm_source=docs)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-[Powered byThis documentation is built and hosted on Mintlify, a developer documentation platform](https://www.mintlify.com?utm_campaign=poweredBy&utm_medium=referral&utm_source=dripart)
+[Schemas and results](https://docs.comfy.org/development/comfy-router/schemas)[Errors and retries](https://docs.comfy.org/development/comfy-router/errors)

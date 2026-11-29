@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/pika/pika-music/code/
 title: Use Pika Music with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T15:12:13.782326+00:00
+fetched_at: 2026-11-29T16:04:44.667457+00:00
 ---
 
 # Use Pika Music with Comfy Router - ComfyUI

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/registry/api-reference/freepik/style-transfer-an-image/
 title: Style transfer an image - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-27T17:19:32.922795+00:00
+fetched_at: 2026-11-29T16:04:40.640671+00:00
 ---
 
 # Style transfer an image - ComfyUI

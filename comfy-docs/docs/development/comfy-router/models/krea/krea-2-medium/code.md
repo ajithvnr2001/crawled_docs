@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/krea/krea-2-medium/code/
 title: Use Krea 2 Medium with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T15:12:16.830176+00:00
+fetched_at: 2026-11-29T16:04:45.358166+00:00
 ---
 
 # Use Krea 2 Medium with Comfy Router - ComfyUI

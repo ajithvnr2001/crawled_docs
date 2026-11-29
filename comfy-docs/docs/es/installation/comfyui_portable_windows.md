@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/installation/comfyui_portable_windows/
 title: ComfyUI Portable para Windows - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-09T17:17:41.011431+00:00
+fetched_at: 2026-11-29T16:04:47.437663+00:00
 ---
 
 # ComfyUI Portable para Windows - ComfyUI
@@ -38,11 +38,7 @@ Copiar páginaCopiar página
 
 **ComfyUI Portable** es una versión completa, autónoma y empaquetada de ComfyUI para Windows que integra un **Python (python_embeded)** independiente, requerido para que ComfyUI funcione. Solo necesitas extraerlo para usarlo. Esta sección te muestra cómo instalar ComfyUI Portable.
 
-## 
-
-​
-
-Descargar ComfyUI Portable
+## Descargar ComfyUI Portable
 
 Elige el paquete de descarga que coincida con tu tipo de GPU. ComfyUI Portable ofrece paquetes separados para los distintos tipos de hardware de GPU.
 
@@ -55,11 +51,7 @@ Elige el paquete de descarga que coincida con tu tipo de GPU. ComfyUI Portable o
 
 
 
-### 
-
-​
-
-Portable estándar para GPU Nvidia
+### Portable estándar para GPU Nvidia
 
 ## GPU Nvidia (CUDA 13.0, Python 3.13)
 
@@ -87,11 +79,7 @@ Descarga el archivo y extráelo con [7-ZIP](https://7-zip.org/). La estructura d
 
 Haz doble clic en `run_nvidia_gpu.bat` para iniciar ComfyUI.
 
-### 
-
-​
-
-Portable para GPU AMD
+### Portable para GPU AMD
 
 ## GPU AMD
 
@@ -111,11 +99,7 @@ Descarga el archivo y extráelo con [7-ZIP](https://7-zip.org/). La estructura d
 
 Haz doble clic en `run_amd_gpu.bat` para iniciar ComfyUI.
 
-### 
-
-​
-
-Portable para GPU Intel
+### Portable para GPU Intel
 
 ## GPU Intel
 
@@ -143,11 +127,7 @@ En este punto, tu servicio de ComfyUI ya está iniciado. Normalmente, ComfyUI ab
 
 Durante el uso, no cierres la ventana de la línea de comandos correspondiente, de lo contrario ComfyUI detendrá su ejecución.
 
-## 
-
-​
-
-Agregar rutas de modelos adicionales
+## Agregar rutas de modelos adicionales
 
 Si quieres gestionar tus archivos de modelo fuera de `ComfyUI/models`, puede que tengas alguno de estos motivos:
 
@@ -157,11 +137,7 @@ Si quieres gestionar tus archivos de modelo fuera de `ComfyUI/models`, puede que
 
 Ofrecemos una forma de agregar rutas de búsqueda de modelos adicionales mediante el archivo de configuración `extra_model_paths.yaml`.
 
-### 
-
-​
-
-Abrir el archivo de configuración
+### Abrir el archivo de configuración
 
   * Instalación portable/manual
 
@@ -178,7 +154,7 @@ En el caso de las versiones de ComfyUI como la [portable](https://docs.comfy.org
 
 Cópialo y cámbiale el nombre a `extra_model_paths.yaml` para usarlo. Déjalo en el directorio raíz de ComfyUI, en `ComfyUI/extra_model_paths.yaml`. También puedes encontrar el archivo de ejemplo de configuración [aquí](https://github.com/Comfy-Org/ComfyUI/blob/master/extra_model_paths.yaml.example)
 
-Si usas la aplicación [Comfy Desktop](https://docs.comfy.org/es/installation/desktop/windows), haz clic en el menú de la cápsula en la parte superior de la aplicación de escritorio, luego abre la pestaña **Almacenamiento** y agrega allí tus directorios de modelos. La cápsula solo existe en la aplicación de escritorio, no cuando ComfyUI se ejecuta en el navegador.![Menú de la cápsula de Comfy Desktop: pestaña Almacenamiento con la configuración de directorios de modelos](https://mintcdn.com/dripart/p_8CHAm1Eb5_A3Ke/images/concepts/models_desktop_storage_tab.png?fit=max&auto=format&n=p_8CHAm1Eb5_A3Ke&q=85&s=423692fae08989a704da0a4c2143ef3b)O ábrelo directamente en:
+Si usas la aplicación [Comfy Desktop](https://docs.comfy.org/es/installation/desktop/overview#instalar-comfy-desktop-para-tu-sistema-operativo), haz clic en el menú de la cápsula en la parte superior de la aplicación de escritorio, luego abre la pestaña **Almacenamiento** y agrega allí tus directorios de modelos. La cápsula solo existe en la aplicación de escritorio, no cuando ComfyUI se ejecuta en el navegador.![Menú de la cápsula de Comfy Desktop: pestaña Almacenamiento con la configuración de directorios de modelos](https://mintcdn.com/dripart/p_8CHAm1Eb5_A3Ke/images/concepts/models_desktop_storage_tab.png?fit=max&auto=format&n=p_8CHAm1Eb5_A3Ke&q=85&s=423692fae08989a704da0a4c2143ef3b)O ábrelo directamente en:
 
   * Windows
 
@@ -199,11 +175,7 @@ Debes mantener el archivo en el mismo directorio, no muevas estos archivos a otr
 
 Si el archivo no existe, puedes crearlo tú mismo con cualquier editor de texto.
 
-### 
-
-​
-
-Estructura de ejemplo
+### Estructura de ejemplo
 
 Supongamos que quieres agregar las siguientes rutas de modelos a ComfyUI:
     
@@ -317,11 +289,7 @@ Por ejemplo, si tu WebUI está en `D:\stable-diffusion-webui\`, puedes modificar
         controlnet: models/ControlNet
     
 
-### 
-
-​
-
-Agregar rutas de nodos personalizados adicionales
+### Agregar rutas de nodos personalizados adicionales
 
 Además de agregar modelos externos, también puedes agregar rutas de nodos personalizados que no estén en la ruta predeterminada de ComfyUI.
 
@@ -334,11 +302,7 @@ Abajo hay un ejemplo de configuración simple (MacOS); modifícalo según tu sit
       custom_nodes: /Users/your_username/Documents/extra_custom_nodes
     
 
-## 
-
-​
-
-Primera generación de imágenes
+## Primera generación de imágenes
 
 Después de una instalación exitosa, puedes consultar la sección a continuación para comenzar tu recorrido con ComfyUI~
 
@@ -346,17 +310,9 @@ Después de una instalación exitosa, puedes consultar la sección a continuaci�
 
 Este tutorial te guiará en la instalación de tu primer modelo y en la generación de imagen a partir de texto
 
-## 
+## Instrucciones adicionales de ComfyUI Portable
 
-​
-
-Instrucciones adicionales de ComfyUI Portable
-
-### 
-
-​
-
-1\. Actualizar ComfyUI Portable
+### 1\. Actualizar ComfyUI Portable
 
 Puedes usar los scripts por lotes de la carpeta `update` para actualizar ComfyUI Portable
     
@@ -369,11 +325,7 @@ Puedes usar los scripts por lotes de la carpeta `update` para actualizar ComfyUI
        └── update_comfyui_stable.bat                   // Actualiza ComfyUI a la última versión estable
     
 
-### 
-
-​
-
-2\. Configurar el acceso a la red local para ComfyUI Portable
+### 2\. Configurar el acceso a la red local para ComfyUI Portable
 
 Si tu ComfyUI se ejecuta en una red local y quieres que otros dispositivos accedan a ComfyUI, puedes modificar el archivo `.bat` correspondiente (por ejemplo, `run_nvidia_gpu.bat`, `run_amd_gpu.bat` o `run_cpu.bat`, que en los paquetes NVIDIA nuevos está en `advanced\` y en los anteriores en la raíz) con el Bloc de notas para completar la configuración. Esto se hace principalmente agregando `--listen` para especificar la dirección de escucha. A continuación tienes un ejemplo del comando del archivo `run_nvidia_gpu.bat` con el parámetro `--listen` agregado
     
@@ -393,11 +345,7 @@ Después de habilitar ComfyUI, notarás que la dirección de ejecución final se
 
 Puedes presionar `WIN + R` y escribir `cmd` para abrir el símbolo del sistema, luego ingresar `ipconfig` para ver tu dirección IP local. Otros dispositivos podrán acceder a ComfyUI ingresando `http://tu-IP-local:8188` en su navegador.
 
-### 
-
-​
-
-3\. Instalar paquetes adicionales de Python
+### 3\. Instalar paquetes adicionales de Python
 
 La versión portable incluye un entorno de Python Integrado (`python_embeded`). Para instalar paquetes adicionales de Python (como optimizaciones de atención, dependencias de nodos personalizados u otras herramientas), usa el pip del Python Integrado desde la línea de comandos:
     

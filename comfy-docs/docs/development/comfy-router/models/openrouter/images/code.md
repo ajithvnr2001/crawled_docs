@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/openrouter/images/code/
 title: Use Images with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-24T18:44:22.757272+00:00
+fetched_at: 2026-11-29T16:04:45.281296+00:00
 ---
 
 # Use Images with Comfy Router - ComfyUI

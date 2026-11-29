@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/development/comfy-router/models/kling/kling-4-0/code/
 title: Usar Kling 4.0 con Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-19T16:26:09.956191+00:00
+fetched_at: 2026-11-29T16:04:46.147746+00:00
 ---
 
 # Usar Kling 4.0 con Comfy Router - ComfyUI
@@ -34,7 +34,7 @@ Llama a kling/kling-4.0 a través de Comfy Router: endpoint, forma de la solicit
 
 Copiar páginaCopiar página
 
-Referencia de API para `kling/kling-4.0`, servido por Comfy Router desde Kling. **Entrada:** Texto, Imagen, Video · **Salida:** Video
+Referencia de API para `kling/kling-4.0`, servida por Comfy Router desde Kling. **Entrada:** Texto, Imagen, Video · **Salida:** Video
 
 ## Inicio rápido
 
@@ -225,25 +225,25 @@ contents
 
 object[]
 
-El prompt y los medios de entrada. Incluir solo elementos “prompt”, “first_frame”, “middle_frame” y “last_frame” selecciona imagen a video (un prompt y hasta 10 fotogramas); incluir cualquier “refer_image”, “feature_video”, “base_video”, “element” o “voice” selecciona omni video (hasta 15 entradas, con como máximo 10 imágenes, 5 videos, 7 elementos y 3 voces). Una solicitud con un “feature_video”, un “base_video” o un elemento de personaje de video se factura con la tarifa de entrada de video.
+El prompt y el medio de entrada. Los tipos de los elementos eligen la operación de Kling: si solo contiene elementos “prompt”, “first_frame”, “middle_frame” y “last_frame”, se selecciona imagen a video (un prompt y hasta 10 fotogramas); si contiene cualquier elemento “refer_image”, “feature_video”, “base_video”, “element” o “voice”, se selecciona omni video; un `contents` ausente o vacío se mantiene en texto a video. Omni video acepta hasta 15 entradas más el elemento de prompt (16 elementos en total), con como máximo 10 imágenes (fotogramas y “refer_image”), 5 videos (“feature_video” y “base_video”, como máximo un “base_video”), 7 elementos y 3 voces; una solicitud que supere cualquiera de estos límites se rechaza con un 422 que nombra `contents`. Para usar un sujeto, agrega un elemento `{"type": "element", "element_id": "<Kling element ID>", "id": "hero"}`; para usar una voz, agrega un elemento `{"type": "voice", "voice_id": "<Kling voice ID>", "id": "narrator"}`. Ambos necesitan un `id`, y el elemento de prompt se refiere a ellos como @hero y @narrator. Los IDs de elemento y los IDs de voz personalizados pertenecen a la cuenta de Kling que los creó. Una solicitud con un “feature_video”, un “base_video” o un elemento de personaje de video se factura a la tarifa de entrada de video.
 
 contents[].element_id
 
 string
 
-ID del elemento, cuando el tipo es “element”.
+ID de elemento de Kling, cuando type es “element”. Un elemento es un sujeto (un personaje o un objeto) que ya existe en Kling; este elemento lo nombra y no lo sube. Kling limita los IDs de elemento a la cuenta de Kling que los creó, así que un ID creado en otra cuenta de Kling no se resuelve. Hasta 7 elementos por solicitud de omni video. Un elemento de personaje de video se factura a la tarifa de entrada de video; comfy-api no puede distinguirlo a partir del `element_id`, así que la estimación puede contarlo a la tarifa menor.
 
 contents[].id
 
 string
 
-ID de referencia para esta entrada, usado como @id en el prompt. Debe ser único dentro de la tarea. Requerido para “element” y “voice”.
+ID de referencia para esta entrada, elegido por quien llama, que el prompt usa como @id. Debe ser único dentro de la tarea. Requerido para “element” y “voice”.
 
 contents[].text
 
 string
 
-Prompt de texto, cuando el tipo es “prompt”. Hasta 26,000 caracteres en inglés u 11,000 en caracteres de otro idioma; comfy-api exige de 1 a 26,000 caracteres, y Kling rechaza el texto no inglés más largo. Haz referencia a otras entradas como @id.
+Prompt de texto, cuando type es “prompt”. Hasta 26,000 caracteres en inglés o 11,000 caracteres en otros idiomas; comfy-api exige de 1 a 26,000 caracteres, y Kling rechaza por su cuenta el texto más largo que no sea en inglés. Para referirte a otro elemento, escribe @ seguido del `id` de ese elemento: con un elemento cuyo `id` es “hero” y un elemento de voz cuyo `id` es “narrator”, escribe por ejemplo “@hero walks into the room and @narrator says hello”.
 
 contents[].type
 
@@ -251,19 +251,19 @@ string
 
 requerido
 
-Tipo de entrada. Imagen a video acepta solo “prompt”, “first_frame”, “middle_frame” y “last_frame”, y rechaza cualquier otro tipo. Omni video también acepta “refer_image”, “feature_video” (un video de referencia), “base_video” (el video a editar, como máximo uno), “element” y “voice”.Valores posibles: `prompt`, `first_frame`, `middle_frame`, `last_frame`, `refer_image`, `feature_video`, `base_video`, `element`, `voice`
+Tipo de entrada. Imagen a video acepta solo “prompt”, “first_frame”, “middle_frame” y “last_frame”, y rechaza cualquier otro tipo. Omni video también acepta “refer_image”, “feature_video” (un video de referencia), “base_video” (el video a editar, como máximo uno), “element” (un sujeto, nombrado por `element_id`) y “voice” (una voz, nombrada por `voice_id`). El id de Comfy Router kling/kling-4.0-flash no acepta `contents` en absoluto. Las rutas /proxy de Kling 4.0 Flash imagen a video y omni video aceptan un conjunto más reducido que Kling 4.0: “prompt” y “first_frame” para imagen a video, y “prompt”, “first_frame”, “refer_image”, “feature_video”, “base_video” y “element” para omni video, sin “voice”.Valores posibles: `prompt`, `first_frame`, `middle_frame`, `last_frame`, `refer_image`, `feature_video`, `base_video`, `element`, `voice`
 
 contents[].url
 
 string
 
-URL de imagen o video, cuando el tipo es un fotograma, “refer_image”, “feature_video” o “base_video”. Las imágenes también pueden ser Base64. Las imágenes son .jpg, .jpeg o .png de hasta 30MB, con al menos 300px por lado y una relación de aspecto entre 2:5 y 5:2. Los videos son .mp4 o .mov de hasta 300MB y de 3 a 30 segundos de duración.
+URL de imagen o video, cuando type es un fotograma, “refer_image”, “feature_video” o “base_video”. Las imágenes también pueden estar en Base64. Las imágenes son .jpg, .jpeg o .png de hasta 30MB, de al menos 300px por lado, con una relación de aspecto entre 2:5 y 5:2. Los videos son .mp4 o .mov de hasta 300MB y de 3 a 30 segundos de duración.
 
 contents[].voice_id
 
 string
 
-ID de voz, cuando el tipo es “voice”. Una voz predefinida de Kling o una voz personalizada.
+ID de voz de Kling, cuando type es “voice”: una voz predefinida de Kling o una voz personalizada. Kling limita los IDs de voz personalizados a la cuenta de Kling que los creó. Hasta 3 voces por solicitud de omni video. Las rutas /proxy de Kling 4.0 Flash no aceptan elementos de voz, y el id de Router kling/kling-4.0-flash no acepta `contents`.
 
 options
 
@@ -275,19 +275,19 @@ options.watermark_info
 
 object
 
-Indica si se generan resultados con marca de agua de forma simultánea. Las marcas de agua personalizadas no son compatibles. Un null explícito se trata como ausente, igual que lo hacen la comprobación de Kling 4.0 en /proxy y Kling.
+Si se generan resultados con marca de agua de forma simultánea. Las marcas de agua personalizadas no son compatibles. Un null explícito se trata como ausente, igual que lo hacen la comprobación de /proxy Kling 4.0 y Kling.
 
 options.watermark_info.enabled
 
 boolean
 
-true significa generar el resultado con marca de agua, false significa no generarlo. Valor predeterminado false.
+verdadero significa generar el resultado con marca de agua, falso significa no generarlo. Predeterminado: falso.
 
 prompt
 
 string
 
-Prompt de texto a video. Requerido cuando `contents` está ausente o vacío, y rechazado junto con un `contents` no vacío. Hasta 26,000 caracteres en inglés u 11,000 en caracteres de otro idioma; comfy-api exige de 1 a 26,000 caracteres, y Kling rechaza el texto no inglés más largo.
+Prompt de texto a video. Requerido cuando `contents` está ausente o vacío, y se rechaza junto con un `contents` no vacío. Hasta 26,000 caracteres en inglés o 11,000 caracteres en otros idiomas; comfy-api exige de 1 a 26,000 caracteres, y Kling rechaza por su cuenta el texto más largo que no sea en inglés.
 
 settings
 
@@ -301,13 +301,19 @@ settings.aspect_ratio
 
 string
 
-Relación de aspecto (ancho:alto) de los fotogramas generados. Una de “21:9”, “16:9”, “9:16”, “1:1”, “4:3” o “3:4” para texto a video (predeterminada “16:9”), esas mismas o “adaptive” para omni video (predeterminada “adaptive”). Imagen a video sigue a las imágenes. Un null explícito se trata como ausente, igual que lo hacen la comprobación de Kling 4.0 en /proxy y Kling.Valores posibles: `21:9`, `16:9`, `9:16`, `1:1`, `4:3`, `3:4`, `adaptive`
+Relación de aspecto (ancho:alto) de los fotogramas generados. Una de “21:9”, “16:9”, “9:16”, “1:1”, “4:3” o “3:4” para texto a video (predeterminada “16:9”), esas u “adaptive” para omni video (predeterminada “adaptive”). Imagen a video sigue a las imágenes. Un null explícito se trata como ausente, igual que lo hacen la comprobación de /proxy Kling 4.0 y Kling.Valores posibles: `21:9`, `16:9`, `9:16`, `1:1`, `4:3`, `3:4`, `adaptive`
 
 settings.duration
 
 integer
 
-Duración del video en segundos, de 3 a 30. Requerido a menos que `contents` contenga un “base_video”, donde una edición puede omitirlo para conservar la duración del video base. Esa llamada se retiene y se estima con el máximo de 30 segundos en la resolución solicitada, un límite superior en lugar del precio, y se factura según el precio que Kling reporta para la tarea finalizada.Alcance: `3` a `30`
+Duración del video en segundos, de 3 a 30. Es requerida a menos que `contents` contenga un “base_video”, donde una edición puede omitirla para conservar la duración del video base. Esa llamada se retiene y se estima en el máximo de 30 segundos con la resolución solicitada, un límite superior más que el precio, y se factura según el precio que Kling reporta para la tarea finalizada.Rango: `3` a `30`
+
+settings.dynamic_range
+
+string
+
+Rango dinámico del video generado. Uno de “sdr” o “hdr”. Predeterminado “sdr”. “hdr” necesita una resolución “1080p” o “4k” y se rechaza en “720p”. Un video HDR cuesta más por segundo de salida. Un null explícito se trata como ausente, igual que lo hacen la verificación de /proxy Kling 4.0 y Kling.Valores posibles: `sdr`, `hdr`
 
 settings.resolution
 
@@ -315,9 +321,9 @@ string
 
 requerido
 
-Resolución del video generado. Una de “720p” o “1080p”. Requerido.Valores posibles: `720p`, `1080p`
+Resolución del video generado. Uno de “720p”, “1080p” o “4k”. Requerido.Valores posibles: `720p`, `1080p`, `4k`
 
-Generado a partir del esquema que Router publica en `GET /v2/models/kling/kling-4.0/openapi.json`, el mismo documento contra el que valida una llamada antes de que la solicitud llegue al proveedor.
+Generado a partir del esquema que Router sirve en `GET /v2/models/kling/kling-4.0/openapi.json`, el mismo documento con el que valida una llamada antes de que la solicitud llegue al proveedor.
 
 ### Salida
 
@@ -343,13 +349,13 @@ data[].billing[].amount
 
 string
 
-Cantidad de consumo, con precisión de dos decimales.
+Cantidad consumida, con precisión de dos decimales.
 
 data[].billing[].cash_type
 
 string
 
-Cuenta de efectivo desde la que se cobró el cargo (solo está presente cuando charge_type es “cash”), por ejemplo “balance”. Algunas tareas la devuelven; otras pueden omitirla.
+Cuenta de efectivo de la que se cobró el cargo (solo está presente cuando charge_type es “cash”), por ejemplo “balance”. Algunas tareas lo devuelven; otras pueden omitirlo.
 
 data[].billing[].charge_type
 
@@ -385,7 +391,7 @@ data[].external_id
 
 string
 
-El ID de tarea personalizado de esta tarea, si existe.
+El ID de tarea personalizado para esta tarea, si existe.
 
 data[].id
 
@@ -403,7 +409,7 @@ data[].outputs
 
 object[]
 
-Salidas generadas de la tarea.
+Salidas generadas para la tarea.
 
 data[].outputs[].duration
 
@@ -415,7 +421,7 @@ data[].outputs[].group_id
 
 string
 
-Marcador de agrupación, presente solo en imágenes agrupadas.
+Marcador de agrupación, presente solo para imágenes agrupadas.
 
 data[].outputs[].id
 
@@ -433,7 +439,7 @@ data[].outputs[].mp3_url
 
 string
 
-URL del MP3 del audio generado (con protección contra hotlinking).
+URL del MP3 del audio generado (protegida contra enlaces directos).
 
 data[].outputs[].name
 
@@ -445,7 +451,7 @@ data[].outputs[].owned_by
 
 string
 
-Fuente del material. “kling” indica la biblioteca oficial; los números son IDs de creador.
+Fuente del material. “kling” denota la biblioteca oficial; los números son IDs de creadores.
 
 data[].outputs[].status
 
@@ -457,19 +463,19 @@ data[].outputs[].type
 
 string
 
-Tipo de contenido de salida. Uno de “video”, “image”, “audio”, “voice” o “element”.
+Tipo de contenido de la salida. Uno de “video”, “image”, “audio”, “voice” o “element”.
 
 data[].outputs[].url
 
 string
 
-URL del resultado generado (con protección contra hotlinking). Se borra después de 30 días.
+URL del resultado generado (protegida contra enlaces directos). Se borra después de 30 días.
 
 data[].outputs[].watermark_url
 
 string
 
-URL del resultado con marca de agua (con protección contra hotlinking).
+URL del resultado con marca de agua (protegida contra enlaces directos).
 
 data[].outputs[].wav_duration
 
@@ -481,7 +487,7 @@ data[].outputs[].wav_url
 
 string
 
-URL del WAV del audio generado (con protección contra hotlinking).
+URL del WAV del audio generado (protegida contra enlaces directos).
 
 data[].status
 
@@ -579,4 +585,4 @@ SíNo
 
 [Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/development/comfy-router/models/kling/kling-4-0/code.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/development/comfy-router/models/kling/kling-4-0/code)
 
-[Kling 3.0 Turbo](https://docs.comfy.org/es/development/comfy-router/models/kling/kling-3-0-turbo/code)[Kling Image 4.0](https://docs.comfy.org/es/development/comfy-router/models/kling/kling-image-4-0/code)
+[Kling 3.0 Turbo](https://docs.comfy.org/es/development/comfy-router/models/kling/kling-3-0-turbo/code)[Kling 4.0 Flash](https://docs.comfy.org/es/development/comfy-router/models/kling/kling-4-0-flash/code)

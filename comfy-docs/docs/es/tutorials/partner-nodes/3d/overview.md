@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/tutorials/partner-nodes/3d/overview/
 title: Modelos 3D en ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-26T14:03:45.700726+00:00
+fetched_at: 2026-11-29T16:04:39.282673+00:00
 ---
 
 # Modelos 3D en ComfyUI - ComfyUI
@@ -34,11 +34,7 @@ Copiar páginaCopiar página
 
 Los Nodos asociados de ComfyUI te dan acceso a modelos de generación 3D alojados de proveedores como Hunyuan 3D, Meshy, Rodin y Tripo, para que puedas crear mallas con textura a partir de un prompt de texto o una imagen de referencia sin necesidad de una GPU local. Esta página te ayuda a elegir el modelo adecuado para texto a 3D, imagen a 3D o reconstrucción de personajes.
 
-## 
-
-​
-
-Explorar modelos 3D
+## Explorar modelos 3D
 
 ## Hunyuan 3D 3.0
 
@@ -47,6 +43,10 @@ El modelo de generación 3D de Tencent
 ## Meshy 7
 
 Texto a 3D e imagen a 3D con salida estilizada y con texturas PBR
+
+## Meshy Image to Relief
+
+De foto a malla de bajorrelieve y mapa de profundidad de 16 bits para impresión y tallado
 
 ## Meshy 6
 
@@ -72,11 +72,7 @@ Texto a 3D e imagen a 3D de Tripo
 
 El nodo de generación de modelos de Tripo
 
-## 
-
-​
-
-Qué puedes hacer con los modelos 3D
+## Qué puedes hacer con los modelos 3D
 
   * **Text-to-3D** : Genera un recurso 3D a partir de una descripción de texto
   * **Image-to-3D** : Reconstruye un modelo 3D con textura a partir de una o varias imágenes de referencia
@@ -84,17 +80,9 @@ Qué puedes hacer con los modelos 3D
 
 
 
-## 
+## Elegir un modelo según la tarea
 
-​
-
-Elegir un modelo según la tarea
-
-### 
-
-​
-
-Generación 3D de uso general
+### Generación 3D de uso general
 
   * **Tripo P1 / Tripo 3.1** (Tripo): generación rápida de texto a 3D y de imagen a 3D con topología limpia
   * **Meshy 7 / Meshy 6** (Meshy): de texto a 3D y de imagen a 3D con resultados estilizados y texturizados con PBR
@@ -102,22 +90,14 @@ Generación 3D de uso general
 
 
 
-### 
-
-​
-
-Reconstrucción de imagen a 3D
+### Reconstrucción de imagen a 3D
 
   * **Rodin Model Generation** (Rodin): reconstruye modelos 3D detallados a partir de imágenes, incluidos recursos de humanos y de personajes
   * **Meshy 7** (Meshy): de imagen a 3D con alta fidelidad de texturas
 
 
 
-## 
-
-​
-
-Todos los socios 3D
+## Todos los socios 3D
 
 Socio| Modelos  
 ---|---  

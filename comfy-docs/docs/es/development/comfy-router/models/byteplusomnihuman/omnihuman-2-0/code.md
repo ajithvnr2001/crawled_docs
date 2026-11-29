@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/development/comfy-router/models/byteplusomnihuman/omnihuman-2-0/code/
 title: Usar Omnihuman 2.0 con Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-24T18:44:26.104160+00:00
+fetched_at: 2026-11-29T16:04:45.700643+00:00
 ---
 
 # Usar Omnihuman 2.0 con Comfy Router - ComfyUI
@@ -17,9 +17,9 @@ Volver arriba
   * Esquema
     * Entrada
     * Salida
-  * Examples
-    * Input
-    * Output
+  * Ejemplos
+    * Entrada
+    * Salida
   * Antes de lanzar
 
 
@@ -34,11 +34,11 @@ Llama a byteplusomnihuman/omnihuman-2.0 mediante Comfy Router: endpoint, forma d
 
 Copiar páginaCopiar página
 
-Referencia de API para `byteplusomnihuman/omnihuman-2.0`, servida por Comfy Router desde Byteplusomnihuman. **Entrada:** Imagen, Audio, Texto · **Salida:** Video + Audio
+Referencia de API para `byteplusomnihuman/omnihuman-2.0`, que Comfy Router sirve desde Byteplusomnihuman. **Entrada:** Imagen, Audio, Texto · **Salida:** Video + Audio
 
 ## Inicio rápido
 
-Crea una clave en [tu espacio de trabajo de Comfy](https://platform.comfy.org/profile/api-keys?onboarding=router) y expórtala como `COMFY_API_KEY`. Los fragmentos de Python y TypeScript usan los SDK de Comfy (`pip install comfy-sdk` y `npm install @comfyorg/sdk`); el fragmento de cURL es la misma llamada por HTTP directo. **Model ID:** `byteplusomnihuman/omnihuman-2.0` **Endpoint:** `POST https://api.comfy.org/v2/models/byteplusomnihuman/omnihuman-2.0`
+Crea una clave en [tu espacio de trabajo de Comfy](https://platform.comfy.org/profile/api-keys?onboarding=router) y expórtala como `COMFY_API_KEY`. Los fragmentos de Python y TypeScript usan los SDK de Comfy (`pip install comfy-sdk` y `npm install @comfyorg/sdk`); el fragmento de cURL es la misma llamada por HTTP directo. **ID del modelo:** `byteplusomnihuman/omnihuman-2.0` **Endpoint:** `POST https://api.comfy.org/v2/models/byteplusomnihuman/omnihuman-2.0`
 
   * Esperar el resultado
 
@@ -95,7 +95,7 @@ cURL
       -d "{\"audio_url\": \"https://example.com/speech.mp3\", \"enable_watermark\": false, \"image_urls\": [\"https://example.com/portrait.jpg\"], \"prompt\": \"The person speaks calmly to the camera.\"}"
     
 
-El mismo cuerpo, enviado a `POST https://api.comfy.org/v2/models/byteplusomnihuman/omnihuman-2.0/requests`. Router responde `201` con un `request_id` en cuanto se admite la ejecución, y el resultado se recoge cuando está listo, desde este proceso o desde otro. [Entrega en cola](https://docs.comfy.org/es/development/comfy-router/queue) explica el estado, la cancelación y la recogida.
+El mismo cuerpo, enviado a `POST https://api.comfy.org/v2/models/byteplusomnihuman/omnihuman-2.0/requests`. Router responde `201` con un `request_id` en cuanto admite la ejecución, y puedes recoger el resultado cuando esté listo, desde este proceso o desde otro. [Entrega en cola](https://docs.comfy.org/es/development/comfy-router/queue) explica el estado, la cancelación y la recogida del resultado.
 
 Python
 
@@ -172,7 +172,7 @@ cURL
     curl -i https://api.comfy.org/v2/models/byteplusomnihuman/omnihuman-2.0/requests/$REQUEST_ID/status \
       -H "X-API-Key: $COMFY_API_KEY"
     
-    # 3. Recoge. 200 con la salida nativa del modelo, 202 con el cuerpo de estado mientras aún se ejecuta.
+    # 3. Recoge el resultado. 200 con la salida nativa del modelo, 202 con el cuerpo de estado mientras aún se ejecuta.
     curl https://api.comfy.org/v2/models/byteplusomnihuman/omnihuman-2.0/requests/$REQUEST_ID \
       -H "X-API-Key: $COMFY_API_KEY"
     
@@ -187,7 +187,7 @@ string
 
 requerido
 
-URL HTTP o HTTPS pública del audio de voz. WAV o MP3, de menos de 15 MB, de 4 a 300 segundos. El video de salida dura lo mismo que este audio.
+URL HTTP o HTTPS pública del audio de voz. WAV o MP3, de menos de 15 MB, de 4 a 300 segundos. El video de salida tiene la misma duración que este audio.
 
 enable_watermark
 
@@ -253,9 +253,9 @@ time_elapsed
 
 string
 
-## Examples
+## Ejemplos
 
-### Input
+### Entrada
     
     
     {
@@ -268,7 +268,7 @@ string
     }
     
 
-### Output
+### Salida
     
     
     {

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/registry/api-reference/registry/retrieve-permissions-the-user-has-for-a-given-publisher/
 title: Retrieve permissions the user has for a given publisher - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-12T15:52:18.781049+00:00
+fetched_at: 2026-11-29T16:04:44.097716+00:00
 ---
 
 # Retrieve permissions the user has for a given publisher - ComfyUI
@@ -275,15 +275,11 @@ cURL
 
 #### Path Parameters
 
-​
-
 publisherId
 
 string
 
 required
-
-​
 
 nodeId
 
@@ -298,8 +294,6 @@ required
 application/json
 
 A list of permissions
-
-​
 
 canEdit
 

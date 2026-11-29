@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/manager/install/
 title: Instalaci\u00f3n de ComfyUI-Manager - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-26T14:04:03.888564+00:00
+fetched_at: 2026-11-29T16:04:46.699932+00:00
 ---
 
 # Instalación de ComfyUI-Manager - ComfyUI
@@ -33,42 +33,34 @@ Instala ComfyUI-Manager en ComfyUI Desktop, Portable o manual para buscar, insta
 
 Copiar páginaCopiar página
 
-## 
+## Usuarios de escritorio
 
-​
-
-Usuarios de escritorio
-
-Comfy Desktop incluye ComfyUI-Manager en cada instalación de ComfyUI y lo arranca con `--enable-manager`, así que no tienes que instalar nada aparte. Configuras el Manager por instalación desde la propia app:
+Comfy Desktop instala ComfyUI-Manager con cada instalación de ComfyUI y lo inicia con `--enable-manager`, así que no tienes nada que instalar. El Manager se configura por instalación desde dentro de la aplicación:
 
 1
 
-Abre el panel **Manage** para la instalación
+Abrir el panel Manage de la instalación
 
-En Comfy Desktop, abre la instalación y ve al panel **Manage** , luego cambia a la pestaña **Startup Args**.
+En Comfy Desktop, abre la instalación y ve al **panel Manage** , luego cambia a la pestaña **Startup Args**.
 
 2
 
-Configura las opciones ComfyUI Manager
+Configurar las opciones del Manager
 
-  * **Manager Security Level** (nivel de seguridad ComfyUI Manager) decide qué paquetes de nodos puede instalar ComfyUI Manager: **Strict** , **Standard** (recomendado), **Relaxed** o **Permissive**. Los niveles más estrictos son especialmente importantes cuando ComfyUI está expuesto a tu red con `--listen`
-  * **Manager Network Mode** (modo de red ComfyUI Manager) decide cómo llega ComfyUI Manager al registro de nodos: **Public** (predeterminado), **Private** , **Offline** o **Personal cloud** (solo para una máquina que controles)
+  * **Manager Security Level** decide qué paquetes de nodos puede instalar el Manager: **Strict** , **Standard** (recomendado), **Relaxed** o **Permissive**. Los niveles más estrictos importan sobre todo cuando ComfyUI está expuesto a tu red con `--listen`
+  * **Manager Network Mode** decide cómo llega el Manager al registro de nodos: **Public** (predeterminado), **Private** , **Offline** o **Personal cloud** (solo para una máquina que tú controles)
 
 Ambas opciones se aplican la próxima vez que inicies esa instalación.
 
 3
 
-Cambia los flags con los que se inicia ComfyUI Manager (opcional)
+Cambiar los flags con los que se inicia el Manager (opcional)
 
-**Startup Arguments** en la misma pestaña controla los flags con los que se inicia la instalación. Elimina `--enable-manager` para ejecutar ComfyUI sin ComfyUI Manager, o mantenlo y agrega `--disable-manager-ui` para ocultar la interfaz ComfyUI Manager mientras sus tareas en segundo plano continúan.
+**Startup Arguments** en la misma pestaña controla los flags con los que se inicia la instalación. Elimina `--enable-manager` para ejecutar ComfyUI sin el Manager, o mantenlo y agrega `--disable-manager-ui` para ocultar la interfaz del Manager mientras sus tareas en segundo plano continúan.
 
-Consulta la [pestaña Startup Args](https://docs.comfy.org/es/installation/desktop/usage/manage#pesta%C3%B1a-argumentos-de-inicio) para el resto de las configuraciones por instalación y la [referencia de flags de inicio](https://docs.comfy.org/es/development/comfyui-server/startup-flags) para los flags ComfyUI Manager.
+Consulta la [pestaña Startup Args](https://docs.comfy.org/es/installation/desktop/usage/instance-management#set-startup-arguments) para el resto de las configuraciones por instalación y la [referencia de flags de inicio](https://docs.comfy.org/es/development/comfyui-server/startup-flags) para los flags del Manager.
 
-## 
-
-​
-
-Usuarios de Portable
+## Usuarios de Portable
 
 Si usas [Windows Portable](https://docs.comfy.org/es/installation/comfyui_portable_windows), el nuevo ComfyUI-Manager ya viene en el núcleo de ComfyUI, pero hay que habilitarlo.
 
@@ -86,11 +78,7 @@ Si usas [Windows Portable](https://docs.comfy.org/es/installation/comfyui_portab
 
 
 
-## 
-
-​
-
-Usuarios de instalación manual
+## Usuarios de instalación manual
 
 Si tienes una [instalación manual](https://docs.comfy.org/es/installation/manual_install), el nuevo ComfyUI-Manager ya viene en el núcleo de ComfyUI, pero hay que habilitarlo.
 
@@ -116,11 +104,7 @@ Si tienes una [instalación manual](https://docs.comfy.org/es/installation/manua
 
 
 
-### 
-
-​
-
-Opciones de línea de comandos
+### Opciones de línea de comandos
 
 Opción (flag)| Descripción  
 ---|---  
@@ -128,11 +112,7 @@ Opción (flag)| Descripción
 `--enable-manager-legacy-ui`| Usa la interfaz clásica ComfyUI Manager en lugar de la nueva UI (requiere `--enable-manager`)  
 `--disable-manager-ui`| Deshabilita la UI y los endpoints ComfyUI Manager mientras mantiene las funciones en segundo plano (requiere `--enable-manager`)  
   
-### 
-
-​
-
-Cambiar entre la UI nueva y la clásica
+### Cambiar entre la UI nueva y la clásica
 
 Las siguientes actualizaciones de versión solo son compatibles con instalaciones mediante pip. Las versiones instaladas a través de nodos personalizados no permiten cambiar a la nueva UI.
 
@@ -157,29 +137,25 @@ Para usar la interfaz clásica:
 
 Los usuarios de Desktop pueden cambiar a la interfaz clásica en **Server Settings → UI Settings → Use legacy manager interface**![Cambiar a la interfaz clásica](https://mintcdn.com/dripart/CxMos8ZkVvuvON40/images/manager/manager_use_legacy_manager_ui.png?fit=max&auto=format&n=CxMos8ZkVvuvON40&q=85&s=5a47648f9d602868c022a17b01c4d2df)
 
-## 
+## Actualizar ComfyUI-Manager
 
-​
-
-Actualizar ComfyUI-Manager
-
-ComfyUI-Manager se distribuye como su propio paquete de Python, y el núcleo de ComfyUI fija la versión con la que funciona en `manager_requirements.txt`. La forma de actualizar ComfyUI Manager depende de cómo esté instalado ComfyUI:
+ComfyUI-Manager se distribuye como su propio paquete de Python, y el núcleo de ComfyUI fija la versión con la que funciona en `manager_requirements.txt`. La forma de actualizar el Manager depende de cómo esté instalado ComfyUI:
 
   * Desktop
 
-  * Instalaciones portable y manual
+  * Instalaciones portátiles y manuales
 
   * Clonación de Git
 
 
 
 
-Desktop incluye ComfyUI Manager y lo mantiene al día con las actualizaciones de Comfy Desktop. Actualiza el motor de ComfyUI desde el [panel Manage](https://docs.comfy.org/es/installation/desktop/usage/manage#pesta%C3%B1a-actualizar).
+Desktop incluye el Manager y lo mantiene al día con las actualizaciones de Comfy Desktop. Actualiza el motor de ComfyUI desde el [panel Manage](https://docs.comfy.org/es/installation/desktop/usage/instance-management#update-comfyui).
 
-Actualizar ComfyUI puede dejar sin cambios el paquete ComfyUI Manager que ya está instalado. Instala los requisitos ComfyUI Manager en el entorno desde el que inicias ComfyUI y luego reinicia ComfyUI con `--enable-manager`:
+Actualizar ComfyUI puede dejar sin cambios el paquete del Manager instalado. Instala los requisitos del Manager en el entorno desde el que inicias ComfyUI y luego reinicia ComfyUI con `--enable-manager`:
     
     
-    # Portable (Windows)
+    # Portátil (Windows)
     .\python_embeded\python.exe -m pip install -r ComfyUI\manager_requirements.txt
     .\python_embeded\python.exe -s ComfyUI\main.py --windows-standalone-build --enable-manager
     
@@ -188,7 +164,7 @@ Actualizar ComfyUI puede dejar sin cambios el paquete ComfyUI Manager que ya est
     python main.py --enable-manager
     
 
-Si clonaste ComfyUI Manager dentro de `custom_nodes` por tu cuenta:
+Si clonaste el Manager en `custom_nodes` por tu cuenta:
     
     
     cd ComfyUI/custom_nodes/comfyui-manager
@@ -197,11 +173,7 @@ Si clonaste ComfyUI Manager dentro de `custom_nodes` por tu cuenta:
 
 Luego reinicia ComfyUI.
 
-## 
-
-​
-
-Métodos de instalación clásicos
+## Métodos de instalación clásicos
 
 Método 1: Clonar con Git (instalación general)
 

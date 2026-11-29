@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/registry/api-reference/registry/claim-nodeid-into-publisherid-for-the-authenticated-publisher/
 title: Claim nodeId into publisherId for the authenticated publisher - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-10T15:29:03.119204+00:00
+fetched_at: 2026-11-29T16:04:43.337699+00:00
 ---
 
 # Claim nodeId into publisherId for the authenticated publisher - ComfyUI
@@ -383,8 +383,6 @@ cURL
 
 #### Authorizations
 
-​
-
 Authorization
 
 string
@@ -397,15 +395,11 @@ Bearer token authentication. Normally a Firebase or Cloud JWT. A 'comfyui-' pref
 
 #### Path Parameters
 
-​
-
 publisherId
 
 string
 
 required
-
-​
 
 nodeId
 
@@ -416,8 +410,6 @@ required
 #### Body
 
 application/json
-
-​
 
 GH_TOKEN
 

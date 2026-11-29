@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/interface/overview/
 title: Interfaz de ComfyUI: barra lateral, lienzo y paneles - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-23T19:03:26.553262+00:00
+fetched_at: 2026-11-29T16:04:40.094757+00:00
 ---
 
 # Interfaz de ComfyUI: barra lateral, lienzo y paneles - ComfyUI
@@ -59,6 +59,10 @@ ComfyUI es compatible con inglés, chino, ruso, francés, japonés y coreano. Ab
 ### Barra lateral izquierda
 
 Los íconos de la barra lateral izquierda, de arriba a abajo. **Historial de trabajos** aparece en la parte superior solo cuando `Comfy.Queue.QPOV2` está habilitado: ![Orden de los íconos de la barra lateral izquierda: Historial de trabajos \(cuando está habilitado\), Recursos, Nodos, Modelos, Flujos de trabajo, Apps](https://mintcdn.com/dripart/svxMC8DHZXobTT5E/images/interface/overview/sidebar_order.png?fit=max&auto=format&n=svxMC8DHZXobTT5E&q=85&s=660e8ca23ca81dbf9a3daf5c8a518f0d)
+
+## Menú Comfy
+
+Entradas de Archivo, Editar, Ver y Ayuda, además de los comandos para liberar memoria
 
 ## Recursos
 
@@ -191,4 +195,4 @@ SíNo
 
 [Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/interface/overview.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/interface/overview)
 
-[Dependencias](https://docs.comfy.org/es/basic-concepts/dependencies)[Recursos](https://docs.comfy.org/es/interface/assets)
+[Dependencias](https://docs.comfy.org/es/basic-concepts/dependencies)[Menú Comfy](https://docs.comfy.org/es/interface/comfy-menu)

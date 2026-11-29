@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/
 title: Comfy Router models - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-27T17:19:26.173916+00:00
+fetched_at: 2026-11-29T16:04:45.204092+00:00
 ---
 
 # Comfy Router models - ComfyUI
@@ -45,6 +45,7 @@ Back to top
   * Qwen
   * Recraft
   * Runway
+  * Sandbase
   * Stability
   * Synclabs
   * Tencent
@@ -73,7 +74,7 @@ Every model below is served by the same route, `POST /v2/models/{provider}/{mode
 
 ## Find by output
 
-Video (94)
+Video (97)
 
   * [SwitchX](https://docs.comfy.org/development/comfy-router/models/beeble/switchx/code): `beeble/switchx`
   * [FLUX 3 Video](https://docs.comfy.org/development/comfy-router/models/black-forest-labs/flux-3-video/code): `bfl/flux-3-video`
@@ -135,6 +136,9 @@ Video (94)
   * [P Video Upscale](https://docs.comfy.org/development/comfy-router/models/pruna/p-video-upscale/code): `pruna/p-video-upscale`
   * [Aleph 2](https://docs.comfy.org/development/comfy-router/models/runway/aleph2/code): `runway/aleph2`
   * [Gen 4 Turbo](https://docs.comfy.org/development/comfy-router/models/runway/gen4-turbo/code): `runway/gen4_turbo`
+  * [Magi 2 Image To Video](https://docs.comfy.org/development/comfy-router/models/sandbase/magi-2-image-to-video/code): `sandbase/magi-2-image-to-video`
+  * [Magi 2 Reference To Video](https://docs.comfy.org/development/comfy-router/models/sandbase/magi-2-reference-to-video/code): `sandbase/magi-2-reference-to-video`
+  * [Magi 2 Text To Video](https://docs.comfy.org/development/comfy-router/models/sandbase/magi-2-text-to-video/code): `sandbase/magi-2-text-to-video`
   * [Sync 3](https://docs.comfy.org/development/comfy-router/models/synclabs/sync-3/code): `synclabs/sync-3`
   * [Clean Audio Video](https://docs.comfy.org/development/comfy-router/models/veed/clean-audio-video/code): `veed/clean-audio-video`
   * [Fabric 1.0](https://docs.comfy.org/development/comfy-router/models/veed/fabric-1-0/code): `veed/fabric-1.0`
@@ -308,7 +312,7 @@ Image (131)
 
 
 
-Audio (55)
+Audio (58)
 
   * [FLUX 3 Video](https://docs.comfy.org/development/comfy-router/models/black-forest-labs/flux-3-video/code): `bfl/flux-3-video`
   * [Dreamina Seedance 2.0 260128](https://docs.comfy.org/development/comfy-router/models/byteplus/dreamina-seedance-2-0-260128/code): `byteplus/dreamina-seedance-2-0-260128`
@@ -349,6 +353,9 @@ Audio (55)
   * [P Video 2 Pro Reference](https://docs.comfy.org/development/comfy-router/models/pruna/p-video-2-pro-reference/code): `pruna/p-video-2-pro-reference`
   * [P Video 2](https://docs.comfy.org/development/comfy-router/models/pruna/p-video-2/code): `pruna/p-video-2`
   * [P Video Upscale](https://docs.comfy.org/development/comfy-router/models/pruna/p-video-upscale/code): `pruna/p-video-upscale`
+  * [Magi 2 Image To Video](https://docs.comfy.org/development/comfy-router/models/sandbase/magi-2-image-to-video/code): `sandbase/magi-2-image-to-video`
+  * [Magi 2 Reference To Video](https://docs.comfy.org/development/comfy-router/models/sandbase/magi-2-reference-to-video/code): `sandbase/magi-2-reference-to-video`
+  * [Magi 2 Text To Video](https://docs.comfy.org/development/comfy-router/models/sandbase/magi-2-text-to-video/code): `sandbase/magi-2-text-to-video`
   * [Clean Audio Video](https://docs.comfy.org/development/comfy-router/models/veed/clean-audio-video/code): `veed/clean-audio-video`
   * [Clean Audio](https://docs.comfy.org/development/comfy-router/models/veed/clean-audio/code): `veed/clean-audio`
   * [Fabric 1.0](https://docs.comfy.org/development/comfy-router/models/veed/fabric-1-0/code): `veed/fabric-1.0`
@@ -368,7 +375,7 @@ Audio (55)
 
 
 
-3D (31)
+3D (32)
 
   * [Swing Choreo](https://docs.comfy.org/development/comfy-router/models/cartwheel/swing-choreo/code): `cartwheel/swing-choreo`
   * [Swing Sketch](https://docs.comfy.org/development/comfy-router/models/cartwheel/swing-sketch/code): `cartwheel/swing-sketch`
@@ -386,6 +393,7 @@ Audio (55)
   * [Hunyuan 3D Smart Topology](https://docs.comfy.org/development/comfy-router/models/tencent/hunyuan-3d-smart-topology/code): `tencent/hunyuan-3d-smart-topology`
   * [Hunyuan 3D Texture Edit](https://docs.comfy.org/development/comfy-router/models/tencent/hunyuan-3d-texture-edit/code): `tencent/hunyuan-3d-texture-edit`
   * [Hunyuan 3D Uv](https://docs.comfy.org/development/comfy-router/models/tencent/hunyuan-3d-uv/code): `tencent/hunyuan-3d-uv`
+  * [Hy 3D 3.6](https://docs.comfy.org/development/comfy-router/models/tencent/hy-3d-3-6/code): `tencent/hy-3d-3.6`
   * [P1 20260311 Image To Model](https://docs.comfy.org/development/comfy-router/models/tripo/p1-20260311-image-to-model/code): `tripo/p1-20260311-image-to-model`
   * [P1 20260311 Multiview To Model](https://docs.comfy.org/development/comfy-router/models/tripo/p1-20260311-multiview-to-model/code): `tripo/p1-20260311-multiview-to-model`
   * [P1 20260311 Text To Model](https://docs.comfy.org/development/comfy-router/models/tripo/p1-20260311-text-to-model/code): `tripo/p1-20260311-text-to-model`
@@ -838,6 +846,14 @@ Model| ID| Input| Output
 [Gen 4 Image](https://docs.comfy.org/development/comfy-router/models/runway/gen4-image/code)| `runway/gen4_image`| Text, Image| Image  
 [Gen 4 Turbo](https://docs.comfy.org/development/comfy-router/models/runway/gen4-turbo/code)| `runway/gen4_turbo`| Image, Text| Video  
   
+## Sandbase
+
+Model| ID| Input| Output  
+---|---|---|---  
+[Magi 2 Image To Video](https://docs.comfy.org/development/comfy-router/models/sandbase/magi-2-image-to-video/code)| `sandbase/magi-2-image-to-video`| Image, Text| Video + Audio  
+[Magi 2 Reference To Video](https://docs.comfy.org/development/comfy-router/models/sandbase/magi-2-reference-to-video/code)| `sandbase/magi-2-reference-to-video`| Image, Video, Audio, Text| Video + Audio  
+[Magi 2 Text To Video](https://docs.comfy.org/development/comfy-router/models/sandbase/magi-2-text-to-video/code)| `sandbase/magi-2-text-to-video`| Text| Video + Audio  
+  
 ## Stability
 
 Model| ID| Input| Output  
@@ -883,6 +899,7 @@ Model| ID| Input| Output
 [Hunyuan 3D Texture Edit](https://docs.comfy.org/development/comfy-router/models/tencent/hunyuan-3d-texture-edit/code)| `tencent/hunyuan-3d-texture-edit`| 3D, Text| 3D  
 [Hunyuan 3D Uv](https://docs.comfy.org/development/comfy-router/models/tencent/hunyuan-3d-uv/code)| `tencent/hunyuan-3d-uv`| 3D| 3D  
 [Hunyuan Image 3.5](https://docs.comfy.org/development/comfy-router/models/tencent/hunyuan-image-3-5/code)| `tencent/hunyuan-image-3.5`| Text| Image  
+[Hy 3D 3.6](https://docs.comfy.org/development/comfy-router/models/tencent/hy-3d-3-6/code)| `tencent/hy-3d-3.6`| Text, Image| 3D  
   
 ## Tripo
 

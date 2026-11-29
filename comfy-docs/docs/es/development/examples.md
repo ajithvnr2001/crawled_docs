@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/development/examples/
 title: Ejemplos de Comfy API: llamadas a Router, despliegues y aplicaciones - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-15T14:35:58.151677+00:00
+fetched_at: 2026-11-29T16:04:47.716162+00:00
 ---
 
 # Ejemplos de Comfy API: llamadas a Router, despliegues y aplicaciones - ComfyUI
@@ -41,9 +41,9 @@ Consulta la forma de la solicitud y la respuesta de un modelo de Router.
 
 Consulta los endpoints y encabezados compartidos de Router.
 
-## Comfy API
+## Builds personalizados en Comfy Cloud
 
-Empaqueta tu propio flujo de trabajo de ComfyUI, despliégalo en infraestructura de GPU administrada y ejecútalo a través de Comfy API.
+Empaqueta tu propio flujo de trabajo de ComfyUI como un Build personalizado, despliégalo en Comfy Cloud y llámalo desde tu código.
 
 ## Desplegar un flujo de trabajo
 

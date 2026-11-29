@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/openrouter/chat-completions/code/
 title: Use Chat Completions with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-19T16:26:14.236992+00:00
+fetched_at: 2026-11-29T16:04:45.468702+00:00
 ---
 
 # Use Chat Completions with Comfy Router - ComfyUI
@@ -351,7 +351,7 @@ boolean
 
 default:"false"
 
-Enable streaming response
+Honoured on Comfy Router when stream-direct is enabled for this model; the response is then OpenRouter’s own `text/event-stream` of chat-completion chunks, with `usage` (including `cost`) on the final chunk. Otherwise settled to false. Refused with a 400 on POST /proxy/openrouter/api/v1/chat/completions.
 
 stream_options
 
@@ -1050,4 +1050,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/development/comfy-router/models/openrouter/chat-completions/code.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/development/comfy-router/models/openrouter/chat-completions/code)
 
-[o3](https://docs.comfy.org/development/comfy-router/models/openai/o3/code)[Pika 2.5 Image To Video](https://docs.comfy.org/development/comfy-router/models/pika/pika-2-5-image-to-video/code)
+[o3](https://docs.comfy.org/development/comfy-router/models/openai/o3/code)[Images](https://docs.comfy.org/development/comfy-router/models/openrouter/images/code)

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/installation/system_requirements/
 title: Requisitos del sistema en ComfyUI: OS, Python y GPU - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T17:36:32.998444+00:00
+fetched_at: 2026-11-29T16:04:47.002057+00:00
 ---
 
 # Requisitos del sistema en ComfyUI: OS, Python y GPU - ComfyUI
@@ -52,19 +52,19 @@ Comfy Desktop permite la instalación independiente en **Windows** , **macOS (Ap
 
 
 
-Las instalaciones de Desktop siguen por defecto la versión **estable** de ComfyUI. Si quieres cada última confirmación (commit), usa la versión portable o una instalación manual con git, o cambia el canal de actualización de la instancia a **Latest on GitHub**.
+Las instalaciones de Desktop siguen por defecto la versión **estable** de ComfyUI. Si quieres todos los commits más recientes, usa la versión portable o una instalación manual con git, o cambia el canal de actualización de una compilación a **Latest on GitHub**.
 
 ## Guía de instalación de Comfy Desktop
 
-Windows 10 o posterior, macOS en Apple silicon o Linux. La guía tiene una pestaña para cada sistema.
+Windows 10 o posterior, macOS en Apple Silicon o Linux. La guía tiene una pestaña para cada sistema.
 
 ComfyUI Portable (Windows)
 
-La versión portable es una versión de ComfyUI que integra un entorno Python integrado independiente; con la versión portable puedes probar las últimas funciones, actualmente solo es compatible con el sistema **Windows**
+La versión portable es una versión de ComfyUI que integra un entorno Python integrado independiente; con la versión portable puedes probar las últimas funciones, aunque actualmente solo es compatible con el sistema **Windows**.
 
 ## Guía de instalación de ComfyUI Portable (Windows)
 
-Compatible con la versión de ComfyUI para **Windows** que se ejecuta en **GPU Nvidia** o **solo con CPU** , siempre usa las últimas confirmaciones (commits) y es completamente portable.
+Compatible con la versión de ComfyUI para **Windows** que se ejecuta en **GPU Nvidia** o **solo con CPU** , siempre usa los commits más recientes y es completamente portable.
 
 Instalación manual
 
