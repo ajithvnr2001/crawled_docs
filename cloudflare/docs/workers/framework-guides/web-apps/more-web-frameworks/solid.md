@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/framework-guides/web-apps/more-web-frameworks/solid/
 title: Solid \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:17:28.650533+00:00
+fetched_at: 2026-11-29T10:00:39.369252+00:00
 ---
 
 # Solid · Cloudflare Workers docs
@@ -22,7 +22,7 @@ Framework guidesWeb applications
 
 # Solid
 
-Last updated Apr 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/workers/framework-guides/web-apps/more-web-frameworks/solid/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview1\. Set up a new project2\. Develop locally3\. Deploy your ProjectBindings
 
@@ -131,7 +131,7 @@ npmyarnpnpm
 
 ## Bindings
 
-Your Solid application can be fully integrated with the Cloudflare Developer Platform, in both local development and in production, by using product bindings. The [Solid documentation ↗︎](https://docs.solidjs.com/reference/server-utilities/get-request-event) provides information about how to access platform primitives, including bindings. Specifically, for Cloudflare, you can use [`getRequestEvent().nativeEvent.context.cloudflare.env` ↗︎](https://docs.solidjs.com/solid-start/advanced/request-events#nativeevent) to access bindings.
+Your Solid application can be fully integrated with the Cloudflare Developer Platform, in both local development and in production, by using product bindings. The [Solid documentation ↗︎](https://v1.solidjs.com/reference/server-utilities/get-request-event) provides information about how to access platform primitives, including bindings. Specifically, for Cloudflare, you can use [`getRequestEvent().nativeEvent.context.cloudflare.env` ↗︎](https://v1.solidjs.com/solid-start/advanced/request-events#nativeevent) to access bindings.
 
 With bindings, your application can be fully integrated with the Cloudflare Developer Platform, giving you access to compute, storage, AI and more.
 

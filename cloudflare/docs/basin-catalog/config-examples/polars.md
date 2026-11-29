@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/basin-catalog/config-examples/polars/
 title: Polars \u00b7 Cloudflare Basin Catalog docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T10:37:13.743168+00:00
+fetched_at: 2026-11-29T10:00:39.409037+00:00
 ---
 
 # Polars · Cloudflare Basin Catalog docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-26T10:37:13.743168+00:00
 
 # Polars
 
-Last updated Nov 26, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesExample usage
 
@@ -27,7 +27,6 @@ The following example uses [Polars ↗︎](https://pola.rs/) to create, read, an
 ## Prerequisites
 
   * Sign up for a [Cloudflare account ↗︎](https://dash.cloudflare.com/sign-up/workers-and-pages).
-  * [Create an R2 bucket](https://developers.cloudflare.com/r2/buckets/create-buckets/) and [enable the data catalog](https://developers.cloudflare.com/basin-catalog/manage-catalogs/#enable-basin-catalog-on-a-bucket).
   * [Create an R2 bucket](https://developers.cloudflare.com/r2/buckets/create-buckets/) and [enable Basin Catalog](https://developers.cloudflare.com/basin-catalog/manage-catalogs/#enable-basin-catalog-on-a-bucket) on it.
   * Install [Polars ↗︎](https://docs.pola.rs/user-guide/installation/) 2.2.0 or later with the `iceberg` extra: `pip install 'polars[iceberg]'`.
 
