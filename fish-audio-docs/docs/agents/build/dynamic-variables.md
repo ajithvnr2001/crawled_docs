@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/build/dynamic-variables/
 title: Dynamic Variables for Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-25T18:05:11.754797+00:00
+fetched_at: 2026-11-29T16:26:04.897850+00:00
 ---
 
 # Dynamic Variables for Voice Agents - Fish Audio
@@ -59,6 +59,7 @@ Session [overrides](https://docs.fish.audio/agents/deploy/authenticated-sessions
 [Warm transfer briefing](https://docs.fish.audio/agents/telephony/transfers#customizing-the-briefing) (`conversation.transfer_destinations[].warm_briefing_instructions`)| Yes| Yes  
 [Fixed transfer announcement](https://docs.fish.audio/agents/telephony/transfers#the-transfer-announcement) (`conversation.transfer_destinations[].announcement_message`)| Yes| Yes  
 [Transfer destination number](https://docs.fish.audio/agents/telephony/transfers#choosing-the-number-per-call) (`conversation.transfer_destinations[].phone_number`)| Yes| Yes  
+[SIP transfer headers](https://docs.fish.audio/agents/telephony/transfers#custom-sip-headers) (`conversation.transfer_destinations[].headers`)| Yes| Yes  
 [Webhook tool](https://docs.fish.audio/agents/build/webhook-tools#argument-templating) URL, header values, and body template| Yes| Yes  
   
 Custom values travel with the request that starts the session: `dynamic_variables` on [`POST /v1/agent/sessions`](https://docs.fish.audio/agents/deploy/authenticated-sessions), `dynamicVariables` in the SDK’s `AgentSession.start()` for [public agents](https://docs.fish.audio/agents/deploy/public-agents), `dynamic_variables` on [`POST /v1/agent/phone-calls`](https://docs.fish.audio/agents/telephony/outbound-calls#request-fields) for outbound calls, and the variables panel of a [preview call](https://docs.fish.audio/agents/test/preview-calls) in the Builder. Inbound phone calls have no such request: values come from the [inbound call webhook](https://docs.fish.audio/agents/monitor/webhooks#inbound-call-webhook) when one is configured; the caller’s number and the other session facts are always available as system variables. A [keypad menu](https://docs.fish.audio/agents/telephony/keypad) can fill one more variable with the caller’s choice.

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/telephony/transfers/
 title: Voice Agent Call Transfers - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-24T19:00:07.658565+00:00
+fetched_at: 2026-11-29T16:26:04.587692+00:00
 ---
 
 # Voice Agent Call Transfers - Fish Audio
@@ -20,6 +20,12 @@ Back to top
     * Questions before transferring
   * Choosing the number per call
     * When no valid number can be filled in
+  * Transfer to a SIP endpoint
+    * The SIP URI
+    * Warm and cold transfers to a SIP endpoint
+    * Custom SIP headers
+    * Headers the platform adds
+    * Authentication
   * What happens on a cold transfer
   * What happens on a warm transfer
     * Customizing the briefing
@@ -49,7 +55,7 @@ Let the agent hand a phone call to a human: a cold carrier handoff, or a warm tr
 
 Copy pageCopy page
 
-When a caller needs a person, the agent can transfer the call. Configure one or more destination numbers and the agent gains a built-in `_transfer_call` tool it invokes when the caller asks for a human or the request clearly needs one. With several destinations, the agent picks the one whose name and description best match the conversation, so a single number can act as a switchboard. Transfers apply to phone calls only. Two modes decide what the handoff feels like:
+When a caller needs a person, the agent can transfer the call. Configure one or more destinations, each a phone number or a SIP endpoint such as your PBX, and the agent gains a built-in `_transfer_call` tool it invokes when the caller asks for a human or the request clearly needs one. With several destinations, the agent picks the one whose name and description best match the conversation, so a single number can act as a switchboard. Transfers apply to phone calls only. Two modes decide what the handoff feels like:
 
 | Cold| Warm  
 ---|---|---  
@@ -73,7 +79,7 @@ When a caller needs a person, the agent can transfer the call. Configure one or 
 
 
 
-On the agent’s **Phone** page, under **Inbound calls** , turn on **Call transfer** and fill in each destination: a name, the phone number, when to transfer there, its announcement, and the mode. A **Warm** destination also gets a handoff choice and the warm transfer settings. With more than one destination, each needs a distinct name. Changes take effect on live calls after you [publish](https://docs.fish.audio/agents/deploy/versions-publishing).
+On the agent’s **Phone** page, under **Inbound calls** , turn on **Call transfer** and fill in each destination: a name, the phone number or SIP URI, when to transfer there, its announcement, and the mode. A **Warm** destination also gets a handoff choice and the warm transfer settings. With more than one destination, each needs a distinct name. Changes take effect on live calls after you [publish](https://docs.fish.audio/agents/deploy/versions-publishing).
 
 Transfer destinations live in the `conversation` section of the [agent config](https://docs.fish.audio/agents/build/configuration), as `transfer_destinations`. An empty list disables transfers; the list is replaced as a whole on every write.
 
@@ -135,10 +141,13 @@ Disable
 
 Field| Description  
 ---|---  
-`type`| Destination type; `phone` is the only value today and the default.  
+`type`| `phone` (default) for a phone number, or `sip` for a SIP endpoint. See Transfer to a SIP endpoint.  
 `label`| Name for the destination, shown in the Builder and used by the agent to pick one. At most 64 characters. Required, and unique (case-insensitive), once there is more than one entry.  
 `description`| When to transfer here, in plain language (“Invoices, payments, account balance”). The agent reads it when choosing between destinations. At most 500 characters.  
-`phone_number`| The destination: a number in E.164 format, for example `+14155550123`, or a [dynamic variable](https://docs.fish.audio/agents/build/dynamic-variables) such as `{{oncall_number}}` that is filled in for each call. See Choosing the number per call.  
+`phone_number`| `phone` destinations: a number in E.164 format, for example `+14155550123`, or a [dynamic variable](https://docs.fish.audio/agents/build/dynamic-variables) such as `{{oncall_number}}` that is filled in for each call. See Choosing the number per call.  
+`sip_uri`| `sip` destinations: the address to call, for example `sip:support@pbx.example.com`. See The SIP URI.  
+`headers`| `sip` destinations: custom SIP headers sent with the transferred call, as an object of header names and values. See Custom SIP headers.  
+`auth_username`, `auth_password`| Warm `sip` destinations: the username and password your SIP server asks for. See Authentication.  
 `mode`| `cold` (default) or `warm`; see the comparison above.  
 `warm_connect`| Warm only: `confirm` (default) briefs the human and waits for their go-ahead before connecting, `briefing` connects right after the briefing without asking, `direct` connects as soon as the human answers, with no briefing.  
 `announcement_mode`| The sentence the agent says right before transferring, cold or warm: `generated` (default) words it itself, `fixed` says `announcement_message`, `off` adds none. See The transfer announcement.  
@@ -149,7 +158,7 @@ Field| Description
 `warm_human_detection`| Warm `confirm` and `briefing` only: `true` makes the agent wait for the other side to speak and stop the transfer when voicemail or a phone menu answers. Default `false`. See Waiting for a person to answer.  
 `warm_press_keys`| Warm `confirm` and `briefing` only, Beta. An object with `enabled` and `instructions`. When `enabled` is `true`, the agent can press phone keys on the call to this destination to get through a phone menu. Off when absent. See Pressing keys on a transfer.  
   
-A literal destination number must be E.164 and is limited to a set of supported countries. A number outside the list is rejected with `422 Unprocessable Entity` and an error naming the allowed country codes. The transfer card in the console shows the current list. For a number that contains variables, see Choosing the number per call. A missing label, or two labels that differ only in case, is rejected the same way. There is no cap on the number of destinations, but every description is part of the agent’s tool instructions on every turn, so keep the list to what a receptionist could hold in their head.
+A literal phone number must be E.164 and is limited to a set of supported countries. A number outside the list is rejected with `422 Unprocessable Entity` and an error naming the allowed country codes. The transfer card in the console shows the current list. For a number that contains variables, see Choosing the number per call. A missing label, or two labels that differ only in case, is rejected the same way. There is no cap on the number of destinations, but every description is part of the agent’s tool instructions on every turn, so keep the list to what a receptionist could hold in their head.
 
 ## How the agent decides to transfer
 
@@ -291,6 +300,155 @@ The number is checked after it is filled in, with the same rules as a literal on
   * a placeholder is still unfilled after substitution.
 
 The skipped destination is not offered to the agent on that call, so if the caller asks for it, the agent can only say it can’t transfer. The next call fills the number in again from scratch. Give the variable a default that is a real number if callers should always have somewhere to go.
+
+## Transfer to a SIP endpoint
+
+A destination can be an address on your own phone system instead of a phone number: a PBX, a contact center platform, or a carrier trunk that speaks SIP. The call goes to that system directly, and it can carry details about the call in SIP headers, so your system can route it or show the caller’s record before anyone answers.
+
+  * Console
+
+  * API
+
+
+
+
+On the destination, set **Destination type** to **SIP endpoint** and enter the address in **SIP URI**. Two more sections appear: **SIP authentication** , for a server that asks for a username and password, and **Custom SIP headers**. The rest of the destination (name, when to transfer, mode, announcement) works as it does for a phone number.
+
+Set `type` to `sip` and give the address in `sip_uri`. A `sip` destination has no `phone_number`, and sending both is rejected with `422 Unprocessable Entity`.
+
+Request
+    
+    
+    curl --request PATCH "https://api.fish.audio/v1/agent/agents/$AGENT_ID/config" \
+      --header "Authorization: Bearer $FISH_API_KEY" \
+      --header "Content-Type: application/json" \
+      --data '{
+        "conversation": {
+          "transfer_destinations": [
+            {
+              "label": "Support queue",
+              "description": "Anything the caller wants a person for",
+              "type": "sip",
+              "sip_uri": "sip:support@pbx.example.com;transport=tls",
+              "mode": "warm",
+              "warm_connect": "confirm",
+              "auth_username": "fish-transfer",
+              "auth_password": "long-random-password",
+              "headers": {
+                "X-Customer-Id": "{{customer_id}}",
+                "X-Queue": "priority"
+              }
+            }
+          ]
+        }
+      }'
+    
+
+### The SIP URI
+    
+    
+    sip:user@host[:port][;transport=udp|tcp|tls]
+    
+
+Part| Rules  
+---|---  
+`user`| Required. The user, extension or number your system should ring, such as `support`, `2001` or `+14155550123`.  
+`host`| A public domain name or public IP address. Private and local addresses are rejected, because the call reaches your system over the internet.  
+`port`| Optional, 1 to 65535.  
+`transport`| Optional: `udp`, `tcp` or `tls`. Set it when your system accepts only one of them. A `sips:` URI always uses TLS.  
+  
+The URI holds only the address, in at most 512 characters. A password (`sip:user:secret@host`), headers (`?X-Name=value`) or any other parameter is rejected with `422 Unprocessable Entity`. Use authentication and custom SIP headers for those. Unlike a phone number, the URI is fixed text and can’t contain dynamic variables. The list of supported countries applies to phone numbers only, not to SIP endpoints.
+
+### Warm and cold transfers to a SIP endpoint
+
+The caller and your team member have the same experience as with a phone number, described under cold and warm transfers. What changes is who places the call to your endpoint, and that decides what your endpoint receives.
+
+| Warm| Cold  
+---|---|---  
+**Who calls your endpoint**|  The platform, straight to the host in the URI.| The carrier that the caller’s call is on. The platform asks it to call your URI (a SIP REFER) and leaves the call.  
+**Where it works**|  Inbound and outbound calls.| Inbound calls, on a phone number that has cold transfers to SIP endpoints enabled.  
+**Authentication**|  A username and password, see Authentication.| None. The carrier places the call and does not have your credentials.  
+**Custom headers**|  On the INVITE your endpoint receives.| Handed to the carrier, which decides whether to pass them on. See Custom SIP headers.  
+**Caller ID**|  The agent’s number. See Caller ID on transfers.| Set by the carrier, as for a cold transfer to a phone number.  
+  
+Use a warm transfer when your endpoint asks for a password or must receive the headers. A warm destination with `warm_connect: "direct"` connects the caller as soon as your endpoint answers, with no briefing. When a call is on a number without cold transfers to SIP endpoints enabled, a cold SIP destination can’t be used: the transfer does not start and the agent stays on the line with the caller.
+
+### Custom SIP headers
+
+Custom headers carry what your system needs to know about the call, such as an account id, a ticket number or the queue to route to.
+    
+    
+    "headers": {
+      "X-Customer-Id": "{{customer_id}}",
+      "X-Queue": "priority"
+    }
+    
+
+  * A destination can have up to 20 headers.
+  * A name starts with `X-`, followed by letters, digits and hyphens, at most 64 characters in all. `User-to-User` is also accepted.
+  * Names are not case-sensitive, so two spellings of one name are rejected. Names that start with `X-Fish-` are reserved for the headers the platform adds.
+  * A value is 1 to 1024 printable ASCII characters (128 for `User-to-User`).
+
+Headers that break these rules are rejected with `422 Unprocessable Entity` when you save. A value can contain [dynamic variables](https://docs.fish.audio/agents/build/dynamic-variables), custom and system ones, on their own or mixed with text, such as `acct-{{account_id}}`. They are filled in once, when the session starts, so a header can’t carry something the caller says later in the call. If a header can’t be filled in for a call, that call skips the destination, as it does for a number that can’t be filled in. The rest of the list works as usual. This happens when:
+
+  * a variable has no value from the call and no default, whatever the agent’s **If a variable has no value** setting (`on_missing` in the API);
+  * the value is empty once the variables are filled in, for example `{{system.caller_number}}` on its own when the caller hides their number;
+  * the filled-in value contains characters outside printable ASCII, such as accented letters or Chinese characters, or is longer than the limit.
+
+Give each variable a default value if callers should always be able to reach the destination. How the headers reach your endpoint depends on the mode:
+
+  * **Warm** : they are on the INVITE your endpoint receives. On an outbound call placed with [per-call SIP headers](https://docs.fish.audio/agents/telephony/outbound-calls#per-call-sip-headers), those are sent too, and the destination’s value wins when two names match.
+  * **Cold** : the platform hands them to the carrier together with your URI. They reach your endpoint only if the carrier copies them onto the call it places, and some carriers, Twilio included, don’t. Use a warm transfer when your endpoint must receive them.
+
+
+
+### Headers the platform adds
+
+Every transfer to a SIP endpoint also carries headers set by the platform, so you don’t need a header of your own to tell which call it is or who is calling.
+
+Header| Value| Sent  
+---|---|---  
+`X-Fish-Session-Id`| The session id of the call, the same `session_id` as in the [sessions API](https://docs.fish.audio/agents/monitor/conversation-history) and webhooks.| Always.  
+`X-Fish-Original-Caller-Number`| The caller’s phone number in E.164 format.| On inbound calls, unless the caller hides their number.  
+`X-Fish-Original-Dialed-Number`| The number the caller dialed, in E.164 format.| On inbound calls.  
+  
+With `X-Fish-Session-Id`, the system that takes the call can look the conversation up: `GET /v1/agent/sessions/{session_id}` returns the transcript so far and the rest of the [session](https://docs.fish.audio/agents/monitor/conversation-history). On a warm transfer, all of them are on the INVITE your endpoint receives. Say a caller at `+15551234567` dials your agent’s number `+14155550100`, the call’s `customer_id` variable is `cus_8812`, and the agent transfers to the destination in the request above. Your endpoint then gets an INVITE with these headers among the standard ones:
+    
+    
+    From: "+14155550100" <sip:+14155550100@…>
+    To: <sip:support@pbx.example.com;transport=tls>
+    X-Customer-Id: cus_8812
+    X-Queue: priority
+    X-Fish-Original-Caller-Number: +15551234567
+    X-Fish-Original-Dialed-Number: +14155550100
+    X-Fish-Session-Id: sess_5f3e…
+    
+
+On a cold transfer the platform’s headers go to the carrier like your own, and reach your endpoint only if the carrier passes them on. On an outbound call, the two number headers are not sent. If your endpoint needs the numbers there, add your own headers with `{{system.caller_number}}` (the number that was called) and `{{system.dialed_number}}` (the number the call was placed from).
+
+### Authentication
+
+Many SIP servers answer a call with a `401` or `407` challenge and expect a username and password (digest authentication). Give a warm destination both, and the platform answers the challenge when it calls your endpoint. Only warm destinations can have them: a cold transfer is placed by the carrier, so a cold destination with credentials is rejected with `422 Unprocessable Entity`.
+
+  * Console
+
+  * API
+
+
+
+
+On a warm SIP destination, fill in **Username** and **Password** under **SIP authentication**. A saved password can’t be viewed again. Leave the field blank to keep it. If you change the server address or the username, enter the password again.
+
+Set `auth_username` and `auth_password` on the destination, each at most 128 characters. The password is write-only: no response returns it, and a destination that comes back with `auth_username` has a password stored.The destination list is replaced as a whole on every write, but you don’t have to send the password again each time:
+
+You send| Result  
+---|---  
+`auth_username` and `auth_password`| The credentials are stored.  
+`auth_username` without `auth_password`| The stored password is kept, if the destination’s host, port and username are unchanged. A new destination, or a changed host, port or username, is rejected with `422 Unprocessable Entity` until you send the password.  
+Neither field| The destination keeps the credentials it had, as long as it stays a warm SIP destination on the same host and port.  
+`auth_username` as `null` or an empty string| The credentials are removed.  
+  
+A new password applies to calls after you [publish](https://docs.fish.audio/agents/deploy/versions-publishing). A call in progress keeps the password of the version it started on. When your server does not accept the credentials, or asks for some and the destination has none, the attempt is recorded as `dial_failed` with your server’s answer in `sip_status`, usually `401`, `407` or `403`. See Transfer results.
 
 ## What happens on a cold transfer
 
@@ -482,7 +640,7 @@ Option| Your team sees| Good for
 **Agent’s number** (default)| The number the caller dialed, such as your support line| Recognizing that the call comes from the agent  
 **Caller’s number**|  The caller’s own phone number| Seeing who is calling before answering, calling back  
   
-The choice is set on each phone number, and applies to every transfer on that number, cold and warm. It is available on numbers you bought on Fish Audio. For imported numbers, see [Imported SIP numbers](https://docs.fish.audio/agents/telephony/byo-sip#caller-id-on-transfers). If the caller hides their number, a warm transfer shows the agent’s number instead.
+The choice is set on each phone number, and applies to every transfer on that number, cold and warm. It is available on numbers you bought on Fish Audio. For imported numbers, see [Imported SIP numbers](https://docs.fish.audio/agents/telephony/byo-sip#caller-id-on-transfers). If the caller hides their number, a warm transfer shows the agent’s number instead. A warm transfer to a SIP endpoint always shows the agent’s number, whichever option you choose. The caller’s own number is in the `X-Fish-Original-Caller-Number` header, see Headers the platform adds.
 
   * Console
 

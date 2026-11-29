@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/telephony/byo-sip/
 title: Bring Your Own Number to Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T17:49:33.465098+00:00
+fetched_at: 2026-11-29T16:26:04.983833+00:00
 ---
 
 # Bring Your Own Number to Voice Agents - Fish Audio
@@ -210,7 +210,7 @@ Imported numbers don’t have the [caller ID choice](https://docs.fish.audio/age
     }
     
 
-The headers ride along on outbound calls and on warm-transfer consult legs, since both dial through the termination. Cold transfers hand the call off on the inbound leg and do not carry them. Names must be `X-` tokens or `User-to-User`, so the request’s own fields (`From`, `To`, `Via`) cannot be overridden, and `X-Fish-` is reserved for headers the platform sets itself. Values are 1 to 1024 printable ASCII characters (128 for `User-to-User`). Header names are case-insensitive, so a map with two spellings of the same name is rejected. Values that change per call, such as a campaign or account id, go on the call instead: [`sip_headers`](https://docs.fish.audio/agents/telephony/outbound-calls#per-call-sip-headers) on the outbound call request is merged over these number-level headers. For matching calls to sessions you do not need a header of your own; see Match calls with your SIP records.
+The headers ride along on outbound calls and on warm-transfer consult legs, since both dial through the termination. Cold transfers hand the call off on the inbound leg and do not carry them. A warm transfer to a [SIP endpoint](https://docs.fish.audio/agents/telephony/transfers#transfer-to-a-sip-endpoint) does not carry them either: the platform calls that endpoint directly instead of going through your termination, and sends the [destination’s own headers](https://docs.fish.audio/agents/telephony/transfers#custom-sip-headers). Names must be `X-` tokens or `User-to-User`, so the request’s own fields (`From`, `To`, `Via`) cannot be overridden, and `X-Fish-` is reserved for headers the platform sets itself. Values are 1 to 1024 printable ASCII characters (128 for `User-to-User`). Header names are case-insensitive, so a map with two spellings of the same name is rejected. Values that change per call, such as a campaign or account id, go on the call instead: [`sip_headers`](https://docs.fish.audio/agents/telephony/outbound-calls#per-call-sip-headers) on the outbound call request is merged over these number-level headers. For matching calls to sessions you do not need a header of your own; see Match calls with your SIP records.
 
 ## Match calls with your SIP records
 
@@ -236,7 +236,7 @@ Outbound call, not answered| `null`: no call was completed| Yes, on the INVITE t
 Warm transfer consult leg| Not exposed separately| Yes, on the consult INVITE  
 Cold transfer to a SIP target| Not applicable| Yes, as a header on the REFER  
   
-The `X-Fish-Session-Id` header is only sent through your own trunk. Calls from platform-purchased numbers terminate on the platform’s carrier and carry no such header, but `sip_call_id` is still exposed for them. For your own business keys, such as a campaign or tenant id, add custom SIP headers on the number or [per call](https://docs.fish.audio/agents/telephony/outbound-calls#per-call-sip-headers). They complement the two identifiers above rather than replace them: a business key tells you which campaign a call belonged to, the identifiers tell you which call it was. A `phone_call.dial_finished` payload carries everything needed for the webhook-to-CDR direction:
+The `X-Fish-Session-Id` header is sent wherever the platform reaches your own SIP systems. That is every call through your trunk, and also a warm transfer to a [SIP endpoint](https://docs.fish.audio/agents/telephony/transfers#transfer-to-a-sip-endpoint), which the platform calls directly whichever number the call is on, imported or purchased. See [Headers the platform adds](https://docs.fish.audio/agents/telephony/transfers#headers-the-platform-adds). Other calls from platform-purchased numbers terminate on the platform’s carrier and carry no such header, but `sip_call_id` is still exposed for them. For your own business keys, such as a campaign or tenant id, add custom SIP headers on the number or [per call](https://docs.fish.audio/agents/telephony/outbound-calls#per-call-sip-headers). They complement the two identifiers above rather than replace them: a business key tells you which campaign a call belonged to, the identifiers tell you which call it was. A `phone_call.dial_finished` payload carries everything needed for the webhook-to-CDR direction:
     
     
     {

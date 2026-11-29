@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/deploy/protocol/
 title: Voice Agents Wire Protocol - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-22T15:30:41.719920+00:00
+fetched_at: 2026-11-29T16:26:04.803845+00:00
 ---
 
 # Voice Agents Wire Protocol - Fish Audio
@@ -15,6 +15,7 @@ Back to top
 
   * The protocol package
   * Connect to a session
+    * Echo cancellation
   * Channels
   * Agent events: agent-event
     * client_tool.call
@@ -82,6 +83,16 @@ The response is a discriminated union on `transport`. The `livekit` arm carries 
 
 If you receive a `transport` value you don’t recognize, fail with an explicit “unsupported transport” error. New transport arms may be introduced, each with its own payload.
 
+### Echo cancellation
+
+Enable echo cancellation on the microphone track before publishing it. Without it, the agent’s playback bleeds into the microphone and triggers false barge-ins or self-replies.
+
+  * **Web (`livekit-client`)**: pass `audioCaptureDefaults: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }` to `new Room(...)` (see the example below) or to `createLocalAudioTrack`.
+  * **Web (`getUserMedia`)**: pass `{ echoCancellation: true, noiseSuppression: true, autoGainControl: true }` in the `audio` constraints.
+  * **Native / server relay** : use the platform’s voice capture path (`VOICE_COMMUNICATION` on Android, Voice-Processing I/O on iOS), or cancel echo on the source device before relaying audio.
+
+
+
 ## Channels
 
 Once connected, a session uses these channels. The two `*-event` topics carry reliable [data packets](https://docs.livekit.io/home/client/data/messages/): one complete JSON object per packet.
@@ -108,7 +119,13 @@ Connect and wire up all channels
     
     import { Room, RoomEvent } from 'livekit-client';
     
-    const room = new Room();
+    const room = new Room({
+      audioCaptureDefaults: {
+        echoCancellation: true,
+        noiseSuppression: true,
+        autoGainControl: true,
+      },
+    });
     
     // Register all handlers BEFORE connecting: the agent may already be
     // speaking when you join, and `lk.agent.state` is delivered on join.
@@ -285,4 +302,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/agents/deploy/protocol.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/agents/deploy/protocol)
 
-[React Native Widget](https://docs.fish.audio/agents/deploy/react-native-widget)[Phone Numbers](https://docs.fish.audio/agents/telephony/phone-numbers)
+[Android SDK](https://docs.fish.audio/agents/deploy/android)[Phone Numbers](https://docs.fish.audio/agents/telephony/phone-numbers)
