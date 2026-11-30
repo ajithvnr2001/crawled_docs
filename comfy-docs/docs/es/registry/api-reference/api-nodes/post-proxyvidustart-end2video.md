@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/registry/api-reference/api-nodes/post-proxyvidustart-end2video/
 title: Post proxyvidustart end2video - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T16:01:17.118791+00:00
+fetched_at: 2026-11-30T20:02:42.995422+00:00
 ---
 
 # Post proxyvidustart end2video - ComfyUI

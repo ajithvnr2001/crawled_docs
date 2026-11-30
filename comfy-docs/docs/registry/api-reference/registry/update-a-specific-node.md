@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/registry/api-reference/registry/update-a-specific-node/
 title: Update a specific node - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-29T16:04:43.747390+00:00
+fetched_at: 2026-11-30T20:02:49.769666+00:00
 ---
 
 # Update a specific node - ComfyUI

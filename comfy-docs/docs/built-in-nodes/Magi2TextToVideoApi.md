@@ -1,0 +1,66 @@
+---
+url: https://docs.comfy.org/built-in-nodes/Magi2TextToVideoApi/
+title: MAGI-2 Text to Video - ComfyUI Built-in Node Documentation - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-11-30T20:02:33.542712+00:00
+---
+
+# MAGI-2 Text to Video - ComfyUI Built-in Node Documentation - ComfyUI
+
+> Source: https://docs.comfy.org/built-in-nodes/Magi2TextToVideoApi/
+
+Video
+
+# MAGI-2 Text to Video - ComfyUI Built-in Node Documentation
+
+Copy pageCopy page
+
+Generates a video from a text prompt with the MAGI-2 model.
+
+Copy pageCopy page
+
+Generates a video from a text prompt with the MAGI-2 model. The node sends the prompt and the selected settings to the MAGI API and returns a 1080p video of 4 to 30 seconds with native audio when `generate_audio` is enabled. The result varies between runs even when the seed is unchanged.
+
+## Inputs
+
+Parameter| Description| Data Type| Required| Range  
+---|---|---|---|---  
+`prompt`| Text description of the video to generate. Must contain at least one non-whitespace character. Default: empty.| STRING| Yes| Multiline text, up to 15,000 characters  
+`duration`| Length of the output video in seconds. Default: 5.| INT| Yes| 4 to 30 seconds (step 1)  
+`aspect_ratio`| Aspect ratio of the output video. Default: 16:9.| COMBO| Yes| ”16:9"  
+"9:16"  
+"1:1"  
+"4:3"  
+"3:4"  
+"21:9”  
+`resolution`| Resolution of the output video.| COMBO| Yes| ”1080p”  
+`generate_audio`| Whether the output video contains a native audio track. Default: true.| BOOLEAN| Yes| true  
+false  
+`seed`| Seed used for generation. Changing the seed re-runs the node; MAGI-2 results vary even with the same seed. Default: 42.| INT| Yes| 0 to 4294967295  
+  
+## Outputs
+
+Output Name| Description| Data Type  
+---|---|---  
+`video`| The generated video file. Includes an audio track when `generate_audio` is enabled.| VIDEO  
+  
+**Constraints:**
+
+  * The prompt is required; an empty or whitespace-only prompt is rejected.
+  * `duration` accepts whole seconds only, from 4 to 30.
+
+
+
+> This documentation was AI-generated. If you find any errors or have suggestions for improvement, please feel free to contribute! [Edit on GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Magi2TextToVideoApi/en.md)
+
+* * *
+
+**Source fingerprint (SHA-256):** `02ac46f508842236ee20904b31cd9fdf665fac9a14eb2bc0a7245170f5f71157`
+
+Was this page helpful?
+
+YesNo
+
+[Suggest edits](https://github.com/comfy-org/docs/edit/main/built-in-nodes/Magi2TextToVideoApi.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/built-in-nodes/Magi2TextToVideoApi)
+
+[Pruna P-Video-2 Pro Reference to Video](https://docs.comfy.org/built-in-nodes/PrunaReferenceToVideoNode)[MAGI-2 Image to Video](https://docs.comfy.org/built-in-nodes/Magi2ImageToVideoApi)

@@ -1,0 +1,62 @@
+---
+url: https://docs.comfy.org/es/built-in-nodes/TypeSafeJevYesNo/
+title: TypeSafe Jev (S\u00ed/No) - ComfyUI Built-in Node Documentation - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-11-30T20:02:35.451835+00:00
+---
+
+# TypeSafe Jev (Sí/No) - ComfyUI Built-in Node Documentation - ComfyUI
+
+> Source: https://docs.comfy.org/es/built-in-nodes/TypeSafeJevYesNo/
+
+Text
+
+# TypeSafe Jev (Sí/No) - ComfyUI Built-in Node Documentation
+
+Copiar páginaCopiar página
+
+El nodo TypeSafe Jev (Yes/No) hace una pregunta de sí o no sobre el texto, las imágenes o ambos conectados y devuelve la respuesta como un booleano.
+
+Copiar páginaCopiar página
+
+El nodo TypeSafe Jev (Yes/No) hace una pregunta de sí o no sobre el texto, las imágenes o ambos conectados y devuelve la respuesta como un booleano. Conecte `result` a un nodo If/Else Switch para enrutar el flujo de trabajo, o lea `probability` para actuar según cuán segura sea la salida del modelo. Este es un nodo de API: se ejecuta en los servidores de Comfy y necesita una cuenta de Comfy.org con créditos.
+
+## Entradas
+
+Parámetro| Descripción| Tipo de datos| Obligatorio| Rango  
+---|---|---|---|---  
+`model`| Modelo Jev que se usará. Actualmente solo hay un modelo disponible: `jev-1.14.0`.| COMBO| Sí| `"jev-1.14.0"`  
+`question`| La pregunta de sí o no a la que responden el texto y las imágenes conectados. Formúlela de modo que «sí» sea el caso sobre el que desea actuar; si hay varios conectores de imagen, use sus nombres, por ejemplo `Does image_2 show the same person as image_1?` (predeterminado: `Is there a person in the image?`).| STRING| Sí| 1 a 1000 caracteres  
+`threshold`| La respuesta es «sí» cuando la probabilidad de «sí» es al menos este valor (predeterminado: 0.5).| FLOAT| Sí| 0.01 a 0.99 (paso 0.01)  
+`images`| Las imágenes a las que se refiere la pregunta. Hasta 32 imágenes en total; una entrada por lotes cuenta una vez por cada imagen. El lado largo de cada imagen está limitado por el número total de imágenes: 1568 px para hasta 4 imágenes, 1024 px para hasta 8, 768 px para hasta 16 y 512 px para hasta 32, por lo que un lote más grande puede reducir el detalle de cada imagen.| AUTOGROW| No| 0 a 32 imágenes  
+`text`| El texto al que se refiere la pregunta, como un prompt o una respuesta de LLM.| STRING| No| 0 a 3000 caracteres  
+  
+**Notas:**
+
+  * Conecte texto o al menos una imagen; el nodo genera un error cuando ambos están vacíos.
+  * `result` es `true` cuando `probability` es al menos `threshold`, y `answer` devuelve el mismo veredicto como `yes` o `no`.
+  * La facturación se basa en tokens; la insignia de precio del nodo muestra la tarifa aproximada por 1 millón de tokens.
+
+
+
+## Salidas
+
+Nombre de salida| Descripción| Tipo de datos  
+---|---|---  
+`result`| La respuesta como un booleano: `true` cuando la probabilidad de «sí» es al menos `threshold`.| BOOLEAN  
+`answer`| La respuesta como el texto `yes` o `no`.| STRING  
+`probability`| Probabilidad de «sí», de 0 (definitivamente no) a 1 (definitivamente sí).| FLOAT  
+  
+> Esta documentación fue generada por IA. Si encuentra algún error o tiene sugerencias de mejora, ¡no dude en contribuir! [Editar en GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TypeSafeJevYesNo/es.md)
+
+* * *
+
+**Source fingerprint (SHA-256):** `e8c7de5558c61e7c9058b28104a72d8d8961165983d02d63a5c9078c40855385`
+
+¿Esta página le ayudó?
+
+SíNo
+
+[Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/built-in-nodes/TypeSafeJevYesNo.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/built-in-nodes/TypeSafeJevYesNo)
+
+[TypeSafe Jev (Puntuación)](https://docs.comfy.org/es/built-in-nodes/TypeSafeJevScore)[Imagen MiniMax H3](https://docs.comfy.org/es/built-in-nodes/MinimaxH3ImageNode)

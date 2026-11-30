@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/registry/api-reference/freepik/get-the-status-of-one-skin-enhancer-task/
 title: Get the status of one skin enhancer task - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T16:01:18.293953+00:00
+fetched_at: 2026-11-30T20:02:44.532291+00:00
 ---
 
 # Get the status of one skin enhancer task - ComfyUI

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/registry/api-reference/admin/generate-a-short-lived-jwt-admin-token/
 title: Generate a short-lived JWT admin token - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-29T16:04:42.009380+00:00
+fetched_at: 2026-11-30T20:02:46.988637+00:00
 ---
 
 # Generate a short-lived JWT admin token - ComfyUI
