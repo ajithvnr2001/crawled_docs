@@ -2,7 +2,7 @@
 url: https://www.canva.dev/docs/connect/creating-integrations/
 title: Quickstart - Canva Developers SDK Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-11-06T16:58:51.480421+00:00
+fetched_at: 2026-11-30T22:57:23.745295+00:00
 ---
 
 # Quickstart - Canva Developers SDK Documentation
@@ -63,7 +63,6 @@ Private apps are only available to [teams⁠(opens in a new tab or window)](http
 To create a service app:
 
     * Your Canva team must be on a Canva Business, Teams, or Nonprofit plan.
-    * Your Canva account must have multi-factor authentication (MFA) turned on, or be managed through single sign-on (SSO).
     * Your team can't already have a service app. Each team can have one service app.
 
 You can only create a service app in the Developer Portal. The Canva CLI doesn't support service apps.

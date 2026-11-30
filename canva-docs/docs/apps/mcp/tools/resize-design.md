@@ -2,7 +2,7 @@
 url: https://www.canva.dev/docs/apps/mcp/tools/resize-design/
 title: resize-design - Tools - Canva Developers SDK Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-10-21T13:56:10.344043+00:00
+fetched_at: 2026-11-30T22:57:20.040348+00:00
 ---
 
 # resize-design - Tools - Canva Developers SDK Documentation
@@ -57,7 +57,7 @@ Create a copy of a design adapted to a different canvas size.
 
 Copy page
 
-Resizing requires a Canva plan with premium features, such as Canva Pro. Users on the Canva Free plan have access to a limited trial.
+Resizing requires a Canva plan with premium features, such as Canva Pro.
 
 Use `resize-design` to create a copy of an existing design at new dimensions, with the layout rearranged to fit. The original is unchanged. It isn't for resizing a single element within a page.
 
@@ -118,7 +118,7 @@ Copy
 
 Returns a `job` whose `result.design` is the new design; a `thumbnail` is included when available. Give the user the `edit_url`. A failed resize returns `status: "failed"` with an `error` containing a `code` and `message`.
 
-If the user has exhausted their resize allowance, the tool returns a `quota_exceeded` error whose message includes an upgrade link to show the user.
+If the user has exhausted their resize allowance or their plan doesn't include resizing, the tool returns a `quota_exceeded` error whose message includes an upgrade link to show the user.
 
 ## Learn more
 

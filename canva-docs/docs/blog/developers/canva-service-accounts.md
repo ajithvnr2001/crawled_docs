@@ -2,7 +2,7 @@
 url: https://www.canva.dev/blog/developers/canva-service-accounts/
 title: Canva service accounts, bring Canva APIs into your product - Canva Developers Blog
 method: scrapling+scrapegraph
-fetched_at: 2026-11-06T16:58:42.975334+00:00
+fetched_at: 2026-11-30T22:57:20.253094+00:00
 ---
 
 # Canva service accounts, bring Canva APIs into your product - Canva Developers Blog
@@ -81,15 +81,13 @@ Service accounts give platforms a way to build with Canva technology at the infr
 
   1. Create a service app in the Canva Developer Portal.
 
-  2. Ensure your team account has MFA or SSO enabled.
+  2. Select the API scopes your app needs.
 
-  3. Select the API scopes your app needs.
+  3. Generate a client secret and store it securely in your backend’s secret manager.
 
-  4. Generate a client secret and store it securely in your backend’s secret manager.
+  4. Exchange your client ID and client secret for a short-lived access token.
 
-  5. Exchange your client ID and client secret for a short-lived access token.
-
-  6. Use the access token to call supported Canva REST API endpoints.
+  5. Use the access token to call supported Canva REST API endpoints.
 
 
 
@@ -114,7 +112,6 @@ The response contains an `access_token` and an `expires_in` value. Service-accou
 ## What to know before you create a service account
 
   * Your team must be on a Canva Business, Teams, or Nonprofit plan.
-  * Your Canva account must use MFA or be managed through SSO.
   * Each Canva team can have one service app.
   * Service-account API usage draws from your team’s API credit pool.
   * Team owners and admins can purchase API credit packs.

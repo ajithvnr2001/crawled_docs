@@ -3,6 +3,6 @@
   "file": "blog.md",
   "title": "Canva Engineering Blog",
   "method": "crawl4ai+scrapegraph",
-  "fetched_at": "2026-10-29T16:28:07.276603+00:00",
+  "fetched_at": "2026-11-30T22:57:31.300808+00:00",
   "fallback": "scrapling: scrapling thin content (71 chars), fallback to crawl4ai"
 }

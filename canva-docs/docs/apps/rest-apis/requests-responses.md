@@ -2,7 +2,7 @@
 url: https://www.canva.dev/docs/apps/rest-apis/requests-responses/
 title: API requests and responses - Canva for your platform - Canva Developers SDK Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-10-21T13:56:40.028384+00:00
+fetched_at: 2026-11-30T22:57:19.938220+00:00
 ---
 
 # API requests and responses - Canva for your platform - Canva Developers SDK Documentation
@@ -19,7 +19,7 @@ Fundamentals
 
 Development guides
 
-[Autofill designs with data](https://www.canva.dev/docs/apps/rest-apis/autofill-guide/)[Return users to your platform](https://www.canva.dev/docs/apps/rest-apis/return-navigation-guide/)
+[Generate images with CRAFT](https://www.canva.dev/docs/apps/rest-apis/generate-images-with-craft/)[Autofill designs with data](https://www.canva.dev/docs/apps/rest-apis/autofill-guide/)[Open designs with deep links](https://www.canva.dev/docs/apps/rest-apis/deep-links/)[Return users to your platform](https://www.canva.dev/docs/apps/rest-apis/return-navigation-guide/)
 
 Design guidelines
 
@@ -314,15 +314,13 @@ Trial quotas are currently provided as a preview. Be aware of the following:
 
 Trial quotas provide users on free Canva plans with temporary access to certain premium APIs that are normally restricted to paid plans. These trials allow users to evaluate premium functionality before upgrading their subscription.
 
-Trials have specific quotas for each API. For example, for each user, a trial might allow 2 uses in a lifetime, or 2 uses per month.
+Trials have specific quotas for each API. For example, a trial might allow a set number of uses for each user, either over the user's lifetime or within a given time period.
 
 For APIs that offer trial quotas, the trial quota information is documented in the API's reference documentation. Check individual API endpoints to see if they offer trial quotas and their usage limits.
 
 ### Example of trial quotas
 
-For example, a free user might receive a trial quota of 2 resize operations for their lifetime. This allows them to test the [resize API](https://www.canva.dev/docs/apps/rest-apis/reference/resizes/) before deciding whether to upgrade to a paid plan.
-
-The API response for a premium endpoint used during a trial includes trial information:
+When a user on a free plan uses a premium API during a trial, the API response includes a `trial_information` object. This object shows how many trial uses the user has left. For example:
     
     
     {
@@ -339,7 +337,7 @@ The API response for a premium endpoint used during a trial includes trial infor
     
         "uses_remaining": 1,
     
-        "upgrade_url": "https://www.canva.com/?tailoringUpsellDialog=GENERIC_C4W&utm_source=canva_connect_api_resize"
+        "upgrade_url": "https://www.canva.com/pro/"
     
       }
     
@@ -349,24 +347,30 @@ JSON
 
 Copy
 
+The exact fields of `trial_information` depend on the API. For details, see the API's reference documentation.
+
 ### Managing trial quotas
 
-When a user's trial quota is exhausted, subsequent requests to premium endpoints will return an error response:
+When a user has no trial uses left, or the API doesn't offer them a trial, requests to the premium API return an error. For example, an API that uses feature quotas returns an HTTP `429` error with the `quota_exceeded` code. The error includes an `upsell_url` that you should show to the user, so that they can upgrade their Canva plan:
     
     
-    HTTP 403
+    HTTP 429
     
     
     
     
     {
     
-      "code": "permission_denied",
+      "code": "quota_exceeded",
     
-      "message": "You have reached your limit for this trial. For full access to this feature Upgrade to Pro https://www.canva.com/?tailoringUpsellDialog=GENERIC_C4W&utm_source=canva_connect_api_resize."
+      "message": "Free quota has been exceeded. Present the `upsell_url` to the user and prompt them to upgrade their Canva account to continue using this feature.",
+    
+      "upsell_url": "https://www.canva.com/..."
     
     }
 
 JSON
 
 Copy
+
+For the errors that a specific API returns, see the API's reference documentation.

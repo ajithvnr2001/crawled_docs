@@ -2,7 +2,7 @@
 url: https://www.canva.dev/blog/engineering/tag/llms/
 title: LLMs - Canva Engineering Blog
 method: scrapling+scrapegraph
-fetched_at: 2026-10-27T15:35:47.973038+00:00
+fetched_at: 2026-11-30T22:57:17.615446+00:00
 ---
 
 # LLMs - Canva Engineering Blog
@@ -25,13 +25,19 @@ Category
 
 * * *
 
-## [Summarizing Post Incident Reviews with GPT-4How we use GPT-4 to summarize incident reports.](https://www.canva.dev/blog/engineering/summarise-post-incident-reviews-with-gpt4/)
+## [Training and Serving Multimodal LLMs in ProductionCanva’s 4B vision-language model performs 30+ content and quality checks on 100k+ images a day. Here’s how we trained and served it to return probabilities for each check, cut LLM costs by 85%, and reduced p50 production latency from 3.5 s to 240 ms.](https://www.canva.dev/blog/engineering/local-jev-multimodal-llms-in-production/)
 
   * 
 
 
-[Wuji Zhu⁠(opens in a new tab or window)](https://au.linkedin.com/in/wujizhu1999)Nov 14, 2023
+[Sachinthaka Abeywardana⁠(opens in a new tab or window)](https://www.linkedin.com/in/sachinabeywardana/)Nov 30, 2026
 
-[Read more](https://www.canva.dev/blog/engineering/summarise-post-incident-reviews-with-gpt4/)
+[Read more](https://www.canva.dev/blog/engineering/local-jev-multimodal-llms-in-production/)
+
+[![](https://www.canva.dev/_next/static/media/thumbnail.a3bab45c.png)](https://www.canva.dev/blog/engineering/local-jev-multimodal-llms-in-production/)
 
 [![](https://www.canva.dev/_next/static/media/thumbnail.3753d091.png)](https://www.canva.dev/blog/engineering/summarise-post-incident-reviews-with-gpt4/)
+
+[EngineeringSummarizing Post Incident Reviews with GPT-4How we use GPT-4 to summarize incident reports.](https://www.canva.dev/blog/engineering/summarise-post-incident-reviews-with-gpt4/)
+
+[Wuji Zhu⁠(opens in a new tab or window)](https://au.linkedin.com/in/wujizhu1999)Nov 14, 2023

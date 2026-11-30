@@ -2,7 +2,7 @@
 url: https://www.canva.dev/docs/apps/prerequisites/
 title: Prerequisites - Canva Developers SDK Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-11-10T17:21:18.873302+00:00
+fetched_at: 2026-11-30T22:57:20.002057+00:00
 ---
 
 # Prerequisites - Canva Developers SDK Documentation
@@ -47,7 +47,7 @@ Find the list for the surface you're building for. You only need the tooling for
     * Some knowledge of TypeScript and React
   * **Canva for your platform:**
     * A [Canva⁠(opens in a new tab or window)](https://www.canva.com/) account
-    * [Multi-Factor Authentication (MFA)⁠(opens in a new tab or window)](https://www.canva.com/help/login-verification/) set up on your Canva account
+    * [Multi-Factor Authentication (MFA)⁠(opens in a new tab or window)](https://www.canva.com/help/login-verification/) or single sign-on (SSO) for your Canva account, if you're building a public or private app
     * An installation of git, and Node.js (`v22`, `v24`, or `v26`) with npm
   * **Canva for AI assistants:**
     * A [Canva⁠(opens in a new tab or window)](https://www.canva.com/) account, on any plan
@@ -59,7 +59,7 @@ Find the list for the surface you're building for. You only need the tooling for
 
 Canva has a [Developer Portal⁠(opens in a new tab or window)](https://www.canva.com/developers) for creating, configuring, and otherwise managing apps. Anyone with a standard Canva account has complete access to the Developer Portal. To sign up for Canva, [click here⁠(opens in a new tab or window)](https://www.canva.com/signup/).
 
-Before you use the Canva REST APIs, set up [Multi-Factor Authentication (MFA)⁠(opens in a new tab or window)](https://www.canva.com/help/login-verification/) on your Canva account.
+Before you use the Canva REST APIs in a public or private app, you need [Multi-Factor Authentication (MFA)⁠(opens in a new tab or window)](https://www.canva.com/help/login-verification/) or single sign-on (SSO) for your Canva account.
 
 ## Web browser
 

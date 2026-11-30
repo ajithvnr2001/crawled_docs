@@ -2,7 +2,7 @@
 url: https://www.canva.dev/blog/engineering/announcing-our-new-engineering-blog/
 title: Announcing our new engineering blog - Canva Engineering Blog
 method: scrapling+scrapegraph
-fetched_at: 2026-10-27T15:36:06.468382+00:00
+fetched_at: 2026-11-30T22:57:36.038772+00:00
 ---
 
 # Announcing our new engineering blog - Canva Engineering Blog
@@ -48,23 +48,23 @@ See you at our new home:
 
 ## More from Canva Engineering
 
-[![](https://www.canva.dev/_next/static/media/thumbnail.96306bd0.png)](https://www.canva.dev/blog/engineering/how-we-build-experiments-in-house/)
+[![](https://www.canva.dev/_next/static/media/thumbnail.9d40c487.png)](https://www.canva.dev/blog/engineering/product-analytics-event-collection/)
 
-[Engineering practicesHow we build experiments in-houseExperimentation and experiment analysis are vital procedures at Canva to safeguard the customer experience.](https://www.canva.dev/blog/engineering/how-we-build-experiments-in-house/)
+[BackendHow Canva collects 25 billion events per dayThe architecture of our product analytics event delivery pipeline.](https://www.canva.dev/blog/engineering/product-analytics-event-collection/)
 
-[Vincey Au⁠(opens in a new tab or window)](https://au.linkedin.com/in/vinceyau1)Jun 27, 2024
+[Long Nguyen⁠(opens in a new tab or window)](https://au.linkedin.com/in/long-hung-nguyen)Jul 10, 2024
 
-[![](https://www.canva.dev/_next/static/media/thumbnail.b9cff2fd.png)](https://www.canva.dev/blog/engineering/session-revocations-at-scale/)
+[![](https://www.canva.dev/_next/static/media/thumbnail.66ba8451.png)](https://www.canva.dev/blog/engineering/worker-backpressure-part-1-how-we-taught-our-queue-workers-to-slow-down/)
 
-[BackendSession revocations at scaleHow Canva keeps hundreds of millions of user sessions fast and secure](https://www.canva.dev/blog/engineering/session-revocations-at-scale/)
+[BackendWorker Backpressure (Part 1)How we taught Canva's queue workers to slow down when dependencies fail, then speed back up on their own.](https://www.canva.dev/blog/engineering/worker-backpressure-part-1-how-we-taught-our-queue-workers-to-slow-down/)
 
-[Llew Vallis⁠(opens in a new tab or window)](https://www.linkedin.com/in/llew-vallis-153b50246)Jul 22, 2026
+[Mikalai Barysau⁠(opens in a new tab or window)](https://www.linkedin.com/in/mikalai-barysau/)Sep 17, 2026
 
-[![](https://www.canva.dev/_next/static/media/thumbnail.ef686439.png)](https://www.canva.dev/blog/engineering/machine-learning-hyperparameter-optimization-with-argo/)
+[![](https://www.canva.dev/_next/static/media/thumbnail.e14164be.png)](https://www.canva.dev/blog/engineering/how-to-design-in-every-language-at-once/)
 
-[Machine learningMachine learning hyperparameter optimization with ArgoHow the hyperparameters of our machine learning models are tuned at Canva.](https://www.canva.dev/blog/engineering/machine-learning-hyperparameter-optimization-with-argo/)
+[LocalizationHow to design in every language at onceThe technology that powers Continuous Localization at Canva.](https://www.canva.dev/blog/engineering/how-to-design-in-every-language-at-once/)
 
-[Ryan Lin⁠(opens in a new tab or window)](https://www.linkedin.com/in/ryanlyn/), [Yiran Jing⁠(opens in a new tab or window)](https://www.linkedin.com/in/yiranjing/), [Paul Tune⁠(opens in a new tab or window)](https://medium.com/@anamolous.behaviour)Sep 16, 2021
+[Minh Cung⁠(opens in a new tab or window)](https://www.linkedin.com/in/minhcung/), [Simon Hammond⁠(opens in a new tab or window)](https://www.linkedin.com/in/simon-hammond-990250209/)Oct 20, 2021
 
 ## Subscribe to the Canva Engineering Blog
 

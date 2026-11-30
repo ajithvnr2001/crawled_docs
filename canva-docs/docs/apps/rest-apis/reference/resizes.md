@@ -2,7 +2,7 @@
 url: https://www.canva.dev/docs/apps/rest-apis/reference/resizes/
 title: Resizes - Canva REST API reference - Canva Developers SDK Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-10-21T13:56:38.028275+00:00
+fetched_at: 2026-11-30T22:57:19.882304+00:00
 ---
 
 # Resizes - Canva REST API reference - Canva Developers SDK Documentation
@@ -39,7 +39,7 @@ Comments
 
 Designs
 
-[Overview](https://www.canva.dev/docs/apps/rest-apis/reference/designs/)[Create design](https://www.canva.dev/docs/apps/rest-apis/reference/designs/create-design/)[List designs](https://www.canva.dev/docs/apps/rest-apis/reference/designs/list-designs/)[Get design](https://www.canva.dev/docs/apps/rest-apis/reference/designs/get-design/)[Get design pages](https://www.canva.dev/docs/apps/rest-apis/reference/designs/get-design-pages/)[Get design export formats](https://www.canva.dev/docs/apps/rest-apis/reference/designs/get-design-export-formats/)[Get design dataset](https://www.canva.dev/docs/apps/rest-apis/reference/designs/get-design-dataset/)
+[Overview](https://www.canva.dev/docs/apps/rest-apis/reference/designs/)[Create design](https://www.canva.dev/docs/apps/rest-apis/reference/designs/create-design/)[List designs](https://www.canva.dev/docs/apps/rest-apis/reference/designs/list-designs/)[Get design](https://www.canva.dev/docs/apps/rest-apis/reference/designs/get-design/)[Get design pages](https://www.canva.dev/docs/apps/rest-apis/reference/designs/get-design-pages/)[Get design export formats](https://www.canva.dev/docs/apps/rest-apis/reference/designs/get-design-export-formats/)[Get design dataset](https://www.canva.dev/docs/apps/rest-apis/reference/designs/get-design-dataset/)[Update design review](https://www.canva.dev/docs/apps/rest-apis/reference/designs/update-design-review/)
 
 Design imports
 
@@ -69,6 +69,10 @@ Resizes
 
 [Overview](https://www.canva.dev/docs/apps/rest-apis/reference/resizes/)[Create design resize job](https://www.canva.dev/docs/apps/rest-apis/reference/resizes/create-design-resize-job/)[Get design resize job](https://www.canva.dev/docs/apps/rest-apis/reference/resizes/get-design-resize-job/)
 
+Reviews
+
+[Overview](https://www.canva.dev/docs/apps/rest-apis/reference/reviews/)[List design reviews](https://www.canva.dev/docs/apps/rest-apis/reference/reviews/list-design-reviews/)
+
 Users
 
 [Overview](https://www.canva.dev/docs/apps/rest-apis/reference/users/)[Get current user](https://www.canva.dev/docs/apps/rest-apis/reference/users/users-me/)[Get current user profile](https://www.canva.dev/docs/apps/rest-apis/reference/users/users-profile/)[Get user capabilities](https://www.canva.dev/docs/apps/rest-apis/reference/users/get-user-capabilities/)
@@ -79,9 +83,7 @@ The Canva REST APIs for resizing designs.
 
 Copy page
 
-To use the Resize APIs, your app must act on behalf of a user that's on a Canva plan with premium features (such as Canva Pro).
-
-Users on the Canva Free plan have access to a limited trial. For more information, see [Trial quotas](https://www.canva.dev/docs/apps/rest-apis/requests-responses/#trial-quotas).
+To use the Resize APIs, your app must act on behalf of a user that's on a Canva plan with premium features (such as Canva Pro). If a user on the Canva Free plan tries to resize a design, the API returns a `quota_exceeded` error with an `upsell_url` that you can show to the user so they can upgrade.
 
 The resize API lets you create resized copies of designs in different dimensions or formats.
 

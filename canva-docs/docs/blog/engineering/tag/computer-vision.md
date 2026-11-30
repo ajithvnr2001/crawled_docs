@@ -2,7 +2,7 @@
 url: https://www.canva.dev/blog/engineering/tag/computer-vision/
 title: Computer vision - Canva Engineering Blog
 method: scrapling+scrapegraph
-fetched_at: 2026-10-27T15:35:49.289233+00:00
+fetched_at: 2026-11-30T22:57:18.743796+00:00
 ---
 
 # Computer vision - Canva Engineering Blog
@@ -25,16 +25,22 @@ Category
 
 * * *
 
-## [How we see groups in designHow we understand and detect groups in user designs](https://www.canva.dev/blog/engineering/how-we-see-groups-in-design/)
+## [Training and Serving Multimodal LLMs in ProductionCanva’s 4B vision-language model performs 30+ content and quality checks on 100k+ images a day. Here’s how we trained and served it to return probabilities for each check, cut LLM costs by 85%, and reduced p50 production latency from 3.5 s to 240 ms.](https://www.canva.dev/blog/engineering/local-jev-multimodal-llms-in-production/)
 
   * 
 
 
-[Xin Liang⁠(opens in a new tab or window)](https://www.linkedin.com/in/xin-liang-0968b270/)Jun 21, 2024
+[Sachinthaka Abeywardana⁠(opens in a new tab or window)](https://www.linkedin.com/in/sachinabeywardana/)Nov 30, 2026
 
-[Read more](https://www.canva.dev/blog/engineering/how-we-see-groups-in-design/)
+[Read more](https://www.canva.dev/blog/engineering/local-jev-multimodal-llms-in-production/)
+
+[![](https://www.canva.dev/_next/static/media/thumbnail.a3bab45c.png)](https://www.canva.dev/blog/engineering/local-jev-multimodal-llms-in-production/)
 
 [![](https://www.canva.dev/_next/static/media/thumbnail.ecf0ad99.jpg)](https://www.canva.dev/blog/engineering/how-we-see-groups-in-design/)
+
+[Computer visionHow we see groups in designHow we understand and detect groups in user designs](https://www.canva.dev/blog/engineering/how-we-see-groups-in-design/)
+
+[Xin Liang⁠(opens in a new tab or window)](https://www.linkedin.com/in/xin-liang-0968b270/)Jun 21, 2024
 
 [![](https://www.canva.dev/_next/static/media/thumbnail.b5a286c9.png)](https://www.canva.dev/blog/engineering/ship-shape/)
 

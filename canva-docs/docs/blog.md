@@ -2,7 +2,7 @@
 url: https://www.canva.dev/blog/
 title: Canva Engineering Blog
 method: crawl4ai+scrapegraph
-fetched_at: 2026-10-29T16:28:07.276603+00:00
+fetched_at: 2026-11-30T22:57:31.300808+00:00
 ---
 
 # Canva Engineering Blog
@@ -19,6 +19,9 @@ Discover more
 # Canva Engineering Blog
 The technology behind Canva. We're sharing how we solve complex engineering problems to empower everyone in the world to design.
 ![](https://www.canva.dev/_next/static/media/graphic.ad51fbe0.png)
+[![](https://www.canva.dev/_next/static/media/thumbnail.a3bab45c.png)](https://www.canva.dev/blog/engineering/local-jev-multimodal-llms-in-production/)
+[ Machine learning Training and Serving Multimodal LLMs in Production Canva’s 4B vision-language model performs 30+ content and quality checks on 100k+ images a day. Here’s how we trained and served it to return probabilities for each check, cut LLM costs by 85%, and reduced p50 production latency from 3.5 s to 240 ms. ](https://www.canva.dev/blog/engineering/local-jev-multimodal-llms-in-production/)
+[Sachinthaka Abeywardana⁠(opens in a new tab or window)](https://www.linkedin.com/in/sachinabeywardana/)Nov 30, 2026
 [![](https://www.canva.dev/_next/static/media/thumbnail.66ba8451.png)](https://www.canva.dev/blog/engineering/worker-backpressure-part-1-how-we-taught-our-queue-workers-to-slow-down/)
 [ Backend Worker Backpressure (Part 1) How we taught Canva's queue workers to slow down when dependencies fail, then speed back up on their own. ](https://www.canva.dev/blog/engineering/worker-backpressure-part-1-how-we-taught-our-queue-workers-to-slow-down/)
 [Mikalai Barysau⁠(opens in a new tab or window)](https://www.linkedin.com/in/mikalai-barysau/)Sep 17, 2026
@@ -49,12 +52,6 @@ The technology behind Canva. We're sharing how we solve complex engineering prob
 
 
 [Jack Caperon⁠(opens in a new tab or window)](https://www.linkedin.com/in/jdcaperon/)Jan 6, 2025
-[![](https://www.canva.dev/_next/static/media/thumbnail.44a38b3c.jpg)](https://www.canva.dev/blog/engineering/canva-incident-report-api-gateway-outage/)
-[ Post incident review Canva incident report: API Gateway outage An incident report for the Canva outage on November 12, 2024. ](https://www.canva.dev/blog/engineering/canva-incident-report-api-gateway-outage/)
-  * BH
-
-
-[Brendan Humphreys⁠(opens in a new tab or window)](https://www.linkedin.com/in/brendanhumphreys/)Dec 20, 2024
 See more
 We care about your privacy
 By clicking "Accept all", you agree to the storing of cookies on your device to give you the most optimal experience using our website. We may use cookies to enhance performance, analyze site usage, and personalize your experience.

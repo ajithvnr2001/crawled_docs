@@ -2,7 +2,7 @@
 url: https://www.canva.dev/blog/engineering/
 title: Canva Engineering Blog
 method: scrapling+scrapegraph
-fetched_at: 2026-10-27T15:35:49.804272+00:00
+fetched_at: 2026-11-30T22:57:19.005931+00:00
 ---
 
 # Canva Engineering Blog
@@ -25,6 +25,15 @@ The technology behind Canva. We're sharing how we solve complex engineering prob
 
 ![](https://www.canva.dev/_next/static/media/graphic.ad51fbe0.png)
 
+[![](https://www.canva.dev/_next/static/media/thumbnail.a3bab45c.png)](https://www.canva.dev/blog/engineering/local-jev-multimodal-llms-in-production/)
+
+[Machine learningTraining and Serving Multimodal LLMs in ProductionCanva’s 4B vision-language model performs 30+ content and quality checks on 100k+ images a day. Here’s how we trained and served it to return probabilities for each check, cut LLM costs by 85%, and reduced p50 production latency from 3.5 s to 240 ms.](https://www.canva.dev/blog/engineering/local-jev-multimodal-llms-in-production/)
+
+  * 
+
+
+[Sachinthaka Abeywardana⁠(opens in a new tab or window)](https://www.linkedin.com/in/sachinabeywardana/)Nov 30, 2026
+
 [![](https://www.canva.dev/_next/static/media/thumbnail.66ba8451.png)](https://www.canva.dev/blog/engineering/worker-backpressure-part-1-how-we-taught-our-queue-workers-to-slow-down/)
 
 [BackendWorker Backpressure (Part 1)How we taught Canva's queue workers to slow down when dependencies fail, then speed back up on their own.](https://www.canva.dev/blog/engineering/worker-backpressure-part-1-how-we-taught-our-queue-workers-to-slow-down/)
@@ -37,9 +46,6 @@ The technology behind Canva. We're sharing how we solve complex engineering prob
 [![](https://www.canva.dev/_next/static/media/thumbnail.b9cff2fd.png)](https://www.canva.dev/blog/engineering/session-revocations-at-scale/)
 
 [BackendSession revocations at scaleHow Canva keeps hundreds of millions of user sessions fast and secure](https://www.canva.dev/blog/engineering/session-revocations-at-scale/)
-
-  * 
-
 
 [Llew Vallis⁠(opens in a new tab or window)](https://www.linkedin.com/in/llew-vallis-153b50246)Jul 22, 2026
 
@@ -59,6 +65,9 @@ The technology behind Canva. We're sharing how we solve complex engineering prob
 
 [Data analyticsMeasuring Commercial Impact at Scale at CanvaHow We Built Canva's IMPACT App with Streamlit in Snowflake](https://www.canva.dev/blog/engineering/measuring-commerical-impact-at-scale/)
 
+  * 
+
+
 [Jun Ye⁠(opens in a new tab or window)](https://www.linkedin.com/in/jun-ye-0798/)Jun 20, 2025
 
 [![](https://www.canva.dev/_next/static/media/thumbnail.1c7590f6.png)](https://www.canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews/)
@@ -74,9 +83,6 @@ The technology behind Canva. We're sharing how we solve complex engineering prob
 
 [Machine learningBehind the scenes of Canva's DesignDNA campaignHow we used generative AI to build our year-in-review campaign](https://www.canva.dev/blog/engineering/behind-the-scenes-of-canvas-designdna-campaign/)
 
-  * 
-
-
 [Divya Patel⁠(opens in a new tab or window)](https://www.linkedin.com/in/divyapat1/)Feb 24, 2025
 
 [![](https://www.canva.dev/_next/static/media/thumbnail.c0340f98.png)](https://www.canva.dev/blog/engineering/image-replacement-in-canva-designs-using-reverse-image-search/)
@@ -90,11 +96,5 @@ The technology behind Canva. We're sharing how we solve complex engineering prob
 [SnowflakeThe foundations of Canva’s continuous data platform with Snowpipe StreamingLeveraging Snowpipe Streaming to build a continuous data platform.](https://www.canva.dev/blog/engineering/snowpipe-streaming/)
 
 [Jack Caperon⁠(opens in a new tab or window)](https://www.linkedin.com/in/jdcaperon/)Jan 6, 2025
-
-[![](https://www.canva.dev/_next/static/media/thumbnail.44a38b3c.jpg)](https://www.canva.dev/blog/engineering/canva-incident-report-api-gateway-outage/)
-
-[Post incident reviewCanva incident report: API Gateway outageAn incident report for the Canva outage on November 12, 2024.](https://www.canva.dev/blog/engineering/canva-incident-report-api-gateway-outage/)
-
-[Brendan Humphreys⁠(opens in a new tab or window)](https://www.linkedin.com/in/brendanhumphreys/)Dec 20, 2024
 
 See more
