@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/vue/langgraph-python/shared-state/streaming/
 title: State Streaming
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T11:27:55.567413+00:00
+fetched_at: 2026-11-30T13:19:56.318073+00:00
 ---
 
 # State Streaming

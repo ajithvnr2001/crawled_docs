@@ -2,116 +2,26 @@
 url: https://docs.copilotkit.ai/vue/generative-ui/tool-rendering/
 title: Tool Call Rendering
 method: scrapling+scrapegraph
-fetched_at: 2026-11-12T10:54:06.712083+00:00
+fetched_at: 2026-11-30T13:19:56.739502+00:00
 ---
 
 # Tool Call Rendering
 
 > Source: https://docs.copilotkit.ai/vue/generative-ui/tool-rendering/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendVueAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Quickstart](https://docs.copilotkit.ai/vue)[Using these docs](https://docs.copilotkit.ai/vue/using-these-docs)[Build with agents](https://docs.copilotkit.ai/vue/build-with-agents)[Intelligence](https://docs.copilotkit.ai/vue/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/vue/frontend-tools)
-
-Generative UI
-
 Controlled
-
-[Components as Tools](https://docs.copilotkit.ai/vue/generative-ui/tool-based)[Tool Call Rendering](https://docs.copilotkit.ai/vue/generative-ui/tool-rendering)[State Rendering](https://docs.copilotkit.ai/vue/generative-ui/state-rendering)
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/vue/webmcp)
-
-Agent capabilities
-
-[Sub-agents](https://docs.copilotkit.ai/vue/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/vue/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/vue/learning)
-
-[User Memories](https://docs.copilotkit.ai/vue/intelligence/memories)
-
-[Trajectories](https://docs.copilotkit.ai/vue/intelligence/trajectories)
-
-[Standalone collector](https://docs.copilotkit.ai/vue/intelligence/standalone-collector)[Product Analytics](https://docs.copilotkit.ai/vue/intelligence/analytics)[Channels](https://docs.copilotkit.ai/vue/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-Other
-
-Troubleshooting
-
-[Community frameworks](https://docs.copilotkit.ai/vue/community-frameworks)[Reference docs](https://docs.copilotkit.ai/reference/vue)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Tool Call Rendering
-
-Generative UIControlled
 
 # Tool Call Rendering
 
 Render your agent's tool calls with custom UI components.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
-
-## What is this?#
+## What is this?Copy Anchor Link
 
 Tools are how an LLM invokes predefined, typically-deterministic functions. Tool rendering lets you decide how each of those tool calls appears in the chat. Instead of showing raw JSON, you register a Vue component that draws a branded card for the call (arguments, live status, and the eventual result). This is the **Generative UI** variant CopilotKit calls **tool rendering**.
 
-**Free course:** See this pattern built end-to-end in [Build Interactive Agents with Generative UI](https://www.deeplearning.ai/short-courses/build-interactive-agents-with-generative-ui/) — a free DeepLearning.AI short course taught by CopilotKit's CEO covering the full Generative UI spectrum (Controlled, Declarative, and Open-Ended).
-
-## When should I use this?#
+## When should I use this?Copy Anchor Link
 
 Render tool calls when you want to:
 
@@ -122,13 +32,15 @@ Render tool calls when you want to:
 
 
 
-## Default tool rendering (zero-config)#
+## Default tool rendering (zero-config)Copy Anchor Link
 
 The simplest entry point is `useDefaultRenderTool()` with no arguments. CopilotKit registers its built-in default renderer as the `*` wildcard: every tool call renders as a status card (tool name, live **Running → Done** state, collapsible arguments/result) without you writing any UI.
 
-Without this composable the runtime has no `*` renderer and tool calls are invisible; the user only sees the assistant's final text summary.
+Without this composable, CopilotKit has no `*` renderer and tool calls are not shown. The user only sees the assistant's final text summary.
 
 src/components/AgentExperience.vue
+
+Copy Text
     
     
     <script setup lang="ts">
@@ -139,92 +51,108 @@ src/components/AgentExperience.vue
     
     <template><CopilotChat /></template>
 
-## Custom catch-all#
+## Custom catch-allCopy Anchor Link
 
 Once you want on-brand chrome, pass a `render` component or function to `useDefaultRenderTool`. It's a convenience wrapper around `useRenderTool({ name: "*", ... })`: one wildcard renderer handles every tool call, named or not.
 
 src/components/AgentExperience.vue
+
+Copy Text
     
     
     useDefaultRenderTool({ render: BrandedToolCard });
 
-## Per-tool renderers#
+## Per-tool renderersCopy Anchor Link
 
 The most expressive path is one renderer per tool name. Each renderer receives the tool's parsed arguments, a live `status`, and, once the agent returns, the `result`.
 
+  1. Write the card component:
+
 src/components/WeatherToolCard.vue
-    
-    
-    <script setup lang="ts">
-    defineProps<{
-      parameters: { city?: string };
-      status: "inProgress" | "executing" | "complete";
-      result?: string;
-    }>();
-    </script>
-    
-    <template>
-      <p v-if="status !== 'complete'">Checking {{ parameters.city ?? "…" }}</p>
-      <article v-else>
-        <strong>{{ parameters.city }}</strong>
-        <pre>{{ result }}</pre>
-      </article>
-    </template>
+
+Copy Text
+         
+         <script setup lang="ts">
+         defineProps<{
+           parameters: { city?: string };
+           status: "inProgress" | "executing" | "complete";
+           result?: string;
+         }>();
+         </script>
+         
+         <template>
+           <p v-if="status !== 'complete'">Checking {{ parameters.city ?? "…" }}</p>
+           <article v-else>
+             <strong>{{ parameters.city }}</strong>
+             <pre>{{ result }}</pre>
+           </article>
+         </template>
+
+  2. Register it with `useRenderTool` in a component:
 
 src/components/AgentExperience.vue
-    
-    
-    <script setup lang="ts">
-    import { z } from "zod";
-    import { CopilotChat, useDefaultRenderTool, useRenderTool } from "@copilotkit/vue/v2";
-    import WeatherToolCard from "./WeatherToolCard.vue";
-    
-    useRenderTool({
-      name: "get_weather",
-      parameters: z.object({ city: z.string() }),
-      render: WeatherToolCard,
-    });
-    
-    useDefaultRenderTool(); // wildcard fallback for every other tool
-    </script>
-    
-    <template><CopilotChat /></template>
+
+Copy Text
+         
+         <script setup lang="ts">
+         import { z } from "zod";
+         import { CopilotChat, useDefaultRenderTool, useRenderTool } from "@copilotkit/vue/v2";
+         import WeatherToolCard from "./WeatherToolCard.vue";
+         
+         useRenderTool({
+           name: "get_weather",
+           parameters: z.object({ city: z.string() }),
+           render: WeatherToolCard,
+         });
+         
+         useDefaultRenderTool(); // wildcard fallback for every other tool
+         </script>
+         
+         <template><CopilotChat /></template>
+
+  3. Mount that component under `CopilotKitProvider`:
+
+src/App.vue
+
+Copy Text
+         
+         <script setup lang="ts">
+         import { CopilotKitProvider } from "@copilotkit/vue/v2";
+         import AgentExperience from "./components/AgentExperience.vue";
+         </script>
+         
+         <template>
+           <CopilotKitProvider runtime-url="/api/copilotkit"><AgentExperience /></CopilotKitProvider>
+         </template>
+
+
+
 
 `parameters` is partial while arguments stream. Read required fields only after the status advances from `inProgress`. The result is a string when status is `complete`; parse it only if your backend deliberately returns a documented serialized shape.
 
-The `name` you pass to `useRenderTool` must match the tool name the agent exposes; that's how the runtime routes the call to your component.
+The `name` you pass to `useRenderTool` must match the tool name the agent exposes. That is how CopilotKit routes the call to your component.
 
 Per-tool renderers compose with a catch-all: named renderers claim the "interesting" tools and a wildcard handles everything else. The example registers the built-in wildcard after the named `get_weather` renderer.
 
 If the renderer closes over reactive values, pass Vue watch sources as the second argument:
+
+Copy Text
     
     
     useRenderTool({ name: "get_weather", parameters, render: WeatherToolCard }, [locale]);
 
-Finally, mount the registration component beneath the provider:
-
-src/App.vue
-    
-    
-    <script setup lang="ts">
-    import { CopilotKitProvider } from "@copilotkit/vue/v2";
-    import AgentExperience from "./components/AgentExperience.vue";
-    </script>
-    
-    <template>
-      <CopilotKitProvider runtime-url="/api/copilotkit"><AgentExperience /></CopilotKitProvider>
-    </template>
-
-## The backend tool definition#
+## The backend tool definitionCopy Anchor Link
 
 The frontend renderer only sees what the agent sends down. The matching backend must expose a tool named `get_weather`, return structured data, and let the frontend renderer with the same name paint the card. The Vue renderer does not create or execute that backend tool.
 
 Select an AI backend above to see this code example.
 
-## Choose your AI backend
+## Choose your AI backendCopy Anchor Link
 
-See [Integrations](https://ssr-placeholder.invalid//integrations) for all available frameworks (generative-ui/tool-rendering).
+[![](https://docs.copilotkit.ai/logos/frameworks/langgraph.png)LangGraph (Python)](https://docs.copilotkit.ai/vue/langgraph-python/generative-ui/tool-rendering)[![](https://docs.copilotkit.ai/logos/frameworks/langgraph.png)LangGraph (TypeScript)](https://docs.copilotkit.ai/vue/langgraph-typescript/generative-ui/tool-rendering)[![](https://docs.copilotkit.ai/logos/frameworks/langgraph.png)LangGraph (FastAPI)](https://docs.copilotkit.ai/vue/langgraph-fastapi/generative-ui/tool-rendering)### [Langchain DeepAgents](https://docs.copilotkit.ai/vue/deepagents/generative-ui/tool-rendering)[![](https://docs.copilotkit.ai/logos/frameworks/google-adk.png)Google ADK](https://docs.copilotkit.ai/vue/google-adk/generative-ui/tool-rendering)[![](https://docs.copilotkit.ai/logos/frameworks/mastra.svg)Mastra](https://docs.copilotkit.ai/vue/mastra/generative-ui/tool-rendering)[![](https://docs.copilotkit.ai/logos/frameworks/crewai-crews.png)CrewAI Flows](https://docs.copilotkit.ai/vue/crewai-crews/generative-ui/tool-rendering)[![](https://docs.copilotkit.ai/logos/frameworks/pydantic-ai.svg)PydanticAI](https://docs.copilotkit.ai/vue/pydantic-ai/generative-ui/tool-rendering)[![](https://docs.copilotkit.ai/logos/frameworks/google-antigravity.png)Google Antigravity](https://docs.copilotkit.ai/vue/google-antigravity/generative-ui/tool-rendering)### [OpenAI Agents SDK (Python)](https://docs.copilotkit.ai/vue/openai-agents-python/generative-ui/tool-rendering)### [Claude Agent SDK (Python)](https://docs.copilotkit.ai/vue/claude-sdk-python/generative-ui/tool-rendering)### [Claude Agent SDK (TypeScript)](https://docs.copilotkit.ai/vue/claude-sdk-typescript/generative-ui/tool-rendering)[![](https://docs.copilotkit.ai/logos/frameworks/agno.png)Agno](https://docs.copilotkit.ai/vue/agno/generative-ui/tool-rendering)[![](https://docs.copilotkit.ai/logos/frameworks/ag2-light.svg)![](https://docs.copilotkit.ai/logos/frameworks/ag2-dark.svg)AG2](https://docs.copilotkit.ai/vue/ag2/generative-ui/tool-rendering)[![](https://docs.copilotkit.ai/logos/frameworks/llamaindex.png)LlamaIndex](https://docs.copilotkit.ai/vue/llamaindex/generative-ui/tool-rendering)[![](https://docs.copilotkit.ai/logos/frameworks/strands.svg)AWS Strands (Python)](https://docs.copilotkit.ai/vue/strands/generative-ui/tool-rendering)[![](https://docs.copilotkit.ai/logos/frameworks/strands.svg)AWS Strands (TypeScript)](https://docs.copilotkit.ai/vue/strands-typescript/generative-ui/tool-rendering)[![](https://docs.copilotkit.ai/logos/frameworks/ms-agent-python.svg)MS Agent Framework (Python)](https://docs.copilotkit.ai/vue/ms-agent-python/generative-ui/tool-rendering)[![](https://docs.copilotkit.ai/logos/frameworks/ms-agent-python.svg)MS Agent Framework (.NET)](https://docs.copilotkit.ai/vue/ms-agent-dotnet/generative-ui/tool-rendering)[![](https://docs.copilotkit.ai/logos/frameworks/ms-agent-python.svg)MS Agent Harness (.NET)](https://docs.copilotkit.ai/vue/ms-agent-harness-dotnet/generative-ui/tool-rendering)
 
-### On this page
+How is this guide?
 
-What is this?When should I use this?Default tool rendering (zero-config)Custom catch-allPer-tool renderersThe backend tool definition
+GoodBad
+
+[Previous PageComponents as Tools](https://docs.copilotkit.ai/vue/generative-ui/tool-based)[Next PageMCP Apps](https://docs.copilotkit.ai/vue/generative-ui/mcp-apps)

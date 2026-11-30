@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/vue/langgraph-python/generative-ui/state-rendering/
 title: State Rendering
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T11:27:55.402052+00:00
+fetched_at: 2026-11-30T13:19:56.154983+00:00
 ---
 
 # State Rendering

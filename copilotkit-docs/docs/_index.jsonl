@@ -76,7 +76,7 @@
 {"url": "https://docs.copilotkit.ai/ag2/headless/", "file": "ag2/headless.md", "title": "Headless UI", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/ag2/generative-ui/your-components/interactive/", "file": "ag2/generative-ui/your-components/interactive.md", "title": "Interactive", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/ag2/human-in-the-loop/governed-actions/", "file": "ag2/human-in-the-loop/governed-actions.md", "title": "Governed Action Approval UI", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/ag2/human-in-the-loop/", "file": "ag2/human-in-the-loop.md", "title": "Human-in-the-Loop", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/ag2/human-in-the-loop/", "file": "ag2/human-in-the-loop.md", "title": "HITL Overview", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/ag2/headless-threads/", "file": "ag2/headless-threads.md", "title": "Headless Threads", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/ag2/intelligence/captured-data/", "file": "ag2/intelligence/captured-data.md", "title": "Captured data", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/ag2/inspector/", "file": "ag2/inspector.md", "title": "Inspector", "method": "scrapling+scrapegraph"}
@@ -247,7 +247,7 @@
 {"url": "https://docs.copilotkit.ai/agno/headless/", "file": "agno/headless.md", "title": "Headless UI", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/agno/generative-ui/your-components/interactive/", "file": "agno/generative-ui/your-components/interactive.md", "title": "Interactive", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/agno/generative-ui/your-components/display-only/", "file": "agno/generative-ui/your-components/display-only.md", "title": "Display-only", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/agno/human-in-the-loop/", "file": "agno/human-in-the-loop.md", "title": "Human-in-the-Loop", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/agno/human-in-the-loop/", "file": "agno/human-in-the-loop.md", "title": "HITL Overview", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/agno/human-in-the-loop/governed-actions/", "file": "agno/human-in-the-loop/governed-actions.md", "title": "Governed Action Approval UI", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/agno/headless-threads/", "file": "agno/headless-threads.md", "title": "Headless Threads", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/agno/human-in-the-loop/headless/", "file": "agno/human-in-the-loop/headless.md", "title": "Headless Interrupts", "method": "scrapling+scrapegraph"}
@@ -795,8 +795,8 @@
 {"url": "https://docs.copilotkit.ai/cookbook/manufact/", "file": "cookbook/manufact.md", "title": "Manufact", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/cookbook/jev-generative-ui/", "file": "cookbook/jev-generative-ui.md", "title": "Jev: fast generative UI", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/crewai-crews/", "file": "crewai-crews.md", "title": "Introduction", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/crewai-crews/advanced/disabling-state-streaming/", "file": "crewai-crews/advanced/disabling-state-streaming.md", "title": "Disabling state streaming", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/crewai-crews/advanced/emit-messages/", "file": "crewai-crews/advanced/emit-messages.md", "title": "Manually emitting messages", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/crewai-crews/advanced/disabling-state-streaming/", "file": "crewai-crews/advanced/disabling-state-streaming.md", "title": "Disabling message streaming", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/crewai-crews/advanced/emit-messages/", "file": "crewai-crews/advanced/emit-messages.md", "title": "Showing status while a method runs", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/crewai-crews/advanced/exit-agent/", "file": "crewai-crews/advanced/exit-agent.md", "title": "Exiting the agent loop", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/cookbook/openbox-governed-copilotkit/", "file": "cookbook/openbox-governed-copilotkit.md", "title": "OpenBox Governance", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/cookbook/oracle-agent-spec-memory/", "file": "cookbook/oracle-agent-spec-memory.md", "title": "Oracle Agent Memory", "method": "scrapling+scrapegraph"}
@@ -875,7 +875,7 @@
 {"url": "https://docs.copilotkit.ai/crewai-crews/generative-ui/state-rendering/", "file": "crewai-crews/generative-ui/state-rendering.md", "title": "State Rendering", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/crewai-crews/generative-ui/your-components/display-only/", "file": "crewai-crews/generative-ui/your-components/display-only.md", "title": "Display-only", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/crewai-crews/human-in-the-loop/headless/", "file": "crewai-crews/human-in-the-loop/headless.md", "title": "Headless Interrupts", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/crewai-crews/human-in-the-loop/", "file": "crewai-crews/human-in-the-loop.md", "title": "Human in the Loop (HITL)", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/crewai-crews/human-in-the-loop/", "file": "crewai-crews/human-in-the-loop.md", "title": "HITL Overview", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/crewai-crews/headless/", "file": "crewai-crews/headless.md", "title": "Headless UI", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/crewai-crews/human-in-the-loop/flow/", "file": "crewai-crews/human-in-the-loop/flow.md", "title": "CrewAI Flows", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/crewai-crews/human-in-the-loop/governed-actions/", "file": "crewai-crews/human-in-the-loop/governed-actions.md", "title": "Governed Action Approval UI", "method": "scrapling+scrapegraph"}

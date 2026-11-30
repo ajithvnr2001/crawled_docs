@@ -3,8 +3,5 @@
   "file": "crewai-crews/human-in-the-loop/headless.md",
   "title": "Headless Interrupts",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-08T08:57:09.933347+00:00",
-  "html_len": 178578,
-  "md_len": 11774,
-  "depth": 0
+  "fetched_at": "2026-11-30T13:19:39.528121+00:00"
 }

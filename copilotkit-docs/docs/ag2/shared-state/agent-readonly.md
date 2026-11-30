@@ -2,129 +2,42 @@
 url: https://docs.copilotkit.ai/ag2/shared-state/agent-readonly/
 title: Agent Read-Only Context
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T08:44:48.600319+00:00
+fetched_at: 2026-11-30T13:19:54.404176+00:00
 ---
 
 # Agent Read-Only Context
 
 > Source: https://docs.copilotkit.ai/ag2/shared-state/agent-readonly/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendAG2
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/ag2)[Quickstart](https://docs.copilotkit.ai/ag2/quickstart)[Build with agents](https://docs.copilotkit.ai/ag2/build-with-agents)[Intelligence](https://docs.copilotkit.ai/ag2/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/ag2/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
 Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/ag2/webmcp)
-
-Agent capabilities
-
-AG2
-
-[Sub-agents](https://docs.copilotkit.ai/ag2/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/ag2/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/ag2/learning)
-
-[User Memories](https://docs.copilotkit.ai/ag2/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/ag2/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/ag2/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/ag2/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/ag2/intelligence/analytics)[Channels](https://docs.copilotkit.ai/ag2/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Debugging
-
-Learn
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/ag2/telemetry)[Community frameworks](https://docs.copilotkit.ai/ag2/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-[AG2](https://docs.copilotkit.ai/ag2)[Shared State](https://docs.copilotkit.ai/ag2/shared-state)
 
 # Agent Read-Only Context
 
 Publish UI values to the agent as a one-way read-only channel via useAgentContext.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+Readonly State (Agent Context)
 
 DemoCode
 
-agent.py
+[](https://showcase-ag2-production.up.railway.app/demos/readonly-state-agent-context "Open in a new tab")[](https://github.com/CopilotKit/CopilotKit/tree/main/showcase/integrations/ag2/src/app/demos/readonly-state-agent-context "View the code on GitHub")
 
-page.tsx
-
-route.ts
-    
-    
-    """AG2 agent with weather and sales tools for CopilotKit showcase.Uses AG2's ConversableAgent with AGUIStream to exposethe agent via the AG-UI protocol."""from __future__ import annotationsimport jsonimport loggingfrom typing import Annotated, Anyimport openaifrom autogen import ConversableAgent, LLMConfigfrom autogen.ag_ui import AGUIStreamfrom dotenv import load_dotenvfrom pydantic import ValidationErrorload_dotenv()# Import shared tool implementationsfrom tools import (    get_weather_impl,    query_data_impl,    manage_sales_todos_impl,    get_sales_todos_impl,    schedule_meeting_impl,    search_flights_impl,    build_a2ui_operations_from_tool_call,    RENDER_A2UI_TOOL_SCHEMA,)from tools.types import Flightfrom ._header_forwarding import get_forwarded_headersfrom ._request_context import get_latest_user_messagelogger = logging.getLogger(__name__)# Module-level async client: re-used across requests (httpx connection pool is# thread-safe). Using AsyncOpenAI inside an `async def` avoids blocking the# ASGI event loop on the secondary LLM call._async_openai_client = openai.AsyncOpenAI()# =====# Tools# =====async def get_weather(    location: Annotated[str, "City name to get weather for"],) -> str:    """Get current weather for a location."""    result = get_weather_impl(location)    # Return a JSON string (not a dict): autogen serializes dict returns with    # str(), producing a Python repr (single quotes) that the frontend's    # parseJsonResult/JSON.parse cannot parse — the weather card then renders    # "--" placeholders. Same pattern as search_flights below.    return json.dumps(        {            "city": result["city"],            "temperature": result["temperature"],            "feels_like": result["feels_like"],            "humidity": result["humidity"],            "wind_speed": result["wind_speed"],            "conditions": result["conditions"],        }    )async def query_data(    query: Annotated[str, "Natural language query for financial data"],) -> str:    """Query financial database for chart data."""    # Return a JSON string (not a list): autogen serializes non-str returns    # with str(), producing a Python repr (single quotes) that the frontend's    # parseJsonResult/JSON.parse cannot parse. Same pattern as get_weather.    return json.dumps(query_data_impl(query))async def manage_sales_todos(    todos: Annotated[list, "Complete list of sales todos"],) -> str:    """Manage the sales pipeline."""    # See contract comment on query_data above — return JSON, not dict.    # SalesTodo is a Pydantic model; coerce via model_dump for serialisability.    result = [t.model_dump() for t in manage_sales_todos_impl(todos)]    return json.dumps({"todos": result})async def get_sales_todos() -> str:    """Get the current sales pipeline."""    # See contract comment on query_data above — return JSON, not list.    # SalesTodo is a Pydantic model; coerce via model_dump for serialisability.    return json.dumps([t.model_dump() for t in get_sales_todos_impl(None)])async def schedule_meeting(    reason: Annotated[str, "Reason for the meeting"],) -> str:    """Schedule a meeting with user approval."""    # See contract comment on query_data above — return JSON, not dict.    return json.dumps(schedule_meeting_impl(reason))async def search_flights(    flights: Annotated[        list[dict[str, Any]], "List of flight objects to display as rich A2UI cards"    ],) -> str:    """Search for flights and display the results as rich cards. Return exactly 2 flights.    Each flight must have: airline, airlineLogo, flightNumber, origin, destination,    date (short readable format like "Tue, Mar 18" -- use near-future dates),    departureTime, arrivalTime, duration (e.g. "4h 25m"),    status (e.g. "On Time" or "Delayed"),    statusColor (hex color for status dot),    price (e.g. "$289"), and currency (e.g. "USD").    For airlineLogo use Google favicon API:    https://www.google.com/s2/favicons?domain={airline_domain}&sz=128    """    try:        typed_flights: list[Flight] = [Flight(**f) for f in flights]    except ValidationError as exc:        logger.warning(            "search_flights: invalid flight shape type=%s err=%s",            type(exc).__name__,            exc,            exc_info=True,        )        return json.dumps({"error": f"invalid flight shape: {exc}"})    result = search_flights_impl(typed_flights)    return json.dumps(result)async def generate_a2ui(    context: Annotated[str, "Conversation context to generate UI for"],) -> str:    """Generate dynamic A2UI components based on the conversation.    A secondary LLM designs the UI schema and data. The result is    returned as an a2ui_operations container for the middleware to detect.    """    # A13: AsyncOpenAI inside async def (was sync openai.OpenAI which blocks    # the ASGI event loop). Forward x-* headers via extra_headers in addition    # to the global httpx hook so aimock context routing is explicit at the    # call site.    #    # R2-A1 / A4: thread the latest user prompt from the inbound    # RunAgentInput.messages payload (captured into a per-request ContextVar    # by RequestUserMessageMiddleware — see agents/_request_context.py) into    # the inner LLM call so each pill's request body is byte-distinct.    # Without this, every pill landing on the omnibus agent (agentic-chat /    # tool-rendering / chat-customization-css / hitl) produces an IDENTICAL    # inner-LLM body and the aimock fixture cannot disambiguate. Falls back    # to the original hardcoded prompt when the middleware captured nothing    # (parse failure already logged at WARNING).    user_prompt = get_latest_user_message() or (        "Generate a dynamic A2UI dashboard based on the conversation."    )    forwarded = get_forwarded_headers()    try:        response = await _async_openai_client.chat.completions.create(            model="gpt-5-mini",            messages=[                {                    "role": "system",                    "content": context or "Generate a useful dashboard UI.",                },                {                    "role": "user",                    "content": user_prompt,                },            ],            tools=[                {                    "type": "function",                    "function": RENDER_A2UI_TOOL_SCHEMA,                }            ],            tool_choice={"type": "function", "function": {"name": "render_a2ui"}},            extra_headers=forwarded or None,        )    except Exception as exc:        logger.error(            "generate_a2ui: inner LLM call failed type=%s err=%s",            type(exc).__name__,            exc,            exc_info=True,        )        return json.dumps({"error": f"inner LLM call failed: {type(exc).__name__}"})    if not response.choices:        logger.warning("generate_a2ui: LLM returned no choices")        return json.dumps({"error": "LLM returned no choices"})    choice = response.choices[0]    if not choice.message.tool_calls:        logger.warning("generate_a2ui: secondary LLM produced no render_a2ui tool call")        return json.dumps({"error": "LLM did not call render_a2ui"})    try:        args = json.loads(choice.message.tool_calls[0].function.arguments)        result = build_a2ui_operations_from_tool_call(args)        return json.dumps(result)    except (json.JSONDecodeError, KeyError, TypeError, ValueError) as exc:        logger.error(            "generate_a2ui: failed to parse render_a2ui args type=%s err=%s",            type(exc).__name__,            exc,            exc_info=True,        )        return json.dumps(            {"error": f"failed to parse render_a2ui args: {type(exc).__name__}"}        )# =====# Agent# =====agent = ConversableAgent(    name="assistant",    system_message=(        "You are a helpful sales assistant. You can look up current weather "        "for any city using the get_weather tool, query financial data with "        "query_data, manage the sales pipeline with manage_sales_todos and "        "get_sales_todos, schedule meetings with schedule_meeting, search "        "flights and display rich A2UI cards with search_flights, and "        "generate dynamic A2UI dashboards with generate_a2ui. "        "When asked about the weather, always use the tool rather than guessing. "        "Be concise and friendly in your responses."    ),    llm_config=LLMConfig({"model": "gpt-5-mini", "stream": True}),    human_input_mode="NEVER",    # Guard against infinite tool-call loops: AG2's ConversableAgent with    # human_input_mode="NEVER" will keep executing tool calls indefinitely    # if the LLM keeps requesting them.  Without this limit the agent floods    # Railway's log stream (500 logs/sec rate-limit), becomes unresponsive    # to health probes, and gets killed by the watchdog.    max_consecutive_auto_reply=15,    functions=[        get_weather,        query_data,        manage_sales_todos,        get_sales_todos,        schedule_meeting,        search_flights,        generate_a2ui,    ],)# AG-UI stream wrapperstream = AGUIStream(agent)
+Waking up the demo
 
 See this in Inspector
 
-Open Inspector on localhost. Go to **Agents** , then **Context**. The values you publish with `useAgentContext` appear here.
+Open Inspector on localhost. Go to **Inspect** , then **Context**. The values you publish with `useAgentContext` appear here.
 
 More detail: [Inspector](https://docs.copilotkit.ai/ag2/inspector).
 
-## What is this?#
+## What is this?Copy Anchor Link
 
 Sometimes you want the agent to _know_ something about the current UI, like the logged-in user, the current page, or a recent activity log, but you don't want the agent to be able to modify it. That's what `useAgentContext` is for: a one-way **UI → agent** channel for read-only context.
 
 Unlike full shared state (where the agent can call tools that mutate the state back to the UI), `useAgentContext` values are pure inputs. The agent sees them on every turn via the runtime's context injection, but it has no setter and no tool to write them back.
 
-## When should I use this?#
+## When should I use this?Copy Anchor Link
 
 Reach for `useAgentContext` instead of full shared state when:
 
@@ -136,41 +49,201 @@ Reach for `useAgentContext` instead of full shared state when:
 
 Think of it as "props for the agent".
 
-## How it works in code#
+If the agent must also write the value, use **[shared state](https://docs.copilotkit.ai/ag2/shared-state)**. To stream agent-written state to the UI during a run, see [State streaming](https://docs.copilotkit.ai/ag2/shared-state/streaming).
+
+## How it works in codeCopy Anchor Link
+
+### Use AG2 1.1.2 or laterCopy Anchor Link
+
+With AG2 1.1.2 or later, `AGUIStream` hands every `useAgentContext` entry to the model, so a plain AG-UI endpoint needs no extra code. On AG2 1.0.x the entries never reach the model, and nothing reports an error. Upgrade first:
+
+Copy Text
+    
+    
+    pip install "ag2[ag-ui,openai]>=1.1.2"
+
+### Serve the agent as usualCopy Anchor Link
+
+`AGUIStream` adds the entries from `RunAgentInput.context` to the run's system prompt, after the agent's own prompt, as one block:
+
+Copy Text
+    
+    
+    ## Context from the application
+    
+    - The current user's colleagues: [{"id":1,"name":"John Doe","role":"Developer"}, ...]
+
+Each line is the entry's `description`, then its `value` exactly as the client sent it. The block is prose for the model, not variables, so tool code does not see it.
+
+Do not add the entries to `dispatch(prompt=...)` yourself. That repeats them, and `prompt=` replaces the agent's own prompt rather than adding to it.
+
+To render the entries differently, pass `context_prompt=` to `dispatch`. It receives the entries and returns the block, or `None` to leave them out:
+
+agent.py
+
+Copy Text
+    
+    
+    def colleagues_only(entries):
+        lines = [f"- {e.value}" for e in entries if "colleagues" in e.description]
+        return "## Colleagues\n\n" + "\n".join(lines) if lines else None
+    
+    stream.dispatch(message, accept=accept, context_prompt=colleagues_only)
+
+### Pass a context value to your tools (optional)Copy Anchor Link
+
+To give a tool the value itself, decode the entry from `RunAgentInput.context` and pass it as a conversation variable. The `Variable()` annotation injects it into the tool, so the model does not have to pass it around. A value that the frontend passed as an object or an array arrives as a JSON string.
+
+agent.py
+
+Copy Text
+    
+    
+    import json
+    from typing import Annotated
+    
+    from fastapi import FastAPI, Header
+    from fastapi.responses import StreamingResponse
+    
+    from ag2 import Agent, Variable, tool
+    from ag2.ag_ui import AGUIStream, RunAgentInput
+    from ag2.config import OpenAIResponsesConfig
+    
+    def get_readable(message: RunAgentInput, description: str):
+        raw = next(
+            (item.value for item in message.context if item.description == description),
+            None,
+        )
+        if raw is None:
+            return None
+        # `useAgentContext` JSON-encodes objects and arrays, but passes a
+        # plain string through untouched — so decoding is best-effort.
+        try:
+            return json.loads(raw)
+        except json.JSONDecodeError:
+            return raw
+    
+    @tool
+    def get_colleagues(
+        colleagues: Annotated[list, Variable(default_factory=list)],
+    ) -> list:
+        """Return the current user's colleagues from CopilotKit readables."""
+        return colleagues
+    
+    agent = Agent(
+        name="assistant",
+        prompt="You are a helpful assistant that can help emailing colleagues.",
+        config=OpenAIResponsesConfig(model="gpt-6-luna"),
+        tools=[get_colleagues],
+    )
+    
+    stream = AGUIStream(agent)
+    app = FastAPI()
+    
+    @app.post("/chat")
+    async def run_agent(
+        message: RunAgentInput,
+        accept: str | None = Header(None),
+    ) -> StreamingResponse:
+        colleagues = get_readable(message, "The current user's colleagues") or []
+        return StreamingResponse(
+            stream.dispatch(message, variables={"colleagues": colleagues}, accept=accept),
+            media_type=accept or "text/event-stream",
+        )
+
+Everything in `dispatch(variables=...)` is sent back to the browser in `STATE_SNAPSHOT`. Do not put secrets there. Pass them with `dispatch(dependencies=...)`, which never leaves the server.
 
 Call `useAgentContext({ description, value })` once per value you want to publish. Each call registers a dynamic context entry with the runtime that is:
 
   * Refreshed whenever `value` changes (React re-renders).
   * Automatically removed when the component unmounts.
-  * Surfaced to the agent via the backend's `CopilotKitMiddleware`, which threads the entries into the model's message history on every turn.
+  * Sent to the agent with every run. The Built-in Agent adds each entry to the system prompt. Python LangGraph agents need `CopilotKitMiddleware` to add the entries, and ADK agents need an instruction provider. Microsoft Agent Framework, CrewAI Flows and Pydantic AI agents drop the entries silently unless you wire them. The setup above shows the code for your framework.
 
 
 
 page.tsx
+
+Copy Text
     
     
-      useAgentContext({    description: "The currently logged-in user's display name",    value: userName,  });  useAgentContext({    description: "The user's IANA timezone (used when mentioning times)",    value: userTimezone,  });  useAgentContext({    description: "The user's recent activity in the app, newest first",    value: recentActivity,  });
+      useAgentContext({
+        description: "The currently logged-in user's display name",
+        value: userName,
+      });
+      useAgentContext({
+        description: "The user's IANA timezone (used when mentioning times)",
+        value: userTimezone,
+      });
+      useAgentContext({
+        description: "The user's recent activity in the app, newest first",
+        value: recentActivity,
+      });
 
 The `description` is important: it's a short human-readable label the agent sees alongside the value, so it knows what to do with it. Treat it like a parameter docstring.
 
-## Wire it to your own state#
+Call `useAgentContext` in as many components as you like. The agent receives every registered entry.
+
+Context values arrive as JSON strings
+
+The AG-UI protocol defines a context value as a string. Therefore `useAgentContext` calls `JSON.stringify` on any `value` that is not already a string, and your agent receives the JSON text instead of the object or the array.
+
+Parse the value before you read a field from it. Use `json.loads(item["value"])` in Python, or `JSON.parse(item.value)` in TypeScript. If you skip the parse step, an index such as `colleagues[0]` returns a single character, and a shape check such as `isinstance(value, list)` can never pass.
+
+Do not stringify the value again, because that produces double encoding. A `value` that is already a string is sent unchanged, so no parse step is needed for it.
+
+## Wire it to your own stateCopy Anchor Link
 
 `useAgentContext` doesn't care where the value comes from: local state, a React Context, Redux, a query cache, anything. The only requirement is that the identity of the value is stable enough for React to avoid a render loop. In the demo we use a handful of `useState` hooks; in a real app these would likely come from an auth provider, a router hook, and your domain state stores.
 
 page.tsx
+
+Copy Text
     
     
-    import React, { useState } from "react";import {  CopilotKit,  CopilotPopup,  useAgentContext,} from "@copilotkit/react-core/v2";import { ACTIVITIES, DemoLayout } from "./demo-layout";import { useReadonlyStateAgentContextSuggestions } from "./suggestions";export default function ReadonlyStateAgentContextDemo() {  return (    <CopilotKit      runtimeUrl="/api/copilotkit"      agent="readonly-state-agent-context"    >      <DemoContent />      <CopilotPopup        agentId="readonly-state-agent-context"        defaultOpen={true}        labels={{ chatInputPlaceholder: "Ask about your context..." }}      />    </CopilotKit>  );}function DemoContent() {  const [userName, setUserName] = useState("Atai");  const [userTimezone, setUserTimezone] = useState("America/Los_Angeles");  const [recentActivity, setRecentActivity] = useState<string[]>([    ACTIVITIES[0],    ACTIVITIES[2],  ]);
+    import React, { useState } from "react";
+    import {
+      CopilotKit,
+      CopilotPopup,
+      useAgentContext,
+    } from "@copilotkit/react-core/v2";
+    
+    import { ACTIVITIES, DemoLayout } from "./demo-layout";
+    import { useReadonlyStateAgentContextSuggestions } from "./suggestions";
+    
+    export default function ReadonlyStateAgentContextDemo() {
+      return (
+        <CopilotKit
+          runtimeUrl="/api/copilotkit"
+          agent="readonly-state-agent-context"
+        >
+          <DemoContent />
+          <CopilotPopup
+            agentId="readonly-state-agent-context"
+            defaultOpen={true}
+            labels={{ chatInputPlaceholder: "Ask about your context..." }}
+          />
+        </CopilotKit>
+      );
+    }
+    
+    function DemoContent() {
+      const [userName, setUserName] = useState("Atai");
+      const [userTimezone, setUserTimezone] = useState("America/Los_Angeles");
+      const [recentActivity, setRecentActivity] = useState<string[]>([
+        ACTIVITIES[0],
+        ACTIVITIES[2],
+      ]);
 
-## Read-only, by design#
+## Treat entries as untrusted inputCopy Anchor Link
 
-Because the agent never sees a setter or a mutation tool for these values, there's no way for a confused LLM to "update" them. That makes `useAgentContext` the right tool whenever the value in question is an input, not a field: the "context object passed to the agent on every turn", rather than "shared workspace you both edit".
+Every entry is a claim your frontend made, and a user can change it. It never proves who is making the request. Let entries inform the agent's answer, but take facts that grant access, such as the authenticated user, the workspace, or the tenant, from your server. If your agent builds its prompt from entries, keep them apart from your own instructions, so text in an entry can't override them.
 
-When you need both reads _and_ writes, you want full **[shared state](https://docs.copilotkit.ai/ag2/shared-state)** instead.
+## Try itCopy Anchor Link
 
-## Related#
+Ask the agent: "What is my name?" It answers with the value of `userName`. Change the name in your UI and ask again: the answer changes.
 
-  * **[Shared State (overview)](https://docs.copilotkit.ai/ag2/shared-state)** — bidirectional reads + writes.
-  * **[State streaming](https://docs.copilotkit.ai/ag2/shared-state/streaming)** — stream agent-written state back to the UI during a run.
+How is this guide?
 
+GoodBad
 
+[Previous PageRender agent state in your app](https://docs.copilotkit.ai/ag2/shared-state/rendering-in-app)[Next PageHITL Overview](https://docs.copilotkit.ai/ag2/human-in-the-loop)

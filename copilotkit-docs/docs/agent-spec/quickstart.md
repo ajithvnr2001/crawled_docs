@@ -2,168 +2,165 @@
 url: https://docs.copilotkit.ai/agent-spec/quickstart/
 title: Quickstart
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T08:45:48.514901+00:00
+fetched_at: 2026-11-30T13:19:54.327911+00:00
 ---
 
 # Quickstart
 
 > Source: https://docs.copilotkit.ai/agent-spec/quickstart/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/agent-spec)[Quickstart](https://docs.copilotkit.ai/agent-spec/quickstart)[Build with agents](https://docs.copilotkit.ai/agent-spec/build-with-agents)[Intelligence](https://docs.copilotkit.ai/agent-spec/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/agent-spec/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/agent-spec/webmcp)
-
-Agent capabilities
-
-Open Agent Spec
-
-[Sub-agents](https://docs.copilotkit.ai/agent-spec/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/agent-spec/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/agent-spec/learning)
-
-[User Memories](https://docs.copilotkit.ai/agent-spec/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/agent-spec/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/agent-spec/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/agent-spec/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/agent-spec/intelligence/analytics)[Channels](https://docs.copilotkit.ai/agent-spec/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/agent-spec/telemetry)[Community frameworks](https://docs.copilotkit.ai/agent-spec/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
 # Quickstart
 
 Set up Agent Spec + AG‑UI and connect a CopilotKit UI. Includes per‑adapter install steps and a minimal endpoint.
 
-## Start with your coding agent#
+Copy MarkdownOpen
+
+Agent Spec is a specification language that declares the structure of your agents and workflows. You can run an Agent Spec agent on LangGraph or on WayFlow (the Oracle reference framework for Agent Spec). This page connects that agent to a CopilotKit chat.
+
+## Start with your coding agentCopy Anchor Link
 
 Use this prompt to connect your Agent Spec agent to CopilotKit and verify a working conversation. Your coding agent will follow this guide in your project, or you can work through the manual steps below.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
-
-View prompt
+Copy prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)View prompt
 
 Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
 
-## Prerequisites#
+## PrerequisitesCopy Anchor Link
 
   * Node.js 20+
-  * Python 3.10–3.13
+  * Python 3.10 to 3.13
 
 
 
-## Getting started#
+## Getting startedCopy Anchor Link
 
-### Set up CopilotKit Intelligence#
+### Set up CopilotKit IntelligenceCopy Anchor Link
 
-[Sign in to cloud-hosted Intelligence](https://ssr-placeholder.invalid/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=docs_agent_spec_quickstart_step1&utm_frontend=react&utm_backend=agent-spec). Cloud-hosted setup uses a server-side project API key and does not issue `COPILOTKIT_LICENSE_TOKEN`. You will connect the app after you create or clone it below.
+[Sign in to cloud-hosted Intelligence](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=docs_agent_spec_quickstart_step1&utm_frontend=react&utm_backend=agent-spec). You will connect the app after you create or clone it below.
 
-### Choose your starting point#
+### Choose your starting pointCopy Anchor Link
 
 You can either start fresh with our starter template or connect CopilotKit to an existing Agent Spec agent.
 
-## Tools and tool registry#
+Start from scratch
 
-If your Agent Spec includes server-side tools that execute in the same environment as the agent, map them by name to Python callables in a dictionary `tool_registry` when loading `AgentSpecAgent`.
+Get started quickly with our ready-to-go Agent Spec starter.
 
-Bind backend tools by name
+Use an existing agent
+
+I already have an Agent Spec setup and want to connect CopilotKit UI.
+
+### Install the Agent Spec AG‑UI adapter (backend)Copy Anchor Link
+
+The AG‑UI integration for Agent Spec lives in `ag-ui/integrations/agent-spec/python`. The starter uses it to set up the agent environment. Clone it:
+
+Copy Text
     
     
-    from __future__ import annotations
-    from fastapi import FastAPI
-    from ag_ui_agentspec.agent import AgentSpecAgent
-    from ag_ui_agentspec.endpoint import add_agentspec_fastapi_endpoint
+    # Clone the adapter and move into the Python package
+    git clone --depth 1 --filter=blob:none --sparse https://github.com/ag-ui-protocol/ag-ui.git
+    cd ag-ui
+    git sparse-checkout set integrations/agent-spec/python
+    cd integrations/agent-spec/python
+
+Install the extra for the framework that runs your agent:
+
+Copy Text
     
-    def get_weather(city: str) -> Dict[str, Any]:
-        return {"city": city, "temp_c": 22}
     
-    tool_registry = {"get_weather": get_weather}
+    uv sync --extra langgraph                         # for LangGraph
+    uv sync --extra wayflow                           # for WayFlow
+    uv sync --extra langgraph --extra wayflow         # for both
+
+### Configure your environmentCopy Anchor Link
+
+Copy Text
     
-    app = FastAPI()
-    agent = AgentSpecAgent(
-        agent_spec_config=<json/yaml string of your Agent Spec Agent>,
-        runtime="langgraph",  # or "wayflow"
-        tool_registry=tool_registry,
-    )
-    add_agentspec_fastapi_endpoint(app, agentspec_agent=agent, path="/")
+    
+    export OPENAI_API_KEY=...
+    export OPENAI_MODEL=gpt-6-luna
 
-Frontend tools (corresponding to Agent Spec `ClientTool`) run in the browser and don't need to be added to the tool registry — see [Generative UI Frontend Tools](https://docs.copilotkit.ai/agent-spec/frontend-tools) for details.
+To use another OpenAI-compatible provider, such as a local vLLM server or Together AI, also set `OPENAI_BASE_URL` to its endpoint.
 
-## What is happening under the hood#
+See the [Agent Spec AG-UI tutorial](https://oracle.github.io/agent-spec/26.1.0/howtoguides/howto_ag_ui.html).
 
-Agent Spec, and the `pyagentspec` SDK, helps you define agents and workflows in a readable and portable config object/JSON file. The different adapters, LangGraph and WayFlow, loads your Agent Spec configs into framework-specific objects and executes them. In other words, Agent Spec is the "compiler", and the frameworks are the "runtimes". During this conversion process, the adapter configures the loaded object so that it would emit Agent Spec Tracing events. These are standardized across runtimes. Finally, the AG-UI Agent Spec integration listens to Agent Spec Tracing events and exports them to AG-UI events. These include agent execution, tool calls, messages being sent by the agent, etc. In other words, if the agent emits an event during execution (this is runtime-dependent), a corresponding AG-UI event will be created. In the frontend, CopilotKit converts and renders AG-UI events into the UI.
+### Scaffold the UICopy Anchor Link
 
-## Next steps#
+Use our starter repo template: <https://github.com/CopilotKit/with-agent-spec>. It includes an example definition of an Agent Spec agent [here](https://github.com/CopilotKit/with-agent-spec/blob/main/agent/src/agentspec_agent.py). Run the following commands
 
-Follow per-adapter tutorials: [LangGraph integration](https://docs.copilotkit.ai/agent-spec/langgraph) and [WayFlow integration](https://docs.copilotkit.ai/agent-spec/wayflow).
+Go to your root directory
 
-## Learn more#
+Copy Text
+    
+    
+    # If you are in the path integrations/agent-spec/python, then run the following command to go to root
+    cd ../../../../
 
-  * AG-UI docs: <https://docs.ag-ui.com/introduction>
-  * Agent Spec docs: <https://oracle.github.io/agent-spec/development/docs_home.html>
-  * Agent Spec x AG-UI tutorial: <https://oracle.github.io/agent-spec/26.1.0/howtoguides/howto_ag_ui.html>
-  * Agent Spec Tracing: <https://oracle.github.io/agent-spec/development/agentspec/tracing.html>
+Clone the starter template
+
+Copy Text
+    
+    
+    git clone https://github.com/CopilotKit/with-agent-spec.git
+    cd with-agent-spec
+    npx copilotkit@latest project select
+
+`project select` writes the server-side project API key to `.env` as `CPK_INTELLIGENCE_API_KEY`.
+
+### Install DependenciesCopy Anchor Link
+
+Run the following commands to install your dependencies in the start repository
+
+Copy Text
+    
+    
+    pnpm install
+
+### Run your projectCopy Anchor Link
+
+Copy Text
+    
+    
+    pnpm dev
+    # or npm run dev / yarn dev / bun dev
+
+### Start chattingCopy Anchor Link
+
+Your AI agent is now ready to use. Navigate to `localhost:3000` and try asking it some questions:
+
+  * Can you tell me a joke?
+  * Can you help me understand AI?
+  * What do you think about React?
 
 
+
+### Troubleshooting
+
+  * If the chat shows a connection error, make sure that the agent runs on port 8000.
+  * If the connection error stays, use `127.0.0.1` or `0.0.0.0` in place of `localhost` in the agent URL.
+  * If the agent does not reply, make sure that `OPENAI_API_KEY` is set in the terminal that runs the agent.
+  * If the frontend cannot import `@ag-ui/client`, install the package in your frontend.
+
+
+
+### Open Inspector and confirm setupCopy Anchor Link
+
+On localhost, click the Inspector button in the corner of the app.
+
+  1. Open **Inspect** , then **Agent**. Your agent is listed.
+  2. Send a chat message. Open **Inspect** , then **AG-UI Events**. Events are moving.
+  3. Open **Rich Threads**. The list is unlocked (Intelligence is on), or locked with **Copy setup prompt** (Intelligence is off).
+
+
+
+More detail: [Inspector](https://docs.copilotkit.ai/agent-spec/inspector).
+
+## Next stepsCopy Anchor Link
+
+Follow per-adapter tutorials: [LangGraph integration](https://docs.copilotkit.ai/agent-spec/langgraph) and [WayFlow integration](https://docs.copilotkit.ai/agent-spec/wayflow). To bind backend tools to your agent, see "Bind backend tools" on the [LangGraph](https://docs.copilotkit.ai/agent-spec/langgraph#bind-backend-tools) or [WayFlow](https://docs.copilotkit.ai/agent-spec/wayflow#bind-backend-tools) page.
+
+How is this guide?
+
+GoodBad
+
+[Next PageBuild with agents](https://docs.copilotkit.ai/agent-spec/build-with-agents)

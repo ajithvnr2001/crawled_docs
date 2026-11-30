@@ -3,8 +3,5 @@
   "file": "agno/prebuilt-components/chat.md",
   "title": "CopilotChat",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-08T08:47:41.526170+00:00",
-  "html_len": 203301,
-  "md_len": 16352,
-  "depth": 0
+  "fetched_at": "2026-11-30T13:19:53.551942+00:00"
 }

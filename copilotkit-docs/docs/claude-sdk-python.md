@@ -2,139 +2,28 @@
 url: https://docs.copilotkit.ai/claude-sdk-python/
 title: Claude Agent SDK (Python)
 method: scrapling+scrapegraph
-fetched_at: 2026-11-17T11:40:56.574089+00:00
+fetched_at: 2026-11-30T13:19:53.003354+00:00
 ---
 
 # Claude Agent SDK (Python)
 
 > Source: https://docs.copilotkit.ai/claude-sdk-python/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendClaude Agent SDK (Python)
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/claude-sdk-python)[Quickstart](https://docs.copilotkit.ai/claude-sdk-python/quickstart)[Build with agents](https://docs.copilotkit.ai/claude-sdk-python/build-with-agents)[Intelligence](https://docs.copilotkit.ai/claude-sdk-python/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/claude-sdk-python/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/claude-sdk-python/webmcp)
-
-Agent capabilities
-
-[Sub-agents](https://docs.copilotkit.ai/claude-sdk-python/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/claude-sdk-python/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/claude-sdk-python/learning)
-
-[User Memories](https://docs.copilotkit.ai/claude-sdk-python/intelligence/memories)
-
-[Trajectories](https://docs.copilotkit.ai/claude-sdk-python/intelligence/trajectories)
-
-[Standalone collector](https://docs.copilotkit.ai/claude-sdk-python/intelligence/standalone-collector)[Product Analytics](https://docs.copilotkit.ai/claude-sdk-python/intelligence/analytics)[Channels](https://docs.copilotkit.ai/claude-sdk-python/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/claude-sdk-python/telemetry)[Community frameworks](https://docs.copilotkit.ai/claude-sdk-python/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
 CopilotKit + Claude Agent SDK (Python)
 
-# Bring your Claude Agent SDK (Python) agents  
-into any app
+# Bring your Claude Agent SDK (Python) agentsinto any app
 
 CopilotKit is an open-source framework that connects your app to Claude Agent SDK (Python) agents. Give your agents chat, generative UI, human-in-the-loop, AG-UI Streams, Automatic Learning and more.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
-
-View prompt
-
 [Quickstart](https://docs.copilotkit.ai/claude-sdk-python/quickstart)
 
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+ChatAG-UI StreamsAutomatic LearningGenerative UIDeclarative UIHuman-in-the-loopFrontend toolsShared stateHeadless UISub-agents
 
-**Loading Chat…**
+Chat[](https://showcase-claude-sdk-python-production.up.railway.app/demos/agentic-chat "Open in a new tab")[](https://github.com/CopilotKit/CopilotKit/tree/main/showcase/integrations/claude-sdk-python/src/app/demos/agentic-chat "View the code on GitHub")
 
-Previous slide
+Waking up the demo
 
-Chat
-
-AG-UI Streams
-
-Automatic Learning
-
-Generative UI
-
-Declarative UI
-
-Human-in-the-loop
-
-Frontend tools
-
-Shared state
-
-Headless UI
-
-Sub-agents
-
-Next slide
+Talk to your agent in a ready-made chat interface. [Open in the showcase](https://showcase.copilotkit.ai/react/claude-sdk-python/agentic-chat)
 
 The Claude Agent SDK and CopilotKit running together, in the React frontend. Every demo below is the same integration with one capability turned on.
 
@@ -146,50 +35,40 @@ The Claude Agent SDK gives you the agent loop: tools, context handling, and a se
 
 Your agent calls tools and reports progress as it works. CopilotKit streams those calls to the browser and renders each one as a React component, instead of leaving the user with a spinner.
 
-[Read the docs ](https://docs.copilotkit.ai/claude-sdk-python/generative-ui)
+[Read the docs](https://docs.copilotkit.ai/claude-sdk-python/generative-ui)
 
 ### Human-in-the-loop
 
 The agent calls an approval tool and waits for its result. CopilotKit resolves that tool from the browser once the user decides, and the same Claude run continues with the answer.
 
-[Read the docs ](https://docs.copilotkit.ai/claude-sdk-python/human-in-the-loop)
+[Read the docs](https://docs.copilotkit.ai/claude-sdk-python/human-in-the-loop)
 
 ### Shared state
 
 Your session carries state across turns on the server. CopilotKit mirrors it into your app and back, so a user edit and an agent write land in the same place.
 
-[Read the docs ](https://docs.copilotkit.ai/claude-sdk-python/shared-state)
+[Read the docs](https://docs.copilotkit.ai/claude-sdk-python/shared-state)
 
 Chat surfaces, headless UI, frontend tools and multi-agent flows work with the Claude Agent SDK too. [And more](https://docs.copilotkit.ai/claude-sdk-python/build-with-agents)
 
 ## Start building
 
-Connect an existing agent or build a new one. Get a tailored setup prompt.
+Scaffold a new app with the CLI, or follow the quickstart to connect the Claude Agent SDK (Python) agent you already run.
 
-Your setup
+Copy Text
+    
+    
+    npx copilotkit@latest init --framework claude-sdk-python
 
-  1. 1Setup
-  2. 2Frontend
-  3. 3Features
-  4. 4Prompt
-
-
-
-Step 1 of 4
-
-Step 1 of 4Setup
-
-### What are you building?
-
-Tell us what you already have. We’ll tailor your setup.
-
-Existing projectAdd a Claude Agent SDK (Python) agent to your appExisting agentConnect your Claude Agent SDK (Python) agent to your appNew projectBuild an app and agent from scratch
-
-Step 1 of 4Setup
+[Read the quickstart](https://docs.copilotkit.ai/claude-sdk-python/quickstart)
 
 ## Connect your agent
 
 Your agent keeps running as its own Python service, with the AG-UI adapter from ag_ui_claude_sdk in front of it. CopilotKit reaches that service over HTTP, so nothing inside the agent changes.
+
+app/api/copilotkit/route.ts
+
+Copy Text
     
     
     import {
@@ -212,4 +91,8 @@ Your agent keeps running as its own Python service, with the AG-UI adapter from 
     export const GET = handler;
     export const POST = handler;
 
-[Read the setup guide ](https://docs.copilotkit.ai/claude-sdk-python/quickstart)[View on GitHub](https://github.com/CopilotKit/CopilotKit)Start building 
+[Read the setup guide](https://docs.copilotkit.ai/claude-sdk-python/quickstart)[View on GitHub](https://github.com/CopilotKit/CopilotKit)Start building
+
+How is this guide?
+
+GoodBad

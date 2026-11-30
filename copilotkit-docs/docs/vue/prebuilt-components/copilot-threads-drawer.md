@@ -2,122 +2,34 @@
 url: https://docs.copilotkit.ai/vue/prebuilt-components/copilot-threads-drawer/
 title: Threads Drawer
 method: scrapling+scrapegraph
-fetched_at: 2026-11-12T10:54:02.957987+00:00
+fetched_at: 2026-11-30T13:19:56.235680+00:00
 ---
 
 # Threads Drawer
 
 > Source: https://docs.copilotkit.ai/vue/prebuilt-components/copilot-threads-drawer/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendVueAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Quickstart](https://docs.copilotkit.ai/vue)[Using these docs](https://docs.copilotkit.ai/vue/using-these-docs)[Build with agents](https://docs.copilotkit.ai/vue/build-with-agents)[Intelligence](https://docs.copilotkit.ai/vue/intelligence/overview)
-
-Basics
-
-Chat
-
 Threads
-
-[Threads Drawer](https://docs.copilotkit.ai/vue/prebuilt-components/copilot-threads-drawer)[Headless Threads](https://docs.copilotkit.ai/vue/headless-threads)
-
-[Frontend-tools](https://docs.copilotkit.ai/vue/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/vue/webmcp)
-
-Agent capabilities
-
-[Sub-agents](https://docs.copilotkit.ai/vue/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/vue/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/vue/learning)
-
-[User Memories](https://docs.copilotkit.ai/vue/intelligence/memories)
-
-[Trajectories](https://docs.copilotkit.ai/vue/intelligence/trajectories)
-
-[Standalone collector](https://docs.copilotkit.ai/vue/intelligence/standalone-collector)[Product Analytics](https://docs.copilotkit.ai/vue/intelligence/analytics)[Channels](https://docs.copilotkit.ai/vue/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-Other
-
-Troubleshooting
-
-[Community frameworks](https://docs.copilotkit.ai/vue/community-frameworks)[Reference docs](https://docs.copilotkit.ai/reference/vue)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Threads Drawer
-
-BasicsThreads
 
 # Threads Drawer
 
 Drop-in threads drawer that lists, switches, and manages conversations next to your chat.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
-
-## What is this?#
+## What is this?Copy Anchor Link
 
 `<CopilotThreadsDrawer>` gives your app a ready-made conversation sidebar. Users can list, switch, start, archive, and delete their threads, and you wire up **no active-thread state** to make it work. Drop it next to your chat and it connects automatically through a shared chat configuration.
 
 If your project was created from a CopilotKit CLI starter, the Drawer and its shared configuration may already be included. Otherwise, use the setup below to add it to an existing Vue application.
 
-![A support desk application with a Threads Drawer listing customer conversations beside CopilotChat](https://docs.copilotkit.ai/images/threads/support-desk-threads.png)
+![A support desk application with a Threads Drawer listing customer conversations beside CopilotChat](https://docs.copilotkit.ai/images/threads/support-desk-threads.png)CopilotThreadsDrawer beside a CopilotChat. Selecting a thread replays its conversation with no active-thread wiring.
 
-Under the hood, the Vue component is an SSR-safe wrapper around the self-contained `copilotkit-threads-drawer` web component. It is fed by [`useThreads`](https://docs.copilotkit.ai/reference/vue/hooks/useThreads) and the current chat configuration.
+Internally, the Vue component is an SSR-safe wrapper around the self-contained `copilotkit-threads-drawer` web component. It is fed by [`useThreads`](https://docs.copilotkit.ai/reference/vue/hooks/useThreads) and the current chat configuration.
 
 Prefer to build your own thread UI? The same data and actions are available through `useThreads`; see [Headless Threads](https://docs.copilotkit.ai/vue/headless-threads). Thread **rename** is one of those headless actions: the prebuilt drawer covers archive, unarchive, and delete, so use your own rows when rename is required.
 
-## When should I use this?#
+## When should I use this?Copy Anchor Link
 
 Use the drawer when you want:
 
@@ -128,17 +40,24 @@ Use the drawer when you want:
 
 
 
-It requires CopilotKit Intelligence because threads are stored and synchronized server-side. [Get a free developer account](https://ssr-placeholder.invalid/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=docs_drawer&utm_frontend=vue) to set that up.
+It requires CopilotKit Intelligence because threads are stored and synchronized server-side. To compare thread UI and deployment paths, see the [AG-UI Streams overview](https://docs.copilotkit.ai/vue/AG-UI-Streams). [Get a free developer account](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=docs_drawer&utm_frontend=vue) to set that up.
 
 For multi-user applications, configure the runtime to [scope Rich Threads to the signed-in user](https://docs.copilotkit.ai/vue/threads-lifecycle#scope-rich-threads-to-the-signed-in-user).
 
-[Threads run in CopilotKit IntelligenceGet persistent threads and realtime sync on the free Developer tier.Get CopilotKit Intelligence free](https://ssr-placeholder.invalid/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=docs_drawer&utm_frontend=vue)
+[Threads run in CopilotKit IntelligenceGet persistent threads and realtime sync on the free Developer tier.Get CopilotKit Intelligence free](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=docs_drawer&utm_frontend=vue)
 
-## Set up the Threads Drawer#
+## Set up the Threads DrawerCopy Anchor Link
 
-Place `<CopilotThreadsDrawer>` next to `<CopilotChat>` and wrap **both** in a shared `<CopilotChatConfigurationProvider>`. That shared configuration lets the Drawer drive the chat: selecting a row connects the chat to that thread and replays its history; the New Conversation row resets the chat to a fresh welcome screen.
+Place `<CopilotThreadsDrawer>` next to [`<CopilotChat>`](https://docs.copilotkit.ai/reference/vue/components/CopilotChat) and wrap **both** in a shared `<CopilotChatConfigurationProvider>`. That shared configuration lets the Drawer drive the chat:
+
+  * Select a row: the chat connects to that thread and replays its history.
+  * Select New Conversation: the chat shows a fresh welcome screen.
+
+
 
 src/App.vue
+
+Copy Text
     
     
     <script setup lang="ts">
@@ -167,11 +86,13 @@ src/App.vue
 
 That's the whole integration. A hand-built sidebar would track the active thread id and pass selection/new-thread handlers between the list and chat; the shared configuration owns that state for the Drawer.
 
-## Add your own "New conversation" button#
+## Add your own "New conversation" buttonCopy Anchor Link
 
 The Drawer has its own "New Conversation" row. Your app can also keep its own button, for example in a toolbar or a page header. Call `startNewThread()` from [`useCopilotChatConfiguration`](https://docs.copilotkit.ai/reference/vue/hooks/useCopilotChatConfiguration), the same configuration method the Drawer calls for its own row.
 
 src/components/NewConversationButton.vue
+
+Copy Text
     
     
     <script setup lang="ts">
@@ -191,6 +112,8 @@ src/components/NewConversationButton.vue
 Put the button inside the same `<CopilotChatConfigurationProvider>` as the Drawer and chat:
 
 src/App.vue with a toolbar button
+
+Copy Text
     
     
     <script setup lang="ts">
@@ -224,51 +147,15 @@ src/App.vue with a toolbar button
 How it works:
 
   * Outside a configuration provider, `useCopilotChatConfiguration()` returns a computed ref containing `null`, so the button does nothing.
-
   * `startNewThread()` gives the chat a new thread id and shows its welcome screen. The Drawer reads the active thread from the same configuration, so no row stays selected.
-
   * The new thread appears in the Drawer list after its first run. An empty thread does not get a row.
-
-  * If you set `threadId` on `<CopilotChatConfigurationProvider>`, your app controls the thread. Then the configuration's `startNewThread()` and `setActiveThreadId()` do nothing and log a warning. Keep the id in your own state and pass the Drawer `onThreadSelect` and `onNewThread` callbacks. Your button updates the same state:
-
-src/components/ControlledChat.vue
-        
-        <script setup lang="ts">
-        import { ref } from "vue";
-        import {
-          CopilotChat,
-          CopilotChatConfigurationProvider,
-          CopilotThreadsDrawer,
-        } from "@copilotkit/vue/v2";
-        
-        const threadId = ref<string>(crypto.randomUUID());
-        const selectThread = (id: string) => {
-          threadId.value = id;
-        };
-        const startNewConversation = () => {
-          threadId.value = crypto.randomUUID();
-        };
-        </script>
-        
-        <template>
-          <CopilotChatConfigurationProvider :thread-id="threadId">
-            <CopilotThreadsDrawer
-              :on-thread-select="selectThread"
-              :on-new-thread="startNewConversation"
-            />
-            <button type="button" @click="startNewConversation">
-              New conversation
-            </button>
-            <CopilotChat />
-          </CopilotChatConfigurationProvider>
-        </template>
-
-Render `ControlledChat` inside your `<CopilotKitProvider>`.
-
+  * If you set `threadId` on `<CopilotChatConfigurationProvider>`, see Control the thread id yourself.
 
 
 
 To show only your button, hide the Drawer's own new-conversation controls with their CSS parts. `new-thread-button` is the row in the open Drawer. `launcher-new-thread` is the (+) button in the closed or collapsed launcher.
+
+Copy Text
     
     
     copilotkit-threads-drawer::part(new-thread-button),
@@ -276,7 +163,48 @@ To show only your button, hide the Drawer's own new-conversation controls with t
       display: none;
     }
 
-## Configuring the drawer#
+## Control the thread id yourselfCopy Anchor Link
+
+If you set `threadId` on `<CopilotChatConfigurationProvider>`, your app controls the thread. Then the configuration's `startNewThread()` and `setActiveThreadId()` do nothing and log a warning. Keep the id in your own state and pass the Drawer `onThreadSelect` and `onNewThread` callbacks. Your button updates the same state:
+
+src/components/ControlledChat.vue
+
+Copy Text
+    
+    
+    <script setup lang="ts">
+    import { ref } from "vue";
+    import {
+      CopilotChat,
+      CopilotChatConfigurationProvider,
+      CopilotThreadsDrawer,
+    } from "@copilotkit/vue/v2";
+    
+    const threadId = ref<string>(crypto.randomUUID());
+    const selectThread = (id: string) => {
+      threadId.value = id;
+    };
+    const startNewConversation = () => {
+      threadId.value = crypto.randomUUID();
+    };
+    </script>
+    
+    <template>
+      <CopilotChatConfigurationProvider :thread-id="threadId">
+        <CopilotThreadsDrawer
+          :on-thread-select="selectThread"
+          :on-new-thread="startNewConversation"
+        />
+        <button type="button" @click="startNewConversation">
+          New conversation
+        </button>
+        <CopilotChat />
+      </CopilotChatConfigurationProvider>
+    </template>
+
+Render `ControlledChat` inside your `<CopilotKitProvider>`.
+
+## Configuring the drawerCopy Anchor Link
 
 `<CopilotThreadsDrawer>` works with zero props. Its optional props are:
 
@@ -294,17 +222,21 @@ Prop| Description
   
 See the [Vue Threads Drawer reference](https://docs.copilotkit.ai/reference/vue/components/CopilotThreadsDrawer) for the full prop and event types.
 
-## Customization#
+## CustomizationCopy Anchor Link
 
 The drawer renders in a shadow root with self-contained, theme-inheriting styles. Vue exposes bounded escape hatches:
 
   * **Named web-component slots:** project children with a `slot` attribute such as `header`, `empty`, `footer`, `memories`, or `launcher-icon`.
+
+Copy Text
         
         <CopilotThreadsDrawer>
           <span slot="header">My conversations</span>
         </CopilotThreadsDrawer>
 
   * **Per-row content:** use the Vue `#row="{ thread }"` scoped slot. Defining it replaces every row's inner content, so reproduce the default markup inside the slot when you need a per-row fallback.
+
+Copy Text
         
         <CopilotThreadsDrawer>
           <template #row="{ thread }">
@@ -317,19 +249,12 @@ The drawer renders in a shadow root with self-contained, theme-inheriting styles
 
 
 
-## License#
+## LicenseCopy Anchor Link
 
 Threads require CopilotKit Intelligence. Without a valid Threads license, the drawer shows a locked view in place of the list.
 
-## Related#
+How is this guide?
 
-  * [AG-UI Streams overview](https://docs.copilotkit.ai/vue/AG-UI-Streams): compare thread UI and deployment paths.
-  * [Headless Threads](https://docs.copilotkit.ai/vue/headless-threads): build a custom UI with the `useThreads` data layer.
-  * [Threads Drawer reference (Vue)](https://docs.copilotkit.ai/reference/vue/components/CopilotThreadsDrawer).
-  * [CopilotChat](https://docs.copilotkit.ai/reference/vue/components/CopilotChat): the chat the drawer connects to.
+GoodBad
 
-
-
-### On this page
-
-What is this?When should I use this?Set up the Threads DrawerAdd your own "New conversation" buttonConfiguring the drawerCustomizationLicenseRelated
+[Previous PageFully Headless UI](https://docs.copilotkit.ai/vue/custom-look-and-feel/headless-ui)[Next PageHeadless Threads](https://docs.copilotkit.ai/vue/headless-threads)

@@ -2,139 +2,28 @@
 url: https://docs.copilotkit.ai/google-antigravity/
 title: Google Antigravity
 method: scrapling+scrapegraph
-fetched_at: 2026-11-17T11:40:56.439636+00:00
+fetched_at: 2026-11-30T13:19:36.085449+00:00
 ---
 
 # Google Antigravity
 
 > Source: https://docs.copilotkit.ai/google-antigravity/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
+![](https://docs.copilotkit.ai/logos/frameworks/google-antigravity.png)CopilotKit + Google Antigravity
 
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendGoogle Antigravity
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/google-antigravity)[Quickstart](https://docs.copilotkit.ai/google-antigravity/quickstart)[Build with agents](https://docs.copilotkit.ai/google-antigravity/build-with-agents)[Intelligence](https://docs.copilotkit.ai/google-antigravity/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/google-antigravity/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/google-antigravity/webmcp)
-
-Agent capabilities
-
-[Sub-agents](https://docs.copilotkit.ai/google-antigravity/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/google-antigravity/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/google-antigravity/learning)
-
-[User Memories](https://docs.copilotkit.ai/google-antigravity/intelligence/memories)
-
-[Trajectories](https://docs.copilotkit.ai/google-antigravity/intelligence/trajectories)
-
-[Standalone collector](https://docs.copilotkit.ai/google-antigravity/intelligence/standalone-collector)[Product Analytics](https://docs.copilotkit.ai/google-antigravity/intelligence/analytics)[Channels](https://docs.copilotkit.ai/google-antigravity/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/google-antigravity/telemetry)[Community frameworks](https://docs.copilotkit.ai/google-antigravity/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-CopilotKit + Google Antigravity
-
-# Bring your Google Antigravity agents  
-into any app
+# Bring your Google Antigravity agentsinto any app
 
 CopilotKit is an open-source framework that connects your app to Google Antigravity agents. Give your agents chat, generative UI, human-in-the-loop, AG-UI Streams, Automatic Learning and more.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
-
-View prompt
-
 [Quickstart](https://docs.copilotkit.ai/google-antigravity/quickstart)
 
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+ChatAG-UI StreamsAutomatic LearningGenerative UIDeclarative UIHuman-in-the-loopFrontend toolsShared stateHeadless UISub-agents
 
-**Loading Chat…**
+Chat[](https://showcase-google-antigravity-production.up.railway.app/demos/agentic-chat "Open in a new tab")[](https://github.com/CopilotKit/CopilotKit/tree/main/showcase/integrations/google-antigravity/src/app/demos/agentic-chat "View the code on GitHub")
 
-Previous slide
+Waking up the demo
 
-Chat
-
-AG-UI Streams
-
-Automatic Learning
-
-Generative UI
-
-Declarative UI
-
-Human-in-the-loop
-
-Frontend tools
-
-Shared state
-
-Headless UI
-
-Sub-agents
-
-Next slide
+Talk to your agent in a ready-made chat interface. [Open in the showcase](https://showcase.copilotkit.ai/react/google-antigravity/agentic-chat)
 
 ## Build with Google Antigravity
 
@@ -144,50 +33,40 @@ Antigravity gives you the agent: a harness that runs the model, its tools and it
 
 Your Python tools run inside the adapter, and their calls and results stream to the browser as they happen. CopilotKit renders each one as a React component instead of leaving the user with a spinner.
 
-[Read the docs ](https://docs.copilotkit.ai/google-antigravity/generative-ui)
+[Read the docs](https://docs.copilotkit.ai/google-antigravity/generative-ui)
 
 ### Human-in-the-loop
 
 Antigravity awaits a tool with no timeout, so a frontend tool that asks the user just parks the run. CopilotKit resolves it from the browser once the user decides, and the same turn continues with the answer.
 
-[Read the docs ](https://docs.copilotkit.ai/google-antigravity/human-in-the-loop)
+[Read the docs](https://docs.copilotkit.ai/google-antigravity/human-in-the-loop)
 
 ### Frontend tools
 
 Every tool your app registers becomes a real Antigravity tool. The model calls it like any other, and the value your handler returns is the result it sees.
 
-[Read the docs ](https://docs.copilotkit.ai/google-antigravity/frontend-tools)
+[Read the docs](https://docs.copilotkit.ai/google-antigravity/frontend-tools)
 
 Shared state and app context (experimental), attachments, reasoning, A2UI and multi-agent flows work with Google Antigravity too. [And more](https://docs.copilotkit.ai/google-antigravity/build-with-agents)
 
 ## Start building
 
-Connect an existing agent or build a new one. Get a tailored setup prompt.
+Scaffold a new app with the CLI, or follow the quickstart to connect the Google Antigravity agent you already run.
 
-Your setup
+Copy Text
+    
+    
+    npx copilotkit@latest init --framework antigravity
 
-  1. 1Setup
-  2. 2Frontend
-  3. 3Features
-  4. 4Prompt
-
-
-
-Step 1 of 4
-
-Step 1 of 4Setup
-
-### What are you building?
-
-Tell us what you already have. We’ll tailor your setup.
-
-Existing projectAdd a Google Antigravity agent to your appExisting agentConnect your Google Antigravity agent to your appNew projectBuild an app and agent from scratch
-
-Step 1 of 4Setup
+[Read the quickstart](https://docs.copilotkit.ai/google-antigravity/quickstart)
 
 ## Connect your agent
 
 Your agent keeps running as its own Python service, with the ag-ui-antigravity adapter in front of it. CopilotKit reaches that service over HTTP, so nothing inside the agent changes.
+
+app/api/copilotkit/route.ts
+
+Copy Text
     
     
     import { HttpAgent } from "@ag-ui/client";
@@ -213,4 +92,8 @@ Your agent keeps running as its own Python service, with the ag-ui-antigravity a
     
     export const POST = (req: NextRequest) => handler(req);
 
-[Read the setup guide ](https://docs.copilotkit.ai/google-antigravity/quickstart)[View on GitHub](https://github.com/CopilotKit/CopilotKit)Start building 
+[Read the setup guide](https://docs.copilotkit.ai/google-antigravity/quickstart)[View on GitHub](https://github.com/CopilotKit/CopilotKit)Start building
+
+How is this guide?
+
+GoodBad

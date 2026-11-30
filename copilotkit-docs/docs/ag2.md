@@ -2,137 +2,28 @@
 url: https://docs.copilotkit.ai/ag2/
 title: Introduction
 method: scrapling+scrapegraph
-fetched_at: 2026-11-17T11:40:59.097241+00:00
+fetched_at: 2026-11-30T13:19:55.232334+00:00
 ---
 
 # Introduction
 
 > Source: https://docs.copilotkit.ai/ag2/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
+![](https://docs.copilotkit.ai/logos/frameworks/ag2-light.svg)![](https://docs.copilotkit.ai/logos/frameworks/ag2-dark.svg)CopilotKit + AG2
 
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendAG2
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/ag2)[Quickstart](https://docs.copilotkit.ai/ag2/quickstart)[Build with agents](https://docs.copilotkit.ai/ag2/build-with-agents)[Intelligence](https://docs.copilotkit.ai/ag2/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/ag2/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/ag2/webmcp)
-
-Agent capabilities
-
-AG2
-
-[Sub-agents](https://docs.copilotkit.ai/ag2/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/ag2/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/ag2/learning)
-
-[User Memories](https://docs.copilotkit.ai/ag2/intelligence/memories)
-
-[Trajectories](https://docs.copilotkit.ai/ag2/intelligence/trajectories)
-
-[Standalone collector](https://docs.copilotkit.ai/ag2/intelligence/standalone-collector)[Product Analytics](https://docs.copilotkit.ai/ag2/intelligence/analytics)[Channels](https://docs.copilotkit.ai/ag2/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Debugging
-
-Learn
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/ag2/telemetry)[Community frameworks](https://docs.copilotkit.ai/ag2/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-CopilotKit + AG2
-
-# Bring your AG2 agents  
-into any app
+# Bring your AG2 agentsinto any app
 
 CopilotKit is an open-source framework that connects your app to AG2 agents. Give your agents chat, generative UI, human-in-the-loop, AG-UI Streams, Automatic Learning and more.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
-
-View prompt
-
 [Quickstart](https://docs.copilotkit.ai/ag2/quickstart)
 
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+ChatAG-UI StreamsAutomatic LearningGenerative UIDeclarative UIHuman-in-the-loopFrontend toolsShared stateHeadless UISub-agents
 
-**Loading Chat…**
+Chat[](https://showcase-ag2-production.up.railway.app/demos/agentic-chat "Open in a new tab")[](https://github.com/CopilotKit/CopilotKit/tree/main/showcase/integrations/ag2/src/app/demos/agentic-chat "View the code on GitHub")
 
-Previous slide
+Waking up the demo
 
-Chat
-
-AG-UI Streams
-
-Automatic Learning
-
-Generative UI
-
-Declarative UI
-
-Human-in-the-loop
-
-Frontend tools
-
-Shared state
-
-Headless UI
-
-Sub-agents
-
-Next slide
+Talk to your agent in a ready-made chat interface. [Open in the showcase](https://showcase.copilotkit.ai/react/ag2/agentic-chat)
 
 AG2 and CopilotKit running together, in the React frontend. Every demo below is the same integration with one capability turned on.
 
@@ -144,52 +35,40 @@ AG2 gives you the conversation between your agents: roles, turns and the tools t
 
 Your agents call tools as the conversation runs. CopilotKit streams those calls to the browser and renders each one as a React component, instead of leaving the user with a spinner.
 
-[Read the docs ](https://docs.copilotkit.ai/ag2/generative-ui)
+[Read the docs](https://docs.copilotkit.ai/ag2/generative-ui)
 
 ### Human-in-the-loop
 
 A frontend tool registered with useHumanInTheLoop renders your own UI, waits for the user's answer, and hands it back to the agent as the tool result.
 
-[Read the docs ](https://docs.copilotkit.ai/ag2/human-in-the-loop)
+[Read the docs](https://docs.copilotkit.ai/ag2/human-in-the-loop)
 
 ### Shared state
 
-Your agents carry state across turns. CopilotKit mirrors it into your app and back, so a user edit and an agent write land in the same place.
+Your agents carry state across turns. CopilotKit mirrors it into your app and back, so changes from the user and the agent go to the same state.
 
-[Read the docs ](https://docs.copilotkit.ai/ag2/shared-state)
+[Read the docs](https://docs.copilotkit.ai/ag2/shared-state)
 
 Chat surfaces, headless UI, frontend tools and multi-agent flows work with AG2 too. [And more](https://docs.copilotkit.ai/ag2/build-with-agents)
 
 ## Start building
 
-Connect an existing agent or build a new one. Get a tailored setup prompt.
+Scaffold a new app with the CLI, or follow the quickstart to connect the AG2 agent you already run.
 
-Your setup
+Copy Text
+    
+    
+    npx copilotkit@latest init
 
-  1. 1Setup
-  2. 2Frontend
-  3. 3Features
-  4. 4Prompt
-
-
-
-Step 1 of 4
-
-Step 1 of 4Setup
-
-### What are you building?
-
-Tell us what you already have. We’ll tailor your setup.
-
-Existing projectAdd a AG2 agent to your appExisting agentConnect your AG2 agent to your appNew projectBuild an app and agent from scratch
-
-Step 1 of 4Setup
+[Read the quickstart](https://docs.copilotkit.ai/ag2/quickstart)
 
 ## Connect your agent
 
 Your agents keep running as their own Python service, with AGUIStream from ag2.ag_ui in front of them. CopilotKit reaches that service over HTTP, so nothing inside AG2 changes.
 
-app/api/copilotkit/route.ts
+app/api/copilotkit/[[...slug]]/route.ts
+
+Copy Text
     
     
     import {
@@ -212,4 +91,8 @@ app/api/copilotkit/route.ts
     export const GET = handler;
     export const POST = handler;
 
-[Read the setup guide ](https://docs.copilotkit.ai/ag2/quickstart)[View on GitHub](https://github.com/CopilotKit/CopilotKit)Start building 
+[Read the setup guide](https://docs.copilotkit.ai/ag2/quickstart)[View on GitHub](https://github.com/CopilotKit/CopilotKit)Start building
+
+How is this guide?
+
+GoodBad

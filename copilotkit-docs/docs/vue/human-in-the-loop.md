@@ -2,142 +2,55 @@
 url: https://docs.copilotkit.ai/vue/human-in-the-loop/
 title: HITL Overview
 method: scrapling+scrapegraph
-fetched_at: 2026-11-12T10:54:05.625521+00:00
+fetched_at: 2026-11-30T13:19:56.800424+00:00
 ---
 
 # HITL Overview
 
 > Source: https://docs.copilotkit.ai/vue/human-in-the-loop/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendVueAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Quickstart](https://docs.copilotkit.ai/vue)[Using these docs](https://docs.copilotkit.ai/vue/using-these-docs)[Build with agents](https://docs.copilotkit.ai/vue/build-with-agents)[Intelligence](https://docs.copilotkit.ai/vue/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/vue/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Open-ended
-
-Interactivity
-
-Shared state
-
 Human-in-the-loop
-
-[HITL Overview](https://docs.copilotkit.ai/vue/human-in-the-loop)[Pausing the Agent for Input](https://docs.copilotkit.ai/vue/human-in-the-loop/useInterrupt)[Headless Interrupts](https://docs.copilotkit.ai/vue/human-in-the-loop/headless)[Governed Action Approval UI](https://docs.copilotkit.ai/vue/human-in-the-loop/governed-actions)
-
-[WebMCP](https://docs.copilotkit.ai/vue/webmcp)
-
-Agent capabilities
-
-[Sub-agents](https://docs.copilotkit.ai/vue/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/vue/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/vue/learning)
-
-[User Memories](https://docs.copilotkit.ai/vue/intelligence/memories)
-
-[Trajectories](https://docs.copilotkit.ai/vue/intelligence/trajectories)
-
-[Standalone collector](https://docs.copilotkit.ai/vue/intelligence/standalone-collector)[Product Analytics](https://docs.copilotkit.ai/vue/intelligence/analytics)[Channels](https://docs.copilotkit.ai/vue/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-Other
-
-Troubleshooting
-
-[Community frameworks](https://docs.copilotkit.ai/vue/community-frameworks)[Reference docs](https://docs.copilotkit.ai/reference/vue)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-HITL Overview
-
-InteractivityHuman-in-the-loop
 
 # HITL Overview
 
 Allow your agent and users to collaborate on complex tasks.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
-
-## What is this?#
+## What is this?Copy Anchor Link
 
 Human-in-the-loop (HITL) lets an agent pause mid-run to collect input, confirmation, or a choice from the user, then resume with that answer folded back into its reasoning. It's what turns an autonomous workflow into a collaborative one: the agent keeps its context, the user keeps the steering wheel.
 
-## When should I use this?#
+## When should I use this?Copy Anchor Link
 
 Use HITL when you need:
 
-  * **Quality control** — a human gate at high-stakes decision points
-  * **Edge cases** — graceful fallbacks when the agent's confidence is low
-  * **Expert input** — lean on the user for domain knowledge the model lacks
-  * **Reliability** — a more robust loop for real-world, production traffic
+  * **Quality control** : a human gate at high-stakes decision points.
+  * **Missing information** : the agent asks the user for a value it cannot find.
+  * **Expert input** : the user supplies domain knowledge the model lacks.
 
 
 
-## Two patterns for HITL in CopilotKit#
+## Two patterns for HITL in CopilotKitCopy Anchor Link
 
 CopilotKit ships two complementary ways to pause an agent turn and ask the human something. They look similar from the outside (the chat pauses, a custom component appears, the user answers, the run resumes), but they're wired differently on the backend, and each has its own niche.
 
 Pattern| Who decides to pause?| Backend surface  
 ---|---|---  
 `useHumanInTheLoop`| The **LLM** , by calling a registered client-side tool| A frontend-only tool description (Zod schema + `render`)  
-`useInterrupt`| The **graph** , by calling `interrupt(...)` during a node| A server-side `interrupt()` call in your agent  
+`useInterrupt`| Your **agent code** , at a step that must stop for a person| An interrupt the agent emits, for example `interrupt()` in a LangGraph node  
   
-**Pick`useHumanInTheLoop`** when the pause is an _agent-initiated_ decision — the model chose to ask the user — and you want the picker UI inlined into the normal tool-call flow.
+**Pick`useHumanInTheLoop`** when the pause is an _agent-initiated_ decision (the model chose to ask the user) and you want the picker UI inlined into the normal tool-call flow.
 
-**Pick`useInterrupt`** when the pause is a _graph-enforced_ checkpoint — the code path deterministically requires a human answer — and you want the runtime interrupt as the server-side contract.
+**Pick`useInterrupt`** when the pause is a checkpoint in your agent code: the code path always requires a human answer, and the server-side contract is an interrupt. On the Built-in Agent, interrupts are temporarily unavailable, so use `useHumanInTheLoop` there.
 
-## Pattern 1 — `useHumanInTheLoop` (tool-based)#
+## Pattern 1: `useHumanInTheLoop` (tool-based)Copy Anchor Link
 
 The app registers a HITL tool on the client with `useHumanInTheLoop`. When the LLM calls that tool, CopilotKit renders your Vue component and gives it a `respond` callback during the executing phase. The agent sees the answer as the tool result and continues from there.
 
 src/components/MeetingApproval.vue
+
+Copy Text
     
     
     <script setup lang="ts">
@@ -158,22 +71,59 @@ src/components/MeetingApproval.vue
     
     <template><p>Meeting approval tool registered.</p></template>
 
+`TimePickerCard.vue` receives the tool arguments and a `respond` callback. `respond` is defined only while the tool call is executing:
+
+src/components/TimePickerCard.vue
+
+Copy Text
+    
+    
+    <script setup lang="ts">
+    const props = defineProps<{
+      args: { topic?: string; attendee?: string };
+      respond?: (result: unknown) => Promise<void>;
+    }>();
+    </script>
+    
+    <template>
+      <section>
+        <p>Pick a time for {{ props.args.topic ?? "the meeting" }}</p>
+        <button
+          :disabled="!props.respond"
+          @click="props.respond?.({ chosen_time: '09:00' })"
+        >
+          Tomorrow at 09:00
+        </button>
+      </section>
+    </template>
+
 The picker UI can use static candidate slots, live availability, a calendar API, or any other application data. Mount the registration component beneath `CopilotKitProvider` so the composable can reach the runtime.
 
-## Pattern 2 — `useInterrupt` (graph-paused)#
+## Pattern 2: `useInterrupt` (graph-paused)Copy Anchor Link
 
-With a runtime interrupt, the pause is enforced by the graph itself: a node interrupts with a serializable payload, the run suspends, the client receives the payload, renders a UI, and resumes the run with the user's answer. CopilotKit's `useInterrupt` composable and `CopilotChat`'s `#interrupt` slot form the Vue render contract.
+With a runtime interrupt, your agent code enforces the pause:
+
+  1. The agent interrupts with a serializable payload.
+  2. The run stops.
+  3. The client renders your UI with the payload.
+  4. The user answers, and the client resumes the run with the answer.
+
+
+
+CopilotKit's `useInterrupt` composable and `CopilotChat`'s `#interrupt` slot form the Vue render contract.
 
 See the [`useInterrupt` deep dive](https://docs.copilotkit.ai/vue/human-in-the-loop/useInterrupt) for the full walkthrough, including the backend contract and Vue slot wiring.
 
-## Going headless#
+## Going headlessCopy Anchor Link
 
 Both patterns above can drive custom UI. For runtime interrupts, set `renderInChat: false` and use the reactive state returned by `useInterrupt`; for a frontend-tool pause, let the Promise-returning HITL tool drive application state. See the [headless interrupts guide](https://docs.copilotkit.ai/vue/human-in-the-loop/headless) for the interrupt path.
 
-## Choose your AI backend
+## Choose your AI backendCopy Anchor Link
 
-See [Integrations](https://ssr-placeholder.invalid//integrations) for all available frameworks (human-in-the-loop).
+[![](https://docs.copilotkit.ai/logos/frameworks/langgraph.png)LangGraph (Python)](https://docs.copilotkit.ai/vue/langgraph-python/human-in-the-loop)[![](https://docs.copilotkit.ai/logos/frameworks/langgraph.png)LangGraph (TypeScript)](https://docs.copilotkit.ai/vue/langgraph-typescript/human-in-the-loop)[![](https://docs.copilotkit.ai/logos/frameworks/langgraph.png)LangGraph (FastAPI)](https://docs.copilotkit.ai/vue/langgraph-fastapi/human-in-the-loop)### [Langchain DeepAgents](https://docs.copilotkit.ai/vue/deepagents/human-in-the-loop)[![](https://docs.copilotkit.ai/logos/frameworks/google-adk.png)Google ADK](https://docs.copilotkit.ai/vue/google-adk/human-in-the-loop)[![](https://docs.copilotkit.ai/logos/frameworks/mastra.svg)Mastra](https://docs.copilotkit.ai/vue/mastra/human-in-the-loop)[![](https://docs.copilotkit.ai/logos/frameworks/crewai-crews.png)CrewAI Flows](https://docs.copilotkit.ai/vue/crewai-crews/human-in-the-loop)[![](https://docs.copilotkit.ai/logos/frameworks/pydantic-ai.svg)PydanticAI](https://docs.copilotkit.ai/vue/pydantic-ai/human-in-the-loop)[![](https://docs.copilotkit.ai/logos/frameworks/google-antigravity.png)Google Antigravity](https://docs.copilotkit.ai/vue/google-antigravity/human-in-the-loop)### [OpenAI Agents SDK (Python)](https://docs.copilotkit.ai/vue/openai-agents-python/human-in-the-loop)### [Claude Agent SDK (Python)](https://docs.copilotkit.ai/vue/claude-sdk-python/human-in-the-loop)### [Claude Agent SDK (TypeScript)](https://docs.copilotkit.ai/vue/claude-sdk-typescript/human-in-the-loop)[![](https://docs.copilotkit.ai/logos/frameworks/agno.png)Agno](https://docs.copilotkit.ai/vue/agno/human-in-the-loop)[![](https://docs.copilotkit.ai/logos/frameworks/ag2-light.svg)![](https://docs.copilotkit.ai/logos/frameworks/ag2-dark.svg)AG2](https://docs.copilotkit.ai/vue/ag2/human-in-the-loop)[![](https://docs.copilotkit.ai/logos/frameworks/llamaindex.png)LlamaIndex](https://docs.copilotkit.ai/vue/llamaindex/human-in-the-loop)[![](https://docs.copilotkit.ai/logos/frameworks/strands.svg)AWS Strands (Python)](https://docs.copilotkit.ai/vue/strands/human-in-the-loop)[![](https://docs.copilotkit.ai/logos/frameworks/strands.svg)AWS Strands (TypeScript)](https://docs.copilotkit.ai/vue/strands-typescript/human-in-the-loop)[![](https://docs.copilotkit.ai/logos/frameworks/ms-agent-python.svg)MS Agent Framework (Python)](https://docs.copilotkit.ai/vue/ms-agent-python/human-in-the-loop)[![](https://docs.copilotkit.ai/logos/frameworks/ms-agent-python.svg)MS Agent Framework (.NET)](https://docs.copilotkit.ai/vue/ms-agent-dotnet/human-in-the-loop)[![](https://docs.copilotkit.ai/logos/frameworks/ms-agent-python.svg)MS Agent Harness (.NET)](https://docs.copilotkit.ai/vue/ms-agent-harness-dotnet/human-in-the-loop)
 
-### On this page
+How is this guide?
 
-What is this?When should I use this?Two patterns for HITL in CopilotKitPattern 1 — useHumanInTheLoop (tool-based)Pattern 2 — useInterrupt (graph-paused)Going headless
+GoodBad
+
+[Previous PageAgent Read-Only Context](https://docs.copilotkit.ai/vue/shared-state/agent-readonly)[Next PagePausing the Agent for Input](https://docs.copilotkit.ai/vue/human-in-the-loop/useInterrupt)

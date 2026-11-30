@@ -2,160 +2,76 @@
 url: https://docs.copilotkit.ai/advanced-configuration/
 title: Advanced Configuration
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T08:43:20.906664+00:00
+fetched_at: 2026-11-30T13:19:55.644237+00:00
 ---
 
 # Advanced Configuration
 
 > Source: https://docs.copilotkit.ai/advanced-configuration/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/)[Quickstart](https://docs.copilotkit.ai/quickstart)[Build with agents](https://docs.copilotkit.ai/build-with-agents)[Intelligence](https://docs.copilotkit.ai/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/webmcp)
-
-Agent capabilities
-
 Built-in Agent
-
-[Server Tools](https://docs.copilotkit.ai/server-tools)[MCP Servers](https://docs.copilotkit.ai/mcp-servers)[Model Selection](https://docs.copilotkit.ai/model-selection)[Advanced Configuration](https://docs.copilotkit.ai/advanced-configuration)
-
-[Sub-agents](https://docs.copilotkit.ai/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/learning)
-
-[User Memories](https://docs.copilotkit.ai/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/intelligence/analytics)[Channels](https://docs.copilotkit.ai/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/telemetry)[Community frameworks](https://docs.copilotkit.ai/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Advanced Configuration
-
-Agent capabilitiesBuilt-in Agent
 
 # Advanced Configuration
 
 Fine-tune your Built-in Agent's behavior with advanced options.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
-
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+Copy MarkdownOpen
 
 The `BuiltInAgent` accepts a full set of configuration options to control model behavior, tool calling, and more.
 
-## Multi-step tool calling#
+## Multi-step tool callingCopy Anchor Link
 
 By default, the agent performs a single generation step. Set `maxSteps` to allow the agent to call tools and then continue reasoning:
 
 src/copilotkit.ts
+
+Copy Text
     
     
     const agent = new BuiltInAgent({
-      model: "openai:gpt-5.4-mini",
-      maxSteps: 5, 
+      model: "openai:gpt-6-luna",
+      maxSteps: 5,
       tools: [searchDocs, createTicket],
     });
 
-With `maxSteps: 5`, the agent can call a tool, process the result, call another tool, and so on — up to 5 iterations. This is essential for workflows where the agent needs to chain multiple tool calls.
+With `maxSteps: 5`, the agent can call a tool, process the result, call another tool, and so on, up to 5 iterations. This is essential for workflows where the agent needs to chain multiple tool calls.
 
-## Tool choice#
+## Tool choiceCopy Anchor Link
 
 Control how the agent selects tools:
+
+Copy Text
     
     
     const agent = new BuiltInAgent({
-      model: "openai:gpt-5.4-mini",
+      model: "openai:gpt-6-luna",
       toolChoice: "auto",       // Let the model decide (default)
       // toolChoice: "required", // Force the model to call a tool
       // toolChoice: "none",     // Disable tool calling
       // toolChoice: { type: "tool", toolName: "searchDocs" }, // Force a specific tool
     });
 
-## System prompt#
+## System promptCopy Anchor Link
 
 Customize the agent's system prompt:
+
+Copy Text
     
     
     const agent = new BuiltInAgent({
-      model: "openai:gpt-5.4-mini",
-      prompt: "You are a customer support agent for Acme Corp. Be concise and helpful. Always check the knowledge base before answering.", 
+      model: "openai:gpt-6-luna",
+      prompt: "You are a customer support agent for Acme Corp. Be concise and helpful. Always check the knowledge base before answering.",
     });
 
-## Generation parameters#
+## Generation parametersCopy Anchor Link
 
 Fine-tune the model's output:
+
+Copy Text
     
     
     const agent = new BuiltInAgent({
-      model: "openai:gpt-5.4-mini",
+      model: "openai:gpt-6-luna",
       temperature: 0.7,        // Creativity (0 = deterministic, 1+ = creative)
       topP: 0.9,               // Nucleus sampling
       topK: 40,                // Top-K sampling (provider-dependent)
@@ -169,82 +85,162 @@ Fine-tune the model's output:
 
 Not all parameters are supported by every provider. For example, `topK` is supported by Google but not OpenAI. Unsupported parameters are ignored.
 
-## Provider-specific options#
+## Provider-specific optionsCopy Anchor Link
 
 Pass options specific to a model provider using `providerOptions`:
+
+Copy Text
     
     
-    // OpenAI reasoning models (o3, o4-mini) with reasoning effort
+    // OpenAI reasoning models (`gpt-6-luna`) with reasoning effort
     const agent = new BuiltInAgent({
-      model: "openai:o3",
-      providerOptions: { 
+      model: "openai:gpt-6-luna",
+      providerOptions: {
         openai: { reasoningEffort: "high" },
       },
     });
+
+Copy Text
     
     
     // Anthropic with adaptive thinking
     const agent = new BuiltInAgent({
       model: "anthropic:claude-sonnet-4-6",
-      providerOptions: { 
+      providerOptions: {
         anthropic: { thinking: { type: "adaptive" }, effort: "high" },
       },
     });
 
-## Overridable properties#
+## Overridable propertiesCopy Anchor Link
 
 Allow the frontend to override specific configuration at runtime. This is useful when you want users to switch models or adjust behavior without redeploying:
+
+Copy Text
     
     
     const agent = new BuiltInAgent({
-      model: "openai:gpt-5.4-mini",
+      model: "openai:gpt-6-luna",
       temperature: 0.5,
-      overridableProperties: ["model", "temperature", "prompt"], 
+      overridableProperties: ["model", "temperature", "prompt"],
     });
+
+The frontend sends overrides in the provider's `properties`, which reach the agent as `forwardedProps`. The agent applies only the keys in `overridableProperties`:
+
+Copy Text
+    
+    
+    <CopilotKitProvider
+      runtimeUrl="/api/copilotkit"
+      properties={{ model: "anthropic:claude-sonnet-4-6" }}
+    >
+      {children}
+    </CopilotKitProvider>
+
+The browser picks these values. With `model` overridable, any client can run any provider and model on your server's keys. With `prompt` overridable, any client can replace the system prompt. To let users choose from a fixed set, check the value on the server in a [factory](https://docs.copilotkit.ai/backend/custom-agent#with-forwardedprops).
 
 The full list of overridable properties: `model`, `toolChoice`, `maxOutputTokens`, `temperature`, `topP`, `topK`, `presencePenalty`, `frequencyPenalty`, `stopSequences`, `seed`, `maxRetries`, `prompt`, `providerOptions`
 
-## Message forwarding#
+## Message forwardingCopy Anchor Link
 
 Control whether system and developer messages from the conversation are forwarded to the LLM:
+
+Copy Text
     
     
     const agent = new BuiltInAgent({
-      model: "openai:gpt-5.4-mini",
+      model: "openai:gpt-6-luna",
       forwardSystemMessages: true,    // Forward system-role messages
       forwardDeveloperMessages: true, // Forward developer-role messages (as system messages)
     });
 
-## Full configuration reference#
+## URL attachmentsCopy Anchor Link
+
+When a message has an image or file given by URL, and the model cannot take that URL directly, the server downloads the file and sends its content to the model. Use `urlDownload` to control these downloads:
+
+Copy Text
+    
+    
+    const agent = new BuiltInAgent({
+      model: "openai:gpt-6-luna",
+      urlDownload: {
+        allowedHosts: ["cdn.example.com", "*.example-uploads.com"],
+        maxBytes: 10 * 1024 * 1024,
+      },
+    });
+
+  * **Default** : download only from public internet addresses. The server resolves the hostname and refuses loopback, private, link-local (including cloud metadata), and other non-public addresses. It connects only to the addresses it checked, checks each redirect again, and refuses a redirect from https to http. It applies these limits:
+
+    * `maxBytes`: 20 MiB per download.
+    * `timeoutMs`: 30 seconds per download.
+    * `maxDownloads`: 20 distinct URLs per model call.
+    * `maxTotalBytes`: 50 MiB in total per model call.
+
+The AI SDK downloads the attachments again for each step of a multi-step run, so each step counts on its own.
+
+  * **`allowedHosts`** : download only from the hostnames you list. The addresses must still be public, and each redirect target must also be in the list. `cdn.example.com` matches only that host. `*.example-uploads.com` matches its subdomains but not `example-uploads.com` itself; list both if you need both. Matching ignores case and a trailing dot. Give hostnames only: an entry with a scheme, port, or path, and a wildcard over an IP address (`*.1.2.3.4`), are rejected when the agent is created. An empty list refuses every server-side download.
+
+  * **`"disabled"`** : never download from the network. Any attachment URL other than `data:` that the model cannot take directly fails the run.
+
+  * **A function** : your own AI SDK download function (`Experimental_DownloadFunction` from `ai`). Use this only if you must fetch from a private network, and check each URL yourself.
+
+
+
+
+Invalid options, including an unknown option name, throw when the agent is created, not when a request arrives.
+
+URLs that the model takes directly go to the model provider unchanged. `data:` URLs are decoded by the AI SDK without a network request, in every mode. When a download fails or is refused, the client gets a short message without the URL's query or the network error; the server logs the reason with a `[BuiltInAgent]` prefix. The message is the same whether the hostname could not be resolved or resolved to a non-public address.
+
+The default downloader needs Node.js networking modules. On a runtime without them, such as an edge runtime, every download fails; set `urlDownload` to `"disabled"` or to your own download function there.
+
+In AI SDK factory mode you call `streamText()` yourself, so `urlDownload` does not apply; setting it there throws when the agent is created. Pass the same downloader to get the same protection, with the run's abort signal so that an aborted run stops its downloads:
+
+Copy Text
+    
+    
+    import { createSafeUrlDownload } from "@copilotkit/runtime/v2";
+    
+    factory: (ctx) =>
+      streamText({
+        // ...
+        abortSignal: ctx.abortSignal,
+        experimental_download: createSafeUrlDownload({ signal: ctx.abortSignal }),
+      }),
+
+## Full configuration referenceCopy Anchor Link
 
 Property| Type| Default| Description  
 ---|---|---|---  
-`model`| `string | LanguageModel`| —| Model specifier or AI SDK instance  
+`model`| `string | LanguageModel`| none| Model specifier or AI SDK instance  
 `apiKey`| `string`| env var| API key for the provider  
-`maxSteps`| `number`| `1`| Max tool-calling iterations  
-`toolChoice`| `"auto" | "required" | "none" | { type: "tool", toolName: string }`| `"auto"`| How tools are selected  
-`maxOutputTokens`| `number`| —| Max tokens in response  
-`temperature`| `number`| —| Sampling temperature  
-`topP`| `number`| —| Nucleus sampling  
-`topK`| `number`| —| Top-K sampling  
-`presencePenalty`| `number`| —| Presence penalty  
-`frequencyPenalty`| `number`| —| Frequency penalty  
-`stopSequences`| `string[]`| —| Stop sequences  
-`seed`| `number`| —| Random seed  
-`maxRetries`| `number`| —| Retry count  
-`prompt`| `string`| —| System prompt  
+`maxSteps`| `number`| `1` (`10` when learned skills load)| Max tool-calling iterations  
+`toolChoice`| `ToolChoice`| `"auto"`| How tools are selected: `"auto"`, `"required"`, `"none"`, or `{ type: "tool", toolName: string }`  
+`maxOutputTokens`| `number`| none| Max tokens in response  
+`temperature`| `number`| none| Sampling temperature  
+`topP`| `number`| none| Nucleus sampling  
+`topK`| `number`| none| Top-K sampling  
+`presencePenalty`| `number`| none| Presence penalty  
+`frequencyPenalty`| `number`| none| Frequency penalty  
+`stopSequences`| `string[]`| none| Stop sequences  
+`seed`| `number`| none| Random seed  
+`maxRetries`| `number`| none| Retry count  
+`prompt`| `string`| none| System prompt  
 `tools`| `ToolDefinition[]`| `[]`| Server-side tools  
 `mcpServers`| `MCPClientConfig[]`| `[]`| MCP server connections (agent-managed, per-request)  
 `mcpClients`| `MCPClientProvider[]`| `[]`| User-managed MCP clients (persistent, user controls lifecycle)  
 `overridableProperties`| `string[]`| `[]`| Properties the frontend can override  
-`providerOptions`| `Record<string, any>`| —| Provider-specific options  
+`providerOptions`| `Record<string, any>`| none| Provider-specific options  
 `forwardSystemMessages`| `boolean`| `false`| Forward system messages  
 `forwardDeveloperMessages`| `boolean`| `false`| Forward developer messages  
+`urlDownload`| `"disabled"`, object, or function| public addresses only| Server-side download of URL attachments. Pass `"disabled"`, a `SafeUrlDownloadOptions` object, or an `Experimental_DownloadFunction`  
+`capabilities`| `Partial<AgentCapabilities>`| inferred| Capabilities the agent reports. Each category you set replaces the inferred one  
+`learnedSkills`| `BuiltInAgentLearnedSkillsOptions`| none| Loads learned skills before each run. See [Skill delivery](https://docs.copilotkit.ai/intelligence/learned-skills#builtinagent)  
   
 Need even more control?
 
-If `BuiltInAgent`'s configuration options don't cover your needs — for example, if you want to use TanStack AI, a custom LLM backend, or async initialization — see [Custom Agent](https://docs.copilotkit.ai/backend/custom-agent).
+If `BuiltInAgent`'s configuration options don't cover your needs (for example, if you want to use TanStack AI, a custom LLM backend, or async initialization), see [Custom Agent](https://docs.copilotkit.ai/backend/custom-agent).
 
-### On this page
+How is this guide?
 
-Multi-step tool callingTool choiceSystem promptGeneration parametersProvider-specific optionsOverridable propertiesMessage forwardingFull configuration reference
+GoodBad
+
+[Previous PageModel Selection](https://docs.copilotkit.ai/model-selection)[Next PageSub-agents](https://docs.copilotkit.ai/multi-agent/subagents)

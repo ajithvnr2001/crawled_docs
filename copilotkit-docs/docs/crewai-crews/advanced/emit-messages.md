@@ -1,198 +1,120 @@
 ---
 url: https://docs.copilotkit.ai/crewai-crews/advanced/emit-messages/
-title: Manually emitting messages
+title: Showing status while a method runs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T08:56:00.852873+00:00
+fetched_at: 2026-11-30T13:19:40.251082+00:00
 ---
 
-# Manually emitting messages
+# Showing status while a method runs
 
 > Source: https://docs.copilotkit.ai/crewai-crews/advanced/emit-messages/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
+CrewAI Flows/Advanced
 
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
+# Showing status while a method runs
 
-[](https://docs.copilotkit.ai/)
+Copy MarkdownOpen
 
-FrontendReactAgent backendCrewAI Flows
+## What is this?Copy Anchor Link
 
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
+A Flow method can run for many seconds before its reply streams to the chat. During that time, the user sees nothing. Write a status to the Flow state and emit it with `copilotkit_emit_state`. Your UI shows the status while the method runs.
 
-[Introduction](https://docs.copilotkit.ai/crewai-crews)[Quickstart](https://docs.copilotkit.ai/crewai-crews/quickstart)[Build with agents](https://docs.copilotkit.ai/crewai-crews/build-with-agents)[Intelligence](https://docs.copilotkit.ai/crewai-crews/intelligence/overview)
+## When should I use this?Copy Anchor Link
 
-Basics
+Use this when a method does slow work before it answers and you want to:
 
-Chat
+  * Show that the agent is still working
+  * Show which step the method is on
+  * Show a warning before the reply arrives
 
-Threads
 
-[Frontend-tools](https://docs.copilotkit.ai/crewai-crews/frontend-tools)
 
-Generative UI
+## ImplementationCopy Anchor Link
 
-Controlled
+### Run and Connect Your Agent to CopilotKitCopy Anchor Link
 
-Declarative
+You'll need to run your agent and connect it to CopilotKit before proceeding. If you haven't done so already, you can follow the instructions in the [quickstart](https://docs.copilotkit.ai/crewai-crews/quickstart) guide.
 
-Open-ended
+If you do not have an agent yet, the quickstart shows how to create one.
 
-Interactivity
+### Install the packagesCopy Anchor Link
 
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/crewai-crews/webmcp)
-
-Agent capabilities
-
-CrewAI Flows
-
-Advanced
-
-[Disabling state streaming](https://docs.copilotkit.ai/crewai-crews/advanced/disabling-state-streaming)[Manually emitting messages](https://docs.copilotkit.ai/crewai-crews/advanced/emit-messages)[Exiting the agent loop](https://docs.copilotkit.ai/crewai-crews/advanced/exit-agent)
-
-[Multi-Agent Flows](https://docs.copilotkit.ai/crewai-crews/multi-agent-flows)
-
-[Sub-agents](https://docs.copilotkit.ai/crewai-crews/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/crewai-crews/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/crewai-crews/learning)
-
-[User Memories](https://docs.copilotkit.ai/crewai-crews/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/crewai-crews/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/crewai-crews/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/crewai-crews/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/crewai-crews/intelligence/analytics)[Channels](https://docs.copilotkit.ai/crewai-crews/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Debugging
-
-Learn
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/crewai-crews/telemetry)[Community frameworks](https://docs.copilotkit.ai/crewai-crews/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Manually emitting messages
-
-Agent capabilitiesCrewAI FlowsAdvanced
-
-# Manually emitting messages
-
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
-
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
-
-While most agent interactions happen automatically through shared state updates as the agent runs, you can also **manually send messages from within your agent code** to provide immediate feedback to users.
-
-This video shows the result of `npx copilotkit@latest init` with the implementation section applied to it!
-
-## What is this?#
-
-In CrewAI, messages are only emitted when a function is completed. CopilotKit allows you to manually emit messages in the middle of a function's execution to provide immediate feedback to the user.
-
-## When should I use this?#
-
-Manually emitted messages are great for **when you don't want to wait for the function** to complete **and you** :
-
-  * Have a long running task that you want to provide feedback on
-  * Want to provide a status update to the user
-  * Want to provide a warning or error message
-
-
-
-## Implementation#
-
-### Run and Connect Your Agent to CopilotKit#
-
-You'll need to run your agent and connect it to CopilotKit before proceeding. If you haven't done so already, you can follow the instructions in the [Getting Started](https://docs.copilotkit.ai/langgraph/quickstart) guide.
-
-If you don't already have an agent, you can use the [coagent starter](https://github.com/copilotkit/copilotkit/tree/main/examples/coagents-starter) as a starting point as this guide uses it as a starting point.
-
-### Install the CopilotKit SDK#
-
-Any LangGraph agent can be used with CopilotKit. However, creating deep agentic experiences with CopilotKit requires our LangGraph SDK.
-
-PythonTypeScript
-
-uvpoetrypipconda
+Copy Text
     
     
-    uv add copilotkit
-    
-    
-    poetry add copilotkit
-    
-    
-    pip install copilotkit --extra-index-url https://copilotkit.gateway.scarf.sh/simple/
-    
-    
-    conda install copilotkit -c copilotkit-channel
+    pip install ag-ui-crewai litellm
 
-`npm npm install @copilotkit/sdk-js `
+### Emit a status from your FlowCopy Anchor Link
 
-### Manually emit a message#
-
-The `copilotkit_emit_message` method allows you to emit messages early in a functions's execution to communicate status updates to the user. This is particularly useful for long running tasks.
+Add a `status` field to the state. Set it, then call `copilotkit_emit_state` to send the state to the UI at once.
 
 Python
+
+agent.py
+
+Copy Text
     
     
-    from litellm import completion
-    from crewai.flow.flow import start
-    from copilotkit.crewai import copilotkit_emit_message 
-    # ...
+    import asyncio
     
-    @start()
-    async def start(self):
-        intermediate_message = "Thinking really hard..."
-        await copilotkit_emit_message(intermediate_message)
+    from crewai.flow.flow import Flow, start
+    from litellm import acompletion
+    from ag_ui_crewai import CopilotKitState, copilotkit_emit_state, copilotkit_stream 
     
-        # simulate a long running task
-        await asyncio.sleep(2)
     
-        response = copilotkit_stream(
-            completion(
-                model="openai/gpt-5.4",
-                messages=[
-                    {"role": "system", "content": "You are a helpful assistant."},
-                    *self.state["messages"]
-                ],
-                stream=True
+    class AgentState(CopilotKitState):
+        status: str = ""
+    
+    
+    class StatusFlow(Flow[AgentState]):
+        @start()
+        async def chat(self) -> None:
+            self.state.status = "Thinking really hard..."
+            await copilotkit_emit_state(self.state)
+    
+            # simulate a long running task
+            await asyncio.sleep(2)
+    
+            response = await copilotkit_stream(
+                await acompletion(
+                    reasoning_effort="none",
+                    allowed_openai_params=["reasoning_effort"],
+                    model="openai/gpt-6-luna",
+                    messages=[
+                        {"role": "system", "content": "You are a helpful assistant."},
+                        *self.state.messages,
+                    ],
+                    stream=True,
+                )
             )
-        )
-         message = response.choices[0]["message"]
+            self.state.messages.append(response.choices[0].message)
+            self.state.status = ""
+
+### Show the status in your UICopy Anchor Link
+
+Read `status` from the agent state with `useAgent`. Use the agent ID that you registered in your runtime.
+
+app/page.tsx
+
+Copy Text
     
-        self.state["messages"].append(message)
+    
+    import { useAgent } from "@copilotkit/react-core/v2";
+    
+    export function AgentStatus() {
+      const { agent } = useAgent({ agentId: "sample_agent" });
+      const status = (agent.state as { status?: string } | undefined)?.status;
+    
+      if (!status) return null;
+      return <p>{status}</p>;
+    }
 
-### Give it a try!#
+### Give it a tryCopy Anchor Link
 
-Now when you talk to your agent you'll notice that it immediately responds with the message "Thinking really hard..." before giving you a response 2 seconds later.
+Send the agent a message. "Thinking really hard..." shows at once. About 2 seconds later, the reply streams into the chat and the status line goes away.
 
-### On this page
+How is this guide?
 
-What is this?When should I use this?Implementation
+GoodBad
+
+[Previous PageDisabling message streaming](https://docs.copilotkit.ai/crewai-crews/advanced/disabling-state-streaming)[Next PageExiting the agent loop](https://docs.copilotkit.ai/crewai-crews/advanced/exit-agent)

@@ -3,8 +3,5 @@
   "file": "claude-sdk-typescript/prebuilt-components/sidebar.md",
   "title": "CopilotSidebar",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-08T08:55:19.628347+00:00",
-  "html_len": 353985,
-  "md_len": 95294,
-  "depth": 0
+  "fetched_at": "2026-11-30T13:19:48.630375+00:00"
 }

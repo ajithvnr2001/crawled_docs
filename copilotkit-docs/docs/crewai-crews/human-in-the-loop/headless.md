@@ -2,138 +2,268 @@
 url: https://docs.copilotkit.ai/crewai-crews/human-in-the-loop/headless/
 title: Headless Interrupts
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T08:57:09.930188+00:00
+fetched_at: 2026-11-30T13:19:39.527713+00:00
 ---
 
 # Headless Interrupts
 
 > Source: https://docs.copilotkit.ai/crewai-crews/human-in-the-loop/headless/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendCrewAI Flows
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/crewai-crews)[Quickstart](https://docs.copilotkit.ai/crewai-crews/quickstart)[Build with agents](https://docs.copilotkit.ai/crewai-crews/build-with-agents)[Intelligence](https://docs.copilotkit.ai/crewai-crews/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/crewai-crews/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
 Human-in-the-loop
-
-[HITL Overview](https://docs.copilotkit.ai/crewai-crews/human-in-the-loop/index)[Pausing the Agent for Input](https://docs.copilotkit.ai/crewai-crews/human-in-the-loop/useInterrupt)[Headless Interrupts](https://docs.copilotkit.ai/crewai-crews/human-in-the-loop/headless)[Governed Action Approval UI](https://docs.copilotkit.ai/crewai-crews/human-in-the-loop/governed-actions)
-
-[WebMCP](https://docs.copilotkit.ai/crewai-crews/webmcp)
-
-Agent capabilities
-
-CrewAI Flows
-
-[Sub-agents](https://docs.copilotkit.ai/crewai-crews/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/crewai-crews/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/crewai-crews/learning)
-
-[User Memories](https://docs.copilotkit.ai/crewai-crews/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/crewai-crews/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/crewai-crews/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/crewai-crews/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/crewai-crews/intelligence/analytics)[Channels](https://docs.copilotkit.ai/crewai-crews/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Debugging
-
-Learn
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/crewai-crews/telemetry)[Community frameworks](https://docs.copilotkit.ai/crewai-crews/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-InteractivityHuman-in-the-loop
 
 # Headless Interrupts
 
 Resolve agent interrupts from any UI, without a useInterrupt render slot.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+Headless Interrupt
 
 DemoCode
 
-interrupt_flow.py
+[](https://showcase-crewai-crews-production.up.railway.app/demos/interrupt-headless "Open in a new tab")[](https://github.com/CopilotKit/CopilotKit/tree/main/showcase/integrations/crewai-crews/src/app/demos/interrupt-headless "View the code on GitHub")
+
+Waking up the demo
+
+## What is this?Copy Anchor Link
+
+Sometimes the agent's question belongs outside the chat, in a dashboard, a side panel, or a modal. A headless interrupt lets any component show the question and resume the run with the answer. No chat needs to be mounted.
+
+This page shows how to resolve an interrupt without the chat. You build the resolver from the same hooks that `useInterrupt` uses. It can be a button grid, a form, a modal, or a keyboard shortcut.
+
+The underlying primitive is the interrupt call of your agent framework. How it reaches the client depends on the agent framework, and there are two headless shapes to match:
+
+  * An agent framework that surfaces the pause as an `on_interrupt` custom event (LangGraph): subscribe to that event and resume the run by calling `copilotkit.runAgent({...})` with the matching `resume` payload.
+  * An agent framework that finishes the run with a standard AG-UI interrupt outcome (AWS Strands): the run's final `RUN_FINISHED` carries `outcome: { type: "interrupt", interrupts: [...] }`. Call `useInterrupt` with `renderInChat: false` and place the element it returns wherever you like; `resolve(...)` resumes the run.
+
+
+
+Either way, no chat surface is required.
+
+## When should I use this?Copy Anchor Link
+
+  * **Testing / Playwright fixtures** : a deterministic, chat-less button grid is easier to drive than a chat surface where the picker only appears after an LLM call.
+  * **Non-chat UIs** : dashboards, side panels, inspector surfaces, or any place where you want the _agent's interrupt_ without the _chat transcript_.
+  * **Custom flow control** : when you need to know exactly when the interrupt arrived (e.g. to gate other UI) and when it was resolved.
+  * **Research / debugging** : when you want to observe the raw AG-UI custom events without the abstraction layer.
+
+
+
+If you just want "a picker in chat", just use [`useInterrupt`](https://docs.copilotkit.ai/useInterrupt). For pauses that the model decides on, use [`useHumanInTheLoop`](https://docs.copilotkit.ai/human-in-the-loop).
+
+## Use `useInterrupt` without the chatCopy Anchor Link
+
+The simplest headless pattern uses `useInterrupt` with `renderInChat: false`. Instead of publishing the element into `<CopilotChat>`, the hook returns the interrupt element directly so you can place it anywhere in your tree. This panel starts the run itself and shows the slot buttons while the agent waits:
+
+Copy Text
+    
+    
+    const SLOTS = [
+      { iso: "2026-11-03T15:00:00Z", label: "Tue 3 PM" },
+      { iso: "2026-11-04T10:00:00Z", label: "Wed 10 AM" },
+    ];
+    
+    function HeadlessInterruptPanel() {
+      const { copilotkit } = useCopilotKit();
+      const { agent } = useAgent({ agentId: "interrupt-headless" });
+    
+      const kickOff = (prompt: string) => {
+        agent.addMessage({ id: crypto.randomUUID(), role: "user", content: prompt });
+        void copilotkit.runAgent({ agent });
+      };
+    
+      const interruptElement = useInterrupt({
+        renderInChat: false,
+        render: ({ interrupt, resolve, cancel }) => (
+          <div>
+            <p>Pick a slot for {interrupt?.message ?? "a call"}:</p>
+            {SLOTS.map((s) => (
+              <button key={s.iso} onClick={() => resolve({ chosen_time: s.iso, chosen_label: s.label })}>
+                {s.label}
+              </button>
+            ))}
+            <button onClick={() => cancel()}>Cancel</button>
+          </div>
+        ),
+      });
+    
+      if (interruptElement) {
+        return interruptElement;
+      }
+    
+      return <button onClick={() => kickOff("Book a call with sales.")}>Book call</button>;
+    }
+
+`interrupt` carries the primary AG-UI `Interrupt` object (`{ id, reason, message?, responseSchema?, expiresAt?, ... }`). `resolve(payload)` submits the user's response and resumes the agent. `cancel()` cancels the interrupt and resumes. Both return a `Promise<RunAgentResult | void>`. They resolve to void while waiting on further interrupts when more than one is open.
+
+Click **Book call**. When the agent pauses, the slot buttons replace the button. Pick a slot. The run resumes, and the **Book call** button comes back.
+
+## Subscribe to the interrupt yourselfCopy Anchor Link
+
+Internally, `useInterrupt` composes two public APIs:
+
+  1. **`agent.subscribe({ onCustomEvent, onRunStartedEvent, onRunFinishedEvent, onRunFinalized, onRunFailed })`** : every `AbstractAgent` exposes an AG-UI event subscription. Standard interrupts arrive on `onRunFinishedEvent` with `{ outcome: { type: "interrupt", interrupts: [...] } }`. Custom-event interrupts (the LangGraph default) arrive as a custom event named `on_interrupt`.
+  2. **`copilotkit.runAgent({ agent, resume })`** (standard) or **`copilotkit.runAgent({ agent, forwardedProps: { command: { resume, interruptEvent } } })`** (custom event): the same call `useInterrupt`'s `resolve()` / `cancel()` makes to resume a paused run.
+
+
+
+The code below depends on how your agent pauses. Where the agent framework pauses with a custom event, it is a hand-rolled hook over the raw subscription; where it pauses with a standard AG-UI interrupt, the same `useInterrupt` call with `renderInChat: false` is all that is needed, and the snippet shows that instead. Either way, the raw primitives remain available when you want full control (testing fixtures, custom accumulation logic):
 
 page.tsx
 
-route.ts
+Copy Text
     
     
-    """Native CrewAI async HITL Flow for inline and headless interrupts."""from __future__ import annotationsimport jsonfrom datetime import datetime, time, timedeltafrom typing import Anyfrom zoneinfo import ZoneInfofrom crewai.flow import Flow, HumanFeedbackResult, human_feedback, listen, startfrom litellm import acompletionfrom pydantic import Fieldfrom ag_ui_crewai import (    CopilotKitState,    agui_feedback_provider,    copilotkit_emit_tool_result,    copilotkit_stream,)SYSTEM_PROMPT = (    "You are a scheduling assistant. Whenever the user asks to book a call or "    "schedule a meeting, call schedule_meeting with a short topic and optional "    "attendee. After the tool result, briefly confirm the selected time or "    "that the user cancelled.")DEMO_TZ = ZoneInfo("America/Los_Angeles")SCHEDULE_MEETING_TOOL = {    "type": "function",    "function": {        "name": "schedule_meeting",        "description": "Ask the user to choose a meeting time.",        "parameters": {            "type": "object",            "properties": {                "topic": {"type": "string"},                "attendee": {"type": "string"},            },            "required": ["topic"],        },    },}def candidate_slots() -> list[dict[str, str]]:    """Return stable labels attached to future Pacific timestamps."""    now = datetime.now(DEMO_TZ)    tomorrow = (now + timedelta(days=1)).date()    days_to_monday = (7 - now.weekday()) % 7    if days_to_monday <= 1:        days_to_monday += 7    next_monday = (now + timedelta(days=days_to_monday)).date()    candidates = [        ("Tomorrow 10:00 AM", tomorrow, time(10, 0)),        ("Tomorrow 2:00 PM", tomorrow, time(14, 0)),        ("Monday 9:00 AM", next_monday, time(9, 0)),        ("Monday 3:30 PM", next_monday, time(15, 30)),    ]    return [        {"label": label, "iso": datetime.combine(day, at, DEMO_TZ).isoformat()}        for label, day, at in candidates    ]class InterruptState(CopilotKitState):    pending_tool_call_id: str | None = None    meeting: dict[str, Any] = Field(default_factory=dict)class InterruptFlow(Flow[InterruptState]):    """Pause after schedule_meeting and continue from a spec resume entry."""    @start()    @human_feedback(        message="Choose a meeting time or cancel the request.",        llm=None,        provider=agui_feedback_provider,    )    async def request_schedule(self) -> dict[str, Any]:        response = await copilotkit_stream(            await acompletion(                model="openai/gpt-5.4",                messages=[                    {"role": "system", "content": SYSTEM_PROMPT},                    *self.state.messages,                ],                tools=[SCHEDULE_MEETING_TOOL],                tool_choice={                    "type": "function",                    "function": {"name": "schedule_meeting"},                },                parallel_tool_calls=False,                stream=True,            )        )        message = response.choices[0].message        self.state.messages.append(message)        tool_calls = message.get("tool_calls") or []        schedule_call = next(            (                call                for call in tool_calls                if call.get("function", {}).get("name") == "schedule_meeting"            ),            None,        )        if schedule_call is None:            return {                "topic": "Meeting",                "attendee": None,                "slots": candidate_slots(),            }        try:            arguments = json.loads(                schedule_call.get("function", {}).get("arguments") or "{}"            )        except (TypeError, json.JSONDecodeError):            arguments = {}        self.state.pending_tool_call_id = schedule_call.get("id")        slots = arguments.get("slots")        return {            "topic": arguments.get("topic") or "Meeting",            "attendee": arguments.get("attendee"),            "slots": slots if isinstance(slots, list) and slots else candidate_slots(),        }    @listen("request_schedule")    async def confirm_schedule(self, result: HumanFeedbackResult) -> None:        feedback_text = result.feedback or ""        try:            feedback = json.loads(feedback_text or "{}")        except (TypeError, json.JSONDecodeError):            feedback = {}        if not isinstance(feedback, dict):            feedback = {}        output = result.output if isinstance(result.output, dict) else {}        # The AG-UI CrewAI provider resumes a cancelled protocol interrupt        # with an empty feedback string. Submitted choices are JSON objects,        # so an empty payload is the package's authoritative cancel signal.        cancelled = not feedback_text.strip() or bool(feedback.get("cancelled"))        self.state.meeting = {            "topic": output.get("topic") or "Meeting",            "attendee": output.get("attendee"),            "time": None if cancelled else feedback.get("chosen_time"),            "label": None if cancelled else feedback.get("chosen_label"),            "cancelled": cancelled,        }        if self.state.pending_tool_call_id:            result_content = json.dumps(self.state.meeting)            self.state.messages.append(                {                    "role": "tool",                    "tool_call_id": self.state.pending_tool_call_id,                    "content": result_content,                }            )            await copilotkit_emit_tool_result(                self.state.pending_tool_call_id, result_content            )        response = await copilotkit_stream(            await acompletion(                model="openai/gpt-5.4",                messages=[                    {                        "role": "system",                        "content": (                            f"{SYSTEM_PROMPT}\nScheduling outcome: "                            f"{json.dumps(self.state.meeting)}"                        ),                    },                    *self.state.messages,                ],                tools=[SCHEDULE_MEETING_TOOL],                parallel_tool_calls=False,                stream=True,            )        )        self.state.messages.append(response.choices[0].message)interrupt_flow = InterruptFlow()
+    import React, { useEffect, useState } from "react";
+    import {
+      CopilotKit,
+      CopilotChat,
+      useConfigureSuggestions,
+      useInterrupt,
+    } from "@copilotkit/react-core/v2";
+    import { generateFallbackSlots } from "../_shared/interrupt-fallback-slots";
+    import type { TimeSlot } from "../_shared/interrupt-fallback-slots";
+    
+    type InterruptPayload = {
+      topic?: string;
+      attendee?: string;
+      slots?: TimeSlot[];
+    };
+    
+    export default function InterruptHeadlessDemo() {
+      return (
+        <CopilotKit runtimeUrl="/api/copilotkit" agent="interrupt-headless">
+          <Layout />
+        </CopilotKit>
+      );
+    }
+    
+    function Layout() {
+      const [resolving, setResolving] = useState(false);
+      const interruptElement = useInterrupt({
+        agentId: "interrupt-headless",
+        renderInChat: false,
+        render: ({ event, interrupt, resolve }) => {
+          const metadata = interrupt?.metadata as
+            | { crewai?: { output?: InterruptPayload } }
+            | undefined;
+          const raw = event.value ?? {};
+          const fallback = (typeof raw === "string" ? JSON.parse(raw) : raw) as
+            | InterruptPayload
+            | { metadata?: { crewai?: { output?: InterruptPayload } } };
+          const fallbackPayload: InterruptPayload =
+            "metadata" in fallback
+              ? (fallback.metadata?.crewai?.output ?? {})
+              : (fallback as InterruptPayload);
+          const payload: InterruptPayload =
+            metadata?.crewai?.output ?? fallbackPayload;
+          const resumeAfterPaint = (response: unknown) => {
+            setResolving(true);
+            requestAnimationFrame(() => {
+              // The frame boundary must stay fire-and-forget so React can paint the
+              // resolving marker before resume unmounts the interrupt. Re-surface a
+              // rejected resume globally instead of letting that failure disappear.
+              void resolve(response).then(
+                () => setResolving(false),
+                (error) => {
+                  setResolving(false);
+                  queueMicrotask(() => {
+                    throw error;
+                  });
+                },
+              );
+            });
+          };
+          return (
+            <TimeSlotPopup
+              payload={payload}
+              onPick={(slot) => {
+                resumeAfterPaint({
+                  chosen_time: slot.iso,
+                  chosen_label: slot.label,
+                });
+              }}
+              onCancel={() => {
+                resumeAfterPaint({ cancelled: true });
+              }}
+            />
+          );
+        },
+      });
+    
+      useEffect(() => {
+        if (interruptElement) {
+          setResolving(false);
+        }
+      }, [interruptElement]);
+    
+      useConfigureSuggestions({
+        suggestions: [
+          {
+            title: "Book a call with sales",
+            message: "Book an intro call with the sales team to discuss pricing.",
+          },
+          {
+            title: "Schedule a 1:1 with Alice",
+            message: "Schedule a 1:1 with Alice next week to review Q2 goals.",
+          },
+        ],
+        available: "always",
+      });
+    
+      return (
+        <div className="grid h-screen grid-cols-[1fr_420px] bg-[#FAFAFC] dark:bg-background">
+          <AppSurface interruptElement={interruptElement} resolving={resolving} />
+          <div className="border-l border-[#DBDBE5] bg-white dark:border-border dark:bg-background">
+            <CopilotChat agentId="interrupt-headless" className="h-full" />
+          </div>
+        </div>
+      );
+    }
 
-## What is this?#
+A few things the hand-rolled variant is careful about:
 
-`useInterrupt`'s `render` callback is the 80% path: it keeps the UI glued to a `<CopilotChat>` transcript and handles "when to show the picker" logic for you. This page covers the escape hatch: a **render-less** interrupt resolver you assemble from the same primitives `useInterrupt` uses internally — a pattern that lives anywhere in your React tree, takes any shape you like (button grid, form, modal, keyboard shortcut), and resolves the interrupt without mounting a chat at all.
-
-> **Not available on this framework.** Headless interrupts are built on top of `useInterrupt` / `useFrontendTool` patterns that require the runtime to expose either a native `interrupt(...)` primitive (LangGraph) or a Promise-resolving frontend-tool path. For all other integrations, use [`useHumanInTheLoop`](https://docs.copilotkit.ai/crewai-crews/human-in-the-loop/human-in-the-loop) instead — it's the standard hook for tool-call-based pause/resume flows and works on every framework that supports tool calls.
-
-## When should I use this?#
-
-  * **Testing / Playwright fixtures** — a deterministic, chat-less button grid is easier to drive than a chat surface where the picker only appears after an LLM call.
-  * **Non-chat UIs** — dashboards, side panels, inspector surfaces, or any place where you want the _agent's interrupt_ without the _chat transcript_.
-  * **Custom flow control** — when you need to know exactly when the interrupt arrived (e.g. to gate other UI) and when it was resolved.
-  * **Research / debugging** — when you want to observe the raw AG-UI custom events without the abstraction layer.
+  * It stages the incoming event in a local ref and only commits it to React state on `onRunFinalized`, mirroring `useInterrupt`, which doesn't surface the interrupt until the run has actually paused (not just when the event fires mid-stream).
+  * `onRunStartedEvent` clears any stale pending state, so kicking off a new turn always starts from a clean slate.
+  * `onRunFailed` drops the staged event so a transport hiccup doesn't leave the UI stuck showing a picker for a run that never paused.
 
 
 
-If you just want "a picker in chat", just use [`useInterrupt`](https://docs.copilotkit.ai/crewai-crews/human-in-the-loop/headless/useInterrupt).
+The same panel, built on the `useHeadlessInterrupt` hook from the snippet:
 
-## Going further#
+Copy Text
+    
+    
+    // SLOTS is the list from the previous sample.
+    function HeadlessInterruptPanelRaw() {
+      const { copilotkit } = useCopilotKit();
+      const { agent } = useAgent({ agentId: "interrupt-headless" });
+      const { pending, resolve } = useHeadlessInterrupt("interrupt-headless");
+    
+      const kickOff = (prompt: string) => {
+        agent.addMessage({ id: crypto.randomUUID(), role: "user", content: prompt });
+        void copilotkit.runAgent({ agent });
+      };
+    
+      if (pending) {
+        return (
+          <div>
+            <p>Pick a slot for {pending.value.topic ?? "a call"}:</p>
+            {SLOTS.map((s) => (
+              <button key={s.iso} onClick={() => resolve({ chosen_time: s.iso, chosen_label: s.label })}>
+                {s.label}
+              </button>
+            ))}
+            <button onClick={() => resolve({ cancelled: true })}>Cancel</button>
+          </div>
+        );
+      }
+    
+      return <button onClick={() => kickOff("Book a call with sales.")}>Book call</button>;
+    }
 
-  * [Tool-based HITL with `useHumanInTheLoop`](https://docs.copilotkit.ai/crewai-crews/human-in-the-loop/human-in-the-loop) — for LLM-initiated pauses where the model decides on the fly to ask the user, rather than the runtime forcing the pause itself.
-  * [`useInterrupt`](https://docs.copilotkit.ai/crewai-crews/human-in-the-loop/headless/useInterrupt) — the render-prop version of this page, with `enabled` gating and `handler` preprocessing.
+How is this guide?
 
+GoodBad
 
+[Previous PagePausing the Agent for Input](https://docs.copilotkit.ai/crewai-crews/human-in-the-loop/useInterrupt)[Next PageGoverned Action Approval UI](https://docs.copilotkit.ai/crewai-crews/human-in-the-loop/governed-actions)

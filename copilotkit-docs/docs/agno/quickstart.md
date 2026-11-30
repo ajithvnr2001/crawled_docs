@@ -2,162 +2,150 @@
 url: https://docs.copilotkit.ai/agno/quickstart/
 title: Quickstart
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T08:47:43.055072+00:00
+fetched_at: 2026-11-30T13:19:53.335907+00:00
 ---
 
 # Quickstart
 
 > Source: https://docs.copilotkit.ai/agno/quickstart/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendAgno
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/agno)[Quickstart](https://docs.copilotkit.ai/agno/quickstart)[Build with agents](https://docs.copilotkit.ai/agno/build-with-agents)[Intelligence](https://docs.copilotkit.ai/agno/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/agno/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/agno/webmcp)
-
-Agent capabilities
-
-[Sub-agents](https://docs.copilotkit.ai/agno/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/agno/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/agno/learning)
-
-[User Memories](https://docs.copilotkit.ai/agno/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/agno/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/agno/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/agno/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/agno/intelligence/analytics)[Channels](https://docs.copilotkit.ai/agno/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Debugging
-
-Learn
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/agno/telemetry)[Community frameworks](https://docs.copilotkit.ai/agno/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
 # Quickstart
 
 Turn your Agno agent into an agent-native application in 10 minutes.
 
-## Start with your coding agent#
+Copy MarkdownOpen
+
+## Start with your coding agentCopy Anchor Link
 
 Use this prompt to connect your Agno agent to CopilotKit and verify a working conversation. Your coding agent will follow this guide in your project, or you can work through the manual steps below.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
-
-View prompt
+Copy prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)View prompt
 
 Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
 
-## Prerequisites#
+## PrerequisitesCopy Anchor Link
 
 Before you begin, you'll need the following:
 
   * An OpenAI API key
   * Node.js 20+
-  * Python 3.9+
+  * Python 3.12+
   * Your favorite package manager
 
 
 
-## Getting started#
+## Getting startedCopy Anchor Link
 
-### Set up CopilotKit Intelligence#
+### Set up CopilotKit IntelligenceCopy Anchor Link
 
-[Sign in to cloud-hosted Intelligence](https://ssr-placeholder.invalid/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=docs_agno_quickstart_step1&utm_frontend=react&utm_backend=agno). Cloud-hosted setup uses a server-side project API key and does not issue `COPILOTKIT_LICENSE_TOKEN`. You will connect the app after you create it below.
+[Sign in to cloud-hosted Intelligence](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=docs_agno_quickstart_step1&utm_frontend=react&utm_backend=agno). You will connect the app after you create it below.
 
-### Choose your starting point#
+### Choose your starting pointCopy Anchor Link
 
 You can either start fresh with our starter template or integrate CopilotKit into your existing Agno agent.
 
-### 🎉 Start chatting!#
+Start from scratch
 
-Your AI agent is now ready to use! Navigate to `localhost:3000` and try asking it some questions:
+Get started quickly with our ready-to-go starter application.
+
+Use an existing agent
+
+I already have an Agno agent and want to add CopilotKit.
+
+### Run our CLICopy Anchor Link
+
+Copy Text
     
     
-    Can you tell me a joke?
+    npx copilotkit@latest create
+
+The CLI walks you through:
+
+  * **Project name**
+  * **CopilotKit Intelligence** : persistent threads and the Inspector. Choose **Yes** for a project that is wired to Intelligence. Choose **No** for a standard Agno setup.
+  * **Framework** : pick **Agno** when prompted.
+
+
+
+### Install dependenciesCopy Anchor Link
+
+npm
+
+pnpm
+
+yarn
+
+bun
+
+Copy Text
     
     
-    Can you help me understand AI?
+    npm install
+
+### Configure your environmentCopy Anchor Link
+
+Create a `.env` file in your agent directory and add your OpenAI API key:
+
+agent/.env
+
+Copy Text
     
     
-    What do you think about React?
+    OPENAI_API_KEY=your_openai_api_key
 
-Troubleshooting
+What about other models?
 
-  * If you're having connection issues, try using `0.0.0.0` or `127.0.0.1` instead of `localhost`
-  * Make sure your agent is running on port 8000
-  * Check that your OpenAI API key is correctly set
-  * Verify that the `@ag-ui/client` package is installed in your frontend
+The starter template is configured to use OpenAI's GPT-6 Luna by default, but you can modify it to use any language model supported by Agno.
+
+### Start the development serverCopy Anchor Link
+
+npmpnpmyarnbun
+
+Copy Text
+    
+    
+    npm run dev
+
+This will start both the UI and agent servers concurrently.
+
+### Start chattingCopy Anchor Link
+
+Your AI agent is now ready to use. Navigate to `localhost:3000` and try asking it some questions:
+
+  * Can you tell me a joke?
+  * Can you help me understand AI?
+  * What do you think about React?
 
 
 
-### Open Inspector and confirm setup#
+### Troubleshooting
+
+  * **The chat shows a connection error.** Make sure that the agent runs on port 8000. If it does, use `127.0.0.1` instead of `localhost` in the agent URL of your runtime route.
+  * **The agent does not answer.** Make sure that `OPENAI_API_KEY` is set in the environment of the agent.
+  * **The frontend build fails with a missing`@ag-ui/agno` module.** Run the install step again in your frontend directory.
+
+
+
+### Open Inspector and confirm setupCopy Anchor Link
 
 On localhost, click the Inspector button in the corner of the app.
 
-  1. Open **Agents** , then **Agent**. Your agent is listed.
-  2. Send a chat message. Open **Agents** , then **AG-UI Events**. Events are moving.
-  3. Open **Rich Threads**. The list is unlocked (Intelligence is on), or locked with Enable Intelligence (Intelligence is off).
+  1. Open **Inspect** , then **Agent**. Your agent is listed.
+  2. Send a chat message. Open **Inspect** , then **AG-UI Events**. Events are moving.
+  3. Open **Rich Threads**. The list is unlocked (Intelligence is on), or locked with **Copy setup prompt** (Intelligence is off).
 
 
 
 More detail: [Inspector](https://docs.copilotkit.ai/agno/inspector).
 
-## What's next?#
+## What's next?Copy Anchor Link
 
 Now that you have your basic agent setup, explore these advanced features:
 
-[👤Implement Human in the LoopAllow your users and agents to collaborate together on tasks.](https://docs.copilotkit.ai/agno/human-in-the-loop)[🎨Add some generative UIRender your agent's progress and output in the UI.](https://docs.copilotkit.ai/agno/generative-ui/tool-rendering)[🔧Setup frontend toolsGive your agent the ability to call frontend tools, directly updating your application.](https://docs.copilotkit.ai/agno/frontend-tools)
+### [Implement Human in the LoopAllow your users and agents to collaborate together on tasks.](https://docs.copilotkit.ai/agno/human-in-the-loop)### [Add some generative UIRender your agent's progress and output in the UI.](https://docs.copilotkit.ai/agno/generative-ui/tool-rendering)### [Add frontend toolsGive your agent the ability to call frontend tools, directly updating your application.](https://docs.copilotkit.ai/agno/frontend-tools)
+
+How is this guide?
+
+GoodBad
+
+[Next PageBuild with agents](https://docs.copilotkit.ai/agno/build-with-agents)

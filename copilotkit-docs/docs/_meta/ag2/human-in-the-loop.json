@@ -1,10 +1,7 @@
 {
   "url": "https://docs.copilotkit.ai/ag2/human-in-the-loop/",
   "file": "ag2/human-in-the-loop.md",
-  "title": "Human-in-the-Loop",
+  "title": "HITL Overview",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-08T08:44:15.197058+00:00",
-  "html_len": 290085,
-  "md_len": 10603,
-  "depth": 0
+  "fetched_at": "2026-11-30T13:19:55.377610+00:00"
 }

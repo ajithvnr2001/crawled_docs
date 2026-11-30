@@ -2,133 +2,42 @@
 url: https://docs.copilotkit.ai/claude-sdk-python/shared-state/agent-readonly/
 title: Agent Read-Only Context
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T08:53:50.693957+00:00
+fetched_at: 2026-11-30T13:19:51.134572+00:00
 ---
 
 # Agent Read-Only Context
 
 > Source: https://docs.copilotkit.ai/claude-sdk-python/shared-state/agent-readonly/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendReactAgent backendClaude Agent SDK (Python)
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Introduction](https://docs.copilotkit.ai/claude-sdk-python)[Quickstart](https://docs.copilotkit.ai/claude-sdk-python/quickstart)[Build with agents](https://docs.copilotkit.ai/claude-sdk-python/build-with-agents)[Intelligence](https://docs.copilotkit.ai/claude-sdk-python/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/claude-sdk-python/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Declarative
-
-Open-ended
-
-Interactivity
-
 Shared state
-
-[Shared State](https://docs.copilotkit.ai/claude-sdk-python/shared-state)[Render agent state in your app](https://docs.copilotkit.ai/claude-sdk-python/shared-state/rendering-in-app)[State Streaming](https://docs.copilotkit.ai/claude-sdk-python/shared-state/streaming)[Agent Read-Only Context](https://docs.copilotkit.ai/claude-sdk-python/shared-state/agent-readonly)
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/claude-sdk-python/webmcp)
-
-Agent capabilities
-
-[Sub-agents](https://docs.copilotkit.ai/claude-sdk-python/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/claude-sdk-python/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/claude-sdk-python/learning)
-
-[User Memories](https://docs.copilotkit.ai/claude-sdk-python/intelligence/memories)[Capture interactions](https://docs.copilotkit.ai/claude-sdk-python/intelligence/capture-interactions)[Standalone collector](https://docs.copilotkit.ai/claude-sdk-python/intelligence/standalone-collector)[Captured data](https://docs.copilotkit.ai/claude-sdk-python/intelligence/captured-data)[Product Analytics](https://docs.copilotkit.ai/claude-sdk-python/intelligence/analytics)[Channels](https://docs.copilotkit.ai/claude-sdk-python/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-[Cookbook](https://docs.copilotkit.ai/cookbook)[Reference](https://docs.copilotkit.ai/reference)
-
-Other
-
-Contributing
-
-Troubleshooting
-
-[Open-source telemetry](https://docs.copilotkit.ai/claude-sdk-python/telemetry)[Community frameworks](https://docs.copilotkit.ai/claude-sdk-python/community-frameworks)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-InteractivityShared state
 
 # Agent Read-Only Context
 
 Publish UI values to the agent as a one-way read-only channel via useAgentContext.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
+Readonly State (Agent Context)
 
 DemoCode
 
-readonly_state_agent_context.py
+[](https://showcase-claude-sdk-python-production.up.railway.app/demos/readonly-state-agent-context "Open in a new tab")[](https://github.com/CopilotKit/CopilotKit/tree/main/showcase/integrations/claude-sdk-python/src/app/demos/readonly-state-agent-context "View the code on GitHub")
 
-page.tsx
-
-route.ts
-    
-    
-    """Claude Agent SDK backing the Readonly State (Agent Context) demo.Demonstrates the `useAgentContext` hook from @copilotkit/react-core/v2:the frontend provides READ-ONLY context *to* the agent. The UI cannotbe edited by the agent, but the agent reads this context on every turnvia the CopilotKit runtime, which routes the context entries into themodel's message history.The shared Claude backend in `src/agents/agent.py` handles this demo viathe `readonly-state-agent-context` agent name registered in thecopilotkit route. This module exists so the manifest's `highlight` pathreferences a per-demo Python reference, mirroring the langgraph-pythonlayout."""SYSTEM_PROMPT_HINT = (    "You are a helpful, concise assistant. The frontend may provide "    "read-only context about the user (e.g. name, timezone, recent "    "activity) via the `useAgentContext` hook. Always consult that "    "context when it is relevant — address the user by name if known, "    "respect their timezone when mentioning times, and reference "    "recent activity when it helps you answer. Keep responses short.")
+Waking up the demo
 
 See this in Inspector
 
-Open Inspector on localhost. Go to **Agents** , then **Context**. The values you publish with `useAgentContext` appear here.
+Open Inspector on localhost. Go to **Inspect** , then **Context**. The values you publish with `useAgentContext` appear here.
 
 More detail: [Inspector](https://docs.copilotkit.ai/claude-sdk-python/inspector).
 
-## What is this?#
+## What is this?Copy Anchor Link
 
 Sometimes you want the agent to _know_ something about the current UI, like the logged-in user, the current page, or a recent activity log, but you don't want the agent to be able to modify it. That's what `useAgentContext` is for: a one-way **UI → agent** channel for read-only context.
 
 Unlike full shared state (where the agent can call tools that mutate the state back to the UI), `useAgentContext` values are pure inputs. The agent sees them on every turn via the runtime's context injection, but it has no setter and no tool to write them back.
 
-## When should I use this?#
+## When should I use this?Copy Anchor Link
 
 Reach for `useAgentContext` instead of full shared state when:
 
@@ -140,63 +49,125 @@ Reach for `useAgentContext` instead of full shared state when:
 
 Think of it as "props for the agent".
 
-## How it works in code#
+If the agent must also write the value, use **[shared state](https://docs.copilotkit.ai/claude-sdk-python/shared-state)**. To stream agent-written state to the UI during a run, see [State streaming](https://docs.copilotkit.ai/claude-sdk-python/shared-state/streaming).
 
-### Add CopilotKit context to the Claude prompt
+## How it works in codeCopy Anchor Link
+
+### Add CopilotKit context to the Claude promptCopy Anchor Link
 
 CopilotKit forwards readable app context in the AG-UI run input. Append that context to the Claude system prompt before starting the run so the agent can answer with the current UI state in mind.
 
 agent.py
+
+Copy Text
     
     
-    context_entries = getattr(input_data, "context", None) or []
-    if context_entries:
-        context_lines: list[str] = []
-        for entry in context_entries:
-            if isinstance(entry, dict):
-                description = entry.get("description")
-                value = entry.get("value")
-            else:
-                description = getattr(entry, "description", None)
-                value = getattr(entry, "value", None)
-            if description:
-                context_lines.append(f"{description}: {value}")
-        if context_lines:
-            system = f"{system}\n\nContext:\n" + "\n".join(context_lines)
+        context_entries = getattr(input_data, "context", None) or []
+        if context_entries:
+            context_lines: list[str] = []
+            for entry in context_entries:
+                if isinstance(entry, dict):
+                    description = entry.get("description")
+                    value = entry.get("value")
+                else:
+                    description = getattr(entry, "description", None)
+                    value = getattr(entry, "value", None)
+                if description:
+                    context_lines.append(f"{description}: {value}")
+            if context_lines:
+                system = f"{system}\n\nContext:\n" + "\n".join(context_lines)
 
 Call `useAgentContext({ description, value })` once per value you want to publish. Each call registers a dynamic context entry with the runtime that is:
 
   * Refreshed whenever `value` changes (React re-renders).
   * Automatically removed when the component unmounts.
-  * Surfaced to the agent via the backend's `CopilotKitMiddleware`, which threads the entries into the model's message history on every turn.
+  * Sent to the agent with every run. The Built-in Agent adds each entry to the system prompt. Python LangGraph agents need `CopilotKitMiddleware` to add the entries, and ADK agents need an instruction provider. Microsoft Agent Framework, CrewAI Flows and Pydantic AI agents drop the entries silently unless you wire them. The setup above shows the code for your framework.
 
 
 
 page.tsx
+
+Copy Text
     
     
-      useAgentContext({    description: "The currently logged-in user's display name",    value: userName,  });  useAgentContext({    description: "The user's IANA timezone (used when mentioning times)",    value: userTimezone,  });  useAgentContext({    description: "The user's recent activity in the app, newest first",    value: recentActivity,  });
+      useAgentContext({
+        description: "The currently logged-in user's display name",
+        value: userName,
+      });
+      useAgentContext({
+        description: "The user's IANA timezone (used when mentioning times)",
+        value: userTimezone,
+      });
+      useAgentContext({
+        description: "The user's recent activity in the app, newest first",
+        value: recentActivity,
+      });
 
 The `description` is important: it's a short human-readable label the agent sees alongside the value, so it knows what to do with it. Treat it like a parameter docstring.
 
-## Wire it to your own state#
+Call `useAgentContext` in as many components as you like. The agent receives every registered entry.
+
+Context values arrive as JSON strings
+
+The AG-UI protocol defines a context value as a string. Therefore `useAgentContext` calls `JSON.stringify` on any `value` that is not already a string, and your agent receives the JSON text instead of the object or the array.
+
+Parse the value before you read a field from it. Use `json.loads(item["value"])` in Python, or `JSON.parse(item.value)` in TypeScript. If you skip the parse step, an index such as `colleagues[0]` returns a single character, and a shape check such as `isinstance(value, list)` can never pass.
+
+Do not stringify the value again, because that produces double encoding. A `value` that is already a string is sent unchanged, so no parse step is needed for it.
+
+## Wire it to your own stateCopy Anchor Link
 
 `useAgentContext` doesn't care where the value comes from: local state, a React Context, Redux, a query cache, anything. The only requirement is that the identity of the value is stable enough for React to avoid a render loop. In the demo we use a handful of `useState` hooks; in a real app these would likely come from an auth provider, a router hook, and your domain state stores.
 
 page.tsx
+
+Copy Text
     
     
-    import React, { useState } from "react";import {  CopilotKit,  CopilotPopup,  useAgentContext,} from "@copilotkit/react-core/v2";import { ACTIVITIES, DemoLayout } from "./demo-layout";import { useReadonlyStateAgentContextSuggestions } from "./suggestions";export default function ReadonlyStateAgentContextDemo() {  return (    <CopilotKit      runtimeUrl="/api/copilotkit"      agent="readonly-state-agent-context"    >      <DemoContent />      <CopilotPopup        agentId="readonly-state-agent-context"        defaultOpen={true}        labels={{ chatInputPlaceholder: "Ask about your context..." }}      />    </CopilotKit>  );}function DemoContent() {  const [userName, setUserName] = useState("Atai");  const [userTimezone, setUserTimezone] = useState("America/Los_Angeles");  const [recentActivity, setRecentActivity] = useState<string[]>([    ACTIVITIES[0],    ACTIVITIES[2],  ]);
+    import React, { useState } from "react";
+    import {
+      CopilotKit,
+      CopilotPopup,
+      useAgentContext,
+    } from "@copilotkit/react-core/v2";
+    
+    import { ACTIVITIES, DemoLayout } from "./demo-layout";
+    import { useReadonlyStateAgentContextSuggestions } from "./suggestions";
+    
+    export default function ReadonlyStateAgentContextDemo() {
+      return (
+        <CopilotKit
+          runtimeUrl="/api/copilotkit"
+          agent="readonly-state-agent-context"
+        >
+          <DemoContent />
+          <CopilotPopup
+            agentId="readonly-state-agent-context"
+            defaultOpen={true}
+            labels={{ chatInputPlaceholder: "Ask about your context..." }}
+          />
+        </CopilotKit>
+      );
+    }
+    
+    function DemoContent() {
+      const [userName, setUserName] = useState("Atai");
+      const [userTimezone, setUserTimezone] = useState("America/Los_Angeles");
+      const [recentActivity, setRecentActivity] = useState<string[]>([
+        ACTIVITIES[0],
+        ACTIVITIES[2],
+      ]);
 
-## Read-only, by design#
+## Treat entries as untrusted inputCopy Anchor Link
 
-Because the agent never sees a setter or a mutation tool for these values, there's no way for a confused LLM to "update" them. That makes `useAgentContext` the right tool whenever the value in question is an input, not a field: the "context object passed to the agent on every turn", rather than "shared workspace you both edit".
+Every entry is a claim your frontend made, and a user can change it. It never proves who is making the request. Let entries inform the agent's answer, but take facts that grant access, such as the authenticated user, the workspace, or the tenant, from your server. If your agent builds its prompt from entries, keep them apart from your own instructions, so text in an entry can't override them.
 
-When you need both reads _and_ writes, you want full **[shared state](https://docs.copilotkit.ai/claude-sdk-python/shared-state)** instead.
+## Try itCopy Anchor Link
 
-## Related#
+Ask the agent: "What is my name?" It answers with the value of `userName`. Change the name in your UI and ask again: the answer changes.
 
-  * **[Shared State (overview)](https://docs.copilotkit.ai/claude-sdk-python/shared-state)** — bidirectional reads + writes.
-  * **[State streaming](https://docs.copilotkit.ai/claude-sdk-python/shared-state/streaming)** — stream agent-written state back to the UI during a run.
+How is this guide?
 
+GoodBad
 
+[Previous PageState Streaming](https://docs.copilotkit.ai/claude-sdk-python/shared-state/streaming)[Next PageHITL Overview](https://docs.copilotkit.ai/claude-sdk-python/human-in-the-loop)

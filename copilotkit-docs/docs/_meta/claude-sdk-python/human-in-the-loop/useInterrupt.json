@@ -3,8 +3,5 @@
   "file": "claude-sdk-python/human-in-the-loop/useInterrupt.md",
   "title": "Pausing the Agent for Input",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-08T08:53:27.320027+00:00",
-  "html_len": 227048,
-  "md_len": 10543,
-  "depth": 0
+  "fetched_at": "2026-11-30T13:19:53.080321+00:00"
 }

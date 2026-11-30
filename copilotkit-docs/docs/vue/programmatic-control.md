@@ -2,122 +2,30 @@
 url: https://docs.copilotkit.ai/vue/programmatic-control/
 title: Programmatic Control
 method: scrapling+scrapegraph
-fetched_at: 2026-11-12T10:54:02.755016+00:00
+fetched_at: 2026-11-30T13:19:56.070997+00:00
 ---
 
 # Programmatic Control
 
 > Source: https://docs.copilotkit.ai/vue/programmatic-control/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendVueAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Quickstart](https://docs.copilotkit.ai/vue)[Using these docs](https://docs.copilotkit.ai/vue/using-these-docs)[Build with agents](https://docs.copilotkit.ai/vue/build-with-agents)[Intelligence](https://docs.copilotkit.ai/vue/intelligence/overview)
-
-Basics
-
-Chat
-
-[Prebuilt Components](https://docs.copilotkit.ai/vue/prebuilt-components)
-
-Custom Look and Feel
-
-[Programmatic Control](https://docs.copilotkit.ai/vue/programmatic-control)
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/vue/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/vue/webmcp)
-
-Agent capabilities
-
-[Sub-agents](https://docs.copilotkit.ai/vue/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/vue/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/vue/learning)
-
-[User Memories](https://docs.copilotkit.ai/vue/intelligence/memories)
-
-[Trajectories](https://docs.copilotkit.ai/vue/intelligence/trajectories)
-
-[Standalone collector](https://docs.copilotkit.ai/vue/intelligence/standalone-collector)[Product Analytics](https://docs.copilotkit.ai/vue/intelligence/analytics)[Channels](https://docs.copilotkit.ai/vue/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-Other
-
-Troubleshooting
-
-[Community frameworks](https://docs.copilotkit.ai/vue/community-frameworks)[Reference docs](https://docs.copilotkit.ai/reference/vue)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-BasicsChat
-
 # Programmatic Control
 
-Drive agent runs directly from code — no chat UI required.
+Drive agent runs directly from code, with no chat UI.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
-
-## What is this?#
+## What is this?Copy Anchor Link
 
 Programmatic control is what you reach for when you want to drive an agent run from code rather than from a chat composer: a button, a form, a cron job, a keyboard shortcut, or a graph callback. CopilotKit exposes three primitives that cover every triggering pattern:
 
-  * `agent.addMessage(...)` — append a message to the conversation without running the agent. Pair it with `copilotkit.runAgent({ agent })` when the message should kick off a turn.
-  * `copilotkit.runAgent({ agent })` — the same entry point `<CopilotChat />` calls under the hood. It orchestrates frontend tools, follow-up runs, and the subscriber lifecycle.
-  * `agent.subscribe(subscriber)` — low-level AG-UI event subscription (`onCustomEvent`, `onRunStartedEvent`, `onRunFinalized`, `onRunFailed`, and streaming deltas).
+  * `agent.addMessage(...)`: append a message to the conversation without running the agent. Pair it with `copilotkit.runAgent({ agent })` when the message starts a turn.
+  * `copilotkit.runAgent({ agent })`: the same entry point that `<CopilotChat />` calls internally. It orchestrates frontend tools, follow-up runs, and the subscriber lifecycle. To build your own chat surface on it, see [Headless UI](https://docs.copilotkit.ai/vue/custom-look-and-feel/headless-ui).
+  * `agent.subscribe(subscriber)`: low-level AG-UI event subscription (`onCustomEvent`, `onRunStartedEvent`, `onRunFinalized`, `onRunFailed`, and streaming deltas).
 
 
 
-## When should I use this?#
+## When should I use this?Copy Anchor Link
 
 Use programmatic control when you want to:
 
@@ -129,11 +37,13 @@ Use programmatic control when you want to:
 
 
 
-## Sending a message from code#
+## Sending a message from codeCopy Anchor Link
 
 The canonical pattern is to append a user message with `agent.addMessage`, then call `copilotkit.runAgent({ agent })`. Use `copilotkit.stopAgent({ agent })` to cancel an in-flight run.
 
 src/components/AgentTrigger.vue
+
+Copy Text
     
     
     <script setup lang="ts">
@@ -173,31 +83,38 @@ src/components/AgentTrigger.vue
     </template>
 
 src/App.vue
+
+Copy Text
     
     
     <script setup lang="ts">
-    import { CopilotKitProvider } from "@copilotkit/vue/v2";
+    import { CopilotChat, CopilotKitProvider } from "@copilotkit/vue/v2";
     import AgentTrigger from "./components/AgentTrigger.vue";
     </script>
     
     <template>
       <CopilotKitProvider runtime-url="/api/copilotkit">
         <AgentTrigger />
+        <CopilotChat agent-id="sales" />
       </CopilotKitProvider>
     </template>
 
-### `copilotkit.runAgent()` vs `agent.runAgent()`#
+Click **Run agent**. The message and the agent's reply appear in the chat, and **Stop** is enabled while the run is in progress.
+
+### `copilotkit.runAgent()` vs `agent.runAgent()`Copy Anchor Link
 
 Both methods trigger the agent, but they operate at different levels:
 
-  * **`copilotkit.runAgent({ agent })`** — the recommended default. It orchestrates the full lifecycle, executes frontend tools, handles follow-up runs, and routes errors through the subscriber system.
-  * **`agent.runAgent(options)`** — a low-level method on the agent instance. It sends the request to the runtime but does **not** execute frontend tools or chain follow-ups. Reach for it only when you need direct control.
+  * **`copilotkit.runAgent({ agent })`** : the recommended default. It orchestrates the full lifecycle, executes frontend tools, handles follow-up runs, and routes errors through the subscriber system.
+  * **`agent.runAgent(options)`** : a low-level method on the agent instance. It sends the request to the runtime but does **not** execute frontend tools or chain follow-ups. Reach for it only when you need direct control.
 
 
 
-## Subscribing to agent events#
+## Subscribing to agent eventsCopy Anchor Link
 
 `agent.subscribe(subscriber)` returns `{ unsubscribe }`. The subscriber accepts every AG-UI lifecycle callback: `onCustomEvent`, `onRunStartedEvent`, `onRunFinalized`, `onRunFailed`, and the streaming deltas. Use it to drive progress UI, forward events to analytics, or inspect framework pause/resume events.
+
+Copy Text
     
     
     import { watch } from "vue";
@@ -216,13 +133,10 @@ Both methods trigger the agent, but they operate at different levels:
       { immediate: true },
     );
 
-## See also#
+## Choose your AI backendCopy Anchor Link
 
-  * [Headless UI](https://docs.copilotkit.ai/vue/custom-look-and-feel/headless-ui) — build your own chat surface from lower-level components.
-  * [Human-in-the-Loop](https://docs.copilotkit.ai/human-in-the-loop) — compare `useHumanInTheLoop` and `useInterrupt` for paused runs.
+[![](https://docs.copilotkit.ai/logos/frameworks/langgraph.png)LangGraph (Python)](https://docs.copilotkit.ai/vue/langgraph-python/programmatic-control)[![](https://docs.copilotkit.ai/logos/frameworks/langgraph.png)LangGraph (TypeScript)](https://docs.copilotkit.ai/vue/langgraph-typescript/programmatic-control)[![](https://docs.copilotkit.ai/logos/frameworks/langgraph.png)LangGraph (FastAPI)](https://docs.copilotkit.ai/vue/langgraph-fastapi/programmatic-control)### [Langchain DeepAgents](https://docs.copilotkit.ai/vue/deepagents/programmatic-control)[![](https://docs.copilotkit.ai/logos/frameworks/google-adk.png)Google ADK](https://docs.copilotkit.ai/vue/google-adk/programmatic-control)[![](https://docs.copilotkit.ai/logos/frameworks/mastra.svg)Mastra](https://docs.copilotkit.ai/vue/mastra/programmatic-control)[![](https://docs.copilotkit.ai/logos/frameworks/crewai-crews.png)CrewAI Flows](https://docs.copilotkit.ai/vue/crewai-crews/programmatic-control)[![](https://docs.copilotkit.ai/logos/frameworks/pydantic-ai.svg)PydanticAI](https://docs.copilotkit.ai/vue/pydantic-ai/programmatic-control)[![](https://docs.copilotkit.ai/logos/frameworks/google-antigravity.png)Google Antigravity](https://docs.copilotkit.ai/vue/google-antigravity/programmatic-control)### [OpenAI Agents SDK (Python)](https://docs.copilotkit.ai/vue/openai-agents-python/programmatic-control)### [Claude Agent SDK (Python)](https://docs.copilotkit.ai/vue/claude-sdk-python/programmatic-control)### [Claude Agent SDK (TypeScript)](https://docs.copilotkit.ai/vue/claude-sdk-typescript/programmatic-control)[![](https://docs.copilotkit.ai/logos/frameworks/agno.png)Agno](https://docs.copilotkit.ai/vue/agno/programmatic-control)[![](https://docs.copilotkit.ai/logos/frameworks/ag2-light.svg)![](https://docs.copilotkit.ai/logos/frameworks/ag2-dark.svg)AG2](https://docs.copilotkit.ai/vue/ag2/programmatic-control)[![](https://docs.copilotkit.ai/logos/frameworks/llamaindex.png)LlamaIndex](https://docs.copilotkit.ai/vue/llamaindex/programmatic-control)[![](https://docs.copilotkit.ai/logos/frameworks/strands.svg)AWS Strands (Python)](https://docs.copilotkit.ai/vue/strands/programmatic-control)[![](https://docs.copilotkit.ai/logos/frameworks/strands.svg)AWS Strands (TypeScript)](https://docs.copilotkit.ai/vue/strands-typescript/programmatic-control)[![](https://docs.copilotkit.ai/logos/frameworks/ms-agent-python.svg)MS Agent Framework (Python)](https://docs.copilotkit.ai/vue/ms-agent-python/programmatic-control)[![](https://docs.copilotkit.ai/logos/frameworks/ms-agent-python.svg)MS Agent Framework (.NET)](https://docs.copilotkit.ai/vue/ms-agent-dotnet/programmatic-control)[![](https://docs.copilotkit.ai/logos/frameworks/ms-agent-python.svg)MS Agent Harness (.NET)](https://docs.copilotkit.ai/vue/ms-agent-harness-dotnet/programmatic-control)
 
+How is this guide?
 
-
-## Choose your AI backend
-
-See [Integrations](https://ssr-placeholder.invalid//integrations) for all available frameworks (programmatic-control).
+GoodBad

@@ -2,112 +2,28 @@
 url: https://docs.copilotkit.ai/vue/headless-threads/
 title: Headless Threads
 method: scrapling+scrapegraph
-fetched_at: 2026-11-12T10:54:06.779755+00:00
+fetched_at: 2026-11-30T13:19:56.667437+00:00
 ---
 
 # Headless Threads
 
 > Source: https://docs.copilotkit.ai/vue/headless-threads/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendVueAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Quickstart](https://docs.copilotkit.ai/vue)[Using these docs](https://docs.copilotkit.ai/vue/using-these-docs)[Build with agents](https://docs.copilotkit.ai/vue/build-with-agents)[Intelligence](https://docs.copilotkit.ai/vue/intelligence/overview)
-
-Basics
-
-Chat
-
 Threads
-
-[Threads Drawer](https://docs.copilotkit.ai/vue/prebuilt-components/copilot-threads-drawer)[Headless Threads](https://docs.copilotkit.ai/vue/headless-threads)
-
-[Frontend-tools](https://docs.copilotkit.ai/vue/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Open-ended
-
-Interactivity
-
-Shared state
-
-Human-in-the-loop
-
-[WebMCP](https://docs.copilotkit.ai/vue/webmcp)
-
-Agent capabilities
-
-[Sub-agents](https://docs.copilotkit.ai/vue/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/vue/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/vue/learning)
-
-[User Memories](https://docs.copilotkit.ai/vue/intelligence/memories)
-
-[Trajectories](https://docs.copilotkit.ai/vue/intelligence/trajectories)
-
-[Standalone collector](https://docs.copilotkit.ai/vue/intelligence/standalone-collector)[Product Analytics](https://docs.copilotkit.ai/vue/intelligence/analytics)[Channels](https://docs.copilotkit.ai/vue/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-Other
-
-Troubleshooting
-
-[Community frameworks](https://docs.copilotkit.ai/vue/community-frameworks)[Reference docs](https://docs.copilotkit.ai/reference/vue)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-Headless Threads
-
-BasicsThreads
 
 # Headless Threads
 
 Build a custom thread UI with useThreads while CopilotKit handles persistence, replay, synchronization, and lifecycle infrastructure.
 
-## What is this?#
+Copy MarkdownOpen
+
+## What is this?Copy Anchor Link
 
 CopilotKit Rich Threads enable persistent, resumable multi-turn conversations. The `useThreads` composable lists, creates, renames, archives, and deletes CopilotKit Intelligence threads with realtime synchronization. Threads work with any agent framework because CopilotKit Intelligence stores conversation history server-side, so users can close their browser and pick up where they left off. It does not list or mutate native LangGraph, ADK, or other framework stores unless your backend explicitly bridges those systems.
 
 ## Conversations that never lose context.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
-
-View prompt
+Copy prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)View prompt
 
 Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
 
@@ -117,7 +33,7 @@ Prebuilt thread UI: Threads Drawer
 
 If your app came from a CopilotKit CLI starter, it may already include the prebuilt **[Threads Drawer](https://docs.copilotkit.ai/vue/prebuilt-components/copilot-threads-drawer)**. Keep it for the shortest path to a production thread switcher. Use the `useThreads` steps below when adding custom thread UI or replacing the Drawer with your own layout and interactions, including thread rename.
 
-## When should I use this?#
+## When should I use this?Copy Anchor Link
 
   * Your app needs multiple saved conversations per user, like a chat-history sidebar.
   * Users should be able to resume a prior conversation across sessions or devices.
@@ -126,9 +42,9 @@ If your app came from a CopilotKit CLI starter, it may already include the prebu
 
 
 
-## Prerequisites#
+## PrerequisitesCopy Anchor Link
 
-  * A CopilotKit application connected to CopilotKit Intelligence
+  * A CopilotKit application connected to CopilotKit Intelligence, cloud-hosted or [self-hosted](https://docs.copilotkit.ai/vue/intelligence/self-hosting)
   * The current `@copilotkit/vue` v2 package
   * A model provider key supported by your runtime
 
@@ -136,17 +52,15 @@ If your app came from a CopilotKit CLI starter, it may already include the prebu
 
 For multi-user applications, configure the runtime to [scope Rich Threads to the signed-in user](https://docs.copilotkit.ai/vue/threads-lifecycle#scope-rich-threads-to-the-signed-in-user) before exposing thread lists or lifecycle actions.
 
-## Implementation#
+## ImplementationCopy Anchor Link
 
-Migrating existing history?
+### Configure your Runtime with CopilotKit IntelligenceCopy Anchor Link
 
-Threads capture new CopilotKit conversations once your app is connected to CopilotKit Intelligence. To move historical Google ADK or LangGraph conversations into the same store, start with [Import & Synchronize Thread History](https://docs.copilotkit.ai/threads-import), or the framework-specific synchronization guide.
-
-### Configure your Runtime with CopilotKit Intelligence#
-
-Your `CopilotRuntime` must be connected to CopilotKit Intelligence before the thread UI can list and resume conversations. CLI-created starters generate this setup; otherwise follow [Connect your runtime to Intelligence](https://docs.copilotkit.ai/intelligence/connect-your-runtime).
+Your `CopilotRuntime` must be connected to CopilotKit Intelligence before the thread UI can list and resume conversations. CLI-created starters generate this setup; otherwise follow [Connect your runtime to Intelligence](https://docs.copilotkit.ai/vue/intelligence/quickstart).
 
 server.ts
+
+Copy Text
     
     
     import {
@@ -164,6 +78,9 @@ server.ts
         if (!session?.user) throw new Error("Unauthorized");
         return { id: session.user.id, name: session.user.name };
       },
+      // Each new thread is named from its first user message.
+      // For a short title from a model, pass { model: "openai/gpt-5-mini" }.
+      // Set to false to disable:
       // generateThreadNames: false,
       // lockTtlSeconds: 20,
       // lockHeartbeatIntervalSeconds: 15,
@@ -176,13 +93,15 @@ Option| Default| Max| Description
 ---|---|---|---  
 `lockTtlSeconds`| `20`| `3600`| How long a run lock is held before it expires.  
 `lockHeartbeatIntervalSeconds`| `15`| `3000`| How often the runtime renews the lock.  
-`lockKeyPrefix`| —| —| Optional Redis prefix when several apps share one instance.  
+`lockKeyPrefix`| None| None| Optional Redis prefix when several apps share one instance.  
   
-### List and manage threads with useThreads#
+### List and manage threads with useThreadsCopy Anchor Link
 
-`useThreads` returns reactive refs for the thread list and loading state, plus mutation methods.
+`useThreads` returns reactive refs for the thread list and loading state, plus mutation methods. The [`useThreads` reference](https://docs.copilotkit.ai/reference/vue/hooks/useThreads) lists every parameter and return value.
 
 src/components/ThreadSidebar.vue
+
+Copy Text
     
     
     <script setup lang="ts">
@@ -217,13 +136,21 @@ src/components/ThreadSidebar.vue
       </ul>
     </template>
 
-The array is sorted by recent activity and stays synchronized in realtime. `archiveThread` is a soft delete hidden from the default list; pass `includeArchived: true` to include archived threads. `deleteThread` is permanent and irreversible. Neither method shows a confirmation dialog, so add one where appropriate.
+  * `threads` is sorted by recent activity and stays synchronized in realtime.
+  * `archiveThread` hides a thread from the default list. Pass `includeArchived: true` to list archived threads.
+  * `deleteThread` removes a thread permanently.
 
-### Switch between threads#
 
-Keep the list and chat inside one `CopilotChatConfigurationProvider`. Selecting a row with `setActiveThreadId(..., { explicit: true })` clears the current view, connects the chat to the selected thread, and replays its history. If a run is still active, the chat rejoins its stream.
+
+Neither method asks the user to confirm, so add a confirmation dialog where you need one.
+
+### Switch between threadsCopy Anchor Link
+
+Keep the list and chat inside one `CopilotChatConfigurationProvider`. Selecting a row with `setActiveThreadId(..., { explicit: true })` clears the current view, connects the chat to the selected thread, and replays its history. If a run is still active, the chat rejoins its stream. For how replay and sync work, see [Threads & Persistence Architecture](https://docs.copilotkit.ai/vue/intelligence/threads-explained).
 
 src/App.vue
+
+Copy Text
     
     
     <script setup lang="ts">
@@ -246,9 +173,13 @@ src/App.vue
       </CopilotKitProvider>
     </template>
 
-### Add pagination for large thread lists#
+Click a thread in the sidebar. The chat clears and shows the messages of that thread.
+
+### Add pagination for large thread listsCopy Anchor Link
 
 Pass `limit` for cursor-based pagination and render `fetchMoreThreads` while more pages remain:
+
+Copy Text
     
     
     <script setup lang="ts">
@@ -270,15 +201,12 @@ Pass `limit` for cursor-based pagination and render `fetchMoreThreads` while mor
       </button>
     </template>
 
-## Next steps#
+Migrating existing history?
 
-  * **Prebuilt UI:** [Threads Drawer](https://docs.copilotkit.ai/vue/prebuilt-components/copilot-threads-drawer) — the drop-in Vue thread switcher.
-  * **Thread architecture:** [Threads & Persistence Architecture](https://docs.copilotkit.ai/intelligence/threads-explained) — event replay and realtime sync.
-  * **Production self-hosting:** [Self-host CopilotKit Intelligence](https://docs.copilotkit.ai/intelligence/self-hosting).
-  * **API reference:** [`useThreads`](https://docs.copilotkit.ai/reference/vue/hooks/useThreads) — parameters, return values, and types.
+Threads capture new CopilotKit conversations once your app is connected to CopilotKit Intelligence. To move historical Google ADK or LangGraph conversations into the same store, start with [Import & Synchronize Thread History](https://docs.copilotkit.ai/vue/threads-import), or the framework-specific synchronization guide.
 
+How is this guide?
 
+GoodBad
 
-### On this page
-
-What is this?When should I use this?PrerequisitesImplementationNext steps
+[Previous PageThreads Drawer](https://docs.copilotkit.ai/vue/prebuilt-components/copilot-threads-drawer)[Next PageFrontend Tools](https://docs.copilotkit.ai/vue/frontend-tools)

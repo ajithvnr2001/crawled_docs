@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/a2a/
 title: A2A
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T11:27:52.499008+00:00
+fetched_at: 2026-11-30T13:19:55.557887+00:00
 ---
 
 # A2A

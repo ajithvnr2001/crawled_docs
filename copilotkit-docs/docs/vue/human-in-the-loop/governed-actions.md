@@ -2,108 +2,22 @@
 url: https://docs.copilotkit.ai/vue/human-in-the-loop/governed-actions/
 title: Governed Action Approval UI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-12T10:54:06.057388+00:00
+fetched_at: 2026-11-30T13:19:56.597523+00:00
 ---
 
 # Governed Action Approval UI
 
 > Source: https://docs.copilotkit.ai/vue/human-in-the-loop/governed-actions/
 
-[CopilotKitDocs](https://docs.copilotkit.ai/)Docs[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[](https://copilotkit.ai/talk-to-an-engineer)[](https://dashboard.operations.copilotkit.ai/sign-in?post_auth_redirect=ready&utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=navbar)
-
-[](https://docs.copilotkit.ai/)
-
-FrontendVueAgent backendCopilotKit
-
-[Docs](https://docs.copilotkit.ai/)[Reference](https://docs.copilotkit.ai/reference)[Cookbook](https://docs.copilotkit.ai/cookbook)
-
-[Quickstart](https://docs.copilotkit.ai/vue)[Using these docs](https://docs.copilotkit.ai/vue/using-these-docs)[Build with agents](https://docs.copilotkit.ai/vue/build-with-agents)[Intelligence](https://docs.copilotkit.ai/vue/intelligence/overview)
-
-Basics
-
-Chat
-
-Threads
-
-[Frontend-tools](https://docs.copilotkit.ai/vue/frontend-tools)
-
-Generative UI
-
-Controlled
-
-Open-ended
-
-Interactivity
-
-Shared state
-
 Human-in-the-loop
-
-[HITL Overview](https://docs.copilotkit.ai/vue/human-in-the-loop)[Pausing the Agent for Input](https://docs.copilotkit.ai/vue/human-in-the-loop/useInterrupt)[Headless Interrupts](https://docs.copilotkit.ai/vue/human-in-the-loop/headless)[Governed Action Approval UI](https://docs.copilotkit.ai/vue/human-in-the-loop/governed-actions)
-
-[WebMCP](https://docs.copilotkit.ai/vue/webmcp)
-
-Agent capabilities
-
-[Sub-agents](https://docs.copilotkit.ai/vue/multi-agent/subagents)
-
-Intelligence
-
-[Overview](https://docs.copilotkit.ai/vue/intelligence/overview)
-
-Get started
-
-Features
-
-AG-UI Streams
-
-[Automatic Learning](https://docs.copilotkit.ai/vue/learning)
-
-[User Memories](https://docs.copilotkit.ai/vue/intelligence/memories)
-
-[Trajectories](https://docs.copilotkit.ai/vue/intelligence/trajectories)
-
-[Standalone collector](https://docs.copilotkit.ai/vue/intelligence/standalone-collector)[Product Analytics](https://docs.copilotkit.ai/vue/intelligence/analytics)[Channels](https://docs.copilotkit.ai/vue/intelligence/channels)
-
-Hosting
-
-Backend
-
-Runtime
-
-Deployment
-
-Debugging
-
-Learn
-
-Concepts
-
-Other
-
-Troubleshooting
-
-[Community frameworks](https://docs.copilotkit.ai/vue/community-frameworks)[Reference docs](https://docs.copilotkit.ai/reference/vue)
-
-Talk to an engineer
-
-[](https://github.com/copilotkit/copilotkit "GitHub")[](https://discord.gg/6dffbvGU3D "Discord")
-
-InteractivityHuman-in-the-loop
 
 # Governed Action Approval UI
 
 Gate side-effecting agent actions with an approval UI before they execute.
 
-Copy Prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
+Copy MarkdownOpen
 
-View prompt
-
-Open your coding agent in your project's folder, or in an empty folder for a new app.This runs in a coding agent on your computer.
-
-## What is this?#
+## What is this?Copy Anchor Link
 
 Some agent actions are safe to run immediately, while others should be blocked or paused for user approval before they create side effects. A governed action approval UI gives the user a clear checkpoint:
 
@@ -116,9 +30,11 @@ Some agent actions are safe to run immediately, while others should be blocked o
 
 Use this pattern when the agent proposes an action such as sending an email, updating a record, creating a ticket, applying a discount, or calling any write API.
 
-## Action envelope#
+## Action envelopeCopy Anchor Link
 
 Keep the approval payload small, serializable, and vendor-neutral. The agent or backend can attach any policy engine result to the action as long as the UI receives the same basic envelope:
+
+Copy Text
     
     
     type GovernedAction = {
@@ -138,11 +54,13 @@ Verdict| UI behavior
 `deny`| Do not execute the action. Show the reason or reference and ask the agent to choose a safer path.  
 `require_approval`| Render a user approval card. Execute only if the user approves.  
   
-## Inline approval with `useInterrupt`#
+## Inline approval with `useInterrupt`Copy Anchor Link
 
-If your runtime can pause an agent run, model the approval as an interrupt. The agent proposes the action, the UI renders the checkpoint, and the run resumes with the user's decision. Vue exposes the primary `resolve` and `cancel` methods on `slotProps`:
+If your runtime can pause an agent run, model the approval as an interrupt. The agent proposes the action, the UI renders the checkpoint, and the run resumes with the user's decision. For how your agent emits the interrupt, see [Pausing the Agent for Input](https://docs.copilotkit.ai/vue/human-in-the-loop/useInterrupt). Vue exposes the primary `resolve` and `cancel` methods on `slotProps`:
 
 src/components/GovernedActionApproval.vue
+
+Copy Text
     
     
     <script setup lang="ts">
@@ -205,6 +123,8 @@ src/components/GovernedActionApproval.vue
     </template>
 
 On resume, the agent should execute only when it receives an approved response for the same action id and reference:
+
+Copy Text
     
     
     type ApprovalResponse = {
@@ -231,11 +151,13 @@ On resume, the agent should execute only when it receives an approved response f
       };
     }
 
-## Tool-call approval with `useHumanInTheLoop`#
+## Tool-call approval with `useHumanInTheLoop`Copy Anchor Link
 
-For LLM-initiated pauses, register the approval checkpoint as a human-in-the-loop tool. The model asks to call `approve_governed_action`, your Vue component renders the card, and the tool result tells the agent whether it may continue:
+For LLM-initiated pauses, register the approval checkpoint as a human-in-the-loop [frontend tool](https://docs.copilotkit.ai/vue/frontend-tools). To compare this pattern with interrupts, see the [HITL Overview](https://docs.copilotkit.ai/vue/human-in-the-loop). The model asks to call `approve_governed_action`, your Vue component renders the card, and the tool result tells the agent whether it can continue:
 
 src/components/GovernedActionTool.vue
+
+Copy Text
     
     
     <script setup lang="ts">
@@ -266,6 +188,8 @@ src/components/GovernedActionTool.vue
 The render component receives partial `args` while the tool call streams and a `respond` callback only while the call is executing. It should call `respond` with the same `{ approved, actionId, reference }` envelope used by the interrupt path:
 
 src/components/GovernedActionCard.vue
+
+Copy Text
     
     
     <script setup lang="ts">
@@ -298,28 +222,30 @@ src/components/GovernedActionCard.vue
     }
     
     watchEffect(() => {
-      if (props.args.verdict === "allow") submitDecision(true);
       if (props.args.verdict === "deny") submitDecision(false);
     });
     </script>
     
     <template>
       <section>
-        <p v-if="props.args.verdict === 'allow'">Allowed by policy</p>
-        <p v-else-if="props.args.verdict === 'deny'">Blocked by policy</p>
+        <p v-if="props.args.verdict === 'deny'">Blocked by policy</p>
         <p>{{ props.args.summary ?? "Preparing approval…" }}</p>
-        <div v-if="ready && !submitted && props.args.verdict === 'require_approval'">
+        <div v-if="ready && !submitted && props.args.verdict !== 'deny'">
           <button @click="submitDecision(true)">Approve and run</button>
           <button @click="submitDecision(false)">Reject</button>
         </div>
       </section>
     </template>
 
-## Provider setup#
+The model writes these arguments, including `verdict`. A model can write `"allow"` for any action, so the card never approves without a click. Your backend must check the policy again before it runs the action.
+
+## Provider setupCopy Anchor Link
 
 Both composables must run in components beneath `CopilotKitProvider`:
 
 src/App.vue
+
+Copy Text
     
     
     <script setup lang="ts">
@@ -336,7 +262,9 @@ src/App.vue
       </CopilotKitProvider>
     </template>
 
-## Recommended guardrails#
+Ask the agent to send an email. The approval card shows the action, its reference, and its arguments. Click **Approve and run** , and the agent continues with the approved action.
+
+## Recommended guardrailsCopy Anchor Link
 
   * Check policy on the server before presenting the approval, not only in the browser.
   * Include a stable `action.id` and `reference` so the approval cannot be replayed for a different action.
@@ -346,10 +274,8 @@ src/App.vue
 
 
 
-## Going further#
+How is this guide?
 
-  * [Pausing the Agent for Input](https://docs.copilotkit.ai/useInterrupt) — use graph-enforced interrupts when the backend must stop before a side effect.
-  * [HITL Overview](https://docs.copilotkit.ai/human-in-the-loop) — compare tool-based and interrupt-based human-in-the-loop patterns.
-  * [Frontend Tools](https://docs.copilotkit.ai/frontend-tools) — register browser-side tools that can display approval UI or update application state.
+GoodBad
 
-
+[Previous PageHeadless Interrupts](https://docs.copilotkit.ai/vue/human-in-the-loop/headless)[Next PageWebMCP](https://docs.copilotkit.ai/vue/webmcp)
