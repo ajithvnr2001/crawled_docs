@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/runtime-apis/fetch/
 title: Fetch \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-27T10:39:57.899342+00:00
+fetched_at: 2026-11-30T11:17:35.639360+00:00
 ---
 
 # Fetch · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-27T10:39:57.899342+00:00
 
 # Fetch
 
-Last updated Nov 27, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSyntax ParametersHow the Accept-Encoding header is handled Passthrough behaviorFetch a hostname in a Partial (CNAME) zoneRelated resources
 
@@ -81,7 +81,11 @@ Service Workers are deprecated, but still supported. We recommend using [Module 
 
     * `cache` `undefined | 'no-store' | 'no-cache'` optional 
       * Standard HTTP `cache` header. Only `cache: 'no-store'` and `cache: 'no-cache'` are supported. Any other `cache` header will result in a `TypeError` with the message `Unsupported cache mode: <attempted-cache-mode>`. _ For all requests this forwards the `Pragma: no-cache` and `Cache-Control: no-cache` headers to the origin. _ For `no-store`, requests to origins not hosted by Cloudflare bypass the use of Cloudflare's caches. _ For `no-cache`, requests to origins not hosted by Cloudflare are forced to revalidate with the origin before responding.
-    * An object that defines the content and behavior of the request.
+    * `redirect` `'follow' | 'manual' | 'error'` optional 
+      * Controls how `fetch()` handles redirect responses (`301`, `302`, `303`, `307`, and `308`). With `follow`, `fetch()` attempts to follow `Location` if the header is present and returns the redirect response otherwise. With `manual`, it returns the redirect response without following it. With `error`, it rejects with a `TypeError` without contacting the redirect destination, even if the response has no `Location` header.
+      * If you pass a URL, the default is `follow`. If you pass an existing `Request`, `fetch()` uses its redirect mode unless you override it.
+      * Workers enables `error` by default for compatibility dates on or after `2026-12-22`. To use it on earlier dates, add the [`fetch_redirect_error`](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#reject-redirects-in-fetch) compatibility flag. Refer to [Redirect handling](https://developers.cloudflare.com/workers/runtime-apis/request/#redirect-handling) for details.
+    * An object that defines the content and behavior of the request. Refer to [`Request` options](https://developers.cloudflare.com/workers/runtime-apis/request/#options) for all supported properties.
 
 
 

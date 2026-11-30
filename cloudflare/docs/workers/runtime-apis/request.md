@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/runtime-apis/request/
 title: Request \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T10:37:15.817576+00:00
+fetched_at: 2026-11-30T11:17:35.478627+00:00
 ---
 
 # Request · Cloudflare Workers docs
@@ -18,9 +18,9 @@ fetched_at: 2026-11-26T10:37:15.817576+00:00
 
 # Request
 
-Last updated Nov 25, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewBackgroundConstructor ParametersProperties IncomingRequestCfPropertiesMethods Instance methodsThe Request context When passing a promise to fetch event .respondWith() Errors when attempting to access an inactive Request context Set the Content-Length headerDifferences The cf property The headers property ImmutabilityRelated resources
+OverviewBackgroundConstructor ParametersProperties IncomingRequestCfPropertiesMethods Instance methodsThe Request context When passing a promise to fetch event .respondWith() Errors when attempting to access an inactive Request context Set the Content-Length headerDifferences The cf property The headers property Immutability Redirect handlingRelated resources
 
 The [`Request` ↗︎](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request) interface represents an HTTP request and is part of the [Fetch API](https://developers.cloudflare.com/workers/runtime-apis/fetch/).
 
@@ -88,7 +88,8 @@ An object containing properties that you want to apply to the request.
     * Note that a request using the GET or HEAD method cannot have a body.
   * `redirect` `string` optional
 
-    * The redirect mode to use: `follow` or `manual`. The default for a new `Request` object is `follow`. Note, however, that the incoming `Request` property of a `FetchEvent` will have redirect mode `manual`. Workers does not implement the `error` mode from the Fetch standard: passing `redirect: "error"` throws a `TypeError` as soon as the `Request` is constructed (including inside `fetch(url, init)`), before any request is sent. Use `manual` and check the status code of the returned response instead.
+    * How `fetch()` handles redirect responses: `follow`, `manual`, or `error`. If you pass a URL, the default is `follow`. If you pass an existing `Request`, the new request keeps its redirect mode unless you override it.
+    * Workers enables `error` by default for compatibility dates on or after `2026-12-22`. For earlier dates, add the [`fetch_redirect_error`](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#reject-redirects-in-fetch) compatibility flag. Without `error` support, `new Request(url, { redirect: "error" })` throws a `TypeError` immediately and `fetch(url, { redirect: "error" })` rejects before sending a request. Refer to Redirect handling for mode comparisons and differences from browser Fetch.
   * `signal` AbortSignal optional
 
     * If provided, the request can be canceled by triggering an abort on the corresponding `AbortController`.
@@ -237,14 +238,14 @@ All properties of an incoming `Request` object (the request you receive from the
 
 Caution
 
-If the response is a redirect and the redirect mode is set to `follow` (see below), then all headers will be forwarded to the redirect destination, even if the destination is a different hostname or domain. This includes sensitive headers like `Cookie`, `Authorization`, or any application-specific headers. If this is not the behavior you want, you should set redirect mode to `manual` and implement your own redirect policy. Note that redirect mode defaults to `manual` for requests that originated from the Worker's client, so this warning only applies to `fetch()`es made by a Worker that are not proxying the original request.
+If the response is a redirect and the redirect mode is set to `follow`, sensitive headers such as `Cookie`, `X-API-Key`, and application-specific headers are forwarded to the redirect destination, even across origins. (For compatibility dates on or after `2025-09-01`, the [`strip_authorization_on_cross_origin_redirect`](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#strip-authorization-header-on-cross-origin-redirects) flag removes `Authorization` on cross-origin redirects, but same-origin redirects and other sensitive headers are still forwarded.) Set `redirect: "error"` to reject redirects without sending a request to the destination, or set `redirect: "manual"` to inspect the response and enforce your own redirect policy. Incoming requests use `manual`. If you pass one to `fetch()`, this warning applies only if you override its redirect mode to `follow`.
 
   * `method` string read-only
 
     * Contains the request’s method, for example, `GET`, `POST`, etc.
   * `redirect` string read-only
 
-    * The redirect mode to use: `follow` or `manual`. The `fetch` method will automatically follow redirects if the redirect mode is set to `follow`. If set to `manual`, the `3xx` redirect response will be returned to the caller as-is. The `error` mode from the Fetch standard is not implemented in Workers, and passing it throws a `TypeError` when the `Request` is constructed. The default for a new `Request` object is `follow`. Note, however, that the incoming `Request` property of a `FetchEvent` will have redirect mode `manual`.
+    * The request's redirect mode: `follow`, `manual`, or, when [supported by the Worker's compatibility settings](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#reject-redirects-in-fetch), `error`. For example, `new Request(url).redirect` returns `"follow"`. Refer to Redirect handling for details.
   * `signal` AbortSignal read-only
 
     * The `AbortSignal` corresponding to this request. For compatibility dates on or after November 17, 2026, the signal fires an `abort` event when the client disconnects. For earlier dates, add the [`enable_request_signal`](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#enable-requestsignal-for-incoming-requests) compatibility flag. You can listen for the event to perform cleanup tasks or write logs before your Worker's invocation ends. Use `disable_request_signal` to opt out. For example, if you run the Worker below, and then abort the request from the client, a log will be written: 
@@ -522,6 +523,22 @@ The `headers` property returns a Workers-specific [`Headers`](https://developers
 ### Immutability
 
 Incoming `Request` objects passed to the [`fetch()` handler](https://developers.cloudflare.com/workers/runtime-apis/handlers/fetch/) are immutable. To modify properties of an incoming request, you must create a new `Request` object.
+
+### Redirect handling
+
+Workers supports the three redirect modes from the [WHATWG Fetch Standard ↗︎](https://fetch.spec.whatwg.org/#requestredirect): `follow`, `manual`, and `error`. The [`fetch_redirect_error`](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#reject-redirects-in-fetch) compatibility flag controls `error` support.
+
+If you pass a URL to `fetch()` or `new Request()`, the default is `follow`. If you pass an existing `Request`, both use its redirect mode unless you override it. An incoming `Request` passed to a [`fetch()` handler](https://developers.cloudflare.com/workers/runtime-apis/handlers/fetch/) uses `manual`, so `fetch(request)` returns the origin's redirect response without following it.
+
+Mode | Behavior on redirect (`301`, `302`, `303`, `307`, `308`) | Typical use cases  
+---|---|---  
+`follow` | Attempts to follow `Location`. If the header is missing, returns the redirect response. | Fetching public web pages or endpoints where you expect redirects  
+`manual` | Returns the redirect response without following it. | Proxying responses to clients, inspecting `Location`, or validating each hop against an allowlist  
+`error` | Rejects with a `TypeError` without contacting the redirect destination, even without `Location`. | Authenticated API calls, OAuth token exchanges, or blocking redirect hops after you validate a user-supplied URL  
+  
+Other `3xx` responses, such as `304 Not Modified`, do not trigger redirect handling.
+
+When a browser receives a redirect in `manual` mode, it returns an `opaqueredirect` response with status `0` and no response headers. Workers returns the actual status and headers so you can inspect or forward them. Use `redirect: "error"` if you want your code to reject redirects in both browsers and Workers.
 
 * * *
 

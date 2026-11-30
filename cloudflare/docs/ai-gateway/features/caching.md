@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/features/caching/
 title: Caching \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:04:29.276725+00:00
+fetched_at: 2026-11-30T11:17:35.296427+00:00
 ---
 
 # Caching · Cloudflare AI Gateway docs
@@ -18,11 +18,13 @@ fetched_at: 2026-10-08T07:04:29.276725+00:00
 
 # Caching
 
-Last updated Sep 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ai-gateway/features/caching/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBenefits of Using CachingDefault configurationHow the cache key worksPer-request caching Skip cache (cf-aig-skip-cache) Cache TTL (cf-aig-cache-ttl) Custom cache key (cf-aig-cache-key)
 
 When caching is enabled, AI Gateway can cache responses from your AI model providers, serving them directly from Cloudflare's cache for identical requests.
+
+To reuse prompt prefixes at the provider instead, refer to [Prompt caching](https://developers.cloudflare.com/ai-gateway/features/prompt-caching/).
 
 ## Benefits of Using Caching
 
@@ -187,7 +189,7 @@ AI Gateway caching behavior
 
 Cache in AI Gateway is volatile. If two identical requests are sent simultaneously, the first request may not cache in time for the second request to use it, which may result in the second request retrieving data from the original source.
 
-[PreviousMachine Payments (x402)](https://developers.cloudflare.com/ai-gateway/features/machine-payments/)[NextSpend limits](https://developers.cloudflare.com/ai-gateway/features/spend-limits/)
+[PreviousMachine Payments (x402)](https://developers.cloudflare.com/ai-gateway/features/machine-payments/)[NextPrompt caching](https://developers.cloudflare.com/ai-gateway/features/prompt-caching/)
 
 Was this helpful?
 

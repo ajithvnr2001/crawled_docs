@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/configuration/send-bindings/
 title: Send bindings \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-25T10:59:49.391971+00:00
+fetched_at: 2026-11-30T11:17:35.185089+00:00
 ---
 
 # Send bindings · Cloudflare Email Service docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-25T10:59:49.391971+00:00
 
 # Send bindings
 
-Last updated Nov 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBinding typesNext steps
 
@@ -28,7 +28,7 @@ When you add a `send_email` binding to a Worker, you can restrict its sender and
 
 Each `send_email` entry supports a different restriction choice. The sender address must belong to an onboarded Email Service domain.
 
-  * **No restriction attribute** : The binding can send to any recipient.
+  * **No restriction attribute** : The binding adds no recipient restriction of its own. Your plan still limits who you can send to: on the Workers Free plan, only [verified destination addresses](https://developers.cloudflare.com/email-service/platform/limits/#verified-destination-addresses).
   * **`destination_address`** : The binding can only send to the single destination address configured here. If you call `send()` with a raw [`EmailMessage`](https://developers.cloudflare.com/email-service/api/send-emails/workers-api/#legacy-emailmessage-api) whose recipient is empty, the configured address is used. A structured `send()` call must still set `to`, `cc`, or `bcc`.
   * **`allowed_destination_addresses`** : The binding can only send to addresses listed in this allowlist.
   * **`allowed_sender_addresses`** : The binding can only send from the addresses listed in this allowlist.

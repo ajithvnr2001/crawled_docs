@@ -1,0 +1,7 @@
+{
+  "url": "https://developers.cloudflare.com/changelog/post/2026-11-28-fetch-redirect-error/",
+  "file": "changelog/post/2026-11-28-fetch-redirect-error.md",
+  "title": "Reject redirects in Workers fetch requests \u00b7 Changelog",
+  "method": "scrapling+scrapegraph",
+  "fetched_at": "2026-11-30T11:17:35.224089+00:00"
+}
