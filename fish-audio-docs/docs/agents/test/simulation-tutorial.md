@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/test/simulation-tutorial/
 title: Voice Agent Simulation Test Tutorial - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-22T15:30:39.711815+00:00
+fetched_at: 2026-11-30T20:26:05.035522+00:00
 ---
 
 # Voice Agent Simulation Test Tutorial - Fish Audio
@@ -223,7 +223,7 @@ reschedule-test.json
 
 ## 8\. Run it and read the result
 
-On the agent’s **Tests** page, click **Run all**. Over the API, start a batch with [Run Tests](https://docs.fish.audio/api-reference/endpoint/agent/run-tests) and poll [Get Test Batch](https://docs.fish.audio/api-reference/endpoint/agent/get-test-batch) until `completed` is `true`. Each run takes up to a few minutes. Every run shows each success condition with its verdict and the judge’s reasoning, each assertion with **Passed** or **Failed** , and the transcript with every tool call marked by where its answer came from. Here is what common failures mean:
+On the agent’s **Tests** page, click **Run all**. Over the API, start a batch with [Run Tests](https://docs.fish.audio/api-reference/endpoint/agent/run-tests) and poll [Get Test Batch](https://docs.fish.audio/api-reference/endpoint/agent/get-test-batch) with `include_runs=false` until `completed` is `true`. Each run takes up to a few minutes. Every run shows each success condition with its verdict and the judge’s reasoning, each assertion with **Passed** or **Failed** , and the transcript with every tool call marked by where its answer came from. Here is what common failures mean:
 
 What you see| What it usually means  
 ---|---  

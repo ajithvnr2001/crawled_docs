@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/agent/get-test-batch/
 title: Get Voice Agent Test Batch - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-22T15:30:37.329300+00:00
+fetched_at: 2026-11-30T20:26:05.189126+00:00
 ---
 
 # Get Voice Agent Test Batch - Fish Audio
@@ -15,7 +15,7 @@ cURL
     
     
     curl --request GET \
-      --url https://api.fish.audio/v1/agent/agents/<agent-id>/test-batches/<batch-id> \
+      --url 'https://api.fish.audio/v1/agent/agents/<agent-id>/test-batches/<batch-id>?include_runs=false' \
       --header 'Authorization: Bearer <token>'
     
     
@@ -126,9 +126,15 @@ cURL
       "agent_id": "<string>",
       "status": "running",
       "completed": true,
+      "run_count": 123,
+      "queued": 123,
+      "running": 123,
       "passed": 123,
       "failed": 123,
       "errors": 123,
+      "cancelled": 123,
+      "trigger_source": "console",
+      "created_at": "2023-11-07T05:31:56Z",
       "runs": [
         {
           "run_id": "<string>",
@@ -141,6 +147,10 @@ cURL
           "repeat_index": 0,
           "needs_review": false,
           "error": "",
+          "judge": {
+            "model": "<string>",
+            "reasoning_level": "off"
+          },
           "usage": {
             "agent_replies": 0,
             "cost_usd": "<string>",
@@ -256,7 +266,10 @@ cURL
           ]
         }
       ],
-      "pass_rate": 123
+      "name": "<string>",
+      "pass_rate": 123,
+      "cancelled_at": "2023-11-07T05:31:56Z",
+      "finished_at": "2023-11-07T05:31:56Z"
     }
     
     
@@ -286,7 +299,7 @@ Tests
 
 Copy pageCopy page
 
-The runs of one batch with their pass, fail and error counts.
+One batch with its counts by run status and optionally its runs.
 
 Copy pageCopy page
 
@@ -324,7 +337,7 @@ cURL
     
     
     curl --request GET \
-      --url https://api.fish.audio/v1/agent/agents/<agent-id>/test-batches/<batch-id> \
+      --url 'https://api.fish.audio/v1/agent/agents/<agent-id>/test-batches/<batch-id>?include_runs=false' \
       --header 'Authorization: Bearer <token>'
     
     
@@ -435,9 +448,15 @@ cURL
       "agent_id": "<string>",
       "status": "running",
       "completed": true,
+      "run_count": 123,
+      "queued": 123,
+      "running": 123,
       "passed": 123,
       "failed": 123,
       "errors": 123,
+      "cancelled": 123,
+      "trigger_source": "console",
+      "created_at": "2023-11-07T05:31:56Z",
       "runs": [
         {
           "run_id": "<string>",
@@ -450,6 +469,10 @@ cURL
           "repeat_index": 0,
           "needs_review": false,
           "error": "",
+          "judge": {
+            "model": "<string>",
+            "reasoning_level": "off"
+          },
           "usage": {
             "agent_replies": 0,
             "cost_usd": "<string>",
@@ -565,7 +588,10 @@ cURL
           ]
         }
       ],
-      "pass_rate": 123
+      "name": "<string>",
+      "pass_rate": 123,
+      "cancelled_at": "2023-11-07T05:31:56Z",
+      "finished_at": "2023-11-07T05:31:56Z"
     }
     
     
@@ -615,6 +641,16 @@ string
 
 required
 
+#### Query Parameters
+
+include_runs
+
+boolean
+
+default:true
+
+false leaves the runs out. `runs` is then an empty list and the answer is the counts alone, which is all a poll needs.
+
 #### Response
 
 200
@@ -655,6 +691,30 @@ boolean
 
 required
 
+run_count
+
+integer
+
+required
+
+Every run of the batch, one per test and repeat. It is `queued` \+ `running` \+ `passed` \+ `failed` \+ `errors` \+ `cancelled`.
+
+queued
+
+integer
+
+required
+
+Runs that have not started.
+
+running
+
+integer
+
+required
+
+Runs in progress.
+
 passed
 
 integer
@@ -673,19 +733,71 @@ integer
 
 required
 
+Runs in status `error`, which finished without a verdict.
+
+cancelled
+
+integer
+
+required
+
+Runs in status `cancelled`. They are not counted in `errors`.
+
+trigger_source
+
+enum<string>
+
+required
+
+Where the batch was started: the console or the API.
+
+Available options: 
+
+`console`, 
+
+`api`
+
+created_at
+
+string<date-time>
+
+required
+
+When the first run was created.
+
 runs
 
 PublicAgentTestRun · object[]
 
 required
 
+The runs of the batch. The list is empty where the runs are left out, with `include_runs=false` and in the answers to a cancel and to an update.
+
 Show child attributes
+
+name
+
+string | null
+
+The name of the batch, null when it has none.
 
 pass_rate
 
 number | null
 
-passed / (passed + failed), null until a run passed or failed. Error runs never judged the agent and are left out.
+passed / (passed + failed), null until a run passed or failed. Runs without a verdict (`error`, `cancelled`) never judged the agent and are left out.
+
+cancelled_at
+
+string<date-time> | null
+
+When the batch was first cancelled, null if it never was.
+
+finished_at
+
+string<date-time> | null
+
+When the last run finished, null until the batch completed.
 
 Was this page helpful?
 
@@ -693,4 +805,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/api-reference/endpoint/agent/get-test-batch.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/api-reference/endpoint/agent/get-test-batch)
 
-[List Test Batches](https://docs.fish.audio/api-reference/endpoint/agent/list-test-batches)[List Test Runs](https://docs.fish.audio/api-reference/endpoint/agent/list-test-runs)
+[List Test Batches](https://docs.fish.audio/api-reference/endpoint/agent/list-test-batches)[Update Test Batch](https://docs.fish.audio/api-reference/endpoint/agent/update-test-batch)

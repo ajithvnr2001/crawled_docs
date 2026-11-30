@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/integrations/telnyx/
 title: Telnyx - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-10-17T10:47:32.631380+00:00
+fetched_at: 2026-11-30T20:26:04.485419+00:00
 ---
 
 # Telnyx - Fish Audio
@@ -10,6 +10,8 @@ fetched_at: 2026-10-17T10:47:32.631380+00:00
 > Source: https://docs.fish.audio/developer-guide/integrations/telnyx/
 
 ## On this page
+
+Back to top
 
   * Prerequisites
   * Voices
@@ -31,24 +33,16 @@ Copy pageCopy page
 
 [Telnyx](https://telnyx.com) is a carrier-owned global communications platform providing infrastructure for real-time agents: voice AI, SIP trunking, programmable voice, and messaging. Fish Audio is available on Telnyx as a hosted text-to-speech provider: you synthesize Fish Audio voices directly through the Telnyx API and play them in live phone calls via Call Control and TeXML, with no Fish Audio API key required.
 
-## 
-
-​
-
-Prerequisites
+## Prerequisites
 
   * A [Telnyx account](https://telnyx.com/sign-up) with an API key
   * Python 3.9 or higher with `websockets` 14+ (`pip install websockets`) for the streaming example
 
 
 
-## 
+## Voices
 
-​
-
-Voices
-
-Telnyx exposes a curated shortlist of voices from the [Fish Audio Voice Library](https://fish.audio/discovery) rather than accepting arbitrary voice IDs. Voices use the format `FishAudio.<Model>.<VoiceId>`, where the model is `s2.1-pro` (latest, default), `s2-pro`, or `s1` (deprecated):
+Telnyx exposes a curated shortlist of voices from the [Fish Audio Voice Library](https://fish.audio/discovery/) rather than accepting arbitrary voice IDs. Voices use the format `FishAudio.<Model>.<VoiceId>`, where the model is `s2.1-pro` (latest, default), `s2-pro`, or `s1` (deprecated):
     
     
     FishAudio.s2.1-pro.933563129e564b19a115bedd57b7406a
@@ -56,11 +50,7 @@ Telnyx exposes a curated shortlist of voices from the [Fish Audio Voice Library]
 
 All curated voices are cross-lingual: any voice can speak any language present in the input text. On S2 models, you can also control delivery with inline emotion tags like `[happy]` or `[whispering]`; see [emotion control](https://docs.fish.audio/developer-guide/best-practices/emotion-control) for the full syntax. See the [Telnyx Fish Audio provider page](https://developers.telnyx.com/docs/voice/tts/providers/fishaudio) for the current voice roster, supported audio formats, and sample rates.
 
-## 
-
-​
-
-WebSocket streaming
+## WebSocket streaming
 
 Stream text in and receive base64-encoded audio chunks in real time:
     
@@ -111,11 +101,7 @@ Stream text in and receive base64-encoded audio chunks in real time:
 
 The handshake requests MP3 output via `voice_settings`; without it, audio is delivered as raw PCM at 24 kHz.
 
-## 
-
-​
-
-REST API
+## REST API
 
 Synthesize a complete utterance with a single HTTP request:
     
@@ -134,16 +120,12 @@ Synthesize a complete utterance with a single HTTP request:
 
 The response streams back audio bytes. Set `output_type` to `base64_output` or `audio_id` for JSON responses instead.
 
-## 
-
-​
-
-Resources
+## Resources
 
   * [Telnyx Fish Audio provider reference](https://developers.telnyx.com/docs/voice/tts/providers/fishaudio)
   * [Telnyx WebSocket streaming examples](https://developers.telnyx.com/docs/voice/tts/websocket-streaming/examples)
   * [Telnyx REST API examples](https://developers.telnyx.com/docs/voice/tts/rest-api/examples)
-  * [Fish Audio Voice Library](https://fish.audio/discovery)
+  * [Fish Audio Voice Library](https://fish.audio/discovery/)
 
 
 

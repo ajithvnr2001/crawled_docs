@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/integrations/livekit/
 title: LiveKit - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T15:33:43.454264+00:00
+fetched_at: 2026-11-30T20:26:04.412563+00:00
 ---
 
 # LiveKit - Fish Audio
@@ -79,7 +79,7 @@ Parameter| Description
 ---|---  
 `api_key`| Your Fish Audio API key (or use `FISH_API_KEY` env var)  
 `model`| TTS model/backend to use (default: `s2.1-pro`)  
-`reference_id`| Voice model ID from the [Fish Audio library](https://fish.audio/discover)  
+`reference_id`| Voice model ID from the [Fish Audio library](https://fish.audio/discovery/)  
 `output_format`| Audio format: `pcm`, `mp3`, `wav`, or `opus` (default: `pcm`)  
 `sample_rate`| Audio sample rate in Hz (default: `24000`)  
 `num_channels`| Number of audio channels (default: `1`)  
@@ -103,7 +103,7 @@ The plugin supports two synthesis modes:
   * [LiveKit Agents Documentation](https://docs.livekit.io/agents/)
   * [LiveKit GitHub](https://github.com/livekit/agents)
   * [Fish Audio Plugin Reference](https://docs.livekit.io/reference/python/v1/livekit/plugins/fishaudio/index.html)
-  * [Fish Audio Voice Library](https://fish.audio/discovery)
+  * [Fish Audio Voice Library](https://fish.audio/discovery/)
 
 
 

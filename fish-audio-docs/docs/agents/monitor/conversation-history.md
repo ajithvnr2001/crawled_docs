@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/monitor/conversation-history/
 title: Voice Agent Conversation History - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-29T16:26:04.710022+00:00
+fetched_at: 2026-11-30T20:26:04.164567+00:00
 ---
 
 # Voice Agent Conversation History - Fish Audio
@@ -16,10 +16,14 @@ Back to top
   * What gets stored
   * List sessions
     * Status and end reason
+    * Conversation status
     * Filters
     * Pagination
   * Get a session
     * Item types
+    * Interrupted replies
+    * Message times
+    * Turn latency
     * LLM endpoint errors
     * LLM fallbacks
     * Transfer items
@@ -87,6 +91,7 @@ Each row carries the session facts:
           "end_user_id": "user_42",
           "status": "completed",
           "end_reason": "user_hangup",
+          "conversation_status": "resolved",
           "source": "phone",
           "caller_number": "+15551234567",
           "caller_id_withheld": false,
@@ -104,15 +109,15 @@ Each row carries the session facts:
     }
     
 
-`caller_number` and `dialed_number` are set for phone sessions only (E.164) and are `null` for web sessions. `caller_id_withheld` is `true` when the carrier hid the caller’s number, and then `caller_number` is `null` too (`anonymous` and Twilio’s placeholder numbers count as hidden). It is `false` on phone and WhatsApp sessions whose caller number was shown, on outbound calls, and on calls made before the field existed, and `null` on web and other non-call sessions. `sip_call_id` is the SIP `Call-ID` of the call’s INVITE. It is `null` on web sessions and on outbound calls that were never answered. See [Match calls with your SIP records](https://docs.fish.audio/agents/telephony/byo-sip#match-calls-with-your-sip-records). `call_sid` is the carrier’s id of the call: Twilio’s CallSid on an inbound call through a Twilio number, the same value the [inbound call webhook](https://docs.fish.audio/agents/monitor/webhooks#inbound-call-webhook) sends. It is `null` on other sessions. `name` is the display name you passed when creating the session (`null` when omitted), `end_user_id` is the end-user identifier you passed (`null` when omitted), and `metadata` echoes back whatever you attached when creating the session.
+`caller_number` and `dialed_number` are set for phone sessions only (E.164) and are `null` for web sessions. `caller_id_withheld` is `true` when the carrier hid the caller’s number, and then `caller_number` is `null` too (`anonymous` and Twilio’s placeholder numbers count as hidden). It is `false` on phone and WhatsApp sessions whose caller number was shown, on outbound calls, and on calls made before the field existed, and `null` on web and other non-call sessions. `sip_call_id` is the SIP `Call-ID` of the call’s INVITE. It is `null` on web sessions and on outbound calls that were never answered. See [Match calls with your SIP records](https://docs.fish.audio/agents/telephony/byo-sip#match-calls-with-your-sip-records). `call_sid` is the carrier’s id of the call: Twilio’s CallSid on an inbound call through a Twilio number, the same value the [inbound call webhook](https://docs.fish.audio/agents/monitor/webhooks#inbound-call-webhook) sends. It is `null` on other sessions. `name` is the display name you passed when creating the session (`null` when omitted), `end_user_id` is the end-user identifier you passed (`null` when omitted), and `metadata` echoes back whatever you attached when creating the session. `conversation_status` says how the conversation went (see Conversation status). Whether a session has a recording you can download is answered by the recording endpoint.
 
 ### Status and end reason
 
-`status` says whether a conversation happened: `completed` means the caller and an agent were both on the call and it is over (it is billed even if the runtime ended it), `failed` means no conversation took place (nobody connected, or the caller connected and no agent ever joined), `active` means it is in progress, `pending` means the session was created and no one has connected yet, and `unknown` means the platform temporarily lost track of a live call. On a `failed` session where the caller did connect, `started_at`, `ended_at` and `duration_seconds` describe how long they waited; nothing is billed. `end_reason` says why it ended. It is `null` while a session is live, for a short moment after it ends, and on sessions that predate the field.
+`status` says whether a conversation happened: `completed` means the caller and an agent were both on the call and it is over (it is billed even if the runtime ended it), `failed` means no conversation took place (nobody connected, the caller connected and no agent ever joined, or a phone caller hung up before the agent started), `active` means it is in progress, `pending` means the session was created and no one has connected yet, and `unknown` means the platform temporarily lost track of a live call. On a `failed` session where the caller did connect, `started_at`, `ended_at` and `duration_seconds` describe how long they waited; nothing is billed. `end_reason` says why it ended. It is `null` while a session is live, for a short moment after it ends, and on sessions that predate the field.
 
 `end_reason`| `status`| Meaning  
 ---|---|---  
-`user_hangup`| `completed`| The caller hung up  
+`user_hangup`| `completed`| The caller hung up (`failed` when a phone caller hung up before the agent started)  
 `agent_hangup`| `completed`| The agent ended the call (end-call tool, workflow end node, or idle hangup)  
 `escalated`| `completed`| The call was transferred to a human. See Transfer items  
 `conversation_timeout`| `completed`| The call reached its maximum duration  
@@ -126,6 +131,18 @@ Each row carries the session facts:
   
 The same values appear on the [`call.ended` webhook](https://docs.fish.audio/agents/monitor/webhooks) and in the dashboard, so the three surfaces never disagree about a session.
 
+### Conversation status
+
+`conversation_status` is one label for how the conversation went. It is derived from `status` and `end_reason`, it is on every row of the list and on the session detail, and you can filter the list by it. The five values below are the current ones; more may be added later, so treat a value you do not recognise as a status you have no special handling for, not as an error. The filter accepts only these five.
+
+`conversation_status`| Meaning| `end_reason`  
+---|---|---  
+`active`| The session is not over yet: `status` is `pending`, `active` or `unknown`| `null`  
+`resolved`| The conversation ended normally. It does not mean the caller’s problem was solved| `user_hangup`, `agent_hangup`, `conversation_timeout`, or none on a completed session  
+`escalated`| The call was transferred to a person| `escalated`  
+`missed`| No conversation took place, because nobody connected or the caller hung up before the agent started| `room_join_timeout`, `cancelled`, `dial_failed`, or none or any non-error reason on a failed session  
+`error`| The platform ended the conversation because something failed, or no agent ever joined| `heartbeat_timeout`, `agent_join_timeout`, `internal_error`, `llm_endpoint_failure`  
+  
 ### Filters
 
 Parameter| Behavior  
@@ -133,13 +150,23 @@ Parameter| Behavior
 `agent_id`| Sessions of a single agent  
 `status`| One of `pending`, `active`, `completed`, `failed`, `unknown`; comma-separate values to match several  
 `end_reason`| One or more of the `end_reason` values above, comma-separated  
+`conversation_status`| One or more of `active`, `resolved`, `escalated`, `missed`, `error`, comma-separated; see Conversation status  
 `caller_number`| Exact match on the caller’s E.164 number; a bare number gets `+` prepended automatically  
 `sip_call_id`| Exact match on the SIP `Call-ID` of the call’s INVITE, for looking up the session behind a carrier CDR entry  
 `end_user_id`| Exact, case-sensitive match on the `end_user_id` you set when [creating the session](https://docs.fish.audio/agents/deploy/authenticated-sessions), for listing one customer’s sessions  
 `call_sid`| Exact match on `call_sid`, for looking up the session behind an [inbound call webhook](https://docs.fish.audio/agents/monitor/webhooks#inbound-call-webhook) request  
 `created_after` / `created_before`| ISO 8601 timestamps  
   
-`pending` sessions (a session was created but no participant ever connected) are excluded by default. Pass `status=pending` explicitly to see them. Preview calls made from the Builder never appear in this API.
+Values inside one comma-separated filter combine with “or”: `conversation_status=missed,error` returns the sessions that are either one. Different filters combine with “and”: a session has to match every filter you pass, so `status=failed&conversation_status=error` returns only failed sessions whose conversation status is `error`. An unknown value in `conversation_status` returns `400`. Pass `conversation_status` once and comma-separate the values, as in the example below: repeating the parameter (`conversation_status=missed&conversation_status=error`) is a `422` validation error.
+
+API (curl)
+    
+    
+    curl "https://api.fish.audio/v1/agent/sessions?conversation_status=missed,error&page_size=50" \
+      --header "Authorization: Bearer $FISH_API_KEY"
+    
+
+Without a `status` filter the list includes every status, `pending` sessions (created, nobody connected yet) among them. Pass `status` to narrow it down. Preview calls made from the Builder never appear in this API.
 
 ### Pagination
 
@@ -154,20 +181,23 @@ Page| Pass `page` (1-based); the response always includes `total`| Paged UIs wit
 
 ## Get a session
 
-`GET /v1/agent/sessions/{session_id}` returns the session facts plus a single `items` timeline: messages and tool activity merged in the order they actually happened.
+`GET /v1/agent/sessions/{session_id}` returns the session facts plus a single `items` timeline: messages and tool activity merged in the order they actually happened. Add `include=turns` to also get each turn’s latency.
 
 API (curl)
     
     
-    curl "https://api.fish.audio/v1/agent/sessions/SESSION_ID" \
+    curl "https://api.fish.audio/v1/agent/sessions/SESSION_ID?include=turns" \
       --header "Authorization: Bearer $FISH_API_KEY"
     
+
+`include` takes a comma-separated list of extra sections. `turns` is the only value for now; any other value is rejected with `400`. Pass `include` once and separate several values with commas: `include=turns`, not two `include` parameters, which is a `422` validation error. Without `include`, `turns` is `null`.
     
     
     {
       "session_id": "…",
       "status": "completed",
       "end_reason": "user_hangup",
+      "conversation_status": "resolved",
       "items": [
         {
           "type": "message",
@@ -176,7 +206,9 @@ API (curl)
           "turn_id": 3,
           "created_at": "2026-07-22T09:14:05.120000+00:00",
           "started_at": "2026-07-22T09:14:02.480000+00:00",
-          "ended_at": "2026-07-22T09:14:04.050000+00:00"
+          "ended_at": "2026-07-22T09:14:04.050000+00:00",
+          "interrupted": null,
+          "interrupted_by": null
         },
         {
           "type": "tool_call",
@@ -207,14 +239,30 @@ API (curl)
           "turn_id": 3,
           "created_at": "2026-07-22T09:14:10.240000+00:00",
           "started_at": "2026-07-22T09:14:07.910000+00:00",
-          "ended_at": "2026-07-22T09:14:10.200000+00:00"
+          "ended_at": "2026-07-22T09:14:10.200000+00:00",
+          "interrupted": null,
+          "interrupted_by": null
+        }
+      ],
+      "turns": [
+        {
+          "turn_id": 3,
+          "latency_summary": {
+            "eou_ms": 290,
+            "llm_ms": 610,
+            "tts_ms": 240,
+            "voice_to_voice_ms": 1210
+          }
         }
       ],
       "analysis": {
         "status": "completed",
         "summary": "…",
         "data": [],
-        "criteria_results": []
+        "criteria_results": [],
+        "error": null,
+        "transcript_incomplete": false,
+        "finished_at": "2026-07-22T09:16:31.250000Z"
       }
     }
     
@@ -223,7 +271,7 @@ API (curl)
 
 `type`| What it is  
 ---|---  
-`message`| One utterance. `role` is `user` or `assistant` (system prompt content is never exposed). `turn_id` groups items belonging to the same conversational turn. `fallback_reason` is `"llm_error"` on a fixed line the agent spoke because its LLM failed, and `null` otherwise. `answered_by_model` names the model that wrote an `assistant` message, the agent’s own or an [LLM fallback](https://docs.fish.audio/agents/build/llm-fallback). It is `null` on `user` items and on sessions from before the field existed.  
+`message`| One utterance. `role` is `user` or `assistant` (system prompt content is never exposed). `turn_id` groups items belonging to the same conversational turn. `fallback_reason` is `"llm_error"` on a fixed line the agent spoke because its LLM failed, and `null` otherwise. `answered_by_model` names the model that wrote an `assistant` message, the agent’s own or an [LLM fallback](https://docs.fish.audio/agents/build/llm-fallback). It is `null` on `user` items and on sessions from before the field existed. `interrupted` and `interrupted_by` tell you whether a reply was cut off: see Interrupted replies. `created_at` is when the message was written to the session record, which is the order of the items; `started_at` and `ended_at` say when it was said, see Message times.  
 `tool_call`| A tool invocation as it started. `input` is a JSON string, stored in full with no truncation.  
 `tool_result`| The paired outcome, matched by `call_id`. `status` is `completed` or `failed`. `latency_ms` is the execution time.  
 `transfer`| One [call transfer](https://docs.fish.audio/agents/telephony/transfers) attempt, successful or not. See Transfer items.  
@@ -233,7 +281,7 @@ Details worth knowing:
   * **Role vocabulary** : the history API’s `assistant` is the same speaker the [SDK’s live events](https://docs.fish.audio/agents/deploy/web-sdk) call `agent`.
   * **Time format** : times are UTC in ISO 8601, for example `2026-07-22T09:14:05.120000+00:00`.
   * **Order** : items are sorted by `created_at` ascending; a `tool_result`’s timestamp is its completion time, so long-running tools appear where they actually finished, with messages in between. Items sharing a timestamp order `message`, then `tool_call`, then `tool_result`.
-  * **Message times** : `created_at` is when the message was written to the session record. `started_at` and `ended_at` are when the message started and finished being spoken. Both can be `null`, for example on a message the user typed.
+  * **Message times** : `created_at` is when the message was written to the session record. `started_at` and `ended_at` are when the message started and finished being spoken. Both can be `null`, for example on a message the user typed. See Message times.
   * **`tool_source`** : where the tool ran, one of `client`, `webhook`, `builtin` (platform tools such as call transfer and hang-up), `mcp` (tools from a connected MCP server), `background` (work the agent delegated to a background task), or `unknown` (calls recorded before source attribution). Treat it as an open set. See [Tools](https://docs.fish.audio/agents/build/tools).
   * **Payloads** : `input` and `output` are JSON strings, symmetric with the live SDK events, so one parser covers both. `output` and `error` are stored up to 256 KB; beyond that the text is cut and `output_truncated` is `true`.
   * **Mid-call queries** : you can fetch an `active` session; you get the items persisted so far, and `analysis` is `null` until [post-call analysis](https://docs.fish.audio/agents/monitor/post-call-analysis) completes.
@@ -244,6 +292,41 @@ Details worth knowing:
 
 
 
+### Interrupted replies
+
+An `assistant` message that was cut off before it finished has `interrupted: true`, and its `content` is roughly the part that was spoken: it can run a few words past the point where playback stopped. `interrupted_by` says what cut it off:
+
+`interrupted_by`| What cut the reply off  
+---|---  
+`user_speech`| The caller talked over it  
+`user_message`| The user sent a typed message  
+`keypad`| A key press  
+`client`| Your client sent an interrupt  
+`session_end`| The session ended in the middle of the reply, for example the caller hung up  
+  
+New values may be added, so treat a value you don’t know as an unspecified cause. `interrupted` is `null` on complete replies, on `user` messages, and on sessions recorded before the field existed. It is never `false`. `interrupted_by` is `null` whenever `interrupted` is, and on older cut-off replies that did not record a cause.
+
+### Message times
+
+`created_at` is when a message was written to the session record, not when it was said: an `assistant` message is written once the agent has finished saying it, and a `user` message about a second after the caller stopped speaking. `started_at` and `ended_at` are when the message was said.
+
+  * **`assistant` messages**: `started_at` is the moment the platform began to play the first audio of the reply (for a reply sent as text, the moment its first text was sent). `ended_at` is the end of its audio, which includes the short silence the voice leaves at the end, or the moment its sound stopped when the reply was interrupted.
+  * **`user` messages**: `started_at` is the first sound the platform heard in the caller’s turn, which can be several seconds before the words of the message, for example a short “okay” or a “hello” as they picked up. Do not use it to measure how long the caller spoke. `ended_at` is the caller’s last sound before the platform decided their turn was over.
+  * **Wait for the agent** : the agent message’s `started_at` minus the `ended_at` of the `user` message before it.
+
+Either of the two can be `null`: on a `user` message that was typed or entered on the keypad, on a line the agent did not say through its voice or its reply stream, and on sessions recorded before the fields existed. See the [API reference](https://docs.fish.audio/api-reference/endpoint/agent/get-agent-session) for the exact definitions.
+
+### Turn latency
+
+With `include=turns`, `turns` has one entry per conversation turn, ascending by `turn_id`. The `turn_id` is the one on the `items` of that turn, so you can put a turn’s messages and its latency together. Without `include=turns`, `turns` is `null`; with it, `turns` is an empty list on a session that never recorded any. Each entry has the `turn_id` and a `latency_summary`, the turn’s first-response latency in whole milliseconds. Use it for dashboards and alerts. Each value is `null` when it could not be measured.
+
+Field| What it measures  
+---|---  
+`eou_ms`| The delay of the end-of-utterance decision  
+`llm_ms`| LLM time to first token  
+`tts_ms`| Speech synthesis time to first audio byte  
+`voice_to_voice_ms`| From the caller finishing speaking to the first agent audio  
+  
 ### LLM endpoint errors
 
 Sessions on a [custom LLM](https://docs.fish.audio/agents/build/custom-llm) also carry `llm_endpoint_errors`. It lists each failed generation of your endpoint, oldest first. It is empty when the agent runs on a platform model or your endpoint never failed.
@@ -421,7 +504,7 @@ API (curl)
       --header "Authorization: Bearer $FISH_API_KEY"
     
 
-Signed URLs are short-lived: store the `session_id` and request fresh URLs when you need the audio. For the same reason, recordings are not embedded in the session detail response.
+Signed URLs are short-lived: store the `session_id` and request fresh URLs when you need the audio. For the same reason, recordings are not embedded in the session detail response. Neither the list nor the session detail says whether a session has a recording. Ask the recording endpoint: it answers with the status and URLs of each track, and `404` when the session has none.
 
 ## Access semantics
 

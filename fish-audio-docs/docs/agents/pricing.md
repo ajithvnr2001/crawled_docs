@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/pricing/
 title: Voice Agents Pricing & Limits - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-22T15:30:40.772652+00:00
+fetched_at: 2026-11-30T20:26:04.677493+00:00
 ---
 
 # Voice Agents Pricing & Limits - Fish Audio
@@ -123,7 +123,7 @@ LLM tokens| The agent’s, the simulated user’s, and the judge’s, each at th
   
   * A [fixed first message](https://docs.fish.audio/agents/build/configuration#first-message) is spoken as written and is not counted as a reply. A generated one is.
   * An agent on a [custom LLM](https://docs.fish.audio/agents/build/custom-llm) endpoint carries no charge for its own tokens.
-  * A run that ends in **Error** is not charged, and every repeat of a test is a run of its own.
+  * A run that ends in **Error** or is cancelled before starting is not charged. Every repeat of a test is a run of its own.
 
 With no conversation rate to cover them, the basic models are billed on their tokens in Simulation tests, at rates set by the LLM providers like every other model. The result of each run shows what it was charged, and the [Agents billing page](https://fish.audio/app/agents/billing) lists the platform fee and each participant’s tokens.
 

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/integrations/pipecat/
 title: Pipecat - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T15:33:43.340972+00:00
+fetched_at: 2026-11-30T20:26:04.587276+00:00
 ---
 
 # Pipecat - Fish Audio
@@ -81,7 +81,7 @@ Add `FishAudioTTSService` to your Pipecat pipeline:
 Parameter| Description  
 ---|---  
 `api_key`| Your Fish Audio API key  
-`reference_id`| Voice model ID from the [Fish Audio library](https://fish.audio/discover)  
+`reference_id`| Voice model ID from the [Fish Audio library](https://fish.audio/discovery/)  
 `model_id`| TTS model version (default: `s2.1-pro`)  
 `output_format`| Audio format: `pcm`, `mp3`, `wav`, or `opus`  
   
@@ -102,7 +102,7 @@ Customize speech characteristics with `InputParams`:
 
   * [Pipecat Documentation](https://docs.pipecat.ai/server/services/tts/fish)
   * [Pipecat GitHub](https://github.com/pipecat-ai/pipecat)
-  * [Fish Audio Voice Library](https://fish.audio/discovery)
+  * [Fish Audio Voice Library](https://fish.audio/discovery/)
 
 
 

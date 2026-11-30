@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/integrations/hermes-agent/
 title: Hermes Agent - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-22T15:30:33.831888+00:00
+fetched_at: 2026-11-30T20:26:04.927163+00:00
 ---
 
 # Hermes Agent - Fish Audio
@@ -202,7 +202,7 @@ Under host plugin isolation (`plugins.isolation: host`), the `hermes fish` termi
   * [Fish Audio for Hermes on GitHub](https://github.com/fishaudio/fish-audio-hermes)
   * [Hermes plugin catalog](https://hermes-agent.nousresearch.com/docs/plugins/fish-audio)
   * [Hermes Agent](https://github.com/NousResearch/hermes-agent)
-  * [Fish Audio Voice Library](https://fish.audio/discovery)
+  * [Fish Audio Voice Library](https://fish.audio/discovery/)
 
 
 

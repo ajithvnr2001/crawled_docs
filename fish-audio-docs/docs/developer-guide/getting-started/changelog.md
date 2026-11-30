@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/changelog/
 title: Changelog - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-27T17:34:38.865089+00:00
+fetched_at: 2026-11-30T20:26:05.304970+00:00
 ---
 
 # Changelog - Fish Audio
@@ -22,6 +22,16 @@ Copy pageCopy page
 Complete release history and version updates for all Fish Audio products
 
 Copy pageCopy page
+
+Voice Agent test progress, run history, cancellation, and folders
+
+Fish Audio
+
+November 30, 2026
+
+## Voice Agent test progress, run history, cancellation, and folders
+
+An agent’s **Tests** page now shows live progress while tests are running, marks waiting tests as **Queued** , and adds **Cancel run** to stop tests that have not started while letting tests in progress finish. A new **Run history** view lists past runs from both the console and the API, lets you inspect historical results, and adds **Rerun failed** to start a new run of non-passing tests. You can also organize tests into shared workspace folders, move them by menu, multi-select, or drag and drop, and run a single folder or selection on its own.Over the API, test batches return `run_count`, `queued`, `running`, `cancelled`, and `cancelled_at`, and [Get Test Batch](https://docs.fish.audio/api-reference/endpoint/agent/get-test-batch) accepts `include_runs=false` to poll counts without run payloads. [Cancel Test Batch](https://docs.fish.audio/api-reference/endpoint/agent/cancel-test-batch) (`POST /v1/agent/agents/{agent_id}/test-batches/{batch_id}/cancel`) cancels queued runs in a batch, `/v1/agent/test-folders` manages test folders, and [Run Tests](https://docs.fish.audio/api-reference/endpoint/agent/run-tests) accepts `all` (`{"all": true}`) and `folder_id`. Test batches can also carry an optional `name`, set on [Run Tests](https://docs.fish.audio/api-reference/endpoint/agent/run-tests), updated with [Update Test Batch](https://docs.fish.audio/api-reference/endpoint/agent/update-test-batch), or edited from an opened run in **Run history**.Five updates apply to existing API clients. A test run’s `status` can now be `cancelled`, so clients validating status values must accept it. A batch can now have cancelled runs, counted in `cancelled` and not in `errors`, so a pipeline gating on `failed == 0` and `errors == 0` must also require `cancelled == 0` (or check `passed == run_count`), and a gate on `pass_rate` should require `cancelled == 0` as well, otherwise a cancelled batch passes. [List Test Batches](https://docs.fish.audio/api-reference/endpoint/agent/list-test-batches) now orders batches by their newest run rather than their first run, so overlapping batches may return in a different order. Every test object also includes `folder_id`, set to `null` outside any folder. Calling [Run Tests](https://docs.fish.audio/api-reference/endpoint/agent/run-tests) without a scope (no body or `{}`) is deprecated in favor of `{"all": true}`, though existing calls keep working.[Agent Tests](https://docs.fish.audio/agents/test/agent-tests#run-every-test-for-an-agent) | [Cancel Test Batch](https://docs.fish.audio/api-reference/endpoint/agent/cancel-test-batch) | [Test Folders API](https://docs.fish.audio/api-reference/endpoint/agent/list-test-folders)
 
 n8n node 0.5.0
 

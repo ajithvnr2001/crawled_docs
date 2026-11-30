@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/monitor/post-call-analysis/
 title: Voice Agent Post-call Analysis - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-22T15:30:40.962090+00:00
+fetched_at: 2026-11-30T20:26:05.582575+00:00
 ---
 
 # Voice Agent Post-call Analysis - Fish Audio
@@ -172,11 +172,22 @@ In the Builder, analysis appears in the call panel after a preview call ends. Pr
             "result": "success",
             "rationale": "The refund was issued and the caller confirmed they were satisfied."
           }
-        ]
+        ],
+        "error": null,
+        "transcript_incomplete": false,
+        "finished_at": "2026-07-22T09:16:31.250000Z"
       }
     }
     
 
+Besides the results, `analysis` tells you how the run went:
+
+Field| What it is  
+---|---  
+`error`| Why the analysis failed. It is set when `status` is `error` and `null` for every other status  
+`transcript_incomplete`| `true` when the transcript still looked cut short after the analysis waited for it, so the summary, data and criteria may rest on an incomplete conversation. It can be `true` for `completed` and `skipped`  
+`finished_at`| When the analysis finished, as an RFC 3339 timestamp in UTC, for example `2026-07-20T06:05:07.250000Z`. `null` while it has not finished  
+  
 To push results into your CRM or data warehouse as soon as they’re ready, configure a [post-call webhook](https://docs.fish.audio/agents/monitor/webhooks). `call.analyzed` fires as soon as the run settles, whatever the outcome, with `analysis.status` telling you which of the terminal statuses above it reached.
 
 ## Going further

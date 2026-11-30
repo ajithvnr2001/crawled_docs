@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/core/
 title: Core - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-27T17:34:39.904741+00:00
+fetched_at: 2026-11-30T20:26:04.328978+00:00
 ---
 
 # Core - Fish Audio
@@ -14,6 +14,10 @@ fetched_at: 2026-11-27T17:34:39.904741+00:00
 Back to top
 
   * fishaudio.core.client_wrapper
+    * PRODUCT
+    * build_user_agent
+    * USER_AGENT
+    * user_agent
   * BaseClientWrapper Objects
     * get_headers
   * ClientWrapper Objects
@@ -67,6 +71,30 @@ Copy pageCopy page
 
 HTTP client wrapper for managing requests and authentication. Install the Python SDK first: `pip install fish-audio-sdk`.
 
+#### PRODUCT
+
+The SDK’s product, `fish-audio-<language>/<version>`: the format every Fish Audio SDK sends, so the API can tell which SDK and version made a request.
+
+#### build_user_agent
+    
+    
+    def build_user_agent(python_version: object, sys_platform: object) -> str
+    
+
+Return `fish-audio-python/<version> (python <python version>; <os>)`. Only the runtime, its version and the OS family are included: nothing that identifies a person or machine.
+
+#### USER_AGENT
+
+The User-Agent the SDK sends, computed once at import, e.g. `fish-audio-python/1.7.0 (python 3.12.1; linux)`.
+
+#### user_agent
+    
+    
+    def user_agent(caller: Optional[str] = None) -> str
+    
+
+Return the User-Agent to send: the SDK’s own, then `caller` if set. A caller’s value is appended after the SDK’s product and runtime comment rather than allowed to replace them, so an app can name itself without hiding which SDK made the request. A value that already starts with the SDK’s User-Agent is not doubled.
+
 ## BaseClientWrapper Objects
     
     
@@ -82,7 +110,7 @@ Base wrapper with shared logic for sync/async clients.
             additional_headers: Optional[dict[str, str]] = None) -> dict[str, str]
     
 
-Build headers including authentication and user agent.
+Build headers including authentication and user agent. A name in `additional_headers` replaces the SDK’s header of that name whatever its case, so the two are never sent side by side. The exception is `User-Agent`: one in `additional_headers` (any casing), or else one set on a user-supplied httpx client, is appended to the SDK’s own.
 
 ## ClientWrapper Objects
     
