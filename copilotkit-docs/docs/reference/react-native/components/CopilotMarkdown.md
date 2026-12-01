@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/react-native/components/CopilotMarkdown/
 title: CopilotMarkdown
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T11:35:14.999764+00:00
+fetched_at: 2026-12-01T20:47:44.831046+00:00
 ---
 
 # CopilotMarkdown

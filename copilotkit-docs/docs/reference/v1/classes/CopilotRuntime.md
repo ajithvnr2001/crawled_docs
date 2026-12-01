@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/v1/classes/CopilotRuntime/
 title: CopilotRuntime
 method: scrapling+scrapegraph
-fetched_at: 2026-11-27T11:59:09.674483+00:00
+fetched_at: 2026-12-01T20:47:42.991865+00:00
 ---
 
 # CopilotRuntime

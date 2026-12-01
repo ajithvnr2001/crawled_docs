@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/react-native/components/CopilotModal/
 title: CopilotModal
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T11:35:14.763602+00:00
+fetched_at: 2026-12-01T20:47:44.700133+00:00
 ---
 
 # CopilotModal

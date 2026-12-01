@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/react-native/components/GenerativeUISurface/
 title: GenerativeUISurface
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T11:35:14.301698+00:00
+fetched_at: 2026-12-01T20:47:43.995504+00:00
 ---
 
 # GenerativeUISurface

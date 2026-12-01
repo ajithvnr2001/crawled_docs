@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/vue/components/CopilotPopup/
 title: CopilotPopup
 method: scrapling+scrapegraph
-fetched_at: 2026-11-27T11:59:05.812382+00:00
+fetched_at: 2026-12-01T20:47:39.936770+00:00
 ---
 
 # CopilotPopup

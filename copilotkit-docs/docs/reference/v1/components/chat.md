@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/v1/components/chat/
 title: All Chat Components
 method: scrapling+scrapegraph
-fetched_at: 2026-11-27T11:59:09.188132+00:00
+fetched_at: 2026-12-01T20:47:42.117597+00:00
 ---
 
 # All Chat Components

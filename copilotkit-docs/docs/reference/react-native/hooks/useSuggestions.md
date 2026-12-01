@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/react-native/hooks/useSuggestions/
 title: useSuggestions
 method: scrapling+scrapegraph
-fetched_at: 2026-11-27T11:59:09.807856+00:00
+fetched_at: 2026-12-01T20:47:43.083099+00:00
 ---
 
 # useSuggestions

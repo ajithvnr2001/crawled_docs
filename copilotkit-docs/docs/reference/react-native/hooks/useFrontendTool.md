@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/react-native/hooks/useFrontendTool/
 title: useFrontendTool
 method: scrapling+scrapegraph
-fetched_at: 2026-11-27T11:59:10.181540+00:00
+fetched_at: 2026-12-01T20:47:43.756732+00:00
 ---
 
 # useFrontendTool

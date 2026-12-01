@@ -5444,3 +5444,7 @@
 {"url": "https://docs.copilotkit.ai/vue/langgraph-python/generative-ui/state-rendering/", "file": "vue/langgraph-python/generative-ui/state-rendering.md", "title": "State Rendering", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/reference/v2/components/CopilotChatToolCallGroup/", "file": "reference/v2/components/CopilotChatToolCallGroup.md", "title": "CopilotChatToolCallGroup", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/vue/langgraph-python/shared-state/streaming/", "file": "vue/langgraph-python/shared-state/streaming.md", "title": "State Streaming", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/rcs/", "file": "rcs.md", "title": "Bring your AI agent to RCS (early access) | CopilotKit", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/sms/", "file": "sms.md", "title": "Bring your AI agent to SMS (early access) | CopilotKit", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/whatsapp/", "file": "whatsapp.md", "title": "Bring your AI agent to WhatsApp | CopilotKit", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/imessage/", "file": "imessage.md", "title": "Bring your AI agent to iMessage (early access) | CopilotKit", "method": "scrapling+scrapegraph"}

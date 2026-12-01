@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/
 title: CopilotKit: bring your agent into any app
 method: scrapling+scrapegraph
-fetched_at: 2026-11-27T11:59:04.440609+00:00
+fetched_at: 2026-12-01T20:47:38.310113+00:00
 ---
 
 # CopilotKit: bring your agent into any app
@@ -35,7 +35,7 @@ Start the quickstart
 
 Copy prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
 
-[](https://docs.copilotkit.ai/angular/mastra "Angular")[](https://docs.copilotkit.ai/slack/mastra "Slack")[](https://docs.copilotkit.ai/teams/mastra "Teams")[](https://docs.copilotkit.ai/mastra "React")[](https://docs.copilotkit.ai/vue/mastra "Vue")[](https://docs.copilotkit.ai/angular/mastra "Angular")[](https://docs.copilotkit.ai/slack/mastra "Slack")[](https://docs.copilotkit.ai/openai-agents-python "OpenAI Agents SDK")[](https://docs.copilotkit.ai/deepagents "Deep Agents")[![](https://docs.copilotkit.ai/logos/oracle-agent-spec.png)](https://docs.copilotkit.ai/agent-spec "Agent Spec")[![](https://docs.copilotkit.ai/logos/frameworks/mastra.svg)](https://docs.copilotkit.ai/mastra "Mastra")[![](https://docs.copilotkit.ai/logos/frameworks/langgraph.png)](https://docs.copilotkit.ai/langgraph-python "LangGraph \(Python\)")[![](https://docs.copilotkit.ai/logos/frameworks/crewai-crews.png)](https://docs.copilotkit.ai/crewai-crews "CrewAI Flows")[![](https://docs.copilotkit.ai/logos/frameworks/pydantic-ai.svg)](https://docs.copilotkit.ai/pydantic-ai "Pydantic AI")
+[](https://docs.copilotkit.ai/whatsapp "WhatsApp")[](https://docs.copilotkit.ai/sms "SMS")[](https://docs.copilotkit.ai/rcs "RCS")[](https://docs.copilotkit.ai/mastra "React")[](https://docs.copilotkit.ai/vue/mastra "Vue")[](https://docs.copilotkit.ai/angular/mastra "Angular")[](https://docs.copilotkit.ai/slack/mastra "Slack")[](https://docs.copilotkit.ai/openai-agents-python "OpenAI Agents SDK")[](https://docs.copilotkit.ai/deepagents "Deep Agents")[![](https://docs.copilotkit.ai/logos/oracle-agent-spec.png)](https://docs.copilotkit.ai/agent-spec "Agent Spec")[![](https://docs.copilotkit.ai/logos/frameworks/mastra.svg)](https://docs.copilotkit.ai/mastra "Mastra")[![](https://docs.copilotkit.ai/logos/frameworks/langgraph.png)](https://docs.copilotkit.ai/langgraph-python "LangGraph \(Python\)")[![](https://docs.copilotkit.ai/logos/frameworks/crewai-crews.png)](https://docs.copilotkit.ai/crewai-crews "CrewAI Flows")[![](https://docs.copilotkit.ai/logos/frameworks/pydantic-ai.svg)](https://docs.copilotkit.ai/pydantic-ai "Pydantic AI")
 
 ## Guides
 
@@ -43,7 +43,7 @@ Copy prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://
 
 ## Frontends
 
-[ReactProvider, hooks, and chat components.](https://docs.copilotkit.ai/mastra)[VueVue 3 provider, composables, and chat primitives.](https://docs.copilotkit.ai/vue/mastra)[AngularComponents, directives, and services.](https://docs.copilotkit.ai/angular/mastra)[React NativeBindings for React Native and Expo apps.](https://docs.copilotkit.ai/react-native/mastra)[SlackRun your agent as a Slack bot.](https://docs.copilotkit.ai/slack/mastra)[TeamsRun your agent as a Microsoft Teams bot.](https://docs.copilotkit.ai/teams/mastra)
+[ReactProvider, hooks, and chat components.](https://docs.copilotkit.ai/mastra)[VueVue 3 provider, composables, and chat primitives.](https://docs.copilotkit.ai/vue/mastra)[AngularComponents, directives, and services.](https://docs.copilotkit.ai/angular/mastra)[React NativeBindings for React Native and Expo apps.](https://docs.copilotkit.ai/react-native/mastra)[SlackRun your agent as a Slack bot.](https://docs.copilotkit.ai/slack/mastra)[TeamsRun your agent as a Microsoft Teams bot.](https://docs.copilotkit.ai/teams/mastra)[iMessageEarly accessRun your agent in iMessage conversations.](https://docs.copilotkit.ai/imessage)[WhatsAppEarly accessRun your agent on WhatsApp.](https://docs.copilotkit.ai/whatsapp)[SMSEarly accessRun your agent over SMS.](https://docs.copilotkit.ai/sms)[RCSEarly accessRun your agent in RCS business messages.](https://docs.copilotkit.ai/rcs)
 
 ## Integrations
 

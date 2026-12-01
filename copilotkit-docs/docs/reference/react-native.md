@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/react-native/
 title: React Native
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T11:35:14.912241+00:00
+fetched_at: 2026-12-01T20:47:44.613340+00:00
 ---
 
 # React Native

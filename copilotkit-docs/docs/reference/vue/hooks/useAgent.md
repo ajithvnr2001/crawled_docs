@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/vue/hooks/useAgent/
 title: useAgent
 method: scrapling+scrapegraph
-fetched_at: 2026-11-27T11:59:05.686376+00:00
+fetched_at: 2026-12-01T20:47:39.744463+00:00
 ---
 
 # useAgent
