@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/pages/configuration/api/
 title: REST API \u00b7 Cloudflare Pages docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T09:57:32.350364+00:00
+fetched_at: 2026-12-01T18:53:54.593401+00:00
 ---
 
 # REST API · Cloudflare Pages docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-28T09:57:32.350364+00:00
 
 # REST API
 
-Last updated Nov 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow to use the API Get an API token Make requestsExamples Trigger a new build every hour Delete old deployments after a week Share project informationRelated resources
 
@@ -44,12 +44,38 @@ To create an API token:
 
 ### Make requests
 
-After creating your token, you can authenticate and make requests to the API using your API token in the request headers. For example, here is an API request to get all deployments in a project.
+After creating your token, authenticate requests using your API token in the `Authorization` header. Refer to [Find your account ID](https://developers.cloudflare.com/fundamentals/account/find-account-and-zone-ids/) to locate your `{account_id}`.
+
+#### List projects
+
+To list the Pages projects in your account, send a `GET` request to [List Cloudflare Pages projects](https://developers.cloudflare.com/api/resources/pages/subresources/projects/methods/list/) (`/accounts/{account_id}/pages/projects`). For this endpoint, `page` must be at least `1` and `per_page` accepts integers from `1` to `10`. Requesting a `per_page` value greater than `10` returns an HTTP `400` error (`8000024`).
+
+For example, to fetch the second page of up to 10 projects:
 
 Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
 
+  * `Pages Metadata Read`
+  * `Pages Read`
+  * `Pages Write`
+
+List Cloudflare Pages projectsbash
+    
+    
+    curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/pages/projects?page=2&per_page=10" \
+    	--request GET \
+    	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+
+#### List deployments
+
+To list deployments in a project, send a `GET` request to `/accounts/{account_id}/pages/projects/{project_name}/deployments`:
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Pages Metadata Read`
   * `Pages Read`
   * `Pages Write`
 
@@ -60,7 +86,7 @@ List Pages deploymentsbash
     	--request GET \
     	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
 
-Try it with one of your projects by replacing `{account_id}`, `{project_name}`, and `<API_TOKEN>`. Refer to [Find your account ID](https://developers.cloudflare.com/fundamentals/account/find-account-and-zone-ids/) for more information.
+Replace `$ACCOUNT_ID`, `$PROJECT_NAME`, and `$CLOUDFLARE_API_TOKEN` with your values.
 
 ## Examples
 

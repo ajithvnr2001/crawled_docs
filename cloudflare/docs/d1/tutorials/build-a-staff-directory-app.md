@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/d1/tutorials/build-a-staff-directory-app/
 title: Build a Staff Directory Application \u00b7 Cloudflare D1 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:10:40.476531+00:00
+fetched_at: 2026-12-01T18:53:50.722917+00:00
 ---
 
 # Build a Staff Directory Application · Cloudflare D1 docs
@@ -12,17 +12,21 @@ fetched_at: 2026-10-08T07:10:40.476531+00:00
   1. [Home](https://developers.cloudflare.com/)
   2. /[D1](https://developers.cloudflare.com/d1/)
   3. /[Tutorials](https://developers.cloudflare.com/d1/tutorials/)
-  4. /Build A Staff Directory App
+  4. /Build a Staff Directory Application
 
 
 
 # Build a Staff Directory Application
 
-Last updated Feb 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/d1/tutorials/build-a-staff-directory-app/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Install HonoX2\. Initialize your HonoX application3\. Create a database4\. Interact with D15\. Create SQL statements Retrieve data from database Insert data into the database6\. Develop the UI Add an employee Store images in R27\. Deploy your HonoX applicationConclusion
 
-In this tutorial, you will learn how to use D1 to build a staff directory. This application will allow users to access information about an organization's employees and give admins the ability to add new employees directly within the app. To do this, you will first need to set up a [D1 database](https://developers.cloudflare.com/d1/get-started/) to manage data seamlessly, then you will develop and deploy your application using the [HonoX Framework ↗︎](https://github.com/honojs/honox) and [Cloudflare Pages](https://developers.cloudflare.com/pages).
+In this tutorial, you will learn how to use D1 to build a staff directory. This application will allow users to access information about an organization's employees and give admins the ability to add new employees directly within the app. To do this, you will first need to set up a [D1 database](https://developers.cloudflare.com/d1/get-started/) to manage data seamlessly, then you will develop and deploy your application using the [HonoX Framework ↗︎](https://github.com/honojs/honox) and [Cloudflare Pages](https://developers.cloudflare.com/pages/).
+
+Note
+
+Starting a new Hono + D1 project? Cloudflare recommends deploying new full-stack applications to [Cloudflare Workers](https://developers.cloudflare.com/workers/framework-guides/web-apps/more-web-frameworks/hono/).
 
 ## Prerequisites
 
@@ -84,14 +88,14 @@ This binding enables your application to interact with Cloudflare resources such
     	"$schema": "./node_modules/wrangler/config-schema.json",
     	"name": "staff-directory",
     	// Set this to today's date
-    	"compatibility_date": "2026-10-08"
+    	"compatibility_date": "2026-12-01"
     }
     
     
     "$schema" = "./node_modules/wrangler/config-schema.json"
     name = "staff-directory"
     # Set this to today's date
-    compatibility_date = "2026-10-08"
+    compatibility_date = "2026-12-01"
 
 Next, add the database binding details to your Wrangler file. This involves specifying a binding name (in this case, `DB`), which will be used to reference the database within your application, along with the `database_name` and `database_id` provided when you created the database:
     
@@ -440,7 +444,7 @@ After successful login, confirm that your Wrangler file is configured similarly 
     	"$schema": "./node_modules/wrangler/config-schema.json",
     	"name": "staff-directory",
     	// Set this to today's date
-    	"compatibility_date": "2026-10-08",
+    	"compatibility_date": "2026-12-01",
     	"r2_buckets": [
     		{
     			"binding": "MY_BUCKET",
@@ -460,7 +464,7 @@ After successful login, confirm that your Wrangler file is configured similarly 
     "$schema" = "./node_modules/wrangler/config-schema.json"
     name = "staff-directory"
     # Set this to today's date
-    compatibility_date = "2026-10-08"
+    compatibility_date = "2026-12-01"
     
     [[r2_buckets]]
     binding = "MY_BUCKET"

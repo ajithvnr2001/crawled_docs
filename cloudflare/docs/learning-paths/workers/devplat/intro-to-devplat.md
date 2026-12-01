@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/learning-paths/workers/devplat/intro-to-devplat/
 title: Cloudflare Developer Platform \u00b7 Cloudflare Learning Paths
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:02.317760+00:00
+fetched_at: 2026-12-01T18:53:54.408819+00:00
 ---
 
 # Cloudflare Developer Platform · Cloudflare Learning Paths
@@ -22,7 +22,7 @@ Workers
 
 # Cloudflare Developer Platform
 
-Last updated Jun 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/learning-paths/workers/devplat/intro-to-devplat/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWeb developmentComputeStorageImage optimization and video streamingAISummaryFeedbackCommunity
 
@@ -38,9 +38,9 @@ It is important to note that the developer platform product offering is growing 
 
 ## Web development
 
-[Cloudflare Pages](https://developers.cloudflare.com/pages/) allows you to build full-stack applications at scale.
+[Cloudflare Workers](https://developers.cloudflare.com/workers/) with [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/) lets you build and deploy static sites and full-stack web applications at scale.
 
-With Pages, you can deploy front-end applications using [C3, Git integration or Direct Upload](https://developers.cloudflare.com/pages/get-started/). Pages supports a large set of frameworks including [Astro](https://developers.cloudflare.com/pages/framework-guides/deploy-an-astro-site/), [Gatsby](https://developers.cloudflare.com/pages/framework-guides/deploy-a-gatsby-site/), [Hugo](https://developers.cloudflare.com/pages/framework-guides/deploy-a-hugo-site/), [Next.js](https://developers.cloudflare.com/pages/framework-guides/nextjs/), [Nuxt](https://developers.cloudflare.com/pages/framework-guides/deploy-a-nuxt-site/), [React](https://developers.cloudflare.com/pages/framework-guides/deploy-a-react-site/), [Remix](https://developers.cloudflare.com/pages/framework-guides/deploy-a-remix-site/), and [more](https://developers.cloudflare.com/pages/framework-guides/).
+You can deploy front-end and full-stack frameworks using [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/), [automatic configuration](https://developers.cloudflare.com/workers/framework-guides/automatic-configuration/), or the CLI. Workers supports frameworks including [Astro](https://developers.cloudflare.com/workers/framework-guides/web-apps/astro/), [Next.js](https://developers.cloudflare.com/workers/framework-guides/web-apps/nextjs/), [Nuxt](https://developers.cloudflare.com/workers/framework-guides/web-apps/more-web-frameworks/nuxt/), [React](https://developers.cloudflare.com/workers/framework-guides/web-apps/react/), [React Router](https://developers.cloudflare.com/workers/framework-guides/web-apps/react-router/), [SvelteKit](https://developers.cloudflare.com/workers/framework-guides/web-apps/sveltekit/), [Vue](https://developers.cloudflare.com/workers/framework-guides/web-apps/vue/), and [more](https://developers.cloudflare.com/workers/framework-guides/).
 
 ## Compute
 

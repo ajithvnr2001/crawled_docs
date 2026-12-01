@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/pages/get-started/direct-upload/
 title: Direct Upload \u00b7 Cloudflare Pages docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:34.769988+00:00
+fetched_at: 2026-12-01T18:53:52.549548+00:00
 ---
 
 # Direct Upload · Cloudflare Pages docs
@@ -18,9 +18,11 @@ fetched_at: 2026-10-08T07:12:34.769988+00:00
 
 # Direct Upload
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/pages/get-started/direct-upload/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesUpload methodsSupported file typesWrangler CLI Set up WranglerDrag and dropTroubleshoot Limits Production branch configuration Functions
+
+For new static sites and CLI deployments, use [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/get-started/) to deploy with `wrangler deploy` or [Direct Upload for Workers](https://developers.cloudflare.com/workers/static-assets/direct-upload/).
 
 Direct Upload enables you to upload your prebuilt assets to Pages and deploy them to the Cloudflare global network. You should choose Direct Upload over Git integration if you want to [integrate your own build platform](https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/) or upload from your local computer.
 
@@ -45,7 +47,7 @@ After you have your prebuilt assets ready, there are two ways to begin uploading
 
 Note
 
-Within a Direct Upload project, you can switch between creating deployments with either Wrangler or drag and drop. For existing Git-integrated projects, you can manually create deployments using [`wrangler deploy`](https://developers.cloudflare.com/workers/wrangler/commands/general/#deploy). However, you cannot use drag and drop on the dashboard with existing Git-integrated projects.
+Within a Direct Upload project, you can switch between creating deployments with either Wrangler or drag and drop. For existing Git-integrated projects, you can manually create deployments using [`wrangler pages deploy`](https://developers.cloudflare.com/workers/wrangler/commands/pages/#pages-deploy). However, you cannot use drag and drop on the dashboard with existing Git-integrated projects.
 
 ## Supported file types
 
@@ -75,7 +77,7 @@ Subsequent deployments will reuse both of these values (saved in your `node_modu
 
 #### Deploy your assets
 
-From here, you have created an empty project and can now deploy your assets for your first deployment and for all subsequent deployments in your production environment. To do this, run the [`wrangler pages deploy`](https://developers.cloudflare.com/workers/wrangler/commands/general/#deploy) command:
+From here, you have created an empty project and can now deploy your assets for your first deployment and for all subsequent deployments in your production environment. To do this, run the [`wrangler pages deploy`](https://developers.cloudflare.com/workers/wrangler/commands/pages/#pages-deploy) command:
     
     
     npx wrangler pages deploy <BUILD_OUTPUT_DIRECTORY>

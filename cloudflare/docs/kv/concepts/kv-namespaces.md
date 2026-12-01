@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/kv/concepts/kv-namespaces/
 title: KV namespaces \u00b7 Cloudflare Workers KV docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-25T10:59:50.378565+00:00
+fetched_at: 2026-12-01T18:53:39.195885+00:00
 ---
 
 # KV namespaces · Cloudflare Workers KV docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-25T10:59:50.378565+00:00
 
 # KV namespaces
 
-Last updated Nov 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewJurisdictionsBind your KV namespace in configurationBind your KV namespace via the dashboard
 
@@ -42,9 +42,9 @@ Cloudflare CLI
 
 To bind KV namespaces to your Worker in [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/), add a property to `worker.env` using `bindings.kv()`. The property key is the binding name used to refer to the KV namespace in your Worker:
 
-  * `id` `string` required
+  * `id` `string` optional
 
-    * The ID of the KV namespace.
+    * The ID of an existing KV namespace. Optional when deploying with `cf deploy` (which auto-provisions a namespace by default via `--provision`), and required when targeting an existing namespace or running `cf kv` commands against it.
   * `dev` `object` optional
 
     * Local development options. Set `dev: { remote: true }` to connect to the remote KV namespace during `cf dev`.

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/api/send-emails/smtp/
 title: SMTP \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-25T10:59:49.629087+00:00
+fetched_at: 2026-12-01T18:53:53.991898+00:00
 ---
 
 # SMTP · Cloudflare Email Service docs
@@ -22,7 +22,7 @@ API
 
 # SMTP
 
-Last updated Nov 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewEndpointPrerequisitesQuickstartAuthentication Construct an AUTH PLAIN payload Raw SMTP transcriptExamplesLimitsResponse codesSuppressed recipientsTroubleshooting 535 5.7.8 Authentication failed 550 5.7.1 Sender denied 550 5.7.1 at RCPT TO 552 5.3.4 Message too big TLS handshake failuresRelated resources
 
@@ -82,7 +82,7 @@ The sender domain (`welcome@yourdomain.com`) must be onboarded for [Email Sendin
 
 ## Authentication
 
-Cloudflare's SMTP endpoint supports two SASL mechanisms, both defined by [RFC 4954 ↗︎](https://datatracker.ietf.org/doc/html/rfc4954):
+Cloudflare's SMTP endpoint supports two SASL mechanisms through the SMTP `AUTH` extension defined by [RFC 4954 ↗︎](https://datatracker.ietf.org/doc/html/rfc4954). Each mechanism has its own specification:
 
   * `AUTH PLAIN` — preferred. Single round trip, [RFC 4616 ↗︎](https://datatracker.ietf.org/doc/html/rfc4616).
   * `AUTH LOGIN` — legacy [draft-murchison-sasl-login ↗︎](https://datatracker.ietf.org/doc/html/draft-murchison-sasl-login-00). Supported for compatibility with older clients.
@@ -108,7 +108,7 @@ The following transcript shows a complete authenticated submission using `openss
     > EHLO client.example.com
     250-mx.cloudflare.net greets client.example.com
     250-AUTH PLAIN LOGIN
-    250-SIZE 5242880
+    250-SIZE 26214400
     250-8BITMIME
     250 ENHANCEDSTATUSCODES
     > AUTH PLAIN AGFwaV90b2tlbgBpd0RQLi5oZWw=
@@ -161,7 +161,8 @@ Code | Meaning
 `250` | `EHLO`, `MAIL FROM`, `RCPT TO`, or `DATA` completed successfully.  
 `354` | Ready to receive the message body — terminate with `<CR><LF>.<CR><LF>`.  
 `421` | Service temporarily unavailable. Retry later.  
-`451 4.3.0` | Local error — the message was accepted but deferred. Retry later.  
+`451 4.0.0` | Temporary delivery failure — Cloudflare did not accept or queue the message. The sending client must retry later.  
+`451 4.3.0` | Temporary local error — Cloudflare did not accept or queue the message. The sending client must retry later.  
 `451 4.7.1` | Sending rate or daily sending limit exceeded. Retry later.  
 `452 4.5.3` | Too many recipients in this session. Open a new session for the rest.  
 `500` / `501` | Syntax error in command or arguments.  
@@ -172,6 +173,8 @@ Code | Meaning
 `552 5.3.4` | Message exceeds the 25 MiB `SIZE` limit.  
 `554` | Transaction failed — content rejected by policy, or `DATA` sent after a refused recipient.  
   
+Only a `250 2.0.0 Ok` reply after `DATA` confirms that Cloudflare accepted and queued the message. Any `4xx` reply leaves delivery responsibility with the sending client.
+
 ## Suppressed recipients
 
 SMTP accepts a syntactically valid recipient with `250 2.1.5 Ok` during `RCPT TO`. Email Service checks the [suppression list](https://developers.cloudflare.com/email-service/concepts/suppressions/) for the account after receiving the message body.

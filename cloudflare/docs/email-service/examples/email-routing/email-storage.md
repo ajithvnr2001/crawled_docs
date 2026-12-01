@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/examples/email-routing/email-storage/
 title: Email storage and processing \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:11:13.157978+00:00
+fetched_at: 2026-12-01T18:53:55.885452+00:00
 ---
 
 # Email storage and processing · Cloudflare Email Service docs
@@ -24,11 +24,15 @@ Examples
 
 Store and process incoming emails using KV storage and queue systems for support tickets and workflow automation
 
-Last updated Jun 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/email-service/examples/email-routing/email-storage/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewStore emails in KVQueue-based processingNext steps
 
 Store and process incoming emails with comprehensive storage, queue processing, and support ticket automation for streamlined email workflow management.
+
+Handle redelivery
+
+These examples generate a new ID each time the `email()` handler runs. If the sender retries delivery, your handler can store, queue, or reply to the same message again. Before using these patterns in production, [make your handler safe to retry](https://developers.cloudflare.com/email-service/api/route-emails/email-handler/#handle-redelivery).
 
 ## Store emails in KV
 

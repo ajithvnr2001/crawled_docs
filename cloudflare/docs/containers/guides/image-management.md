@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/containers/guides/image-management/
 title: Image Management \u00b7 Cloudflare Containers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:10:36.018533+00:00
+fetched_at: 2026-12-01T18:53:44.806642+00:00
 ---
 
 # Image Management · Cloudflare Containers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:10:36.018533+00:00
 
 # Image Management
 
-Last updated Sep 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/containers/guides/image-management/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewUse images with the durable_object scheduling policy Use the Cloudflare-managed image Configure named images Roll out a named image update Use an external imageUse images with the default scheduling policy Push images during wrangler deploy Use pre-built container imagesPush images to the Cloudflare Registry Use images from other registries Get the digest of a pushed image Push images with CIRegistry limits
 
@@ -129,6 +129,8 @@ To update a named image, change its Dockerfile or set `image` to a new digest-pi
 
 Deploying an updated image map does not restart running Containers. A running Container continues to use its startup image. Durable Object code decides when to stop that Container and start it with the updated reference. This application-controlled restart is how you roll out image changes with the `durable_object` policy.
 
+#### Use the new image on next start
+
 To keep a running Container on its current image, use the configured image only on its next start:
 
 src/index.jsjs
@@ -153,9 +155,11 @@ src/index.tsts
     	});
     }
 
+#### Replace immediately
+
 To upgrade a running Container immediately, compare its image with the configured image. When they differ, stop the Container and start it with the configured image.
 
-`inspect()` reports an empty image while a Container is starting and for a Container restored from a snapshot. The following example does not replace a Container in either case:
+`inspect()` reports an empty image while a Container is starting and for a Container restored from a snapshot. Both replacement examples skip these cases.
 
 src/index.jsjs
     
@@ -196,6 +200,102 @@ src/index.tsts
 Caution
 
 `destroy()` stops the Container immediately. In-progress work and any filesystem changes made since startup are lost. To preserve the filesystem, create a [snapshot](https://developers.cloudflare.com/containers/guides/snapshots/) before you stop the Container. A snapshot is tied to the image it was created from, so you cannot restore it onto the updated image.
+
+#### Replace after draining
+
+To give in-progress work time to finish before upgrading, send `SIGTERM` (`15`) with [`signal()`](https://developers.cloudflare.com/containers/api/durable-object-container/#signal). Handle `SIGTERM` in your container process so it stops accepting new work and exits after finishing active work.
+
+Wait for [`monitor()`](https://developers.cloudflare.com/containers/api/durable-object-container/#monitor) up to a deadline you choose. This example waits up to 30 seconds, then calls [`destroy()`](https://developers.cloudflare.com/containers/api/durable-object-container/#destroy) if the Container is still running. The fallback stops any remaining work before the Container starts with the updated image.
+
+src/index.jsjs
+    
+    
+    const container = this.ctx.container;
+    if (!container) {
+    	throw new Error("No container is configured for this Durable Object");
+    }
+    
+    const image = container.images.base;
+    const info = await container.inspect();
+    
+    if (info && info.image !== "" && info.image !== image) {
+    	const SIGTERM = 15;
+    	const drainTimeoutMs = 30_000;
+    	let drainTimer;
+    
+    	container.signal(SIGTERM);
+    	try {
+    		await Promise.race([
+    			container.monitor().catch((error) => {
+    				console.error("Container stopped with an error", error);
+    			}),
+    			new Promise((resolve) => {
+    				drainTimer = setTimeout(resolve, drainTimeoutMs);
+    			}),
+    		]);
+    	} finally {
+    		if (drainTimer !== undefined) {
+    			clearTimeout(drainTimer);
+    		}
+    	}
+    
+    	if (container.running) {
+    		await container.destroy();
+    	}
+    }
+    
+    if (!container.running) {
+    	container.start({
+    		image,
+    		instance: "standard-2",
+    		enableInternet: false,
+    	});
+    }
+
+src/index.tsts
+    
+    
+    const container = this.ctx.container;
+    if (!container) {
+    	throw new Error("No container is configured for this Durable Object");
+    }
+    
+    const image = container.images.base;
+    const info = await container.inspect();
+    
+    if (info && info.image !== "" && info.image !== image) {
+    	const SIGTERM = 15;
+    	const drainTimeoutMs = 30_000;
+    	let drainTimer: ReturnType<typeof setTimeout> | undefined;
+    
+    	container.signal(SIGTERM);
+    	try {
+    		await Promise.race([
+    			container.monitor().catch((error) => {
+    				console.error("Container stopped with an error", error);
+    			}),
+    			new Promise<void>((resolve) => {
+    				drainTimer = setTimeout(resolve, drainTimeoutMs);
+    			}),
+    		]);
+    	} finally {
+    		if (drainTimer !== undefined) {
+    			clearTimeout(drainTimer);
+    		}
+    	}
+    
+    	if (container.running) {
+    		await container.destroy();
+    	}
+    }
+    
+    if (!container.running) {
+    	container.start({
+    		image,
+    		instance: "standard-2",
+    		enableInternet: false,
+    	});
+    }
 
 ### Use an external image
 

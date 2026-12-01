@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/reference/postmaster/
 title: Postmaster \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-30T08:19:19.814780+00:00
+fetched_at: 2026-12-01T18:53:53.249507+00:00
 ---
 
 # Postmaster · Cloudflare Email Service docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-30T08:19:19.814780+00:00
 
 # Postmaster
 
-Last updated Oct 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPostmaster Contact information Authenticated Received Chain (ARC) DKIM signature DMARC enforcing Mail authentication requirement IPv6 support MX and SPF records Outbound prefixes Outbound hostnames Sender rewriting SMTP errors Realtime Block Lists SPF record breakdownRelated configurationKnown limitations Email address internationalization (EAI) Non-delivery reports (NDRs) Restrictive DMARC policies can make forwarded emails fail Sending or replying to an email from your Cloudflare domain "." is treated as a normal character in email patterns
 
@@ -149,7 +149,7 @@ For forwarded emails, Email Routing uses the [Sender Rewriting Scheme ↗︎](ht
 
 ### SMTP errors
 
-Email Service provides detailed SMTP error responses to help diagnose delivery issues. For Email Routing, upstream SMTP errors returned by the destination mail server are forwarded back to the sending server in-session rather than as a separate bounce message.
+Email Service provides detailed SMTP error responses to help diagnose delivery issues. For Email Routing, Cloudflare forwards messages in real time without queuing or retrying delivery itself. When the destination mail server returns a temporary (`4xx`) or permanent (`5xx`) error, Cloudflare returns an in-session SMTP error (`421 4.3.0` or `451 4.3.0` for temporary failures, `521 5.3.0` for permanent failures) to the sending server rather than sending a separate bounce message. For temporary (`4xx`) responses, the original sending server is responsible for retrying delivery according to its own retry policy.
 
 ### Realtime Block Lists
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/configuration/subdomains/
 title: Configure subdomains \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-25T10:59:49.311575+00:00
+fetched_at: 2026-12-01T18:53:55.538580+00:00
 ---
 
 # Configure subdomains · Cloudflare Email Service docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-25T10:59:49.311575+00:00
 
 # Configure subdomains
 
-Last updated Nov 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAdd a subdomain to Email RoutingAdd a subdomain to Email SendingNext steps
 
@@ -58,7 +58,7 @@ Email Sending treats a subdomain as a separate sending domain. Onboard the subdo
 
 
 
-Once verified, you can send emails from addresses on the subdomain (for example, `notifications@mail.example.com`) using either the [REST API](https://developers.cloudflare.com/email-service/api/send-emails/rest-api/) or the [Workers binding](https://developers.cloudflare.com/email-service/api/send-emails/workers-api/).
+Once verified, you can send emails from addresses on the subdomain (for example, `notifications@mail.example.com`) using the [REST API](https://developers.cloudflare.com/email-service/api/send-emails/rest-api/), the [Workers binding](https://developers.cloudflare.com/email-service/api/send-emails/workers-api/), or [SMTP](https://developers.cloudflare.com/email-service/api/send-emails/smtp/).
 
 ## Next steps
 

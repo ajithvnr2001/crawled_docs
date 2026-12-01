@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/testing/
 title: Testing \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-19T07:11:10.544695+00:00
+fetched_at: 2026-12-01T18:53:38.296064+00:00
 ---
 
 # Testing · Cloudflare Workers docs
@@ -17,11 +17,11 @@ fetched_at: 2026-10-19T07:11:10.544695+00:00
 
 # Testing
 
-Last updated Oct 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewUnit testsIntegration tests
 
-The Workers platform provides complementary tools for testing different parts of your application. For most projects, use the [Workers Vitest integration](https://developers.cloudflare.com/workers/testing/vitest-integration/) for unit tests and the [`createTestHarness()`](https://developers.cloudflare.com/workers/testing/test-harness/) API for integration tests.
+The Workers platform provides complementary tools for testing different parts of your application. For most projects, use the [Workers Vitest integration](https://developers.cloudflare.com/workers/testing/vitest-integration/) for unit tests and the [test server](https://developers.cloudflare.com/workers/testing/test-harness/) for integration tests.
 
 Miniflare is not a hardened sandbox
 
@@ -43,13 +43,13 @@ The Workers Vitest integration provides:
 
 
 
-To set up unit tests, refer to [Write your first Vitest test](https://developers.cloudflare.com/workers/testing/vitest-integration/write-your-first-test/).
+To set up unit tests, refer to [Write your first Vitest test](https://developers.cloudflare.com/workers/testing/vitest-integration/write-your-first-test/). To check which bindings run offline in Miniflare and how to mock remote-only bindings such as Workers AI and Vectorize in CI, refer to [Offline and local binding support](https://developers.cloudflare.com/workers/testing/vitest-integration/#offline-and-local-binding-support).
 
 ## Integration tests
 
-Use the [`createTestHarness()`](https://developers.cloudflare.com/workers/testing/test-harness/) API to exercise one or more Workers as a whole and test how they interact with each other and with external services.
+Use the [test server](https://developers.cloudflare.com/workers/testing/test-harness/) to exercise one or more Workers as a whole and test how they interact with each other and with external services.
 
-The integration test harness provides:
+The test server provides:
 
   * Confidence from exercising production Worker builds.
   * Coverage through configured HTTP routes across Workers.
@@ -57,7 +57,7 @@ The integration test harness provides:
 
 
 
-To set up integration tests, refer to [Get started with the integration test harness](https://developers.cloudflare.com/workers/testing/test-harness/get-started/).
+To set up integration tests, refer to [Get started with the test server](https://developers.cloudflare.com/workers/testing/test-harness/get-started/).
 
 [PreviousSource maps and stack traces](https://developers.cloudflare.com/workers/observability/source-maps/)[NextOverview](https://developers.cloudflare.com/workers/testing/vitest-integration/)
 

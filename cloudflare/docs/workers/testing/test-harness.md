@@ -1,34 +1,46 @@
 ---
 url: https://developers.cloudflare.com/workers/testing/test-harness/
-title: Integration test harness \u00b7 Cloudflare Workers docs
+title: Integration test server \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:17:56.661638+00:00
+fetched_at: 2026-12-01T18:53:38.071240+00:00
 ---
 
-# Integration test harness · Cloudflare Workers docs
+# Integration test server · Cloudflare Workers docs
 
 > Source: https://developers.cloudflare.com/workers/testing/test-harness/
 
   1. [Home](https://developers.cloudflare.com/)
   2. /[Workers](https://developers.cloudflare.com/workers/)
   3. /[Testing](https://developers.cloudflare.com/workers/testing/)
-  4. /Integration test harness
+  4. /Integration test server
 
 
 
-# Integration test harness
+# Integration test server
 
-Last updated Jul 27, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/workers/testing/test-harness/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewFeaturesGuides
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Use `@cloudflare/test-server` to write integration tests for your Workers in any Node.js test runner. It runs each project's Build Output, which [`cf build`](https://developers.cloudflare.com/cf/projects/#build) writes, so your tests exercise what you deploy.
+
+`@cloudflare/test-server` is experimental, and its API may change in minor versions.
+
+[Get started](https://developers.cloudflare.com/workers/testing/test-harness/get-started/)[View complete example](https://github.com/cloudflare/workers-sdk/tree/main/fixtures/create-test-server-example)
+
+Wrangler
+
 [`createTestHarness()`](https://developers.cloudflare.com/workers/wrangler/api/#createtestharness) is a Wrangler API for integration testing from any Node.js test runner. It runs one or more Workers from [Wrangler](https://developers.cloudflare.com/workers/wrangler/) projects or Vite projects that use the [Cloudflare Vite plugin](https://developers.cloudflare.com/workers/vite-plugin/).
 
-[Get started](https://developers.cloudflare.com/workers/testing/test-harness/get-started/) [View complete example](https://github.com/cloudflare/workers-sdk/tree/main/fixtures/create-test-harness-example)
+[Get started](https://developers.cloudflare.com/workers/testing/test-harness/get-started/)[View complete example](https://github.com/cloudflare/workers-sdk/tree/wrangler@4.168.0/fixtures/create-test-harness-example)
 
 ## Features
 
-  * Runs production build output from Wrangler or the Cloudflare Vite plugin
+  * Runs your project's production build
   * Dispatches requests and events to one or more Workers
   * Provides access to bindings and local storage from tests
   * Captures logs and diagnostic output from the Workers runtime
@@ -37,7 +49,7 @@ OverviewFeaturesGuides
 
 ## Guides
 
-### [Configure the test harness](https://developers.cloudflare.com/workers/testing/test-harness/configure/)
+### [Configure the test server](https://developers.cloudflare.com/workers/testing/test-harness/configure/)
 
 Configure Workers, test values, lifecycle hooks, and failure diagnostics.
 
@@ -51,7 +63,11 @@ Test routes, dispatch events, control Workflows, and assert logs.
 
 ### [Integrations](https://developers.cloudflare.com/workers/testing/test-harness/integrations/)
 
-Use the test harness with MSW and Playwright.
+Use the test server with MSW and Playwright.
+
+### [Migrate from createTestHarness()](https://developers.cloudflare.com/workers/testing/test-harness/migrate-from-create-test-harness/)
+
+Move tests from Wrangler's createTestHarness() to createTestServer().
 
 [PreviousMigrate from unstable_dev](https://developers.cloudflare.com/workers/testing/vitest-integration/migration-guides/migrate-from-unstable-dev/)[NextGet started](https://developers.cloudflare.com/workers/testing/test-harness/get-started/)
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/testing/vitest-integration/recipes/
 title: Recipes and examples \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:17:59.239789+00:00
+fetched_at: 2026-12-01T18:53:51.883047+00:00
 ---
 
 # Recipes and examples · Cloudflare Workers docs
@@ -22,12 +22,11 @@ fetched_at: 2026-10-08T07:17:59.239789+00:00
 
 # Recipes and examples
 
-Last updated Aug 20, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/workers/testing/vitest-integration/recipes/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Recipes are examples that demonstrate unit and integration tests for Workers projects using the [`@cloudflare/vitest-plugin` ↗︎](https://www.npmjs.com/package/@cloudflare/vitest-plugin) package.
 
   * [Basic unit and integration tests for Workers using `exports.default` ↗︎](https://github.com/cloudflare/workers-sdk/tree/main/fixtures/vitest-plugin-examples/basics-unit-integration-self)
-  * [Basic unit and integration tests for Pages Functions using `exports.default` ↗︎](https://github.com/cloudflare/workers-sdk/tree/main/fixtures/vitest-plugin-examples/pages-functions-unit-integration-self)
   * [Basic integration tests using an auxiliary Worker ↗︎](https://github.com/cloudflare/workers-sdk/tree/main/fixtures/vitest-plugin-examples/basics-integration-auxiliary)
   * [Tests using KV, R2 and the Cache API ↗︎](https://github.com/cloudflare/workers-sdk/tree/main/fixtures/vitest-plugin-examples/kv-r2-caches)
   * [Tests using D1 with migrations ↗︎](https://github.com/cloudflare/workers-sdk/tree/main/fixtures/vitest-plugin-examples/d1)

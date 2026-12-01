@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/tutorials/send-emails-with-resend/
 title: Send Emails With Resend \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:18:02.550978+00:00
+fetched_at: 2026-12-01T18:53:52.337422+00:00
 ---
 
 # Send Emails With Resend · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:18:02.550978+00:00
 
 # Send Emails With Resend
 
-Last updated Jun 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/workers/tutorials/send-emails-with-resend/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesCreate a Worker projectAdd your domain to ResendSend emails from your WorkerMove API keys to SecretsRelated resources
 
@@ -44,7 +44,7 @@ To continue with this tutorial, you’ll need:
 
 ## Create a Worker project
 
-Start by using [C3](https://developers.cloudflare.com/pages/get-started/c3/) to create a Worker project in the command line, then, answer the prompts:
+Start by using [C3 ↗︎](https://github.com/cloudflare/workers-sdk/tree/main/packages/create-cloudflare) to create a Worker project in the command line, then, answer the prompts:
     
     
     npm create cloudflare@latest

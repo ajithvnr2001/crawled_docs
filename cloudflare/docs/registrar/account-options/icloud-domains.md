@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/registrar/account-options/icloud-domains/
 title: iCloud Custom Email Domains \u00b7 Cloudflare Registrar docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:14:43.701243+00:00
+fetched_at: 2026-12-01T18:53:49.699988+00:00
 ---
 
 # iCloud Custom Email Domains · Cloudflare Registrar docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:14:43.701243+00:00
 
 # iCloud Custom Email Domains
 
-Last updated Apr 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/registrar/account-options/icloud-domains/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPurchase custom email domainLog in to Cloudflare Signing in with Apple Signing in with CloudflareBilling information Supported payment methods Local currency price estimatesEmail issues Email issuesDomain websiteLanding Page Disable Landing Page
 
@@ -92,7 +92,7 @@ That's because there's more to setting up a website than purchasing a domain nam
 
 If you want your domain to be a fully functioning website, you will need to:
 
-  1. **Build your website** : Either using [Cloudflare Pages](https://developers.cloudflare.com/pages/), a website builder, or files hosted on a server.
+  1. **Build your website** : Either using [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/), a website builder, or files hosted on a server.
   2. **Update your Cloudflare DNS** : To direct visitors looking for your domain name to the actual content on your website ([detailed guide](https://developers.cloudflare.com/dns/manage-dns-records/how-to/create-zone-apex/)).
 
 

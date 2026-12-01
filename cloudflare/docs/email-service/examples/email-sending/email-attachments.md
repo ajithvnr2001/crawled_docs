@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/examples/email-sending/email-attachments/
 title: Email attachments \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-31T08:10:23.649984+00:00
+fetched_at: 2026-12-01T18:53:53.141938+00:00
 ---
 
 # Email attachments · Cloudflare Email Service docs
@@ -24,7 +24,7 @@ Examples
 
 Send emails with various types of attachments including PDFs, images, and file uploads with proper validation.
 
-Last updated Oct 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPDF attachmentsInline imagesFile uploadsNext steps
 
@@ -111,7 +111,7 @@ Generate and send PDF documents as email attachments:
     		attachments: [
     			{
     				filename: `invoice-${invoiceData.number}.pdf`,
-    				content: new TextEncoder().encode(pdfContent).buffer,
+    				content: pdfContent,
     				type: "application/pdf",
     				disposition: "attachment",
     			},
@@ -123,42 +123,77 @@ Generate and send PDF documents as email attachments:
     	);
     }
     
-    function generateInvoicePDF(invoiceData: any): string {
-    	// Simple PDF generation (in practice, use a proper PDF library)
-    	const pdfContent = `%PDF-1.4
-    1 0 obj<< /Type /Catalog /Pages 2 0 R >>endobj
-    2 0 obj<< /Type /Pages /Kids [3 0 R] /Count 1 >>endobj
-    3 0 obj<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>endobj
-    4 0 obj<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>endobj
-    5 0 obj<< /Length 200 >>stream
-    BT
-    /F1 24 Tf
-    50 700 Td
-    (INVOICE #${invoiceData.number}) Tj
-    0 -50 Td
-    /F1 12 Tf
-    (Customer: ${invoiceData.customerName}) Tj
-    0 -20 Td
-    (Date: ${new Date(invoiceData.date).toLocaleDateString()}) Tj
-    0 -20 Td
-    (Amount: $${invoiceData.total}) Tj
-    ET
-    endstream
-    endobj
-    xref
-    0 6
-    0000000000 65535 f 
-    0000000010 00000 n 
-    0000000053 00000 n 
-    0000000100 00000 n 
-    0000000200 00000 n 
-    0000000300 00000 n 
-    trailer<< /Size 6 /Root 1 0 R >>
-    startxref
-    400
-    %%EOF`;
+    function escapePDFString(value: unknown): string {
+    	return String(value)
+    		.replace(/\\/g, "\\\\")
+    		.replace(/\(/g, "\\(")
+    		.replace(/\)/g, "\\)")
+    		.replace(/\r/g, "\\r")
+    		.replace(/\n/g, "\\n");
+    }
     
-    	return pdfContent;
+    function generateInvoicePDF(invoiceData: any): ArrayBuffer {
+    	// Minimal PDF 1.4 generator (in practice, use a proper PDF library)
+    	const encoder = new TextEncoder();
+    	const stream = [
+    		"BT",
+    		"/F1 24 Tf",
+    		"50 700 Td",
+    		`(INVOICE #${escapePDFString(invoiceData.number)}) Tj`,
+    		"0 -50 Td",
+    		"/F1 12 Tf",
+    		`(Customer: ${escapePDFString(invoiceData.customerName)}) Tj`,
+    		"0 -20 Td",
+    		`(Date: ${escapePDFString(new Date(invoiceData.date).toLocaleDateString())}) Tj`,
+    		"0 -20 Td",
+    		`(Amount: $${escapePDFString(invoiceData.total)}) Tj`,
+    		"ET",
+    	].join("\n");
+    
+    	const streamLength = encoder.encode(stream).byteLength;
+    	const objects = [
+    		"1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n",
+    		"2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n",
+    		"3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n",
+    		"4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n",
+    		`5 0 obj\n<< /Length ${streamLength} >>\nstream\n${stream}\nendstream\nendobj\n`,
+    	];
+    
+    	const chunks: Uint8Array[] = [];
+    	let byteOffset = 0;
+    
+    	const append = (text: string): void => {
+    		const bytes = encoder.encode(text);
+    		chunks.push(bytes);
+    		byteOffset += bytes.byteLength;
+    	};
+    
+    	append("%PDF-1.4\n");
+    
+    	const offsets: number[] = [];
+    	for (const object of objects) {
+    		offsets.push(byteOffset);
+    		append(object);
+    	}
+    
+    	const xrefOffset = byteOffset;
+    	append(`xref\n0 ${objects.length + 1}\n`);
+    	append("0000000000 65535 f \n");
+    	for (const offset of offsets) {
+    		append(`${String(offset).padStart(10, "0")} 00000 n \n`);
+    	}
+    	append(
+    		`trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF\n`,
+    	);
+    
+    	const pdf = new Uint8Array(byteOffset);
+    	let position = 0;
+    	for (const chunk of chunks) {
+    		pdf.set(chunk, position);
+    		position += chunk.byteLength;
+    	}
+    
+    	return pdf.buffer;
     }
 
 ## Inline images

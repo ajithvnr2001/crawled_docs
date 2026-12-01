@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/containers/examples/r2-fuse-mount/
 title: Mount R2 buckets with FUSE \u00b7 Cloudflare Containers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:32.535649+00:00
+fetched_at: 2026-12-01T18:53:45.048315+00:00
 ---
 
 # Mount R2 buckets with FUSE · Cloudflare Containers docs
@@ -20,13 +20,17 @@ fetched_at: 2026-10-13T08:48:32.535649+00:00
 
 Mount R2 buckets as filesystems using FUSE in Containers
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewConfigure the WorkerDefine the containerStart the taskTest the mountAccess a bucket prefixAllow writes
 
 Mount an [R2 bucket](https://developers.cloudflare.com/r2/) with Filesystem in Userspace (FUSE). This example starts a Container, mounts the bucket read-only, lists its contents, and exits. The Durable Object awaits completion with `monitor()`.
 
 FUSE provides filesystem access to object storage. It does not provide local-disk performance or full POSIX filesystem semantics. It is useful for reading datasets, models, and shared assets.
+
+Note
+
+If your container only needs to read R2 objects over HTTP, [use a Worker with an R2 binding](https://developers.cloudflare.com/containers/configuration/workers-connections/#use-bindings-in-an-entrypoint) instead of mounting the bucket.
 
 ## Configure the Worker
 
@@ -39,7 +43,7 @@ Create a bucket and [R2 API credentials](https://developers.cloudflare.com/r2/ap
       "main": "src/index.ts",
       "upload_source_maps": true,
       // Set this to today's date
-      "compatibility_date": "2026-10-13",
+      "compatibility_date": "2026-12-01",
       "observability": {
         "enabled": true
       },
@@ -79,7 +83,7 @@ Create a bucket and [R2 API credentials](https://developers.cloudflare.com/r2/ap
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-10-13"
+    compatibility_date = "2026-12-01"
     
     [observability]
     enabled = true
@@ -339,7 +343,7 @@ After mounting, access a prefix through its filesystem path, such as `/mnt/r2/da
 
 To write through the mount, remove `-o ro` and use R2 credentials with Object Read and Write access. Wait for your application's writes and unmount cleanly before the container exits.
 
-[PreviousWebSocket to container](https://developers.cloudflare.com/containers/examples/websocket/)[NextMore examples](https://developers.cloudflare.com/containers/examples/durable-object-interface/)
+[PreviousWebSocket to container](https://developers.cloudflare.com/containers/examples/websocket/)[NextBidirectional gRPC with Workers and Containers](https://developers.cloudflare.com/containers/examples/bidirectional-grpc/)
 
 Was this helpful?
 

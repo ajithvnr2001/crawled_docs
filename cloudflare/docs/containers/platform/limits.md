@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/containers/platform/limits/
 title: Limits and Instance Types \u00b7 Cloudflare Containers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-12T09:30:23.405098+00:00
+fetched_at: 2026-12-01T18:53:47.577172+00:00
 ---
 
 # Limits and Instance Types · Cloudflare Containers docs
@@ -18,9 +18,9 @@ fetched_at: 2026-11-12T09:30:23.405098+00:00
 
 # Limits and Instance Types
 
-Last updated Nov 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewInstance Types Custom Instance TypesAccount limitsOutbound HTTP request body sizeSnapshot limits
+OverviewInstance Types Custom Instance TypesAccount limitsEnvironment variable limitsOutbound HTTP request body sizeSnapshot limits
 
 Note
 
@@ -78,6 +78,19 @@ Concurrent disk | 300 TB
 Image size | Same as instance disk space  
 Total image storage per account | 50 GB 1  
   
+## Environment variable limits
+
+The following limits apply to variables you pass in the `env` option of [`ctx.container.start()`](https://developers.cloudflare.com/containers/api/durable-object-container/#start):
+
+Scope | Limit  
+---|---  
+Each environment variable | 16,000 bytes  
+All environment variables | 640,000 bytes  
+  
+To calculate a variable's size, add the UTF-8 byte lengths of its name and value. Do not count the `=` separator. The total is the sum of those sizes.
+
+For larger payloads, pass an identifier in `env`. Send the payload to the running container through [standard input with `exec()`](https://developers.cloudflare.com/containers/guides/execute-commands/#send-standard-input).
+
 ## Outbound HTTP request body size
 
 Cloudflare limits each HTTP request body forwarded from a Container to an external service through an [outbound handler](https://developers.cloudflare.com/containers/configuration/outbound-traffic/) to **100 MiB by default**.

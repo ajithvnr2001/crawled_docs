@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/pages/functions/get-started/
 title: Functions - Get started \u00b7 Cloudflare Pages docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:32.608294+00:00
+fetched_at: 2026-12-01T18:53:53.537026+00:00
 ---
 
 # Functions - Get started · Cloudflare Pages docs
@@ -18,9 +18,11 @@ fetched_at: 2026-10-08T07:12:32.608294+00:00
 
 # Get started
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/pages/functions/get-started/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesCreate a Function Runtime featuresDeploy your FunctionRelated resources
+
+For new full-stack applications, start with [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/get-started/) instead of Pages Functions.
 
 This guide will instruct you on creating and deploying a Pages Function.
 
@@ -53,7 +55,7 @@ Refer to [Routing](https://developers.cloudflare.com/pages/functions/routing/) f
 
 ### Runtime features
 
-[Workers runtime features](https://developers.cloudflare.com/workers/runtime-apis/) are configurable on Pages Functions, including [compatibility with a subset of Node.js APIs](https://developers.cloudflare.com/workers/runtime-apis/nodejs) and the ability to set a [compatibility date or compatibility flag](https://developers.cloudflare.com/workers/configuration/compatibility-dates/).
+[Workers runtime features](https://developers.cloudflare.com/workers/runtime-apis/) are configurable on Pages Functions, including [compatibility with a subset of Node.js APIs](https://developers.cloudflare.com/workers/runtime-apis/nodejs/) and the ability to set a [compatibility date or compatibility flag](https://developers.cloudflare.com/workers/configuration/compatibility-dates/).
 
 Set these configurations by passing an argument to your [Wrangler](https://developers.cloudflare.com/workers/wrangler/commands/pages/#pages-dev) command or by setting them in the dashboard. To set Pages compatibility flags in the Cloudflare dashboard:
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/agent-class/communication-channels/chat/chat-agents/
 title: Chat agents \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-28T08:03:48.224719+00:00
+fetched_at: 2026-12-01T18:53:54.969897+00:00
 ---
 
 # Chat agents · Cloudflare Agents docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-28T08:03:48.224719+00:00
 
 # Chat agents
 
-Last updated Oct 27, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewOverviewQuick start Install Server Client Wrangler configurationHow it worksServer API AIChatAgent onChatMessage this.messages maxPersistedMessages waitForMcpConnections messageConcurrency persistMessages and saveMessages onChatResponse sanitizeMessageForPersistence Turn lifecycle helpers Lifecycle hooks Request cancellation Stream recoveryClient API useAgentChat Options Return values Non-React clientsTools Server-side tools Client-side tools Tool approval (human-in-the-loop)Custom request dataData parts Writing data parts (server) Three patterns Reading data parts (client) Transient parts with onDataResumable streamingStorage management Row size protection Controlling LLM context vs storageUsing different AI providers Workers AI (Cloudflare) OpenAI AnthropicAdvanced patterns Dynamic model and tool control Language model middleware Structured output In-process subagent delegationMulti-client syncAPI reference Exports WebSocket protocolDeprecated APIsNext steps
 
@@ -321,7 +321,7 @@ This is the main method you override. It receives the conversation context and s
     
     export class ChatAgent extends AIChatAgent {
     	async onChatMessage(_onFinish, options) {
-    		const { timezone, userId } = options?.body ?? {};
+    		const { timezone, locale } = options?.body ?? {};
     		// Use these values in your LLM call or business logic
     
     		// options.requestId — unique identifier for this chat request,
@@ -340,6 +340,12 @@ This is the main method you override. It receives the conversation context and s
 ### `this.messages`
 
 The current conversation history, loaded from SQLite. This is an array of `UIMessage` objects from the AI SDK. Messages are automatically persisted after each interaction.
+
+Client-supplied history
+
+On a chat submission, `AIChatAgent` saves the history the client sends before it calls `onChatMessage()`. Setting `syncMessagesToServer: false` keeps `setMessages()` local, but it does not prevent the client from submitting history.
+
+Treat `options.body` as untrusted input, not as proof of identity. [Authenticate the caller and check access to the specific conversation](https://developers.cloudflare.com/agents/runtime/routing/authentication/) before your Worker forwards HTTP requests or WebSocket upgrades.
 
 ### `maxPersistedMessages`
 
@@ -1428,7 +1434,7 @@ Include custom data with every chat request using the `body` option:
     	agent,
     	body: {
     		timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-    		userId: currentUser.id,
+    		locale: navigator.language,
     	},
     });
     
@@ -1437,7 +1443,7 @@ Include custom data with every chat request using the `body` option:
     	agent,
     	body: {
     		timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-    		userId: currentUser.id,
+    		locale: navigator.language,
     	},
     });
 
@@ -1445,13 +1451,13 @@ For dynamic values, use a function:
     
     
     body: () => ({
-    	token: getAuthToken(),
+    	locale: navigator.language,
     	timestamp: Date.now(),
     });
     
     
     body: () => ({
-    	token: getAuthToken(),
+    	locale: navigator.language,
     	timestamp: Date.now(),
     });
 
@@ -1460,7 +1466,7 @@ Access these fields on the server:
     
     export class ChatAgent extends AIChatAgent {
     	async onChatMessage(_onFinish, options) {
-    		const { timezone, userId } = options?.body ?? {};
+    		const { timezone, locale } = options?.body ?? {};
     		// ...
     	}
     }
@@ -1468,7 +1474,7 @@ Access these fields on the server:
     
     export class ChatAgent extends AIChatAgent {
     	async onChatMessage(_onFinish, options) {
-    		const { timezone, userId } = options?.body ?? {};
+    		const { timezone, locale } = options?.body ?? {};
     		// ...
     	}
     }
@@ -2339,7 +2345,7 @@ runFiber(), stash(), and crash recovery for long-running work.
 
 Lifecycle, recovery patterns, and provider-specific strategies.
 
-[PreviousUsing AI Models](https://developers.cloudflare.com/agents/agent-class/using-ai-models/)[NextAutonomous responses](https://developers.cloudflare.com/agents/agent-class/communication-channels/chat/autonomous-responses/)
+[PreviousAgents as tools](https://developers.cloudflare.com/agents/agent-class/agent-tools/)[NextAutonomous responses](https://developers.cloudflare.com/agents/agent-class/communication-channels/chat/autonomous-responses/)
 
 Was this helpful?
 

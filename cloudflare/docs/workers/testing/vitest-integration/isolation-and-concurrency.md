@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/testing/vitest-integration/isolation-and-concurrency/
 title: Isolation and concurrency \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T09:17:07.436830+00:00
+fetched_at: 2026-12-01T18:53:46.592250+00:00
 ---
 
 # Isolation and concurrency · Cloudflare Workers docs
@@ -22,11 +22,11 @@ fetched_at: 2026-11-13T09:17:07.436830+00:00
 
 # Isolation and concurrency
 
-Last updated Nov 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewRun testsIsolation modelModules
+OverviewRun testsIsolation model Clean up state between tests in the same fileModules
 
-Review how the Workers Vitest integration runs your tests, how it isolates tests from each other, and how it imports modules.
+Review how the Workers Vitest integration runs tests and imports modules. By default, it isolates local storage **per test file** , not per individual test.
 
 ## Run tests
 
@@ -43,9 +43,208 @@ When you run your tests with the Workers Vitest integration, Vitest will:
 
 ## Isolation model
 
-Storage isolation is per test file. Each test file gets its own storage environment, and any writes to storage during a test file are not visible to other test files. The Workers Vitest integration reuses Workers and their module caches between test runs where possible. A copy of all auxiliary `workers` exists in each `workerd` process.
+By default, the Workers Vitest integration isolates local storage **per test file** , not per individual test. Writes to local KV, R2, D1, Durable Objects, or the Cache API from one test file (`*.test.ts` or `*.spec.ts`) are not visible to other test files.
 
-By default, test files run concurrently. To make test files share the same storage (for example, for integration tests that depend on shared state), use the Vitest flags `--max-workers=1 --no-isolate`.
+Storage is shared across tests in the same file
+
+Storage is **not** automatically reset between individual `test()` or `it()` blocks within the same test file. Data written by one test remains visible to later tests in that file unless you clean it up or scope each test to its own records or keys.
+
+In the Vitest 3 integration (`@cloudflare/vitest-pool-workers` v0.12.x), `isolatedStorage` rolled back storage after each test. The Vitest 4 integration (`@cloudflare/vitest-pool-workers` v0.13.0 and later, and `@cloudflare/vitest-plugin`) ignores the removed `isolatedStorage` and `singleWorker` options at runtime. TypeScript reports them as unknown properties when you specify them directly in a type-checked `cloudflareTest()` options object literal.
+
+The Workers Vitest integration reuses Workers and their module caches between test runs where possible. A copy of all auxiliary `workers` exists in each `workerd` process.
+
+By default, test files run concurrently. To make test files share the same local storage (for example, for integration tests that depend on shared state), use the Vitest flags `--max-workers=1 --no-isolate`.
+
+### Clean up state between tests in the same file
+
+Tests in the same file share local storage. Choose a cleanup strategy based on what your tests need to preserve:
+
+  * **Delete only data created by the test** : Remove test-created D1 rows, KV keys, or R2 objects in `afterEach()`. This preserves schemas and shared fixtures.
+  * **Use unique IDs or key prefixes per test** : Generate an ID with `crypto.randomUUID()` for Durable Object names (`idFromName()`), KV keys, or R2 object keys. Scope queries and listings to the test's own data, since unfiltered operations still see shared state.
+  * **Reset local storage between sequential tests** : Call [`reset()`](https://developers.cloudflare.com/workers/testing/vitest-integration/test-apis/#durable-objects) from `cloudflare:test` with `@cloudflare/vitest-pool-workers` v0.15.0 or later, or with `@cloudflare/vitest-plugin`. This clears stored data, including D1 tables and migration history. It does not restore seeded data or clear remote bindings.
+  * **Split tests into separate files** : With default isolation on, move tests that require independent storage into separate `*.test.ts` files. This is useful for testing initial migrations or listing every key in a namespace.
+
+
+
+Do not use `reset()` or whole-table deletes between concurrent tests in the same file. Cleanup can remove data another test is still using.
+
+Use local bindings in both examples. Set `remoteBindings: false` in `cloudflareTest()` if your Worker configuration uses [remote bindings](https://developers.cloudflare.com/workers/local-development/#remote-bindings). With a remote D1 binding, SQL writes and deletes affect the remote database.
+
+This example uses local `DB`, `KV`, and `BUCKET` bindings, and a `COUNTER` Durable Object that returns its count from `/increment`. It assumes an `items` table with `id` and `name` text columns. It deletes only the test row and uses unique IDs for keyed storage operations.
+
+test/storage.test.jsjs
+    
+    
+    import { env } from "cloudflare:workers";
+    import { afterEach, describe, expect, it } from "vitest";
+    
+    describe("D1 row cleanup", { concurrent: false }, () => {
+    	const itemId = crypto.randomUUID();
+    
+    	afterEach(async () => {
+    		await env.DB.prepare("DELETE FROM items WHERE id = ?").bind(itemId).run();
+    	});
+    
+    	it("writes a test row", async () => {
+    		await env.DB.prepare("INSERT INTO items (id, name) VALUES (?, ?)")
+    			.bind(itemId, "first")
+    			.run();
+    
+    		const item = await env.DB.prepare("SELECT name FROM items WHERE id = ?")
+    			.bind(itemId)
+    			.first();
+    		expect(item).toEqual({ name: "first" });
+    	});
+    
+    	it("does not see the previous test's row", async () => {
+    		const item = await env.DB.prepare("SELECT name FROM items WHERE id = ?")
+    			.bind(itemId)
+    			.first();
+    		expect(item).toBeNull();
+    	});
+    });
+    
+    it("uses a unique ID for Durable Objects, KV keys, and R2 objects", async () => {
+    	const testId = crypto.randomUUID();
+    
+    	const stub = env.COUNTER.get(env.COUNTER.idFromName(testId));
+    	const response = await stub.fetch("https://example.com/increment");
+    	expect(await response.text()).toBe("1");
+    
+    	const kvKey = `${testId}:status`;
+    	await env.KV.put(kvKey, "ready");
+    	expect(await env.KV.get(kvKey)).toBe("ready");
+    
+    	const r2Key = `${testId}/report.txt`;
+    	await env.BUCKET.put(r2Key, "ok");
+    	const object = await env.BUCKET.get(r2Key);
+    	expect(await object?.text()).toBe("ok");
+    });
+
+test/storage.test.tsts
+    
+    
+    import { env } from "cloudflare:workers";
+    import { afterEach, describe, expect, it } from "vitest";
+    
+    describe("D1 row cleanup", { concurrent: false }, () => {
+    	const itemId = crypto.randomUUID();
+    
+    	afterEach(async () => {
+    		await env.DB.prepare("DELETE FROM items WHERE id = ?").bind(itemId).run();
+    	});
+    
+    	it("writes a test row", async () => {
+    		await env.DB.prepare("INSERT INTO items (id, name) VALUES (?, ?)")
+    			.bind(itemId, "first")
+    			.run();
+    
+    		const item = await env.DB.prepare("SELECT name FROM items WHERE id = ?")
+    			.bind(itemId)
+    			.first();
+    		expect(item).toEqual({ name: "first" });
+    	});
+    
+    	it("does not see the previous test's row", async () => {
+    		const item = await env.DB.prepare("SELECT name FROM items WHERE id = ?")
+    			.bind(itemId)
+    			.first();
+    		expect(item).toBeNull();
+    	});
+    });
+    
+    it("uses a unique ID for Durable Objects, KV keys, and R2 objects", async () => {
+    	const testId = crypto.randomUUID();
+    
+    	const stub = env.COUNTER.get(env.COUNTER.idFromName(testId));
+    	const response = await stub.fetch("https://example.com/increment");
+    	expect(await response.text()).toBe("1");
+    
+    	const kvKey = `${testId}:status`;
+    	await env.KV.put(kvKey, "ready");
+    	expect(await env.KV.get(kvKey)).toBe("ready");
+    
+    	const r2Key = `${testId}/report.txt`;
+    	await env.BUCKET.put(r2Key, "ok");
+    	const object = await env.BUCKET.get(r2Key);
+    	expect(await object?.text()).toBe("ok");
+    });
+
+To clear local storage between tests, await `reset()` in `afterEach()`. Because `reset()` drops D1 tables and migration history, reapply migrations in `beforeEach()`, not just once in `beforeAll()` or a setup file.
+
+This example uses local `DB` and `KV` bindings, plus a `TEST_MIGRATIONS` binding populated with [`readD1Migrations()`](https://developers.cloudflare.com/workers/testing/vitest-integration/configuration/#readd1migrationsmigrationspath). The migrations create an empty `items` table with `id` and `name` columns.
+
+test/reset.test.jsjs
+    
+    
+    import { applyD1Migrations, reset } from "cloudflare:test";
+    import { env } from "cloudflare:workers";
+    import { afterEach, beforeEach, describe, expect, it } from "vitest";
+    
+    describe("local storage reset", { concurrent: false }, () => {
+    	beforeEach(async () => {
+    		await applyD1Migrations(env.DB, env.TEST_MIGRATIONS);
+    	});
+    
+    	afterEach(async () => {
+    		await reset();
+    	});
+    
+    	it("writes to KV and D1", async () => {
+    		await env.KV.put("status", "ready");
+    		await env.DB.prepare("INSERT INTO items (id, name) VALUES (?, ?)")
+    			.bind("1", "first")
+    			.run();
+    
+    		expect(await env.KV.get("status")).toBe("ready");
+    		expect(await env.DB.prepare("SELECT name FROM items").first()).toEqual({
+    			name: "first",
+    		});
+    	});
+    
+    	it("starts with empty KV and a fresh D1 table", async () => {
+    		expect(await env.KV.get("status")).toBeNull();
+    
+    		const { results } = await env.DB.prepare("SELECT * FROM items").all();
+    		expect(results).toHaveLength(0);
+    	});
+    });
+
+test/reset.test.tsts
+    
+    
+    import { applyD1Migrations, reset } from "cloudflare:test";
+    import { env } from "cloudflare:workers";
+    import { afterEach, beforeEach, describe, expect, it } from "vitest";
+    
+    describe("local storage reset", { concurrent: false }, () => {
+    	beforeEach(async () => {
+    		await applyD1Migrations(env.DB, env.TEST_MIGRATIONS);
+    	});
+    
+    	afterEach(async () => {
+    		await reset();
+    	});
+    
+    	it("writes to KV and D1", async () => {
+    		await env.KV.put("status", "ready");
+    		await env.DB.prepare("INSERT INTO items (id, name) VALUES (?, ?)")
+    			.bind("1", "first")
+    			.run();
+    
+    		expect(await env.KV.get("status")).toBe("ready");
+    		expect(await env.DB.prepare("SELECT name FROM items").first()).toEqual({
+    			name: "first",
+    		});
+    	});
+    
+    	it("starts with empty KV and a fresh D1 table", async () => {
+    		expect(await env.KV.get("status")).toBeNull();
+    
+    		const { results } = await env.DB.prepare("SELECT * FROM items").all();
+    		expect(results).toHaveLength(0);
+    	});
+    });
 
 ## Modules
 
@@ -68,7 +267,7 @@ The Wrangler configuration file does not specify either `nodejs_compat` or `node
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-11-13"
+    	"compatibility_date": "2026-12-01"
     	# no nodejs_compat flags here
     }
     
@@ -77,7 +276,7 @@ The Wrangler configuration file does not specify either `nodejs_compat` or `node
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-11-13"
+    compatibility_date = "2026-12-01"
 
 In our `src/index.ts` file, we use the `process` object, which is a Node.js global, unavailable in the Workerd runtime:
     

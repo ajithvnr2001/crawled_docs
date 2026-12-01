@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/hyperdrive/
 title: Overview \u00b7 Cloudflare Hyperdrive docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-21T06:51:29.618992+00:00
+fetched_at: 2026-12-01T18:53:50.248108+00:00
 ---
 
 # Overview · Cloudflare Hyperdrive docs
@@ -16,7 +16,7 @@ fetched_at: 2026-10-21T06:51:29.618992+00:00
 
 # Hyperdrive (Postgres & MySQL)
 
-Last updated Oct 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewExamples PostgreSQL MySQLFeaturesRelated productsMore resources
 
@@ -169,11 +169,7 @@ Learn about Query Caching
 
 [Workers](https://developers.cloudflare.com/workers/)
 
-Build serverless applications and deploy instantly across the globe for exceptional performance, reliability, and scale.
-
-[Pages](https://developers.cloudflare.com/pages/)
-
-Deploy dynamic front-end applications in record time.
+Build full-stack and serverless applications and deploy instantly across the globe for exceptional performance, reliability, and scale.
 
 * * *
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/examples/email-sending/smtp/
 title: Send email over SMTP \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-31T08:10:23.116995+00:00
+fetched_at: 2026-12-01T18:53:54.048942+00:00
 ---
 
 # Send email over SMTP · Cloudflare Email Service docs
@@ -24,7 +24,7 @@ Examples
 
 Send transactional emails over Cloudflare Email Service SMTP using curl, Nodemailer, Python smtplib, or PHPMailer.
 
-Last updated Oct 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites Send an email Send an email Send with an attachment Error handling Send an email Send to multiple recipients Send with an attachment Error handling Send an emailNext steps
 
@@ -167,7 +167,7 @@ A single SMTP session can deliver to up to 50 `RCPT TO` addresses. See [Limits](
 
 ### Error handling
 
-`smtplib` raises subclasses of `smtplib.SMTPException` with the SMTP reply code attached. See [SMTP response codes](https://developers.cloudflare.com/email-service/api/send-emails/smtp/#response-codes) and [Troubleshooting](https://developers.cloudflare.com/email-service/api/send-emails/smtp/#troubleshooting).
+`smtplib` raises subclasses of `smtplib.SMTPException` when an SMTP command fails. Subclasses of `smtplib.SMTPResponseException` (such as `SMTPAuthenticationError` and `SMTPDataError`) attach `.smtp_code` and `.smtp_error`. When the server refuses all recipients during `RCPT TO`, `smtplib` raises `smtplib.SMTPRecipientsRefused` instead. Inspect `.recipients` on that exception to read the `(code, response)` reply for each refused address. Refer to [SMTP response codes](https://developers.cloudflare.com/email-service/api/send-emails/smtp/#response-codes) and [Troubleshooting](https://developers.cloudflare.com/email-service/api/send-emails/smtp/#troubleshooting).
     
     
     try:
@@ -176,6 +176,10 @@ A single SMTP session can deliver to up to 50 `RCPT TO` addresses. See [Limits](
             s.send_message(msg)
     except smtplib.SMTPAuthenticationError as e:
         print(f"Auth failed: {e.smtp_code} {e.smtp_error!r}")
+    except smtplib.SMTPRecipientsRefused as e:
+        for recipient, (code, response) in e.recipients.items():
+            message = response.decode("utf-8", errors="replace")
+            print(f"Recipient refused ({recipient}): {code} {message}")
     except smtplib.SMTPResponseException as e:
         print(f"SMTP error: {e.smtp_code} {e.smtp_error!r}")
 

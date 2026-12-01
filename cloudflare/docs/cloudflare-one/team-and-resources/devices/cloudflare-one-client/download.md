@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/download/
 title: Download Cloudflare One Client stable releases \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:10:01.367164+00:00
+fetched_at: 2026-12-01T18:53:40.285692+00:00
 ---
 
 # Download Cloudflare One Client stable releases · Cloudflare One docs
@@ -22,7 +22,7 @@ Team and resources[Devices](https://developers.cloudflare.com/cloudflare-one/tea
 
 # Download Cloudflare One Client stable releases
 
-Last updated Sep 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/download/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWindowsmacOSLinuxiOSAndroidChromeOS
 
@@ -54,6 +54,109 @@ For more details on Cloudflare One Client support timelines and end-of-life (EOL
 
 
 Latest release
+
+**Version:** Windows 2026.9.3927.0**Date:** 2026-11-30**Size:** 68.6 MB
+
+[ Download ](https://downloads.cloudflareclient.com/v1/download/windows/version/2026.9.3927.0)
+
+#### Release notes
+
+This release includes the following highlights:
+
+  * Added automatic endpoint selection for Global Acceleration. When Global Acceleration is enabled for an organization, the client connects to the Global Acceleration endpoints while the device is in the acceleration region and to the standard anycast endpoints otherwise, and reconnects when a network change moves the device between them without requiring action from the user. The Connectivity page shows which tunnel and API endpoints are in use, and users who are allowed to override the selection can choose endpoints in Settings.
+  * Added protection against unauthorized modification or uninstallation of the Cloudflare One Client. When enabled, the user will be asked to provide an administrator-generated code when trying to uninstall the client, which will otherwise be blocked. When uninstall protection is enabled, users, including local device administrators, can no longer stop the client service. Rejected attempts to authorize an uninstall with a code or token are urgently reported to Cloudflare (accepted attempts are logged opportunistically without blocking what may be an urgent break-glass uninstallation). See [Uninstall protection](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/settings/uninstall-protection/).
+  * Added a Diagnostics page to the client that shows the connection status and health, live tunnel and device metrics, network details, and the results of DEX tests in one place. Users can run a speed test from the page that compares performance inside and outside the tunnel while the client is connected using single-connection saturation (just like [our speed test](https://speed.cloudflare.com) page does). The Troubleshooting tools button collects a full warp-diag bundle, or runs a captive portal test that briefly reconnects Wi-Fi, and saves the result to the Desktop, so users no longer need to run warp-diag from a terminal.
+  * The client now shows a banner when the network limits the tunnel MTU to a degraded or critically low value. The banner clears when the MTU recovers or the client disconnects.
+
+
+
+**Additional changes and improvements**
+
+  * The client now applies tunnel MTUs between 1147 and 1199 bytes measured by Path MTU Discovery. Previously the client ignored these values and kept a larger MTU, which could drop larger packets on networks such as mobile hotspots while the client showed as connected. See [Path MTU Discovery](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/path-mtu-discovery/).
+  * When Path MTU Discovery is enabled, the client now accepts larger packets from Cloudflare instead of limiting them to the size it uses for its own outbound packets.
+  * When Path MTU Discovery measures an IPv6 path MTU below 1280 bytes, the client now reconnects over IPv4 and keeps preferring IPv4 until the network changes. Previously the client could stay on a smaller tunnel MTU over IPv6 on networks where IPv4 supports larger packets.
+  * Access reauthentication requests now trust certificates in the operating system's certificate store, so reauthentication works on networks that perform TLS inspection.
+  * For Zero Trust deployments, the client now records a traceroute of the network path outside the tunnel when the tunnel degrades or fails to connect. warp-diag includes the same trace.
+  * warp-diag now includes redacted copies of the deployed MDM files and the names, but not the values, of stored registration secrets. It reports a QUIC path MTU only when one was measured.
+  * Added the MDM parameters mdm_file_debounce_secs (1–60) and mdm_file_unavailable_debounce_secs (0–300), which set how long the client waits before applying a changed MDM file and before acting on a missing or unreadable one. See [Parameters](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/parameters/#mdm_file_debounce_secs).
+  * Added the MDM parameters managed_network_probe_interval_secs (30–300, default 30) and managed_network_probe_count (0 disables probing, 1–10, or -1 to keep probing until a managed network is found; default 1). After a registration or network change finds no managed network, the client now rechecks, so a device doesn't stay on the default profile because of a transient connection failure. Set the count to 0 to keep the previous behavior. See [Managed networks](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/managed-networks/) and [`managed_network_probe_count`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/parameters/#managed_network_probe_count).
+  * Added the `multicast` network policy and MDM setting (`allow` or `drop`, default `drop`). When set to `allow`, the client sends traffic for multicast addresses through the tunnel instead of dropping it, for legacy products and networks that use multicast ranges for other traffic.
+  * Added the MDM parameter `persistent_tunnel_device` (`true` or `false`, default `false`). When set to `true`, the client keeps its tunnel adapter and routes between connections instead of recreating them, which reduces CPU usage by the Windows network services WcmSvc and netprofm on devices with large split tunnel configurations.
+  * Increased the buffer size on the client’s network interface to significantly increase throughput in most cases.
+  * In proxy mode for Zero Trust, the client now sends hostnames from HTTP/HTTPS and SOCKS5 requests to Cloudflare for resolution instead of resolving them on the device. See [Local proxy mode](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/modes/#local-proxy-mode).
+  * The Connectivity page now shows the IPv4 and IPv6 addresses assigned to the tunnel while the client is connected.
+  * The Profile tab now shows the device's registration ID and, for Zero Trust, its device profile ID, which users can copy when contacting support. The connection type and interface IP previously shown there are available on the Diagnostics page.
+  * When the app cannot reach the client service, the home screen now says why (service not running, not accepting connections, not responding, or connection dropped and reconnecting). It shows an error code and a Learn more link instead of "IPC error".
+  * The client now shows a notification when an administrator removes the user's selected virtual network, and shows a specific message when the user selects a virtual network that is no longer available. See [VNET availability](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/settings/#vnet-availability).
+  * The virtual network list in the client now picks up virtual networks that an administrator adds, renames, or removes the next time the client window is opened. Running `warp-cli vnet` shows the current list.
+  * Added Swahili (sw-KE) to the client's supported languages.
+  * The consumer client home screen now shows when the connection is post-quantum encrypted.
+  * `warp-cli target list` now accepts `--hostname` to filter targets by one or more comma-separated hostnames.
+  * DEX HTTP tests now send a default User-Agent that identifies the Cloudflare One Client when the test does not configure one.
+  * Reduced CPU usage by the Windows Capability Access Manager service (camsvc) caused by the client's Wi-Fi queries.
+  * Reduced the client UI's memory usage.
+  * The client UI no longer starts WMIC or PowerShell processes to collect memory information for crash reports.
+  * Fixed installs failing with error 1603 on devices with Windows App Control (WDAC) policies, because some files inside the installer's custom actions were not signed. All components of the installer are now signed.
+  * Fixed the installer asking the user to close running applications during an upgrade, downgrade or uninstall because other programs loaded the client's Visual C++ runtime libraries through the system PATH. The client now loads these libraries from a private folder so that closing other applications is unnecessary.
+  * Fixed reinstalling the same version of the client from its MSI removing the updater service, which stopped the client from updating.
+  * Fixed the client window appearing blank or white after an upgrade, at sign-in, after waking from sleep, or after a display change.
+  * Fixed the client UI freezing and no longer showing status updates after the device woke from sleep.
+  * Fixed the client UI looking for one of its libraries in a directory that standard users can create before looking in the installation directory.
+  * Fixed a local user being able to crash the client service by sending a crafted query to the local DNS resolver.
+  * Fixed the client service restarting when a firewall update for captive portal detection stalled while the device was asleep.
+  * Fixed the client service leaking handles to processes after they exited, which could leave those processes listed as running.
+  * Fixed the client failing to connect when IPv6 was disabled on the tunnel adapter, for example by a script that removes the IPv6 binding from every network adapter. The client now connects over IPv4 only when IPv6 is disabled on the tunnel adapter (which isn’t recommended).
+  * Fixed the client getting stuck in a disconnected state on Windows on Arm devices because leftover tunnel adapters were not removed.
+  * Fixed Windows resetting the Wi-Fi adapter after sign-in or a Wi-Fi restart when the client's firewall rules in Exclude split tunnel mode blocked Windows network connectivity checks. The client now allows those checks.
+  * Fixed the client missing some network configuration changes after the first change was detected.
+  * Fixed the client being unable to connect after an upgrade, downgrade, and upgrade that switched between consumer and Zero Trust registrations. The client now clears the mismatched registration so the user can register again.
+  * Fixed the client continuing to use the previous tunnel protocol after a key rotation for a protocol change failed. The client now retries the rotation the next time it connects.
+  * Fixed service token enrollment failing when it ran shortly after the service token was created. The client now retries while the new token becomes available.
+  * Fixed the client reconnecting repeatedly when Global Acceleration automatic endpoint selection was enabled on devices in the acceleration region, including devices using Exclude split tunnel mode, and fixed the client keeping its previous data center after the selected endpoints changed.
+  * Fixed a hostname-based split tunnel entry not taking effect until the next reconnect after its firewall rule failed to apply.
+  * Fixed the client service failing to start when a split tunnel address in mdm.xml had no prefix length. A bare IP address is now treated as a single host.
+  * Fixed the client applying no settings from mdm.xml when the file contained a single malformed element. The client now skips the malformed element with a warning and applies the rest of the file. The copy of mdm.xml in warp-diag now shows the file exactly as written, so it matches what the client parsed.
+  * Fixed `warp-cli dns fallback add` accepting an empty domain, which sent all DNS queries to the local resolver instead of Gateway. Fallback domain and split tunnel entries are now normalized, so removing an entry matches regardless of case or a trailing dot.
+  * Fixed the DNS proxy caching answers for longer than the TTL of a CNAME record in the chain.
+  * Fixed `warp-cli registration license` reporting an error on slow networks even though the license was applied, which left the client registered to a WARP+ account it did not recognize.
+  * Fixed `warp-cli debug network` showing an all-zero interface GUID.
+  * Fixed the client reconnecting repeatedly on devices connected to more than one network when a change in Wi-Fi link speed changed the interface's metric. The client ranked network interfaces by interface metric alone, so the change looked like a new primary interface even though Windows kept using the same one. The client now ranks interfaces by the default route metric plus the interface metric, the same values Windows uses to pick a route.
+  * Fixed Digital Experience Monitoring (DEX) results being reported with timestamps offset from the actual time after the system clock was corrected.
+
+
+
+**Known issues**
+
+  * A Windows DNS client regression may cause connectivity check failures on systems containing large hosts files. While our client includes a mitigation for this issue, users may still experience reduced DNS performance and connectivity check failures.
+
+
+
+For Zero Trust documentation, see: <https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/>  
+For Consumer documentation, see: <https://developers.cloudflare.com/warp-client/>
+
+Previous version history (17)
+
+Windows 2026.8.2115.0
+
+**Version:** Windows 2026.8.2115.0**Date:** 2026-10-20**Size:** 60.1 MB
+
+[ Download ](https://downloads.cloudflareclient.com/v1/download/windows/version/2026.8.2115.0)
+
+#### Release notes
+
+This hotfix addresses an issue building trusted certificate chains.
+
+Windows 2026.8.2110.0
+
+**Version:** Windows 2026.8.2110.0**Date:** 2026-10-12**Size:** 60.1 MB
+
+[ Download ](https://downloads.cloudflareclient.com/v1/download/windows/version/2026.8.2110.0)
+
+#### Release notes
+
+This hotfix resolves an issue where the client could repeatedly disconnect and reconnect when a split tunnel configuration with hostname-based entries failed to apply.
+
+Windows 2026.8.2100.0
 
 **Version:** Windows 2026.8.2100.0**Date:** 2026-10-07**Size:** 60.2 MB
 
@@ -103,7 +206,15 @@ This release includes the following highlights:
 
 
 
-Previous version history (12)
+Windows 2026.7.1384.0
+
+**Version:** Windows 2026.7.1384.0**Date:** 2026-10-21**Size:** 59.4 MB
+
+[ Download ](https://downloads.cloudflareclient.com/v1/download/windows/version/2026.7.1384.0)
+
+#### Release notes
+
+This hotfix addresses an issue building trusted certificate chains.
 
 Windows 2026.7.1376.0
 
@@ -149,6 +260,16 @@ This release introduces multiple features from our previous beta release into st
 
 
 
+Windows 2026.6.906.0
+
+**Version:** Windows 2026.6.906.0**Date:** 2026-11-09**Size:** 60.6 MB
+
+[ Download ](https://downloads.cloudflareclient.com/v1/download/windows/version/2026.6.906.0)
+
+#### Release notes
+
+This hotfix addresses an issue building trusted certificate chains.
+
 Windows 2026.6.905.0
 
 **Version:** Windows 2026.6.905.0**Date:** 2026-08-10**Size:** 59.1 MB
@@ -189,7 +310,7 @@ Windows 2026.6.822.0
 
 This release introduces multiple features from our previous beta release into stable release, including:
 
-  * The client now applies DNS search suffixes configured in your [device profile](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/device-profiles) / [network policy](https://developers.cloudflare.com/cloudflare-one/traffic-policies/network-policies). Administrators can push a list of DNS search domains that the client appends to single-label queries, alongside any system-configured suffixes. See [DNS search suffixes](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/settings/#dns-search-suffixes) for details.
+  * The client now applies DNS search suffixes configured in your [device profile](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/device-profiles) / [network policy](https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies). Administrators can push a list of DNS search domains that the client appends to single-label queries, alongside any system-configured suffixes. See [DNS search suffixes](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/settings/#dns-search-suffixes) for details.
   * Added mandatory authentication. When enabled via MDM, the Cloudflare One Client blocks all Internet traffic from the moment the machine boots until the user authenticates, closing the visibility gap on newly deployed devices. See the [announcement blog](https://blog.cloudflare.com/mandatory-authentication-mfa/) and [documentation](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/windows-no-auth-no-internet/) for details.
   * Upgraded security of device registration to be hardware-backed. Registration tokens can now be generated in the TPM (with TPM 2.0+) whenever it is available to provide stronger protection against device impersonation. See [Hardware-backed registration](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/hardware-backed-registration/) for details.
   * Added a local-file signal source for Emergency Disconnect. In addition to the existing HTTPS polling mechanism, administrators can now configure WARP to monitor for a file on disk; the presence of the file triggers an emergency disconnect even if both Cloudflare and your own infrastructure are unreachable. Either signal being asserted triggers disconnect; both must be cleared for normal operation to resume.
@@ -203,7 +324,7 @@ This release introduces multiple features from our previous beta release into st
 **Additional Changes and improvements**
 
   * Starting with 2026.6.822.0, the client unifies all API requests under the `api.devices.cloudflare.com` SNI, where previously both `zero-trust-client.cloudflareclient.com` and `notifications.cloudflareclient.com` were used. Review [Cloudflare One Client with firewall](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/firewall/) to ensure systems that rely on SNI inspection do not block the API traffic. The behavior of previous client versions is unaffected.
-  * Client Certificate device-posture checks now support template variables (e.g. `${serial_number}`, `${device_uuid}`) in the Subject Alternative Name field. Previously only the Common Name field accepted variables, which broke posture rules that pinned identity to a SAN entry.
+  * Client Certificate device-posture checks now support template variables (e.g. `${serial_number}`, `${hostname}`) in the Subject Alternative Name field. Previously only the Common Name field accepted variables, which broke posture rules that pinned identity to a SAN entry.
   * Improved accessibility by using high contrast colors and more defined color boundaries when high contrast is enabled in Windows Accessibility settings.
   * Path MTU Discovery (PMTUD) is now enabled by default.
   * The UseWebView2 registry value (HKLM\SOFTWARE\Cloudflare\CloudflareWARP\UseWebView2 = y) is once again honored by the new GUI for authentication, so administrators who prefer the embedded WebView2 browser for sign-in can opt back in. This setting was effectively ignored in the previous release; the default browser was always used. This key is now also honored for re-authentications.
@@ -231,6 +352,16 @@ This release introduces multiple features from our previous beta release into st
   * Windows ARM may prompt the user to close running applications while trying to install this version. Simply click "Ok" with the default highlighted option.
 
 
+
+Windows 2026.4.1391.0
+
+**Version:** Windows 2026.4.1391.0**Date:** 2026-11-10**Size:** 52.2 MB
+
+[ Download ](https://downloads.cloudflareclient.com/v1/download/windows/version/2026.4.1391.0)
+
+#### Release notes
+
+This hotfix addresses an issue building trusted certificate chains.
 
 Windows 2026.4.1390.0
 
@@ -431,46 +562,6 @@ To work around this issue, reconnect the WARP client by toggling off and back on
 
 
 
-Windows 2025.9.558.0
-
-**Version:** Windows 2025.9.558.0**Date:** 2025-11-11**Size:** 136 MB
-
-[ Download ](https://downloads.cloudflareclient.com/v1/download/windows/version/2025.9.558.0)
-
-#### Release notes
-
-This release contains minor fixes, improvements, and new features including [Path Maximum Transmission Unit Discovery (PMTUD)](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/path-mtu-discovery/#enable-path-mtu-discovery). When PMTUD is enabled, the client will dynamically adjust packet sizing to optimize connection performance. There is also a new connection status message in the GUI to inform users that the local network connection may be unstable. This will make it easier to diagnose connectivity issues.
-
-**Changes and improvements**
-
-  * Fixed an inconsistency with [Global WARP override](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/settings/#disconnect-warp-on-all-devices) settings in multi-user environments when switching between users.
-  * The GUI now displays the health of the tunnel and DNS connections by showing a connection status message when the network may be unstable. This will make it easier to diagnose connectivity issues.
-  * Fixed an issue where deleting a registration was erroneously reported as having failed.
-  * Path Maximum Transmission Unit Discovery (PMTUD) may now be used to discover the effective MTU of the connection. This allows the WARP client to improve connectivity optimized for each network. PMTUD is disabled by default. To enable it, refer to the [PMTUD documentation](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/path-mtu-discovery/#enable-path-mtu-discovery).
-  * Improvements for the [OS version](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/warp-client-checks/os-version/) WARP client check. Windows Updated Build Revision (UBR) numbers can now be checked by the client to ensure devices have required security patches and features installed.
-  * The WARP client now supports Windows 11 ARM-based machines. For information on known limitations, refer to the [Known limitations page](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/troubleshooting/known-limitations/#cloudflare-one-client-disconnected-on-windows-arm).
-
-
-
-**Known issues**
-
-  * For Windows 11 24H2 users, Microsoft has confirmed a regression that may lead to performance issues like mouse lag, audio cracking, or other slowdowns. Cloudflare recommends users experiencing these issues upgrade to a minimum [Windows 11 24H2 KB5062553](https://support.microsoft.com/en-us/topic/july-8-2025-kb5062553-os-build-26100-4652-523e69cb-051b-43c6-8376-6a76d6caeefd) or higher for resolution.
-
-  * Devices using WARP client 2025.4.929.0 and up may experience Local Domain Fallback failures if a fallback server has not been configured. To configure a fallback server, refer to [Route traffic to fallback server](https://developers.cloudflare.com/cloudflare-one/connections/connect-devices/cloudflare-one-client/configure/route-traffic/local-domains/#route-traffic-to-fallback-server).
-
-  * Devices with KB5055523 installed may receive a warning about `Win32/ClickFix.ABA` being present in the installer. To resolve this false positive, update Microsoft Security Intelligence to [version 1.429.19.0](https://www.microsoft.com/en-us/wdsi/definitions/antimalware-definition-release-notes?requestVersion=1.429.19.0) or later.
-
-  * DNS resolution may be broken when the following conditions are all true:
-
-    * WARP is in Secure Web Gateway without DNS filtering (tunnel-only) mode.
-    * A custom DNS server address is configured on the primary network adapter.
-    * The custom DNS server address on the primary network adapter is changed while WARP is connected.
-
-To work around this issue, reconnect the WARP client by toggling off and back on.
-
-
-
-
 ## macOS
 
 [Download latest stable release](https://downloads.cloudflareclient.com/v1/download/macos/ga)
@@ -494,6 +585,97 @@ All supported Mac models meet the CPU and RAM requirements, so only disk space m
 
 
 Latest release
+
+**Version:** macOS 2026.9.3927.0**Date:** 2026-11-30**Size:** 179 MB
+
+[ Download ](https://downloads.cloudflareclient.com/v1/download/macos/version/2026.9.3927.0)
+
+#### Release notes
+
+This release includes the following highlights:
+
+  * macOS 15.0 is now the minimum supported version. This release does not run on macOS 14.
+  * Added automatic endpoint selection for Global Acceleration. When Global Acceleration is enabled for an organization, the client connects to the Global Acceleration endpoints while the device is in the acceleration region and to the standard anycast endpoints otherwise, and reconnects when a network change moves the device between them without requiring action from the user. The Connectivity page shows which tunnel and API endpoints are in use, and users who are allowed to override the selection can choose endpoints in Settings.
+  * Added a Diagnostics page to the client that shows the connection status and health, live tunnel and device metrics, network details and the results of DEX tests in one place. Users can run a speed test from the page that compares performance inside and outside the tunnel while the client is connected using single-connection saturation (just like [our speed test](https://speed.cloudflare.com) page does). The Troubleshooting tools button collects a full warp-diag bundle, or runs a captive portal test that briefly reconnects Wi-Fi, and saves the result to the Desktop, so users no longer need to run warp-diag from a terminal.
+  * The client now shows a banner when the network limits the tunnel MTU to a degraded or critically low value. The banner clears when the MTU recovers or the client disconnects.
+  * Added a new option for the client to establish tunnel connectivity using Apple’s NetworkExtension framework. This modernizes the client’s integration with Apple platforms without sacrificing existing split tunneling, local domain fallback, or other features affecting what traffic goes into the tunnel. This generally requires user approval; read more about how to do a silent rollout in our [docs](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/macos-network-extension/).
+
+
+
+**Additional changes and improvements**
+
+  * The client now applies tunnel MTUs between 1147 and 1199 bytes measured by Path MTU Discovery. Previously the client ignored these values and kept a larger MTU, which could drop larger packets on networks such as mobile hotspots while the client showed as connected. See [Path MTU Discovery](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/path-mtu-discovery/).
+  * When Path MTU Discovery is enabled, the client now accepts larger packets from Cloudflare instead of limiting them to the size it uses for its own outbound packets.
+  * When Path MTU Discovery measures an IPv6 path MTU below 1280 bytes, the client now reconnects over IPv4 and keeps preferring IPv4 until the network changes. Previously the client could stay on a smaller tunnel MTU over IPv6 on networks where IPv4 supports larger packets.
+  * warp-diag now includes the rules and counters of every pf anchor and two samples of pf statistics taken five seconds apart, and the client logs how long each firewall update takes.
+  * Access reauthentication requests now trust certificates in the operating system's certificate store, so reauthentication works on networks that perform TLS inspection.
+  * For Zero Trust deployments, the client now records a traceroute of the network path outside the tunnel when the tunnel degrades or fails to connect. warp-diag includes the same trace.
+  * warp-diag now includes redacted copies of the deployed MDM files and reports a QUIC path MTU only when one was measured.
+  * Added the MDM parameters managed_network_probe_interval_secs (30–300, default 30) and managed_network_probe_count (0 disables probing, 1–10, or -1 to keep probing until a managed network is found; default 1). After a registration or network change finds no managed network, the client now rechecks, so a device doesn't stay on the default profile because of a transient connection failure. Set the count to 0 to keep the previous behavior. See [Managed networks](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/managed-networks/) and [`managed_network_probe_count`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/parameters/#managed_network_probe_count).
+  * Added the `multicast` network policy and MDM setting (`allow` or `drop`, default `drop`). When set to `allow`, the client sends traffic for multicast addresses through the tunnel instead of dropping it, for legacy products and networks that use multicast ranges for other traffic.
+  * In proxy mode for Zero Trust, the client now sends hostnames from HTTP/HTTPS and SOCKS5 requests to Cloudflare for resolution, instead of resolving them on the device. See [Local proxy mode](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/modes/#local-proxy-mode).
+  * The Connectivity page now shows the IPv4 and IPv6 addresses assigned to the tunnel while the client is connected.
+  * The Profile tab now shows the device's registration ID and, for Zero Trust, its device profile ID, which users can copy when contacting support. The connection type and interface IP previously shown there are available on the Diagnostics page.
+  * When the app cannot reach the client service, the home screen now says why (service not running, not accepting connections, not responding, or connection dropped and reconnecting). It shows an error code and a Learn more link instead of "IPC error".
+  * The client now shows a notification when an administrator removes the user's selected virtual network, and shows a specific message when the user selects a virtual network that is no longer available. See [VNET availability](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/settings/#vnet-availability).
+  * The virtual network list in the client now picks up virtual networks that an administrator adds, renames or removes the next time the client window is opened. Running `warp-cli vnet` shows the current list.
+  * Added Swahili (sw-KE) to the client's supported languages.
+  * The consumer client home screen now shows when the connection is post-quantum encrypted.
+  * `warp-cli target list` now accepts `--hostname` to filter targets by one or more comma-separated hostnames.
+  * DEX HTTP tests now send a default User-Agent that identifies the Cloudflare One Client when the test does not configure one.
+  * The client's background services now start only when their binaries are signed by Cloudflare, so replacing the application bundle cannot run other code with the services' privileges.
+  * Reduced the client UI's memory usage on the home screen.
+  * Fixed a managed registration being removed when the MDM configuration file was briefly missing or unreadable. The client now keeps the last applied policy for 20 seconds after the file becomes unavailable. The new MDM parameters mdm_file_debounce_secs (1–60) and mdm_file_unavailable_debounce_secs (0–300) change how long the client waits before applying a changed file and before acting on a missing one. See [Parameters](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/parameters/#mdm_file_debounce_secs).
+  * Fixed an upgrade sometimes leaving the client without a running service when the previous service was slow to stop. The installer now waits up to 10 seconds for the old service to be removed before starting the new one.
+  * Fixed the client UI not showing onboarding on first launch while a notification permission request was pending.
+  * Fixed the client UI crashing when the Mac woke from sleep or a display configuration changed.
+  * Fixed the client UI freezing and no longer showing status updates after the Mac woke from sleep.
+  * Fixed DNS queries failing for a short time after the Mac woke from sleep. The client now replaces stale connections to the DNS resolver during its wake connectivity check.
+  * Fixed the client continuing to use the previous tunnel protocol after a key rotation for a protocol change failed. The client now retries the rotation the next time it connects.
+  * Fixed service token enrollment failing when it ran shortly after the service token was created. The client now retries while the new token becomes available.
+  * Fixed the client reconnecting repeatedly when Global Acceleration automatic endpoint selection was enabled on devices in the acceleration region, including devices using Exclude split tunnel mode, and fixed the client keeping its previous data center after the selected endpoints changed.
+  * Fixed a hostname-based split tunnel entry not taking effect until the next reconnect after its firewall rule failed to apply.
+  * Fixed split tunnel updates for hostname-based entries failing when the client tried to remove a route that macOS had not installed.
+  * Fixed `warp-cli dns fallback add` accepting an empty domain, which sent all DNS queries to the local resolver instead of Gateway. Fallback domain and split tunnel entries are now normalized, so removing an entry matches regardless of case or a trailing dot.
+  * Fixed the DNS proxy caching answers for longer than the TTL of a CNAME record in the chain.
+  * Fixed `warp-cli registration license` reporting an error on slow networks even though the license was applied, which left the client registered to a WARP+ account it did not recognize.
+  * Fixed Digital Experience Monitoring (DEX) results being reported with timestamps offset from the actual time after the system clock was corrected.
+  * Fixed the OS version detail stored for a device keeping an outdated value, including the text "Usage: sw_vers…" reported by client versions 2023.5.587.1 through 2024.12.760.0. The client now clears the value the next time it connects.
+
+
+
+**Known issues**
+
+  * None
+
+
+
+For Zero Trust documentation, see: <https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/>  
+For Consumer documentation, see: <https://developers.cloudflare.com/warp-client/>
+
+Previous version history (15)
+
+macOS 2026.8.2115.0
+
+**Version:** macOS 2026.8.2115.0**Date:** 2026-10-20**Size:** 166 MB
+
+[ Download ](https://downloads.cloudflareclient.com/v1/download/macos/version/2026.8.2115.0)
+
+#### Release notes
+
+This hotfix addresses an issue building trusted certificate chains.
+
+macOS 2026.8.2110.0
+
+**Version:** macOS 2026.8.2110.0**Date:** 2026-10-12**Size:** 166 MB
+
+[ Download ](https://downloads.cloudflareclient.com/v1/download/macos/version/2026.8.2110.0)
+
+#### Release notes
+
+This hotfix resolves an issue where the client could repeatedly disconnect and reconnect when a split tunnel configuration with hostname-based entries failed to apply.
+
+macOS 2026.8.2100.0
 
 **Version:** macOS 2026.8.2100.0**Date:** 2026-10-07**Size:** 166 MB
 
@@ -539,7 +721,15 @@ This release includes the following highlights:
 
 
 
-Previous version history (10)
+macOS 2026.7.1384.0
+
+**Version:** macOS 2026.7.1384.0**Date:** 2026-10-21**Size:** 153 MB
+
+[ Download ](https://downloads.cloudflareclient.com/v1/download/macos/version/2026.7.1384.0)
+
+#### Release notes
+
+This hotfix addresses an issue building trusted certificate chains.
 
 macOS 2026.7.1376.0
 
@@ -583,6 +773,16 @@ This release introduces multiple features from our previous beta release into st
 
 
 
+macOS 2026.6.906.0
+
+**Version:** macOS 2026.6.906.0**Date:** 2026-11-09**Size:** 150 MB
+
+[ Download ](https://downloads.cloudflareclient.com/v1/download/macos/version/2026.6.906.0)
+
+#### Release notes
+
+This hotfix addresses an issue building trusted certificate chains.
+
 macOS 2026.6.880.0
 
 **Version:** macOS 2026.6.880.0**Date:** 2026-07-21**Size:** 152 MB
@@ -603,7 +803,7 @@ macOS 2026.6.822.0
 
 This release introduces multiple features from our previous beta release into stable release, including:
 
-  * The client now applies DNS search suffixes configured in your [device profile](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/device-profiles) / [network policy](https://developers.cloudflare.com/cloudflare-one/traffic-policies/network-policies). Administrators can push a list of DNS search domains that the client appends to single-label queries, alongside any system-configured suffixes. See [DNS search suffixes](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/settings/#dns-search-suffixes) for details.
+  * The client now applies DNS search suffixes configured in your [device profile](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/device-profiles) / [network policy](https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies). Administrators can push a list of DNS search domains that the client appends to single-label queries, alongside any system-configured suffixes. See [DNS search suffixes](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/settings/#dns-search-suffixes) for details.
   * Upgraded security of device registration to be hardware-backed. Registration tokens can now be generated in the Secure Enclave whenever available to provide stronger protection against device impersonation. See [Hardware-backed registration](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/hardware-backed-registration/) for details.
   * Added a local-file signal source for Emergency Disconnect. In addition to the existing HTTPS polling mechanism, administrators can now configure WARP to monitor for a file on disk; the presence of the file triggers an emergency disconnect even if both Cloudflare and your own infrastructure are unreachable. Either signal being asserted triggers disconnect; both must be cleared for normal operation to resume.
   * Added new warp-cli debug commands for interactive connection diagnosis. See [Extra debug logging](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/troubleshooting/diagnostic-logs/#extra-debug-logging) for details.
@@ -616,7 +816,7 @@ This release introduces multiple features from our previous beta release into st
 **Additional Changes and improvements**
 
   * Starting with 2026.6.822.0, the client unifies all API requests under the `api.devices.cloudflare.com` SNI, where previously both `zero-trust-client.cloudflareclient.com` and `notifications.cloudflareclient.com` were used. Review [Cloudflare One Client with firewall](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/firewall/) to ensure systems that rely on SNI inspection do not block the API traffic. The behavior of previous client versions is unaffected.
-  * Client Certificate device-posture checks now support template variables (e.g. `${serial_number}`, `${device_uuid}`) in the Subject Alternative Name field. Previously only the Common Name field accepted variables, which broke posture rules that pinned identity to a SAN entry.
+  * Client Certificate device-posture checks now support template variables (e.g. `${serial_number}`, `${hostname}`) in the Subject Alternative Name field. Previously only the Common Name field accepted variables, which broke posture rules that pinned identity to a SAN entry.
   * Improved accessibility by using high contrast colors and more defined color boundaries when high contrast is enabled in the macOS Display settings.
   * Path MTU Discovery (PMTUD) is now enabled by default.
   * Fixed the in-client captive-portal browser rendering a blank "Success" page on some airline Wi-Fi networks. The browser now more consistently loads the airline's real portal page so users can complete sign-in from inside the client instead of having to open a separate browser.
@@ -640,6 +840,16 @@ This release introduces multiple features from our previous beta release into st
   * When deploying with Microsoft Intune, the client may be repeatedly reinstalled because Intune adds the client's embedded framework bundles to its install-detection list, and those frameworks cannot be detected as installed on their own. See [Repeated reinstalls on macOS with Microsoft Intune](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/troubleshooting/known-limitations/#repeated-reinstalls-on-macos-with-microsoft-intune) for the workaround.
 
 
+
+macOS 2026.4.1391.0
+
+**Version:** macOS 2026.4.1391.0**Date:** 2026-11-10**Size:** 129 MB
+
+[ Download ](https://downloads.cloudflareclient.com/v1/download/macos/version/2026.4.1391.0)
+
+#### Release notes
+
+This hotfix addresses an issue building trusted certificate chains.
 
 macOS 2026.4.1390.0
 
@@ -761,31 +971,22 @@ This release contains minor fixes, improvements, and new features, including the
 
 
 
-macOS 2025.9.558.0
-
-**Version:** macOS 2025.9.558.0**Date:** 2025-11-11**Size:** 111 MB
-
-[ Download ](https://downloads.cloudflareclient.com/v1/download/macos/version/2025.9.558.0)
-
-#### Release notes
-
-This release contains minor fixes, improvements, and new features including [Path Maximum Transmission Unit Discovery (PMTUD)](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/path-mtu-discovery/#enable-path-mtu-discovery). When PMTUD is enabled, the client will dynamically adjust packet sizing to optimize connection performance. There is also a new connection status message in the GUI to inform users that the local network connection may be unstable. This will make it easier to diagnose connectivity issues.
-
-**Changes and improvements**
-
-  * The GUI now displays the health of the tunnel and DNS connections by showing a connection status message when the network may be unstable. This will make it easier to diagnose connectivity issues.
-  * Fixed an issue where deleting a registration was erroneously reported as having failed.
-  * Path Maximum Transmission Unit Discovery (PMTUD) may now be used to discover the effective MTU of the connection. This allows the WARP client to improve connectivity optimized for each network. PMTUD is disabled by default. To enable it, refer to the [PMTUD documentation](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/path-mtu-discovery/#enable-path-mtu-discovery).
-
-
-
-**Known issues**
-
-  * Devices using WARP client 2025.4.929.0 and up may experience Local Domain Fallback failures if a fallback server has not been configured. To configure a fallback server, refer to [Route traffic to fallback server](https://developers.cloudflare.com/cloudflare-one/connections/connect-devices/cloudflare-one-client/configure/route-traffic/local-domains/#route-traffic-to-fallback-server).
-
-
-
 ## Linux
+
+The Cloudflare One Client for Linux is available as two packages:
+
+Package | Graphical interface | Recommended for  
+---|---|---  
+`cloudflare-warp` | Yes | Desktops and laptops  
+`cloudflare-mesh` | No | Servers and headless devices  
+  
+The `cloudflare-mesh` package is available in version 2026.9 and later. You cannot install both packages on the same device. If you switch from one package to the other, you may need to enroll the device again.
+
+Install from the package repository
+
+Cloudflare recommends that you install the client from the [package repository ↗︎](https://pkg.cloudflareclient.com/) instead of downloading a package file. Your package manager verifies each package, installs its dependencies, and delivers new releases with your regular system updates.
+
+Download a package file only when the device cannot reach the repository, or when you distribute the package with your own tooling.
 
 [Package repository](https://pkg.cloudflareclient.com/)
 
@@ -801,16 +1002,107 @@ This release contains minor fixes, improvements, and new features including [Pat
   
 ## Footnotes
 
-  1. On RHEL 9 and later, enable the [Extra Packages for Enterprise Linux (EPEL) ↗︎](https://docs.fedoraproject.org/en-US/epel/) repository (`sudo dnf install epel-release`) before installing `cloudflare-warp`. EPEL provides dependencies required by the client UI. ↩
+  1. On RHEL 9 and later, enable the [Extra Packages for Enterprise Linux (EPEL) ↗︎](https://docs.fedoraproject.org/en-US/epel/) repository before installing `cloudflare-warp`. EPEL provides dependencies required by the client UI. For the RHEL commands, refer to [Getting started with EPEL ↗︎](https://docs.fedoraproject.org/en-US/epel/getting-started/). The `cloudflare-mesh` package has no graphical interface and does not require EPEL. ↩
 
   2. Minimum 1281 bytes with [Path MTU Discovery](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/path-mtu-discovery/) ↩
 
 
 
 
+To download a package file, select the package and your Linux distribution in a release, then select **Download**. Releases earlier than 2026.9 only include `cloudflare-warp`.
+
 Latest release
 
-**Version:** Linux 2026.8.2100.0**Date:** 2026-10-07**Size:** 77.2 MB
+**Version:** Linux 2026.9.3927.0**Date:** 2026-11-30**Size:** 84.3 MB
+
+cloudflare-warpcloudflare-mesh
+
+AlmaLinux / RHEL 10 (arm64)AlmaLinux / RHEL 10 (x86-64)AlmaLinux / RHEL 9 (arm64)AlmaLinux / RHEL 9 (x86-64)Debian 12 (arm64)Debian 12 (x86-64)Debian 13 (arm64)Debian 13 (x86-64)Fedora 43 (arm64)Fedora 43 (x86-64)Fedora 44 (arm64)Fedora 44 (x86-64)Ubuntu 22.04 (arm64)Ubuntu 22.04 (x86-64)Ubuntu 24.04 (arm64)Ubuntu 24.04 (x86-64)Ubuntu 26.04 (arm64)Ubuntu 26.04 (x86-64)
+
+[ Download ](https://downloads.cloudflareclient.com/v1/download/almalinux10-arm/version/2026.9.3927.0)
+
+#### Release notes
+
+This release includes the following highlights:
+
+  * Added automatic endpoint selection for Global Acceleration. When Global Acceleration is enabled for an organization, the client connects to the Global Acceleration endpoints while the device is in the acceleration region and to the standard anycast endpoints otherwise, and reconnects when a network change moves the device between them without requiring action from the user. The Connectivity page shows which tunnel and API endpoints are in use, and users who are allowed to override the selection can choose endpoints in Settings.
+  * Added a Diagnostics page to the client that shows the connection status and health, live tunnel and device metrics, network details and the results of DEX tests in one place. Users can run a speed test from the page that compares performance inside and outside the tunnel while the client is connected using single-connection saturation (just like [our speed test](https://speed.cloudflare.com) page does). The Troubleshooting tools button collects a full warp-diag bundle, or runs a captive portal test that briefly reconnects Wi-Fi, and saves the result to the Desktop, so users no longer need to run warp-diag from a terminal.
+  * The client now shows a banner when the network limits the tunnel MTU to a degraded or critically low value. The banner clears when the MTU recovers or the client disconnects.
+
+
+
+**Additional changes and improvements**
+
+  * The client now applies tunnel MTUs between 1147 and 1199 bytes measured by Path MTU Discovery. Previously the client ignored these values and kept a larger MTU, which could drop larger packets on networks such as mobile hotspots while the client showed as connected. See [Path MTU Discovery](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/path-mtu-discovery/).
+  * When Path MTU Discovery is enabled, the client now accepts larger packets from Cloudflare instead of limiting them to the size it uses for its own outbound packets.
+  * When Path MTU Discovery measures an IPv6 path MTU below 1280 bytes, the client now reconnects over IPv4 and keeps preferring IPv4 until the network changes. Previously the client could stay on a smaller tunnel MTU over IPv6 on networks where IPv4 supports larger packets.
+  * Access reauthentication requests now trust certificates in the operating system's certificate store, so reauthentication works on networks that perform TLS inspection.
+  * For Zero Trust deployments, the client now records a traceroute of the network path outside the tunnel when the tunnel degrades or fails to connect. warp-diag includes the same trace.
+  * Added the MDM parameters managed_network_probe_interval_secs (30–300, default 30) and managed_network_probe_count (0 disables probing, 1–10, or -1 to keep probing until a managed network is found; default 1). After a registration or network change finds no managed network, the client now rechecks, so a device doesn't stay on the default profile because of a transient connection failure. Set the count to 0 to keep the previous behavior. See [Managed networks](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/managed-networks/) and [`managed_network_probe_count`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/parameters/#managed_network_probe_count).
+  * Added the `multicast` network policy and MDM setting (`allow` or `drop`, default `drop`). When set to `allow`, the client sends traffic for multicast addresses through the tunnel instead of dropping it, for legacy products and networks that use multicast ranges for other traffic.
+  * In proxy mode for Zero Trust, the client now sends hostnames from HTTP/HTTPS and SOCKS5 requests to Cloudflare for resolution, instead of resolving them on the device. See [Local proxy mode](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/modes/#local-proxy-mode).
+  * The Connectivity page now shows the IPv4 and IPv6 addresses assigned to the tunnel while the client is connected.
+  * The Profile tab now shows the device's registration ID and, for Zero Trust, its device profile ID, which users can copy when contacting support. The connection type and interface IP previously shown there are available on the Diagnostics page.
+  * When the app cannot reach the client service, the home screen now says why (service not running, not accepting connections, not responding, or connection dropped and reconnecting). It shows an error code and a Learn more link instead of "IPC error".
+  * The client now shows a notification when an administrator removes the user's selected virtual network, and shows a specific message when the user selects a virtual network that is no longer available. See [VNET availability](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/settings/#vnet-availability).
+  * The virtual network list in the client now picks up virtual networks that an administrator adds, renames or removes the next time the client window is opened. Running `warp-cli vnet` shows the current list.
+  * Added Swahili (sw-KE) to the client's supported languages.
+  * The consumer client home screen now shows when the connection is post-quantum encrypted.
+  * `warp-cli target list` now accepts `--hostname` to filter targets by one or more comma-separated hostnames.
+  * DEX HTTP tests now send a default User-Agent that identifies the Cloudflare One Client when the test does not configure one.
+  * Reduced the client UI's memory usage on the home screen.
+  * Fixed the tunnel losing its IPv6 addresses and routes for the rest of the session after Path MTU Discovery lowered the tunnel MTU below 1280 bytes. While the MTU is below 1280 bytes, IPv6 traffic for the tunnel is no longer sent outside it, and the client reconnects with IPv6 restored once the MTU rises again.
+  * Fixed the client continuing to use the previous tunnel protocol after a key rotation for a protocol change failed. The client now retries the rotation the next time it connects.
+  * Fixed service token enrollment failing when it ran shortly after the service token was created. The client now retries while the new token becomes available.
+  * Fixed the client reconnecting repeatedly when Global Acceleration automatic endpoint selection was enabled on devices in the acceleration region, including devices using Exclude split tunnel mode, and fixed the client keeping its previous data center after the selected endpoints changed.
+  * Fixed the client service failing to start when a split tunnel address in mdm.xml had no prefix length. A bare IP address is now treated as a single host.
+  * Fixed the client applying no settings from mdm.xml when the file contained a single malformed element. The client now skips the malformed element with a warning and applies the rest of the file. The copy of mdm.xml in warp-diag now shows the file exactly as written, so it matches what the client parsed.
+  * Fixed a hostname-based split tunnel entry not taking effect until the next reconnect after its firewall rule failed to apply.
+  * Fixed `warp-cli dns fallback add` accepting an empty domain, which sent all DNS queries to the local resolver instead of Gateway. Fallback domain and split tunnel entries are now normalized, so removing an entry matches regardless of case or a trailing dot.
+  * Fixed the DNS proxy caching answers for longer than the TTL of a CNAME record in the chain.
+  * Fixed `warp-cli registration license` reporting an error on slow networks even though the license was applied, which left the client registered to a WARP+ account it did not recognize.
+  * Fixed Digital Experience Monitoring (DEX) results being reported with timestamps offset from the actual time after the system clock was corrected.
+
+
+
+**Known issues**
+
+  * When in DNS Only mode, the client may send DNS queries for names that are configured for Local Domain Fallback to the encrypted DNS server instead of falling back to the system configuration. Local Domain Fallback works as expected in other client modes. See [Local Domain Fallback](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/route-traffic/local-domains/).
+
+
+
+For Zero Trust documentation, see: <https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/>  
+For Consumer documentation, see: <https://developers.cloudflare.com/warp-client/>
+
+Previous version history (16)
+
+Linux 2026.8.2115.0
+
+**Version:** Linux 2026.8.2115.0**Date:** 2026-10-20**Size:** 79 MB
+
+AlmaLinux / RHEL 10 (arm64)AlmaLinux / RHEL 10 (x86-64)AlmaLinux / RHEL 9 (arm64)AlmaLinux / RHEL 9 (x86-64)Debian 12 (arm64)Debian 12 (x86-64)Debian 13 (arm64)Debian 13 (x86-64)Fedora 43 (arm64)Fedora 43 (x86-64)Fedora 44 (arm64)Fedora 44 (x86-64)Ubuntu 22.04 (arm64)Ubuntu 22.04 (x86-64)Ubuntu 24.04 (arm64)Ubuntu 24.04 (x86-64)Ubuntu 26.04 (arm64)Ubuntu 26.04 (x86-64)
+
+[ Download ](https://downloads.cloudflareclient.com/v1/download/almalinux10-arm/version/2026.8.2115.0)
+
+#### Release notes
+
+This hotfix addresses an issue building trusted certificate chains.
+
+Linux 2026.8.2110.0
+
+**Version:** Linux 2026.8.2110.0**Date:** 2026-10-12**Size:** 79.1 MB
+
+AlmaLinux / RHEL 10 (arm64)AlmaLinux / RHEL 10 (x86-64)AlmaLinux / RHEL 9 (arm64)AlmaLinux / RHEL 9 (x86-64)Debian 12 (arm64)Debian 12 (x86-64)Debian 13 (arm64)Debian 13 (x86-64)Fedora 43 (arm64)Fedora 43 (x86-64)Fedora 44 (arm64)Fedora 44 (x86-64)Ubuntu 22.04 (arm64)Ubuntu 22.04 (x86-64)Ubuntu 24.04 (arm64)Ubuntu 24.04 (x86-64)Ubuntu 26.04 (arm64)Ubuntu 26.04 (x86-64)
+
+[ Download ](https://downloads.cloudflareclient.com/v1/download/almalinux10-arm/version/2026.8.2110.0)
+
+#### Release notes
+
+This hotfix resolves an issue where the client could repeatedly disconnect and reconnect when a split tunnel configuration with hostname-based entries failed to apply.
+
+Linux 2026.8.2100.0
+
+**Version:** Linux 2026.8.2100.0**Date:** 2026-10-07**Size:** 79.1 MB
 
 AlmaLinux / RHEL 10 (arm64)AlmaLinux / RHEL 10 (x86-64)AlmaLinux / RHEL 9 (arm64)AlmaLinux / RHEL 9 (x86-64)Debian 12 (arm64)Debian 12 (x86-64)Debian 13 (arm64)Debian 13 (x86-64)Fedora 43 (arm64)Fedora 43 (x86-64)Fedora 44 (arm64)Fedora 44 (x86-64)Ubuntu 22.04 (arm64)Ubuntu 22.04 (x86-64)Ubuntu 24.04 (arm64)Ubuntu 24.04 (x86-64)Ubuntu 26.04 (arm64)Ubuntu 26.04 (x86-64)
 
@@ -853,11 +1145,21 @@ This release includes the following highlights:
 
 
 
-Previous version history (11)
+Linux 2026.7.1385.0
+
+**Version:** Linux 2026.7.1385.0**Date:** 2026-11-03**Size:** 80.5 MB
+
+AlmaLinux / RHEL 10 (arm64)AlmaLinux / RHEL 10 (x86-64)AlmaLinux / RHEL 9 (arm64)AlmaLinux / RHEL 9 (x86-64)Debian 12 (arm64)Debian 12 (x86-64)Debian 13 (arm64)Debian 13 (x86-64)Fedora 43 (arm64)Fedora 43 (x86-64)Fedora 44 (arm64)Fedora 44 (x86-64)Ubuntu 22.04 (arm64)Ubuntu 22.04 (x86-64)Ubuntu 24.04 (arm64)Ubuntu 24.04 (x86-64)Ubuntu 26.04 (arm64)Ubuntu 26.04 (x86-64)
+
+[ Download ](https://downloads.cloudflareclient.com/v1/download/almalinux10-arm/version/2026.7.1385.0)
+
+#### Release notes
+
+This hotfix addresses an issue building trusted certificate chains.
 
 Linux 2026.7.1377.0
 
-**Version:** Linux 2026.7.1377.0**Date:** 2026-08-28**Size:** 75.2 MB
+**Version:** Linux 2026.7.1377.0**Date:** 2026-08-28**Size:** 77.1 MB
 
 AlmaLinux / RHEL 10 (arm64)AlmaLinux / RHEL 10 (x86-64)AlmaLinux / RHEL 9 (arm64)AlmaLinux / RHEL 9 (x86-64)Debian 12 (arm64)Debian 12 (x86-64)Debian 13 (arm64)Debian 13 (x86-64)Fedora 43 (arm64)Fedora 43 (x86-64)Fedora 44 (arm64)Fedora 44 (x86-64)Ubuntu 22.04 (arm64)Ubuntu 22.04 (x86-64)Ubuntu 24.04 (arm64)Ubuntu 24.04 (x86-64)Ubuntu 26.04 (arm64)Ubuntu 26.04 (x86-64)
 
@@ -869,7 +1171,7 @@ This hotfix resolves an issue where a small but noticeable percentage of DNS que
 
 Linux 2026.7.1343.0
 
-**Version:** Linux 2026.7.1343.0**Date:** 2026-08-19**Size:** 75.3 MB
+**Version:** Linux 2026.7.1343.0**Date:** 2026-08-19**Size:** 77.1 MB
 
 AlmaLinux / RHEL 10 (arm64)AlmaLinux / RHEL 10 (x86-64)AlmaLinux / RHEL 9 (arm64)AlmaLinux / RHEL 9 (x86-64)Debian 12 (arm64)Debian 12 (x86-64)Debian 13 (arm64)Debian 13 (x86-64)Fedora 43 (arm64)Fedora 43 (x86-64)Fedora 44 (arm64)Fedora 44 (x86-64)Ubuntu 22.04 (arm64)Ubuntu 22.04 (x86-64)Ubuntu 24.04 (arm64)Ubuntu 24.04 (x86-64)Ubuntu 26.04 (arm64)Ubuntu 26.04 (x86-64)
 
@@ -901,9 +1203,21 @@ This release introduces multiple features from our previous beta release into st
 
 
 
+Linux 2026.6.906.0
+
+**Version:** Linux 2026.6.906.0**Date:** 2026-11-09**Size:** 79.1 MB
+
+AlmaLinux / RHEL 10 (arm64)AlmaLinux / RHEL 10 (x86-64)AlmaLinux / RHEL 9 (arm64)AlmaLinux / RHEL 9 (x86-64)Debian 12 (arm64)Debian 12 (x86-64)Debian 13 (arm64)Debian 13 (x86-64)Fedora 43 (arm64)Fedora 43 (x86-64)Fedora 44 (arm64)Fedora 44 (x86-64)Ubuntu 22.04 (arm64)Ubuntu 22.04 (x86-64)Ubuntu 24.04 (arm64)Ubuntu 24.04 (x86-64)Ubuntu 26.04 (arm64)Ubuntu 26.04 (x86-64)
+
+[ Download ](https://downloads.cloudflareclient.com/v1/download/almalinux10-arm/version/2026.6.906.0)
+
+#### Release notes
+
+This hotfix addresses an issue building trusted certificate chains.
+
 Linux 2026.6.880.0
 
-**Version:** Linux 2026.6.880.0**Date:** 2026-07-21**Size:** 74.4 MB
+**Version:** Linux 2026.6.880.0**Date:** 2026-07-21**Size:** 76 MB
 
 AlmaLinux / RHEL 10 (arm64)AlmaLinux / RHEL 10 (x86-64)AlmaLinux / RHEL 9 (arm64)AlmaLinux / RHEL 9 (x86-64)Debian 12 (arm64)Debian 12 (x86-64)Debian 13 (arm64)Debian 13 (x86-64)Fedora 43 (arm64)Fedora 43 (x86-64)Fedora 44 (arm64)Fedora 44 (x86-64)Ubuntu 22.04 (arm64)Ubuntu 22.04 (x86-64)Ubuntu 24.04 (arm64)Ubuntu 24.04 (x86-64)Ubuntu 26.04 (arm64)Ubuntu 26.04 (x86-64)
 
@@ -915,7 +1229,7 @@ This hotfix resolves a regression that caused a large increase in DNS-over-TCP q
 
 Linux 2026.6.836.0
 
-**Version:** Linux 2026.6.836.0**Date:** 2026-07-01**Size:** 74.4 MB
+**Version:** Linux 2026.6.836.0**Date:** 2026-07-01**Size:** 76 MB
 
 AlmaLinux / RHEL 10 (arm64)AlmaLinux / RHEL 10 (x86-64)AlmaLinux / RHEL 9 (arm64)AlmaLinux / RHEL 9 (x86-64)Debian 12 (arm64)Debian 12 (x86-64)Debian 13 (arm64)Debian 13 (x86-64)Fedora 43 (arm64)Fedora 43 (x86-64)Fedora 44 (arm64)Fedora 44 (x86-64)Ubuntu 22.04 (arm64)Ubuntu 22.04 (x86-64)Ubuntu 24.04 (arm64)Ubuntu 24.04 (x86-64)Ubuntu 26.04 (arm64)Ubuntu 26.04 (x86-64)
 
@@ -945,7 +1259,7 @@ AlmaLinux / RHEL 10 (arm64)AlmaLinux / RHEL 10 (x86-64)AlmaLinux / RHEL 9 (arm64
 
 This release introduces multiple features from our previous beta release into stable release, including:
 
-  * The client now applies DNS search suffixes configured in your [device profile](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/device-profiles) / [network policy](https://developers.cloudflare.com/cloudflare-one/traffic-policies/network-policies). Administrators can push a list of DNS search domains that the client appends to single-label queries, alongside any system-configured suffixes. See [DNS search suffixes](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/settings/#dns-search-suffixes) for details.
+  * The client now applies DNS search suffixes configured in your [device profile](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/device-profiles) / [network policy](https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies). Administrators can push a list of DNS search domains that the client appends to single-label queries, alongside any system-configured suffixes. See [DNS search suffixes](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/settings/#dns-search-suffixes) for details.
   * Upgraded security of device registration to be hardware-backed. Registration tokens can now be generated in the TPM (with TPM 2.0+) whenever it is available to provide stronger protection against device impersonation. See [Hardware-backed registration](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/hardware-backed-registration/) for details.
   * Added a local-file signal source for Emergency Disconnect. In addition to the existing HTTPS polling mechanism, administrators can now configure WARP to monitor for a file on disk; the presence of the file triggers an emergency disconnect even if both Cloudflare and your own infrastructure are unreachable. Either signal being asserted triggers disconnect; both must be cleared for normal operation to resume.
   * Added new warp-cli debug commands for interactive connection diagnosis. See [Extra debug logging](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/troubleshooting/diagnostic-logs/#extra-debug-logging) for details.
@@ -959,7 +1273,7 @@ This release introduces multiple features from our previous beta release into st
   * Starting with 2026.6.822.0, the client unifies all API requests under the `api.devices.cloudflare.com` SNI, where previously both `zero-trust-client.cloudflareclient.com` and `notifications.cloudflareclient.com` were used. Review [Cloudflare One Client with firewall](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/firewall/) to ensure systems that rely on SNI inspection do not block the API traffic. The behavior of previous client versions is unaffected.
   * [Cloudflare Mesh](https://developers.cloudflare.com/mesh/) functionality using the Cloudflare One Client is now supported on RHEL 9 and 10.
   * Cloudflare Mesh now supports [hostname-based routing](https://developers.cloudflare.com/mesh/features/routes/#hostname-routes).
-  * Client Certificate device-posture checks now support template variables (e.g. `${serial_number}`, `${device_uuid}`) in the Subject Alternative Name field. Previously only the Common Name field accepted variables, which broke posture rules that pinned identity to a SAN entry.
+  * Client Certificate device-posture checks now support template variables (e.g. `${serial_number}`, `${hostname}`) in the Subject Alternative Name field. Previously only the Common Name field accepted variables, which broke posture rules that pinned identity to a SAN entry.
   * Improved accessibility by using high contrast colors and more defined color boundaries when high contrast is enabled in the system display settings.
   * Path MTU Discovery (PMTUD) is now enabled by default.
   * Fixed the in-client captive-portal browser rendering a blank "Success" page on some airline Wi-Fi networks. The browser now more consistently loads the airline's real portal page so users can complete sign-in from inside the client instead of having to open a separate browser.
@@ -986,9 +1300,21 @@ For RHEL deployments, this release introduces a dependency on the [Extra Package
 
 
 
+Linux 2026.4.1391.0
+
+**Version:** Linux 2026.4.1391.0**Date:** 2026-11-10**Size:** 72.8 MB
+
+AlmaLinux / RHEL 10 (arm64)AlmaLinux / RHEL 10 (x86-64)AlmaLinux / RHEL 9 (arm64)AlmaLinux / RHEL 9 (x86-64)Debian 12 (arm64)Debian 12 (x86-64)Debian 13 (arm64)Debian 13 (x86-64)Fedora 43 (arm64)Fedora 43 (x86-64)Fedora 44 (arm64)Fedora 44 (x86-64)Ubuntu 22.04 (arm64)Ubuntu 22.04 (x86-64)Ubuntu 24.04 (arm64)Ubuntu 24.04 (x86-64)Ubuntu 26.04 (arm64)Ubuntu 26.04 (x86-64)
+
+[ Download ](https://downloads.cloudflareclient.com/v1/download/almalinux10-arm/version/2026.4.1391.0)
+
+#### Release notes
+
+This hotfix addresses an issue building trusted certificate chains.
+
 Linux 2026.4.1390.0
 
-**Version:** Linux 2026.4.1390.0**Date:** 2026-05-26**Size:** 79.9 MB
+**Version:** Linux 2026.4.1390.0**Date:** 2026-05-26**Size:** 78.9 MB
 
 CentOS / RHEL 8 (arm64)CentOS / RHEL 8 (x86-64)Debian 12 (arm64)Debian 12 (x86-64)Debian 13 (arm64)Debian 13 (x86-64)Fedora 34 (arm64)Fedora 34 (x86-64)Fedora 35 (arm64)Fedora 35 (x86-64)Ubuntu 22.04 (arm64)Ubuntu 22.04 (x86-64)Ubuntu 24.04 (arm64)Ubuntu 24.04 (x86-64)
 
@@ -1020,7 +1346,7 @@ This release introduces the new Cloudflare One Client UI for Linux! You can expe
 
 Linux 2026.4.1350.0
 
-**Version:** Linux 2026.4.1350.0**Date:** 2026-05-11**Size:** 79.9 MB
+**Version:** Linux 2026.4.1350.0**Date:** 2026-05-11**Size:** 78.9 MB
 
 CentOS / RHEL 8 (arm64)CentOS / RHEL 8 (x86-64)Debian 12 (arm64)Debian 12 (x86-64)Debian 13 (arm64)Debian 13 (x86-64)Fedora 34 (arm64)Fedora 34 (x86-64)Fedora 35 (arm64)Fedora 35 (x86-64)Ubuntu 22.04 (arm64)Ubuntu 22.04 (x86-64)Ubuntu 24.04 (arm64)Ubuntu 24.04 (x86-64)
 
@@ -1051,7 +1377,7 @@ This release introduces the new Cloudflare One Client UI for Linux! You can expe
 
 Linux 2026.3.846.0
 
-**Version:** Linux 2026.3.846.0**Date:** 2026-04-02**Size:** 57.2 MB
+**Version:** Linux 2026.3.846.0**Date:** 2026-04-02**Size:** 56.4 MB
 
 CentOS / RHEL 8 (arm64)CentOS / RHEL 8 (x86-64)Debian 11 (arm64)Debian 11 (x86-64)Debian 12 (arm64)Debian 12 (x86-64)Debian 13 (arm64)Debian 13 (x86-64)Fedora 34 (arm64)Fedora 34 (x86-64)Fedora 35 (arm64)Fedora 35 (x86-64)Ubuntu 20.04 (arm64)Ubuntu 20.04 (x86-64)Ubuntu 22.04 (arm64)Ubuntu 22.04 (x86-64)Ubuntu 24.04 (arm64)Ubuntu 24.04 (x86-64)
 
@@ -1078,7 +1404,7 @@ The next stable release for Linux will introduce the new Cloudflare One Client U
 
 Linux 2026.1.150.0
 
-**Version:** Linux 2026.1.150.0**Date:** 2026-02-24**Size:** 55.1 MB
+**Version:** Linux 2026.1.150.0**Date:** 2026-02-24**Size:** 56.8 MB
 
 CentOS / RHEL 8 (arm64)CentOS / RHEL 8 (x86-64)Debian 11 (arm64)Debian 11 (x86-64)Debian 12 (arm64)Debian 12 (x86-64)Debian 13 (arm64)Debian 13 (x86-64)Fedora 34 (arm64)Fedora 34 (x86-64)Fedora 35 (arm64)Fedora 35 (x86-64)Ubuntu 20.04 (arm64)Ubuntu 20.04 (x86-64)Ubuntu 22.04 (arm64)Ubuntu 22.04 (x86-64)Ubuntu 24.04 (arm64)Ubuntu 24.04 (x86-64)
 
@@ -1101,7 +1427,7 @@ WARP client version 2025.8.779.0 introduced an updated public key for Linux pack
 
 Linux 2025.10.186.0
 
-**Version:** Linux 2025.10.186.0**Date:** 2026-01-13**Size:** 52 MB
+**Version:** Linux 2025.10.186.0**Date:** 2026-01-13**Size:** 54.4 MB
 
 CentOS / RHEL 8 (arm64)CentOS / RHEL 8 (x86-64)Debian 11 (arm64)Debian 11 (x86-64)Debian 12 (arm64)Debian 12 (x86-64)Debian 13 (arm64)Debian 13 (x86-64)Fedora 34 (arm64)Fedora 34 (x86-64)Fedora 35 (arm64)Fedora 35 (x86-64)Ubuntu 20.04 (arm64)Ubuntu 20.04 (x86-64)Ubuntu 22.04 (arm64)Ubuntu 22.04 (x86-64)Ubuntu 24.04 (arm64)Ubuntu 24.04 (x86-64)
 
@@ -1120,28 +1446,6 @@ WARP client version 2025.8.779.0 introduced an updated public key for Linux pack
   * [Proxy mode](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/modes/#local-proxy-mode) now supports transparent HTTP proxying in addition to CONNECT-based proxying.
   * Fixed an issue where the GUI becomes unresponsive when the **Re-Authenticate in browser** button is clicked.
   * Added a new feature to manage WARP client connectivity for all devices using an [external signal](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/settings/emergency-disconnect/#set-up-external-emergency-disconnect). This feature allows administrators to send a global signal from an on-premises HTTPS endpoint that force disconnects or reconnects all WARP clients in an account based on configuration set on the endpoint.
-
-
-
-Linux 2025.9.558.0
-
-**Version:** Linux 2025.9.558.0**Date:** 2025-11-11**Size:** 54.7 MB
-
-CentOS / RHEL 8 (arm64)CentOS / RHEL 8 (x86-64)Debian 11 (arm64)Debian 11 (x86-64)Debian 12 (arm64)Debian 12 (x86-64)Debian 13 (arm64)Debian 13 (x86-64)Fedora 34 (arm64)Fedora 34 (x86-64)Fedora 35 (arm64)Fedora 35 (x86-64)Ubuntu 20.04 (arm64)Ubuntu 20.04 (x86-64)Ubuntu 22.04 (arm64)Ubuntu 22.04 (x86-64)Ubuntu 24.04 (arm64)Ubuntu 24.04 (x86-64)
-
-[ Download ](https://downloads.cloudflareclient.com/v1/download/centos8-arm/version/2025.9.558.0)
-
-#### Release notes
-
-This release contains minor fixes, improvements, and new features including [Path Maximum Transmission Unit Discovery (PMTUD)](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/path-mtu-discovery/#enable-path-mtu-discovery). When PMTUD is enabled, the client will dynamically adjust packet sizing to optimize connection performance. There is also a new connection status message in the GUI to inform users that the local network connection may be unstable. This will make it easier to diagnose connectivity issues.
-
-WARP client version 2025.8.779.0 introduced an updated public key for Linux packages. The public key must be updated if it was installed before September 12, 2025 to ensure the repository remains functional after December 4, 2025. Instructions to make this update are available at [pkg.cloudflareclient.com](https://pkg.cloudflareclient.com/).
-
-**Changes and improvements**
-
-  * The GUI now displays the health of the tunnel and DNS connections by showing a connection status message when the network may be unstable. This will make it easier to diagnose connectivity issues.
-  * Fixed an issue where deleting a registration was erroneously reported as having failed.
-  * Path Maximum Transmission Unit Discovery (PMTUD) may now be used to discover the effective MTU of the connection. This allows the WARP client to improve connectivity optimized for each network. PMTUD is disabled by default. To enable it, refer to the [PMTUD documentation](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/path-mtu-discovery/#enable-path-mtu-discovery).
 
 
 

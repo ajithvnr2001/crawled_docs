@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/observability/logs/datasets/
 title: Datasets \u00b7 Cloudflare Observability docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-16T06:38:33.439184+00:00
+fetched_at: 2026-12-01T18:53:39.278530+00:00
 ---
 
 # Datasets · Cloudflare Observability docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-16T06:38:33.439184+00:00
 
 # Datasets
 
-Last updated Oct 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSupported datasetsSampled analytics datasetsPricing Included in the new Observability pricing
 
@@ -35,7 +35,7 @@ Dataset | Identifier | Enablement | Average event size | Default retention
 [R2 Data Access Logs](https://developers.cloudflare.com/r2/buckets/data-access-logs/) | `r2` | [On Bucket](https://developers.cloudflare.com/r2/buckets/data-access-logs/#turn-on-data-access-logs) | 1.55 KB | 7 days  
 [AI Gateway](https://developers.cloudflare.com/ai-gateway/observability/logging/) | `ai-gateway` | [On Gateway](https://developers.cloudflare.com/ai-gateway/observability/logging/) | 2 KB | 7 days  
 [Issues](https://developers.cloudflare.com/workers/observability/issues/) | `real-time-issues` | [On Worker](https://developers.cloudflare.com/workers/observability/issues/) | 2.64 KB | 7 days  
-[HTTP Requests](https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/zone/http_requests/) | `http_requests` | [On Account](https://developers.cloudflare.com/observability/logs/log-explorer/manage-datasets/#enable-log-explorer) | 1.56 KB | 30 days  
+[HTTP Requests](https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/zone/http_requests/) | `http_requests` | [On Account](https://developers.cloudflare.com/observability/logs/log-explorer/manage-datasets/#enable-log-explorer) | 3.25 KB | 30 days  
 [Firewall Events](https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/zone/firewall_events/) | `firewall_events` | [On Account](https://developers.cloudflare.com/observability/logs/log-explorer/manage-datasets/#enable-log-explorer) | 1.36 KB | 30 days  
 [Access Requests](https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/account/access_requests/) | `access_requests` | [On Account](https://developers.cloudflare.com/observability/logs/log-explorer/manage-datasets/#enable-log-explorer) | 446 B | 30 days  
 [Audit Logs](https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/account/audit_logs/) | `audit_logs` | [On Account](https://developers.cloudflare.com/observability/logs/log-explorer/manage-datasets/#enable-log-explorer) | 2.69 KB | 30 days  

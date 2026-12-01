@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cf/get-started/resources/
 title: Manage resources from the command line \u00b7 Cloudflare CLI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T09:55:28.656203+00:00
+fetched_at: 2026-12-01T18:53:48.907258+00:00
 ---
 
 # Manage resources from the command line · Cloudflare CLI docs
@@ -18,9 +18,9 @@ fetched_at: 2026-11-18T09:55:28.656203+00:00
 
 # Manage resources from the command line
 
-Last updated Nov 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewBefore you begin1\. Find a zone2\. List DNS records3\. Preview a change4\. Create the record5\. Filter the output6\. Delete the record7\. Find other commandsNext steps
+OverviewBefore you begin1\. Find a zone2\. List DNS records Paginate results3\. Preview a change4\. Create the record5\. Filter the output6\. Delete the record7\. Find other commandsNext steps
 
 `cf` manages Cloudflare resources directly, without a Workers project. This guide uses DNS records to show a pattern that most resource commands follow: find a resource, list what it contains, preview a change, make the change, and clean up.
 
@@ -58,7 +58,24 @@ Options narrow the results. For example, list only `A` records:
     
     cf dns records list --zone example.com --type A
 
-`cf dns records list` returns one page of results. To get more, use `--page` and `--per-page`.
+### Paginate results
+
+`cf dns records list` returns one page of results. To request more pages, pass `--page` and `--per-page` (or check a command's `--help` output for cursor-based options such as `--cursor`).
+
+Paginated `cf` list commands print page items as JSON on standard output (`stdout`) so you can pipe them directly to `jq`, and write API pagination metadata to standard error (`stderr`) as a `result_info:` line:
+    
+    
+    result_info: {"page":1,"per_page":100,"count":100,"total_count":142,"total_pages":2}
+
+When scripting across pages, capture `stdout` and `stderr` separately — do not merge `2>&1` into a `stdout` JSON parser — and omit `--quiet` (`-q`) so `cf` still prints `result_info:` on `stderr`:
+    
+    
+    cf dns records list --zone example.com --page 1 --per-page 50 >page.json 2>meta.err
+    result_info=$(sed -n 's/^result_info: //p' meta.err | tail -n 1)
+
+Compute total pages safely
+
+Not every Cloudflare API endpoint includes `total_pages` in `result_info`. Some endpoints (such as `cf d1 list`) return `total_count` and `per_page` — or only `count` or a `cursor` — without `total_pages`. When `total_pages` is absent, compute it from `total_count` and `per_page` (for example, `Math.ceil(total_count / per_page)`, or in `jq`: `(.total_pages // (((.total_count + .per_page - 1) / .per_page) | floor))`), and stop when a page returns an empty list or fewer items than `per_page`. For a complete pagination loop, refer to [Paginate list results](https://developers.cloudflare.com/cf/agents/#paginate-list-results).
 
 ## 3\. Preview a change
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/get-started/send-emails/
 title: Send emails \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-27T10:39:59.654646+00:00
+fetched_at: 2026-12-01T18:53:51.969645+00:00
 ---
 
 # Send emails · Cloudflare Email Service docs
@@ -20,7 +20,7 @@ fetched_at: 2026-11-27T10:39:59.654646+00:00
 
 Send your first email using the Workers binding, the REST API, or SMTP.
 
-Last updated Nov 26, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSet up your domainSend your first emailNext steps
 
@@ -160,7 +160,7 @@ Send an email with a single `curl` command. Replace `{account_id}` with your [Cl
         "text": "Welcome! Thanks for signing up."
       }'
 
-A successful response includes the delivery status for each recipient:
+A successful response returns the message ID and recipient outcome lists for delivered, bounced, queued, and suppressed recipients:
     
     
     {
@@ -168,13 +168,15 @@ A successful response includes the delivery status for each recipient:
     	"errors": [],
     	"messages": [],
     	"result": {
+    		"message_id": "<aB3xK9mP2qR5sT8uV0wX1yZ4cD6fG7hJ9kL0@example.com>",
     		"delivered": ["recipient@example.com"],
     		"permanent_bounces": [],
-    		"queued": []
+    		"queued": [],
+    		"suppressed_recipients": []
     	}
     }
 
-For more details, see the [REST API reference](https://developers.cloudflare.com/email-service/api/send-emails/rest-api/).
+For more details, refer to the [REST API reference](https://developers.cloudflare.com/email-service/api/send-emails/rest-api/).
 
 Send an email with a single `curl` command. Replace `<API_TOKEN>` with a [Cloudflare API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) that has the **Email Sending: Edit** permission, and replace the `--mail-from` and `--mail-rcpt` addresses with your own.
     

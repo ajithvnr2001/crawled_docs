@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/fundamentals/reference/policies-compliances/content-security-policies/
 title: Content Security Policies (CSPs) and Cloudflare \u00b7 Cloudflare Fundamentals docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:11:26.331326+00:00
+fetched_at: 2026-12-01T18:53:50.365678+00:00
 ---
 
 # Content Security Policies (CSPs) and Cloudflare · Cloudflare Fundamentals docs
@@ -22,7 +22,7 @@ Reference
 
 # Content Security Policies (CSPs)
 
-Last updated Apr 20, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/fundamentals/reference/policies-compliances/content-security-policies/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewUsing a CSP with Cloudflare Product requirements
 
@@ -53,7 +53,7 @@ Cloudflare does not:
 If you require the CSP headers to be changed or added, you can change them using some Cloudflare products:
 
   * If your website is [proxied](https://developers.cloudflare.com/dns/proxy-status/) through Cloudflare, you can use a [response header transform rule](https://developers.cloudflare.com/rules/transform/response-header-modification/) to replace or add CSP headers.
-  * If your website is hosted using [Cloudflare Pages](https://developers.cloudflare.com/pages/), you can set a [`_headers file`](https://developers.cloudflare.com/pages/configuration/headers/) to modify or add CSP headers.
+  * If your website is hosted using [Cloudflare Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/headers/) or [Cloudflare Pages](https://developers.cloudflare.com/pages/configuration/headers/), you can configure a `_headers` file to modify or add CSP headers.
 
 
 

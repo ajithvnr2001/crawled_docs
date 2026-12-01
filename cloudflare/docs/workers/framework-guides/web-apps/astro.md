@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/framework-guides/web-apps/astro/
 title: Astro \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-06T09:03:45.732495+00:00
+fetched_at: 2026-12-01T18:53:49.097422+00:00
 ---
 
 # Astro · Cloudflare Workers docs
@@ -22,7 +22,7 @@ Framework guides
 
 # Astro
 
-Last updated Nov 5, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWhat is Astro?Deploy a new Astro project on WorkersDeploy an existing Astro project on WorkersManual configuration If you have a static site If your site uses on demand renderingBindingsSessionsCustom 404 pagesAstro's build configurationNode.js requirements
 
@@ -158,7 +158,7 @@ In your project root, create a Wrangler configuration file with the following co
          {
          	"name": "my-astro-app",
          	// Set this to today's date
-         	"compatibility_date": "2026-11-06",
+         	"compatibility_date": "2026-12-01",
          	"assets": {
          		"directory": "./dist"
          	}
@@ -166,7 +166,7 @@ In your project root, create a Wrangler configuration file with the following co
          
          name = "my-astro-app"
          # Set this to today's date
-         compatibility_date = "2026-11-06"
+         compatibility_date = "2026-12-01"
          
          [assets]
          directory = "./dist"
@@ -235,7 +235,7 @@ In your project root, create a Wrangler configuration file with the following co
              "upload_source_maps": true,
          	// Update to today's date
          	// Set this to today's date
-         	"compatibility_date": "2026-11-06",
+         	"compatibility_date": "2026-12-01",
          	"assets": {
          		"binding": "ASSETS",
          		"directory": "./dist"
@@ -249,7 +249,7 @@ In your project root, create a Wrangler configuration file with the following co
          main = "./dist/_worker.js/index.js"
          upload_source_maps = true
          # Set this to today's date
-         compatibility_date = "2026-11-06"
+         compatibility_date = "2026-12-01"
          
          [assets]
          binding = "ASSETS"
@@ -298,7 +298,23 @@ You cannot use bindings if you're using Astro to generate a purely static site.
 
 With bindings, your Astro application can be fully integrated with the Cloudflare Developer Platform, giving you access to compute, storage, AI and more. Refer to the [bindings overview](https://developers.cloudflare.com/workers/runtime-apis/bindings/) for more information on what's available and how to configure them.
 
-The [Astro docs ↗︎](https://docs.astro.build/en/guides/integrations-guide/cloudflare/#cloudflare-runtime) provide information about how you can access them in your `locals`.
+With Astro 6 and `@astrojs/cloudflare` v13 or later, import `env` from `cloudflare:workers` to access bindings in server-rendered pages and endpoints. Refer to the [Astro docs ↗︎](https://docs.astro.build/en/guides/integrations-guide/cloudflare/#cloudflare-runtime) for more on accessing the Workers runtime.
+
+To follow this example, [add a KV binding](https://developers.cloudflare.com/kv/concepts/kv-namespaces/#bind-your-kv-namespace-in-configuration) named `MY_KV`. Run `wrangler types` to regenerate your binding types after updating your Wrangler configuration.
+
+src/pages/index.astroastro
+    
+    
+    ---
+    import { env } from "cloudflare:workers";
+    
+    export const prerender = false;
+    const message = await env.MY_KV.get("message");
+    ---
+    
+    <p>{message ?? "No message stored."}</p>
+
+If you are migrating from an earlier version that uses `Astro.locals.runtime.env`, refer to the [Astro migration guide ↗︎](https://docs.astro.build/en/guides/integrations-guide/cloudflare/#removed-astrolocalsruntime-api).
 
 ## Sessions
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/pages/get-started/git-integration/
 title: Git integration guide \u00b7 Cloudflare Pages docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:34.885697+00:00
+fetched_at: 2026-12-01T18:53:52.388667+00:00
 ---
 
 # Git integration guide · Cloudflare Pages docs
@@ -18,9 +18,11 @@ fetched_at: 2026-10-08T07:12:34.885697+00:00
 
 # Git integration
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/pages/get-started/git-integration/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewConnect your Git provider to Pages Select your GitHub repository Select your GitLab repositoryConfigure your deployment Configure your build settings Environment variablesYour first deployManage site Delete a projectAdvanced project settingsRelated resources
+
+For new Git-connected web applications, use [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/), which supports automatic project configuration, static assets, and preview URLs on Cloudflare Workers.
 
 In this guide, you will get started with Cloudflare Pages and deploy your first website to the Pages platform through Git integration. The Git integration enables automatic builds and deployments every time you push a change to your connected [GitHub](https://developers.cloudflare.com/pages/configuration/git-integration/github-integration/) or [GitLab](https://developers.cloudflare.com/pages/configuration/git-integration/gitlab-integration/) repository.
 
@@ -35,12 +37,14 @@ Pages offers support for [GitHub ↗︎](https://github.com/) and [GitLab ↗︎
   1. In the Cloudflare dashboard, go to the **Workers & Pages** page.
 
 [ Go to **Workers & Pages** ↗ ](https://dash.cloudflare.com/?to=/:account/workers-and-pages)
-  2. Select **Create application** > **Pages** > **Connect to Git**.
+  2. Select **Create application** (if prompted).
+
+  3. At the bottom of the page, select the link to continue to Cloudflare Pages (**Get started** or **Continue to Pages**), then select **Import an existing Git repository**.
 
 
 
 
-You will be prompted to sign in with your preferred Git provider. This allows Cloudflare Pages to deploy your projects, and update your PRs with [preview deployments](https://developers.cloudflare.com/pages/configuration/preview-deployments/).
+Select **GitHub** or **GitLab**. If prompted, authenticate with your Git provider. This allows Cloudflare Pages to deploy your projects and update your pull requests with [preview deployments](https://developers.cloudflare.com/pages/configuration/preview-deployments/).
 
 Note
 
@@ -52,13 +56,15 @@ If you are using GitLab, you must have the **Maintainer** role or higher on the 
 
 You can select a GitHub project from your personal account or an organization you have given Pages access to. This allows you to choose a GitHub repository to deploy using Pages. Both private and public repositories are supported.
 
+The repository list only includes repositories that your GitHub user can access. For more information, refer to [Repository access](https://developers.cloudflare.com/pages/configuration/git-integration/github-integration/#repository-access).
+
 ### Select your GitLab repository
 
 If using GitLab, you can select a project from your personal account or from a GitLab group you belong to. This allows you to choose a GitLab repository to deploy using Pages. Both private and public repositories are supported.
 
 ## Configure your deployment
 
-Once you have selected a Git repository, select **Install & Authorize** and **Begin setup**. You can then customize your deployment in **Set up builds and deployments**.
+After authorizing Cloudflare to access your Git account, select the repository you want to deploy and select **Begin setup**. You can then customize your deployment in **Set up builds and deployments**.
 
 Your **project name** will be used to generate your project's hostname. By default, this matches your Git project name.
 
@@ -88,9 +94,9 @@ Cloudflare Pages begins by working from your repository's root directory. The en
 
 Understanding your build configuration
 
-The build command is provided by your framework. For example, the Gatsby framework uses `gatsby build` as its build command. When you are working without a framework, leave the **Build command** field blank.
+The build command is provided by your framework. For example, a Vite project typically uses `npm run build` as its build command. When you are working without a framework, leave the **Build command** field blank.
 
-The build output directory is generated from the build command. Each [framework](https://developers.cloudflare.com/pages/configuration/build-configuration/#framework-presets) has its own naming convention, for example, the build output directory is named `/public` for many frameworks.
+The build output directory is generated from the build command. Each [framework](https://developers.cloudflare.com/pages/configuration/build-configuration/#framework-presets) has its own naming convention. For example, the build output directory is `dist` or `public` for many frameworks.
 
 The root directory is where your site's content lives. If not specified, Cloudflare assumes that your linked Git repository is the root directory. The root directory needs to be specified in cases like monorepos, where there may be multiple projects in one repository.
 
@@ -100,9 +106,9 @@ Refer to [Build configuration](https://developers.cloudflare.com/pages/configura
 
 Environment variables are a common way of providing configuration to your build workflow. While setting up your project, you can specify a number of key-value pairs as environment variables. These can be further customized once your project has finished building for the first time.
 
-Refer to the [Hexo framework guide](https://developers.cloudflare.com/pages/framework-guides/deploy-a-hexo-site/#using-a-specific-nodejs-version) for more information on how to set up a Node.js version environment variable.
+For information on overriding default language and tool versions (such as Node.js) with environment variables, refer to [Override default versions](https://developers.cloudflare.com/pages/configuration/build-image/#override-default-versions).
 
-After you have chosen your _Framework preset_ or left this field blank if you are working without a framework, configured **Root directory (advanced)** , and customized your **Environment variables (optional)** , you are ready to deploy.
+After you have chosen your **Framework preset** or left this field blank if you are working without a framework, configured **Root directory (advanced)** , and customized your **Environment variables (optional)** , you are ready to deploy.
 
 ## Your first deploy
 
@@ -129,7 +135,7 @@ To delete your Pages project:
   1. In the Cloudflare dashboard, go to the **Workers & Pages** page.
 
 [ Go to **Workers & Pages** ↗ ](https://dash.cloudflare.com/?to=/:account/workers-and-pages)
-  2. Select your Pages project > **Settings** > **Delete project**.
+  2. Select your Pages project > **Settings** > **General** > **Delete project**.
 
 
 
@@ -142,7 +148,7 @@ For projects without a custom domain (any project on a `*.pages.dev` subdomain),
 
 ## Advanced project settings
 
-In the **Settings** section, you can configure advanced settings, such as changing your project name, updating your Git configuration, or updating your build command, build directory or environment variables.
+In the **Settings** section, you can configure advanced settings, such as your production branch, Git configuration, build command, build output directory, and environment variables.
 
 ## Related resources
 

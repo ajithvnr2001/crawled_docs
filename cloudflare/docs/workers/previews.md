@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/previews/
 title: Previews \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T09:57:28.709318+00:00
+fetched_at: 2026-12-01T18:53:44.869529+00:00
 ---
 
 # Previews · Cloudflare Workers docs
@@ -17,7 +17,7 @@ fetched_at: 2026-11-28T09:57:28.709318+00:00
 
 # Previews
 
-Last updated Nov 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow it works URLs Settings and isolation Access control LimitsNext steps
 
@@ -62,7 +62,7 @@ Since secrets cannot be stored in the configuration file or version control, use
 
 Cloudflare automatically provisions a new [Durable Object namespace](https://developers.cloudflare.com/workers/previews/resources/#durable-objects) and [container instances](https://developers.cloudflare.com/workers/previews/resources/#containers) for each Preview. KV, D1, R2, and other resources are isolated when you bind the Preview to a separate resource. For the full matrix, refer to [Resources and isolation](https://developers.cloudflare.com/workers/previews/resources/).
 
-Workflow bindings use existing Workflows and do not create Preview-specific Workflows. Service bindings from a Preview call the bound Worker's production deployment. Routes and Cron Triggers target production. Queue consumers cannot target a Preview. For details, refer to [Limitations](https://developers.cloudflare.com/workers/previews/resources/#limitations).
+Workflow bindings use existing Workflows and do not create Preview-specific Workflows. Service bindings from a Preview always call a deployed Worker and cannot target another Worker's Preview. Routes and Cron Triggers target production. Queue consumers cannot target a Preview. For workarounds and details, refer to [Limitations](https://developers.cloudflare.com/workers/previews/resources/#limitations).
 
 ### Access control
 

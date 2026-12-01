@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/databases/third-party-integrations/prisma-postgres/
 title: Set up and use a Prisma Postgres database \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T09:57:27.631698+00:00
+fetched_at: 2026-12-01T18:53:52.720947+00:00
 ---
 
 # Set up and use a Prisma Postgres database · Cloudflare Workers docs
@@ -22,7 +22,7 @@ Databases
 
 # Set up and use a Prisma Postgres database
 
-Last updated Nov 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Create a new Worker project2\. Set up Prisma ORM in your project 2.1. Initialize Prisma ORM 2.2. Enable Node.js compatibility 2.3. Create a Prisma Postgres database 2.4. Define the data model and create the tables3\. Develop the application4\. Deploy the application to CloudflareNext steps
 
@@ -50,7 +50,7 @@ To follow this guide, ensure you have the following:
 
 ## 1\. Create a new Worker project
 
-Begin by using [C3](https://developers.cloudflare.com/pages/get-started/c3/) to create a Worker project in the command line:
+Begin by using [C3 ↗︎](https://github.com/cloudflare/workers-sdk/tree/main/packages/create-cloudflare) to create a Worker project in the command line:
     
     
     npm create cloudflare@latest prisma-postgres-worker -- --type=hello-world --lang=ts --git=true --deploy=false --agents=false

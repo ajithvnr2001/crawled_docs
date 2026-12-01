@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/r2/objects/upload-objects/
 title: Upload objects \u00b7 Cloudflare R2 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:47.283155+00:00
+fetched_at: 2026-12-01T18:53:47.313863+00:00
 ---
 
 # Upload objects · Cloudflare R2 docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:12:47.283155+00:00
 
 # Upload objects
 
-Last updated Jul 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/r2/objects/upload-objects/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewChoose an upload methodUpload via dashboard Create a folderUpload via Workers API Single upload Multipart upload Presigned URLs (Workers)Upload via S3 API Single upload Multipart upload Presigned URLs (S3 API)Upload via CLI Rclone WranglerMultipart upload details Part size limits Incomplete upload lifecycles ETagsRelated resources
 
@@ -904,9 +904,9 @@ Wrangler supports uploading files up to 315 MB and only allows one object at a t
 Use [Wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/) to upload objects. Run the [`r2 object put` command](https://developers.cloudflare.com/workers/wrangler/commands/r2/#r2-object-put):
     
     
-    wrangler r2 object put test-bucket/image.png --file=image.png
+    wrangler r2 object put test-bucket/image.png --file=image.png --content-type=image/png --remote
 
-You can set the `Content-Type` (MIME type), `Content-Disposition`, `Cache-Control` and other HTTP header metadata through optional flags.
+Set `Content-Type` explicitly when the serving application relies on stored MIME metadata. You can also set `Content-Disposition`, `Cache-Control`, and other HTTP metadata through optional flags. When serving the object from a Worker, use [`writeHttpMetadata()`](https://developers.cloudflare.com/r2/api/workers/workers-api-reference/#r2object-definition) to copy stored HTTP metadata to the response. For directories, use the rclone bulk upload example.
 
 ## Multipart upload details
 

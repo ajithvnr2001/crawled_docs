@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/byoip/troubleshooting/
 title: Troubleshooting \u00b7 Cloudflare BYOIP docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:40.388154+00:00
+fetched_at: 2026-12-01T18:53:48.245410+00:00
 ---
 
 # Troubleshooting · Cloudflare BYOIP docs
@@ -17,7 +17,7 @@ fetched_at: 2026-10-08T07:05:40.388154+00:00
 
 # Troubleshooting
 
-Last updated May 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/byoip/troubleshooting/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewuRPF filtering and packet lossNon-SNI supportSelf-serve onboarding API errors
 
@@ -45,13 +45,13 @@ When onboarding BYOIP prefixes via the API, you may encounter the following erro
 
 Error code | Meaning | Resolution  
 ---|---|---  
-`prefix_not_valid_and_approved` | The prefix has not passed IRR validation, RPKI validation, and ownership verification (or manual approval). | Verify all three validation steps have completed. If one or more are failing, check prefix registration with your Regional Internet Registry (RIR) and your RPKI ROA configuration. If validation is passing but you are still seeing this error, contact support for manual approval.  
+`prefix_not_valid_and_approved` | The prefix has not passed all applicable validation checks or manual approval. | Use the [Prefix Details endpoint](https://developers.cloudflare.com/api/resources/addressing/subresources/prefixes/methods/get/) and follow [Prefix validation checks](https://developers.cloudflare.com/byoip/troubleshooting/prefix-validation/). When you use your own ASN, check ASN ownership and Autonomous System Provider Authorization (ASPA) validation. If all applicable checks pass but you still see this error, contact support for manual approval.  
 `incomplete_bgp_deployment` | Cannot create a BGP prefix without a default edge service binding configured. | Configure a default edge service binding before creating BGP prefixes.  
 `advertise_state_locked` | Cannot create a BGP prefix — the default edge service binding is still deploying. | Wait for the edge service binding deployment to complete, then retry.  
   
 Note
 
-Self-serve BYOIP onboarding is not supported when BYOIP is used as a Magic Transit on-ramp configuration. For more information, refer to [Magic Transit with CDN](https://developers.cloudflare.com/byoip/service-bindings/magic-transit-with-cdn/).
+Self-serve BYOIP onboarding is not available for prefixes used with Cloudflare Magic Transit by default. If you are an existing Magic Transit customer and want to test self-serve BYOIP onboarding, contact your account team to confirm eligibility and enable the required account configuration.
 
 [PreviousRoute Leak Detection](https://developers.cloudflare.com/byoip/route-leak-detection/)[NextPrefix validation checks](https://developers.cloudflare.com/byoip/troubleshooting/prefix-validation/)
 

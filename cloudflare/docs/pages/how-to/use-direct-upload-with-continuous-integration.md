@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/
 title: Use Direct Upload with continuous integration \u00b7 Cloudflare Pages docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:35.807781+00:00
+fetched_at: 2026-12-01T18:53:54.116831+00:00
 ---
 
 # Use Direct Upload with continuous integration · Cloudflare Pages docs
@@ -18,11 +18,11 @@ fetched_at: 2026-10-08T07:12:35.807781+00:00
 
 # Use Direct Upload with continuous integration
 
-Last updated Sep 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewDeploy with WranglerGet credentials from Cloudflare Generate an API Token Get project account IDUse GitHub Actions Add Cloudflare credentials to GitHub secrets Set up a workflowUsing CircleCI for CI/CD Add Cloudflare credentials to CircleCI Set up a workflowTravis CI for CI/CD Add Cloudflare credentials to TravisCI Setup
 
-Cloudflare Pages supports directly uploading prebuilt assets, allowing you to use custom build steps for your applications and deploy to Pages with [Wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/). This guide will teach you how to deploy your application to Pages, using continuous integration.
+Cloudflare Pages supports directly uploading prebuilt assets, allowing you to use custom build steps for your applications and deploy to Pages with [Wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/). This guide explains how to deploy your application to Pages using continuous integration. For CI/CD deployments on Cloudflare Workers, refer to [Workers CI/CD](https://developers.cloudflare.com/workers/ci-cd/) or [Workers Direct Upload](https://developers.cloudflare.com/workers/static-assets/direct-upload/).
 
 ## Deploy with Wrangler
 
@@ -30,7 +30,7 @@ In your project directory, install [Wrangler](https://developers.cloudflare.com/
     
     
     # Publish created project
-    $ CLOUDFLARE_ACCOUNT_ID=<ACCOUNT_ID> npx wrangler pages deploy <DIRECTORY> --project-name=<PROJECT_NAME>
+    CLOUDFLARE_ACCOUNT_ID=<ACCOUNT_ID> npx wrangler pages deploy <DIRECTORY> --project-name=<PROJECT_NAME>
 
 ## Get credentials from Cloudflare
 
@@ -152,7 +152,7 @@ Create a `.circleci/config.yml` file at the root of your project. This file cont
     jobs:
       Publish-to-Pages:
         docker:
-          - image: cimg/node:18.7.0
+          - image: cimg/node:22.14
     
         steps:
           - checkout
@@ -166,13 +166,13 @@ Create a `.circleci/config.yml` file at the root of your project. This file cont
         jobs:
           - Publish-to-Pages
 
-Your continuous integration workflow is broken down into jobs when using CircleCI. From the code block above, you can see that you first define a list of jobs that run on each commit. For example, your repository will run on a prebuilt docker image `cimg/node:18.7.0`. It first checks out the repository with the Node version specified in the image.
+Your continuous integration workflow is broken down into jobs when using CircleCI. From the code block above, you can see that you first define a list of jobs that run on each commit. For example, your repository will run on a prebuilt docker image `cimg/node:22.14`. It first checks out the repository with the Node version specified in the image.
 
 Note
 
-Wrangler requires a Node version of at least `16.17.0`. You must upgrade your Node.js version if your version is lower than `16.17.0`.
+Wrangler supports [Current, Active, and Maintenance LTS ↗︎](https://nodejs.org/en/about/previous-releases) versions of Node.js. Refer to [Install/Update Wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/) for current system requirements.
 
-You can modify the Wrangler command with any [`wrangler pages deploy` options](https://developers.cloudflare.com/workers/wrangler/commands/general/#deploy).
+You can modify the Wrangler command with any [`wrangler pages deploy` options](https://developers.cloudflare.com/workers/wrangler/commands/pages/#pages-deploy).
 
 After all the specified steps, define a `workflow` at the end of your file. You can learn more about creating a custom process with CircleCI from the [official documentation ↗︎](https://circleci.com/docs/2.0/concepts/).
 
@@ -193,7 +193,7 @@ Go to [Travis-ci.com ↗︎](https://Travis-ci.com) and enable your repository b
     
     language: node_js
     node_js:
-      - "18.0.0" # You can specify more versions of Node you want your CI process to support
+      - "22" # You can specify more versions of Node you want your CI process to support
     branches:
       only:
         - travis-ci-test # Specify what branch you want your CI process to run on
@@ -208,9 +208,9 @@ Go to [Travis-ci.com ↗︎](https://Travis-ci.com) and enable your repository b
       - CLOUDFLARE_ACCOUNT_ID: { $CLOUDFLARE_ACCOUNT_ID }
       - CLOUDFLARE_API_TOKEN: { $CLOUDFLARE_API_TOKEN }
 
-This will set the Node.js version to 18. You have also set branches you want your continuous integration to run on. Finally, input your `PROJECT NAME` in the script section and your CI process should work as expected.
+This sets the Node.js version to 22 and configures the branch that triggers your continuous integration workflow. Replace `<PROJECT NAME>` with your Pages project name.
 
-You can also modify the Wrangler command with any [`wrangler pages deploy` options](https://developers.cloudflare.com/workers/wrangler/commands/general/#deploy).
+You can also modify the Wrangler command with any [`wrangler pages deploy` options](https://developers.cloudflare.com/workers/wrangler/commands/pages/#pages-deploy).
 
 [PreviousSet build commands per branch](https://developers.cloudflare.com/pages/how-to/build-commands-branches/)[NextUse Pages Functions for A/B testing](https://developers.cloudflare.com/pages/how-to/use-worker-for-ab-testing-in-pages/)
 

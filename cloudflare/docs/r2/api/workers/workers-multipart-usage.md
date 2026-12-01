@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/r2/api/workers/workers-multipart-usage/
 title: Use the R2 multipart API from Workers \u00b7 Cloudflare R2 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:43.902846+00:00
+fetched_at: 2026-12-01T18:53:47.838293+00:00
 ---
 
 # Use the R2 multipart API from Workers · Cloudflare R2 docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:12:43.902846+00:00
 
 # Use the R2 multipart API from Workers
 
-Last updated Jul 31, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/r2/api/workers/workers-multipart-usage/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAn example Worker using the multipart APIPerform a multipart upload with your Worker (optional)State management
 
@@ -171,7 +171,7 @@ Add the following code to your project's `index.ts` file and replace `MY_BUCKET`
                 );
     
                 try {
-                  multipartUpload.abort();
+                  await multipartUpload.abort();
                 } catch (error: any) {
                   return new Response(error.message, { status: 400 });
                 }

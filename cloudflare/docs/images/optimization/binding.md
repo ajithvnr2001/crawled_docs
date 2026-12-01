@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/images/optimization/binding/
 title: Optimize with Workers \u00b7 Cloudflare Images docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T10:37:16.392222+00:00
+fetched_at: 2026-12-01T18:53:43.078489+00:00
 ---
 
 # Optimize with Workers · Cloudflare Images docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-26T10:37:16.392222+00:00
 
 # Optimize with Workers
 
-Last updated Nov 25, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSetupMethods .input(stream) .text(content, options) .transform(options) .draw(image, options) .output(options) .info(stream)Interact with your Images binding locally
 
@@ -276,7 +276,7 @@ Outputs information about the image, such as `format`, `fileSize`, `width`, and 
 
 ## Interact with your Images binding locally
 
-The Images API can be used in local development through [Wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/), the command-line interface for Workers. Using the Images binding in local development will not incur usage charges.
+You can use the Images API in local development through [Wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/). The local simulator does not incur usage charges.
 
 Wrangler supports two different versions of the Images API:
 
@@ -290,9 +290,9 @@ To test the low-fidelity version of Images, you can run `wrangler dev`:
     
     npx wrangler dev
 
-Currently, this version supports only `width`, `height`, `rotate`, and `format`.
+The local simulator supports `.info()` and transformations such as resizing and rotation. When resizing, you can also set `fit`, `gravity`, and `background`. Use `format` to choose the output format.
 
-To test the high-fidelity remote version of Images, you can use the `--remote` flag:
+To test the full Images API while running your Worker locally, set `remote: true` on the Images binding in your Wrangler configuration. To run both your Worker and the binding on Cloudflare, use `wrangler dev --remote`:
     
     
     npx wrangler dev --remote

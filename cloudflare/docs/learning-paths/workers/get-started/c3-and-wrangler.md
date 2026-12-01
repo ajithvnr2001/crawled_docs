@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/learning-paths/workers/get-started/c3-and-wrangler/
 title: C3 & Wrangler \u00b7 Cloudflare Learning Paths
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:02.571323+00:00
+fetched_at: 2026-12-01T18:53:52.909312+00:00
 ---
 
 # C3 & Wrangler · Cloudflare Learning Paths
@@ -22,7 +22,7 @@ Workers
 
 # C3 & Wrangler
 
-Last updated Apr 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/learning-paths/workers/get-started/c3-and-wrangler/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCloudflare dashboardCLIC3WranglerSource of truthSummary
 
@@ -43,7 +43,7 @@ The Cloudflare Developer Platform ecosystem has two command-line interfaces (CLI
 
 ## C3
 
-[C3](https://developers.cloudflare.com/pages/get-started/c3/) (`create-cloudflare` CLI) is a command-line tool designed to help you set up and deploy new applications to Cloudflare. In addition to speed, it leverages officially developed templates for Workers and framework-specific setup guides to ensure each new application that you set up follows Cloudflare and any third-party best practices for deployment on the Cloudflare network.
+[C3 ↗︎](https://github.com/cloudflare/workers-sdk/tree/main/packages/create-cloudflare) (`create-cloudflare` CLI) is a command-line tool designed to help you set up and deploy new applications to Cloudflare. In addition to speed, it leverages officially developed templates for Workers and framework-specific setup guides to ensure each new application that you set up follows Cloudflare and any third-party best practices for deployment on the Cloudflare network.
 
 You will use C3 for new project creation.
 

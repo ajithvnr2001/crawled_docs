@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/observability/local-development/sending/
 title: Test email sending locally \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-16T06:37:09.883171+00:00
+fetched_at: 2026-12-01T18:53:43.433821+00:00
 ---
 
 # Test email sending locally · Cloudflare Email Service docs
@@ -24,9 +24,9 @@ Observability
 
 Test email sending Workers locally using wrangler dev with simulated email delivery
 
-Last updated Oct 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewPrerequisitesConfigurationRemote bindings (recommended)Local simulationBasic sending workerTest locallyKnown limitations Binary attachmentsNext steps
+OverviewPrerequisitesConfigurationRemote bindings (recommended)Local simulationBasic sending workerTest locallyBinary attachmentsNext steps
 
 Test email sending functionality locally using `wrangler dev` to simulate email delivery and verify your sending logic before deploying.
 
@@ -55,14 +55,14 @@ Configure your Wrangler file with the email binding:
     {
     	"name": "email-sending-worker",
     	// Set this to today's date
-    	"compatibility_date": "2026-10-16",
+    	"compatibility_date": "2026-12-01",
     	"send_email": [{ "name": "EMAIL" }],
     }
     
     
     name = "email-sending-worker"
     # Set this to today's date
-    compatibility_date = "2026-10-16"
+    compatibility_date = "2026-12-01"
     
     [[send_email]]
     name = "EMAIL"
@@ -79,7 +79,7 @@ Set `remote: true` on the email binding in your Wrangler configuration:
     {
     	"name": "email-sending-worker",
     	// Set this to today's date
-    	"compatibility_date": "2026-10-16",
+    	"compatibility_date": "2026-12-01",
     	"send_email": [
     		{
     			"name": "EMAIL",
@@ -91,7 +91,7 @@ Set `remote: true` on the email binding in your Wrangler configuration:
     
     name = "email-sending-worker"
     # Set this to today's date
-    compatibility_date = "2026-10-16"
+    compatibility_date = "2026-12-01"
     
     [[send_email]]
     name = "EMAIL"
@@ -181,20 +181,9 @@ Wrangler shows output like:
     
     Text: /tmp/miniflare-.../files/email-text/<message-id>.txt
 
-The email content (text and HTML) is saved to local files that you can inspect to verify your email structure before deploying.
+## Binary attachments
 
-## Known limitations
-
-### Binary attachments
-
-Local development simulates the `send_email` binding locally, but `ArrayBuffer` values in attachment `content` cannot be serialized by the local simulator. If you pass an `ArrayBuffer` (for example, for image or PDF attachments), you receive an error like:
-    
-    
-    Cannot serialize value: [object ArrayBuffer]
-
-**Workaround:** Use string content for text-based attachments during local development. To test binary attachments (images, PDFs), deploy your Worker with `npx wrangler deploy` and test against the deployed version.
-
-This limitation only affects local development — `ArrayBuffer` content works correctly on deployed Workers.
+Wrangler saves the text, HTML, and attachments to files you can inspect before deploying. For binary attachments, pass an `ArrayBuffer` or a typed array as the attachment's `content`.
 
 ## Next steps
 

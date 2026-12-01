@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/route-traffic/client-architecture/
 title: Client architecture \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:09:55.981101+00:00
+fetched_at: 2026-12-01T18:53:47.141192+00:00
 ---
 
 # Client architecture · Cloudflare One docs
@@ -22,7 +22,7 @@ Team and resources[Devices](https://developers.cloudflare.com/cloudflare-one/tea
 
 # Client architecture
 
-Last updated Apr 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/route-traffic/client-architecture/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewClient traffic flowWindows, macOS, and Linux DNS traffic IP trafficiOS, Android, and ChromeOS
 
@@ -72,6 +72,10 @@ Next, you will learn how the Cloudflare One Client configures your operating sys
 ## Windows, macOS, and Linux
 
 The desktop client consists of two components: a service/daemon that handles all client functionality on your device, and a GUI wrapper that makes it easier for a user to interact with the daemon.
+
+Note
+
+On macOS, you can move the WARP tunnel out of the daemon and into a packet tunnel provider. For more information, refer to [macOS Network Extension](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/macos-network-extension/).
 
 ### DNS traffic
 

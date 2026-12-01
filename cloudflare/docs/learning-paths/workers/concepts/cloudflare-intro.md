@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/learning-paths/workers/concepts/cloudflare-intro/
 title: Introduction to Cloudflare \u00b7 Cloudflare Learning Paths
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:01.994278+00:00
+fetched_at: 2026-12-01T18:53:54.631678+00:00
 ---
 
 # Introduction to Cloudflare · Cloudflare Learning Paths
@@ -22,7 +22,7 @@ Workers
 
 # Introduction to Cloudflare
 
-Last updated Sep 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/learning-paths/workers/concepts/cloudflare-intro/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCloudflare Developer PlatformBuilt on CloudflareBuilt with CloudflareSummary
 
@@ -43,8 +43,7 @@ If your application is built on Cloudflare, then Cloudflare would act as the ori
 An example tech stack for an application built on Cloudflare would look like:
 
   * [Domain Registrar](https://developers.cloudflare.com/registrar/) to buy a new domain.
-  * [Cloudflare Pages](https://developers.cloudflare.com/pages/) to configure and deploy a front-end site.
-  * [Cloudflare Workers](https://developers.cloudflare.com/workers/) or [Pages Functions](https://developers.cloudflare.com/pages/functions/) (which are Workers under the hood) to add dynamic functionality to your site.
+  * [Cloudflare Workers](https://developers.cloudflare.com/workers/) with [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/) to deploy static sites, front-end frameworks, and full-stack serverless applications.
   * [Storage resources](https://developers.cloudflare.com/workers/platform/storage-options/) to persist different types of data.
   * [Application security (DDoS protection, WAF, and more) ↗︎](https://www.cloudflare.com/application-services/products/#security-services) to secure your site.
   * [Application performance (CDN, Load Balancing, and more) ↗︎](https://www.cloudflare.com/application-services/products/#performance-services) to customize and enhance your site's performance.

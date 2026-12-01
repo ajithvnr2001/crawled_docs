@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/configuration/domains/
 title: Domain configuration \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T09:55:30.187151+00:00
+fetched_at: 2026-12-01T18:53:55.604723+00:00
 ---
 
 # Domain configuration · Cloudflare Email Service docs
@@ -20,7 +20,7 @@ fetched_at: 2026-11-18T09:55:30.187151+00:00
 
 Configure domains for Cloudflare Email Service, manage DNS records, and verify domain setup for both email sending and routing.
 
-Last updated Nov 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAutomatic DNS configurationDNS record configuration details Sending records Routing recordsDomain verification Verify Email Sending records Verify Email Routing records If records are not configured Locked DNS records _dc-mx DNS responses Verification troubleshootingDomain management Remove a domain from Email Sending Remove a domain from Email Routing Move to Email Routing from another provider Transfer domain ownershipDrop suppressed recipientsEmail previewNext steps
 
@@ -278,7 +278,7 @@ This section applies only if your MX records point to hostnames that are proxied
 
 When an MX record on your domain points to a hostname that is proxied through Cloudflare, mail delivery to that hostname would normally fail because the Cloudflare proxy does not handle SMTP. To avoid this, Cloudflare automatically inserts a `_dc-mx.<hash>.example.com` record that resolves directly to the origin IP. Sending mail servers follow this record to bypass the proxy and reach the origin.
 
-For more information, refer to [DNS troubleshooting: `_dc-` and `_dc-mx` subdomains](https://developers.cloudflare.com/dns/manage-dns-records/troubleshooting/unexpected-dns-records/#dc--and-_dc-mx-subdomains).
+For more information, refer to [DNS troubleshooting: `_dc-mx` and `dc-` subdomains](https://developers.cloudflare.com/dns/manage-dns-records/troubleshooting/unexpected-dns-records/#_dc-mx-and-dc--subdomains).
 
 ### Verification troubleshooting
 
@@ -448,7 +448,7 @@ New sending domains have **Email preview** turned on automatically. To change th
 
 
 
-[PreviousHard bounce handling](https://developers.cloudflare.com/email-service/examples/email-routing/hard-bounce-handling/)[NextEmail routing rules and addresses](https://developers.cloudflare.com/email-service/configuration/email-routing-addresses/)
+[PreviousHard bounce handling](https://developers.cloudflare.com/email-service/examples/email-routing/hard-bounce-handling/)[NextDestination addresses](https://developers.cloudflare.com/email-service/configuration/destination-addresses/)
 
 Was this helpful?
 

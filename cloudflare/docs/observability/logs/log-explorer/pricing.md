@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/observability/logs/log-explorer/pricing/
 title: Pricing and managing usage \u00b7 Cloudflare Observability docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-16T06:37:10.274286+00:00
+fetched_at: 2026-12-01T18:53:39.316223+00:00
 ---
 
 # Pricing and managing usage · Cloudflare Observability docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-16T06:37:10.274286+00:00
 
 # Pricing and managing usage
 
-Last updated Oct 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAvailabilityBillable usage Attack trafficEstimate usage Record size by datasetMonitor usage Configure a usage alertDeactivate Log Explorer 1\. Stop log ingestion 2\. Cancel the subscription
 
@@ -36,7 +36,7 @@ Log Explorer is available as a paid add-on for any Application Services or Zero 
 
 ## Billable usage
 
-Billing is strictly consumption-based, calculated by the GBs ingested and stored.
+Billing is strictly consumption-based, calculated by the GBs ingested and stored. Ingestion is measured on the uncompressed size of each record.
 
 ### Attack traffic
 
@@ -50,9 +50,11 @@ Logs generated from Layer 7 (L7) DDoS attack traffic are not ingested by default
 
 To estimate your usage, review your request volumes in **Analytics** for specific Cloudflare log datasets.
 
+For `http_requests`, count Worker subrequests as well as visitor requests. A Worker's `fetch()` to your origin is logged as a separate record. For a zone that runs Workers, the number of ingested records can exceed the number of visitor requests. For more information, refer to [Worker subrequests](https://developers.cloudflare.com/logs/faq/worker-subrequests/).
+
 ### Record size by dataset
 
-The following table provides average and maximum record sizes for each dataset to help you estimate potential storage needs:
+The following table provides average and maximum record sizes for each dataset to help you estimate potential storage needs. Record size depends on the fields you select. To ingest smaller records, [remove fields you do not need](https://developers.cloudflare.com/observability/logs/log-explorer/manage-datasets/#configure-fields-and-filters).
 
 Dataset | Average Record Size | Maximum Record Size  
 ---|---|---  
@@ -61,7 +63,7 @@ Dataset | Average Record Size | Maximum Record Size
 `firewall_events` | 1.36 kB | 47.2 kB  
 `audit_logs_v2` | 1.73 kB | 28.5 kB  
 `zaraz_events` | 7.30 kB | 11.7 kB  
-`http_requests` | 1.56 kB | 9.76 kB  
+`http_requests` | 3.25 kB | 9.76 kB  
 `gateway_dns` | 1.44 kB | 6.23 kB  
 `dex_application_tests` | 3.29 kB | 5.67 kB  
 `casb_findings` | 2.67 kB | 3.80 kB  

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/wrangler/commands/workers/
 title: Workers \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-27T07:31:33.545075+00:00
+fetched_at: 2026-12-01T18:53:49.541663+00:00
 ---
 
 # Workers · Cloudflare Workers docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-27T07:31:33.545075+00:00
 
 # Workers
 
-Last updated Oct 26, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overviewinitdevdeploypreviewdeletesecretversionstriggersdeploymentsrollbacktypes Multi-environment support Optionscheck startup
 
@@ -116,7 +116,7 @@ None of the options for this command are required. Many of these options can be 
 
 Caution
 
-Workers Sites is deprecated. Please use [Workers Assets](https://developers.cloudflare.com/workers/static-assets/) or [Pages](https://developers.cloudflare.com/pages/).
+Workers Sites is deprecated. Use [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/) instead.
 
   * `--site-include` `string[]` optional deprecated
     * Array of `.gitignore`-style patterns that match file or directory names from the sites directory. Only matched items will be uploaded.
@@ -244,7 +244,7 @@ If you're using the [Cloudflare Vite plugin](https://developers.cloudflare.com/w
 
 Caution
 
-Workers Sites is deprecated. Please use [Workers Assets](https://developers.cloudflare.com/workers/static-assets/) or [Pages](https://developers.cloudflare.com/pages/).
+Workers Sites is deprecated. Use [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/) instead.
 
   * `--site-include` `string[]` optional deprecated
 
@@ -1374,6 +1374,38 @@ The following is an example of creating, updating, and deleting secrets from a J
 
 * * *
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+## `observability tail`
+
+Stream live observability events as newline-delimited JSON. Select --all for all events, --worker for a deployed Worker, --zone for a zone and its subdomains, or --filters for matching observability events. Use --filters alone or with --worker or --zone. Filters accept a JSON object or @file with filterCombination and filters; conditions can be nested in groups. Run cf observability tail --help for filter shapes and examples. Worker events require Workers logs. Each user can run one live tail per Worker and one account live tail. Streaming connections use HTTPS_PROXY and NO_PROXY. --worker requires Worker metadata access. --zone requires Zone read access. Use cf o11y telemetry keys and cf o11y telemetry values to discover fields and values.
+    
+    
+    cf observability tail [options]
+
+  * `--all``boolean`
+
+Stream all observability events
+
+  * `--worker``string`
+
+Deployed Worker script name
+
+  * `--filters``string`
+
+Filters to narrow live tail events. Supports nested groups via kind: 'group'. Maximum nesting depth is 4. Provide as a JSON object or @path/to/file.json. Shape: {"filterCombination": "and" | "or", "filters": [{...}]}.
+
+  * `--dry-run``boolean` default: false
+
+Preview the live tail request
+
+
+
+
+Wrangler
+
 ## `tail`
 
 🦚 Start a log tailing session for a Worker
@@ -1461,9 +1493,9 @@ Use a specific auth profile
 
 
 
-After starting `wrangler tail`, you will receive a live feed of console and exception logs for each request your Worker receives.
+`cf observability tail` requires [Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/#enable-workers-logs). `wrangler tail` does not require Workers Logs and streams console and exception logs for requests to your Worker. For examples for both commands, refer to [Real-time logs](https://developers.cloudflare.com/workers/observability/logs/real-time-logs/).
 
-If your Worker has a high volume of traffic, the tail might enter sampling mode. This will cause some of your messages to be dropped and a warning to appear in your tail logs. To prevent messages from being dropped, add the options listed above to filter the volume of tail messages.
+If your Worker has a high volume of traffic, `wrangler tail` might enter sampling mode. Wrangler drops some messages and shows a warning in your tail logs. Use the Wrangler filters to reduce the volume of tail messages.
 
 Note
 
@@ -1576,7 +1608,7 @@ Compile a project and run checks without actually uploading the Worker
 
   * `--secrets-file``string`
 
-Path to a file containing secrets to upload with the version (JSON or .env format). Applies additively with secrets from previous deployments - omitted secrets will not be deleted.
+Path to a file containing secrets to upload with the version (JSON or .env format). Dotenv values expand $VAR and ${VAR}; process environment values override file values. Only use trusted dotenv secrets files; they can read and upload any process environment value. Escape literal dollar signs with $ or use JSON. Applies additively with secrets from previous deployments - omitted secrets will not be deleted.
 
   * `--keep-vars``boolean` default: false
 
@@ -1625,6 +1657,33 @@ Use a specific auth profile
 
 
 
+
+For CI scripts, use [structured output](https://developers.cloudflare.com/workers/wrangler/system-environment-variables/#example-output-file) to read the Worker name and version ID. Use a new output file for each command and read it only if the upload succeeds. For example, in a POSIX shell:
+    
+    
+    export WRANGLER_OUTPUT_FILE_PATH="$(mktemp)"
+
+npmyarnpnpm
+    
+    
+    npx wrangler versions upload && cat "$WRANGLER_OUTPUT_FILE_PATH"
+    
+    
+    yarn wrangler versions upload && cat "$WRANGLER_OUTPUT_FILE_PATH"
+    
+    
+    pnpm wrangler versions upload && cat "$WRANGLER_OUTPUT_FILE_PATH"
+
+The `version-upload` record includes these fields:
+
+Version upload record (other fields omitted)json
+    
+    
+    {
+      "type": "version-upload",
+      "worker_name": "my-worker",
+      "version_id": "<VERSION_ID>"
+    }
 
 ### `versions deploy`
 

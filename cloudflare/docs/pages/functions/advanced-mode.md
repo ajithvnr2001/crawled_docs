@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/pages/functions/advanced-mode/
 title: Advanced mode \u00b7 Cloudflare Pages docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:31.851145+00:00
+fetched_at: 2026-12-01T18:53:48.422833+00:00
 ---
 
 # Advanced mode · Cloudflare Pages docs
@@ -18,9 +18,9 @@ fetched_at: 2026-10-08T07:12:31.851145+00:00
 
 # Advanced mode
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/pages/functions/advanced-mode/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewSet up a FunctionMigrate from WorkersDeploy your Function
+OverviewSet up a FunctionUse an existing Worker with static assetsDeploy your Function
 
 Advanced mode allows you to develop your Pages Functions with a `_worker.js` file rather than the `/functions` directory.
 
@@ -77,16 +77,46 @@ In the above code, you have configured your Function to return a response under 
 
 
 
-## Migrate from Workers
+## Use an existing Worker with static assets
 
-To migrate an existing Worker to your Pages project, copy your Worker code and paste it into your new `_worker.js` file. Then handle static assets by adding the following code snippet to `_worker.js`:
+If you already have a Worker and want to serve static assets alongside it, add [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/binding/) directly to your Worker instead of moving it to Pages. To move an existing Pages project to Workers, refer to [Migrate from Pages to Workers](https://developers.cloudflare.com/workers/static-assets/migration-guides/migrate-from-pages/).
+
+Unlike Pages, Workers do not provide a default `ASSETS` binding. To call `env.ASSETS.fetch(request)` from your Worker, configure the binding in your Wrangler configuration file. Without it, `env.ASSETS` is `undefined` and requests that reach your Worker return a `500` error.
+    
+    
+    {
+    	"$schema": "./node_modules/wrangler/config-schema.json",
+    	"name": "my-worker",
+    	"main": "./src/index.js",
+    	// Set this to today's date
+    	"compatibility_date": "2026-12-01",
+    	"assets": {
+    		"directory": "./public/",
+    		"binding": "ASSETS",
+    	},
+    }
+    
+    
+    "$schema" = "./node_modules/wrangler/config-schema.json"
+    name = "my-worker"
+    main = "./src/index.js"
+    # Set this to today's date
+    compatibility_date = "2026-12-01"
+    
+    [assets]
+    directory = "./public/"
+    binding = "ASSETS"
+
+A Pages `_worker.js` runs on every request. By default, a Worker serves a matching static asset without running your Worker code. If your code must run before static assets are served, such as middleware or authentication, set [`run_worker_first`](https://developers.cloudflare.com/workers/static-assets/binding/#run_worker_first) to `true`, or to an array of route patterns such as `["/admin/*"]`.
+
+If you need to run a `_worker.js` script inside an existing Pages project, place your Module Worker script in `_worker.js` inside your output directory and forward asset requests with:
     
     
     return env.ASSETS.fetch(request);
 
 ## Deploy your Function
 
-After you have set up a new Function or migrated your Worker to `_worker.js`, make sure your `_worker.js` file is placed in your Pages' project output directory. Deploy your project through your Git integration for advanced mode to take effect.
+After you have set up your Function in `_worker.js`, make sure your `_worker.js` file is placed in your Pages' project output directory. Deploy your project through your Git integration for advanced mode to take effect.
 
 [PreviousTypeScript](https://developers.cloudflare.com/pages/functions/typescript/)[NextOverview](https://developers.cloudflare.com/pages/functions/plugins/)
 

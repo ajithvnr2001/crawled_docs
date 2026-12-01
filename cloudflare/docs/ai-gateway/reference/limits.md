@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/reference/limits/
 title: Limits \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-05T09:11:08.313246+00:00
+fetched_at: 2026-12-01T18:53:55.087681+00:00
 ---
 
 # Limits · Cloudflare AI Gateway docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-05T09:11:08.313246+00:00
 
 # Limits
 
-Last updated Nov 5, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewGateway limitsLog limits New AI Gateway customers Existing AI Gateway customersLogpush limitsDLP limits
 
@@ -30,7 +30,7 @@ Feature | Limit
 ---|---  
 [Cacheable request size](https://developers.cloudflare.com/ai-gateway/features/caching/) | 25 MB per request  
 [Cache TTL](https://developers.cloudflare.com/ai-gateway/features/caching/#cache-ttl-cf-aig-cache-ttl) | 1 month  
-[Custom metadata](https://developers.cloudflare.com/ai-gateway/observability/custom-metadata/) | 5 entries per request  
+[Custom metadata](https://developers.cloudflare.com/ai-gateway/observability/custom-metadata/) | 10 entries and 12,288 bytes per request  
 Gateways free plan | 10 per account  
 Gateways paid plan | 20 per account  
 Gateway name length | 64 characters  

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/pages/configuration/headers/
 title: Headers \u00b7 Cloudflare Pages docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T09:17:06.547249+00:00
+fetched_at: 2026-12-01T18:53:54.370549+00:00
 ---
 
 # Headers · Cloudflare Pages docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-13T09:17:06.547249+00:00
 
 # Headers
 
-Last updated Nov 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCustom headers Attach a header Detach a header Match a path
 
@@ -155,7 +155,7 @@ This applies the `Access-Control-Allow-Origin` header to any incoming URL. To be
     https://:project.pages.dev/*
     	Access-Control-Allow-Origin: https://staging.:project.pages.dev/
 
-##### Prevent your workers.dev URLs showing in search results
+##### Prevent your `pages.dev` URLs showing in search results
 
 [Google ↗︎](https://developers.google.com/search/docs/advanced/robots/robots_meta_tag#directives) and other search engines often support the `X-Robots-Tag` header to instruct its crawlers how your website should be indexed.
 

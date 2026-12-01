@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/kv/reference/data-location/
 title: Data location \u00b7 Cloudflare Workers KV docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-25T10:59:49.890945+00:00
+fetched_at: 2026-12-01T18:53:38.948803+00:00
 ---
 
 # Data location · Cloudflare Workers KV docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-25T10:59:49.890945+00:00
 
 # Data location
 
-Last updated Nov 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewStandard (default)Restrict a namespace to a jurisdiction Supported jurisdictions Use the CLI Use REST API
 
@@ -52,7 +52,7 @@ The following content appears twice: first for the Cloudflare CLI (`cf`), then f
 
 Cloudflare CLI
 
-To create a namespace restricted to a jurisdiction, pass the `--jurisdiction` flag to [`cf kv namespaces create`](https://developers.cloudflare.com/kv/reference/kv-commands/#kv-namespace-create):
+To create a namespace restricted to a jurisdiction, pass the `--jurisdiction` flag to [`cf kv namespaces create`](https://developers.cloudflare.com/kv/reference/kv-commands/#cf-kv-namespaces-create):
     
     
     cf kv namespaces create --title <NAMESPACE_NAME> --jurisdiction eu

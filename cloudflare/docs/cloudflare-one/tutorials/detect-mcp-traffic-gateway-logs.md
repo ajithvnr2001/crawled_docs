@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/tutorials/detect-mcp-traffic-gateway-logs/
 title: Detect MCP traffic in Gateway logs \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:14.328194+00:00
+fetched_at: 2026-12-01T18:53:51.021192+00:00
 ---
 
 # Detect MCP traffic in Gateway logs · Cloudflare One docs
@@ -12,13 +12,13 @@ fetched_at: 2026-10-13T08:48:14.328194+00:00
   1. [Home](https://developers.cloudflare.com/)
   2. /[Cloudflare One](https://developers.cloudflare.com/cloudflare-one/)
   3. /[Tutorials](https://developers.cloudflare.com/cloudflare-one/tutorials/)
-  4. /Detect Mcp Traffic Gateway Logs
+  4. /Detect MCP traffic in Gateway logs
 
 
 
 # Detect MCP traffic in Gateway logs
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Review the Gateway HTTP dataset2\. Build the MCP detection query3\. Process the query results4\. Create DLP profiles for MCP JSON-RPC detection Review DLP constraints Build MCP detection patterns Create the DLP profile via API Reference the DLP profile in a Gateway rule5\. Classify Portal traffic and shadow MCP trafficRelated resources
 
@@ -528,7 +528,7 @@ Replace the `portalDomains` array with the actual domains of your approved MCP S
   * [DLP profiles](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/)
   * [GraphQL Analytics API](https://developers.cloudflare.com/analytics/graphql-api/)
   * [Rules language and wirefilter expressions](https://developers.cloudflare.com/ruleset-engine/rules-language/)
-  * [Pages Functions](https://developers.cloudflare.com/pages/functions/)
+  * [Cloudflare Workers](https://developers.cloudflare.com/workers/)
   * [Logpush](https://developers.cloudflare.com/logs/logpush/)
 
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/pages/functions/plugins/
 title: Pages Plugins \u00b7 Cloudflare Pages docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:33.029988+00:00
+fetched_at: 2026-12-01T18:53:53.601422+00:00
 ---
 
 # Pages Plugins · Cloudflare Pages docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:12:33.029988+00:00
 
 # Pages Plugins
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/pages/functions/plugins/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAuthor a Pages PluginUse a Pages PluginStatic form example 1\. Create a new Pages Plugin 2\. Type your Pages Plugin 3\. Test your Pages Plugin 4\. Publish your Pages Plugin 5\. Install your Pages Plugin 6\. Mount your Pages Plugin 7\. Test your Pages Plugin 8\. Deploy your Pages projectChain your Plugin
 
@@ -182,7 +182,7 @@ In the `index.d.ts`, export a function which takes your `pluginArgs` and returns
 
 ### 3\. Test your Pages Plugin
 
-We are still working on creating a great testing experience for Pages Plugins authors. Please be patient with us until all those pieces come together. In the meantime, you can create an example project and include your Plugin manually for testing.
+To test a Pages Plugin locally, create an example Pages project, mount your Plugin, and run it with `wrangler pages dev`.
 
 ### 4\. Publish your Pages Plugin
 

@@ -3,8 +3,5 @@
   "file": "workers/observability/logs/real-time-logs.md",
   "title": "Real-time logs \u00b7 Cloudflare Workers docs",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-08T07:17:35.977466+00:00",
-  "html_len": 194847,
-  "md_len": 6335,
-  "depth": 0
+  "fetched_at": "2026-12-01T18:53:55.384953+00:00"
 }

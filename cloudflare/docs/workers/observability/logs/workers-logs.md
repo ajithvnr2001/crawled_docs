@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/observability/logs/workers-logs/
 title: Workers Logs \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-19T10:02:09.487773+00:00
+fetched_at: 2026-12-01T18:53:55.317606+00:00
 ---
 
 # Workers Logs · Cloudflare Workers docs
@@ -22,9 +22,9 @@ fetched_at: 2026-11-19T10:02:09.487773+00:00
 
 # Workers Logs
 
-Last updated Nov 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewEnable Workers Logs Enabling with environmentsView logs from the dashboardAlert on application events Notify on failures with Issues Alert on warning queries with MonitorsBest Practices Logging structured JSON objectsFeatures Invocation Logs Custom logs Head-based samplingLimitsData locationPricing Examples
+OverviewEnable Workers Logs Enabling with environmentsView logs from the dashboardStream logs using cf observability tailAlert on application events Notify on failures with Issues Alert on warning queries with MonitorsBest Practices Logging structured JSON objectsFeatures Invocation Logs Custom logs Head-based samplingLimitsData locationPricing Examples
 
 Workers Logs lets you automatically collect, store, filter, and analyze logging data emitted from Cloudflare Workers. Data is written to your Cloudflare Account, and you can query it in the dashboard for each of your Workers. All newly created Workers will come with the observability setting enabled by default.
 
@@ -100,6 +100,19 @@ Access logs for your Worker from the Cloudflare dashboard:
 
 
 
+
+To run structured queries, filters, and aggregations across stored logs, use the [Query Builder](https://developers.cloudflare.com/workers/observability/query-builder/).
+
+## Stream logs using `cf observability tail`
+
+After you configure `observability.enabled = true` and deploy your Worker, you can stream Workers Logs from your terminal using the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/):
+    
+    
+    cf observability tail --worker <WORKER_NAME>
+
+For filter examples and live tail limits, refer to [Real-time logs](https://developers.cloudflare.com/workers/observability/logs/real-time-logs/#view-logs-using-cf-observability-tail).
+
+To stream live logs without turning on Workers Logs, use [`wrangler tail`](https://developers.cloudflare.com/workers/observability/logs/real-time-logs/#view-logs-using-wrangler-tail) or the [dashboard live view](https://developers.cloudflare.com/workers/observability/logs/real-time-logs/#view-logs-from-the-dashboard).
 
 ## Alert on application events
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-ai/
 title: Overview \u00b7 Cloudflare Workers AI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:16:56.312316+00:00
+fetched_at: 2026-12-01T18:53:49.903671+00:00
 ---
 
 # Overview · Cloudflare Workers AI docs
@@ -16,7 +16,7 @@ fetched_at: 2026-10-08T07:16:56.312316+00:00
 
 # Cloudflare Workers AI
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/workers-ai/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewFeaturesRelated productsMore resources
 
@@ -68,11 +68,7 @@ Build full-stack AI applications with Vectorize, Cloudflare’s vector database.
 
 [Workers](https://developers.cloudflare.com/workers/)
 
-Build serverless applications and deploy instantly across the globe for exceptional performance, reliability, and scale.
-
-[Pages](https://developers.cloudflare.com/pages/)
-
-Create full-stack applications that are instantly deployed to the Cloudflare global network.
+Build full-stack and serverless applications and deploy instantly across the globe for exceptional performance, reliability, and scale.
 
 [R2](https://developers.cloudflare.com/r2/)
 

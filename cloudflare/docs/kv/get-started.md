@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/kv/get-started/
 title: Getting started \u00b7 Cloudflare Workers KV docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-25T10:59:50.156799+00:00
+fetched_at: 2026-12-01T18:53:38.722339+00:00
 ---
 
 # Getting started · Cloudflare Workers KV docs
@@ -19,7 +19,7 @@ fetched_at: 2026-11-25T10:59:50.156799+00:00
 
 Create a basic key-value store which stores the notification configuration of all users in an application, where each user may have `enabled` or `disabled` notifications.
 
-Last updated Nov 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewQuick startPrerequisites1\. Create a Worker project2\. Create a KV namespace KV Instant namespaces3\. Bind your Worker to your KV namespace4\. Interact with your KV namespace 4.1. Write a value 4.2. Get a value5\. Access your KV namespace from your Worker6\. Deploy your WorkerSummaryNext steps
 
@@ -467,7 +467,7 @@ Add `--local` if you wrote the key to local development state.
 
 
 
-Refer to the [KV CLI commands documentation](https://developers.cloudflare.com/kv/reference/kv-commands/#kv-bulk) to write or read multiple key-value pairs in bulk.
+Refer to the [KV CLI commands documentation](https://developers.cloudflare.com/kv/reference/kv-commands/#kv-keys) to write or read multiple key-value pairs in bulk.
 
 Wrangler
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/d1/examples/d1-and-hono/
 title: Query D1 from Hono \u00b7 Cloudflare D1 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:10:37.899998+00:00
+fetched_at: 2026-12-01T18:53:51.058542+00:00
 ---
 
 # Query D1 from Hono · Cloudflare D1 docs
@@ -20,14 +20,14 @@ fetched_at: 2026-10-08T07:10:37.899998+00:00
 
 Query D1 from the Hono web framework
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/d1/examples/d1-and-hono/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Hono is a fast web framework for building API-first applications, and it includes first-class support for both [Workers](https://developers.cloudflare.com/workers/) and [Pages](https://developers.cloudflare.com/pages/).
 
 When using Workers:
 
   * Ensure you have configured your [Wrangler configuration file](https://developers.cloudflare.com/d1/get-started/#3-bind-your-worker-to-your-d1-database) to bind your D1 database to your Worker.
-  * You can access your D1 databases via Hono's [`Context` ↗︎](https://hono.dev/api/context) parameter: [bindings ↗︎](https://hono.dev/getting-started/cloudflare-workers#bindings) are exposed on `context.env`. If you configured a [binding](https://developers.cloudflare.com/pages/functions/bindings/#d1-databases) named `DB`, then you would access [D1 Workers Binding API](https://developers.cloudflare.com/d1/worker-api/prepared-statements/) methods via `c.env.DB`.
+  * You can access your D1 databases via Hono's [`Context` ↗︎](https://hono.dev/api/context) parameter: [bindings ↗︎](https://hono.dev/getting-started/cloudflare-workers#bindings) are exposed on `context.env`. If you configured a [D1 binding](https://developers.cloudflare.com/workers/wrangler/configuration/#d1-databases) named `DB`, you can access [D1 Workers Binding API](https://developers.cloudflare.com/d1/worker-api/prepared-statements/) methods via `c.env.DB`.
   * Refer to the Hono documentation for [Cloudflare Workers ↗︎](https://hono.dev/getting-started/cloudflare-workers).
 
 
@@ -35,7 +35,7 @@ When using Workers:
 If you are using [Pages Functions](https://developers.cloudflare.com/pages/functions/):
 
   1. Bind a D1 database to your [Pages Function](https://developers.cloudflare.com/pages/functions/bindings/#d1-databases).
-  2. Pass the `--d1 BINDING_NAME=DATABASE_ID` flag to `wrangler dev` when developing locally. `BINDING_NAME` should match what call in your code, and `DATABASE_ID` should match the `database_id` defined in your Wrangler configuration file: for example, `--d1 DB=xxxx-xxxx-xxxx-xxxx-xxxx`.
+  2. Pass the `--d1 BINDING_NAME=DATABASE_ID` flag to `wrangler pages dev` when developing locally. `BINDING_NAME` should match what you call in your code, and `DATABASE_ID` should match the `database_id` defined in your Wrangler configuration file (for example, `--d1 DB=xxxx-xxxx-xxxx-xxxx-xxxx`).
   3. Refer to the Hono guide for [Cloudflare Pages ↗︎](https://hono.dev/getting-started/cloudflare-pages).
 
 

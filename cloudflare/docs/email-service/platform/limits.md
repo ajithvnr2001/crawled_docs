@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/platform/limits/
 title: Limits \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-25T10:59:49.227853+00:00
+fetched_at: 2026-12-01T18:53:51.773543+00:00
 ---
 
 # Limits · Cloudflare Email Service docs
@@ -20,7 +20,7 @@ fetched_at: 2026-11-25T10:59:49.227853+00:00
 
 Email sending quotas, rate limits, and how to request higher limits for production use
 
-Last updated Nov 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewDaily sending limitsVerified destination addressesEmail content limitsSuppression list limitsZone limitsEmail Routing limits Routing to Workers on the Workers Free plan Emails sent from WorkersCompliance
 
@@ -30,7 +30,9 @@ Cloudflare Email Service has the following limits to ensure optimal performance 
 
 New accounts start with a conservative daily quota and scale up over time based on your sending behavior, deliverability rates, and account standing. Limits are applied per account and may be adjusted automatically as your reputation improves.
 
-When an account reaches its daily sending limit, further sends are rejected until the limit allows more:
+Sends to [verified destination addresses](https://developers.cloudflare.com/email-service/configuration/destination-addresses/) do not count toward the daily sending limit and continue to work even when an account reaches its daily quota. In messages with mixed recipients, only non-verified recipients count toward the daily limit. Per-zone rate and burst limits still apply to all recipients, including verified destination addresses, and can return throttling errors under heavy burst traffic.
+
+When an account reaches its daily sending limit, further sends to non-verified recipients are rejected until the limit allows more:
 
 Interface | Response  
 ---|---  
@@ -99,7 +101,11 @@ Workers that handle incoming emails count toward the standard Workers CPU and me
 
 ### Emails sent from Workers
 
-Emails sent from a Worker using the `send_email` binding appear in the Email Routing summary as **dropped** , even when they were delivered successfully. To track outbound send success, use [Email sending metrics and logs](https://developers.cloudflare.com/email-service/observability/) instead.
+Where outbound emails sent with the `send_email` binding appear in analytics depends on your domain configuration.
+
+Emails sent from an onboarded [sending domain](https://developers.cloudflare.com/email-service/configuration/domains/) — including sends to [verified destination addresses](https://developers.cloudflare.com/email-service/configuration/destination-addresses/) — appear in the Email Sending [Activity log](https://developers.cloudflare.com/email-service/observability/logs/) and [Email Sending analytics](https://developers.cloudflare.com/email-service/observability/metrics-analytics/) with a `delivered` status. They do not appear in Email Routing analytics. To isolate sends to verified destination addresses in the [GraphQL Analytics API](https://developers.cloudflare.com/analytics/graphql-api/), filter the Email Sending datasets on `isVerifiedRecipient`.
+
+A domain with only Email Routing configured sends only to verified destination addresses. Those messages appear in Email Routing analytics with a `delivered` status.
 
 ## Compliance
 

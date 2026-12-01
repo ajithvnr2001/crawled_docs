@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/testing/vitest-integration/known-issues/
 title: Known issues \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T09:17:07.067369+00:00
+fetched_at: 2026-12-01T18:53:43.646228+00:00
 ---
 
 # Known issues · Cloudflare Workers docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-13T09:17:07.067369+00:00
 
 # Known issues
 
-Last updated Nov 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview Coverage Fake timers Dynamic import() statements with exports and Durable Objects WebSockets Storage isolation Missing properties on ctx.exports Module resolution Importing modules from global setup file
 
@@ -36,17 +36,35 @@ Native code coverage via [V8 ↗︎](https://v8.dev/blog/javascript-code-coverag
 
 Vitest's [fake timers ↗︎](https://vitest.dev/guide/mocking.html#timers) do not apply to KV, R2 and cache simulators. For example, you cannot expire a KV key by advancing fake time.
 
+Fake timers change JavaScript time, including `Date.now()`, but do not change SQLite functions such as `CURRENT_TIMESTAMP`. To control timestamps in SQL, pass JavaScript time as a bound parameter:
+    
+    
+    const row = ctx.storage.sql.exec("SELECT ? AS now", Date.now()).one();
+    
+    
+    const row = ctx.storage.sql.exec("SELECT ? AS now", Date.now()).one();
+
+Advancing fake time does not trigger Durable Object alarms. Use [`runDurableObjectAlarm()`](https://developers.cloudflare.com/workers/testing/vitest-integration/test-apis/#durable-objects) to trigger them explicitly.
+
 ### Dynamic `import()` statements with `exports` and Durable Objects
 
 Dynamic `import()` statements do not work inside `export default { ... }` handlers when writing integration tests with `exports.default.fetch()`, or inside Durable Object event handlers. You must import and call your handlers directly, or use static `import` statements in the global scope.
 
 ### WebSockets
 
-Using WebSockets with Durable Objects is not supported with per-file storage isolation. To work around this, run your tests with shared storage using `--max-workers=1 --no-isolate`.
+Durable Object WebSockets support per-file storage isolation with `@cloudflare/vitest-plugin` and with `@cloudflare/vitest-pool-workers` 0.13.0 and later.
+
+The legacy Vitest 3 pool requires shared storage for these tests. To use per-file isolation, first [migrate from Vitest 3 to Vitest 4](https://developers.cloudflare.com/workers/testing/vitest-integration/migration-guides/migrate-from-vitest-3-to-vitest-4/). You can then [migrate to the Vitest plugin](https://developers.cloudflare.com/workers/testing/vitest-integration/migration-guides/migrate-to-vitest-plugin/). To share state across test files, refer to [Isolation model](https://developers.cloudflare.com/workers/testing/vitest-integration/isolation-and-concurrency/#isolation-model).
 
 ### Storage isolation
 
-Storage isolation is per test file. The test runner will undo any writes to storage at the end of each test file as detailed in the [isolation and concurrency documentation](https://developers.cloudflare.com/workers/testing/vitest-integration/isolation-and-concurrency/). Cloudflare recommends the following actions to avoid common issues:
+By default, each test file has its own local storage environment. Tests within the same file share local KV, R2, D1, Durable Object, and Cache API state.
+
+The integration ignores the removed `isolatedStorage` and `singleWorker` options at runtime. TypeScript reports them as unknown properties when you specify them directly in a type-checked `cloudflareTest()` options object literal.
+
+If tests in the same file affect each other, refer to [Clean up state between tests in the same file](https://developers.cloudflare.com/workers/testing/vitest-integration/isolation-and-concurrency/#clean-up-state-between-tests-in-the-same-file) for cleanup and isolation patterns.
+
+When working with per-file storage isolation, Cloudflare recommends the following actions to avoid common issues:
 
 #### Await all storage operations
 

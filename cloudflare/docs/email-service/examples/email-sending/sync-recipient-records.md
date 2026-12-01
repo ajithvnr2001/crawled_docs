@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/examples/email-sending/sync-recipient-records/
 title: Sync recipient records \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-16T06:38:30.985694+00:00
+fetched_at: 2026-12-01T18:53:53.203615+00:00
 ---
 
 # Sync recipient records · Cloudflare Email Service docs
@@ -24,7 +24,7 @@ Examples
 
 Synchronize application recipient records with Email Sending lifecycle events.
 
-Last updated Oct 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrepare the resourcesReview the event flowChoose removal eventsCreate the queue and subscriptionConfigure the WorkerAdd the queue consumerDeploy the WorkerNext steps
 
@@ -93,7 +93,7 @@ Bind the KV namespace and register the Worker as the queue consumer:
       "main": "src/index.ts",
       "upload_source_maps": true,
       // Set this to today's date
-      "compatibility_date": "2026-10-16",
+      "compatibility_date": "2026-12-01",
       "kv_namespaces": [
         {
           "binding": "RECIPIENTS",
@@ -117,7 +117,7 @@ Bind the KV namespace and register the Worker as the queue consumer:
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-10-16"
+    compatibility_date = "2026-12-01"
     
     [[kv_namespaces]]
     binding = "RECIPIENTS"
@@ -243,7 +243,13 @@ src/index.tsts
     	});
     }
 
-Deleting a missing KV key succeeds. This makes repeated event delivery safe.
+This example deletes keys from KV directly, which works for one-way opt-out lists where removed addresses are not re-added.
+
+Re-opt-in and duplicate delivery
+
+Cloudflare Queues uses [at-least-once delivery](https://developers.cloudflare.com/queues/reference/delivery-guarantees/), so a consumer can receive the same event more than once. If your application lets a recipient opt in again after a bounce or complaint (refer to [Suppression lists](https://developers.cloudflare.com/email-service/concepts/suppressions/)), an unconditional `RECIPIENTS.delete()` can remove the newly opted-in record when a queue message replays or a delayed complaint arrives for an earlier email.
+
+For re-opt-in workflows, use a strongly consistent store such as [D1](https://developers.cloudflare.com/d1/) or [Durable Objects](https://developers.cloudflare.com/durable-objects/) instead of unconditional KV deletes. Track processed `payload.eventId` values to deduplicate replays, and correlate `payload.messageId` (and `metadata.eventTimestamp`) against the time the recipient opted in before removing eligibility.
 
 The handler acknowledges each successful message. Failed operations move to the [dead letter queue](https://developers.cloudflare.com/queues/configuration/dead-letter-queues/) after three retries.
 

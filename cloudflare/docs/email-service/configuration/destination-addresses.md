@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/configuration/destination-addresses/
 title: Destination addresses \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-25T10:59:48.394925+00:00
+fetched_at: 2026-12-01T18:53:53.037581+00:00
 ---
 
 # Destination addresses · Cloudflare Email Service docs
@@ -18,13 +18,13 @@ fetched_at: 2026-11-25T10:59:48.394925+00:00
 
 # Destination addresses
 
-Last updated Nov 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSend to destination addressesAdd a destination addressManage destination addresses
 
 A destination address is a verified email address in your account. Email Routing forwards messages to destination addresses, and Email Sending can send to them.
 
-Destination addresses are shared at the account level and can be reused with any other domain in your account. Before you can create a [routing rule](https://developers.cloudflare.com/email-service/configuration/email-routing-addresses/), you must add and verify at least one destination address.
+Destination addresses are shared at the account level and can be reused with any other domain in your account. Before you can create a [routing rule](https://developers.cloudflare.com/email-service/configuration/email-routing-addresses/) that forwards to an email address, you must add and verify at least one destination address. Rules that send to a Worker or drop messages do not require a destination address.
 
 ## Send to destination addresses
 
@@ -46,7 +46,7 @@ On the Workers Free plan, Email Sending sends only to verified destination addre
 
 
 
-Until a destination address is verified, any routing rule that points to it stays disabled.
+You must verify a destination address before you can create or update a forwarding routing rule that points to it. Requests that target an unverified destination address are rejected.
 
 ## Manage destination addresses
 

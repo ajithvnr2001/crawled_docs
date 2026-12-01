@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-ai/features/markdown-conversion/usage/binding/
 title: Workers Binding \u00b7 Cloudflare Workers AI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:16:58.630054+00:00
+fetched_at: 2026-12-01T18:53:50.028902+00:00
 ---
 
 # Workers Binding · Cloudflare Workers AI docs
@@ -22,13 +22,13 @@ Features[Markdown Conversion](https://developers.cloudflare.com/workers-ai/featu
 
 # Workers Binding
 
-Last updated Jul 13, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/workers-ai/features/markdown-conversion/usage/binding/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewExamples Converting files Getting supported file formatsMethods async env.AI.toMarkdown() async env.AI.toMarkdown().transform() async env.AI.toMarkdown().supported()
 
 Cloudflare’s serverless platform allows you to run code at the edge to build full-stack applications with [Workers](https://developers.cloudflare.com/workers/). A [binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/) enables your Worker or Pages Function to interact with resources on the Cloudflare Developer Platform.
 
-To use our Markdown Conversion service directly from your Workers, create an AI binding either in the Cloudflare dashboard (refer to [AI bindings](https://developers.cloudflare.com/pages/functions/bindings/#workers-ai) for instructions), or you can update your [Wrangler file](https://developers.cloudflare.com/workers/wrangler/configuration/). Add the following to your Wrangler file:
+To use our Markdown Conversion service directly from your Workers, create an AI binding either in the Cloudflare dashboard (refer to [Workers AI bindings](https://developers.cloudflare.com/workers-ai/configuration/bindings/) for instructions), or by updating your [Wrangler file](https://developers.cloudflare.com/workers/wrangler/configuration/). Add the following to your Wrangler file:
     
     
     {

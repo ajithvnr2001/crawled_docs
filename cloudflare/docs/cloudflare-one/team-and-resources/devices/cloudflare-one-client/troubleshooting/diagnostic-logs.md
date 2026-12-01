@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/troubleshooting/diagnostic-logs/
 title: Diagnostic logs \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-29T08:14:02.220308+00:00
+fetched_at: 2026-12-01T18:53:46.371379+00:00
 ---
 
 # Diagnostic logs · Cloudflare One docs
@@ -22,7 +22,7 @@ Team and resources[Devices](https://developers.cloudflare.com/cloudflare-one/tea
 
 # Diagnostic logs
 
-Last updated Oct 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewmacOS/Windows/Linux Collect logs via the CLI Collect logs via the dashboard warp-diag logs Extra debug logging Log retention windowiOS/Android/ChromeOS Collect logs Mobile app logs
 
@@ -239,9 +239,12 @@ File name | Description
 `mdm.plist`   
 `mdm.xml` | [Managed deployment parameters](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/parameters/) on the device.  
 `lsb-release.txt` | Output from the `lsb_release` command (Linux only).  
+`ne-oslog.txt` | Unified logs from Cloudflare One Client processes, including the [macOS Network Extension](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/macos-network-extension/) packet tunnel provider (macOS only).  
+`ne-oslog-system.txt` | Unified logs from the macOS services that manage VPN configurations and system extensions (macOS only).  
 `netstat.txt`   
 `routetable.txt` | Routing table used by the device.  
 `netstat-v6.txt` | IPv6 routing table (Linux only).  
+`network-extension-config.txt` | macOS Network Extension preferences, which store the VPN configurations on the device (macOS only).  
 `platform.txt` | Operating system of the device.  
 `ps.txt`   
 `processes.txt` | List of all active processes on the device when `warp-diag` was run.  
@@ -271,6 +274,7 @@ File name | Description
 `v6interfaces.txt`   
 `v6subinterfaces.txt` | IPv4 and IPv6 network configuration on Windows.  
 `version.txt` | [Cloudflare One Client version](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/download/) installed on the device.  
+`vpn-configurations.txt` | Each VPN configuration on the device and its connection status (macOS only).  
 `warp-account.txt` | Cloudflare One Client device enrollment information.  
 `warp-bus-metrics.txt` | Metrics for the internal message bus framework used by the Cloudflare One Client.  
 `warp-device-posture.txt` | Current [device posture](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/) status.  

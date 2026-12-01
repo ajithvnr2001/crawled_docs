@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/testing/vitest-integration/test-apis/
 title: Test APIs \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-19T10:02:08.901780+00:00
+fetched_at: 2026-12-01T18:53:45.344843+00:00
 ---
 
 # Test APIs · Cloudflare Workers docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-19T10:02:08.901780+00:00
 
 # Test APIs
 
-Last updated Nov 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overviewcloudflare:workers exportscloudflare:test exports Events Durable Objects D1 Secrets Store Workflows
 
@@ -271,18 +271,7 @@ Property | Type | Default | Description
 
   * `reset()`: Promise<void>
 
-    * Deletes all data from all attached bindings. This is useful for resetting state between test blocks.
-
-  
-
-          
-          import { reset } from "cloudflare:test";
-          import { afterEach } from "vitest";
-          
-          afterEach(async () => {
-            await reset();
-          });
-
+    * Clears simulated KV, R2, D1, and Cache API storage, as well as storage in evictable Durable Object namespaces. It does not clear remote bindings or restore seeded state. For D1, it deletes tables and migration history as well as rows. For an example of resetting storage between sequential tests and reapplying D1 migrations, refer to [Clean up state between tests in the same file](https://developers.cloudflare.com/workers/testing/vitest-integration/isolation-and-concurrency/#clean-up-state-between-tests-in-the-same-file).
   * `abortAllDurableObjects()`: Promise<void>
 
     * Resets all Durable Object instances. Unlike `reset()`, this does not delete persisted data. This forcibly tears down all running Durable Object instances, discarding in-memory state without waiting for in-flight requests to drain.

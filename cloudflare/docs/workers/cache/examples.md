@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/cache/examples/
 title: Examples \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:28.965345+00:00
+fetched_at: 2026-12-01T18:53:38.914757+00:00
 ---
 
 # Examples · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-13T08:48:28.965345+00:00
 
 # Examples
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview Two rules to keep in mindCache authenticated responses Per-user authenticated responsesNormalize Accept-Encoding for VaryCache Durable Object responsesCache an origin you do not controlComposing the patterns
 
@@ -46,7 +46,7 @@ Two facts shape every pattern below. They follow directly from "the cache is in 
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-10-13",
+    	"compatibility_date": "2026-12-01",
     	"cache": { "enabled": true },
     	"exports": {
     		// The gateway runs on every request — no caching in front of it.
@@ -61,7 +61,7 @@ Two facts shape every pattern below. They follow directly from "the cache is in 
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-10-13"
+    compatibility_date = "2026-12-01"
     
     [cache]
     enabled = true
@@ -106,7 +106,7 @@ Disable caching on the default entrypoint so it runs on every request to authent
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-10-13",
+    	"compatibility_date": "2026-12-01",
     	"cache": { "enabled": true },
     	"exports": {
     		"default": { "type": "worker", "cache": { "enabled": false } },
@@ -119,7 +119,7 @@ Disable caching on the default entrypoint so it runs on every request to authent
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-10-13"
+    compatibility_date = "2026-12-01"
     
     [cache]
     enabled = true
@@ -294,9 +294,7 @@ src/index.jsjs
     		// The gateway's cache is disabled, so it runs on every request.
     		// Pass the authenticated userId to the cached entrypoint via props —
     		// this becomes part of the cache key.
-    		return ctx.exports.CachedAPI.fetch(forwarded, {
-    			props: { userId },
-    		});
+    		return ctx.exports.CachedAPI({ props: { userId } }).fetch(forwarded);
     	},
     };
     
@@ -351,9 +349,7 @@ src/index.tsts
     		// The gateway's cache is disabled, so it runs on every request.
     		// Pass the authenticated userId to the cached entrypoint via props —
     		// this becomes part of the cache key.
-    		return ctx.exports.CachedAPI.fetch(forwarded, {
-    			props: { userId },
-    		});
+    		return ctx.exports.CachedAPI({ props: { userId } }).fetch(forwarded);
     	},
     } satisfies ExportedHandler<Env>;
     
@@ -387,7 +383,7 @@ The fix is a gateway entrypoint that restores `Accept-Encoding` from `request.cf
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-10-13",
+    	"compatibility_date": "2026-12-01",
     	"cache": { "enabled": true },
     	"exports": {
     		"default": { "type": "worker", "cache": { "enabled": false } },
@@ -400,7 +396,7 @@ The fix is a gateway entrypoint that restores `Accept-Encoding` from `request.cf
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-10-13"
+    compatibility_date = "2026-12-01"
     
     [cache]
     enabled = true
@@ -559,7 +555,7 @@ You can cache those responses by wrapping the Durable Object behind a named entr
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-10-13",
+    	"compatibility_date": "2026-12-01",
     	"cache": { "enabled": true },
     	"exports": {
     		"default": { "type": "worker", "cache": { "enabled": false } },
@@ -572,7 +568,7 @@ You can cache those responses by wrapping the Durable Object behind a named entr
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-10-13"
+    compatibility_date = "2026-12-01"
     
     [cache]
     enabled = true
@@ -818,7 +814,7 @@ Workers Caching lets you put your own cache layer in front of that origin withou
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-10-13",
+    	"compatibility_date": "2026-12-01",
     	"cache": { "enabled": true },
     	"exports": {
     		"default": { "type": "worker", "cache": { "enabled": false } },
@@ -831,7 +827,7 @@ Workers Caching lets you put your own cache layer in front of that origin withou
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-10-13"
+    compatibility_date = "2026-12-01"
     
     [cache]
     enabled = true

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/wrangler/deprecations/
 title: Deprecations \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:18:11.469869+00:00
+fetched_at: 2026-12-01T18:53:49.309771+00:00
 ---
 
 # Deprecations · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:18:11.469869+00:00
 
 # Deprecations
 
-Last updated Apr 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/workers/wrangler/deprecations/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWrangler v4 Workers Sites Service environmentsWrangler v3 Deprecated commands Deprecated optionsWrangler v2 Common deprecations Deprecated commands Other deprecated behavior Wrangler v1 and v2 comparison tables
 
@@ -44,19 +44,19 @@ The following commands are deprecated in Wrangler as of Wrangler v3. These comma
 
 The `wrangler generate` command is deprecated, but still active in v3. `wrangler generate` will be fully removed in v4.
 
-Use `npm create cloudflare@latest` for new Workers and Pages projects.
+Use `npm create cloudflare@latest` to create new Cloudflare Workers projects.
 
 #### `publish`
 
 The `wrangler publish` command is deprecated, but still active in v3. `wrangler publish` will be fully removed in v4.
 
-Use [`npx wrangler deploy`](https://developers.cloudflare.com/workers/wrangler/commands/general/#deploy) to deploy Workers.
+Use [`npx wrangler deploy`](https://developers.cloudflare.com/workers/wrangler/commands/workers/#deploy) to deploy Workers.
 
 #### `pages publish`
 
 The `wrangler pages publish` command is deprecated, but still active in v3. `wrangler pages publish` will be fully removed in v4.
 
-Use [`wrangler pages deploy`](https://developers.cloudflare.com/workers/wrangler/commands/general/#deploy) to deploy Pages.
+Use [`wrangler pages deploy`](https://developers.cloudflare.com/workers/wrangler/commands/pages/#pages-deploy) to deploy Pages.
 
 #### `version`
 

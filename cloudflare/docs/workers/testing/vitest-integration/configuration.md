@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/testing/vitest-integration/configuration/
 title: Configuration \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-19T10:02:09.273104+00:00
+fetched_at: 2026-12-01T18:53:44.363925+00:00
 ---
 
 # Configuration · Cloudflare Workers docs
@@ -22,9 +22,9 @@ fetched_at: 2026-11-19T10:02:09.273104+00:00
 
 # Configuration
 
-Last updated Nov 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewAPIs cloudflareTest(options) buildPagesASSETSBinding(assetsPath) readD1Migrations(migrationsPath)CloudflareTestOptionsDynamic configuration with injectSourcelessWorkerOptions
+OverviewUse explicit test bindingsAPIs cloudflareTest(options) buildPagesASSETSBinding(assetsPath) readD1Migrations(migrationsPath)CloudflareTestOptionsDynamic configuration with injectSourcelessWorkerOptions
 
 The Workers Vitest integration provides additional configuration on top of Vitest's usual options using the `cloudflareTest()` Vite plugin.
 
@@ -61,6 +61,52 @@ If your project uses a [Wrangler configuration file](https://developers.cloudfla
 Caution
 
 Custom Vitest `environment`s or `runner`s are not supported when using the Workers Vitest integration.
+
+## Use explicit test bindings
+
+Use explicit bindings when tests need fixed values across developer machines and CI. For example, a local `.dev.vars` file can supply an API token that is absent in CI, causing a test to pass locally and fail in CI. A self-contained test configuration keeps those local credentials out of the suite.
+
+Tests using `wrangler` load `.dev.vars` entries, or `.env` values if no `.dev.vars` file exists. Secrets declared in `secrets.required` can also come from shell environment variables. Tests using `config: true` can resolve declared secrets from local `.dev.vars` or `.env` files or from shell environment variables. Values in `miniflare.bindings` override matching names but leave other loaded bindings in place.
+
+Omit both `config` and `wrangler` to skip Worker configuration files and local secret loading:
+
+vitest.config.jsjs
+    
+    
+    import { cloudflareTest } from "@cloudflare/vitest-plugin";
+    import { defineConfig } from "vitest/config";
+    
+    export default defineConfig({
+    	plugins: [
+    		cloudflareTest({
+    			main: "./src/index.ts",
+    			miniflare: {
+    				compatibilityDate: "2026-12-01",
+    				bindings: { API_TOKEN: "synthetic-test-value" },
+    			},
+    		}),
+    	],
+    });
+
+vitest.config.tsts
+    
+    
+    import { cloudflareTest } from "@cloudflare/vitest-plugin";
+    import { defineConfig } from "vitest/config";
+    
+    export default defineConfig({
+    	plugins: [
+    		cloudflareTest({
+    			main: "./src/index.ts",
+    			miniflare: {
+    				compatibilityDate: "2026-12-01",
+    				bindings: { API_TOKEN: "synthetic-test-value" },
+    			},
+    		}),
+    	],
+    });
+
+Declare the compatibility settings and any storage, service, or Durable Object bindings that the suite needs in the same test configuration. For example, add `compatibilityFlags: ["nodejs_compat"]` under `miniflare` if your tests need Node.js compatibility.
 
 ## APIs
 

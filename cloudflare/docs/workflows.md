@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workflows/
 title: Overview \u00b7 Cloudflare Workflows docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:18:13.568018+00:00
+fetched_at: 2026-12-01T18:53:49.222099+00:00
 ---
 
 # Overview · Cloudflare Workflows docs
@@ -16,7 +16,7 @@ fetched_at: 2026-10-08T07:18:13.568018+00:00
 
 # Cloudflare Workflows
 
-Last updated Sep 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/workflows/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewExampleFeaturesRelated productsMore resources
 
@@ -105,11 +105,7 @@ Manage instances
 
 [Workers](https://developers.cloudflare.com/workers/)
 
-Build serverless applications and deploy instantly across the globe for exceptional performance, reliability, and scale.
-
-[Pages](https://developers.cloudflare.com/pages/)
-
-Deploy dynamic front-end applications in record time.
+Build full-stack and serverless applications and deploy instantly across the globe for exceptional performance, reliability, and scale.
 
 * * *
 

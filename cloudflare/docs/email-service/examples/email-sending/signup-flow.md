@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/examples/email-sending/signup-flow/
 title: User signup flow \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-16T06:38:31.040501+00:00
+fetched_at: 2026-12-01T18:53:53.005399+00:00
 ---
 
 # User signup flow · Cloudflare Email Service docs
@@ -24,7 +24,7 @@ Examples
 
 Send welcome and verification emails during user signup with secure token-based email verification.
 
-Last updated Oct 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewNext steps
 
@@ -64,7 +64,7 @@ Configure the email binding and KV namespaces in your Wrangler configuration fil
     DOMAIN = "yourdomain.com"
     COMPANY_NAME = "Acme Inc."
 
-The Worker exposes two routes: `POST /signup` creates a user, stores it in KV, and sends both a welcome email and a verification email containing a tokenized link; `GET /verify` validates that token and marks the user verified. The following code implements both handlers.
+The Worker exposes two routes. `POST /signup` stores a pending user in KV and sends a combined welcome and verification email with a tokenized link. If sending fails, the user remains unverified and can retry `POST /signup` to receive a new token. `GET /verify` validates the current token and marks the user as verified.
     
     
     interface Env {
@@ -80,6 +80,7 @@ The Worker exposes two routes: `POST /signup` creates a user, stores it in KV, a
     	email: string;
     	firstName: string;
     	verified: boolean;
+    	verificationToken?: string;
     	createdAt: string;
     }
     
@@ -102,69 +103,85 @@ The Worker exposes two routes: `POST /signup` creates a user, stores it in KV, a
     async function handleSignup(request: Request, env: Env): Promise<Response> {
     	const { email, firstName } = await request.json();
     
-    	// Validate and check for existing user
+    	// Validate input
     	if (!email || !firstName || !isValidEmail(email)) {
     		return new Response(JSON.stringify({ error: "Invalid input" }), {
     			status: 400,
     		});
     	}
     
-    	if (await env.USERS.get(email)) {
+    	// Reject duplicate signups only after the user has verified their address
+    	const existingData = await env.USERS.get(email);
+    	const existingUser: User | null = existingData
+    		? JSON.parse(existingData)
+    		: null;
+    
+    	if (existingUser?.verified) {
     		return new Response(JSON.stringify({ error: "User already exists" }), {
     			status: 409,
     		});
     	}
     
-    	// Create user
-    	const userId = crypto.randomUUID();
-    	const user: User = {
-    		id: userId,
-    		email,
-    		firstName,
-    		verified: false,
-    		createdAt: new Date().toISOString(),
-    	};
+    	// Issue a new verification token (expires in 1 hour) and invalidate any previous one
+    	const verificationToken = crypto.randomUUID();
+    	if (existingUser?.verificationToken) {
+    		await env.VERIFICATION_TOKENS.delete(existingUser.verificationToken);
+    	}
+    
+    	const user: User = existingUser
+    		? {
+    				...existingUser,
+    				firstName,
+    				verificationToken,
+    			}
+    		: {
+    				id: crypto.randomUUID(),
+    				email,
+    				firstName,
+    				verified: false,
+    				verificationToken,
+    				createdAt: new Date().toISOString(),
+    			};
     
     	await env.USERS.put(email, JSON.stringify(user));
-    
-    	// Generate verification token (expires in 1 hour)
-    	const verificationToken = crypto.randomUUID();
     	await env.VERIFICATION_TOKENS.put(verificationToken, email, {
     		expirationTtl: 3600,
     	});
     
-    	// Send welcome email
-    	await env.EMAIL.send({
-    		to: email,
-    		from: `noreply@${env.DOMAIN}`,
-    		subject: `Welcome to ${env.COMPANY_NAME}!`,
-    		html: `
-          <h1>Welcome ${firstName}!</h1>
-          <p>Thanks for joining ${env.COMPANY_NAME}. Please verify your email to get started.</p>
-        `,
-    	});
-    
-    	// Send verification email
+    	// Send one combined welcome and verification email so a send error leaves a clean retry path
     	const verificationUrl = `https://${env.DOMAIN}/verify?token=${verificationToken}`;
-    	await env.EMAIL.send({
-    		to: email,
-    		from: `noreply@${env.DOMAIN}`,
-    		subject: "Please verify your email address",
-    		html: `
-          <h1>Verify Your Email</h1>
-          <p>Hi ${firstName}! Click the link below to verify your email:</p>
+    	try {
+    		await env.EMAIL.send({
+    			to: email,
+    			from: `noreply@${env.DOMAIN}`,
+    			subject: `Welcome to ${env.COMPANY_NAME} — verify your email`,
+    			html: `
+          <h1>Welcome ${firstName}!</h1>
+          <p>Thanks for joining ${env.COMPANY_NAME}. Select the link below to verify your email address:</p>
           <a href="${verificationUrl}" style="background: #007bff; color: white; padding: 12px 24px; text-decoration: none; border-radius: 4px;">Verify Email</a>
           <p>This link expires in 1 hour.</p>
         `,
-    	});
+    		});
+    	} catch (error) {
+    		console.error("Failed to send verification email", error);
+    		return new Response(
+    			JSON.stringify({
+    				error:
+    					"Could not send verification email. Retry signup to request a new link.",
+    			}),
+    			{ status: 503 },
+    		);
+    	}
     
     	return new Response(
     		JSON.stringify({
     			success: true,
-    			message: "Account created. Please check your email.",
-    			userId,
+    			message: existingUser
+    				? "Verification email resent. Check your email."
+    				: "Account created. Check your email.",
+    			userId: user.id,
     		}),
-    		{ status: 201 },
+    		{ status: existingUser ? 200 : 201 },
     	);
     }
     
@@ -192,7 +209,12 @@ The Worker exposes two routes: `POST /signup` creates a user, stores it in KV, a
     	}
     
     	const user: User = JSON.parse(userData);
+    	if (user.verified || user.verificationToken !== token) {
+    		return new Response("Invalid or expired token", { status: 400 });
+    	}
+    
     	user.verified = true;
+    	delete user.verificationToken;
     
     	await env.USERS.put(user.email, JSON.stringify(user));
     	await env.VERIFICATION_TOKENS.delete(token);
@@ -216,6 +238,10 @@ The Worker exposes two routes: `POST /signup` creates a user, stores it in KV, a
     function isValidEmail(email: string): boolean {
     	return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     }
+
+Production considerations
+
+In production, apply [rate limiting](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/) to `POST /signup` to prevent abuse from repeated resend requests. Re-issuing a token replaces `verificationToken` on the user record and deletes the previous key, which invalidates older verification links even while KV deletes propagate.
 
 ## Next steps
 

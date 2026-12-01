@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/observability/metrics-analytics/
 title: Metrics and analytics \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-25T10:59:49.279683+00:00
+fetched_at: 2026-12-01T18:53:55.692085+00:00
 ---
 
 # Metrics and analytics · Cloudflare Email Service docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-25T10:59:49.279683+00:00
 
 # Metrics and analytics
 
-Last updated Nov 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewMetricsView metrics in the dashboardQuery via the GraphQL API Email Sending dimensions Email Routing dimensions Email complaints dimensions ExamplesNext steps
 
@@ -155,12 +155,14 @@ Dimension | Type | Description
 The following are common GraphQL queries that you can use to retrieve information about Email Service analytics. Most of these queries use the variable `$zoneTag`, which should be set to your Cloudflare Zone ID. You can find this in the Cloudflare dashboard under your domain's **Overview** page.
 
 The account-wide sending operations example uses the variable `$accountTag` instead, which should be set to your Cloudflare account ID.
+
+Set `$start` and `$end` to dates in `YYYY-MM-DD` format. Both dates must fall within the past 31 days, the period for which metrics are retained.
     
     
     {
     	"zoneTag": "<YOUR_ZONE_ID>",
-    	"start": "2024-07-15",
-    	"end": "2024-07-30"
+    	"start": "<START_DATE>",
+    	"end": "<END_DATE>"
     }
 
 #### Email sending operations

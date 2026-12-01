@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/wrangler/install-and-update/
 title: Install/Update Wrangler \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:40.496191+00:00
+fetched_at: 2026-12-01T18:53:48.492203+00:00
 ---
 
 # Install/Update Wrangler · Cloudflare Workers docs
@@ -18,9 +18,9 @@ fetched_at: 2026-10-13T08:48:40.496191+00:00
 
 # Install/Update Wrangler
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewInstall WranglerCheck your Wrangler versionUpdate WranglerRelated resources
+OverviewInstall WranglerCheck your Wrangler versionUpdate WranglerCertificate errorsRelated resources
 
 Wrangler is a command-line tool for building with Cloudflare developer products.
 
@@ -88,6 +88,51 @@ npmyarnpnpmbun
     
     
     bun add -d wrangler@latest
+
+## Certificate errors
+
+If your network uses TLS inspection, for example through a corporate proxy or VPN, Wrangler does not trust the certificate that the network presents. Wrangler commands then fail with the following output:
+    
+    
+    ▲ [WARNING] Wrangler detected that a corporate proxy or VPN might be enabled on your machine, resulting in API calls failing due to a certificate mismatch. It is likely that you need to install the missing system roots provided by your corporate proxy vendor.
+    
+    ▲ [WARNING] A fetch request failed, likely due to a connectivity issue.
+    
+    ✘ [ERROR] fetch failed
+
+If your login has expired, Wrangler reports the same problem as `Your auth token has expired and could not be refreshed because the Cloudflare auth server could not be reached`. Other Node.js tools report it as `SELF_SIGNED_CERT_IN_CHAIN` or `UNABLE_TO_VERIFY_LEAF_SIGNATURE`.
+
+To fix this, obtain your organization's CA certificate in PEM format. If your organization uses Cloudflare Gateway, [download the Cloudflare root certificate](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/user-side-certificates/manual-deployment/#1-download-a-cloudflare-root-certificate). Then set the [`NODE_EXTRA_CA_CERTS` ↗︎](https://nodejs.org/api/cli.html#node_extra_ca_certsfile) environment variable to the path of the certificate:
+    
+    
+    export NODE_EXTRA_CA_CERTS="/path/to/company-ca.pem"
+
+To keep the setting for new terminal sessions, add this line to your shell profile, for example `~/.zshrc` or `~/.bashrc`.
+    
+    
+    $env:NODE_EXTRA_CA_CERTS="C:\path\to\company-ca.pem"
+
+To keep the setting for new PowerShell sessions, add this line to your PowerShell profile. To find the profile path, run `echo $PROFILE`.
+    
+    
+    set NODE_EXTRA_CA_CERTS=C:\path\to\company-ca.pem
+
+To keep the setting for new Command Prompt windows, run `setx NODE_EXTRA_CA_CERTS C:\path\to\company-ca.pem`. `setx` does not change the current window.
+
+Node.js reads `NODE_EXTRA_CA_CERTS` only when it starts, so set it before you run Wrangler. The variable applies to every Wrangler command in that session, including `wrangler dev`, where it also lets `fetch()` requests from your Worker trust the certificate. To confirm that Wrangler can reach the Cloudflare API, run:
+
+npmyarnpnpm
+    
+    
+    npx wrangler whoami
+    
+    
+    yarn wrangler whoami
+    
+    
+    pnpm wrangler whoami
+
+Do not set `NODE_TLS_REJECT_UNAUTHORIZED=0` to work around this error. It disables certificate verification entirely.
 
 ## Related resources
 

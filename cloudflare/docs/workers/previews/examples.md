@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/previews/examples/
 title: Examples \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:17:40.157684+00:00
+fetched_at: 2026-12-01T18:53:44.436446+00:00
 ---
 
 # Examples · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:17:40.157684+00:00
 
 # Examples
 
-Last updated Oct 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/workers/previews/examples/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWorkers BuildsGitHub Actions Add repository secrets Create and comment on a Preview Probe the Preview Capture a screenshot Delete closed pull request Previews Use wrangler-action insteadMonorepo with multiple WorkersOther CI systems
 
@@ -151,7 +151,11 @@ Preview names are scoped to a Worker. In a monorepo, each Worker can have a Prev
     cd workers/api && npx wrangler preview --name "pr-123"
     cd ../web && npx wrangler preview --name "pr-123"
 
-Service bindings between these Previews resolve to the bound Worker's production deployment. Refer to [Limitations](https://developers.cloudflare.com/workers/previews/resources/#limitations).
+Service bindings do not connect sibling Previews
+
+Deploying `workers/api` and `workers/web` with the same Preview name does not connect them. Any service binding in `workers/web` always calls a deployed Worker, never the `pr-123` Preview of `workers/api`. If `workers/web` keeps its production service binding to `api`, requests read and write production data even when the `api` Preview uses isolated resources.
+
+To avoid hitting production, point `previews.services` at a dedicated staging Worker, or pass the `api` Preview URL to `workers/web` over HTTP instead of using a service binding. For details, refer to [Service bindings](https://developers.cloudflare.com/workers/previews/resources/#service-bindings).
 
 ## Other CI systems
 
@@ -162,7 +166,7 @@ For other CI systems, run:
 
 Use the JSON output to post the Preview URL to your review tool.
 
-[PreviousCompare workflows](https://developers.cloudflare.com/workers/previews/compare-workflows/)[NextOverview](https://developers.cloudflare.com/workers/authorization/)
+[PreviousCompare workflows](https://developers.cloudflare.com/workers/previews/compare-workflows/)[NextOverview](https://developers.cloudflare.com/workers/versions-and-deployments/)
 
 Was this helpful?
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/ci-cd/builds/api-reference/
 title: Builds API reference \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-27T10:39:57.819623+00:00
+fetched_at: 2026-12-01T18:53:44.970802+00:00
 ---
 
 # Builds API reference · Cloudflare Workers docs
@@ -22,11 +22,11 @@ fetched_at: 2026-11-27T10:39:57.819623+00:00
 
 # Builds API reference
 
-Last updated Nov 27, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewBefore you start Create an API token Get your Worker tagConnect a Worker to a repository Prerequisites Create the build configurationView and update build settings Get build settings Update build settingsManage Previews List Previews Update a Preview Build a PreviewWork with builds Start a production build List builds Get build logs Cancel a buildRelated resources
+OverviewBefore you start Create an API token Get your Worker tagConnect a Worker to a repository Prerequisites Create the build configurationView and update build settings Get build settings Update build settings Update build settings with cfManage Previews List Previews Update a Preview Build a PreviewWork with builds Start a production build List builds Find the commit for a deployed version Get build logs Cancel a buildRelated resources
 
-This guide shows you how to use the [Workers Builds REST API](https://developers.cloudflare.com/api/resources/workers_builds/) to connect a Worker to a Git repository, manage build settings and [Previews](https://developers.cloudflare.com/workers/previews/), and monitor builds. The examples use `curl` commands that you can run directly in your terminal or adapt to your preferred programming language. Some examples pipe output through [`jq` ↗︎](https://jqlang.org/) to filter JSON responses.
+This guide shows you how to use the [Workers Builds REST API](https://developers.cloudflare.com/api/resources/workers_builds/) to connect a Worker to a Git repository, manage build settings and [Previews](https://developers.cloudflare.com/workers/previews/), and monitor builds. The REST examples use `curl`. Some examples pipe output through [`jq` ↗︎](https://jqlang.org/) to filter JSON responses. You can also update build settings with the Cloudflare CLI (`cf`).
 
 ## Before you start
 
@@ -34,14 +34,14 @@ This guide shows you how to use the [Workers Builds REST API](https://developers
 
 The Workers Builds API requires requests to act on behalf of a Cloudflare user. An [account-owned API token](https://developers.cloudflare.com/fundamentals/api/get-started/account-owned-tokens/) does not represent a user, so the Builds API returns `Invalid token` even if the token has the required account permissions.
 
-For the Builds API requests in this guide, [create a **user-owned API token**](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) from **My Profile** > **API Tokens**.
+For the `curl` requests in this guide, [create a **user-owned API token**](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) from **My Profile** > **API Tokens**.
 
 Under **Permissions** , select _Account_ for each permission in the following table. Under **Account Resources** , include the account that owns your Worker.
 
 Permission | Access level | Why you need it  
 ---|---|---  
 Workers Builds Configuration | Edit | Manage build settings and Previews, and work with builds  
-Workers Scripts | Read | Only needed to get your Worker tag  
+Workers Scripts | Read | Needed to get your Worker tag and list Worker deployments  
   
 Note
 
@@ -158,6 +158,8 @@ Note
 
 The response has the same `git_repository`, `production_settings`, `previews_enabled`, and `previews_base_config` fields you set when creating the build configuration.
 
+The response includes plain build variable values but omits secret values. If you use these settings to connect another Worker, you need to supply the secret values separately and meet the connection prerequisites, including repository authorization and a valid build token UUID. To inspect settings from the Cloudflare CLI, refer to [View build settings with cf](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/#view-build-settings-with-cf).
+
 ### Update build settings
 
 Send only the fields you want to change. For example, to change the production build command and add a Preview build variable:
@@ -189,6 +191,15 @@ Send only the fields you want to change. For example, to change the production b
 Note
 
 Workers connected to Builds before [Worker Previews](https://developers.cloudflare.com/workers/previews/) use legacy branch builds, and `previews_base_config` updates those settings. To use Previews, [switch to Worker Previews in the dashboard](https://developers.cloudflare.com/workers/ci-cd/builds/build-branches/#existing-workers-connected-to-builds).
+
+### Update build settings with cf
+
+Use `cf` to update an existing Builds configuration. First, [look up your Worker tag and set `worker_tag`](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/#view-build-settings-with-cf). For example, change the production build command and set a non-secret build variable:
+    
+    
+    cf builds workers edit "$worker_tag" \
+      --production-settings-build-command 'npm run build' \
+      --production-settings-environment-variables '{"BUILD_FLAG":{"value":"production","is_secret":false}}'
 
 ## Manage Previews
 
@@ -253,6 +264,100 @@ Use the [`GET /builds/workers/{worker_tag}/builds`](https://developers.cloudflar
       | jq '.result[] | {build_uuid, status, build_outcome, branch: .build_trigger_metadata.branch, created_on}'
 
 Builds older than 90 days are not returned. Refer to [Limits & pricing](https://developers.cloudflare.com/workers/ci-cd/builds/limits-and-pricing/).
+
+### Find the commit for a deployed version
+
+The latest successful build in List builds does not always match the version serving live traffic — for example, after a [rollback](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/) or during a gradual deployment. To trace the live version or versions back to their source commits, read the active deployment first and then look up builds by version ID:
+
+  1. **Read the active deployment's version IDs and traffic percentages** using [List Worker Deployments](https://developers.cloudflare.com/api/resources/workers/subresources/scripts/subresources/deployments/methods/list/) (`GET /accounts/{account_id}/workers/scripts/{script_name}/deployments`):
+         
+         LIVE_VERSIONS=$(curl -s "https://api.cloudflare.com/client/v4/accounts/{account_id}/workers/scripts/{script_name}/deployments" \
+           --header "Authorization: Bearer <API_TOKEN>" \
+           | jq '.result.deployments[0].versions')
+         
+         echo "$LIVE_VERSIONS"
+
+Keep every `version_id` and its `percentage` from `.result.deployments[0].versions[]` rather than substituting the newest uploaded version.
+
+  2. **Look up builds by version ID** with `GET /accounts/{account_id}/builds/builds?version_ids={version_ids}` (up to 20 comma-separated version UUIDs per request). The response keys `.result.builds` by `version_id`:
+         
+         VERSION_IDS=$(echo "$LIVE_VERSIONS" | jq -r '[.[].version_id] | join(",")')
+         
+         BUILDS=$(curl -s "https://api.cloudflare.com/client/v4/accounts/{account_id}/builds/builds?version_ids=$VERSION_IDS" \
+           --header "Authorization: Bearer <API_TOKEN>" \
+           | jq '.result.builds')
+         
+         jq -n --argjson versions "$LIVE_VERSIONS" --argjson builds "$BUILDS" '
+           $versions[] | {
+             version_id,
+             percentage,
+             build_uuid: ($builds[.version_id].build_uuid // null),
+             commit_hash: ($builds[.version_id].build_trigger_metadata.commit_hash // "commit unknown")
+           }'
+
+
+
+
+With the [Cloudflare CLI](https://developers.cloudflare.com/cf/) (`cf`), you do not need to construct request URLs or headers manually. `cf` unwraps the API `result` envelope on stdout.
+
+  1. **Read the active deployment's version IDs and traffic percentages** with `cf workers deployments list`:
+         
+         LIVE_VERSIONS=$(cf workers deployments list --worker <SCRIPT_NAME> \
+           | jq '.deployments[0].versions')
+         
+         echo "$LIVE_VERSIONS"
+
+Keep every `version_id` and its `percentage` from `.deployments[0].versions[]` rather than substituting the newest uploaded version.
+
+  2. **Look up builds by version ID** with `cf builds versions get` (up to 20 comma-separated version UUIDs per request). The response keys `.builds` by `version_id`:
+         
+         VERSION_IDS=$(echo "$LIVE_VERSIONS" | jq -r '[.[].version_id] | join(",")')
+         
+         BUILDS=$(cf builds versions get --version-ids "$VERSION_IDS" \
+           | jq '.builds')
+         
+         jq -n --argjson versions "$LIVE_VERSIONS" --argjson builds "$BUILDS" '
+           $versions[] | {
+             version_id,
+             percentage,
+             build_uuid: ($builds[.version_id].build_uuid // null),
+             commit_hash: ($builds[.version_id].build_trigger_metadata.commit_hash // "commit unknown")
+           }'
+
+
+
+
+#### Example: Rollback where the latest build is not live
+
+If a newer build succeeded (`33333333-...`) but traffic was rolled back 100% to an earlier version (`11111111-...`), `.result.deployments[0].versions[]` lists only `11111111-...`, and querying `?version_ids=11111111-1111-4111-8111-111111111111` returns that live version's `build_uuid` and `commit_hash`:
+    
+    
+    {
+    	"version_id": "11111111-1111-4111-8111-111111111111",
+    	"percentage": 100,
+    	"build_uuid": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    	"commit_hash": "9f8e7d6c5b4a3210fedcba9876543210abcdef12"
+    }
+
+#### Example: Split deployment with an unmatched version
+
+During a 90/10 split deployment where the 10% version has no matching build record (for example, it was uploaded directly with Wrangler or built past the [90-day Builds retention limit](https://developers.cloudflare.com/workers/ci-cd/builds/limits-and-pricing/)), `.result.builds` omits that version ID. Keep both live versions with their traffic percentages and record the unmatched version as `commit unknown`:
+    
+    
+    {
+    	"version_id": "11111111-1111-4111-8111-111111111111",
+    	"percentage": 90,
+    	"build_uuid": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    	"commit_hash": "9f8e7d6c5b4a3210fedcba9876543210abcdef12"
+    }
+    {
+    	"version_id": "22222222-2222-4222-8222-222222222222",
+    	"percentage": 10,
+    	"build_uuid": null,
+    	"commit_hash": "commit unknown"
+    }
+
+A missing build record does not mean a different commit is serving traffic. Use Get build logs to inspect a known `build_uuid`, not to guess which build matches a live version by timestamp.
 
 ### Get build logs
 

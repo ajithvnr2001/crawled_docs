@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-wan/reference/traffic-steering/
 title: Traffic steering \u00b7 Cloudflare WAN docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-20T09:50:41.321161+00:00
+fetched_at: 2026-12-01T18:53:38.525286+00:00
 ---
 
 # Traffic steering · Cloudflare WAN docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-20T09:50:41.321161+00:00
 
 # Traffic steering
 
-Last updated Nov 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCloudflare Virtual Network routing table Allowed IP ranges Default routing Route prioritization Set priority and weights for static routes Set priority for BGP routes Change route priorities with BGP attributesAutomatic Return Routing How ARR works Traffic and destinations affectedUnified Routing mode Compare routing modes How to upgrade to Unified RoutingRoute evaluation with Zero Trust connections Terminology Unified Routing mode Legacy Routing mode Check your routing modeScoping routes to specific regions Region codes and associated regionsEqual-cost multi-path routing Examples ECMP and bandwidth utilizationBGP information Release status BGP architecture BGP peering with the Cloudflare Virtual Network routing table BGP route distribution and convergence BGP timers and settings BGP capabilities and limitations Tunnel health checksApplication-aware policies
 
@@ -219,7 +219,7 @@ Area | Legacy Routing | Unified Routing
 Routing fabric | Uses separate routing systems for Zero Trust and WAN routes. | Uses one routing fabric across all supported connection types.  
 Route selection | Applies longest-prefix match within each routing system. For cross-system traffic, a Zero Trust route can take precedence over a more specific WAN route. | Applies longest-prefix match across supported connection types. When prefix lengths match, Zero Trust routes take precedence.  
 Cloudflare service source IPs | Uses public Cloudflare source IPs for traffic sent to private networks. | Uses a dedicated, non-Internet-routable private source range. You can configure the IPv4 range.  
-Cloudflare Mesh and Cloudflare WAN | Does not support traffic between Mesh and WAN connections. | Supports Mesh and WAN connections in the same account.  
+Cloudflare Mesh and Cloudflare WAN | Does not support Mesh and WAN connections in the same account. | Supports Mesh and WAN connections in the same account.  
 Load Balancing with WAN origins | Supported. Traffic uses public Cloudflare source IPs. | Generally available. Traffic uses dedicated private Cloudflare source IPs.  
 BGP over CNI | Closed beta and not available to new customers. | Closed beta and not available to new customers.  
 IPv6 | Beta for Magic Transit only. | Beta for Cloudflare WAN and Magic Transit.  
@@ -234,7 +234,7 @@ Automatic Return Routing | Generally available for Internet return traffic. Site
 BGP over IPsec and GRE | Generally available.  
 [Cloudflare source IPs](https://developers.cloudflare.com/cloudflare-wan/configuration/how-to/configure-cloudflare-source-ips/) | Generally available.  
 [Custom Cloudflare One Client device subnets](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/device-ips/) with Cloudflare WAN | Generally available.  
-[Cloudflare Mesh](https://developers.cloudflare.com/mesh/) and Cloudflare WAN interoperability | Generally available.  
+[Cloudflare Mesh](https://developers.cloudflare.com/mesh/) and Cloudflare WAN compatibility | Generally available.  
   
 #### Check feature availability before upgrading
 
@@ -308,7 +308,7 @@ For scenarios with overlapping IP space across sites, Automatic Return Routing c
 
 ### Legacy Routing mode
 
-For accounts using Legacy Routing, route selection depends on the traffic source.
+For accounts using Legacy Routing, route selection depends on the traffic source. Accounts on Legacy Routing do not support Cloudflare Mesh when Cloudflare WAN is enabled.
 
 #### Cloudflare One Client to private network
 
@@ -338,7 +338,7 @@ If you need consistent longest-prefix-match across all scenarios, follow How to 
 
 Legacy Routing uses two routing components:
 
-  * **Zero Trust routing** (handles Cloudflare One Client, Cloudflare Tunnel, and Cloudflare Mesh)
+  * **Zero Trust routing** (handles Cloudflare One Client and Cloudflare Tunnel)
   * **WAN routing** (handles IPsec, GRE, and CNI)
 
 

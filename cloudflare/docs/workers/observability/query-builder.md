@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/observability/query-builder/
 title: Query Builder \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:17:36.074986+00:00
+fetched_at: 2026-12-01T18:53:39.555398+00:00
 ---
 
 # Query Builder · Cloudflare Workers docs
@@ -18,9 +18,9 @@ fetched_at: 2026-10-08T07:17:36.074986+00:00
 
 # Query Builder
 
-Last updated Oct 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/workers/observability/query-builder/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewEnable Query BuilderWrite a query in the Cloudflare dashboardQuery composition Visualization Filter Search Group By Order By Limit Select time rangeViewing query results Visualizations tab Invocations tab Events tabSave queriesDelete queriesShare queriesExample: Composing a query
+OverviewEnable Query BuilderWrite a query in the Cloudflare dashboardQuery composition Visualization Filter Search Group By Order By Limit Select time rangeViewing query results Visualizations tab Invocations tab Events tabSave queriesDelete queriesShare queriesExample: Composing a queryLimitsQuery performance
 
 The Query Builder helps you write structured queries to investigate and visualize your telemetry data. The Query Builder searches the Workers Observability dataset, which currently includes all logs stored by [Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/).
 
@@ -219,6 +219,35 @@ Now, we can investigate by selecting the **Invocations** tab. We can see that th
 We can expand a single invocation to view the relevant logs, and continue to debug.
 
 ![Viewing the logs for a single Invocation](https://developers.cloudflare.com/cdn-cgi/image/onerror=redirect,width=2112,height=566,format=webp/_astro/wobs_invocation_logs_122.Bno9WyO1.png)
+
+## Limits
+
+Description | Limit  
+---|---  
+Maximum time range | 7 days  
+Maximum events returned per request | 2,000  
+API requests1 | 1,200 per 5 minutes  
+Data read per account2 | 500 GB per 60 seconds  
+  
+1 Queries sent through the REST API count toward the [global Cloudflare API rate limit](https://developers.cloudflare.com/fundamentals/api/reference/limits/).
+
+2 Data read is the amount of data a query scans to find matching events, not the amount it returns. The API reports it in `result.statistics.bytes_read`. The limit covers queries from both the dashboard and the API.
+
+Requests over the API or data read limit return HTTP `429` with a `Retry-After` header.
+
+## Query performance
+
+Queries run faster when they scan less data:
+
+  * Use a shorter time range. This has the largest effect.
+  * Select a single dataset.
+  * Filter on `$metadata.service`, which is the Worker name, or the bucket name for R2.
+  * Use Equals where you can. Includes, Regex, and Search compare text in every event in the time range.
+  * To count or summarize events, use a visualization with Group By instead of retrieving the events themselves.
+
+
+
+If you query the API on a schedule to copy events into another system, check whether you can [export](https://developers.cloudflare.com/observability/export/) the data to a destination instead. Export is not available for every dataset. Refer to [supported telemetry](https://developers.cloudflare.com/observability/export/opentelemetry/#supported-telemetry) for what you can export today.
 
 [PreviousProfiling Memory](https://developers.cloudflare.com/workers/observability/dev-tools/memory-usage/)[NextOverview](https://developers.cloudflare.com/workers/observability/issues/)
 

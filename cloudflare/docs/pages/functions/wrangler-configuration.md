@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/pages/functions/wrangler-configuration/
 title: Configuration \u00b7 Cloudflare Pages docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:34.686391+00:00
+fetched_at: 2026-12-01T18:53:53.463464+00:00
 ---
 
 # Configuration · Cloudflare Pages docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:12:34.686391+00:00
 
 # Configuration
 
-Last updated Jun 25, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/pages/functions/wrangler-configuration/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewExample Wrangler fileRequirements V2 build system WranglerMigrate from dashboard configuration Projects with existing Wrangler file Projects without existing Wrangler file Handling compatibility dates set to "Latest"Differences using a Wrangler configuration file for Pages Functions and WorkersConfigure environments Local development Production and preview deployments Environment-specific overridesInheritable keysNon-inheritable keysLimitsBindings D1 databases Durable Objects Environment variables Hyperdrive KV namespaces Queues Producers R2 buckets Vectorize indexes Service bindings Analytics Engine Datasets Workers AILocal development settingsSource of truth
 
@@ -185,7 +185,7 @@ The Wrangler configuration file applies locally when using `wrangler pages dev`.
     	"name": "my-pages-app",
     	"pages_build_output_dir": "./dist",
     	// Set this to today's date
-    	"compatibility_date": "2026-10-08",
+    	"compatibility_date": "2026-12-01",
     	"compatibility_flags": [
     		"nodejs_compat"
     	],
@@ -202,7 +202,7 @@ The Wrangler configuration file applies locally when using `wrangler pages dev`.
     name = "my-pages-app"
     pages_build_output_dir = "./dist"
     # Set this to today's date
-    compatibility_date = "2026-10-08"
+    compatibility_date = "2026-12-01"
     compatibility_flags = [ "nodejs_compat" ]
     
     [[kv_namespaces]]
@@ -507,7 +507,7 @@ This will work for local development, but will fail to validate when you try to 
     * A list of Durable Objects that your Function should be bound to. Refer to [Durable Objects](https://developers.cloudflare.com/pages/functions/bindings/#durable-objects).
   * `hyperdrive` `object` optional
 
-    * Specifies Hyperdrive configs that your Function should be bound to. Refer to [Hyperdrive](https://developers.cloudflare.com/pages/functions/bindings/#r2-buckets).
+    * Specifies Hyperdrive configs that your Function should be bound to. Refer to [Hyperdrive](https://developers.cloudflare.com/pages/functions/bindings/#hyperdrive-configs).
   * `kv_namespaces` `object` optional
 
     * A list of KV namespaces that your Function should be bound to. Refer to [KV namespaces](https://developers.cloudflare.com/pages/functions/bindings/#kv-namespaces).

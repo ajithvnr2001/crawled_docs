@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/vite-plugin/v2-beta/
 title: v2 beta \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-04T08:48:16.980357+00:00
+fetched_at: 2026-12-01T18:53:45.410741+00:00
 ---
 
 # v2 beta · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-04T08:48:16.980357+00:00
 
 # v2 beta
 
-Last updated Nov 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewDifferences from v1ConfigurationBuild and deploymentVite environmentGenerated typesLocal secrets and environment variablesLocal testing endpoints
 
@@ -45,6 +45,8 @@ npmyarnpnpmbun
     
     
     bun add -d @cloudflare/vite-plugin@beta cf
+
+For an existing Worker with a separate frontend directory, refer to [Add a Vite frontend to an existing Worker](https://developers.cloudflare.com/workers/vite-plugin/existing-worker/).
 
 ## Differences from v1
 
@@ -113,7 +115,7 @@ Legacy endpoint | v2 endpoint
 `/cdn-cgi/mf/imagedelivery/*` | `/__cf_local/imagedelivery/*`  
 `/cdn-cgi/explorer/*` | [`/cdn-cgi/local/explorer/*`](https://developers.cloudflare.com/workers/local-development/local-explorer/)  
   
-[PreviousTutorial - React SPA with an API](https://developers.cloudflare.com/workers/vite-plugin/tutorial/)[NextAPI](https://developers.cloudflare.com/workers/vite-plugin/reference/api/)
+[PreviousTutorial - React SPA with an API](https://developers.cloudflare.com/workers/vite-plugin/tutorial/)[NextVite+ on Workers](https://developers.cloudflare.com/workers/vite-plugin/vite-plus/)
 
 Was this helpful?
 

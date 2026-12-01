@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/kv/examples/workers-kv-to-serve-assets/
 title: Store and retrieve static assets \u00b7 Cloudflare Workers KV docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-25T10:59:50.023158+00:00
+fetched_at: 2026-12-01T18:53:50.183912+00:00
 ---
 
 # Store and retrieve static assets · Cloudflare Workers KV docs
@@ -20,7 +20,7 @@ fetched_at: 2026-11-25T10:59:50.023158+00:00
 
 Store static assets in Workers KV and serve them from a Worker application with low-latency and high-throughput
 
-Last updated Nov 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWrite static assets to Workers KV using the CLIServe static assets from KV from your Worker applicationGenerate dynamic responses from your key-value pairsRelated resources
 
@@ -28,7 +28,7 @@ By storing static assets in Workers KV, you can retrieve these assets globally w
 
 Note
 
-If you need to **host a front-end or full-stack web application** , **use[Cloudflare Workers static assets](https://developers.cloudflare.com/workers/static-assets/) or [Cloudflare Pages](https://developers.cloudflare.com/pages/)**, which provide a purpose-built deployment experience for web applications and their assets.
+If you need to **host a front-end or full-stack web application** , **use[Cloudflare Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/)**, which provides a purpose-built deployment experience for web applications and their assets.
 
 [Workers KV](https://developers.cloudflare.com/kv/) provides a more flexible API which allows you to access, edit, and store assets directly from your [Worker](https://developers.cloudflare.com/workers/) without requiring deployments. This can be helpful for serving custom assets that are not included in your deployment bundle, such as uploaded media assets or custom scripts and files generated at runtime.
 
@@ -193,7 +193,7 @@ cloudflare.config.tsts
       	name: "<ENTER_WORKER_NAME>",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-11-25",
+      	compatibilityDate: "2026-12-01",
       	observability: {
       		enabled: true,
       	},
@@ -212,7 +212,7 @@ Wrangler
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-11-25",
+    	"compatibility_date": "2026-12-01",
     	"observability": {
     		"enabled": true
     	},
@@ -230,7 +230,7 @@ Wrangler
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-11-25"
+    compatibility_date = "2026-12-01"
     
     [observability]
     enabled = true
@@ -518,7 +518,7 @@ cloudflare.config.tsts
       	name: "<ENTER_WORKER_NAME>",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-11-25",
+      	compatibilityDate: "2026-12-01",
       	observability: {
       		enabled: true,
       	},
@@ -537,7 +537,7 @@ Wrangler
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-11-25",
+    	"compatibility_date": "2026-12-01",
     	"observability": {
     		"enabled": true
     	},
@@ -555,7 +555,7 @@ Wrangler
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-11-25"
+    compatibility_date = "2026-12-01"
     
     [observability]
     enabled = true

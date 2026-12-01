@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/troubleshooting/client-errors/
 title: Client errors \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-17T10:23:33.804213+00:00
+fetched_at: 2026-12-01T18:53:46.791104+00:00
 ---
 
 # Client errors · Cloudflare One docs
@@ -22,9 +22,9 @@ Team and resources[Devices](https://developers.cloudflare.com/cloudflare-one/tea
 
 # Client errors
 
-Last updated Nov 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewCF_CAPTIVE_PORTAL_TIMED_OUT Symptoms Cause ResolutionCF_CONNECTIVITY_FAILURE_UNKNOWN Symptoms Cause ResolutionCF_DNS_LOOKUP_FAILURE Symptoms Cause ResolutionCF_DNS_PROXY_FAILURE Symptoms Cause ResolutionCF_FAILED_READ_SYSTEM_DNS_CONFIG Symptoms Cause ResolutionCF_FAILED_TO_SET_MTLS Symptoms Cause ResolutionCF_HAPPY_EYEBALLS_MITM_FAILURE Symptoms Cause ResolutionCF_HOST_UNREACHABLE_CHECK Symptoms Cause ResolutionCF_INSUFFICIENT_DISK Symptoms Cause ResolutionCF_INSUFFICIENT_FILE_DESCRIPTORS Symptoms Cause ResolutionCF_INSUFFICIENT_MEMORY Symptoms Cause ResolutionCF_LOCAL_POLICY_FILE_FAILED_TO_PARSE Symptoms Cause ResolutionCF_NO_NETWORK Symptoms Cause ResolutionCF_REGISTRATION_MISSING Symptoms Cause Resolution CF_REGISTRATION_MISSING (Revoked)CF_SERVICE_CONNECTION_LOST Symptoms Cause ResolutionCF_SERVICE_NOT_ACCEPTING Symptoms Cause ResolutionCF_SERVICE_NOT_RESPONDING Symptoms Cause ResolutionCF_SERVICE_NOT_RUNNING Symptoms Cause ResolutionCF_TLS_INTERCEPTION_BLOCKING_DOH Symptoms Cause ResolutionCF_TLS_INTERCEPTION_CHECK Symptoms Cause ResolutionAdmin directed disconnect Symptoms Cause ResolutionRestart the client service
+OverviewCF_CAPTIVE_PORTAL_TIMED_OUT Symptoms Cause ResolutionCF_CONNECTIVITY_FAILURE_UNKNOWN Symptoms Cause ResolutionCF_DNS_LOOKUP_FAILURE Symptoms Cause ResolutionCF_DNS_PROXY_FAILURE Symptoms Cause ResolutionCF_FAILED_READ_SYSTEM_DNS_CONFIG Symptoms Cause ResolutionCF_FAILED_TO_SET_MTLS Symptoms Cause ResolutionCF_HAPPY_EYEBALLS_MITM_FAILURE Symptoms Cause ResolutionCF_HOST_UNREACHABLE_CHECK Symptoms Cause ResolutionCF_INSUFFICIENT_DISK Symptoms Cause ResolutionCF_INSUFFICIENT_FILE_DESCRIPTORS Symptoms Cause ResolutionCF_INSUFFICIENT_MEMORY Symptoms Cause ResolutionCF_LOCAL_POLICY_FILE_FAILED_TO_PARSE Symptoms Cause ResolutionCF_NO_NETWORK Symptoms Cause ResolutionCF_PACKET_TUNNEL_AWAITING_SYSTEM Symptoms Cause ResolutionCF_PACKET_TUNNEL_SETUP_REQUIRED Symptoms Cause ResolutionCF_PACKET_TUNNEL_UNAVAILABLE Symptoms Cause ResolutionCF_REGISTRATION_MISSING Symptoms Cause Resolution CF_REGISTRATION_MISSING (Revoked)CF_SERVICE_CONNECTION_LOST Symptoms Cause ResolutionCF_SERVICE_NOT_ACCEPTING Symptoms Cause ResolutionCF_SERVICE_NOT_RESPONDING Symptoms Cause ResolutionCF_SERVICE_NOT_RUNNING Symptoms Cause ResolutionCF_TLS_INTERCEPTION_BLOCKING_DOH Symptoms Cause ResolutionCF_TLS_INTERCEPTION_CHECK Symptoms Cause ResolutionAdmin directed disconnect Symptoms Cause ResolutionRestart the client service
 
 This page lists the error codes that can appear in the Cloudflare One Client (formerly WARP) GUI. If you do not see your error below, refer to [common issues](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/troubleshooting/common-issues/) or [contact Cloudflare Support](https://developers.cloudflare.com/support/contacting-cloudflare-support/).
 
@@ -329,6 +329,70 @@ The device is not connected to a Wi-Fi network or LAN that has connectivity to t
   2. Ensure that you are connected to a valid network.
   3. Check that your device is retrieving a valid IP address.
   4. If this does not resolve the error, try rebooting your device or running your system's network diagnostics tool.
+
+
+
+## CF_PACKET_TUNNEL_AWAITING_SYSTEM
+
+### Symptoms
+
+  * Unable to connect the Cloudflare One Client on macOS
+  * The client shows **Restart required**
+
+
+
+### Cause
+
+The device uses the [macOS Network Extension](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/macos-network-extension/) tunnel provider. After a client update, macOS keeps the previous version of the system extension running until it can replace it, typically at the next restart.
+
+### Resolution
+
+Restart the Mac.
+
+## CF_PACKET_TUNNEL_SETUP_REQUIRED
+
+### Symptoms
+
+  * Unable to connect the Cloudflare One Client on macOS
+  * The client shows **Setup required**
+
+
+
+### Cause
+
+The device uses the [macOS Network Extension](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/macos-network-extension/) tunnel provider, and the system extension or VPN configuration is not approved. The error code ends with one of these reasons:
+
+  * `(SystemExtensionApproval)`: The system extension is not installed or not approved.
+  * `(VpnConfigurationApproval)`: The user has not allowed the VPN configuration.
+  * `(BlockedBySystemPolicy)`: An MDM profile prevents the system extension from loading.
+
+
+
+### Resolution
+
+  1. For `(SystemExtensionApproval)` or `(VpnConfigurationApproval)`, ask the user to open the Cloudflare One Client and approve the macOS prompts, or deploy the [MDM configuration profiles](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/macos-network-extension/#turn-on-the-network-extension-tunnel-provider) that pre-approve them.
+  2. For `(BlockedBySystemPolicy)`, allow team identifier `68WVV388M8` and bundle identifier `com.cloudflare.warp.PacketTunnel` in your System Extensions payload.
+
+
+
+## CF_PACKET_TUNNEL_UNAVAILABLE
+
+### Symptoms
+
+  * Unable to connect the Cloudflare One Client on macOS
+  * The client shows **Couldn't connect**
+
+
+
+### Cause
+
+The device uses the [macOS Network Extension](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/macos-network-extension/) tunnel provider, and the packet tunnel provider failed to start or did not start connecting in time. The client retries automatically.
+
+### Resolution
+
+  1. Wait for the client to retry.
+  2. If the error continues, restart the Mac.
+  3. If this does not resolve the error, retrieve [client diagnostic logs](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/troubleshooting/diagnostic-logs/) for the device.
 
 
 

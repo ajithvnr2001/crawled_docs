@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/d1/sql-api/sql-statements/
 title: SQL statements \u00b7 Cloudflare D1 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:10:39.884241+00:00
+fetched_at: 2026-12-01T18:53:46.136645+00:00
 ---
 
 # SQL statements · Cloudflare D1 docs
@@ -18,13 +18,21 @@ fetched_at: 2026-10-08T07:10:39.884241+00:00
 
 # SQL statements
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/d1/sql-api/sql-statements/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewSupported SQLite extensionsCompatible PRAGMA statements PRAGMA table_list PRAGMA table_info("TABLE_NAME") PRAGMA table_xinfo("TABLE_NAME") PRAGMA index_list("TABLE_NAME") PRAGMA index_info(INDEX_NAME) PRAGMA index_xinfo("INDEX_NAME") PRAGMA quick_check PRAGMA foreign_key_check PRAGMA foreign_key_list("TABLE_NAME") PRAGMA case_sensitive_like = (on|off) PRAGMA ignore_check_constraints = (on|off) PRAGMA legacy_alter_table = (on|off) PRAGMA recursive_triggers = (on|off) PRAGMA reverse_unordered_selects = (on|off) PRAGMA foreign_keys = (on|off) PRAGMA defer_foreign_keys = (on|off) PRAGMA optimizeQuery sqlite_masterSearch with LIKERelated resources
+OverviewTransactionsSupported SQLite extensionsCompatible PRAGMA statements PRAGMA table_list PRAGMA table_info("TABLE_NAME") PRAGMA table_xinfo("TABLE_NAME") PRAGMA index_list("TABLE_NAME") PRAGMA index_info(INDEX_NAME) PRAGMA index_xinfo("INDEX_NAME") PRAGMA quick_check PRAGMA foreign_key_check PRAGMA foreign_key_list("TABLE_NAME") PRAGMA case_sensitive_like = (on|off) PRAGMA ignore_check_constraints = (on|off) PRAGMA legacy_alter_table = (on|off) PRAGMA recursive_triggers = (on|off) PRAGMA reverse_unordered_selects = (on|off) PRAGMA foreign_keys = (on|off) PRAGMA defer_foreign_keys = (on|off) PRAGMA optimizeQuery sqlite_masterSearch with LIKERelated resources
 
 D1 is compatible with most SQLite's SQL convention since it leverages SQLite's query engine. D1 supports a number of database-level statements that allow you to list tables, indexes, and inspect the schema for a given table or index.
 
 You can execute any of these statements via the D1 console in the Cloudflare dashboard, [`wrangler d1 execute`](https://developers.cloudflare.com/workers/wrangler/commands/d1/#d1-execute), or with the [D1 Worker Bindings API](https://developers.cloudflare.com/d1/worker-api/d1-database).
+
+## Transactions
+
+D1 manages transactions for you. It rejects SQL transaction control statements such as `BEGIN`, `COMMIT`, `END`, `ROLLBACK`, `SAVEPOINT`, `RELEASE`, and `ROLLBACK TO` when you execute them through a Worker binding or the D1 REST API. Calling `prepare()` alone does not execute or reject the statement.
+
+To commit multiple statements together, pass prepared statements to [`env.DB.batch([...])`](https://developers.cloudflare.com/d1/worker-api/d1-database/#batch). D1 runs the statements in order and commits them in one SQLite transaction.
+
+For conditional state transitions (such as debiting a balance or claiming a job), use a single guarded `UPDATE ... WHERE ... RETURNING ...` statement instead of separate read and write queries. For an example, refer to [Conditional atomic updates](https://developers.cloudflare.com/d1/best-practices/query-d1/#conditional-atomic-updates).
 
 ## Supported SQLite extensions
 
@@ -444,8 +452,9 @@ To defer foreign key enforcement, set `PRAGMA defer_foreign_keys = on` at the st
     -- Run your CREATE TABLE or ALTER TABLE / COLUMN statements
     ALTER TABLE users ...
     
-    -- This is implicit if not set by the end of the transaction.
-    PRAGMA defer_foreign_keys = off
+    -- Outstanding foreign key violations are checked when the transaction ends.
+
+Setting `PRAGMA defer_foreign_keys = off` before the transaction ends discards any outstanding foreign key violations instead of reporting them, so the transaction commits even if rows still violate a constraint. Use `PRAGMA foreign_key_check` to find violations.
 
 Refer to the [foreign key documentation](https://developers.cloudflare.com/d1/sql-api/foreign-keys/) to learn more about how to work with foreign keys.
 

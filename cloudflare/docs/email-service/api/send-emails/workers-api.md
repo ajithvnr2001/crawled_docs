@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/api/send-emails/workers-api/
 title: Email Sending Workers API \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-25T10:59:49.596508+00:00
+fetched_at: 2026-12-01T18:53:43.499654+00:00
 ---
 
 # Email Sending Workers API · Cloudflare Email Service docs
@@ -22,7 +22,7 @@ API
 
 # Email Sending Workers API
 
-Last updated Nov 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewEmail bindingsend() method Interface Basic usage AttachmentsError handlingError codesLegacy EmailMessage APINext steps
 
@@ -96,7 +96,7 @@ Send a single email using the `send()` method on your email binding.
 
 Local development with binary attachments
 
-When using `wrangler dev` without [remote bindings](https://developers.cloudflare.com/workers/local-development/#remote-bindings), `ArrayBuffer` and `ArrayBufferView` content in attachments cannot be serialized by the local simulator. Refer to [local development for email sending](https://developers.cloudflare.com/email-service/observability/local-development/sending/#known-limitations).
+When you use `wrangler dev` without [remote bindings](https://developers.cloudflare.com/workers/local-development/#remote-bindings), the local simulator saves `ArrayBuffer` and `ArrayBufferView` attachments to files without delivering the email. Refer to [Test email sending locally](https://developers.cloudflare.com/email-service/observability/local-development/sending/).
 
 ### Basic usage
     
@@ -167,10 +167,13 @@ Handle email sending errors gracefully:
     			}
     
     			// Email Service errors have .code and .message properties
-    			console.error("Email sending failed:", error.code, error.message);
+    			const code =
+    				error instanceof Error && "code" in error ? error.code : undefined;
+    			const message = error instanceof Error ? error.message : String(error);
+    			console.error("Email sending failed:", code, message);
     
     			// Handle specific error types
-    			switch (error.code) {
+    			switch (code) {
     				case "E_SENDER_DOMAIN_NOT_AVAILABLE":
     					return new Response(
     						JSON.stringify({
@@ -193,7 +196,7 @@ Handle email sending errors gracefully:
     					return new Response(
     						JSON.stringify({
     							success: false,
-    							error: error.message,
+    							error: message,
     						}),
     						{ status: 500 },
     					);

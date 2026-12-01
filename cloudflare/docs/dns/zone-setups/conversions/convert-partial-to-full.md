@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/dns/zone-setups/conversions/convert-partial-to-full/
 title: Convert partial setup to full setup \u00b7 Cloudflare DNS docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:11:02.422756+00:00
+fetched_at: 2026-12-01T18:53:40.950564+00:00
 ---
 
 # Convert partial setup to full setup · Cloudflare DNS docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:11:02.422756+00:00
 
 # Convert partial setup to full setup
 
-Last updated May 5, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/dns/zone-setups/conversions/convert-partial-to-full/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview1\. Prepare Cloudflare SSL/TLS2\. Update settings in authoritative DNS3\. Convert to full setup4\. Activate full setup
 
@@ -40,6 +40,8 @@ If you also use subdomain setup1, consider the [available combinations](https://
 
 
 ## 1\. Prepare Cloudflare SSL/TLS
+
+During conversion, Cloudflare replaces all per-hostname [Universal SSL](https://developers.cloudflare.com/ssl/edge-certificates/universal-ssl/) certificates with a unique wildcard [Universal SSL](https://developers.cloudflare.com/ssl/edge-certificates/universal-ssl/) certificate.
 
 In the Cloudflare dashboard, either order an [advanced certificate](https://developers.cloudflare.com/ssl/edge-certificates/advanced-certificate-manager/manage-certificates/) or [upload a custom SSL certificate](https://developers.cloudflare.com/ssl/edge-certificates/custom-certificates/uploading/) for your website or application.
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/fundamentals/manage-domains/
 title: Domains \u00b7 Cloudflare Fundamentals docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:11:22.149347+00:00
+fetched_at: 2026-12-01T18:53:48.684501+00:00
 ---
 
 # Domains · Cloudflare Fundamentals docs
@@ -17,7 +17,7 @@ fetched_at: 2026-10-08T07:11:22.149347+00:00
 
 # Domains
 
-Last updated Apr 20, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/fundamentals/manage-domains/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewGet a domain nameHost your domainAdd a domain to CloudflareGet free SSL certificatesManage subdomains
 
@@ -33,7 +33,7 @@ Refer to [Account and domain management best practices](https://developers.cloud
 
 A web host keeps your website online so visitors can reach it via the domain name.
 
-Cloudflare does not offer web hosting for most websites, though you can deploy and host JAMstack sites with [Cloudflare Pages](https://developers.cloudflare.com/pages/).
+You can host static websites and full-stack web applications on Cloudflare with [Cloudflare Workers](https://developers.cloudflare.com/workers/), or connect an existing origin server from another hosting provider.
 
 ## Add a domain to Cloudflare
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/r2/api/workers/workers-api-usage/
 title: Use R2 from Workers \u00b7 Cloudflare R2 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T09:55:25.584012+00:00
+fetched_at: 2026-12-01T18:53:48.140080+00:00
 ---
 
 # Use R2 from Workers · Cloudflare R2 docs
@@ -22,9 +22,9 @@ fetched_at: 2026-11-18T09:55:25.584012+00:00
 
 # Use R2 from Workers
 
-Last updated Nov 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-Overview1\. Create a new application with C32\. Create your bucket3\. Bind your bucket to a Worker4\. Access your R2 bucket from your Worker6\. Deploy your WorkerRelated resources
+Overview1\. Create a new application with C32\. Create your bucket3\. Bind your bucket to a Worker4\. Access your R2 bucket from your Worker5\. Bucket access and privacy6\. Deploy your WorkerRelated resources
 
 ## 1\. Create a new application with C3
 
@@ -133,7 +133,6 @@ An R2 bucket is able to READ, LIST, WRITE, and DELETE objects. You can see an ex
           case "GET": {
             const object = await this.env.MY_BUCKET.get(key, {
               onlyIf: request.headers,
-              range: request.headers,
             });
     
             if (object === null) {
@@ -182,7 +181,6 @@ An R2 bucket is able to READ, LIST, WRITE, and DELETE objects. You can see an ex
           case "GET": {
             const object = await env.MY_BUCKET.get(key, {
               onlyIf: request.headers,
-              range: request.headers,
             });
     
             if (object === null) {
@@ -236,7 +234,6 @@ An R2 bucket is able to READ, LIST, WRITE, and DELETE objects. You can see an ex
     			obj = await self.env.MY_BUCKET.get(
     				key,
     				onlyIf=request.headers,
-    				range=request.headers,
     			)
     
     			if obj is None:
@@ -263,6 +260,143 @@ Prevent potential errors when accessing request.body
 The body of a [Request ↗︎](https://developer.mozilla.org/en-US/docs/Web/API/Request) can only be accessed once. If you previously used `request.formData()` in the same request, you may encounter a TypeError when attempting to access `request.body`.
 
 To avoid errors, create a clone of the Request object with `request.clone()` for each subsequent attempt to access a Request's body. Keep in mind that Workers have a [memory limit of 128 MB per Worker](https://developers.cloudflare.com/workers/platform/limits/#memory) and loading particularly large files into a Worker's memory multiple times may reach this limit. To ensure memory usage does not reach this limit, consider using [Streams](https://developers.cloudflare.com/workers/runtime-apis/streams/).
+
+### Handle range requests
+
+Pass `request.headers` as the `range` option to let R2 parse a single HTTP byte range. Use the returned `offset` and `length` to build the `Content-Range` header for a `206 Partial Content` response. This example returns `200 OK` whenever it sends the whole object, including for a range that covers the whole object. It ignores `Range` whenever the request includes `If-Range`.
+
+If R2 cannot satisfy the range, `get()` throws an error whose message ends with `(10039)`. Call `head()` only for this error to look up the object size, then return `416 Range Not Satisfiable` with `Content-Range: bytes */<size>`. For more information, refer to [Error codes](https://developers.cloudflare.com/r2/api/error-codes/) and [Ranged reads](https://developers.cloudflare.com/r2/api/workers/workers-api-reference/#ranged-reads).
+
+src/index.jsjs
+    
+    
+    export default {
+    	async fetch(request, env) {
+    		if (request.method !== "GET") {
+    			return new Response("Method Not Allowed", {
+    				status: 405,
+    				headers: { Allow: "GET" },
+    			});
+    		}
+    
+    		const url = new URL(request.url);
+    		const key = url.pathname.slice(1);
+    		const rangeHeaders = request.headers.has("If-Range")
+    			? undefined
+    			: request.headers;
+    
+    		let object;
+    		try {
+    			object = await env.MY_BUCKET.get(key, { range: rangeHeaders });
+    		} catch (error) {
+    			if (error instanceof Error && error.message.endsWith("(10039)")) {
+    				const head = await env.MY_BUCKET.head(key);
+    				if (head === null) {
+    					return new Response("Object Not Found", { status: 404 });
+    				}
+    				return new Response("Range Not Satisfiable", {
+    					status: 416,
+    					headers: {
+    						"Content-Range": `bytes */${head.size}`,
+    					},
+    				});
+    			}
+    			throw error;
+    		}
+    
+    		if (object === null) {
+    			return new Response("Object Not Found", { status: 404 });
+    		}
+    
+    		const headers = new Headers();
+    		object.writeHttpMetadata(headers);
+    		headers.set("etag", object.httpEtag);
+    		headers.set("Accept-Ranges", "bytes");
+    
+    		const range = object.range;
+    		if (
+    			range &&
+    			"offset" in range &&
+    			typeof range.offset === "number" &&
+    			typeof range.length === "number" &&
+    			range.length > 0 &&
+    			range.length < object.size
+    		) {
+    			const end = range.offset + range.length - 1;
+    			headers.set(
+    				"Content-Range",
+    				`bytes ${range.offset}-${end}/${object.size}`,
+    			);
+    			return new Response(object.body, { status: 206, headers });
+    		}
+    
+    		return new Response(object.body, { headers });
+    	},
+    };
+
+src/index.tsts
+    
+    
+    export default {
+    	async fetch(request: Request, env: Env): Promise<Response> {
+    		if (request.method !== "GET") {
+    			return new Response("Method Not Allowed", {
+    				status: 405,
+    				headers: { Allow: "GET" },
+    			});
+    		}
+    
+    		const url = new URL(request.url);
+    		const key = url.pathname.slice(1);
+    		const rangeHeaders = request.headers.has("If-Range")
+    			? undefined
+    			: request.headers;
+    
+    		let object: R2ObjectBody | null;
+    		try {
+    			object = await env.MY_BUCKET.get(key, { range: rangeHeaders });
+    		} catch (error) {
+    			if (error instanceof Error && error.message.endsWith("(10039)")) {
+    				const head = await env.MY_BUCKET.head(key);
+    				if (head === null) {
+    					return new Response("Object Not Found", { status: 404 });
+    				}
+    				return new Response("Range Not Satisfiable", {
+    					status: 416,
+    					headers: {
+    						"Content-Range": `bytes */${head.size}`,
+    					},
+    				});
+    			}
+    			throw error;
+    		}
+    
+    		if (object === null) {
+    			return new Response("Object Not Found", { status: 404 });
+    		}
+    
+    		const headers = new Headers();
+    		object.writeHttpMetadata(headers);
+    		headers.set("etag", object.httpEtag);
+    		headers.set("Accept-Ranges", "bytes");
+    
+    		const range = object.range;
+    		if (
+    			range &&
+    			"offset" in range &&
+    			typeof range.offset === "number" &&
+    			typeof range.length === "number" &&
+    			range.length > 0 &&
+    			range.length < object.size
+    		) {
+    			const end = range.offset + range.length - 1;
+    			headers.set("Content-Range", `bytes ${range.offset}-${end}/${object.size}`);
+    			return new Response(object.body, { status: 206, headers });
+    		}
+    
+    		return new Response(object.body, { headers });
+    	},
+    } satisfies ExportedHandler<Env>;
 
 ## 5\. Bucket access and privacy
 

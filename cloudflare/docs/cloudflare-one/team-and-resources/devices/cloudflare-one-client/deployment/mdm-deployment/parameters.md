@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/parameters/
 title: Parameters \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-31T08:10:21.944924+00:00
+fetched_at: 2026-12-01T18:53:47.027576+00:00
 ---
 
 # Parameters · Cloudflare One docs
@@ -22,9 +22,9 @@ Team and resources[Devices](https://developers.cloudflare.com/cloudflare-one/tea
 
 # Parameters
 
-Last updated Oct 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewRequired for full Cloudflare Zero Trust features organizationRequired for DNS-only policy enforcement gateway_unique_idOrganization parameters allow_managed_deployments allow_updates auth_client_id auth_client_secret auto_connect display_name enable_netbt enable_pmtud enable_post_quantum environment external_emergency_signal_fingerprint external_emergency_signal_interval external_emergency_signal_url hardware_backed_registration local_emergency_signal_enabled managed_network_probe_count managed_network_probe_interval_secs mdm_file_debounce_secs mdm_file_unavailable_debounce_secs onboarding override_api_endpoint override_doh_endpoint override_warp_endpoint service_mode support_url switch_locked unique_client_id use_in_app_webview warp_tunnel_protocolTop-level parameters configs multi_user organization_configs pre_loginPer-app VPN parameters (Android) app_identifier is_browser
+OverviewRequired for full Cloudflare Zero Trust features organizationRequired for DNS-only policy enforcement gateway_unique_idOrganization parameters allow_managed_deployments allow_updates auth_client_id auth_client_secret auto_connect display_name enable_netbt enable_pmtud enable_post_quantum enforce_routes  environment external_emergency_signal_fingerprint external_emergency_signal_interval external_emergency_signal_url hardware_backed_registration local_emergency_signal_enabled managed_network_probe_count managed_network_probe_interval_secs mdm_file_debounce_secs mdm_file_unavailable_debounce_secs onboarding override_api_endpoint override_doh_endpoint override_warp_endpoint service_mode support_url switch_locked tunnel_provider  unique_client_id use_in_app_webview warp_tunnel_protocolTop-level parameters configs multi_user organization_configs pre_loginPer-app VPN parameters (Android) app_identifier is_browser
 
 Each Cloudflare One Client (formerly WARP) supports the following set of parameters as part of their deployment, regardless of the deployment mechanism.
 
@@ -213,6 +213,23 @@ The Cloudflare One Client uses [post-quantum cryptography](https://developers.cl
 
   * `false` — Disables post-quantum key agreement.
   * `true` — Enables post-quantum key agreement for all traffic through the WARP tunnel.
+
+
+
+### `enforce_routes` Beta
+
+Note
+
+Only valid for macOS devices that use the [Network Extension tunnel provider](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/macos-network-extension/).
+
+Controls whether the Cloudflare One Client VPN configuration enforces its routes. With enforced routes, macOS sends traffic that matches the tunnel routes through the tunnel, even when an application binds its connection to another network interface.
+
+**Value Type:** `boolean`
+
+**Value:**
+
+  * `false` — (default) macOS does not enforce the tunnel routes.
+  * `true` — macOS enforces the tunnel routes.
 
 
 
@@ -604,6 +621,25 @@ On new deployments, you must also include the `auto_connect` parameter with at l
 Note
 
 This parameter replaces the old `enabled` property, which can no longer be used in conjunction with the new `switch_locked` and `auto_connect`. If you want to use these parameters, you must remove `enabled`.
+
+### `tunnel_provider` Beta
+
+Note
+
+Only valid for macOS.
+
+Chooses which process hosts the WARP tunnel on macOS. For more information, refer to [macOS Network Extension](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/macos-network-extension/).
+
+**Value Type:** `string`
+
+**Value:**
+
+  * `daemon` — (default) The Cloudflare One Client daemon runs the tunnel on its own virtual interface.
+  * `network_extension` — A packet tunnel provider, installed as a macOS system extension, runs the tunnel.
+
+
+
+The client ignores unrecognized values and uses `daemon`. In Local proxy mode and Device information only mode, the client uses `daemon` regardless of this value.
 
 ### `unique_client_id`
 

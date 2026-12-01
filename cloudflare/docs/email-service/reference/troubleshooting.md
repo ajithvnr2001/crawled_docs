@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/reference/troubleshooting/
 title: Troubleshooting \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-25T10:59:49.176060+00:00
+fetched_at: 2026-12-01T18:53:43.144472+00:00
 ---
 
 # Troubleshooting · Cloudflare Email Service docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-25T10:59:49.176060+00:00
 
 # Troubleshooting
 
-Last updated Nov 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSPF (Sender Policy Framework) issues Multiple SPF records Missing SPF record SPF record syntax errors Checking SPF recordsDKIM (DomainKeys Identified Mail) issues Missing DKIM records DKIM key rotation Checking DKIM records DKIM signature validation failuresDMARC (Domain-based Message Authentication, Reporting & Conformance) issues Missing DMARC policy DMARC policy too strict DMARC alignment issues Checking DMARC recordsLocal development issues "Cannot serialize value: [object ArrayBuffer]"Common delivery issues Transactional email going to spam or junk High bounce rates Recipient is not a verified destination address Suppressed recipient Recipient blocked after expiration or deletion Bounces before suppression enforcement Complaint suppression does not appear Missing suppression after a bounceConflicts with external mail providers Onboarding fails with "Non-Cloudflare MX records exist"Testing toolsGetting help
 
@@ -206,9 +206,7 @@ Example result:
 
 ### "Cannot serialize value: [object ArrayBuffer]"
 
-This error occurs when passing `ArrayBuffer` content in attachment fields during local development with `wrangler dev`. The local email binding simulator cannot serialize `ArrayBuffer` values.
-
-**Solution:** Deploy your Worker with `npx wrangler deploy` and test binary attachments (images, PDFs) against the deployed version. String content for text-based attachments works normally in local development. Refer to [local development for email sending](https://developers.cloudflare.com/email-service/observability/local-development/sending/#known-limitations) for more details.
+If `wrangler dev` returns this error for a binary attachment, [update Wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/) and retry. The local simulator saves binary attachments to files without sending the email. Refer to [Test email sending locally](https://developers.cloudflare.com/email-service/observability/local-development/sending/).
 
 ## Common delivery issues
 
@@ -309,11 +307,16 @@ To investigate a suppressed recipient:
 
   1. Query the exact recipient:
 
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+     * `Email Sending Write`
+     * `Email Sending Read`
 List account Email Sending suppressionsbash
-         
-         curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/email/sending/suppressions?email=recipient%40example.com" \
-         	--request GET \
-         	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+    
+    curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/email/sending/suppressions?email=recipient%40example.com" \
+    	--request GET \
+    	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
 
   2. Use the `reason`, `expires_at`, and `read_only` fields to choose an action. For the complete decision table, refer to [Suppression rules](https://developers.cloudflare.com/email-service/concepts/suppressions/#suppression-rules).
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/fundamentals/account/account-security/zone-holds/
 title: Zone holds \u00b7 Cloudflare Fundamentals docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-27T07:31:32.941816+00:00
+fetched_at: 2026-12-01T18:53:50.401690+00:00
 ---
 
 # Zone holds · Cloudflare Fundamentals docs
@@ -22,7 +22,7 @@ Accounts
 
 # Zone holds
 
-Last updated Oct 26, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAvailabilityEnable zone holdsRelease zone holds
 
@@ -59,11 +59,11 @@ You also have the option to **Also prevent subdomains** , which prevents anyone 
 
 Note
 
-A zone hold also blocks operations such as adding a [Pages custom domain](https://developers.cloudflare.com/pages/configuration/custom-domains/) or custom hostname for a hostname under the hold, even within the same Cloudflare account. To configure a custom domain on a held zone or subdomain, temporarily release the zone hold during setup.
+A zone hold also blocks operations such as adding a [Workers Custom Domain](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/), [Pages custom domain](https://developers.cloudflare.com/pages/configuration/custom-domains/), or custom hostname for a hostname under the hold, even within the same Cloudflare account. To configure a custom domain on a held zone or subdomain, temporarily release the zone hold during setup.
 
 ## Release zone holds
 
-You may want to temporarily release a zone hold to allow another team to [register a subdomain](https://developers.cloudflare.com/dns/zone-setups/subdomain-setup/) in a separate Cloudflare account (such as `docs.example.com`), or to add a [Pages custom domain](https://developers.cloudflare.com/pages/configuration/custom-domains/) under a held domain.
+You may want to temporarily release a zone hold to allow another team to [register a subdomain](https://developers.cloudflare.com/dns/zone-setups/subdomain-setup/) in a separate Cloudflare account (such as `docs.example.com`), or to add a [Workers Custom Domain](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/) or [Pages custom domain](https://developers.cloudflare.com/pages/configuration/custom-domains/) under a held domain.
 
 To release a zone hold:
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/queues/configuration/local-development/
 title: Local Development \u00b7 Cloudflare Queues docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:40.572483+00:00
+fetched_at: 2026-12-01T18:53:43.183754+00:00
 ---
 
 # Local Development · Cloudflare Queues docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-13T08:48:40.572483+00:00
 
 # Local Development
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesStart a local development sessionSeparating producer & consumer WorkersKnown Issues
 
@@ -88,6 +88,7 @@ Note
 
 ## Known Issues
 
+  * Queue producer bindings send to the local queue even if you set `remote: true`.
   * Queues does not support Wrangler remote mode (`wrangler dev --remote`).
 
 

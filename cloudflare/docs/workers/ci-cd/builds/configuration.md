@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/ci-cd/builds/configuration/
 title: Configuration \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-22T09:30:50.999008+00:00
+fetched_at: 2026-12-01T18:53:44.531081+00:00
 ---
 
 # Configuration · Cloudflare Workers docs
@@ -22,9 +22,9 @@ fetched_at: 2026-11-22T09:30:50.999008+00:00
 
 # Configuration
 
-Last updated Nov 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewHow Workers Builds worksBuild settings Overview Configure the Node.js heap Deploy command Preview command Automatic configuration for new projects API tokenFramework supportEnvironment variables Default variables
+OverviewHow Workers Builds worksSources of truth View build settings with cfBuild settings Overview Configure the Node.js heap Deploy command Preview command Automatic configuration for new projects API tokenFramework supportEnvironment variables Build variables and secrets Worker runtime variables and secrets Default variables
 
 When connecting your Git repository to your Worker, you can customize the configurations needed to build and deploy your Worker.
 
@@ -43,9 +43,34 @@ Workers that use Containers
 
 `wrangler deploy` can build and publish container images and roll out container instances. `wrangler versions upload` does not update container images. Version URLs are not generated for Workers that implement Durable Objects, including Containers. Refer to [Deploy Containers](https://developers.cloudflare.com/containers/guides/deploy/#before-production).
 
+## Sources of truth
+
+Workers Builds stores your Git connection and continuous integration (CI) settings. Your Worker project configuration describes the Worker you build and deploy. Neither Wrangler configuration nor `cloudflare.config.ts` stores Workers Builds settings.
+
+The following table shows where each group of settings is stored and when it is applied:
+
+Configuration scope | Settings included | Source of truth | When applied  
+---|---|---|---  
+**Workers Builds Git and CI configuration** | Repository connection, [production branch and preview triggers](https://developers.cloudflare.com/workers/ci-cd/builds/build-branches/), [build watch paths](https://developers.cloudflare.com/workers/ci-cd/builds/build-watch-paths/), build command, deploy command, Preview command, root directory, build caching, build API token, and build-time environment variables and secrets | Cloudflare Workers Builds. Use the Cloudflare dashboard (**Settings** > **Build**), the Cloudflare CLI (`cf`), or the [Builds API](https://developers.cloudflare.com/workers/ci-cd/builds/api-reference/). | When Workers Builds clones your repository and runs your commands in CI  
+**Worker runtime and deployment configuration** | Worker name, entry point, compatibility date and flags, bindings, routes, custom domains, Cron Triggers, runtime variables, and [static assets](https://developers.cloudflare.com/workers/static-assets/) | Your repository's [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/) or [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/). Manage runtime [secret values](https://developers.cloudflare.com/workers/configuration/secrets/) separately. | When your deploy or Preview command builds and deploys the Worker  
+  
+Workers Builds does not use the [Wrangler custom build command](https://developers.cloudflare.com/workers/wrangler/custom-builds/) (`build.command`) as its CI build command. Set the CI build command in Workers Builds. The deploy command can still trigger a build: `wrangler deploy` runs `build.command` if configured. If you configure both commands to build your project, it can build twice.
+
+### View build settings with cf
+
+You can use `cf` to manage Workers Builds without migrating a Wrangler project. [Install and sign in to `cf`](https://developers.cloudflare.com/cf/get-started/) and [select the account that owns your Worker](https://developers.cloudflare.com/cf/get-started/#select-an-account).
+
+For a Worker already connected to Builds, replace `my-worker` with its name and run the following commands. Use [`jq` ↗︎](https://jqlang.org/) to extract the Worker tag. Builds identifies the Worker by its tag, not by its name.
+    
+    
+    worker_tag=$(cf workers get my-worker | jq -er '.id')
+    cf builds workers get "$worker_tag"
+
+The response includes plain build variable values but omits secret values. You cannot use it as a complete backup. To make changes, refer to [Update build settings with cf](https://developers.cloudflare.com/workers/ci-cd/builds/api-reference/#update-build-settings-with-cf).
+
 ## Build settings
 
-Build settings can be found by navigating to **Settings** > **Build** within your Worker.
+Manage build settings in the Cloudflare dashboard under **Settings** > **Build** , or programmatically through the [Builds API](https://developers.cloudflare.com/workers/ci-cd/builds/api-reference/).
 
 Note that when you update and save build settings, the updated settings will be applied to your _next_ build. When you _retry_ a build, the build configurations that exist when the build is retried will be applied.
 
@@ -56,12 +81,12 @@ Setting | Description
 **Git account** | Select the Git account you would like to use. After the initial connection, you can continue to use this Git account for future projects.  
 **Git repository** | Choose the Git repository you would like to connect your Worker to.  
 **Git branch** | Select the branch you would like Cloudflare to listen to for new commits. This will be defaulted to `main`.  
-**Build command** _(Optional)_ | Set a build command if your project requires a build step (e.g. `npm run build`). This is necessary, for example, when using a [front-end framework](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/#framework-support) such as Next.js or Remix.  
+**Build command** _(Optional)_ | Set a build command if your project requires a build step (for example, `npm run build`). This is necessary, for example, when using a [front-end framework](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/#framework-support) such as Next.js or Remix.  
 **[Deploy command](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/#deploy-command)** | The deploy command lets you set the [specific Wrangler command](https://developers.cloudflare.com/workers/wrangler/commands/general/#deploy) used to deploy your Worker. Your deploy command will default to `npx wrangler deploy` but you may customize this command. Workers Builds will use the Wrangler version set in your `package.json`.  
 **[Preview command](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/#preview-command)** | Set the command to run for [preview builds](https://developers.cloudflare.com/workers/ci-cd/builds/build-branches/#configure-preview-builds). Defaults to `npx wrangler preview`. Workers Builds will use the Wrangler version set in your `package.json`.  
 **Root directory** _(Optional)_ | Specify the path to your project. The root directory defines where the build command will be run and can be helpful in [monorepos](https://developers.cloudflare.com/workers/ci-cd/builds/advanced-setups/#monorepos) to isolate a specific project within the repository for builds.  
 **[API token](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/#api-token)** _(Optional)_ | The API token is used to authenticate your build request and authorize the upload and deployment of your Worker to Cloudflare. By default, Cloudflare will automatically generate an API token for your account when using Workers Builds, and continue to use this API token for all subsequent builds. Alternatively, you can [create your own API token](https://developers.cloudflare.com/workers/wrangler/migration/v1-to-v2/wrangler-legacy/authentication/#generate-tokens), or select one that you already own.  
-**Build variables and secrets** _(Optional)_ | Add environment variables and secrets accessible only to your build. Build variables will not be accessible at runtime. If you would like to configure runtime variables you can do so in **Settings** > **Variables & Secrets**  
+**[Build variables and secrets](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/#build-variables-and-secrets)** _(Optional)_ | Add environment variables and secrets accessible only to your build, deploy, and Preview commands inside the CI container (`process.env`). Build variables are not accessible to your Worker at runtime. For runtime variables, configure `vars` in your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/) or manage them under **Settings** > **Variables and Secrets**.  
   
 ### Configure the Node.js heap
 
@@ -106,7 +131,7 @@ Example Command | Description
 ---|---  
 `yarn exec wrangler preview` | You can customize the package manager used to run Wrangler.  
 `npx wrangler preview --env staging` | If you have a [Wrangler environment](https://developers.cloudflare.com/workers/ci-cd/builds/advanced-setups/#wrangler-environments) Worker, you should set your Preview command with the environment flag. For more details, see [Advanced Setups](https://developers.cloudflare.com/workers/ci-cd/builds/advanced-setups/#wrangler-environments).  
-`npx cf previews deploy` | Deploy a Preview with the `cf` CLI. Use `cf` 1.0.0-beta.18 or later. Earlier versions do not report Preview URLs to Workers Builds, so [pull request comments](https://developers.cloudflare.com/workers/ci-cd/builds/troubleshoot/#pull-request-comment-shows-no-preview-url) show **No Preview URL**.  
+`npx cf previews deploy` | Deploy a Preview for a project that uses [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/). Use `cf` 1.0.0-beta.18 or later. Earlier versions do not report Preview URLs to Workers Builds, so [pull request comments](https://developers.cloudflare.com/workers/ci-cd/builds/troubleshoot/#pull-request-comment-shows-no-preview-url) show **No Preview URL**.  
   
 To configure what variables, secrets, and bindings your Preview uses, refer to [Preview settings](https://developers.cloudflare.com/workers/previews/configuration/).
 
@@ -169,28 +194,56 @@ It is recommended to consistently use the same API token across all uploads and 
     * [FastAPI](https://developers.cloudflare.com/workers/languages/python/packages/fastapi/)
     * [Flask](https://developers.cloudflare.com/workers/languages/python/packages/flask/)
     * [Hono](https://developers.cloudflare.com/workers/framework-guides/web-apps/more-web-frameworks/hono/)
-  * [AI & agents](https://developers.cloudflare.com/workers/framework-guides/ai-and-agents/)
-    * [Agents SDK](https://developers.cloudflare.com/agents/)
+  * [Agent Harnesses](https://developers.cloudflare.com/workers/framework-guides/agent-harnesses/)
+    * [Pi](https://developers.cloudflare.com/agents/harnesses/pi/)
+    * [OpenCode](https://developers.cloudflare.com/agents/harnesses/opencode/)
+    * [Claude Code](https://developers.cloudflare.com/agents/harnesses/claude-code/)
+    * [Codex](https://developers.cloudflare.com/agents/harnesses/codex/)
+    * [Think](https://developers.cloudflare.com/agents/harnesses/think/)
+    * [Nanocode](https://developers.cloudflare.com/agents/harnesses/nanocode/)
+    * [Exo](https://developers.cloudflare.com/agents/harnesses/exo/)
     * [LangChain](https://developers.cloudflare.com/workers/languages/python/packages/langchain/)
 
 
 
 ## Environment variables
 
-You can provide custom environment variables to your build.
+Workers Builds passes **Build variables and secrets** to your build, deploy, and Preview commands in CI. Your deployed Worker reads its runtime variables from its runtime bindings, for example `env.MY_VAR` in a Worker handler. Setting a value in one place does not automatically set it in the other.
 
-To add environment variables via the dashboard:
+The following table compares build-time and runtime variables:
+
+Variable scope | Available to | Configured in  
+---|---|---  
+**Build-time variables and secrets** | Build, deploy, and Preview commands in CI, through `$MY_VAR` in a shell or `process.env.MY_VAR` in Node.js (for example, `NODE_OPTIONS` or framework variables such as `VITE_*` and `NEXT_PUBLIC_*`) | Cloudflare dashboard (**Settings** > **Build** > **Build variables and secrets**), [`cf`](https://developers.cloudflare.com/workers/ci-cd/builds/api-reference/#update-build-settings-with-cf), or the [Builds API](https://developers.cloudflare.com/workers/ci-cd/builds/api-reference/#update-build-settings) (`environment_variables`).  
+**Worker runtime variables and secrets** | Your deployed Worker code at request time (`env.MY_VAR` in your Worker handler or imported from `cloudflare:workers`) | `vars` in your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/) or [`worker.env` in `cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/#declare-bindings). Manage secret values separately or use the dashboard (**Settings** > **Variables and Secrets**). For Previews, configure [Preview settings](https://developers.cloudflare.com/workers/previews/configuration/).  
+  
+If both your build step and your deployed Worker require the same value, configure it in both **Build variables and secrets** and your Worker runtime configuration.
+
+### Build variables and secrets
+
+Add build-time environment variables and secrets to make them available to your build, deploy, and Preview commands inside the CI container.
+
+To add build-time environment variables and secrets in the Cloudflare dashboard:
 
   1. In the Cloudflare dashboard, go to the **Workers & Pages** page.
 
 [ Go to **Workers & Pages** ↗ ](https://dash.cloudflare.com/?to=/:account/workers-and-pages)
-
   2. In **Overview** , select your Worker.
-  3. Select **Settings** > **Environment variables**.
+
+  3. Go to **Settings** > **Build** > **Build variables and secrets**.
+
+  4. Add a variable name and value (or mark it as a secret to mask its value in build logs), then select **Save**.
 
 
 
-To add env variables using Wrangler, define text and JSON via the `[vars]` configuration in your Wrangler file.
+
+To manage build-time variables and secrets programmatically, update `production_settings.environment_variables` or `previews_base_config.environment_variables` with the [Builds API](https://developers.cloudflare.com/workers/ci-cd/builds/api-reference/#update-build-settings). Set `is_secret` to `true` to mask a value in build logs.
+
+For complete request examples, refer to [Builds API reference](https://developers.cloudflare.com/workers/ci-cd/builds/api-reference/).
+
+### Worker runtime variables and secrets
+
+To pass non-secret values to your deployed Worker (`env.MY_VAR`), declare them in your project configuration. If you use `cf` to deploy, add them to [`worker.env` in `cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/#declare-bindings). If you use Wrangler, add them under `vars`:
     
     
     {
@@ -218,9 +271,11 @@ To add env variables using Wrangler, define text and JSON via the `[vars]` confi
       URL = "service-x-api.dev.example"
       MY_ID = 123
 
+Declaring a runtime variable does not make it available to your Workers Builds commands. For sensitive runtime values, use [Secrets](https://developers.cloudflare.com/workers/configuration/secrets/). To manage runtime variables in the dashboard (**Settings** > **Variables and Secrets**) or configure `keep_vars` with Wrangler, refer to [Environment variables](https://developers.cloudflare.com/workers/configuration/environment-variables/) and [Wrangler source of truth](https://developers.cloudflare.com/workers/wrangler/configuration/#source-of-truth). For Preview-specific runtime variables, secrets, and bindings, refer to [Preview settings](https://developers.cloudflare.com/workers/previews/configuration/).
+
 ### Default variables
 
-The following system environment variables are injected by default (but can be overridden):
+The following system environment variables are injected into the Workers Builds CI container by default (and can be overridden in **Build variables and secrets**):
 
 Environment Variable | Injected value | Example use-case  
 ---|---|---  
@@ -228,7 +283,7 @@ Environment Variable | Injected value | Example use-case
 `WORKERS_CI` | `1` | Changing build behaviour when run on Workers Builds versus locally  
 `WORKERS_CI_BUILD_UUID` | `<build-uuid-of-current-build>` | Passing the Build UUID along to custom workflows  
 `WORKERS_CI_COMMIT_SHA` | `<sha1-hash-of-current-commit>` | Passing current commit ID to error reporting, for example, Sentry  
-`WORKERS_CI_BRANCH` | `<branch-name-from-push-event` | Customizing build based on branch, for example, disabling debug logging on `production`  
+`WORKERS_CI_BRANCH` | `<branch-name-from-push-event>` | Customizing build based on branch, for example, disabling debug logging on `production`  
   
 [PreviousOverview](https://developers.cloudflare.com/workers/ci-cd/builds/)[NextAutomatic pull requests](https://developers.cloudflare.com/workers/ci-cd/builds/automatic-prs/)
 

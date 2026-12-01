@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/durable-objects/tutorials/build-a-seat-booking-app/
 title: Build a seat booking app with SQLite in Durable Objects \u00b7 Cloudflare Durable Objects docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:40.811498+00:00
+fetched_at: 2026-12-01T18:53:50.632666+00:00
 ---
 
 # Build a seat booking app with SQLite in Durable Objects · Cloudflare Durable Objects docs
@@ -12,13 +12,13 @@ fetched_at: 2026-10-13T08:48:40.811498+00:00
   1. [Home](https://developers.cloudflare.com/)
   2. /[Durable Objects](https://developers.cloudflare.com/durable-objects/)
   3. /[Tutorials](https://developers.cloudflare.com/durable-objects/tutorials/)
-  4. /Build A Seat Booking App
+  4. /Build a seat booking app with SQLite in Durable Objects
 
 
 
 # Build a seat booking app with SQLite in Durable Objects
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Create a new project2\. Create the frontend3\. Create table for each flight4\. Add methods to the Durable Object5\. Handle WebSocket connections6\. Test the application7\. Deploy the applicationSummary
 
@@ -296,7 +296,7 @@ public/index.htmlhtml
 
 Workers Static Assets
 
-[Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/binding/) is currently in beta. You can also use Cloudflare Pages to serve the frontend. However, you will need a separate Worker for the backend.
+[Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/) serves your frontend static files and Durable Objects backend from a single Worker deployment.
 
 ## 3\. Create table for each flight
 

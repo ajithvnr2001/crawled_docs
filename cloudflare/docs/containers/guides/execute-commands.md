@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/containers/guides/execute-commands/
 title: Execute commands \u00b7 Cloudflare Containers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-24T12:11:03.522171+00:00
+fetched_at: 2026-12-01T18:53:47.753042+00:00
 ---
 
 # Execute commands · Cloudflare Containers docs
@@ -18,9 +18,9 @@ fetched_at: 2026-11-24T12:11:03.522171+00:00
 
 # Execute commands
 
-Last updated Nov 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewCombine standard errorStream large outputStop a processCoordinate operations
+OverviewCombine standard errorStream large outputStop a processCoordinate operations Prevent duplicate launches for mutating commands
 
 Use [`exec()`](https://developers.cloudflare.com/containers/api/durable-object-container/#exec) to start another process inside a running container. The examples call `exec()` on `this.ctx.container` inside a class that extends `DurableObject`.
 
@@ -820,7 +820,228 @@ One application RPC method can perform multiple `exec()` operations. Each comman
     	}
     }
 
-For all fields and return types, refer to the [`exec()` API contract](https://developers.cloudflare.com/containers/api/durable-object-container/#exec).
+## Handle errors and retry safely
+
+If `exec()` rejects, the command may already have started. If `exec()` returns a process and `output()` or `exitCode` then rejects, you know the command started but could not observe its result. For more information, refer to [Error handling and retry safety](https://developers.cloudflare.com/containers/api/durable-object-container/#error-handling-and-retry-safety).
+
+### Retry read-only commands
+
+Limit automatic retries to commands you know are safe to repeat. This example retries rejected calls to read a status file. It checks `container.running` before each attempt and returns the command output for nonzero exit codes without retrying. If your inputs can vary, validate them before entering the retry loop.
+    
+    
+    import { DurableObject } from "cloudflare:workers";
+    
+    export class MyContainer extends DurableObject {
+    	async readStatus() {
+    		const container = this.ctx.container;
+    		if (!container) {
+    			throw new Error("Configure a container for this Durable Object.");
+    		}
+    
+    		const decoder = new TextDecoder();
+    		let lastError;
+    		for (const delayMs of [0, 250, 1000]) {
+    			if (delayMs > 0) {
+    				await new Promise((resolve) => setTimeout(resolve, delayMs));
+    			}
+    			if (!container.running) {
+    				throw (
+    					lastError ??
+    					new Error("Start the container before reading its status.")
+    				);
+    			}
+    			try {
+    				const process = await container.exec(["cat", "/run/my-app/status"]);
+    				const output = await process.output();
+    				return {
+    					exitCode: output.exitCode,
+    					stdout: decoder.decode(output.stdout),
+    					stderr: decoder.decode(output.stderr),
+    				};
+    			} catch (error) {
+    				lastError = error;
+    			}
+    		}
+    		throw lastError;
+    	}
+    }
+    
+    
+    import { DurableObject } from "cloudflare:workers";
+    
+    export class MyContainer extends DurableObject<Env> {
+    	async readStatus() {
+    		const container = this.ctx.container;
+    		if (!container) {
+    			throw new Error("Configure a container for this Durable Object.");
+    		}
+    
+    		const decoder = new TextDecoder();
+    		let lastError: unknown;
+    		for (const delayMs of [0, 250, 1000]) {
+    			if (delayMs > 0) {
+    				await new Promise((resolve) => setTimeout(resolve, delayMs));
+    			}
+    			if (!container.running) {
+    				throw (
+    					lastError ??
+    					new Error("Start the container before reading its status.")
+    				);
+    			}
+    			try {
+    				const process = await container.exec(["cat", "/run/my-app/status"]);
+    				const output = await process.output();
+    				return {
+    					exitCode: output.exitCode,
+    					stdout: decoder.decode(output.stdout),
+    					stderr: decoder.decode(output.stderr),
+    				};
+    			} catch (error) {
+    				lastError = error;
+    			}
+    		}
+    		throw lastError;
+    	}
+    }
+
+### Prevent duplicate launches for mutating commands
+
+Send the same job ID to the same Durable Object on every request for an operation. In this example, only the caller that inserts a new job row can launch `run-job`, an executable you provide in your container image. Use a [SQLite-backed Durable Object](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/) and wait for the claim to persist with `storage.sync()` before launching the command.
+
+The example records output on a zero exit code. If the command call rejects or returns a nonzero code, the claim has no result. Later calls return `unknown` without launching the job again. The first attempt might still be running, might have already applied its effects, or might not have started.
+    
+    
+    import { DurableObject } from "cloudflare:workers";
+    
+    export class MyContainer extends DurableObject {
+    	constructor(ctx, env) {
+    		super(ctx, env);
+    		this.ctx.storage.sql.exec(`
+    			CREATE TABLE IF NOT EXISTS jobs (
+    				job_id TEXT PRIMARY KEY NOT NULL,
+    				result TEXT
+    			)
+    		`);
+    	}
+    
+    	async runJob(jobId) {
+    		if (!/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test(jobId)) {
+    			throw new TypeError(
+    				"Use a job ID of 1-64 letters, digits, underscores, or hyphens that starts with a letter or digit.",
+    			);
+    		}
+    
+    		const storage = this.ctx.storage;
+    		const [job] = storage.sql
+    			.exec("SELECT result FROM jobs WHERE job_id = ?", jobId)
+    			.toArray();
+    		if (job) {
+    			return job.result === null
+    				? { status: "unknown" }
+    				: { status: "completed", result: job.result };
+    		}
+    
+    		const container = this.ctx.container;
+    		if (!container?.running) {
+    			throw new Error("Start the container before running a new job.");
+    		}
+    		// ON CONFLICT keeps the claim atomic even if async work is added before this insert.
+    		const claim = storage.sql
+    			.exec(
+    				"INSERT INTO jobs (job_id) VALUES (?) ON CONFLICT(job_id) DO NOTHING RETURNING job_id",
+    				jobId,
+    			)
+    			.toArray();
+    		if (claim.length === 0) {
+    			return { status: "unknown" };
+    		}
+    
+    		await storage.sync();
+    		const process = await container.exec(["run-job", jobId]);
+    		const { exitCode, stdout } = await process.output();
+    		if (exitCode !== 0) {
+    			return { status: "unknown", exitCode };
+    		}
+    
+    		const result = new TextDecoder().decode(stdout);
+    		storage.sql.exec(
+    			"UPDATE jobs SET result = ? WHERE job_id = ?",
+    			result,
+    			jobId,
+    		);
+    		return { status: "completed", result };
+    	}
+    }
+    
+    
+    import { DurableObject } from "cloudflare:workers";
+    
+    export class MyContainer extends DurableObject<Env> {
+    	constructor(ctx: DurableObjectState, env: Env) {
+    		super(ctx, env);
+    		this.ctx.storage.sql.exec(`
+    			CREATE TABLE IF NOT EXISTS jobs (
+    				job_id TEXT PRIMARY KEY NOT NULL,
+    				result TEXT
+    			)
+    		`);
+    	}
+    
+    	async runJob(jobId: string) {
+    		if (!/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test(jobId)) {
+    			throw new TypeError(
+    				"Use a job ID of 1-64 letters, digits, underscores, or hyphens that starts with a letter or digit.",
+    			);
+    		}
+    
+    		const storage = this.ctx.storage;
+    		const [job] = storage.sql
+    			.exec<{ result: string | null }>(
+    				"SELECT result FROM jobs WHERE job_id = ?",
+    				jobId,
+    			)
+    			.toArray();
+    		if (job) {
+    			return job.result === null
+    				? { status: "unknown" as const }
+    				: { status: "completed" as const, result: job.result };
+    		}
+    
+    		const container = this.ctx.container;
+    		if (!container?.running) {
+    			throw new Error("Start the container before running a new job.");
+    		}
+    		// ON CONFLICT keeps the claim atomic even if async work is added before this insert.
+    		const claim = storage.sql
+    			.exec(
+    				"INSERT INTO jobs (job_id) VALUES (?) ON CONFLICT(job_id) DO NOTHING RETURNING job_id",
+    				jobId,
+    			)
+    			.toArray();
+    		if (claim.length === 0) {
+    			return { status: "unknown" as const };
+    		}
+    
+    		await storage.sync();
+    		const process = await container.exec(["run-job", jobId]);
+    		const { exitCode, stdout } = await process.output();
+    		if (exitCode !== 0) {
+    			return { status: "unknown" as const, exitCode };
+    		}
+    
+    		const result = new TextDecoder().decode(stdout);
+    		storage.sql.exec(
+    			"UPDATE jobs SET result = ? WHERE job_id = ?",
+    			result,
+    			jobId,
+    		);
+    		return { status: "completed" as const, result };
+    	}
+    }
+
+For a job with an unknown outcome, inspect the system the command changes. A missing completion record does not prove that nothing happened. Before you retry, confirm that the first attempt did not change state and cannot still do so. To retry automatically, have the target system record the same idempotency key atomically with the change and reject duplicates.
+
+For all fields, return types, and error categories, refer to the [`exec()` API contract](https://developers.cloudflare.com/containers/api/durable-object-container/#exec).
 
 [PreviousLocal Development](https://developers.cloudflare.com/containers/guides/local-dev/)[NextImage Management](https://developers.cloudflare.com/containers/guides/image-management/)
 

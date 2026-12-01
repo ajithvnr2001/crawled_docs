@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/framework-guides/web-apps/foldkit/
 title: Foldkit \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T09:17:07.705888+00:00
+fetched_at: 2026-12-01T18:53:55.045016+00:00
 ---
 
 # Foldkit · Cloudflare Workers docs
@@ -22,9 +22,15 @@ Framework guides
 
 # Foldkit
 
-Last updated Nov 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCreate a Foldkit applicationConfigure your rendering mode SPA SSG SSRPreview and deployDeploy with Alchemy
+
+Effect UI preview
+
+This guide applies to Foldkit 0.x. Its frontend successor, [Effect UI ↗︎](https://ui.effect.website/), is in public preview.
+
+See how the [Effect UI launch site deploys to Workers ↗︎](https://github.com/Effect-TS/ui/blob/main/examples/launch).
 
 [Foldkit ↗︎](https://foldkit.dev/) supports single-page applications (SPA), static site generation (SSG), and server-side rendering (SSR). Each mode uses [Workers Assets](https://developers.cloudflare.com/workers/static-assets/) to serve browser files. SSR also runs a Worker `fetch` handler.
 
@@ -66,7 +72,7 @@ The SPA build writes `index.html` and browser assets to `dist`. The `single-page
       "$schema": "./node_modules/wrangler/config-schema.json",
       "name": "my-foldkit-app",
       // Set this to today's date
-      "compatibility_date": "2026-11-13",
+      "compatibility_date": "2026-12-01",
       "assets": {
         "directory": "./dist",
         "not_found_handling": "single-page-application"
@@ -76,7 +82,7 @@ The SPA build writes `index.html` and browser assets to `dist`. The `single-page
     
     name = "my-foldkit-app"
     # Set this to today's date
-    compatibility_date = "2026-11-13"
+    compatibility_date = "2026-12-01"
     
     [assets]
     directory = "./dist"
@@ -91,7 +97,7 @@ The SSG build uses a server bundle to prerender routes, then writes HTML and bro
       "$schema": "./node_modules/wrangler/config-schema.json",
       "name": "my-foldkit-app",
       // Set this to today's date
-      "compatibility_date": "2026-11-13",
+      "compatibility_date": "2026-12-01",
       "assets": {
         "directory": "./dist/client"
       }
@@ -100,7 +106,7 @@ The SSG build uses a server bundle to prerender routes, then writes HTML and bro
     
     name = "my-foldkit-app"
     # Set this to today's date
-    compatibility_date = "2026-11-13"
+    compatibility_date = "2026-12-01"
     
     [assets]
     directory = "./dist/client"
@@ -115,7 +121,7 @@ The SSR build writes a Web `fetch` handler to `dist/server/fetch.js` and browser
       "name": "my-foldkit-app",
       "main": "./dist/server/fetch.js",
       // Set this to today's date
-      "compatibility_date": "2026-11-13",
+      "compatibility_date": "2026-12-01",
       "assets": {
         "directory": "./dist/client"
       }
@@ -125,7 +131,7 @@ The SSR build writes a Web `fetch` handler to `dist/server/fetch.js` and browser
     name = "my-foldkit-app"
     main = "./dist/server/fetch.js"
     # Set this to today's date
-    compatibility_date = "2026-11-13"
+    compatibility_date = "2026-12-01"
     
     [assets]
     directory = "./dist/client"

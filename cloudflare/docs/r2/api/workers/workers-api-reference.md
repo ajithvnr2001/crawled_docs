@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/r2/api/workers/workers-api-reference/
 title: Workers API reference \u00b7 Cloudflare R2 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-05T09:11:13.605766+00:00
+fetched_at: 2026-12-01T18:53:48.025619+00:00
 ---
 
 # Workers API reference · Cloudflare R2 docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-05T09:11:13.605766+00:00
 
 # Workers API reference
 
-Last updated Nov 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewConceptsCreate a bindingBucket method definitionsR2Object definitionR2ObjectBody definitionR2MultipartUpload definitionMethod-specific types R2GetOptions R2PutOptions R2MultipartOptions R2ListOptions R2Objects Conditional operations HTTP Metadata Checksums R2UploadedPart Storage Class
 
@@ -115,6 +115,7 @@ For example, to issue a `PUT` object request using the binding above:
 
     * Retrieves the `R2ObjectBody` for the given key containing object metadata and the object body as a `ReadableStream`, if the key exists, and `null` if the key does not exist.
     * In the event that a precondition specified in `options` fails, `get()` returns an `R2Object` with `body` undefined.
+    * Pass an `R2Range` or `Headers` to `options.range` for ranged reads. If R2 cannot satisfy the range, `get()` throws an error whose message ends with `(10039)`.
   * `put` `(key: string, value: ReadableStream | ArrayBuffer | ArrayBufferView | string | null | Blob, options?: R2PutOptions): Promise<R2Object | null>`
 
     * Stores the given `value` and metadata under the associated `key`. Once the write succeeds, returns an `R2Object` containing metadata about the stored Object.
@@ -185,7 +186,7 @@ Cloudflare recommends using the `httpEtag` field when returning an etag in a res
     * A map of custom, user-defined metadata associated with the object.
   * `range` `R2Range` optional
 
-    * A `R2Range` object containing the returned range of the object.
+    * For `get()`, `offset` and `length` describe the bytes in the returned body, even if you requested a suffix. This property can also describe the full object, so its presence does not imply a partial read.
   * `checksums` `R2Checksums`
 
     * A `R2Checksums` object containing the stored checksums of the object. Refer to checksums.
@@ -298,6 +299,12 @@ There are 3 variations of arguments that can be used in a range:
     * The number of bytes to return from the end of the file, starting from the last byte. If more bytes are requested than exist in the object, fewer bytes than this number may be returned.
 
 
+
+Pass a `Headers` object (such as `request.headers`) to let R2 parse an incoming HTTP `Range` header. R2 supports a single byte range. If the header is missing, malformed, or specifies multiple ranges, R2 reads the full object.
+
+Unsatisfiable ranges
+
+If R2 cannot satisfy a well-formed byte range (for example, the start offset is at or beyond the object size), `get()` throws an error whose `message` ends with `(10039)`. For more information, refer to [Error codes](https://developers.cloudflare.com/r2/api/error-codes/). To return HTTP `416` from a Worker, refer to [Handle range requests](https://developers.cloudflare.com/r2/api/workers/workers-api-usage/#handle-range-requests).
 
 ### R2PutOptions
 

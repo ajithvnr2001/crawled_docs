@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/r2/tutorials/upload-logs-event-notifications/
 title: Log and store upload events in R2 with event notifications \u00b7 Cloudflare R2 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:30.806578+00:00
+fetched_at: 2026-12-01T18:53:52.499667+00:00
 ---
 
 # Log and store upload events in R2 with event notifications · Cloudflare R2 docs
@@ -12,13 +12,13 @@ fetched_at: 2026-10-13T08:48:30.806578+00:00
   1. [Home](https://developers.cloudflare.com/)
   2. /[R2](https://developers.cloudflare.com/r2/)
   3. /[Tutorials](https://developers.cloudflare.com/r2/tutorials/)
-  4. /Upload Logs Event Notifications
+  4. /Log and store upload events in R2 with event notifications
 
 
 
 # Log and store upload events in R2 with event notifications
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview1\. Install Wrangler2\. Create R2 buckets3\. Create a queue4\. Create a Worker5\. Configure your Worker6\. Write event notification messages to R27\. Deploy your Worker8\. Enable event notifications9\. Test
 
@@ -56,7 +56,7 @@ Event notifications capture changes to data in `example-upload-bucket`. You will
 
 Before you enable event notifications for `example-upload-bucket`, you need to create a [consumer Worker](https://developers.cloudflare.com/queues/reference/how-queues-works/#create-a-consumer-worker) to receive the notifications.
 
-Create a new Worker with C3 (`create-cloudflare` CLI). [C3](https://developers.cloudflare.com/pages/get-started/c3/) is a command-line tool designed to help you set up and deploy new applications, including Workers, to Cloudflare.
+Create a new Worker with C3 (`create-cloudflare` CLI). [C3 ↗︎](https://github.com/cloudflare/workers-sdk/tree/main/packages/create-cloudflare) is a command-line tool designed to help you set up and deploy new applications, including Workers, to Cloudflare.
 
 npmyarnpnpm
     
@@ -96,7 +96,7 @@ In your Worker project's [[Wrangler configuration file](https://developers.cloud
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-10-13",
+    	"compatibility_date": "2026-12-01",
     	"compatibility_flags": [
     		"nodejs_compat"
     	],
@@ -123,7 +123,7 @@ In your Worker project's [[Wrangler configuration file](https://developers.cloud
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-10-13"
+    compatibility_date = "2026-12-01"
     compatibility_flags = [ "nodejs_compat" ]
     
     [[queues.consumers]]

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/rules/snippets/when-to-use/
 title: When to use Snippets vs Workers \u00b7 Cloudflare Rules docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:14:55.150668+00:00
+fetched_at: 2026-12-01T18:53:50.869668+00:00
 ---
 
 # When to use Snippets vs Workers · Cloudflare Rules docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:14:55.150668+00:00
 
 # When to use Snippets vs Workers
 
-Last updated Jul 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/rules/snippets/when-to-use/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWhat are Snippets?What are Workers?Choosing the right product When to use Snippets What Snippets are not designed for Key featuresSnippets vs Workers: Feature comparisonCode examples: Common Snippets templates Modify HTTP headers Serve a custom maintenance page Custom cache Redirect based on country code Redirect 403 Forbidden to a different page Retry to another origin Remove fields from API response Set CORS headers Rewrite links on HTML pages Slow down requestsUsing Snippets and Workers together Example 1: Passing data between Snippets and Workers Example 2: Caching Worker responses using SnippetsMigration between Snippets and Workers When to migrate workloads to Snippets When to migrate workloads to WorkersConclusion
 
@@ -105,7 +105,7 @@ Route traffic dynamically between [origin servers](https://developers.cloudflare
 Define logic using [JavaScript and Web APIs](https://developers.cloudflare.com/workers/languages/javascript/) | ✅ | ✅  
 Perform compute-heavy tasks (for example, [AI](https://developers.cloudflare.com/workers-ai/), [image transformations](https://developers.cloudflare.com/images/optimization/transformations/transform-via-workers/)) | ❌ | ✅  
 Store persistent data (for example, [KV](https://developers.cloudflare.com/kv/), [Durable Objects](https://developers.cloudflare.com/durable-objects/), and [D1](https://developers.cloudflare.com/d1/)) | ❌ | ✅  
-Build [APIs](https://developers.cloudflare.com/d1/tutorials/build-a-comments-api/) and [full-stack applications](https://developers.cloudflare.com/pages/framework-guides/deploy-an-astro-site/#video-tutorial) | ❌ | ✅  
+Build [APIs](https://developers.cloudflare.com/d1/tutorials/build-a-comments-api/) and [full-stack applications](https://developers.cloudflare.com/workers/framework-guides/) | ❌ | ✅  
 Use TypeScript, Python, Rust, or other programming [languages](https://developers.cloudflare.com/workers/languages/) | ❌ | ✅  
 Support non-HTTP [protocols](https://developers.cloudflare.com/workers/reference/protocols/) | ❌ | ✅  
 Analyze execution [logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/) and track performance metrics | ❌ | ✅  

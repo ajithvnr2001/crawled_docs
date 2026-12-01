@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/wrangler/configuration/
 title: Configuration - Wrangler \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T09:17:08.244213+00:00
+fetched_at: 2026-12-01T18:53:41.528813+00:00
 ---
 
 # Configuration - Wrangler · Cloudflare Workers docs
@@ -18,9 +18,9 @@ fetched_at: 2026-11-13T09:17:08.244213+00:00
 
 # Configuration
 
-Last updated Nov 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewSample Wrangler configurationEnvironmentsAutomatic provisioningTop-level only keysInheritable keysNon-inheritable keysTypes of routes Custom Domains Routes workers.devTriggersObservability IssuesCustom buildsLimitsBindings Browser Run D1 databases Dispatch namespace bindings (Workers for Platforms) Durable Objects Email bindings Environment variables Flagship Hyperdrive Images KV namespaces AI Search namespaces AI Search instances Queues R2 buckets Vectorize indexes Service bindings Static assets Analytics Engine Datasets Analytics SQL mTLS Certificates Workers AI WorkflowsAssetsContainers default scheduling policy durable_object scheduling policy Custom instance types SSH Authorized keysBundling Importing modules within a Worker Find additional modules Python WorkersLocal development settingsSecrets secrets configuration property Local developmentModule Aliasing Bundling issues Example: Aliasing dependencies from NPM Example: Aliasing Node.js APIsSource mapsWorkers SitesProxy supportSource of truthGenerated Wrangler configuration Custom build tool example
+OverviewSample Wrangler configurationEnvironmentsAutomatic provisioningTop-level only keysInheritable keysNon-inheritable keysTypes of routes Custom Domains Routes workers.devTriggersObservability IssuesCustom buildsLimitsBindings Browser Run D1 databases Dispatch namespace bindings (Workers for Platforms) Durable Objects Email bindings Environment variables Flagship Hyperdrive Images KV namespaces AI Search namespaces AI Search instances Queues R2 buckets Vectorize indexes Service bindings Static assets Analytics Engine Datasets Analytics SQL mTLS Certificates Workers AI WorkflowsAssetsContainers default scheduling policy durable_object scheduling policy Custom instance types SSH Authorized keysBundling Importing modules within a Worker Find additional modules Unbundled Workers Python WorkersLocal development settingsSecrets secrets configuration property Local developmentModule Aliasing Bundling issues Example: Aliasing dependencies from NPM Example: Aliasing Node.js APIsSource mapsWorkers SitesProxy supportSource of truthGenerated Wrangler configuration Custom build tool example
 
 Wrangler optionally uses a configuration file to customize the development and deployment setup for a Worker.
 
@@ -48,7 +48,7 @@ It is best practice to treat Wrangler's configuration file as the source of trut
     	"main": "src/index.js",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-11-13",
+    	"compatibility_date": "2026-12-01",
     	"workers_dev": false,
     	"route": {
     		"pattern": "example.org/*",
@@ -83,7 +83,7 @@ It is best practice to treat Wrangler's configuration file as the source of trut
     main = "src/index.js"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-11-13"
+    compatibility_date = "2026-12-01"
     workers_dev = false
     
     [route]
@@ -163,7 +163,7 @@ Top-level keys apply to the Worker as a whole (and therefore all environments). 
     * `enabled` `boolean` — Whether Wrangler should collect and send npm package dependency metadata (package names and versions). Defaults to `true`.
   * `site` `object` optional deprecated
 
-    * See the Workers Sites section below for more information. Cloudflare Pages and Workers Assets is preferred over this approach.
+    * Refer to the Workers Sites section below for more information. Use [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/) instead.
     * This is not supported by the [Cloudflare Vite plugin](https://developers.cloudflare.com/workers/vite-plugin/).
 
 
@@ -202,13 +202,13 @@ The `main` key is optional for assets-only Workers.
   * `triggers` `object` optional
     * Cron definitions to trigger a Worker's `scheduled` function. Refer to triggers.
   * `rules` `Rule` optional
-    * An ordered list of rules that define which modules to import, and what type to import them as. You will need to specify rules to use `Text`, `Data` and `CompiledWasm` modules, or when you wish to have a `.js` file be treated as an `ESModule` instead of `CommonJS`.
+    * An ordered list of rules that define which modules to import, and what type to import them as. Wrangler appends built-in default rules for `Text` (`**/*.txt`, `**/*.html`, `**/*.sql`), `Data` (`**/*.bin`), and `CompiledWasm` (`**/*.wasm`, `**/*.wasm?module`), so standard text, binary, and Wasm imports do not require custom rules. Add `rules` for non-default file extensions (such as `**/*.md`) or to override how a module is treated (for example, treating a `.js` file as an `ESModule` instead of `CommonJS`). Refer to Bundling.
     * Not applicable if you're using the [Cloudflare Vite plugin](https://developers.cloudflare.com/workers/vite-plugin/).
   * `build` `Build` optional
     * Configures a custom build step to be run by Wrangler when building your Worker. Refer to Custom builds.
     * Not applicable if you're using the [Cloudflare Vite plugin](https://developers.cloudflare.com/workers/vite-plugin/).
   * `no_bundle` `boolean` optional
-    * Skip internal build steps and directly deploy your Worker script. You must have a plain JavaScript Worker with no dependencies.
+    * Skip Wrangler's internal bundling and transpilation steps and deploy your Worker script directly. Your entry point must be ready to run in the Workers runtime without Wrangler transpiling TypeScript or bundling npm dependencies. Relative imports can still target supported modules uploaded alongside the entry point (matched by `rules`, with `find_additional_modules` defaulting to `true`). Refer to Unbundled Workers.
     * Not applicable if you're using the [Cloudflare Vite plugin](https://developers.cloudflare.com/workers/vite-plugin/).
   * `find_additional_modules` `boolean` optional
     * If true then Wrangler will traverse the file tree below `base_dir`. Any files that match `rules` will be included in the deployed Worker. Defaults to true if `no_bundle` is true, otherwise false. Can only be used with Module format Workers (not Service Worker format).
@@ -1959,7 +1959,15 @@ Wrangler bundling is not applicable if you're using the [Cloudflare Vite plugin]
 
 Wrangler can operate in two modes: the default bundling mode and `--no-bundle` mode. In bundling mode, Wrangler will traverse all the imports of your code and generate a single JavaScript "entry-point" file. Imported source code is "inlined/bundled" into this entry-point file.
 
-It is also possible to include additional modules into your Worker, which are uploaded alongside the entry-point. You specify which additional modules should be included into your Worker using the `rules` key, making these modules available to be imported when your Worker is invoked. The `rules` key will be an array of the below object.
+It is also possible to include additional modules into your Worker, which are uploaded alongside the entry-point. Wrangler automatically appends built-in default rules for standard text, binary, and Wasm modules:
+
+Module type | Default globs  
+---|---  
+`Text` | `**/*.txt`, `**/*.html`, `**/*.sql`  
+`Data` | `**/*.bin`  
+`CompiledWasm` | `**/*.wasm`, `**/*.wasm?module`  
+  
+You only need to configure the `rules` key for non-default extensions (such as `**/*.md`) or to override how Wrangler treats a matching module (for example, loading `.js` files as `ESModule` instead of `CommonJS`). Wrangler evaluates custom rules before built-in defaults. To keep the default rules for the same module type, set `fallthrough: true` on the custom rule. For example, a `Text` rule for `**/*.md` needs `fallthrough: true` to keep the default `.txt`, `.html`, and `.sql` rules. Omit `fallthrough` if you intend to replace later rules for that type. The `rules` key accepts an array of objects with the following properties:
 
   * `type` `string` required
     * The type of module. Must be one of: `ESModule`, `CommonJS`, `CompiledWasm`, `Text` or `Data`.
@@ -2009,6 +2017,56 @@ index.jsjs
 Normally Wrangler will only include additional modules that are statically imported in your source code as in the example above. By setting `find_additional_modules` to `true` in your configuration file, Wrangler will traverse the file tree below `base_dir`. Any files that match `rules` will also be included as unbundled, external modules in the deployed Worker. `base_dir` defaults to the directory containing your `main` entrypoint.
 
 See <https://developers.cloudflare.com/workers/wrangler/bundling/>[ ↗︎](https://developers.cloudflare.com/workers/wrangler/bundling/) for more details and examples.
+
+### Unbundled Workers
+
+When `no_bundle` is `true`, Wrangler skips esbuild bundling and transpilation, so your entry point must already be runnable JavaScript without unbundled npm dependencies. Because `find_additional_modules` defaults to `true` in this mode, Wrangler searches recursively under `base_dir` and uploads modules that match your configured `rules` or its built-in defaults alongside the entry point.
+
+Wrangler uploads the JavaScript entry point without a module rule. To include additional JavaScript modules, add an `ESModule` rule that matches the files you import, or a `CommonJS` rule for modules written in CommonJS.
+
+To upload a plain JavaScript entry point with a relative ES module import, configure `no_bundle` and an `ESModule` rule:
+    
+    
+    {
+    	"main": "src/index.js",
+    	"no_bundle": true,
+    	"rules": [
+    		{
+    			"type": "ESModule",
+    			"globs": ["**/*.js"],
+    			"fallthrough": true,
+    		},
+    	],
+    }
+    
+    
+    main = "src/index.js"
+    no_bundle = true
+    
+    [[rules]]
+    type = "ESModule"
+    globs = [ "**/*.js" ]
+    fallthrough = true
+
+src/dependency.jsjs
+    
+    
+    export function greet(name) {
+    	return `Hello, ${name}!`;
+    }
+
+src/index.jsjs
+    
+    
+    import { greet } from "./dependency.js";
+    
+    export default {
+    	fetch() {
+    		return new Response(greet("world"));
+    	},
+    };
+
+Wrangler keeps the `./dependency.js` import in `src/index.js` and uploads `src/dependency.js` as a separate ES module.
 
 ### Python Workers
 
@@ -2134,11 +2192,11 @@ Put secrets for use in local development in either a `.dev.vars` file or a `.env
 
 Note
 
-You can use the [`secrets` configuration property](https://developers.cloudflare.com/workers/wrangler/configuration/#secrets-configuration-property) to declare which secret names your Worker requires. When defined, only the keys listed in `secrets.required` are loaded from `.dev.vars` or `.env`. Additional keys are excluded and missing keys produce a warning.
+You can use the [`secrets` configuration property](https://developers.cloudflare.com/workers/wrangler/configuration/#secrets-configuration-property) to declare which secret names your Worker requires. When defined, Wrangler loads keys from `.dev.vars` or `.env` that are listed in `secrets.required` or that override an existing entry in `vars`. Undeclared keys that are not in `secrets.required` or `vars` are excluded, and missing required secrets produce a warning.
 
 Note
 
-Choose to use either `.dev.vars` or `.env` but not both. If you define a `.dev.vars` file, then values in `.env` files will not be included in the `env` object during local development.
+Choose to use either `.dev.vars` or `.env` but not both. When Wrangler selects a `.dev.vars` (or `.dev.vars.<environment-name>`) file, it skips `.env` loading and does not read from `process.env` — including automatic `process.env` lookup for `secrets.required`.
 
 These files should be formatted using the [dotenv ↗︎](https://hexdocs.pm/dotenvy/dotenv-file-format.html) syntax. For example:
 
@@ -2147,6 +2205,32 @@ These files should be formatted using the [dotenv ↗︎](https://hexdocs.pm/dot
     
     SECRET_KEY="value"
     API_TOKEN="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9"
+
+When `secrets.required` is configured alongside `vars`, local files can supply both declared secrets and overrides for configured `vars`, while unrelated keys are ignored:
+    
+    
+    {
+    	"vars": {
+    		"LOG_LEVEL": "info",
+    	},
+    	"secrets": {
+    		"required": ["API_TOKEN"],
+    	},
+    }
+    
+    
+    [vars]
+    LOG_LEVEL = "info"
+    
+    [secrets]
+    required = [ "API_TOKEN" ]
+
+.env / .dev.varsbash
+    
+    
+    API_TOKEN="local-token"     # Loaded (declared in secrets.required)
+    LOG_LEVEL="debug"           # Loaded (overrides configured vars.LOG_LEVEL)
+    UNDECLARED_KEY="ignored"    # Excluded (not in secrets.required or vars)
 
 Do not commit secrets to git
 
@@ -2157,10 +2241,10 @@ To set different secrets for each Cloudflare environment, create files named `.d
 When you select a Cloudflare environment in your local development, the corresponding environment-specific file will be loaded ahead of the generic `.dev.vars` (or `.env`) file.
 
   * When using `.dev.vars.<environment-name>` files, all secrets must be defined per environment. If `.dev.vars.<environment-name>` exists then only this will be loaded; the `.dev.vars` file will not be loaded.
-  * In contrast, all matching `.env` files are loaded and the values are merged. For each variable, the value from the most specific file is used, with the following precedence: 
+  * In contrast, all matching `.env` files are loaded and the values are merged. For default file selection, each key takes the value from the highest-precedence file that defines it, in the following order (highest to lowest): 
     * `.env.<environment-name>.local` (most specific)
-    * `.env.local`
     * `.env.<environment-name>`
+    * `.env.local`
     * `.env` (least specific)
 
 
@@ -2170,7 +2254,8 @@ Controlling `.env` handling
 It is possible to control how `.env` files are loaded in local development by setting environment variables on the process running the tools.
 
   * To disable loading local dev vars from `.env` files without providing a `.dev.vars` file, set the `CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV` environment variable to `"false"`.
-  * To include every environment variable defined in your system's process environment as a local development variable, ensure there is no `.dev.vars` and then set the `CLOUDFLARE_INCLUDE_PROCESS_ENV` environment variable to `"true"`. This is not needed when using the [`secrets` configuration property](https://developers.cloudflare.com/workers/wrangler/configuration/#secrets-configuration-property), which loads from `process.env` automatically.
+  * To include every environment variable defined in your system's process environment as a local development variable, ensure no `.dev.vars` file is selected and set `CLOUDFLARE_INCLUDE_PROCESS_ENV` to `"true"`.
+  * When you use the [`secrets` configuration property](https://developers.cloudflare.com/workers/wrangler/configuration/#secrets-configuration-property), Wrangler automatically includes matching `secrets.required` keys from `process.env` only when it takes the enabled `.env` (dotenv) path — that is, when no `.dev.vars` (or `.dev.vars.<environment-name>`) file is selected and `CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV` is not `"false"`. If a `.dev.vars` file is selected, shell values in `process.env` do not fill in missing keys; either add all required values to that `.dev.vars` file or switch to `.env` files instead.
 
 
 

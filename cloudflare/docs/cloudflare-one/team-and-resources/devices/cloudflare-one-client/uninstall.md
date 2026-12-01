@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/uninstall/
 title: Uninstall the Cloudflare One Client \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-29T08:14:01.666741+00:00
+fetched_at: 2026-12-01T18:53:39.647557+00:00
 ---
 
 # Uninstall the Cloudflare One Client · Cloudflare One docs
@@ -22,7 +22,7 @@ Team and resources[Devices](https://developers.cloudflare.com/cloudflare-one/tea
 
 # Uninstall the Cloudflare One Client
 
-Last updated Oct 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWindowsmacOSLinuxiOS and Android
 
@@ -72,6 +72,8 @@ On Ubuntu 18.04, Ubuntu 20.04, Ubuntu 22.04, Debian 9, Debian 10, Debian 11:
     
     
     sudo apt remove cloudflare-warp
+
+If you installed the `cloudflare-mesh` package, replace `cloudflare-warp` with `cloudflare-mesh` in these commands.
 
 ## iOS and Android
 

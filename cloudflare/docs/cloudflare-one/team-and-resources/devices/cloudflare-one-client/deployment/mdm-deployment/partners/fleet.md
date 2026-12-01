@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/partners/fleet/
 title: Fleet \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-20T09:50:42.509532+00:00
+fetched_at: 2026-12-01T18:53:39.778765+00:00
 ---
 
 # Fleet · Cloudflare One docs
@@ -22,7 +22,7 @@ Team and resources[Devices](https://developers.cloudflare.com/cloudflare-one/tea
 
 # Fleet
 
-Last updated Nov 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewmacOS 1\. Create a custom MDM file 2\. Upload MDM file to Fleet 3\. Download Cloudflare One Client package for macOS 4\. Upload Cloudflare One Client package to Fleet 5\. Install the Cloudflare One Client with Fleet 6\. Uninstall the Cloudflare One Client with FleetWindows 1\. Download Cloudflare One Client package for Windows 2\. Upload Cloudflare One Client package to Fleet 3\. Install the Cloudflare One Client with Fleet 4\. Uninstall the Cloudflare One Client with FleetLinuxAndroid Prerequisites 1\. Create a managed configuration file 2\. Add the Cloudflare One Agent to Fleet 3\. Install the Cloudflare One Agent on enrolled devices 4\. (Optional) Use per-app VPN 5\. (Optional) Use always-on VPN
 
@@ -173,10 +173,12 @@ Fleet allows you to [execute custom scripts ↗︎](https://fleetdm.com/guides/s
     curl -fsSL https://pkg.cloudflareclient.com/pubkey.gpg | sudo gpg --yes --dearmor --output /usr/share/keyrings/cloudflare-warp-archive-keyring.gpg
     
     # Add this repo to your apt repositories
-    echo "deb [signed-by=/usr/share/keyrings/cloudflare-warp-archive-keyring.gpg] https://pkg.cloudflareclient.com/ any main" | sudo tee /etc/apt/sources.list.d/cloudflare-client.list
+    echo "deb [signed-by=/usr/share/keyrings/cloudflare-warp-archive-keyring.gpg] https://pkg.cloudflareclient.com/ $(. /etc/os-release && echo $VERSION_CODENAME) main" | sudo tee /etc/apt/sources.list.d/cloudflare-client.list
     
     # Install
     sudo apt-get -y update && sudo apt-get -y install cloudflare-warp
+
+The script installs the `cloudflare-warp` package, which includes the graphical user interface (GUI). On a host with no desktop environment, such as a server, replace `cloudflare-warp` with `cloudflare-mesh`. It contains the same daemon and command-line tools without the GUI, and it is available in version 2026.9 and later.
 
 To install the Cloudflare One Client on other Linux distributions, refer to the [package repository ↗︎](https://pkg.cloudflareclient.com/).
 

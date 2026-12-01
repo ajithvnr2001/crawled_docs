@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/pages/framework-guides/
 title: Framework guides \u00b7 Cloudflare Pages docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:29.570903+00:00
+fetched_at: 2026-12-01T18:53:51.568507+00:00
 ---
 
 # Framework guides · Cloudflare Pages docs
@@ -11,29 +11,25 @@ fetched_at: 2026-10-08T07:12:29.570903+00:00
 
   1. [Home](https://developers.cloudflare.com/)
   2. /[Pages](https://developers.cloudflare.com/pages/)
-  3. /Framework Guides
+  3. /[Pages](https://developers.cloudflare.com/pages/)
+  4. /Framework guides
 
 
 
 # Framework guides
 
-Last updated Aug 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/pages/framework-guides/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-Are you sure you want to use Pages?
-
-[Workers supports most Pages use cases and offers a broader feature set](https://developers.cloudflare.com/workers/static-assets/migration-guides/migrate-from-pages/). It is Cloudflare's primary platform for building applications. Start new projects with Workers.
+For new static sites and full-stack applications, start with [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/get-started/). Workers supports [static assets](https://developers.cloudflare.com/workers/static-assets/), [framework guides](https://developers.cloudflare.com/workers/framework-guides/), [automatic configuration](https://developers.cloudflare.com/workers/framework-guides/automatic-configuration/) for existing projects, and [Git-connected builds](https://developers.cloudflare.com/workers/ci-cd/builds/). If you already run a Pages project and want to move to Workers, refer to the [Pages to Workers migration guide](https://developers.cloudflare.com/workers/static-assets/migration-guides/migrate-from-pages/).
 
   * [Analog](https://developers.cloudflare.com/pages/framework-guides/deploy-an-analog-site/)
   * [Angular](https://developers.cloudflare.com/pages/framework-guides/deploy-an-angular-site/)
   * [Astro](https://developers.cloudflare.com/pages/framework-guides/deploy-an-astro-site/)
   * [Blazor](https://developers.cloudflare.com/pages/framework-guides/deploy-a-blazor-site/)
-  * [Brunch](https://developers.cloudflare.com/pages/framework-guides/deploy-a-brunch-site/)
   * [Docusaurus](https://developers.cloudflare.com/pages/framework-guides/deploy-a-docusaurus-site/)
-  * [Elder.js](https://developers.cloudflare.com/pages/framework-guides/deploy-an-elderjs-site/)
   * [Eleventy](https://developers.cloudflare.com/pages/framework-guides/deploy-an-eleventy-site/)
   * [Ember](https://developers.cloudflare.com/pages/framework-guides/deploy-an-emberjs-site/)
   * [Gatsby](https://developers.cloudflare.com/pages/framework-guides/deploy-a-gatsby-site/)
-  * [Gridsome](https://developers.cloudflare.com/pages/framework-guides/deploy-a-gridsome-site/)
   * [Hexo](https://developers.cloudflare.com/pages/framework-guides/deploy-a-hexo-site/)
   * [Hono](https://developers.cloudflare.com/pages/framework-guides/deploy-a-hono-site/)
   * [Hugo](https://developers.cloudflare.com/pages/framework-guides/deploy-a-hugo-site/)
@@ -50,7 +46,6 @@ Are you sure you want to use Pages?
   * [Sphinx](https://developers.cloudflare.com/pages/framework-guides/deploy-a-sphinx-site/)
   * [Static HTML](https://developers.cloudflare.com/pages/framework-guides/deploy-anything/)
   * [SvelteKit](https://developers.cloudflare.com/pages/framework-guides/deploy-a-svelte-kit-site/)
-  * [Vite 3](https://developers.cloudflare.com/pages/framework-guides/deploy-a-vite3-project/)
   * [VitePress](https://developers.cloudflare.com/pages/framework-guides/deploy-a-vitepress-site/)
   * [Vue](https://developers.cloudflare.com/pages/framework-guides/deploy-a-vue-site/)
   * [Zola](https://developers.cloudflare.com/pages/framework-guides/deploy-a-zola-site/)

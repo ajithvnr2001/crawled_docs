@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/d1/worker-api/d1-database/
 title: D1 Database \u00b7 Cloudflare D1 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:10:41.408507+00:00
+fetched_at: 2026-12-01T18:53:43.860259+00:00
 ---
 
 # D1 Database · Cloudflare D1 docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:10:41.408507+00:00
 
 # D1 Database
 
-Last updated Jun 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/d1/worker-api/d1-database/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewMethods prepare() batch() exec() dump withSession()D1DatabaseSession methods getBookmark prepare() batch()
 
@@ -39,11 +39,15 @@ To interact with your D1 database from your Worker, you need to access it throug
 
 A D1 binding has the type `D1Database`, and supports a number of methods, as listed below.
 
+Timeouts and cancellation
+
+The D1 binding does not accept a per-query timeout or `AbortSignal`. For guidance on retrying writes, refer to [Timeouts, aborts, and idempotent writes](https://developers.cloudflare.com/d1/best-practices/retry-queries/#timeouts-aborts-and-idempotent-writes).
+
 ## Methods
 
 ### `prepare()`
 
-Prepares a query statement to be later executed.
+Creates a prepared statement without executing it. D1 rejects [SQL transaction control statements](https://developers.cloudflare.com/d1/sql-api/sql-statements/#transactions) when you execute the statement, not when you call `prepare()`.
     
     
     const someVariable = `Bs Beverages`;
@@ -93,9 +97,9 @@ Refer to the [`bind` method documentation](https://developers.cloudflare.com/d1/
 
 ### `batch()`
 
-Sends multiple SQL statements inside a single call to the database. This can have a huge performance impact as it reduces latency from network round trips to D1. D1 operates in auto-commit. Our implementation guarantees that each statement in the list will execute and commit, sequentially, non-concurrently.
+Sends multiple SQL statements in one call to D1, reducing network round trips. D1 runs the statements in order in one [SQLite transaction ↗︎](https://www.sqlite.org/lang_transaction.html) and commits them together. If a statement fails or D1 cannot commit the transaction, none of the changes in the batch take effect.
 
-Batched statements are [SQL transactions ↗︎](https://www.sqlite.org/lang_transaction.html). If a statement in the sequence fails, then an error is returned for that specific statement, and it aborts or rolls back the entire sequence.
+D1 manages the transaction for you. Do not include [SQL transaction control statements](https://developers.cloudflare.com/d1/sql-api/sql-statements/#transactions) in a batch.
 
 To send batch statements, provide `D1Database::batch` a list of prepared statements and get the results in the same order.
     
@@ -245,6 +249,71 @@ Example of return values
 
 
 
+#### Multi-write atomic `batch()`
+
+Use `env.DB.batch([...])` when multiple dependent writes must commit or roll back together.
+
+This example inserts an order, writes a ledger entry, and debits an account in one `batch()` call. It uses whole credits and assumes `orders.account_id` references `accounts(id)` and `accounts.balance` uses `INTEGER NOT NULL CHECK (balance >= 0)`. If the account does not exist or the debit would make its balance negative, a constraint fails and D1 rolls back the batch.
+    
+    
+    async function placeOrder(env, orderId, accountId, amount) {
+    	if (!Number.isSafeInteger(amount) || amount <= 0) {
+    		return Response.json(
+    			{ error: "Amount must be a positive safe integer" },
+    			{ status: 400 },
+    		);
+    	}
+    
+    	const results = await env.DB.batch([
+    		env.DB.prepare(
+    			"INSERT INTO orders (id, account_id, amount) VALUES (?, ?, ?)",
+    		).bind(orderId, accountId, amount),
+    		env.DB.prepare(
+    			"INSERT INTO ledger (order_id, account_id, delta) VALUES (?, ?, ?)",
+    		).bind(orderId, accountId, -amount),
+    		env.DB.prepare(
+    			"UPDATE accounts SET balance = balance - ? WHERE id = ?",
+    		).bind(amount, accountId),
+    	]);
+    
+    	return Response.json({ ok: true, results });
+    }
+    
+    
+    export interface Env {
+    	DB: D1Database;
+    }
+    
+    async function placeOrder(
+    	env: Env,
+    	orderId: string,
+    	accountId: string,
+    	amount: number,
+    ): Promise<Response> {
+    	if (!Number.isSafeInteger(amount) || amount <= 0) {
+    		return Response.json(
+    			{ error: "Amount must be a positive safe integer" },
+    			{ status: 400 },
+    		);
+    	}
+    
+    	const results = await env.DB.batch([
+    		env.DB.prepare(
+    			"INSERT INTO orders (id, account_id, amount) VALUES (?, ?, ?)",
+    		).bind(orderId, accountId, amount),
+    		env.DB.prepare(
+    			"INSERT INTO ledger (order_id, account_id, delta) VALUES (?, ?, ?)",
+    		).bind(orderId, accountId, -amount),
+    		env.DB.prepare(
+    			"UPDATE accounts SET balance = balance - ? WHERE id = ?",
+    		).bind(amount, accountId),
+    	]);
+    
+    	return Response.json({ ok: true, results });
+    }
+
+An `UPDATE` whose `WHERE` clause matches no rows still succeeds. It does not cause D1 to roll back the batch. To check a condition and update a row in one statement, refer to [Conditional atomic updates](https://developers.cloudflare.com/d1/best-practices/query-d1/#conditional-atomic-updates).
+
 ### `exec()`
 
 Executes one or more queries directly without prepared statements or parameter bindings.
@@ -295,6 +364,7 @@ Example of return values
   * This method can have poorer performance (prepared statements can be reused in some cases) and, more importantly, is less safe.
   * Only use this method for maintenance and one-shot tasks (for example, migration jobs).
   * The input can be one or multiple queries separated by `\n`.
+  * Do not include [SQL transaction control statements](https://developers.cloudflare.com/d1/sql-api/sql-statements/#transactions). D1 rejects them when you call `exec()`.
 
 
 

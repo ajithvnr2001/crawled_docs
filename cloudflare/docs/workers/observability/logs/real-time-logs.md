@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/observability/logs/real-time-logs/
 title: Real-time logs \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:17:35.977257+00:00
+fetched_at: 2026-12-01T18:53:55.384560+00:00
 ---
 
 # Real-time logs · Cloudflare Workers docs
@@ -22,9 +22,9 @@ fetched_at: 2026-10-08T07:17:35.977257+00:00
 
 # Real-time logs
 
-Last updated Jun 25, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/workers/observability/logs/real-time-logs/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewView logs from the dashboardView logs using wrangler tailLimitsPersist logsRelated resources
+OverviewView logs from the dashboardView logs using wrangler tailView logs using cf observability tailLimitsPersist logsRelated resources
 
 With Real-time logs, access all your log events in near real-time for log events happening globally. Real-time logs is helpful for immediate feedback, such as the status of a new deployment.
 
@@ -55,7 +55,7 @@ To view real-time logs associated with any deployed Worker using the Cloudflare 
 To view real-time logs associated with any deployed Worker using Wrangler:
 
   1. Go to your Worker project directory.
-  2. Run [`npx wrangler tail`](https://developers.cloudflare.com/workers/wrangler/commands/general/#tail).
+  2. Run [`npx wrangler tail`](https://developers.cloudflare.com/workers/wrangler/commands/workers/#tail).
 
 
 
@@ -90,13 +90,33 @@ By piping the output to tools like [`jq` ↗︎](https://stedolan.github.io/jq/)
     "https://www.bytesized.xyz/component---src-pages-index-js-a77e385e3bde5b78dbf6.js"
     "https://www.bytesized.xyz/page-data/app-data.json"
 
-You can customize how `wrangler tail` works to fit your needs. Refer to [the `wrangler tail` documentation](https://developers.cloudflare.com/workers/wrangler/commands/general/#tail) for available configuration options.
+You can customize how `wrangler tail` works to fit your needs. Refer to [the `wrangler tail` documentation](https://developers.cloudflare.com/workers/wrangler/commands/workers/#tail) for available configuration options.
+
+## View logs using `cf observability tail`
+
+To stream live Worker log events using the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/), run `cf observability tail` from any directory. You do not need a local Wrangler project directory, which makes this command useful in scripts, CI, and coding agent workflows.
+
+Requires Workers Logs
+
+`cf observability tail` streams events from [Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/). Before running it, [configure Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/#enable-workers-logs) with `observability.enabled = true` and deploy your Worker. In contrast, `wrangler tail` streams live logs directly from an active session without requiring Workers Logs.
+
+After you [install and sign in to `cf`](https://developers.cloudflare.com/cf/get-started/), run:
+    
+    
+    cf observability tail --worker <WORKER_NAME>
+
+Output is newline-delimited JSON. You can pipe it to tools such as `jq` or narrow events with `--filters`:
+    
+    
+    cf observability tail --worker <WORKER_NAME> --filters '{"filterCombination":"and","filters":[{"key":"$metadata.level","type":"string","operation":"eq","value":"error"}]}'
+
+Each user can run one live tail per Worker and one account-wide live tail (`--all`, `--zone`, or `--filters` alone). For all available flags, refer to the [tail command reference](https://developers.cloudflare.com/workers/wrangler/commands/workers/#tail).
 
 ## Limits
 
 Note
 
-You can filter real-time logs in the dashboard or using [`wrangler tail`](https://developers.cloudflare.com/workers/wrangler/commands/general/#tail). If your Worker has a high volume of messages, filtering real-time logs can help mitigate messages from being dropped.
+You can filter real-time logs in the dashboard or using [`wrangler tail`](https://developers.cloudflare.com/workers/wrangler/commands/workers/#tail). If your Worker has a high volume of messages, filtering real-time logs can help mitigate messages from being dropped.
 
   * Real-time logs does not store Workers Logs. To store logs, use [Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs).
   * If your Worker has a high volume of traffic, the real-time logs might enter sampling mode. This will cause some of your messages to be dropped and a warning to appear in your logs.
@@ -118,6 +138,7 @@ Logs can be persisted, filtered, and analyzed with [Workers Logs](https://develo
   * [Logpush](https://developers.cloudflare.com/workers/observability/logs/logpush/) \- Learn how to push Workers Trace Event Logs to supported destinations.
   * [Tail Workers](https://developers.cloudflare.com/workers/observability/logs/tail-workers/) \- Learn how to attach Tail Workers to transform your logs and send them to HTTP endpoints.
   * [Source maps and stack traces](https://developers.cloudflare.com/workers/observability/source-maps) \- Learn how to enable source maps and generate stack traces for Workers.
+  * [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/) \- Stream Workers Logs with `cf observability tail` and manage Cloudflare resources from one CLI.
 
 
 

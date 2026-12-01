@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/configuration/email-routing-addresses/
 title: Email routing rules \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-25T10:59:49.480547+00:00
+fetched_at: 2026-12-01T18:53:53.303869+00:00
 ---
 
 # Email routing rules · Cloudflare Email Service docs
@@ -18,22 +18,25 @@ fetched_at: 2026-11-25T10:59:49.480547+00:00
 
 # Email routing rules
 
-Last updated Nov 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewDestination addressesRouting rules Routing rule actions Disable a routing rule Edit a routing rule Delete a routing rule Catch-all rule SubaddressingConfigure rules with WranglerNext steps
 
-In Email Routing, a routing rule pairs an email pattern with a destination — either a verified email address or a Worker. You can route emails to either:
+In Email Routing, a routing rule matches an incoming recipient (`to`) address on your domain and applies an action:
 
-  * Verified email addresses
-  * Workers with the `email` handler
+  * Forward to a verified email address
+  * Send to a Worker with an `email` handler
+  * Drop the message without forwarding it
 
 
 
-This allows you to route emails to your preferred inbox, or apply logic with Workers before deciding what should happen to your emails. You can have multiple routing rules to route email from specific senders to specific mailboxes.
+This lets you route incoming emails sent to specific custom addresses on your domain to your preferred inbox, process them with a Worker, or discard them. You can create multiple routing rules to route different recipient addresses to different destinations. Routing rules match the recipient address only — to apply logic based on the sender (`from`) address, route the recipient address to a [Worker](https://developers.cloudflare.com/email-service/api/route-emails/email-handler/).
 
 ## Destination addresses
 
-Routing rules forward email to verified destination addresses. Before you create a routing rule, add and verify at least one destination address. Refer to [Destination addresses](https://developers.cloudflare.com/email-service/configuration/destination-addresses/).
+Routing rules that use the _Send to an email_ action forward messages to a verified destination address. Before you create a forwarding rule, add and verify at least one destination address. Refer to [Destination addresses](https://developers.cloudflare.com/email-service/configuration/destination-addresses/).
+
+Rules that use _Send to a Worker_ require a deployed Worker with an [`email` handler](https://developers.cloudflare.com/email-service/api/route-emails/email-handler/), and rules that use _Drop_ do not require a destination.
 
 ## Routing rules
 
@@ -44,11 +47,11 @@ Routing rules forward email to verified destination addresses. Before you create
 [ Go to **Email Routing** ↗ ](https://dash.cloudflare.com/?to=/:account/email-service/routing)
   3. Select **Create routing rule**.
 
-  4. In **Email pattern** , enter the local part of the email address you want to use (for example, `my-new-email`), and select your domain.
+  4. In **Email pattern** , enter the local part of the recipient email address you want to match (for example, `my-new-email`), and select your domain.
 
-  5. In the **Action** drop-down menu, choose what this routing rule should do. Refer to Routing rule actions for more information.
+  5. In the **Action** drop-down menu, select what this routing rule should do. Refer to Routing rule actions for more information.
 
-  6. In **Destination** , choose the verified address or Worker you want your emails to be forwarded to — for example, `your-name@gmail.com`. To add a new destination address, refer to Add a destination address.
+  6. If you selected _Send to an email_ or _Send to a Worker_ , select the verified destination address (for example, `your-name@gmail.com`) or Worker in **Destination**. To add a new destination address, refer to [Add a destination address](https://developers.cloudflare.com/email-service/configuration/destination-addresses/#add-a-destination-address). If you selected _Drop_ , no destination is required.
 
 
 
@@ -61,15 +64,15 @@ If you create more than one rule with the same email pattern, only the rule show
 
 When creating a routing rule, you must specify an **Action** :
 
-  * _Send to an email_ : Emails will be routed to your destination address.
-  * _Send to a Worker_ : Emails will be processed by the logic in your [Worker](https://developers.cloudflare.com/email-service/api/route-emails/email-handler/).
-  * _Drop_ : Deletes emails matching the rule without routing them. This can be useful if you want to make an email address appear valid for privacy reasons.
+  * _Send to an email_ : Forwards emails to a verified destination address.
+  * _Send to a Worker_ : Sends emails to a [Worker](https://developers.cloudflare.com/email-service/api/route-emails/email-handler/) with an `email` handler.
+  * _Drop_ : Discards emails matching the rule without forwarding them. This can be useful if you want to make an email address appear valid for privacy reasons.
 
 
 
 Note
 
-To prevent spamming unintended recipients, all routing rules are automatically disabled until the destination address is validated by the user.
+To prevent forwarding mail to unintended recipients, you must verify a destination address before creating or updating a _Send to an email_ rule that points to it. Requests targeting an unverified destination address are rejected (`400`). If you delete a verified destination address later, any forwarding rules that point to it are automatically disabled.
 
 ### Disable a routing rule
 
@@ -83,7 +86,7 @@ To prevent spamming unintended recipients, all routing rules are automatically d
 
 
 
-Your routing rule is now disabled. It will not forward emails to a destination address or Worker. To forward emails again, toggle the routing rule status button to **Active**.
+Your routing rule is now disabled and no longer matches incoming emails. If the catch-all rule is enabled, emails sent to this address fall through to the catch-all rule. Otherwise, Email Routing rejects them. To re-enable the rule, toggle the routing rule status button to **Active**.
 
 Renaming a Worker
 
@@ -114,11 +117,11 @@ Renaming a Worker removes the binding between that Worker and any routes that po
 
 Caution
 
-Deleting a routing rule permanently removes it. Emails matching its pattern will no longer be routed. If you want to temporarily stop routing without deleting the rule, refer to Disable a routing rule.
+Deleting a routing rule permanently removes it. Emails sent to that address fall through to the catch-all rule if it is enabled, or are rejected if the catch-all rule is disabled. If you want to pause a rule without deleting it, refer to Disable a routing rule.
 
 ### Catch-all rule
 
-When you enable this feature, Email Routing forwards every email sent to your domain, including misspelled local parts, to a single destination. For example, if you created a rule for `info@example.com` and a sender accidentally types `ifno@example.com`, the email will still be handled if you have the **Catch-all rule** enabled.
+Enabled named routing rules always take precedence over the catch-all rule. When you enable the catch-all rule, Email Routing applies its configured action — _Send to an email_ , _Send to a Worker_ , or _Drop_ — to any incoming email sent to your domain that does not match an enabled named routing rule. For example, if you have an enabled rule for `info@example.com` and a sender sends mail to `ifno@example.com`, the catch-all rule handles `ifno@example.com`, while `info@example.com` continues to match its named rule.
 
 To enable the catch-all rule:
 
@@ -159,7 +162,7 @@ This feature requires Wrangler 4.113.0 or later.
       "main": "src/index.ts",
       "upload_source_maps": true,
       // Set this to today's date
-      "compatibility_date": "2026-11-25",
+      "compatibility_date": "2026-12-01",
       "addresses": [
         "support@example.com",
         "*@example.com"
@@ -171,7 +174,7 @@ This feature requires Wrangler 4.113.0 or later.
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-11-25"
+    compatibility_date = "2026-12-01"
     addresses = ["support@example.com", "*@example.com"]
 
 Each entry is either a literal recipient address (for example, `support@example.com`), which creates a routing rule for that address, or a `*@domain` catch-all (for example, `*@example.com`), which configures the catch-all rule for that domain. Catch-all entries support apex domains only. To route mail sent to an Email Routing subdomain, list each literal recipient address, such as `support@mail.example.com`.

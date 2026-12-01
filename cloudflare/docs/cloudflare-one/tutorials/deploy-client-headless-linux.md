@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/tutorials/deploy-client-headless-linux/
 title: Deploy the Cloudflare One Client on headless Linux machines \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-30T08:19:29.147859+00:00
+fetched_at: 2026-12-01T18:53:39.944665+00:00
 ---
 
 # Deploy the Cloudflare One Client on headless Linux machines · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-30T08:19:29.147859+00:00
 
 # Deploy the Cloudflare One Client on headless Linux machines
 
-Last updated Oct 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Create a service token2\. Configure device enrollment permissions3\. Create an installation script4\. Install WARP
 
@@ -51,9 +51,11 @@ To create a service token:
 
   4. Choose a **Service Token Duration**. This sets the expiration date for the token.
 
-  5. Select **Generate token**. You will see the generated Client ID and Client Secret for the service token, as well as their respective request headers.
+  5. (Optional) In **Tags** , select **Add tag** and enter a key-value pair, such as `environment: production`. You can add up to five tags.
 
-  6. Copy the Client Secret.
+  6. Select **Generate token**. You will see the generated Client ID and Client Secret for the service token, as well as their respective request headers.
+
+  7. Copy the Client Secret.
 
 Caution
 
@@ -63,20 +65,17 @@ This is the only time Cloudflare Access will display the Client Secret. If you l
 
 
   1. Make a `POST` request to the [Access Service Tokens](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/service_tokens/methods/create/) endpoint:
-
-Required API token permissions
-
-At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
-     * `Access: Service Tokens Write`
-Create a service tokenbash
-    
-    curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/access/service_tokens" \
-    	--request POST \
-    	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
-    	--json '{
-    		"name": "CI/CD token",
-    		"duration": "8760h"
-    	}'
+         
+         curl "https://api.cloudflare.com/client/v4/accounts/%7Baccount_id%7D/access/service_tokens" \
+         	--request POST \
+         	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+         	--json '{
+         		"name": "CI/CD token",
+         		"duration": "8760h",
+         		"tags": {
+         				"environment": "production"
+         		}
+         	}'
 
   2. Copy the `client_id` and `client_secret` values returned in the response.
 
@@ -205,7 +204,7 @@ You can use a shell script to automate WARP installation and registration. The f
          		curl -fsSL https://pkg.cloudflareclient.com/pubkey.gpg | sudo gpg --yes --dearmor --output /usr/share/keyrings/cloudflare-warp-archive-keyring.gpg
          		echo "deb [signed-by=/usr/share/keyrings/cloudflare-warp-archive-keyring.gpg] https://pkg.cloudflareclient.com/ $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/cloudflare-client.list
          		sudo apt-get update --assume-yes
-         		sudo apt-get install --assume-yes cloudflare-warp
+         		sudo apt-get install --assume-yes cloudflare-mesh
          }
          
          # Create an MDM file with your Cloudflare One Client deployment parameters
@@ -234,7 +233,7 @@ You can use a shell script to automate WARP installation and registration. The f
          mdm
          sudo systemctl restart warp-svc
 
-  3. If you are using Debian or RHEL / CentOS, modify the `warp()` function so that it installs the correct [WARP package ↗︎](https://pkg.cloudflareclient.com/) for your OS.
+  3. If you are using Debian or RHEL / CentOS, modify the `warp()` function so that it installs the correct [package ↗︎](https://pkg.cloudflareclient.com/) for your OS. The script installs the `cloudflare-mesh` package, which contains the Cloudflare One Client daemon and command-line tools without the graphical user interface (GUI). It is available in version 2026.9 and later. If the device has a desktop environment and you need the GUI, install the `cloudflare-warp` package instead.
 
   4. Modify the values in the `mdm()` function:
 

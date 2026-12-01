@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/saas-apps/miro-saas/
 title: Miro \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-14T08:45:53.903928+00:00
+fetched_at: 2026-12-01T18:53:42.920155+00:00
 ---
 
 # Miro · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-14T08:45:53.903928+00:00
 
 # Miro
 
-Last updated Nov 13, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Add a SaaS application to Cloudflare One2\. Add a SAML SSO provider to Miro3\. Test the integration
 
@@ -87,7 +87,7 @@ Note
 
 When testing the integration, you do not have to use an email from a domain you have configured for SSO or a user configured in Miro. The only requirement is that the user is already configured in your identity provider.
 
-[PreviousJamf Pro](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/saas-apps/jamf-pro-saas/)[NextPagerDuty](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/saas-apps/pagerduty-saml-saas/)
+[PreviousMagalu Cloud](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/saas-apps/magalu-cloud-saas/)[NextPagerDuty](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/saas-apps/pagerduty-saml-saas/)
 
 Was this helpful?
 

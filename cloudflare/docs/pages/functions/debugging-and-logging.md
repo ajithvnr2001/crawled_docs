@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/pages/functions/debugging-and-logging/
 title: Debugging and logging \u00b7 Cloudflare Pages docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T09:17:11.561180+00:00
+fetched_at: 2026-12-01T18:53:53.752248+00:00
 ---
 
 # Debugging and logging · Cloudflare Pages docs
@@ -18,11 +18,13 @@ fetched_at: 2026-11-13T09:17:11.561180+00:00
 
 # Debugging and logging
 
-Last updated Nov 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAdd custom logsView logs with WranglerView logs in the Cloudflare DashboardDebug canceled requests to a bound WorkerLimitsSourcemaps
 
 Access your Functions logs by using the Cloudflare dashboard or the [Wrangler CLI](https://developers.cloudflare.com/workers/wrangler/commands/pages/#pages-deployment-tail).
+
+Pages Functions provide real-time log tailing. For persistent log storage, queryable logs, and tracing, use [Workers Observability](https://developers.cloudflare.com/workers/observability/) on Cloudflare Workers.
 
 Logs are a powerful debugging tool that can help you test and monitor the behavior of your Pages Functions once they have been deployed. Logs are available for every deployment of your Pages project.
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/byoip/get-started/
 title: Get started \u00b7 Cloudflare BYOIP docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-14T06:59:22.921381+00:00
+fetched_at: 2026-12-01T18:53:48.217436+00:00
 ---
 
 # Get started · Cloudflare BYOIP docs
@@ -17,9 +17,9 @@ fetched_at: 2026-10-14T06:59:22.921381+00:00
 
 # Get started
 
-Last updated Oct 13, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewBefore you begin1\. Add and validate your prefix Add your prefix Validate prefix ownership Optional: Delegate the prefix2\. Create service bindings Create the default service binding Optional: Create more-specific service bindings3\. Advertise the BGP prefix4\. Configure address maps for CDN
+OverviewBefore you begin1\. Add and validate your prefix Add your prefix Validate prefix ownership Validate ASN ownership Check ASPA authorization Queue validation Optional: Delegate the prefix2\. Create service bindings Create the default service binding Optional: Create more-specific service bindings3\. Advertise the BGP prefix4\. Configure address maps for CDN
 
 Use this guide to onboard your own IP prefixes to Cloudflare. Before you begin, you must contact your account team to confirm that your contract includes BYOIP and that your account has the required service configuration.
 
@@ -43,20 +43,22 @@ You must meet all of the following requirements. Cloudflare cannot onboard your 
   * Your [Internet Routing Registry (IRR)](https://developers.cloudflare.com/byoip/concepts/irr-entries/) records must contain: 
     * A `route` or `route6` object that exactly matches each prefix you want to onboard.
     * An `origin` that matches the ASN Cloudflare will use to advertise the prefix.
+    * An editable `aut-num` object for your ASN, if you use your own ASN.
   * Your [Route Origin Authorizations (ROAs)](https://developers.cloudflare.com/byoip/concepts/route-filtering-rpki/) must be accurate. You must verify them with [Cloudflare's RPKI Portal ↗︎](https://rpki.cloudflare.com/?view=validator) and a second source such as [Routinator ↗︎](https://rpki-validator.ripe.net/ui/).
+  * If your ASN has a published [Autonomous System Provider Authorization (ASPA)](https://developers.cloudflare.com/byoip/concepts/route-filtering-rpki/), its provider list must include AS13335. You do not need to publish an ASPA to onboard a prefix.
   * You must have your Cloudflare account ID and an API token with the permissions required by each operation in this guide. If you are unfamiliar with the Cloudflare API, refer to [Cloudflare API fundamentals](https://developers.cloudflare.com/fundamentals/api/).
 
 
 
-Use Cloudflare's ASN
-
-The process described on this page only supports using Cloudflare's ASN (AS13335). If you must announce the prefixes under your own ASN, contact your account team.
+Self-service onboarding with your own ASN supports ASNs registered with AFRINIC, APNIC, ARIN, or RIPE. For a LACNIC-registered ASN, contact your account team. This ASN requirement is separate from the supported prefix registries.
 
 ## 1\. Add and validate your prefix
 
 ### Add your prefix
 
   1. Use the [Add Prefix endpoint](https://developers.cloudflare.com/api/resources/addressing/subresources/prefixes/methods/create/) to add the prefix to the Cloudflare account that will own it.
+
+Set `asn` to `13335` to use Cloudflare's ASN. To use your own ASN, enter its number without the `AS` prefix. Your IRR route and ROA must authorize the selected ASN.
          
          curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/addressing/prefixes" --request POST --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" --json '{"cidr":"203.0.113.0/24","asn":13335,"delegate_loa_creation":true}'
 
@@ -89,6 +91,20 @@ Responsejson
 
 
 
+
+When you use your own ASN, the same response's `result` object can also include the following fields:
+
+Additional fields in resultjson
+    
+    
+    {
+      "asn_ownership_validation_state": "pending",
+      "aspa_validation_state": "pending"
+    }
+
+`asn_ownership_validation_state` is omitted when ASN ownership validation does not apply, such as when you use AS13335. Its initial state can be `valid` if the same account previously verified the ASN.
+
+When `aspa_validation_state` is present, its value is `pending`, `valid`, or `invalid`. If the field is omitted, no ASPA validation result is available. Omission does not indicate successful validation or confirm that no ASPA exists. For more information, refer to [Prefix validation checks](https://developers.cloudflare.com/byoip/troubleshooting/prefix-validation/).
 
 Letter of Agency
 
@@ -132,14 +148,30 @@ The IPv6 prefix `2001:db8::/34` requires four `/36` reverse zones: `2001:db8::/3
 
 
 
-After publishing the validation token, use the [Validate Prefix endpoint](https://developers.cloudflare.com/api/resources/addressing/subresources/prefixes/methods/validate/) to trigger the prefix validation checks:
+### Validate ASN ownership
+
+If `asn_ownership_validation_state` is present and is not `valid`, add `cf-validation: <OWNERSHIP_VALIDATION_TOKEN>` to an editable field in your ASN's `aut-num` object. Use the same `ownership_validation_token` returned when you added the prefix. Reverse DNS can prove prefix ownership, but it does not replace the `aut-num` check for ASN ownership.
+
+Cloudflare verifies ASN ownership once per Cloudflare account and ASN. If `asn_ownership_validation_state` is already `valid`, you do not need to update the `aut-num` object.
+
+### Check ASPA authorization
+
+If you publish an ASPA for your ASN, use your RIR's RPKI tooling to confirm its provider list includes AS13335. You can keep other authorized providers. Publishing an ASPA is optional.
+
+### Queue validation
+
+After publishing the required ownership tokens and updating any ASPA, use the [Validate Prefix endpoint](https://developers.cloudflare.com/api/resources/addressing/subresources/prefixes/methods/validate/) to queue validation:
     
     
     curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/addressing/prefixes/$PREFIX_ID/validate" --request POST --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
 
-Use the [Prefix Details endpoint](https://developers.cloudflare.com/api/resources/addressing/subresources/prefixes/methods/get/) to monitor validation. When the IRR, RPKI, and ownership checks pass, the `approved` field for the prefix returns `"V"`. You can then remove the ownership validation token and proceed to create service bindings.
+Checks run asynchronously. Use the [Prefix Details endpoint](https://developers.cloudflare.com/api/resources/addressing/subresources/prefixes/methods/get/) to monitor the results. You do not need to submit repeated validation requests while checks are pending.
 
-If validation fails, refer to [Troubleshoot prefix validation](https://developers.cloudflare.com/byoip/troubleshooting/prefix-validation/), correct the reported issues, and trigger validation again.
+When all applicable checks pass, the `approved` field returns `"V"`. Checks include IRR, RPKI, prefix ownership, and, when applicable, ASN ownership and ASPA authorization.
+
+After prefix ownership and any required ASN ownership checks return `valid`, you can remove the token from the IRR, reverse DNS, and `aut-num` records where you added it. Approval allows you to create service bindings. It does not advertise the prefix or activate traffic.
+
+If validation fails, refer to [Troubleshoot prefix validation](https://developers.cloudflare.com/byoip/troubleshooting/prefix-validation/), correct the reported issues, and queue validation again.
 
 ### Optional: Delegate the prefix
 

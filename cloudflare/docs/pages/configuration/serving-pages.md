@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/pages/configuration/serving-pages/
 title: Serving Pages \u00b7 Cloudflare Pages docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-27T10:39:58.236597+00:00
+fetched_at: 2026-12-01T18:53:54.229804+00:00
 ---
 
 # Serving Pages · Cloudflare Pages docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-27T10:39:58.236597+00:00
 
 # Serving Pages
 
-Last updated Nov 27, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewRoute matchingNot Found behaviorSingle-page application (SPA) renderingCaching and performance Recommendations BehaviorAsset retentionHeaders
 
@@ -65,9 +65,9 @@ If a custom caching rule serves stale content after a deployment, remove or narr
 
 ### Behavior
 
-For browser caching, Pages always sends `Etag` headers for `200 OK` responses, which the browser then returns in an `If-None-Match` header on subsequent requests for that asset. Pages compares the `If-None-Match` header from the request with the `Etag` it's planning to send, and if they match, Pages instead responds with a `304 Not Modified` that tells the browser it's safe to use what is stored in local cache.
+For browser caching, Pages always sends `Etag` headers for `200 OK` responses, which the browser then returns in an `If-None-Match` header on subsequent requests for that asset. Pages compares the `If-None-Match` header from the request with the `Etag` it is planning to send, and if they match, Pages instead responds with a `304 Not Modified` that tells the browser it is safe to use what is stored in local cache.
 
-Pages currently returns `200` responses for HTTP range requests; however, the team is working on adding spec-compliant `206` partial responses.
+Pages returns `200` responses for HTTP range requests.
 
 Pages will also serve Gzip and Brotli responses whenever possible.
 

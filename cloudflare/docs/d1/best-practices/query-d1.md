@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/d1/best-practices/query-d1/
 title: Query a database \u00b7 Cloudflare D1 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:10:36.874016+00:00
+fetched_at: 2026-12-01T18:53:46.424119+00:00
 ---
 
 # Query a database · Cloudflare D1 docs
@@ -18,9 +18,9 @@ fetched_at: 2026-10-08T07:10:36.874016+00:00
 
 # Query a database
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/d1/best-practices/query-d1/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewUse SQL to query D1 Use foreign key relationships Query JSONQuery D1 with Workers Binding APIQuery D1 with REST APIQuery D1 with Wrangler commands
+OverviewUse SQL to query D1 Use foreign key relationships Query JSONQuery D1 with Workers Binding APIQuery D1 with REST APIQuery D1 with Wrangler commandsConditional atomic updates (UPDATE ... WHERE ... RETURNING)
 
 D1 is compatible with most SQLite's SQL convention since it leverages SQLite's query engine. You can use SQL commands to query D1.
 
@@ -143,6 +143,79 @@ You can use Wrangler commands to query a D1 database. Note that Wrangler command
     ├────────────┼─────────────────────┼───────────────────┤
     │ 13         │ Bs Beverages        │ Random Name       │
     └────────────┴─────────────────────┴───────────────────┘
+
+## Conditional atomic updates (`UPDATE ... WHERE ... RETURNING`)
+
+Because D1 does not support interactive `BEGIN`/`COMMIT` transactions, running a `SELECT` to check a precondition followed by a separate `UPDATE` creates a race condition: two concurrent requests can both pass the check before either write commits.
+
+To debit credits, consume a single-use token, or claim a job, check the condition and write in the same `UPDATE ... WHERE ... RETURNING ...` statement. D1 applies the check and the write together. If the `UPDATE` matches no rows, [`first()`](https://developers.cloudflare.com/d1/worker-api/prepared-statements/#first) returns `null`.
+
+This example assumes `accounts.id` is unique and balances use whole credits.
+    
+    
+    async function debitAccount(env, accountId, amount) {
+    	if (!Number.isSafeInteger(amount) || amount <= 0) {
+    		return Response.json(
+    			{ error: "Amount must be a positive safe integer" },
+    			{ status: 400 },
+    		);
+    	}
+    
+    	const result = await env.DB.prepare(
+    		"UPDATE accounts SET balance = balance - ? WHERE id = ? AND balance >= ? RETURNING id, balance",
+    	)
+    		.bind(amount, accountId, amount)
+    		.first();
+    
+    	if (result === null) {
+    		return Response.json(
+    			{ error: "Insufficient balance or account not found" },
+    			{ status: 409 },
+    		);
+    	}
+    
+    	return Response.json({ id: result.id, balance: result.balance });
+    }
+    
+    
+    export interface Env {
+    	DB: D1Database;
+    }
+    
+    interface AccountRow {
+    	id: string;
+    	balance: number;
+    }
+    
+    async function debitAccount(
+    	env: Env,
+    	accountId: string,
+    	amount: number,
+    ): Promise<Response> {
+    	if (!Number.isSafeInteger(amount) || amount <= 0) {
+    		return Response.json(
+    			{ error: "Amount must be a positive safe integer" },
+    			{ status: 400 },
+    		);
+    	}
+    
+    	const result = await env.DB.prepare(
+    		"UPDATE accounts SET balance = balance - ? WHERE id = ? AND balance >= ? RETURNING id, balance",
+    	)
+    		.bind(amount, accountId, amount)
+    		.first<AccountRow>();
+    
+    	if (result === null) {
+    		return Response.json(
+    			{ error: "Insufficient balance or account not found" },
+    			{ status: 409 },
+    		);
+    	}
+    
+    	return Response.json({ id: result.id, balance: result.balance });
+    }
+
+To commit multiple writes together, use [`env.DB.batch([...])`](https://developers.cloudflare.com/d1/worker-api/d1-database/#batch). If your code needs to branch on the result of a read within the same transaction, consider a SQLite-backed Durable Object. You can read and write the object's own SQLite storage in a synchronous [`transactionSync()`](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/#transactionsync) callback. That transaction cannot include D1 binding calls or other asynchronous operations.
 
 [PreviousImport and export data](https://developers.cloudflare.com/d1/best-practices/import-export-data/)[NextRetry queries](https://developers.cloudflare.com/d1/best-practices/retry-queries/)
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/r2/api/error-codes/
 title: Error codes \u00b7 Cloudflare R2 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-11T09:00:59.057760+00:00
+fetched_at: 2026-12-01T18:53:47.891944+00:00
 ---
 
 # Error codes · Cloudflare R2 docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-11T09:00:59.057760+00:00
 
 # Error codes
 
-Last updated Nov 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow errors are returnedError code reference Authentication and authorization errors Bucket errors Object errors Upload and request errors Multipart upload errors Service errors
 
@@ -26,7 +26,7 @@ This page documents error codes returned by R2 when using the [Workers API](http
 
 ## How errors are returned
 
-For the **Workers API** , R2 operations throw exceptions that you can catch. The error code is included at the end of the `message` property:
+For the **Workers API** , when R2 returns a numeric error code, the binding appends it to the end of `error.message` in parentheses. To handle a specific R2 error, check the end of the message instead of reading `error.code`. Errors from argument validation might not contain an R2 error code.
     
     
     try {
@@ -85,7 +85,7 @@ Error Code | S3 Code | HTTP Status | Details | Recommended Fix
 10013 | IncompleteBody | 400 | Request body terminated before expected `Content-Length`. | Ensure the full request body is sent. Check for network interruptions or client timeouts.  
 10014 | InvalidDigest | 400 | Checksum header format is malformed. | Ensure checksums are properly encoded (base64 for SHA/CRC checksums).  
 10037 | BadDigest | 400 | Provided checksum does not match the uploaded content. | Verify data integrity and retry the upload.  
-10039 | InvalidRange | 416 | Requested byte range is not satisfiable. | Ensure the range start is less than object size. Check `Range` header format.  
+10039 | InvalidRange | 416 | R2 could not satisfy the requested range. In the Workers API, `get()` throws an error whose message ends with `(10039)`. | Keep the start offset below the object size. If you specify a length or suffix, use a nonzero value. To return HTTP `416` from a Worker, refer to [Handle range requests](https://developers.cloudflare.com/r2/api/workers/workers-api-usage/#handle-range-requests).  
 10031 | PreconditionFailed | 412 | Conditional headers (`If-Match`, `If-Unmodified-Since`, etc.) were not satisfied. | Object's ETag or modification time does not match your condition. Refetch and retry. Refer to [conditional operations](https://developers.cloudflare.com/r2/api/s3/conditional-operations/).  
   
 ### Multipart upload errors
@@ -106,7 +106,7 @@ Error Code | S3 Code | HTTP Status | Details | Recommended Fix
 10054 | ClientDisconnect | 400 | Client disconnected before request completed. | Check network connectivity and retry.  
 10058 | TooManyRequests | 429 | Rate limit exceeded. Often caused by multiple concurrent requests to the same object key (limit: 1 write/second per key). | Check if multiple clients are accessing the same object key. See [R2 limits](https://developers.cloudflare.com/r2/platform/limits/).  
   
-[PreviousTemporary credentials](https://developers.cloudflare.com/r2/api/s3/temporary-credentials/)[NextOverview](https://developers.cloudflare.com/r2/examples/)
+[PreviousTemporary credentials](https://developers.cloudflare.com/r2/api/s3/temporary-credentials/)[NextLocal development](https://developers.cloudflare.com/r2/local-development/)
 
 Was this helpful?
 

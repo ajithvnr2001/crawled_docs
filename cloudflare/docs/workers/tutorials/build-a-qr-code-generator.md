@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/tutorials/build-a-qr-code-generator/
 title: Build a QR code generator \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:17:59.977629+00:00
+fetched_at: 2026-12-01T18:53:52.637349+00:00
 ---
 
 # Build a QR code generator · Cloudflare Workers docs
@@ -12,13 +12,13 @@ fetched_at: 2026-10-08T07:17:59.977629+00:00
   1. [Home](https://developers.cloudflare.com/)
   2. /[Workers](https://developers.cloudflare.com/workers/)
   3. /[Tutorials](https://developers.cloudflare.com/workers/tutorials/)
-  4. /Build A Qr Code Generator
+  4. /Build a QR code generator
 
 
 
 # Build a QR code generator
 
-Last updated Aug 25, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/workers/tutorials/build-a-qr-code-generator/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you start1\. Create a new Workers project2\. Handle Incoming Request3\. Build a QR code generator4\. Test in an application UI5\. Deploy your WorkerRelated resources
 
@@ -32,7 +32,7 @@ All of the tutorials assume you have already completed the [Get started guide](h
 
 ## 1\. Create a new Workers project
 
-First, use the [`create-cloudflare` CLI](https://developers.cloudflare.com/pages/get-started/c3) to create a new Cloudflare Workers project. To do this, open a terminal window and run the following command:
+First, use the [`create-cloudflare` CLI ↗︎](https://github.com/cloudflare/workers-sdk/tree/main/packages/create-cloudflare) to create a new Cloudflare Workers project. To do this, open a terminal window and run the following command:
 
 npmyarnpnpm
     
@@ -51,6 +51,7 @@ For setup, select the following options:
   * For _Which template would you like to use?_ , choose `Worker only`.
   * For _Which language do you want to use?_ , choose `JavaScript`.
   * For _Do you want to use git for version control?_ , choose `Yes`.
+  * For _Do you want to add an AGENTS.md file to help AI coding tools understand Cloudflare APIs?_ , choose `Yes`.
   * For _Do you want to deploy your application?_ , choose `No` (we will be making some changes before deploying).
 
 

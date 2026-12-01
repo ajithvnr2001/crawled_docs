@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/concepts/email-lifecycle/
 title: Email lifecycle \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-25T10:59:49.549648+00:00
+fetched_at: 2026-12-01T18:53:53.338588+00:00
 ---
 
 # Email lifecycle · Cloudflare Email Service docs
@@ -20,7 +20,7 @@ fetched_at: 2026-11-25T10:59:49.549648+00:00
 
 Understand the complete email processing lifecycle from request received through final delivery status with Cloudflare Email Service
 
-Last updated Nov 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewOutbound flow (Email Sending) Stage detailsInbound flow (Email Routing) Stage details
 
@@ -111,7 +111,7 @@ Every email received on a domain configured with Email Routing follows this proc
      * **Send to a Worker** : The message is passed to your [Worker](https://developers.cloudflare.com/email-service/api/route-emails/email-handler/). The Worker can call `forward()`, `reply()`, or `setReject()`.
      * **Drop** : The message is silently discarded. No further processing occurs.
   5. **ARC sign and SRS rewrite:** For forwarded messages, the system adds an ARC seal preserving the original authentication results and rewrites the envelope sender using the [Sender Rewriting Scheme](https://developers.cloudflare.com/email-service/reference/postmaster/#sender-rewriting). This allows SPF to pass at the destination server.
-  6. **Outbound delivery:** The system connects to the destination mail server and delivers the message. Soft bounces are retried with exponential backoff. Hard bounces are returned to the original sender in-session as upstream SMTP errors. Refer to [Postmaster: SMTP errors](https://developers.cloudflare.com/email-service/reference/postmaster/#smtp-errors).
+  6. **Outbound delivery:** The system connects to the destination mail server and forwards the message in real time without queuing or storing it for later retries. If the destination server returns a temporary (`4xx`) or permanent (`5xx`) failure, Cloudflare returns an in-session SMTP error (`421 4.3.0` or `451 4.3.0` for temporary failures, `521 5.3.0` for permanent failures) to the original sending server. For temporary (`4xx`) responses, the original sending server handles any retries according to its own retry policy. Refer to [Postmaster: SMTP errors](https://developers.cloudflare.com/email-service/reference/postmaster/#smtp-errors).
   7. **Final status and metrics:** The final outcome is recorded and available through the [Activity log](https://developers.cloudflare.com/email-service/observability/logs/) and the [GraphQL Analytics API](https://developers.cloudflare.com/email-service/observability/metrics-analytics/).
 
 

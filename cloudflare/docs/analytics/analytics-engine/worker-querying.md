@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/analytics/analytics-engine/worker-querying/
 title: Querying Workers Analytics Engine from a Worker \u00b7 Cloudflare Analytics docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:10.549492+00:00
+fetched_at: 2026-12-01T18:53:51.823725+00:00
 ---
 
 # Querying Workers Analytics Engine from a Worker · Cloudflare Analytics docs
@@ -18,11 +18,11 @@ fetched_at: 2026-10-08T07:05:10.549492+00:00
 
 # Querying from a Worker
 
-Last updated Apr 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/analytics/analytics-engine/worker-querying/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAuthenticationQueryingExample Worker Environment variable setup Worker script
 
-If you want to access Analytics Engine data from within a Worker you can use `fetch` to access the SQL API. The API can return JSON data that is easy to interact with in JavaScript.
+You can query Analytics Engine from a Worker without an API token using the [Analytics SQL binding](https://developers.cloudflare.com/analytics/sql-api/workers-binding/). The examples below use the REST API.
 
 ## Authentication
 

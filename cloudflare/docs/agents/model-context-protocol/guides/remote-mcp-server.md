@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/model-context-protocol/guides/remote-mcp-server/
 title: Build a Remote MCP server \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-28T08:04:05.935569+00:00
+fetched_at: 2026-12-01T18:53:39.450610+00:00
 ---
 
 # Build a Remote MCP server · Cloudflare Agents docs
@@ -22,11 +22,11 @@ fetched_at: 2026-10-28T08:04:05.935569+00:00
 
 # Build a Remote MCP server
 
-Last updated Oct 27, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewHow the server worksDeploy your first MCP server Via the dashboard Via the CLIConnect from an MCP clientAdd authenticationNext steps
+OverviewHow the server worksDeploy your first MCP server Via the dashboard Via the CLIConnect from an MCP clientAdd authenticationNext stepsRelated resources
 
-This guide shows how to deploy a remote MCP server on Cloudflare using [Streamable HTTP transport](https://developers.cloudflare.com/agents/model-context-protocol/protocol/transport/). You have two options:
+This guide shows how to deploy a remote [Model Context Protocol (MCP) ↗︎](https://www.cloudflare.com/learning/ai/what-is-model-context-protocol-mcp/) server on Cloudflare using [Streamable HTTP transport](https://developers.cloudflare.com/agents/model-context-protocol/protocol/transport/). You have two options:
 
   * **Without authentication** — anyone can connect and use the server (no login required).
   * **With[authentication and authorization](https://developers.cloudflare.com/agents/model-context-protocol/guides/remote-mcp-server/#add-authentication)** — users sign in before accessing tools, and you can control which tools an agent can call based on the user's permissions.
@@ -156,6 +156,13 @@ Add tools to your MCP server.
 ### [Authorization](https://developers.cloudflare.com/agents/model-context-protocol/protocol/authorization/)
 
 Add an authorization server and sign users in.
+
+## Related resources
+
+  * [Cloudflare Learning Center: What is the Model Context Protocol (MCP)? ↗︎](https://www.cloudflare.com/learning/ai/what-is-model-context-protocol-mcp/)
+  * [Cloudflare Learning Center: What is an MCP client and server? ↗︎](https://www.cloudflare.com/learning/ai/mcp-client-and-server/)
+
+
 
 [PreviousMCP governance](https://developers.cloudflare.com/agents/model-context-protocol/protocol/governance/)[NextTest a Remote MCP Server](https://developers.cloudflare.com/agents/model-context-protocol/guides/test-remote-mcp-server/)
 

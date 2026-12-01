@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/d1/observability/debug-d1/
 title: Debug D1 \u00b7 Cloudflare D1 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-21T09:24:35.916983+00:00
+fetched_at: 2026-12-01T18:53:43.916565+00:00
 ---
 
 # Debug D1 · Cloudflare D1 docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-21T09:24:35.916983+00:00
 
 # Debug D1
 
-Last updated Nov 20, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewError listAutomatic retriesView logsReport issuesRelated resourcesD1 binding timeout behaviorAPI error codes Error 7429 and analytics Error 10000 and token permissions
 
@@ -90,8 +90,8 @@ Before retrying any failed operation:
 `Replica disconnected from primary.` | A network error between the read replica and its primary instance. | Retry the operation. Refer to the "Retry operation" note above.  
 `Internal error in D1 DB storage caused object to be reset.` | An error has caused the D1 database to restart. | Retry the operation.  
 `Cannot resolve D1 DB due to transient issue on remote node.` | The query cannot reach the Durable Object containing the D1 database. | Retry the operation. Refer to the "Retry operation" note above.  
-`Can't read from request stream because client disconnected.` | A query request was made (e.g. uploading a SQL query), but the connection was closed during the query was fully executed. | App action: Retry the operation, and ensure the connection stays open.  
-`D1 DB storage operation exceeded timeout which caused object to be reset.` | A query is trying to write a large amount of information (e.g. GBs), and is taking too long. | App action: Optimize the queries (so that each query takes less time), send fewer requests by spreading the load over time, or shard the queries.  
+`Can't read from request stream because client disconnected.` | The client disconnected while D1 read the request body. | App action: Keep the connection open when sending the request. Before retrying, check whether you can safely repeat the operation.  
+`D1 DB storage operation exceeded timeout which caused object to be reset.` | A query is trying to write a large amount of information (e.g. GBs), and is taking too long. | App action: Optimize the queries (so that each query takes less time), send fewer requests by spreading the load over time, or shard the queries. If retrying a write after a timeout, use idempotent write logic — refer to [Timeouts, aborts, and idempotent writes](https://developers.cloudflare.com/d1/best-practices/retry-queries/#timeouts-aborts-and-idempotent-writes).  
 `D1 DB is overloaded. Requests queued for too long.` | The requests to the D1 database are queued for too long, either because there are too many requests, or the queued requests are taking too long. | App action: Optimize the queries (so that each query takes less time), send fewer requests by spreading the load over time, or shard the queries.  
 `D1 DB is overloaded. Too many requests queued.` | The request queue to the D1 database is too long, either because there are too many requests, or the queued requests are taking too long. | App action: Optimize the queries (so that each query takes less time), send fewer requests by spreading the load over time, or shard the queries.  
 `D1 DB is overloaded. Too many resources consumed within a 10 second window` | D1 rate limited the database after it consumed excessive CPU and memory resources over a ten-second period. Very large responses, frequent table scans over many rows, and slow queries can cause excessive resource consumption. | App action: Find and remediate slow and expensive queries. Refer to [Find expensive queries](https://developers.cloudflare.com/d1/observability/find-expensive-queries/).  
@@ -140,24 +140,9 @@ You should include as much of the following in any bug report:
 
 ## D1 binding timeout behavior
 
-D1 binding methods — `run()`, `all()`, `first()`, and `batch()` — do not accept a timeout option or an `AbortSignal`. There is no per-call timeout built into the D1 binding client.
+The [D1 Workers binding](https://developers.cloudflare.com/d1/worker-api/d1-database/) does not accept a per-query timeout or `AbortSignal`. For limits on the Worker itself, refer to [Workers limits](https://developers.cloudflare.com/workers/platform/limits/).
 
-Workers have no wall-time limit on incoming HTTP requests while the client connection is open — see [Workers limits](https://developers.cloudflare.com/workers/platform/limits/). If the D1 database is temporarily unreachable, a D1 binding call blocks until the operation completes, an internal limit is reached, or the Worker is terminated by an external event such as the client disconnecting.
-
-To limit how long your Worker waits on a D1 call, use `Promise.race` with a timer:
-    
-    
-    const timeout = new Promise((_, reject) =>
-      setTimeout(() => reject(new Error('D1 call timed out')), 5000)
-    );
-    const result = await Promise.race([
-      db.prepare('SELECT 1').first(),
-      timeout,
-    ]);
-
-Write operations and Promise.race
-
-`Promise.race` bounds how long your Worker waits — it does not cancel the D1 query. A write that loses the race may still commit in the background. Always confirm the outcome of a write before retrying to avoid duplicate writes.
+If your application times out waiting for a write, do not assume D1 rolled it back. Only [retry the write](https://developers.cloudflare.com/d1/best-practices/retry-queries/#timeouts-aborts-and-idempotent-writes) if you can safely repeat it.
 
 ## API error codes
 
@@ -190,7 +175,7 @@ To resolve this:
 
 
 
-[PreviousEnvironments](https://developers.cloudflare.com/d1/configuration/environments/)[NextMetrics and analytics](https://developers.cloudflare.com/d1/observability/metrics-analytics/)
+[PreviousEnvironments](https://developers.cloudflare.com/d1/configuration/environments/)[NextOverview](https://developers.cloudflare.com/d1/observability/metrics-analytics/)
 
 Was this helpful?
 

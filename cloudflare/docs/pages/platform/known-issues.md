@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/pages/platform/known-issues/
 title: Known issues \u00b7 Cloudflare Pages docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-27T10:39:58.298509+00:00
+fetched_at: 2026-12-01T18:53:54.186942+00:00
 ---
 
 # Known issues · Cloudflare Pages docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-27T10:39:58.298509+00:00
 
 # Known issues
 
-Last updated Nov 27, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBuilds and deploymentGit configurationBuild configurationCustom DomainsBrowser Integrity Check on PagesPages FunctionsEnable Access on your *.pages.dev domainDelete a project with a high number of deploymentsUse Pages as Origin in Cloudflare Load Balancer
 
@@ -32,7 +32,7 @@ Here are some known bugs and issues with Cloudflare Pages:
 
   * Uploading a `/functions` directory through the dashboard's Direct Upload option does not work (refer to [Using Functions in Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/#functions)).
 
-  * Commits/PRs from forked repositories will not create a preview. Support for this will come in the future.
+  * Commits/PRs from forked repositories do not create a preview deployment.
 
 
 
@@ -47,9 +47,7 @@ Here are some known bugs and issues with Cloudflare Pages:
 
   * `*.pages.dev` subdomains currently cannot be changed. If you need to change your `*.pages.dev` subdomain, delete your project and create a new one.
 
-  * Hugo builds automatically run an old version. To run the latest version of Hugo (for example, `0.101.0`), you will need to set an environment variable. Set `HUGO_VERSION` to `0.101.0` or the Hugo version of your choice.
-
-  * By default, Cloudflare uses Node `12.18.0` in the Pages build environment. If you need to use a newer Node version, refer to the [Build configuration page](https://developers.cloudflare.com/pages/configuration/build-configuration/) for configuration options.
+  * Default language and tool versions depend on the project's [build image version](https://developers.cloudflare.com/pages/configuration/build-image/#supported-languages-and-tools). To pin a specific version of Node.js, Hugo, or another tool, set the corresponding environment variable or version file as described in [Override default versions](https://developers.cloudflare.com/pages/configuration/build-image/#override-default-versions).
 
   * For users migrating from Netlify, Cloudflare does not support Netlify's Forms feature. [Pages Functions](https://developers.cloudflare.com/pages/functions/) are available as an equivalent to Netlify's Serverless Functions.
 
@@ -113,7 +111,7 @@ To allow automated clients to reach your Pages project:
 
 ## Enable Access on your `*.pages.dev` domain
 
-If you would like to enable [Cloudflare Access ↗︎](https://www.cloudflare.com/teams-access/)] for your preview deployments and your `*.pages.dev` domain, you must:
+If you would like to enable [Cloudflare Access](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/) for your preview deployments and your `*.pages.dev` domain, you must:
 
   1. In the Cloudflare dashboard, go to the **Workers & Pages** page.
 
@@ -289,7 +287,7 @@ These scripts permanently delete deployments, including potential rollback targe
 
 Refer to [Use Cloudflare Pages as origin](https://developers.cloudflare.com/load-balancing/pools/cloudflare-pages-origin/) for a complete tutorial.
 
-[PreviousChangelog](https://developers.cloudflare.com/pages/platform/changelog/)[NextMigrate to Workers ↗︎](https://developers.cloudflare.com/workers/static-assets/migration-guides/migrate-from-pages/)
+[PreviousChangelog](https://developers.cloudflare.com/pages/platform/changelog/)
 
 Was this helpful?
 

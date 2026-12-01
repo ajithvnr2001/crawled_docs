@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/wrangler/migration/update-v3-to-v4/
 title: Migrate from Wrangler v3 to v4 \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:18:12.121580+00:00
+fetched_at: 2026-12-01T18:53:49.175276+00:00
 ---
 
 # Migrate from Wrangler v3 to v4 · Cloudflare Workers docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:18:12.121580+00:00
 
 # Migrate from Wrangler v3 to v4
 
-Last updated Apr 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/workers/wrangler/migration/update-v3-to-v4/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewUpgrade to Wrangler v4 Summary of changesDetailed Changes Updated Node.js support policy Upgraded esbuild version Commands default to local mode Deprecated commands and configurations removed
 
@@ -169,13 +169,15 @@ Add `--remote` to commands that should interact with your Cloudflare account:
 
 ### Deprecated commands and configurations removed
 
-All previously deprecated features in [Wrangler v2](https://developers.cloudflare.com/workers/wrangler/deprecations/#wrangler-v2) and in [Wrangler v3](https://developers.cloudflare.com/workers/wrangler/deprecations/#wrangler-v3) are now removed. Additionally, the following features that were deprecated during the Wrangler v3 release are also now removed:
+Wrangler v4 removes features deprecated in [Wrangler v2](https://developers.cloudflare.com/workers/wrangler/deprecations/#wrangler-v2) and [Wrangler v3](https://developers.cloudflare.com/workers/wrangler/deprecations/#wrangler-v3). Review these removals before upgrading:
 
   * Legacy Assets (using `wrangler dev/deploy --legacy-assets` or the `legacy_assets` config file property). Instead, we recommend you [migrate to Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/).
   * Legacy Node.js compatibility (using `wrangler dev/deploy --node-compat` or the `node_compat` config file property). Instead, use the [`nodejs_compat` compatibility flag](https://developers.cloudflare.com/workers/runtime-apis/nodejs/). This includes the functionality from legacy `node_compat` polyfills and natively implemented Node.js APIs.
   * `wrangler version`. Instead, use `wrangler --version` to check the current version of Wrangler.
   * `getBindingsProxy()` (via `import { getBindingsProxy } from "wrangler"`). Instead, use the [`getPlatformProxy()` API](https://developers.cloudflare.com/workers/wrangler/api/#getplatformproxy), which takes exactly the same arguments.
   * `usage_model`. This no longer has any effect, after the [rollout of Workers Standard Pricing ↗︎](https://blog.cloudflare.com/workers-pricing-scale-to-zero/).
+  * Top-level `type` (for example, `type = "javascript"`). Wrangler v3 already ignored this key. Remove it. The [`main`](https://developers.cloudflare.com/workers/wrangler/configuration/#inheritable-keys) key specifies the entry point, and Wrangler infers the Worker format from your code.
+  * Top-level `zone_id` and `env.<name>.zone_id`. Wrangler v3 already ignored these keys when deploying string routes. Remove them and keep string routes if Cloudflare can resolve their zones automatically. To specify a zone ID explicitly, use an object with `pattern` and `zone_id` in [`route` or `routes`](https://developers.cloudflare.com/workers/wrangler/configuration/#routes).
 
 
 
@@ -189,6 +191,8 @@ Am I affected?
     
     # For JSON files
     grep -E "\"(legacy_assets|node_compat|usage_model)\"" wrangler.json wrangler.jsonc
+
+Also look for `type` at the top level and `zone_id` at the top level or directly within a named environment. Do not remove `type` from module rules or `zone_id` from individual route objects.
 
 **Check your commands and scripts** for deprecated flags:
     
@@ -207,6 +211,8 @@ Deprecated | Replacement
 `legacy_assets` config or `--legacy-assets` flag | [Migrate to Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/)  
 `node_compat` config or `--node-compat` flag | Use the [`nodejs_compat` compatibility flag](https://developers.cloudflare.com/workers/runtime-apis/nodejs/)  
 `usage_model` config | Remove it (no longer has any effect)  
+Top-level `type` | Remove it. Wrangler infers the format from your code.  
+Top-level `zone_id` or `env.<name>.zone_id` | Remove it. If you need an explicit zone ID, set it on the [route object](https://developers.cloudflare.com/workers/wrangler/configuration/#routes).  
 `wrangler version` command | Use `wrangler --version`  
 `getBindingsProxy()` import | Use [`getPlatformProxy()`](https://developers.cloudflare.com/workers/wrangler/api/#getplatformproxy) (same arguments)  
 `wrangler publish` command | Use `wrangler deploy`  

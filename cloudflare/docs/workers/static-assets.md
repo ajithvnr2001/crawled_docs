@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/static-assets/
 title: Static Assets \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T09:57:28.246006+00:00
+fetched_at: 2026-12-01T18:53:44.695253+00:00
 ---
 
 # Static Assets · Cloudflare Workers docs
@@ -17,7 +17,7 @@ fetched_at: 2026-11-28T09:57:28.246006+00:00
 
 # Static Assets
 
-Last updated Nov 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview How it works Routing behavior Caching behaviorTry it outLearn more
 
@@ -63,7 +63,7 @@ The **assets directory** specified in your [Wrangler configuration file](https:/
       "main": "src/index.js",
       "upload_source_maps": true,
       // Set this to today's date
-      "compatibility_date": "2026-11-28",
+      "compatibility_date": "2026-12-01",
       "assets": {
         "directory": "./dist",
         "binding": "ASSETS"
@@ -76,7 +76,7 @@ The **assets directory** specified in your [Wrangler configuration file](https:/
     main = "src/index.js"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-11-28"
+    compatibility_date = "2026-12-01"
     
     [assets]
     directory = "./dist"
@@ -113,7 +113,7 @@ By adding an [**assets binding**](https://developers.cloudflare.com/workers/stat
     	async def fetch(self, request):
     		# Example of serving static assets
     		url = urlparse(request.url)
-    		if url.path.startswith("/api/):
+    		if url.path.startswith("/api/"):
     			return Response.json({"name": "Cloudflare"})
     
     		return await self.env.ASSETS.fetch(request)
@@ -150,7 +150,7 @@ If you want the Worker code to execute before serving assets, you can use the `r
     {
     	"name": "my-spa-worker",
     	// Set this to today's date
-    	"compatibility_date": "2026-11-28",
+    	"compatibility_date": "2026-12-01",
     	"main": "./src/index.ts",
     	"upload_source_maps": true,
     	"assets": {
@@ -164,7 +164,7 @@ If you want the Worker code to execute before serving assets, you can use the `r
     
     name = "my-spa-worker"
     # Set this to today's date
-    compatibility_date = "2026-11-28"
+    compatibility_date = "2026-12-01"
     main = "./src/index.ts"
     upload_source_maps = true
     

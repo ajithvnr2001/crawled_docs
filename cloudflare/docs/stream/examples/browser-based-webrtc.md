@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/stream/examples/browser-based-webrtc/
 title: First WebRTC broadcast in the browser \u00b7 Cloudflare Stream docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-28T08:03:56.215834+00:00
+fetched_at: 2026-12-01T18:53:49.971932+00:00
 ---
 
 # First WebRTC broadcast in the browser · Cloudflare Stream docs
@@ -20,7 +20,7 @@ fetched_at: 2026-10-28T08:03:56.215834+00:00
 
 Broadcast your webcam to Cloudflare Stream with WHIP and play it back with WHEP, using native browser WebRTC and no third-party libraries.
 
-Last updated Oct 27, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview Before you start1\. Create a live input2\. Broadcast with WHIP3\. Play back with WHEP4\. Stop the broadcast5\. Full working exampleDebuggingNext steps
 
@@ -41,7 +41,7 @@ To follow this tutorial, you will need:
   * A modern browser with a camera and microphone.
   * To serve your page over `https` or from `localhost`. 
     * _Why?_ Browsers only allow [`getUserMedia()` ↗︎](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia) in a [secure context ↗︎](https://developer.mozilla.org/en-US/docs/Web/Security/Secure_Contexts). Opening an HTML file directly with a `file://` URL will _not_ work.
-    * Deploy to Cloudflare [Workers](https://developers.cloudflare.com/workers/) or [Pages](https://developers.cloudflare.com/pages/) to get started quickly, for free.
+    * Deploy to [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/) to get started quickly, for free.
 
 
 
@@ -222,7 +222,7 @@ This applies to both WHIP and WHEP sessions — pass the object returned by `sta
 
 ## 5\. Full working example
 
-The following single file combines everything above. Replace the two placeholder URLs with the `webRTC.url` and `webRTCPlayback.url` values from your live input. Then serve the file over `https` (with Workers or Pages) or `localhost` and open it in a browser.
+The following single file combines everything above. Replace the two placeholder URLs with the `webRTC.url` and `webRTCPlayback.url` values from your live input. Then serve the file over `https` (for example, with [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/)) or `localhost` and open it in a browser.
 
 index.htmlhtml
     

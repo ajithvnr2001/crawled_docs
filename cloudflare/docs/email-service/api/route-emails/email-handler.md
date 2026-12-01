@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/api/route-emails/email-handler/
 title: Workers API \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T09:55:30.350122+00:00
+fetched_at: 2026-12-01T18:53:55.793312+00:00
 ---
 
 # Workers API · Cloudflare Email Service docs
@@ -24,9 +24,9 @@ API
 
 Process incoming emails with the email() handler in Cloudflare Workers. Forward, reply, reject, or process emails programmatically.
 
-Last updated Nov 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewEmail handler syntax ParametersForwardableEmailMessage interface PropertiesAuthentication resultsEmail actions Forward emails Forward with custom headers Reply to emails Reject emailsError handlingNext steps
+OverviewEmail handler syntax ParametersForwardableEmailMessage interface PropertiesAuthentication results Verify Authentication-Results headersEmail actions Forward emails Forward with custom headers Reply to emails Reject emailsError handling SMTP replies and retries Handle redeliveryNext steps
 
 Process incoming emails using the `email()` handler in your Cloudflare Workers. This allows you to programmatically handle email routing with custom logic.
 
@@ -114,6 +114,8 @@ The `message` parameter provides access to the incoming email:
     };
 
 Use [`postal-mime` ↗︎](https://www.npmjs.com/package/postal-mime) to parse the MIME structure of an incoming email. The parser handles multipart boundaries, transfer encodings, and character sets correctly.
+
+`message.raw` is a single-use `ReadableStream`. Parse it once and reuse the parsed result.
     
     
     import PostalMime from "postal-mime";
@@ -130,16 +132,22 @@ Use [`postal-mime` ↗︎](https://www.npmjs.com/package/postal-mime) to parse t
 
 ## Authentication results
 
-Email Routing validates Domain-based Message Authentication, Reporting & Conformance (DMARC) before invoking your Worker. It prepends a standard [`Authentication-Results` ↗︎](https://www.rfc-editor.org/rfc/rfc8601.html) header that records SPF, DKIM, and DMARC results in a machine-readable format.
+When Cloudflare is the receiving mail exchanger (MX) for your domain, Email Routing checks Sender Policy Framework (SPF), DomainKeys Identified Mail (DKIM), and Domain-based Message Authentication, Reporting & Conformance (DMARC) before it invokes your Worker. It prepends an [`Authentication-Results` ↗︎](https://www.rfc-editor.org/rfc/rfc8601.html) header with its results.
 
 A simplified header with passing results looks like this:
     
     
     Authentication-Results: mx.cloudflare.net; spf=pass; dkim=pass; dmarc=pass
 
-To check for `dmarc=pass`, read the first `Authentication-Results` header through `message.headers` and verify that its authentication service identifier is `mx.cloudflare.net`. Other `Authentication-Results` headers may have been supplied by the sender and should not be trusted.
+### Verify `Authentication-Results` headers
 
-Cloudflare invokes the Worker directly, so Authenticated Received Chain (ARC) verification is not required to trust this result. ARC is intended for downstream mail servers after forwarding. ARC headers remain available through `message.headers` and `message.raw`.
+Do not use `message.headers.get("authentication-results")` to make authentication decisions. [`Headers`](https://developers.cloudflare.com/workers/runtime-apis/headers/) joins repeated fields into one string, so you cannot reliably tell where Cloudflare's field ends. The authentication service identifier (`authserv-id`) does not establish who added a field.
+
+If your Worker receives mail through Cloudflare as the receiving MX, read the individual header fields from `message.raw` with a MIME parser that preserves their order. Use an RFC 8601 parser to read **only the first`Authentication-Results` field** and verify that its `authserv-id` is `mx.cloudflare.net`. If that field is missing, does not parse, or has a different identifier, treat Cloudflare's results as unavailable. Do not search later fields for a match.
+
+SPF can report separate results for `HELO` and `MAIL FROM`, and DKIM can report one result per signature. An SPF or DKIM pass alone does not show that the authenticated domain aligns with the domain in the message's `From` header. Use the DMARC result if your policy requires that alignment.
+
+Your Worker does not need to verify Authenticated Received Chain (ARC) to read the results Cloudflare adds on this receiving path. ARC helps downstream mail servers evaluate authentication after forwarding.
 
 ## Email actions
 
@@ -346,7 +354,9 @@ Error code | Common causes
   
 ### Reject emails
 
-Reject emails with a permanent SMTP error:
+Call `message.setReject(reason)` to reject an email with a permanent `5xx` SMTP error. The sending mail server should not retry the same delivery.
+
+Use `setReject()` only for intentional permanent rejections, such as unauthorized senders, invalid recipients, failed authentication checks, or policy violations. For transient errors that the sending mail server should retry, let an exception propagate instead of calling `setReject()`. Refer to Error handling.
     
     
     export default {
@@ -397,55 +407,55 @@ Reject emails with a permanent SMTP error:
 
 ## Error handling
 
-Handle errors gracefully in email processing:
+Use `message.setReject()` for an intentional, permanent rejection. For a transient failure, such as a database outage or a forwarding timeout, let the error propagate. Cloudflare returns a temporary `4xx` SMTP response, so the sending mail server can retry according to its own retry policy. If you catch the error to log it, rethrow it instead of calling `message.setReject()`.
+
+This example forwards mail for `contact@example.com` to a [verified destination address](https://developers.cloudflare.com/email-service/configuration/destination-addresses/):
     
     
     export default {
-    	async email(message, env, ctx): Promise<void> {
+    	async email(message) {
+    		if (message.to !== "contact@example.com") {
+    			message.setReject("This route only accepts mail for contact@example.com");
+    			return;
+    		}
+    
     		try {
-    			// Main email processing logic
-    			await processEmail(message, env);
+    			await message.forward("inbox@example.com");
     		} catch (error) {
-    			console.error("Email processing failed:", error);
-    
-    			// Log error for monitoring
-    			if (env.ERROR_LOGS) {
-    				await env.ERROR_LOGS.put(
-    					`error-${Date.now()}`,
-    					JSON.stringify({
-    						error: error.message,
-    						stack: error.stack,
-    						from: message.from,
-    						to: message.to,
-    						timestamp: new Date().toISOString(),
-    					}),
-    				);
-    			}
-    
-    			// Fallback: forward to admin
-    			try {
-    				await message.forward("admin@example.com");
-    			} catch (fallbackError) {
-    				console.error("Fallback forwarding failed:", fallbackError);
-    				// Last resort: reject the email
-    				message.setReject("Internal processing error");
-    			}
+    			console.error("Email forwarding failed", error);
+    			throw error;
     		}
     	},
     };
     
-    async function processEmail(message, env) {
-    	// Your main email processing logic here
-    	const recipient = message.to;
     
-    	if (recipient.includes("support@")) {
-    		await message.forward("support@example.com");
-    	} else if (recipient.includes("sales@")) {
-    		await message.forward("sales@example.com");
-    	} else {
-    		await message.forward("general@example.com");
-    	}
-    }
+    export default {
+    	async email(message): Promise<void> {
+    		if (message.to !== "contact@example.com") {
+    			message.setReject("This route only accepts mail for contact@example.com");
+    			return;
+    		}
+    
+    		try {
+    			await message.forward("inbox@example.com");
+    		} catch (error) {
+    			console.error("Email forwarding failed", error);
+    			throw error;
+    		}
+    	},
+    } satisfies ExportedHandler;
+
+### SMTP replies and retries
+
+Work you pass to `ctx.waitUntil()` can delay the final SMTP reply even after your `email()` function returns. Do not use `ctx.waitUntil()` to run work after the reply. If the sending server times out while waiting for the reply, it can retry even if your handler already completed its work.
+
+Each invocation handles one envelope recipient (`message.to`). If one SMTP transaction has multiple recipients, the sending server receives [one final reply for the message ↗︎](https://www.rfc-editor.org/rfc/rfc5321.html#section-4.2.5), not one reply per Worker invocation. A later recipient can fail after your handler has already processed an earlier recipient. A retry can invoke your handler for that earlier recipient again.
+
+### Handle redelivery
+
+Design your handler so a retry does not repeat work that already succeeded. If a service you call supports idempotency keys, reuse the same key on retries. Do not record work as complete before it succeeds, or a retry can skip unfinished work.
+
+Senders can omit `Message-ID` or reuse it for different messages. If you use it to detect possible duplicates, scope it to the envelope recipient and do not treat a missing ID as a match. Do not use a hash of `message.raw` as a fallback: transit headers such as `Received` can change between attempts.
 
 ## Next steps
 

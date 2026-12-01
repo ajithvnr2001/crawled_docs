@@ -3,8 +3,5 @@
   "file": "workers/testing/vitest-integration/recipes.md",
   "title": "Recipes and examples \u00b7 Cloudflare Workers docs",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-08T07:17:59.240070+00:00",
-  "html_len": 175727,
-  "md_len": 4288,
-  "depth": 0
+  "fetched_at": "2026-12-01T18:53:51.883603+00:00"
 }

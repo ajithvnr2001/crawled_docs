@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/versions-and-deployments/gradual-deployments/
 title: Gradual deployments \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T09:17:12.298088+00:00
+fetched_at: 2026-12-01T18:53:52.270122+00:00
 ---
 
 # Gradual deployments · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-13T09:17:12.298088+00:00
 
 # Gradual deployments
 
-Last updated Nov 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewUse gradual deployments Via Wrangler Via the Cloudflare dashboardVersion skew Version skew within a Worker Version skew between WorkersDurable ObjectsObservability Logpush Runtime bindingLimits Deployments limit
 
@@ -46,7 +46,7 @@ Minimum required Wrangler version: 3.40.0. Versions before 3.73.0 require you to
 
 #### 1\. Create and deploy a new Worker
 
-Create a new `"Hello World"` Worker using the [`create-cloudflare` CLI (C3)](https://developers.cloudflare.com/pages/get-started/c3/) and deploy it.
+Create a new `"Hello World"` Worker using the [`create-cloudflare` CLI (C3) ↗︎](https://github.com/cloudflare/workers-sdk/tree/main/packages/create-cloudflare) and deploy it.
 
 npmyarnpnpm
     
@@ -203,7 +203,7 @@ Use the [Version metadata binding](https://developers.cloudflare.com/workers/run
 
 You can only create a gradual deployment with the last 100 uploaded versions of your Worker.
 
-[PreviousVersion skew](https://developers.cloudflare.com/workers/versions-and-deployments/version-skew/)[NextVersion affinity](https://developers.cloudflare.com/workers/versions-and-deployments/gradual-deployments/version-affinity/)
+[PreviousDeployment management](https://developers.cloudflare.com/workers/versions-and-deployments/deployment-management/)[NextVersion affinity](https://developers.cloudflare.com/workers/versions-and-deployments/gradual-deployments/version-affinity/)
 
 Was this helpful?
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/static-assets/routing/advanced/html-handling/
 title: HTML handling \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:17:53.138176+00:00
+fetched_at: 2026-12-01T18:53:40.368645+00:00
 ---
 
 # HTML handling · Cloudflare Workers docs
@@ -22,9 +22,9 @@ fetched_at: 2026-10-08T07:17:53.138176+00:00
 
 # HTML handling
 
-Last updated Apr 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/workers/static-assets/routing/advanced/html-handling/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewAutomatic trailing slashes (default)Force trailing slashesDrop trailing slashesDisable HTML handling
+OverviewCase-sensitive path matchingAutomatic trailing slashes (default)Force trailing slashesDrop trailing slashesDisable HTML handling
 
 Forcing or dropping trailing slashes on request paths (for example, `example.com/page/` vs. `example.com/page`) is often something that developers wish to control for cosmetic reasons. Additionally, it can impact SEO because search engines often treat URLs with and without trailing slashes as different, separate pages. This distinction can lead to duplicate content issues, indexing problems, and overall confusion about the correct canonical version of a page.
 
@@ -39,6 +39,12 @@ Take the following directory structure:
 
 
 
+## Case-sensitive path matching
+
+Workers matches deployed static asset paths case-sensitively. For example, `/images/logo.png` does not match `/Images/Logo.png`. With `auto-trailing-slash`, `/file` can match `file.html`, but `/File` cannot. Requests with no match follow your [routing configuration](https://developers.cloudflare.com/workers/static-assets/#routing-behavior).
+
+Static Assets does not have a setting to ignore case. To support alternate URLs, add explicit redirects in your [`_redirects` file](https://developers.cloudflare.com/workers/static-assets/redirects/) for requests that reach Static Assets. If your Worker handles those requests, return the redirects from your Worker code instead.
+
 ## Automatic trailing slashes (default)
 
 This will usually give you the desired behavior automatically: individual files (e.g. `foo.html`) will be served _without_ a trailing slash and folder index files (e.g. `foo/index.html`) will be served _with_ a trailing slash.
@@ -47,7 +53,7 @@ This will usually give you the desired behavior automatically: individual files 
     {
     	"name": "my-worker",
     	// Set this to today's date
-    	"compatibility_date": "2026-10-08",
+    	"compatibility_date": "2026-12-01",
     	"assets": {
     		"directory": "./dist/",
     		"html_handling": "auto-trailing-slash"
@@ -57,7 +63,7 @@ This will usually give you the desired behavior automatically: individual files 
     
     name = "my-worker"
     # Set this to today's date
-    compatibility_date = "2026-10-08"
+    compatibility_date = "2026-12-01"
     
     [assets]
     directory = "./dist/"
@@ -86,7 +92,7 @@ Alternatively, you can force trailing slashes (`force-trailing-slash`).
     {
     	"name": "my-worker",
     	// Set this to today's date
-    	"compatibility_date": "2026-10-08",
+    	"compatibility_date": "2026-12-01",
     	"assets": {
     		"directory": "./dist/",
     		"html_handling": "force-trailing-slash"
@@ -96,7 +102,7 @@ Alternatively, you can force trailing slashes (`force-trailing-slash`).
     
     name = "my-worker"
     # Set this to today's date
-    compatibility_date = "2026-10-08"
+    compatibility_date = "2026-12-01"
     
     [assets]
     directory = "./dist/"
@@ -125,7 +131,7 @@ Or you can drop trailing slashes (`drop-trailing-slash`).
     {
     	"name": "my-worker",
     	// Set this to today's date
-    	"compatibility_date": "2026-10-08",
+    	"compatibility_date": "2026-12-01",
     	"assets": {
     		"directory": "./dist/",
     		"html_handling": "drop-trailing-slash"
@@ -135,7 +141,7 @@ Or you can drop trailing slashes (`drop-trailing-slash`).
     
     name = "my-worker"
     # Set this to today's date
-    compatibility_date = "2026-10-08"
+    compatibility_date = "2026-12-01"
     
     [assets]
     directory = "./dist/"
@@ -164,7 +170,7 @@ Alternatively, if you have bespoke needs, you can disable the built-in HTML hand
     {
     	"name": "my-worker",
     	// Set this to today's date
-    	"compatibility_date": "2026-10-08",
+    	"compatibility_date": "2026-12-01",
     	"assets": {
     		"directory": "./dist/",
     		"html_handling": "none"
@@ -174,7 +180,7 @@ Alternatively, if you have bespoke needs, you can disable the built-in HTML hand
     
     name = "my-worker"
     # Set this to today's date
-    compatibility_date = "2026-10-08"
+    compatibility_date = "2026-12-01"
     
     [assets]
     directory = "./dist/"
@@ -195,7 +201,7 @@ Incoming Request | Response | Asset Served
 /folder/index | Depends on `not_found_handling` | Depends on `not_found_handling`  
 /folder/index.html | 200 | /dist/folder/index.html  
   
-[PreviousGradual rollouts ↗︎](https://developers.cloudflare.com/workers/versions-and-deployments/gradual-deployments/version-affinity/#static-assets)[NextServing a subdirectory](https://developers.cloudflare.com/workers/static-assets/routing/advanced/serving-a-subdirectory/)
+[PreviousDeployments and version skew ↗︎](https://developers.cloudflare.com/workers/versions-and-deployments/version-skew/)[NextServing a subdirectory](https://developers.cloudflare.com/workers/static-assets/routing/advanced/serving-a-subdirectory/)
 
 Was this helpful?
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/docs-for-agents/
 title: Docs for agents \u00b7 Docs for agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:11:05.269799+00:00
+fetched_at: 2026-12-01T18:53:55.471581+00:00
 ---
 
 # Docs for agents · Docs for agents docs
@@ -16,7 +16,7 @@ fetched_at: 2026-10-08T07:11:05.269799+00:00
 
 # Docs for agents
 
-Last updated Sep 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/docs-for-agents/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewQuick startConcepts Agent skills Model Context Protocol (MCP) Command-line tools Model flexibility Context approachesSet up your agentMarkdown documentation for LLMs Copy from the current page Append /index.md to the URL Send an Accept: text/markdown header Site-wide endpoints Per-product endpointsOpenAPI specification
 
@@ -39,6 +39,10 @@ Install skills and MCP servers for your specific AI tool.
 ### Extract documentation in agent-friendly format
 
 Minimize token usage while improving the accuracy of your agent's responses.
+
+### [Send feedback to Cloudflare](https://developers.cloudflare.com/cf/agent-feedback/#review-an-existing-project)
+
+Ask your coding agent to review a project and report Cloudflare blockers and workarounds.
 
 ## Concepts
 

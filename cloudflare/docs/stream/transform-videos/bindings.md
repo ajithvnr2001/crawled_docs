@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/stream/transform-videos/bindings/
 title: Bind to Workers API \u00b7 Cloudflare Stream docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:15:49.853246+00:00
+fetched_at: 2026-12-01T18:53:43.338870+00:00
 ---
 
 # Bind to Workers API · Cloudflare Stream docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:15:49.853246+00:00
 
 # Bind to Workers API
 
-Last updated Sep 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/stream/transform-videos/bindings/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSetupMethods .input() .transform() (optional) .output() Result methodsExamples Generate an optimized video clip Extract a still frame Extract audio Store transformed output in R2Error handlingCachingBillingLocal development
 
@@ -332,7 +332,7 @@ Refer to Stream's [Pricing](https://developers.cloudflare.com/stream/pricing/) i
 
 The Media Transformations API is available _in remote mode_ for local development through [Wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/), the command-line interface for Workers. Transformations operations will be performed using a remote resource and are subject to usage charges beyond the included free tier.
 
-To enable usage in local development, add `remote` to the binding configuration:
+To make remote usage explicit and suppress the Wrangler warning, set `remote: true` on the binding:
     
     
     {
@@ -355,7 +355,7 @@ Then run:
 
 Note
 
-The Media Transformation binding does not support local simulation. If `remote = true` is not specified, the binding will produce an error during local development.
+The Media Transformations binding uses a remote resource even if you omit `remote`. Wrangler rejects `remote: false` because the binding has no local simulation.
 
 [PreviousOverview](https://developers.cloudflare.com/stream/transform-videos/)[NextDefine source origin](https://developers.cloudflare.com/stream/transform-videos/sources/)
 
