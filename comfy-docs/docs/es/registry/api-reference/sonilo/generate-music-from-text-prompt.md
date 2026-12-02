@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/registry/api-reference/sonilo/generate-music-from-text-prompt/
 title: Generate music from text prompt - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T20:02:43.700312+00:00
+fetched_at: 2026-12-02T04:06:57.923285+00:00
 ---
 
 # Generate music from text prompt - ComfyUI

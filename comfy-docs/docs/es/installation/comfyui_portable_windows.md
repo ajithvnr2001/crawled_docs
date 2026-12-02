@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/installation/comfyui_portable_windows/
 title: ComfyUI Portable para Windows - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-29T16:04:47.437663+00:00
+fetched_at: 2026-12-02T04:06:54.079430+00:00
 ---
 
 # ComfyUI Portable para Windows - ComfyUI
@@ -26,13 +26,13 @@ Volver arriba
 
 
 
-Local (autoalojado)
+Portátil (autoalojado)
 
 # ComfyUI Portable para Windows
 
 Copiar páginaCopiar página
 
-Descarga y ejecuta ComfyUI Portable en Windows: paquete independiente con Python y CUDA para GPU NVIDIA. Extrae el archivo y ejecútalo.
+Descarga, extrae y ejecuta ComfyUI Portable en Windows, para usuarios avanzados que quieren los últimos commits. ¿Nuevo en ComfyUI? Instala Comfy Desktop.
 
 Copiar páginaCopiar página
 
@@ -371,4 +371,4 @@ SíNo
 
 [Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/installation/comfyui_portable_windows.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/installation/comfyui_portable_windows)
 
-[FAQ](https://docs.comfy.org/es/installation/desktop/faq)[Manual (local)](https://docs.comfy.org/es/installation/manual_install)
+[Comfy Cloud](https://docs.comfy.org/es/get_started/cloud)[Portátil (Local)](https://docs.comfy.org/es/installation/comfyui_portable_windows)

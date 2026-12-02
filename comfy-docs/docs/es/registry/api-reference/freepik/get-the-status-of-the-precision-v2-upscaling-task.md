@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/registry/api-reference/freepik/get-the-status-of-the-precision-v2-upscaling-task/
 title: Get the status of the Precision V2 upscaling task - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T20:02:44.621151+00:00
+fetched_at: 2026-12-02T04:06:58.256296+00:00
 ---
 
 # Get the status of the Precision V2 upscaling task - ComfyUI

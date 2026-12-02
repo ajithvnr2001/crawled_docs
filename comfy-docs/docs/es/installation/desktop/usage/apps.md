@@ -1,0 +1,189 @@
+---
+url: https://docs.comfy.org/es/installation/desktop/usage/apps/
+title: Aplicaciones de Comfy Desktop: ejecuta herramientas predise\u00f1adas - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-12-02T04:06:53.897157+00:00
+---
+
+# Aplicaciones de Comfy Desktop: ejecuta herramientas prediseñadas - ComfyUI
+
+> Source: https://docs.comfy.org/es/installation/desktop/usage/apps/
+
+## En esta página
+
+Volver arriba
+
+  * Buscar una aplicación
+  * Ejecutar una aplicación
+  * Cambiar o abandonar una aplicación
+  * Dónde se ejecutan las aplicaciones
+  * Créditos
+  * Abrir el flujo de trabajo de una aplicación en ComfyUI
+  * Guardar y ver resultados
+  * Solicitar una aplicación
+  * Solucionar problemas
+
+
+
+Guía de uso
+
+# Aplicaciones de Comfy Desktop: ejecuta herramientas prediseñadas
+
+Copiar páginaCopiar página
+
+Encuentra y abre aplicaciones listas en Comfy Desktop, ejecútalas en Comfy Cloud o local, abre sus flujos de trabajo en ComfyUI y mira cuándo gastan créditos.
+
+Copiar páginaCopiar página
+
+Una aplicación en Comfy Desktop es una herramienta lista para usar creada por Comfy. Cada aplicación realiza una sola tarea mediante una interfaz simple: agregas tu imagen, video o texto y la ejecutas, sin necesidad de crear un flujo de trabajo. Las aplicaciones se abren dentro de Comfy Desktop y se ejecutan en Comfy Cloud o en tu propia GPU. ![Página Apps de Comfy Desktop, numerada: 1 el cuadro Search apps arriba a la derecha, 2 una tarjeta de aplicación con su etiqueta BETA, nombre y descripción, 3 la tarjeta Missing an app? con Ask for an app](https://mintcdn.com/dripart/9B5KNlbcvxyUwmr7/images/desktop/usage/comfy-desktop-apps-page.png?fit=max&auto=format&n=9B5KNlbcvxyUwmr7&q=85&s=09a73d4976345c2671c47db5fbca54a2)
+
+  1. **Search apps** : filtra las tarjetas por el nombre y la descripción de la aplicación.
+  2. **Tarjeta de aplicación** : el nombre de la aplicación y lo que hace. La etiqueta **BETA** marca una aplicación en vista previa. Haz clic en la tarjeta para abrir la aplicación.
+  3. **Missing an app?** : abre **Ask for an app** , donde pides una aplicación que Comfy aún no ha creado. Consulta Solicitar una aplicación.
+
+
+
+Aplicación| Qué hace  
+---|---  
+**Eliminar fondo**|  Crea recortes limpios a partir de cualquier imagen o video.  
+**SDR a HDR**|  Lleva imágenes estándar al alto rango dinámico.  
+**Anuncios de producto**|  Convierte una foto de producto en visuales listos para anuncios.  
+**Extender imagen**|  Hace outpainting más allá del marco original.  
+**Intercambio de personaje**|  Reemplaza un personaje en una escena.  
+**Intercambio de producto**|  Reemplaza un producto en una escena.  
+  
+Las aplicaciones de Desktop no son la pestaña **Apps** dentro de ComfyUI, que lista tus propios flujos de trabajo de aplicación guardados, ni el [modo aplicación](https://docs.comfy.org/es/interface/app-mode). Consulta [la pestaña Apps de ComfyUI](https://docs.comfy.org/es/interface/apps).
+
+## Buscar una aplicación
+
+Abre la página **Apps** de una de estas formas:
+
+  * En la **barra lateral** , haz clic en **Apps**.
+  * En **Home** , haz clic en **See all apps** debajo de la fila de aplicaciones.
+
+![Página Apps de Comfy Desktop con la barra lateral numerada: 1 Home, 2 Apps, 3 Assets, 4 Builds, 5 Comfy Cloud, y Apps marcado como seleccionado](https://mintcdn.com/dripart/9B5KNlbcvxyUwmr7/images/desktop/usage/comfy-desktop-apps-sidebar.png?fit=max&auto=format&n=9B5KNlbcvxyUwmr7&q=85&s=f431ca3e91ee8a61ca2e0c7d9030768f)
+
+  1. **Home** : la página con la que abre Comfy Desktop.
+  2. **Apps** : la página Apps, marcada como seleccionada mientras estás en ella.
+  3. **Assets** : lo que generaron tus compilaciones y Comfy Cloud.
+  4. **Builds** : tus compilaciones, con el botón más (**+**) para crear una.
+  5. **Comfy Cloud** : la compilación de Cloud, que ejecuta una aplicación cuando eliges **Comfy Cloud**.
+
+Cada aplicación es una tarjeta con su nombre. Mantén el puntero sobre una tarjeta para leer qué hace la aplicación. Para encontrar una aplicación, escribe en **Search apps** en la parte superior derecha. La búsqueda coincide con el nombre y la descripción de una aplicación. La página no tiene categorías ni filtros. En **Home** , la fila de aplicaciones gira cuando haces clic en una tarjeta de cualquiera de los lados. Haz clic en la tarjeta del centro para abrir esa aplicación.
+
+## Ejecutar una aplicación
+
+  1. Haz clic en la tarjeta de una aplicación. La aplicación se abre en la ventana de Comfy Desktop, junto a la **barra lateral**.
+  2. En el panel de la izquierda, agrega tu entrada. Haz clic en **Ejemplos** para empezar desde un ejemplo, o importa tu propia imagen o video. Algunas aplicaciones también te piden un prompt o un modelo.
+  3. Haz clic en **Elige dónde ejecutar** y luego selecciona **Comfy Cloud** o **Esta computadora**. Consulta Dónde se ejecutan las aplicaciones.
+  4. Haz clic en el botón en la parte inferior del panel. Su nombre depende de la aplicación, por ejemplo **Generar** o **Eliminar fondo**.
+
+La pestaña **Ejemplos** de la derecha muestra resultados de muestra de la aplicación. Haz clic en **Crear** para ver tus propios resultados. ![Aplicación Remove Background en Comfy Desktop, numerada: 1 All apps y el nombre de la aplicación, 2 el campo Your image or video, 3 Import image or video, 4 Choose where to run, 5 el botón Remove background, 6 la pestaña Examples con recortes de ejemplo](https://mintcdn.com/dripart/9B5KNlbcvxyUwmr7/images/desktop/usage/comfy-desktop-remove-background-app.png?fit=max&auto=format&n=9B5KNlbcvxyUwmr7&q=85&s=4976ff0ee446a1d485fff7c69004c44f)
+
+  1. **All apps** : vuelve a la lista de Apps, con el nombre de la aplicación al lado.
+  2. **Your image or video** : el campo de entrada. **Examples** junto a él carga una muestra.
+  3. **Import image or video** : elige una imagen o un video de tu computadora.
+  4. **Choose where to run** : envía la ejecución a Comfy Cloud o a este equipo.
+  5. **Remove background** : ejecuta la aplicación.
+  6. **Examples** : recortes de ejemplo a la derecha, cada uno con un botón **Use**. **Create** muestra tus propios resultados.
+
+Una aplicación con más entradas, como **Character Swap** , toma una imagen de personaje, un video, un prompt, un modelo y un ajuste de calidad: ![Aplicación Character Swap en Comfy Desktop, numerada: 1 Your character, 2 Your video, 3 Prompt, 4 Model, 5 Quality, 6 Choose where to run, 7 Generate, 8 la pestaña Examples con ejemplos de antes y después](https://mintcdn.com/dripart/9B5KNlbcvxyUwmr7/images/desktop/usage/comfy-desktop-character-swap.png?fit=max&auto=format&n=9B5KNlbcvxyUwmr7&q=85&s=68c0a69ce345efebaf9f4e04798c1e61)
+
+  1. **Your character** : hasta tres fotos de la persona que quieres poner en el clip.
+  2. **Your video** : el clip en el que se cambia a la persona.
+  3. **Prompt** : lo que debe mostrar el resultado.
+  4. **Model** : el modelo que ejecuta la aplicación.
+  5. **Quality** : la resolución del resultado.
+  6. **Choose where to run** : Comfy Cloud o este equipo.
+  7. **Generate** : ejecuta la aplicación.
+  8. **Examples** : ejemplos de antes y después a la derecha, cada uno con un botón **Use**. **Create** muestra tus propios resultados.
+
+
+
+## Cambiar o abandonar una aplicación
+
+  * Haz clic en **All apps** en la parte superior izquierda de la aplicación, o en **Apps** en la **barra lateral** , para volver a la lista.
+  * Mientras una aplicación está abierta, su nombre aparece debajo de **Apps** en la **barra lateral**. Haz clic en el nombre para volver a la aplicación donde la dejaste.
+
+Una ventana contiene una aplicación a la vez. Abrir otra aplicación reemplaza la que está abierta. Los enlaces que llevan fuera de la aplicación se abren en tu navegador.
+
+## Dónde se ejecutan las aplicaciones
+
+**Choose where to run** ofrece dos ubicaciones: ![Menú Choose where to run abierto sobre el botón Generate, numerado: 1 Comfy Cloud con Runs on Comfy's cloud GPUs, 2 This computer con Runs on your own GPU](https://mintcdn.com/dripart/9B5KNlbcvxyUwmr7/images/desktop/usage/comfy-desktop-apps-where-to-run.png?fit=max&auto=format&n=9B5KNlbcvxyUwmr7&q=85&s=3e7d93c0e73313de7ebe742ca98f7ec7)
+
+  1. **Comfy Cloud** : la aplicación se ejecuta en las GPU en la nube de Comfy. Requiere tu cuenta de Comfy, y la aplicación te pide que inicies sesión si aún no lo has hecho. Consulta [Inicia sesión y abre Comfy Cloud](https://docs.comfy.org/es/installation/desktop/overview#iniciar-sesi%C3%B3n-y-abrir-comfy-cloud).
+  2. **This computer** : la aplicación se ejecuta en tu propia GPU, usando una de tus compilaciones locales. Comfy Desktop elige la compilación que solicita la aplicación; si no, una compilación en ejecución; si no, la compilación que usaste por última vez, y omite las compilaciones anteriores a la versión de ComfyUI que necesita la aplicación. Inicia esa compilación en segundo plano sin una ventana de ComfyUI. Una compilación que se inició solo para una aplicación se detiene después de 10 minutos sin actividad.
+
+Las aplicaciones no se ejecutan en compilaciones remotas ni en compilaciones de Desktop clásico. Para agregar una compilación local, consulta [Compilaciones](https://docs.comfy.org/es/installation/desktop/usage/instance-management#instalar-una-compilaci%C3%B3n-nueva).
+
+## Créditos
+
+Explorar y abrir aplicaciones es gratis. Lo que cuesta una ejecución depende de los modelos que use la aplicación y de dónde se ejecute:
+
+  * Una aplicación basada en modelos abiertos es gratis de ejecutar en tu propia GPU.
+  * Una aplicación que usa modelos de socios consume Comfy Credits, sin importar dónde se ejecute.
+  * Una ejecución en Comfy Cloud consume Comfy Credits, igual que cualquier otra ejecución en Comfy Cloud.
+
+Tu saldo de **Credits** en la parte inferior de la **barra lateral** se actualiza cuando cierras una aplicación. Para conocer los planes y precios, consulta [Comfy Cloud](https://docs.comfy.org/es/get_started/cloud).
+
+## Abrir el flujo de trabajo de una aplicación en ComfyUI
+
+Una aplicación puede abrir en ComfyUI el flujo de trabajo que tiene detrás, para que puedas modificarlo tú mismo. Usa el control propio de la aplicación para hacerlo. Comfy Desktop inicia la compilación si no está en ejecución, abre su ventana de ComfyUI y carga allí el flujo de trabajo. El flujo de trabajo se abre en Comfy Cloud o en una compilación local, según dónde se haya ejecutado la aplicación.
+
+## Guardar y ver resultados
+
+Cuando una aplicación muestra un resultado, Comfy Desktop lo abre en un visor:
+
+  * **Download** guarda una copia cuando el archivo todavía no está en esta computadora.
+  * **Show in Finder** , **Show in Explorer** o **Show in folder** abren la carpeta del archivo cuando este está en esta computadora.
+  * **Open workflow** abre el flujo de trabajo que generó el archivo.
+  * **View in Assets** abre un resultado de Comfy Cloud en la página [Recursos](https://docs.comfy.org/es/installation/desktop/usage/assets).
+
+Cuando una aplicación que se ejecuta en esta computadora necesita un modelo, la descarga aparece en la bandeja de [Descargas](https://docs.comfy.org/es/installation/desktop/usage/downloads). Comfy Desktop solo descarga modelos `.safetensors` desde Hugging Face para las aplicaciones.
+
+## Solicitar una aplicación
+
+La última tarjeta de la página **Apps** dice **¿Te falta una aplicación?**
+
+  1. Haz clic en **Ask for an app**.
+  2. En **What app do you want?** , describe la aplicación en un máximo de 500 caracteres.
+  3. Haz clic en **Send**.
+
+El cuadro de diálogo muestra **Gracias. Recibimos tu solicitud.** Tu solicitud ayuda a decidir qué aplicaciones creará Comfy a continuación.
+
+## Solucionar problemas
+
+Las aplicaciones no aparecen en la barra lateral
+
+Las aplicaciones aún no están disponibles en tu Comfy Desktop. Comfy las habilita y no hay ninguna configuración para ellas. En su lugar, **Home** muestra flujos de trabajo de ejemplo.
+
+Las aplicaciones no se cargaron
+
+La página **Apps** muestra **Apps didn’t load** , o **Home** muestra **Apps couldn’t be loaded. Check your connection and try again.** Revisa tu conexión a internet y luego haz clic en **Try again**.
+
+Una aplicación no se cargó
+
+La aplicación muestra **didn’t load** y **Check your internet connection, then try again.** Haz clic en **Try again** , o haz clic en **All apps** para volver a la lista.
+
+Una aplicación no puede ejecutarse en esta computadora
+
+La aplicación muestra uno de estos mensajes:
+
+  * **Add a local build in Comfy Desktop to run apps on this computer.** [Instala una compilación](https://docs.comfy.org/es/installation/desktop/usage/instance-management#instalar-una-compilaci%C3%B3n-nueva), o ejecuta la aplicación en Comfy Cloud.
+  * **This app needs ComfyUI or newer. Update a local build in Comfy Desktop.** [Actualiza ComfyUI](https://docs.comfy.org/es/installation/desktop/usage/build-management#actualizar-comfyui) en una compilación.
+  * **is still installing. Try again once it finishes.** Espera a que termine la instalación en **Home** y luego ejecuta la aplicación de nuevo.
+  * **Comfy Desktop could not start .** Consulta [Solucionar una compilación que falla](https://docs.comfy.org/es/installation/desktop/usage/build-troubleshooting#corregir-un-build-que-falla).
+
+
+
+La búsqueda no encuentra nada
+
+La página muestra **Nothing matches**. Prueba con otra palabra o haz clic en **Clear search**. Para pedir una aplicación que aún no existe, haz clic en **Ask for an app**.
+
+¿Esta página le ayudó?
+
+SíNo
+
+[Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/installation/desktop/usage/apps.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/installation/desktop/usage/apps)
+
+[Corregir un build](https://docs.comfy.org/es/installation/desktop/usage/build-troubleshooting)[Recursos](https://docs.comfy.org/es/installation/desktop/usage/assets)

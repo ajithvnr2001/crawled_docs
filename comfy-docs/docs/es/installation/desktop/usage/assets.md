@@ -1,0 +1,146 @@
+---
+url: https://docs.comfy.org/es/installation/desktop/usage/assets/
+title: Recursos de Comfy Desktop: explora tus archivos generados - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-12-02T04:06:53.853910+00:00
+---
+
+# Recursos de Comfy Desktop: explora tus archivos generados - ComfyUI
+
+> Source: https://docs.comfy.org/es/installation/desktop/usage/assets/
+
+## En esta página
+
+Volver arriba
+
+  * Elegir dónde buscar
+  * Buscar un archivo
+  * Cambiar la vista
+  * Obtener una vista previa de un archivo
+  * Realizar acciones en un archivo
+  * Abrir el flujo de trabajo que creó un archivo
+  * Descargar desde Comfy Cloud
+  * Dónde se guardan los archivos
+  * Solucionar problemas
+
+
+
+Guía de uso
+
+# Recursos de Comfy Desktop: explora tus archivos generados
+
+Copiar páginaCopiar página
+
+Explora imágenes, video, audio y salidas 3D de Comfy Cloud y tus compilaciones locales en Comfy Desktop, y ábrelas, cópialas, descárgalas o elimínalas.
+
+Copiar páginaCopiar página
+
+La página **Recursos** de Comfy Desktop muestra los archivos que generaron tus compilaciones y Comfy Cloud: imágenes, video, audio y modelos 3D. Muestra una ubicación a la vez, como Comfy Cloud o la carpeta de salida de una compilación. Para abrirla, haz clic en **Recursos** en la **barra lateral**.
+
+Esta es una página propia de Comfy Desktop. Dentro de una instancia de ComfyUI en ejecución, el panel **Recursos** es una galería separada para esa compilación. Consulta [Recursos en ComfyUI](https://docs.comfy.org/es/interface/assets).
+
+## Elegir dónde buscar
+
+El menú en la parte superior izquierda de la página elige el lugar cuyos archivos ves. Tiene dos grupos:
+
+  * **Comfy Cloud** : tus salidas de Comfy Cloud. Debes haber iniciado sesión. El menú muestra el nombre de tu espacio de trabajo debajo.
+  * **Esta computadora** : **Shared folder** , la carpeta compartida de salidas que tus compilaciones locales usan de forma predeterminada, y cada compilación local que guarda en su propia carpeta de salidas. El menú muestra la ruta de cada carpeta. Haz clic en el botón de carpeta junto a un lugar para abrirlo en Finder o Explorer.
+
+Recursos enumera los lugares del espacio de trabajo seleccionado en la **barra lateral**. Las compilaciones remotas no aparecen en la lista. Cuando **Auto-download outputs** está activado en una compilación remota, sus salidas aparecen en la carpeta a la que se descargan. Consulta [Configurar las opciones de salida para compilaciones remotas y de Comfy Cloud](https://docs.comfy.org/es/installation/desktop/usage/build-folders#definir-las-opciones-de-salida-para-las-compilaciones-remotas-y-de-comfy-cloud).
+
+## Buscar un archivo
+
+  * **Tipo** : **Todos** , **Imágenes** , **Videos** , **3D** o **Audio**.
+  * **Buscar por nombre…** : encuentra los archivos cuyo nombre contiene lo que escribes.
+  * **Actualizar recursos** : vuelve a cargar la lista. Haz clic después de que una ejecución guarde archivos nuevos.
+
+En Comfy Cloud, un filtro de tipo revisa tus 50,000 salidas más recientes en el orden de clasificación actual, y la página lo indica debajo de la lista.
+
+## Cambiar la vista
+
+Haz clic en **View options** para configurar:
+
+  * **Diseño** : **Masonry** o **Cuadrícula**.
+  * **Ordenar por** : **Más recientes primero** o **Más antiguos primero**.
+  * **Mostrar** : **Nombre del archivo** y **Detalles** debajo de cada archivo.
+
+Comfy Desktop recuerda estas opciones. En la parte inferior de la página, desplázate entre páginas y elige cuántos archivos se muestran por página: 50, 100 o 200.
+
+## Obtener una vista previa de un archivo
+
+Haz clic en un archivo para abrirlo en el visor. El visor muestra el archivo en grande, con su tipo, la fecha **Created** , el tamaño y las dimensiones. Para un archivo en esta computadora, también muestra **Saved in** con la carpeta.
+
+  * Presiona las teclas de flecha izquierda y derecha para ir al archivo anterior o al siguiente.
+  * Para una imagen, elige **Fit** o un nivel de zoom.
+  * Un modelo 3D de hasta 100 MB se abre en una vista 3D. Para un modelo más grande, el visor muestra **No se puede mostrar este modelo 3D. Descárgalo para abrirlo en una aplicación de 3D.**
+  * **Tags** muestra las etiquetas del archivo. Puedes editar las etiquetas en ComfyUI.
+
+
+
+## Realizar acciones en un archivo
+
+Mantén el puntero sobre un archivo para ver su acción principal, o haz clic en **Más acciones** (**⋯**) o haz clic derecho en él para ver el resto:
+
+Acción| Dónde| Qué hace  
+---|---|---  
+**Abrir**|  Imágenes, video y audio de este equipo| Abre el archivo en su aplicación predeterminada.  
+**Mostrar en Finder** , **Mostrar en el Explorador** o **Mostrar en la carpeta**|  Archivos de este equipo| Abre la carpeta del archivo. El nombre depende de tu sistema operativo.  
+**Descargar**|  Comfy Cloud| Guarda una copia en este equipo. Consulta Descargar desde Comfy Cloud.  
+**Copiar**|  Imágenes| Copia la imagen al portapapeles.  
+**Eliminar**|  Archivos de este equipo| Pregunta **¿Eliminar ?** y luego mueve el archivo a la papelera, o a la Papelera de reciclaje en Windows.  
+  
+Puedes realizar acciones en un solo archivo a la vez. No puedes eliminar archivos de Comfy Cloud desde Comfy Desktop.
+
+## Abrir el flujo de trabajo que creó un archivo
+
+Cuando un archivo de imagen, video o audio contiene el flujo de trabajo que lo creó, el visor muestra **Open workflow**.
+
+  * Para un archivo de Comfy Cloud, el flujo de trabajo se abre en Comfy Cloud.
+  * Para un archivo en esta computadora, el flujo de trabajo se abre en la compilación cuya carpeta contiene el archivo. Cuando varias compilaciones comparten la carpeta, elige la compilación en **Open in**.
+
+Comfy Desktop inicia la compilación si no está en ejecución. Si el flujo de trabajo no se abre, la página muestra **Couldn’t open workflow**.
+
+## Descargar desde Comfy Cloud
+
+  1. Selecciona **Comfy Cloud** en el menú de la parte superior izquierda.
+  2. Pasa el puntero sobre un archivo y luego haz clic en **Download**.
+  3. Elige una carpeta. El cuadro de diálogo de guardado se abre en la carpeta donde guardaste por última vez, o en tu carpeta Descargas.
+
+La descarga aparece en la bandeja de [Descargas](https://docs.comfy.org/es/installation/desktop/usage/downloads).
+
+## Dónde se guardan los archivos
+
+  * **Esta computadora** : las salidas van a la carpeta de salidas compartida o a la carpeta de salidas propia de una build. Configura la carpeta compartida en [Configuraciones de Escritorio](https://docs.comfy.org/es/installation/desktop/usage/settings) y la carpeta de una build en su [pestaña Carpetas](https://docs.comfy.org/es/installation/desktop/usage/build-folders#elegir-qu%C3%A9-carpetas-usa-la-compilaci%C3%B3n).
+  * **Comfy Cloud** : las salidas permanecen en Comfy Cloud hasta que las descargues.
+
+
+
+## Solucionar problemas
+
+Aún no hay recursos
+
+El lugar seleccionado todavía no tiene archivos. Ejecuta un flujo de trabajo en una compilación, o una [aplicación](https://docs.comfy.org/es/installation/desktop/usage/apps), y luego haz clic en **Refresh assets**.
+
+No hay recursos coincidentes
+
+El tipo o la búsqueda oculta todos los archivos. Elige **All** o limpia **Search by name…**.
+
+Inicia sesión para ver tus recursos
+
+**Comfy Cloud** está seleccionado y no has iniciado sesión. Haz clic en **Log in to Comfy Cloud**.
+
+Este espacio de trabajo no tiene una compilación de Comfy Cloud
+
+El espacio de trabajo seleccionado en la **barra lateral** no tiene una compilación de Comfy Cloud. Reinicia Comfy Desktop para volver a agregar Comfy Cloud.
+
+No se pudieron cargar los recursos
+
+Comfy Desktop no pudo leer la lista. Para Comfy Cloud, revisa tu conexión a internet. Luego haz clic en **Refresh assets**.
+
+¿Esta página le ayudó?
+
+SíNo
+
+[Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/installation/desktop/usage/assets.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/installation/desktop/usage/assets)
+
+[Aplicaciones](https://docs.comfy.org/es/installation/desktop/usage/apps)[Espacios de trabajo y builds](https://docs.comfy.org/es/installation/desktop/usage/workspaces-and-builds)

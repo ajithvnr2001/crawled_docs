@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/reference/
 title: Comfy Router API reference - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T17:36:35.208165+00:00
+fetched_at: 2026-12-02T04:06:53.588983+00:00
 ---
 
 # Comfy Router API reference - ComfyUI
@@ -266,6 +266,12 @@ reject_unknown_fields
 boolean
 
 Opt in to refusing a top-level request-body field this model’s input schema does not declare, rather than accepting it; nested fields are not checked, and nothing is refused for a model whose schema allows undeclared fields or has no authored schema, or on a queued submit sent with `strict_mode=true`.Default: False
+
+persist_outputs
+
+boolean
+
+Not supported on synchronous calls; to save outputs to your Comfy Cloud workspace assets, send `persist_outputs=true` on the queued submit, `POST /v2/models/{provider}/{model}/requests`.Default: False
 
 **Request body** `application/json` — `RouterModelInput` (required) The partner model’s native JSON input. Without `model_provider` this body is the model’s own native schema, and the caller’s `strict_mode` changes nothing when the model’s own provider serves the call; when Comfy Router itself routes such a call to another provider, Router translates the body for that provider and how `strict_mode` applies there is not part of this contract. With `model_provider` selecting an alternate provider and `strict_mode=false` (the default), the body is translated into that provider’s real schema before it is sent - any native field that cannot be expressed exactly is dropped and disclosed via the response’s `X-Comfy-Router-Dropped-Params` header, never silently. With `model_provider` selecting an alternate provider and `strict_mode=true` no translation runs: the body must already be that alternate provider’s own real schema, not this model’s native one (see `strict_mode`), and is forwarded unchanged. The body’s own fields also select which operation Router runs on a model that supports more than one: for an editable image model, including an input image switches it from text-to-image to the image-to-image (edit) operation, which may be metered on its own rate; for a Seedance video model, `content[].role` selects the operation (a first-frame image selects image-to-video, a reference image or clip selects reference-to-video). When the model’s own provider serves the call, Seedance billing follows the media kinds in `content`, not the roles: a request with any video input bills as video-to-video, otherwise one with any image bills as image-to-video, otherwise text-to-video, except that a final render from a `draft_task` item bills as the operation of the Draft it renders; some models charge the same rate for text-to-video and image-to-video. With `model_provider` selecting an alternate provider, or when Comfy Router serves the call on another provider, each conditioned operation may be metered on that provider’s own rate. **Responses**
 
@@ -561,6 +567,12 @@ boolean
 
 Opt in to refusing a top-level request-body field this model’s input schema does not declare, rather than accepting it; nested fields are not checked, and nothing is refused for a model whose schema allows undeclared fields or has no authored schema, or on a queued submit sent with `strict_mode=true`.Default: False
 
+persist_outputs
+
+boolean
+
+Asks Comfy to save this request’s finished output into your Comfy Cloud workspace, where it is kept like any other workspace asset instead of expiring with the result’s links.Default: False
+
 **Request body** `application/json` — `RouterModelInput` (required) The partner model’s native JSON input, identical to the body the synchronous route accepts for this model, and it selects the operation and is metered the same way: the body’s own fields choose which operation Router runs on a model that supports more than one (an input image switches an editable image model to image-to-image, which may be metered on its own rate; a Seedance first-frame image selects image-to-video and a reference image or clip selects reference-to-video). When the model’s own provider serves the call a Seedance request bills by the media kinds in `content`, not the roles: any video input bills as video-to-video, otherwise any image bills as image-to-video, otherwise text-to-video, except that a final render from a `draft_task` item bills as the operation of the Draft it renders, with some models charging the same rate for text-to-video and image-to-video; with `model_provider` selecting an alternate provider, or when Comfy Router serves the call on another provider, each conditioned operation may be metered on that provider’s own rate. The same provider-selection contract applies at dispatch: without `model_provider`, or with `model_provider` and `strict_mode=false` (the default), the body is the model’s native document and is validated against the model’s own input schema before the run is admitted, so a body the model would reject is a `422` here rather than a queued request that fails minutes later - a non-strict alternate-provider body is additionally translated into that provider’s real schema at dispatch. With `strict_mode=true` the body must already be the alternate provider’s own schema and is forwarded unchanged: native-schema validation is skipped, exactly as on the synchronous route (see `model_provider` and `strict_mode`). **Responses**
 
 201
@@ -729,7 +741,7 @@ default
 
 RouterErrorResponse
 
-A Router request-level failure - the request never reached the model, or failed for a reason the model itself did not report.Body: `RouterErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+A Router request-level failure, or the stored terminal failure of a queued request.Body: `RouterErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`, `X-Comfy-Refusal-Subject`
 
 ### `PUT /v2/models/{provider}/{model}/requests/{request_id}/cancel`
 
@@ -913,7 +925,8 @@ Raised for a request Router accepted and then could not complete.
 `budget_exceeded`| A hard spend cap has been reached.  
 `model_not_found`| The `{provider}/{model}` ID names no model Router can run: an unknown provider, an unenrolled id, one the catalog has retired past its sunset date, or a catalogued ID the provider does not currently serve for Comfy.  
 `byok_credential_rejected`| The provider rejected the key supplied for this call.  
-`no_output`| The model finished without producing the image it was asked for and named no content policy for it, so the request is retryable.  
+`no_output`| The model finished without producing the image it was asked for and named no content policy for it, so the request is retryable, and `detail` says whether a retry with the same `Idempotency-Key` runs it again.  
+`persist_outputs_forbidden`| A queued submit asked for `persist_outputs=true` from a workspace that has zero data retention enabled.  
   
 ### Transport-level buckets
 
@@ -1133,7 +1146,7 @@ The models Router cannot yet price before a run are listed in [models without a 
 
 Limits of the estimate. A `200` figure is not a promise that the run is accepted, or that it is charged exactly that:
 
-  * `/estimate` takes no `strict_mode` or `reject_unknown_fields`, so it checks the model’s native contract only: a body a `strict_mode=true` run accepts in the alternate provider’s own schema can get a `422` here, and an undeclared top-level field a `reject_unknown_fields=true` run would refuse is priced here. An Anthropic Messages model is the exception: its schema allows undeclared fields, so a `reject_unknown_fields=true` run refuses none, and the estimate prices only the undeclared top-level fields `tools`, `tool_choice`, `temperature`, `top_p`, `top_k`, `stop_sequences`, `metadata`, `thinking` and an empty `mcp_servers`. Any other undeclared top-level field makes it answer `unknown` with `reason: not_quotable`.
+  * `/estimate` takes no `strict_mode` or `reject_unknown_fields`, so it checks the model’s native contract only: a body a `strict_mode=true` run accepts in the alternate provider’s own schema can get a `422` here, and an undeclared top-level field a `reject_unknown_fields=true` run would refuse is priced here. An Anthropic Messages model is the exception: its schema allows undeclared fields, so a `reject_unknown_fields=true` run refuses none, and the estimate prices only the undeclared top-level fields `tools`, `tool_choice`, `temperature`, `top_p`, `top_k`, `stop_sequences`, `metadata`, `thinking`, an empty `mcp_servers` and an `output_config` whose only member is an effort level. Any other undeclared top-level field makes it answer `unknown` with `reason: not_quotable`.
   * `pricing_as_of` is when the rate card was fetched. An `estimated` quote taken from the vendor’s published price list carries the date that list was read. An `exact` or `estimated` quote whose billed quantity is predicted from a published vendor schedule carries that schedule’s read date when it is older than the card. When neither a card nor a schedule was read, it is when the estimate was answered. It is not a price lock: the run is charged at the rates in force when it is rated.
   * `/estimate` quotes the leg `model_provider` names, or the native provider. It takes no `fallback_provider` or `strict_mode` parameter. A synchronous run whose fallback retry lands on another provider is charged at that provider’s rate, which the estimate did not quote; `X-Comfy-Router-Fallback-Provider` on the run’s response says it happened. A queued submit has no fallback, so its `estimate` quotes the leg that runs.
   * `/estimate` always quotes the platform charge. A run on your own provider key is not billed by Comfy, but `/estimate` does not detect that and still returns a figure; only a queued submit answers `reason: byok`.
@@ -1299,7 +1312,7 @@ RouterErrorType
 
 required
 
-Coarse, machine-readable bucket for a Router failure, mirrored on the `X-Comfy-Error-Type` response header so a caller can branch without parsing the body. The set is closed at twenty-four values: the seven request-level buckets `invalid_input`, `content_policy_violation`, `provider_error`, `provider_timeout`, `insufficient_credits`, `budget_exceeded` and `model_not_found`, plus the transport-level `unauthorized`, `forbidden`, `concurrency_limit_exceeded`, `client_disconnected`, `internal_error`, `deadline_exceeded`, `not_enabled`, `service_unavailable`, `budget_check_unavailable`, `rate_limited`, `cancelled`, `queue_timeout`, `request_not_found`, `queue_backlog_full` and `result_expired`, plus the request-level `byok_credential_rejected` and `no_output`. Closed describes the set as documented today, not a bound that holds forever: the set is expected to grow, which is why this is deliberately a plain string and not an `enum`, so a client must treat an unrecognised value as `internal_error` rather than switch exhaustively over the list above and break on the next addition.Type: `RouterErrorType`
+Coarse, machine-readable bucket for a Router failure, mirrored on the `X-Comfy-Error-Type` response header so a caller can branch without parsing the body. The set is closed at twenty-five values: the seven request-level buckets `invalid_input`, `content_policy_violation`, `provider_error`, `provider_timeout`, `insufficient_credits`, `budget_exceeded` and `model_not_found`, plus the transport-level `unauthorized`, `forbidden`, `concurrency_limit_exceeded`, `client_disconnected`, `internal_error`, `deadline_exceeded`, `not_enabled`, `service_unavailable`, `budget_check_unavailable`, `rate_limited`, `cancelled`, `queue_timeout`, `request_not_found`, `queue_backlog_full` and `result_expired`, plus the request-level `byok_credential_rejected`, `no_output` and `persist_outputs_forbidden`. Closed describes the set as documented today, not a bound that holds forever: the set is expected to grow, which is why this is deliberately a plain string and not an `enum`, so a client must treat an unrecognised value as `internal_error` rather than switch exhaustively over the list above and break on the next addition.Type: `RouterErrorType`
 
 upstream_detail
 
@@ -1311,7 +1324,7 @@ refusal_subject
 
 string
 
-Which input or output a content-policy refusal was about, as a Router-level closed vocabulary: `input`, `output`, `input_text`, `input_image`, `input_video`, `input_audio`, `output_text`, `output_image`, `output_video`, `output_audio`. The bare `input` / `output` values name the side when the provider did not name a modality. Present only when `error_type` is `content_policy_violation` and the provider named the refused subject with a machine-readable code; absent otherwise. Never provider text. Named today for BytePlus, Runway, BFL, Gemini, Veo, Vertex, xAI and Wan refusals, and for the MiniMax Router’s Nano Banana legs’ Gemini refusals; a provider whose refusal does not say which side it was about leaves it absent. It mirrors the `X-Comfy-Refusal-Subject` header.
+Which input or output a content-policy refusal was about, as a Router-level closed vocabulary: `input`, `output`, `input_text`, `input_image`, `input_video`, `input_audio`, `output_text`, `output_image`, `output_video`, `output_audio`. The bare `input` / `output` values name the side when the provider did not name a modality. Present only when `error_type` is `content_policy_violation` and the provider named the refused subject with a machine-readable code; absent otherwise. Never provider text. Named today for BytePlus, Runway, BFL, Gemini, Veo, Vertex, xAI and Wan refusals, and for the MiniMax Router’s Nano Banana legs’ Gemini refusals; a provider whose refusal does not say which side it was about leaves it absent. A queued request’s result read names it too, except for BytePlus, whose queued refusals leave it absent. It mirrors the `X-Comfy-Refusal-Subject` header.
 
 budget
 
@@ -1805,4 +1818,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/development/comfy-router/reference.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/development/comfy-router/reference)
 
-[Kling 4.0 elements and voices](https://docs.comfy.org/development/comfy-router/kling-4-0-elements-voices)[Headers](https://docs.comfy.org/development/comfy-router/headers)
+[Migrate from Stability API](https://docs.comfy.org/development/comfy-router/stability-migration)[Headers](https://docs.comfy.org/development/comfy-router/headers)

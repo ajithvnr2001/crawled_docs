@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/installation/system_requirements/
 title: Requisitos del sistema en ComfyUI: OS, Python y GPU - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-29T16:04:47.002057+00:00
+fetched_at: 2026-12-02T04:06:53.942929+00:00
 ---
 
 # Requisitos del sistema en ComfyUI: OS, Python y GPU - ComfyUI
@@ -22,13 +22,13 @@ Volver arriba
 
 
 
-Local (autoalojado)
+Portátil (autoalojado)
 
 # Requisitos del sistema en ComfyUI: OS, Python y GPU
 
 Copiar páginaCopiar página
 
-Qué necesita ComfyUI para funcionar: sistemas operativos compatibles, la versión recomendada de Python 3.13, el navegador y los backends de GPU por fabricante.
+Qué necesita ComfyUI para funcionar: sistemas operativos compatibles, las versiones recomendadas de Python, el navegador y los backends de GPU por fabricante.
 
 Copiar páginaCopiar página
 
@@ -58,13 +58,13 @@ Las instalaciones de Desktop siguen por defecto la versión **estable** de Comfy
 
 Windows 10 o posterior, macOS en Apple Silicon o Linux. La guía tiene una pestaña para cada sistema.
 
-ComfyUI Portable (Windows)
+ComfyUI Portable (Windows, avanzado)
 
-La versión portable es una versión de ComfyUI que integra un entorno Python integrado independiente; con la versión portable puedes probar las últimas funciones, aunque actualmente solo es compatible con el sistema **Windows**.
+ComfyUI Portable es un paquete para Windows con su propio entorno de Python integrado. Está pensado para usuarios avanzados que quieren los commits más recientes y gestionan ellos mismos las actualizaciones y dependencias. Si eres nuevo en ComfyUI y tienes una GPU NVIDIA o AMD, instala Comfy Desktop.
 
 ## Guía de instalación de ComfyUI Portable (Windows)
 
-Compatible con la versión de ComfyUI para **Windows** que se ejecuta en **GPU Nvidia** o **solo con CPU** , siempre usa los commits más recientes y es completamente portable.
+Paquetes para GPU **NVIDIA** , **AMD** e **Intel** en **Windows**. Para usar **solo CPU** , ejecuta `advanced\run_cpu.bat` en la carpeta del paquete NVIDIA. Extrae el archivo y ejecútalo. Sin instalador.
 
 Instalación manual
 
@@ -74,9 +74,8 @@ Compatible con todos los tipos de sistema y de GPU (Nvidia, AMD, Intel, Apple Si
 
 ### Versión de Python
 
-  * **Python 3.13** tiene muy buen soporte y es la versión recomendada
-  * Python 3.14 funciona, pero algunos nodos personalizados pueden fallar. La variante free-threaded también funciona, aunque algunas dependencias reactivan el GIL, así que el soporte no es completo
-  * Python 3.12 es una buena alternativa si en 3.13 te fallan dependencias de nodos personalizados
+  * Se recomienda **Python 3.12 a 3.14**
+  * Python 3.15 funciona, pero algunas dependencias y nodos personalizados pueden fallar
 
 
 
@@ -129,4 +128,4 @@ SíNo
 
 [Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/installation/system_requirements.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/installation/system_requirements)
 
-[Comfy Cloud](https://docs.comfy.org/es/get_started/cloud)[Descripción general](https://docs.comfy.org/es/installation/desktop/overview)
+[Portátil (Local)](https://docs.comfy.org/es/installation/comfyui_portable_windows)[Manual (local)](https://docs.comfy.org/es/installation/manual_install)

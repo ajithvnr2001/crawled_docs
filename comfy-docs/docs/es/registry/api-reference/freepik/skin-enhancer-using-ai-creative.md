@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/registry/api-reference/freepik/skin-enhancer-using-ai-creative/
 title: Skin enhancer using AI (Creative) - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T20:02:44.247452+00:00
+fetched_at: 2026-12-02T04:06:58.201215+00:00
 ---
 
 # Skin enhancer using AI (Creative) - ComfyUI

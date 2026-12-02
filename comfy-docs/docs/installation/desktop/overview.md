@@ -1,11 +1,11 @@
 ---
 url: https://docs.comfy.org/installation/desktop/overview/
-title: Comfy Desktop: Run ComfyUI on Your Computer or on Comfy Cloud - ComfyUI
+title: Comfy Desktop: Install ComfyUI on Windows, macOS, and Linux - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-24T18:44:36.167262+00:00
+fetched_at: 2026-12-02T04:06:53.816578+00:00
 ---
 
-# Comfy Desktop: Run ComfyUI on Your Computer or on Comfy Cloud - ComfyUI
+# Comfy Desktop: Install ComfyUI on Windows, macOS, and Linux - ComfyUI
 
 > Source: https://docs.comfy.org/installation/desktop/overview/
 
@@ -31,15 +31,24 @@ Back to top
 
 Comfy Desktop
 
-# Comfy Desktop: Run ComfyUI on Your Computer or on Comfy Cloud
+# Comfy Desktop: Install ComfyUI on Windows, macOS, and Linux
 
 Copy pageCopy page
 
-Download Comfy Desktop, finish the setup screen on first launch, and open ComfyUI in a local build on your computer or on Comfy Cloud.
+The recommended way to install ComfyUI. Download Comfy Desktop for Windows, macOS, or Linux, then run ComfyUI on your computer or on Comfy Cloud.
 
 Copy pageCopy page
 
-Comfy Desktop is the app you use to run ComfyUI, either as a copy installed on this computer (a local build) or on Comfy Cloud, which runs on GPUs in the cloud and works on any computer. It downloads and sets up everything ComfyUI needs, so Comfy Desktop is the only app you install. On this page, you download Comfy Desktop, confirm the setup screen it opens on first launch, and open ComfyUI. ![Comfy Desktop Home with the sidebar on the left, the welcome heading, a row of Apps, the Open ComfyUI button at the top right, and the Builds row with the Comfy Cloud card and the New build tile](https://mintcdn.com/dripart/wAHuujrGBCdG2NB1/images/desktop/installation/comfy-desktop-landing-page.png?fit=max&auto=format&n=wAHuujrGBCdG2NB1&q=85&s=330ba0827d4982aa26b46d23be200b14)
+Comfy Desktop is the app you use to run ComfyUI, either as a copy installed on this computer (a local build) or on Comfy Cloud, which runs on GPUs in the cloud and works on any computer. It downloads and sets up everything ComfyUI needs, so Comfy Desktop is the only app you install. On this page, you download Comfy Desktop, confirm the setup screen it opens on first launch, and open ComfyUI. ![Comfy Desktop Home, numbered: 1 the Open ComfyUI button at the top right, 2 the Apps row, 3 See all apps, 4 the BUILDS row, 5 the ComfyUI build card, 6 Desktop settings at the bottom of the sidebar](https://mintcdn.com/dripart/9B5KNlbcvxyUwmr7/images/desktop/installation/comfy-desktop-landing-page.png?fit=max&auto=format&n=9B5KNlbcvxyUwmr7&q=85&s=5d9ae9482c6239eb3096c674b4724c46)
+
+  1. **Open ComfyUI** : opens the build that runs. The arrow next to it picks another build.
+  2. **Apps** : a row of apps that give a result without a Workflow.
+  3. **See all apps** : opens the Apps page.
+  4. **BUILDS** : your builds as cards. Click a card to start or open that build.
+  5. **ComfyUI** : the local build installed on this computer.
+  6. **Desktop settings** : settings that apply to the whole app.
+
+
 
 Comfy Desktop calls each copy of ComfyUI a build. If you used an earlier version of Comfy Desktop, your instances appear as builds, with the same models and settings.
 
@@ -102,7 +111,9 @@ Pick your operating system’s tab, check its requirements, and install the file
 
   1. Open the `.dmg` file you downloaded.
   2. Drag **Comfy Desktop** into the **Applications** folder.
-  3. Open Comfy Desktop from Launchpad or Spotlight. ![Comfy Desktop disk image on macOS, with the app icon and the Applications folder](https://mintcdn.com/dripart/gG5z6ITsBp8xzLix/images/desktop/installation/mac_1_install.png?fit=max&auto=format&n=gG5z6ITsBp8xzLix&q=85&s=32a354755add8f6d72a0787b9ad42b67)
+  3. Open Comfy Desktop from Launchpad or Spotlight. ![Comfy Desktop disk image on macOS, numbered: 1 the Comfy Desktop app, 2 the Applications folder](https://mintcdn.com/dripart/9B5KNlbcvxyUwmr7/images/desktop/installation/mac_1_install.png?fit=max&auto=format&n=9B5KNlbcvxyUwmr7&q=85&s=7bec1c23537b26dc4a14098db62c5a78)
+  4. **Comfy Desktop** : the app in the disk image.
+  5. **Applications** : drag the app onto this folder to install it.
 
 If macOS shows a security warning the first time you open it, go to **System Settings** > **Privacy & Security**, and click **Open Anyway**.
 
@@ -152,7 +163,15 @@ The Chinese download page, [comfy.org/zh-CN/download](https://comfy.org/zh-CN/do
 
 ## Confirm the setup screen
 
-On first launch, Comfy Desktop opens the setup screen. Its title is **Install ComfyUI on this Mac** on macOS, **Install ComfyUI on this PC** on Windows, and **Install ComfyUI on this computer** on Linux. Nothing downloads until you click **Install**. ![Setup screen titled Install ComfyUI on this Mac, with the Detected panel for an Apple M5 Pro and its Change button, the Hardware, Location, and Version rows, the three agreement checkboxes with the terms box empty, and the download size next to the Install button](https://mintcdn.com/dripart/wAHuujrGBCdG2NB1/images/desktop/installation/comfy-desktop-first-time.png?fit=max&auto=format&n=wAHuujrGBCdG2NB1&q=85&s=1a890066ccd5331926e9c7e5262968a1) Comfy Desktop picks the settings for your computer. Check them before you install:
+On first launch, Comfy Desktop opens the setup screen. Its title is **Install ComfyUI on this Mac** on macOS, **Install ComfyUI on this PC** on Windows, and **Install ComfyUI on this computer** on Linux. Nothing downloads until you click **Install**. ![Setup screen titled Install ComfyUI on this Mac, numbered: 1 the Detected card for an Apple M4 with its Change button, 2 Hardware, 3 Version, 4 Location, 5 the download size next to Install; the three checkboxes are unchecked](https://mintcdn.com/dripart/9B5KNlbcvxyUwmr7/images/desktop/installation/comfy-desktop-first-time.png?fit=max&auto=format&n=9B5KNlbcvxyUwmr7&q=85&s=45d62e8e69ae70bb867f1e78205bc3d8)
+
+  1. **Detected**
+  2. **Hardware**
+  3. **Version**
+  4. **Location**
+  5. **Download size**
+
+Comfy Desktop picks the settings for your computer. Check them before you install:
 
   * **Detected** : the panel at the top shows the GPU or processor Comfy Desktop found, and its memory.
   * **Hardware** : the hardware the build is made for. **No GPU acceleration** means ComfyUI runs on your processor.
@@ -167,6 +186,11 @@ To install:
 
   1. Tick **I agree to the EULA and Terms of Service.** Click **EULA** or **Terms of Service** to read either one.
   2. Click **Install**.
+
+The other two checkboxes are optional:
+
+  * **Help improve Comfy by sharing anonymous usage data** : sends anonymous usage data. **Learn more** opens the privacy policy.
+  * **Opt in to beta features and help test what ships next** : lets Comfy Desktop turn on early ComfyUI features in the builds on this computer. It can only be turned on while data sharing is on.
 
 If you click **Install** before you tick the terms box, **Agree to install.** appears next to it.
 
@@ -218,11 +242,11 @@ After the first install, you start a build and open ComfyUI from **Home** :
   * Click **Open ComfyUI** at the top right. It opens your most recent build. To open another build, click the arrow on the right side of the button (**Choose the build to open**), and then select the build.
   * Or click a build’s card in the Builds row.
 
-You can also click a build’s tile on the **Builds** page, or **Start** on the build’s page. Clicking a build in the **sidebar** opens its page and doesn’t start it. While ComfyUI starts, the build reads **Starting…**. When it’s ready, ComfyUI opens in its own window, the build reads **Running** , and it has a green dot in the **sidebar**. To bring the window back later, click the running build again. If ComfyUI doesn’t start, see [Fix a build that fails](https://docs.comfy.org/installation/desktop/usage/instance-management#fix-a-build-that-fails). To learn the rest of **Home** and the **sidebar** , see [Get around Comfy Desktop](https://docs.comfy.org/installation/desktop/usage/overview). To generate your first image, follow [Your first image in ComfyUI](https://docs.comfy.org/get_started/first_generation).
+You can also click a build’s tile on the **Builds** page, or **Start** on the build’s page. Clicking a build in the **sidebar** opens its page and doesn’t start it. While ComfyUI starts, the build reads **Starting…**. When it’s ready, ComfyUI opens in its own window, the build reads **Running** , and it has a green dot in the **sidebar**. To bring the window back later, click the running build again. If ComfyUI doesn’t start, see [Fix a build that fails](https://docs.comfy.org/installation/desktop/usage/build-troubleshooting#fix-a-build-that-fails). To learn the rest of **Home** and the **sidebar** , see [Get around Comfy Desktop](https://docs.comfy.org/installation/desktop/usage/overview). To generate your first image, follow [Your first image in ComfyUI](https://docs.comfy.org/get_started/first_generation).
 
 ## Uninstall Comfy Desktop
 
-Uninstalling Comfy Desktop removes the app only. Your builds, shared models and outputs, settings, and logs stay on your computer until you delete them. To remove one build instead, see [Remove a build](https://docs.comfy.org/installation/desktop/usage/instance-management#remove-a-build).
+Uninstalling Comfy Desktop removes the app only. Your builds, shared models and outputs, settings, and logs stay on your computer until you delete them. To remove one build instead, see [Remove a build](https://docs.comfy.org/installation/desktop/usage/build-duplicate-and-remove#remove-a-build).
 
 The folders below hold your own data: builds, models, outputs, and settings. Deleting them can’t be undone.
 
@@ -252,7 +276,9 @@ Logs| `%APPDATA%\Comfy Desktop\logs`
 To remove everything, delete those folders. Delete the shared folder only if you no longer need its models and outputs.
 
   1. Open the **Applications** folder in Finder.
-  2. Right-click **Comfy Desktop** , and select **Move to Trash**. ![Comfy Desktop in the macOS Applications folder with Move to Trash in its menu](https://mintcdn.com/dripart/gG5z6ITsBp8xzLix/images/desktop/installation/mac_2_uninstall.png?fit=max&auto=format&n=gG5z6ITsBp8xzLix&q=85&s=2b2704e427cfefa46b1a545ed55c498d)
+  2. Right-click **Comfy Desktop** , and select **Move to Trash**. ![Comfy Desktop in the macOS Applications folder, numbered: 1 the Comfy Desktop app, 2 Move to Trash in its context menu](https://mintcdn.com/dripart/9B5KNlbcvxyUwmr7/images/desktop/installation/mac_2_uninstall.png?fit=max&auto=format&n=9B5KNlbcvxyUwmr7&q=85&s=6b624c885179b804de9626927d779630)
+  3. **Comfy Desktop** : right-click the app in Applications.
+  4. **Move to Trash** : removes the launcher app.
 
 
 

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/registry/api-reference/registry/retrieves-a-list-of-nodes/
 title: Retrieves a list of nodes - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T20:02:46.017050+00:00
+fetched_at: 2026-12-02T04:06:59.591051+00:00
 ---
 
 # Retrieves a list of nodes - ComfyUI

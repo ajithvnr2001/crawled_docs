@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/registry/api-reference/comfy-router/submit-a-partner-model-run-to-the-queue-and-return-immediately/
 title: Submit a partner model run to the queue and return immediately. - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T20:02:38.256831+00:00
+fetched_at: 2026-12-02T04:06:54.866057+00:00
 ---
 
 # Submit a partner model run to the queue and return immediately. - ComfyUI
@@ -1326,6 +1326,14 @@ boolean
 predeterminado:false
 
 Opt in to refusing a top-level request-body field this model's input schema does not declare, rather than accepting it; nested fields are not checked, and nothing is refused for a model whose schema allows undeclared fields or has no authored schema, or on a queued submit sent with `strict_mode=true`. Omitted, or `false` (the default): unchanged behaviour. Most model input schemas here are open, so a field Comfy has not authored is accepted and forwarded, which is what lets a field a partner already supports reach it before Comfy documents it. The cost is that a misspelled field name, or a nested field written at the top level, is accepted too - and then dropped on the way to the provider, so the generation runs, and is billed, under the defaults that field was meant to change. `true`: a top-level field the published input schema does not declare is answered 422 with an `extra_forbidden` entry naming it, before any provider call is made and before anything is billed. Only the top level is checked, and only names that match no declared property even case-insensitively - a field whose spelling differs from a declared one only by case is already refused (`property_name_case`) regardless of this parameter. A model with no authored input schema declares no properties, so it refuses nothing here. What it refuses is a FLOOR, not a ceiling, in two stated cases. A model whose published schema sets `additionalProperties` itself is left exactly as it is: where that is `false` the schema already refuses undeclared fields with or without this parameter, and where it is `true` \- as on the Anthropic and Gemini Interactions models, whose schemas promise fields such as `tools`, `temperature` and `safety_settings` pass through unchanged - the schema has declared that an undeclared field is allowed, and this parameter does not overrule it. And where a schema is a union (`oneOf`/`anyOf`), a field belonging to any branch is accepted, not only to the branch the body matched. The parameter is per-request on purpose: closing every schema instead would start refusing bodies that succeed today, with no way for an existing caller to keep the behaviour they built against. It is accepted on both the synchronous `POST` and the queued `POST .../requests` submit, which validate the same body against the same schema. The one exception is `strict_mode=true` on the queued submit: that body is already in the alternate provider's own shape, so the queue does not validate it against this model's schema, and this parameter is accepted but has no effect there.
+
+persist_outputs
+
+boolean
+
+predeterminado:false
+
+Asks Comfy to save this request's finished output into your Comfy Cloud workspace, where it is kept like any other workspace asset instead of expiring with the result's links. Only `true` and `false` are accepted; any other value is refused `400` with `error_type: invalid_input`. Omitted, or `false` (the default): nothing is saved, exactly as before. `true` is checked before the request is queued, in this order. While saving is not turned on for this environment it is refused `403` with `error_type: not_enabled`. A workspace that has zero data retention enabled can never save outputs, and is refused `403` with `error_type: persist_outputs_forbidden`; submit again without `persist_outputs` to run the request without saving. If the workspace's retention setting cannot be confirmed yet, the request is refused `503` with `error_type: service_unavailable`; retry with backoff. Otherwise the request is queued as usual and the save is recorded on it. A resubmit with the same `Idempotency-Key` must send the same `persist_outputs` value as the original, or it is refused `409`. Only the queued submit accepts it; the synchronous `POST /v2/models/{provider}/{model}` refuses `persist_outputs=true`.
 
 #### Cuerpo
 

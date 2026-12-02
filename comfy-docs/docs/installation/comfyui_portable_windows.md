@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/installation/comfyui_portable_windows/
 title: ComfyUI Portable for Windows - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-24T18:44:36.811766+00:00
+fetched_at: 2026-12-02T04:06:53.752849+00:00
 ---
 
 # ComfyUI Portable for Windows - ComfyUI
@@ -32,7 +32,7 @@ Portable (Self-Hosted)
 
 Copy pageCopy page
 
-Download and run ComfyUI Portable on Windows: a standalone package with embedded Python and CUDA builds for NVIDIA GPUs. Extract the archive, then run ComfyUI.
+Download, extract, and run ComfyUI Portable on Windows, for advanced users who want the latest commits. New to ComfyUI? Install Comfy Desktop instead.
 
 Copy pageCopy page
 

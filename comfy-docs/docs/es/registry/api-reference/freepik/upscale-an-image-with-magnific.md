@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/registry/api-reference/freepik/upscale-an-image-with-magnific/
 title: Upscale an image with Magnific - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T20:02:44.354356+00:00
+fetched_at: 2026-12-02T04:06:58.558935+00:00
 ---
 
 # Upscale an image with Magnific - ComfyUI

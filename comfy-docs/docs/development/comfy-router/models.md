@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/
 title: Comfy Router models - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T20:02:37.569538+00:00
+fetched_at: 2026-12-02T04:06:53.293139+00:00
 ---
 
 # Comfy Router models - ComfyUI
@@ -74,7 +74,7 @@ Every model below is served by the same route, `POST /v2/models/{provider}/{mode
 
 ## Find by output
 
-Video (98)
+Video (100)
 
   * [SwitchX](https://docs.comfy.org/development/comfy-router/models/beeble/switchx/code): `beeble/switchx`
   * [FLUX 3 Video](https://docs.comfy.org/development/comfy-router/models/black-forest-labs/flux-3-video/code): `bfl/flux-3-video`
@@ -88,6 +88,7 @@ Video (98)
   * [Dreamina Seedance 2.0 Fast 260128](https://docs.comfy.org/development/comfy-router/models/byteplus/dreamina-seedance-2-0-fast-260128/code): `byteplus/dreamina-seedance-2-0-fast-260128`
   * [Dreamina Seedance 2.0 Mini](https://docs.comfy.org/development/comfy-router/models/byteplus/dreamina-seedance-2-0-mini/code): `byteplus/dreamina-seedance-2-0-mini`
   * [Dreamina Seedance 2.5 260628](https://docs.comfy.org/development/comfy-router/models/byteplus/dreamina-seedance-2-5-260628/code): `byteplus/dreamina-seedance-2-5-260628`
+  * [Dreamina Seedance 2.5 Flash 261115](https://docs.comfy.org/development/comfy-router/models/byteplus/dreamina-seedance-2-5-flash-261115/code): `byteplus/dreamina-seedance-2-5-flash-261115`
   * [Seed Audio 1.5 261128](https://docs.comfy.org/development/comfy-router/models/byteplus/seed-audio-1-5-261128/code): `byteplus/seed-audio-1-5-261128`
   * [Seedance 1.0 Pro 250528](https://docs.comfy.org/development/comfy-router/models/byteplus/seedance-1-0-pro-250528/code): `byteplus/seedance-1-0-pro-250528`
   * [Seedance 1.0 Pro Fast 251015](https://docs.comfy.org/development/comfy-router/models/byteplus/seedance-1-0-pro-fast-251015/code): `byteplus/seedance-1-0-pro-fast-251015`
@@ -143,6 +144,7 @@ Video (98)
   * [Sync 3](https://docs.comfy.org/development/comfy-router/models/synclabs/sync-3/code): `synclabs/sync-3`
   * [Clean Audio Video](https://docs.comfy.org/development/comfy-router/models/veed/clean-audio-video/code): `veed/clean-audio-video`
   * [Fabric 1.0](https://docs.comfy.org/development/comfy-router/models/veed/fabric-1-0/code): `veed/fabric-1.0`
+  * [Fabric H3](https://docs.comfy.org/development/comfy-router/models/veed/fabric-h3/code): `veed/fabric-h3`
   * [Lipsync 2.0](https://docs.comfy.org/development/comfy-router/models/veed/lipsync-2-0/code): `veed/lipsync-2.0`
   * [Video Background Removal Fast](https://docs.comfy.org/development/comfy-router/models/veed/video-background-removal-fast/code): `veed/video-background-removal-fast`
   * [Video Background Removal Green Screen](https://docs.comfy.org/development/comfy-router/models/veed/video-background-removal-green-screen/code): `veed/video-background-removal-green-screen`
@@ -177,7 +179,7 @@ Video (98)
 
 
 
-Image (131)
+Image (132)
 
   * [SwitchX](https://docs.comfy.org/development/comfy-router/models/beeble/switchx/code): `beeble/switchx`
   * [Erase V1](https://docs.comfy.org/development/comfy-router/models/black-forest-labs/erase-v1/code): `bfl/erase-v1`
@@ -206,6 +208,7 @@ Image (131)
   * [Image Edit Replace Object By Text](https://docs.comfy.org/development/comfy-router/models/bria/image-edit-replace-object-by-text/code): `bria/image-edit-replace-object-by-text`
   * [Image Edit Reseason](https://docs.comfy.org/development/comfy-router/models/bria/image-edit-reseason/code): `bria/image-edit-reseason`
   * [Image Edit Restore](https://docs.comfy.org/development/comfy-router/models/bria/image-edit-restore/code): `bria/image-edit-restore`
+  * [Image Upscale Exact](https://docs.comfy.org/development/comfy-router/models/bria/image-upscale-exact/code): `bria/image-upscale-exact`
   * [Image](https://docs.comfy.org/development/comfy-router/models/bria/image/code): `bria/image`
   * [Seedream 4.0 250828](https://docs.comfy.org/development/comfy-router/models/byteplus/seedream-4-0-250828/code): `byteplus/seedream-4-0-250828`
   * [Seedream 4.5 251128](https://docs.comfy.org/development/comfy-router/models/byteplus/seedream-4-5-251128/code): `byteplus/seedream-4-5-251128`
@@ -313,13 +316,14 @@ Image (131)
 
 
 
-Audio (59)
+Audio (60)
 
   * [FLUX 3 Video](https://docs.comfy.org/development/comfy-router/models/black-forest-labs/flux-3-video/code): `bfl/flux-3-video`
   * [Dreamina Seedance 2.0 260128](https://docs.comfy.org/development/comfy-router/models/byteplus/dreamina-seedance-2-0-260128/code): `byteplus/dreamina-seedance-2-0-260128`
   * [Dreamina Seedance 2.0 Fast 260128](https://docs.comfy.org/development/comfy-router/models/byteplus/dreamina-seedance-2-0-fast-260128/code): `byteplus/dreamina-seedance-2-0-fast-260128`
   * [Dreamina Seedance 2.0 Mini](https://docs.comfy.org/development/comfy-router/models/byteplus/dreamina-seedance-2-0-mini/code): `byteplus/dreamina-seedance-2-0-mini`
   * [Dreamina Seedance 2.5 260628](https://docs.comfy.org/development/comfy-router/models/byteplus/dreamina-seedance-2-5-260628/code): `byteplus/dreamina-seedance-2-5-260628`
+  * [Dreamina Seedance 2.5 Flash 261115](https://docs.comfy.org/development/comfy-router/models/byteplus/dreamina-seedance-2-5-flash-261115/code): `byteplus/dreamina-seedance-2-5-flash-261115`
   * [Seed Audio 1.0 Multilingual](https://docs.comfy.org/development/comfy-router/models/byteplus/seed-audio-1-0-multilingual/code): `byteplus/seed-audio-1.0-multilingual`
   * [Seed Audio 1.0](https://docs.comfy.org/development/comfy-router/models/byteplus/seed-audio-1-0/code): `byteplus/seed-audio-1.0`
   * [Seed Audio 1.5 261128](https://docs.comfy.org/development/comfy-router/models/byteplus/seed-audio-1-5-261128/code): `byteplus/seed-audio-1-5-261128`
@@ -349,7 +353,6 @@ Audio (59)
   * [Pika H3 Flex Reference To Video](https://docs.comfy.org/development/comfy-router/models/pika/pika-h3-flex-reference-to-video/code): `pika/pika-h3-flex-reference-to-video`
   * [Pika H3 Flex Text To Video](https://docs.comfy.org/development/comfy-router/models/pika/pika-h3-flex-text-to-video/code): `pika/pika-h3-flex-text-to-video`
   * [Pika Music](https://docs.comfy.org/development/comfy-router/models/pika/pika-music/code): `pika/pika-music`
-  * [Pika Sfx](https://docs.comfy.org/development/comfy-router/models/pika/pika-sfx/code): `pika/pika-sfx`
   * [Pika Soundtrack](https://docs.comfy.org/development/comfy-router/models/pika/pika-soundtrack/code): `pika/pika-soundtrack`
   * [P Video 2 Pro Avatar](https://docs.comfy.org/development/comfy-router/models/pruna/p-video-2-pro-avatar/code): `pruna/p-video-2-pro-avatar`
   * [P Video 2 Pro Reference](https://docs.comfy.org/development/comfy-router/models/pruna/p-video-2-pro-reference/code): `pruna/p-video-2-pro-reference`
@@ -361,6 +364,7 @@ Audio (59)
   * [Clean Audio Video](https://docs.comfy.org/development/comfy-router/models/veed/clean-audio-video/code): `veed/clean-audio-video`
   * [Clean Audio](https://docs.comfy.org/development/comfy-router/models/veed/clean-audio/code): `veed/clean-audio`
   * [Fabric 1.0](https://docs.comfy.org/development/comfy-router/models/veed/fabric-1-0/code): `veed/fabric-1.0`
+  * [Fabric H3](https://docs.comfy.org/development/comfy-router/models/veed/fabric-h3/code): `veed/fabric-h3`
   * [Lipsync 2.0](https://docs.comfy.org/development/comfy-router/models/veed/lipsync-2-0/code): `veed/lipsync-2.0`
   * [Veo 3.1 Fast Generate 001](https://docs.comfy.org/development/comfy-router/models/veo/veo-3-1-fast-generate-001/code): `veo/veo-3.1-fast-generate-001`
   * [Veo 3.1 Generate 001](https://docs.comfy.org/development/comfy-router/models/veo/veo-3-1-generate-001/code): `veo/veo-3.1-generate-001`
@@ -414,7 +418,7 @@ Audio (59)
 
 
 
-Text (54)
+Text (53)
 
   * [Claude Fable 5.1](https://docs.comfy.org/development/comfy-router/models/anthropic/claude-fable-5-1/code): `anthropic/claude-fable-5-1`
   * [Claude Fable 5.2](https://docs.comfy.org/development/comfy-router/models/anthropic/claude-fable-5-2/code): `anthropic/claude-fable-5-2`
@@ -425,7 +429,6 @@ Text (54)
   * [Claude Opus 4.8](https://docs.comfy.org/development/comfy-router/models/anthropic/claude-opus-4-8/code): `anthropic/claude-opus-4-8`
   * [Claude Opus 5.5](https://docs.comfy.org/development/comfy-router/models/anthropic/claude-opus-5-5/code): `anthropic/claude-opus-5-5`
   * [Claude Opus 5](https://docs.comfy.org/development/comfy-router/models/anthropic/claude-opus-5/code): `anthropic/claude-opus-5`
-  * [Claude Sonnet 4.5 20250929](https://docs.comfy.org/development/comfy-router/models/anthropic/claude-sonnet-4-5-20250929/code): `anthropic/claude-sonnet-4-5-20250929`
   * [Claude Sonnet 4.6](https://docs.comfy.org/development/comfy-router/models/anthropic/claude-sonnet-4-6/code): `anthropic/claude-sonnet-4-6`
   * [Claude Sonnet 5.5](https://docs.comfy.org/development/comfy-router/models/anthropic/claude-sonnet-5-5/code): `anthropic/claude-sonnet-5-5`
   * [Claude Sonnet 5](https://docs.comfy.org/development/comfy-router/models/anthropic/claude-sonnet-5/code): `anthropic/claude-sonnet-5`
@@ -486,7 +489,6 @@ Model| ID| Input| Output
 [Claude Opus 4.8](https://docs.comfy.org/development/comfy-router/models/anthropic/claude-opus-4-8/code)| `anthropic/claude-opus-4-8`| Text, Image| Text  
 [Claude Opus 5.5](https://docs.comfy.org/development/comfy-router/models/anthropic/claude-opus-5-5/code)| `anthropic/claude-opus-5-5`| Text, Image| Text  
 [Claude Opus 5](https://docs.comfy.org/development/comfy-router/models/anthropic/claude-opus-5/code)| `anthropic/claude-opus-5`| Text, Image| Text  
-[Claude Sonnet 4.5 20250929](https://docs.comfy.org/development/comfy-router/models/anthropic/claude-sonnet-4-5-20250929/code)| `anthropic/claude-sonnet-4-5-20250929`| Text, Image| Text  
 [Claude Sonnet 4.6](https://docs.comfy.org/development/comfy-router/models/anthropic/claude-sonnet-4-6/code)| `anthropic/claude-sonnet-4-6`| Text, Image| Text  
 [Claude Sonnet 5.5](https://docs.comfy.org/development/comfy-router/models/anthropic/claude-sonnet-5-5/code)| `anthropic/claude-sonnet-5-5`| Text, Image| Text  
 [Claude Sonnet 5](https://docs.comfy.org/development/comfy-router/models/anthropic/claude-sonnet-5/code)| `anthropic/claude-sonnet-5`| Text, Image| Text  
@@ -535,6 +537,7 @@ Model| ID| Input| Output
 [Image Edit Replace Object By Text](https://docs.comfy.org/development/comfy-router/models/bria/image-edit-replace-object-by-text/code)| `bria/image-edit-replace-object-by-text`| Image, Text| Image  
 [Image Edit Reseason](https://docs.comfy.org/development/comfy-router/models/bria/image-edit-reseason/code)| `bria/image-edit-reseason`| Image, Text| Image  
 [Image Edit Restore](https://docs.comfy.org/development/comfy-router/models/bria/image-edit-restore/code)| `bria/image-edit-restore`| Image| Image  
+[Image Upscale Exact](https://docs.comfy.org/development/comfy-router/models/bria/image-upscale-exact/code)| `bria/image-upscale-exact`| Image| Image  
 [Image](https://docs.comfy.org/development/comfy-router/models/bria/image/code)| `bria/image`| Text, Image| Image  
 [Video Edit Erase](https://docs.comfy.org/development/comfy-router/models/bria/video-edit-erase/code)| `bria/video-edit-erase`| Video| Video  
 [Video Edit Green Screen](https://docs.comfy.org/development/comfy-router/models/bria/video-edit-green-screen/code)| `bria/video-edit-green-screen`| Video| Video  
@@ -549,6 +552,7 @@ Model| ID| Input| Output
 [Dreamina Seedance 2.0 Fast 260128](https://docs.comfy.org/development/comfy-router/models/byteplus/dreamina-seedance-2-0-fast-260128/code)| `byteplus/dreamina-seedance-2-0-fast-260128`| Text, Image, Video, Audio| Video + Audio  
 [Dreamina Seedance 2.0 Mini](https://docs.comfy.org/development/comfy-router/models/byteplus/dreamina-seedance-2-0-mini/code)| `byteplus/dreamina-seedance-2-0-mini`| Text, Image, Video, Audio| Video + Audio  
 [Dreamina Seedance 2.5 260628](https://docs.comfy.org/development/comfy-router/models/byteplus/dreamina-seedance-2-5-260628/code)| `byteplus/dreamina-seedance-2-5-260628`| Text, Image, Video, Audio| Video + Audio  
+[Dreamina Seedance 2.5 Flash 261115](https://docs.comfy.org/development/comfy-router/models/byteplus/dreamina-seedance-2-5-flash-261115/code)| `byteplus/dreamina-seedance-2-5-flash-261115`| Text, Image, Video, Audio| Video + Audio  
 [Seed 2.0 Lite 260228](https://docs.comfy.org/development/comfy-router/models/byteplus/seed-2-0-lite-260228/code)| `byteplus/seed-2-0-lite-260228`| Text, Image| Text  
 [Seed 2.0 Mini 260215](https://docs.comfy.org/development/comfy-router/models/byteplus/seed-2-0-mini-260215/code)| `byteplus/seed-2-0-mini-260215`| Text, Image| Text  
 [Seed 2.0 Pro 260328](https://docs.comfy.org/development/comfy-router/models/byteplus/seed-2-0-pro-260328/code)| `byteplus/seed-2-0-pro-260328`| Text, Image| Text  
@@ -784,7 +788,6 @@ Model| ID| Input| Output
 [Pika H3 Flex Reference To Video](https://docs.comfy.org/development/comfy-router/models/pika/pika-h3-flex-reference-to-video/code)| `pika/pika-h3-flex-reference-to-video`| Text, Image, Video, Audio| Video + Audio  
 [Pika H3 Flex Text To Video](https://docs.comfy.org/development/comfy-router/models/pika/pika-h3-flex-text-to-video/code)| `pika/pika-h3-flex-text-to-video`| Text| Video + Audio  
 [Pika Music](https://docs.comfy.org/development/comfy-router/models/pika/pika-music/code)| `pika/pika-music`| Text, Audio| Audio  
-[Pika Sfx](https://docs.comfy.org/development/comfy-router/models/pika/pika-sfx/code)| `pika/pika-sfx`| Text| Audio  
 [Pika Soundtrack](https://docs.comfy.org/development/comfy-router/models/pika/pika-soundtrack/code)| `pika/pika-soundtrack`| Video, Text| Video + Audio  
   
 ## Pixverse
@@ -935,6 +938,7 @@ Model| ID| Input| Output
 [Clean Audio Video](https://docs.comfy.org/development/comfy-router/models/veed/clean-audio-video/code)| `veed/clean-audio-video`| Video| Video + Audio  
 [Clean Audio](https://docs.comfy.org/development/comfy-router/models/veed/clean-audio/code)| `veed/clean-audio`| Audio| Audio  
 [Fabric 1.0](https://docs.comfy.org/development/comfy-router/models/veed/fabric-1-0/code)| `veed/fabric-1.0`| Image, Audio| Video + Audio  
+[Fabric H3](https://docs.comfy.org/development/comfy-router/models/veed/fabric-h3/code)| `veed/fabric-h3`| Image, Audio, Text| Video + Audio  
 [Lipsync 2.0](https://docs.comfy.org/development/comfy-router/models/veed/lipsync-2-0/code)| `veed/lipsync-2.0`| Video, Audio| Video + Audio  
 [Video Background Removal Fast](https://docs.comfy.org/development/comfy-router/models/veed/video-background-removal-fast/code)| `veed/video-background-removal-fast`| Video| Video  
 [Video Background Removal Green Screen](https://docs.comfy.org/development/comfy-router/models/veed/video-background-removal-green-screen/code)| `veed/video-background-removal-green-screen`| Video| Video  

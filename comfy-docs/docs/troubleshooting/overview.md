@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/troubleshooting/overview/
 title: How to Troubleshoot and Solve ComfyUI Issues - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-24T18:44:34.369636+00:00
+fetched_at: 2026-12-02T04:06:54.167881+00:00
 ---
 
 # How to Troubleshoot and Solve ComfyUI Issues - ComfyUI
@@ -90,11 +90,11 @@ Before diving into detailed troubleshooting, try these common solutions:
 **Symptoms:** Very slow generation times, system freezing, out of memory errors **Quick fixes:**
 
   1. **Lower resolution/batch size** \- Reduce image size or number of images
-  2. **Use memory optimization flags** \- See performance optimization section below
+  2. **Update PyTorch and drop GGUF models** \- See the performance notes below
   3. **Close unnecessary applications** \- Free up RAM and VRAM
   4. **Check CPU/GPU usage** \- Use Task Manager to identify bottlenecks
 
-**Performance Optimization Commands:** For low VRAM systems:
+**Performance optimization:** For low VRAM systems:
     
     
     # Low VRAM mode (uses cpu for text encoder)
@@ -104,19 +104,11 @@ Before diving into detailed troubleshooting, try these common solutions:
     python main.py --cpu
     
 
-For better performance:
-    
-    
-    # Disable previews (saves VRAM and processing)
-    python main.py --preview-method none
-    
-    # Use optimized attention mechanisms
-    python main.py --use-pytorch-cross-attention
-    python main.py --use-flash-attention
-    
-    # Async weight offloading
-    python main.py --async-offload
-    
+For generation speed, follow the current [ComfyUI README](https://github.com/Comfy-Org/ComfyUI#troubleshooting):
+
+  1. **Update PyTorch and the driver** : on NVIDIA 20 series and newer, use cu130 or newer with a 580-series or newer driver.
+  2. **Remove GGUF custom nodes and GGUF models**. Native formats such as convrot int8 or w6a8 are more than 2x faster.
+  3. **Run without performance flags**. The flags widely shared as performance boosts usually make generation slower. Keep the flags your setup needs, such as `--listen` for remote access or a memory flag that makes the workflow fit your hardware.
 
 For memory management:
     
@@ -148,7 +140,7 @@ For comprehensive desktop installation troubleshooting, see the [Desktop Install
 
 
 
-  * **Unsupported device** : Comfy Desktop Windows only supports NVIDIA GPUs with CUDA. Use [ComfyUI Portable](https://docs.comfy.org/installation/comfyui_portable_windows) or [manual installation](https://docs.comfy.org/installation/manual_install) for other GPUs
+  * **Unsupported device** : Comfy Desktop on Windows x64 supports NVIDIA GPUs and AMD GPUs from RDNA 2 onward (Radeon RX 6000 series and newer). With an older AMD GPU, such as the Radeon RX 580, or on Windows ARM64 without an NVIDIA GPU, run ComfyUI on [Comfy Cloud](https://docs.comfy.org/get_started/cloud). On x64 with another GPU, such as Intel, use [manual installation](https://docs.comfy.org/installation/manual_install) or [ComfyUI Portable](https://docs.comfy.org/installation/comfyui_portable_windows)
   * **Installation fails** : Run installer as administrator, ensure at least 15GB disk space
   * **Maintenance page** : Check [mirror settings](https://docs.comfy.org/installation/desktop/usage/settings#advanced) if downloads fail
   * **Missing models** : Models are not copied during migration, only linked. Verify model paths

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/registry/api-reference/registry/publish-a-new-version-of-a-node/
 title: Publish a new version of a node - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T20:02:40.023271+00:00
+fetched_at: 2026-12-02T04:06:56.067643+00:00
 ---
 
 # Publish a new version of a node - ComfyUI

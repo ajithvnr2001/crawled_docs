@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/troubleshooting/overview/
 title: C\u00f3mo solucionar problemas de ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-29T16:04:46.797449+00:00
+fetched_at: 2026-12-02T04:06:54.451037+00:00
 ---
 
 # Cómo solucionar problemas de ComfyUI - ComfyUI
@@ -51,7 +51,7 @@ Troubleshooting
 
 Copiar páginaCopiar página
 
-Guía de solución de problemas de ComfyUI: descarta primero los nodos personalizados, corrige problemas comunes del núcleo y reporta errores con los detalles correctos.
+Guía de solución de problemas de ComfyUI: descarta primero los nodos personalizados, corrige fallos comunes del núcleo y reporta errores con detalle.
 
 Copiar páginaCopiar página
 
@@ -90,11 +90,11 @@ Antes de entrar en la solución de problemas detallada, prueba estas soluciones 
 **Síntomas:** tiempos de generación muy lentos, el sistema se congela, errores de memoria insuficiente **Soluciones rápidas:**
 
   1. **Reduce la resolución o el tamaño del lote** \- Disminuye el tamaño de la imagen o la cantidad de imágenes
-  2. **Usa las opciones de optimización de memoria** \- Consulta la sección de optimización del rendimiento más abajo
+  2. **Actualiza PyTorch y elimina los modelos GGUF** \- Consulta las notas de rendimiento más abajo
   3. **Cierra las aplicaciones innecesarias** \- Libera RAM y VRAM
   4. **Revisa el uso de CPU/GPU** \- Usa el Administrador de tareas para identificar los cuellos de botella
 
-**Comandos de optimización del rendimiento:** Para sistemas con poca VRAM:
+**Optimización del rendimiento:** Para sistemas con poca VRAM:
     
     
     # Low VRAM mode (uses cpu for text encoder)
@@ -104,19 +104,11 @@ Antes de entrar en la solución de problemas detallada, prueba estas soluciones 
     python main.py --cpu
     
 
-Para obtener mejor rendimiento:
-    
-    
-    # Disable previews (saves VRAM and processing)
-    python main.py --preview-method none
-    
-    # Use optimized attention mechanisms
-    python main.py --use-pytorch-cross-attention
-    python main.py --use-flash-attention
-    
-    # Async weight offloading
-    python main.py --async-offload
-    
+Para la velocidad de generación, sigue el [README actual de ComfyUI](https://github.com/Comfy-Org/ComfyUI#troubleshooting):
+
+  1. **Actualiza PyTorch y el controlador** : en NVIDIA de la serie 20 en adelante, usa cu130 o posterior con un controlador de la serie 580 o posterior.
+  2. **Elimina los nodos personalizados GGUF y los modelos GGUF**. Los formatos nativos como convrot int8 o w6a8 son más de 2 veces más rápidos.
+  3. **Ejecuta sin parámetros de rendimiento**. Los parámetros que se comparten como mejoras de rendimiento suelen hacer que la generación sea más lenta. Conserva los parámetros que necesite tu instalación, como `--listen` para el acceso remoto o un parámetro de memoria que permita que tu flujo de trabajo quepa en tu hardware.
 
 Para la gestión de memoria:
     
@@ -148,7 +140,7 @@ Para una guía completa de solución de problemas de instalación en escritorio,
 
 
 
-  * **Dispositivo no compatible** : Comfy Desktop para Windows solo admite GPU NVIDIA con CUDA. Usa [ComfyUI Portable](https://docs.comfy.org/es/installation/comfyui_portable_windows) o la [instalación manual](https://docs.comfy.org/es/installation/manual_install) para otras GPU
+  * **Dispositivo no compatible** : Comfy Desktop para Windows x64 admite GPU NVIDIA y GPU AMD desde RDNA 2 (serie Radeon RX 6000 y posteriores). Con una GPU AMD más antigua, como la Radeon RX 580, o en Windows ARM64 sin GPU NVIDIA, ejecuta ComfyUI en [Comfy Cloud](https://docs.comfy.org/es/get_started/cloud). En x64 con otra GPU, como Intel, usa la [instalación manual](https://docs.comfy.org/es/installation/manual_install) o [ComfyUI Portable](https://docs.comfy.org/es/installation/comfyui_portable_windows)
   * **La instalación falla** : Ejecuta el instalador como administrador y asegúrate de tener al menos 15 GB de espacio en disco
   * **Página de Mantenimiento** : Revisa las [Configuraciones de Espejo](https://docs.comfy.org/es/installation/desktop/usage/settings#advanced) si fallan las descargas
   * **Modelos faltantes** : Los modelos no se copian durante la migración, solo se vinculan. Verifica las rutas de los modelos

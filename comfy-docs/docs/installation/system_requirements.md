@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/installation/system_requirements/
 title: ComfyUI System Requirements: OS, Python, and GPU - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-24T18:44:35.226263+00:00
+fetched_at: 2026-12-02T04:06:53.691450+00:00
 ---
 
 # ComfyUI System Requirements: OS, Python, and GPU - ComfyUI
@@ -28,7 +28,7 @@ Portable (Self-Hosted)
 
 Copy pageCopy page
 
-What ComfyUI needs to run: supported operating systems, the recommended Python 3.13 build, browser version, and GPU backends per vendor.
+What ComfyUI needs to run: supported operating systems, the recommended Python versions, browser version, and GPU backends per vendor.
 
 Copy pageCopy page
 
@@ -58,13 +58,13 @@ Desktop installs track the **stable** ComfyUI release by default. If you want ev
 
 Windows 10 or later, macOS on Apple silicon, or Linux. The guide has a tab for each system.
 
-ComfyUI Portable (Windows)
+ComfyUI Portable (Windows, advanced)
 
-Portable version is a ComfyUI version that integrates an independent embedded Python environment, using the portable version you can experience the latest features, currently only supports **Windows** system
+ComfyUI Portable is a Windows package with its own embedded Python environment. It is for advanced users who want the latest commits and manage updates and dependencies themselves. If you are new to ComfyUI and have an NVIDIA or AMD GPU, install Comfy Desktop instead.
 
 ## ComfyUI Portable (Windows) Installation Guide
 
-Supports **Windows** ComfyUI version running on **Nvidia GPUs** or **CPU-only** , always use the latest commits and completely portable.
+Packages for **NVIDIA** , **AMD** , and **Intel** GPUs on **Windows**. For **CPU-only** use, run `advanced\run_cpu.bat` in the NVIDIA package folder. Extract the archive and run it. No installer.
 
 Manual Installation
 
@@ -74,9 +74,8 @@ Supports all system types and GPU types (Nvidia, AMD, Intel, Apple Silicon, Asce
 
 ### Python Version
 
-  * **Python 3.13** is very well supported and recommended
-  * Python 3.14 works but some custom nodes may have issues. The free threaded variant works but some dependencies will enable the GIL so it’s not fully supported
-  * Python 3.12 is a good fallback if you have trouble with some custom node dependencies on 3.13
+  * **Python 3.12 to 3.14** are recommended
+  * Python 3.15 works, but some dependencies and custom nodes may have issues
 
 
 

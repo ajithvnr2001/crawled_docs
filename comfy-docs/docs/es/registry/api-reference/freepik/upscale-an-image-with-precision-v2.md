@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/registry/api-reference/freepik/upscale-an-image-with-precision-v2/
 title: Upscale an image with Precision V2 - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T20:02:43.932191+00:00
+fetched_at: 2026-12-02T04:06:58.498332+00:00
 ---
 
 # Upscale an image with Precision V2 - ComfyUI
