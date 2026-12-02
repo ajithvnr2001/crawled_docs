@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/changelog/
 title: Changelog - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T20:26:05.304970+00:00
+fetched_at: 2026-12-02T04:48:05.322208+00:00
 ---
 
 # Changelog - Fish Audio
@@ -22,6 +22,16 @@ Copy pageCopy page
 Complete release history and version updates for all Fish Audio products
 
 Copy pageCopy page
+
+Voice Agents native iOS and Android SDKs
+
+Fish Audio
+
+November 30, 2026
+
+## Voice Agents native iOS and Android SDKs
+
+The `FishAgent` Swift package and the `agent-android-core` Kotlin library add live voice agent calls to native iOS and Android apps. Both are at 1.0.0 and behave like the Web and React Native SDKs, with the same session options, events, error codes, and end reasons. Neither has a UI: your app builds the screen from the state the SDK publishes.On iOS, the SDK asks for the microphone permission and routes audio between the loudspeaker, the receiver, and headsets. On Android, it runs the foreground service that keeps the microphone working in the background, routes audio, and has a helper to ask for the microphone permission.[iOS SDK](https://docs.fish.audio/agents/deploy/ios) | [Android SDK](https://docs.fish.audio/agents/deploy/android)
 
 Voice Agent test progress, run history, cancellation, and folders
 

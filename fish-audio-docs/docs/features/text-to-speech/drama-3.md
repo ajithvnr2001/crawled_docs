@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/text-to-speech/drama-3/
 title: Drama 3 - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T16:38:20.498380+00:00
+fetched_at: 2026-12-02T04:48:05.197442+00:00
 ---
 
 # Drama 3 - Fish Audio
@@ -69,7 +69,7 @@ If the `model` header is missing or misspelled, the request doesn’t fail: it f
 
 ## Pricing
 
-Drama 3 is billed by the size of your input text, at $50.00 / M UTF-8 bytes. Through November 30, 2026 (until December 1, 00:00 PT / 08:00 UTC), the launch promotion price is $10.00 / M UTF-8 bytes, 80% off. See [Pricing & Rate Limits](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits).
+Drama 3 is billed by the size of your input text, at $50.00 / M UTF-8 bytes. Through December 14, 2026 (until December 15, 00:00 PT / 08:00 UTC), the launch promotion price is $10.00 / M UTF-8 bytes, 80% off. See [Pricing & Rate Limits](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits).
 
 ## Direct the performance
 

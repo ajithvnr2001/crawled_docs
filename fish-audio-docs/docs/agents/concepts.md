@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/concepts/
 title: Voice Agents Core Concepts - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-22T15:30:42.096855+00:00
+fetched_at: 2026-12-02T04:48:04.989024+00:00
 ---
 
 # Voice Agents Core Concepts - Fish Audio
@@ -18,7 +18,7 @@ Back to top
   * Drafts and published versions
     * Live vs. Draft
     * Which configuration runs
-    * Restore and clone
+    * Roll back and clone
   * Sessions
   * Cascade vs. full duplex
   * Deleting resources
@@ -70,7 +70,7 @@ Everything you change in the Builder autosaves to the draft. Watch for the `Savi
 
 Publish
 
-**Publish** snapshots the draft into a numbered, immutable version and makes it the version that live traffic uses. The button is only enabled when the draft actually differs from the latest published version.
+**Publish** snapshots the draft into a numbered, immutable version and makes it the version that live traffic uses. The button is only enabled when the draft actually differs from the live version.
 
 3
 
@@ -92,15 +92,15 @@ Editing the draft of a Live agent does not change its badge. The Builder shows a
 ### Which configuration runs
 
   * [Preview calls](https://docs.fish.audio/agents/test/preview-calls) in the Builder always run the **current draft** , so you can hear changes before anyone else does.
-  * Sessions from the SDK, phone calls, and public agent links run the **latest published version**.
+  * Sessions from the SDK, phone calls, and public agent links run the **live version** : the one you last published, or the one you switched to in a rollback.
 
 
 
 This split is the core workflow: iterate on the draft, verify with a preview call, then publish to roll the change out to real traffic.
 
-### Restore and clone
+### Roll back and clone
 
-Past versions stay in the agent’s history. Review them or restore one back into the draft from [Versions & publishing](https://docs.fish.audio/agents/deploy/versions-publishing). **Clone** creates a new agent from an existing one’s current draft: prompt, voice, and tool and knowledge attachments carry over (shared resources are referenced, not copied). The clone is named `{name} copy`, starts as Draft, and does not inherit the source’s publish history.
+Past versions stay in the agent’s history. To undo a bad release, switch the live version back to an earlier one without touching your draft: see [Versions & publishing](https://docs.fish.audio/agents/deploy/versions-publishing#roll-back-the-live-version). **Clone** creates a new agent from an existing one’s current draft: prompt, voice, and tool and knowledge attachments carry over (shared resources are referenced, not copied). The clone is named `{name} copy` unless you give it a name over the API, starts as Draft, and does not inherit the source’s publish history.
 
 ## Sessions
 

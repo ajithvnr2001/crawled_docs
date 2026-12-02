@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/agent-errors/
 title: Voice Agents API Errors - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T17:49:32.947740+00:00
+fetched_at: 2026-12-02T04:48:04.799083+00:00
 ---
 
 # Voice Agents API Errors - Fish Audio
@@ -105,6 +105,8 @@ A resource that exists but belongs to another team returns the **identical** `40
 Message| Cause and fix  
 ---|---  
 `Agent has no published version`| Session creation against a never-published agent: [publish](https://docs.fish.audio/agents/deploy/versions-publishing) first.  
+`Live version does not match expected_live_version…`| Roll back with a stale `expected_live_version` (`reason: "live_changed"`, with `live_version_number`): [read the versions again](https://docs.fish.audio/agents/deploy/versions-publishing#switch-only-if-nobody-else-has) and decide. Nothing was written.  
+`The version references resources that are no longer available…`| Roll back to a version whose integration connection or knowledge source is gone (`reason: "missing_references"`, with a `missing` list): [restore it or pick another version](https://docs.fish.audio/agents/deploy/versions-publishing#when-the-target-version-needs-something-that-is-gone). The live version stays.  
 `Knowledge source is attached to N agent(s)…`| Deletion is blocked while any agent references the source in its draft **or published** config: detach everywhere, republish, then delete.  
 `Tool is attached to N agent(s)…`| Deletion is blocked while any agent’s **draft** references the tool (published snapshots are frozen copies and don’t block): detach, then delete.  
 `This number is already on the platform`| The number is held by a team already; pick another from [search](https://docs.fish.audio/api-reference/endpoint/agent/search-available-phone-numbers).  

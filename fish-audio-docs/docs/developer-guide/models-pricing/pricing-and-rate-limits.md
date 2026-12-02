@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits/
 title: Pricing & Rate Limits - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T16:18:44.502538+00:00
+fetched_at: 2026-12-02T04:48:05.268339+00:00
 ---
 
 # Pricing & Rate Limits - Fish Audio
@@ -52,7 +52,7 @@ Model Name| Price (USD)
   
 1M UTF-8 bytes is approximately 180,000 English words, or about 12 hours of speech
 
-Through November 30, 2026 (until December 1, 00:00 PT / 08:00 UTC), `drama-3` is billed at a launch promotion price of $10.00 / M UTF-8 bytes, 80% off the list price above. See [Drama 3](https://docs.fish.audio/features/text-to-speech/drama-3). S1 is deprecated and will be retired on December 31, 2026. After that date, requests that specify `s1` are served by `s2.1-pro` and billed as `s2.1-pro`, at the same price. See [Migrate from S1](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-s1).
+Through December 14, 2026 (until December 15, 00:00 PT / 08:00 UTC), `drama-3` is billed at a launch promotion price of $10.00 / M UTF-8 bytes, 80% off the list price above. See [Drama 3](https://docs.fish.audio/features/text-to-speech/drama-3). S1 is deprecated and will be retired on December 31, 2026. After that date, requests that specify `s1` are served by `s2.1-pro` and billed as `s2.1-pro`, at the same price. See [Migrate from S1](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-s1).
 
 ### Automatic Speech Recognition (ASR) Models
 

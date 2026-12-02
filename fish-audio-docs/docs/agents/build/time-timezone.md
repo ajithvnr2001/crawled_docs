@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/build/time-timezone/
 title: Time & Timezone for Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-25T18:05:11.834634+00:00
+fetched_at: 2026-12-02T04:48:04.486815+00:00
 ---
 
 # Time & Timezone for Voice Agents - Fish Audio
@@ -77,7 +77,21 @@ Phone-number inference is country-level only. Countries that span several timezo
 
 ## Turn it on or off
 
-**For the whole agent** , switch **Current date & time** in the Builder (**Configuration** , under the time zone) or set `context.current_time` through the [config API](https://docs.fish.audio/agents/build/configuration#current-date-and-time). This is the default for every session of the agent on every channel, and the only switch for phone calls, which the platform creates without a session request. Publish the agent for the change to reach live traffic. Turn it off when the agent must not know the real date and time: a role-play agent set on a fictional date, a prompt that states its own date, or a test that must be reproducible. **For one session** , send `context.current_time` when creating it. An explicit value overrides the agent’s setting in either direction: `false` withholds the date and time from an agent that has them on, `true` injects them for one session of an agent that has them off. The older `world_context` field (`worldContext` in the SDK) is still accepted as an alias.
+**For the whole agent** , switch **Current date & time** in the Builder (**Configuration** , under the time zone) or set `context.current_time` through the [config API](https://docs.fish.audio/agents/build/configuration#current-date-and-time). This is the default for every session of the agent on every channel, and the only switch for phone calls, which the platform creates without a session request. Publish the agent for the change to reach live traffic. New agents start with it on. Turn it off when the agent must not know the real date and time: a role-play agent set on a fictional date, a prompt that states its own date, or a test that must be reproducible. With it off:
+
+  * The platform does not give the agent the date or the time.
+  * The agent can still learn today’s date from: 
+    * a date or time written in the agent’s own prompt
+    * a tool the agent calls during the session, for example a webhook tool that returns today’s date
+    * the caller, when they say what day it is
+  * The agent is told to ignore any other date. Some models know the real date from their provider even when the prompt has none, and this keeps them from saying it.
+  * With none of these, the agent does not say, guess, or hint at the date, the day of the week, the year, or the time. When a caller asks, it says it doesn’t know.
+
+
+
+[Single Turn](https://docs.fish.audio/agents/test/agent-tests#single-turn-tests) and [Tool](https://docs.fish.audio/agents/test/agent-tests#tool-tests) tests never give the agent the date or the time. They always run as if the switch is off. Simulation tests follow their own [Current date and time](https://docs.fish.audio/agents/test/agent-tests#current-date-and-time) setting.
+
+**For one session** , send `context.current_time` when creating it. An explicit value overrides the agent’s setting in either direction: `false` withholds the date and time from an agent that has them on, `true` injects them for one session of an agent that has them off. The older `world_context` field (`worldContext` in the SDK) is still accepted as an alias.
 
 API (curl)
 

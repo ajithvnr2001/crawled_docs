@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/build/custom-llm/
 title: Custom LLM for Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-22T15:30:42.691379+00:00
+fetched_at: 2026-12-02T04:48:04.714562+00:00
 ---
 
 # Custom LLM for Voice Agents - Fish Audio
@@ -133,7 +133,7 @@ To set it up in the console:
   * Whether it accepted the tools.
   * The time to first token.
 
-The saved endpoint appears under **Custom** in the selector. You can edit or remove it there. If you pick a platform model again, the endpoint, the stored key and any headers are removed. Through the API, set the `llm.custom` section on the agent’s [configuration](https://docs.fish.audio/agents/build/configuration#configure-through-the-api):
+Over the API, [Test Custom LLM](https://docs.fish.audio/api-reference/endpoint/agent/test-custom-llm) runs the same check on the custom LLM saved in your agent’s draft: save `llm.custom` first, test it, then publish. A problem with your endpoint comes back as `200` with the reason in `error`, not as an HTTP error. The saved endpoint appears under **Custom** in the selector. You can edit or remove it there. If you pick a platform model again, the endpoint, the stored key and any headers are removed. Through the API, set the `llm.custom` section on the agent’s [configuration](https://docs.fish.audio/agents/build/configuration#configure-through-the-api):
     
     
     curl --request PATCH "https://api.fish.audio/v1/agent/agents/$AGENT_ID/config" \

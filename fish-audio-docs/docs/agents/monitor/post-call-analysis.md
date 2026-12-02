@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/monitor/post-call-analysis/
 title: Voice Agent Post-call Analysis - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T20:26:05.582575+00:00
+fetched_at: 2026-12-02T04:48:04.891306+00:00
 ---
 
 # Voice Agent Post-call Analysis - Fish Audio
@@ -134,7 +134,7 @@ Status| Meaning
 `skipped`| Nothing to analyze: the conversation had no user messages, or analysis is disabled  
 `error`| The run failed; no results  
   
-Results are typically ready within seconds of the conversation ending.
+Results are typically ready within seconds of the conversation ending. To run an analysis again, for example after it ended in `error` or `skipped`, call [Rerun Session Analysis](https://docs.fish.audio/api-reference/endpoint/agent/rerun-session-analysis).
 
 Production sessions are analyzed against the agent version pinned when the session started; editing your criteria afterwards never changes how past conversations were judged.
 

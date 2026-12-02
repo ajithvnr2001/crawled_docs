@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/agent/list-agents-using-knowledge-source/
 title: List Voice Agents Using Knowledge Source - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-22T15:30:36.739024+00:00
+fetched_at: 2026-12-02T04:48:04.759239+00:00
 ---
 
 # List Voice Agents Using Knowledge Source - Fish Audio
@@ -158,7 +158,7 @@ Knowledge Sources
 
 Copy pageCopy page
 
-Every agent that references this source in its draft or currently published configuration — the pre-flight check before a delete.
+Every agent that references this source in its draft or live version’s configuration — the pre-flight check before a delete.
 
 Copy pageCopy page
 

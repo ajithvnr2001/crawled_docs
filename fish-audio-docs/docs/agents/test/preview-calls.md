@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/test/preview-calls/
 title: Voice Agent Preview Calls - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-22T15:30:40.015364+00:00
+fetched_at: 2026-12-02T04:48:04.838743+00:00
 ---
 
 # Voice Agent Preview Calls - Fish Audio
@@ -96,7 +96,7 @@ Preview calls and production sessions read different configurations:
 Session| Configuration used  
 ---|---  
 Preview call| Latest draft, autosaved as you edit in the Builder  
-Production session| The published version, unchanged until you publish again  
+Production session| The live version, unchanged until you publish or roll back  
   
 This makes preview the fast inner loop: tweak the prompt, call, listen, repeat, and [publish](https://docs.fish.audio/agents/deploy/versions-publishing) when the draft is ready.
 

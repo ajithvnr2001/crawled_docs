@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/monitor/webhooks/
 title: Voice Agent Webhooks - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T20:26:03.493637+00:00
+fetched_at: 2026-12-02T04:48:04.655458+00:00
 ---
 
 # Voice Agent Webhooks - Fish Audio
@@ -386,7 +386,7 @@ Deliveries can arrive more than once, and a retry can arrive after a later event
 
 ### Idempotency
 
-At-least-once delivery means the same event can arrive more than once. Retries of one event carry an identical body, so store each `event_id` you process and drop any event whose `event_id` you have already seen. A skipped or failed analysis can be re-run from the console. The recovered result arrives as a new `call.analyzed` with a new `event_id` and a newer `analysis.finished_at`. It supersedes the earlier one, so keep the `call.analyzed` with the latest `finished_at` for each `session.session_id`.
+At-least-once delivery means the same event can arrive more than once. Retries of one event carry an identical body, so store each `event_id` you process and drop any event whose `event_id` you have already seen. A skipped or failed analysis can be re-run from the console or with [Rerun Session Analysis](https://docs.fish.audio/api-reference/endpoint/agent/rerun-session-analysis). The recovered result arrives as a new `call.analyzed` with a new `event_id` and a newer `analysis.finished_at`. It supersedes the earlier one, so keep the `call.analyzed` with the latest `finished_at` for each `session.session_id`.
 
 ### Forward compatibility
 
