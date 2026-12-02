@@ -2,7 +2,7 @@
 url: https://www.canva.dev/docs/apps/rest-apis/credit-rates/
 title: Canva REST API credit rates - Canva Developers SDK Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-11-27T19:13:17.588257+00:00
+fetched_at: 2026-12-02T07:20:12.706323+00:00
 ---
 
 # Canva REST API credit rates - Canva Developers SDK Documentation
@@ -61,6 +61,8 @@ Credits are deducted from the pool the moment a job is created. The job's final 
 
 
 ## Credit rates
+
+Credits are priced at US$0.01 each (excl tax). API top-ups are billed in your local currency, and the exact amount you pay, including any applicable taxes, is shown at checkout.
 
 The following tables list the credits that each job uses.
 

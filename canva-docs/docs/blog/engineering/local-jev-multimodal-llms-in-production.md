@@ -2,7 +2,7 @@
 url: https://www.canva.dev/blog/engineering/local-jev-multimodal-llms-in-production/
 title: Training and Serving Multimodal LLMs in Production - Canva Engineering Blog
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T22:57:15.794539+00:00
+fetched_at: 2026-12-02T07:20:13.013409+00:00
 ---
 
 # Training and Serving Multimodal LLMs in Production - Canva Engineering Blog
@@ -514,6 +514,10 @@ We started with a small vision-language model and a well-defined review task. Tr
 Our final model halved the false negative rate without increasing false positives, while running on our own GPUs reduced LLM costs by around 85%. The serving optimisations reduced p50 production latency from 3.5 s to 240 ms, a 15× speedup. Those results came from treating training and serving as parts of the same system, using what we knew about the task at each stage.
 
 If you’re building something similar, read Appendices for the war stories and practical tricks we learned along the way. These include a weight-tying mistake that caused vLLM to discard our trained output head, checkpointing that silently stopped gradients in the vision tower, and the memory and serving optimisations that helped make the system practical. These are the details we would have liked to have known before starting.
+
+## Acknowledgements
+
+Thanks to [Amar Čivgin⁠(opens in a new tab or window)](https://www.linkedin.com/in/acivgin/), [Verena Dittmer⁠(opens in a new tab or window)](https://www.linkedin.com/in/verena-dittmer/), and [Georg Narodoslawsky⁠(opens in a new tab or window)](https://www.linkedin.com/in/georg-narodoslawsky-448940228/) for their work on the training and inference optimisations.
 
 ## References
 
