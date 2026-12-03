@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/reference-architecture/implementation-guides/
 title: Implementation Guides \u00b7 Cloudflare Reference Architecture docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-17T10:23:33.642465+00:00
+fetched_at: 2026-12-03T00:04:57.413583+00:00
 ---
 
 # Implementation Guides · Cloudflare Reference Architecture docs
@@ -18,9 +18,9 @@ fetched_at: 2026-11-17T10:23:33.642465+00:00
 
 # Implementation Guides
 
-Last updated Nov 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewZero TrustApplication Security
+OverviewZero TrustNetworkApplication Security
 
 Implementation guides provide [step-by-step instructions](https://developers.cloudflare.com/reference-architecture/implementation-guides/) and practical guidance for how to effectively deploy and configure specific solutions or services. Implementation guides are focused on a specific implementation goal.
 
@@ -31,6 +31,12 @@ Implementation guides provide [step-by-step instructions](https://developers.clo
   * [Replace your VPN](https://developers.cloudflare.com/learning-paths/replace-vpn/concepts/)
   * [Deploy Zero Trust Web Access](https://developers.cloudflare.com/learning-paths/clientless-access/concepts/)
   * [Secure your email with Email security](https://developers.cloudflare.com/learning-paths/secure-your-email/concepts/)
+
+
+
+## Network
+
+  * [Connect offices with Cloudflare WAN](https://developers.cloudflare.com/reference-architecture/implementation-guides/connect-offices-with-cloudflare-wan/)
 
 
 

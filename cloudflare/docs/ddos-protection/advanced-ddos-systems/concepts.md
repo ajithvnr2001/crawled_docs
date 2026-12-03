@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/concepts/
 title: Create an Advanced TCP Protection filter \u00b7 Cloudflare DDoS Protection docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:10:45.345820+00:00
+fetched_at: 2026-12-03T00:04:58.928424+00:00
 ---
 
 # Create an Advanced TCP Protection filter · Cloudflare DDoS Protection docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:10:45.345820+00:00
 
 # Concepts
 
-Last updated May 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/concepts/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrefixesAllowlistRule Rule settingsFilter Example use caseDetermining the execution modeMitigation reasons
 
@@ -198,7 +198,7 @@ Reason | Description
   
 Mitigation will only occur based on your Advanced TCP Protection configuration (rule sensitivities, configured allowlists and prefixes). The protection system will provide some tolerance to out-of-state packets to accommodate for the natural randomness of Internet routing.
 
-[PreviousProgrammable Flow Protection](https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/overview/programmable-flow-protection/)[NextAdd a prefix](https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/how-to/add-prefix/)
+[PreviousTroubleshooting](https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/programmable-flow-protection/troubleshooting/)[NextAdd a prefix](https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/how-to/add-prefix/)
 
 Was this helpful?
 

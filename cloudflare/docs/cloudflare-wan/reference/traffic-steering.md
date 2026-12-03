@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-wan/reference/traffic-steering/
 title: Traffic steering \u00b7 Cloudflare WAN docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:38.525286+00:00
+fetched_at: 2026-12-03T00:04:57.740077+00:00
 ---
 
 # Traffic steering · Cloudflare WAN docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-01T18:53:38.525286+00:00
 
 # Traffic steering
 
-Last updated Dec 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCloudflare Virtual Network routing table Allowed IP ranges Default routing Route prioritization Set priority and weights for static routes Set priority for BGP routes Change route priorities with BGP attributesAutomatic Return Routing How ARR works Traffic and destinations affectedUnified Routing mode Compare routing modes How to upgrade to Unified RoutingRoute evaluation with Zero Trust connections Terminology Unified Routing mode Legacy Routing mode Check your routing modeScoping routes to specific regions Region codes and associated regionsEqual-cost multi-path routing Examples ECMP and bandwidth utilizationBGP information Release status BGP architecture BGP peering with the Cloudflare Virtual Network routing table BGP route distribution and convergence BGP timers and settings BGP capabilities and limitations Tunnel health checksApplication-aware policies
 
@@ -261,7 +261,7 @@ Account IP lists | Beta.
 Threat Intel Lists | Beta.  
 SIP rules | Beta.  
 Intrusion detection system (IDS) | Beta for Cloudflare WAN only.  
-Rate limiting | Not available.  
+Rate limiting | Beta.  
 Managed rulesets | Beta.  
   
 #### Evaluate performance

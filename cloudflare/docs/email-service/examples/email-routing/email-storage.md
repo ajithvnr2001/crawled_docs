@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/examples/email-routing/email-storage/
 title: Email storage and processing \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:55.885452+00:00
+fetched_at: 2026-12-03T00:04:58.104630+00:00
 ---
 
 # Email storage and processing · Cloudflare Email Service docs
@@ -24,7 +24,7 @@ Examples
 
 Store and process incoming emails using KV storage and queue systems for support tickets and workflow automation
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewStore emails in KVQueue-based processingNext steps
 
@@ -100,8 +100,8 @@ Store emails in a KV namespace for later processing. This example uses [`mimetex
     	const messageId = message.headers.get("Message-ID");
     	const reply = createMimeMessage();
     	if (messageId) {
+    		// Email Service populates References automatically to preserve the full thread chain
     		reply.setHeader("In-Reply-To", messageId);
-    		reply.setHeader("References", messageId);
     	}
     	reply.setSender(message.to);
     	reply.setRecipient(message.from);
@@ -199,8 +199,8 @@ Process emails asynchronously using Cloudflare Queues. The `email()` handler sen
     		const messageId = message.headers.get("Message-ID");
     		const reply = createMimeMessage();
     		if (messageId) {
+    			// Email Service populates References automatically to preserve the full thread chain
     			reply.setHeader("In-Reply-To", messageId);
-    			reply.setHeader("References", messageId);
     		}
     		reply.setSender(message.to);
     		reply.setRecipient(message.from);

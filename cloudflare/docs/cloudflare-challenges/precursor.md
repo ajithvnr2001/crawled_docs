@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-challenges/precursor/
 title: Precursor \u00b7 Cloudflare challenges docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-17T06:28:13.460920+00:00
+fetched_at: 2026-12-03T00:04:56.455069+00:00
 ---
 
 # Precursor · Cloudflare challenges docs
@@ -17,9 +17,9 @@ fetched_at: 2026-10-17T06:28:13.460920+00:00
 
 # Precursor
 
-Last updated Oct 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewHow it works Precursor modes Precursor InterstitialGet startedUse Precursor with APIsRelationship to JavaScript DetectionsRelationship to ChallengesRelationship to the cf_clearance cookieVisibility in Security Analytics
+OverviewHow it works Precursor modes Precursor InterstitialGet startedUse Precursor with APIsContent Security PolicyRelationship to JavaScript DetectionsRelationship to ChallengesRelationship to the cf_clearance cookieVisibility in Security Analytics
 
 Precursor is a client-side, session-based verification system. It continuously evaluates visitor behavior instead of relying on a single Challenge event. This helps detect automation that appears legitimate in individual requests but exhibits non-human patterns across a session.
 
@@ -104,6 +104,17 @@ For browser XHR/fetch requests to endpoints that show an interstitial Challenge,
     });
 
 Turning off the interstitial for an API endpoint does not turn off Precursor on browser pages. Browser sessions continue to be evaluated according to the selected Precursor mode.
+
+## Content Security Policy
+
+If you have a Content Security Policy (CSP), you need to take additional steps to implement Precursor:
+
+  * Allow scripts and connections to `/cdn-cgi/challenge-platform/` on your origin. For example, `script-src 'self'` allows the external script, and `connect-src 'self'` allows Precursor's requests.
+  * For `nonce` script tags: 
+    * If the `script-src` directive in your CSP response header includes a nonce, Cloudflare adds that nonce to the inline and external Precursor scripts it injects.
+    * If your CSP does not use `nonce` for script tags and Precursor is enabled, you may see a console error. We recommend adding a nonce to the `script-src` response header, which Cloudflare parses and applies to its injected scripts.
+
+
 
 ## Relationship to JavaScript Detections
 

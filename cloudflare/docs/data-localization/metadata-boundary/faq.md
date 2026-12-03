@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/data-localization/metadata-boundary/faq/
 title: FAQs \u00b7 Cloudflare Data Localization Suite docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:10:43.612487+00:00
+fetched_at: 2026-12-03T00:04:56.721633+00:00
 ---
 
 # FAQs · Cloudflare Data Localization Suite docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:10:43.612487+00:00
 
 # FAQs
 
-Last updated May 5, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/data-localization/metadata-boundary/faq/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWhat data is covered by the Customer Metadata Boundary?What data is not covered by the Customer Metadata Boundary?Who can use the Customer Metadata Boundary?What are the analytics products available for Metadata Boundary?
 
@@ -50,9 +50,9 @@ The Customer Metadata Boundary is for customers who want to limit personal data 
 
 ## What are the analytics products available for Metadata Boundary?
 
-HTTP and Firewall analytics are available.
+HTTP, Firewall, and [Load Balancing](https://developers.cloudflare.com/data-localization/how-to/load-balancing/#customer-metadata-boundary) analytics are available.
 
-At the moment, there are no analytics available for Workers, DNS, and Load Balancing. Additionally, there are no dashboard logs or analytics for [Gateway](https://developers.cloudflare.com/cloudflare-one/insights/logs/dashboard-logs/gateway-logs/#limitations). Enterprise users can still export Gateway logs via [Logpush](https://developers.cloudflare.com/cloudflare-one/insights/logs/logpush/).
+At the moment, there are no analytics available for Workers and DNS. Additionally, there are no dashboard logs or analytics for [Gateway](https://developers.cloudflare.com/cloudflare-one/insights/logs/dashboard-logs/gateway-logs/#limitations). Enterprise users can still export Gateway logs via [Logpush](https://developers.cloudflare.com/cloudflare-one/insights/logs/logpush/).
 
 [PreviousOut of region access](https://developers.cloudflare.com/data-localization/metadata-boundary/out-of-region-access/)[NextOverview](https://developers.cloudflare.com/data-localization/regional-services/)
 

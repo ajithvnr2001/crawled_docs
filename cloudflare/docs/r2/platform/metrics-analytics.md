@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/r2/platform/metrics-analytics/
 title: Metrics and analytics \u00b7 Cloudflare R2 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:48.150656+00:00
+fetched_at: 2026-12-03T00:05:07.719533+00:00
 ---
 
 # Metrics and analytics · Cloudflare R2 docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:12:48.150656+00:00
 
 # Metrics and analytics
 
-Last updated Sep 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/r2/platform/metrics-analytics/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewMetrics Operations dataset Storage dataset Bandwidth datasetView via the dashboardQuery via the GraphQL APIExamples Operations Storage Bandwidth
 
@@ -34,7 +34,7 @@ Dataset | GraphQL Dataset Name | Description
 ---|---|---  
 Operations | `r2OperationsAdaptiveGroups` | This dataset consists of the operations taken on a bucket within an account.  
 Storage | `r2StorageAdaptiveGroups` | This dataset consists of the storage of a bucket within an account.  
-Bandwidth | `r2BandwidthUsageAdaptiveGroups` | Dataset contains uploaded and downloaded bytes for buckets within an account.  
+Bandwidth | `r2BandwidthUsageAdaptiveGroups` | Dataset contains uploaded and downloaded bytes for buckets within an account, and the account bandwidth limit.  
   
 Metrics can be queried for a maximum range of 31 days. These datasets require an `accountTag` filter with your Cloudflare account ID.
 
@@ -88,6 +88,12 @@ Field | Description
 ---|---  
 `bytesDownload` | Downloaded bytes.  
 `bytesUpload` | Uploaded bytes.  
+  
+The following field can be queried with `max`:
+
+Field | Description  
+---|---  
+`bandwidthLimitBitsPerSecond` | Your account's [bandwidth limit](https://developers.cloudflare.com/r2/platform/limits/#bandwidth) in bits per second, as recorded on transfers in the queried time range. The limit applies separately to uploads and downloads. Because the value comes from transfer records, it is returned only for time ranges that contain transfers of 100 KiB or larger.  
   
 ## View via the dashboard
 
@@ -183,7 +189,7 @@ To query the storage of a bucket over a given time period you can run a query as
 
 ### Bandwidth
 
-To query hourly uploads and downloads for a bucket. Results contain byte totals, not transfer rates, and excluded transfers smaller than 100 KiB.
+To query hourly uploads and downloads for a bucket, along with your account bandwidth limit. Byte results contain totals, not transfer rates, and exclude transfers smaller than 100 KiB.
     
     
     query R2BandwidthExample(
@@ -206,6 +212,9 @@ To query hourly uploads and downloads for a bucket. Results contain byte totals,
     				sum {
     					bytesUpload
     					bytesDownload
+    				}
+    				max {
+    					bandwidthLimitBitsPerSecond
     				}
     				dimensions {
     					datetimeHour

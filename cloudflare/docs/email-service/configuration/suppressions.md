@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/configuration/suppressions/
 title: Manage suppressions \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-25T10:59:49.418210+00:00
+fetched_at: 2026-12-03T00:04:58.156618+00:00
 ---
 
 # Manage suppressions · Cloudflare Email Service docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-25T10:59:49.418210+00:00
 
 # Manage suppressions
 
-Last updated Nov 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewView suppressionsAdd a suppressionImport suppressionsRemove a suppressionUse the API Add a suppression for one sending domain List suppressions by scope Change the scope of an entryLimits
 
@@ -106,7 +106,7 @@ Bulk imports accept the same optional `scope` on each item. The API removes dupl
 
 ### List suppressions by scope
 
-The list returns `sending_domain` entries first, then `account` entries. Entries are sorted newest first within each scope. To list one scope only, use these query parameters:
+Entries are sorted newest first within each scope. When you list without a scope filter, the order between `sending_domain` and `account` entries is not fixed. To list one scope only, pass `scope_type` and optionally `scope_value`:
 
 Parameter | Description  
 ---|---  

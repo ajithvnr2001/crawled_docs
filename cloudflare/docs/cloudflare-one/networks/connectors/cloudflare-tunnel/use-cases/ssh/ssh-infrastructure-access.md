@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/use-cases/ssh/ssh-infrastructure-access/
 title: SSH with Access for Infrastructure \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-15T14:53:10.183681+00:00
+fetched_at: 2026-12-03T00:04:56.679476+00:00
 ---
 
 # SSH with Access for Infrastructure · Cloudflare One docs
@@ -22,9 +22,9 @@ NetworksConnectors[Cloudflare Tunnel](https://developers.cloudflare.com/cloudfla
 
 # SSH with Access for Infrastructure
 
-Last updated Oct 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-Overview1\. Connect the server to Cloudflare2\. Set up the client3\. Route server IPs through the Cloudflare One Client4\. Add a target5\. Add an infrastructure application6\. (Recommended) Configure network policies Catch-all block policy Allow Access infrastructure targets7\. Configure SSH server Generate a Cloudflare SSH CA Save the public key Modify your sshd_config file Reload your SSH server8\. (Optional) Require independent MFA for SSH9\. Connect as a userSSH command logs Download encrypted SSH logs Export SSH logs with LogpushKnown limitations SSH features Session durationTroubleshooting 1\. Review Access policies 2\. Check client routing 3\. Check target connection 4\. Confirm user existence on the server 5\. Debug sshd_config file misconfiguration 6\. Get help
+Overview1\. Connect the server to Cloudflare2\. Set up the client3\. Route server IPs through the Cloudflare One Client4\. Add a target5\. Add an infrastructure application6\. (Recommended) Configure network policies Catch-all block policy Allow Access infrastructure targets7\. Configure SSH server Generate a Cloudflare SSH CA Save the public key Modify your sshd_config file Reload your SSH server8\. (Optional) Require independent MFA for SSH9\. Connect as a userSSH command logs Download encrypted SSH logs Export SSH logs with LogpushPost-quantum encryptionKnown limitations SSH features Session durationTroubleshooting 1\. Review Access policies 2\. Check client routing 3\. Check target connection 4\. Confirm user existence on the server 5\. Debug sshd_config file misconfiguration 6\. Get help
 
 [Access for Infrastructure](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/non-http/infrastructure-apps/) provides granular control over how users can connect to your SSH servers. Like the [self-managed SSH keys](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/use-cases/ssh/ssh-device-client/) method, it uses the Cloudflare One Client on user devices and Cloudflare Tunnel on the server to create a secure, private connection through Cloudflare's network. Access for Infrastructure adds application-level policies with per-target and per-username controls, as well as SSH command logging.
 
@@ -124,6 +124,12 @@ If the target IP does not appear in the dropdown, go to **Networking** > **Route
 
 
 Make a `POST` request to the [Infrastructure Access Targets](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/infrastructure/subresources/targets/methods/create/) endpoint:
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
 
 Create new targetbash
     
@@ -234,6 +240,9 @@ Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
 
+  * `Individual Access App Admin`
+  * `Access: Apps Write`
+  * `Zero Trust Write`
   * `Access: Apps and Policies Write`
 
 Add an Access applicationbash
@@ -426,6 +435,7 @@ Required API token permissions
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
 
   * `Access: SSH Auditing Write`
+  * `Zero Trust Write`
 
 Add a new SSH Certificate Authority (CA)bash
     
@@ -444,6 +454,8 @@ At least one of the following [token permissions](https://developers.cloudflare.
 
   * `Access: SSH Auditing Write`
   * `Access: SSH Auditing Read`
+  * `Zero Trust Read`
+  * `Zero Trust Write`
 
 List SSH Certificate Authorities (CA)bash
     
@@ -597,6 +609,12 @@ Cloudflare will stop logging SSH commands to your targets.
 
 To delete the SSH encryption public key using the [API](https://developers.cloudflare.com/api/resources/zero_trust/subresources/gateway/subresources/audit_ssh_settings/methods/update/):
 
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Update Zero Trust SSH settingsbash
     
     
@@ -636,6 +654,10 @@ Only available on Enterprise plans.
 Cloudflare allows you to send SSH command logs to storage destinations configured in [Logpush](https://developers.cloudflare.com/logs/logpush/), including third-party destinations. For a list of available data fields, refer to the [SSH logs dataset](https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/account/ssh_logs/).
 
 To set up the Logpush job, refer to [Logpush integration](https://developers.cloudflare.com/cloudflare-one/insights/logs/logpush/).
+
+## Post-quantum encryption
+
+Cloudflare's SSH proxy defaults to post-quantum encryption across both ingress and egress SSH connections using the `mlkem768x25519-sha256` key exchange algorithm.
 
 ## Known limitations
 

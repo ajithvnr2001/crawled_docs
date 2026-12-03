@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cf/wrangler/reference/
 title: Wrangler to cf reference \u00b7 Cloudflare CLI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-22T09:30:51.373672+00:00
+fetched_at: 2026-12-03T00:05:07.847315+00:00
 ---
 
 # Wrangler to cf reference · Cloudflare CLI docs
@@ -18,9 +18,9 @@ fetched_at: 2026-11-22T09:30:51.373672+00:00
 
 # Wrangler to cf reference
 
-Last updated Nov 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewCommandsConfiguration fieldsBuild settingsConvert environments to modesConvert Durable Object migrationsComplete example
+OverviewCommands SecretsConfiguration fieldsBuild settingsConvert environments to modesConvert Durable Object migrationsComplete example
 
 `cf migrate` converts a Wrangler project to `cf` for you. It writes `cloudflare.config.ts` from the Wrangler configuration file, adds `cf` to the project, and lists the items that you finish by hand. Start with [Migrate a Wrangler project](https://developers.cloudflare.com/cf/wrangler/migrate/), then use this page to understand what `cf migrate` changed or to finish a conversion by hand.
 
@@ -43,6 +43,20 @@ To find the `cf` command for a task, use any of the following:
 
 
 Resource commands in `cf` take the identifiers that the Cloudflare API expects, such as a D1 database ID rather than its name. They act on remote resources. `--local` works only for a few resources that local development provides, such as KV keys, D1 through `cf d1 raw`, `cf d1 migrations list`, and `cf d1 migrations apply`, and R2 objects. For the full list, refer to [Local resource data](https://developers.cloudflare.com/cf/projects/#local-resource-data). Commands without a local equivalent, such as `cf d1 query`, return an error.
+
+### Secrets
+
+The `wrangler secret` commands are under `cf workers secrets` in `cf`. To add or change a single secret, use `update` where you used `put` in Wrangler, and pass the Worker name with `--worker`:
+    
+    
+    cf workers secrets update <SECRET_NAME> --worker <WORKER_NAME>
+
+In a terminal, `cf` asks you to choose the secret type and then to enter the value, which it masks as you type. In CI or a script, pass `--type secret_text` and pipe the value through standard input:
+    
+    
+    echo "$SECRET_VALUE" | cf workers secrets update <SECRET_NAME> --worker <WORKER_NAME> --type secret_text
+
+The group also has `list`, `get`, `delete`, and `bulk-edit` commands. Run `cf workers secrets --help` to see their options. To upload secrets with a new Worker version instead, pass `--secrets-file <PATH>` to `cf deploy` or `cf workers versions create`.
 
 ## Configuration fields
 
@@ -401,7 +415,7 @@ ENVIRONMENT: bindings.text("production"), (text reference)
 
 `text`BuilderLink to text
 
-`text<T$1 extends string>(value: T$1): TextBinding<T$1>;`
+`text<T extends string>(value: T): TextBinding<T>;`
 
 Inline string value made available to the Worker on `env` under the binding name. For reference, see [https://developers.cloudflare.com/workers/wrangler/configuration/#environment-variables](https://developers.cloudflare.com/workers/wrangler/configuration/#environment-variables)
 
@@ -413,13 +427,16 @@ DB: bindings.d1({ (d1 reference)
 
 Binding to a D1 database. For reference, see [https://developers.cloudflare.com/workers/wrangler/configuration/#d1-databases](https://developers.cloudflare.com/workers/wrangler/configuration/#d1-databases)
 
-Options (3)
+Options (4)
 
 `id?: string`
     The UUID of this D1 database (not required).
 
 `name?: string`
     The name of this D1 database.
+
+`jurisdiction?: string`
+    The jurisdiction where an automatically provisioned D1 database will be created.
 
 `dev?: BindingDevOptions`
     Options that only apply during local development.
@@ -471,23 +488,23 @@ COUNTERS: bindings.durableObject({ (durableObject reference)
 
 `durableObject`BuilderLink to durableObject
 
-`durableObject<TWorker$1 extends WorkerReference, TExportName$1 extends DurableObjectExportName<TWorker$1>>(options: DurableObjectBindingOptions<TWorker$1, TExportName$1>): DurableObjectBinding<TWorker$1, TExportName$1>;`
+`durableObject<TWorker extends WorkerReference, TExportName extends DurableObjectExportName<TWorker>>(options: DurableObjectBindingOptions<TWorker, TExportName>): DurableObjectBinding<TWorker, TExportName>;`
 
 Binding to a Durable Object class. `worker` is the name or config of the Worker that defines the class; `exportName` is the exported class name. For reference, see [https://developers.cloudflare.com/workers/wrangler/configuration/#durable-objects](https://developers.cloudflare.com/workers/wrangler/configuration/#durable-objects)
 
 Options (2)
 
-`worker: TWorker$1`
+`worker: TWorker`
     The name or config of the Worker that defines the Durable Object class.
 
-`exportName: TExportName$1`
+`exportName: TExportName`
     The exported class name of the Durable Object.
 
 worker: "orders-api", (worker reference)
 
 `worker`RequiredLink to worker
 
-`worker: TWorker$1`
+`worker: TWorker`
 
 The name or config of the Worker that defines the Durable Object class.
 
@@ -495,7 +512,7 @@ exportName: "Counter", (exportName reference)
 
 `exportName`RequiredLink to exportName
 
-`exportName: TExportName$1`
+`exportName: TExportName`
 
 The exported class name of the Durable Object.
 
@@ -605,7 +622,7 @@ Options (8)
 `maxBatchTimeout?: number`
     The maximum number of seconds to wait to fill a batch with messages.
 
-`maxConcurrency?: number | null`
+`maxConcurrency?: number`
     The maximum number of concurrent consumer Worker invocations. Leaving this unset will allow your consumer to scale to the maximum concurrency needed to keep up with the message backlog.
 
 `maxRetries?: number`

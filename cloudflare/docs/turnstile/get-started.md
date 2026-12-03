@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/turnstile/get-started/
 title: Get started \u00b7 Cloudflare Turnstile docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-17T10:23:34.397389+00:00
+fetched_at: 2026-12-03T00:05:07.435627+00:00
 ---
 
 # Get started · Cloudflare Turnstile docs
@@ -17,7 +17,7 @@ fetched_at: 2026-11-17T10:23:34.397389+00:00
 
 # Get started
 
-Last updated Nov 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesProcessImplementation 1\. Create your widget 2\. Embed the widget 3\. Validate tokensAdditional implementation options Turnstile in China Mobile configuration Migration from other CAPTCHAsSecurity requirementsBest practices Security Operational
 
@@ -112,9 +112,7 @@ Refer to [Testing](https://developers.cloudflare.com/turnstile/troubleshooting/t
 
 ### Turnstile in China
 
-Turnstile in China serves challenges and validates tokens through endpoints within China. Contact your account team to add access for your account.
-
-For Cloudflare customers on the China Network, China-native challenge pages require no configuration changes.
+For visitors in Mainland China, refer to [Turnstile in China](https://developers.cloudflare.com/turnstile/get-started/turnstile-in-china/) for access and implementation requirements.
 
 ### Mobile configuration
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/realtimekit/humans/core/remote-participants/
 title: Remote Participants \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-20T06:56:45.484436+00:00
+fetched_at: 2026-12-03T00:05:01.965143+00:00
 ---
 
 # Remote Participants · Cloudflare Realtime docs
@@ -22,9 +22,9 @@ fetched_at: 2026-10-20T06:56:45.484436+00:00
 
 # Remote Participants
 
-Last updated Oct 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-Overview Properties Access participant properties Access participant objectParticipant MapsView Modes Set view mode Set page in paginated mode Monitor view modeHost Controls Media controls Waiting room controls Pin participants Update participant permissionsDisplay participant videos
+Overview Properties Access participant properties Access participant objectParticipant MapsView Modes Set view mode Set page in paginated mode Monitor view modeHost Controls Media controls Waiting room controls Pin participantsDisplay participant videos
 
 This guide explains how to access participant data, display videos, handle events, and manage participant permissions in your RealtimeKit meetings.
 
@@ -344,6 +344,16 @@ Use the `useRealtimeKitSelector` hook to access participant maps:
 
 ## View Modes
 
+The view mode decides which participants are in `meeting.participants.active`. RealtimeKit supports three view modes:
+
+  * **`ACTIVE_GRID` mode** \- The SDK selects the participants. It checks who is speaking. This is the default mode.
+  * **`PAGINATED` mode** \- The SDK divides the participants into pages. Use `setPage()` to choose the page.
+  * **`MANUAL` mode** \- Your app chooses the participants with `subscribe()` and `unsubscribe()`.
+
+
+
+For more information about each view mode, refer to [View modes](https://developers.cloudflare.com/realtime/realtimekit/humans/core/view-modes/).
+
 The view mode indicates whether participants are populated in `ACTIVE_GRID` mode or `PAGINATED` mode.
 
   * **`ACTIVE_GRID` mode** \- Participants are automatically replaced in `meeting.participants.active` based on who is speaking or who has their video turned on
@@ -359,19 +369,25 @@ The view mode indicates whether participants are populated in `ACTIVE_GRID` mode
     
     // Set the view mode to active grid
     await meeting.participants.setViewMode("ACTIVE_GRID");
+    
+    // Set the view mode to manual
+    await meeting.participants.setViewMode("MANUAL");
 
-Use the `useRealtimeKitClient` hook to access the meeting object:
+Use the `useRealtimeKitMeeting` hook to access the meeting object:
     
     
-    import { useRealtimeKitClient } from "@cloudflare/realtimekit-react";
+    import { useRealtimeKitMeeting } from "@cloudflare/realtimekit-react";
     
-    const [meeting] = useRealtimeKitClient();
+    const { meeting } = useRealtimeKitMeeting();
     
     // Set the view mode to paginated
     await meeting.participants.setViewMode("PAGINATED");
     
     // Set the view mode to active grid
     await meeting.participants.setViewMode("ACTIVE_GRID");
+    
+    // Set the view mode to manual
+    await meeting.participants.setViewMode("MANUAL");
 
 Android SDK uses active grid mode by default on page 0. If you switch to the next page, it automatically switches to paginated mode.
 
@@ -391,9 +407,9 @@ iOS SDK uses active grid mode by default on page 0. If you switch to the next pa
     await meeting.participants.setPage(2);
     
     
-    import { useRealtimeKitClient } from "@cloudflare/realtimekit-react";
+    import { useRealtimeKitMeeting } from "@cloudflare/realtimekit-react";
     
-    const [meeting] = useRealtimeKitClient();
+    const { meeting } = useRealtimeKitMeeting();
     
     // Switch to second page
     await meeting.participants.setPage(2);
@@ -447,9 +463,9 @@ With the correct permissions, the host can disable media for remote participants
     participant.kick();
     
     
-    import { useRealtimeKitClient } from "@cloudflare/realtimekit-react";
+    import { useRealtimeKitMeeting } from "@cloudflare/realtimekit-react";
     
-    const [meeting] = useRealtimeKitClient();
+    const { meeting } = useRealtimeKitMeeting();
     const participant = meeting.participants.joined.get(participantId);
     
     // Disable a participant's video stream
@@ -511,9 +527,9 @@ You can also automate this flow so that users join the meeting automatically whe
     await meeting.participants.acceptWaitingRoomRequest(participantId);
     
     
-    import { useRealtimeKitClient } from "@cloudflare/realtimekit-react";
+    import { useRealtimeKitMeeting } from "@cloudflare/realtimekit-react";
     
-    const [meeting] = useRealtimeKitClient();
+    const { meeting } = useRealtimeKitMeeting();
     
     await meeting.participants.acceptWaitingRoomRequest(participantId);
     
@@ -532,9 +548,9 @@ You can also automate this flow so that users join the meeting automatically whe
     await meeting.participants.rejectWaitingRoomRequest(participantId);
     
     
-    import { useRealtimeKitClient } from "@cloudflare/realtimekit-react";
+    import { useRealtimeKitMeeting } from "@cloudflare/realtimekit-react";
     
-    const [meeting] = useRealtimeKitClient();
+    const { meeting } = useRealtimeKitMeeting();
     
     await meeting.participants.rejectWaitingRoomRequest(participantId);
     
@@ -561,9 +577,9 @@ The host can choose to pin or unpin participants to the grid.
     await participant.unpin();
     
     
-    import { useRealtimeKitClient } from "@cloudflare/realtimekit-react";
+    import { useRealtimeKitMeeting } from "@cloudflare/realtimekit-react";
     
-    const [meeting] = useRealtimeKitClient();
+    const { meeting } = useRealtimeKitMeeting();
     const participant = meeting.participants.joined.get(participantId);
     
     // Pin a participant
@@ -601,64 +617,6 @@ The host can choose to pin or unpin participants to the grid.
     // Unpin a participant
     await participant.unpin();
 
-### Update participant permissions
-
-The host can modify the permissions for a participant. Permissions for a participant are defined by their preset.
-
-Note
-
-When the host updates the permissions for a participant, the preset is not modified and the permission changes are limited to the duration of the meeting.
-
-Updating participant permissions is not available on this platform.
-
-First, find the participant(s) you want to update.
-    
-    
-    const participantIds = meeting.participants.joined
-    	.toArray()
-    	.filter((e) => e.name.startsWith("John"))
-    	.map((p) => p.id);
-
-Use the `updatePermissions` method to modify the permissions for the participant.
-    
-    
-    // Allow file upload permissions in public chat
-    const newPermissions = {
-    	chat: {
-    		public: {
-    			files: true,
-    		},
-    	},
-    };
-    
-    meeting.participants.updatePermissions(participantIds, newPermissions);
-
-The following permissions can be modified:
-    
-    
-    interface UpdatedPermissions {
-    	polls?: {
-    		canCreate?: boolean;
-    		canVote?: boolean;
-    	};
-    	plugins?: {
-    		canClose?: boolean;
-    		canStart?: boolean;
-    	};
-    	chat?: {
-    		public?: {
-    			canSend?: boolean;
-    			text?: boolean;
-    			files?: boolean;
-    		};
-    		private?: {
-    			canSend?: boolean;
-    			text?: boolean;
-    			files?: boolean;
-    		};
-    	};
-    }
-
 ## Display participant videos
 
 To play a participant's video track on a `<video>` element:
@@ -689,9 +647,9 @@ Clean up when the video element is no longer needed:
 To play a participant's video track on a `<video>` element:
     
     
-    import { useRealtimeKitClient } from "@cloudflare/realtimekit-react";
+    import { useRealtimeKitMeeting } from "@cloudflare/realtimekit-react";
     
-    const [meeting] = useRealtimeKitClient();
+    const { meeting } = useRealtimeKitMeeting();
     
     // Get the video element
     const videoElement = document.getElementById("participant-video");

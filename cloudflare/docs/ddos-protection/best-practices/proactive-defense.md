@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ddos-protection/best-practices/proactive-defense/
 title: Proactive DDoS defense \u00b7 Cloudflare DDoS Protection docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:10:46.594095+00:00
+fetched_at: 2026-12-03T00:04:58.596742+00:00
 ---
 
 # Proactive DDoS defense · Cloudflare DDoS Protection docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:10:46.594095+00:00
 
 # Proactive DDoS defense
 
-Last updated May 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ddos-protection/best-practices/proactive-defense/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAll customersEnterprise customersMagic Transit customers
 
@@ -49,7 +49,7 @@ In addition to the steps for all customers, Cloudflare Enterprise customers subs
 
 ## Magic Transit customers
 
-In addition to the steps for all customers, Cloudflare Magic Transit customers should ensure that the [Advanced TCP Protection](https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/overview/advanced-tcp-protection/), [Advanced DNS Protection](https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/overview/advanced-dns-protection/), and [Programmable Flow Protection](https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/overview/programmable-flow-protection/) are enabled and that their configurations are optimized.
+In addition to the steps for all customers, Cloudflare Magic Transit customers should ensure that the [Advanced TCP Protection](https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/overview/advanced-tcp-protection/), [Advanced DNS Protection](https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/overview/advanced-dns-protection/), and [Programmable Flow Protection](https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/programmable-flow-protection/) are enabled and that their configurations are optimized.
 
 [PreviousThird-party services and DDoS protection](https://developers.cloudflare.com/ddos-protection/best-practices/third-party/)[NextPrevent DDoS attacks ↗︎](https://developers.cloudflare.com/learning-paths/prevent-ddos-attacks/concepts/)
 

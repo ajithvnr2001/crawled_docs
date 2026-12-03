@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/how-to/create-rule/
 title: Create an Advanced DDoS Protection rule \u00b7 Cloudflare DDoS Protection docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:10:45.602051+00:00
+fetched_at: 2026-12-03T00:04:58.662320+00:00
 ---
 
 # Create an Advanced DDoS Protection rule · Cloudflare DDoS Protection docs
@@ -22,7 +22,7 @@ Advanced DDoS systems
 
 # Create a rule
 
-Last updated Apr 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/how-to/create-rule/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCreate an Advanced DNS Protection ruleCreate an Advanced TCP Protection ruleCreate a Programmable Flow Protection rule
 
@@ -78,25 +78,7 @@ Filters take precedence over rules. For details on how the execution mode is det
 
 ## Create a Programmable Flow Protection rule
 
-To create a [Programmable Flow Protection rule](https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/overview/programmable-flow-protection):
-
-  1. In the Cloudflare dashboard, go to the **L3/4 DDoS protection** page.
-
-[ Go to **DDoS Managed Rules** ↗ ](https://dash.cloudflare.com/?to=/:account/network-security/ddos)
-  2. Go to **Advanced Protection** > **Programmable Flow Protection**.
-
-  3. In **General Settings** , select a program. The chosen program must have a status of `success`, indicating it has successfully compiled and passed verification. This field is required.
-
-  4. In **General Settings** , select a [mode](https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/concepts/#mode) for the rule. This field is required.
-
-  5. Under **Set scope** , optionally select a [scope](https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/concepts/#scope) for the rule. If you choose to apply the rule to a subset of incoming packets, select a region or a data center. The default scope setting is global.
-
-  6. Under **Set scope** , optionally select a packet filter expression. If you choose to apply a rule to a subset of incoming packets, select the IP and UDP characteristics to filter on. The default setting applies a rule to all UDP packets.
-
-  7. Select **Deploy**.
-
-
-
+A Programmable Flow Protection rule runs a program that you upload. To create a rule, refer to [Deploy programs](https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/programmable-flow-protection/deploy-programs/#create-a-rule). For the rule settings, refer to [Rules](https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/programmable-flow-protection/concepts/#rules).
 
 [PreviousAdd an IP or prefix to the allowlist](https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/how-to/add-prefix-allowlist/)[NextCreate a filter](https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/how-to/create-filter/)
 

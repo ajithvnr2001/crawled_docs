@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/realtimekit/humans/core/api-reference/rtkself/
 title: RTKSelf \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-20T06:56:42.492349+00:00
+fetched_at: 2026-12-03T00:05:01.645071+00:00
 ---
 
 # RTKSelf · Cloudflare Realtime docs
@@ -22,14 +22,15 @@ fetched_at: 2026-10-20T06:56:42.492349+00:00
 
 # RTKSelf
 
-Last updated Oct 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-Overview meeting.self.peerId meeting.self.roomState meeting.self.permissions meeting.self.config meeting.self.roomJoined meeting.self.isPinned meeting.self.cleanupEvents() meeting.self.setName(name) meeting.self.setupTracks(options) meeting.self.enableAudio() meeting.self.enableVideo() meeting.self.updateVideoConstraints() meeting.self.enableScreenShare() meeting.self.updateScreenshareConstraints() meeting.self.disableAudio() meeting.self.disableVideo() meeting.self.disableScreenShare() meeting.self.getAllDevices() meeting.self.pin() meeting.self.unpin() meeting.self.hide() meeting.self.show() meeting.self.setDevice(device)
+Overview meeting.self.peerId meeting.self.peerIdBeforeReconnect meeting.self.roomState meeting.self.permissions meeting.self.config meeting.self.roomJoined meeting.self.isPinned meeting.self.cleanupEvents() meeting.self.setName(name) meeting.self.setupTracks(options) meeting.self.enableAudio() meeting.self.enableVideo() meeting.self.updateVideoConstraints() meeting.self.enableScreenShare() meeting.self.updateScreenshareConstraints() meeting.self.disableAudio() meeting.self.disableVideo() meeting.self.disableScreenShare() meeting.self.getAllDevices() meeting.self.pin() meeting.self.unpin() meeting.self.hide() meeting.self.show() meeting.self.setDevice(device) meeting.self.registerVideoElement(videoElem, [isPreview]) meeting.self.deregisterVideoElement([videoElem], [isPreview]) meeting.self.registerScreenshareVideoElement(videoElem) meeting.self.deregisterScreenshareVideoElement(videoElem)
 
 The RTKSelf module represents the current user, and allows to modify the state of the user in the meeting. The audio and video streams of the user can be retrieved from this module.
 
   * RTKSelf
     * .peerId
+    * .peerIdBeforeReconnect
     * .roomState
     * .permissions
     * .config
@@ -52,12 +53,23 @@ The RTKSelf module represents the current user, and allows to modify the state o
     * .hide()
     * .show()
     * .setDevice(device)
+    * .registerVideoElement(videoElem, [isPreview])
+    * .deregisterVideoElement([videoElem], [isPreview])
+    * .registerScreenshareVideoElement(videoElem)
+    * .deregisterScreenshareVideoElement(videoElem)
 
 
 
 ### meeting.self.peerId
 
-NOTE(ishita1805): Discussed with Ravindra, added a duplicate for consistency when using identifiers in Locker. We might want to look at deprecating the `id` sometime later.
+The local user's current peer ID. This ID changes when the peer reconnects.
+
+**Kind** : instance property of `RTKSelf`  
+
+
+### meeting.self.peerIdBeforeReconnect
+
+The local user's peer ID from the previous successful connection, if any.
 
 **Kind** : instance property of `RTKSelf`  
 
@@ -225,6 +237,48 @@ Change the current media device that is being used by the local participant.
 Param | Type | Description  
 ---|---|---  
 device | `MediaDeviceInfo` | The device that is to be used. A device of the same `kind` will be replaced. the primary stream.  
+  
+### meeting.self.registerVideoElement(videoElem, [isPreview])
+
+Plays the local video in the video element and keeps it updated. A video element that is already registered in the meeting is ignored.
+
+**Kind** : instance method of `RTKSelf`
+
+Param | Type | Default  
+---|---|---  
+videoElem | `HTMLVideoElement` |   
+[isPreview] | `boolean` | `false`  
+  
+### meeting.self.deregisterVideoElement([videoElem], [isPreview])
+
+Stops rendering the self (local user) video onto the video element. Does nothing unless a registered video element is passed.
+
+**Kind** : instance method of `RTKSelf`
+
+Param | Type | Default | Description  
+---|---|---|---  
+[videoElem] | `HTMLVideoElement` |  |   
+[isPreview] | `boolean` | `false` | Not needed. The element is found whether or not it is a preview.  
+  
+### meeting.self.registerScreenshareVideoElement(videoElem)
+
+Plays the local screenshare in the video element and keeps it updated. The element is also shown in Picture-in-Picture, above the participant videos. A video element that is already registered in the meeting is ignored.
+
+**Kind** : instance method of `RTKSelf`
+
+Param | Type  
+---|---  
+videoElem | `HTMLVideoElement`  
+  
+### meeting.self.deregisterScreenshareVideoElement(videoElem)
+
+Stops updating the video element and removes it from Picture-in-Picture. Does nothing unless a registered video element is passed.
+
+**Kind** : instance method of `RTKSelf`
+
+Param | Type  
+---|---  
+videoElem | `HTMLVideoElement`  
   
 [PreviousRTKRecording](https://developers.cloudflare.com/realtime/realtimekit/humans/core/api-reference/rtkrecording/)[NextRTKSelfMedia](https://developers.cloudflare.com/realtime/realtimekit/humans/core/api-reference/rtkselfmedia/)
 

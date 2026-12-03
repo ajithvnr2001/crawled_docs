@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/spectrum/reference/configuration-options/
 title: Configuration options \u00b7 Cloudflare Spectrum docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-20T09:50:39.474115+00:00
+fetched_at: 2026-12-03T00:05:07.327851+00:00
 ---
 
 # Configuration options · Cloudflare Spectrum docs
@@ -18,9 +18,9 @@ fetched_at: 2026-11-20T09:50:39.474115+00:00
 
 # Configuration options
 
-Last updated Nov 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewApplication typeWorker originIP addressesSMTPPortsPort rangesIP Access rulesArgo Smart RoutingVirtual network originEdge TLS TerminationOrigin TLS TerminationSupported cipher suites by protocol
+OverviewApplication typeWorker originIP addressesSMTPPortsPort rangesIP Access rulesArgo Smart RoutingVirtual network originEdge TLS Termination ALPNOrigin TLS TerminationSupported cipher suites by protocol
 
 Spectrum is a global TCP and UDP proxy running on Cloudflare's edge nodes. It does not terminate the connection in the application-layer sense. However, at Layer 4, Spectrum does terminate the TCP and UDP sockets in both directions. The L4 payloads of TCP segments and UDP datagrams are passed back and forth as-is, without modifications.
 
@@ -228,6 +228,132 @@ AES256-SHA
 ECDHE-RSA-DES-CBC3-SHA  
 DES-CBC3-SHA  
   
+### ALPN
+
+Application-Layer Protocol Negotiation (ALPN) is a TLS extension that lets a client and server agree on an application protocol during the TLS handshake ([RFC 7301 ↗︎](https://www.rfc-editor.org/rfc/rfc7301.html)). The client sends the protocol IDs it supports, such as `h2` for HTTP/2 or `http/1.1`, and the server selects one. IANA maintains the [registry of ALPN protocol IDs ↗︎](https://www.iana.org/assignments/tls-extensiontype-values/tls-extensiontype-values.xhtml#alpn-protocol-ids).
+
+Some clients refuse to connect unless the server selects a protocol. For example, gRPC clients require `h2`, and PostgreSQL clients using direct TLS require `postgresql`. When Edge TLS Termination is on, Spectrum completes the TLS handshake and does not select a protocol by default, so these clients fail. When Edge TLS Termination is off, the handshake passes through to your origin, which handles ALPN itself.
+
+To have Spectrum negotiate ALPN, set the application's edge ALPN protocols (`edge_alpn_protocols`) to the protocol IDs your origin expects, in order of preference. Spectrum selects the first protocol in this list that the client also offers. Leave the list empty to keep the default behavior.
+
+When the list is set, Cloudflare rejects clients that offer none of the listed protocols, or no ALPN at all, before any data reaches your origin. Depending on what the client offers, the TLS handshake fails with a `no_application_protocol` alert, or it completes and Cloudflare closes the connection.
+
+ALPN applies to the connection between the client and Cloudflare. Spectrum does not pass the negotiated protocol on to your origin:
+
+  * With **Flexible** , your origin receives the application protocol without TLS. For `h2`, this is HTTP/2 with prior knowledge: cleartext HTTP/2 that starts with the HTTP/2 connection preface.
+  * With **Full** or **Full (Strict)** , Spectrum's TLS handshake with your origin offers no ALPN, so origin servers that require ALPN reject the connection. For example, gRPC servers built with grpc-go 1.67 or later reject TLS connections without ALPN by default. Use **Flexible** for these origins, or configure the origin server to accept connections without ALPN.
+
+
+
+Edge ALPN protocols require Edge TLS Termination (**Flexible** , **Full** , or **Full (Strict)**) and are not available for FTP applications. For Worker origins, set `tls` to `flexible`. Protocol IDs are case-sensitive and must be unique. Each ID is 1 to 255 bytes, and the encoded list, which counts each ID plus one length byte, can be at most 65,535 bytes.
+
+Note
+
+Edge ALPN protocols require Spectrum Enterprise, which is separate from a zone's Enterprise plan. Applications on Pro and Business zones without Spectrum Enterprise do not terminate TLS, so they cannot set `edge_alpn_protocols`. Refer to [Protocols per plan](https://developers.cloudflare.com/spectrum/protocols-per-plan/).
+
+  1. In the Cloudflare dashboard, go to **Spectrum**.
+
+[ Go to **Spectrum** ↗ ](https://dash.cloudflare.com/?to=/:account/:zone/spectrum)
+  2. Select **Create an Application** , or open an existing application's menu and select **Edit**.
+
+  3. Under **Advanced Options** , make sure **Edge TLS Termination** is on.
+
+  4. In **Edge ALPN protocols** , enter each protocol ID, such as `h2`, and press **Enter** after each one. Enter them in order of preference.
+
+  5. Select **Add Application** or **Save**.
+
+
+
+
+To create an application, pass the protocol IDs to `--edge-alpn-protocols`, separated by spaces, in order of preference:
+
+npmyarnpnpm
+    
+    
+    npx cf@latest spectrum apps create --zone example.com --dns-type CNAME --dns-name grpc.example.com --protocol tcp/443 --traffic-type direct --origin-direct tcp://192.0.2.1:50051 --tls flexible --edge-alpn-protocols h2 http/1.1
+    
+    
+    yarn dlx cf@latest spectrum apps create --zone example.com --dns-type CNAME --dns-name grpc.example.com --protocol tcp/443 --traffic-type direct --origin-direct tcp://192.0.2.1:50051 --tls flexible --edge-alpn-protocols h2 http/1.1
+    
+    
+    pnpx cf@latest spectrum apps create --zone example.com --dns-type CNAME --dns-name grpc.example.com --protocol tcp/443 --traffic-type direct --origin-direct tcp://192.0.2.1:50051 --tls flexible --edge-alpn-protocols h2 http/1.1
+
+You can also repeat the flag, as in `--edge-alpn-protocols h2 --edge-alpn-protocols http/1.1`. Do not separate protocol IDs with commas: `h2,http/1.1` is a single protocol ID.
+
+To change an existing application, use `--body`. An update replaces the whole application configuration, and fields you leave out are reset to their defaults. Send the complete configuration with `edge_alpn_protocols` added.
+
+  1. Get the application's current configuration:
+
+npmyarnpnpm
+         
+         npx cf@latest spectrum apps get <APP_ID> --zone example.com
+         
+         yarn dlx cf@latest spectrum apps get <APP_ID> --zone example.com
+         
+         pnpx cf@latest spectrum apps get <APP_ID> --zone example.com
+
+  2. Update the application with the same configuration plus `edge_alpn_protocols`:
+
+npmyarnpnpm
+         
+         npx cf@latest spectrum apps update <APP_ID> --zone example.com --body '{"dns":{"type":"CNAME","name":"grpc.example.com"},"protocol":"tcp/443","traffic_type":"direct","origin_direct":["tcp://192.0.2.1:50051"],"tls":"flexible","edge_alpn_protocols":["h2"]}'
+         
+         yarn dlx cf@latest spectrum apps update <APP_ID> --zone example.com --body '{"dns":{"type":"CNAME","name":"grpc.example.com"},"protocol":"tcp/443","traffic_type":"direct","origin_direct":["tcp://192.0.2.1:50051"],"tls":"flexible","edge_alpn_protocols":["h2"]}'
+         
+         pnpx cf@latest spectrum apps update <APP_ID> --zone example.com --body '{"dns":{"type":"CNAME","name":"grpc.example.com"},"protocol":"tcp/443","traffic_type":"direct","origin_direct":["tcp://192.0.2.1:50051"],"tls":"flexible","edge_alpn_protocols":["h2"]}'
+
+Replace the example fields with the application's current values, keeping any other fields it has, such as `edge_ips`, `ip_firewall`, or `proxy_protocol`.
+
+
+
+
+An update replaces the whole application configuration, and fields you leave out are reset to their defaults. Send the complete configuration with `edge_alpn_protocols` added.
+
+  1. Get the application's current configuration with the [Get Spectrum application endpoint](https://developers.cloudflare.com/api/resources/spectrum/subresources/apps/methods/get/):
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+     * `Zone Settings Write`
+     * `Zone Settings Read`
+Get Spectrum application configurationbash
+    
+    curl "https://api.cloudflare.com/client/v4/zones/$ZONE_ID/spectrum/apps/$APP_ID" \
+    	--request GET \
+    	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+
+  2. Send the same configuration plus `edge_alpn_protocols` to the [Update Spectrum application endpoint](https://developers.cloudflare.com/api/resources/spectrum/subresources/apps/methods/update/):
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+     * `Zone Settings Write`
+Update Spectrum application configuration using a name for the originbash
+    
+    curl "https://api.cloudflare.com/client/v4/zones/$ZONE_ID/spectrum/apps/$APP_ID" \
+    	--request PUT \
+    	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+    	--json '{
+    		"dns": {
+    				"type": "CNAME",
+    				"name": "grpc.example.com"
+    		},
+    		"protocol": "tcp/443",
+    		"traffic_type": "direct",
+    		"origin_direct": [
+    				"tcp://192.0.2.1:50051"
+    		],
+    		"tls": "flexible",
+    		"edge_alpn_protocols": [
+    				"h2"
+    		]
+    	}'
+
+Replace the example fields with the application's current values, keeping any other fields it has, such as `edge_ips`, `ip_firewall`, or `proxy_protocol`.
+
+
+
+
 ## Origin TLS Termination
 
 Below are the cipher suites Cloudflare presents to origins during an SSL/TLS handshake. For cipher suites supported at our edge or presented to browsers and other user agents, refer to [Cipher suites](https://developers.cloudflare.com/ssl/edge-certificates/additional-options/cipher-suites/).

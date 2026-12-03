@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/d1/best-practices/use-indexes/
 title: Use indexes \u00b7 Cloudflare D1 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:10:37.224978+00:00
+fetched_at: 2026-12-03T00:05:06.854907+00:00
 ---
 
 # Use indexes · Cloudflare D1 docs
@@ -18,9 +18,9 @@ fetched_at: 2026-10-08T07:10:37.224978+00:00
 
 # Use indexes
 
-Last updated Aug 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/d1/best-practices/use-indexes/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewWhen is an index useful?Create an index Run PRAGMA optimizeList indexesTest an indexIndexes and your billMulti-column indexesPartial indexesRemove indexesConsiderations
+OverviewWhen is an index useful?Create an index Run PRAGMA optimizeList indexesTest an indexIndexes and your billFull-text search and short termsMulti-column indexesPartial indexesRemove indexesConsiderations
 
 Indexes enable D1 to improve query performance over the indexed columns for common (popular) queries by reducing the amount of data (number of rows) the database has to scan when running a query.
 
@@ -140,6 +140,12 @@ Note
 An index only pays off when a query runs often enough for the saved rows to matter. A single expensive query that runs thousands of times per day is far more important to fix than a complex query that runs occasionally. Check the [D1 dashboard ↗︎](https://dash.cloudflare.com/?to=/:account/workers/d1) or the `meta.rows_read` and `meta.rows_written` fields in your query results to find your most expensive queries.
 
 When trying to spot queries that might be improved by adding an index, focus on read-heavy queries with a large value for `Rows read / rows returned`.
+
+## Full-text search and short terms
+
+FTS5's `trigram` tokenizer matches sequences of at least three Unicode characters. A `MATCH` term shorter than three characters does not match rows. A `LIKE` pattern without three consecutive non-wildcard characters can fall back to a scan; it does not gain the same index benefit.
+
+For whole-token search, choose a tokenizer such as `unicode61` instead. This does not provide arbitrary substring matching. FTS5 has no built-in `bigram` tokenizer. For short substrings, use `LIKE` and check the query plan and rows read for your workload. Review [SQLite's FTS5 tokenizers ↗︎](https://www.sqlite.org/fts5.html#tokenizers) and keep the index synchronized with inserts, updates, and deletes using the [external-content table guidance ↗︎](https://www.sqlite.org/fts5.html#external_content_tables).
 
 ## Multi-column indexes
 

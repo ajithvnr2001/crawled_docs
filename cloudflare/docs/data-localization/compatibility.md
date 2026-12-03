@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/data-localization/compatibility/
 title: Cloudflare product compatibility \u00b7 Cloudflare Data Localization Suite docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-17T10:23:33.073420+00:00
+fetched_at: 2026-12-03T00:04:57.370972+00:00
 ---
 
 # Cloudflare product compatibility · Cloudflare Data Localization Suite docs
@@ -17,7 +17,7 @@ fetched_at: 2026-11-17T10:23:33.073420+00:00
 
 # Product compatibility
 
-Last updated Nov 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewApplication PerformanceApplication SecurityDeveloper PlatformNetwork ServicesPlatformZero Trust
 
@@ -45,7 +45,7 @@ Cache Reserve | ⚫️ | 🚧 | ✅ 1
 DNS | ⚫️ | 🚧 2 | ✅  
 HTTP/3 (with QUIC) | ⚫️ | ✘ | ⚫️  
 Image Resizing | ✅ | ✅ 3 | 🚧 4  
-Load Balancing | ✅ | ✅ | 🚧 4  
+Load Balancing | ✅ | ✅ | ✅  
 Network Error Logging (NEL) | ⚫️ | ⚫️ | ✘  
 Onion Routing | ✘ | ✘ | ✘  
 O2O | ✘ | ✘ | ✘  
@@ -148,7 +148,7 @@ Cloudflare One Client | ⚫️ | ⚫️ | 🚧 4
 
   3. Only when using a Custom Domain set to a region, either through Workers or [Transform Rules](https://developers.cloudflare.com/images/optimization/transformations/rewrite-rules/) within the same zone. ↩
 
-  4. Logs / Analytics not available outside US region when using Customer Metadata Boundary. ↩ ↩2 ↩3 ↩4 ↩5 ↩6 ↩7 ↩8 ↩9 ↩10
+  4. Logs / Analytics not available outside US region when using Customer Metadata Boundary. ↩ ↩2 ↩3 ↩4 ↩5 ↩6 ↩7 ↩8 ↩9
 
   5. Regular and Custom Tiered Cache (where you define the caching hierarchy) work with Regional Services. Smart Tiered Caching (where Cloudflare automatically selects intermediate cache data centers) is not available with Regional Services. ↩
 

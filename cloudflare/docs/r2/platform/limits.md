@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/r2/platform/limits/
 title: Limits \u00b7 Cloudflare R2 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-31T08:10:19.922377+00:00
+fetched_at: 2026-12-03T00:05:07.655771+00:00
 ---
 
 # Limits · Cloudflare R2 docs
@@ -18,9 +18,9 @@ fetched_at: 2026-10-31T08:10:19.922377+00:00
 
 # Limits
 
-Last updated Oct 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewRate limiting on managed public buckets through r2.devCloudflare REST API
+OverviewRate limiting on managed public buckets through r2.devCloudflare REST APIBandwidth
 
 Feature | Limit  
 ---|---  
@@ -35,6 +35,7 @@ Object size | 5 TiB per object 2
 Maximum upload size 3 | 5 GiB (single-part) / 4.995 TiB (multi-part) 4  
 Maximum upload parts | 10,000  
 Maximum concurrent writes to the same object name (key) | 1 per second 5  
+Default bandwidth per account | 100 Gbps upload / 100 Gbps download (details)  
   
 Limits specified in MiB (mebibyte), GiB (gibibyte), or TiB (tebibyte) are storage units of measurement based on base-2. 1 GiB (gibibyte) is equivalent to 230 bytes (or 10243 bytes). This is distinct from 1 GB (gigabyte), which is 109 bytes (or 10003 bytes).
 
@@ -58,6 +59,28 @@ For production use cases, connect a [custom domain](https://developers.cloudflar
 The [Cloudflare REST API](https://developers.cloudflare.com/api/resources/r2/) is rate limited to 1,200 requests per five minutes across all R2 REST API operations on your account.
 
 For high-throughput object operations, use the [S3-compatible API](https://developers.cloudflare.com/r2/api/s3/api/) or [Workers API](https://developers.cloudflare.com/r2/api/workers/workers-api-reference/) instead. The Cloudflare REST API is best suited for lower-volume management and configuration operations.
+
+## Bandwidth
+
+Each Cloudflare account has a default R2 bandwidth limit of up to 100 Gbps. Upload and download bandwidth are measured separately, and each has its own 100 Gbps limit.
+
+If your account exceeds the bandwidth limit, R2 throttles requests rather than rejecting them, and requests that are already in progress are never rejected. Throttled requests still complete, but more slowly, so you may see higher request latency until your bandwidth usage drops below the limit.
+
+R2 returns `429 Too Many Requests` only for new requests if your account has so many concurrent requests that a new one would not get enough bandwidth to make progress.
+
+You can view your bandwidth limit and usage on the R2 **Metrics** page in the Cloudflare dashboard, or query both through [R2 analytics](https://developers.cloudflare.com/r2/platform/metrics-analytics/#bandwidth-dataset) with the GraphQL Analytics API. R2 analytics returns the limit only for time ranges that contain transfers.
+
+[ Go to **R2 Metrics** ↗ ](https://dash.cloudflare.com/?to=/:account/r2/metrics)
+
+You can break down bandwidth usage by:
+
+  * Bucket
+  * Upload or download
+  * Request location
+
+
+
+If your workload requires more upload or download bandwidth than your current limit, complete the [Limit Increase Request Form ↗︎](https://forms.gle/eX6pXvit1wBv77Yw5) to request a higher limit.
 
 ## Footnotes
 

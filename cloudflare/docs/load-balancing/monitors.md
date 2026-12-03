@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/load-balancing/monitors/
 title: Monitors \u00b7 Cloudflare Load Balancing docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:05.387260+00:00
+fetched_at: 2026-12-03T00:04:56.789018+00:00
 ---
 
 # Monitors · Cloudflare Load Balancing docs
@@ -17,7 +17,7 @@ fetched_at: 2026-10-08T07:12:05.387260+00:00
 
 # Monitors
 
-Last updated Jul 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/load-balancing/monitors/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPropertiesCreate monitors Monitor GroupsHealth monitor regions ConfigurationsIPv4 and IPv6 probe behaviorHost header prioritizationAPI commandsSupported protocols
 
@@ -37,7 +37,7 @@ When a pool [becomes unhealthy](https://developers.cloudflare.com/load-balancing
           end
     
 
-Health monitor requests that result in a status change for an endpoint are recorded as events in the Load Balancing event logs.
+Health monitor requests that result in a status change for an endpoint are recorded as events in the Load Balancing [event logs](https://developers.cloudflare.com/load-balancing/reference/load-balancing-analytics/#logs). You can also query these events with the [`lbHealthEvents`](https://developers.cloudflare.com/load-balancing/reference/load-balancing-analytics/#health-events) GraphQL dataset.
 
 Note
 

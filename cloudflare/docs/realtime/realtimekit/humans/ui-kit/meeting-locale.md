@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/realtimekit/humans/ui-kit/meeting-locale/
 title: Meeting Locale \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-20T06:57:42.909895+00:00
+fetched_at: 2026-12-03T00:05:02.478782+00:00
 ---
 
 # Meeting Locale · Cloudflare Realtime docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-20T06:57:42.909895+00:00
 
 # Meeting Locale
 
-Last updated Oct 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCustomize the language packImport the language utilitiesCreate your custom language packUse custom locale with UI providerDefault language reference
 
@@ -262,7 +262,7 @@ You can also pass the custom language pack to the UI provider component when bui
     	useRealtimeKitClient,
     } from "@cloudflare/realtimekit-react";
     import {
-    	RtkUIProvider,
+    	RtkUiProvider,
     	defaultLanguage,
     	useLanguage,
     } from "@cloudflare/realtimekit-react-ui";
@@ -287,9 +287,9 @@ You can also pass the custom language pack to the UI provider component when bui
     
     	return (
     		<RealtimeKitProvider value={meeting}>
-    			<RtkUIProvider meeting={meeting} t={myLanguagePack}>
+    			<RtkUiProvider meeting={meeting} t={myLanguagePack}>
     				{/* Your custom UI components */}
-    			</RtkUIProvider>
+    			</RtkUiProvider>
     		</RealtimeKitProvider>
     	);
     }
@@ -420,7 +420,13 @@ Here is the complete default language pack offered by RealtimeKit:
       "screenshare.min_preview": "Minimize Preview",
       "screenshare.max_preview": "Expand Preview",
       "screenshare.shared": "Your screen is being shared.",
+      "screenshare.visibility.none": "No one is viewing your screen.",
+      "screenshare.visibility.all": "Everyone is viewing your screen.",
+      "screenshare.visibility.not_viewing": "Not currently viewing:",
+      "screenshare.visibility.more": "More participants",
       "screenshare.start": "Share Screen",
+      "screenshare.share_different_screen": "Share Different Screen",
+      "screenshare.menu": "Screen Sharing",
       "screenshare.stop": "Stop Sharing",
       "screenshare.error.unknown": "An error occurred while starting screenshare.",
       "screenshare.error.max_count": "Maximum screen share limit reached.",
@@ -615,6 +621,11 @@ Here is the complete default language pack offered by RealtimeKit:
       "network.lost_extended": "Connection lost. Please check your network connection.",
       "network.troubleshoot": "Troubleshoot your connection",
       "init.auth_error": "We couldn't verify your access to this meeting. The meeting may have ended, or you may not have permission to join.",
+      "init.token_not_yet_valid": "Your access to this meeting isn't active yet. Please try again at the meeting time.",
+      "init.token_expired": "Your access to this meeting has expired. Please ask the meeting organizer for a new invite.",
+      "init.token_revoked": "Your access to this meeting has been revoked. Please contact the meeting organizer.",
+      "init.token_invalid": "We couldn't verify your access to this meeting. Please ask the meeting organizer for a new invite.",
+      "init.meeting_inactive": "This meeting is inactive and is not accepting participants.",
       "init.network_error": "We couldn't connect to the meeting. Please try again, and if the problem continues, check your internet connection.",
       "init.browser_error": "Your browser is not supported. Please try a different or updated browser.",
       "init.default_error": "Something went wrong while connecting to the meeting. Please try again.",
@@ -694,8 +705,17 @@ Here is the complete default language pack offered by RealtimeKit:
       "transcript.off": "Turn off Transcripts",
       "transcript.on": "Turn on Transcripts",
       "settings.notification_sound": "Notification sound",
+      "mic_toggle.audio_devices": "Audio devices",
+      "camera_toggle.video_devices": "Video devices",
+      "camera_toggle.mirror_video": "Mirror my preview",
       "settings.microphone_input": "Microphone",
       "settings.speaker_output": "Speaker",
+      "not_found_microphone": "No microphone found",
+      "not_found_speaker": "No speaker found",
+      "not_found_camera": "No camera found",
+      "device_selector_permission_needed_microphone": "Microphone permission needed",
+      "device_selector_permission_needed_speaker": "Speaker permission needed",
+      "device_selector_permission_needed_camera": "Camera permission needed",
       "settings.mirror_video": "Mirror my Video",
       "settings.camera_off": "Camera is off",
       "dialog.close": "Close dialog",
@@ -708,6 +728,8 @@ Here is the complete default language pack offered by RealtimeKit:
       "notifications.request_to_join_rejected": "Request to join rejected",
       "notifications.accept": "Accept",
       "notifications.new_poll_created_by": "New poll created by",
+      "notifications.chat_message_edited": "edited a message",
+      "notifications.chat_message_deleted": "deleted a message",
       "notifications.connected_to": "Connected to",
       "notifications.plugin_switched_to": "Plugin switched to",
       "notifications.remote_control_requested": "has requested for remote control",
@@ -752,7 +774,9 @@ Here is the complete default language pack offered by RealtimeKit:
       "debugger.system.battery.charging.label": "Battery Charging Status",
       "debugger.system.battery.charging.description": "A device running on power performs optimally.",
       "debugger.system.battery.charging.is_charging": "Charging",
-      "debugger.system.battery.charging.is_not_charging": "Not charging"
+      "debugger.system.battery.charging.is_not_charging": "Not charging",
+      "meeting_title.edit": "Edit meeting title",
+      "meeting_title.save": "Save meeting title"
     }
 
 You can override any of these keys in your custom language pack. For example, to translate the interface to Spanish:

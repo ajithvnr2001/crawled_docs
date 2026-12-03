@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/realtimekit/humans/ui-kit/api-reference/react/rtkcameratoggle/
 title: RtkCameraToggle \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-20T06:57:29.599216+00:00
+fetched_at: 2026-12-03T00:04:59.601144+00:00
 ---
 
 # RtkCameraToggle · Cloudflare Realtime docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-20T06:57:29.599216+00:00
 
 # RtkCameraToggle
 
-Last updated Oct 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPropertiesUsage Examples Basic Usage With Properties
 
@@ -32,9 +32,11 @@ A button which toggles your camera.
 
 Property | Type | Required | Default | Description  
 ---|---|---|---|---  
+`hideDeviceSelectionMenu` | `boolean` | ✅ | - | Hides the video device menu, for setup and preview controls.  
 `iconPack` | `IconPack` | ❌ | `defaultIconPack` | Icon pack  
 `meeting` | `Meeting` | ✅ | - | Meeting object  
 `size` | `Size` | ✅ | - | Size  
+`states` | `States` | ✅ | - | States  
 `t` | `RtkI18n` | ❌ | `useLanguage()` | Language  
 `variant` | `ControlBarVariant` | ✅ | - | Variant  
   
@@ -57,9 +59,9 @@ Property | Type | Required | Default | Description
     function MyComponent() {
       return (
         <RtkCameraToggle
+          hideDeviceSelectionMenu={true}
           meeting={meeting}
           size="md"
-          variant="button"
         />
       );
     }

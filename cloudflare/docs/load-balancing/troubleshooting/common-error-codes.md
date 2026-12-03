@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/load-balancing/troubleshooting/common-error-codes/
 title: Common error codes \u00b7 Cloudflare Load Balancing docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-11T09:01:02.712401+00:00
+fetched_at: 2026-12-03T00:04:56.917487+00:00
 ---
 
 # Common error codes · Cloudflare Load Balancing docs
@@ -18,20 +18,17 @@ fetched_at: 2026-11-11T09:01:02.712401+00:00
 
 # Common error codes
 
-Last updated Nov 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewTCP connection failed Cause SolutionHTTP timeout occurred Cause SolutionResponse code mismatch error Cause Solution Alternate cause SolutionResponse body mismatch error Cause SolutionTLS untrusted certificate error Cause SolutionTLS name mismatch error Cause SolutionTLS protocol error Cause SolutionTLS unrecognized name error Cause SolutionNo route to host error Cause SolutionExceeded quota error Cause SolutionTCP Timeout Cause SolutionTLS Handshake Failure Cause SolutionNetwork Unreachable Cause SolutionHTTP Invalid Response Cause SolutionDNS Unknown Host Cause SolutionConnection Reset by Peer Cause SolutionMonitor Config Error Cause SolutionDNS Internal Cause SolutionLoad Balancing Not Enabled Cause SolutionValidation failed error Cause SolutionObject referenced by other objects Cause SolutionOther Failure Cause Solution
 
 The Cloudflare Load Balancing API adds global health to each pool and endpoint. It also gives you a view into what our network sees at a wider level. Cloudflare uses a quorum system to determine pool and endpoint health status. The quorum is taken from PoPs responsible for running health monitor requests in a region, and the majority result is used.
 
-When troubleshooting failures, use the Cloudflare API for programmatic access to Cloudflare Load Balancing. The Health Monitor Events and Load Balancer Monitors routes are excellent tools for accessing load balancing event logs and reconfiguring Cloudflare monitors.
+When troubleshooting failures, use the Cloudflare API for programmatic access to Cloudflare Load Balancing. Health events and the Load Balancer Monitors routes are useful for reviewing endpoint health changes and reconfiguring Cloudflare monitors.
 
-You can get a per-data center breakdown of the health of your endpoints from the Cloudflare API from the List Health Monitor Events command:
-    
-    
-    GET user/load_balancing_analytics/events
+You can get a global and per-region breakdown of the health of your endpoints from the `lbHealthEvents` dataset in the GraphQL Analytics API. Refer to [Health events](https://developers.cloudflare.com/load-balancing/reference/load-balancing-analytics/#health-events) for a sample query.
 
-If a health monitor request fails, the breakdown will include the reason.
+If a health monitor request fails, each endpoint in the event includes the reason in `failureReason`.
 
 Common troubleshooting causes and solutions are listed below.
 

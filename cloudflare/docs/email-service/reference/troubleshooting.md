@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/reference/troubleshooting/
 title: Troubleshooting \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:43.144472+00:00
+fetched_at: 2026-12-03T00:04:57.836258+00:00
 ---
 
 # Troubleshooting · Cloudflare Email Service docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-01T18:53:43.144472+00:00
 
 # Troubleshooting
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSPF (Sender Policy Framework) issues Multiple SPF records Missing SPF record SPF record syntax errors Checking SPF recordsDKIM (DomainKeys Identified Mail) issues Missing DKIM records DKIM key rotation Checking DKIM records DKIM signature validation failuresDMARC (Domain-based Message Authentication, Reporting & Conformance) issues Missing DMARC policy DMARC policy too strict DMARC alignment issues Checking DMARC recordsLocal development issues "Cannot serialize value: [object ArrayBuffer]"Common delivery issues Transactional email going to spam or junk High bounce rates Recipient is not a verified destination address Suppressed recipient Recipient blocked after expiration or deletion Bounces before suppression enforcement Complaint suppression does not appear Missing suppression after a bounceConflicts with external mail providers Onboarding fails with "Non-Cloudflare MX records exist"Testing toolsGetting help
 
@@ -28,28 +28,31 @@ Email authentication is critical for successful email delivery. This guide helps
 
 ### Multiple SPF records
 
-Having multiple SPF records on your domain is not allowed and will prevent Email Service from working properly. If your domain has multiple SPF records:
+DNS allows only one `v=spf1` `TXT` record at a given owner name. Multiple SPF records at the same name invalidate SPF evaluation. Email Routing and Email Sending use separate owner names, so having one SPF record on your routing domain and another on `cf-bounce.<SENDING_DOMAIN>` is valid.
 
   1. Log in to the Cloudflare dashboard, select your account and domain, then go to **DNS** > **Records**.
 
 [ Go to **Records** ↗ ](https://dash.cloudflare.com/?to=/:account/:zone/dns/records)
-  2. Look for multiple TXT records starting with `v=spf1`.
+  2. Locate duplicate `TXT` records starting with `v=spf1` that share the exact same record name.
 
-  3. Delete the incorrect SPF record.
-
-  4. Ensure you have the correct SPF records:
-
-     * For **Email Routing** (root domain): `v=spf1 include:_spf.mx.cloudflare.net ~all`
-     * For **Email Sending** (`cf-bounce` subdomain): `v=spf1 include:_spf.mx.cloudflare.net ~all`
+  3. Repair the duplicate records using the Email Routing or Email Sending instructions in this section.
 
 
 
-If you are unsure which SPF record is the correct one to keep, you can remove all of them and let Cloudflare regenerate the required records:
 
-  1. In **DNS** > **Records** , delete every TXT record starting with `v=spf1` on the affected name.
-  2. Go to **Compute** > **Email Service** and re-onboard or re-enable the affected service. Cloudflare adds the correct SPF record back automatically.
+#### Email Routing (apex or routing domain)
 
+If other active providers send mail for the domain (for example, `example.com`), merge all active senders' mechanisms into a single `v=spf1` record that includes `include:_spf.mx.cloudflare.net` — for example, `v=spf1 include:_spf.mx.cloudflare.net include:_spf.google.com ~all`. Keep the merged record within the 10-DNS-lookup limit, then delete the duplicate `v=spf1` records.
 
+Caution
+
+Do not delete all SPF records on an Email Routing domain if another provider still sends mail for that domain. Letting Cloudflare regenerate the record creates only `v=spf1 include:_spf.mx.cloudflare.net ~all`, which omits other providers' authorizations and can cause SPF failures for their mail.
+
+If Cloudflare is the only sender for that name, you can delete every `v=spf1` record on that name and re-enable Email Routing so Cloudflare adds `v=spf1 include:_spf.mx.cloudflare.net ~all` automatically.
+
+#### Email Sending (`cf-bounce.<SENDING_DOMAIN>`)
+
+The `cf-bounce.<SENDING_DOMAIN>` subdomain (for example, `cf-bounce.example.com` or `cf-bounce.mail.example.com`) is dedicated to Cloudflare's return-path. You can safely delete duplicate `v=spf1` records on that name so that only `v=spf1 include:_spf.mx.cloudflare.net ~all` remains, or delete every `v=spf1` record on `cf-bounce.<SENDING_DOMAIN>` and re-onboard the sending domain so Cloudflare regenerates the record.
 
 ### Missing SPF record
 
@@ -85,15 +88,21 @@ Common SPF record syntax issues:
 
 ### Checking SPF records
 
-Verify your SPF record is configured correctly:
+Query the owner name that matches your service. Email Sending places its SPF record on `cf-bounce.<SENDING_DOMAIN>` (for example, `cf-bounce.example.com`, or `cf-bounce.mail.example.com` for a sending subdomain), while Email Routing places its SPF record on the routing domain (`example.com`).
     
     
+    # Check Email Sending SPF (replace example.com with your sending domain or subdomain)
+    dig TXT cf-bounce.example.com +short | grep spf
+    
+    # Check Email Routing SPF
     dig TXT example.com +short | grep spf
 
-Expected result should include:
+The expected result includes `include:_spf.mx.cloudflare.net`:
     
     
     "v=spf1 include:_spf.mx.cloudflare.net ~all"
+
+If another provider also sends mail for an Email Routing domain, the routing domain's SPF record should also retain that provider's mechanisms alongside `include:_spf.mx.cloudflare.net`.
 
 ## DKIM (DomainKeys Identified Mail) issues
 

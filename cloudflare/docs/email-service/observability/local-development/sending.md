@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/observability/local-development/sending/
 title: Test email sending locally \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:43.433821+00:00
+fetched_at: 2026-12-03T00:04:57.621497+00:00
 ---
 
 # Test email sending locally · Cloudflare Email Service docs
@@ -24,7 +24,7 @@ Observability
 
 Test email sending Workers locally using wrangler dev with simulated email delivery
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesConfigurationRemote bindings (recommended)Local simulationBasic sending workerTest locallyBinary attachmentsNext steps
 
@@ -54,15 +54,17 @@ Configure your Wrangler file with the email binding:
     
     {
     	"name": "email-sending-worker",
+    	"main": "src/index.js",
     	// Set this to today's date
-    	"compatibility_date": "2026-12-01",
+    	"compatibility_date": "2026-12-02",
     	"send_email": [{ "name": "EMAIL" }],
     }
     
     
     name = "email-sending-worker"
+    main = "src/index.js"
     # Set this to today's date
-    compatibility_date = "2026-12-01"
+    compatibility_date = "2026-12-02"
     
     [[send_email]]
     name = "EMAIL"
@@ -78,8 +80,9 @@ Set `remote: true` on the email binding in your Wrangler configuration:
     
     {
     	"name": "email-sending-worker",
+    	"main": "src/index.js",
     	// Set this to today's date
-    	"compatibility_date": "2026-12-01",
+    	"compatibility_date": "2026-12-02",
     	"send_email": [
     		{
     			"name": "EMAIL",
@@ -90,8 +93,9 @@ Set `remote: true` on the email binding in your Wrangler configuration:
     
     
     name = "email-sending-worker"
+    main = "src/index.js"
     # Set this to today's date
-    compatibility_date = "2026-12-01"
+    compatibility_date = "2026-12-02"
     
     [[send_email]]
     name = "EMAIL"
@@ -108,6 +112,10 @@ Remote bindings send real emails to real recipients. Use test email addresses to
 When running `wrangler dev` without remote bindings, the email binding is simulated locally. Emails are not sent. Instead, the email content is logged to the console and saved to local files for inspection.
 
 ## Basic sending worker
+
+Save the following Worker code to `src/index.js`:
+
+src/index.jsjavascript
     
     
     export default {

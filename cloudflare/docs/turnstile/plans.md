@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/turnstile/plans/
 title: Cloudflare Turnstile plans \u00b7 Cloudflare Turnstile docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:16:08.269881+00:00
+fetched_at: 2026-12-03T00:05:07.475728+00:00
 ---
 
 # Cloudflare Turnstile plans · Cloudflare Turnstile docs
@@ -17,7 +17,7 @@ fetched_at: 2026-10-08T07:16:08.269881+00:00
 
 # Plans
 
-Last updated Aug 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/turnstile/plans/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Cloudflare Turnstile is available on the following plans:
 
@@ -48,6 +48,7 @@ The Enterprise plan is best for:
 Pricing | Free | Contact Sales  
 Number of widgets | Up to 20 widgets | Unlimited  
 All widget types | Yes | Yes  
+Turnstile in China | No | Yes  
 Unlimited challenges (traffic or verification requests) | Yes | Yes  
 Hostname management | 10 hostnames per widget | Maximum of 200 hostnames per widget  
 Any hostname widget (no preconfigured hostnames) | No | Yes  
@@ -61,6 +62,7 @@ Community support | Yes | Yes
 Notes
 
   * If you upgrade from Free to Enterprise, your existing widgets and configurations will be preserved during the upgrade process.
+  * To get Turnstile Enterprise, contact your account team.
   * Free users are limited to 20 widgets per account. Customers with Enterprise Bot Management and Enterprise Turnstile can have this limit increased. Contact your account team to discuss your requirements.
   * Turnstile can be used independently without requiring other Cloudflare services.
 

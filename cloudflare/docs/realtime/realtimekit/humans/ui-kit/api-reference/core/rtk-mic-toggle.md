@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/realtimekit/humans/ui-kit/api-reference/core/rtk-mic-toggle/
 title: rtk-mic-toggle \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-20T06:57:11.405676+00:00
+fetched_at: 2026-12-03T00:05:00.545709+00:00
 ---
 
 # rtk-mic-toggle · Cloudflare Realtime docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-20T06:57:11.405676+00:00
 
 # rtk-mic-toggle
 
-Last updated Oct 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPropertiesUsage Examples Basic Usage With Properties
 
@@ -32,6 +32,7 @@ A button which toggles your microphone.
 
 Property | Type | Required | Default | Description  
 ---|---|---|---|---  
+`hideDeviceSelectionMenu` | `boolean` | ✅ | - | Hides the audio device menu, for setup and preview controls.  
 `iconPack` | `IconPack` | ❌ | `defaultIconPack` | Icon pack  
 `meeting` | `Meeting` | ✅ | - | Meeting object  
 `size` | `Size` | ✅ | - | Size  
@@ -58,6 +59,7 @@ Property | Type | Required | Default | Description
       const el = document.querySelector("rtk-mic-toggle");
     
       el.meeting = meeting;
+      el.hideDeviceSelectionMenu = true;
     </script>
 
 [Previousrtk-message-view](https://developers.cloudflare.com/realtime/realtimekit/humans/ui-kit/api-reference/core/rtk-message-view/)[Nextrtk-microphone-selector](https://developers.cloudflare.com/realtime/realtimekit/humans/ui-kit/api-reference/core/rtk-microphone-selector/)

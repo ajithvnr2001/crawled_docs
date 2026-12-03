@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/realtimekit/humans/core/api-reference/rtkparticipant/
 title: RTKParticipant \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-20T06:56:41.217155+00:00
+fetched_at: 2026-12-03T00:05:01.347469+00:00
 ---
 
 # RTKParticipant · Cloudflare Realtime docs
@@ -22,9 +22,9 @@ fetched_at: 2026-10-20T06:56:41.217155+00:00
 
 # RTKParticipant
 
-Last updated Oct 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-Overview participant.id participant.userId participant.name participant.picture participant.customParticipantId participant.device participant.videoTrack participant.audioTrack participant.screenShareTracks participant.videoEnabled participant.audioEnabled participant.screenShareEnabled participant.producers participant.manualProducerConfig participant.supportsRemoteControl participant.presetName participant.stageStatus participant.isPinned participant.pin() participant.unpin() participant.disableAudio() participant.kick() participant.disableVideo() participant.registerVideoElement(videoElem) participant.deregisterVideoElement([videoElem])
+Overview participant.id participant.peerIdBeforeReconnect participant.replacedByPeerId participant.userId participant.name participant.picture participant.customParticipantId participant.device participant.videoTrack participant.audioTrack participant.screenShareTracks participant.videoEnabled participant.audioEnabled participant.screenShareEnabled participant.producers participant.manualProducerConfig participant.supportsRemoteControl participant.presetName participant.stageStatus participant.isPinned participant.pin() participant.unpin() participant.disableAudio() participant.kick() participant.disableVideo() participant.registerVideoElement(videoElem) participant.deregisterVideoElement([videoElem]) participant.registerScreenshareVideoElement(videoElem) participant.deregisterScreenshareVideoElement(videoElem)
 
 This module represents a single participant in the meeting. The participant object can be accessed from one of the participant lists present in the `meeting.participants` object. For example,
     
@@ -37,6 +37,8 @@ This module represents a single participant in the meeting. The participant obje
 
   * RTKParticipant
     * .id
+    * .peerIdBeforeReconnect
+    * .replacedByPeerId
     * .userId
     * .name
     * .picture
@@ -61,12 +63,28 @@ This module represents a single participant in the meeting. The participant obje
     * .disableVideo()
     * .registerVideoElement(videoElem)
     * .deregisterVideoElement([videoElem])
+    * .registerScreenshareVideoElement(videoElem)
+    * .deregisterScreenshareVideoElement(videoElem)
 
 
 
 ### participant.id
 
 The peer ID of the participant. The participants are indexed by this ID in the participant map.
+
+**Kind** : instance property of `RTKParticipant`  
+
+
+### participant.peerIdBeforeReconnect
+
+The peer ID this participant used before reconnecting, when available.
+
+**Kind** : instance property of `RTKParticipant`  
+
+
+### participant.replacedByPeerId
+
+The peer ID that replaced this participant after they reconnected, when available.
 
 **Kind** : instance property of `RTKParticipant`  
 
@@ -227,6 +245,8 @@ Disables video for this participant. Requires the permission to disable video fo
 
 ### participant.registerVideoElement(videoElem)
 
+Plays the participant's video in the video element and keeps it updated. A video element that is already registered in the meeting is ignored.
+
 **Kind** : instance method of `RTKParticipant`
 
 Param | Type  
@@ -235,11 +255,33 @@ videoElem | `HTMLVideoElement`
   
 ### participant.deregisterVideoElement([videoElem])
 
+Stops rendering the participant's video onto the video element. Does nothing unless a registered video element is passed.
+
 **Kind** : instance method of `RTKParticipant`
 
 Param | Type  
 ---|---  
 [videoElem] | `HTMLVideoElement`  
+  
+### participant.registerScreenshareVideoElement(videoElem)
+
+Plays the participant's screenshare in the video element and keeps it updated. The element is also shown in Picture-in-Picture, above the participant videos. A video element that is already registered in the meeting is ignored.
+
+**Kind** : instance method of `RTKParticipant`
+
+Param | Type  
+---|---  
+videoElem | `HTMLVideoElement`  
+  
+### participant.deregisterScreenshareVideoElement(videoElem)
+
+Stops updating the video element and removes it from Picture-in-Picture. Does nothing unless a registered video element is passed.
+
+**Kind** : instance method of `RTKParticipant`
+
+Param | Type  
+---|---  
+videoElem | `HTMLVideoElement`  
   
 [PreviousRTKMeta](https://developers.cloudflare.com/realtime/realtimekit/humans/core/api-reference/rtkmeta/)[NextRTKParticipants](https://developers.cloudflare.com/realtime/realtimekit/humans/core/api-reference/rtkparticipants/)
 

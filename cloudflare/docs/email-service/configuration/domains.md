@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/configuration/domains/
 title: Domain configuration \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:55.604723+00:00
+fetched_at: 2026-12-03T00:04:58.540403+00:00
 ---
 
 # Domain configuration · Cloudflare Email Service docs
@@ -20,7 +20,7 @@ fetched_at: 2026-12-01T18:53:55.604723+00:00
 
 Configure domains for Cloudflare Email Service, manage DNS records, and verify domain setup for both email sending and routing.
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAutomatic DNS configurationDNS record configuration details Sending records Routing recordsDomain verification Verify Email Sending records Verify Email Routing records If records are not configured Locked DNS records _dc-mx DNS responses Verification troubleshootingDomain management Remove a domain from Email Sending Remove a domain from Email Routing Move to Email Routing from another provider Transfer domain ownershipDrop suppressed recipientsEmail previewNext steps
 
@@ -37,12 +37,12 @@ Before using Email Sending, configure your domain.
 [ Go to **Email Sending** ↗ ](https://dash.cloudflare.com/?to=/:account/email-service/sending)
   2. Select **Onboard Domain**.
 
-  3. Choose a domain from your Cloudflare account. Optionally review the DNS records that Cloudflare will add to the `cf-bounce` subdomain of your domain:
+  3. Choose a domain from your Cloudflare account. Optionally review the DNS records that Cloudflare adds for your sending domain (`<DOMAIN>`):
 
-     * MX records to route bounce emails to Cloudflare.
-     * TXT record for SPF to authorize sending emails.
-     * TXT record for DKIM to provide authentication for emails sent from your domain.
-     * TXT record for DMARC on `_dmarc.yourdomain.com`.
+     * `MX` records on `cf-bounce.<DOMAIN>` to route bounce emails to Cloudflare.
+     * `TXT` record for SPF on `cf-bounce.<DOMAIN>` to authorize sending emails.
+     * `TXT` record for DKIM on `cf-bounce._domainkey.<DOMAIN>` to authenticate emails sent from your domain.
+     * `TXT` record for DMARC on `_dmarc.<DOMAIN>` (`v=DMARC1; p=reject;`). Cloudflare adds this record only if no DMARC record already exists, and leaves existing DMARC records unchanged.
   4. Select **Done**.
 
 
@@ -356,7 +356,7 @@ Email Sending and Email Routing are managed separately. Removing one does not af
 
 
 
-Removing a domain from Email Sending deletes the `cf-bounce` MX, SPF, DKIM, and DMARC records that Email Service created on the domain, and stops all outbound email sending from the domain.
+Removing a domain from Email Sending deletes the managed `MX` and SPF records on `cf-bounce.<DOMAIN>` and the DKIM record on `cf-bounce._domainkey.<DOMAIN>`, and stops all outbound email sending from the domain. Email Service leaves any DMARC record on `_dmarc.<DOMAIN>` intact.
 
 ### Remove a domain from Email Routing
 

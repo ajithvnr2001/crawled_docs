@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/realtimekit/humans/ui-kit/custom-header/
 title: Add Custom Header \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-20T06:57:42.601675+00:00
+fetched_at: 2026-12-03T00:05:02.687668+00:00
 ---
 
 # Add Custom Header · Cloudflare Realtime docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-20T06:57:42.601675+00:00
 
 # Add Custom Header
 
-Last updated Oct 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Prerequisite
 
@@ -52,9 +52,9 @@ Import the required components:
     	RtkParticipantCount,
     	RtkViewerCount,
     	RtkClock,
-    } from "@cloudflare/realtimekit-ui";
+    } from "@cloudflare/realtimekit-react-ui";
 
-In your `RtkUIProvider` from [Build Your Own UI](https://developers.cloudflare.com/realtime/realtimekit/humans/ui-kit/build-your-own-ui/), replace:
+In your `RtkUiProvider` from [Build Your Own UI](https://developers.cloudflare.com/realtime/realtimekit/humans/ui-kit/build-your-own-ui/), replace:
     
     
     <RtkHeader />

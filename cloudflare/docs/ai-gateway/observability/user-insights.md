@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/observability/user-insights/
 title: User Insights \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:04:32.177749+00:00
+fetched_at: 2026-12-03T00:05:07.056510+00:00
 ---
 
 # User Insights · Cloudflare AI Gateway docs
@@ -18,11 +18,25 @@ fetched_at: 2026-10-08T07:04:32.177749+00:00
 
 # User Insights
 
-Last updated Sep 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ai-gateway/observability/user-insights/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewAttribute usage to identitiesKey metricsAnomaly detectionUser view
+OverviewView User InsightsAttribute usage to identitiesKey metricsAnomaly detectionUser view
 
 The User Insights dashboard shows how much your organization spends on AI, which identities are responsible for that spend, and which users deviate from their typical usage. It uses the traffic already flowing through your gateway, so there is no additional setup.
+
+## View User Insights
+
+  1. In the Cloudflare dashboard, go to the **AI Gateway** page.
+
+[ Go to **AI Gateway** ↗ ](https://dash.cloudflare.com/?to=/:account/ai/ai-gateway)
+  2. Select your gateway.
+
+  3. Select **Analytics** > **User Insights**.
+
+
+
+
+User Insights shows the last 30 days until you select another time range, and shows at most 30 days.
 
 ## Attribute usage to identities
 

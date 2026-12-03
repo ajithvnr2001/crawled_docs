@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/testing/vitest-integration/
 title: Vitest integration \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:42.692606+00:00
+fetched_at: 2026-12-03T00:05:06.172567+00:00
 ---
 
 # Vitest integration · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-01T18:53:42.692606+00:00
 
 # Vitest integration
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewOffline and local binding support Run tests offline in CI
 
@@ -46,7 +46,7 @@ Binding | Offline support in Vitest | Notes and testing strategy
 **KV** , **D1** , **R2** , **Durable Objects** , **Queues** , **Workflows** | Simulated locally | Use [`cloudflare:test` helpers](https://developers.cloudflare.com/workers/testing/vitest-integration/test-apis/) to apply D1 migrations, run Durable Object alarms, or inspect Workflows.  
 **Service Bindings** , **Rate Limiting** | Simulated locally | For service bindings, configure auxiliary Workers under `miniflare.workers` or override handlers with `miniflare.serviceBindings`.  
 **Email (`send_email`)** | Simulated locally, no delivery | Miniflare [logs outgoing emails and saves message content and attachments to local files](https://developers.cloudflare.com/email-service/observability/local-development/sending/). Spy on `send()` to check payloads or mock errors.  
-**Static Assets (`ASSETS`)** | Direct binding calls | Call `env.ASSETS.fetch()` to serve configured local files. `exports.default.fetch()` calls the Worker handler directly and skips asset routing. Use [`createTestHarness()`](https://developers.cloudflare.com/workers/testing/test-harness/) to test asset-first routing.  
+**Static Assets (`ASSETS`)** | Direct binding calls | Call `env.ASSETS.fetch()` to serve configured local files. `exports.default.fetch()` calls the Worker handler directly and skips asset routing. Use [`createTestHarness()`](https://developers.cloudflare.com/workers/testing/test-server/) to test asset-first routing.  
 **Images** | Limited local simulation | The [local simulator](https://developers.cloudflare.com/images/optimization/binding/#interact-with-your-images-binding-locally) supports `.info()` and a subset of transformations, such as resizing and rotation. Use `remote: true` for the full Images API.  
 **Browser Run** | Local Chrome or mock | Local Chrome has [limited feature support](https://developers.cloudflare.com/browser-run/faq/#does-local-development-support-all-browser-run-features). For offline CI, cache Chrome before disconnecting and use local test pages, or mock the binding.  
 **Hyperdrive** | Direct connection to a local database | Use `localConnectionString` to connect directly to a database that can run offline, or mock your database client. A [remote binding](https://developers.cloudflare.com/hyperdrive/configuration/local-development/#use-wrangler-dev-with-a-remote-binding) uses your deployed Hyperdrive configuration.  
@@ -166,7 +166,7 @@ test/offline.spec.tsts
 
 
 
-  * For integration tests that need full static asset routing or want to swap a binding for a dedicated mock Worker, use [`createTestHarness()`](https://developers.cloudflare.com/workers/testing/test-harness/) with [`bindingOverrides`](https://developers.cloudflare.com/workers/testing/test-harness/prepare-test-state/#mock-bindings-with-test-workers).
+  * For integration tests that need full static asset routing or want to swap a binding for a dedicated mock Worker, use [`createTestHarness()`](https://developers.cloudflare.com/workers/testing/test-server/) with [`bindingOverrides`](https://developers.cloudflare.com/workers/testing/test-server/prepare-test-state/#mock-bindings-with-test-workers).
 
 
 

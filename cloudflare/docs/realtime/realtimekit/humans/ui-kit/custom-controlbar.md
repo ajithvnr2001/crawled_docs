@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/realtimekit/humans/ui-kit/custom-controlbar/
 title: Add Custom Controlbar \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-20T06:57:42.411300+00:00
+fetched_at: 2026-12-03T00:05:02.160654+00:00
 ---
 
 # Add Custom Controlbar · Cloudflare Realtime docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-20T06:57:42.411300+00:00
 
 # Add Custom Controlbar
 
-Last updated Oct 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview Available controlbar button components Build a custom controlbar using RtkTabBar Add the custom controlbar to your view controller Use the DataSource pattern for button replacement Add custom buttons Available controlbar button components Define a custom controlbar layout in XML Activate the controlbar buttons in your Activity Add custom buttons using RtkControlBarButton Available controlbar components Build a custom controlbar Use the custom controlbar in your meeting screen Add custom buttons using RtkControlbarButton
 
@@ -63,9 +63,9 @@ Import the required components and React hook:
     	RtkPollsToggle,
     	RtkParticipantsToggle,
     	RtkPluginsToggle,
-    } from "@cloudflare/realtimekit-ui";
+    } from "@cloudflare/realtimekit-react-ui";
 
-In your `RtkUIProvider` from [Build Your Own UI](https://developers.cloudflare.com/realtime/realtimekit/humans/ui-kit/build-your-own-ui/), replace:
+In your `RtkUiProvider` from [Build Your Own UI](https://developers.cloudflare.com/realtime/realtimekit/humans/ui-kit/build-your-own-ui/), replace:
     
     
     <RtkControlbar />
@@ -123,8 +123,8 @@ Define a ref for the fullscreen target and attach it to your container element:
     
     const fullScreenRef = useRef<HTMLDivElement>(null);
     
-    // In your RtkUIProvider, add the ref to the container
-    <RtkUIProvider
+    // In your RtkUiProvider, add the ref to the container
+    <RtkUiProvider
     	ref={fullScreenRef}
     	meeting={meeting}
     	showSetupScreen={false}
@@ -136,7 +136,7 @@ Define a ref for the fullscreen target and attach it to your container element:
     	}}
     >
     	{/* Your controlbar and other components */}
-    </RtkUIProvider>
+    </RtkUiProvider>
     
     // Pass the ref's current element to RtkFullscreenToggle
     <RtkFullscreenToggle targetElement={fullScreenRef.current} />

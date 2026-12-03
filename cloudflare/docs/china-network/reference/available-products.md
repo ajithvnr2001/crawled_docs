@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/china-network/reference/available-products/
 title: Available products and features \u00b7 Cloudflare China Network docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-17T10:23:34.420019+00:00
+fetched_at: 2026-12-03T00:05:07.890469+00:00
 ---
 
 # Available products and features · Cloudflare China Network docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-17T10:23:34.420019+00:00
 
 # Available products and features
 
-Last updated Nov 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewApplication ServicesDeveloper ServicesNetwork ServicesZero Trust ServicesOther Services
 
@@ -38,7 +38,7 @@ Product/Feature | Description
 [Content scanning](https://developers.cloudflare.com/waf/detections/malicious-uploads/) | Attempts to detect content objects, such as uploaded files, and scans them for malicious signatures like malware.  
 [Client-side security](https://developers.cloudflare.com/client-side-security/) (formerly Page Shield) | Simplifies external script management by tracking loaded resources like scripts and providing alerts when it detects new resources or malicious scripts.  
 [Bot Management](https://developers.cloudflare.com/bots/) | Provides bot identification and protection for a domain. Only supports certain Machine Learning (ML) models.  
-[Turnstile](https://developers.cloudflare.com/turnstile/get-started/) | Serves challenges and validates tokens through endpoints within Mainland China for accounts with access. A China Network subscription is not required.  
+[Turnstile](https://developers.cloudflare.com/turnstile/get-started/) | Serves challenges and validates tokens through endpoints within Mainland China for Turnstile Enterprise accounts. To get Turnstile Enterprise, contact your account team. A China Network subscription is not required.  
 [Argo Smart Routing](https://developers.cloudflare.com/argo-smart-routing/) | Layer 7 (application layer) traffic smart-routed more efficiently to origin.  
 [Rules](https://developers.cloudflare.com/rules/)1 | Make adjustments to requests and responses, configure Cloudflare settings, and trigger specific actions for matching requests.  
 [Load Balancing](https://developers.cloudflare.com/load-balancing/additional-options/load-balancing-china/) | Maximize application performance and availability.  

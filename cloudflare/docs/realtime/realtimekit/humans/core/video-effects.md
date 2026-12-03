@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/realtimekit/humans/core/video-effects/
 title: Video Effects \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-20T06:56:46.058172+00:00
+fetched_at: 2026-12-03T00:05:04.305910+00:00
 ---
 
 # Video Effects · Cloudflare Realtime docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-20T06:56:46.058172+00:00
 
 # Video Effects
 
-Last updated Oct 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewInstallationUsage 1\. Disable default per frame rendering 2\. Initialize the transformer 3\. Apply background effectsBrowser supportAdvanced configurationInstallationUsageAdvanced configurationInstallationUsageAdvanced configurationInstallationUsageAdvanced configuration Types of Video Processors Usage example
 
@@ -161,11 +161,11 @@ npmyarnpnpmbun
     
     
     import { useState, useEffect } from "react";
-    import { useRealtimeKitClient } from "@cloudflare/realtimekit-react";
+    import { useRealtimeKitMeeting } from "@cloudflare/realtimekit-react";
     import RealtimeKitVideoBackgroundTransformer from "@cloudflare/realtimekit-virtual-background";
     
     function App() {
-    	const [meeting] = useRealtimeKitClient();
+    	const { meeting } = useRealtimeKitMeeting();
     	const [videoBackgroundTransformer, setVideoBackgroundTransformer] =
     		useState(null);
     
@@ -455,7 +455,7 @@ Once you have created and configured your `VideoProcessor`, pass it to the `Real
       .setVideoProcessor(eglBase = eglBase, processor = myCustomProcessor)
       .build(activity)
 
-[PreviousPolls](https://developers.cloudflare.com/realtime/realtimekit/humans/core/polls/)[NextError Codes](https://developers.cloudflare.com/realtime/realtimekit/humans/core/error-codes/)
+[PreviousNoise Cancellation](https://developers.cloudflare.com/realtime/realtimekit/humans/core/noise-cancellation/)[NextError Codes](https://developers.cloudflare.com/realtime/realtimekit/humans/core/error-codes/)
 
 Was this helpful?
 

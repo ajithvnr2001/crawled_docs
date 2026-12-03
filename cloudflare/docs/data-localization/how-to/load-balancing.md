@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/data-localization/how-to/load-balancing/
 title: Load Balancing \u00b7 Cloudflare Data Localization Suite docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:10:42.147102+00:00
+fetched_at: 2026-12-03T00:04:57.165651+00:00
 ---
 
 # Load Balancing · Cloudflare Data Localization Suite docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:10:42.147102+00:00
 
 # Load Balancing
 
-Last updated Jul 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/data-localization/how-to/load-balancing/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewRegional ServicesCustomer Metadata Boundary
 
@@ -51,9 +51,16 @@ To configure Regional Services for hostnames [proxied](https://developers.cloudf
 
 ## Customer Metadata Boundary
 
-[Load Balancing Analytics](https://developers.cloudflare.com/load-balancing/reference/load-balancing-analytics/) are not available outside the US region when using Customer Metadata Boundary.
+[Load Balancing Analytics](https://developers.cloudflare.com/load-balancing/reference/load-balancing-analytics/) are available with Customer Metadata Boundary set to `US` or `EU`. Load balancing request analytics and endpoint health events are stored in, and served from, the region you select.
 
-With Customer Metadata Boundary set to `EU`, **Traffic** > **Load Balancing Analytics** > **Overview and Latency** tab in the zone dashboard will not be populated.
+With Customer Metadata Boundary set to `EU`:
+
+  * **Request analytics** are available in the dashboard and the API. **Traffic** > **Load Balancing Analytics** > **Overview** and **Latency** are populated in the zone dashboard, and the [GraphQL Analytics API](https://developers.cloudflare.com/load-balancing/reference/load-balancing-analytics/#graphql-analytics) serves load balancing request datasets from the EU.
+  * **Health events** are available in the dashboard and the API. **Traffic** > **Load Balancing Analytics** > **Logs** is populated, and the account-scoped [`lbHealthEvents` and `lbHealthEntitiesGroups`](https://developers.cloudflare.com/load-balancing/reference/load-balancing-analytics/#health-events) GraphQL datasets serve health events from the EU.
+  * Refer to [GraphQL datasets](https://developers.cloudflare.com/data-localization/metadata-boundary/graphql-datasets/) for the supported datasets.
+  * As with other analytics subject to Customer Metadata Boundary, users outside the EU need [out-of-region access](https://developers.cloudflare.com/data-localization/metadata-boundary/out-of-region-access/) enabled to view these analytics.
+
+
 
 Refer to the [Load Balancing documentation](https://developers.cloudflare.com/load-balancing/) for more information.
 

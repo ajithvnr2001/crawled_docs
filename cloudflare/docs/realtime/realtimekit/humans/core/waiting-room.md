@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/realtimekit/humans/core/waiting-room/
 title: Waiting Room \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-20T06:56:46.218742+00:00
+fetched_at: 2026-12-03T00:05:03.845699+00:00
 ---
 
 # Waiting Room · Cloudflare Realtime docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-20T06:56:46.218742+00:00
 
 # Waiting Room
 
-Last updated Oct 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow the Waiting Room WorksWaiting Room States State FlowListening to State Changes Joined Event Waitlisted Event Rejected Event Monitor State with roomStateHost Actions Example: Host Accepting ParticipantsBest Practices
 
@@ -92,7 +92,9 @@ Monitor when the local user joins the meeting:
 Alternatively, use event listeners:
     
     
-    import { useRealtimeKitClient } from "@cloudflare/realtimekit-react";
+    import { useRealtimeKitMeeting } from "@cloudflare/realtimekit-react";
+    
+    const { meeting } = useRealtimeKitMeeting();
     
     useEffect(() => {
     	if (!meeting) return;
@@ -150,7 +152,9 @@ Monitor when the local user joins the meeting:
 Alternatively, use event listeners:
     
     
-    import { useRealtimeKitClient } from "@cloudflare/realtimekit-react-native";
+    import { useRealtimeKitMeeting } from "@cloudflare/realtimekit-react-native";
+    
+    const { meeting } = useRealtimeKitMeeting();
     
     useEffect(() => {
     	if (!meeting) return;
@@ -486,12 +490,12 @@ Hosts can manage waiting room requests using participant management methods. For
     
     
     import {
-    	useRealtimeKitClient,
+    	useRealtimeKitMeeting,
     	useRealtimeKitSelector,
     } from "@cloudflare/realtimekit-react";
     
     function WaitingRoomHost() {
-    	const [meeting] = useRealtimeKitClient();
+    	const { meeting } = useRealtimeKitMeeting();
     	const waitlistedParticipants = useRealtimeKitSelector((m) =>
     		m.participants.waitlisted.toArray(),
     	);
@@ -602,13 +606,13 @@ Hosts can manage waiting room requests using participant management methods. For
     
     
     import {
-    	useRealtimeKitClient,
+    	useRealtimeKitMeeting,
     	useRealtimeKitSelector,
     } from "@cloudflare/realtimekit-react-native";
     import { View, Text, Button } from "react-native";
     
     function WaitingRoomHost() {
-    	const [meeting] = useRealtimeKitClient();
+    	const { meeting } = useRealtimeKitMeeting();
     	const waitlistedParticipants = useRealtimeKitSelector((m) =>
     		m.participants.waitlisted.toArray(),
     	);

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/magic-transit/ddos/
 title: Cloudflare DDoS protection \u00b7 Cloudflare Magic Transit docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:17.900123+00:00
+fetched_at: 2026-12-03T00:04:58.256464+00:00
 ---
 
 # Cloudflare DDoS protection · Cloudflare Magic Transit docs
@@ -17,7 +17,7 @@ fetched_at: 2026-10-08T07:12:17.900123+00:00
 
 # DDoS protection
 
-Last updated May 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/magic-transit/ddos/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewMitigation layers DDoS managed rulesets Advanced TCP Protection Advanced DNS Protection Programmable Flow Protection Network FirewallAutomatic activationExecution orderRelated resources
 
@@ -39,7 +39,7 @@ The [network-layer DDoS managed ruleset](https://developers.cloudflare.com/ddos-
 
 ### Programmable Flow Protection
 
-[Programmable Flow Protection](https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/overview/programmable-flow-protection/) lets you write custom eBPF programs to inspect UDP payloads at the packet level. It is designed for custom or standardized L7 UDP-based protocols such as gaming, VoIP, financial services, and streaming. Programmable Flow Protection is available as an add-on for Magic Transit customers.
+[Programmable Flow Protection](https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/programmable-flow-protection/) lets you write custom eBPF programs to inspect UDP payloads at the packet level. It is designed for custom or standardized L7 UDP-based protocols such as gaming, VoIP, financial services, and streaming. Programmable Flow Protection is available as an add-on for Magic Transit customers.
 
 ### Network Firewall
 
@@ -66,7 +66,7 @@ When traffic enters the Cloudflare network, it passes through mitigation systems
 
 
 
-[Programmable Flow Protection](https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/overview/programmable-flow-protection/) operates within the Advanced DDoS Protection layer for UDP-based protocols.
+[Programmable Flow Protection](https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/programmable-flow-protection/) operates within the Advanced DDoS Protection layer for UDP-based protocols.
 
 ## Related resources
 

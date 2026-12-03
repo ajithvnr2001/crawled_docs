@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/china-network/faq/
 title: FAQ \u00b7 Cloudflare China Network docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-17T10:23:34.370861+00:00
+fetched_at: 2026-12-03T00:05:07.930666+00:00
 ---
 
 # FAQ · Cloudflare China Network docs
@@ -17,7 +17,7 @@ fetched_at: 2026-11-17T10:23:34.370861+00:00
 
 # FAQ
 
-Last updated Nov 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites and onboarding What are the requirements to enable Cloudflare China Network service from Cloudflare? Can I use my current account to access Cloudflare China Network service? What are the requirements for requesting a Cloudflare China Network PoC?Data storage Will my Cloudflare account or configuration information be stored in China?Compliance Does Cloudflare have an MIIT license to provide CDN services in China? Can Cloudflare or JD Cloud help me to get the ICP? Why is my ICP filing/license revoked? What would happen if my ICP filing/license got revoked? What is content vetting and why do I need JD Cloud to vet my domain's content before onboarding?Products and features How does IPv6 work on China Network? Is Turnstile available in Mainland China? Is Pages available in Mainland China?
 
@@ -71,7 +71,7 @@ All sites hosted in Mainland China must have IPv6 enabled. China Network automat
 
 ### Is Turnstile available in Mainland China?
 
-Turnstile in China serves challenges and validates tokens through endpoints within Mainland China. Contact your account team to request access. A China Network subscription is not required.
+Turnstile in China serves challenges and validates tokens through endpoints within Mainland China. It is included in the [Turnstile Enterprise entitlement](https://developers.cloudflare.com/turnstile/plans/). To get Turnstile Enterprise, contact your account team. A China Network subscription is not required.
 
 Refer to [Get started with Turnstile](https://developers.cloudflare.com/turnstile/get-started/) for implementation guidance.
 

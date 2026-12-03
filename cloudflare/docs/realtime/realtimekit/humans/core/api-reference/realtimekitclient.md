@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/realtimekit/humans/core/api-reference/realtimekitclient/
 title: RealtimeKitClient \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-16T09:12:12.444752+00:00
+fetched_at: 2026-12-03T00:05:01.750556+00:00
 ---
 
 # RealtimeKitClient · Cloudflare Realtime docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-16T09:12:12.444752+00:00
 
 # RealtimeKitClient
 
-Last updated Nov 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview meeting.participants meeting.self meeting.meta meeting.ai meeting.plugins meeting.chat meeting.polls meeting.connectedMeetings meeting.__internals__ meeting.join() meeting.leave() meeting.initMedia([options], [skipAwaits], [cachedUserDetails]) meeting.init(options)
 
@@ -149,9 +149,11 @@ options | The options object.
 options.authToken | The authorization token received using the API.  
 options.baseURI | The base URL of the API.  
 options.defaults | The default audio, video, and view mode settings.  
+options.defaults.mediaProducerConfiguration | Optional codecs for camera, microphone, screen video, and screen audio. Defaults to VP8 video and OPUS audio.  
 options.defaults.viewMode | The initial view mode of the meeting: ACTIVE_GRID (default), PAGINATED, or MANUAL.  
+options.defaults.pip | Picture-in-Picture settings: autoInit, autoEnable, height, width and maxParticipantsOnGrid. With autoInit, Picture-in-Picture is initialised with these values while the meeting is initialised. With autoEnable, it is initialised and also opened. Without both, the values are not used.  
   
-[PreviousMedia Acquisition Approaches](https://developers.cloudflare.com/realtime/realtimekit/humans/core/media-acquisition-approaches/)[NextRTKAi](https://developers.cloudflare.com/realtime/realtimekit/humans/core/api-reference/rtkai/)
+[PreviousPicture-in-Picture](https://developers.cloudflare.com/realtime/realtimekit/humans/core/picture-in-picture/)[NextRTKAi](https://developers.cloudflare.com/realtime/realtimekit/humans/core/api-reference/rtkai/)
 
 Was this helpful?
 

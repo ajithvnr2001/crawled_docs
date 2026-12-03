@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/realtimekit/best-practices/content-hints/
 title: Content hints \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-17T10:23:32.483066+00:00
+fetched_at: 2026-12-03T00:05:06.067393+00:00
 ---
 
 # Content hints · Cloudflare Realtime docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-17T10:23:32.483066+00:00
 
 # Content hints
 
-Last updated Nov 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewChoose a hintApply hints to local tracks
 
@@ -111,9 +111,9 @@ This example assumes spoken microphone audio, camera video, and presentation scr
 
 A content hint belongs to an individual track. The example automatically reapplies hints when update events provide replacement tracks. This covers device changes and switches to a different shared screen.
 
-For browser compatibility and property details, refer to [`MediaStreamTrack.contentHint` on MDN ↗︎](https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack/contentHint/) and [Can I use: content hints ↗︎](https://caniuse.com/?search=contentHint).
+For browser compatibility and property details, refer to [`MediaStreamTrack.contentHint` on MDN ↗︎](https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack/contentHint/) and the [content hints support table on caniuse.com ↗︎](https://caniuse.com/?search=contentHint).
 
-[PreviousVideo resolution and simulcast](https://developers.cloudflare.com/realtime/realtimekit/best-practices/video-and-simulcast/)[NextFAQ](https://developers.cloudflare.com/realtime/realtimekit/faq/)
+[PreviousVideo resolution and simulcast](https://developers.cloudflare.com/realtime/realtimekit/best-practices/video-and-simulcast/)[NextCodec support](https://developers.cloudflare.com/realtime/realtimekit/best-practices/codec-support/)
 
 Was this helpful?
 

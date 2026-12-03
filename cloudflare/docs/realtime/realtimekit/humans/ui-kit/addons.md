@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/realtimekit/humans/ui-kit/addons/
 title: UI Kit Addons \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-20T06:56:46.972941+00:00
+fetched_at: 2026-12-03T00:05:04.044449+00:00
 ---
 
 # UI Kit Addons · Cloudflare Realtime docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-20T06:56:46.972941+00:00
 
 # UI Kit Addons
 
-Last updated Oct 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewInstallationUsageProgrammatic Control
 
@@ -145,8 +145,11 @@ npmyarnpnpmbun
     	RealtimeKitProvider,
     	useRealtimeKitClient,
     } from "@cloudflare/realtimekit-react";
-    import { RtkMeeting } from "@cloudflare/realtimekit-react-ui";
-    import { registerAddons, defaultConfig } from "@cloudflare/realtimekit-ui";
+    import {
+    	RtkMeeting,
+    	registerAddons,
+    	defaultConfig,
+    } from "@cloudflare/realtimekit-react-ui";
     
     // Import addons
     import CameraHostControl from "@cloudflare/realtimekit-ui-addons/camera-host-control";
@@ -354,20 +357,20 @@ Initialize the meeting and configure addons in your script:
     
     <script type="module">
     	import RealtimeKitClient from "https://cdn.jsdelivr.net/npm/@cloudflare/realtimekit@latest/dist/index.es.js";
-    	import { registerAddons } from "https://cdn.jsdelivr.net/npm/@cloudflare/realtimekit-ui@latest/dist/index.es.js";
+    	import { registerAddons } from "https://cdn.jsdelivr.net/npm/@cloudflare/realtimekit-ui@latest/dist/esm/index.js";
     
     	// Import addons
-    	import CameraHostControl from "https://cdn.jsdelivr.net/npm/@cloudflare/realtimekit-ui-addons@latest/camera-host-control/index.js";
-    	import MicHostControl from "https://cdn.jsdelivr.net/npm/@cloudflare/realtimekit-ui-addons@latest/mic-host-control/index.js";
-    	import ChatHostControl from "https://cdn.jsdelivr.net/npm/@cloudflare/realtimekit-ui-addons@latest/chat-host-control/index.js";
-    	import HandRaise from "https://cdn.jsdelivr.net/npm/@cloudflare/realtimekit-ui-addons@latest/hand-raise/index.js";
-    	import ReactionsManagerAddon from "https://cdn.jsdelivr.net/npm/@cloudflare/realtimekit-ui-addons@latest/reactions-manager/index.js";
-    	import ParticipantTileMenu from "https://cdn.jsdelivr.net/npm/@cloudflare/realtimekit-ui-addons@latest/participant-tile-menu/index.js";
-    	import ParticipantMenuItem from "https://cdn.jsdelivr.net/npm/@cloudflare/realtimekit-ui-addons@latest/participant-menu-item/index.js";
-    	import ParticipantsTabAction from "https://cdn.jsdelivr.net/npm/@cloudflare/realtimekit-ui-addons@latest/participants-tab-action/index.js";
-    	import ParticipantsTabToggle from "https://cdn.jsdelivr.net/npm/@cloudflare/realtimekit-ui-addons@latest/participants-tab-toggle/index.js";
-    	import RealtimeKitVideoBackground from "https://cdn.jsdelivr.net/npm/@cloudflare/realtimekit-ui-addons@latest/video-background/index.js";
-    	import CustomControlbarButton from "https://cdn.jsdelivr.net/npm/@cloudflare/realtimekit-ui-addons@latest/custom-controlbar-button/index.js";
+    	import CameraHostControl from "https://cdn.jsdelivr.net/npm/@cloudflare/realtimekit-ui-addons@latest/dist/camera-host-control.js";
+    	import MicHostControl from "https://cdn.jsdelivr.net/npm/@cloudflare/realtimekit-ui-addons@latest/dist/mic-host-control.js";
+    	import ChatHostControl from "https://cdn.jsdelivr.net/npm/@cloudflare/realtimekit-ui-addons@latest/dist/chat-host-control.js";
+    	import HandRaise from "https://cdn.jsdelivr.net/npm/@cloudflare/realtimekit-ui-addons@latest/dist/hand-raise.js";
+    	import ReactionsManagerAddon from "https://cdn.jsdelivr.net/npm/@cloudflare/realtimekit-ui-addons@latest/dist/reactions-manager.js";
+    	import ParticipantTileMenu from "https://cdn.jsdelivr.net/npm/@cloudflare/realtimekit-ui-addons@latest/dist/participant-tile-menu.js";
+    	import ParticipantMenuItem from "https://cdn.jsdelivr.net/npm/@cloudflare/realtimekit-ui-addons@latest/dist/participant-menu-item.js";
+    	import ParticipantsTabAction from "https://cdn.jsdelivr.net/npm/@cloudflare/realtimekit-ui-addons@latest/dist/participants-tab-action.js";
+    	import ParticipantsTabToggle from "https://cdn.jsdelivr.net/npm/@cloudflare/realtimekit-ui-addons@latest/dist/participants-tab-toggle.js";
+    	import RealtimeKitVideoBackground from "https://cdn.jsdelivr.net/npm/@cloudflare/realtimekit-ui-addons@latest/dist/video-background.js";
+    	import CustomControlbarButton from "https://cdn.jsdelivr.net/npm/@cloudflare/realtimekit-ui-addons@latest/dist/custom-controlbar-button.js";
     
     	// Initialize meeting
     	const meeting = await RealtimeKitClient.init({
@@ -539,7 +542,10 @@ In your component TypeScript file:
     
     import { Component, OnInit } from "@angular/core";
     import RealtimeKitClient from "@cloudflare/realtimekit";
-    import { registerAddons, defaultConfig } from "@cloudflare/realtimekit-ui";
+    import {
+    	registerAddons,
+    	defaultConfig,
+    } from "@cloudflare/realtimekit-angular-ui";
     
     // Import addons
     import CameraHostControl from "@cloudflare/realtimekit-ui-addons/camera-host-control";

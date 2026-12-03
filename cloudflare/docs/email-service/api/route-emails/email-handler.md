@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/api/route-emails/email-handler/
 title: Workers API \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:55.793312+00:00
+fetched_at: 2026-12-03T00:04:57.983814+00:00
 ---
 
 # Workers API · Cloudflare Email Service docs
@@ -24,7 +24,7 @@ API
 
 Process incoming emails with the email() handler in Cloudflare Workers. Forward, reply, reject, or process emails programmatically.
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewEmail handler syntax ParametersForwardableEmailMessage interface PropertiesAuthentication results Verify Authentication-Results headersEmail actions Forward emails Forward with custom headers Reply to emails Reject emailsError handling SMTP replies and retries Handle redeliveryNext steps
 
@@ -46,16 +46,21 @@ Add the `email` handler function to your Worker's exported handlers:
     from workers import WorkerEntrypoint
     
     class Default(WorkerEntrypoint):
-        async def email(self, message, env, ctx):
+        async def email(self, message):
+            # Access bindings and execution context through self.env and self.ctx
             await message.forward("destination@example.com")
 
 ### Parameters
 
+ES module handlers receive `message`, `env`, and `ctx` as arguments. `WorkerEntrypoint` subclasses — including Python `WorkerEntrypoint` classes and JavaScript or TypeScript class entrypoints — receive only `message`. Access bindings and execution context through `self.env` and `self.ctx` in Python, or `this.env` and `this.ctx` in JavaScript and TypeScript.
+
+The `email()` handler uses the following values:
+
 Parameter | Type | Description  
 ---|---|---  
 `message` | `ForwardableEmailMessage` | The incoming email message  
-`env` | `object` | Worker environment bindings (KV, EMAIL, etc.)  
-`ctx` | `object` | Execution context with `waitUntil` function  
+`env` | `object` | Worker environment bindings, such as KV namespaces and email bindings  
+`ctx` | `object` | Execution context with `waitUntil()`  
   
 ## `ForwardableEmailMessage` interface
 
@@ -326,8 +331,8 @@ Pass an `EmailMessage` to `reply()` to send a MIME message that you build yourse
     
     		const reply = createMimeMessage();
     		if (messageId) {
+    			// Email Service populates References automatically to preserve the full thread chain
     			reply.setHeader("In-Reply-To", messageId);
-    			reply.setHeader("References", messageId);
     		}
     		reply.setSender(message.to);
     		reply.setRecipient(message.from);

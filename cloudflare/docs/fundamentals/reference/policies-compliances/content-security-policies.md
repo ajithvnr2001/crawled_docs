@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/fundamentals/reference/policies-compliances/content-security-policies/
 title: Content Security Policies (CSPs) and Cloudflare \u00b7 Cloudflare Fundamentals docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:50.365678+00:00
+fetched_at: 2026-12-03T00:04:56.231621+00:00
 ---
 
 # Content Security Policies (CSPs) and Cloudflare · Cloudflare Fundamentals docs
@@ -22,7 +22,7 @@ Reference
 
 # Content Security Policies (CSPs)
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewUsing a CSP with Cloudflare Product requirements
 
@@ -66,7 +66,7 @@ Feature(s) | Updated headers
 [Rocket Loader](https://developers.cloudflare.com/speed/optimization/content/rocket-loader/) | `script-src 'self' ajax.cloudflare.com;`  
 [Scrape Shield](https://developers.cloudflare.com/waf/tools/scrape-shield/) | `script-src 'self' 'unsafe-inline'`  
 [Web Analytics](https://developers.cloudflare.com/web-analytics/) | `script-src static.cloudflareinsights.com; connect-src cloudflareinsights.com`  
-[Bot products](https://developers.cloudflare.com/bots/) | Refer to [JavaScript detections and CSPs](https://developers.cloudflare.com/cloudflare-challenges/challenge-types/javascript-detections/#if-you-have-a-content-security-policy-csp).  
+[Bot products](https://developers.cloudflare.com/bots/) | Refer to [**JavaScript detections CSP**](https://developers.cloudflare.com/cloudflare-challenges/challenge-types/javascript-detections/#if-you-have-a-content-security-policy-csp) and [**Precursor CSP**](https://developers.cloudflare.com/cloudflare-challenges/precursor/#content-security-policy) guidance.  
 [Client-side security](https://developers.cloudflare.com/client-side-security/) (formerly Page Shield) | Refer to [CSP header format](https://developers.cloudflare.com/client-side-security/reference/csp-header/).  
 [Zaraz](https://developers.cloudflare.com/zaraz/) | No updates required ([details ↗︎](https://blog.cloudflare.com/cloudflare-zaraz-supports-csp/)).  
 [Turnstile](https://developers.cloudflare.com/turnstile/) | Refer to [Turnstile CSP](https://developers.cloudflare.com/turnstile/reference/content-security-policy/).  

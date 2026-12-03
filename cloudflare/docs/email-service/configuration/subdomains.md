@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/configuration/subdomains/
 title: Configure subdomains \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:55.538580+00:00
+fetched_at: 2026-12-03T00:04:58.202306+00:00
 ---
 
 # Configure subdomains · Cloudflare Email Service docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-01T18:53:55.538580+00:00
 
 # Configure subdomains
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAdd a subdomain to Email RoutingAdd a subdomain to Email SendingNext steps
 
@@ -51,7 +51,7 @@ Email Sending treats a subdomain as a separate sending domain. Onboard the subdo
   2. Go to **Compute** > **Email Service** > **Email Sending**.
 
 [ Go to **Email Sending** ↗ ](https://dash.cloudflare.com/?to=/:account/email-service/sending)
-  3. Select **Onboard Domain** and choose the subdomain you want to send from. The onboarding flow adds the `cf-bounce` MX, SPF, DKIM, and DMARC records to the subdomain.
+  3. Select **Onboard Domain** and choose the subdomain you want to send from. For a subdomain such as `mail.example.com`, onboarding adds `MX` and SPF `TXT` records on `cf-bounce.mail.example.com` and a DKIM `TXT` record on `cf-bounce._domainkey.mail.example.com`. If no DMARC record exists on `_dmarc.mail.example.com`, onboarding also adds a `TXT` record with `v=DMARC1; p=reject;`. Existing DMARC records stay unchanged.
 
   4. Select **Done**.
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ddos-protection/
 title: Overview \u00b7 Cloudflare DDoS Protection docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:10:44.175351+00:00
+fetched_at: 2026-12-03T00:04:59.316044+00:00
 ---
 
 # Overview · Cloudflare DDoS Protection docs
@@ -16,7 +16,7 @@ fetched_at: 2026-10-08T07:10:44.175351+00:00
 
 # Cloudflare DDoS Protection
 
-Last updated Aug 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ddos-protection/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewFeaturesAvailabilityRelated products
 
@@ -56,7 +56,7 @@ Protect against DNS-based DDoS attacks, specifically sophisticated and fully ran
 
 Use Advanced DNS Protection
 
-[Programmable Flow Protection](https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/overview/programmable-flow-protection/)
+[Programmable Flow Protection](https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/programmable-flow-protection/)
 
 Deploy custom eBPF packet logic across Cloudflare's network to inspect and mitigate DDoS attacks against UDP-based Layer 7 protocols.
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/data-localization/metadata-boundary/graphql-datasets/
 title: GraphQL datasets \u00b7 Cloudflare Data Localization Suite docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-25T10:59:48.555383+00:00
+fetched_at: 2026-12-03T00:04:56.838400+00:00
 ---
 
 # GraphQL datasets · Cloudflare Data Localization Suite docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-25T10:59:48.555383+00:00
 
 # GraphQL datasets
 
-Last updated Nov 25, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 The [GraphQL Analytics API](https://developers.cloudflare.com/analytics/graphql-api/) allows you to programmatically query your Cloudflare analytics data (such as request counts, security events, and performance metrics). When Customer Metadata Boundary (CMB) is enabled, not all analytics data fields are available in every region.
 
@@ -48,6 +48,8 @@ US only
 Load Balancing |  | US and EU   
 [`loadBalancingRequestsAdaptive`](https://developers.cloudflare.com/load-balancing/reference/load-balancing-analytics/#graphql-analytics)   
 [`loadBalancingRequestsAdaptiveGroups`](https://developers.cloudflare.com/load-balancing/reference/load-balancing-analytics/#graphql-analytics)   
+[`lbHealthEvents`](https://developers.cloudflare.com/load-balancing/reference/load-balancing-analytics/#graphql-analytics)   
+[`lbHealthEntitiesGroups`](https://developers.cloudflare.com/load-balancing/reference/load-balancing-analytics/#graphql-analytics)   
 US only   
 `healthCheckEventsAdaptive`   
 `healthCheckEventsAdaptiveGroups`  

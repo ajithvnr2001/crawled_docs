@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/testing/
 title: Testing \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:38.296064+00:00
+fetched_at: 2026-12-03T00:05:06.391751+00:00
 ---
 
 # Testing · Cloudflare Workers docs
@@ -17,11 +17,11 @@ fetched_at: 2026-12-01T18:53:38.296064+00:00
 
 # Testing
 
-Last updated Dec 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewUnit testsIntegration tests
 
-The Workers platform provides complementary tools for testing different parts of your application. For most projects, use the [Workers Vitest integration](https://developers.cloudflare.com/workers/testing/vitest-integration/) for unit tests and the [test server](https://developers.cloudflare.com/workers/testing/test-harness/) for integration tests.
+The Workers platform provides complementary tools for testing different parts of your application. For most projects, use the [Workers Vitest integration](https://developers.cloudflare.com/workers/testing/vitest-integration/) for unit tests and the [test server](https://developers.cloudflare.com/workers/testing/test-server/) for integration tests.
 
 Miniflare is not a hardened sandbox
 
@@ -47,7 +47,7 @@ To set up unit tests, refer to [Write your first Vitest test](https://developers
 
 ## Integration tests
 
-Use the [test server](https://developers.cloudflare.com/workers/testing/test-harness/) to exercise one or more Workers as a whole and test how they interact with each other and with external services.
+Use the [test server](https://developers.cloudflare.com/workers/testing/test-server/) to exercise one or more Workers as a whole and test how they interact with each other and with external services.
 
 The test server provides:
 
@@ -57,7 +57,7 @@ The test server provides:
 
 
 
-To set up integration tests, refer to [Get started with the test server](https://developers.cloudflare.com/workers/testing/test-harness/get-started/).
+To set up integration tests, refer to [Get started with the test server](https://developers.cloudflare.com/workers/testing/test-server/get-started/).
 
 [PreviousSource maps and stack traces](https://developers.cloudflare.com/workers/observability/source-maps/)[NextOverview](https://developers.cloudflare.com/workers/testing/vitest-integration/)
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/features/routing/
 title: Routing \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-05T09:11:07.305592+00:00
+fetched_at: 2026-12-03T00:04:56.172384+00:00
 ---
 
 # Routing · Cloudflare AI Gateway docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-05T09:11:07.305592+00:00
 
 # Routing
 
-Last updated Nov 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Routing lets you configure how AI Gateway selects models. In the dashboard, select your gateway, then go to **Routing** to manage model aliases and dynamic routes.
 
@@ -33,6 +33,12 @@ Use Auto Router
 Give one or more models a stable name such as `custom/support-fast`. Use an alias to try models in a default order or use smart routing without updating your application.
 
 Use Model aliases
+
+[Multi-provider routing](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/)
+
+Send a request for a model to any provider that serves it, and choose which providers a request uses and in which order.
+
+Use Multi-provider routing
 
 [Dynamic routes](https://developers.cloudflare.com/ai-gateway/features/routing/dynamic-routing/)
 

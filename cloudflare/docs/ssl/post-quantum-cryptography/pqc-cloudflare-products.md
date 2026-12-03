@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/
 title: PQC in Cloudflare products \u00b7 Cloudflare SSL/TLS docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-16T06:38:33.342012+00:00
+fetched_at: 2026-12-03T00:04:56.408642+00:00
 ---
 
 # PQC in Cloudflare products · Cloudflare SSL/TLS docs
@@ -18,9 +18,9 @@ fetched_at: 2026-10-16T06:38:33.342012+00:00
 
 # PQC in Cloudflare products
 
-Last updated Oct 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewVisitor to CloudflareCloudflare internal networkCloudflare to originCloudflare TunnelCloudflare One Cloudflare One Client Cloudflare Mesh Cloudflare Gateway Cloudflare IPsec Cloudflare One Appliance Cloudflare Email SecurityContributing
+OverviewVisitor to CloudflareCloudflare internal networkCloudflare to originCloudflare TunnelCloudflare One Cloudflare One Client Cloudflare Mesh Cloudflare Gateway Access for Infrastructure SSH Cloudflare IPsec Cloudflare One Appliance Cloudflare Email SecurityContributing
 
 Cloudflare is [targeting 2029 ↗︎](https://blog.cloudflare.com/post-quantum-roadmap/) to be fully post-quantum secure across its entire product suite.
 
@@ -134,6 +134,18 @@ Mesh inherits its post-quantum protection from the Cloudflare One Client connect
 The egress leg from Gateway to third-party origin servers is covered by Cloudflare to origin and is independent of the on-ramp.
 
 Reference: [PQC and Cloudflare One: Secure Web Gateway](https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-and-zero-trust/#secure-web-gateway).
+
+### Access for Infrastructure SSH
+
+[Access for Infrastructure](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/use-cases/ssh/ssh-infrastructure-access/) uses Cloudflare's SSH proxy. The proxy provides the following protection:
+
+Protection | Status  
+---|---  
+Key agreement | ✅ `mlkem768x25519-sha256`  
+Host keys | Not yet  
+Short-lived certificates | Not yet  
+  
+The proxy defaults to post-quantum encryption across both ingress and egress SSH connections.
 
 ### Cloudflare IPsec
 

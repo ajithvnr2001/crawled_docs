@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/realtimekit/humans/core/meeting-metadata/
 title: Meeting Metadata \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-20T06:56:43.665443+00:00
+fetched_at: 2026-12-03T00:05:04.608213+00:00
 ---
 
 # Meeting Metadata · Cloudflare Realtime docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-20T06:56:43.665443+00:00
 
 # Meeting Metadata
 
-Last updated Oct 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAccess meeting metadataConnection events Media connection updates Socket connection updatesNext steps
 
@@ -183,11 +183,11 @@ The `mediaConnectionUpdate` event provides:
 Updates to the media connection (WebRTC connection used for the transfer of actual media) are sent via the `mediaConnectionUpdate` event.
     
     
-    import { useRealtimeKitClient } from "@cloudflare/realtimekit-react";
+    import { useRealtimeKitMeeting } from "@cloudflare/realtimekit-react";
     import { useEffect } from "react";
     
     function MediaConnectionMonitor() {
-    	const [meeting] = useRealtimeKitClient();
+    	const { meeting } = useRealtimeKitMeeting();
     
     	useEffect(() => {
     		if (meeting) {
@@ -276,11 +276,11 @@ The `socketConnectionUpdate` event provides:
 Updates to the WebSocket connection (used for chat, polls, and other basic signaling) are sent via the `socketConnectionUpdate` event.
     
     
-    import { useRealtimeKitClient } from "@cloudflare/realtimekit-react";
+    import { useRealtimeKitMeeting } from "@cloudflare/realtimekit-react";
     import { useEffect } from "react";
     
     function SocketConnectionMonitor() {
-    	const [meeting] = useRealtimeKitClient();
+    	const { meeting } = useRealtimeKitMeeting();
     
     	useEffect(() => {
     		if (meeting) {

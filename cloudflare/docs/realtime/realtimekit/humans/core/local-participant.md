@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/realtimekit/humans/core/local-participant/
 title: Local Participant \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-20T06:56:44.835792+00:00
+fetched_at: 2026-12-03T00:05:05.438809+00:00
 ---
 
 # Local Participant · Cloudflare Realtime docs
@@ -22,9 +22,9 @@ fetched_at: 2026-10-20T06:56:44.835792+00:00
 
 # Local Participant
 
-Last updated Oct 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewIntroductionProperties Metadata Properties Audio control Get available devices Register video element Deregister video element Use UI Kit component Manage video element manually Get video view Manage lifecycle Complete Example Get video view Manage lifecycle Example Room joinedPin and Unpin Update Video Constraints Update Screenshare Constraints
+OverviewIntroductionProperties Metadata Properties Audio control Get available devices Register video element Deregister video element Use UI Kit component Manage video element manually Get video view Manage lifecycle Complete Example Get video view Manage lifecycle Example Room joined iOS-Specific EventsPin and Unpin Update video constraints Update screen share constraints Update video constraints Update screen share constraints Update Video Constraints Update Screenshare Constraints
 
 Manage local user media devices, control audio, video, and screenshare, and handle events in RealtimeKit meetings.
 
@@ -306,10 +306,13 @@ Mute and unmute the microphone:
     const isAudioEnabled = meeting.self.audioEnabled;
     
     
-    import { useRealtimeKitClient } from "@cloudflare/realtimekit-react";
+    import {
+    	useRealtimeKitMeeting,
+    	useRealtimeKitSelector,
+    } from "@cloudflare/realtimekit-react";
     
     function AudioControls() {
-    	const [meeting] = useRealtimeKitClient();
+    	const { meeting } = useRealtimeKitMeeting();
     	const audioEnabled = useRealtimeKitSelector((m) => m.self.audioEnabled);
     
     	const toggleAudio = async () => {
@@ -347,13 +350,13 @@ Mute and unmute the microphone:
     
     
     import {
-    	useRealtimeKitClient,
+    	useRealtimeKitMeeting,
     	useRealtimeKitSelector,
     } from "@cloudflare/realtimekit-react-native";
     import { TouchableHighlight, Text } from "react-native";
     
     function AudioControls() {
-    	const [meeting] = useRealtimeKitClient();
+    	const { meeting } = useRealtimeKitMeeting();
     	const audioEnabled = useRealtimeKitSelector((m) => m.self.audioEnabled);
     
     	const toggleAudio = async () => {
@@ -387,7 +390,7 @@ Enable and disable the camera:
     
     
     function VideoControls() {
-    	const [meeting] = useRealtimeKitClient();
+    	const { meeting } = useRealtimeKitMeeting();
     	const videoEnabled = useRealtimeKitSelector((m) => m.self.videoEnabled);
     
     	const toggleVideo = async () => {
@@ -427,7 +430,7 @@ Enable and disable the camera:
     
     
     function VideoControls() {
-    	const [meeting] = useRealtimeKitClient();
+    	const { meeting } = useRealtimeKitMeeting();
     	const videoEnabled = useRealtimeKitSelector((m) => m.self.videoEnabled);
     
     	const toggleVideo = async () => {
@@ -461,7 +464,7 @@ Start and stop screen sharing:
     
     
     function ScreenShareControls() {
-    	const [meeting] = useRealtimeKitClient();
+    	const { meeting } = useRealtimeKitMeeting();
     	const screenShareEnabled = useRealtimeKitSelector(
     		(m) => m.self.screenShareEnabled,
     	);
@@ -511,7 +514,7 @@ Refer to [iOS screen sharing](https://developers.cloudflare.com/realtime/realtim
     
     
     function ScreenShareControls() {
-    	const [meeting] = useRealtimeKitClient();
+    	const { meeting } = useRealtimeKitMeeting();
     	const screenShareEnabled = useRealtimeKitSelector(
     		(m) => m.self.screenShareEnabled,
     	);
@@ -595,11 +598,11 @@ Name changes only reflect across all participants if done before joining the mee
     // Returns: { audio: MediaDeviceInfo, video: MediaDeviceInfo, speaker: MediaDeviceInfo }
     
     
-    import { useRealtimeKitClient } from "@cloudflare/realtimekit-react";
+    import { useRealtimeKitMeeting } from "@cloudflare/realtimekit-react";
     import { useState, useEffect } from "react";
     
     function DeviceSelector() {
-    	const [meeting] = useRealtimeKitClient();
+    	const { meeting } = useRealtimeKitMeeting();
     	const [audioDevices, setAudioDevices] = useState([]);
     	const [videoDevices, setVideoDevices] = useState([]);
     
@@ -673,12 +676,12 @@ Get current devices being used:
     let selectedVideoDevice = meeting.localUser.getSelectedVideoDevice()
     
     
-    import { useRealtimeKitClient } from "@cloudflare/realtimekit-react-native";
+    import { useRealtimeKitMeeting } from "@cloudflare/realtimekit-react-native";
     import { useState, useEffect } from "react";
     import { FlatList, TouchableHighlight, Text, View } from "react-native";
     
     function DeviceSelector() {
-    	const [meeting] = useRealtimeKitClient();
+    	const { meeting } = useRealtimeKitMeeting();
     	const [audioDevices, setAudioDevices] = useState([]);
     	const [videoDevices, setVideoDevices] = useState([]);
     
@@ -811,13 +814,13 @@ Create custom video element implementations:
     
     
     import {
-    	useRealtimeKitClient,
+    	useRealtimeKitMeeting,
     	useRealtimeKitSelector,
     } from "@cloudflare/realtimekit-react";
     import { useEffect, useRef } from "react";
     
     function LocalVideoCustom() {
-    	const [meeting] = useRealtimeKitClient();
+    	const { meeting } = useRealtimeKitMeeting();
     	const videoEnabled = useRealtimeKitSelector((m) => m.self.videoEnabled);
     	const videoTrack = useRealtimeKitSelector((m) => m.self.videoTrack);
     	const videoRef = useRef(null);
@@ -1843,10 +1846,32 @@ Listen to broadcast messages in the room:
 ## Pin and Unpin
 
 Pin or unpin yourself in the meeting (requires appropriate permissions):
-
-Web SDK does not currently support pinning the local participant.
-
-Web SDK does not currently support pinning the local participant.
+    
+    
+    // Pin yourself
+    await meeting.self.pin();
+    
+    // Unpin yourself
+    await meeting.self.unpin();
+    
+    // Check if pinned
+    const isPinned = meeting.self.isPinned;
+    
+    
+    function PinControls() {
+    	const { meeting } = useRealtimeKitMeeting();
+    	const isPinned = useRealtimeKitSelector((m) => m.self.isPinned);
+    
+    	const togglePin = async () => {
+    		if (isPinned) {
+    			await meeting.self.unpin();
+    		} else {
+    			await meeting.self.pin();
+    		}
+    	};
+    
+    	return <button onClick={togglePin}>{isPinned ? "Unpin" : "Pin"}</button>;
+    }
 
 Android SDK does not currently support pinning the local participant.
     
@@ -1874,9 +1899,65 @@ Android SDK does not currently support pinning the local participant.
 
 Update video or screenshare resolution at runtime:
 
-Web SDK does not currently expose runtime constraint updates for local participant.
+### Update video constraints
 
-Web SDK does not currently expose runtime constraint updates for local participant.
+Update the camera resolution and frame rate while the camera is turned on:
+    
+    
+    await meeting.self.updateVideoConstraints({
+    	width: { ideal: 1920 },
+    	height: { ideal: 1080 },
+    	frameRate: { ideal: 30 },
+    });
+
+### Update screen share constraints
+
+Update the screen share resolution and frame rate while the screen share is on:
+    
+    
+    await meeting.self.updateScreenshareConstraints({
+    	width: { ideal: 1920 },
+    	height: { ideal: 1080 },
+    	frameRate: { ideal: 15 },
+    });
+
+### Update video constraints
+
+Update the camera resolution and frame rate while the camera is turned on:
+    
+    
+    function CameraQualityButton() {
+    	const { meeting } = useRealtimeKitMeeting();
+    
+    	const setFullHd = async () => {
+    		await meeting.self.updateVideoConstraints({
+    			width: { ideal: 1920 },
+    			height: { ideal: 1080 },
+    			frameRate: { ideal: 30 },
+    		});
+    	};
+    
+    	return <button onClick={setFullHd}>Use 1080p</button>;
+    }
+
+### Update screen share constraints
+
+Update the screen share resolution and frame rate while the screen share is on:
+    
+    
+    function ScreenShareQualityButton() {
+    	const { meeting } = useRealtimeKitMeeting();
+    
+    	const setFullHd = async () => {
+    		await meeting.self.updateScreenshareConstraints({
+    			width: { ideal: 1920 },
+    			height: { ideal: 1080 },
+    			frameRate: { ideal: 15 },
+    		});
+    	};
+    
+    	return <button onClick={setFullHd}>Share in 1080p</button>;
+    }
 
 Android SDK does not currently expose runtime constraint updates.
 

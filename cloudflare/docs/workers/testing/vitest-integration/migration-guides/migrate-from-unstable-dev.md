@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/testing/vitest-integration/migration-guides/migrate-from-unstable-dev/
 title: Migrate from unstable_dev \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:46.488174+00:00
+fetched_at: 2026-12-03T00:05:05.897595+00:00
 ---
 
 # Migrate from unstable_dev · Cloudflare Workers docs
@@ -22,13 +22,13 @@ fetched_at: 2026-12-01T18:53:46.488174+00:00
 
 # Migrate from unstable_dev
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewReference a Worker for integration testingStop a WorkerImport Wrangler configurationTest service WorkersDefine typesRelated resources
 
 Note
 
-Cloudflare recommends using the [`createTestHarness()`](https://developers.cloudflare.com/workers/testing/test-harness/) API, which provides a harness specifically designed for integration testing.
+Cloudflare recommends using the [`createTestHarness()`](https://developers.cloudflare.com/workers/testing/test-server/) API, which provides a harness specifically designed for integration testing.
 
 The [`unstable_dev`](https://developers.cloudflare.com/workers/wrangler/api/#unstable_dev) API has been a recommended approach to run integration tests. The `@cloudflare/vitest-plugin` package integrates directly with Vitest for fast re-runs, supports both unit and integration tests, and isolates local storage per test file by default.
 
@@ -111,7 +111,7 @@ You can remove `UnstableDevWorker` imports from your code. Instead, follow the [
 
 
 
-[PreviousMigrate from Miniflare 2's test environments](https://developers.cloudflare.com/workers/testing/vitest-integration/migration-guides/migrate-from-miniflare-2/)[NextOverview](https://developers.cloudflare.com/workers/testing/test-harness/)
+[PreviousMigrate from Miniflare 2's test environments](https://developers.cloudflare.com/workers/testing/vitest-integration/migration-guides/migrate-from-miniflare-2/)[NextOverview](https://developers.cloudflare.com/workers/testing/test-server/)
 
 Was this helpful?
 

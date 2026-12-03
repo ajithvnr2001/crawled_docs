@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/realtimekit/humans/core/remote-participants/pip/
 title: Picture in Picture \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-20T06:56:46.471881+00:00
+fetched_at: 2026-12-03T00:05:03.653453+00:00
 ---
 
 # Picture in Picture · Cloudflare Realtime docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-20T06:56:46.471881+00:00
 
 # Picture in Picture
 
-Last updated Oct 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCheck supportEnable Picture-in-PictureDisable Picture-in-PictureCheck supportEnable Picture-in-PictureDisable Picture-in-Picture
 
@@ -30,7 +30,7 @@ Picture-in-Picture API allows you to render `meeting.participants.active` partic
 
 Note
 
-Supported in Chrome, Edge, and Chromium-based browsers only.
+Supported in Chrome, Edge, and Chromium-based browsers only. RealtimeKit plans to add support for Firefox and Safari in a future release.
 
 WebMobile
 
@@ -38,22 +38,7 @@ ReactWeb ComponentsAngular
 
 Picture-in-Picture is not available on this platform.
 
-## Check support
-
-Picture-in-Picture API might not be supported in your browser. Always check for support before using the API.
-    
-    
-    const isSupported = meeting.participants.pip.isSupported();
-
-## Enable Picture-in-Picture
-    
-    
-    await meeting.participants.pip.enable();
-
-## Disable Picture-in-Picture
-    
-    
-    await meeting.participants.pip.disable();
+This page shows only the basic methods. For the complete guide, refer to [Picture-in-Picture](https://developers.cloudflare.com/realtime/realtimekit/humans/core/picture-in-picture/). The guide explains how to choose a resolution, how to show screen shares and livestreams, and how to choose the participants in the window.
 
 ## Check support
 
@@ -63,14 +48,37 @@ Picture-in-Picture API might not be supported in your browser. Always check for 
     const isSupported = meeting.participants.pip.isSupported();
 
 ## Enable Picture-in-Picture
+
+First call `init()`. Then call `enable()`. Call `enable()` only after a user action, such as a click.
     
     
-    await meeting.participants.pip.enable();
+    meeting.participants.pip.init();
+    meeting.participants.pip.enable();
 
 ## Disable Picture-in-Picture
     
     
-    await meeting.participants.pip.disable();
+    meeting.participants.pip.disable();
+
+## Check support
+
+Picture-in-Picture API might not be supported in your browser. Always check for support before using the API.
+    
+    
+    const isSupported = meeting.participants.pip.isSupported();
+
+## Enable Picture-in-Picture
+
+First call `init()`. Then call `enable()`. Call `enable()` only after a user action, such as a click.
+    
+    
+    meeting.participants.pip.init();
+    meeting.participants.pip.enable();
+
+## Disable Picture-in-Picture
+    
+    
+    meeting.participants.pip.disable();
 
 [PreviousEvents](https://developers.cloudflare.com/realtime/realtimekit/humans/core/remote-participants/events/)[NextDisplay active speakers](https://developers.cloudflare.com/realtime/realtimekit/humans/core/display-active-speakers/)
 

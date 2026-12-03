@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/realtimekit/humans/core/remote-participants/events/
 title: Events \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-20T06:56:45.856907+00:00
+fetched_at: 2026-12-03T00:05:05.070041+00:00
 ---
 
 # Events · Cloudflare Realtime docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-20T06:56:45.856907+00:00
 
 # Events
 
-Last updated Oct 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewGrid events View mode change Page change Active speakerParticipant map events Participant joined Participant left Active participants changed Participant unpinnedParticipant events Video update Audio update Screen share update Network quality scoreListen to participant events
 
@@ -42,7 +42,7 @@ These events allow you to monitor changes to the grid.
 
 ### View mode change
 
-Triggered when the view mode changes between `ACTIVE_GRID` and `PAGINATED`.
+Triggered when the view mode changes to `ACTIVE_GRID`, `PAGINATED`, or `MANUAL`. For more information, refer to [View modes](https://developers.cloudflare.com/realtime/realtimekit/humans/core/view-modes/).
     
     
     meeting.participants.on(
@@ -52,7 +52,7 @@ Triggered when the view mode changes between `ACTIVE_GRID` and `PAGINATED`.
     	},
     );
 
-Triggered when the view mode changes between `ACTIVE_GRID` and `PAGINATED`.
+Triggered when the view mode changes to `ACTIVE_GRID`, `PAGINATED`, or `MANUAL`. For more information, refer to [View modes](https://developers.cloudflare.com/realtime/realtimekit/humans/core/view-modes/).
     
     
     const viewMode = useRealtimeKitSelector((m) => m.participants.viewMode);
@@ -679,11 +679,11 @@ Alternatively, listen on the participant map for all participants:
     );
     
     
-    import { useRealtimeKitClient } from "@cloudflare/realtimekit-react";
+    import { useRealtimeKitMeeting } from "@cloudflare/realtimekit-react";
     import { useEffect } from "react";
     
     function ParticipantAudioListener({ participantId }) {
-    	const [meeting] = useRealtimeKitClient();
+    	const { meeting } = useRealtimeKitMeeting();
     
     	useEffect(() => {
     		if (!meeting) return;
@@ -750,11 +750,11 @@ Implement the `RtkParticipantEventListener` protocol to receive participant even
     meeting.addParticipantEventListener(self)
     
     
-    import { useRealtimeKitClient } from "@cloudflare/realtimekit-react-native";
+    import { useRealtimeKitMeeting } from "@cloudflare/realtimekit-react-native";
     import { useEffect } from "react";
     
     function ParticipantAudioListener({ participantId }) {
-    	const [meeting] = useRealtimeKitClient();
+    	const { meeting } = useRealtimeKitMeeting();
     
     	useEffect(() => {
     		if (!meeting) return;

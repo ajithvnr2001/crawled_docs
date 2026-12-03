@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/wrangler/api/
 title: API \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T09:57:28.471977+00:00
+fetched_at: 2026-12-03T00:05:05.815671+00:00
 ---
 
 # API · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-28T09:57:28.471977+00:00
 
 # API
 
-Last updated Nov 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewcreateTestHarness Syntax Parameters Return type Usageexperimental_generateTypes Syntax Parameters Return Type Usageunstable_startWorkerunstable_dev Constructor Parameters Return Type UsagegetPlatformProxy Syntax Parameters Return Type Usage Supported bindingsRemote bindings proxy API startRemoteProxySession unstable_convertConfigBindingsToStartWorkerBindings maybeStartOrUpdateRemoteProxySession Example
 
@@ -37,7 +37,7 @@ Wrangler offers APIs to programmatically interact with your Cloudflare Workers.
 
 `createTestHarness()` starts one or more Workers for integration tests from any Node.js test runner. It runs production build output from Wrangler configuration files, Vite-generated configuration files, or inline Wrangler configuration objects. The API wraps Miniflare and provides methods for dispatching requests and scheduled events.
 
-For setup guidance and examples, refer to [Integration test harness](https://developers.cloudflare.com/workers/testing/test-harness/).
+For setup guidance and examples, refer to [Integration test harness](https://developers.cloudflare.com/workers/testing/test-server/).
 
 ### Syntax
     

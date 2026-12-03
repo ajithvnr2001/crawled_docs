@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/realtimekit/humans/core/
 title: Build using Core SDK \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-17T10:23:35.359183+00:00
+fetched_at: 2026-12-03T00:05:04.465475+00:00
 ---
 
 # Build using Core SDK · Cloudflare Realtime docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-17T10:23:35.359183+00:00
 
 # Build using Core SDK
 
-Last updated Nov 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview Initialize Core SDK Advanced Options
 
@@ -294,7 +294,11 @@ Option | Description | Type | Required
 **autoSwitchAudioDevice** | Automatically switch to a newly plugged microphone or speaker | `boolean` | false  
 **isNonPreferredDevice** | Allows you to set specific devices as "not preferred" | `(device: MediaDeviceInfo) => boolean` | false  
 **recording** | Allows you to configure recording settings | RecordingConfig | false  
+**mediaProducerConfiguration** | Sets the codecs for the media that the participant sends. For Web Core 2.2.0 or later | `MediaProducerConfiguration` | false  
+**pip** | Sets up Picture-in-Picture when you initialize the meeting. For Web Core 2.2.0 or later | `PipInitOptions & { autoInit?: boolean; autoEnable?: boolean }` | false  
   
+To choose codecs with `mediaProducerConfiguration`, refer to [Codec support](https://developers.cloudflare.com/realtime/realtimekit/best-practices/codec-support/). To set up Picture-in-Picture with `pip`, refer to [Picture-in-Picture](https://developers.cloudflare.com/realtime/realtimekit/humans/core/picture-in-picture/#set-up-picture-in-picture-during-meeting-initialization).
+
 Note
 
 By default, audio and video are auto enabled, as per preset permissions. SDK uses 640x480 quality as default for group calls, which can be overridden with `mediaConfiguration`. By default, the SDK automatically switches to the best available device and marks virtual devices as not preferred.
@@ -342,6 +346,22 @@ Reference for the types:
     	};
     }
     
+    type VideoCodecs = "VP8" | "VP9" | "H264" | "H265" | "AV1";
+    type AudioCodecs = "OPUS" | "PCMA" | "PCMU";
+    
+    interface MediaProducerConfiguration {
+    	video?: { codec?: VideoCodecs };
+    	audio?: { codec?: AudioCodecs };
+    	screenshareVideo?: { codec?: VideoCodecs };
+    	screenshareAudio?: { codec?: AudioCodecs };
+    }
+    
+    interface PipInitOptions {
+    	width?: number;
+    	height?: number;
+    	maxParticipantsOnGrid?: number;
+    }
+    
     interface DefaultOptions {
     	video?: boolean;
     	audio?: boolean;
@@ -350,6 +370,8 @@ Reference for the types:
     	isNonPreferredDevice?: (device: MediaDeviceInfo) => boolean;
     	autoSwitchAudioDevice?: boolean;
     	recording?: RecordingConfig;
+    	mediaProducerConfiguration?: MediaProducerConfiguration;
+    	pip?: PipInitOptions & { autoInit?: boolean; autoEnable?: boolean };
     }
     
     interface Overrides {

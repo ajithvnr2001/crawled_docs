@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/get-started/route-emails/
 title: Route emails \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-25T10:59:49.368063+00:00
+fetched_at: 2026-12-03T00:04:57.505145+00:00
 ---
 
 # Route emails · Cloudflare Email Service docs
@@ -20,9 +20,9 @@ fetched_at: 2026-11-25T10:59:49.368063+00:00
 
 Set up email routing to forward incoming emails to existing mailboxes or process them with Workers.
 
-Last updated Nov 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewSet up your domainRoute your first email Add a destination address Create a routing rule Test your routing rule Create an email processing Worker Configure routing to Worker Test your email routingNext steps
+OverviewSet up your domainRoute your first email Add a destination address Create a routing rule Test your routing rule Prerequisites Create an email processing Worker Configure routing to Worker Test your email routingNext steps
 
 Route incoming emails sent to your domain to existing mailboxes, Workers for processing, or other destinations.
 
@@ -113,6 +113,10 @@ Verify that your routing rule is working:
 
 Use Workers to process emails with custom logic before forwarding or responding.
 
+### Prerequisites
+
+Because this Worker calls `message.forward()`, the forwarding address must be a verified destination address on your Cloudflare account. Before you deploy or test the Worker, add and verify the destination address in the Cloudflare dashboard. To add and verify an address, refer to [Add a destination address](https://developers.cloudflare.com/email-service/configuration/destination-addresses/#add-a-destination-address).
+
 ### Create an email processing Worker
 
   1. Create a new Worker project:
@@ -144,7 +148,7 @@ When prompted, select **"Hello World" Worker** as the template. Then navigate to
          // Configuration - Update these values
          // ============================================
          const YOUR_DOMAIN = "yourdomain.com"; // Replace with your verified domain
-         const FORWARD_TO_EMAIL = "your-team@example.com"; // Replace with where you want emails forwarded
+         const FORWARD_TO_EMAIL = "your-team@example.com"; // Replace with a verified destination address on your account
          
          export default {
          	async email(message, env, ctx): Promise<void> {
@@ -162,8 +166,8 @@ When prompted, select **"Hello World" Worker** as the template. Then navigate to
          			const msg = createMimeMessage();
          			const messageId = message.headers.get("Message-ID");
          			if (messageId) {
+         				// Email Service populates References automatically to preserve the full thread chain
          				msg.setHeader("In-Reply-To", messageId);
-         				msg.setHeader("References", messageId);
          			}
          			msg.setSender({
          				name: "Support Team",
@@ -206,7 +210,9 @@ Update configuration
 Before deploying, update the constants at the top of the file:
 
      * `YOUR_DOMAIN`: Your verified domain from the Cloudflare dashboard
-     * `FORWARD_TO_EMAIL`: The email address where you want to receive forwarded emails
+     * `FORWARD_TO_EMAIL`: A verified destination address on your Cloudflare account
+
+Calls to `message.forward()` fail if `FORWARD_TO_EMAIL` is not verified on your account. To add and verify an address, refer to [Add a destination address](https://developers.cloudflare.com/email-service/configuration/destination-addresses/#add-a-destination-address).
 
   5. Deploy your Worker:
          

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/observability/local-development/routing/
 title: Test email routing locally \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-16T06:37:09.976414+00:00
+fetched_at: 2026-12-03T00:04:57.560561+00:00
 ---
 
 # Test email routing locally · Cloudflare Email Service docs
@@ -24,7 +24,7 @@ Observability
 
 Test email routing Workers locally using wrangler dev with simulated incoming emails
 
-Last updated Oct 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesConfigurationBasic routing workerSend a test emailNext steps
 
@@ -50,26 +50,46 @@ Configure your Wrangler file:
     
     {
     	"name": "email-routing-worker",
+    	"main": "src/index.js",
     	// Set this to today's date
-    	"compatibility_date": "2026-10-16",
+    	"compatibility_date": "2026-12-02",
     }
     
     
     name = "email-routing-worker"
+    main = "src/index.js"
     # Set this to today's date
-    compatibility_date = "2026-10-16"
+    compatibility_date = "2026-12-02"
 
 ## Basic routing worker
+
+Install [`postal-mime` ↗︎](https://www.npmjs.com/package/postal-mime) to parse incoming email messages:
+
+npmyarnpnpmbun
     
     
-    import * as PostalMime from "postal-mime";
+    npm i postal-mime
+    
+    
+    yarn add postal-mime
+    
+    
+    pnpm add postal-mime
+    
+    
+    bun add postal-mime
+
+Save the following Worker code to `src/index.js`:
+
+src/index.jsjavascript
+    
+    
+    import PostalMime from "postal-mime";
     
     export default {
     	async email(message, env, ctx) {
     		// Parse the raw email message
-    		const parser = new PostalMime.default();
-    		const rawEmail = new Response(message.raw);
-    		const email = await parser.parse(await rawEmail.arrayBuffer());
+    		const email = await PostalMime.parse(message.raw);
     
     		console.log("Received email:", {
     			from: message.from,
@@ -115,36 +135,18 @@ Send a test email using the local endpoint. The request body must be a raw email
     
     Hi there'
 
-The console shows the parsed email structure:
+The request returns `Worker successfully processed email`, and the Wrangler console logs the Worker output and simulated forwarding action:
     
     
-    {
-    	"headers": [
-    		{
-    			"key": "received",
-    			"value": "from smtp.example.com (127.0.0.1) by cloudflare-email.com (unknown) id 4fwwffRXOpyR for <recipient@example.com>; Tue, 27 Aug 2024 15:50:20 +0000"
-    		},
-    		{ "key": "from", "value": "\"John\" <sender@example.com>" },
-    		{ "key": "reply-to", "value": "sender@example.com" },
-    		{ "key": "to", "value": "recipient@example.com" },
-    		{ "key": "subject", "value": "Testing Email Workers Local Dev" },
-    		{ "key": "content-type", "value": "text/html; charset=\"windows-1252\"" },
-    		{ "key": "x-mailer", "value": "Curl" },
-    		{ "key": "date", "value": "Tue, 27 Aug 2024 08:49:44 -0700" },
-    		{
-    			"key": "message-id",
-    			"value": "<6114391943504294873000@ZSH-GHOSTTY>"
-    		}
-    	],
-    	"from": { "address": "sender@example.com", "name": "John" },
-    	"to": [{ "address": "recipient@example.com", "name": "" }],
-    	"replyTo": [{ "address": "sender@example.com", "name": "" }],
-    	"subject": "Testing Email Workers Local Dev",
-    	"messageId": "<6114391943504294873000@ZSH-GHOSTTY>",
-    	"date": "2024-08-27T15:49:44.000Z",
-    	"html": "Hi there\n",
-    	"attachments": []
+    Received email: {
+      from: 'sender@example.com',
+      to: 'recipient@example.com',
+      subject: 'Testing Email Workers Local Dev',
+      text: undefined,
+      html: 'Hi there\n'
     }
+    [wrangler:info] Email handler forwarded message with
+      rcptTo: general@example.com
 
 ## Next steps
 

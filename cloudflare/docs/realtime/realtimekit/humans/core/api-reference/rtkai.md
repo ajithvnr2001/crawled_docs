@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/realtimekit/humans/core/api-reference/rtkai/
 title: RTKAi \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-20T06:56:40.821863+00:00
+fetched_at: 2026-12-03T00:05:01.189390+00:00
 ---
 
 # RTKAi · Cloudflare Realtime docs
@@ -22,20 +22,10 @@ fetched_at: 2026-10-20T06:56:40.821863+00:00
 
 # RTKAi
 
-Last updated Oct 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
-
-Overview meeting.ai.onTranscript(transcript)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 This module consists of the `ai` object which is used to interface with product's AI features. You can obtain the live meeting transcript and use other meeting AI features such as summary, and agenda using this object.
 
-### meeting.ai.onTranscript(transcript)
-
-**Kind** : instance method of `RTKAi`
-
-Param | Type | Description  
----|---|---  
-transcript | `TranscriptionData` | Transcript data received for a participant.  
-  
 [PreviousRealtimeKitClient](https://developers.cloudflare.com/realtime/realtimekit/humans/core/api-reference/realtimekitclient/)[NextRTKChat](https://developers.cloudflare.com/realtime/realtimekit/humans/core/api-reference/rtkchat/)
 
 Was this helpful?

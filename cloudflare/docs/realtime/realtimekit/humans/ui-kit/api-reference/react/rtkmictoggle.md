@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/realtimekit/humans/ui-kit/api-reference/react/rtkmictoggle/
 title: RtkMicToggle \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-20T06:57:35.279562+00:00
+fetched_at: 2026-12-03T00:05:00.049905+00:00
 ---
 
 # RtkMicToggle · Cloudflare Realtime docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-20T06:57:35.279562+00:00
 
 # RtkMicToggle
 
-Last updated Oct 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPropertiesUsage Examples Basic Usage With Properties
 
@@ -32,6 +32,7 @@ A button which toggles your microphone.
 
 Property | Type | Required | Default | Description  
 ---|---|---|---|---  
+`hideDeviceSelectionMenu` | `boolean` | ✅ | - | Hides the audio device menu, for setup and preview controls.  
 `iconPack` | `IconPack` | ❌ | `defaultIconPack` | Icon pack  
 `meeting` | `Meeting` | ✅ | - | Meeting object  
 `size` | `Size` | ✅ | - | Size  
@@ -57,9 +58,9 @@ Property | Type | Required | Default | Description
     function MyComponent() {
       return (
         <RtkMicToggle
+          hideDeviceSelectionMenu={true}
           meeting={meeting}
           size="md"
-          variant="button"
         />
       );
     }

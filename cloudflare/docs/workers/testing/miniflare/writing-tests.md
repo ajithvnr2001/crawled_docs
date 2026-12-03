@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/testing/miniflare/writing-tests/
 title: Writing tests \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:17:56.458757+00:00
+fetched_at: 2026-12-03T00:05:06.670036+00:00
 ---
 
 # Writing tests · Cloudflare Workers docs
@@ -22,13 +22,13 @@ fetched_at: 2026-10-08T07:17:56.458757+00:00
 
 # Writing tests
 
-Last updated Jul 27, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/workers/testing/miniflare/writing-tests/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewInteracting with BindingsMore complex WorkersCustom builds
 
 Note
 
-For most users, Cloudflare recommends using the [Workers Vitest integration](https://developers.cloudflare.com/workers/testing/vitest-integration/) for unit tests and [`createTestHarness()`](https://developers.cloudflare.com/workers/testing/test-harness/) for integration tests. Use Miniflare directly when you need low-level simulator control that is not exposed by those higher-level testing APIs.
+For most users, Cloudflare recommends using the [Workers Vitest integration](https://developers.cloudflare.com/workers/testing/vitest-integration/) for unit tests and [`createTestHarness()`](https://developers.cloudflare.com/workers/testing/test-server/) for integration tests. Use Miniflare directly when you need low-level simulator control that is not exposed by those higher-level testing APIs.
 
 This guide will show you how to set up [Miniflare](https://developers.cloudflare.com/workers/testing/miniflare) to test your Workers. Miniflare is a low-level API that allows you to fully control how your Workers are run and tested.
 

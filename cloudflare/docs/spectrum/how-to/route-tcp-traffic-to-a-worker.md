@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/spectrum/how-to/route-tcp-traffic-to-a-worker/
 title: Route TCP traffic to a Worker \u00b7 Cloudflare Spectrum docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-20T09:50:37.872701+00:00
+fetched_at: 2026-12-03T00:05:07.384956+00:00
 ---
 
 # Route TCP traffic to a Worker · Cloudflare Spectrum docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-20T09:50:37.872701+00:00
 
 # Route TCP traffic to a Worker
 
-Last updated Nov 20, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesCreate the Spectrum applicationConfiguration constraintsVerify the connectionTerminate TLS with Spectrum Enterprise
 
@@ -216,12 +216,14 @@ The Spectrum application sends the connection to the Worker's `connect()` handle
 
 Spectrum Enterprise applications can use `tls: "flexible"` to terminate TLS at Cloudflare. Spectrum sends the decrypted TCP payload to the Worker. This mode requires an active [advanced certificate](https://developers.cloudflare.com/ssl/edge-certificates/advanced-certificate-manager/) or [custom certificate](https://developers.cloudflare.com/ssl/edge-certificates/custom-certificates/) covering the Spectrum hostname. [Universal SSL is not supported](https://developers.cloudflare.com/spectrum/reference/limitations/#universal-ssl).
 
-In the dashboard, turn on **Edge TLS termination** and select **Flexible** for **TLS mode**. For API or CLI configuration, add `"tls":"flexible"` to the request body. Do not include this field unless Spectrum Enterprise is enabled.
+In the dashboard, turn on **Edge TLS Termination** and select **Flexible** for **Origin TLS Mode**. For API or CLI configuration, add `"tls":"flexible"` to the request body. Do not include this field unless Spectrum Enterprise is enabled.
 
 To test the echo handler with Spectrum TLS termination, run:
     
     
     openssl s_client -connect tcp.example.com:50051 -servername tcp.example.com -quiet
+
+Clients that require Application-Layer Protocol Negotiation (ALPN), such as gRPC clients, need the application to set `edge_alpn_protocols`. With `"edge_alpn_protocols": ["h2"]`, Spectrum negotiates HTTP/2 with the client, and the Worker receives HTTP/2 without TLS, starting with the HTTP/2 connection preface. Spectrum then rejects clients that do not offer `h2`, so add `-alpn h2` to the `openssl s_client` test command. Refer to [ALPN](https://developers.cloudflare.com/spectrum/reference/configuration-options/#alpn).
 
 For an end-to-end bidirectional gRPC example, refer to [Bidirectional gRPC with Workers and Containers](https://developers.cloudflare.com/containers/examples/bidirectional-grpc/).
 

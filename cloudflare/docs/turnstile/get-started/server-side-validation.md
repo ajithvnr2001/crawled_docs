@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/turnstile/get-started/server-side-validation/
 title: Validate the token \u00b7 Cloudflare Turnstile docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-17T10:23:34.320903+00:00
+fetched_at: 2026-12-03T00:05:07.010614+00:00
 ---
 
 # Validate the token · Cloudflare Turnstile docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-17T10:23:34.320903+00:00
 
 # Validate the token
 
-Last updated Nov 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewProcessSiteverify API overview Request format Token reuse and network convergenceBasic validation examplesAdvanced validation techniquesAPI response format Response fields Error codes referenceImplementationTestingBest practices Security Performance Error handling
 
@@ -33,7 +33,7 @@ When validating tokens:
   * **Tokens can be forged.** An attacker can submit any string to your form endpoint without completing a challenge.
   * **Tokens expire.** Each token is valid for 300 seconds (5 minutes) after generation.
   * **Tokens are intended for single use.** A replayed token is rejected with the `timeout-or-duplicate` error code after the earlier redemption becomes visible. Refer to Token reuse and network convergence.
-  * For China domain widgets, you must use the China Siteverify domain, `challenges.cloudflare-cn.com`.
+  * For China domain widgets, you must use `challenges.cloudflare-cn.com` from a backend with a source IP address in Mainland China.
 
 
 
@@ -55,6 +55,8 @@ Endpointshell
     POST https://challenges.cloudflare.com/turnstile/v0/siteverify
 
 For China domain widgets, use the China Siteverify endpoint instead.
+
+Token validation from outside Mainland China is not supported and may fail.
 
 China siteverify endpointshell
     
@@ -742,7 +744,7 @@ Refer to [Testing](https://developers.cloudflare.com/turnstile/troubleshooting/t
 
 
 
-[PreviousWidget configurations](https://developers.cloudflare.com/turnstile/get-started/client-side-rendering/widget-configurations/)[NextMobile implementation](https://developers.cloudflare.com/turnstile/get-started/mobile-implementation/)
+[PreviousWidget configurations](https://developers.cloudflare.com/turnstile/get-started/client-side-rendering/widget-configurations/)[NextTurnstile in China](https://developers.cloudflare.com/turnstile/get-started/turnstile-in-china/)
 
 Was this helpful?
 

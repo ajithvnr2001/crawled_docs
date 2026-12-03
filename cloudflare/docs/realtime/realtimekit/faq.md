@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/realtimekit/faq/
 title: FAQ \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-29T08:14:03.599011+00:00
+fetched_at: 2026-12-03T00:05:04.737531+00:00
 ---
 
 # FAQ · Cloudflare Realtime docs
@@ -18,9 +18,9 @@ fetched_at: 2026-10-29T08:14:03.599011+00:00
 
 # FAQ
 
-Last updated Oct 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-Overview API token APIs Auth tokens Meetings Participants Presets Client Side SDKs Camera Microphone Screen Share Chat Notifications Recording Network access Demo App Billing
+Overview API token APIs Auth tokens Meetings Participants Presets Client Side SDKs Camera Microphone Screen Share Codecs Picture in Picture Chat Notifications Recording Network access Demo App Billing
 
 ### API token
 
@@ -198,6 +198,14 @@ For the media configuration options, refer to [Advanced options](https://develop
 
 Higher video frame rates increase bandwidth usage and may impact the video feed quality of other peers in the meeting if there are bandwidth issues with the end user's device. Set the video frame rate to a lower value (for example, <= 30) in group calls. The current default is 24/30 FPS based on the simulcast layer.
 
+Can I change an end user's camera feed quality in the middle of a meeting, without turning the camera off and on?
+
+Yes.
+
+In the Web Core SDK, call `meeting.self.updateVideoConstraints()` with the new width, height, and frame rate. The SDK applies the new values. The camera stays on.
+
+For a code example, refer to [Update Media Constraints](https://developers.cloudflare.com/realtime/realtimekit/humans/core/local-participant/#update-media-constraints).
+
 ### Microphone
 
 Why is my microphone not auto-selected when plugged in?
@@ -218,11 +226,85 @@ For the media configuration options, refer to [Advanced options](https://develop
 
 Higher screen share frame rates increase bandwidth usage and may impact the video feed quality of other peers in the meeting if there are bandwidth issues with the end user's device. Set the screen share frame rate to a lower value (for example, <= 30) in group calls. In most use cases, 5 FPS (default) is sufficient for screen share.
 
+Can I change the screen share quality while an end user is already sharing their screen?
+
+Yes.
+
+In the Web Core SDK, call `meeting.self.updateScreenshareConstraints()` with the new width, height, and frame rate. The SDK applies the new values. The screen share does not stop.
+
+For a code example, refer to [Update Media Constraints](https://developers.cloudflare.com/realtime/realtimekit/humans/core/local-participant/#update-media-constraints).
+
 What do I need to do to enable screen sharing with the iOS SDK?
 
 The iOS platform requires the use of a [Broadcast Upload Extension ↗︎](https://developer.apple.com/documentation/replaykit/rpbroadcastsamplehandler) that you will need to include in your apps.
 
 You can find more detailed steps for it on its [dedicated page](https://developers.cloudflare.com/realtime/realtimekit/humans/core/ios-screen-sharing/).
+
+### Codecs
+
+Which audio and video codecs does RealtimeKit support?
+
+The Web SDK can send video in these codecs: VP8, VP9, H.264, H.265, and AV1. It can send audio in these codecs: Opus, G.711 A-law (PCMA), and G.711 μ-law (PCMU).
+
+Not all browsers and devices support all of these codecs. You can use a codec only if every user in the meeting has a browser and a device that support it.
+
+For the complete list, and to decide which codec to use, refer to [Codec support](https://developers.cloudflare.com/realtime/realtimekit/best-practices/codec-support/).
+
+Which codecs does RealtimeKit use by default?
+
+By default, all RealtimeKit SDKs on web and mobile use VP8 for video and Opus for audio. Almost every browser and device supports these two codecs.
+
+Newer codecs need less data for the same quality, but many devices do not support them. For more information, refer to [Codec support](https://developers.cloudflare.com/realtime/realtimekit/best-practices/codec-support/).
+
+How can I switch to a different codec, such as VP9 or AV1?
+
+In the Web SDK, pass `mediaProducerConfiguration` in the `defaults` option when you initialize the SDK. Before you do this, check that the browser supports the codec. If the browser cannot send the codec that you choose, initialization fails.
+
+Change the codec only if you are sure that every browser and device in your meetings supports the new codec. For example, your app has minimum browser and device requirements, or you know your users' devices in advance. Every participant and the recorder must support the codec. If a participant does not support the codec, that participant does not receive the video. If you are not sure, use the default codecs.
+
+For more information, refer to [Choose a codec](https://developers.cloudflare.com/realtime/realtimekit/best-practices/codec-support/#choose-a-codec).
+
+### Picture in Picture
+
+Does RealtimeKit support Picture-in-Picture?
+
+Yes, in the Web SDKs. The Web Core SDK can show the participants, the screen shares, and the livestream of a meeting in a Picture-in-Picture window. This is a small window that always stays in front of other windows.
+
+Picture-in-Picture works in Chromium-based browsers, such as Google Chrome and Microsoft Edge. It does not work in Firefox or Safari. RealtimeKit plans to add support for Firefox and Safari in a future release. The mobile SDKs do not support Picture-in-Picture. To check whether a browser supports Picture-in-Picture, call `meeting.participants.pip.isSupported()`.
+
+To start Picture-in-Picture, refer to [Picture-in-Picture](https://developers.cloudflare.com/realtime/realtimekit/humans/core/picture-in-picture/).
+
+Why is my Picture-in-Picture window empty?
+
+The window is empty because it has no videos to show. The SDK does not find the videos on your page automatically. Your app must tell the SDK which video elements to show.
+
+To fix this, register your video elements with `registerVideoElement()` and `registerScreenshareVideoElement()`. You can also add the video elements with `meeting.participants.pip.addSource()`. If you use the UI Kit, the meeting component, the participant tile component, and the screen share view component do this automatically.
+
+For more information, refer to [Choose what Picture-in-Picture shows](https://developers.cloudflare.com/realtime/realtimekit/humans/core/picture-in-picture/#choose-what-picture-in-picture-shows).
+
+Why does the Picture-in-Picture window not open when I call enable()?
+
+There are three common reasons:
+
+  * The browser does not support Picture-in-Picture. Check `meeting.participants.pip.isSupported()`.
+  * Your app did not call `meeting.participants.pip.init()` before `enable()`.
+  * Your app did not call `enable()` after a user action, such as a click. A browser opens a Picture-in-Picture window only after a user action.
+
+
+
+For more information, refer to [Start Picture-in-Picture](https://developers.cloudflare.com/realtime/realtimekit/humans/core/picture-in-picture/#start-picture-in-picture).
+
+Can I add my own buttons or other elements to the Picture-in-Picture window?
+
+No. RealtimeKit uses the video Picture-in-Picture feature of the browser. This feature shows one video only. It cannot show HTML content. The window has only the controls that the browser provides, such as microphone, camera, and hang up.
+
+You can choose which participants and screen shares the window shows. You can also show icons for a pin, a raised hand, and a reaction. For more information, refer to [How Picture-in-Picture works](https://developers.cloudflare.com/realtime/realtimekit/humans/core/picture-in-picture/#how-picture-in-picture-works).
+
+Why does the Picture-in-Picture video look blurry when I make the window bigger?
+
+The Picture-in-Picture video has a fixed resolution. If the window is larger than this resolution, the browser stretches the video, and the video is not clear.
+
+To fix this, pass a higher resolution to `meeting.participants.pip.init()`. A higher resolution needs more processing power. For more information, refer to [Choose a resolution](https://developers.cloudflare.com/realtime/realtimekit/humans/core/picture-in-picture/#choose-a-resolution).
 
 ### Chat
 
@@ -364,7 +446,7 @@ This keep-alive period helps workflows that must preserve a single recording acr
 
 The export charges include the keep-alive period. To avoid this extra time, explicitly end the session by calling [`kickAll()`](https://developers.cloudflare.com/realtime/realtimekit/humans/core/end-a-session/) or the [Kick all participants API](https://developers.cloudflare.com/api/resources/realtime_kit/subresources/active-session/methods/kick_all_participants/).
 
-[PreviousVideo resolution and simulcast](https://developers.cloudflare.com/realtime/realtimekit/best-practices/video-and-simulcast/)[NextOverview](https://developers.cloudflare.com/realtime/realtimekit/release-notes/)
+[PreviousCodec support](https://developers.cloudflare.com/realtime/realtimekit/best-practices/codec-support/)[NextOverview](https://developers.cloudflare.com/realtime/realtimekit/release-notes/)
 
 Was this helpful?
 

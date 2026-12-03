@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/testing/unstable_startworker/
 title: Wrangler's unstable_startWorker() \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:17:58.081571+00:00
+fetched_at: 2026-12-03T00:05:06.463015+00:00
 ---
 
 # Wrangler's unstable_startWorker() · Cloudflare Workers docs
@@ -18,11 +18,11 @@ fetched_at: 2026-10-08T07:17:58.081571+00:00
 
 # Wrangler's unstable_startWorker()
 
-Last updated Jul 27, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/workers/testing/unstable_startworker/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Caution
 
-`unstable_startWorker()` is deprecated. Cloudflare recommends using the [`createTestHarness()`](https://developers.cloudflare.com/workers/testing/test-harness/) API, which provides a harness specifically designed for integration testing.
+`unstable_startWorker()` is deprecated. Cloudflare recommends using the [`createTestHarness()`](https://developers.cloudflare.com/workers/testing/test-server/) API, which provides a harness specifically designed for integration testing.
 
 The [`unstable_startWorker()`](https://developers.cloudflare.com/workers/wrangler/api/#unstable_startworker) API exposes the internals of the Wrangler dev server, and allows you to customize how it runs. Compared to using [Miniflare directly for testing](https://developers.cloudflare.com/workers/testing/miniflare/writing-tests/), you can pass in a Wrangler configuration file, and it will automatically load the configuration for you.
 

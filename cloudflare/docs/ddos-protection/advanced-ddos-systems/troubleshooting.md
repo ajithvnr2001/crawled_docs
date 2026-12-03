@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/troubleshooting/
 title: Troubleshooting Advanced TCP Protection \u00b7 Cloudflare DDoS Protection docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:10:46.423927+00:00
+fetched_at: 2026-12-03T00:04:58.775745+00:00
 ---
 
 # Troubleshooting Advanced TCP Protection · Cloudflare DDoS Protection docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:10:46.423927+00:00
 
 # Troubleshooting Advanced TCP Protection
 
-Last updated May 5, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/troubleshooting/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewMode transition behaviorLegitimate traffic is being dropped (false positives)Traffic from known sources is being challengedKnown limitationsAttacks not being blocked (false negatives)
 
