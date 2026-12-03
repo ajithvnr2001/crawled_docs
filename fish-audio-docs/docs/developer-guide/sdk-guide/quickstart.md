@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/quickstart/
 title: SDK Quickstart - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T20:26:03.986426+00:00
+fetched_at: 2026-12-03T09:16:15.919589+00:00
 ---
 
 # SDK Quickstart - Fish Audio
@@ -53,6 +53,8 @@ JavaScript
     npm install fish-audio
     
 
+The JavaScript example plays the audio with `play()`, which runs `ffplay`, so install [ffmpeg](https://ffmpeg.org/) first; without it, `play()` throws `ffplay from ffmpeg not found`.
+
 ## 2\. Authenticate
 
 Create a Fish Audio account
@@ -95,7 +97,7 @@ JavaScript
     
     client = FishAudio()  # reads FISH_API_KEY
     
-    audio = client.tts.convert(text="Hello from Fish Audio!", model="s2.1-pro-free")  # free model
+    audio = client.tts.convert(text="Hello from Fish Audio!", model="s3-pro")
     save(audio, "output.mp3")
     
     
@@ -103,13 +105,13 @@ JavaScript
     import { FishAudioClient, play } from "fish-audio";
     
     const client = new FishAudioClient(); // reads FISH_API_KEY
-    const audio = await client.textToSpeech.convert({ text: "Hello from Fish Audio!" }, "s2.1-pro-free"); // free model
+    const audio = await client.textToSpeech.convert({ text: "Hello from Fish Audio!" }, "s3-pro");
     await play(audio);
     
 
 Run it, and you’ll have `output.mp3` (Python) or local playback (JavaScript).
 
-Want async in Python? Every method mirrors onto `AsyncFishAudio`: `async with AsyncFishAudio() as client: audio = await client.tts.convert(text="...", model="s2.1-pro-free")`.
+Want async in Python? Every method mirrors onto `AsyncFishAudio`: `async with AsyncFishAudio() as client: audio = await client.tts.convert(text="...", model="s3-pro")`.
 
 ## Next steps
 

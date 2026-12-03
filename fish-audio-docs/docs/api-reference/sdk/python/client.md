@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/client/
 title: Client - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T15:33:44.930594+00:00
+fetched_at: 2026-12-03T09:16:18.694669+00:00
 ---
 
 # Client - Fish Audio
@@ -41,7 +41,7 @@ Copy pageCopy page
 
 # fishaudio.client
 
-Main Fish Audio client classes. Install the Python SDK first: `pip install fish-audio-sdk`.
+Main Fish Audio client classes.
 
 ## FishAudio Objects
     

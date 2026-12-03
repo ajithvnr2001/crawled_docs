@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/integrations/pipecat/
 title: Pipecat - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T20:26:04.587276+00:00
+fetched_at: 2026-12-03T09:16:16.607690+00:00
 ---
 
 # Pipecat - Fish Audio
@@ -38,7 +38,7 @@ Copy pageCopy page
 ## Prerequisites
 
   * A [Fish Audio account](https://fish.audio) with an API key
-  * Python 3.9 or higher
+  * Python 3.11 or higher (current `pipecat-ai` releases require it)
 
 
 
@@ -63,38 +63,44 @@ Set your Fish Audio API key as an environment variable:
 Add `FishAudioTTSService` to your Pipecat pipeline:
     
     
-    from pipecat.services.fish import FishAudioTTSService
+    import os
+    
+    from pipecat.services.fish.tts import FishAudioTTSService
     
     tts = FishAudioTTSService(
         api_key=os.getenv("FISH_API_KEY"),
-        reference_id="your_voice_model_id",  # Optional: use a specific voice
-        model_id="s2.1-pro",
-        params=FishAudioTTSService.InputParams(
-            latency="normal",
-            prosody_speed=1.0
-        )
+        settings=FishAudioTTSService.Settings(
+            model="s3-pro",
+            voice="your_voice_model_id",  # Optional: use a specific voice
+            latency="balanced",
+            prosody_speed=1.0,
+        ),
     )
     
+
+Pipecat sends `s2.1-pro` unless you set `model`, so set it to use S3 Pro.
 
 ### Key parameters
 
 Parameter| Description  
 ---|---  
 `api_key`| Your Fish Audio API key  
-`reference_id`| Voice model ID from the [Fish Audio library](https://fish.audio/discovery/)  
-`model_id`| TTS model version (default: `s2.1-pro`)  
-`output_format`| Audio format: `pcm`, `mp3`, `wav`, or `opus`  
+`settings.model`| TTS model, for example `s3-pro` (Pipecat’s default is `s2.1-pro`)  
+`settings.voice`| Voice model ID from the [Fish Audio library](https://fish.audio/discovery/) (the API calls it `reference_id`)  
+`output_format`| Audio format: `pcm`, `mp3`, `wav`, or `opus` (default: `pcm`)  
   
+Older Pipecat examples pass `reference_id`, `model_id` and `params=FishAudioTTSService.InputParams(...)`. These are deprecated since Pipecat 0.0.105 and will be removed in 2.0; `settings` replaces all three.
+
 ### Prosody controls
 
-Customize speech characteristics with `InputParams`:
+Customize speech characteristics with `Settings`:
     
     
-    params=FishAudioTTSService.InputParams(
+    settings=FishAudioTTSService.Settings(
         latency="balanced",      # "normal" or "balanced"
         prosody_speed=1.2,       # 0.5 to 2.0
         prosody_volume=0,        # Volume adjustment in dB
-        normalize=True           # Audio normalization
+        normalize=True,          # Audio normalization
     )
     
 

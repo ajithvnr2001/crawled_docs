@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/build/voice-language/
 title: Agent Voice & Language - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-24T19:00:07.735718+00:00
+fetched_at: 2026-12-03T09:16:23.468764+00:00
 ---
 
 # Agent Voice & Language - Fish Audio
@@ -156,11 +156,12 @@ Both settings can also be replaced for a single session: send `overrides.voice_i
 
 ## Text-to-speech model
 
-**Text-to-speech model** picks the Fish Audio model that renders the agent’s voice (`voice.tts_model` on the wire). Every voice from the Voice Library works with either model. In the Builder, both sit in the **Speech model** selector next to Live 3, a full-duplex model set with `voice.engine`.
+**Text-to-speech model** picks the Fish Audio model that renders the agent’s voice (`voice.tts_model` on the wire). Every voice from the Voice Library works with each of these models. In the Builder, they sit in the **Speech model** selector next to Live 3, a full-duplex model set with `voice.engine`.
 
 Value| Model| Status| Notes  
 ---|---|---|---  
 `drama-3`| Drama 3| Default| The directable model from [Drama 3](https://docs.fish.audio/features/text-to-speech/drama-3). Time to first audio is comparable to S2.1 Pro.  
+`s3-pro`| S3 Pro| Available| Our recommended text-to-speech model. See [S3 Pro](https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro).  
 `s2.1-pro`| S2.1 Pro| Available|   
   
 Choose it with the **Speech model** selector in the Builder’s voice section, or via the API:
@@ -238,7 +239,7 @@ empty (default)| Phone support, same as `P2`
 Value| Model| Latency| Notes  
 ---|---|---|---  
 `deepgram:nova-3`| Deepgram Nova-3| ≈0.4 s| Default. Mid-call language switching covers English, Spanish, French, German, Hindi, Russian, Portuguese, Japanese, Italian, and Dutch.  
-`fish_audio:transcribe-stream-1`| Fish Transcribe Stream 1 (Preview)| ≈0.6 s| Fish Audio’s own [realtime recognition](https://docs.fish.audio/features/speech-to-text/realtime). It also decides when the caller has finished speaking and whether an overlap is an interruption or only an acknowledgement. Follows whichever language the caller speaks. Keyterms longer than 32 characters are ignored.  
+`fish_audio:transcribe-stream-1`| Fish Transcribe Stream 1| ≈0.6 s| Fish Audio’s own [realtime recognition](https://docs.fish.audio/features/speech-to-text/realtime). It also decides when the caller has finished speaking and whether an overlap is an interruption or only an acknowledgement. Follows whichever language the caller speaks. Keyterms longer than 32 characters are ignored.  
   
 Choose it with the **Speech recognition** selector in the Builder’s voice section, or via the API:
 

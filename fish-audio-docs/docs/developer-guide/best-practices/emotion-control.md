@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/best-practices/emotion-control/
 title: Emotion & Expression Control - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-10-17T10:47:26.336358+00:00
+fetched_at: 2026-12-03T09:16:20.882502+00:00
 ---
 
 # Emotion & Expression Control - Fish Audio
@@ -10,6 +10,8 @@ fetched_at: 2026-10-17T10:47:26.336358+00:00
 > Source: https://docs.fish.audio/developer-guide/best-practices/emotion-control/
 
 ## On this page
+
+Back to top
 
   * Overview
   * How to Use
@@ -44,21 +46,13 @@ Make your AI voices express emotions naturally
 
 Copy pageCopy page
 
-## 
-
-​
-
-Overview
+## Overview
 
 Control how your AI voice expresses emotions, from happy and excited to sad and contemplative. Add natural pauses, laughter, and other human-like elements to make speech more engaging.
 
-The `(parenthesis)` syntax on this page is the legacy syntax for the S1 model. S1 is deprecated and will be retired on December 31, 2026. After that date, requests that specify `s1` are served by `s2.1-pro`. S2 uses `[bracket]` syntax with natural language descriptions and is not limited to a fixed set of tags. The API does not convert `(parenthesis)` tags to `[bracket]` cues, so rewrite them in S2 syntax. See [Migrate from S1](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-s1) and the [S2 emotion guide](https://docs.fish.audio/developer-guide/core-features/emotions).
+The `(parenthesis)` syntax on this page is the legacy syntax for the S1 model. S1 is deprecated and will be retired on December 31, 2026. After that date, requests that specify `s1` are served by `s3-pro`. S3 Pro and S2 use `[bracket]` syntax with natural language descriptions and is not limited to a fixed set of tags. The API does not convert `(parenthesis)` tags to `[bracket]` cues, so rewrite them in S2 syntax. See [Migrate from S1](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-s1) and the [S2 emotion guide](https://docs.fish.audio/developer-guide/core-features/emotions).
 
-## 
-
-​
-
-How to Use
+## How to Use
 
 Simply wrap emotion tags in parentheses before your text:
     
@@ -75,17 +69,9 @@ Include tone markers or audio effects:
     (laughing) Ha ha ha, wow that's so funny!
     
 
-## 
+## Important Rules
 
-​
-
-Important Rules
-
-### 
-
-​
-
-Placement Matters
+### Placement Matters
 
 **For all languages:**
 
@@ -105,11 +91,7 @@ Placement Matters
     What a (happy) wonderful day!
     
 
-## 
-
-​
-
-Best Practices
+## Best Practices
 
 **Do:**
 
@@ -127,19 +109,11 @@ Best Practices
 
 
 
-## 
-
-​
-
-Available Emotions
+## Available Emotions
 
 See the [Emotion Control guide](https://docs.fish.audio/developer-guide/core-features/emotions) for the full list of supported emotions.
 
-## 
-
-​
-
-Scene Examples
+## Scene Examples
 
 **Customer Service:**
     
@@ -165,17 +139,9 @@ Scene Examples
     (proud) Great job! You got it right!
     
 
-## 
+## Real-World Examples
 
-​
-
-Real-World Examples
-
-### 
-
-​
-
-Virtual Assistant
+### Virtual Assistant
     
     
     (friendly) Good morning! 
@@ -184,11 +150,7 @@ Virtual Assistant
     (encouraging) Let's tackle them together!
     
 
-### 
-
-​
-
-Audiobook Narration
+### Audiobook Narration
     
     
     (narrator) Chapter One: The Beginning
@@ -197,11 +159,7 @@ Audiobook Narration
     (relieved)(sighing) No one answered. Phew.
     
 
-### 
-
-​
-
-Game Character
+### Game Character
     
     
     (brave) I'll defeat the dragon!
@@ -210,17 +168,9 @@ Game Character
     (laughing) Ha ha ha!
     
 
-## 
+## Advanced Techniques
 
-​
-
-Advanced Techniques
-
-### 
-
-​
-
-Emotion Transitions
+### Emotion Transitions
 
 Gradually change emotions:
     
@@ -230,11 +180,7 @@ Gradually change emotions:
     (sad) I'll miss everyone here.
     
 
-### 
-
-​
-
-Background Effects
+### Background Effects
 
 Add atmosphere:
     
@@ -244,17 +190,9 @@ Add atmosphere:
     The crowd loved it (crowd laughing)
     
 
-## 
+## Troubleshooting
 
-​
-
-Troubleshooting
-
-### 
-
-​
-
-Emotion Not Working?
+### Emotion Not Working?
 
   1. Check tag placement (beginning of sentence for emotions)
   2. Verify spelling exactly matches the list
@@ -263,11 +201,7 @@ Emotion Not Working?
 
 
 
-### 
-
-​
-
-Unnatural Sound?
+### Unnatural Sound?
 
   * Add appropriate text after sound tags
   * Don’t overuse in short sentences
@@ -276,11 +210,7 @@ Unnatural Sound?
 
 
 
-### 
-
-​
-
-Tips for Success
+### Tips for Success
 
   1. **Start simple** \- Use basic emotions first
   2. **Preview often** \- Test how it sounds
@@ -289,19 +219,11 @@ Tips for Success
 
 
 
-## 
-
-​
-
-Get Creative
+## Get Creative
 
 Experiment with combinations to create unique character voices and engaging narratives. The key is finding the right balance between emotional expression and natural speech flow.
 
-## 
-
-​
-
-Support
+## Support
 
 Need help with emotions?
 

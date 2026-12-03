@@ -250,3 +250,8 @@
 {"url": "https://docs.fish.audio/api-reference/endpoint/agent/test-custom-llm/", "file": "api-reference/endpoint/agent/test-custom-llm.md", "title": "Test Voice Agent Custom LLM Endpoint - Fish Audio", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.fish.audio/api-reference/endpoint/agent/clone-agent/", "file": "api-reference/endpoint/agent/clone-agent.md", "title": "Clone Agent - Fish Audio", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.fish.audio/developer-guide/integrations/anam/", "file": "developer-guide/integrations/anam.md", "title": "Anam - Fish Audio", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.fish.audio/developer-guide/models-pricing/models/transcribe-2/", "file": "developer-guide/models-pricing/models/transcribe-2.md", "title": "Transcribe 2 - Fish Audio", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.fish.audio/api-reference/endpoint/audit-logs/list-audit-events/", "file": "api-reference/endpoint/audit-logs/list-audit-events.md", "title": "List Audit Events - Fish Audio", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro/", "file": "developer-guide/models-pricing/models/s3-pro.md", "title": "S3 Pro - Fish Audio", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.fish.audio/features/text-to-speech/realtime/", "file": "features/text-to-speech/realtime.md", "title": "Realtime Text to Speech - Fish Audio", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.fish.audio/developer-guide/models-pricing/models/legacy/", "file": "developer-guide/models-pricing/models/legacy.md", "title": "Legacy Models - Fish Audio", "method": "scrapling+scrapegraph"}

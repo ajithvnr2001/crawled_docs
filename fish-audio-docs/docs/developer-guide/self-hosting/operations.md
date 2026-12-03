@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/self-hosting/operations/
 title: Operations - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T16:38:19.963024+00:00
+fetched_at: 2026-12-03T09:16:18.790315+00:00
 ---
 
 # Operations - Fish Audio
@@ -32,7 +32,7 @@ Monitoring, scaling, backups, and upgrades for a self-hosted Helm deployment
 
 Copy pageCopy page
 
-Running the Helm platform once it is live. For the single-container platform, see [All-in-One container](https://docs.fish.audio/developer-guide/self-hosting/all-in-one). Commands and troubleshooting are in your deployment guide.
+Running the Helm platform once it is live. For the single-container platform, see [All-in-One container](https://docs.fish.audio/developer-guide/self-hosting/all-in-one).
 
 ## Ownership
 
@@ -48,7 +48,15 @@ Agree an escalation path before production traffic starts.
 
 ## Monitoring signals
 
-Prometheus is the metrics baseline. Watch request success, latency, and time-to-first-audio; pod readiness and restarts, Redis included; CPU and memory against requests and limits, and GPU use; shared storage; image pull failures; and the license’s time to expiry. The services export it as a metric and log warnings well before the license lapses, and log each failed license sync. Centralize logs, keep Kubernetes events long enough to investigate a bad rollout, and redact secrets before sharing logs outside your environment.
+Prometheus is the metrics baseline. Watch:
+
+  * request success and latency, with time to first audio for text to speech;
+  * pod readiness and restarts, Redis included;
+  * CPU and memory against requests and limits, and GPU use;
+  * shared storage and image pull failures;
+  * the license’s time to expiry. The services export it as a metric, log warnings well before the license lapses, and log each failed license sync.
+
+Centralize logs, keep Kubernetes events long enough to investigate a bad rollout, and redact secrets before sharing logs outside your environment.
 
 ## Scaling
 
@@ -58,7 +66,7 @@ Capacity is set in the release configuration (replicas, resource requests, and p
 
 Back up:
 
-  * Reference voice archives, if your traffic uses reference ids. In a self-hosted deployment these are durable data, not cache.
+  * Reference voice archives, if your text-to-speech traffic uses reference ids. In a self-hosted deployment these are durable data, not cache.
   * The usage ledger directories, before they are pruned by your own archival process.
   * The values file used for the production release.
   * Secret manager entries.
@@ -68,7 +76,7 @@ Compile and model caches on shared storage do not need backing up. Losing them c
 
 ## Upgrades
 
-Take the new version from **Developer → Self Host** and follow its deployment runbook, which covers rollback. Talk to your account team before skipping versions or upgrading production.
+Take the new version from **Developer → Self Host** and follow its deployment guide, which covers rollback. Talk to your account team before skipping versions or upgrading production.
 
 ## Escalating to Fish Audio
 

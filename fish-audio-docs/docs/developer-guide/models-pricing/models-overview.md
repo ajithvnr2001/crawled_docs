@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/models-pricing/models-overview/
 title: Models Overview - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T15:33:42.938539+00:00
+fetched_at: 2026-12-03T09:16:15.844131+00:00
 ---
 
 # Models Overview - Fish Audio
@@ -13,24 +13,12 @@ fetched_at: 2026-11-13T15:33:42.938539+00:00
 
 Back to top
 
-  * Available Models
-    * Recommended Model
-    * Free Development Model
-    * Previous S2 Model
-    * Deprecated Model
-  * Speech-to-Text Models
-  * Model Specifications
-    * Fish Audio S1 Performance Metrics
-  * Supported Languages
-    * S2.1-Pro and S2-Pro
-    * S1
-  * Voice Styles and Emotions
-    * S2.1-Pro and S2-Pro Natural Language Control
-    * S1 Voice Styles and Emotions
-    * Basic Emotions (24 expressions)
-    * Advanced Emotions (25 expressions)
-    * Tone Markers (5 expressions)
-    * Audio Effects (10 expressions)
+  * Choose a Model
+  * Model Evolution
+  * Text to Speech
+  * Speech to Text
+  * Voice Design
+  * Legacy and Deprecated Models
   * Support
 
 
@@ -41,168 +29,76 @@ Models & Pricing
 
 Copy pageCopy page
 
-Explore Fish Audio’s speech generation and transcription models and their capabilities
+Choose a Fish Audio model for text to speech, speech to text, or voice design, and see how the model families evolved. We recommend Fish Audio S3 Pro for text to speech.
 
 Copy pageCopy page
 
-## Available Models
+## Choose a Model
 
-Fish Audio offers text-to-speech models for voice generation and ASR models for audio transcription.
+Fish Audio has released models for text to speech, speech to text, and voice design. Start with the recommended model for your task:
 
-### Recommended Model
-
-## s2.1-pro
-
-**Fish Audio S2.1-Pro** \- Our recommended production TTS model and an improved version of S2-Pro
-
-  * Natural language control with `[bracket]` syntax, not limited to a fixed set (e.g., `[whispers sweetly]`, `[laughing nervously]`)
-  * Multi-speaker dialogue support
-  * 83 languages
-  * Improved quality, latency, and throughput over S2-Pro
-  * Production option for workloads that need TTFA and DPA guarantees
-
-
-
-### Free Development Model
-
-## s2.1-pro-free
-
-**Fish Audio S2.1-Pro Free** \- The same model as S2.1-Pro, available at $0 for development and testing
-
-  * Use the `s2.1-pro-free` model string with the same TTS API endpoint
-  * Same model quality and language coverage as `s2.1-pro`
-  * Free to use under fair-use limits
-  * No TTFA or DPA guarantees
-  * Best for testing, prototyping, development, and smaller businesses
-
-
-
-### Previous S2 Model
-
-## s2-pro
-
-**Fish Audio S2-Pro** \- Previous-generation S2 TTS model
-
-  * Natural language control with `[bracket]` syntax, not limited to a fixed set (e.g., `[whispers sweetly]`, `[laughing nervously]`)
-  * Multi-speaker dialogue support
-  * 80+ languages
-  * 100ms time-to-first-audio
-  * Full SGLang-based serving stack
-  * Open-source
-
-
-
-We recommend using `s2.1-pro` for production projects. Use `s2.1-pro-free` when you want the same model for evaluation, prototyping, development, and smaller businesses without TTFA or DPA guarantees.
-
-### Deprecated Model
-
-S1 is deprecated and will be retired on December 31, 2026. After that date, requests that specify `s1` are served by `s2.1-pro`. See [Migrate from S1](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-s1).
-
-## s1
-
-**Fish Audio S1** (deprecated) - High-quality voice generation
-
-  * 4 billion parameters
-  * 0.008 WER (0.8% word error rate)
-  * Full emotional control capabilities with `(parenthesis)` syntax
-
-
-
-## Speech-to-Text Models
-
-We recommend `transcribe-1-pro` for transcribing recordings. Both file models use `POST /v1/asr`, and you select one with the `model` HTTP header, written exactly as shown. Send `model: transcribe-1-pro` with every request: if the header is missing or its value is not an exact match, the request is served and billed as `transcribe-1`, and no error is returned. To transcribe live audio, use `transcribe-stream-1` on the realtime WebSocket, `wss://api.fish.audio/v1/asr/realtime`, where it is the default model.
-
-Model| Capabilities  
----|---  
-`transcribe-1-pro` (recommended)| Anything from short clips to long recordings (up to 60 minutes), including multi-speaker conversations. Speaker markers in `text`, structured `speaker_turns` with start and end times, speaker-count hints, and inline emotion and vocal-event cues such as `[高兴]` (happy) and `[laughter]` (optional via `tag_audio_events`). Supports optional timestamps.  
-`transcribe-1`| General transcription of short recordings, with optional timestamps. Serves requests whose `model` header is missing or not an exact match.  
-`transcribe-stream-1` (Preview)| Live audio streamed over the [realtime WebSocket](https://docs.fish.audio/features/speech-to-text/realtime), transcribed turn by turn while people speak. Turn detection for voice agents (eager end of turn, backchannel detection and background awareness), live drafts, conversation context, speaker tags and sound tags. Sessions up to 60 minutes.  
+You want to| Use| Where  
+---|---|---  
+Generate speech for apps, voice agents, IVR, or enterprise use| [`s3-pro`](https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro) (recommended)| `POST /v1/tts`, the with-timestamps routes, the TTS WebSocket  
+Try the API or prototype at no cost| [`s3-pro-free`](https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro#free-tier-s3-pro-free)| `POST /v1/tts`, the with-timestamps routes, the TTS WebSocket  
+Direct an expressive performance for content or entertainment| [`drama-3`](https://docs.fish.audio/features/text-to-speech/drama-3)| `POST /v1/tts`  
+Run a full-duplex voice agent| [`live3`](https://docs.fish.audio/agents/overview)| Fish Audio Agent Platform (`voice.engine: "live3"`); selected partners  
+Transcribe recordings, with audio tags and speakers| [`transcribe-2-pro`](https://docs.fish.audio/developer-guide/models-pricing/models/transcribe-2#transcribe-2-pro) (recommended)| `POST /v1/asr`  
+Transcribe live audio for a voice agent| [`transcribe-stream-2`](https://docs.fish.audio/developer-guide/models-pricing/models/transcribe-2#transcribe-stream-2) (recommended)| `wss://api.fish.audio/v1/asr/realtime`  
+Create a new voice from a text description| [`voice-design-1`](https://docs.fish.audio/features/voice-design)| `POST /v1/voice-design`  
   
-Pro labels speakers with inline `<|speaker:N|>` markers in `text`, alongside emotion cues. A label identifies the same speaker within one response only. When you request timestamps (`ignore_timestamps=false`), Pro also returns `speaker_turns`, a structured list of turns with each turn’s speaker, text, and start and end times, unless you send `diarize=false`. Timestamped `segments` are word-level, contain spoken words without these markers, and do not expose per-segment speaker IDs. See the [multi-speaker response example](https://docs.fish.audio/features/speech-to-text#multi-speaker-conversations) and [Speaker turns](https://docs.fish.audio/features/speech-to-text#speaker-turns). Pro has its own optional request fields: `tag_audio_events`, `diarize`, and the speaker-count hints `num_speakers`, `min_speakers`, and `max_speakers`. Speaker-count hints are applied on a best-effort basis and may have no effect on short recordings. For supported audio formats, file size, and length, see [Input audio](https://docs.fish.audio/features/speech-to-text#input-audio) and [Limits](https://docs.fish.audio/features/speech-to-text#limits). For costs, see [ASR pricing](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#automatic-speech-recognition-asr-models).
+S3 Pro costs $15.00 / M UTF-8 bytes. TTFA, DPA, and zero data retention (ZDR) guarantees are available under an enterprise agreement. See [Pricing & Rate Limits](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits). To listen to the model, see the [Fish Audio S3 Pro page](https://fish.audio/s3-pro/).
 
-**If you use`transcribe-1`:** it is designed for short recordings; for recordings longer than a few minutes, use `transcribe-1-pro`. Speaker markers, speaker turns, and emotion and vocal-event cues are `transcribe-1-pro` features, so send the Pro request fields above only with `model: transcribe-1-pro`.
+## Model Evolution
 
-## Model Specifications
+Text to speech: S2.1-Pro branches into three model series. S3 Pro is for accurate, steady speech, Drama 3 for directed performances, and Live 3 for full-duplex conversation. Speech to text: after `transcribe-1`, one series handles recordings and one handles live audio. Transcribe 2 is the current generation of both.
 
-### Fish Audio S1 Performance Metrics
+## Text to Speech
 
-  * **Word Error Rate (WER)** : 0.008 (0.8%)
-  * **Character Error Rate (CER)** : 0.004 (0.4%)
-  * **Real-time Factor** : ~1:7 on standard hardware
-  * **TTS-Arena2 Ranking** : #1 worldwide
+## S3 Pro (recommended)
 
+`s3-pro`. Best all-around TTS: top benchmark results, lower latency, 68 languages.
 
+## Drama 3 (expressive)
 
-## Supported Languages
+`drama-3`. Line-by-line voice direction, sounds, and pauses for creators.
 
-### S2.1-Pro and S2-Pro
+## Live 3 (full duplex)
 
-S2.1-Pro supports 83 languages, while S2-Pro supports 80+ languages. Both use automatic language detection and support inline emotion and paralinguistic cues.
+Listens while it speaks. English, on the Agent Platform and for selected partners.
 
-Language detection is automatic - simply provide text in your target language.
+## Speech to Text
 
-### S1
+## Transcribe 2 Pro (recommended)
 
-S1 supports text-to-speech generation in 13 languages with full emotional expression capabilities.
-    
-    
-    English, Chinese, Japanese, German,
-    French, Spanish, Korean, Arabic,
-    Russian, Dutch, Italian, Polish, Portuguese
-    
+`transcribe-2-pro`. Recordings with speakers, audio tags, and key terms.
 
-## Voice Styles and Emotions
+## Transcribe Stream 2 (recommended)
 
-Fish Audio models support emotional expressions and voice styles that can be controlled through text markers in your input.
+`transcribe-stream-2`. Live audio for voice agents, with turn detection.
 
-### S2.1-Pro and S2-Pro Natural Language Control
+## Voice Design
 
-S2.1-Pro and S2-Pro treat `[bracket]` tags as standard text rather than dedicated control tokens. Through training on massive datasets, the models learned implicit mappings between natural language descriptions and acoustic variations. You can use any descriptive expression and the model will interpret it, such as `[whispers sweetly]` or `[laughing nervously]`. Common examples include:
-    
-    
-    [whisper] [laugh] [emphasis] [sigh] [gasp] [pause]
-    [angry] [excited] [sad] [surprised] [inhale] [exhale]
-    
+## Voice Design 1
 
-S2 cues can be placed anywhere in your text to control emotion at specific positions. For example: `"I can't believe it [gasp] you actually did it [laugh]"`
+`voice-design-1`. A new voice from a text description, in seconds.
 
-### S1 Voice Styles and Emotions
+## Legacy and Deprecated Models
 
-S1 supports 64+ emotional expressions using `(parenthesis)` syntax. S2 does not interpret these tags, so convert them to `[bracket]` syntax when you [migrate from S1](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-s1#convert-emotion-tags).
+Legacy & deprecated models
 
-### Basic Emotions (24 expressions)
-    
-    
-    (angry) (sad) (excited) (surprised) (satisfied) (delighted)
-    (scared) (worried) (upset) (nervous) (frustrated) (depressed)
-    (empathetic) (embarrassed) (disgusted) (moved) (proud) (relaxed)
-    (grateful) (confident) (interested) (curious) (confused) (joyful)
-    
+These models are still served. For new projects, use the models above.
 
-### Advanced Emotions (25 expressions)
-    
-    
-    (disdainful) (unhappy) (anxious) (hysterical) (indifferent)
-    (impatient) (guilty) (scornful) (panicked) (furious) (reluctant)
-    (keen) (disapproving) (negative) (denying) (astonished) (serious)
-    (sarcastic) (conciliative) (comforting) (sincere) (sneering)
-    (hesitating) (yielding) (painful) (awkward) (amused)
-    
-
-### Tone Markers (5 expressions)
-    
-    
-    (in a hurry tone) (shouting) (screaming) (whispering) (soft tone)
-    
-
-### Audio Effects (10 expressions)
-    
-    
-    (laughing) (chuckling) (sobbing) (crying loudly) (sighing)
-    (panting) (groaning) (crowd laughing) (background laughter) (audience laughing)
-    
-
-You can also use natural expressions like “Ha,ha,ha” for laughter. Experiment with combinations to achieve the perfect emotional tone for your application.
+Model| Status| Notes  
+---|---|---  
+`s2.1-pro`| Legacy| TTFA and DPA guarantees available under an enterprise agreement. Used for text-to-speech requests that send no `model` header. 83 languages.  
+`s2-pro`| Legacy| Previous-generation S2 model. Open-source.  
+`s1`| Deprecated, retiring December 31, 2026| 4 billion parameters, 0.008 WER, `(parenthesis)` emotion tags. After retirement, requests for `s1` are served by `s3-pro`. See [Migrate from S1](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-s1).  
+`transcribe-1-pro`| Legacy| Recordings with speakers and audio tags. Followed by `transcribe-2-pro`.  
+`transcribe-stream-1`| Legacy| Live audio with turn detection. The realtime endpoint’s default when no `model` header is sent. Followed by `transcribe-stream-2`.  
+`transcribe-1`| Deprecated, retiring December 31, 2026| Short recordings. Serves speech-to-text requests whose `model` header is missing or not an exact match. After retirement, those requests are served by `transcribe-2-pro`. See [Migrate from transcribe-1](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-transcribe-1).  
+  
+Full specifications, languages, and control syntax: [Legacy Models](https://docs.fish.audio/developer-guide/models-pricing/models/legacy), including [Transcribe 1](https://docs.fish.audio/developer-guide/models-pricing/models/legacy#transcribe-1). Retirement dates: [Model Deprecations](https://docs.fish.audio/developer-guide/models-pricing/deprecations).
 
 ## Support
 
@@ -211,7 +107,7 @@ Need help? Check out these resources:
   * [API Reference](https://docs.fish.audio/api-reference/introduction) \- Complete API documentation
   * [Create a Voice Clone](https://docs.fish.audio/api-reference/endpoint/model/create-model) \- Create a voice clone model
   * [Generate Speech](https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech) \- Generate realistic speech
-  * [Real-time Streaming](https://docs.fish.audio/features/realtime-streaming) \- WebSocket for real-time streaming
+  * [Real-time Streaming](https://docs.fish.audio/features/text-to-speech/realtime) \- WebSocket for real-time streaming
   * [Discord Community](https://discord.com/invite/dF9Db2Tt3Y) \- Get help from the community
   * [Support Email](mailto:support@fish.audio) \- Contact our support team
 
@@ -223,4 +119,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/developer-guide/models-pricing/models-overview.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/developer-guide/models-pricing/models-overview)
 
-[Tools](https://docs.fish.audio/overview/mcp/tools)[Choosing a Model](https://docs.fish.audio/developer-guide/models-pricing/choosing-a-model)
+[Tools](https://docs.fish.audio/overview/mcp/tools)[S3 Pro](https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro)

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/best-practices/voice-cloning/
 title: Voice Cloning Best Practices - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-10-17T10:47:27.069891+00:00
+fetched_at: 2026-12-03T09:16:23.191459+00:00
 ---
 
 # Voice Cloning Best Practices - Fish Audio
@@ -10,6 +10,8 @@ fetched_at: 2026-10-17T10:47:27.069891+00:00
 > Source: https://docs.fish.audio/developer-guide/best-practices/voice-cloning/
 
 ## On this page
+
+Back to top
 
   * Getting Started
   * Recording Your Voice
@@ -38,25 +40,13 @@ Simple tips to get the best voice cloning results with Fish Audio
 
 Copy pageCopy page
 
-## 
-
-​
-
-Getting Started
+## Getting Started
 
 Voice cloning lets you create a digital version of any voice. Use at least 10 seconds of audio recording for studio-quality results right in the Playground or via the API.
 
-## 
+## Recording Your Voice
 
-​
-
-Recording Your Voice
-
-### 
-
-​
-
-Find a Quiet Space
+### Find a Quiet Space
 
 **Good places to record:**
 
@@ -74,11 +64,7 @@ Find a Quiet Space
 
 
 
-### 
-
-​
-
-Use What You Have
+### Use What You Have
 
 **Best options:**
 
@@ -88,11 +74,7 @@ Use What You Have
 
 **Quick tip:** Keep the microphone about a hand’s width from your mouth and speak normally.
 
-## 
-
-​
-
-What to Say
+## What to Say
 
 **Best approach:** Record 2-3 clips of 15-20 seconds each that form a complete paragraph. Here’s a sample script you can read naturally:
     
@@ -104,11 +86,7 @@ What to Say
     our world is, full of interesting discoveries waiting to be made."
     
 
-### 
-
-​
-
-Recording Tips
+### Recording Tips
 
 **Must Have:**
 
@@ -132,17 +110,9 @@ Recording Tips
 
 
 
-## 
+## Troubleshooting
 
-​
-
-Troubleshooting
-
-### 
-
-​
-
-Common Problems
+### Common Problems
 
 **Voice sounds robotic?**
 
@@ -162,11 +132,7 @@ Common Problems
 
 
 
-## 
-
-​
-
-Important: Getting Permission
+## Important: Getting Permission
 
 Only clone voices you have permission to use:
 
@@ -177,11 +143,7 @@ Only clone voices you have permission to use:
 
 
 
-## 
-
-​
-
-How to Upload Your Recording
+## How to Upload Your Recording
 
 1
 
@@ -213,19 +175,11 @@ Try It Out
 
 Type some text and hear your cloned voice speak!
 
-## 
-
-​
-
-Making Different Voices
+## Making Different Voices
 
 Want to create character voices or different styles? Try these:
 
-### 
-
-​
-
-Different Emotions
+### Different Emotions
 
 Record the same text with different feelings:
 
@@ -235,11 +189,7 @@ Record the same text with different feelings:
 
 
 
-### 
-
-​
-
-Different Characters
+### Different Characters
 
 Create unique voices for:
 
@@ -250,11 +200,7 @@ Create unique voices for:
 
 
 
-## 
-
-​
-
-Get Help
+## Get Help
 
 Need assistance? We’re here to help:
 

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/migration/
 title: Migrate to Fish Audio - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T15:33:43.901505+00:00
+fetched_at: 2026-12-03T09:16:20.175783+00:00
 ---
 
 # Migrate to Fish Audio - Fish Audio
@@ -381,13 +381,12 @@ Building a voice agent with Pipecat or LiveKit? Fish Audio has [native integrati
 
 Model| What it is  
 ---|---  
-`fish-audio/s2.1-pro`| Production multilingual TTS with voice cloning (recommended)  
-`fish-audio/s2.1-pro-free`| Free tier of S2.1 Pro, for prototyping (no latency guarantee)  
+`fish-audio/s2.1-pro`| Production multilingual TTS with voice cloning  
 `fish-audio/s2-pro`| Expressive TTS for narration and multi-speaker content  
 `fish-audio/s1`| Multilingual TTS (deprecated; retires December 31, 2026)  
 `fish-audio/transcribe-1`| Multilingual speech-to-text with word-level timestamps  
   
-`transcribe-1` needs no language hint. The `language` field in a transcription response echoes what you sent: empty when you sent none, never a detection result (the [ElevenLabs protocol](https://docs.fish.audio/developer-guide/compat/migrate-from-elevenlabs#speech-to-text) echoes `language_code` the same way). For speaker turns, long recordings, and inline emotion cues, use `transcribe-1-pro` on the native [Speech to Text API](https://docs.fish.audio/features/speech-to-text).
+`transcribe-1` needs no language hint. The `language` field in a transcription response echoes what you sent: empty when you sent none, never a detection result (the [ElevenLabs protocol](https://docs.fish.audio/developer-guide/compat/migrate-from-elevenlabs#speech-to-text) echoes `language_code` the same way). For speaker turns, long recordings, and inline emotion cues, use `transcribe-2-pro` on the native [Speech to Text API](https://docs.fish.audio/features/speech-to-text).
 
 ## Voices
 

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/compat/migrate-from-groq/
 title: Migrate from Groq - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T15:33:44.396128+00:00
+fetched_at: 2026-12-03T09:16:23.324288+00:00
 ---
 
 # Migrate from Groq - Fish Audio
@@ -175,13 +175,13 @@ curl
     
     
     ids = [m.id for m in client.models.list().data]
-    # ["fish-audio/s2.1-pro", "fish-audio/s2.1-pro-free", ...]
+    # ["fish-audio/s2.1-pro", "fish-audio/s2-pro", ...]
     
     
     
     const models = await client.models.list();
     const ids = models.data.map(m => m.id);
-    // ["fish-audio/s2.1-pro", "fish-audio/s2.1-pro-free", ...]
+    // ["fish-audio/s2.1-pro", "fish-audio/s2-pro", ...]
     
     
     

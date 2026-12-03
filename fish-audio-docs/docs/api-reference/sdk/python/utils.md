@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/utils/
 title: Utils - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-27T17:34:39.130972+00:00
+fetched_at: 2026-12-03T09:16:17.026792+00:00
 ---
 
 # Utils - Fish Audio
@@ -32,7 +32,7 @@ Copy pageCopy page
 
 # fishaudio.utils.play
 
-Audio playback utility. Install the Python SDK first: `pip install fish-audio-sdk`.
+Audio playback utility.
 
 #### play
     
@@ -126,7 +126,7 @@ Stream audio in real-time while playing it with mpv. This function plays the aud
     from fishaudio import FishAudio, stream
     
     client = FishAudio(api_key="...")
-    audio_stream = client.tts.stream(text="Hello world")
+    audio_stream = client.tts.convert(text="Hello world")
     
     # Stream and play in real-time, get complete audio
     complete_audio = stream(audio_stream)

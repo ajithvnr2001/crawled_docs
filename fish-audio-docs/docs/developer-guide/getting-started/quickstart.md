@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/quickstart/
 title: Quick Start - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T15:33:43.734964+00:00
+fetched_at: 2026-12-03T09:16:17.130300+00:00
 ---
 
 # Quick Start - Fish Audio
@@ -64,13 +64,17 @@ Keep your API key secret! Never commit it to version control or share it publicl
 
 ## Your First TTS Request
 
-The examples on this page use the free [`s2.1-pro-free`](https://docs.fish.audio/developer-guide/models-pricing/models-overview) model, so they work on a new account before you add any API credit. Choose your preferred method to generate speech:
+Try S3 Pro for free: send `model: s3-pro-free`. It is the same model at $0 under fair-use limits, for testing, prototyping, and development. `latency: "low"` is not available on `s3-pro-free`.
+
+The examples on this page use [`s3-pro`](https://docs.fish.audio/developer-guide/models-pricing/models-overview), our recommended model. Requests are billed to your API credit: new developer accounts may receive a one-time free API credit on [Get Started](https://fish.audio/app/developers/get-started/?utm_source=docs&utm_medium=quickstart&utm_content=signup-credit), which works with every model. Otherwise, add API credit on [API Billing](https://fish.audio/app/developers/billing/) first. To try the API on a $0 balance, send `model: s3-pro-free` instead: the same model, free under fair-use limits. Choose your preferred method to generate speech:
 
   * cURL
 
   * Python
 
   * JavaScript
+
+  * Go
 
 
 
@@ -95,13 +99,16 @@ Run this [cURL](https://curl.se/) command to generate your first speech:
     curl -X POST https://api.fish.audio/v1/tts \
       -H "Authorization: Bearer $FISH_API_KEY" \
       -H "Content-Type: application/json" \
-      -H "model: s2.1-pro-free" \
+      -H "model: s3-pro" \
       -d '{
         "text": "Hello! Welcome to Fish Audio. This is my first AI-generated voice.",
         "format": "mp3"
       }' \
+      --fail \
       --output welcome.mp3
     
+
+`--fail` makes curl stop with an error instead of saving an error response as `welcome.mp3`. `returned error: 401` means the API key is missing or invalid; `402` means you have no API credit for the model. See If your first request fails.
 
 3
 
@@ -146,10 +153,10 @@ Create a Python script:
     # Initialize with your API key
     client = FishAudio()  # reads FISH_API_KEY
     
-    # Generate speech with the free model
+    # Generate speech with S3 Pro
     audio = client.tts.convert(
         text="Hello! Welcome to Fish Audio.",
-        model="s2.1-pro-free",
+        model="s3-pro",
     )
     save(audio, "welcome.mp3")
     
@@ -206,10 +213,10 @@ Create a JavaScript script:
     
     const fishAudio = new FishAudioClient({ apiKey: process.env.FISH_API_KEY });
     
-    // The second argument is the model: s2.1-pro-free is free to use
+    // The second argument is the model
     const audio = await fishAudio.textToSpeech.convert(
       { text: "Hello, world!" },
-      "s2.1-pro-free",
+      "s3-pro",
     );
     
     const buffer = Buffer.from(await new Response(audio).arrayBuffer());
@@ -248,12 +255,75 @@ The audio has been saved as `welcome.mp3`. You can play it by:
     start welcome.mp3
     
 
+1
+
+Install the SDK
+
+In a new directory, create a module and add the SDK:
+    
+    
+    go mod init first-request
+    go get github.com/fishaudio/fish-audio-go
+    
+
+2
+
+Generate speech
+
+Create `main.go`:
+    
+    
+    package main
+    
+    import (
+    	"context"
+    	"fmt"
+    	"log"
+    	"os"
+    
+    	fishaudio "github.com/fishaudio/fish-audio-go"
+    )
+    
+    func main() {
+    	client := fishaudio.NewClient() // reads FISH_API_KEY
+    	defer client.Close()
+    
+    	// Generate speech with S3 Pro
+    	audio, err := client.TTS.Convert(context.Background(), &fishaudio.ConvertParams{
+    		Text:  "Hello! Welcome to Fish Audio.",
+    		Model: "s3-pro",
+    	})
+    	if err != nil {
+    		log.Fatal(err) // for example a 401 (API key) or 402 (no API credit)
+    	}
+    
+    	if err := os.WriteFile("welcome.mp3", audio, 0o644); err != nil {
+    		log.Fatal(err)
+    	}
+    	fmt.Println("✓ Audio saved to welcome.mp3")
+    }
+    
+
+3
+
+Run the program
+    
+    
+    go run .
+    
+
+4
+
+Play your audio
+
+The audio has been saved as `welcome.mp3`. Open it in any media player, or use the commands in the cURL tab.
+
 ## If your first request fails
 
 Status| Likely cause| Fix  
 ---|---|---  
 `401`| Invalid or missing API key| Check `FISH_API_KEY` and your key on [API Keys](https://fish.audio/app/api-keys).  
-`402`| No API credit for the model you called| On a $0 balance, use the model `s2.1-pro-free`. For paid models, add API credit on [API Billing](https://fish.audio/app/developers/billing/).  
+`402`| No API credit for the model you called| On a $0 balance, use the model `s3-pro-free`. For paid models, add API credit on [API Billing](https://fish.audio/app/developers/billing/). New developer accounts may receive a one-time free API credit on [Get Started](https://fish.audio/app/developers/get-started/?utm_source=docs&utm_medium=quickstart&utm_content=signup-credit), which works with every model.  
 `400`| Bad `reference_id` / parameters| Verify the voice id; read the error `message`.  
 `429`| Rate limit| Wait and retry with backoff.  
   
@@ -297,12 +367,13 @@ Then generate speech with your chosen voice:
     curl -X POST https://api.fish.audio/v1/tts \
       -H "Authorization: Bearer $FISH_API_KEY" \
       -H "Content-Type: application/json" \
-      -H "model: s2.1-pro-free" \
+      -H "model: s3-pro" \
       -d '{
         "text": "This is a custom voice from Fish Audio! You can explore hundreds of different voices on the platform, or even create your own.",
         "reference_id": "'"$REFERENCE_ID"'",
         "format": "mp3"
       }' \
+      --fail \
       --output custom_voice.mp3
     
     
@@ -317,7 +388,7 @@ Then generate speech with your chosen voice:
     audio = client.tts.convert(
         text="This is a custom voice from Fish Audio! You can explore hundreds of different voices on the platform, or even create your own.",
         reference_id=os.environ.get("REFERENCE_ID"),
-        model="s2.1-pro-free",
+        model="s3-pro",
     )
     save(audio, "custom_voice.mp3")
     
@@ -333,7 +404,7 @@ Then generate speech with your chosen voice:
         text: "This is a custom voice from Fish Audio! You can explore hundreds of different voices on the platform, or even create your own.",
         reference_id: process.env.REFERENCE_ID,
       },
-      "s2.1-pro-free",
+      "s3-pro",
     );
     
     const buffer = Buffer.from(await new Response(audio).arrayBuffer());
@@ -349,7 +420,7 @@ Need help? Check out these resources:
   * [API Reference](https://docs.fish.audio/api-reference/introduction) \- Complete API documentation
   * [Create a Voice Clone](https://docs.fish.audio/api-reference/endpoint/model/create-model) \- Create a voice clone model
   * [Generate Speech](https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech) \- Generate realistic speech
-  * [Real-time Streaming](https://docs.fish.audio/features/realtime-streaming) \- WebSocket for real-time streaming
+  * [Real-time Streaming](https://docs.fish.audio/features/text-to-speech/realtime) \- WebSocket for real-time streaming
   * [Discord Community](https://discord.com/invite/dF9Db2Tt3Y) \- Get help from the community
   * [Support Email](mailto:support@fish.audio) \- Contact our support team
 

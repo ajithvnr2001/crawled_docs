@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/exceptions/
 title: Exceptions - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-27T17:34:39.718930+00:00
+fetched_at: 2026-12-03T09:16:18.192894+00:00
 ---
 
 # Exceptions - Fish Audio
@@ -54,7 +54,14 @@ Base exception for all Fish Audio SDK errors.
     class APIError(FishAudioError)
     
 
-Raised when the API returns an error response.
+Raised when the API returns an error response. **Attributes** :
+
+  * `status` \- HTTP status code
+  * `message` \- Error message from the response, or the HTTP reason phrase for a refused WebSocket handshake
+  * `body` \- Response body, if it was read
+  * `headers` \- Headers of the error response (empty if there are none)
+
+
 
 ## AuthenticationError Objects
     

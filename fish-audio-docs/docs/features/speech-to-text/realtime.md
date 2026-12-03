@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/speech-to-text/realtime/
 title: Realtime Speech to Text - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-27T17:34:39.960746+00:00
+fetched_at: 2026-12-03T09:16:19.624029+00:00
 ---
 
 # Realtime Speech to Text - Fish Audio
@@ -14,6 +14,7 @@ fetched_at: 2026-11-27T17:34:39.960746+00:00
 Back to top
 
   * When to use it
+  * Models
   * Quick start
   * How a session works
   * Smart Turn Detection
@@ -41,13 +42,11 @@ Speech to Text
 
 Copy pageCopy page
 
-Transcribe live audio turn by turn with transcribe-stream-1: turn detection that knows when the user has finished, backchannel and background awareness, and conversation context
+Transcribe live audio turn by turn with transcribe-stream-1 or transcribe-stream-2: turn detection that knows when the user has finished, backchannel and background awareness, and conversation context
 
 Copy pageCopy page
 
 Stream live audio over a WebSocket and get the transcript turn by turn while people speak. `transcribe-stream-1` does more than transcribe: it decides when the user has finished their turn, usually tells the user talking to your app apart from background sound, and notices when a “mm-hm” is only an acknowledgement. This helps your voice agent decide when to answer, when to keep talking and when to stop. Connect to `wss://api.fish.audio/v1/asr/realtime`, send audio as you capture it, and read the events the server sends back.
-
-`transcribe-stream-1` is in preview.
 
 ## API reference
 
@@ -83,13 +82,22 @@ To transcribe a recording you already have, use [`POST /v1/asr`](https://docs.fi
 
 | Realtime (`/v1/asr/realtime`)| File (`POST /v1/asr`)  
 ---|---|---  
-Model| `transcribe-stream-1` (Preview)| `transcribe-1-pro`  
+Model| `transcribe-stream-1`| `transcribe-1-pro`  
 Input| Live 16-bit PCM over a WebSocket| A complete audio file (WAV, MP3, Opus, and more)  
 Output| Events per turn: drafts, turn signals and the final transcript| One transcript, with optional timestamps and speaker turns  
 Turn detection| Yes| No  
 Session length| Up to 60 minutes| Recordings up to 60 minutes  
   
 The realtime endpoints of the [compatible APIs](https://docs.fish.audio/developer-guide/compat/capabilities) are separate from this endpoint. They use manual commit and have no server-side turn detection.
+
+## Models
+
+Two models serve this endpoint, with the same turn detection, messages, and limits. Choose one with the `model` header when you connect.
+
+  * **`transcribe-stream-1`** : the default. A connection without the `model` header, or with any other value, uses it.
+  * **`transcribe-stream-2`** : send `model: transcribe-stream-2`, written exactly. It also takes `results.text_format` in `config`: `"written"` (the default) for digits and symbols, or `"spoken"` for words, the way they were said. `transcribe-stream-1` refuses a `config` that sends `text_format`, with `invalid_config`. `transcribe-stream-2` also takes `results.primary_speaker` (`true` transcribes the person speaking to your agent and leaves out background voices) and `language_hints` (the languages you expect, such as `["en"]`).
+
+`session_started.config.model` names the model that serves the session.
 
 ## Quick start
 
@@ -234,7 +242,7 @@ A session lasts up to 60 minutes and a turn up to 60 seconds. Each open connecti
 
 ### Pricing
 
-`transcribe-stream-1` costs $0.36 per hour, billed per second of session duration as its own line item, Realtime ASR. See [ASR pricing](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#automatic-speech-recognition-asr-models).
+`transcribe-stream-2` costs $0.26 per session hour, with a launch price of $0.12 per session hour through December 31, 2026. `transcribe-stream-1` costs $0.36 per session hour. Both are billed per second of session duration as their own line item, Realtime ASR. See [ASR pricing](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#automatic-speech-recognition-asr-models).
 
 ## Going further
 

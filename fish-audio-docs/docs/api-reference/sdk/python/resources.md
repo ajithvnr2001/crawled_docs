@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/resources/
 title: Resources - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-27T17:34:39.660921+00:00
+fetched_at: 2026-12-03T09:16:18.453586+00:00
 ---
 
 # Resources - Fish Audio
@@ -26,13 +26,6 @@ Back to top
     * create
     * update
     * delete
-  * fishaudio.resources.account
-  * AccountClient Objects
-    * get_credits
-    * get_package
-  * AsyncAccountClient Objects
-    * get_credits
-    * get_package
   * fishaudio.resources.tts
   * TTSClient Objects
     * stream
@@ -49,6 +42,13 @@ Back to top
   * fishaudio.resources.realtime
     * iter_websocket_audio
     * aiter_websocket_audio
+  * fishaudio.resources.account
+  * AccountClient Objects
+    * get_credits
+    * get_package
+  * AsyncAccountClient Objects
+    * get_credits
+    * get_package
   * fishaudio.resources.asr
   * ASRClient Objects
     * transcribe
@@ -60,7 +60,10 @@ Back to top
     * encode_config
     * encode_message
     * decode_event
+  * _Link Objects
+    * close
   * ASRRealtimeStream Objects
+    * headers
     * close
     * send
     * finalize
@@ -69,6 +72,7 @@ Back to top
     * configure
     * keepalive
   * AsyncASRRealtimeStream Objects
+    * headers
     * aclose
     * send
     * finalize
@@ -89,7 +93,7 @@ Copy pageCopy page
 
 # fishaudio.resources.voices
 
-Voice management namespace client. Install the Python SDK first: `pip install fish-audio-sdk`.
+Voice management namespace client.
 
 ## VoicesClient Objects
     
@@ -345,6 +349,597 @@ Update voice metadata (async). See sync version for details.
 
 Delete a voice (async). See sync version for details.
 
+# fishaudio.resources.tts
+
+TTS (Text-to-Speech) namespace client.
+
+## TTSClient Objects
+    
+    
+    class TTSClient()
+    
+
+Synchronous TTS operations.
+
+#### stream
+    
+    
+    def stream(*,
+               text: str,
+               reference_id: Optional[str] = None,
+               references: Optional[list[ReferenceAudio]] = None,
+               format: Optional[AudioFormat] = None,
+               latency: Optional[LatencyMode] = None,
+               speed: Optional[float] = None,
+               config: TTSConfig = TTSConfig(),
+               model: Union[Model, str] = "s3-pro",
+               request_options: Optional[RequestOptions] = None) -> AudioStream
+    
+
+Stream text-to-speech audio chunks. **Arguments** :
+
+  * `text` \- Text to synthesize
+  * `reference_id` \- Voice reference ID (overrides config.reference_id if provided)
+  * `references` \- Reference audio samples (overrides config.references if provided)
+  * `format` \- Audio format - “mp3”, “wav”, “pcm”, or “opus” (overrides config.format if provided)
+  * `latency` \- Latency mode - “normal”, “balanced” or “low” (overrides config.latency if provided)
+  * `speed` \- Speech speed multiplier, e.g. 1.5 for 1.5x speed (overrides config.prosody.speed if provided)
+  * `config` \- TTS configuration (audio settings, voice, model parameters)
+  * `model` \- TTS model to use. Deprecated models (“s1”, which will be retired on December 31, 2026, and “speech-1.5”/“speech-1.6”) emit a FutureWarning.
+  * `request_options` \- Request-level overrides
+
+**Returns** : AudioStream object that can be iterated for audio chunks **Example** :
+    
+    
+    from fishaudio import FishAudio
+    
+    client = FishAudio(api_key="...")
+    
+    # Stream and process chunks
+    for chunk in client.tts.stream(text="Hello world"):
+        process_audio_chunk(chunk)
+    
+    # Or collect all at once
+    audio = client.tts.stream(text="Hello world").collect()
+    
+
+#### convert
+    
+    
+    def convert(*,
+                text: str,
+                reference_id: Optional[str] = None,
+                references: Optional[list[ReferenceAudio]] = None,
+                format: Optional[AudioFormat] = None,
+                latency: Optional[LatencyMode] = None,
+                speed: Optional[float] = None,
+                config: TTSConfig = TTSConfig(),
+                model: Union[Model, str] = "s3-pro",
+                request_options: Optional[RequestOptions] = None) -> bytes
+    
+
+Convert text to speech and return complete audio as bytes. This is a convenience method that streams all audio chunks and combines them. For chunk-by-chunk processing, use stream() instead. **Arguments** :
+
+  * `text` \- Text to synthesize
+  * `reference_id` \- Voice reference ID (overrides config.reference_id if provided)
+  * `references` \- Reference audio samples (overrides config.references if provided)
+  * `format` \- Audio format - “mp3”, “wav”, “pcm”, or “opus” (overrides config.format if provided)
+  * `latency` \- Latency mode - “normal”, “balanced” or “low” (overrides config.latency if provided)
+  * `speed` \- Speech speed multiplier, e.g. 1.5 for 1.5x speed (overrides config.prosody.speed if provided)
+  * `config` \- TTS configuration (audio settings, voice, model parameters)
+  * `model` \- TTS model to use. Deprecated models (“s1”, which will be retired on December 31, 2026, and “speech-1.5”/“speech-1.6”) emit a FutureWarning.
+  * `request_options` \- Request-level overrides
+
+**Returns** : Complete audio as bytes **Example** :
+    
+    
+    from fishaudio import FishAudio
+    from fishaudio.utils import play, save
+    
+    client = FishAudio(api_key="...")
+    
+    # Get complete audio
+    audio = client.tts.convert(text="Hello world")
+    
+    # Play it
+    play(audio)
+    
+    # Or save it
+    save(audio, "output.mp3")
+    
+
+#### stream_with_timestamps
+    
+    
+    def stream_with_timestamps(
+            *,
+            text: str,
+            reference_id: Optional[str] = None,
+            references: Optional[list[ReferenceAudio]] = None,
+            format: Optional[AudioFormat] = None,
+            latency: Optional[LatencyMode] = None,
+            speed: Optional[float] = None,
+            config: TTSConfig = TTSConfig(),
+            model: Union[Model, str] = "s3-pro",
+            request_options: Optional[RequestOptions] = None
+    ) -> TTSTimestampStream
+    
+
+Stream text-to-speech audio together with word-level timestamps. Each event carries the next audio bytes and the newest timing snapshot. The returned stream keeps the timings up to date in `stream.segments`. **Arguments** :
+
+  * `text` \- Text to synthesize
+  * `reference_id` \- Voice reference ID (overrides config.reference_id if provided)
+  * `references` \- Reference audio samples (overrides config.references if provided)
+  * `format` \- Audio format - “mp3”, “wav”, “pcm”, or “opus” (overrides config.format if provided). “opus” is the best fit for playing audio while it streams; “wav” and “pcm” are uncompressed, which keeps sample positions exact.
+  * `latency` \- Latency mode - “normal”, “balanced” or “low” (overrides config.latency if provided)
+  * `speed` \- Speech speed multiplier, e.g. 1.5 for 1.5x speed (overrides config.prosody.speed if provided)
+  * `config` \- TTS configuration (audio settings, voice, model parameters)
+  * `model` \- TTS model to use. Deprecated models (“s1”, which will be retired on December 31, 2026, and “speech-1.5”/“speech-1.6”) emit a FutureWarning.
+  * `request_options` \- Request-level overrides
+
+**Returns** : TTSTimestampStream that yields TTSTimestampEvent objects **Example** :
+    
+    
+    from fishaudio import FishAudio
+    
+    client = FishAudio(api_key="...")
+    
+    with client.tts.stream_with_timestamps(text="Hello world") as stream:
+        for event in stream:
+            player.write(event.audio)
+            show_captions(stream.segments)  # timings received so far
+    
+    # Or collect the audio and final timings at once
+    result = client.tts.stream_with_timestamps(text="Hello world").collect()
+    
+
+#### convert_with_timestamps
+    
+    
+    def convert_with_timestamps(
+            *,
+            text: str,
+            reference_id: Optional[str] = None,
+            references: Optional[list[ReferenceAudio]] = None,
+            format: Optional[AudioFormat] = None,
+            latency: Optional[LatencyMode] = None,
+            speed: Optional[float] = None,
+            config: TTSConfig = TTSConfig(),
+            model: Union[Model, str] = "s3-pro",
+            request_options: Optional[RequestOptions] = None
+    ) -> TTSTimestampResult
+    
+
+Convert text to speech and return the audio with word-level timestamps. This is a convenience method that reads the whole stream. To use audio and timings while they arrive, use stream_with_timestamps() instead. **Arguments** :
+
+  * `text` \- Text to synthesize
+  * `reference_id` \- Voice reference ID (overrides config.reference_id if provided)
+  * `references` \- Reference audio samples (overrides config.references if provided)
+  * `format` \- Audio format - “mp3”, “wav”, “pcm”, or “opus” (overrides config.format if provided). “opus” is the best fit for playing audio while it streams; “wav” and “pcm” are uncompressed, which keeps sample positions exact.
+  * `latency` \- Latency mode - “normal”, “balanced” or “low” (overrides config.latency if provided)
+  * `speed` \- Speech speed multiplier, e.g. 1.5 for 1.5x speed (overrides config.prosody.speed if provided)
+  * `config` \- TTS configuration (audio settings, voice, model parameters)
+  * `model` \- TTS model to use. Deprecated models (“s1”, which will be retired on December 31, 2026, and “speech-1.5”/“speech-1.6”) emit a FutureWarning.
+  * `request_options` \- Request-level overrides
+
+**Returns** : TTSTimestampResult with the complete audio, the timing of each word in seconds from the start of the audio, and the audio duration. When the API has no timings for the text (for example text without words), `segments` is empty and `duration` is None. **Example** :
+    
+    
+    from fishaudio import FishAudio
+    from fishaudio.utils import save
+    
+    client = FishAudio(api_key="...")
+    
+    result = client.tts.convert_with_timestamps(text="Hello world")
+    save(result.audio, "output.mp3")
+    
+    for segment in result.segments:
+        print(f"{segment.start:.2f}-{segment.end:.2f} {segment.text}")
+    
+
+#### stream_websocket
+    
+    
+    @_warns_when_called
+    def stream_websocket(
+            text_stream: Iterable[Union[str, TextEvent, FlushEvent]],
+            *,
+            reference_id: Optional[str] = None,
+            references: Optional[list[ReferenceAudio]] = None,
+            format: Optional[AudioFormat] = None,
+            latency: Optional[LatencyMode] = None,
+            speed: Optional[float] = None,
+            config: TTSConfig = TTSConfig(),
+            model: Union[Model, str] = "s3-pro",
+            max_workers: int = 10,
+            ws_options: Optional[WebSocketOptions] = None) -> Iterator[bytes]
+    
+
+Stream text and receive audio in real-time via WebSocket. Perfect for conversational AI, live captioning, and streaming applications. **Arguments** :
+
+  * `text_stream` \- Iterator of text chunks to stream
+  * `reference_id` \- Voice reference ID (overrides config.reference_id if provided)
+  * `references` \- Reference audio samples (overrides config.references if provided)
+  * `format` \- Audio format - “mp3”, “wav”, “pcm”, or “opus” (overrides config.format if provided)
+  * `latency` \- Latency mode - “normal”, “balanced” or “low” (overrides config.latency if provided)
+  * `speed` \- Speech speed multiplier, e.g. 1.5 for 1.5x speed (overrides config.prosody.speed if provided)
+  * `config` \- TTS configuration (audio settings, voice, model parameters)
+  * `model` \- TTS model to use. Deprecated models (“s1”, which will be retired on December 31, 2026, and “speech-1.5”/“speech-1.6”) emit a FutureWarning.
+  * `max_workers` \- ThreadPoolExecutor workers for concurrent sender
+  * `ws_options` \- WebSocket connection options for configuring timeouts, message size limits, etc. Useful for long-running generations that may exceed default timeout values. See WebSocketOptions class for available parameters.
+
+**Returns** : Iterator of audio bytes **Example** :
+    
+    
+    from fishaudio import FishAudio, TTSConfig, ReferenceAudio, WebSocketOptions
+    
+    client = FishAudio(api_key="...")
+    
+    def text_generator():
+        yield "Hello, "
+        yield "this is "
+        yield "streaming text!"
+    
+    # Simple usage with defaults
+    with open("output.mp3", "wb") as f:
+        for audio_chunk in client.tts.stream_websocket(text_generator()):
+            f.write(audio_chunk)
+    
+    # With format and speed parameters
+    with open("output.wav", "wb") as f:
+        for audio_chunk in client.tts.stream_websocket(
+            text_generator(),
+            format="wav",
+            speed=1.3
+        ):
+            f.write(audio_chunk)
+    
+    # With reference_id parameter
+    with open("output.mp3", "wb") as f:
+        for audio_chunk in client.tts.stream_websocket(text_generator(), reference_id="your_model_id"):
+            f.write(audio_chunk)
+    
+    # With references parameter
+    with open("output.mp3", "wb") as f:
+        for audio_chunk in client.tts.stream_websocket(
+            text_generator(),
+            references=[ReferenceAudio(audio=audio_bytes, text="sample")]
+        ):
+            f.write(audio_chunk)
+    
+    # With WebSocket options for long-running generations
+    # Useful if you're generating very long responses that may take >20 seconds
+    ws_options = WebSocketOptions(keepalive_ping_timeout_seconds=60.0)
+    with open("output.mp3", "wb") as f:
+        for audio_chunk in client.tts.stream_websocket(
+            text_generator(),
+            ws_options=ws_options
+        ):
+            f.write(audio_chunk)
+    
+    # Parameters override config values
+    config = TTSConfig(format="mp3", latency="balanced")
+    with open("output.wav", "wb") as f:
+        for audio_chunk in client.tts.stream_websocket(
+            text_generator(),
+            format="wav",  # Parameter wins
+            config=config
+        ):
+            f.write(audio_chunk)
+    
+
+## AsyncTTSClient Objects
+    
+    
+    class AsyncTTSClient()
+    
+
+Asynchronous TTS operations.
+
+#### stream
+    
+    
+    async def stream(
+            *,
+            text: str,
+            reference_id: Optional[str] = None,
+            references: Optional[list[ReferenceAudio]] = None,
+            format: Optional[AudioFormat] = None,
+            latency: Optional[LatencyMode] = None,
+            speed: Optional[float] = None,
+            config: TTSConfig = TTSConfig(),
+            model: Union[Model, str] = "s3-pro",
+            request_options: Optional[RequestOptions] = None) -> AsyncAudioStream
+    
+
+Stream text-to-speech audio chunks (async). **Arguments** :
+
+  * `text` \- Text to synthesize
+  * `reference_id` \- Voice reference ID (overrides config.reference_id if provided)
+  * `references` \- Reference audio samples (overrides config.references if provided)
+  * `format` \- Audio format - “mp3”, “wav”, “pcm”, or “opus” (overrides config.format if provided)
+  * `latency` \- Latency mode - “normal”, “balanced” or “low” (overrides config.latency if provided)
+  * `speed` \- Speech speed multiplier, e.g. 1.5 for 1.5x speed (overrides config.prosody.speed if provided)
+  * `config` \- TTS configuration (audio settings, voice, model parameters)
+  * `model` \- TTS model to use. Deprecated models (“s1”, which will be retired on December 31, 2026, and “speech-1.5”/“speech-1.6”) emit a FutureWarning.
+  * `request_options` \- Request-level overrides
+
+**Returns** : AsyncAudioStream object that can be iterated for audio chunks **Example** :
+    
+    
+    from fishaudio import AsyncFishAudio
+    
+    client = AsyncFishAudio(api_key="...")
+    
+    # Stream and process chunks
+    async for chunk in await client.tts.stream(text="Hello world"):
+        await process_audio_chunk(chunk)
+    
+    # Or collect all at once
+    stream = await client.tts.stream(text="Hello world")
+    audio = await stream.collect()
+    
+
+#### convert
+    
+    
+    async def convert(*,
+                      text: str,
+                      reference_id: Optional[str] = None,
+                      references: Optional[list[ReferenceAudio]] = None,
+                      format: Optional[AudioFormat] = None,
+                      latency: Optional[LatencyMode] = None,
+                      speed: Optional[float] = None,
+                      config: TTSConfig = TTSConfig(),
+                      model: Union[Model, str] = "s3-pro",
+                      request_options: Optional[RequestOptions] = None) -> bytes
+    
+
+Convert text to speech and return complete audio as bytes (async). This is a convenience method that streams all audio chunks and combines them. For chunk-by-chunk processing, use stream() instead. **Arguments** :
+
+  * `text` \- Text to synthesize
+  * `reference_id` \- Voice reference ID (overrides config.reference_id if provided)
+  * `references` \- Reference audio samples (overrides config.references if provided)
+  * `format` \- Audio format - “mp3”, “wav”, “pcm”, or “opus” (overrides config.format if provided)
+  * `latency` \- Latency mode - “normal”, “balanced” or “low” (overrides config.latency if provided)
+  * `speed` \- Speech speed multiplier, e.g. 1.5 for 1.5x speed (overrides config.prosody.speed if provided)
+  * `config` \- TTS configuration (audio settings, voice, model parameters)
+  * `model` \- TTS model to use. Deprecated models (“s1”, which will be retired on December 31, 2026, and “speech-1.5”/“speech-1.6”) emit a FutureWarning.
+  * `request_options` \- Request-level overrides
+
+**Returns** : Complete audio as bytes **Example** :
+    
+    
+    from fishaudio import AsyncFishAudio
+    from fishaudio.utils import play, save
+    
+    client = AsyncFishAudio(api_key="...")
+    
+    # Get complete audio
+    audio = await client.tts.convert(text="Hello world")
+    
+    # Play it
+    play(audio)
+    
+    # Or save it
+    save(audio, "output.mp3")
+    
+
+#### stream_with_timestamps
+    
+    
+    async def stream_with_timestamps(
+        *,
+        text: str,
+        reference_id: Optional[str] = None,
+        references: Optional[list[ReferenceAudio]] = None,
+        format: Optional[AudioFormat] = None,
+        latency: Optional[LatencyMode] = None,
+        speed: Optional[float] = None,
+        config: TTSConfig = TTSConfig(),
+        model: Union[Model, str] = "s3-pro",
+        request_options: Optional[RequestOptions] = None
+    ) -> AsyncTTSTimestampStream
+    
+
+Stream text-to-speech audio together with word-level timestamps (async). Each event carries the next audio bytes and the newest timing snapshot. The returned stream keeps the timings up to date in `stream.segments`. **Arguments** :
+
+  * `text` \- Text to synthesize
+  * `reference_id` \- Voice reference ID (overrides config.reference_id if provided)
+  * `references` \- Reference audio samples (overrides config.references if provided)
+  * `format` \- Audio format - “mp3”, “wav”, “pcm”, or “opus” (overrides config.format if provided). “opus” is the best fit for playing audio while it streams; “wav” and “pcm” are uncompressed, which keeps sample positions exact.
+  * `latency` \- Latency mode - “normal”, “balanced” or “low” (overrides config.latency if provided)
+  * `speed` \- Speech speed multiplier, e.g. 1.5 for 1.5x speed (overrides config.prosody.speed if provided)
+  * `config` \- TTS configuration (audio settings, voice, model parameters)
+  * `model` \- TTS model to use. Deprecated models (“s1”, which will be retired on December 31, 2026, and “speech-1.5”/“speech-1.6”) emit a FutureWarning.
+  * `request_options` \- Request-level overrides
+
+**Returns** : AsyncTTSTimestampStream that yields TTSTimestampEvent objects **Example** :
+    
+    
+    from fishaudio import AsyncFishAudio
+    
+    client = AsyncFishAudio(api_key="...")
+    
+    async with await client.tts.stream_with_timestamps(text="Hello world") as stream:
+        async for event in stream:
+            await player.write(event.audio)
+            show_captions(stream.segments)  # timings received so far
+    
+    # Or collect the audio and final timings at once
+    stream = await client.tts.stream_with_timestamps(text="Hello world")
+    result = await stream.collect()
+    
+
+#### convert_with_timestamps
+    
+    
+    async def convert_with_timestamps(
+            *,
+            text: str,
+            reference_id: Optional[str] = None,
+            references: Optional[list[ReferenceAudio]] = None,
+            format: Optional[AudioFormat] = None,
+            latency: Optional[LatencyMode] = None,
+            speed: Optional[float] = None,
+            config: TTSConfig = TTSConfig(),
+            model: Union[Model, str] = "s3-pro",
+            request_options: Optional[RequestOptions] = None
+    ) -> TTSTimestampResult
+    
+
+Convert text to speech and return the audio with word-level timestamps (async). This is a convenience method that reads the whole stream. To use audio and timings while they arrive, use stream_with_timestamps() instead. **Arguments** :
+
+  * `text` \- Text to synthesize
+  * `reference_id` \- Voice reference ID (overrides config.reference_id if provided)
+  * `references` \- Reference audio samples (overrides config.references if provided)
+  * `format` \- Audio format - “mp3”, “wav”, “pcm”, or “opus” (overrides config.format if provided). “opus” is the best fit for playing audio while it streams; “wav” and “pcm” are uncompressed, which keeps sample positions exact.
+  * `latency` \- Latency mode - “normal”, “balanced” or “low” (overrides config.latency if provided)
+  * `speed` \- Speech speed multiplier, e.g. 1.5 for 1.5x speed (overrides config.prosody.speed if provided)
+  * `config` \- TTS configuration (audio settings, voice, model parameters)
+  * `model` \- TTS model to use. Deprecated models (“s1”, which will be retired on December 31, 2026, and “speech-1.5”/“speech-1.6”) emit a FutureWarning.
+  * `request_options` \- Request-level overrides
+
+**Returns** : TTSTimestampResult with the complete audio, the timing of each word in seconds from the start of the audio, and the audio duration. When the API has no timings for the text (for example text without words), `segments` is empty and `duration` is None. **Example** :
+    
+    
+    from fishaudio import AsyncFishAudio
+    from fishaudio.utils import save
+    
+    client = AsyncFishAudio(api_key="...")
+    
+    result = await client.tts.convert_with_timestamps(text="Hello world")
+    save(result.audio, "output.mp3")
+    
+    for segment in result.segments:
+        print(f"{segment.start:.2f}-{segment.end:.2f} {segment.text}")
+    
+
+#### stream_websocket
+    
+    
+    @_warns_when_called
+    async def stream_websocket(text_stream: AsyncIterable[Union[str, TextEvent,
+                                                                FlushEvent]],
+                               *,
+                               reference_id: Optional[str] = None,
+                               references: Optional[list[ReferenceAudio]] = None,
+                               format: Optional[AudioFormat] = None,
+                               latency: Optional[LatencyMode] = None,
+                               speed: Optional[float] = None,
+                               config: TTSConfig = TTSConfig(),
+                               model: Union[Model, str] = "s3-pro",
+                               ws_options: Optional[WebSocketOptions] = None)
+    
+
+Stream text and receive audio in real-time via WebSocket (async). Perfect for conversational AI, live captioning, and streaming applications. **Arguments** :
+
+  * `text_stream` \- Async iterator of text chunks to stream
+  * `reference_id` \- Voice reference ID (overrides config.reference_id if provided)
+  * `references` \- Reference audio samples (overrides config.references if provided)
+  * `format` \- Audio format - “mp3”, “wav”, “pcm”, or “opus” (overrides config.format if provided)
+  * `latency` \- Latency mode - “normal”, “balanced” or “low” (overrides config.latency if provided)
+  * `speed` \- Speech speed multiplier, e.g. 1.5 for 1.5x speed (overrides config.prosody.speed if provided)
+  * `config` \- TTS configuration (audio settings, voice, model parameters)
+  * `model` \- TTS model to use. Deprecated models (“s1”, which will be retired on December 31, 2026, and “speech-1.5”/“speech-1.6”) emit a FutureWarning.
+  * `ws_options` \- WebSocket connection options for configuring timeouts, message size limits, etc. Useful for long-running generations that may exceed default timeout values. See WebSocketOptions class for available parameters.
+
+**Returns** : Async iterator of audio bytes **Example** :
+    
+    
+    from fishaudio import AsyncFishAudio, TTSConfig, ReferenceAudio, WebSocketOptions
+    
+    client = AsyncFishAudio(api_key="...")
+    
+    async def text_generator():
+        yield "Hello, "
+        yield "this is "
+        yield "async streaming!"
+    
+    # Simple usage with defaults
+    async with aiofiles.open("output.mp3", "wb") as f:
+        async for audio_chunk in client.tts.stream_websocket(text_generator()):
+            await f.write(audio_chunk)
+    
+    # With format and speed parameters
+    async with aiofiles.open("output.wav", "wb") as f:
+        async for audio_chunk in client.tts.stream_websocket(
+            text_generator(),
+            format="wav",
+            speed=1.3
+        ):
+            await f.write(audio_chunk)
+    
+    # With reference_id parameter
+    async with aiofiles.open("output.mp3", "wb") as f:
+        async for audio_chunk in client.tts.stream_websocket(text_generator(), reference_id="your_model_id"):
+            await f.write(audio_chunk)
+    
+    # With references parameter
+    async with aiofiles.open("output.mp3", "wb") as f:
+        async for audio_chunk in client.tts.stream_websocket(
+            text_generator(),
+            references=[ReferenceAudio(audio=audio_bytes, text="sample")]
+        ):
+            await f.write(audio_chunk)
+    
+    # With WebSocket options for long-running generations
+    # Useful if you're generating very long responses that may take >20 seconds
+    ws_options = WebSocketOptions(keepalive_ping_timeout_seconds=60.0)
+    async with aiofiles.open("output.mp3", "wb") as f:
+        async for audio_chunk in client.tts.stream_websocket(
+            text_generator(),
+            ws_options=ws_options
+        ):
+            await f.write(audio_chunk)
+    
+    # Parameters override config values
+    config = TTSConfig(format="mp3", latency="balanced")
+    async with aiofiles.open("output.wav", "wb") as f:
+        async for audio_chunk in client.tts.stream_websocket(
+            text_generator(),
+            format="wav",  # Parameter wins
+            config=config
+        ):
+            await f.write(audio_chunk)
+    
+
+# fishaudio.resources.realtime
+
+Real-time WebSocket streaming helpers.
+
+#### iter_websocket_audio
+    
+    
+    def iter_websocket_audio(ws) -> Iterator[bytes]
+    
+
+Process WebSocket audio messages (sync). Receives messages from WebSocket, yields audio chunks, handles errors. Unknown events are ignored and iteration continues. **Arguments** :
+
+  * `ws` \- WebSocket connection from httpx_ws.connect_ws
+
+**Yields** : Audio bytes **Raises** :
+
+  * `WebSocketError` \- On disconnect or error finish event
+
+
+
+#### aiter_websocket_audio
+    
+    
+    async def aiter_websocket_audio(ws) -> AsyncIterator[bytes]
+    
+
+Process WebSocket audio messages (async). Receives messages from WebSocket, yields audio chunks, handles errors. Unknown events are ignored and iteration continues. **Arguments** :
+
+  * `ws` \- WebSocket connection from httpx_ws.aconnect_ws
+
+**Yields** : Audio bytes **Raises** :
+
+  * `WebSocketError` \- On disconnect or error finish event
+
+
+
 # fishaudio.resources.account
 
 Account namespace client for billing and credits.
@@ -457,595 +1052,6 @@ Get package information (async). **Arguments** :
     print(f"Balance: {package.balance}/{package.total}")
     
 
-# fishaudio.resources.tts
-
-TTS (Text-to-Speech) namespace client.
-
-## TTSClient Objects
-    
-    
-    class TTSClient()
-    
-
-Synchronous TTS operations.
-
-#### stream
-    
-    
-    def stream(*,
-               text: str,
-               reference_id: Optional[str] = None,
-               references: Optional[list[ReferenceAudio]] = None,
-               format: Optional[AudioFormat] = None,
-               latency: Optional[LatencyMode] = None,
-               speed: Optional[float] = None,
-               config: TTSConfig = TTSConfig(),
-               model: Union[Model, str] = "s2.1-pro",
-               request_options: Optional[RequestOptions] = None) -> AudioStream
-    
-
-Stream text-to-speech audio chunks. **Arguments** :
-
-  * `text` \- Text to synthesize
-  * `reference_id` \- Voice reference ID (overrides config.reference_id if provided)
-  * `references` \- Reference audio samples (overrides config.references if provided)
-  * `format` \- Audio format - “mp3”, “wav”, “pcm”, or “opus” (overrides config.format if provided)
-  * `latency` \- Latency mode - “normal” or “balanced” (overrides config.latency if provided)
-  * `speed` \- Speech speed multiplier, e.g. 1.5 for 1.5x speed (overrides config.prosody.speed if provided)
-  * `config` \- TTS configuration (audio settings, voice, model parameters)
-  * `model` \- TTS model to use
-  * `request_options` \- Request-level overrides
-
-**Returns** : AudioStream object that can be iterated for audio chunks **Example** :
-    
-    
-    from fishaudio import FishAudio
-    
-    client = FishAudio(api_key="...")
-    
-    # Stream and process chunks
-    for chunk in client.tts.stream(text="Hello world"):
-        process_audio_chunk(chunk)
-    
-    # Or collect all at once
-    audio = client.tts.stream(text="Hello world").collect()
-    
-
-#### convert
-    
-    
-    def convert(*,
-                text: str,
-                reference_id: Optional[str] = None,
-                references: Optional[list[ReferenceAudio]] = None,
-                format: Optional[AudioFormat] = None,
-                latency: Optional[LatencyMode] = None,
-                speed: Optional[float] = None,
-                config: TTSConfig = TTSConfig(),
-                model: Union[Model, str] = "s2.1-pro",
-                request_options: Optional[RequestOptions] = None) -> bytes
-    
-
-Convert text to speech and return complete audio as bytes. This is a convenience method that streams all audio chunks and combines them. For chunk-by-chunk processing, use stream() instead. **Arguments** :
-
-  * `text` \- Text to synthesize
-  * `reference_id` \- Voice reference ID (overrides config.reference_id if provided)
-  * `references` \- Reference audio samples (overrides config.references if provided)
-  * `format` \- Audio format - “mp3”, “wav”, “pcm”, or “opus” (overrides config.format if provided)
-  * `latency` \- Latency mode - “normal” or “balanced” (overrides config.latency if provided)
-  * `speed` \- Speech speed multiplier, e.g. 1.5 for 1.5x speed (overrides config.prosody.speed if provided)
-  * `config` \- TTS configuration (audio settings, voice, model parameters)
-  * `model` \- TTS model to use
-  * `request_options` \- Request-level overrides
-
-**Returns** : Complete audio as bytes **Example** :
-    
-    
-    from fishaudio import FishAudio
-    from fishaudio.utils import play, save
-    
-    client = FishAudio(api_key="...")
-    
-    # Get complete audio
-    audio = client.tts.convert(text="Hello world")
-    
-    # Play it
-    play(audio)
-    
-    # Or save it
-    save(audio, "output.mp3")
-    
-
-#### stream_with_timestamps
-    
-    
-    def stream_with_timestamps(
-            *,
-            text: str,
-            reference_id: Optional[str] = None,
-            references: Optional[list[ReferenceAudio]] = None,
-            format: Optional[AudioFormat] = None,
-            latency: Optional[LatencyMode] = None,
-            speed: Optional[float] = None,
-            config: TTSConfig = TTSConfig(),
-            model: Union[Model, str] = "s2.1-pro",
-            request_options: Optional[RequestOptions] = None
-    ) -> TTSTimestampStream
-    
-
-Stream text-to-speech audio together with word-level timestamps. Each event carries the next audio bytes and the newest timing snapshot. The returned stream keeps the timings up to date in `stream.segments`. **Arguments** :
-
-  * `text` \- Text to synthesize
-  * `reference_id` \- Voice reference ID (overrides config.reference_id if provided)
-  * `references` \- Reference audio samples (overrides config.references if provided)
-  * `format` \- Audio format - “mp3”, “wav”, “pcm”, or “opus” (overrides config.format if provided). “opus” is the best fit for playing audio while it streams; “wav” and “pcm” are uncompressed, which keeps sample positions exact.
-  * `latency` \- Latency mode - “normal” or “balanced” (overrides config.latency if provided)
-  * `speed` \- Speech speed multiplier, e.g. 1.5 for 1.5x speed (overrides config.prosody.speed if provided)
-  * `config` \- TTS configuration (audio settings, voice, model parameters)
-  * `model` \- TTS model to use
-  * `request_options` \- Request-level overrides
-
-**Returns** : TTSTimestampStream that yields TTSTimestampEvent objects **Example** :
-    
-    
-    from fishaudio import FishAudio
-    
-    client = FishAudio(api_key="...")
-    
-    with client.tts.stream_with_timestamps(text="Hello world") as stream:
-        for event in stream:
-            player.write(event.audio)
-            show_captions(stream.segments)  # timings received so far
-    
-    # Or collect the audio and final timings at once
-    result = client.tts.stream_with_timestamps(text="Hello world").collect()
-    
-
-#### convert_with_timestamps
-    
-    
-    def convert_with_timestamps(
-            *,
-            text: str,
-            reference_id: Optional[str] = None,
-            references: Optional[list[ReferenceAudio]] = None,
-            format: Optional[AudioFormat] = None,
-            latency: Optional[LatencyMode] = None,
-            speed: Optional[float] = None,
-            config: TTSConfig = TTSConfig(),
-            model: Union[Model, str] = "s2.1-pro",
-            request_options: Optional[RequestOptions] = None
-    ) -> TTSTimestampResult
-    
-
-Convert text to speech and return the audio with word-level timestamps. This is a convenience method that reads the whole stream. To use audio and timings while they arrive, use stream_with_timestamps() instead. **Arguments** :
-
-  * `text` \- Text to synthesize
-  * `reference_id` \- Voice reference ID (overrides config.reference_id if provided)
-  * `references` \- Reference audio samples (overrides config.references if provided)
-  * `format` \- Audio format - “mp3”, “wav”, “pcm”, or “opus” (overrides config.format if provided). “opus” is the best fit for playing audio while it streams; “wav” and “pcm” are uncompressed, which keeps sample positions exact.
-  * `latency` \- Latency mode - “normal” or “balanced” (overrides config.latency if provided)
-  * `speed` \- Speech speed multiplier, e.g. 1.5 for 1.5x speed (overrides config.prosody.speed if provided)
-  * `config` \- TTS configuration (audio settings, voice, model parameters)
-  * `model` \- TTS model to use
-  * `request_options` \- Request-level overrides
-
-**Returns** : TTSTimestampResult with the complete audio, the timing of each word in seconds from the start of the audio, and the audio duration. When the API has no timings for the text (for example text without words), `segments` is empty and `duration` is None. **Example** :
-    
-    
-    from fishaudio import FishAudio
-    from fishaudio.utils import save
-    
-    client = FishAudio(api_key="...")
-    
-    result = client.tts.convert_with_timestamps(text="Hello world")
-    save(result.audio, "output.mp3")
-    
-    for segment in result.segments:
-        print(f"{segment.start:.2f}-{segment.end:.2f} {segment.text}")
-    
-
-#### stream_websocket
-    
-    
-    def stream_websocket(
-            text_stream: Iterable[Union[str, TextEvent, FlushEvent]],
-            *,
-            reference_id: Optional[str] = None,
-            references: Optional[list[ReferenceAudio]] = None,
-            format: Optional[AudioFormat] = None,
-            latency: Optional[LatencyMode] = None,
-            speed: Optional[float] = None,
-            config: TTSConfig = TTSConfig(),
-            model: Union[Model, str] = "s2.1-pro",
-            max_workers: int = 10,
-            ws_options: Optional[WebSocketOptions] = None) -> Iterator[bytes]
-    
-
-Stream text and receive audio in real-time via WebSocket. Perfect for conversational AI, live captioning, and streaming applications. **Arguments** :
-
-  * `text_stream` \- Iterator of text chunks to stream
-  * `reference_id` \- Voice reference ID (overrides config.reference_id if provided)
-  * `references` \- Reference audio samples (overrides config.references if provided)
-  * `format` \- Audio format - “mp3”, “wav”, “pcm”, or “opus” (overrides config.format if provided)
-  * `latency` \- Latency mode - “normal” or “balanced” (overrides config.latency if provided)
-  * `speed` \- Speech speed multiplier, e.g. 1.5 for 1.5x speed (overrides config.prosody.speed if provided)
-  * `config` \- TTS configuration (audio settings, voice, model parameters)
-  * `model` \- TTS model to use
-  * `max_workers` \- ThreadPoolExecutor workers for concurrent sender
-  * `ws_options` \- WebSocket connection options for configuring timeouts, message size limits, etc. Useful for long-running generations that may exceed default timeout values. See WebSocketOptions class for available parameters.
-
-**Returns** : Iterator of audio bytes **Example** :
-    
-    
-    from fishaudio import FishAudio, TTSConfig, ReferenceAudio, WebSocketOptions
-    
-    client = FishAudio(api_key="...")
-    
-    def text_generator():
-        yield "Hello, "
-        yield "this is "
-        yield "streaming text!"
-    
-    # Simple usage with defaults
-    with open("output.mp3", "wb") as f:
-        for audio_chunk in client.tts.stream_websocket(text_generator()):
-            f.write(audio_chunk)
-    
-    # With format and speed parameters
-    with open("output.wav", "wb") as f:
-        for audio_chunk in client.tts.stream_websocket(
-            text_generator(),
-            format="wav",
-            speed=1.3
-        ):
-            f.write(audio_chunk)
-    
-    # With reference_id parameter
-    with open("output.mp3", "wb") as f:
-        for audio_chunk in client.tts.stream_websocket(text_generator(), reference_id="your_model_id"):
-            f.write(audio_chunk)
-    
-    # With references parameter
-    with open("output.mp3", "wb") as f:
-        for audio_chunk in client.tts.stream_websocket(
-            text_generator(),
-            references=[ReferenceAudio(audio=audio_bytes, text="sample")]
-        ):
-            f.write(audio_chunk)
-    
-    # With WebSocket options for long-running generations
-    # Useful if you're generating very long responses that may take >20 seconds
-    ws_options = WebSocketOptions(keepalive_ping_timeout_seconds=60.0)
-    with open("output.mp3", "wb") as f:
-        for audio_chunk in client.tts.stream_websocket(
-            text_generator(),
-            ws_options=ws_options
-        ):
-            f.write(audio_chunk)
-    
-    # Parameters override config values
-    config = TTSConfig(format="mp3", latency="balanced")
-    with open("output.wav", "wb") as f:
-        for audio_chunk in client.tts.stream_websocket(
-            text_generator(),
-            format="wav",  # Parameter wins
-            config=config
-        ):
-            f.write(audio_chunk)
-    
-
-## AsyncTTSClient Objects
-    
-    
-    class AsyncTTSClient()
-    
-
-Asynchronous TTS operations.
-
-#### stream
-    
-    
-    async def stream(
-            *,
-            text: str,
-            reference_id: Optional[str] = None,
-            references: Optional[list[ReferenceAudio]] = None,
-            format: Optional[AudioFormat] = None,
-            latency: Optional[LatencyMode] = None,
-            speed: Optional[float] = None,
-            config: TTSConfig = TTSConfig(),
-            model: Union[Model, str] = "s2.1-pro",
-            request_options: Optional[RequestOptions] = None) -> AsyncAudioStream
-    
-
-Stream text-to-speech audio chunks (async). **Arguments** :
-
-  * `text` \- Text to synthesize
-  * `reference_id` \- Voice reference ID (overrides config.reference_id if provided)
-  * `references` \- Reference audio samples (overrides config.references if provided)
-  * `format` \- Audio format - “mp3”, “wav”, “pcm”, or “opus” (overrides config.format if provided)
-  * `latency` \- Latency mode - “normal” or “balanced” (overrides config.latency if provided)
-  * `speed` \- Speech speed multiplier, e.g. 1.5 for 1.5x speed (overrides config.prosody.speed if provided)
-  * `config` \- TTS configuration (audio settings, voice, model parameters)
-  * `model` \- TTS model to use
-  * `request_options` \- Request-level overrides
-
-**Returns** : AsyncAudioStream object that can be iterated for audio chunks **Example** :
-    
-    
-    from fishaudio import AsyncFishAudio
-    
-    client = AsyncFishAudio(api_key="...")
-    
-    # Stream and process chunks
-    async for chunk in await client.tts.stream(text="Hello world"):
-        await process_audio_chunk(chunk)
-    
-    # Or collect all at once
-    stream = await client.tts.stream(text="Hello world")
-    audio = await stream.collect()
-    
-
-#### convert
-    
-    
-    async def convert(*,
-                      text: str,
-                      reference_id: Optional[str] = None,
-                      references: Optional[list[ReferenceAudio]] = None,
-                      format: Optional[AudioFormat] = None,
-                      latency: Optional[LatencyMode] = None,
-                      speed: Optional[float] = None,
-                      config: TTSConfig = TTSConfig(),
-                      model: Union[Model, str] = "s2.1-pro",
-                      request_options: Optional[RequestOptions] = None) -> bytes
-    
-
-Convert text to speech and return complete audio as bytes (async). This is a convenience method that streams all audio chunks and combines them. For chunk-by-chunk processing, use stream() instead. **Arguments** :
-
-  * `text` \- Text to synthesize
-  * `reference_id` \- Voice reference ID (overrides config.reference_id if provided)
-  * `references` \- Reference audio samples (overrides config.references if provided)
-  * `format` \- Audio format - “mp3”, “wav”, “pcm”, or “opus” (overrides config.format if provided)
-  * `latency` \- Latency mode - “normal” or “balanced” (overrides config.latency if provided)
-  * `speed` \- Speech speed multiplier, e.g. 1.5 for 1.5x speed (overrides config.prosody.speed if provided)
-  * `config` \- TTS configuration (audio settings, voice, model parameters)
-  * `model` \- TTS model to use
-  * `request_options` \- Request-level overrides
-
-**Returns** : Complete audio as bytes **Example** :
-    
-    
-    from fishaudio import AsyncFishAudio
-    from fishaudio.utils import play, save
-    
-    client = AsyncFishAudio(api_key="...")
-    
-    # Get complete audio
-    audio = await client.tts.convert(text="Hello world")
-    
-    # Play it
-    play(audio)
-    
-    # Or save it
-    save(audio, "output.mp3")
-    
-
-#### stream_with_timestamps
-    
-    
-    async def stream_with_timestamps(
-        *,
-        text: str,
-        reference_id: Optional[str] = None,
-        references: Optional[list[ReferenceAudio]] = None,
-        format: Optional[AudioFormat] = None,
-        latency: Optional[LatencyMode] = None,
-        speed: Optional[float] = None,
-        config: TTSConfig = TTSConfig(),
-        model: Union[Model, str] = "s2.1-pro",
-        request_options: Optional[RequestOptions] = None
-    ) -> AsyncTTSTimestampStream
-    
-
-Stream text-to-speech audio together with word-level timestamps (async). Each event carries the next audio bytes and the newest timing snapshot. The returned stream keeps the timings up to date in `stream.segments`. **Arguments** :
-
-  * `text` \- Text to synthesize
-  * `reference_id` \- Voice reference ID (overrides config.reference_id if provided)
-  * `references` \- Reference audio samples (overrides config.references if provided)
-  * `format` \- Audio format - “mp3”, “wav”, “pcm”, or “opus” (overrides config.format if provided). “opus” is the best fit for playing audio while it streams; “wav” and “pcm” are uncompressed, which keeps sample positions exact.
-  * `latency` \- Latency mode - “normal” or “balanced” (overrides config.latency if provided)
-  * `speed` \- Speech speed multiplier, e.g. 1.5 for 1.5x speed (overrides config.prosody.speed if provided)
-  * `config` \- TTS configuration (audio settings, voice, model parameters)
-  * `model` \- TTS model to use
-  * `request_options` \- Request-level overrides
-
-**Returns** : AsyncTTSTimestampStream that yields TTSTimestampEvent objects **Example** :
-    
-    
-    from fishaudio import AsyncFishAudio
-    
-    client = AsyncFishAudio(api_key="...")
-    
-    async with await client.tts.stream_with_timestamps(text="Hello world") as stream:
-        async for event in stream:
-            await player.write(event.audio)
-            show_captions(stream.segments)  # timings received so far
-    
-    # Or collect the audio and final timings at once
-    stream = await client.tts.stream_with_timestamps(text="Hello world")
-    result = await stream.collect()
-    
-
-#### convert_with_timestamps
-    
-    
-    async def convert_with_timestamps(
-            *,
-            text: str,
-            reference_id: Optional[str] = None,
-            references: Optional[list[ReferenceAudio]] = None,
-            format: Optional[AudioFormat] = None,
-            latency: Optional[LatencyMode] = None,
-            speed: Optional[float] = None,
-            config: TTSConfig = TTSConfig(),
-            model: Union[Model, str] = "s2.1-pro",
-            request_options: Optional[RequestOptions] = None
-    ) -> TTSTimestampResult
-    
-
-Convert text to speech and return the audio with word-level timestamps (async). This is a convenience method that reads the whole stream. To use audio and timings while they arrive, use stream_with_timestamps() instead. **Arguments** :
-
-  * `text` \- Text to synthesize
-  * `reference_id` \- Voice reference ID (overrides config.reference_id if provided)
-  * `references` \- Reference audio samples (overrides config.references if provided)
-  * `format` \- Audio format - “mp3”, “wav”, “pcm”, or “opus” (overrides config.format if provided). “opus” is the best fit for playing audio while it streams; “wav” and “pcm” are uncompressed, which keeps sample positions exact.
-  * `latency` \- Latency mode - “normal” or “balanced” (overrides config.latency if provided)
-  * `speed` \- Speech speed multiplier, e.g. 1.5 for 1.5x speed (overrides config.prosody.speed if provided)
-  * `config` \- TTS configuration (audio settings, voice, model parameters)
-  * `model` \- TTS model to use
-  * `request_options` \- Request-level overrides
-
-**Returns** : TTSTimestampResult with the complete audio, the timing of each word in seconds from the start of the audio, and the audio duration. When the API has no timings for the text (for example text without words), `segments` is empty and `duration` is None. **Example** :
-    
-    
-    from fishaudio import AsyncFishAudio
-    from fishaudio.utils import save
-    
-    client = AsyncFishAudio(api_key="...")
-    
-    result = await client.tts.convert_with_timestamps(text="Hello world")
-    save(result.audio, "output.mp3")
-    
-    for segment in result.segments:
-        print(f"{segment.start:.2f}-{segment.end:.2f} {segment.text}")
-    
-
-#### stream_websocket
-    
-    
-    async def stream_websocket(text_stream: AsyncIterable[Union[str, TextEvent,
-                                                                FlushEvent]],
-                               *,
-                               reference_id: Optional[str] = None,
-                               references: Optional[list[ReferenceAudio]] = None,
-                               format: Optional[AudioFormat] = None,
-                               latency: Optional[LatencyMode] = None,
-                               speed: Optional[float] = None,
-                               config: TTSConfig = TTSConfig(),
-                               model: Union[Model, str] = "s2.1-pro",
-                               ws_options: Optional[WebSocketOptions] = None)
-    
-
-Stream text and receive audio in real-time via WebSocket (async). Perfect for conversational AI, live captioning, and streaming applications. **Arguments** :
-
-  * `text_stream` \- Async iterator of text chunks to stream
-  * `reference_id` \- Voice reference ID (overrides config.reference_id if provided)
-  * `references` \- Reference audio samples (overrides config.references if provided)
-  * `format` \- Audio format - “mp3”, “wav”, “pcm”, or “opus” (overrides config.format if provided)
-  * `latency` \- Latency mode - “normal” or “balanced” (overrides config.latency if provided)
-  * `speed` \- Speech speed multiplier, e.g. 1.5 for 1.5x speed (overrides config.prosody.speed if provided)
-  * `config` \- TTS configuration (audio settings, voice, model parameters)
-  * `model` \- TTS model to use
-  * `ws_options` \- WebSocket connection options for configuring timeouts, message size limits, etc. Useful for long-running generations that may exceed default timeout values. See WebSocketOptions class for available parameters.
-
-**Returns** : Async iterator of audio bytes **Example** :
-    
-    
-    from fishaudio import AsyncFishAudio, TTSConfig, ReferenceAudio, WebSocketOptions
-    
-    client = AsyncFishAudio(api_key="...")
-    
-    async def text_generator():
-        yield "Hello, "
-        yield "this is "
-        yield "async streaming!"
-    
-    # Simple usage with defaults
-    async with aiofiles.open("output.mp3", "wb") as f:
-        async for audio_chunk in client.tts.stream_websocket(text_generator()):
-            await f.write(audio_chunk)
-    
-    # With format and speed parameters
-    async with aiofiles.open("output.wav", "wb") as f:
-        async for audio_chunk in client.tts.stream_websocket(
-            text_generator(),
-            format="wav",
-            speed=1.3
-        ):
-            await f.write(audio_chunk)
-    
-    # With reference_id parameter
-    async with aiofiles.open("output.mp3", "wb") as f:
-        async for audio_chunk in client.tts.stream_websocket(text_generator(), reference_id="your_model_id"):
-            await f.write(audio_chunk)
-    
-    # With references parameter
-    async with aiofiles.open("output.mp3", "wb") as f:
-        async for audio_chunk in client.tts.stream_websocket(
-            text_generator(),
-            references=[ReferenceAudio(audio=audio_bytes, text="sample")]
-        ):
-            await f.write(audio_chunk)
-    
-    # With WebSocket options for long-running generations
-    # Useful if you're generating very long responses that may take >20 seconds
-    ws_options = WebSocketOptions(keepalive_ping_timeout_seconds=60.0)
-    async with aiofiles.open("output.mp3", "wb") as f:
-        async for audio_chunk in client.tts.stream_websocket(
-            text_generator(),
-            ws_options=ws_options
-        ):
-            await f.write(audio_chunk)
-    
-    # Parameters override config values
-    config = TTSConfig(format="mp3", latency="balanced")
-    async with aiofiles.open("output.wav", "wb") as f:
-        async for audio_chunk in client.tts.stream_websocket(
-            text_generator(),
-            format="wav",  # Parameter wins
-            config=config
-        ):
-            await f.write(audio_chunk)
-    
-
-# fishaudio.resources.realtime
-
-Real-time WebSocket streaming helpers.
-
-#### iter_websocket_audio
-    
-    
-    def iter_websocket_audio(ws) -> Iterator[bytes]
-    
-
-Process WebSocket audio messages (sync). Receives messages from WebSocket, yields audio chunks, handles errors. Unknown events are ignored and iteration continues. **Arguments** :
-
-  * `ws` \- WebSocket connection from httpx_ws.connect_ws
-
-**Yields** : Audio bytes **Raises** :
-
-  * `WebSocketError` \- On disconnect or error finish event
-
-
-
-#### aiter_websocket_audio
-    
-    
-    async def aiter_websocket_audio(ws) -> AsyncIterator[bytes]
-    
-
-Process WebSocket audio messages (async). Receives messages from WebSocket, yields audio chunks, handles errors. Unknown events are ignored and iteration continues. **Arguments** :
-
-  * `ws` \- WebSocket connection from httpx_ws.aconnect_ws
-
-**Yields** : Audio bytes **Raises** :
-
-  * `WebSocketError` \- On disconnect or error finish event
-
-
-
 # fishaudio.resources.asr
 
 ASR (Automatic Speech Recognition) namespace client.
@@ -1075,7 +1081,7 @@ Transcribe audio to text. **Arguments** :
   * `audio` \- Audio file bytes
   * `language` \- Language code (e.g., “en”, “zh”). Auto-detected if not provided.
   * `include_timestamps` \- Whether to include timestamp information for segments (and speaker turns, on models that return them)
-  * `model` \- ASR model, e.g. “transcribe-1-pro” (recommended). Sent as the `model` header and takes precedence over one in request_options. If not provided and request_options sets no `model` header, the request runs on the API’s default model, transcribe-1
+  * `model` \- ASR model, e.g. “transcribe-2-pro” (recommended). Sent as the `model` header and takes precedence over one in request_options. If not provided and request_options sets no `model` header, the request runs on the API’s default model, transcribe-1. transcribe-1 is deprecated and will be retired on December 31, 2026; after that date, the requests it serves, including those with no `model` header, are served by transcribe-2-pro. Passing “transcribe-1” emits a FutureWarning.
   * `request_options` \- Request-level overrides
 
 **Returns** : ASRResponse with transcription text, duration (in seconds), and segments, plus language, request ID and speaker turns when the API returns them **Example** :
@@ -1087,7 +1093,7 @@ Transcribe audio to text. **Arguments** :
         audio_bytes = f.read()
     
     result = client.asr.transcribe(
-        audio=audio_bytes, model="transcribe-1-pro"
+        audio=audio_bytes, model="transcribe-2-pro"
     )
     print(result.text)
     for segment in result.segments:
@@ -1118,7 +1124,7 @@ Stream audio and receive transcripts in real-time via WebSocket. Audio is divide
   * `turn_detection` \- When a turn ends - “auto” (the server judges that the user has finished), “vad” (after a fixed silence) or “manual” (when you send finalize) (overrides config.turn_detection.mode if provided)
   * `eager` \- Send eager_end_of_turn events in auto mode (overrides config.turn_detection.eager if provided)
   * `drafts` \- Send live draft events (overrides config.results.drafts if provided)
-  * `diarize` \- Speaker tags such as `<|speaker:0|>` in the transcript text. The server adds them by default; pass False for text without speaker tags (overrides config.results.diarize if provided)
+  * `diarize` \- Speaker tags such as `<|speaker:0|>` in the transcript text. The server adds them by default; pass False for plain text (overrides config.results.diarize if provided)
   * `terms` \- Names, products and jargon to recognize (overrides config.context.terms if provided)
   * `config` \- Session configuration (audio, turn detection, results, context)
   * `model` \- Realtime speech-to-text model
@@ -1162,11 +1168,8 @@ Stream audio and receive transcripts in real-time via WebSocket. Audio is divide
         elif event.type == "committed":
             print(event.text)
     
-    # Voice agent: answer the user's turns, and tell the server while you speak.
-    # microphone_chunks() stands for your live audio source. It must keep
-    # yielding audio: once the source ends, the session finishes and control
-    # methods can no longer be sent.
-    with client.asr.stream_websocket(microphone_chunks(), eager=True) as stream:
+    # Voice agent: answer the user's turns, and tell the server while you speak
+    with client.asr.stream_websocket(audio_chunks(), eager=True) as stream:
         for event in stream:
             if event.type == "committed" and event.user_turn:
                 stream.agent_speaking(True)
@@ -1198,7 +1201,7 @@ Transcribe audio to text (async). **Arguments** :
   * `audio` \- Audio file bytes
   * `language` \- Language code (e.g., “en”, “zh”). Auto-detected if not provided.
   * `include_timestamps` \- Whether to include timestamp information for segments (and speaker turns, on models that return them)
-  * `model` \- ASR model, e.g. “transcribe-1-pro” (recommended). Sent as the `model` header and takes precedence over one in request_options. If not provided and request_options sets no `model` header, the request runs on the API’s default model, transcribe-1
+  * `model` \- ASR model, e.g. “transcribe-2-pro” (recommended). Sent as the `model` header and takes precedence over one in request_options. If not provided and request_options sets no `model` header, the request runs on the API’s default model, transcribe-1. transcribe-1 is deprecated and will be retired on December 31, 2026; after that date, the requests it serves, including those with no `model` header, are served by transcribe-2-pro. Passing “transcribe-1” emits a FutureWarning.
   * `request_options` \- Request-level overrides
 
 **Returns** : ASRResponse with transcription text, duration (in seconds), and segments, plus language, request ID and speaker turns when the API returns them **Example** :
@@ -1210,7 +1213,7 @@ Transcribe audio to text (async). **Arguments** :
         audio_bytes = await f.read()
     
     result = await client.asr.transcribe(
-        audio=audio_bytes, model="transcribe-1-pro"
+        audio=audio_bytes, model="transcribe-2-pro"
     )
     print(result.text)
     for segment in result.segments:
@@ -1242,7 +1245,7 @@ Stream audio and receive transcripts in real-time via WebSocket (async). Audio i
   * `turn_detection` \- When a turn ends - “auto” (the server judges that the user has finished), “vad” (after a fixed silence) or “manual” (when you send finalize) (overrides config.turn_detection.mode if provided)
   * `eager` \- Send eager_end_of_turn events in auto mode (overrides config.turn_detection.eager if provided)
   * `drafts` \- Send live draft events (overrides config.results.drafts if provided)
-  * `diarize` \- Speaker tags such as `<|speaker:0|>` in the transcript text. The server adds them by default; pass False for text without speaker tags (overrides config.results.diarize if provided)
+  * `diarize` \- Speaker tags such as `<|speaker:0|>` in the transcript text. The server adds them by default; pass False for plain text (overrides config.results.diarize if provided)
   * `terms` \- Names, products and jargon to recognize (overrides config.context.terms if provided)
   * `config` \- Session configuration (audio, turn detection, results, context)
   * `model` \- Realtime speech-to-text model
@@ -1286,11 +1289,8 @@ Stream audio and receive transcripts in real-time via WebSocket (async). Audio i
         elif event.type == "committed":
             print(event.text)
     
-    # Voice agent: answer the user's turns, and tell the server while you speak.
-    # microphone_chunks() stands for your live audio source. It must keep
-    # yielding audio: once the source ends, the session finishes and control
-    # methods can no longer be sent.
-    async with client.asr.stream_websocket(microphone_chunks(), eager=True) as stream:
+    # Voice agent: answer the user's turns, and tell the server while you speak
+    async with client.asr.stream_websocket(audio_chunks(), eager=True) as stream:
         async for event in stream:
             if event.type == "committed" and event.user_turn:
                 await stream.agent_speaking(True)
@@ -1325,6 +1325,22 @@ Pack an audio chunk or a control message for the wire.
 
 Parse a server message. Returns None for message types this SDK does not know.
 
+## _Link Objects
+    
+    
+    class _Link()
+    
+
+The open connection, shared by the audio sender thread and control methods.
+
+#### close
+    
+    
+    def close() -> None
+    
+
+End the link. Does not wait for a write that is blocked.
+
 ## ASRRealtimeStream Objects
     
     
@@ -1332,6 +1348,15 @@ Parse a server message. Returns None for message types this SDK does not know.
     
 
 A realtime speech-to-text session (sync). Iterate it for the server’s events. The connection opens on the first iteration and closes when the session ends, when an error is raised, or when you leave the loop early. Use it as a context manager (or call `close()`) if you keep a reference to it after leaving the loop. The audio stream is read on a background thread. When the session ends before the audio does, that thread stops as soon as the audio stream yields its next chunk, and closes the stream if it is a generator. The SDK cannot interrupt an audio stream that is blocked waiting for audio (for example a microphone read with no timeout): make your audio source end, or yield regularly, so the thread can exit. Closing does not wait for a server that has stopped reading: a write that is still pending after half a second is interrupted by cutting the connection, without a close frame. Read the events from one thread at a time. The control methods send a message at the current position in the audio stream; they can be called from any thread once `session_started` has been received.
+
+#### headers
+    
+    
+    @property
+    def headers() -> httpx.Headers
+    
+
+Headers of the handshake response, for example `x-fish-trace-id`. Empty until the connection opens on the first iteration; still readable after the session has ended or failed.
 
 #### close
     
@@ -1405,6 +1430,15 @@ Keep an idle session open. Rarely needed: WebSocket pings count as activity.
     
 
 A realtime speech-to-text session (async). Iterate it with `async for` for the server’s events. The connection opens on the first iteration and closes when the session ends, when an error is raised, or when you leave the loop early. Use it as an async context manager (or call `aclose()`) if you keep a reference to it after leaving the loop. Closing cancels the task that reads the audio stream and closes the stream if it is an async generator. Up to 256 events are buffered for a consumer that reads slowly; beyond that the session stops reading from the server until the consumer catches up. Read the events from one task at a time: a read started while another is waiting raises `RuntimeError`. A read that was cancelled (for example by `asyncio.wait_for`) loses nothing; just read again. The control methods send a message at the current position in the audio stream; they can be awaited once `session_started` has been received. Keep reading: when you stop, the SDK buffers a few hundred events and then stops reading from the connection, which also stops it answering keepalive pings. A consumer that stays stalled past the keepalive timeout (20 s by default, see `ws_options`) while events keep arriving loses the connection.
+
+#### headers
+    
+    
+    @property
+    def headers() -> httpx.Headers
+    
+
+Headers of the handshake response, for example `x-fish-trace-id`. Empty until the connection opens on the first iteration; still readable after the session has ended or failed.
 
 #### aclose
     

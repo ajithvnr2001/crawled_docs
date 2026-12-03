@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/text-to-speech/drama-3/
 title: Drama 3 - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-02T04:48:05.197442+00:00
+fetched_at: 2026-12-03T09:16:21.266313+00:00
 ---
 
 # Drama 3 - Fish Audio
@@ -40,7 +40,7 @@ Text-to-speech model you can direct
 
 Copy pageCopy page
 
-Drama 3 is our latest text-to-speech model built for voice direction and content creation. Alongside your script, you describe how each line should be performed, add sounds and pauses, and limit a delivery to specific words.
+Drama 3 is our text-to-speech model built for voice direction and content creation. Alongside your script, you describe how each line should be performed, add sounds and pauses, and limit a delivery to specific words.
 
 ## What’s new
 
@@ -151,7 +151,7 @@ Need help? Check out these resources:
   * [API Reference](https://docs.fish.audio/api-reference/introduction) \- Complete API documentation
   * [Create a Voice Clone](https://docs.fish.audio/api-reference/endpoint/model/create-model) \- Create a voice clone model
   * [Generate Speech](https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech) \- Generate realistic speech
-  * [Real-time Streaming](https://docs.fish.audio/features/realtime-streaming) \- WebSocket for real-time streaming
+  * [Real-time Streaming](https://docs.fish.audio/features/text-to-speech/realtime) \- WebSocket for real-time streaming
   * [Discord Community](https://discord.com/invite/dF9Db2Tt3Y) \- Get help from the community
   * [Support Email](mailto:support@fish.audio) \- Contact our support team
 
@@ -163,4 +163,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/features/text-to-speech/drama-3.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/features/text-to-speech/drama-3)
 
-[Overview](https://docs.fish.audio/features/text-to-speech)[Audio Infill](https://docs.fish.audio/features/text-to-speech/audio-infill)
+[Realtime](https://docs.fish.audio/features/text-to-speech/realtime)[Audio Infill](https://docs.fish.audio/features/text-to-speech/audio-infill)

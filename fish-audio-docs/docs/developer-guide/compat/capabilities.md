@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/compat/capabilities/
 title: Compatibility - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T15:33:44.478272+00:00
+fetched_at: 2026-12-03T09:16:20.809599+00:00
 ---
 
 # Compatibility - Fish Audio
@@ -92,7 +92,7 @@ OpenAI STT| `include`, `known_speaker_names`, `known_speaker_references`
 OpenAI chat| `n ≠ 1`; audio input combined with audio output in one call  
 OpenAI Realtime| `audio/pcmu`, `audio/pcma`; any `turn_detection` with a type (`server_vad`, `semantic_vad`, anything else; only `null` and `"none"` pass); `output_modalities` that omits `"audio"`; a second concurrent response (`response_already_active`)  
   
-ElevenLabs STT refuses `diarize` and `tag_audio_events`. For speaker turns and event tags, use the native [Speech to Text API](https://docs.fish.audio/features/speech-to-text#multi-speaker-conversations) with `transcribe-1-pro`. On OpenAI transcription, `languages`, `keywords`, `prompt`, and `temperature` are in the ignored tier. Booleans count as requested only when true: `false`, `"False"`, `0`, `none`, and `off` are treated as unset, so SDK defaults never trigger a refusal.
+ElevenLabs STT refuses `diarize` and `tag_audio_events`. For speaker turns and event tags, use the native [Speech to Text API](https://docs.fish.audio/features/speech-to-text#multi-speaker-conversations) with `transcribe-2-pro`. On OpenAI transcription, `languages`, `keywords`, `prompt`, and `temperature` are in the ignored tier. Booleans count as requested only when true: `false`, `"False"`, `0`, `none`, and `off` are treated as unset, so SDK defaults never trigger a refusal.
 
 ## Placeholder values
 

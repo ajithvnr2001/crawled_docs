@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/discover-library-voice/
 title: Discover and reuse a Voice Library voice - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-10-29T14:32:55.347734+00:00
+fetched_at: 2026-12-03T09:16:22.490557+00:00
 ---
 
 # Discover and reuse a Voice Library voice - Fish Audio
@@ -29,11 +29,7 @@ Search the public Voice Library by title, pick a result, and synthesize speech w
 
 Copy pageCopy page
 
-## 
-
-​
-
-Prerequisites
+## Prerequisites
 
 Create a Fish Audio account
 
@@ -57,11 +53,7 @@ Once you have an account, you’ll need an API key to authenticate your requests
 
 Keep your API key secret! Never commit it to version control or share it publicly.
 
-## 
-
-​
-
-Recipe
+## Recipe
 
 Set `self_only=False` on [`voices.list()`](https://docs.fish.audio/api-reference/sdk/python/resources#list) to search the public [Voice Library](https://docs.fish.audio/features/manage-voices) instead of only your own models. The response carries `total` (matches across all pages) and `items` (this page). Pick a result’s `id` and pass it straight to [`tts.convert()`](https://docs.fish.audio/api-reference/sdk/python/resources#convert) as `reference_id`. Install the Python SDK first: `pip install fish-audio-sdk`.
 
@@ -89,7 +81,7 @@ JavaScript
     audio = client.tts.convert(
         text="Speaking with a voice I found in the public library.",
         reference_id=reference_id,
-        model="s2.1-pro-free",
+        model="s3-pro",
     )
     save(audio, "out.mp3")
     
@@ -118,7 +110,7 @@ JavaScript
         reference_id: referenceId,
         format: "mp3",
       },
-      "s2.1-pro-free"
+      "s3-pro"
     );
     
     const chunks = [];
@@ -137,11 +129,7 @@ JavaScript
 
 Title search is fuzzy and ranked by usage, so the top result is usually the most popular match. Add `language=["en"]` to narrow by spoken language, or raise `page_size` and page with `page_number` to scan deeper.
 
-## 
-
-​
-
-Related
+## Related
 
   * [Manage Voices](https://docs.fish.audio/features/manage-voices)
   * [Instant voice cloning](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/instant-voice-cloning)

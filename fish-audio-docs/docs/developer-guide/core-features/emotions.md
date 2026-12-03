@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/core-features/emotions/
 title: Emotion Control - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T15:33:43.641494+00:00
+fetched_at: 2026-12-03T09:16:20.655545+00:00
 ---
 
 # Emotion Control - Fish Audio
@@ -68,7 +68,9 @@ Drop text with the markers below into the `text` field and send a real request t
 
 Fish Audio models support 64+ emotional expressions and voice styles that can be controlled through text markers in your input. Add natural pauses, laughter, and other human-like elements to make speech more engaging and realistic.
 
-This page shows S2 usage with `[bracket]` cues. If you use the deprecated S1 model, wrap markers in parentheses instead; see S1 (legacy) syntax below for the full list, or the [Models Overview](https://docs.fish.audio/developer-guide/models-pricing/models-overview#s2-natural-language-control).
+This page shows S2 usage with `[bracket]` cues. If you use the deprecated S1 model, wrap markers in parentheses instead; see S1 (legacy) syntax below for the full list, or [S2 natural language control](https://docs.fish.audio/developer-guide/models-pricing/models/legacy#natural-language-control).
+
+S3 Pro and Drama 3 accept the same `[bracket]` cues, plus paired scoped tags that change only the words they wrap, such as `<whisper>Go on without me.</whisper>`. See [S3 Pro control](https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro#control).
 
 ## How It Works
 
@@ -260,11 +262,7 @@ Fine-tune emotional intensity with descriptive modifiers:
 
 ## Language Support
 
-All 13 supported languages can use emotion markers. For sentence-level control, cues usually work best at the sentence start in these languages:
-
-  * **English, Chinese, Japanese, German, French, Spanish, Korean, Arabic, Russian, Dutch, Italian, Polish, Portuguese**
-
-
+For sentence-level control, cues usually work best at the start of a sentence. For the languages each model supports, see [S3 Pro languages](https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro#supported-languages) and [S2 languages](https://docs.fish.audio/developer-guide/models-pricing/models/legacy#supported-languages).
 
 ## Best Practices
 
@@ -379,7 +377,7 @@ Nervous Question| `[nervous][uncertain]`| ”Are you sure about this?”
   
 ## S1 (legacy) syntax
 
-S1 is deprecated and will be retired on December 31, 2026. After that date, requests that specify `s1` are served by `s2.1-pro`. The API does not convert `(parenthesis)` tags to `[bracket]` cues, so rewrite them in S2 syntax. See [Migrate from S1](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-s1).
+S1 is deprecated and will be retired on December 31, 2026. After that date, requests that specify `s1` are served by `s3-pro`. The API does not convert `(parenthesis)` tags to `[bracket]` cues, so rewrite them in S2 syntax. See [Migrate from S1](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-s1).
 
 The **S2-Pro** and **S2.1-Pro** family models use `[bracket]` cues with free-form natural language. The previous-generation **S1** model uses the same emotion names but requires `(parentheses)` and a fixed tag set:
     
@@ -495,4 +493,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/developer-guide/core-features/emotions.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/developer-guide/core-features/emotions)
 
-[Drama 3](https://docs.fish.audio/features/text-to-speech/drama-3)[Overview](https://docs.fish.audio/developer-guide/core-features/fine-grained-control)
+[Audio Infill](https://docs.fish.audio/features/text-to-speech/audio-infill)[Overview](https://docs.fish.audio/developer-guide/core-features/fine-grained-control)

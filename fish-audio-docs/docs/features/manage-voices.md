@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/manage-voices/
 title: Manage Voices - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-10-29T14:32:57.905900+00:00
+fetched_at: 2026-12-03T09:16:17.667934+00:00
 ---
 
 # Manage Voices - Fish Audio
@@ -47,11 +47,7 @@ Every endpoint for voice models.
 
 Search and reuse Library voices.
 
-## 
-
-​
-
-When to use it
+## When to use it
 
 ## Browse your library
 
@@ -69,11 +65,7 @@ Rename, re-tag, or change a model’s visibility.
 
 Delete models you no longer use.
 
-## 
-
-​
-
-List your voices
+## List your voices
 
 Page through your library. The response carries the `total` count and the `items` for the current page. Install the Python SDK first: `pip install fish-audio-sdk`.
 
@@ -115,11 +107,7 @@ JavaScript
     }
     
 
-## 
-
-​
-
-Get, update, and delete
+## Get, update, and delete
 
 Use a voice **id** to inspect a single model, change its metadata, or remove it.
 
@@ -159,17 +147,9 @@ API (curl)
       --header "Authorization: Bearer $FISH_API_KEY"
     
 
-## 
+## Implementation details
 
-​
-
-Implementation details
-
-### 
-
-​
-
-Filtering and pagination
+### Filtering and pagination
 
 Narrow the list with `title`, `tags`, or `language`, and page with `page_size` and `page_number`. Omit `self_only` (API: `self`) to search the public [Voice Library](https://docs.fish.audio/overview/platform) instead of just your own models.
 
@@ -191,19 +171,11 @@ API (curl)
       --header "Authorization: Bearer $FISH_API_KEY"
     
 
-### 
+### Visibility
 
-​
+Switch a model between `private` and `unlist` (shareable link) with `update`. A model created through the API cannot be made `public`: the request returns `400`. To list a voice in the Voice Library, create and publish it in the [Fish Audio web app](https://fish.audio/app/voice-cloning). A published voice can be used by anyone as a `reference_id`.
 
-Visibility
-
-Switch a model between `private`, `unlist` (shareable link), and `public` (listed in the Voice Library) with `update`. Publishing a model lets anyone use it as a `reference_id`.
-
-## 
-
-​
-
-Going further
+## Going further
 
 ## Clone a voice
 
@@ -227,4 +199,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/features/manage-voices.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/features/manage-voices)
 
-[Realtime Streaming](https://docs.fish.audio/features/realtime-streaming)[Platform (Web App)](https://docs.fish.audio/overview/platform)
+[Voice Cloning](https://docs.fish.audio/features/voice-cloning)[Platform (Web App)](https://docs.fish.audio/overview/platform)

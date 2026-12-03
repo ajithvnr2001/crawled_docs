@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/integrations/slng/
 title: SLNG - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T15:33:43.401035+00:00
+fetched_at: 2026-12-03T09:16:15.516721+00:00
 ---
 
 # SLNG - Fish Audio
@@ -154,7 +154,7 @@ United Arab Emirates| —| Coming soon
 Indonesia| —| Coming soon  
 South Korea| —| Coming soon  
   
-For available regions, set `X-World-Part-Override` to the region code in your HTTP request or WebSocket connection headers. If you omit the header, SLNG selects the region automatically. Region codes for upcoming regions will be added when they become available. For upcoming region availability or to request a new region, [contact Fish Audio](https://fish.audio/contact-sales/). Include your preferred region, model, and expected usage so our team can discuss availability and timelines.
+For available regions, set `X-World-Part-Override` to the region code in your HTTP request or WebSocket connection headers. If you omit the header, SLNG selects the region automatically. Region codes for upcoming regions will be added when they become available. For upcoming region availability or to request a new region, [contact Fish Audio](https://fish.audio/contact-sales/?entry_source=docs_slng_regions). Include your preferred region, model, and expected usage so our team can discuss availability and timelines.
 
 Was this page helpful?
 
@@ -162,4 +162,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/developer-guide/integrations/slng.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/developer-guide/integrations/slng)
 
-[Telnyx](https://docs.fish.audio/developer-guide/integrations/telnyx)[From OpenAI](https://docs.fish.audio/developer-guide/compat/migrate-from-openai)
+[Telnyx](https://docs.fish.audio/developer-guide/integrations/telnyx)[Hermes Agent](https://docs.fish.audio/developer-guide/integrations/hermes-agent)

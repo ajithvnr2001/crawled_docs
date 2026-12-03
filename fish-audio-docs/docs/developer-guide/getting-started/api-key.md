@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/api-key/
 title: Get Your API Key - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-10-29T14:32:55.188174+00:00
+fetched_at: 2026-12-03T09:16:23.242538+00:00
 ---
 
 # Get Your API Key - Fish Audio
@@ -31,11 +31,7 @@ Copy pageCopy page
 
 Everything you build with Fish Audio (the API, the Python library, JavaScript) authenticates with a single **API key**. Here’s how to get one and make your first call in a couple of minutes.
 
-## 
-
-​
-
-1\. Create an account and key
+## 1\. Create an account and key
 
 1
 
@@ -57,11 +53,7 @@ Click **Get your API key**. The key is created in one click and shown only once,
 
 Never commit your API key to version control or share it publicly.
 
-## 
-
-​
-
-2\. Store it as an environment variable
+## 2\. Store it as an environment variable
 
 The SDKs and the examples throughout these docs read your key from `FISH_API_KEY`:
     
@@ -71,11 +63,7 @@ The SDKs and the examples throughout these docs read your key from `FISH_API_KEY
 
 This keeps the key out of your code and lets you use different keys for development and production.
 
-## 
-
-​
-
-3\. Make your first request
+## 3\. Make your first request
 
 Install the Python SDK first: `pip install fish-audio-sdk`.
 
@@ -88,7 +76,7 @@ API (curl)
     from fishaudio.utils import save
     
     client = FishAudio()  # reads FISH_API_KEY
-    audio = client.tts.convert(text="Hello from Fish Audio!", model="s2.1-pro-free")  # free model
+    audio = client.tts.convert(text="Hello from Fish Audio!", model="s3-pro")
     save(audio, "hello.mp3")
     
     
@@ -96,7 +84,7 @@ API (curl)
     curl --request POST https://api.fish.audio/v1/tts \
       --header "Authorization: Bearer $FISH_API_KEY" \
       --header "Content-Type: application/json" \
-      --header "model: s2.1-pro-free" \
+      --header "model: s3-pro" \
       --data '{ "text": "Hello from Fish Audio!", "format": "mp3" }' \
       --output hello.mp3
     

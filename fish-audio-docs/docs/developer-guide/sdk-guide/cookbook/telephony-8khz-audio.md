@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/telephony-8khz-audio/
 title: Telephony-grade audio (8 kHz) for IVR and phone - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-10-29T14:32:56.523402+00:00
+fetched_at: 2026-12-03T09:16:22.274053+00:00
 ---
 
 # Telephony-grade audio (8 kHz) for IVR and phone - Fish Audio
@@ -29,11 +29,7 @@ Generate 8 kHz mono WAV/PCM that matches the narrowband sample rate phone networ
 
 Copy pageCopy page
 
-## 
-
-​
-
-Prerequisites
+## Prerequisites
 
 Create a Fish Audio account
 
@@ -57,11 +53,7 @@ Once you have an account, you’ll need an API key to authenticate your requests
 
 Keep your API key secret! Never commit it to version control or share it publicly.
 
-## 
-
-​
-
-Recipe
+## Recipe
 
 Phone networks carry narrowband audio at 8 kHz. Generating at a higher rate just forces the carrier to downsample on the way through, wasting bandwidth and often softening the result. Synthesize at 8 kHz directly and the bytes are ready to hand to your IVR or SIP stack. Set the sample rate on [`TTSConfig`](https://docs.fish.audio/api-reference/sdk/python/types#ttsconfig-objects) (it is not a top-level argument) and write the WAV to disk. Install the Python SDK first: `pip install fish-audio-sdk`.
 
@@ -81,7 +73,7 @@ JavaScript
     audio = client.tts.convert(
         text="Thank you for calling. Press one to speak with an agent.",
         config=TTSConfig(format="wav", sample_rate=8000),
-        model="s2.1-pro-free",
+        model="s3-pro",
     )
     
     save(audio, "out.wav")
@@ -98,7 +90,7 @@ JavaScript
             audio = await client.tts.convert(
                 text="Thank you for calling. Press one to speak with an agent.",
                 config=TTSConfig(format="wav", sample_rate=8000),
-                model="s2.1-pro-free",
+                model="s3-pro",
             )
         save(audio, "out.wav")
     
@@ -117,7 +109,7 @@ JavaScript
         format: "wav",
         sample_rate: 8000,
       },
-      "s2.1-pro-free"
+      "s3-pro"
     );
     
     const chunks = [];
@@ -132,7 +124,7 @@ The output is a mono 8 kHz WAV, the standard for G.711 PCM telephony. For a head
     audio = client.tts.convert(
         text="Thank you for calling. Press one to speak with an agent.",
         config=TTSConfig(format="pcm", sample_rate=8000),
-        model="s2.1-pro-free",
+        model="s3-pro",
     )
     
 
@@ -142,18 +134,14 @@ API (curl)
     curl --request POST https://api.fish.audio/v1/tts \
       --header "Authorization: Bearer $FISH_API_KEY" \
       --header "Content-Type: application/json" \
-      --header "model: s2.1-pro-free" \
+      --header "model: s3-pro" \
       --data '{ "text": "Thank you for calling. Press one to speak with an agent.", "format": "wav", "sample_rate": 8000 }' \
       --output out.wav
     
 
 8 kHz discards everything above ~4 kHz, so plosives and sibilance lose detail. Keep prompts short and articulate, and reserve higher sample rates (16/24 kHz) for VoIP or recordings that never touch the legacy phone network.
 
-## 
-
-​
-
-Related
+## Related
 
   * [Text-to-Speech guide](https://docs.fish.audio/features/text-to-speech)
   * [Stream TTS to a file](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/streaming-to-file)
@@ -166,4 +154,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/developer-guide/sdk-guide/cookbook/telephony-8khz-audio.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/developer-guide/sdk-guide/cookbook/telephony-8khz-audio)
 
-[Stream TTS to a file](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/streaming-to-file)[Transcribe audio to SRT/VTT captions](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/transcribe-to-captions)
+[Stream TTS to a file](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/streaming-to-file)[Generate speech with SRT/VTT captions](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/speech-with-captions)

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/contributing/
 title: Contributing - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-10-17T10:47:26.119890+00:00
+fetched_at: 2026-12-03T09:16:23.579416+00:00
 ---
 
 # Contributing - Fish Audio
@@ -10,6 +10,8 @@ fetched_at: 2026-10-17T10:47:26.119890+00:00
 > Source: https://docs.fish.audio/contributing/
 
 ## On this page
+
+Back to top
 
   * Contributing to Fish Audio
   * Code of Conduct
@@ -40,11 +42,7 @@ Help improve Fish Audio and contribute to our open source projects.
 
 Copy pageCopy page
 
-# 
-
-​
-
-Contributing to Fish Audio
+# Contributing to Fish Audio
 
 First off, thanks for taking the time to contribute! All types of contributions are encouraged and valued. See the sections below for different ways to help and details about how this project handles them. Please make sure to read the relevant section before making your contribution. It will make it a lot easier for us maintainers and smooth out the experience for all involved. The community looks forward to your contributions.
 
@@ -57,19 +55,11 @@ If you like the project but don’t have time to contribute, there are other eas
 
 
 
-## 
-
-​
-
-Code of Conduct
+## Code of Conduct
 
 This project and everyone participating in it is governed by the Fish Audio Code of Conduct. By participating, you are expected to uphold this code. Please report unacceptable behavior to our community team.
 
-## 
-
-​
-
-I Have a Question
+## I Have a Question
 
 Before you ask a question, please read the available [Documentation](https://docs.fish.audio). It’s best to search for existing [Issues](https://github.com/fishaudio) that might help you. In case you have found a suitable issue and still need clarification, you can write your question in that issue. It is also advisable to search the internet for answers first. If you still need to ask a question:
 
@@ -79,25 +69,13 @@ Before you ask a question, please read the available [Documentation](https://doc
 
 We will take care of the issue as soon as possible.
 
-## 
-
-​
-
-I Want To Contribute
+## I Want To Contribute
 
 **Legal Notice** When contributing to this project, you must agree that you have authored 100% of the content, that you have the necessary rights to the content, and that the content you contribute may be provided under the project license.
 
-### 
+### Reporting Bugs
 
-​
-
-Reporting Bugs
-
-#### 
-
-​
-
-Before Submitting a Bug Report
+#### Before Submitting a Bug Report
 
 A good bug report shouldn’t leave others needing to chase you up for more information. Please investigate carefully, collect information, and describe the issue in detail:
 
@@ -114,11 +92,7 @@ A good bug report shouldn’t leave others needing to chase you up for more info
 
 
 
-#### 
-
-​
-
-How Do I Submit a Good Bug Report?
+#### How Do I Submit a Good Bug Report?
 
 You must never report security-related issues, vulnerabilities, or bugs including sensitive information to the issue tracker. Instead, sensitive bugs must be sent by email to our security team.
 
@@ -138,19 +112,11 @@ Once filed:
 
 
 
-### 
-
-​
-
-Suggesting Enhancements
+### Suggesting Enhancements
 
 This section guides you through submitting an enhancement suggestion for Fish Audio, including completely new features and minor improvements to existing functionality.
 
-#### 
-
-​
-
-Before Submitting an Enhancement
+#### Before Submitting an Enhancement
 
   * Make sure you are using the latest version
   * Read the [documentation](https://docs.fish.audio) carefully to see if the functionality already exists
@@ -159,11 +125,7 @@ Before Submitting an Enhancement
 
 
 
-#### 
-
-​
-
-How Do I Submit a Good Enhancement Suggestion?
+#### How Do I Submit a Good Enhancement Suggestion?
 
 Enhancement suggestions are tracked as GitHub issues:
 
@@ -175,11 +137,7 @@ Enhancement suggestions are tracked as GitHub issues:
 
 
 
-### 
-
-​
-
-Your First Code Contribution
+### Your First Code Contribution
 
 We welcome first-time contributors! Here’s how to get started:
 
@@ -195,11 +153,7 @@ We welcome first-time contributors! Here’s how to get started:
 
 Look for issues labeled `good first issue` or `help wanted` for beginner-friendly tasks.
 
-### 
-
-​
-
-Improving The Documentation
+### Improving The Documentation
 
 Documentation improvements are always welcome! This includes:
 
@@ -211,17 +165,9 @@ Documentation improvements are always welcome! This includes:
 
 See our [documentation repository](https://github.com/fishaudio/docs) to get started.
 
-## 
+## Styleguides
 
-​
-
-Styleguides
-
-### 
-
-​
-
-Commit Messages
+### Commit Messages
 
   * Use clear and meaningful commit messages
   * Start with a verb in the present tense (e.g., “Add”, “Fix”, “Update”, “Remove”)
@@ -241,11 +187,7 @@ Example:
     Closes #123
     
 
-### 
-
-​
-
-Code Style
+### Code Style
 
   * Follow the existing code style in each repository
   * Use meaningful variable and function names
@@ -255,11 +197,7 @@ Code Style
 
 
 
-## 
-
-​
-
-Attribution
+## Attribution
 
 This contribution guide is based on the **contributing.md** generator. Fish Audio is committed to open source and welcomes contributions from developers worldwide.
 

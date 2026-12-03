@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech-stream-with-timestamps/
 title: Text to Speech Stream with Timestamps - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T17:49:34.575138+00:00
+fetched_at: 2026-12-03T09:16:21.538418+00:00
 ---
 
 # Text to Speech Stream with Timestamps - Fish Audio
@@ -18,7 +18,7 @@ cURL
       --url https://api.fish.audio/v1/tts/stream/with-timestamp \
       --header 'Authorization: Bearer <token>' \
       --header 'Content-Type: application/json' \
-      --header 'model: s2.1-pro-free' \
+      --header 'model: s3-pro' \
       --data '{
         "text": "[happy] I can’t believe it’s been this long. It feels like forever since we last really talked. I’ve missed hearing your voice, your stories, even the little things you used to say. How have you been? I’ve thought about calling you so many times, but I never knew where to start. Seeing you again now makes me realize just how much I’ve missed you. We have so much to catch up on, and I don’t even know which part of my life to tell you about first.",
         "format": "opus",
@@ -284,7 +284,7 @@ cURL
       --url https://api.fish.audio/v1/tts/stream/with-timestamp \
       --header 'Authorization: Bearer <token>' \
       --header 'Content-Type: application/json' \
-      --header 'model: s2.1-pro-free' \
+      --header 'model: s3-pro' \
       --data '{
         "text": "[happy] I can’t believe it’s been this long. It feels like forever since we last really talked. I’ve missed hearing your voice, your stories, even the little things you used to say. How have you been? I’ve thought about calling you so many times, but I never knew where to start. Seeing you again now makes me realize just how much I’ve missed you. We have so much to catch up on, and I don’t even know which part of my life to tell you about first.",
         "format": "opus",
@@ -570,7 +570,7 @@ Each non-null `alignment` contains the current cumulative timing segments for a 
       --url https://api.fish.audio/v1/tts/stream/with-timestamp \
       --header 'Authorization: Bearer <token>' \
       --header 'Content-Type: application/json' \
-      --header 'model: s2-pro' \
+      --header 'model: s3-pro' \
       --data '{
         "text": "Hello! Welcome to Fish Audio.",
         "reference_id": "model-id",
@@ -600,7 +600,7 @@ The stream payload uses standard SSE framing. Parse each `data:` line as JSON, a
         headers={
             "Authorization": "Bearer <token>",
             "Content-Type": "application/json",
-            "model": "s2-pro",
+            "model": "s3-pro",
         },
         json={
             "text": "Hello! Welcome to Fish Audio.",
@@ -639,7 +639,7 @@ The stream payload uses standard SSE framing. Parse each `data:` line as JSON, a
         headers: {
           Authorization: "Bearer <token>",
           "Content-Type": "application/json",
-          model: "s2-pro",
+          model: "s3-pro",
         },
         body: JSON.stringify({
           text: "Hello! Welcome to Fish Audio.",
@@ -772,7 +772,7 @@ enum<string>
 
 default:s2.1-pro
 
-Specify which TTS model to use. Use `s2.1-pro-free` for the free developer tier. If omitted or set to an unrecognized value, the request falls back to `s2.1-pro`.
+Specify which TTS model to use. If omitted or set to an unrecognized value, the request falls back to `s2.1-pro`.
 
 Available options: 
 

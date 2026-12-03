@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/voice-agent-loop/
 title: Build a voice agent loop: speech in, reply, speech out - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T17:49:33.916032+00:00
+fetched_at: 2026-12-03T09:16:20.060159+00:00
 ---
 
 # Build a voice agent loop: speech in, reply, speech out - Fish Audio
@@ -20,7 +20,7 @@ Back to top
 
 
 
-Realtime Streaming
+Realtime
 
 # Build a voice agent loop: speech in, reply, speech out
 
@@ -164,7 +164,7 @@ JavaScript
     
       const stream = await client.textToSpeech.convert(
         { text: reply, reference_id: "<voice-id>", format: "mp3" },
-        "s2-pro"
+        "s3-pro"
       );
       const chunks = [];
       for await (const chunk of stream) chunks.push(Buffer.from(chunk));

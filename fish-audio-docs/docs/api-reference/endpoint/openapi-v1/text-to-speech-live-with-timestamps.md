@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech-live-with-timestamps/
 title: WebSocket TTS with Timestamps - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-10-17T10:47:19.945421+00:00
+fetched_at: 2026-12-03T09:16:15.752527+00:00
 ---
 
 # WebSocket TTS with Timestamps - Fish Audio
@@ -122,11 +122,7 @@ with-timestamp
 
 Connect to `wss://api.fish.audio/v1/tts/live/with-timestamp` with a WebSocket client. The endpoint requires a WebSocket upgrade and returns MessagePack binary frames. A normal HTTP GET request does not start synthesis.
 
-## 
-
-​
-
-Before you start
+## Before you start
 
 You need a [Fish Audio API key](https://docs.fish.audio/developer-guide/getting-started/api-key) and a WebSocket client that supports custom authentication headers. To run the Python example on this page, install its dependencies:
     
@@ -136,19 +132,11 @@ You need a [Fish Audio API key](https://docs.fish.audio/developer-guide/getting-
 
 Replace `<token>` in the example with your API key and set `reference_id` to your voice model ID. The `start.request` object accepts the same parameters as the [Text to Speech API](https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech). Send text and receive audio concurrently, then keep reading after sending `stop` until the server sends `finish`.
 
-## 
+## Preserve the final timestamps
 
-​
+Process alignment metadata even when an `audio` event contains empty audio bytes: a trailing event can carry a final alignment correction. Store each non-null `alignment` by `chunk_seq`, replacing its previous snapshot. A null alignment does not erase a snapshot you already received. Add `chunk_audio_offset_sec` to each segment’s `start` and `end` to place it on the session’s audio timeline. The optional `time` field measures elapsed server session time in milliseconds; use the segment timestamps for captions. After `finish`, you can send another `start` on the same socket. Reset your audio buffer and stored alignment snapshots for the new session. When you no longer need the socket, close it with code 1000. An open socket between sessions does not count against your concurrency limit.
 
-Preserve the final timestamps
-
-Process alignment metadata even when an `audio` event contains empty audio bytes: a trailing event can carry a final alignment correction. Store each non-null `alignment` by `chunk_seq`, replacing its previous snapshot. A null alignment does not erase a snapshot you already received. Add `chunk_audio_offset_sec` to each segment’s `start` and `end` to place it on the session’s audio timeline. The optional `time` field measures elapsed server session time in milliseconds; use the segment timestamps for captions. After `finish`, you can send another `start` on the same socket. Reset your audio buffer and stored alignment snapshots for the new session.
-
-## 
-
-​
-
-Related endpoints
+## Related endpoints
 
   * [Text to Speech Stream with Timestamps](https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech-stream-with-timestamps): send the full text in one HTTP request and receive audio and timestamps over SSE.
   * [WebSocket TTS Streaming](https://docs.fish.audio/api-reference/endpoint/websocket/tts-live): stream text and audio without timestamps.
@@ -262,9 +250,9 @@ model
 
 type:enum
 
-TTS model to use for this session. If omitted or set to an unrecognized value, the session falls back to `s2.1-pro`. `s1` is deprecated and will be retired on December 31, 2026. After that date, requests that specify `s1` are served by `s2.1-pro`.
+TTS model to use for this session. If omitted or set to an unrecognized value, the session falls back to `s2.1-pro`. `s1` is deprecated and will be retired on December 31, 2026. After that date, requests that specify `s1` are served by `s3-pro`.
 
-Available options: `s1`, `s2-pro`, `s2.1-pro`, `s2.1-pro-free`, `drama-3`
+Available options: `s1`, `s2-pro`, `s2.1-pro`, `drama-3`, `s3-pro`, `s3-pro-free`
 
 Send
 
@@ -310,7 +298,7 @@ show 1 property
 
 Signals the end of the text stream.
 
-After sending this event, the server will finish synthesizing any remaining buffered text and send a FinishEvent before closing the connection.
+After sending this event, the server will finish synthesizing any remaining buffered text and send a FinishEvent. The connection stays open.
 
 Receive
 
@@ -330,7 +318,7 @@ type:object
 
 show 4 properties
 
-Signals that the timestamped TTS session has completed. After receiving this event, you can send another StartEvent on the same connection.
+Signals that the timestamped TTS session has completed. After receiving this event, you can send another StartEvent on the same connection. When you no longer need the connection, close it with code 1000. An open connection between sessions does not count against your concurrency limit.
 
 Request Error
 
@@ -338,7 +326,7 @@ type:object
 
 show 3 properties
 
-Reports a request-level failure, such as an invalid StartEvent, a missing voice reference, or a concurrency refusal. The socket closes afterwards.
+Reports a request-level failure. After an invalid StartEvent, a missing voice reference, or another error in what you sent, the session ends but the socket stays open, so you can send another StartEvent. After a concurrency refusal the socket closes, and a server-side failure can close it too.
 
 Was this page helpful?
 
@@ -346,4 +334,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/api-reference/endpoint/openapi-v1/text-to-speech-live-with-timestamps.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/api-reference/endpoint/openapi-v1/text-to-speech-live-with-timestamps)
 
-[WebSocket TTS Streaming](https://docs.fish.audio/api-reference/endpoint/websocket/tts-live)[Speech to Text](https://docs.fish.audio/api-reference/endpoint/openapi-v1/speech-to-text)
+[WebSocket TTS Streaming](https://docs.fish.audio/api-reference/endpoint/websocket/tts-live)[Audio Infill](https://docs.fish.audio/api-reference/endpoint/openapi-v1/audio-infill)

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/self-hosting/all-in-one/
 title: All-in-One container - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T16:38:20.279295+00:00
+fetched_at: 2026-12-03T09:16:19.070302+00:00
 ---
 
 # All-in-One container - Fish Audio
@@ -27,28 +27,26 @@ Self-Hosting
 
 Copy pageCopy page
 
-Run a model’s whole speech stack in one Docker container on a single machine
+Run a model’s whole stack in one Docker container on a single machine
 
 Copy pageCopy page
 
-The All-in-One image packages the whole speech stack into one container and runs as a turnkey single-node appliance, no Kubernetes. The model weights are baked into the image, except in the external-weights modes, which mount them from your own storage at run time. One image serves every [billing mode](https://docs.fish.audio/developer-guide/self-hosting/introduction#billing); the deployment’s license decides.
-
-This page covers what the appliance is and what to plan for. The commands, tuning options, and troubleshooting are in the **All-in-One guide** , which you download from **Developer → Self Host** with the image version you run.
+The All-in-One image packages a model’s whole stack into one container: a single-node appliance, with no Kubernetes. The model weights are baked into the image, except in external-weights builds, which mount them from your own storage at run time. One image serves every [billing mode](https://docs.fish.audio/developer-guide/self-hosting/introduction#billing); the deployment’s license decides.
 
 ## What it cannot do
 
-The appliance runs one inference worker and one vocoder, on the cards its model takes — see [Models](https://docs.fish.audio/developer-guide/self-hosting/models). A container does not scale itself: for more capacity, run more containers behind your own load balancer. To scale workers and vocoders separately, use the [Kubernetes chart](https://docs.fish.audio/developer-guide/self-hosting/kubernetes).
+A container runs one copy of each of its model’s services. It does not scale itself: for more capacity, run more containers behind your own load balancer. To scale services separately, use the [Kubernetes chart](https://docs.fish.audio/developer-guide/self-hosting/kubernetes).
 
 ## What running it involves
 
 One `docker run` on a host that meets the [requirements](https://docs.fish.audio/developer-guide/self-hosting/requirements). It needs:
 
-  * **The GPUs its model takes** — usually two; a Single-GPU mode, where the model offers one, shares one card at lower throughput.
+  * **The GPUs its model takes** : see [Models](https://docs.fish.audio/developer-guide/self-hosting/models).
   * **One exposed port** for the API.
-  * **One persistent volume.** Caches, reference voice archives, and — in Networked Ledger and Air-gapped — the [usage ledger](https://docs.fish.audio/developer-guide/self-hosting/introduction#billing) all live there; the model weights do not.
+  * **One persistent volume.** Caches, reference voice archives for text to speech, and, in Networked Ledger and Air-gapped, the [usage ledger](https://docs.fish.audio/developer-guide/self-hosting/introduction#billing) live there; the model weights do not.
   * **The deployment’s install bundle** from **Developer → Self Host** and, for Online, a deploy token. See [The license](https://docs.fish.audio/developer-guide/self-hosting/registry-access#the-license).
 
-Everything inside the container runs as a non-root user, so a reused volume or a host bind mount has to be writable by it. **Plan for a slow first start.** The worker and the vocoder prepare for your GPU type before either serves, and the health endpoint verifies the speech backend end to end rather than reporting immediate liveness. Every start takes minutes; the first can take much longer. To upgrade, pull or load the new version’s image and recreate the container against the same volume.
+Everything inside the container runs as a non-root user, so a reused volume or a host bind mount has to be writable by it. **Plan for a slow first start.** The GPU services load and warm up before the container reports healthy. Every start takes minutes; the first can take much longer. To upgrade, pull or load the new version’s image and recreate the container against the same volume.
 
 ## Tokens and tenancy
 
@@ -56,7 +54,7 @@ In Networked Ledger and Air-gapped, any non-empty bearer token is accepted and r
 
 ## Capacity
 
-The worker admits a bounded number of requests at once; beyond that, requests queue and time-to-first-audio climbs. Your deployment guide gives the cap for your model; validate latency and error rate before changing it.
+Each container admits a bounded load. Beyond it, requests queue and latency climbs; a `transcribe-stream-1` container refuses new sessions (429) instead. Your deployment guide gives the limits for your model; validate latency and error rate before you change them.
 
 ## Next steps
 

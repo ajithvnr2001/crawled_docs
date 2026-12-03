@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/python/errors/
 title: Errors & Retries - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-27T17:34:39.188384+00:00
+fetched_at: 2026-12-03T09:16:16.481838+00:00
 ---
 
 # Errors & Retries - Fish Audio
@@ -64,15 +64,15 @@ Exception| Raised when| Notes
 ---|---|---  
 `AuthenticationError`| `401`| Missing or invalid API key  
 `PermissionError`| `403`| Key lacks permission for the resource  
-`NotFoundError`| `404`| Voice model id not found  
+`NotFoundError`| `404`| Voice model id not found, for example in `client.voices.get()`  
 `RateLimitError`| `429`| Rate limit / quota exceeded  
 `ServerError`| `5xx`| Transient server-side failure  
-`APIError`| any other non-2xx| Base for the above; `status == 422` for invalid parameters  
+`APIError`| any other non-2xx| Base for the above; e.g. `status == 400` for an invalid text-to-speech parameter or an unknown `reference_id`, `422` for an invalid query parameter such as `voices.list(page_size=0)`  
 `WebSocketError`| realtime stream failed mid-session| Reconnect rather than retrying the same socket  
 `ASRRealtimeError`| a realtime speech-to-text session ended with an error| Subclass of `WebSocketError`; carries `.error_type`, `.code`, `.request_id`, and `.close_code`, each `None` when not sent  
 `DependencyError`| a required system tool is missing (e.g. ffmpeg for `play()`)| Carries `.dependency` and `.install_command`  
   
-Invalid request parameters come back as an `APIError` with `status == 422`. Catch `APIError`, not a separate `ValidationError` (none is raised at runtime).
+Invalid input fails in one of two places. Values the SDK checks itself, such as `TTSConfig(format="bad")` or `TTSConfig(chunk_length=99)`, raise pydantic’s `ValidationError` before any request is sent; it is not a `FishAudioError`. Values the SDK passes on, such as `format="bad"` given straight to `tts.convert()`, are checked by the API and come back as an `APIError`: `400` from text to speech (also for a `reference_id` that doesn’t exist), `422` for an invalid query parameter such as `voices.list(page_size=0)`. Catch `APIError`, not `fishaudio.exceptions.ValidationError` (none is raised at runtime).
 
 ## Handling errors
 
@@ -95,15 +95,15 @@ Asynchronous
     client = FishAudio()
     
     try:
-        audio = client.tts.convert(text="Hello!", reference_id="maybe-missing", model="s2.1-pro-free")
+        audio = client.tts.convert(text="Hello!", reference_id="maybe-missing", model="s3-pro")
     except AuthenticationError:
         print("Invalid API key")
     except RateLimitError:
         print("Rate limited: back off and retry")
     except NotFoundError:
-        print("That voice model does not exist")
+        print("Not found")  # 404, e.g. client.voices.get() with an unknown id
     except APIError as e:
-        print(f"API error {e.status}: {e.message}")  # includes 422 validation
+        print(f"API error {e.status}: {e.message}")  # 400: invalid parameters or unknown reference_id
     except FishAudioError as e:
         print(f"SDK error: {e}")  # e.g. WebSocketError, DependencyError
     
@@ -116,7 +116,7 @@ Asynchronous
     async def main():
         async with AsyncFishAudio() as client:
             try:
-                audio = await client.tts.convert(text="Hello!", model="s2.1-pro-free")
+                audio = await client.tts.convert(text="Hello!", model="s3-pro")
             except RateLimitError:
                 print("Rate limited: back off and retry")
             except APIError as e:
@@ -141,7 +141,7 @@ The Python client does **not** retry automatically. Add your own backoff where i
     def convert_with_retry(text: str, max_retries: int = 3) -> bytes:
         for attempt in range(max_retries):
             try:
-                return client.tts.convert(text=text, model="s2.1-pro-free")
+                return client.tts.convert(text=text, model="s3-pro")
             except (RateLimitError, ServerError):
                 if attempt == max_retries - 1:
                     raise
@@ -168,7 +168,7 @@ Override headers or timeout for a single request with `request_options`:
     
     audio = client.tts.convert(
         text="Hello!",
-        model="s2.1-pro-free",
+        model="s3-pro",
         request_options=RequestOptions(timeout=15.0, additional_headers={"X-Trace": "abc"}),
     )
     
@@ -178,7 +178,7 @@ If you inject your own `httpx_client`, the client-level `timeout` and `base_url`
 ## Related
 
   * [Exceptions API reference](https://docs.fish.audio/api-reference/sdk/python/exceptions)
-  * [Real-time WebSocket](https://docs.fish.audio/features/realtime-streaming): `WebSocketError` handling
+  * [Real-time WebSocket](https://docs.fish.audio/features/text-to-speech/realtime): `WebSocketError` handling
 
 
 

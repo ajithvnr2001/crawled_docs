@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/best-practices/real-time-streaming/
 title: Real-time Voice Streaming - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-10-29T14:32:56.874549+00:00
+fetched_at: 2026-12-03T09:16:16.894839+00:00
 ---
 
 # Real-time Voice Streaming - Fish Audio
@@ -55,19 +55,11 @@ Stream voice generation in real-time for interactive applications
 
 Copy pageCopy page
 
-## 
-
-​
-
-Overview
+## Overview
 
 Real-time streaming lets you generate speech as you type or speak, perfect for chatbots, virtual assistants, and live applications.
 
-## 
-
-​
-
-When to Use Streaming
+## When to Use Streaming
 
 **Perfect for:**
 
@@ -84,17 +76,9 @@ When to Use Streaming
 
 
 
-## 
+## Getting Started
 
-​
-
-Getting Started
-
-### 
-
-​
-
-Web Playground
+### Web Playground
 
 Try real-time streaming instantly:
 
@@ -104,11 +88,7 @@ Try real-time streaming instantly:
 
 
 
-### 
-
-​
-
-Using the SDK
+### Using the SDK
 
 Stream text as it’s being written: Install the Python SDK first: `pip install fish-audio-sdk`.
 
@@ -127,7 +107,7 @@ Stream text as it’s being written: Install the Python SDK first: `pip install 
     
     # Stream text word by word
     def stream_text():
-        text = "Hello, this is being generated in real time"
+        text = "[warmly] Hello, this is being generated in real time."
         for word in text.split():
             yield word + " "
     
@@ -135,9 +115,8 @@ Stream text as it’s being written: Install the Python SDK first: `pip install 
     audio_stream = client.tts.stream_websocket(
         stream_text(),
         reference_id="your_voice_model_id",
-        temperature=0.7,  # Controls variation
-        top_p=0.7,  # Controls diversity
-        latency="balanced"
+        model="s3-pro",
+        latency="balanced",
     )
     
     with open("output.mp3", "wb") as f:
@@ -203,17 +182,9 @@ Stream text as it’s being written: Install the Python SDK first: `pip install 
     });
     
 
-## 
+## Configuration Options
 
-​
-
-Configuration Options
-
-### 
-
-​
-
-Speed vs Quality
+### Speed vs Quality
 
 **Latency Modes:**
 
@@ -246,35 +217,33 @@ Speed vs Quality
     };
     
 
-### 
+### Voice Control
 
-​
-
-Voice Control
-
-**Temperature** (0.1 - 1.0):
+On `s3-pro` the service sets the sampling: `temperature` and `top_p` are accepted but don’t change the audio. Steer the delivery with `[bracket]` directions in the text instead, as in the example above. On older models, pass them in `TTSConfig`. `stream_websocket()` has no `temperature` or `top_p` argument of its own. **Temperature** (0.0 - 1.0, default 0.7):
 
   * Lower: More consistent, predictable
   * Higher: More varied, expressive
 
-**Top-p** (0.1 - 1.0):
+**Top-p** (0.0 - 1.0, default 0.7):
 
   * Lower: More focused
   * Higher: More diverse
 
 
+    
+    
+    from fishaudio.types import TTSConfig
+    
+    audio_stream = client.tts.stream_websocket(
+        stream_text(),
+        model="s2.1-pro",
+        config=TTSConfig(temperature=0.5, top_p=0.7),
+    )
+    
 
-## 
+## Real-time Applications
 
-​
-
-Real-time Applications
-
-### 
-
-​
-
-Chatbot Integration
+### Chatbot Integration
 
 Stream responses as they’re generated:
 
@@ -310,11 +279,7 @@ Stream responses as they’re generated:
     }
     
 
-### 
-
-​
-
-Live Translation
+### Live Translation
 
 Translate and speak simultaneously:
 
@@ -353,17 +318,9 @@ Translate and speak simultaneously:
     }
     
 
-## 
+## Best Practices
 
-​
-
-Best Practices
-
-### 
-
-​
-
-Text Buffering
+### Text Buffering
 
 **Do:**
 
@@ -379,11 +336,7 @@ Text Buffering
 
 
 
-### 
-
-​
-
-Connection Management
+### Connection Management
 
   1. **Keep connections alive** for multiple generations
   2. **Handle disconnections** gracefully
@@ -391,11 +344,7 @@ Connection Management
 
 
 
-### 
-
-​
-
-Audio Playback
+### Audio Playback
 
 For smooth playback:
 
@@ -405,17 +354,9 @@ For smooth playback:
 
 
 
-## 
+## Common Use Cases
 
-​
-
-Common Use Cases
-
-### 
-
-​
-
-Interactive Story
+### Interactive Story
 
   * Python
 
@@ -458,11 +399,7 @@ Interactive Story
     }
     
 
-### 
-
-​
-
-Virtual Assistant
+### Virtual Assistant
 
   * Python
 
@@ -494,11 +431,7 @@ Virtual Assistant
     }
     
 
-### 
-
-​
-
-Live Commentary
+### Live Commentary
 
   * Python
 
@@ -527,17 +460,9 @@ Live Commentary
     }
     
 
-## 
+## Troubleshooting
 
-​
-
-Troubleshooting
-
-### 
-
-​
-
-Audio Gaps
+### Audio Gaps
 
 **Problem:** Gaps between audio chunks  
 **Solution:**
@@ -548,11 +473,7 @@ Audio Gaps
 
 
 
-### 
-
-​
-
-Delayed Response
+### Delayed Response
 
 **Problem:** Long wait before audio starts  
 **Solution:**
@@ -563,11 +484,7 @@ Delayed Response
 
 
 
-### 
-
-​
-
-Choppy Playback
+### Choppy Playback
 
 **Problem:** Audio cuts in and out  
 **Solution:**
@@ -578,17 +495,9 @@ Choppy Playback
 
 
 
-## 
+## Advanced Features
 
-​
-
-Advanced Features
-
-### 
-
-​
-
-Dynamic Voice Switching
+### Dynamic Voice Switching
 
 Change voices mid-stream:
 
@@ -627,11 +536,7 @@ Change voices mid-stream:
     streamSpeech("And now voice two!", request2);
     
 
-### 
-
-​
-
-Emotion Injection
+### Emotion Injection
 
 Add emotions dynamically:
 
@@ -644,22 +549,18 @@ Add emotions dynamically:
     
     
     def emotional_speech(text, emotion):
-        emotional_text = f"({emotion}) {text}"
+        emotional_text = f"[{emotion}] {text}"
         stream_speech(emotional_text)
     
     
     
     function emotionalSpeech(text, emotion) {
-      const emotionalText = `(${emotion}) ${text}`;
+      const emotionalText = `[${emotion}] ${text}`;
       streamSpeech(emotionalText);
     }
     
 
-### 
-
-​
-
-Speed Control
+### Speed Control
 
 Adjust speaking speed:
 
@@ -691,11 +592,7 @@ Adjust speaking speed:
     };
     
 
-## 
-
-​
-
-Performance Tips
+## Performance Tips
 
   1. **Pre-load voices** for instant start
   2. **Use connection pooling** for multiple streams
@@ -704,11 +601,7 @@ Performance Tips
 
 
 
-## 
-
-​
-
-Get Support
+## Get Support
 
 Need help with streaming?
 

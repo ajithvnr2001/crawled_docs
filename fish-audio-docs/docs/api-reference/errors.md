@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/errors/
 title: Errors - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-27T17:34:39.078093+00:00
+fetched_at: 2026-12-03T09:16:16.243505+00:00
 ---
 
 # Errors - Fish Audio
@@ -35,7 +35,7 @@ Fish Audio errors come back as JSON with a `message` and a `status`:
     { "message": "Invalid Token", "status": 401 }
     
 
-(A request whose body can’t be parsed returns a plain-text parse error instead.) Some endpoints add fields. For example, `transcribe-1-pro` speech-to-text errors also include `code` and `request_id`; see [Speech to Text errors](https://docs.fish.audio/api-reference/endpoint/openapi-v1/speech-to-text#errors). Errors returned by the network edge in front of the API, such as some `413` or `5xx` responses, may not be JSON.
+(A request whose body can’t be parsed returns a plain-text parse error instead.) Some endpoints add fields. For example, `transcribe-1-pro` and `transcribe-2-pro` speech-to-text errors also include `code` and `request_id`; see [Speech to Text errors](https://docs.fish.audio/api-reference/endpoint/openapi-v1/speech-to-text#errors). Errors returned by the network edge in front of the API, such as some `413` or `5xx` responses, may not be JSON.
 
 ## Status codes
 
@@ -43,9 +43,10 @@ Status| Meaning| What to do
 ---|---|---  
 `400`| Bad request: invalid parameters, or a `reference_id` / voice that doesn’t exist| Fix the request; read the `message`.  
 `401`| Invalid or missing API key| Send `Authorization: Bearer <key>`; check it on [API Keys](https://fish.audio/app/api-keys).  
-`402`| No API credit for the model you called| On a $0 balance, use the model `s2.1-pro-free`. For paid models, add API credit on [API Billing](https://fish.audio/app/developers/billing/).  
+`402`| No API credit for the model you called| On a $0 balance, use the model `s3-pro-free`. For paid models, add API credit on [API Billing](https://fish.audio/app/developers/billing/). New developer accounts may receive a one-time free API credit on [Get Started](https://fish.audio/app/developers/get-started/?utm_source=docs&utm_medium=errors&utm_content=signup-credit), which works with every model.  
 `403`| Not permitted for this key/resource| Check the key’s scope and the resource owner.  
-`404`| Model or voice not found| Verify the `model_id` / `reference_id`.  
+`404`| Resource not found, for example a voice model on `GET /model/{id}` (text to speech with an unknown `reference_id` returns `400`)| Verify the ID in the path.  
+`413`| Request body too large| Send a smaller request body.  
 `429`| Too many requests, for example when your account is at its [concurrency limit](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#concurrent-request-limits)| Back off and retry (see below).  
 `5xx`| Server error| Retry with backoff; if it persists, contact support.  
   
@@ -97,9 +98,9 @@ JavaScript
     except RateLimitError:
         ...  # back off and retry
     except NotFoundError:
-        ...  # bad reference_id / model id
+        ...  # 404, e.g. client.voices.get() with an unknown id
     except APIError as e:
-        print(e.status, e.message)  # 400, 402, 5xx, ...
+        print(e.status, e.message)  # 400 (incl. unknown reference_id), 402, 5xx, ...
     
     
     
@@ -113,7 +114,7 @@ JavaScript
       await client.textToSpeech.convert({ text: "Hello!" });
     } catch (err) {
       if (err instanceof UnprocessableEntityError) {
-        console.error(err.body?.detail); // invalid parameters
+        console.error(err.body?.errors); // [{ field, in, code, message }], e.g. GET /model?page_size=0
       } else if (err instanceof FishAudioError) {
         if (err.statusCode === undefined) {
           // no status: usually a timeout or a network error; see err.message

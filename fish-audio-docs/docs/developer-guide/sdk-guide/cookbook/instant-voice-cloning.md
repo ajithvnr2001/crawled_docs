@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/instant-voice-cloning/
 title: Instant voice cloning - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-10-29T14:32:54.949038+00:00
+fetched_at: 2026-12-03T09:16:22.857901+00:00
 ---
 
 # Instant voice cloning - Fish Audio
@@ -30,11 +30,7 @@ Clone a voice on the fly from a short reference clip, with no model to manage
 
 Copy pageCopy page
 
-## 
-
-​
-
-Prerequisites
+## Prerequisites
 
 Create a Fish Audio account
 
@@ -58,11 +54,7 @@ Once you have an account, you’ll need an API key to authenticate your requests
 
 Keep your API key secret! Never commit it to version control or share it publicly.
 
-## 
-
-​
-
-Recipe
+## Recipe
 
 Pass a [`ReferenceAudio`](https://docs.fish.audio/api-reference/sdk/python/types#referenceaudio-objects) (raw audio bytes + an exact transcript) on the `convert` call. Nothing is saved server-side; the clone applies to that request only. Install the Python SDK first: `pip install fish-audio-sdk`.
 
@@ -86,7 +78,7 @@ JavaScript
                 audio=f.read(),
                 text="Exact transcript of what is said in reference.wav.",
             )],
-            model="s2.1-pro-free",
+            model="s3-pro",
         )
     
     save(audio, "cloned.mp3")
@@ -107,7 +99,7 @@ JavaScript
                         audio=f.read(),
                         text="Exact transcript of what is said in reference.wav.",
                     )],
-                    model="s2.1-pro-free",
+                    model="s3-pro",
                 )
         save(audio, "cloned.mp3")
     
@@ -136,7 +128,7 @@ JavaScript
         ],
         format: "mp3",
       },
-      "s2.1-pro-free",
+      "s3-pro",
     );
     
     const chunks = [];
@@ -147,11 +139,7 @@ JavaScript
 
 Use 10–30 s of clean speech, and make `text` match the audio exactly (including punctuation) for the best prosody.
 
-## 
-
-​
-
-Reuse a voice across many requests
+## Reuse a voice across many requests
 
 If you’ll use the voice repeatedly, create a persistent model once and pass its id as `reference_id`. See the [Voice Cloning guide](https://docs.fish.audio/features/voice-cloning).
     
@@ -162,11 +150,7 @@ If you’ll use the voice repeatedly, create a persistent model once and pass it
     audio = client.tts.convert(text="Reusing my saved voice.", reference_id=voice.id)
     
 
-## 
-
-​
-
-Related
+## Related
 
   * [Voice Cloning guide](https://docs.fish.audio/features/voice-cloning)
   * [Stream TTS to a file](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/streaming-to-file)

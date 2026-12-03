@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/voice-cloning/
 title: Voice Cloning - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-10-29T14:32:57.988859+00:00
+fetched_at: 2026-12-03T09:16:16.765971+00:00
 ---
 
 # Voice Cloning - Fish Audio
@@ -55,11 +55,7 @@ Every field for `POST /model`.
 
 Instant clones, training, and reuse.
 
-## 
-
-​
-
-When to use it
+## When to use it
 
 ## Brand voice
 
@@ -77,11 +73,7 @@ Distinct voices for games, stories, and dialogue.
 
 Keep a speaker’s identity across languages.
 
-## 
-
-​
-
-Quick start
+## Quick start
 
 Send one or more audio samples, get back a voice model. Choose your implementation: Install the Python SDK first: `pip install fish-audio-sdk`.
 
@@ -138,11 +130,7 @@ JavaScript
     console.log(voice._id, voice.state);
     
 
-## 
-
-​
-
-Use your cloned voice
+## Use your cloned voice
 
 Pass the voice **id** as `reference_id` to Text to Speech, exactly like any other voice.
 
@@ -161,30 +149,18 @@ API (curl)
     curl --request POST https://api.fish.audio/v1/tts \
       --header "Authorization: Bearer $FISH_API_KEY" \
       --header "Content-Type: application/json" \
-      --header "model: s2-pro" \
+      --header "model: s3-pro" \
       --data '{ "text": "Now I speak in my cloned voice.", "reference_id": "YOUR_VOICE_ID" }' \
       --output out.mp3
     
 
-## 
+## Implementation details
 
-​
-
-Implementation details
-
-### 
-
-​
-
-Sample quality
+### Sample quality
 
 Clean, mono, single-speaker audio gives the best result. A short clip works for a quick clone; a minute or two of clear speech improves fidelity. Avoid background music, reverb, and overlapping voices.
 
-### 
-
-​
-
-Multiple samples
+### Multiple samples
 
 Pass several clips to capture more range. You can also supply the matching transcripts as `texts` to sharpen pronunciation.
 
@@ -209,19 +185,11 @@ API (curl)
       --form voices=@b.wav
     
 
-### 
+### Visibility
 
-​
+Models are `private` by default. Set `unlist` for a shareable link. The API does not publish voices: a model created with `public` is stored as `private`. To list a voice in the [Voice Library](https://docs.fish.audio/overview/platform), create and publish it in the [Fish Audio web app](https://fish.audio/app/voice-cloning). You can switch between `private` and `unlist` later in [Manage Voices](https://docs.fish.audio/features/manage-voices).
 
-Visibility
-
-Models are `private` by default. Set `unlist` for a shareable link, or `public` to publish to the [Voice Library](https://docs.fish.audio/overview/platform). You can change this later in [Manage Voices](https://docs.fish.audio/features/manage-voices).
-
-## 
-
-​
-
-Instant vs. persistent clones
+## Instant vs. persistent clones
 
 There are two ways to clone:
 
@@ -250,11 +218,7 @@ Python
 
 Pass several `ReferenceAudio` entries to capture more range, just as you would with multiple samples in a persistent model. The matching `text` for each clip sharpens pronunciation.
 
-## 
-
-​
-
-Sample audio requirements
+## Sample audio requirements
 
 Samples can be `.wav`, `.mp3`, `.m4a`, or `.opus`. Aim for at least 10 seconds per clip; a minute or two of clear, single-speaker speech improves fidelity. `enhance_audio_quality` (on by default) removes background noise and normalizes levels before training:
 
@@ -270,11 +234,7 @@ Python
 
 Leave it on for noisy or lower-quality recordings. If your audio is already clean and studio-grade, turning it off (`enhance_audio_quality=False`) avoids any extra processing.
 
-## 
-
-​
-
-Model state
+## Model state
 
 A new model reports a `state` field that moves from `created` to `trained` (or `failed`). With `train_mode="fast"` (the default) the voice is usable almost immediately, so most clones return already `trained`.
 
@@ -295,11 +255,7 @@ Python
         audio = client.tts.convert(text="Hello.", reference_id=voice.id)
     
 
-## 
-
-​
-
-Going further
+## Going further
 
 ## Speak with your voice
 
@@ -323,4 +279,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/features/voice-cloning.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/features/voice-cloning)
 
-[Voice Design](https://docs.fish.audio/features/voice-design)[Realtime Streaming](https://docs.fish.audio/features/realtime-streaming)
+[Voice Design](https://docs.fish.audio/features/voice-design)[Manage Voices](https://docs.fish.audio/features/manage-voices)

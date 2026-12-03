@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/self-hosting/kubernetes/
 title: Kubernetes deployment - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T16:38:19.907810+00:00
+fetched_at: 2026-12-03T09:16:18.886282+00:00
 ---
 
 # Kubernetes deployment - Fish Audio
@@ -13,7 +13,7 @@ fetched_at: 2026-11-18T16:38:19.907810+00:00
 
 Back to top
 
-  * Billing mode
+  * Weights and images
   * Before installing
   * What to expect
   * Next steps
@@ -26,17 +26,15 @@ Self-Hosting
 
 Copy pageCopy page
 
-Install a model’s speech stack on your own Kubernetes cluster with its Helm chart
+Install a model on your own Kubernetes cluster with its Helm chart
 
 Copy pageCopy page
 
-Each model ships as its own Helm chart, which installs the whole speech stack into a cluster you run, in any billing mode.
+Each model ships as its own Helm chart, which installs the model’s whole stack into a cluster you run, in any [billing mode](https://docs.fish.audio/developer-guide/self-hosting/introduction#billing).
 
-This page covers what the deployment involves and what you need to decide. The commands, values, and troubleshooting are in the **deployment runbook** , which you download from **Developer → Self Host** with the chart version you install. The runbook is versioned with the chart; this page is not, so follow the runbook when they differ.
+## Weights and images
 
-## Billing mode
-
-One chart serves every [billing mode](https://docs.fish.audio/developer-guide/self-hosting/introduction#billing); the deployment’s license decides. The chart can also pull the model weights from S3-compatible storage, Fish Audio’s or your own, instead of the in-cluster model warehouse. Installing still pulls images and the chart from a registry; for a cluster with no network access at all, see [Air-gapped deployments](https://docs.fish.audio/developer-guide/self-hosting/air-gapped).
+The chart serves the model weights from inside the cluster, or pulls them from S3-compatible storage, Fish Audio’s or your own. The images and the chart always come from a registry. For a cluster with no network access at all, see [Air-gapped deployments](https://docs.fish.audio/developer-guide/self-hosting/air-gapped).
 
 ## Before installing
 
@@ -47,14 +45,14 @@ The chart installs everything into one namespace. Arrange the rest yourself:
   * **Ingress and TLS** , off by default: put your own ingress or load balancer in front of the API service, or turn on the chart’s.
   * **Secrets** for registry credentials, the install bundle, model storage and, for Online, the deploy token, preferably from your secret manager. The services that check the license stay down until its Secret exists.
   * **Metrics** : the chart exposes Prometheus scrape annotations and creates no ServiceMonitors.
-  * **Reference voices** , staged on shared storage by you or the optional voice sync before traffic that uses them starts.
+  * **Reference voices** , for text to speech: staged on shared storage by you or the optional voice sync before traffic that uses them starts.
   * **Replica counts** : talk to your account team before changing them.
 
 
 
 ## What to expect
 
-The first install is slow: the inference worker and the vocoder fetch their weights and prepare for your GPU type before either becomes ready. What they download or compile stays on shared storage, so later starts are quicker, as long as that storage persists. Upgrades, rollback, and uninstall are standard Helm operations; the runbook covers the order and the checks.
+The first install is slow: the GPU services fetch their weights and prepare for your GPU type before they become ready. What they download or compile stays on shared storage, so later starts are quicker, as long as that storage persists. Upgrades, rollback, and uninstall are standard Helm operations; your deployment guide covers the order and the checks.
 
 ## Next steps
 

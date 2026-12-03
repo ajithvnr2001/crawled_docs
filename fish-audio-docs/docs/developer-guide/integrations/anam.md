@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/integrations/anam/
 title: Anam - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-02T04:48:04.538912+00:00
+fetched_at: 2026-12-03T09:16:20.463577+00:00
 ---
 
 # Anam - Fish Audio
@@ -165,7 +165,7 @@ Start `avatar.start()` before `session.start()` so speech is routed through Anam
 
 Parameter| Description  
 ---|---  
-`fishaudio.STT.model`| Speech recognition model; this example uses [`transcribe-stream-2`](https://docs.fish.audio/features/speech-to-text/realtime) (Preview)  
+`fishaudio.STT.model`| Speech recognition model; this example uses [`transcribe-stream-2`](https://docs.fish.audio/features/speech-to-text/realtime)  
 `fishaudio.TTS.model`| Speech generation model; this example uses [`s3-pro`](https://docs.fish.audio/features/text-to-speech)  
 `fishaudio.TTS.voice_id`| Defaults to Sarah, female American English (`933563129e564b19a115bedd57b7406a`); override with `FISH_VOICE_ID`. The Fish Audio API calls this `reference_id`  
 `anam.AvatarSession.api_key`| Your Anam API key, supplied from `ANAM_API_KEY`  

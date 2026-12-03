@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/self-hosting/introduction/
 title: Introduction - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T16:38:20.047559+00:00
+fetched_at: 2026-12-03T09:16:18.940479+00:00
 ---
 
 # Introduction - Fish Audio
@@ -13,12 +13,12 @@ fetched_at: 2026-11-18T16:38:20.047559+00:00
 
 Back to top
 
+  * How it works
   * Why self-host
+  * What a deployment serves
+  * Calling your deployment
   * Platforms
   * Billing
-  * Supported APIs
-  * Getting access
-  * Next steps
 
 
 
@@ -28,35 +28,78 @@ Self-Hosting
 
 Copy pageCopy page
 
-Run the Fish Audio Enterprise speech stack inside your own infrastructure
+Run Fish Audio’s text-to-speech and speech-to-text models in your own infrastructure
 
 Copy pageCopy page
 
-Fish Audio Enterprise can be deployed into infrastructure you control: your own cloud account, an on-premise data center, or a network with no internet access at all. Fish Audio delivers each model’s container images and Helm chart through a private registry; you own the cluster, the network boundary, and the data. The self-hosted stack runs the same speech engine as the hosted API, so requests, audio formats, and voice behavior match what you already build against.
+Fish Audio Enterprise can be deployed into infrastructure you control: your own cloud account, an on-premise data center, or a network with no internet access at all. Fish Audio delivers each model’s container images and Helm chart through a private registry. You own the cluster, the network boundary, and the data. The self-hosted services are the ones the hosted API runs, so requests and audio formats match what you already build against.
+
+## How it works
+
+1
+
+Agree the scope
+
+Self-hosting is enabled per team under an enterprise agreement. Reach out through [fish.audio/enterprise](https://fish.audio/enterprise) with the models, GPUs, expected load, and billing mode you need. Fish Audio then grants your team those models, with their charts and images.
+
+2
+
+Plan the hardware
+
+Check the GPUs on [Models](https://docs.fish.audio/developer-guide/self-hosting/models) and the baselines on [Requirements](https://docs.fish.audio/developer-guide/self-hosting/requirements).
+
+3
+
+Create a deploy token and a deployment
+
+In **Developer → Self Host** on fish.audio. See [Registry & license](https://docs.fish.audio/developer-guide/self-hosting/registry-access).
+
+4
+
+Install
+
+With the Helm chart ([Kubernetes deployment](https://docs.fish.audio/developer-guide/self-hosting/kubernetes)) or the [All-in-One container](https://docs.fish.audio/developer-guide/self-hosting/all-in-one). For a site with no outbound access, see [Air-gapped deployments](https://docs.fish.audio/developer-guide/self-hosting/air-gapped). Each version comes with its **deployment guide** , on the deployment’s page: the commands, values, and troubleshooting. These pages are not versioned; where they differ, follow the guide.
+
+5
+
+Run it
+
+On Helm, monitoring, scaling, backups, and upgrades are on [Operations](https://docs.fish.audio/developer-guide/self-hosting/operations).
 
 ## Why self-host
 
 Reason| What it gives you  
 ---|---  
-Colocation| Run inference in the same region, VPC, or rack as your application and remove public-internet round trips from time-to-first-audio.  
-Single-tenant isolation| Dedicated GPUs and queues. Capacity is not shared with other tenants, and you decide when the deployment is upgraded.  
-Security posture| Voice traffic never leaves your network. The Air-gapped mode needs no outbound access at runtime and runs on disconnected networks.  
-Data sovereignty| Input text, generated audio, and reference voices stay inside your boundary and under your own retention policy.  
+Colocation| Run inference in the same region, VPC, or rack as your application, with no public-internet round trip.  
+Single-tenant isolation| Dedicated GPUs and queues. No other tenant shares your capacity, and you decide when to upgrade.  
+Security posture| Speech traffic never leaves your network. The Air-gapped mode needs no outbound access at runtime.  
+Data sovereignty| Text, audio, transcripts, and reference voices stay inside your boundary, under your own retention policy.  
   
+## What a deployment serves
+
+  * **Text to speech** with S2.1 Pro, Drama 3, or S3 Pro, over [HTTP](https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech) and [WebSocket streaming](https://docs.fish.audio/api-reference/endpoint/websocket/tts-live).
+  * **Reference voices.** A request that names a voice by `reference_id` uses that voice’s archive on the deployment. Your team’s fish.audio voices and Fish Audio’s official voices get there by hand, or over HTTPS through the optional voice sync. The hosted voice library is never read at request time.
+  * **Speech to text** : recordings with `transcribe-1-pro` over [`POST /v1/asr`](https://docs.fish.audio/api-reference/endpoint/openapi-v1/speech-to-text), and live audio with `transcribe-stream-1` over the [realtime WebSocket](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime).
+  * **Timestamps** , optional, where the model offers them: [word and segment timestamps](https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech-stream-with-timestamps) for text to speech, and word timings for speech to text.
+
+Other Fish Audio products are hosted-only unless your agreement says otherwise.
+
+## Calling your deployment
+
+Clients call a deployment as they call the hosted API, at the deployment’s address instead of `https://api.fish.audio`. A deployment serves only its own model, whatever a request’s `model` header says. In the SDKs, set the base URL: `base_url` in [Python](https://docs.fish.audio/developer-guide/sdk-guide/python/authentication), `baseUrl` in [JavaScript](https://docs.fish.audio/api-reference/sdk/javascript/api-reference). Send the token your billing mode asks for.
+
 ## Platforms
 
-Each model ships on two platforms. Your agreement decides which models your team gets; **Developer → Self Host** shows them.
+A model ships on one or both platforms; **Developer → Self Host** shows which.
 
 | Helm (Kubernetes)| All-in-One (Docker)  
 ---|---|---  
 What it is| The model’s chart, installed on your cluster| One container on a single machine  
 Best for| Production clusters and elastic capacity| Evaluation, fixed-size appliances, strict air gaps  
-Scaling| Replicas across GPUs and nodes, with optional autoscaling| Add containers behind your own load balancer; each is one worker and one vocoder  
+Scaling| Replicas across GPUs and nodes, with optional autoscaling| More containers, behind your own load balancer  
 Metrics| Prometheus metrics from the speech services| API metrics only, at `/metrics`  
-Timestamps| Optional, where available| A separate build, where available  
-Guide| [Kubernetes deployment](https://docs.fish.audio/developer-guide/self-hosting/kubernetes)| [All-in-One container](https://docs.fish.audio/developer-guide/self-hosting/all-in-one)  
   
-The GPUs each model needs are on [Models](https://docs.fish.audio/developer-guide/self-hosting/models). On either platform, ingress, DNS, TLS, external load balancing, and network allowlists are yours to choose and configure.
+On either platform, ingress, DNS, TLS, external load balancing, and network allowlists are yours to choose and configure.
 
 ## Billing
 
@@ -64,71 +107,11 @@ Each deployment you create under **Developer → Self Host** has its own license
 
 | Online| Networked Ledger| Air-gapped  
 ---|---|---|---  
-Usage| Billed per request to your Fish Audio account| Recorded on your side and sent to Fish Audio automatically| Recorded on your side and uploaded in the dashboard each cycle  
-Network needed at runtime| Outbound HTTPS to Fish Audio| Outbound HTTPS to a storage bucket Fish Audio provides| None — see [Air-gapped deployments](https://docs.fish.audio/developer-guide/self-hosting/air-gapped)  
+Usage| Billed to your Fish Audio account, per request or session| Recorded on your side and sent to Fish Audio automatically| Recorded on your side and uploaded in the dashboard each cycle  
+Network at runtime| Outbound HTTPS to Fish Audio| Outbound HTTPS to a storage bucket Fish Audio provides| None — see [Air-gapped deployments](https://docs.fish.audio/developer-guide/self-hosting/air-gapped)  
 License renewal| Automatic| Automatic| By hand, each cycle  
-Request token| A [Fish Audio API key](https://docs.fish.audio/developer-guide/getting-started/api-key) with credit| Any stable, non-empty token, one per tenant, recorded as the billing identity and not checked: control access in front of the deployment| As Networked Ledger  
+Request token| A [Fish Audio API key](https://docs.fish.audio/developer-guide/getting-started/api-key) with credit| Any non-empty token. It is not checked; it is recorded as the billing identity. Give each tenant a stable token of its own, and control access in front of the deployment.| As Networked Ledger  
   
-## Supported APIs
-
-A self-hosted deployment serves:
-
-  * **Text to speech** over [HTTP](https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech) and [WebSocket streaming](https://docs.fish.audio/api-reference/endpoint/websocket/tts-live).
-  * **Reference voices.** A request that names a voice by `reference_id` uses that voice’s archive on the deployment. Your team’s fish.audio voices and Fish Audio’s official voices get there by hand, or over HTTPS through the optional voice sync; the hosted voice library is never read at request time.
-  * **[Word and segment timestamps](https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech-stream-with-timestamps)** , optional. They need one more GPU; contact Fish Audio to enable them.
-
-Other Fish Audio products are hosted-only unless your agreement says otherwise.
-
-## Getting access
-
-1
-
-Agree the deployment scope
-
-Self-hosting is enabled per team under an enterprise agreement. Reach out through [fish.audio/enterprise](https://fish.audio/enterprise) with your GPU target, expected concurrency, and whether you need air-gapped operation.
-
-2
-
-Get your team enabled
-
-Once your agreement is in place, Fish Audio grants your team the models it is entitled to, and the charts and images that go with them.
-
-3
-
-Create a deploy token and a deployment
-
-Sign in to fish.audio, open **Developer → Self Host** , and create a deploy token for the registry, then a deployment; the deployment’s page takes you through the install. See [Registry & license](https://docs.fish.audio/developer-guide/self-hosting/registry-access).
-
-## Next steps
-
-## Models
-
-The models you can self-host, and where their requirements differ.
-
-## Requirements
-
-GPU, CPU, memory, storage, and platform baselines.
-
-## Registry & license
-
-Create a deploy token and a deployment, and get its license.
-
-## Kubernetes deployment
-
-What the Helm install involves and what to arrange first.
-
-## All-in-One container
-
-Run the whole stack from a single `docker run`.
-
-## Air-gapped deployments
-
-Mirror artifacts, account for usage offline, and prove zero egress.
-
-## Operations
-
-Monitoring signals, scaling, backups, and upgrades.
-
 Was this page helpful?
 
 YesNo

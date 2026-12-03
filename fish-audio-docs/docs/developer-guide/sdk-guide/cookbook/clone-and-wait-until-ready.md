@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/clone-and-wait-until-ready/
 title: Clone a voice and wait until it is ready - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-10-29T14:32:55.282153+00:00
+fetched_at: 2026-12-03T09:16:19.416050+00:00
 ---
 
 # Clone a voice and wait until it is ready - Fish Audio
@@ -31,11 +31,7 @@ Copy pageCopy page
 
 A persistent voice is trained asynchronously: `voices.create()` returns immediately with a voice whose `state` is `created` or `training`. Before you can synthesize with it, you need to wait until its `state` becomes `trained`. This recipe creates a voice from `reference.wav`, polls [`voices.get()`](https://docs.fish.audio/api-reference/sdk/python/resources#get) until training finishes (with a timeout), then synthesizes with `reference_id`.
 
-## 
-
-​
-
-Prerequisites
+## Prerequisites
 
 Create a Fish Audio account
 
@@ -59,11 +55,7 @@ Once you have an account, you’ll need an API key to authenticate your requests
 
 Keep your API key secret! Never commit it to version control or share it publicly.
 
-## 
-
-​
-
-Recipe
+## Recipe
 
 Poll `voices.get(voice.id).state` on an interval, stopping when it reaches `trained` (or raising if it `failed` or the timeout elapses). Then pass the voice id as `reference_id` on `convert()`. Install the Python SDK first: `pip install fish-audio-sdk`.
 
@@ -168,7 +160,7 @@ JavaScript
     // 3. Synthesize with the trained voice.
     const stream = await client.textToSpeech.convert(
       { text: "My voice is ready to use.", reference_id: voice._id },
-      "s2-pro",
+      "s3-pro",
     );
     const chunks = [];
     for await (const chunk of stream) chunks.push(Buffer.from(chunk));
@@ -179,15 +171,11 @@ A voice moves through `created` → `training` → `trained`, or ends in `failed
 
 Training a persistent voice takes time, so only create one when you will reuse the voice across many requests. For one-off synthesis, skip the wait entirely and pass a `ReferenceAudio` inline. See [Instant voice cloning](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/instant-voice-cloning).
 
-## 
-
-​
-
-Related
+## Related
 
   * [Instant voice cloning](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/instant-voice-cloning)
   * [Voice Cloning guide](https://docs.fish.audio/features/voice-cloning)
-  * [Voices API reference](https://docs.fish.audio/api-reference/sdk/python/resources#voices)
+  * [Voices API reference](https://docs.fish.audio/api-reference/sdk/python/resources#fishaudio-resources-voices)
 
 
 

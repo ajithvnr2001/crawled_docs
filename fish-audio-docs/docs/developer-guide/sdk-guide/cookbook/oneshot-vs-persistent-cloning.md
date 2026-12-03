@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/oneshot-vs-persistent-cloning/
 title: One-shot vs persistent cloning: pick the right approach - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T15:33:43.187563+00:00
+fetched_at: 2026-12-03T09:16:22.726958+00:00
 ---
 
 # One-shot vs persistent cloning: pick the right approach - Fish Audio
@@ -84,7 +84,7 @@ JavaScript
                 audio=f.read(),
                 text="Exact transcript of what is said in reference.wav.",
             )],
-            model="s2.1-pro-free",
+            model="s3-pro",
         )
     
     save(audio, "oneshot.mp3")
@@ -105,7 +105,7 @@ JavaScript
                         audio=f.read(),
                         text="Exact transcript of what is said in reference.wav.",
                     )],
-                    model="s2.1-pro-free",
+                    model="s3-pro",
                 )
         save(audio, "oneshot.mp3")
     
@@ -133,7 +133,7 @@ JavaScript
         ],
         format: "mp3",
       },
-      "s2.1-pro-free"
+      "s3-pro"
     );
     
     const chunks = [];
@@ -162,7 +162,7 @@ Call [`voices.create`](https://docs.fish.audio/api-reference/sdk/python/resource
 Already have a trained voice id? Skip training and pass it directly:
     
     
-    audio = client.tts.convert(text="Hello again.", reference_id="<voice-id>", model="s2.1-pro-free")
+    audio = client.tts.convert(text="Hello again.", reference_id="<voice-id>", model="s3-pro")
     
 
 ## Which to choose

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/compat/migrate-from-openrouter/
 title: Migrate from OpenRouter - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T15:33:43.981640+00:00
+fetched_at: 2026-12-03T09:16:21.092715+00:00
 ---
 
 # Migrate from OpenRouter - Fish Audio
@@ -192,7 +192,7 @@ curl
       -F file=@hello.mp3
     
 
-JSON bodies with base64 `input_audio` also work, matching OpenRouter’s schema. For word-level timing, ask for `response_format="verbose_json"` together with `timestamp_granularities=["word"]`. For speaker turns, long recordings, and inline emotion cues, use `transcribe-1-pro` on the native [Speech to Text API](https://docs.fish.audio/features/speech-to-text) instead.
+JSON bodies with base64 `input_audio` also work, matching OpenRouter’s schema. For word-level timing, ask for `response_format="verbose_json"` together with `timestamp_granularities=["word"]`. For speaker turns, long recordings, and inline emotion cues, use `transcribe-2-pro` on the native [Speech to Text API](https://docs.fish.audio/features/speech-to-text) instead.
 
 ## Model catalog
 
@@ -205,7 +205,7 @@ curl
     
     const page = await client.models.list({});
     const ids = page.result.data.map(m => m.id);
-    // ["fish-audio/s2.1-pro", "fish-audio/s2.1-pro-free", ...]
+    // ["fish-audio/s2.1-pro", "fish-audio/s2-pro", ...]
     
     
     
@@ -219,7 +219,7 @@ curl
     )
     
     ids = [m.id for m in client.models.list()]
-    # ["fish-audio/s2.1-pro", "fish-audio/s2.1-pro-free", ...]
+    # ["fish-audio/s2.1-pro", "fish-audio/s2-pro", ...]
     
     
     

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/resources/coding-agents/
 title: AI Coding Assistants - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-20T16:17:51.796805+00:00
+fetched_at: 2026-12-03T09:16:22.654918+00:00
 ---
 
 # AI Coding Assistants - Fish Audio

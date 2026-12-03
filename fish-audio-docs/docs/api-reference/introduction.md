@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/introduction/
 title: Introduction - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T16:38:20.554144+00:00
+fetched_at: 2026-12-03T09:16:23.372283+00:00
 ---
 
 # Introduction - Fish Audio
@@ -75,7 +75,7 @@ Use our [/v1/voice-design endpoint](https://docs.fish.audio/api-reference/endpoi
 
 ## Real-time Streaming
 
-Use our [Python SDK](https://docs.fish.audio/features/realtime-streaming) or [JavaScript SDK](https://docs.fish.audio/features/realtime-streaming) for real-time audio streaming with WebSocket.
+Use our [Python SDK](https://docs.fish.audio/features/text-to-speech/realtime) or [JavaScript SDK](https://docs.fish.audio/features/text-to-speech/realtime) for real-time audio streaming with WebSocket.
 
 ## Rate Limits
 

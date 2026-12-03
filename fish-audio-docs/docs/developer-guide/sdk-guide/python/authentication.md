@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/python/authentication/
 title: Authentication - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-10-29T14:32:56.002868+00:00
+fetched_at: 2026-12-03T09:16:19.235128+00:00
 ---
 
 # Authentication - Fish Audio
@@ -30,11 +30,7 @@ Configure API authentication for the Fish Audio Python SDK
 
 Copy pageCopy page
 
-## 
-
-​
-
-Get Your API Key
+## Get Your API Key
 
 Create a Fish Audio account
 
@@ -58,11 +54,7 @@ Once you have an account, you’ll need an API key to authenticate your requests
 
 Keep your API key secret! Never commit it to version control or share it publicly.
 
-## 
-
-​
-
-Client Initialization
+## Client Initialization
 
 Initialize the [`FishAudio`](https://docs.fish.audio/api-reference/sdk/python/client#fishaudio-objects) client with your API key: Install the Python SDK first: `pip install fish-audio-sdk`.
 
@@ -139,11 +131,7 @@ This is useful for:
 
 
 
-## 
-
-​
-
-Verifying Authentication
+## Verifying Authentication
 
 Test your authentication by making a simple API call to check your account credits:
     
@@ -164,11 +152,7 @@ Test your authentication by making a simple API call to check your account credi
 
 Handle [`AuthenticationError`](https://docs.fish.audio/api-reference/sdk/python/exceptions#authenticationerror-objects) when verifying authentication. The example uses [`get_credits()`](https://docs.fish.audio/api-reference/sdk/python/resources#get_credits) to verify the authentication works.
 
-## 
-
-​
-
-Next Steps
+## Next Steps
 
 ## Text-to-Speech
 

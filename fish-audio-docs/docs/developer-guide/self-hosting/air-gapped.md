@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/self-hosting/air-gapped/
 title: Air-gapped deployments - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T16:38:20.424490+00:00
+fetched_at: 2026-12-03T09:16:19.163245+00:00
 ---
 
 # Air-gapped deployments - Fish Audio
@@ -30,17 +30,15 @@ Running Fish Audio Enterprise on a network that cannot reach Fish Audio at all
 
 Copy pageCopy page
 
-The Air-gapped mode needs no outbound access at runtime, but installing it still takes artifacts from Fish Audio: the images and, on Helm, the chart. An air-gapped deployment is about getting those across the boundary, together with the install bundle and the reference voices you use. The license renews each billing cycle, so plan a recurring transfer, not a one-off; voices are copied in as archives, since voice sync cannot reach Fish Audio from there.
-
-Fish Audio does this with you as part of an air-gapped delivery, and the step-by-step procedure is in the deployment guide for the version you install. This page is what to expect and what to plan for.
+The Air-gapped mode needs no outbound access at runtime, but installing it still takes artifacts from Fish Audio: the images and, on Helm, the chart. An air-gapped deployment is about getting those across the boundary, with the install bundle and, for text to speech, the reference voices you use. Voices are copied in as archives, since voice sync cannot reach Fish Audio from there. The license renews each billing cycle, so plan a recurring transfer, not a one-off. Fish Audio does this with you as part of an air-gapped delivery.
 
 ## Which one to choose
 
-**The air-gapped All-in-One appliance** is the straightforward answer to a strict air gap: one image, moved to the disconnected host as a file and loaded there. Beyond the image, the install bundle — and, in the external-weights modes, the weight fileset — has to be carried across. **The Helm chart** is more work, because the release is many images rather than one. Every image has to be mirrored into a registry the cluster can reach and the release pointed at it, component by component. Plan for the whole set, and expect to do it with your account team rather than alone.
+**The air-gapped All-in-One appliance** is the straightforward answer to a strict air gap: one image, moved to the disconnected host as a file and loaded there. Beyond the image, the install bundle and, for an external-weights build, the weights have to be carried across. **The Helm chart** is more work, because the release is many images rather than one. Every image has to be mirrored into a registry the cluster can reach and the release pointed at it, component by component. Plan for the whole set, and expect to do it with your account team rather than alone.
 
 ## Offline usage accounting
 
-Usage is recorded in a signed ledger on persistent storage. It is durable data, not cache: back it up. After each billing cycle, upload the ledger on the deployment’s page; once it passes Fish Audio’s check, install the renewed license before the current one expires.
+Usage is recorded in a signed ledger on persistent storage. Each usage record holds the request token, the product, the model, and the amount used; no audio or text. The ledger is durable data, not cache: back it up. After each billing cycle, upload the ledger on the deployment’s page; once it passes Fish Audio’s check, install the renewed license before the current one expires.
 
 ## Proving there is no egress
 

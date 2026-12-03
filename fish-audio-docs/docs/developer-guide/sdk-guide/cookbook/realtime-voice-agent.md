@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/realtime-voice-agent/
 title: Build a realtime voice agent: streaming speech in, reply, speech out - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T15:33:43.285239+00:00
+fetched_at: 2026-12-03T09:16:22.134101+00:00
 ---
 
 # Build a realtime voice agent: streaming speech in, reply, speech out - Fish Audio
@@ -28,7 +28,7 @@ Back to top
 
 
 
-Realtime Streaming
+Realtime
 
 # Build a realtime voice agent: streaming speech in, reply, speech out
 
@@ -39,8 +39,6 @@ Use realtime speech to text to know when the user has finished, start replies ea
 Copy pageCopy page
 
 This guide is for building your own voice agent on the realtime speech-to-text API. To have Fish Audio run the whole agent for you, see [Agents](https://docs.fish.audio/agents/overview).
-
-`transcribe-stream-1` is in preview.
 
 ## Prerequisites
 

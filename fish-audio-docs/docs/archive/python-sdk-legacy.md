@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/archive/python-sdk-legacy/
 title: Legacy - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-10-17T10:47:25.747119+00:00
+fetched_at: 2026-12-03T09:16:23.520623+00:00
 ---
 
 # Legacy - Fish Audio
@@ -10,6 +10,8 @@ fetched_at: 2026-10-17T10:47:25.747119+00:00
 > Source: https://docs.fish.audio/archive/python-sdk-legacy/
 
 ## On this page
+
+Back to top
 
   * About the Legacy SDK
     * What’s Different in the New SDK
@@ -31,19 +33,11 @@ Copy pageCopy page
 
 This documentation is for the legacy Python SDK using the Session-based API. This API is deprecated.**Please migrate to the[new Python SDK](https://docs.fish.audio/developer-guide/sdk-guide/python)** which uses a modern client-based architecture.See the [migration guide](https://docs.fish.audio/archive/python-sdk-legacy/migration-guide) for help upgrading.
 
-## 
-
-​
-
-About the Legacy SDK
+## About the Legacy SDK
 
 This archive contains documentation for the `fish_audio_sdk` module using the Session-based API. While this API still functions, it is no longer actively maintained and lacks the modern features available in the new SDK.
 
-### 
-
-​
-
-What’s Different in the New SDK
+### What’s Different in the New SDK
 
 The new Python SDK (`fishaudio` module) offers:
 
@@ -56,11 +50,7 @@ The new Python SDK (`fishaudio` module) offers:
 
 
 
-### 
-
-​
-
-Migration Path
+### Migration Path
 
 We strongly recommend migrating to the new SDK. The [migration guide](https://docs.fish.audio/archive/python-sdk-legacy/migration-guide) provides:
 
@@ -71,21 +61,13 @@ We strongly recommend migrating to the new SDK. The [migration guide](https://do
 
 
 
-## 
-
-​
-
-Migration
+## Migration
 
 ## Migration Guide
 
 Complete guide to upgrading from the legacy SDK to the new client-based API
 
-## 
-
-​
-
-Legacy Documentation Pages
+## Legacy Documentation Pages
 
 ## Installation
 

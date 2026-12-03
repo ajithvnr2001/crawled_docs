@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/changelog/
 title: Changelog - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-02T04:48:05.322208+00:00
+fetched_at: 2026-12-03T09:16:16.355245+00:00
 ---
 
 # Changelog - Fish Audio
@@ -22,6 +22,66 @@ Copy pageCopy page
 Complete release history and version updates for all Fish Audio products
 
 Copy pageCopy page
+
+Fish Audio S3 Pro Free
+
+Fish Audio
+
+December 2, 2026
+
+## Fish Audio S3 Pro Free
+
+`s3-pro-free` is the same model as S3 Pro at $0, for testing, prototyping, and development, under fair-use limits and without the TTFA, DPA, and ZDR guarantees available for `s3-pro` under an enterprise agreement. It replaces `s2.1-pro-free`.`latency: "low"` is not available on `s3-pro-free`.Requests that send `model: s2.1-pro-free` are routed to `s3-pro-free` and stay free. Update them to `model: s3-pro-free`; the request fields and endpoints are the same. For production, use `s3-pro`.[S3 Pro model card](https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro#free-tier-s3-pro-free) | [Pricing](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits)
+
+Transcribe 2
+
+Fish Audio
+
+December 2, 2026
+
+## Transcribe 2
+
+Transcribe 2 is our recommended speech-to-text series. `transcribe-2-pro` transcribes recordings on `POST /v1/asr` with the same fields and response format as `transcribe-1-pro`, and adds language hints, written or spoken numbers (`text_format`), a verbatim option, and key terms. `transcribe-stream-2` transcribes live audio for voice agents on the realtime WebSocket, with Smart Turn Detection and `results.text_format`. Select each one with its `model` header.Launch prices through December 31, 2026: `transcribe-2-pro` $0.06 / audio hour (then $0.16) and `transcribe-stream-2` $0.12 / session hour (then $0.26).`transcribe-1` is deprecated and will be retired on December 31, 2026. See [Migrate from transcribe-1](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-transcribe-1).[Transcribe 2 model card](https://docs.fish.audio/developer-guide/models-pricing/models/transcribe-2) | [Pricing](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#automatic-speech-recognition-asr-models)
+
+transcribe-1 retirement: requests move to transcribe-2-pro
+
+Fish Audio
+
+December 2, 2026
+
+## transcribe-1 retirement: requests move to transcribe-2-pro
+
+`transcribe-1` will still be retired on December 31, 2026. After that date, the requests it serves, including those with no `model` header and those through the compatible endpoints, are served by `transcribe-2-pro` and billed as `transcribe-2-pro`, instead of `transcribe-1-pro` as announced on October 29. `transcribe-2-pro` costs less: $0.16 / audio hour, against $0.36 for `transcribe-1`.To migrate, send the `model: transcribe-2-pro` header on `POST /v1/asr`.[Migrate from transcribe-1](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-transcribe-1)
+
+S1 retirement: requests move to S3 Pro
+
+Fish Audio
+
+December 2, 2026
+
+## S1 retirement: requests move to S3 Pro
+
+S1 will still be retired on December 31, 2026. After that date, requests that specify `s1` are served by `s3-pro` and billed as `s3-pro`, at the same list price, instead of `s2.1-pro` as announced on October 8.To migrate, switch the model ID to `s3-pro` and convert `(parenthesis)` emotion tags to `[bracket]` tags.[Migrate from S1](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-s1)
+
+Fish Audio S3 Pro
+
+Fish Audio
+
+December 2, 2026
+
+## Fish Audio S3 Pro
+
+Our most capable text-to-speech model, and the one we now recommend. S3 Pro is tied for #1 overall on the Artificial Analysis Speech Arena, is #1 on Artificial Analysis Pronunciation Robustness, scores 100% accuracy on the Cekura TTS benchmark, and has lower latency than S2.1-Pro, with a median server-side time to first audio of about 40 ms with `latency: "low"` (measured at the inference service, one request at a time, excluding network time). It costs $15.00 / M UTF-8 bytes, and TTFA, DPA, and zero data retention (ZDR) guarantees are available under an enterprise agreement. It has the same `[bracket]` natural-language control and multi-speaker dialogue as the S2 models, and accepts the paired scoped tags of Drama 3, such as `<whisper>…</whisper>`, to change the delivery of specific words.Use model ID `s3-pro` on `POST /v1/tts`, the with-timestamps routes (`POST /v1/tts/stream/with-timestamp` and the `/v1/tts/live/with-timestamp` WebSocket), and the TTS WebSocket. The Quick Start and cookbook examples now use `s3-pro`.[Models overview](https://docs.fish.audio/developer-guide/models-pricing/models-overview) | [S3 Pro model card](https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro) | [Quick Start](https://docs.fish.audio/developer-guide/getting-started/quickstart)
+
+Python SDK 1.8: S3 Pro by default
+
+Fish Audio
+
+December 2, 2026
+
+## Python SDK 1.8: S3 Pro by default
+
+`fish-audio-sdk` 1.8.0 changes the default text-to-speech model from `s2.1-pro` to `s3-pro`, and 1.8.1 accepts `latency="low"` in `TTSConfig`, which gives earlier first audio on `s3-pro`. Passing `model="s1"` or `model="transcribe-1"`, both retiring on December 31, 2026, emits a `FutureWarning`. `asr.transcribe()` also warns when `transcribe-1` comes from a `model` header in `RequestOptions(additional_headers=...)`. When neither the argument nor the header is set, it sends no model header and runs on `transcribe-1` without a warning, so pass `model="transcribe-2-pro"`; see [Migrate from transcribe-1](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-transcribe-1). Response headers, such as `x-fish-trace-id`, are on `APIError` and on the streams of `tts.stream()`, `tts.stream_with_timestamps()`, and `asr.stream_websocket()`, and the results of `tts.convert_with_timestamps()` and `asr.transcribe()`; `tts.convert()` returns only the audio, so use `tts.stream()` when you need them. `WebSocketOptions` takes extra handshake headers. An HTTP error response whose body is not a JSON object or not valid UTF-8, as a proxy may send, now raises `APIError` or one of its subclasses instead of an unrelated exception. Since 1.7.0, the SDK sends `User-Agent: fish-audio-python/<version>`.[Errors & Retries](https://docs.fish.audio/developer-guide/sdk-guide/python/errors) | [Release notes](https://github.com/fishaudio/fish-audio-python/releases/tag/fish-audio-sdk-v1.8.1)
 
 Voice Agents native iOS and Android SDKs
 
@@ -241,7 +301,7 @@ June 23, 2026
 
 ## Fish Audio S2.1 Pro
 
-Production text-to-speech model that improves on S2-Pro in quality, latency, and throughput. Supports 83 languages on one model, with the same `[bracket]` natural-language control and multi-speaker dialogue as S2.Use model ID `s2.1-pro` for production workloads that need TTFA and DPA guarantees. `s2.1-pro-free` is the same model at no cost through November 30, 2026 for testing, prototyping, development, and smaller businesses, under fair-use limits and without those guarantees.[Read more about S2.1 Pro](https://fish.audio/blog/s2-1-pro-free-api/) | [Models overview](https://docs.fish.audio/developer-guide/models-pricing/models-overview)
+Production text-to-speech model that improves on S2-Pro in quality, latency, and throughput. Supports 83 languages on one model, with the same `[bracket]` natural-language control and multi-speaker dialogue as S2.Use model ID `s2.1-pro` for production workloads that need TTFA and DPA guarantees, available under an enterprise agreement. `s2.1-pro-free` is the same model at no cost through November 30, 2026 for testing, prototyping, development, and smaller businesses, under fair-use limits and without those guarantees.[Read more about S2.1 Pro](https://fish.audio/blog/s2-1-pro-free-api/) | [Models overview](https://docs.fish.audio/developer-guide/models-pricing/models-overview)
 
 Fish Audio S2
 

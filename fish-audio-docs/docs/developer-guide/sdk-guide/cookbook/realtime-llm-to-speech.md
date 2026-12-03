@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/realtime-llm-to-speech/
 title: Realtime: LLM tokens \u2192 speech - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-10-29T14:32:56.061474+00:00
+fetched_at: 2026-12-03T09:16:16.550145+00:00
 ---
 
 # Realtime: LLM tokens → speech - Fish Audio
@@ -20,7 +20,7 @@ Back to top
 
 
 
-Realtime Streaming
+Realtime
 
 # Realtime: LLM tokens → speech
 
@@ -30,11 +30,7 @@ Pipe a streaming LLM response straight into speech over a WebSocket as tokens ar
 
 Copy pageCopy page
 
-## 
-
-​
-
-Prerequisites
+## Prerequisites
 
 Create a Fish Audio account
 
@@ -58,11 +54,9 @@ Once you have an account, you’ll need an API key to authenticate your requests
 
 Keep your API key secret! Never commit it to version control or share it publicly.
 
-## 
+The synchronous recipe plays audio with `ffplay`, which comes with [FFmpeg](https://ffmpeg.org/download.html). Install FFmpeg so that `ffplay` is on your `PATH`.
 
-​
-
-Recipe
+## Recipe
 
 [`stream_websocket()`](https://docs.fish.audio/api-reference/sdk/python/resources#stream_websocket) takes an iterable of text chunks and yields audio chunks in real time. Feed it your LLM’s token stream and play or forward the audio as it’s produced. Install the Python SDK first: `pip install fish-audio-sdk`.
 
@@ -71,8 +65,8 @@ Synchronous
 Asynchronous
     
     
+    import subprocess
     from fishaudio import FishAudio
-    from fishaudio.utils import play
     
     client = FishAudio()
     
@@ -81,8 +75,17 @@ Asynchronous
         for token in ["The ", "first ", "move ", "sets ", "everything ", "in ", "motion."]:
             yield token
     
-    audio_stream = client.tts.stream_websocket(llm_tokens(), reference_id="<voice-id>", model="s2.1-pro-free")
-    play(audio_stream)  # or: for chunk in audio_stream: send_to_client(chunk)
+    audio_stream = client.tts.stream_websocket(llm_tokens(), reference_id="<voice-id>", model="s3-pro")
+    
+    # One ffplay process (part of ffmpeg) plays the audio from a pipe as it arrives.
+    # Leaving the with block closes the pipe and waits for ffplay, even if the stream fails.
+    with subprocess.Popen(
+        ["ffplay", "-nodisp", "-autoexit", "-loglevel", "error", "-i", "-"],
+        stdin=subprocess.PIPE,
+    ) as player:
+        for chunk in audio_stream:
+            player.stdin.write(chunk)  # or forward it: send_to_client(chunk)
+            player.stdin.flush()
     
     
     
@@ -95,7 +98,7 @@ Asynchronous
     
     async def main():
         async with AsyncFishAudio() as client:
-            audio_stream = client.tts.stream_websocket(llm_tokens(), model="s2.1-pro-free")
+            audio_stream = client.tts.stream_websocket(llm_tokens(), model="s3-pro")
             with open("out.mp3", "wb") as f:
                 async for chunk in audio_stream:
                     f.write(chunk)
@@ -103,11 +106,9 @@ Asynchronous
     asyncio.run(main())
     
 
-## 
+`fishaudio.utils.play()` collects the whole stream before it starts playing, so it suits finished audio, not this recipe.
 
-​
-
-Force generation at a boundary
+## Force generation at a boundary
 
 By default the engine buffers text until it has enough for natural prosody. Yield a [`FlushEvent`](https://docs.fish.audio/api-reference/sdk/python/types#flushevent-objects) to force synthesis of what’s buffered, useful for turn-taking in a conversation:
     
@@ -124,13 +125,9 @@ The SDK sends the start/stop frames for you.
 
 Errors mid-stream surface as `WebSocketError`. Reconnect with a fresh call rather than retrying on the same socket.
 
-## 
+## Related
 
-​
-
-Related
-
-  * [Realtime WebSocket guide](https://docs.fish.audio/features/realtime-streaming)
+  * [Realtime WebSocket guide](https://docs.fish.audio/features/text-to-speech/realtime)
   * [Errors & Retries](https://docs.fish.audio/developer-guide/sdk-guide/python/errors)
 
 

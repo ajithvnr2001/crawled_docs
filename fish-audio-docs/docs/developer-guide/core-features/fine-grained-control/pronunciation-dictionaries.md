@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/core-features/fine-grained-control/pronunciation-dictionaries/
 title: Pronunciation Dictionaries - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T15:33:44.057788+00:00
+fetched_at: 2026-12-03T09:16:20.255820+00:00
 ---
 
 # Pronunciation Dictionaries - Fish Audio
@@ -170,7 +170,7 @@ After publishing a dictionary, pass its dictionary ID and version ID in `pronunc
     curl --request POST https://api.fish.audio/v1/tts \
       --header "Authorization: Bearer $FISH_API_KEY" \
       --header "Content-Type: application/json" \
-      --header "model: s2-pro" \
+      --header "model: s3-pro" \
       --data '{
         "text": "Our Kubernetes service reads SQL.",
         "reference_id": "YOUR_VOICE_ID",

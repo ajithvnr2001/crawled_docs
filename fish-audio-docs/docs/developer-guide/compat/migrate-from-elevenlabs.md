@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/compat/migrate-from-elevenlabs/
 title: Migrate from ElevenLabs - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T15:33:44.209703+00:00
+fetched_at: 2026-12-03T09:16:20.999589+00:00
 ---
 
 # Migrate from ElevenLabs - Fish Audio
@@ -223,7 +223,7 @@ Option| Why it’s refused
 `source_url`, `cloud_storage_url`| remote audio would not be fetched  
 `enable_logging=false`| zero-retention mode cannot be honored  
   
-For speaker turns and event tags, use the native [Speech to Text API](https://docs.fish.audio/features/speech-to-text#multi-speaker-conversations) with `transcribe-1-pro` instead.
+For speaker turns and event tags, use the native [Speech to Text API](https://docs.fish.audio/features/speech-to-text#multi-speaker-conversations) with `transcribe-2-pro` instead.
 
 **`tag_audio_events` is the one that bites on migration.** ElevenLabs defaults it to `true` and their examples pass it explicitly, so code copied from an ElevenLabs project frequently sends it, and gets a 400 here. Drop the parameter; the transcript itself is unaffected.
 

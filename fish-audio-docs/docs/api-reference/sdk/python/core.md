@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/core/
 title: Core - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T20:26:04.328978+00:00
+fetched_at: 2026-12-03T09:16:17.803915+00:00
 ---
 
 # Core - Fish Audio
@@ -13,6 +13,14 @@ fetched_at: 2026-11-30T20:26:04.328978+00:00
 
 Back to top
 
+  * fishaudio.core.websocket_options
+  * WebSocketOptions Objects
+    * to_httpx_ws_kwargs
+  * fishaudio.core._sse
+  * ServerSentEvent Objects
+  * SSEDecoder Objects
+    * feed
+  * fishaudio.core.omit
   * fishaudio.core.client_wrapper
     * PRODUCT
     * build_user_agent
@@ -42,6 +50,8 @@ Back to top
     * __aiter__
     * aclose
     * collect
+  * _Timeline Objects
+    * duration
   * TTSTimestampStream Objects
     * __init__
     * segments
@@ -52,10 +62,9 @@ Back to top
     * segments
     * aclose
     * collect
-  * fishaudio.core.websocket_options
-  * WebSocketOptions Objects
-    * to_httpx_ws_kwargs
-  * fishaudio.core.omit
+  * fishaudio.core._ws_utils
+    * interrupt_writes
+    * drain_reader
 
 
 
@@ -67,9 +76,70 @@ Copy pageCopy page
 
 Copy pageCopy page
 
+# fishaudio.core.websocket_options
+
+WebSocket-level options for WebSocket connections.
+
+## WebSocketOptions Objects
+    
+    
+    class WebSocketOptions()
+    
+
+Options for configuring WebSocket connections. All options except `additional_headers` are passed directly to httpx_ws’s connect_ws/aconnect_ws functions. For complete documentation, see <https://frankie567.github.io/httpx-ws/reference/httpx_ws/> **Attributes** :
+
+  * `keepalive_ping_timeout_seconds` \- Maximum delay the client will wait for an answer to its Ping event. If the delay is exceeded, WebSocketNetworkError will be raised and the connection closed. Default: 20 seconds.
+  * `keepalive_ping_interval_seconds` \- Interval at which the client will automatically send a Ping event to keep the connection alive. Set to None to disable this mechanism. Default: 20 seconds.
+  * `max_message_size_bytes` \- Message size in bytes to receive from the server.
+  * `Default` \- 65536 bytes (64 KiB).
+  * `queue_size` \- Size of the queue where received messages will be held until they are consumed. If the queue is full, the client will stop receiving messages from the server until the queue has room available. Default: 512.
+  * `additional_headers` \- Extra headers to send on the WebSocket handshake, for example `{"traceparent": ...}`. They are merged as `RequestOptions.additional_headers` are on an HTTP call: an `Authorization` here replaces the API key and a `User-Agent` is appended to the SDK’s own, in any casing; each is sent once, and with two spellings the last one given is used. `model` is always the method’s argument. The dict is not modified.
+
+**Notes** : Descriptions of the httpx_ws options adapted from httpx_ws documentation.
+
+#### to_httpx_ws_kwargs
+    
+    
+    def to_httpx_ws_kwargs() -> dict[str, Any]
+    
+
+Convert to kwargs dict for httpx_ws aconnect_ws/connect_ws.
+
+# fishaudio.core._sse
+
+Minimal Server-Sent Events decoder.
+
+## ServerSentEvent Objects
+    
+    
+    class ServerSentEvent(NamedTuple)
+    
+
+One dispatched SSE event.
+
+## SSEDecoder Objects
+    
+    
+    class SSEDecoder()
+    
+
+Incrementally decode a Server-Sent Events byte stream. Feed raw response bytes with `feed()`; each call returns the events that were completed by those bytes. Lines end with CRLF, LF or CR, the three endings the SSE specification allows; other Unicode line separators stay inside the payload. An event left unterminated when the stream ends is dropped, as the specification requires.
+
+#### feed
+    
+    
+    def feed(chunk: bytes) -> list[ServerSentEvent]
+    
+
+Add bytes from the stream and return the events they complete.
+
+# fishaudio.core.omit
+
+OMIT sentinel for distinguishing None from not-provided parameters.
+
 # fishaudio.core.client_wrapper
 
-HTTP client wrapper for managing requests and authentication. Install the Python SDK first: `pip install fish-audio-sdk`.
+HTTP client wrapper for managing requests and authentication.
 
 #### PRODUCT
 
@@ -85,7 +155,7 @@ Return `fish-audio-python/<version> (python <python version>; <os>)`. Only the r
 
 #### USER_AGENT
 
-The User-Agent the SDK sends, computed once at import, e.g. `fish-audio-python/1.7.0 (python 3.12.1; linux)`.
+The User-Agent the SDK sends, computed once at import, e.g. `fish-audio-python/1.6.0 (python 3.12.1; linux)`.
 
 #### user_agent
     
@@ -110,7 +180,7 @@ Base wrapper with shared logic for sync/async clients.
             additional_headers: Optional[dict[str, str]] = None) -> dict[str, str]
     
 
-Build headers including authentication and user agent. A name in `additional_headers` replaces the SDK’s header of that name whatever its case, so the two are never sent side by side. The exception is `User-Agent`: one in `additional_headers` (any casing), or else one set on a user-supplied httpx client, is appended to the SDK’s own.
+Build headers including authentication and user agent. A name in `additional_headers` replaces the SDK’s header of that name whatever its case, so the two are never sent side by side. The exception is `User-Agent`: one in `additional_headers` (any casing), or else one set on a user-supplied httpx client, is appended to the SDK’s own. `Authorization` and `User-Agent` are each sent once: given in two spellings, the last one given is used.
 
 ## ClientWrapper Objects
     
@@ -225,7 +295,7 @@ Request-level options for API calls.
 Options that can be provided on a per-request basis to override client defaults. **Attributes** :
 
   * `timeout` \- Override the client’s default timeout (in seconds)
-  * `max_retries` \- Accepted but not used: the client does not retry requests
+  * `max_retries` \- Override the client’s default max retries
   * `additional_headers` \- Additional headers to include in the request
   * `additional_query_params` \- Additional query parameters to include
 
@@ -276,13 +346,15 @@ Wrapper for sync audio byte streams with collection utilities. This class wraps 
     
     def __init__(iterator: Iterator[bytes],
                  *,
-                 on_close: Optional[Callable[[], None]] = None)
+                 on_close: Optional[Callable[[], None]] = None,
+                 headers: Optional[httpx.Headers] = None)
     
 
 Initialize the audio iterator wrapper. **Arguments** :
 
   * `iterator` \- The underlying iterator of audio bytes
   * `on_close` \- Called by close() to release the underlying resource, for example the open HTTP response
+  * `headers` \- Headers of the HTTP response that opened the stream
 
 
 
@@ -350,13 +422,15 @@ Wrapper for async audio byte streams with collection utilities. This class wraps
     
     def __init__(async_iterator: AsyncIterator[bytes],
                  *,
-                 on_close: Optional[Callable[[], Awaitable[None]]] = None)
+                 on_close: Optional[Callable[[], Awaitable[None]]] = None,
+                 headers: Optional[httpx.Headers] = None)
     
 
 Initialize the async audio iterator wrapper. **Arguments** :
 
   * `async_iterator` \- The underlying async iterator of audio bytes
   * `on_close` \- Awaited by aclose() to release the underlying resource, for example the open HTTP response
+  * `headers` \- Headers of the HTTP response that opened the stream
 
 
 
@@ -391,6 +465,23 @@ Collect all audio chunks into a single bytes object. This consumes the async ite
         f.write(audio)
     
 
+## _Timeline Objects
+    
+    
+    class _Timeline()
+    
+
+Keeps the newest timing snapshot of every text chunk.
+
+#### duration
+    
+    
+    @property
+    def duration() -> Optional[float]
+    
+
+End of the last text chunk, or None when the API did not report it. The API reports audio length only inside timing snapshots. Without a snapshot for the last chunk, the end of the audio is unknown: earlier chunks would give a length that is too short, and no chunk gives none.
+
 ## TTSTimestampStream Objects
     
     
@@ -419,13 +510,15 @@ Sync stream of text-to-speech audio with timestamps. Iterating yields `TTSTimest
     
     def __init__(iterator: Iterator[TTSTimestampEvent],
                  *,
-                 on_close: Optional[Callable[[], None]] = None)
+                 on_close: Optional[Callable[[], None]] = None,
+                 headers: Optional[httpx.Headers] = None)
     
 
 Initialize the stream. **Arguments** :
 
   * `iterator` \- The underlying iterator of events
   * `on_close` \- Called by close() to release the underlying resource, for example the open HTTP response
+  * `headers` \- Headers of the HTTP response that opened the stream
 
 
 
@@ -487,13 +580,15 @@ Async stream of text-to-speech audio with timestamps. Iterating yields `TTSTimes
     
     def __init__(async_iterator: AsyncIterator[TTSTimestampEvent],
                  *,
-                 on_close: Optional[Callable[[], Awaitable[None]]] = None)
+                 on_close: Optional[Callable[[], Awaitable[None]]] = None,
+                 headers: Optional[httpx.Headers] = None)
     
 
 Initialize the stream. **Arguments** :
 
   * `async_iterator` \- The underlying async iterator of events
   * `on_close` \- Awaited by aclose() to release the underlying resource, for example the open HTTP response
+  * `headers` \- Headers of the HTTP response that opened the stream
 
 
 
@@ -526,36 +621,25 @@ Read the whole stream and return the complete audio with its timings. Call this 
 
 
 
-# fishaudio.core.websocket_options
+# fishaudio.core._ws_utils
 
-WebSocket-level options for WebSocket connections.
+Internal helpers for synchronous httpx-ws sessions.
 
-## WebSocketOptions Objects
+#### interrupt_writes
     
     
-    class WebSocketOptions()
+    def interrupt_writes(ws: Any) -> None
     
 
-Options for configuring WebSocket connections. These options are passed directly to httpx_ws’s connect_ws/aconnect_ws functions. For complete documentation, see <https://frankie567.github.io/httpx-ws/reference/httpx_ws/> **Attributes** :
+Make a socket write that is blocked in another thread fail now. A write blocks for as long as the peer does not read, and httpx-ws holds its write lock meanwhile, so nothing else can be sent either, not even the close frame. Shutting the socket down is the only way to end that from outside.
 
-  * `keepalive_ping_timeout_seconds` \- Maximum delay the client will wait for an answer to its Ping event. If the delay is exceeded, WebSocketNetworkError will be raised and the connection closed. Default: 20 seconds.
-  * `keepalive_ping_interval_seconds` \- Interval at which the client will automatically send a Ping event to keep the connection alive. Default: 20 seconds. `None` keeps the default; it does not turn the pings off.
-  * `max_message_size_bytes` \- Message size in bytes to receive from the server. Default: 65536 bytes (64 KiB).
-  * `queue_size` \- Size of the queue where received messages will be held until they are consumed. If the queue is full, the client will stop receiving messages from the server until the queue has room available. Default: 512.
-
-**Notes** : Parameter descriptions adapted from httpx_ws documentation.
-
-#### to_httpx_ws_kwargs
+#### drain_reader
     
     
-    def to_httpx_ws_kwargs() -> dict[str, Any]
+    def drain_reader(ws: Any) -> None
     
 
-Convert to kwargs dict for httpx_ws aconnect_ws/connect_ws.
-
-# fishaudio.core.omit
-
-OMIT sentinel for distinguishing None from not-provided parameters.
+Send the close frame, shut the socket down, and wait for httpx-ws’s reader thread to exit before the session’s own `close()` frees the fd. Why this is needed (Linux only in practice): httpx-ws’s sync `WebSocketSession` reads on a background thread and closes the socket from the calling thread. A read that has _not started yet_ is harmless: CPython’s `SSLSocket._real_close` sets `_sslobj = None` before closing the fd, so a later read falls through to `socket.recv` on fd `-1` and fails with `EBADF`. The problem is the read that is _already in flight_. On Linux, `close()` does not interrupt a thread blocked in `recv()`. OpenSSL (with read_ahead off) fetches a TLS record header and body with separate `read(fd)` calls on the fd number cached in its BIO, so when the server’s close-frame reply arrives the second `read()` can land on a brand-new connection that has since reused the same fd number, and that new session fails with `[SSL: WRONG_VERSION_NUMBER]` or a similar TLS error. macOS wakes the blocked reader with `EBADF` on `close()`, so it is unaffected. The fix is to end the in-flight read _before_ the fd is freed: send the close frame (so the server still sees a clean 1000 close rather than 1006; a peer that has stopped reading does not get one, see below), then `shutdown(SHUT_RDWR)` the socket, which wakes the blocked reader with EOF, and join the reader thread. The later `close()` sees `LOCAL_CLOSING` and skips sending a second frame. Residual risk: if httpx-ws has already closed the socket on one of its own error paths (keepalive ping timeout, or a sender `WriteError` triggering `close()`), the fd is already freed, `shutdown()` fails with `EBADF`, and the in-flight read can still race. That can only be fixed inside httpx-ws’s `close()`.
 
 Was this page helpful?
 

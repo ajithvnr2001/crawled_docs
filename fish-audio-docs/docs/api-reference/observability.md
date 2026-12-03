@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/observability/
 title: Tracing & Performance Analysis - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T17:49:34.805992+00:00
+fetched_at: 2026-12-03T09:16:21.389319+00:00
 ---
 
 # Tracing & Performance Analysis - Fish Audio
@@ -83,7 +83,7 @@ For multiple Fish Audio calls in one workflow, keep the same trace ID by using t
     curl --request POST https://api.fish.audio/v1/tts \
       --header "Authorization: Bearer $FISH_API_KEY" \
       --header "Content-Type: application/json" \
-      --header "model: s2-pro" \
+      --header "model: s3-pro" \
       --header "traceparent: $TRACEPARENT" \
       --data '{
         "text": "Hello from a traced Fish Audio request.",
@@ -114,7 +114,7 @@ For multiple Fish Audio calls in one workflow, keep the same trace ID by using t
         headers = {
             "Authorization": f"Bearer {os.environ['FISH_API_KEY']}",
             "Content-Type": "application/json",
-            "model": "s2-pro",
+            "model": "s3-pro",
         }
         inject(headers)
     
@@ -143,7 +143,7 @@ For multiple Fish Audio calls in one workflow, keep the same trace ID by using t
         const headers = {
           Authorization: `Bearer ${process.env.FISH_API_KEY}`,
           "Content-Type": "application/json",
-          model: "s2-pro",
+          model: "s3-pro",
         };
         propagation.inject(ctx, headers);
     
@@ -383,7 +383,7 @@ Pass `traceparent` on the WebSocket upgrade request:
     const ws = new WebSocket("wss://api.fish.audio/v1/tts/live", {
       headers: {
         Authorization: `Bearer ${process.env.FISH_API_KEY}`,
-        model: "s2-pro",
+        model: "s3-pro",
         traceparent: "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
       },
     });
@@ -411,7 +411,7 @@ Inference responses include an `x-fish-trace-id` header with the trace ID Fish A
 
 ## Speech-to-Text Request IDs
 
-`transcribe-1-pro` responses from `POST /v1/asr` include a `request_id` field in the JSON body, on success and on its own error responses, and the same value in the `x-request-id` response header. Platform errors, such as authentication, credit, and concurrency errors, and errors from the network edge do not carry it. Include it when you contact support about a transcription request. See [Speech to Text](https://docs.fish.audio/api-reference/endpoint/openapi-v1/speech-to-text#read-the-response).
+`transcribe-1-pro` and `transcribe-2-pro` responses from `POST /v1/asr` include a `request_id` field in the JSON body, on success and on their own error responses, and the same value in the `x-request-id` response header. Platform errors, such as authentication, credit, and concurrency errors, and errors from the network edge do not carry it. Include it when you contact support about a transcription request. See [Speech to Text](https://docs.fish.audio/api-reference/endpoint/openapi-v1/speech-to-text#read-the-response).
 
 ## Enterprise Performance Analysis
 

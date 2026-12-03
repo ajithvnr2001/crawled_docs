@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/types/
 title: Types - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-27T17:34:39.307183+00:00
+fetched_at: 2026-12-03T09:16:18.129062+00:00
 ---
 
 # Types - Fish Audio
@@ -17,9 +17,9 @@ Back to top
   * Sample Objects
   * Author Objects
   * Voice Objects
-  * fishaudio.types.account
-  * Credits Objects
-  * Package Objects
+  * fishaudio.types.shared
+  * PaginatedResponse Objects
+    * warn_if_deprecated_model
   * fishaudio.types.tts
   * ReferenceAudio Objects
   * Prosody Objects
@@ -35,14 +35,16 @@ Back to top
   * TTSTimestampEvent Objects
     * segments
   * TTSTimestampResult Objects
-  * fishaudio.types.shared
-  * PaginatedResponse Objects
-    * warn_if_deprecated_model
+    * headers
+  * fishaudio.types.account
+  * Credits Objects
+  * Package Objects
   * fishaudio.types.asr
   * ASRSegment Objects
   * SpeakerTurn Objects
   * ASRResponse Objects
     * duration
+    * headers
   * fishaudio.types.asr_realtime
   * ASRTurnDetection Objects
   * ASRResults Objects
@@ -128,7 +130,7 @@ A voice model. Represents a TTS voice that can be used for synthesis. **Attribut
   * `description` \- Detailed description of the voice model
   * `cover_image` \- URL to the voice model’s cover image
   * `train_mode` \- Training mode used. Options: “fast”
-  * `state` \- Current model state: “created”, “training”, “trained”, or “failed”
+  * `state` \- Current model state (e.g., “ready”, “training”, “failed”)
   * `tags` \- List of tags for categorization (e.g., [“male”, “english”, “young”])
   * `samples` \- List of audio samples demonstrating the voice
   * `created_at` \- Timestamp when the model was created
@@ -146,46 +148,32 @@ A voice model. Represents a TTS voice that can be used for synthesis. **Attribut
 
 
 
-# fishaudio.types.account
+# fishaudio.types.shared
 
-Account-related types (credits, packages, etc.).
+Shared types used across the SDK.
 
-## Credits Objects
+## PaginatedResponse Objects
     
     
-    class Credits(BaseModel)
+    class PaginatedResponse(BaseModel, Generic[T])
     
 
-User’s API credit balance. **Attributes** :
+Generic paginated response. **Attributes** :
 
-  * `id` \- Unique credits record identifier
-  * `user_id` \- User identifier
-  * `credit` \- Current credit balance (decimal for precise accounting)
-  * `created_at` \- Timestamp when the credits record was created
-  * `updated_at` \- Timestamp when the credits were last updated
-  * `has_phone_sha256` \- Whether the user has a verified phone number. Optional
-  * `has_free_credit` \- Whether the user has received free credits. Optional
+  * `total` \- Total number of items across all pages
+  * `items` \- List of items on the current page
 
 
 
-## Package Objects
+#### warn_if_deprecated_model
     
     
-    class Package(BaseModel)
+    def warn_if_deprecated_model(
+            model: Optional[str],
+            deprecated: Mapping[str, str] = DEPRECATED_TTS_MODELS) -> None
     
 
-User’s prepaid package information. **Attributes** :
-
-  * `id` \- Unique package identifier
-  * `user_id` \- User identifier
-  * `type` \- Package type identifier
-  * `total` \- Total units in the package
-  * `balance` \- Remaining units in the package
-  * `created_at` \- Timestamp when the package was purchased
-  * `updated_at` \- Timestamp when the package was last updated
-  * `finished_at` \- Timestamp when the package was fully consumed. None if still active
-
-
+Emit a FutureWarning if `model` is a key of `deprecated`. `deprecated` maps the deprecated models of one API to their messages: DEPRECATED_TTS_MODELS (the default) or DEPRECATED_ASR_MODELS. FutureWarning, unlike DeprecationWarning, is shown by default in any module, so applications that call the SDK see it. The warning is attributed to the line that called the SDK method (for an async method, the line that awaited it), so Python’s warning filters decide how often it is shown: by default once per such line, so a loop does not repeat it. A coroutine scheduled with asyncio.create_task or gather runs from asyncio’s own code, so its warning is attributed there and shown once in all.
 
 # fishaudio.types.tts
 
@@ -248,8 +236,8 @@ TTS generation configuration. Reusable configuration for text-to-speech requests
   * `opus_bitrate` \- Opus bitrate in kbps. Options: -1000, 24, 32, 48, 64. Default: 32
   * `normalize` \- Whether to normalize/clean the input text. Default: True
   * `chunk_length` \- Characters per generation chunk. Range: 100-300. Default: 200. Lower values = faster initial response, higher values = better quality
-  * `latency` \- Generation mode. Options: “normal” (higher quality), “balanced” (faster). Default: “balanced”
-  * `reference_id` \- Voice model ID from fish.audio (e.g., “9a9cf47702da476aa4629e2506d4a857”). Find IDs in voice URLs or via voices.list()
+  * `latency` \- Generation mode. Options: “normal” (higher quality), “balanced” (faster), “low” (earlier first audio on s3-pro). Default: “balanced”
+  * `reference_id` \- Voice model ID from fish.audio (e.g., “802e3bc2b27e49c2995d23ef70e6ac89”). Find IDs in voice URLs or via voices.list()
   * `references` \- List of reference audio samples for instant voice cloning. Default: []
   * `prosody` \- Speech speed and volume settings. Default: None (uses natural prosody)
   * `top_p` \- Nucleus sampling parameter for token selection. Range: 0.0-1.0. Default: 0.7
@@ -279,7 +267,7 @@ Request parameters for text-to-speech generation. This model is used internally 
   * `references` \- List of reference audio samples for voice cloning. Default: []
   * `reference_id` \- Voice model ID for using a specific voice. Default: None
   * `normalize` \- Whether to normalize/clean the input text. Default: True
-  * `latency` \- Generation mode. Options: “normal”, “balanced”. Default: “balanced”
+  * `latency` \- Generation mode. Options: “normal”, “balanced”. Default: “balanced” “low” is also accepted; it gives earlier first audio on s3-pro.
   * `prosody` \- Speech speed and volume settings. Default: None
   * `top_p` \- Nucleus sampling for token selection. Range: 0.0-1.0. Default: 0.7
   * `temperature` \- Randomness in generation. Range: 0.0-1.0. Default: 0.7
@@ -407,30 +395,55 @@ Complete audio together with the timing of its text. The API cannot always time 
 
 
 
-# fishaudio.types.shared
-
-Shared types used across the SDK.
-
-## PaginatedResponse Objects
+#### headers
     
     
-    class PaginatedResponse(BaseModel, Generic[T])
+    @property
+    def headers() -> httpx.Headers
     
 
-Generic paginated response. **Attributes** :
+Headers of the HTTP response, for example `x-fish-trace-id`. Empty on a model that was created without a response.
 
-  * `total` \- Total number of items across all pages
-  * `items` \- List of items on the current page
+# fishaudio.types.account
 
+Account-related types (credits, packages, etc.).
 
-
-#### warn_if_deprecated_model
+## Credits Objects
     
     
-    def warn_if_deprecated_model(model: str) -> None
+    class Credits(BaseModel)
     
 
-Emit a deprecation warning if a legacy model is used.
+User’s API credit balance. **Attributes** :
+
+  * `id` \- Unique credits record identifier
+  * `user_id` \- User identifier
+  * `credit` \- Current credit balance (decimal for precise accounting)
+  * `created_at` \- Timestamp when the credits record was created
+  * `updated_at` \- Timestamp when the credits were last updated
+  * `has_phone_sha256` \- Whether the user has a verified phone number. Optional
+  * `has_free_credit` \- Whether the user has received free credits. Optional
+
+
+
+## Package Objects
+    
+    
+    class Package(BaseModel)
+    
+
+User’s prepaid package information. **Attributes** :
+
+  * `id` \- Unique package identifier
+  * `user_id` \- User identifier
+  * `type` \- Package type identifier
+  * `total` \- Total units in the package
+  * `balance` \- Remaining units in the package
+  * `created_at` \- Timestamp when the package was purchased
+  * `updated_at` \- Timestamp when the package was last updated
+  * `finished_at` \- Timestamp when the package was fully consumed. None if still active
+
+
 
 # fishaudio.types.asr
 
@@ -486,6 +499,15 @@ Response from speech-to-text transcription. **Attributes** :
 #### duration
 
 Duration in seconds
+
+#### headers
+    
+    
+    @property
+    def headers() -> httpx.Headers
+    
+
+Headers of the HTTP response, for example `x-fish-trace-id`. Empty on a model that was created without a response.
 
 # fishaudio.types.asr_realtime
 
@@ -556,7 +578,7 @@ Conversation context that helps the server recognize names and follow-ups. **Att
 
 Configuration for a realtime speech-to-text session. **Attributes** :
 
-  * `sample_rate` \- Sample rate of the audio you send, in Hz: 8000, 12000, 16000, 22050, 24000, 32000, 44100 or 48000. The server converts these rates to 16000, so audio at one of them needs no resampling. Default: 16000
+  * `sample_rate` \- Sample rate of the audio you send, in Hz. The server converts other rates to 16000, so you never need to resample. Default: 16000
   * `turn_detection` \- Turn detection settings. Default: None (server defaults)
   * `results` \- Result settings. Default: None (server defaults)
   * `context` \- Conversation history and custom vocabulary. Default: None
@@ -856,7 +878,7 @@ Audio watermarks, sent every 5 seconds while the client sends nothing. **Attribu
     class ASRErrorEvent(_ServerEvent)
     
 
-A recoverable error: the session continues, except after `server_restarting`, which the server follows by closing the connection (raised as ASRRealtimeError with close code 1012). Other errors that end the session are raised as ASRRealtimeError instead. **Attributes** :
+A recoverable error: the session continues. Errors that end the session are raised as ASRRealtimeError instead. **Attributes** :
 
   * `type` \- Event type identifier, always “error”
   * `seq` \- Sequence number
@@ -864,7 +886,7 @@ A recoverable error: the session continues, except after `server_restarting`, wh
   * `error_type` \- Machine-readable error type, e.g. “invalid_request”. Match on this
   * `message` \- A short English description, for humans
   * `request_id` \- Identifier of this request; quote it when reporting a problem
-  * `recoverable` \- True when the error does not end the session by itself
+  * `recoverable` \- True when the session continues
 
 
 

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/streaming-to-file/
 title: Stream TTS to a file - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-10-29T14:32:55.573271+00:00
+fetched_at: 2026-12-03T09:16:22.207916+00:00
 ---
 
 # Stream TTS to a file - Fish Audio
@@ -30,11 +30,7 @@ Generate long audio and write it to disk chunk-by-chunk, without buffering it al
 
 Copy pageCopy page
 
-## 
-
-​
-
-Prerequisites
+## Prerequisites
 
 Create a Fish Audio account
 
@@ -58,11 +54,7 @@ Once you have an account, you’ll need an API key to authenticate your requests
 
 Keep your API key secret! Never commit it to version control or share it publicly.
 
-## 
-
-​
-
-Recipe
+## Recipe
 
 For long text, use [`stream()`](https://docs.fish.audio/api-reference/sdk/python/resources#stream) and write each chunk as it arrives instead of holding the whole file in memory. Install the Python SDK first: `pip install fish-audio-sdk`.
 
@@ -78,7 +70,7 @@ JavaScript
     client = FishAudio()
     
     with open("output.mp3", "wb") as f:
-        for chunk in client.tts.stream(text="A very long passage of text...", model="s2.1-pro-free"):
+        for chunk in client.tts.stream(text="A very long passage of text...", model="s3-pro"):
             f.write(chunk)
     
     
@@ -88,7 +80,7 @@ JavaScript
     
     async def main():
         async with AsyncFishAudio() as client:
-            audio_stream = await client.tts.stream(text="A very long passage of text...", model="s2.1-pro-free")
+            audio_stream = await client.tts.stream(text="A very long passage of text...", model="s3-pro")
             with open("output.mp3", "wb") as f:
                 async for chunk in audio_stream:
                     f.write(chunk)
@@ -106,7 +98,7 @@ JavaScript
     // chunk as it arrives, so you never hold the whole file in memory.
     const stream = await client.textToSpeech.convert(
       { text: "A very long passage of text...", format: "mp3" },
-      "s2.1-pro-free"
+      "s3-pro"
     );
     
     const file = createWriteStream("output.mp3");
@@ -116,25 +108,17 @@ JavaScript
     file.end();
     
 
-## 
-
-​
-
-Collect instead of iterate
+## Collect instead of iterate
 
 If you just want the full bytes, call `.collect()`:
     
     
-    audio = client.tts.stream(text="Hello!", model="s2.1-pro-free").collect()  # -> bytes
+    audio = client.tts.stream(text="Hello!", model="s3-pro").collect()  # -> bytes
     
 
 `convert()` already returns the complete audio as `bytes`. Reach for `stream()` when you want to start writing/forwarding bytes before generation finishes, or to avoid buffering large files.
 
-## 
-
-​
-
-Related
+## Related
 
   * [Text-to-Speech guide](https://docs.fish.audio/features/text-to-speech)
   * [Realtime: LLM tokens → speech](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/realtime-llm-to-speech)

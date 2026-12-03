@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/integrations/telnyx/
 title: Telnyx - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T20:26:04.485419+00:00
+fetched_at: 2026-12-03T09:16:23.135013+00:00
 ---
 
 # Telnyx - Fish Audio
@@ -42,7 +42,7 @@ Copy pageCopy page
 
 ## Voices
 
-Telnyx exposes a curated shortlist of voices from the [Fish Audio Voice Library](https://fish.audio/discovery/) rather than accepting arbitrary voice IDs. Voices use the format `FishAudio.<Model>.<VoiceId>`, where the model is `s2.1-pro` (latest, default), `s2-pro`, or `s1` (deprecated):
+Telnyx exposes a curated shortlist of voices from the [Fish Audio Voice Library](https://fish.audio/discovery/) rather than accepting arbitrary voice IDs. Voices use the format `FishAudio.<Model>.<VoiceId>`, where the model is `s2.1-pro` (default), `s2-pro`, or `s1` (deprecated):
     
     
     FishAudio.s2.1-pro.933563129e564b19a115bedd57b7406a

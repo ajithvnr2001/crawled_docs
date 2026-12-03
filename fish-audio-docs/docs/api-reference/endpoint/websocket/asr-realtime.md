@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime/
 title: WebSocket Realtime Speech to Text - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T15:33:45.626808+00:00
+fetched_at: 2026-12-03T09:16:21.842902+00:00
 ---
 
 # WebSocket Realtime Speech to Text - Fish Audio
@@ -321,8 +321,6 @@ realtime
 
 Connect to `wss://api.fish.audio/v1/asr/realtime` with a WebSocket client. Every message in both directions is one MessagePack map in a binary frame. A normal HTTP GET request does not start a session. For an introduction, see [Realtime Speech to Text](https://docs.fish.audio/features/speech-to-text/realtime).
 
-`transcribe-stream-1` is in preview.
-
 ## Before you start
 
 You need a [Fish Audio API key](https://docs.fish.audio/developer-guide/getting-started/api-key) and a WebSocket client that can set request headers. The API key travels in a request header, so connect from your server, not from a browser; to capture audio in a browser, relay it through your server as in [Transcribe a live audio stream](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/realtime-transcription#capture-from-a-browser-microphone). The examples on these pages use Python with `websockets` and `msgpack`, and Node.js with `ws` and `@msgpack/msgpack`. This endpoint is separate from the realtime endpoints of the [compatible APIs](https://docs.fish.audio/developer-guide/compat/capabilities), which use manual commit and have no server-side turn detection.
@@ -338,7 +336,7 @@ You need a [Fish Audio API key](https://docs.fish.audio/developer-guide/getting-
 Header| Required| Description  
 ---|---|---  
 `Authorization`| Yes| `Bearer <API key>`. Write the scheme exactly as `Bearer`, followed by a space and the key.  
-`model`| No| `transcribe-stream-1` (Preview), the default and the only realtime model. The legacy name `transcribe-1-pro-realtime` reaches the same model.  
+`model`| No| `transcribe-stream-1` (the default) or `transcribe-stream-2`, written exactly. Any other value, or no header, gets `transcribe-stream-1`. The legacy name `transcribe-1-pro-realtime` reaches `transcribe-stream-1`.  
   
 Each open connection counts against the same concurrency limit as your other API requests, from the moment it opens until it closes, even while you send no audio. See [Concurrent request limits](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#concurrent-request-limits). A session cannot be resumed: a new connection is a new session. Sessions are billed per second of session duration, as Realtime ASR. See [ASR pricing](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#automatic-speech-recognition-asr-models). If the server refuses the upgrade, it answers with a plain HTTP response whose JSON body is `{"status": <int>, "message": <str>}`:
 
@@ -416,10 +414,13 @@ Field| Required| Default| Description
 `results.ignore_timestamps`| No| `true`| `false` adds word timings (`words`) to `committed`.  
 `results.diarize`| No| `true`| `true`, `false` or `"auto"` (same as `true`); the strings `"true"` and `"false"` are accepted too. `false` removes speaker tags from the text. See Speakers.  
 `results.tag_audio_events`| No| `true`| `false` removes sound tags such as `[laughter]` from the text. See Sound tags.  
+`results.text_format`| No| `"written"`| `transcribe-stream-2` only, set in `config` for the whole session. The style for numbers, amounts and times: `"spoken"` (words) or `"written"` (digits and symbols). `transcribe-stream-1` refuses it with `invalid_config`.  
+`results.primary_speaker`| No| `false`| `transcribe-stream-2` only. `true` transcribes the person speaking to your agent and leaves out other voices in the background.  
 `results.vad_events`| No| `false`| `true` sends `vad` messages.  
 `results.eot_events`| No| `false`| `true` sends `eot_prob` messages.  
 `context.history`| No| `[]`| Earlier conversation, oldest first: up to 32 items of `{ "role": "user" | "assistant", "text": str }`, each up to 2,000 characters.  
 `context.terms`| No| `[]`| Up to 100 terms of up to 32 characters each: names, products and jargon to recognize.  
+`language_hints`| No| Unset| `transcribe-stream-2` only. The languages you expect in the session, as language codes such as `["en"]`, so accented speech is transcribed in the right language.  
 `client_reference_id`| No| | Your own ID for the session, up to 256 characters. It is recorded with the session and not sent back.  
   
 A value of the wrong type for `ignore_timestamps` or `tag_audio_events` (both take only `true` or `false`), or a `diarize` value other than those listed, is `invalid_config`. So is an unknown field, including a misspelled one; the error’s `message` names the field. `invalid_config` closes the connection with 4400. Send only the fields listed here: not every other field is refused, so check `session_started.config`, which shows the settings in effect.
@@ -485,7 +486,7 @@ Commit the current turn now, with `reason: "finalize"`. In `auto` mode, the serv
     }
     
 
-Change settings during the session. `turn_detection`, `results` and `context` take the same values as in `config`; every field is optional, and a field you leave out keeps its current value. `context` accepts `terms` only, and the new list replaces the old one; send earlier lines with `context_add`. The server answers with `configured`. If any value is invalid, nothing in the message is applied. `audio` is fixed for the session: to change the audio format, open a new session. A `configure` with an unknown field, with an `audio` that differs from the session’s, or with `context.history` gets `configured` with `ok: false`, and nothing in it is applied. An `audio` identical to the session’s is accepted. As with `config`, send only the fields listed here; `configured.config` shows the settings in effect.
+Change settings during the session. `turn_detection`, `results` and `context` take the same values as in `config`, except `results.text_format`, which is set in `config` for the whole session; every field is optional, and a field you leave out keeps its current value. `context` accepts `terms` only, and the new list replaces the old one; send earlier lines with `context_add`. The server answers with `configured`. If any value is invalid, nothing in the message is applied. `audio` is fixed for the session: to change the audio format, open a new session. A `configure` with an unknown field, with an `audio` that differs from the session’s, or with `context.history` gets `configured` with `ok: false`, and nothing in it is applied. An `audio` identical to the session’s is accepted. As with `config`, send only the fields listed here; `configured.config` shows the settings in effect.
 
   * A change to `ignore_timestamps`, `diarize` or `tag_audio_events` applies to turns that open after `configured`. A turn that is already open keeps the settings it started with, so its `eager_end_of_turn` and `committed` always agree.
   * When `mode` changes to or from `auto`, the server first settles its turn decisions on the audio already sent, so `configured` can take a few seconds.
@@ -1137,9 +1138,9 @@ model
 
 type:enum
 
-Realtime speech-to-text model. Optional; `transcribe-stream-1` (Preview) is the default and the only realtime model. The legacy name `transcribe-1-pro-realtime` reaches the same model.
+Realtime speech-to-text model. Optional; `transcribe-stream-1` is the default. Send `transcribe-stream-2`, written exactly, to select it; any other value, or no header, gets `transcribe-stream-1`. The legacy name `transcribe-1-pro-realtime` reaches `transcribe-stream-1`.
 
-Available options: `transcribe-stream-1`
+Available options: `transcribe-stream-1`, `transcribe-stream-2`
 
 Send
 
@@ -1147,7 +1148,7 @@ Configure the Session
 
 type:object
 
-show 7 properties
+show 8 properties
 
 The first message on the connection. Send it within 10 seconds of connecting, then wait for `session_started` before sending audio. An invalid `config`, including one with an unknown field, is answered with an `error` (`invalid_config` or `unsupported_audio`) and close code 4400. A first message that is not a readable `config` (for example a text frame or JSON) gets `invalid_config` and close code 4400 too. Send only the documented fields: not every other field is refused, so check `session_started.config`, which shows the settings in effect.
 
