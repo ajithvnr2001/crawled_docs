@@ -2,7 +2,7 @@
 url: https://www.canva.dev/docs/apps/app-ui-kit/changelog/
 title: Changelog - App UI Kit reference - Canva Developers SDK Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-11-20T18:03:47.387391+00:00
+fetched_at: 2026-12-03T12:06:24.619538+00:00
 ---
 
 # Changelog - App UI Kit reference - Canva Developers SDK Documentation
@@ -30,6 +30,16 @@ UI Patterns
 The latest changes to the App UI Kit.
 
 Copy page
+
+## 5.16.2 - 2026-12-02
+
+### Fixed
+
+  * Fixed an issue where `Carousel` scroll buttons stayed enlarged while pressed with a mouse.
+  * Fixed misplaced or missing horizontal scroll indicators in `Scrollable` when using right-to-left layouts in Chromium browsers.
+  * Fixed an error (`Could not find string for ...`) that could occur when importing `@canva/app-ui-kit` before localized strings had loaded.
+
+
 
 ## 5.16.1 - 2026-11-20
 

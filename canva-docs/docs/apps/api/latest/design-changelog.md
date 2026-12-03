@@ -2,7 +2,7 @@
 url: https://www.canva.dev/docs/apps/api/latest/design-changelog/
 title: Changelog for @canva/design - GA API reference - Canva Developers SDK Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-10-30T16:18:41.981582+00:00
+fetched_at: 2026-12-03T12:06:29.800600+00:00
 ---
 
 # Changelog for @canva/design - GA API reference - Canva Developers SDK Documentation
@@ -15,7 +15,7 @@ Latest (GA)
 
 Asset
 
-[getTemporaryUrl](https://www.canva.dev/docs/apps/api/latest/asset-get-temporary-url/)[findFonts](https://www.canva.dev/docs/apps/api/latest/asset-find-fonts/)[openColorSelector](https://www.canva.dev/docs/apps/api/latest/asset-open-color-selector/)[requestFontSelection](https://www.canva.dev/docs/apps/api/latest/asset-request-font-selection/)[upload](https://www.canva.dev/docs/apps/api/latest/asset-upload/)[Changelog](https://www.canva.dev/docs/apps/api/latest/asset-changelog/)
+[getTemporaryUrl](https://www.canva.dev/docs/apps/api/latest/asset-get-temporary-url/)[findFonts](https://www.canva.dev/docs/apps/api/latest/asset-find-fonts/)[openColorSelector](https://www.canva.dev/docs/apps/api/latest/asset-open-color-selector/)[requestFontSelection](https://www.canva.dev/docs/apps/api/latest/asset-request-font-selection/)[searchFonts](https://www.canva.dev/docs/apps/api/latest/asset-search-fonts/)[upload](https://www.canva.dev/docs/apps/api/latest/asset-upload/)[Changelog](https://www.canva.dev/docs/apps/api/latest/asset-changelog/)
 
 Asset: Test
 
@@ -86,6 +86,17 @@ Test
 The latest changes for the Canva Apps SDK @canva/design package.
 
 Copy page
+
+## 3.0.0 - 2026-11-30
+
+### Removed
+
+  * **Breaking:** Removed the following deprecated APIs, in line with the [deprecation policy](https://www.canva.dev/docs/apps/deprecation-policy/): 
+    * `ui.startDrag`. Use `ui.startDragToPoint` for fixed designs or `ui.startDragToCursor` for responsive designs instead.
+    * `addNativeElement`. Use `addElementAtPoint` for fixed designs or `addElementAtCursor` for responsive designs instead.
+    * `getDefaultPageDimensions`. Use [`getDesignMetadata`](https://www.canva.dev/docs/apps/api/latest/design-get-design-metadata/) instead.
+
+
 
 ## 2.14.0 - 2026-10-27
 
