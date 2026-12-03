@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/angular/services/CopilotKit/
 title: CopilotKit
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T11:35:17.110082+00:00
+fetched_at: 2026-12-03T01:58:27.866144+00:00
 ---
 
 # CopilotKit

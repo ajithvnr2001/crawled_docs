@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/angular/components/CopilotSidebar/
 title: CopilotSidebar
 method: scrapling+scrapegraph
-fetched_at: 2026-11-29T11:45:56.196291+00:00
+fetched_at: 2026-12-03T01:58:29.859889+00:00
 ---
 
 # CopilotSidebar

@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/channels/components/Input/
 title: Input
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T11:35:16.521507+00:00
+fetched_at: 2026-12-03T01:58:27.236497+00:00
 ---
 
 # Input

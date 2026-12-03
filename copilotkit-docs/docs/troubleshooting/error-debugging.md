@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/troubleshooting/error-debugging/
 title: Error Debugging & Observability
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T11:35:18.268088+00:00
+fetched_at: 2026-12-03T01:58:31.153383+00:00
 ---
 
 # Error Debugging & Observability

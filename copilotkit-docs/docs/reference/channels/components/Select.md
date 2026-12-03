@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/channels/components/Select/
 title: Select
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T11:35:16.341613+00:00
+fetched_at: 2026-12-03T01:58:26.485903+00:00
 ---
 
 # Select

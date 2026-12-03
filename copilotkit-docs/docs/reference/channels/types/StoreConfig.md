@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/channels/types/StoreConfig/
 title: StoreConfig
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T11:35:15.655141+00:00
+fetched_at: 2026-12-03T01:58:24.908810+00:00
 ---
 
 # StoreConfig

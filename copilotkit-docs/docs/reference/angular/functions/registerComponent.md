@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/angular/functions/registerComponent/
 title: registerComponent
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T11:35:17.428764+00:00
+fetched_at: 2026-12-03T01:58:29.039636+00:00
 ---
 
 # registerComponent

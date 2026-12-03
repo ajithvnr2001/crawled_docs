@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/troubleshooting/error-reference/
 title: Error message reference
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T11:35:18.315492+00:00
+fetched_at: 2026-12-03T01:58:31.233779+00:00
 ---
 
 # Error message reference

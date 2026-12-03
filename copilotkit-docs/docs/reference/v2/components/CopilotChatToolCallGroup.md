@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/v2/components/CopilotChatToolCallGroup/
 title: CopilotChatToolCallGroup
 method: scrapling+scrapegraph
-fetched_at: 2026-11-27T11:59:08.944063+00:00
+fetched_at: 2026-12-03T01:58:23.565877+00:00
 ---
 
 # CopilotChatToolCallGroup

@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/channels/types/MessageRef/
 title: MessageRef
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T11:35:15.686084+00:00
+fetched_at: 2026-12-03T01:58:25.175270+00:00
 ---
 
 # MessageRef

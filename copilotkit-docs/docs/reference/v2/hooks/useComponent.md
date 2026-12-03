@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/v2/hooks/useComponent/
 title: useComponent
 method: scrapling+scrapegraph
-fetched_at: 2026-11-27T11:59:08.170154+00:00
+fetched_at: 2026-12-03T01:58:22.332358+00:00
 ---
 
 # useComponent

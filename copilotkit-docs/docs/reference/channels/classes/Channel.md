@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/channels/classes/Channel/
 title: Channel
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T11:35:17.022962+00:00
+fetched_at: 2026-12-03T01:58:28.028823+00:00
 ---
 
 # Channel

@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/channels/components/Fields/
 title: Fields and Field
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T11:35:16.574831+00:00
+fetched_at: 2026-12-03T01:58:26.960377+00:00
 ---
 
 # Fields and Field
