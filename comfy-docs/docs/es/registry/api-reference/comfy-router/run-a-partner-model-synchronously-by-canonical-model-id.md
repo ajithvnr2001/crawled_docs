@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/registry/api-reference/comfy-router/run-a-partner-model-synchronously-by-canonical-model-id/
 title: Run a partner model synchronously by canonical model ID. - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-02T04:06:54.952971+00:00
+fetched_at: 2026-12-03T08:49:53.112926+00:00
 ---
 
 # Run a partner model synchronously by canonical model ID. - ComfyUI
@@ -1431,7 +1431,7 @@ boolean
 
 predeterminado:false
 
-Not supported on this route. Saving a finished output into your Comfy Cloud workspace is only available on the queued submit, `POST /v2/models/{provider}/{model}/requests`. `persist_outputs=true` here is refused `400` with `error_type: invalid_input`, and nothing is run. Omitted, or `false`: no effect. Any value other than `true` or `false` is refused `400` with `error_type: invalid_input`.
+Not supported on synchronous calls; to save outputs to your Comfy Cloud workspace assets, send `persist_outputs=true` on the queued submit, `POST /v2/models/{provider}/{model}/requests`. `persist_outputs=true` here is refused `400` with `error_type: invalid_input`, and nothing is run. Omitted, or `false`: no effect. Any value other than `true` or `false` is refused `400` with `error_type: invalid_input`.
 
 #### Cuerpo
 

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/registry/api-reference/sonilo/generate-music-from-video/
 title: Generate music from video - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-02T04:06:57.803472+00:00
+fetched_at: 2026-12-03T08:49:57.025434+00:00
 ---
 
 # Generate music from video - ComfyUI

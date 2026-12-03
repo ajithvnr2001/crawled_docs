@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/kling/kling-4-0/code/
 title: Use Kling 4.0 with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-19T16:26:15.618741+00:00
+fetched_at: 2026-12-03T08:49:46.979422+00:00
 ---
 
 # Use Kling 4.0 with Comfy Router - ComfyUI
@@ -225,25 +225,25 @@ contents
 
 object[]
 
-The prompt and the input media. Holding only “prompt”, “first_frame”, “middle_frame” and “last_frame” items selects image-to-video (a prompt and up to 10 frames); holding any “refer_image”, “feature_video”, “base_video”, “element” or “voice” selects omni video (up to 15 inputs, with at most 10 images, 5 videos, 7 elements and 3 voices). A request with a “feature_video”, a “base_video” or a video character element bills at the video-input rate.
+The prompt and the input media. The item types choose the Kling operation: holding only “prompt”, “first_frame”, “middle_frame” and “last_frame” items selects image-to-video (a prompt and up to 10 frames); holding any “refer_image”, “feature_video”, “base_video”, “element” or “voice” item selects omni video; an absent or empty `contents` stays on text-to-video. Omni video takes up to 15 inputs plus the prompt item (16 items in all), with at most 10 images (frames and “refer_image”), 5 videos (“feature_video” and “base_video”, at most one “base_video”), 7 elements and 3 voices; a request over any of these limits is refused with a 422 naming `contents`. To use a subject, add an item `{"type": "element", "element_id": "<Kling element ID>", "id": "hero"}`; to use a voice, add an item `{"type": "voice", "voice_id": "<Kling voice ID>", "id": "narrator"}`. Both need an `id`, and the prompt item refers to them as @hero and @narrator. Element IDs and custom voice IDs belong to the Kling account that created them. A request with a “feature_video”, a “base_video” or a video character element bills at the video-input rate.
 
 contents[].element_id
 
 string
 
-Element ID, when type is “element”.
+Kling element ID, when type is “element”. An element is a subject (a character or an object) that already exists on Kling; this item names it and does not upload it. Kling scopes element IDs to the Kling account that created them, so an ID created on another Kling account does not resolve. Up to 7 elements per omni video request. A video character element bills at the video-input rate; comfy-api cannot tell one from the `element_id`, so the estimate can count it at the lower rate.
 
 contents[].id
 
 string
 
-Reference ID for this input, used as @id in the prompt. Must be unique within the task. Required for “element” and “voice”.
+Reference ID for this input, chosen by the caller, that the prompt uses as @id. Must be unique within the task. Required for “element” and “voice”.
 
 contents[].text
 
 string
 
-Text prompt, when type is “prompt”. Up to 26,000 English characters or 11,000 non-English characters; comfy-api enforces 1 to 26,000 characters, and Kling itself refuses longer non-English text. Reference other inputs as @id.
+Text prompt, when type is “prompt”. Up to 26,000 English characters or 11,000 non-English characters; comfy-api enforces 1 to 26,000 characters, and Kling itself refuses longer non-English text. Refer to another item by writing @ followed by that item’s `id`: with an element item whose `id` is “hero” and a voice item whose `id` is “narrator”, write for example “@hero walks into the room and @narrator says hello”.
 
 contents[].type
 
@@ -251,7 +251,7 @@ string
 
 required
 
-Input type. Image-to-video accepts only “prompt”, “first_frame”, “middle_frame” and “last_frame”, and refuses any other type. Omni video also accepts “refer_image”, “feature_video” (a reference video), “base_video” (the video to edit, at most one), “element” and “voice”.Possible values: `prompt`, `first_frame`, `middle_frame`, `last_frame`, `refer_image`, `feature_video`, `base_video`, `element`, `voice`
+Input type. Image-to-video accepts only “prompt”, “first_frame”, “middle_frame” and “last_frame”, and refuses any other type. Omni video also accepts “refer_image”, “feature_video” (a reference video), “base_video” (the video to edit, at most one), “element” (a subject, named by `element_id`) and “voice” (a voice, named by `voice_id`). Kling 4.0 Flash, both on its /proxy image-to-video and omni-video routes and as the Comfy Router id kling/kling-4.0-flash, takes a narrower set than Kling 4.0: “prompt” and “first_frame” for image-to-video, and “prompt”, “first_frame”, “refer_image”, “feature_video”, “base_video” and “element” for omni video, with no “voice”.Possible values: `prompt`, `first_frame`, `middle_frame`, `last_frame`, `refer_image`, `feature_video`, `base_video`, `element`, `voice`
 
 contents[].url
 
@@ -263,7 +263,7 @@ contents[].voice_id
 
 string
 
-Voice ID, when type is “voice”. A Kling preset voice or a custom voice.
+Kling voice ID, when type is “voice”: a Kling preset voice or a custom voice. Kling scopes custom voice IDs to the Kling account that created them. Up to 3 voices per omni video request. Kling 4.0 Flash (its /proxy routes and the Router id kling/kling-4.0-flash) does not accept voice items.
 
 options
 
@@ -309,13 +309,19 @@ integer
 
 Video length in seconds, 3 through 30. Required unless `contents` holds a “base_video”, where an edit may omit it to keep the base video’s length. Such a call is held and estimated at the 30-second maximum at the requested resolution, an upper bound rather than the price, and is billed from the price Kling reports for the finished task.Range: `3` to `30`
 
+settings.dynamic_range
+
+string
+
+Dynamic range of the generated video. One of “sdr” or “hdr”. Default “sdr”. “hdr” needs a “1080p” or “4k” resolution and is refused at “720p”. An HDR video costs more per output second. An explicit null is treated as absent, as the /proxy Kling 4.0 check and Kling do.Possible values: `sdr`, `hdr`
+
 settings.resolution
 
 string
 
 required
 
-Resolution of the generated video. One of “720p” or “1080p”. Required.Possible values: `720p`, `1080p`
+Resolution of the generated video. One of “720p”, “1080p” or “4k”. Required.Possible values: `720p`, `1080p`, `4k`
 
 Generated from the schema Router serves at `GET /v2/models/kling/kling-4.0/openapi.json`, the same document it validates a call against before the request reaches the provider.
 
@@ -332,48 +338,6 @@ data
 object[]
 
 Tasks matching the query.
-
-data[].billing
-
-object[]
-
-Billing details for the task.
-
-data[].billing[].amount
-
-string
-
-Consumption amount, accurate to two decimal places.
-
-data[].billing[].cash_type
-
-string
-
-Cash account the charge was drawn from (only present when charge_type is “cash”), for example “balance”. Some tasks return it; others may omit it.
-
-data[].billing[].charge_type
-
-string
-
-Consumption account type. “cash” for balance, “unit” for a resource package.
-
-data[].billing[].currency
-
-string
-
-ISO 4217 currency code of `amount` and `list_price`, for example “USD”. Some tasks return it; others may omit it.
-
-data[].billing[].list_price
-
-string
-
-List price of the task before any discount, as a decimal string. Some tasks return it; others may omit it.
-
-data[].billing[].package_type
-
-string
-
-Consumable resource bundle type (only present when charge_type is “unit”). One of “video”, “image” or “audio”.
 
 data[].create_time
 
@@ -579,4 +543,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/development/comfy-router/models/kling/kling-4-0/code.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/development/comfy-router/models/kling/kling-4-0/code)
 
-[Kling 3.0 Turbo](https://docs.comfy.org/development/comfy-router/models/kling/kling-3-0-turbo/code)[Kling Image 4.0](https://docs.comfy.org/development/comfy-router/models/kling/kling-image-4-0/code)
+[Kling 4.0 Flash](https://docs.comfy.org/development/comfy-router/models/kling/kling-4-0-flash/code)[Kling Image 4.0](https://docs.comfy.org/development/comfy-router/models/kling/kling-image-4-0/code)

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/kling/kling-v2-6/code/
 title: Use Kling V2.6 with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T15:12:17.424113+00:00
+fetched_at: 2026-12-03T08:49:50.017718+00:00
 ---
 
 # Use Kling V2.6 with Comfy Router - ComfyUI
@@ -396,12 +396,6 @@ data.created_at
 integer
 
 Task creation time, Unix timestamp in milliseconds
-
-data.final_unit_deduction
-
-string
-
-The deduction units of task
 
 data.task_id
 

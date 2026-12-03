@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/development/comfy-router/models/kling/videos-avatar-image2video/code/
 title: Usa Videos Avatar Image 2video con Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-05T15:16:38.274650+00:00
+fetched_at: 2026-12-03T08:49:47.618074+00:00
 ---
 
 # Usa Videos Avatar Image 2video con Comfy Router - ComfyUI
@@ -36,11 +36,7 @@ Copiar páginaCopiar página
 
 Referencia de API para `kling/videos-avatar-image2video`, servida por Comfy Router desde Kling. **Entrada:** Imagen, Audio · **Salida:** Video
 
-## 
-
-​
-
-Inicio rápido
+## Inicio rápido
 
 Crea una clave en [tu espacio de trabajo de Comfy](https://platform.comfy.org/profile/api-keys?onboarding=router) y expórtala como `COMFY_API_KEY`. Los fragmentos de Python y TypeScript usan los SDK de Comfy (`pip install comfy-sdk` y `npm install @comfyorg/sdk`); el fragmento de cURL es la misma llamada mediante HTTP directo. **ID del modelo:** `kling/videos-avatar-image2video` **Endpoint:** `POST https://api.comfy.org/v2/models/kling/videos-avatar-image2video`
 
@@ -181,19 +177,9 @@ cURL
       -H "X-API-Key: $COMFY_API_KEY"
     
 
-## 
+## Esquema
 
-​
-
-Esquema
-
-### 
-
-​
-
-Entrada
-
-​
+### Entrada
 
 audio_id
 
@@ -201,23 +187,17 @@ string
 
 ID de audio generado mediante la API de TTS. Solo admite audio de 2 a 300 segundos generado en los últimos 30 días. Debes proporcionar `audio_id` o `sound_file` (son mutuamente excluyentes).
 
-​
-
 callback_url
 
 string (uri)
 
 La dirección de notificación de callback para el resultado de esta tarea. Ignorado: comfy-api descarta este campo antes de reenviarlo; Comfy Router consulta el estado en tu nombre.Formato: `uri`
 
-​
-
 external_task_id
 
 string
 
 ID de tarea personalizado. Debe ser único dentro de una misma cuenta de usuario. Ignorado: comfy-api descarta este campo antes de reenviarlo; Comfy Router consulta el estado en tu nombre.
-
-​
 
 image
 
@@ -227,8 +207,6 @@ requerido
 
 Imagen de referencia del avatar. Admite codificación Base64 o URL de la imagen. Formatos admitidos: .jpg/.jpeg/.png. Máx 10MB, mín 300px de ancho/alto, relación de aspecto entre 1:2.5 y 2.5:1.
 
-​
-
 mode
 
 string
@@ -237,15 +215,11 @@ predeterminado:"\"std\""
 
 Modo de generación de video. std: Modo estándar (rentable), pro: Modo profesional (mayor duración, mayor calidad).Valores posibles: `std`, `pro`
 
-​
-
 prompt
 
 string
 
 Prompt de texto positivo. Puede definir las acciones, las emociones y los movimientos de cámara del avatar.
-
-​
 
 sound_file
 
@@ -253,13 +227,9 @@ string
 
 Archivo de sonido. Admite audio codificado en Base64 o una URL de audio accesible. Formatos aceptados: .mp3/.wav/.m4a/.aac (máx 5MB), de 2 a 300 segundos. Debes proporcionar `audio_id` o `sound_file` (son mutuamente excluyentes).
 
-​
-
 watermark_info
 
 object
-
-​
 
 watermark_info.enabled
 
@@ -269,13 +239,7 @@ Indica si se generan resultados con marca de agua al mismo tiempo.
 
 Generado a partir del esquema que Router sirve en `GET /v2/models/kling/videos-avatar-image2video/openapi.json`, el mismo documento con el que valida una llamada antes de que la solicitud llegue al proveedor.
 
-### 
-
-​
-
-Salida
-
-​
+### Salida
 
 code
 
@@ -283,13 +247,9 @@ integer
 
 Código de error
 
-​
-
 data
 
 object
-
-​
 
 data.created_at
 
@@ -297,47 +257,27 @@ integer
 
 Hora de creación de la tarea, marca de tiempo Unix en milisegundos
 
-​
-
-data.final_unit_deduction
-
-string
-
-Las unidades de deducción de la tarea
-
-​
-
 data.task_id
 
 string
 
 ID de la tarea
 
-​
-
 data.task_info
 
 object
-
-​
 
 data.task_info.external_task_id
 
 string
 
-​
-
 data.task_result
 
 object
 
-​
-
 data.task_result.videos
 
 object[]
-
-​
 
 data.task_result.videos[].duration
 
@@ -345,15 +285,11 @@ string
 
 Duración total del video en segundos
 
-​
-
 data.task_result.videos[].id
 
 string
 
 ID del video generado
-
-​
 
 data.task_result.videos[].url
 
@@ -361,15 +297,11 @@ string (uri)
 
 URL del video generadoFormato: `uri`
 
-​
-
 data.task_result.videos[].watermark_url
 
 string (uri)
 
 URL del video generado con marca de agua, formato con protección de hotlinkFormato: `uri`
-
-​
 
 data.task_status
 
@@ -377,15 +309,11 @@ string
 
 Estado de la tareaValores posibles: `submitted`, `processing`, `succeed`, `failed`
 
-​
-
 data.task_status_msg
 
 string
 
 Información del estado de la tarea; muestra el motivo del fallo cuando la tarea falla
-
-​
 
 data.updated_at
 
@@ -393,19 +321,13 @@ integer
 
 Hora de actualización de la tarea, marca de tiempo Unix en milisegundos
 
-​
-
 data.watermark_info
 
 object
 
-​
-
 data.watermark_info.enabled
 
 boolean
-
-​
 
 message
 
@@ -413,25 +335,15 @@ string
 
 Mensaje de error
 
-​
-
 request_id
 
 string
 
 ID de la solicitud
 
-## 
+## Ejemplos
 
-​
-
-Ejemplos
-
-### 
-
-​
-
-Entrada
+### Entrada
     
     
     {
@@ -442,11 +354,7 @@ Entrada
     }
     
 
-### 
-
-​
-
-Salida
+### Salida
     
     
     {
@@ -472,11 +380,7 @@ Salida
     }
     
 
-## 
-
-​
-
-Antes de lanzar
+## Antes de lanzar
 
 Los SDK crean una `Idempotency-Key` y la reutilizan para los reintentos automáticos. Para los reintentos manuales, reutiliza la clave original. Router puede mantener la conexión abierta hasta 10 minutos. Cuando una solicitud falla, Router envía un encabezado de respuesta `X-Comfy-Error-Type` que explica el motivo. Un `422` significa que Router rechazó la entrada antes de llamar al proveedor, y un `413` significa que el cuerpo de la solicitud era más grande de lo que Router acepta. Descarga los recursos generados de inmediato, porque [las URL de resultados pueden caducar](https://docs.comfy.org/es/development/comfy-router/reference#recursos-del-resultado). Cualquier límite de tamaño mencionado en la descripción de un campo más arriba es el límite propio del proveedor para ese campo, citado de la especificación del proveedor. Router aplica un tope aparte al cuerpo completo de la solicitud, con el que cuentan los medios codificados en base64: consulta [tamaño del cuerpo de la solicitud](https://docs.comfy.org/es/development/comfy-router/limitations#los-cuerpos-de-las-solicitudes-tienen-un-l%C3%ADmite). Esta página documenta un modelo socio al que se llama a través de Comfy Router. El mismo paquete `comfy-sdk` / `@comfyorg/sdk` también incluye un segundo cliente, para ejecutar todo un gráfico de flujo de trabajo de ComfyUI en Comfy Cloud: `Comfy(api_key=...)` / `new Comfy({ apiKey })`, con `client.workflows`, `client.assets` y `client.jobs`. Consulta [SDK de Comfy](https://docs.comfy.org/es/development/api-development/sdks).
 

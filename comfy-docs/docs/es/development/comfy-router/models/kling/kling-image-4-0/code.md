@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/development/comfy-router/models/kling/kling-image-4-0/code/
 title: Usa Kling Image 4.0 con Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-19T16:26:06.190134+00:00
+fetched_at: 2026-12-03T08:49:48.530237+00:00
 ---
 
 # Usa Kling Image 4.0 con Comfy Router - ComfyUI
@@ -323,48 +323,6 @@ object[]
 
 Tareas que coinciden con la consulta.
 
-data[].billing
-
-object[]
-
-Detalles de facturación de la tarea.
-
-data[].billing[].amount
-
-string
-
-Cantidad consumida, con precisión de dos decimales.
-
-data[].billing[].cash_type
-
-string
-
-Cuenta de saldo de la que se cobró el importe (solo se incluye cuando charge_type es “cash”), por ejemplo “balance”. Algunas tareas lo devuelven; otras pueden omitirlo.
-
-data[].billing[].charge_type
-
-string
-
-Tipo de cuenta de consumo. “cash” para saldo, “unit” para un paquete de recursos.
-
-data[].billing[].currency
-
-string
-
-Código de moneda ISO 4217 de `amount` y `list_price`, por ejemplo “USD”. Algunas tareas lo devuelven; otras pueden omitirlo.
-
-data[].billing[].list_price
-
-string
-
-Precio de lista de la tarea antes de cualquier descuento, como cadena decimal. Algunas tareas lo devuelven; otras pueden omitirlo.
-
-data[].billing[].package_type
-
-string
-
-Tipo de paquete de recursos consumibles (solo se incluye cuando charge_type es “unit”). Uno de “video”, “image” o “audio”.
-
 data[].create_time
 
 integer
@@ -567,4 +525,4 @@ SíNo
 
 [Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/development/comfy-router/models/kling/kling-image-4-0/code.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/development/comfy-router/models/kling/kling-image-4-0/code)
 
-[Kling 4.0](https://docs.comfy.org/es/development/comfy-router/models/kling/kling-4-0/code)[Kling Image O1](https://docs.comfy.org/es/development/comfy-router/models/kling/kling-image-o1/code)
+[Kling 4.0 Flash](https://docs.comfy.org/es/development/comfy-router/models/kling/kling-4-0-flash/code)[Kling Image O1](https://docs.comfy.org/es/development/comfy-router/models/kling/kling-image-o1/code)

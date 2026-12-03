@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/kling/kling-image-4-0/code/
 title: Use Kling Image 4.0 with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-19T16:26:15.756663+00:00
+fetched_at: 2026-12-03T08:49:50.188423+00:00
 ---
 
 # Use Kling Image 4.0 with Comfy Router - ComfyUI
@@ -322,48 +322,6 @@ data
 object[]
 
 Tasks matching the query.
-
-data[].billing
-
-object[]
-
-Billing details for the task.
-
-data[].billing[].amount
-
-string
-
-Consumption amount, accurate to two decimal places.
-
-data[].billing[].cash_type
-
-string
-
-Cash account the charge was drawn from (only present when charge_type is “cash”), for example “balance”. Some tasks return it; others may omit it.
-
-data[].billing[].charge_type
-
-string
-
-Consumption account type. “cash” for balance, “unit” for a resource package.
-
-data[].billing[].currency
-
-string
-
-ISO 4217 currency code of `amount` and `list_price`, for example “USD”. Some tasks return it; others may omit it.
-
-data[].billing[].list_price
-
-string
-
-List price of the task before any discount, as a decimal string. Some tasks return it; others may omit it.
-
-data[].billing[].package_type
-
-string
-
-Consumable resource bundle type (only present when charge_type is “unit”). One of “video”, “image” or “audio”.
 
 data[].create_time
 

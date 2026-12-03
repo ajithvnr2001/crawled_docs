@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/registry/api-reference/freepik/skin-enhancer-using-ai-faithful/
 title: Skin enhancer using AI (Faithful) - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-02T04:06:58.043388+00:00
+fetched_at: 2026-12-03T08:49:56.655981+00:00
 ---
 
 # Skin enhancer using AI (Faithful) - ComfyUI

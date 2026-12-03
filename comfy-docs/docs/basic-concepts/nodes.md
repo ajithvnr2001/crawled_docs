@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/basic-concepts/nodes/
 title: ComfyUI Nodes: Types, Inputs, and Outputs - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-23T19:03:26.791009+00:00
+fetched_at: 2026-12-03T08:49:51.979718+00:00
 ---
 
 # ComfyUI Nodes: Types, Inputs, and Outputs - ComfyUI
@@ -18,6 +18,7 @@ Back to top
   * Connections Between Nodes
     * Connecting and Disconnecting Nodes
   * Node Appearance
+    * Resizing widget rows and previews
     * Node Badges
   * Node Context Menus
     * Node Context Menu
@@ -93,6 +94,17 @@ As ComfyUI evolves, we may expand to more data types to meet the needs of more s
   * Resize the node by dragging any corner
 
 
+
+### Resizing widget rows and previews
+
+With Nodes 2.0, the widgets that expand on their own (text boxes, markdown and text previews, video editors) and the media previews resize individually. A row that holds a number, a toggle or a selector keeps its fixed height, and the classic canvas only resizes the whole node. ![Dragging the lower edge of a text box to make it taller](https://mintcdn.com/dripart/aaaTLQIcavW434yU/images/concepts/node/widget_resize.gif?s=38e1257dae76bf72cdf290c16c78dd44)
+
+  * **Drag the lower edge of an expandable row or a preview** to set its height. The handle appears when you hover the edge. The node grows with the row, and the other rows keep their heights.
+  * **Drag a node corner** to give the spare height to the rows and previews that have no height of their own.
+  * **Double-click the lower edge of a row** to fit that row back to its content. A text box fits its text at the current width, with at least three lines. A single image or video preview fits the media’s aspect ratio, and the node widens when the preview would otherwise shrink below its minimum height.
+  * **Double-click a node corner** to fit the node to its content.
+
+Heights you set are saved with the workflow, so a shared workflow or a template reopens at the sizes its author saved. A node whose only widget grows, such as CLIP Text Encode, keeps that widget filling the node.
 
 ### Node Badges
 

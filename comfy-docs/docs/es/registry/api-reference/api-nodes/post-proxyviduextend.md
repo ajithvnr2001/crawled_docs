@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/registry/api-reference/api-nodes/post-proxyviduextend/
 title: Post proxyviduextend - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-02T04:06:57.695352+00:00
+fetched_at: 2026-12-03T08:49:56.173890+00:00
 ---
 
 # Post proxyviduextend - ComfyUI

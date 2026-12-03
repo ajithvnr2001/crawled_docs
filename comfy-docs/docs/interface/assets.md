@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/interface/assets/
 title: Assets - ComfyUI Media Asset Library - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-24T18:44:34.738422+00:00
+fetched_at: 2026-12-03T08:49:50.822348+00:00
 ---
 
 # Assets - ComfyUI Media Asset Library - ComfyUI
@@ -70,7 +70,7 @@ The panel header holds the search box and the display controls.
 
 ## Previewing an asset
 
-Click a card to select it, or double-click an image to open it in a zoomed preview. Videos play inline with a play overlay, and audio and 3D files open in dedicated viewers. Right-click a card and choose **Inspect asset** to open the same preview.
+Click a card to select it, or double-click an image or video to open it in the zoomed preview. Videos also play inline with a play overlay, and audio and 3D files open in dedicated viewers. Right-click a card and choose **Inspect asset** to open the same preview.
 
 ## Previewing HDR and EXR images
 
@@ -144,4 +144,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/interface/assets.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/interface/assets)
 
-[Interface Overview](https://docs.comfy.org/interface/overview)[Node Library](https://docs.comfy.org/interface/node-library)
+[Comfy Menu](https://docs.comfy.org/interface/comfy-menu)[Node Library](https://docs.comfy.org/interface/node-library)

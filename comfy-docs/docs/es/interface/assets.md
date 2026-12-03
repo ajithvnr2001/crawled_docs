@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/interface/assets/
 title: Recursos - Biblioteca de recursos multimedia de ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-29T16:04:47.053720+00:00
+fetched_at: 2026-12-03T08:49:51.589001+00:00
 ---
 
 # Recursos - Biblioteca de recursos multimedia de ComfyUI - ComfyUI
@@ -70,7 +70,7 @@ El encabezado del panel contiene la caja de búsqueda y los controles de visuali
 
 ## Obtener una vista previa de un recurso
 
-Haz clic en una tarjeta para seleccionarla, o haz doble clic en una imagen para abrirla en una vista previa ampliada. Los videos se reproducen directamente con una superposición de reproducción, y los archivos de audio y 3D se abren en visores dedicados. Haz clic derecho en una tarjeta y elige **Inspeccionar recurso** para abrir la misma vista previa.
+Haz clic en una tarjeta para seleccionarla, o haz doble clic en una imagen o un video para abrirlo en la vista previa ampliada. Los videos también se reproducen directamente con una superposición de reproducción, y los archivos de audio y 3D se abren en visores dedicados. Haz clic derecho en una tarjeta y elige **Inspeccionar recurso** para abrir la misma vista previa.
 
 ## Previsualización de imágenes HDR y EXR
 

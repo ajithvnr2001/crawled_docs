@@ -1,11 +1,11 @@
 ---
 url: https://docs.comfy.org/es/interface/canvas-controls/
-title: Controles del lienzo - Minimapa, zoom y modo de enfoque - ComfyUI
+title: Controles del lienzo: minimapa, zoom, modo de enfoque y ajuste - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-24T18:44:33.429329+00:00
+fetched_at: 2026-12-03T08:49:51.713607+00:00
 ---
 
-# Controles del lienzo - Minimapa, zoom y modo de enfoque - ComfyUI
+# Controles del lienzo: minimapa, zoom, modo de enfoque y ajuste - ComfyUI
 
 > Source: https://docs.comfy.org/es/interface/canvas-controls/
 
@@ -17,22 +17,26 @@ Volver arriba
   * Menú Ver
   * Modo de Enfoque
   * Opciones del minimapa
+  * Guías inteligentes
+  * Organizar una selección
   * Enlaces y ajustes globales del lienzo
     * Visibilidad de enlaces
     * Seleccionar enlaces
     * Hacer clic en una entrada o salida de nodo para actuar sobre sus enlaces
     * Ocultar un enlace y etiquetar su insignia
+    * Ir al otro extremo de un enlace
+    * Alternar los enlaces de los nodos seleccionados con L
   * Páginas relacionadas
 
 
 
 Lienzo
 
-# Controles del lienzo - Minimapa, zoom y modo de enfoque
+# Controles del lienzo: minimapa, zoom, modo de enfoque y ajuste
 
 Copiar páginaCopiar página
 
-Usa los controles del lienzo y el menú Ver: minimapa, visibilidad de enlaces, información, zoom, ajustar vista, modos Seleccionar/Mano y Enfoque.
+Controles del lienzo y el menú Ver: minimapa, zoom, enfoque, visibilidad de enlaces, guías inteligentes y organización de una selección.
 
 Copiar páginaCopiar página
 
@@ -84,6 +88,38 @@ Alterna el Modo de Enfoque de nuevo, o usa el control de hamburguesa, para resta
 
 Además de mostrar u ocultar, las Configuraciones de Minimapa controlan lo que dibuja el minimapa (colores de nodos, conexiones, grupos, estado de omisión, estado de error). Consulta [Configuraciones de Lite Graph](https://docs.comfy.org/es/interface/settings/lite-graph) y las entradas relacionadas de Apariencia cuando estén presentes.
 
+## Guías inteligentes
+
+Requiere ComfyUI frontend 1.61.9 o posterior. Al arrastrar un nodo o un grupo, se ajusta a lo que ya hay en el lienzo y una línea guía muestra a qué se ha ajustado. Tres tipos vienen activados por defecto:
+
+  * **Bordes** : alinea con los bordes y centros de otros nodos y grupos.
+  * **Espaciado** : repite la separación que ya tienen dos vecinos y muestra su valor.
+  * **Conexiones** : se detiene en la posición que deja recta una conexión.
+
+Al redimensionar solo se usan los bordes: los bordes que arrastras se ajustan a bordes y centros cercanos. Una conexión recta gana al espaciado, y el espaciado gana al borde. Mantén `Shift` mientras arrastras para desactivar el ajuste en ese gesto y ajustar a la cuadrícula.
+
+![Un nodo arrastrado bajo una columna de dos nodos, con tres guías verticales en los bordes alineados.](https://mintcdn.com/dripart/aaaTLQIcavW434yU/images/interface/canvas-controls/smart_guides_drag.png?fit=max&auto=format&n=aaaTLQIcavW434yU&q=85&s=bd9a32780a7766512e2ab5c263889a76)
+
+Un nodo arrastrado a la columna izquierda: las guías marcan los bordes izquierdo, central y derecho compartidos.
+
+La distancia y la separación del ajuste están en Configuraciones, Lite Graph > Smart Guides, con un interruptor por cada tipo: consulta [Configuraciones de Lite Graph](https://docs.comfy.org/es/interface/settings/lite-graph#gu%C3%ADas-inteligentes).
+
+## Organizar una selección
+
+Con dos o más nodos seleccionados, la caja de herramientas de selección añade **Organizar** y **Alinear**. Alinear necesita al menos dos nodos sin fijar; **Distribuir** necesita al menos tres, y ninguno de los nodos seleccionados puede estar fijado.
+
+  * **Organizar** coloca la selección en filas y columnas con un mismo valor de separación.
+  * **Alinear** alinea bordes izquierdos, centro horizontal, derechos, superiores, centro vertical o inferiores, y añade **Distribuir horizontalmente** , **Distribuir verticalmente** , **Igualar el ancho** y **Igualar la altura**.
+  * Después de distribuir aparece un control en cada hueco cuando la selección tiene al menos tres filas o columnas en esa dirección. Arrastra uno para cambiar todos los huecos a la vez, o usa las flechas (1 por pulsación, 10 con `Shift`).
+
+
+
+![Cuatro nodos seleccionados en el lienzo, con la caja de herramientas de selección y su emergente Alinear abiertos encima.](https://mintcdn.com/dripart/aaaTLQIcavW434yU/images/interface/canvas-controls/smart_guides_align.png?fit=max&auto=format&n=aaaTLQIcavW434yU&q=85&s=e5698e44b938575315640b47ccad2b96)
+
+Cuatro nodos seleccionados y el emergente Alinear de la caja de herramientas de selección.
+
+Los grupos se redimensionan desde las cuatro esquinas: al arrastrar una esquina solo se mueven los bordes de esa esquina. Cada acción de organización es un solo paso de deshacer.
+
 ## Enlaces y ajustes globales del lienzo
 
 La forma del enlace y si se muestran los enlaces conectados también están disponibles como alternancias rápidas en **Configuración global** del [Right Side Panel](https://docs.comfy.org/es/interface/right-side-panel) cuando no hay nada seleccionado, y de forma completa en la configuración de Lite Graph (`Comfy.LinkRenderMode` y opciones relacionadas). El espaciado de la cuadrícula y el ajuste a la cuadrícula se encuentran en las mismas áreas de Configuración global / Lite Graph.
@@ -123,6 +159,22 @@ Hay dos maneras de ocultar un enlace:
   * Haz clic derecho en el centro de un cable y elige **Ocultar enlace**.
 
 En cualquier caso, el cable deja de dibujarse y cada conector muestra una insignia con el tipo de dato del enlace o su etiqueta. Haz clic derecho en la insignia y elige **Renombrar**. El frontend 1.59.1 y versiones posteriores agrupan las etiquetas de un mismo conector en una sola insignia, como `IMAGE ×3`; las versiones anteriores dibujan una insignia por enlace. Para volver a dibujar un cable oculto, haz clic derecho en su insignia y elige **Mostrar enlace**. Una insignia agrupada ofrece **Mostrar Enlaces** y restaura todos los enlaces que representa. La grabación siguiente oculta los tres enlaces que alimentan los nodos de vista previa, renombra sus insignias y luego vuelve a mostrar los enlaces:
+
+### Ir al otro extremo de un enlace
+
+Requiere ComfyUI frontend 1.61.8 o posterior. Con una entrada o salida de nodo seleccionada, la caja de herramientas de selección añade un botón que mueve la vista al nodo situado al otro extremo de esos enlaces. ![El botón de salto en una entrada, con el texto Ir a Load Checkpoint](https://mintcdn.com/dripart/aaaTLQIcavW434yU/images/interface/canvas-controls/link_jump_input.png?fit=max&auto=format&n=aaaTLQIcavW434yU&q=85&s=a9d6a2b1ae96d0714a2dfc22f4f2f243)
+
+  * En una entrada el botón nombra el nodo de origen, por ejemplo **Ir a Load Checkpoint**. En una salida conectada a varios nodos distintos muestra **Ir a un nodo vinculado** y abre un menú con una fila por nodo, con el título y el id de cada nodo en el orden del lienzo. Varios enlaces a un mismo nodo cuentan como un solo destino, así que esa salida mantiene el botón directo.
+  * Tras el salto la selección pasa al socket de destino, así que el botón te devuelve. En una salida, el menú vuelve a listar todos los nodos conectados.
+  * Los enlaces que pasan por un reroute saltan al nodo en sí, y los enlaces ocultos saltan igual.
+  * Una selección por marco no tiene extremo pulsado, así que no muestra botón de salto.
+  * En el límite de un subgrafo el salto lleva al nodo **Entradas del subgrafo** o **Salidas del subgrafo**.
+
+En una salida conectada a tres nodos el botón abre un menú y, tras el salto, el botón del conector de destino te devuelve: ![El menú de salto en una salida, una fila por nodo vinculado con su título y su id](https://mintcdn.com/dripart/aaaTLQIcavW434yU/images/interface/canvas-controls/link_jump_output_menu.png?fit=max&auto=format&n=aaaTLQIcavW434yU&q=85&s=9773b6ec25cbde1dc4d2aa158396ac44) ![Tras el salto, el botón del conector de destino te devuelve](https://mintcdn.com/dripart/aaaTLQIcavW434yU/images/interface/canvas-controls/link_jump_landed.png?fit=max&auto=format&n=aaaTLQIcavW434yU&q=85&s=1bc8a26207453562968f3a5418183234)
+
+### Alternar los enlaces de los nodos seleccionados con `L`
+
+Requiere ComfyUI frontend 1.61.0 o posterior. Selecciona uno o varios nodos y pulsa `L`. Si algún enlace de esos nodos está visible, se ocultan todos; si están todos ocultos, se muestran todos. Sin nada seleccionado, o con la visibilidad de enlaces desactivada, `L` no hace nada. El comando es **Ocultar/mostrar conexiones en los nodos seleccionados** (`Comfy.Canvas.ToggleSelectedNodes.Links`): aparece en el panel de atajos junto a Omitir y Silenciar, está disponible en la paleta de comandos y se puede reasignar. Cada pulsación que cambie enlaces es un paso de deshacer. ![Al pulsar L se ocultan todos los enlaces del KSampler seleccionado y al pulsar L otra vez vuelven](https://mintcdn.com/dripart/aaaTLQIcavW434yU/images/interface/canvas-controls/toggle_links_shortcut.gif?s=8bdc58cb3f7348d898998bfdfbad3e5f)
 
 ## Páginas relacionadas
 

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/development/comfy-router/models/kling/kling-video-o1/code/
 title: Usa Kling Video O1 con Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-05T15:16:38.150791+00:00
+fetched_at: 2026-12-03T08:49:47.701213+00:00
 ---
 
 # Usa Kling Video O1 con Comfy Router - ComfyUI
@@ -36,11 +36,7 @@ Copiar páginaCopiar página
 
 Referencia de API para `kling/kling-video-o1`, proporcionada por Comfy Router de Kling. **Entrada:** Texto, Imagen, Video · **Salida:** Video
 
-## 
-
-​
-
-Inicio rápido
+## Inicio rápido
 
 Crea una clave en [tu espacio de trabajo de Comfy](https://platform.comfy.org/profile/api-keys?onboarding=router) y expórtala como `COMFY_API_KEY`. Los fragmentos de Python y TypeScript usan los SDK de Comfy (`pip install comfy-sdk` y `npm install @comfyorg/sdk`); el fragmento de cURL es la misma llamada mediante HTTP directo. **ID del modelo:** `kling/kling-video-o1` **Endpoint:** `POST https://api.comfy.org/v2/models/kling/kling-video-o1`
 
@@ -181,35 +177,21 @@ cURL
       -H "X-API-Key: $COMFY_API_KEY"
     
 
-## 
+## Esquema
 
-​
-
-Esquema
-
-### 
-
-​
-
-Entrada
-
-​
+### Entrada
 
 aspect_ratio
 
 string
 
-La relación de aspecto del fotograma del video generado (ancho:alto). Es requerida cuando no se usan las funciones de referencia de primer fotograma o de edición de video.Valores posibles: `16:9`, `9:16`, `1:1`
-
-​
+La relación de aspecto del fotograma de video generado (ancho:alto). Es requerida cuando no se usan las funciones de referencia de primer fotograma ni de edición de video.Valores posibles: `16:9`, `9:16`, `1:1`
 
 callback_url
 
 string (uri)
 
-La dirección de notificación de callback para el resultado de esta tarea. Si se configura, el servidor notifica activamente cuando cambia el estado de la tarea. Ignorado: comfy-api descarta este campo antes de reenviarlo; Comfy Router consulta el estado en tu nombre.Formato: `uri`
-
-​
+La dirección de notificación callback para el resultado de esta tarea. Si se configura, el servidor notificará activamente cuando cambie el estado de la tarea. Se ignora: comfy-api descarta este campo antes de reenviarlo; Comfy Router consulta por ti.Formato: `uri`
 
 duration
 
@@ -219,15 +201,11 @@ predeterminado:"\"5\""
 
 Duración del video en segundos. Cuando usas la función de edición de video (refer_type: base), la duración de salida es la misma que la del video de entrada y este parámetro no es válido.Valores posibles: `3`, `4`, `5`, `6`, `7`, `8`, `9`, `10`, `11`, `12`, `13`, `14`, `15`
 
-​
-
 element_list
 
 object[]
 
 Lista de elementos de referencia configurada según el ID de elemento.
-
-​
 
 element_list[].element_id
 
@@ -237,15 +215,11 @@ requerido
 
 ID del elementoFormato: `int64`
 
-​
-
 external_task_id
 
 string
 
-ID de tarea personalizado. Debe ser único dentro de una misma cuenta de usuario. Ignorado: comfy-api descarta este campo antes de reenviarlo; Comfy Router consulta el estado en tu nombre.
-
-​
+ID de tarea personalizado. Debe ser único dentro de una sola cuenta de usuario. Se ignora: comfy-api descarta este campo antes de reenviarlo; Comfy Router consulta por ti.
 
 image_list
 
@@ -253,41 +227,23 @@ object[]
 
 Lista de imágenes de referencia. Puede incluir imágenes de referencia del elemento, la escena, el estilo, etc., o usarse como primer o último fotograma para generar videos.
 
-​
-
 image_list[].image_url
 
 string
 
-Codificación Base64 de la imagen o URL de la imagen (asegúrate de que sea accesible). Los formatos admitidos incluyen .jpg/.jpeg/.png. El tamaño del archivo no puede superar los 10 MB. Las dimensiones de ancho y alto no deben ser inferiores a 300 px, con una relación de aspecto entre 1:2.5 y 2.5:1.
-
-​
+Codificación Base64 de la imagen o URL de la imagen (asegúrate de que sea accesible). Los formatos admitidos incluyen .jpg/.jpeg/.png. El tamaño del archivo no puede superar 10MB. Las dimensiones de ancho y alto no deben ser inferiores a 300px, con una relación de aspecto entre 1:2.5 y 2.5:1.
 
 image_list[].type
 
 string
 
-Indica si la imagen es el primer o el último fotograma. first_frame es el primer fotograma, end_frame es el último fotograma. Actualmente no se admite solo el fotograma final.Valores posibles: `first_frame`, `end_frame`
-
-​
-
-mode
-
-string
-
-predeterminado:"\"pro\""
-
-Modo de generación de video. std: Modo Estándar, genera videos en 720P, con buena relación costo-beneficio. pro: Modo Profesional, genera videos en 1080P, con una salida de video de mayor calidad.Valores posibles: `pro`, `std`
-
-​
+Indica si la imagen corresponde al primer o al último fotograma. first_frame es el primer fotograma, end_frame es el último fotograma. Actualmente no se admite solo el fotograma final.Valores posibles: `first_frame`, `end_frame`
 
 model_name
 
 string
 
-Nombre del modelo. Omítelo o envía null cuando uses Comfy Router; el modelo se selecciona según la ruta de la solicitud. Un nombre proporcionado debe coincidir con esa ruta.
-
-​
+Nombre del modelo. Omítelo o envía null cuando uses Comfy Router; el modelo se selecciona según la ruta de la solicitud. El nombre que envíes debe coincidir con esa ruta.
 
 multi_prompt
 
@@ -295,23 +251,17 @@ object[]
 
 Información de cada storyboard, como los prompts y la duración. Admite hasta 6 storyboards, con un mínimo de 1. Es requerido cuando multi_shot es true y shot_type es customize.
 
-​
-
 multi_prompt[].duration
 
 string
 
 Duración de este storyboard en segundos. No debe superar la duración total de la tarea ni ser inferior a 1. La suma de las duraciones de todos los storyboards equivale a la duración total de la tarea.
 
-​
-
 multi_prompt[].index
 
 integer
 
-Número de secuencia de la toma
-
-​
+Número de secuencia del plano
 
 multi_prompt[].prompt
 
@@ -319,33 +269,25 @@ string
 
 Prompt de este storyboard. Longitud máxima de 512 caracteres.
 
-​
-
 multi_shot
 
 boolean
 
 predeterminado:"false"
 
-Indica si se genera un video de varias tomas. Cuando es true, el parámetro prompt no es válido. Cuando es false, los parámetros shot_type y multi_prompt no son válidos.
-
-​
+Si se genera un video con varios planos. Cuando es true, el parámetro prompt no es válido. Cuando es false, los parámetros shot_type y multi_prompt no son válidos.
 
 prompt
 
 string
 
-Prompts de texto, que pueden incluir descripciones positivas y negativas. No debe superar los 2500 caracteres. Puedes especificar elementos, imágenes o videos con el formato <<<>>> como <<element_1>>, <<<image_1>>>, <<<video_1>>>.
-
-​
+Prompt de texto, que puede incluir descripciones positivas y negativas. No debe superar los 2,500 caracteres. Puedes especificar elementos, imágenes o videos con el formato <<<>>> como <<element_1>>, <<<image_1>>>, <<<video_1>>>.
 
 shot_type
 
 string
 
-Método de storyboard. Es requerido cuando el parámetro multi_shot está en true.Valores posibles: `customize`, `intelligence`
-
-​
+Método de storyboard. Es requerido cuando el parámetro multi_shot está establecido en true.Valores posibles: `customize`, `intelligence`
 
 sound
 
@@ -353,33 +295,25 @@ string
 
 predeterminado:"\"off\""
 
-Indica si se genera sonido de forma simultánea al generar el video.Valores posibles: `on`, `off`
-
-​
+Si se genera sonido de forma simultánea al generar videos.Valores posibles: `on`, `off`
 
 video_list
 
 object[]
 
-Lista de videos de referencia. Puede usarse como video de referencia de una función o como video a editar; de forma predeterminada es el video a editar.
-
-​
+Lista de videos de referencia. Puede usarse como video de referencia para una función o como video a editar; de forma predeterminada se usa como video a editar.
 
 video_list[].keep_original_sound
 
 string
 
-Indica si se conserva el sonido original del video. yes indica que se conserva, no indica que no se conserva.Valores posibles: `yes`, `no`
-
-​
+Si se conserva el sonido original del video. yes indica que se conserva, no indica que no se conserva.Valores posibles: `yes`, `no`
 
 video_list[].refer_type
 
 string
 
-Tipo de video de referencia. feature es el video de referencia de una función, base es el video a editar.Valores posibles: `feature`, `base`
-
-​
+Tipo de video de referencia. feature es el video de referencia de función, base es el video a editar.Valores posibles: `feature`, `base`
 
 video_list[].video_url
 
@@ -387,33 +321,31 @@ string
 
 requerido
 
-URL del video cargado. Solo se admiten los formatos .mp4/.mov. Duración entre 3 y 10 segundos. La resolución debe estar entre 720 px y 2160 px. Se admiten velocidades de fotogramas de 24 a 60 fps. Solo se puede cargar 1 video, con un tamaño que no supere los 200 MB.
-
-​
+URL del video cargado. Solo se admiten los formatos .mp4/.mov. Duración entre 3 y 10 segundos. La resolución debe estar entre 720px y 2160px. Se admiten velocidades de fotogramas de 24 a 60 fps. Solo se puede cargar 1 video, con un tamaño no superior a 200MB.
 
 watermark_info
 
 object
 
-Indica si se generan resultados con marca de agua de forma simultánea. Actualmente no se admiten marcas de agua personalizadas.
-
-​
+Si se generan resultados con marca de agua de forma simultánea. Actualmente no se admite una marca de agua personalizada.
 
 watermark_info.enabled
 
 boolean
 
-true significa que se genera la marca de agua, false significa que no se genera.
+true significa generar marca de agua, false significa no generarla.
 
-Generado a partir del esquema que Router sirve en `GET /v2/models/kling/kling-video-o1/openapi.json`, el mismo documento con el que valida una llamada antes de que la solicitud llegue al proveedor.
+mode
 
-### 
+string
 
-​
+predeterminado:"\"pro\""
 
-Salida
+Modo de generación de video. std: Modo estándar, genera videos en 720P, rentable. pro: Modo profesional, genera videos en 1080P, con una salida de video de mayor calidad.Valores posibles: `pro`, `std`
 
-​
+Generado a partir del esquema que Router sirve en `GET /v2/models/kling/kling-video-o1/openapi.json`, el mismo documento contra el que valida una llamada antes de que la solicitud llegue al proveedor.
+
+### Salida
 
 code
 
@@ -421,13 +353,9 @@ integer
 
 Código de error
 
-​
-
 data
 
 object
-
-​
 
 data.created_at
 
@@ -435,47 +363,27 @@ integer
 
 Hora de creación de la tarea, marca de tiempo Unix en milisegundos
 
-​
-
-data.final_unit_deduction
-
-string
-
-Unidades de deducción de la tarea
-
-​
-
 data.task_id
 
 string
 
 ID de la tarea
 
-​
-
 data.task_info
 
 object
-
-​
 
 data.task_info.external_task_id
 
 string
 
-​
-
 data.task_result
 
 object
 
-​
-
 data.task_result.videos
 
 object[]
-
-​
 
 data.task_result.videos[].duration
 
@@ -483,15 +391,11 @@ string
 
 Duración total del video en segundos
 
-​
-
 data.task_result.videos[].id
 
 string
 
 ID del video generado
-
-​
 
 data.task_result.videos[].url
 
@@ -499,15 +403,11 @@ string (uri)
 
 URL del video generadoFormato: `uri`
 
-​
-
 data.task_result.videos[].watermark_url
 
 string (uri)
 
-URL del video generado con marca de agua, formato de protección contra enlaces directosFormato: `uri`
-
-​
+URL del video generado con marca de agua, formato de protección contra hotlinkingFormato: `uri`
 
 data.task_status
 
@@ -515,15 +415,11 @@ string
 
 Estado de la tareaValores posibles: `submitted`, `processing`, `succeed`, `failed`
 
-​
-
 data.task_status_msg
 
 string
 
-Información del estado de la tarea; muestra el motivo del fallo cuando la tarea falla
-
-​
+Información del estado de la tarea, que muestra el motivo del fallo cuando la tarea falla
 
 data.updated_at
 
@@ -531,19 +427,13 @@ integer
 
 Hora de actualización de la tarea, marca de tiempo Unix en milisegundos
 
-​
-
 data.watermark_info
 
 object
 
-​
-
 data.watermark_info.enabled
 
 boolean
-
-​
 
 message
 
@@ -551,25 +441,15 @@ string
 
 Mensaje de error
 
-​
-
 request_id
 
 string
 
 ID de la solicitud
 
-## 
+## Ejemplos
 
-​
-
-Ejemplos
-
-### 
-
-​
-
-Entrada
+### Entrada
     
     
     {
@@ -580,11 +460,7 @@ Entrada
     }
     
 
-### 
-
-​
-
-Salida
+### Salida
     
     
     {
@@ -610,11 +486,7 @@ Salida
     }
     
 
-## 
-
-​
-
-Antes de lanzar
+## Antes de lanzar
 
 Los SDK crean una `Idempotency-Key` y la reutilizan para los reintentos automáticos. Para los reintentos manuales, reutiliza la clave original. Router puede mantener la conexión abierta hasta 10 minutos. Cuando una solicitud falla, Router envía un encabezado de respuesta `X-Comfy-Error-Type` que explica el motivo. Un `422` significa que Router rechazó la entrada antes de llamar al proveedor, y un `413` significa que el cuerpo de la solicitud era más grande de lo que Router acepta. Descarga los recursos generados de inmediato, porque [las URL de resultados pueden caducar](https://docs.comfy.org/es/development/comfy-router/reference#recursos-del-resultado). Cualquier límite de tamaño mencionado en la descripción de un campo más arriba es el límite propio del proveedor para ese campo, citado de la especificación del proveedor. Router aplica un tope aparte al cuerpo completo de la solicitud, con el que cuentan los medios codificados en base64: consulta [tamaño del cuerpo de la solicitud](https://docs.comfy.org/es/development/comfy-router/limitations#los-cuerpos-de-las-solicitudes-tienen-un-l%C3%ADmite). Esta página documenta un modelo socio al que se llama a través de Comfy Router. El mismo paquete `comfy-sdk` / `@comfyorg/sdk` también incluye un segundo cliente, para ejecutar todo un gráfico de flujo de trabajo de ComfyUI en Comfy Cloud: `Comfy(api_key=...)` / `new Comfy({ apiKey })`, con `client.workflows`, `client.assets` y `client.jobs`. Consulta [SDK de Comfy](https://docs.comfy.org/es/development/api-development/sdks).
 

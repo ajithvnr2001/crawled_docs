@@ -1,11 +1,11 @@
 ---
 url: https://docs.comfy.org/interface/right-side-panel/
-title: Right Side Panel: Node Properties and Errors - ComfyUI
+title: Right Side Panel: Node Properties and Issues - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-22T15:07:57.910433+00:00
+fetched_at: 2026-12-03T08:49:50.516561+00:00
 ---
 
-# Right Side Panel: Node Properties and Errors - ComfyUI
+# Right Side Panel: Node Properties and Issues - ComfyUI
 
 > Source: https://docs.comfy.org/interface/right-side-panel/
 
@@ -19,7 +19,9 @@ Back to top
     * Nodes
     * Info
     * Settings
-    * Errors
+    * Issues
+    * Ask the agent about issues
+    * Swap nodes
   * Favoriting inputs
   * Related
 
@@ -27,7 +29,7 @@ Back to top
 
 Right side panel
 
-# Right Side Panel: Node Properties and Errors
+# Right Side Panel: Node Properties and Issues
 
 Copy pageCopy page
 
@@ -48,11 +50,11 @@ The title and the available tabs change with what is selected on the canvas:
 Selection| Panel title| Tabs  
 ---|---|---  
 Nothing| Workflow Overview| Parameters, Nodes, Settings  
-One node| The node name| Parameters, Info, Settings, plus Errors when relevant  
-One subgraph node| The node name| Parameters, Settings, plus Errors when relevant and the Edit subgraph button  
-Multiple items| The number of selected items| Nodes, Settings, plus Errors when relevant  
+One node| The node name| Parameters, Info, Settings, plus Issues when relevant  
+One subgraph node| The node name| Parameters, Settings, plus Issues when relevant and the Edit subgraph button  
+Multiple items| The number of selected items| Nodes, Settings, plus Issues when relevant  
   
-Click the pencil button next to the title to rename the selected node or group. For a subgraph node, the header also shows an **Edit subgraph** button that opens the subgraph editor inside the panel. The Errors tab appears when the selection has relevant errors, when nothing is selected and the workflow contains errors, or when the workflow uses deprecated nodes that have a replacement. You can hide the tab entirely with the **Show errors tab in side panel** setting under `Comfy` → `Error System`.
+Click the pencil button next to the title to rename the selected node or group. For a subgraph node, the header also shows an **Edit subgraph** button that opens the subgraph editor inside the panel. The **Issues** tab appears when the selection has relevant errors, when nothing is selected and the workflow contains errors, or when the workflow uses deprecated nodes that have a replacement. You can hide the tab entirely with the **Show issues tab in side panel** setting under `Comfy` → `Error System`.
 
 ### Parameters
 
@@ -83,22 +85,57 @@ With a selection, the Settings tab covers the selected nodes and groups:
 
 
 
-### Errors
+### Issues
 
-The Errors tab groups the problems that block the workflow, plus notices about nodes that have a newer replacement, so you can resolve them before running:
+The **Issues** tab groups the problems that block the workflow, plus notices about nodes that have a newer replacement, so you can resolve them before running:
 
   * **Node errors** : the failing node, the error message, an **Expand** and **Collapse** control, and **Locate node on canvas**.
+  * **Swap Nodes** : missing nodes that ComfyUI can swap for a replacement, listed with the replacement so you can repair the workflow without installing anything. See Swap nodes below.
   * **Missing node packs** : **Install All** , **Apply Changes** , and **View in Manager** when ComfyUI Manager is available. On Comfy Cloud the group is labeled **Unsupported Node Packs** instead, because you cannot install node packs there.
   * **Missing models** : **Download** for a single file or **Download all** , **Import** in Comfy Cloud for models you provide yourself, and a note when a model is gated on Hugging Face and needs a signed-in account with the license accepted.
   * **Missing inputs** : input media that the workflow expects but cannot find.
   * **Deprecated nodes** : installed nodes that still run but have a newer replacement. The group is a notice, not an error: it does not open the error overlay, add badges to the canvas, or count toward the error indicator. Use **Replace** on a row, or **Replace All** for the whole group.
   * **Error log** and links to submit a GitHub issue or contact support.
 
-Comfy Cloud reports the outputs a run skips. When ComfyUI accepts a run but skips some outputs because their nodes fail validation, for example a checkpoint file that is not present, the outputs that did run still appear and the skipped nodes turn red. The errors are listed under **Node errors** , and the error overlay opens for the run on screen when **Show errors tab in side panel** is on.
+Comfy Cloud reports the outputs a run skips. When ComfyUI accepts a run but skips some outputs because their nodes fail validation, for example a checkpoint file that is not present, the outputs that did run still appear and the skipped nodes turn red. The errors are listed under **Node errors** , and the error overlay opens for the run on screen when **Show issues tab in side panel** is on.
+
+#### Ask the agent about issues
+
+Where the Comfy Agent is available, each issue surface has an **Ask agent** button that opens the agent panel with the problems already attached, so you do not have to describe them. Without the agent, these buttons do not appear.
+
+  * The message that appears over the canvas when the workflow has blocking issues shows **Ask agent** next to **View details**. It attaches the problems that message reports.
+  * The summary at the top of the list has **Ask agent** : it attaches that group when only one group is listed, and every group in the list otherwise.
+  * The footer of the Issues list has **Ask agent about all N issues** , or **Ask agent about 1 issue** for a single problem. It attaches everything in the list, including problems the search field is hiding.
+
+![The error message over the canvas with Ask agent next to View details](https://mintcdn.com/dripart/aaaTLQIcavW434yU/images/interface/right-side-panel/ask_agent_error_overlay.png?fit=max&auto=format&n=aaaTLQIcavW434yU&q=85&s=b6cd0f4981505d292767a662bb32fc5a) The attached problems appear as a chip in the composer, labelled with the summary or group title. Hover the chip to see what it includes. Remove the chip to keep those details out of the message. Nothing is sent until you send the message yourself. The agent edits the selected workflow directly. Run permissions control runs, not edits, so duplicate the workflow first if you want to keep an untouched copy. ![The composer with an error reference chip in front of the text being typed](https://mintcdn.com/dripart/aaaTLQIcavW434yU/images/interface/right-side-panel/ask_agent_reference_chip.png?fit=max&auto=format&n=aaaTLQIcavW434yU&q=85&s=dbffe1353aa2021f944bafad4c4c4f94) The first time you open the panel, ComfyUI asks for your consent to use the agent. Declining leaves the panel closed with nothing attached.
+
+#### Swap nodes
+
+ComfyUI and installed node packs declare replacements for nodes that were renamed, split, or merged. When a workflow still uses an old name, the **Swap Nodes** group shows the replacement so it can run on your current install.
+
+  * Each row names the missing node type, shows **This node will be replaced by:** the node that takes over, and has **Replace Node**. A single-node row also has a control to locate it on the canvas.
+  * Several nodes of the same type collapse into one row with a count. Expand the row to see each one; **Replace Node** swaps every node in the row at once.
+  * **Replace All** , in the group header, converts every swappable node in the workflow at once.
+  * Replacing rewrites the workflow in place. Save a copy first if you are unsure.
+
+Built-in swaps include:
+
+Missing node| Replaced by  
+---|---  
+`ResizeImagesByLongerEdge`| `ImageScaleToMaxDimension`  
+`ImageBatch`| `BatchImagesNode`  
+`ImageScaleBy`| `ResizeImageMaskNode`  
+`T2IAdapterLoader`| `ControlNetLoader`  
+`Load3DAnimation`| `Load3D`  
+`Preview3DAnimation`| `Preview3D`  
+`SDV_img2vid_Conditioning`| `SVD_img2vid_Conditioning`  
+`TextGenerate`| `TextGenerateV2`  
+  
+Turn the suggestions off with **Enable node replacement suggestions** under `Comfy` → `Workflow` if you prefer to handle those nodes yourself.
 
 ## Favoriting inputs
 
-Favorited inputs are the panel’s shortcuts. Open the Parameters tab, click the actions menu on any input, and choose **Favorite**. Favorited inputs then appear in the panel whenever nothing is selected, where you can search and reorder them. Use **Unfavorite** in the same menu to remove one. ![The right side panel on the Errors tab, listing a missing input for the Load Image node with the locate button](https://mintcdn.com/dripart/svxMC8DHZXobTT5E/images/interface/right-side-panel/right_side_panel_errors.png?fit=max&auto=format&n=svxMC8DHZXobTT5E&q=85&s=076927960b2cf80d531b6f0b008d72a9) ![The Info tab showing the built-in documentation for the selected KSampler node](https://mintcdn.com/dripart/svxMC8DHZXobTT5E/images/interface/right-side-panel/right_side_panel_info.png?fit=max&auto=format&n=svxMC8DHZXobTT5E&q=85&s=61fab494dd86b58e5f22fe89371a24db) ![The properties panel toggle button with the error indicator while the panel is closed](https://mintcdn.com/dripart/svxMC8DHZXobTT5E/images/interface/right-side-panel/right_side_panel_error_badge.png?fit=max&auto=format&n=svxMC8DHZXobTT5E&q=85&s=e1b930304ab8bcb9b9f552e817897cd1)
+Favorited inputs are the panel’s shortcuts. Open the Parameters tab, click the actions menu on any input, and choose **Favorite**. Favorited inputs then appear in the panel whenever nothing is selected, where you can search and reorder them. Use **Unfavorite** in the same menu to remove one. ![The right side panel listing a missing input for the Load Image node, with the locate button](https://mintcdn.com/dripart/svxMC8DHZXobTT5E/images/interface/right-side-panel/right_side_panel_errors.png?fit=max&auto=format&n=svxMC8DHZXobTT5E&q=85&s=076927960b2cf80d531b6f0b008d72a9) ![The Info tab showing the built-in documentation for the selected KSampler node](https://mintcdn.com/dripart/svxMC8DHZXobTT5E/images/interface/right-side-panel/right_side_panel_info.png?fit=max&auto=format&n=svxMC8DHZXobTT5E&q=85&s=61fab494dd86b58e5f22fe89371a24db) ![The properties panel toggle button with the error indicator while the panel is closed](https://mintcdn.com/dripart/svxMC8DHZXobTT5E/images/interface/right-side-panel/right_side_panel_error_badge.png?fit=max&auto=format&n=svxMC8DHZXobTT5E&q=85&s=e1b930304ab8bcb9b9f552e817897cd1)
 
 ## Related
 

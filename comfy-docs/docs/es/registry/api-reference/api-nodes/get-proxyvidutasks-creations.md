@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/registry/api-reference/api-nodes/get-proxyvidutasks-creations/
 title: Get proxyvidutasks creations - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-02T04:06:57.428249+00:00
+fetched_at: 2026-12-03T08:49:57.376122+00:00
 ---
 
 # Get proxyvidutasks creations - ComfyUI

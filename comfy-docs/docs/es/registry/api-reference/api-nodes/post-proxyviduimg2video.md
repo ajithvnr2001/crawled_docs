@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/registry/api-reference/api-nodes/post-proxyviduimg2video/
 title: Post proxyviduimg2video - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-02T04:06:57.376701+00:00
+fetched_at: 2026-12-03T08:49:57.306166+00:00
 ---
 
 # Post proxyviduimg2video - ComfyUI

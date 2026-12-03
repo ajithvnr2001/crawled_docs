@@ -1,0 +1,165 @@
+---
+url: https://docs.comfy.org/ru/tutorials/image/ming-image/ming-image-0-1-design/
+title: Ming Image 0.2 Design: \u0442\u0435\u043a\u0441\u0442 \u0432 \u0438\u0437\u043e\u0431\u0440\u0430\u0436\u0435\u043d\u0438\u0435 \u0441 RGBA \u0432 ComfyUI - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-12-03T08:49:28.236064+00:00
+---
+
+# Ming Image 0.2 Design: текст в изображение с RGBA в ComfyUI - ComfyUI
+
+> Source: https://docs.comfy.org/ru/tutorials/image/ming-image/ming-image-0-1-design/
+
+## На этой странице
+
+Наверх
+
+  * Что хорошо умеет Ming Image 0.2 Design
+  * Примеры выходов
+  * Рабочий процесс текст в изображение Ming Image 0.2 Design
+    * Шаги запуска рабочего процесса
+    * Загрузки моделей
+    * Сравнение настроек
+  * Руководство по промптам
+  * Начать
+
+
+
+Ming Image
+
+# Ming Image 0.2 Design: текст в изображение с RGBA в ComfyUI
+
+Копировать страницуКопировать страницу
+
+Создавайте макеты с разборчивым текстом и прозрачным фоном с помощью Ming Image 0.2 Design, открытой модели на 6B от inclusionAI в ComfyUI
+
+Копировать страницуКопировать страницу
+
+**Ming Image 0.2 Design** : это 6B-модель с открытыми весами для преобразования текста в изображение от inclusionAI (Ant Group), выпущенная под лицензией MIT. Она рассчитана на дизайнерские задачи, а не на фотографический реализм: экраны интерфейсов, инфографика, постеры и другие макеты с большим количеством текста. Выходы имеют формат RGBA с настоящим альфа-каналом, поэтому прозрачный результат можно сразу перенести в дизайн-файл. В рабочем процессе перед сэмплером добавлен этап переписывания промпта. Qwen3.8-27B разворачивает короткую идею в структурированное описание макета до выборки, а enhancer можно отключить, если вы хотите, чтобы ваш текст отправлялся точно так, как набран. **Связанные ссылки**
+
+  * [inclusionAI/Ming-Image (GitHub)](https://github.com/inclusionAI/Ming-Image)
+  * [Comfy-Org/Ming-Image (Hugging Face)](https://huggingface.co/Comfy-Org/Ming-Image)
+  * [inclusionAI/Ming-Image-0.2-Design (Hugging Face)](https://huggingface.co/inclusionAI/Ming-Image-0.2-Design)
+
+
+
+## Что хорошо умеет Ming Image 0.2 Design
+
+  * **Длинные структурированные макеты** : страницы, постеры и инфографика с множеством разделов, собираемые раздел за разделом
+  * **Отрисовка текста** : строки в кавычках в промпте соблюдаются точно, поэтому подписи, цены и заголовки остаются читаемыми
+  * **Прозрачный вывод** : изображения RGBA с настоящим альфа-каналом для композиционирования изолированных элементов
+  * **Переписывание промпта** : визуально-языковая модель, следующая инструкциям, разворачивает краткое задание в подробное описание макета
+  * **Открытые веса** : лицензия MIT, поэтому чекпойнты можно свободно использовать и дообучать
+
+
+
+## Примеры выходов
+
+Генерация в формате «текст в изображение» для макета с большим объёмом текста, результат сохраняется в виде одного PNG: ![Пример «текст в изображение» для Ming Image 0.2 Design](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/image_ming_image_01_design_t2i.png)
+
+  * Локальные пользователи
+
+  * Пользователи Cloud
+
+
+
+
+Убедитесь, что ваш ComfyUI обновлён.
+
+  * [Скачать ComfyUI](https://www.comfy.org/download)
+  * [Руководство по обновлению](https://docs.comfy.org/ru/installation/update_comfyui)
+
+Рабочие процессы из этого руководства можно найти в [шаблонах рабочих процессов](https://docs.comfy.org/ru/interface/features/template). Если вы не можете найти их в шаблонах, возможно, ваш ComfyUI устарел.Если при загрузке рабочего процесса отсутствуют узлы, возможные причины:
+
+  1. Вы используете не последнюю версию ComfyUI (ночную версию)
+  2. Некоторые узлы не удалось импортировать при запуске
+
+
+
+  * [Cloud](https://cloud.comfy.org) обновляется ПОСЛЕ выпуска стабильной версии ComfyUI.
+
+Поэтому, если в этом документе отсутствует какой-либо встроенный узел, это может быть связано с тем, что новые встроенные узлы ещё не выпущены в последней стабильной версии. Пожалуйста, дождитесь следующего стабильного релиза.
+
+## Рабочий процесс текст в изображение Ming Image 0.2 Design
+
+Сгенерируйте дизайнерскую композицию по текстовому промпту: модель сама отвечает за компоновку, типографику и прозрачность фона. ![Превью рабочего процесса текст в изображение Ming Image 0.2 Design](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/image_ming_image_01_design_t2i-1.webp)
+
+## Скачать рабочий процесс
+
+Скачайте JSON или найдите «Ming Image 0.2 Design» в библиотеке шаблонов
+
+### Шаги запуска рабочего процесса
+
+  1. Войдите в подграф **Text to Image (Ming Image 0.2 Design)** кнопкой **Enter subgraph** внизу этого узла
+  2. Напишите промпт в поле `prompt`, описывая компоновку секция за секцией, а текст, который нужно отрисовать, заключайте в кавычки
+  3. Выберите холст с помощью узла `ResolutionSelector`: 2048 x 2048 даёт лучшее качество, 1024 x 1024 работает быстрее
+  4. Оставьте улучшение промпта включённым, чтобы Qwen3.8-27B расширил ваш промпт, или отключите `enable_PE`, чтобы отправить текст ровно так, как он введён
+  5. Поставьте промпт в очередь. Декодированное изображение появится в узле `PreviewImage`
+  6. Для прозрачного фона добавьте в начало промпта фразу RGBA, например `RGBA, 4-channel, transparent background`
+
+
+
+### Загрузки моделей
+
+## ming_image_0.2_design_int8_convrot.safetensors
+
+Диффузионная модель для Ming Image 0.2 Design (загружается шаблоном).
+
+## ming_image_0.2_ling_mini_2.0_int8_convrot.safetensors
+
+Текстовый энкодер для Ming Image 0.2 Design (загружается шаблоном).
+
+## qwen3.8_27b_w4a8.safetensors
+
+Текстовый энкодер для перезаписи промпта, который использует улучшение промпта.
+
+## ming_image_vae_bf16.safetensors
+
+VAE для Ming Image 0.2 Design.
+
+**Расположение моделей на диске**
+    
+    
+    📂 ComfyUI/
+    ├── 📂 models/
+    │   ├── 📂 diffusion_models/
+    │   │   └── ming_image_0.2_design_int8_convrot.safetensors
+    │   ├── 📂 text_encoders/
+    │   │   ├── ming_image_0.2_ling_mini_2.0_int8_convrot.safetensors
+    │   │   └── qwen3.8_27b_w4a8.safetensors
+    │   └── 📂 vae/
+    │       └── ming_image_vae_bf16.safetensors
+    
+
+В том же репозитории также опубликованы сборка диффузионной модели в bf16, [ming_image_0.2_design_bf16.safetensors](https://huggingface.co/Comfy-Org/Ming-Image/resolve/main/diffusion_models/ming_image_0.2_design_bf16.safetensors), и текстовый энкодер w4a8, [ming_image_0.2_ling_mini_2.0_w4a8.safetensors](https://huggingface.co/Comfy-Org/Ming-Image/resolve/main/text_encoders/ming_image_0.2_ling_mini_2.0_w4a8.safetensors).
+
+### Сравнение настроек
+
+Сетка ниже показывает один и тот же промпт и seed при разных значениях CFG и разном числе шагов, при этом сэмплер и планировщик зафиксированы на euler и simple. Изображение в рамке использует настройки шаблона по умолчанию. В шаблоне нет настройки CFG, что соответствует CFG 1. Читайте вдоль строки, чтобы увидеть, что меняет CFG, и вдоль столбца, чтобы увидеть, что меняет большее число шагов. ![Ming Image при CFG от 1 до 10 и четырёх значениях числа шагов, с euler и simple. Настройки шаблона по умолчанию обведены рамкой.](https://mintcdn.com/dripart/tStRIs6oUaNlTo1a/images/tutorial/settings-grids/ming-image.webp?fit=max&auto=format&n=tStRIs6oUaNlTo1a&q=85&s=34e8aee810056c23bff4fa678765fcd5) Полная сетка на Comfy Hub содержит все комбинации CFG, числа шагов, сэмплера и планировщика. Выберите, какие две настройки расположить по строкам и столбцам, задайте две другие, затем нажмите на изображение, чтобы увидеть его крупнее или сравнить два бок о бок. Перетащите любое изображение в ComfyUI, чтобы загрузить его рабочий процесс с этими настройками.
+
+## Открыть полную сетку настроек
+
+4,400 изображений этого рабочего процесса на Comfy Hub, один промпт и seed.
+
+## Руководство по промптам
+
+  * [Переписывание промптов для задачи «текст в изображение»](https://github.com/inclusionAI/Ming-Image#text-to-image-prompt-rewriting): официальная структура промпта и системный промпт рерайтера, который выполняет энхансер этого рабочего процесса
+  * [Совет по генерации прозрачного фона](https://github.com/inclusionAI/Ming-Image#transparent-background-generation-tip): фиксированные RGBA-фразы, которые нужно добавить в начало промпта
+
+
+
+## Начать
+
+  1. Обновите ComfyUI до последней версии. Поддержка Ming Image 0.2 присутствует в новейших сборках ComfyUI.
+  2. Перейдите в библиотеке шаблонов и найдите `Ming Image 0.2 Design`.
+
+
+
+Comfy Desktop и Comfy Cloud следуют стабильным выпускам, поэтому модель, поддерживаемая только в новейшей сборке ComfyUI, может быть там ещё недоступна.
+
+Была ли эта страница полезной?
+
+ДаНет
+
+[Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/tutorials/image/ming-image/ming-image-0-1-design.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/tutorials/image/ming-image/ming-image-0-1-design)
+
+[Mage-Flow](https://docs.comfy.org/ru/tutorials/image/mage-flow/mage-flow)[Cosmos-Predict2](https://docs.comfy.org/ru/tutorials/image/cosmos/cosmos-predict2-t2i)

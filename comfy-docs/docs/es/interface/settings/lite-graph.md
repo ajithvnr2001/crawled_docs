@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/interface/settings/lite-graph/
 title: Configuraciones de ComfyUI LiteGraph (Lienzo) - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-15T14:35:57.908239+00:00
+fetched_at: 2026-12-03T08:49:50.977134+00:00
 ---
 
 # Configuraciones de ComfyUI LiteGraph (Lienzo) - ComfyUI
@@ -62,12 +62,20 @@ Volver arriba
     * Mostrar siempre los widgets avanzados en todos los nodos
     * Formato de imagen de vista previa
     * Mostrar ancho × alto debajo de la vista previa de imagen
+    * Reducir el tamaño de las vistas previas de imágenes grandes
   * Puntero
     * Habilitar gestos del panel táctil
     * Intervalo de doble clic (máximo)
     * Deriva del clic del puntero (distancia máxima)
   * Reroute
     * Desplazamiento de spline de reenrutamiento
+  * Guías inteligentes
+    * Ajustar a nodos, grupos y cables cercanos al arrastrar y redimensionar
+    * Ajustar a los bordes de otros nodos y grupos
+    * Ajustar al espaciado uniforme entre nodos
+    * Ajustar para que los cables queden rectos
+    * Distancia de ajuste (píxeles de pantalla)
+    * Separación al ajustar junto a otro nodo
 
 
 
@@ -367,7 +375,7 @@ Esta sección del menú actualmente controla principalmente las operaciones rela
 
   * **Valor predeterminado** : 0 (automático)
   * **Rango** : 0 - 6
-  * **Función** : Establece los decimales para el redondeo del widget flotante; 0 significa automático; requiere recargar la página
+  * **Función** : Establece los decimales del redondeo del widget flotante; 0 significa automático; requiere recargar la página
 
 
 
@@ -406,6 +414,13 @@ Esta sección del menú actualmente controla principalmente las operaciones rela
 
 ![Mostrar Ancho × Alto debajo de la vista previa de imagen](https://mintcdn.com/dripart/qYv6P0RgI3co7-eH/images/interface/setting/lite-graph/show-size.jpg?fit=max&auto=format&n=qYv6P0RgI3co7-eH&q=85&s=e7fdfd5227158a413b5b0051a6e171bf)
 
+### Reducir el tamaño de las vistas previas de imágenes grandes
+
+  * **Valor predeterminado** : Habilitado
+  * **Función** : En Nodes 2.0, una imagen grande aparece en su nodo como una copia de 1024 px como máximo en el lado más largo, lo que mantiene ágiles los flujos de trabajo con muchas vistas previas. Desactívalo para mostrar siempre la imagen original, excepto en las cuadrículas de varias imágenes, que conservan sus miniaturas hasta que abres una imagen.
+
+Haz clic derecho en un nodo cuya salida sea una sola imagen y elige **Mostrar resolución completa** para mostrar el archivo original de ese nodo, o **Mostrar vista previa reducida** para volver. La elección se guarda con el flujo de trabajo. El elemento del menú solo aparece con Nodes 2.0 activo y esta opción activada. Las imágenes HDR conservan su vista previa HDR en ambos casos, así que usa el Visor HDR para ver el archivo original.
+
 ## Puntero
 
 ### Habilitar gestos del panel táctil
@@ -437,6 +452,54 @@ Esta sección del menú actualmente controla principalmente las operaciones rela
   * **Función** : Se utiliza para determinar la suavidad de las curvas a ambos lados de los nodos de reenrutamiento. Los valores más grandes hacen que las curvas sean más suaves; los valores más pequeños, más marcadas.
 
 ![Desplazamiento de spline de reenrutamiento](https://mintcdn.com/dripart/qYv6P0RgI3co7-eH/images/interface/setting/lite-graph/reroute-spline-offset.jpg?fit=max&auto=format&n=qYv6P0RgI3co7-eH&q=85&s=a76bc935bc5e37fe1b3c99129c7b5fe3)
+
+## Guías inteligentes
+
+Requiere ComfyUI frontend 1.61.9 o posterior. Estas configuraciones controlan el ajuste nativo de nodos y grupos mientras los arrastras o redimensionas. El primer interruptor lo activa o desactiva todo; los tres siguientes desactivan cada uno un tipo de ajuste. El ajuste nativo no se ejecuta mientras **Siempre ajustar a la cuadrícula** esté activado, ni mientras el nodo personalizado Smart Guides esté habilitado.
+
+### Ajustar a nodos, grupos y cables cercanos al arrastrar y redimensionar
+
+  * **Valor predeterminado** : Activado
+  * **Función** : Muestra líneas guía y ajusta a bordes alineados, espaciado uniforme y cables rectos. Mantén `Shift` para ajustar a la cuadrícula en su lugar. Consulta [Canvas Controls](https://docs.comfy.org/es/interface/canvas-controls#gu%C3%ADas-inteligentes).
+
+
+
+### Ajustar a los bordes de otros nodos y grupos
+
+  * **Valor predeterminado** : Activado
+  * **Función** : Alinea el elemento que arrastras con los bordes y los centros de los nodos y grupos cercanos.
+
+
+
+### Ajustar al espaciado uniforme entre nodos
+
+  * **Valor predeterminado** : Activado
+  * **Función** : Repite la separación que ya tienen dos vecinos y muestra su tamaño.
+
+
+
+### Ajustar para que los cables queden rectos
+
+  * **Valor predeterminado** : Activado
+  * **Función** : Se fija en la posición que hace que un cable conectado llegue recto a su conector.
+
+
+
+### Distancia de ajuste (píxeles de pantalla)
+
+  * **Valor predeterminado** : 8
+  * **Alcance** : 2 - 24
+  * **Función** : Qué tan cerca, en píxeles de pantalla, debe estar el elemento que arrastras antes de que se ajuste.
+
+
+
+### Separación al ajustar junto a otro nodo
+
+  * **Valor predeterminado** : 0
+  * **Alcance** : 0 - 100
+  * **Función** : Espacio que se mantiene entre un nodo que arrastras y el nodo junto al cual se ajusta.
+
+
 
 ¿Esta página le ayudó?
 

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/kling/kling-3-0-turbo/code/
 title: Use Kling 3.0 Turbo with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T15:12:17.718426+00:00
+fetched_at: 2026-12-03T08:49:50.379038+00:00
 ---
 
 # Use Kling 3.0 Turbo with Comfy Router - ComfyUI
@@ -293,48 +293,6 @@ object[]
 
 Tasks matching the query.
 
-data[].billing
-
-object[]
-
-Billing details for the task.
-
-data[].billing[].amount
-
-string
-
-Consumption amount, accurate to two decimal places.
-
-data[].billing[].cash_type
-
-string
-
-Cash account the charge was drawn from (only present when charge_type is “cash”), for example “balance”. Some tasks return it; others may omit it.
-
-data[].billing[].charge_type
-
-string
-
-Consumption account type. “cash” for balance, “unit” for a resource package.
-
-data[].billing[].currency
-
-string
-
-ISO 4217 currency code of `amount` and `list_price`, for example “USD”. Some tasks return it; others may omit it.
-
-data[].billing[].list_price
-
-string
-
-List price of the task before any discount, as a decimal string. Some tasks return it; others may omit it.
-
-data[].billing[].package_type
-
-string
-
-Consumable resource bundle type (only present when charge_type is “unit”). One of “video”, “image” or “audio”.
-
 data[].create_time
 
 integer
@@ -531,4 +489,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/development/comfy-router/models/kling/kling-3-0-turbo/code.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/development/comfy-router/models/kling/kling-3-0-turbo/code)
 
-[P Image Ideogram](https://docs.comfy.org/development/comfy-router/models/ideogram/p-image-ideogram/code)[Kling 4.0](https://docs.comfy.org/development/comfy-router/models/kling/kling-4-0/code)
+[Kelly Seedance 2.5](https://docs.comfy.org/development/comfy-router/models/kelly/kelly-seedance-2-5/code)[Kling 4.0 Flash](https://docs.comfy.org/development/comfy-router/models/kling/kling-4-0-flash/code)

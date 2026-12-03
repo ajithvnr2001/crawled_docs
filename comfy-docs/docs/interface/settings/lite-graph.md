@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/interface/settings/lite-graph/
 title: ComfyUI LiteGraph (Canvas) Settings - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-15T14:35:56.653802+00:00
+fetched_at: 2026-12-03T08:49:50.288582+00:00
 ---
 
 # ComfyUI LiteGraph (Canvas) Settings - ComfyUI
@@ -62,12 +62,20 @@ Back to top
     * Always show advanced widgets on all nodes
     * Preview image format
     * Show width × height below the image preview
+    * Downscale large image previews
   * Pointer
     * Enable trackpad gestures
     * Double click interval (maximum)
     * Pointer click drift (maximum distance)
   * Reroute
     * Reroute spline offset
+  * Smart Guides
+    * Snap to nearby nodes, groups, and wires while dragging and resizing
+    * Snap to the edges of other nodes and groups
+    * Snap to even spacing between nodes
+    * Snap so that wires become straight
+    * Snap distance (screen pixels)
+    * Gap when snapping next to another node
 
 
 
@@ -406,6 +414,13 @@ This menu section currently mainly controls related operations when link connect
 
 ![Show width × height below the image preview](https://mintcdn.com/dripart/qYv6P0RgI3co7-eH/images/interface/setting/lite-graph/show-size.jpg?fit=max&auto=format&n=qYv6P0RgI3co7-eH&q=85&s=e7fdfd5227158a413b5b0051a6e171bf)
 
+### Downscale large image previews
+
+  * **Default Value** : Enabled
+  * **Function** : In Nodes 2.0, a large image shows on its node as a copy at most 1024px on the longest side, which keeps workflows with many previews responsive. Turn it off to always show the original image, except in multi-image grids, which keep their thumbnails until you open an image.
+
+Right-click a node whose output is a single image and choose **Show Full Resolution** to show that node’s original file, or **Show Downscaled Preview** to go back. The choice is saved with the workflow. The menu item appears only with Nodes 2.0 active and this setting on. HDR images keep their HDR preview either way, so use the HDR Viewer for the original file.
+
 ## Pointer
 
 ### Enable trackpad gestures
@@ -437,6 +452,54 @@ This menu section currently mainly controls related operations when link connect
   * **Function** : Used to determine the smoothness of curves on both sides of reroute nodes. Larger values make curves smoother, smaller values make curves sharper.
 
 ![Reroute spline offset](https://mintcdn.com/dripart/qYv6P0RgI3co7-eH/images/interface/setting/lite-graph/reroute-spline-offset.jpg?fit=max&auto=format&n=qYv6P0RgI3co7-eH&q=85&s=a76bc935bc5e37fe1b3c99129c7b5fe3)
+
+## Smart Guides
+
+Requires ComfyUI frontend 1.61.9 or later. These settings control native snapping of nodes and groups while you drag or resize them. The first switch turns all of it on or off; the next three each turn off one kind of snap. Native snapping does not run while **Always snap to grid** is on, or while the Smart Guides custom node is enabled.
+
+### Snap to nearby nodes, groups, and wires while dragging and resizing
+
+  * **Default Value** : Enabled
+  * **Function** : Shows guide lines and snaps to aligned edges, even spacing, and straight wires. Hold `Shift` to snap to the grid instead. See [Canvas Controls](https://docs.comfy.org/interface/canvas-controls#smart-guides).
+
+
+
+### Snap to the edges of other nodes and groups
+
+  * **Default Value** : Enabled
+  * **Function** : Lines the dragged item up with the edges and centres of nearby nodes and groups.
+
+
+
+### Snap to even spacing between nodes
+
+  * **Default Value** : Enabled
+  * **Function** : Repeats the gap two neighbours already have and shows its size.
+
+
+
+### Snap so that wires become straight
+
+  * **Default Value** : Enabled
+  * **Function** : Settles on the position that makes a linked wire run straight into its socket.
+
+
+
+### Snap distance (screen pixels)
+
+  * **Default Value** : 8
+  * **Range** : 2 - 24
+  * **Function** : How close, in screen pixels, the dragged item has to be before it snaps.
+
+
+
+### Gap when snapping next to another node
+
+  * **Default Value** : 0
+  * **Range** : 0 - 100
+  * **Function** : Space kept between a dragged node and the node it snaps beside.
+
+
 
 Was this page helpful?
 

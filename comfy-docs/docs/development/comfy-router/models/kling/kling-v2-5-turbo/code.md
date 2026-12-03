@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/kling/kling-v2-5-turbo/code/
 title: Use Kling V2.5 Turbo with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T15:12:17.031446+00:00
+fetched_at: 2026-12-03T08:49:49.598756+00:00
 ---
 
 # Use Kling V2.5 Turbo with Comfy Router - ComfyUI
@@ -397,12 +397,6 @@ integer
 
 Task creation time, Unix timestamp in milliseconds
 
-data.final_unit_deduction
-
-string
-
-The deduction units of task
-
 data.task_id
 
 string
@@ -548,4 +542,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/development/comfy-router/models/kling/kling-v2-5-turbo/code.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/development/comfy-router/models/kling/kling-v2-5-turbo/code)
 
-[Kling Image O1](https://docs.comfy.org/development/comfy-router/models/kling/kling-image-o1/code)[Kling V2.6](https://docs.comfy.org/development/comfy-router/models/kling/kling-v2-6/code)
+[Kling Long Image 4.0](https://docs.comfy.org/development/comfy-router/models/kling/kling-long-image-4-0/code)[Kling V2.6](https://docs.comfy.org/development/comfy-router/models/kling/kling-v2-6/code)

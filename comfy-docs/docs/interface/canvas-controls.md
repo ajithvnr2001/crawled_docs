@@ -1,11 +1,11 @@
 ---
 url: https://docs.comfy.org/interface/canvas-controls/
-title: Canvas Controls - Minimap, Zoom, and Focus Mode - ComfyUI
+title: Canvas Controls: Minimap, Zoom, Focus Mode, and Snapping - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-24T18:44:33.121181+00:00
+fetched_at: 2026-12-03T08:49:50.455602+00:00
 ---
 
-# Canvas Controls - Minimap, Zoom, and Focus Mode - ComfyUI
+# Canvas Controls: Minimap, Zoom, Focus Mode, and Snapping - ComfyUI
 
 > Source: https://docs.comfy.org/interface/canvas-controls/
 
@@ -17,22 +17,26 @@ Back to top
   * View menu
   * Focus Mode
   * Minimap options
+  * Smart guides
+  * Arranging a selection
   * Links and canvas globals
     * Link visibility
     * Selecting links
     * Clicking a node input or output to act on its links
     * Hiding a link and labeling its badge
+    * Going to the other end of a link
+    * Toggling the links on selected nodes with L
   * Related pages
 
 
 
 Canvas
 
-# Canvas Controls - Minimap, Zoom, and Focus Mode
+# Canvas Controls: Minimap, Zoom, Focus Mode, and Snapping
 
 Copy pageCopy page
 
-Use ComfyUI canvas controls and the View menu for minimap, link visibility, canvas info, zoom, fit view, Select/Hand modes, and Focus Mode.
+ComfyUI canvas controls and the View menu: minimap, zoom, fit view, Focus Mode, link visibility, smart guides that snap nodes, and arranging a selection.
 
 Copy pageCopy page
 
@@ -84,6 +88,38 @@ Toggle Focus Mode again, or use the hamburger control, to restore the full works
 
 Beyond show/hide, Settings under Minimap control what the map draws (node colors, links, groups, bypass state, error state). See [Lite Graph settings](https://docs.comfy.org/interface/settings/lite-graph) and related Appearance entries when present.
 
+## Smart guides
+
+Requires ComfyUI frontend 1.61.9 or later. Dragging a node or group snaps it into line with what is already on the canvas, and a guide line shows what it snapped to. Three kinds of snap are on by default:
+
+  * **Edges** line up with the edges and centres of other nodes and groups.
+  * **Spacing** repeats the gap two neighbours already have and shows its size.
+  * **Wires** settle on the position that makes a linked wire straight.
+
+Resizing uses edges only: the edges you drag snap to nearby edges and centres. A straight wire wins over spacing, and spacing wins over an edge. Hold `Shift` while you drag to turn snapping off for that gesture and snap to the grid instead.
+
+![A note dragged below a two note column, with three vertical guide lines on the aligned edges.](https://mintcdn.com/dripart/aaaTLQIcavW434yU/images/interface/canvas-controls/smart_guides_drag.png?fit=max&auto=format&n=aaaTLQIcavW434yU&q=85&s=bd9a32780a7766512e2ab5c263889a76)
+
+A note dragged into the left column: guide lines mark the shared left, centre and right edges.
+
+Snap distance and gap live under Lite Graph > Smart Guides, next to a switch for each kind of snap: see [Lite Graph settings](https://docs.comfy.org/interface/settings/lite-graph#smart-guides).
+
+## Arranging a selection
+
+Select two or more nodes and the selection toolbox gains **Tidy up** and **Align**. Align needs at least two unpinned nodes; **Distribute** needs at least three, and none of the selected nodes pinned.
+
+  * **Tidy up** lines the selection into rows and columns with one gap value for all of them.
+  * **Align** aligns left, horizontal centre, right, top, vertical centre or bottom edges, and adds **Distribute horizontally** , **Distribute vertically** , **Match width** and **Match height**.
+  * After a distribute, a handle sits in each gap once the selection has at least three rows or columns in that direction. Drag one handle to change every gap together, or use the arrow keys (1 per press, 10 with `Shift`).
+
+
+
+![Four selected notes on the canvas, with the selection toolbox and its Align popover open above them.](https://mintcdn.com/dripart/aaaTLQIcavW434yU/images/interface/canvas-controls/smart_guides_align.png?fit=max&auto=format&n=aaaTLQIcavW434yU&q=85&s=e5698e44b938575315640b47ccad2b96)
+
+Four selected notes and the Align popover in the selection toolbox.
+
+Groups resize from all four corners: drag a corner and only that corner’s edges move. Each arrange action is a single undo step.
+
 ## Links and canvas globals
 
 Link shape and whether connected links are shown are also available as quick toggles in the [Right Side Panel](https://docs.comfy.org/interface/right-side-panel) **Global Settings** when nothing is selected, and in full under Lite Graph settings (`Comfy.LinkRenderMode` and related options). Grid spacing and snap-to-grid live in the same Global Settings / Lite Graph areas.
@@ -123,6 +159,22 @@ A link can be hidden in two ways:
   * Right-click the middle of a wire and choose **Hide Link**.
 
 Either way the wire stops drawing and each socket shows a badge with the link’s data type or its label. Right-click the badge to **Rename** it. Frontend 1.59.1 and later stack the labels from one socket into a single badge such as `IMAGE ×3`; earlier versions draw one badge per link. To draw a hidden wire again, right-click its badge and choose **Show Link**. A stacked badge offers **Show Links** and restores every link it stands for. The recording below hides the three links that feed the preview nodes, renames their badges, then shows the links again:
+
+### Going to the other end of a link
+
+Requires ComfyUI frontend 1.61.8 or later. With a node input or output selected, the selection toolbox adds a button that moves the view to the node at the other end of those links. ![The go-to button on an input socket, reading Go to Load Checkpoint](https://mintcdn.com/dripart/aaaTLQIcavW434yU/images/interface/canvas-controls/link_jump_input.png?fit=max&auto=format&n=aaaTLQIcavW434yU&q=85&s=a9d6a2b1ae96d0714a2dfc22f4f2f243)
+
+  * On an input the button names the source node, for example **Go to Load Checkpoint**. On an output wired to several distinct nodes it reads **Go to a linked node** and opens a menu, one row per node, each row showing the node title and its id in canvas order. Several links into one node count as one destination, so that output keeps the direct button.
+  * After the jump the selection moves to the socket you landed on, so the button takes you back. At an output, the menu lists every connected node again.
+  * Reroutes are followed to the node itself, and hidden links jump the same way.
+  * A frame selection has no clicked end, so it shows no go-to button.
+  * At a subgraph boundary the jump lands on the **Subgraph Inputs** or **Subgraph Outputs** node.
+
+On an output wired to three nodes the button opens a menu, and after the jump the button on the landed socket takes you back: ![The go-to menu on an output socket, one row per linked node with its title and id](https://mintcdn.com/dripart/aaaTLQIcavW434yU/images/interface/canvas-controls/link_jump_output_menu.png?fit=max&auto=format&n=aaaTLQIcavW434yU&q=85&s=9773b6ec25cbde1dc4d2aa158396ac44) ![After the jump, the button on the landed socket takes you back](https://mintcdn.com/dripart/aaaTLQIcavW434yU/images/interface/canvas-controls/link_jump_landed.png?fit=max&auto=format&n=aaaTLQIcavW434yU&q=85&s=1bc8a26207453562968f3a5418183234)
+
+### Toggling the links on selected nodes with `L`
+
+Requires ComfyUI frontend 1.61.0 or later. Select one or more nodes and press `L`. If any link on those nodes is showing, all of them hide; if all of them are hidden, they all show. With nothing selected, or with link visibility off, `L` does nothing. The command is **Hide/Show Links on Selected Nodes** (`Comfy.Canvas.ToggleSelectedNodes.Links`), listed next to Bypass and Mute in the shortcuts panel and available in the command palette. It can be rebound, and each press that changes links is one undo step. ![Pressing L hides every link on the selected KSampler, then pressing L again shows them](https://mintcdn.com/dripart/aaaTLQIcavW434yU/images/interface/canvas-controls/toggle_links_shortcut.gif?s=8bdc58cb3f7348d898998bfdfbad3e5f)
 
 ## Related pages
 

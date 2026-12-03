@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/basic-concepts/nodes/
 title: Nodos de ComfyUI: tipos, entradas y salidas - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-23T19:03:26.881264+00:00
+fetched_at: 2026-12-03T08:49:51.791244+00:00
 ---
 
 # Nodos de ComfyUI: tipos, entradas y salidas - ComfyUI
@@ -18,6 +18,7 @@ Volver arriba
   * Conexiones entre nodos
     * Conectar y desconectar nodos
   * Apariencia del nodo
+    * Redimensionar filas de widgets y vistas previas
     * Insignias del nodo
   * Menús contextuales de nodos
     * Menú contextual del nodo
@@ -93,6 +94,17 @@ A medida que ComfyUI evoluciona, es posible que ampliemos a más tipos de datos 
   * Redimensiona el nodo arrastrando cualquiera de sus esquinas
 
 
+
+### Redimensionar filas de widgets y vistas previas
+
+Con Nodes 2.0, los widgets que se expanden por sí solos (cajas de texto, vistas previas de Markdown y texto, editores de video) y las vistas previas de medios se redimensionan de forma individual. Una fila que contiene un número, un interruptor o un selector mantiene su altura fija, y el lienzo clásico solo redimensiona el nodo completo. ![Arrastrar el borde inferior de una caja de texto para aumentar su altura](https://mintcdn.com/dripart/aaaTLQIcavW434yU/images/concepts/node/widget_resize.gif?s=38e1257dae76bf72cdf290c16c78dd44)
+
+  * **Arrastra el borde inferior de una fila expandible o de una vista previa** para establecer su altura. El controlador aparece cuando pasas el cursor sobre el borde. El nodo crece junto con la fila y las demás filas conservan su altura.
+  * **Arrastra una esquina del nodo** para asignar la altura sobrante a las filas y vistas previas que no tienen una altura propia.
+  * **Haz doble clic en el borde inferior de una fila** para volver a ajustar esa fila a su contenido. Una caja de texto se ajusta a su texto con el ancho actual, con al menos tres líneas. Una vista previa de una sola imagen o video se ajusta a la relación de aspecto del medio, y el nodo se ensancha cuando, de otro modo, la vista previa se reduciría por debajo de su altura mínima.
+  * **Haz doble clic en una esquina del nodo** para ajustar el nodo a su contenido.
+
+Las alturas que establezcas se guardan con el flujo de trabajo, por lo que un flujo de trabajo compartido o una plantilla se vuelve a abrir con los tamaños que guardó su autor. Un nodo cuyo único widget crece, como CLIP Text Encode, mantiene ese widget ocupando todo el nodo.
 
 ### Insignias del nodo
 

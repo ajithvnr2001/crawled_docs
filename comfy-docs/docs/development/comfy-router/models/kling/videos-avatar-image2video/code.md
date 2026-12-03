@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/kling/videos-avatar-image2video/code/
 title: Use Videos Avatar Image 2video with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T15:12:16.632711+00:00
+fetched_at: 2026-12-03T08:49:48.799159+00:00
 ---
 
 # Use Videos Avatar Image 2video with Comfy Router - ComfyUI
@@ -256,12 +256,6 @@ data.created_at
 integer
 
 Task creation time, Unix timestamp in milliseconds
-
-data.final_unit_deduction
-
-string
-
-The deduction units of task
 
 data.task_id
 

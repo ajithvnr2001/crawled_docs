@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/get_started/cloud/
 title: Comfy Cloud - Plataforma oficial de ComfyUI en la nube impulsada por RTX 6000 Pro - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-26T14:04:02.707385+00:00
+fetched_at: 2026-12-03T08:49:51.459966+00:00
 ---
 
 # Comfy Cloud - Plataforma oficial de ComfyUI en la nube impulsada por RTX 6000 Pro - ComfyUI
@@ -19,6 +19,7 @@ Volver arriba
     * Nodos personalizados en Comfy Cloud
   * Precios y suscripción
     * Límites de concurrencia
+    * Límites de ejecución y de cola
   * Dominios permitidos en el firewall de Comfy Cloud
   * Cómo usar ComfyUI Cloud
   * Comentarios
@@ -27,6 +28,8 @@ Volver arriba
   * Próximos pasos
 
 
+
+Ejecutar ComfyUI
 
 # Comfy Cloud - Plataforma oficial de ComfyUI en la nube impulsada por RTX 6000 Pro
 
@@ -40,19 +43,11 @@ Copiar páginaCopiar página
 
 Abre ComfyUI Cloud
 
-## 
-
-​
-
-¿Qué es Comfy Cloud?
+## ¿Qué es Comfy Cloud?
 
 ComfyUI Cloud es la versión en la nube de ComfyUI, con las mismas funciones que la versión local. Todo viene preinstalado y listo para usar.
 
-### 
-
-​
-
-Funciones principales
+### Funciones principales
 
 ## Sin configuración
 
@@ -74,55 +69,51 @@ Usa ComfyUI desde cualquier dispositivo con conexión a internet. No necesitas i
 
 Crea espacios de trabajo en equipo para colaborar con los miembros de tu equipo. Comparte planes de suscripción, créditos y flujos de trabajo.
 
-## 
+## Nube vs local
 
-​
-
-Nube vs local
-
-ComfyUI ofrece una versión oficial en la nube, [Comfy Cloud](https://comfy.org/cloud), y una versión de código abierto que puedes autoalojar. Si tienes una GPU potente, ejecutar ComfyUI en local es una gran opción. La nube, en cambio, es un servicio en línea listo al instante: abre la URL, sin instalar ni configurar nada.
+ComfyUI ofrece una versión oficial en la nube, [Comfy Cloud](https://comfy.org/cloud), y una versión de código abierto que puedes autoalojar. Si tienes una GPU potente, ejecutar ComfyUI en local es una gran opción. La versión en la nube, en cambio, es un servicio en línea listo para usar al instante: abres la URL y no necesitas instalar ni configurar nada.
 
 Categoría| Comfy Cloud| Autoalojado (ComfyUI local)  
 ---|---|---  
 **Costo**|  Nivel gratuito y planes de suscripción de pago| Gratis  
 **GPU**|  Potentes Blackwell RTX 6000 Pro| Usa tu propia GPU  
-**Conocimientos técnicos**|  No se requieren conocimientos técnicos.| Aunque Desktop y Portable facilitan el comienzo, tendrás que resolver por tu cuenta la instalación de nodos personalizados y el entorno local.  
-**Nodos personalizados**|  Usa nodos personalizados preinstalados y olvídate de los problemas de compatibilidad.| Instala cualquier nodo personalizado que quieras, pero tendrás que administrarlo tú mismo.  
+**Conocimientos técnicos**|  No se requieren conocimientos técnicos.| Aunque Desktop y Portable facilitan el comienzo, tendrás que solucionar por tu cuenta los problemas de instalación de nodos personalizados y del entorno local.  
+**Nodos personalizados**|  Usa nodos personalizados preinstalados y olvídate de los problemas de compatibilidad, o añade los tuyos con [Custom Builds](https://docs.comfy.org/es/development/deploy/cloud-custom-builds).| Instala cualquier nodo personalizado que quieras, pero tendrás que administrarlo tú mismo.  
 **Modelos**|  Usa modelos preinstalados. Importa modelos desde Civitai y Hugging Face.| Usa cualquier modelo que quieras, pero primero tendrás que descargarlo.  
-**Diferencias destacadas**|  Es fácil incorporar a tu equipo con [Espacios de trabajo](https://docs.comfy.org/es/cloud/workspace)| Funciona sin conexión, personalizable sin límites  
+**Diferencias destacadas**|  Es fácil incorporar a tu equipo con [espacios de trabajo](https://docs.comfy.org/es/cloud/workspace)| Funciona sin conexión, personalizable sin límites  
 **Empezar**| [Ejecutar ComfyUI Cloud](https://comfy.org/cloud)| [Instalar ComfyUI localmente](https://docs.comfy.org/es/installation/system_requirements)  
   
-### 
+### Nodos personalizados en Comfy Cloud
 
-​
+Comfy Cloud ejecuta un conjunto fijo de nodos personalizados que mantiene Comfy. Un flujo de trabajo que dependa de un paquete que Cloud no incluye no se ejecutará tal cual. Comfy Cloud señala los nodos que no puede ejecutar en dos lugares: se marcan en el lienzo y la pestaña Problemas del [panel derecho](https://docs.comfy.org/es/interface/right-side-panel) los enumera bajo **Paquetes de nodos no compatibles**. Esos nodos se notifican automáticamente para que se pueda priorizar el soporte de esos paquetes en Cloud. Para ejecutar el flujo de trabajo, reemplaza esos nodos por otros compatibles, empaqueta los paquetes que necesitas en un Custom Build o abre el flujo de trabajo en una instalación local de ComfyUI.
 
-Nodos personalizados en Comfy Cloud
+## Ejecuta tus propios nodos personalizados con Custom Builds
 
-Comfy Cloud ejecuta un conjunto fijo de nodos personalizados que mantiene Comfy. No puedes instalar tus propios paquetes de nodos allí, así que un flujo de trabajo que dependa de un paquete que Cloud no incluye no se ejecutará tal cual. Comfy Cloud marca los nodos que no puede ejecutar en dos sitios: quedan señalados en el lienzo, y la pestaña Errors del [panel derecho](https://docs.comfy.org/es/interface/right-side-panel) los lista bajo **Unsupported Node Packs**. Esos nodos se reportan automáticamente para priorizar el soporte de esos paquetes en Cloud. Para ejecutar el flujo de trabajo, reemplaza esos nodos por otros compatibles, o ábrelo en una instalación local de ComfyUI.
+Empaqueta tus nodos personalizados, LoRAs y modelos en un Build y ejecuta tus flujos de trabajo en él desde el editor de Comfy Cloud.
 
-## 
-
-​
-
-Precios y suscripción
+## Precios y suscripción
 
 ## Consulta los precios
 
 Consulta las opciones de precios y suscripción de Comfy Cloud
 
-### 
+### Límites de concurrencia
 
-​
+La interfaz de Comfy Cloud no permite ejecutar más de un flujo de trabajo a la vez. Cada persona puede ejecutar un flujo de trabajo a la vez en el editor; los flujos adicionales esperan en la cola y se ejecutan uno tras otro. Ejecutar varias tareas en paralelo solo es compatible cuando envías flujos de trabajo a través de la API, lo que requiere una suscripción de pago. Consulta [Límites de concurrencia](https://docs.comfy.org/es/development/deploy/cloud-usage#l%C3%ADmites-de-concurrencia) en la documentación para desarrolladores para más detalles. En los planes Team y Enterprise, la concurrencia es por miembro: cada persona del espacio de trabajo tiene su propia concurrencia, por lo que los flujos de trabajo en ejecución de un miembro nunca bloquean los de otro. Las tareas en un despliegue de [Custom Build](https://docs.comfy.org/es/development/deploy/cloud-custom-builds) tienen sus propios límites y no cuentan para tu concurrencia de Cloud. Consulta [Concurrencia en despliegues de Custom Build](https://docs.comfy.org/es/development/deploy/cloud-usage#concurrencia-en-despliegues-de-build-personalizados).
 
-Límites de concurrencia
+### Límites de ejecución y de cola
 
-La interfaz de Comfy Cloud no permite ejecutar más de un flujo de trabajo a la vez. Cada persona puede ejecutar un flujo de trabajo a la vez en el editor; los flujos adicionales esperan en la cola y se ejecutan uno tras otro. Ejecutar varios trabajos en paralelo solo se admite cuando envías los flujos de trabajo a través de la API, lo que requiere una suscripción de pago. Consulta [Tareas simultáneas](https://docs.comfy.org/es/development/deploy/cloud-usage#tareas-simult%C3%A1neas) en la documentación para desarrolladores para más detalles. En los planes Team y Enterprise, la concurrencia es por miembro: cada persona del espacio de trabajo tiene su propio límite de concurrencia, por lo que los trabajos en ejecución de un miembro nunca bloquean a los de otro.
+Cada flujo de trabajo estándar de Cloud tiene una duración máxima de ejecución, y las tareas que la superan se cancelan automáticamente. Estos límites no se aplican a las tareas en un despliegue de [Custom Build](https://docs.comfy.org/es/development/deploy/cloud-custom-builds).
 
-## 
+Plan| Duración máxima  
+---|---  
+Standard| 30 minutos  
+Creator| 30 minutos  
+Pro| 1 hora  
+  
+Hasta 150 flujos de trabajo pueden esperar en la cola a la vez. Consulta los [límites de ejecución y de cola](https://docs.comfy.org/es/development/deploy/cloud-usage#l%C3%ADmites-de-ejecuci%C3%B3n-y-de-cola) para saber cómo se comporta la cola cuando está llena.
 
-​
-
-Dominios permitidos en el firewall de Comfy Cloud
+## Dominios permitidos en el firewall de Comfy Cloud
 
 Permite el tráfico saliente HTTPS y WebSocket en TCP 443 hacia:
 
@@ -133,11 +124,7 @@ Permite el tráfico saliente HTTPS y WebSocket en TCP 443 hacia:
 
 
 
-## 
-
-​
-
-Cómo usar ComfyUI Cloud
+## Cómo usar ComfyUI Cloud
 
 Usar ComfyUI Cloud es casi igual que usar ComfyUI en local. Si es tu primera vez con ComfyUI, aquí van unos consejos rápidos:
 
@@ -209,37 +196,21 @@ En el panel de cola o en el nodo de guardar audio:
 
 En el menú del nodo de visor 3D, elige **Export** , selecciona el formato y el archivo 3D se guardará en local.![Guardar recursos 3D](https://mintcdn.com/dripart/dExtXAUR2XogD5qH/images/cloud/download_3d_assets.webp?fit=max&auto=format&n=dExtXAUR2XogD5qH&q=85&s=5e121107826658a3e1725b8d9840d94b)
 
-## 
-
-​
-
-Comentarios
+## Comentarios
 
 Si tienes alguna idea, sugerencia o te encuentras con un problema, haz clic en el icono **Feedback**. Nos lo enviará directamente. ![Feedback](https://mintcdn.com/dripart/dExtXAUR2XogD5qH/images/cloud/feedback.webp?fit=max&auto=format&n=dExtXAUR2XogD5qH&q=85&s=f1306e3587e441fc9964ffc0f9e4cc73)
 
-### 
-
-​
-
-Cómo detener/salir de Comfy Cloud
+### Cómo detener/salir de Comfy Cloud
 
 Las sesiones de Cloud solo cobran mientras la GPU está en uso. Al cerrar la pestaña del navegador, la sesión se detiene sola: puedes cerrarla cuando quieras, como cualquier pestaña.
 
-## 
-
-​
-
-Preguntas frecuentes
+## Preguntas frecuentes
 
 ## Ver preguntas frecuentes
 
 Consulta las preguntas frecuentes sobre Comfy Cloud: precios, funciones, limitaciones y más
 
-## 
-
-​
-
-Próximos pasos
+## Próximos pasos
 
 ## Cloud API
 
@@ -259,4 +230,4 @@ SíNo
 
 [Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/get_started/cloud.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/get_started/cloud)
 
-[Inicio](https://docs.comfy.org/es)[Requisitos del sistema](https://docs.comfy.org/es/installation/system_requirements)
+[FAQ](https://docs.comfy.org/es/installation/desktop/faq)[Portátil (Local)](https://docs.comfy.org/es/installation/comfyui_portable_windows)

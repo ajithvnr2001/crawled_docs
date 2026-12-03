@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/development/comfy-router/models/kling/videos-lip-sync/code/
 title: Usa Videos Lip Sync con Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-05T15:16:38.681272+00:00
+fetched_at: 2026-12-03T08:49:47.424174+00:00
 ---
 
 # Usa Videos Lip Sync con Comfy Router - ComfyUI
@@ -36,11 +36,7 @@ Copiar páginaCopiar página
 
 Referencia de API para `kling/videos-lip-sync`, servida por Comfy Router desde Kling. **Entrada:** Video, Audio · **Salida:** Video
 
-## 
-
-​
-
-Inicio rápido
+## Inicio rápido
 
 Crea una clave en [tu espacio de trabajo de Comfy](https://platform.comfy.org/profile/api-keys?onboarding=router) y expórtala como `COMFY_API_KEY`. Los fragmentos de Python y TypeScript usan los SDK de Comfy (`pip install comfy-sdk` y `npm install @comfyorg/sdk`); el fragmento de cURL es la misma llamada sobre HTTP directo. **ID del modelo:** `kling/videos-lip-sync` **Endpoint:** `POST https://api.comfy.org/v2/models/kling/videos-lip-sync`
 
@@ -197,19 +193,9 @@ cURL
       -H "X-API-Key: $COMFY_API_KEY"
     
 
-## 
+## Esquema
 
-​
-
-Esquema
-
-### 
-
-​
-
-Entrada
-
-​
+### Entrada
 
 callback_url
 
@@ -217,15 +203,11 @@ string (uri)
 
 La dirección de notificación de callback. El servidor notificará cuando cambie el estado de la tarea. Ignorado: comfy-api descarta este campo antes de reenviarlo; Comfy Router consulta el estado en tu nombre.Formato: `uri`
 
-​
-
 input
 
 object
 
 requerido
-
-​
 
 input.audio_file
 
@@ -233,23 +215,17 @@ string
 
 Ruta local del archivo de audio. Formatos admitidos: .mp3/.wav/.m4a/.aac, tamaño máximo de archivo de 5MB. Código Base64.
 
-​
-
 input.audio_type
 
 string
 
 Método de transmisión de archivos de audio para lip-sync. Requerido cuando el modo es audio2video.Valores posibles: `file`, `url`
 
-​
-
 input.audio_url
 
 string
 
 URL de descarga del archivo de audio. Formatos admitidos: .mp3/.wav/.m4a/.aac, tamaño máximo de archivo de 5MB.
-
-​
 
 input.mode
 
@@ -259,15 +235,11 @@ requerido
 
 Modo de generación de video. text2video: modo de generación de texto a video; audio2video: modo de generación de audio a videoValores posibles: `text2video`, `audio2video`
 
-​
-
 input.text
 
 string
 
 Contenido de texto para la generación de video con lip-sync. Requerido cuando el modo es text2video. La longitud máxima es de 120 caracteres.
-
-​
 
 input.video_id
 
@@ -275,23 +247,17 @@ string
 
 El ID del video generado por Kling AI. Solo admite videos de 5 y 10 segundos generados en los últimos 30 días.
 
-​
-
 input.video_url
 
 string
 
 Enlace para obtener el video subido. Los archivos de video admiten .mp4/.mov, el tamaño del archivo no debe superar los 100MB y la duración del video debe estar entre 2 y 10 s.
 
-​
-
 input.voice_id
 
 string
 
 ID de voz. Requerido cuando el modo es text2video. El sistema ofrece una variedad de opciones de voz para elegir.
-
-​
 
 input.voice_language
 
@@ -300,8 +266,6 @@ string
 predeterminado:"\"en\""
 
 El idioma de la voz corresponde al ID de voz.Valores posibles: `zh`, `en`
-
-​
 
 input.voice_speed
 
@@ -313,13 +277,7 @@ Velocidad del habla. Rango válido: 0.8~2.0, con precisión de un decimal.Rango:
 
 Generado a partir del esquema que Router sirve en `GET /v2/models/kling/videos-lip-sync/openapi.json`, el mismo documento contra el que valida una llamada antes de que la solicitud llegue al proveedor.
 
-### 
-
-​
-
-Salida
-
-​
+### Salida
 
 code
 
@@ -327,13 +285,9 @@ integer
 
 Código de error
 
-​
-
 data
 
 object
-
-​
 
 data.created_at
 
@@ -341,47 +295,27 @@ integer
 
 Hora de creación de la tarea
 
-​
-
-data.final_unit_deduction
-
-string
-
-Las unidades de deducción de la tarea
-
-​
-
 data.task_id
 
 string
 
 ID de la tarea
 
-​
-
 data.task_info
 
 object
-
-​
 
 data.task_info.external_task_id
 
 string
 
-​
-
 data.task_result
 
 object
 
-​
-
 data.task_result.videos
 
 object[]
-
-​
 
 data.task_result.videos[].duration
 
@@ -389,15 +323,11 @@ string
 
 Duración total del video en segundos
 
-​
-
 data.task_result.videos[].id
 
 string
 
 ID del video generado
-
-​
 
 data.task_result.videos[].url
 
@@ -405,15 +335,11 @@ string (uri)
 
 URL del video generadoFormato: `uri`
 
-​
-
 data.task_result.videos[].watermark_url
 
 string (uri)
 
 URL del video generado con marca de agua, en formato de protección contra hotlinkingFormato: `uri`
-
-​
 
 data.task_status
 
@@ -421,15 +347,11 @@ string
 
 Estado de la tareaValores posibles: `submitted`, `processing`, `succeed`, `failed`
 
-​
-
 data.updated_at
 
 integer
 
 Hora de actualización de la tarea
-
-​
 
 message
 
@@ -437,25 +359,15 @@ string
 
 Mensaje de error
 
-​
-
 request_id
 
 string
 
 ID de la solicitud
 
-## 
+## Ejemplos
 
-​
-
-Ejemplos
-
-### 
-
-​
-
-Entrada
+### Entrada
     
     
     {
@@ -470,18 +382,13 @@ Entrada
     }
     
 
-### 
-
-​
-
-Salida
+### Salida
     
     
     {
       "code": 0,
       "data": {
         "created_at": 1798761600000,
-        "final_unit_deduction": "1.00",
         "task_id": "kling-lip-sync-task-4f3e2d1c0b9a",
         "task_result": {
           "videos": [
@@ -500,11 +407,7 @@ Salida
     }
     
 
-## 
-
-​
-
-Antes de lanzar
+## Antes de lanzar
 
 Los SDK crean una `Idempotency-Key` y la reutilizan para los reintentos automáticos. Para los reintentos manuales, reutiliza la clave original. Router puede mantener la conexión abierta hasta 10 minutos. Cuando una solicitud falla, Router envía un encabezado de respuesta `X-Comfy-Error-Type` que explica el motivo. Un `422` significa que Router rechazó la entrada antes de llamar al proveedor, y un `413` significa que el cuerpo de la solicitud era más grande de lo que Router acepta. Descarga los recursos generados de inmediato, porque [las URL de resultados pueden caducar](https://docs.comfy.org/es/development/comfy-router/reference#recursos-del-resultado). Cualquier límite de tamaño mencionado en la descripción de un campo más arriba es el límite propio del proveedor para ese campo, citado de la especificación del proveedor. Router aplica un tope aparte al cuerpo completo de la solicitud, con el que cuentan los medios codificados en base64: consulta [tamaño del cuerpo de la solicitud](https://docs.comfy.org/es/development/comfy-router/limitations#los-cuerpos-de-las-solicitudes-tienen-un-l%C3%ADmite). Esta página documenta un modelo socio al que se llama a través de Comfy Router. El mismo paquete `comfy-sdk` / `@comfyorg/sdk` también incluye un segundo cliente, para ejecutar todo un gráfico de flujo de trabajo de ComfyUI en Comfy Cloud: `Comfy(api_key=...)` / `new Comfy({ apiKey })`, con `client.workflows`, `client.assets` y `client.jobs`. Consulta [SDK de Comfy](https://docs.comfy.org/es/development/api-development/sdks).
 
@@ -526,4 +429,4 @@ SíNo
 
 [Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/development/comfy-router/models/kling/videos-lip-sync/code.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/development/comfy-router/models/kling/videos-lip-sync/code)
 
-[Videos Avatar Image 2video](https://docs.comfy.org/es/development/comfy-router/models/kling/videos-avatar-image2video/code)[Videos Video Extend](https://docs.comfy.org/es/development/comfy-router/models/kling/videos-video-extend/code)
+[Videos Avatar Image 2video](https://docs.comfy.org/es/development/comfy-router/models/kling/videos-avatar-image2video/code)[Krea 2 Large](https://docs.comfy.org/es/development/comfy-router/models/krea/krea-2-large/code)

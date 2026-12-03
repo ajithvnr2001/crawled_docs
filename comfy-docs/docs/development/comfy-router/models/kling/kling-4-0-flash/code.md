@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/kling/kling-4-0-flash/code/
 title: Use Kling 4.0 Flash with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-25T17:52:25.154834+00:00
+fetched_at: 2026-12-03T08:49:47.073900+00:00
 ---
 
 # Use Kling 4.0 Flash with Comfy Router - ComfyUI
@@ -34,7 +34,7 @@ Call kling/kling-4.0-flash through Comfy Router: endpoint, request shape and the
 
 Copy pageCopy page
 
-API Reference for `kling/kling-4.0-flash`, served by Comfy Router from Kling. **Input:** Text · **Output:** Video
+API Reference for `kling/kling-4.0-flash`, served by Comfy Router from Kling. **Input:** Text, Image, Video · **Output:** Video
 
 ## Quick start
 
@@ -62,9 +62,17 @@ cURL
         result = client.models.run(
             "kling/kling-4.0-flash",
             {
-                "prompt": "A neon-lit alley in the rain, slow dolly forward.",
+                "contents": [
+                    {
+                        "text": "The fox turns toward the camera.",
+                        "type": "prompt",
+                    },
+                    {
+                        "type": "first_frame",
+                        "url": "https://example.com/fox.png",
+                    },
+                ],
                 "settings": {
-                    "aspect_ratio": "16:9",
                     "duration": 5,
                     "resolution": "720p",
                 },
@@ -80,9 +88,17 @@ cURL
     // Reads COMFY_API_KEY from the environment.
     // The SDK automatically creates an idempotency key and reuses it for automatic retries.
     const { data } = await comfy.models.run("kling/kling-4.0-flash", {
-      prompt: "A neon-lit alley in the rain, slow dolly forward.",
+      contents: [
+        {
+          text: "The fox turns toward the camera.",
+          type: "prompt",
+        },
+        {
+          type: "first_frame",
+          url: "https://example.com/fox.png",
+        },
+      ],
       settings: {
-        aspect_ratio: "16:9",
         duration: 5,
         resolution: "720p",
       },
@@ -96,7 +112,7 @@ cURL
       -H "X-API-Key: $COMFY_API_KEY" \
       -H "Idempotency-Key: $(uuidgen)" \
       -H "Content-Type: application/json" \
-      -d "{\"prompt\": \"A neon-lit alley in the rain, slow dolly forward.\", \"settings\": {\"aspect_ratio\":\"16:9\",\"duration\":5,\"resolution\":\"720p\"}}"
+      -d "{\"contents\": [{\"text\":\"The fox turns toward the camera.\",\"type\":\"prompt\"},{\"type\":\"first_frame\",\"url\":\"https://example.com/fox.png\"}], \"settings\": {\"duration\":5,\"resolution\":\"720p\"}}"
     
 
 The same body, sent to `POST https://api.comfy.org/v2/models/kling/kling-4.0-flash/requests`. Router answers `201` with a `request_id` as soon as the run is admitted, and the result is collected once it is ready, from this process or another one. [Queued delivery](https://docs.comfy.org/development/comfy-router/queue) walks through status, cancellation and collection.
@@ -118,9 +134,17 @@ cURL
             handle = await client.models.submit(
                 "kling/kling-4.0-flash",
                 {
-                    "prompt": "A neon-lit alley in the rain, slow dolly forward.",
+                    "contents": [
+                        {
+                            "text": "The fox turns toward the camera.",
+                            "type": "prompt",
+                        },
+                        {
+                            "type": "first_frame",
+                            "url": "https://example.com/fox.png",
+                        },
+                    ],
                     "settings": {
-                        "aspect_ratio": "16:9",
                         "duration": 5,
                         "resolution": "720p",
                     },
@@ -147,9 +171,17 @@ cURL
     // Reads COMFY_API_KEY from the environment.
     // Each submit() call mints its own Idempotency-Key and reuses it for automatic retries.
     const handle = await comfy.models.submit("kling/kling-4.0-flash", {
-      prompt: "A neon-lit alley in the rain, slow dolly forward.",
+      contents: [
+        {
+          text: "The fox turns toward the camera.",
+          type: "prompt",
+        },
+        {
+          type: "first_frame",
+          url: "https://example.com/fox.png",
+        },
+      ],
       settings: {
-        aspect_ratio: "16:9",
         duration: 5,
         resolution: "720p",
       },
@@ -173,7 +205,7 @@ cURL
       -H "X-API-Key: $COMFY_API_KEY" \
       -H "Idempotency-Key: $(uuidgen)" \
       -H "Content-Type: application/json" \
-      -d "{\"prompt\": \"A neon-lit alley in the rain, slow dolly forward.\", \"settings\": {\"aspect_ratio\":\"16:9\",\"duration\":5,\"resolution\":\"720p\"}}"
+      -d "{\"contents\": [{\"text\":\"The fox turns toward the camera.\",\"type\":\"prompt\"},{\"type\":\"first_frame\",\"url\":\"https://example.com/fox.png\"}], \"settings\": {\"duration\":5,\"resolution\":\"720p\"}}"
     
     # 2. Poll until status is COMPLETED, waiting the Retry-After seconds each response names.
     REQUEST_ID="<request_id from the 201 body>"
@@ -188,6 +220,50 @@ cURL
 ## Schema
 
 ### Input
+
+contents
+
+object[]
+
+The prompt and the input media. The item types choose the Kling 4.0 Flash operation: holding only “prompt” and “first_frame” items selects image-to-video (a prompt and one first frame, 2 items at most); holding any other item type selects omni video; an absent or empty `contents` (or null) stays on text-to-video. Omni video accepts “prompt”, “first_frame”, “refer_image”, “feature_video”, “base_video” and “element” items, up to 16 items in all, with at most 10 images (“first_frame” and “refer_image”), 5 videos (“feature_video” and “base_video”, at most one “base_video”) and 7 elements; a request over any of these limits, or holding a “middle_frame”, “last_frame” or “voice” item, is refused with a 422 naming `contents`. To use a subject, add an item `{"type": "element", "element_id": "<Kling element ID>", "id": "hero"}`; the prompt item refers to it as @hero. Element IDs belong to the Kling account that created them.
+
+contents[].element_id
+
+string
+
+Kling element ID, when type is “element”. An element is a subject (a character or an object) that already exists on Kling; this item names it and does not upload it. Kling scopes element IDs to the Kling account that created them, so an ID created on another Kling account does not resolve. Up to 7 elements per omni video request. A video character element bills at the video-input rate; comfy-api cannot tell one from the `element_id`, so the estimate can count it at the lower rate.
+
+contents[].id
+
+string
+
+Reference ID for this input, chosen by the caller, that the prompt uses as @id. Must be unique within the task. Required for “element” and “voice”.
+
+contents[].text
+
+string
+
+Text prompt, when type is “prompt”. Up to 26,000 English characters or 11,000 non-English characters; comfy-api enforces 1 to 26,000 characters, and Kling itself refuses longer non-English text. Refer to another item by writing @ followed by that item’s `id`: with an element item whose `id` is “hero” and a voice item whose `id` is “narrator”, write for example “@hero walks into the room and @narrator says hello”.
+
+contents[].type
+
+string
+
+required
+
+Input type. Image-to-video accepts only “prompt”, “first_frame”, “middle_frame” and “last_frame”, and refuses any other type. Omni video also accepts “refer_image”, “feature_video” (a reference video), “base_video” (the video to edit, at most one), “element” (a subject, named by `element_id`) and “voice” (a voice, named by `voice_id`). Kling 4.0 Flash, both on its /proxy image-to-video and omni-video routes and as the Comfy Router id kling/kling-4.0-flash, takes a narrower set than Kling 4.0: “prompt” and “first_frame” for image-to-video, and “prompt”, “first_frame”, “refer_image”, “feature_video”, “base_video” and “element” for omni video, with no “voice”.Possible values: `prompt`, `first_frame`, `middle_frame`, `last_frame`, `refer_image`, `feature_video`, `base_video`, `element`, `voice`
+
+contents[].url
+
+string
+
+Image or video URL, when type is a frame, “refer_image”, “feature_video” or “base_video”. Images may also be Base64. Images are .jpg, .jpeg or .png up to 30MB, at least 300px per side, with an aspect ratio between 2:5 and 5:2. Videos are .mp4 or .mov up to 300MB and 3 to 30 seconds long.
+
+contents[].voice_id
+
+string
+
+Kling voice ID, when type is “voice”: a Kling preset voice or a custom voice. Kling scopes custom voice IDs to the Kling account that created them. Up to 3 voices per omni video request. Kling 4.0 Flash (its /proxy routes and the Router id kling/kling-4.0-flash) does not accept voice items.
 
 options
 
@@ -211,9 +287,7 @@ prompt
 
 string
 
-required
-
-Prompt that may include positive and negative descriptions. Up to 26,000 English characters or 11,000 non-English characters; comfy-api enforces 1 to 26,000 characters, and Kling itself refuses longer non-English text.
+Text-to-video prompt. Required when `contents` is absent or empty, and refused alongside a non-empty `contents`. Up to 26,000 English characters or 11,000 non-English characters; comfy-api enforces 1 to 26,000 characters, and Kling itself refuses longer non-English text.
 
 settings
 
@@ -227,15 +301,13 @@ settings.aspect_ratio
 
 string
 
-Aspect ratio (width:height) of the generated frames. One of “21:9”, “16:9”, “9:16”, “1:1”, “4:3” or “3:4”. Default “16:9”.Possible values: `21:9`, `16:9`, `9:16`, `1:1`, `4:3`, `3:4`
+Aspect ratio (width:height) of the generated frames. One of “21:9”, “16:9”, “9:16”, “1:1”, “4:3” or “3:4” for text-to-video (default “16:9”), those or “adaptive” for omni video (default “adaptive”). Image-to-video follows the image. An explicit null is treated as absent.Possible values: `21:9`, `16:9`, `9:16`, `1:1`, `4:3`, `3:4`, `adaptive`
 
 settings.duration
 
 integer
 
-required
-
-Video length in seconds, 3 through 20. Required.Range: `3` to `20`
+Video length in seconds, 3 through 20. Required unless `contents` holds a “base_video”, where an edit may omit it to keep the base video’s length.Range: `3` to `20`
 
 settings.resolution
 
@@ -260,48 +332,6 @@ data
 object[]
 
 Tasks matching the query.
-
-data[].billing
-
-object[]
-
-Billing details for the task.
-
-data[].billing[].amount
-
-string
-
-Consumption amount, accurate to two decimal places.
-
-data[].billing[].cash_type
-
-string
-
-Cash account the charge was drawn from (only present when charge_type is “cash”), for example “balance”. Some tasks return it; others may omit it.
-
-data[].billing[].charge_type
-
-string
-
-Consumption account type. “cash” for balance, “unit” for a resource package.
-
-data[].billing[].currency
-
-string
-
-ISO 4217 currency code of `amount` and `list_price`, for example “USD”. Some tasks return it; others may omit it.
-
-data[].billing[].list_price
-
-string
-
-List price of the task before any discount, as a decimal string. Some tasks return it; others may omit it.
-
-data[].billing[].package_type
-
-string
-
-Consumable resource bundle type (only present when charge_type is “unit”). One of “video”, “image” or “audio”.
 
 data[].create_time
 
@@ -441,9 +471,17 @@ Request ID generated by the system.
     
     
     {
-      "prompt": "A neon-lit alley in the rain, slow dolly forward.",
+      "contents": [
+        {
+          "text": "The fox turns toward the camera.",
+          "type": "prompt"
+        },
+        {
+          "type": "first_frame",
+          "url": "https://example.com/fox.png"
+        }
+      ],
       "settings": {
-        "aspect_ratio": "16:9",
         "duration": 5,
         "resolution": "720p"
       }

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/interface/features/subgraph/
 title: Subgrafo - Simplifica tu flujo de trabajo - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-24T18:44:38.553577+00:00
+fetched_at: 2026-12-03T08:49:51.650191+00:00
 ---
 
 # Subgrafo - Simplifica tu flujo de trabajo - ComfyUI
@@ -19,6 +19,7 @@ Volver arriba
     * Editar subgrafos
     * Reordenar los puertos de entrada y salida
     * Panel de parámetros
+    * Editar valores de entrada dentro de un subgrafo
     * Subgrafos anidados
     * Salir del subgrafo
   * Desempaquetar subgrafos en nodos
@@ -118,14 +119,25 @@ Los subgrafos funcionan igual que los nodos normales. Puedes:
 
 ### Reordenar los puertos de entrada y salida
 
-Cada fila de entrada y salida dentro de un subgrafo tiene un asa de arrastre. Arrastra el asa, o enfócala y pulsa **Alt + flecha arriba/abajo** , para mover el puerto. El orden se guarda en el propio subgrafo, así que todas sus instancias lo siguen, y los enlaces permanecen conectados a su puerto. Deshacer restaura el orden anterior.
+Cada fila de entrada y salida dentro de un subgrafo tiene un asa de arrastre. Arrastra el asa, o enfócala y pulsa **Alt + flecha arriba/abajo** , para mover el puerto. El orden se guarda en el propio subgrafo, así que todas sus instancias lo siguen, y los enlaces permanecen unidos a sus puertos. Deshacer restaura el orden anterior.
 
 ### Panel de parámetros
 
 Con ComfyUI v0.3.66 o posterior, puedes editar los parámetros del subgrafo directamente desde el panel de parámetros sin entrar al subgrafo. Puedes seleccionar cualquier subgrafo y usar el botón “Editar Widgets de Subgrafo” para abrir el panel de parámetros. ![Abrir panel de parámetros](https://mintcdn.com/dripart/jFNtIXZORf-YQyR0/images/interface/features/subgraph/parameters_panel_open.jpg?fit=max&auto=format&n=jFNtIXZORf-YQyR0&q=85&s=30157b83417245ba715cb58e8b68717a) Después de abrirlo, puedes editar el orden y la visibilidad de los widgets del subgrafo directamente en el panel de parámetros. ![Abrir panel de parámetros](https://mintcdn.com/dripart/jFNtIXZORf-YQyR0/images/interface/features/subgraph/parameters_panel_edit.jpg?fit=max&auto=format&n=jFNtIXZORf-YQyR0&q=85&s=710bcf6bced65bab02112c3ac699c086)
 
   1. Reordenar: usa clic derecho y mantén presionado el widget para arrastrarlo a la posición deseada
-  2. Visibilidad: puedes alternar la visibilidad del widget haciendo clic en el icono del ojo
+  2. Visibilidad: puedes comprobar la visibilidad del widget haciendo clic en el icono del ojo
+
+
+
+### Editar valores de entrada dentro de un subgrafo
+
+Dentro de un subgrafo, el panel de entradas muestra los widgets promovidos en el nodo de subgrafo por el que entraste, con los valores de esa instancia. Si editas uno ahí, solo cambia esa instancia: los demás nodos de subgrafo que usan el mismo subgrafo, y los valores almacenados dentro del subgrafo, conservan los suyos.
+
+  * Una entrada alimentada por un nodo Primitive fuera del subgrafo edita ese Primitive. Si la misma fuente alimenta otras entradas, la fila muestra **Shared source** , y el cambio llega a todas las entradas conectadas a ella.
+  * Un campo alimentado por otro nodo es de solo lectura y aparece marcado como **Linked value · read-only** , incluso cuando la fuente es un nodo calculado, un nodo silenciado o un nodo omitido. Una fuente que no se puede resolver muestra **Value unavailable**.
+  * Arrastra desde el puerto vacío final para crear otra entrada. Haz clic con Ctrl+Alt en un puerto (Cmd+Alt en macOS) para desconectar todos sus enlaces.
+  * El panel cambia de tamaño como un nodo, y su tamaño se guarda con el flujo de trabajo.
 
 
 

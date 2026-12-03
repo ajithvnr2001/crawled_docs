@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/kling/kling-video-o1/code/
 title: Use Kling Video O1 with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T15:12:17.261363+00:00
+fetched_at: 2026-12-03T08:49:49.187630+00:00
 ---
 
 # Use Kling Video O1 with Comfy Router - ComfyUI
@@ -362,12 +362,6 @@ data.created_at
 integer
 
 Task creation time, Unix timestamp in milliseconds
-
-data.final_unit_deduction
-
-string
-
-The deduction units of task
 
 data.task_id
 

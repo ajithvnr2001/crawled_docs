@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/kling/kling-image-o1/code/
 title: Use Kling Image O1 with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T15:12:17.846702+00:00
+fetched_at: 2026-12-03T08:49:49.765779+00:00
 ---
 
 # Use Kling Image O1 with Comfy Router - ComfyUI
@@ -295,12 +295,6 @@ integer
 
 Task creation time, Unix timestamp in milliseconds
 
-data.final_unit_deduction
-
-string
-
-The deduction units of task
-
 data.task_id
 
 string
@@ -452,4 +446,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/development/comfy-router/models/kling/kling-image-o1/code.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/development/comfy-router/models/kling/kling-image-o1/code)
 
-[Kling 4.0](https://docs.comfy.org/development/comfy-router/models/kling/kling-4-0/code)[Kling V2.5 Turbo](https://docs.comfy.org/development/comfy-router/models/kling/kling-v2-5-turbo/code)
+[Kling Image 4.0](https://docs.comfy.org/development/comfy-router/models/kling/kling-image-4-0/code)[Kling Long Image 4.0](https://docs.comfy.org/development/comfy-router/models/kling/kling-long-image-4-0/code)

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/pruna/p-video-upscale/code/
 title: Use P Video Upscale with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-27T17:19:26.416244+00:00
+fetched_at: 2026-12-03T08:49:46.750254+00:00
 ---
 
 # Use P Video Upscale with Comfy Router - ComfyUI
@@ -187,7 +187,7 @@ object
 
 required
 
-P-Video-Upscale parameters. The job is billed per second of the returned video, measured from the returned file and rounded up to a whole second. The rate is set by `target` and by whether the output frame rate is above 30 fps. When `fps` is omitted, the output keeps the frame rate of `video`, so that rate decides the tier. A `turbo` job bills at the turbo rate for its `target`, at any frame rate. The safety filter is always on; an `enable_safety_filter` value in the request is ignored.
+P-Video-Upscale parameters. The job is billed per second of the returned video, measured from the returned file and rounded up to a whole second. The rate is set by the size of the returned video, which is `target` or, for a source already larger than `target`, the larger tier it comes back at (above 4k bills as 4k), and by whether the output frame rate is above 30 fps. When `fps` is omitted, the output keeps the frame rate of `video`, so that rate decides the tier. A `turbo` job bills at the turbo rate for that size, at any frame rate. The safety filter is always on; an `enable_safety_filter` value in the request is ignored.
 
 input.fps
 
@@ -201,7 +201,7 @@ string
 
 default:"\"1080p\""
 
-Output resolution preset: 720p, 1080p, 2k or 4k. The preset sets the pixel area; a video that is not 16:9 keeps its aspect ratio. A video already larger than the target is not downscaled.Possible values: `720p`, `1080p`, `2k`, `4k`
+Output resolution preset: 720p, 1080p, 2k or 4k. The preset sets the pixel area; a video that is not 16:9 keeps its aspect ratio. A video already larger than the target is not downscaled, and is billed at the larger tier it comes back at (above 4k bills as 4k).Possible values: `720p`, `1080p`, `2k`, `4k`
 
 input.turbo
 

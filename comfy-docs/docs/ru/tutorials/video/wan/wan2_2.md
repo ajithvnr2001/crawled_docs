@@ -1,0 +1,368 @@
+---
+url: https://docs.comfy.org/ru/tutorials/video/wan/wan2_2/
+title: \u041f\u0440\u0438\u043c\u0435\u0440 \u043e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u043e\u0433\u043e \u043d\u0430\u0442\u0438\u0432\u043d\u043e\u0433\u043e \u0440\u0430\u0431\u043e\u0447\u0435\u0433\u043e \u043f\u0440\u043e\u0446\u0435\u0441\u0441\u0430 Wan2.2 \u0434\u043b\u044f \u0433\u0435\u043d\u0435\u0440\u0430\u0446\u0438\u0438 \u0432\u0438\u0434\u0435\u043e \u0432 ComfyUI - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-12-03T08:49:46.015189+00:00
+---
+
+# Пример официального нативного рабочего процесса Wan2.2 для генерации видео в ComfyUI - ComfyUI
+
+> Source: https://docs.comfy.org/ru/tutorials/video/wan/wan2_2/
+
+## На этой странице
+
+Наверх
+
+  * Ключевые особенности модели
+  * Открытые версии моделей Wan2.2
+  * Прямые трансляции ComfyOrg по Wan2.2
+  * Пример рабочего процесса гибридной версии Wan2.2 TI2V 5B
+    * Генерация видео Wan 2.2 5B
+    * 2\. Скачать модели вручную
+    * 3\. Выполните шаги
+  * Пример рабочего процесса Wan2.2 14B T2V (текст в видео)
+    * Wan 2.2 14B: текст в видео
+    * 2\. Скачать модели вручную
+    * 3\. Выполните шаги
+  * Пример рабочего процесса Wan2.2 14B I2V: изображение в видео
+    * Wan 2.2 14B: изображение в видео
+    * 2\. Скачать модели вручную
+    * 3\. Выполните шаги
+  * Пример рабочего процесса Wan2.2 14B FLF2V
+    * Wan 2.2 14B: видео из первого и последнего кадра
+    * 2\. Следуйте шагам
+  * Ресурсы сообщества
+    * Версии GGUF
+    * WanVideoWrapper
+
+
+
+Wan Video
+
+# Пример официального нативного рабочего процесса Wan2.2 для генерации видео в ComfyUI
+
+Копировать страницуКопировать страницу
+
+Запуск видеорабочих процессов Wan2.2 в ComfyUI: гибридная модель 5B TI2V, примеры 14B для текста в видео, изображения в видео и первого-последнего кадра.
+
+Копировать страницуКопировать страницу
+
+Wan 2.2: это мультимодальная генеративная модель нового поколения, выпущенная WAN AI. В её основе лежит инновационная архитектура MoE (Mixture of Experts), состоящая из экспертных моделей высокого и низкого шума. Она позволяет разделять экспертные модели по шагам удаления шума, благодаря чему генерируется видео более высокого качества. У Wan 2.2 есть три ключевые особенности: кинематографический контроль эстетики, глубоко интегрирующий профессиональные стандарты киноиндустрии и поддерживающий многомерное управление визуалом, таким как освещение, цвет и композиция; масштабное сложное движение, легко воспроизводящее разнообразные сложные перемещения и повышающее плавность и управляемость движения; точное смысловое соответствие, особенно сильное в сложных сценах и при генерации множества объектов, лучше передающее творческий замысел пользователя. Модель поддерживает несколько режимов генерации, таких как текст в видео и изображение в видео, и подходит для создания контента, художественного творчества, обучения и других сценариев применения. [Wan2.2 Prompt Guide](https://alidocs.dingtalk.com/i/nodes/EpGBa2Lm8aZxe5myC99MelA2WgN7R35y)
+
+## Ключевые особенности модели
+
+  * **Кинематографический контроль эстетики** : профессиональный язык камеры, поддержка многомерного визуального управления, включая освещение, цвет и композицию.
+  * **Крупномасштабное сложное движение** : плавно воспроизводит различные сложные движения, повышает управляемость и естественность движения.
+  * **Точное соблюдение семантики** : понимание сложных сцен, генерация нескольких объектов, более точная реализация творческого замысла.
+  * **Эффективная технология сжатия** : версия 5B с VAE высокой степени сжатия, оптимизация памяти, поддержка смешанного обучения.
+
+
+
+## Открытые версии моделей Wan2.2
+
+Модели серии Wan2.2 распространяются по открытой лицензии Apache 2.0 и поддерживают коммерческое использование. Лицензия Apache 2.0 позволяет свободно использовать, изменять и распространять эти модели, в том числе в коммерческих целях, при условии сохранения исходного уведомления об авторских правах и текста лицензии.
+
+Тип модели| Имя модели| Параметры| Основная функция| Репозиторий модели  
+---|---|---|---|---  
+Гибридная модель| Wan2.2-TI2V-5B| 5B| Гибридная версия с поддержкой как «текст в видео», так и «изображение в видео»: одна модель закрывает две ключевые задачи| 🤗 [Wan2.2-TI2V-5B](https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B)  
+Изображение в видео| Wan2.2-I2V-A14B| 14B| Превращает статичные изображения в динамичные видео, сохраняя согласованность содержимого и плавность динамики| 🤗 [Wan2.2-I2V-A14B](https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B)  
+Текст в видео| Wan2.2-T2V-A14B| 14B| Генерирует высококачественные видео по текстовым описаниям с кинематографическим контролем эстетики и точным следованием смыслу| 🤗 [Wan2.2-T2V-A14B](https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B)  
+  
+## Прямые трансляции ComfyOrg по Wan2.2
+
+Чтобы разобраться с использованием Wan2.2 в ComfyUI, мы провели прямые трансляции: посмотрите их, чтобы узнать, как работать с моделями.
+
+В этом руководстве используется версия [🤗 Comfy-Org/Wan_2.2_ComfyUI_Repackaged](https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged).
+
+  * Локальные пользователи
+
+  * Пользователи Cloud
+
+
+
+
+Убедитесь, что ваш ComfyUI обновлён.
+
+  * [Скачать ComfyUI](https://www.comfy.org/download)
+  * [Руководство по обновлению](https://docs.comfy.org/ru/installation/update_comfyui)
+
+Рабочие процессы из этого руководства можно найти в [шаблонах рабочих процессов](https://docs.comfy.org/ru/interface/features/template). Если вы не можете найти их в шаблонах, возможно, ваш ComfyUI устарел.Если при загрузке рабочего процесса отсутствуют узлы, возможные причины:
+
+  1. Вы используете не последнюю версию ComfyUI (ночную версию)
+  2. Некоторые узлы не удалось импортировать при запуске
+
+
+
+  * [Cloud](https://cloud.comfy.org) обновляется ПОСЛЕ выпуска стабильной версии ComfyUI.
+
+Поэтому, если в этом документе отсутствует какой-либо встроенный узел, это может быть связано с тем, что новые встроенные узлы ещё не выпущены в последней стабильной версии. Пожалуйста, дождитесь следующего стабильного релиза.
+
+![Шаблон Wan2.2](https://mintcdn.com/dripart/SIDaLac8vBogzwm7/images/tutorial/video/wan/wan2_2/template.jpg?fit=max&auto=format&n=SIDaLac8vBogzwm7&q=85&s=ccf5d56775dac715ac40f767978d4371)
+
+## Пример рабочего процесса гибридной версии Wan2.2 TI2V 5B
+
+Версия Wan2.2 5B должна хорошо помещаться в 8 ГБ видеопамяти благодаря нативной выгрузке памяти в ComfyUI.
+
+### Генерация видео Wan 2.2 5B
+
+Быстрая генерация текст в видео и изображение в видео с моделью на 5B параметров. Оптимизирована для быстрого прототипирования и творческих экспериментов. ![Превью рабочего процесса генерации видео Wan 2.2 5B](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/video_wan2_2_5B_ti2v-1.webp)
+
+## Запустить в Comfy Cloud
+
+Открыть в Comfy Cloud
+
+## Скачать рабочий процесс
+
+Скачайте JSON или найдите «Wan2.2 5B» в библиотеке шаблонов
+
+### 2\. Скачать модели вручную
+
+Все упомянутые модели можно найти в [Comfy-Org/Wan_2.2_ComfyUI_Repackaged](https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged). **Модель диффузии**
+
+## wan2.2_ti2v_5B_fp16.safetensors
+
+Гибридная модель диффузии 5B. Поместите в `ComfyUI/models/diffusion_models/`
+
+**VAE**
+
+## wan2.2_vae.safetensors
+
+VAE Wan2.2. Поместите в `ComfyUI/models/vae/`
+
+**Текстовый энкодер**
+
+## umt5_xxl_fp8_e4m3fn_scaled.safetensors
+
+Текстовый энкодер FP8. Поместите в `ComfyUI/models/text_encoders/`
+    
+    
+    ComfyUI/
+    ├───📂 models/
+    │   ├───📂 diffusion_models/
+    │   │   └───wan2.2_ti2v_5B_fp16.safetensors
+    │   ├───📂 text_encoders/
+    │   │   └─── umt5_xxl_fp8_e4m3fn_scaled.safetensors 
+    │   └───📂 vae/
+    │       └── wan2.2_vae.safetensors
+    
+
+### 3\. Выполните шаги
+
+![Схема шагов](https://mintcdn.com/dripart/SIDaLac8vBogzwm7/images/tutorial/video/wan/wan2_2/wan_2.2_5b_t2v.jpg?fit=max&auto=format&n=SIDaLac8vBogzwm7&q=85&s=964289dd7f3c51119c95f98372dbd209)
+
+  1. Убедитесь, что узел `Load Diffusion Model` загружает модель `wan2.2_ti2v_5B_fp16.safetensors`.
+  2. Убедитесь, что узел `Load CLIP` загружает модель `umt5_xxl_fp8_e4m3fn_scaled.safetensors`.
+  3. Убедитесь, что узел `Load VAE` загружает модель `wan2.2_vae.safetensors`.
+  4. (Необязательно) Если нужно выполнить генерацию изображение в видео, можно нажать сочетание Ctrl+B, чтобы включить узел `Load image` и загрузить изображение.
+  5. (Необязательно) В узле `Wan22ImageToVideoLatent` можно настроить размеры и общее количество кадров видео (`length`).
+  6. (Необязательно) Если нужно изменить промпты (позитивный и негативный), сделайте это в узле `CLIP Text Encoder` на шаге 5.
+  7. Нажмите кнопку `Run` или используйте сочетание клавиш `Ctrl(cmd) + Enter`, чтобы выполнить генерацию видео.
+
+
+
+## Пример рабочего процесса Wan2.2 14B T2V (текст в видео)
+
+### Wan 2.2 14B: текст в видео
+
+Создавайте высококачественные видео из текстовых промптов с кинематографическим управлением эстетикой и динамичной генерацией движения с помощью Wan 2.2. ![Предпросмотр рабочего процесса Wan 2.2 14B: текст в видео](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/video_wan2_2_14B_t2v-1.webp)
+
+## Запустить в Comfy Cloud
+
+Открыть в Comfy Cloud
+
+## Скачать рабочий процесс
+
+Скачайте JSON или найдите «Wan2.2 14B T2V» в библиотеке шаблонов
+
+### 2\. Скачать модели вручную
+
+Все упомянутые модели можно найти в репозитории [Comfy-Org/Wan_2.2_ComfyUI_Repackaged](https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged). **Модели диффузии**
+
+## wan2.2_t2v_high_noise_14B_fp8_scaled.safetensors
+
+Модель диффузии с высоким уровнем шума. Поместите в `ComfyUI/models/diffusion_models/`
+
+## wan2.2_t2v_low_noise_14B_fp8_scaled.safetensors
+
+Модель диффузии с низким уровнем шума. Поместите в `ComfyUI/models/diffusion_models/`
+
+**VAE**
+
+## wan_2.1_vae.safetensors
+
+VAE от Wan2.1 (совместим с Wan2.2). Поместите в `ComfyUI/models/vae/`
+
+**Текстовый энкодер**
+
+## umt5_xxl_fp8_e4m3fn_scaled.safetensors
+
+Текстовый энкодер FP8. Поместите в `ComfyUI/models/text_encoders/`
+    
+    
+    ComfyUI/
+    ├───📂 models/
+    │   ├───📂 diffusion_models/
+    │   │   ├─── wan2.2_t2v_low_noise_14B_fp8_scaled.safetensors
+    │   │   └─── wan2.2_t2v_high_noise_14B_fp8_scaled.safetensors
+    │   ├───📂 text_encoders/
+    │   │   └─── umt5_xxl_fp8_e4m3fn_scaled.safetensors 
+    │   └───📂 vae/
+    │       └── wan_2.1_vae.safetensors
+    
+
+### 3\. Выполните шаги
+
+![Схема шагов](https://mintcdn.com/dripart/SIDaLac8vBogzwm7/images/tutorial/video/wan/wan2_2/wan_2.2_14b_t2v.jpg?fit=max&auto=format&n=SIDaLac8vBogzwm7&q=85&s=0ce44ad0e8f5e8dff6c9324404ee5e46)
+
+  1. Убедитесь, что первый узел `Load Diffusion Model` загружает модель `wan2.2_t2v_high_noise_14B_fp8_scaled.safetensors`.
+  2. Убедитесь, что второй узел `Load Diffusion Model` загружает модель `wan2.2_t2v_low_noise_14B_fp8_scaled.safetensors`.
+  3. Убедитесь, что узел `Load CLIP` загружает модель `umt5_xxl_fp8_e4m3fn_scaled.safetensors`.
+  4. Убедитесь, что узел `Load VAE` загружает модель `wan_2.1_vae.safetensors`.
+  5. (Необязательно) В узле `EmptyHunyuanLatentVideo` можно изменить настройки размера и общее количество кадров видео (`length`).
+  6. (Необязательно) Если нужно изменить промпты (положительный и отрицательный), сделайте это в узле `CLIP Text Encoder` на шаге 5.
+  7. Нажмите кнопку `Run` или используйте сочетание клавиш `Ctrl(cmd) + Enter`, чтобы выполнить генерацию видео.
+
+
+
+## Пример рабочего процесса Wan2.2 14B I2V: изображение в видео
+
+### Wan 2.2 14B: изображение в видео
+
+Преобразуйте статические изображения в динамичные видео с точным контролем движения и сохранением стиля с помощью Wan 2.2. ![Предпросмотр рабочего процесса Wan 2.2 14B: изображение в видео](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/video_wan2_2_14B_i2v-1.webp)
+
+## Запустить в Comfy Cloud
+
+Открыть в Comfy Cloud
+
+## Скачать рабочий процесс
+
+Скачайте JSON или найдите «Wan2.2 14B I2V» в библиотеке шаблонов
+
+**Входные материалы** Загрузите этот файл в соответствующий узел `LoadImage`:
+
+## video_wan2_2_14B_i2v_input_image.jpg
+
+Узел `LoadImage` 97 · `video_wan2_2_14B_i2v_input_image.jpg`
+
+**Пример результата**
+
+![Входное изображение](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/input/video_wan2_2_14B_i2v_input_image.jpg)
+
+### 2\. Скачать модели вручную
+
+Все упомянутые модели можно найти в [Comfy-Org/Wan_2.2_ComfyUI_Repackaged](https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged). **Модели диффузии**
+
+## wan2.2_i2v_high_noise_14B_fp16.safetensors
+
+Модель диффузии I2V с высоким уровнем шума. Поместите в `ComfyUI/models/diffusion_models/`
+
+## wan2.2_i2v_low_noise_14B_fp16.safetensors
+
+Модель диффузии I2V с низким уровнем шума. Поместите в `ComfyUI/models/diffusion_models/`
+
+**VAE**
+
+## wan_2.1_vae.safetensors
+
+VAE Wan2.1 (совместим с Wan2.2). Поместите в `ComfyUI/models/vae/`
+
+**Текстовый энкодер**
+
+## umt5_xxl_fp8_e4m3fn_scaled.safetensors
+
+Текстовый энкодер FP8. Поместите в `ComfyUI/models/text_encoders/`
+    
+    
+    ComfyUI/
+    ├───📂 models/
+    │   ├───📂 diffusion_models/
+    │   │   ├─── wan2.2_i2v_low_noise_14B_fp16.safetensors
+    │   │   └─── wan2.2_i2v_high_noise_14B_fp16.safetensors
+    │   ├───📂 text_encoders/
+    │   │   └─── umt5_xxl_fp8_e4m3fn_scaled.safetensors 
+    │   └───📂 vae/
+    │       └── wan_2.1_vae.safetensors
+    
+
+### 3\. Выполните шаги
+
+![Схема шагов](https://mintcdn.com/dripart/SIDaLac8vBogzwm7/images/tutorial/video/wan/wan2_2/wan_2.2_14b_i2v.jpg?fit=max&auto=format&n=SIDaLac8vBogzwm7&q=85&s=a9c4c6cfa365f7a0e4d7274b6c799316)
+
+  1. Убедитесь, что первый узел `Load Diffusion Model` загружает модель `wan2.2_t2v_high_noise_14B_fp8_scaled.safetensors`.
+  2. Убедитесь, что второй узел `Load Diffusion Model` загружает модель `wan2.2_t2v_low_noise_14B_fp8_scaled.safetensors`.
+  3. Убедитесь, что узел `Load CLIP` загружает модель `umt5_xxl_fp8_e4m3fn_scaled.safetensors`.
+  4. Убедитесь, что узел `Load VAE` загружает модель `wan_2.1_vae.safetensors`.
+  5. В узле `Load Image` загрузите изображение, которое будет использоваться как начальный кадр.
+  6. Если нужно изменить промпты (позитивный и негативный), сделайте это в узле `CLIP Text Encoder` на шаге 6.
+  7. (Необязательно) В `EmptyHunyuanLatentVideo` можно настроить размеры и общее количество кадров видео (`length`).
+  8. Нажмите кнопку `Run` или используйте сочетание клавиш `Ctrl(cmd) + Enter`, чтобы запустить генерацию видео.
+
+
+
+## Пример рабочего процесса Wan2.2 14B FLF2V
+
+Рабочий процесс с первым и последним кадром использует те же расположения моделей, что и раздел I2V.
+
+### Wan 2.2 14B: видео из первого и последнего кадра
+
+Генерируйте плавные переходы в видео, задавая начальный и конечный кадры. ![Предпросмотр рабочего процесса Wan 2.2 14B: видео из первого и последнего кадра](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/video_wan2_2_14B_flf2v-1.webp)
+
+## Запустить в Comfy Cloud
+
+Открыть в Comfy Cloud
+
+## Скачать рабочий процесс
+
+Скачайте JSON или найдите «Wan2.2 14B FLF2V» в библиотеке шаблонов
+
+**Входные материалы** Загрузите эти файлы в соответствующие узлы `LoadImage`:
+
+## video_wan2_2_14B_flf2v_start_image.png
+
+Узел `LoadImage` 62 · `video_wan2_2_14B_flf2v_start_image.png`
+
+## video_wan2_2_14B_flf2v_end_image.png
+
+Узел `LoadImage` 68 · `video_wan2_2_14B_flf2v_end_image.png`
+
+![video_wan2_2_14B_flf2v_start_image.png](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/input/video_wan2_2_14B_flf2v_start_image.png)![video_wan2_2_14B_flf2v_end_image.png](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/input/video_wan2_2_14B_flf2v_end_image.png)
+
+### 2\. Следуйте шагам
+
+![Схема шагов](https://mintcdn.com/dripart/SIDaLac8vBogzwm7/images/tutorial/video/wan/wan2_2/wan_2.2_14b_flf2v.jpg?fit=max&auto=format&n=SIDaLac8vBogzwm7&q=85&s=6def22f3de024219e66dd4ea7cae7c03)
+
+  1. Загрузите изображение, которое будет использоваться как начальный кадр, в первый узел `Load Image`.
+  2. Загрузите изображение, которое будет использоваться как конечный кадр, во второй узел `Load Image`.
+  3. Настройте параметры размера в узле `WanFirstLastFrameToVideo`. 
+     * По умолчанию задан относительно небольшой размер, чтобы пользователи с малым объёмом VRAM не расходовали слишком много ресурсов.
+     * Если у вас достаточно VRAM, можно попробовать разрешение около 720P.
+  4. Напишите подходящие промпты в соответствии с вашими первым и последним кадрами.
+  5. Нажмите кнопку `Run` или используйте сочетание клавиш `Ctrl(cmd) + Enter`, чтобы выполнить генерацию видео.
+
+
+
+## Ресурсы сообщества
+
+### Версии GGUF
+
+  * [bullerwins/Wan2.2-I2V-A14B-GGUF/](https://huggingface.co/bullerwins/Wan2.2-I2V-A14B-GGUF/)
+  * [bullerwins/Wan2.2-T2V-A14B-GGUF](https://huggingface.co/bullerwins/Wan2.2-T2V-A14B-GGUF)
+  * [QuantStack/Wan2.2 GGUFs](https://huggingface.co/collections/QuantStack/wan22-ggufs-6887ec891bdea453a35b95f3)
+
+**Пользовательский узел** [City96/ComfyUI-GGUF](https://github.com/city96/ComfyUI-GGUF)
+
+### WanVideoWrapper
+
+[Kijai/ComfyUI-WanVideoWrapper](https://github.com/kijai/ComfyUI-WanVideoWrapper) **Модели Wan2.2** [Kijai/WanVideo_comfy_fp8_scaled](https://hf-mirror.com/Kijai/WanVideo_comfy_fp8_scaled) **Модели Wan2.1** [Kijai/WanVideo_comfy/Lightx2v](https://huggingface.co/Kijai/WanVideo_comfy/tree/main/Lightx2v) **Lightx2v 4steps LoRA**
+
+  * [Wan2.2-T2V-A14B-4steps-lora-rank64-V1](https://huggingface.co/lightx2v/Wan2.2-Lightning/tree/main/Wan2.2-T2V-A14B-4steps-lora-rank64-V1)
+
+
+
+Была ли эта страница полезной?
+
+ДаНет
+
+[Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/tutorials/video/wan/wan2_2.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/tutorials/video/wan/wan2_2)
+
+[Wan Animate 2](https://docs.comfy.org/ru/tutorials/video/wan/wan-animate-2)[Wan2.2 Animate](https://docs.comfy.org/ru/tutorials/video/wan/wan2-2-animate)

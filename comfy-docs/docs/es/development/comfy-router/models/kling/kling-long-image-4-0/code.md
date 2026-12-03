@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/development/comfy-router/models/kling/kling-long-image-4-0/code/
 title: Usa Kling Long Image 4.0 con Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-19T16:26:06.554099+00:00
+fetched_at: 2026-12-03T08:49:49.382384+00:00
 ---
 
 # Usa Kling Long Image 4.0 con Comfy Router - ComfyUI
@@ -300,48 +300,6 @@ data
 object[]
 
 Tareas que coinciden con la consulta.
-
-data[].billing
-
-object[]
-
-Detalles de facturación de la tarea.
-
-data[].billing[].amount
-
-string
-
-Cantidad consumida, con precisión de dos decimales.
-
-data[].billing[].cash_type
-
-string
-
-Cuenta de efectivo de la que se cobró el cargo (solo está presente cuando charge_type es “cash”), por ejemplo “balance”. Algunas tareas la devuelven; otras pueden omitirla.
-
-data[].billing[].charge_type
-
-string
-
-Tipo de cuenta de consumo. “cash” para saldo, “unit” para un paquete de recursos.
-
-data[].billing[].currency
-
-string
-
-Código de moneda ISO 4217 de `amount` y `list_price`, por ejemplo “USD”. Algunas tareas lo devuelven; otras pueden omitirlo.
-
-data[].billing[].list_price
-
-string
-
-Precio de lista de la tarea antes de cualquier descuento, como una cadena decimal. Algunas tareas lo devuelven; otras pueden omitirlo.
-
-data[].billing[].package_type
-
-string
-
-Tipo de paquete de recursos consumibles (solo está presente cuando charge_type es “unit”). Uno de “video”, “image” o “audio”.
 
 data[].create_time
 

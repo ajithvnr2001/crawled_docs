@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/
 title: Comfy Router models - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-02T04:06:53.293139+00:00
+fetched_at: 2026-12-03T08:49:47.323142+00:00
 ---
 
 # Comfy Router models - ComfyUI
@@ -678,7 +678,7 @@ Model| ID| Input| Output
 Model| ID| Input| Output  
 ---|---|---|---  
 [Kling 3.0 Turbo](https://docs.comfy.org/development/comfy-router/models/kling/kling-3-0-turbo/code)| `kling/kling-3.0-turbo`| Text| Video  
-[Kling 4.0 Flash](https://docs.comfy.org/development/comfy-router/models/kling/kling-4-0-flash/code)| `kling/kling-4.0-flash`| Text| Video  
+[Kling 4.0 Flash](https://docs.comfy.org/development/comfy-router/models/kling/kling-4-0-flash/code)| `kling/kling-4.0-flash`| Text, Image, Video| Video  
 [Kling 4.0](https://docs.comfy.org/development/comfy-router/models/kling/kling-4-0/code)| `kling/kling-4.0`| Text, Image, Video| Video  
 [Kling Image 4.0](https://docs.comfy.org/development/comfy-router/models/kling/kling-image-4-0/code)| `kling/kling-image-4.0`| Text, Image| Image  
 [Kling Image O1](https://docs.comfy.org/development/comfy-router/models/kling/kling-image-o1/code)| `kling/kling-image-o1`| Text, Image| Image  
