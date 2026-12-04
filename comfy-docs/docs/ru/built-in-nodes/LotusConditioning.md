@@ -1,0 +1,48 @@
+---
+url: https://docs.comfy.org/ru/built-in-nodes/LotusConditioning/
+title: LotusConditioning - ComfyUI Built-in Node Documentation - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-12-04T15:46:37.526874+00:00
+---
+
+# LotusConditioning - ComfyUI Built-in Node Documentation - ComfyUI
+
+> Source: https://docs.comfy.org/ru/built-in-nodes/LotusConditioning/
+
+Lotus
+
+# LotusConditioning - ComfyUI Built-in Node Documentation
+
+Копировать страницуКопировать страницу
+
+Узел LotusConditioning предоставляет фиксированные предварительно вычисленные эмбеддинги кондиционирования для модели Lotus.
+
+Копировать страницуКопировать страницу
+
+Узел LotusConditioning предоставляет фиксированные предварительно вычисленные эмбеддинги кондиционирования для модели Lotus. Поскольку Lotus использует замороженный энкодер с пустым кондиционированием, узел встраивает полученные эмбеддинги промпта напрямую вместо выполнения инференса или загрузки больших файлов тензоров, поэтому его выход никогда не меняется. Возвращаемое кондиционирование можно напрямую подключить к пайплайну генерации, который ожидает кондиционирование, совместимое с Lotus.
+
+## Входы
+
+Параметр| Описание| Тип данных| Обязательный| Диапазон  
+---|---|---|---|---  
+ _Нет входов_|  Этот узел не принимает входные параметры.| -| -| -  
+  
+## Выходы
+
+Имя выхода| Описание| Тип данных  
+---|---|---  
+`conditioning`| Предварительно вычисленные эмбеддинги кондиционирования для модели Lotus. Возвращается в виде списка кондиционирования, содержащего фиксированные эмбеддинги промпта вместе с пустым словарём.| CONDITIONING  
+  
+> Эта документация была создана с помощью ИИ. Если вы обнаружите ошибки или у вас есть предложения по улучшению, пожалуйста, внесите свой вклад! [Редактировать на GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/LotusConditioning/ru.md)
+
+* * *
+
+**Source fingerprint (SHA-256):** `1fcb6530850341253c8acb47b2f26ee79d93f51eca84bef03a1fa5de33d6bc8d`
+
+Была ли эта страница полезной?
+
+ДаНет
+
+[Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/built-in-nodes/LotusConditioning.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/built-in-nodes/LotusConditioning)
+
+[Kandinsky5ImageToVideo](https://docs.comfy.org/ru/built-in-nodes/Kandinsky5ImageToVideo)[Получить параметры IC-LoRA](https://docs.comfy.org/ru/built-in-nodes/GetICLoRAParameters)

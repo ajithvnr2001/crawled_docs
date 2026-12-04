@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/registry/api-reference/registry/retrieve-multiple-node-versions-in-a-single-request/
 title: Retrieve multiple node versions in a single request - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:20.375391+00:00
+fetched_at: 2026-12-04T15:47:28.183411+00:00
 ---
 
 # Retrieve multiple node versions in a single request - ComfyUI
@@ -206,7 +206,7 @@ cURL
       "message": "<string>"
     }
 
-Registry
+Справочник API реестра
 
 # Retrieve multiple node versions in a single request
 
@@ -469,4 +469,4 @@ Show child attributes
 
 [Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/registry/api-reference/registry/retrieve-multiple-node-versions-in-a-single-request.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/registry/api-reference/registry/retrieve-multiple-node-versions-in-a-single-request)
 
-[Generate a short-lived JWT admin token](https://docs.comfy.org/ru/registry/api-reference/admin/generate-a-short-lived-jwt-admin-token)[list all comfy-nodes](https://docs.comfy.org/ru/registry/api-reference/registry/list-all-comfy-nodes)
+[Retrieve a specific version of a node](https://docs.comfy.org/ru/registry/api-reference/registry/retrieve-a-specific-version-of-a-node)[List all node versions given some filters.](https://docs.comfy.org/ru/registry/api-reference/registry/list-all-node-versions-given-some-filters)

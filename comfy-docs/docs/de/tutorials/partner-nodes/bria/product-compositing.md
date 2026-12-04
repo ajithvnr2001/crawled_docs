@@ -1,0 +1,121 @@
+---
+url: https://docs.comfy.org/de/tutorials/partner-nodes/bria/product-compositing/
+title: Bria Produkt halten und virtuelles Anprobieren in ComfyUI - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-12-04T15:45:43.746445+00:00
+---
+
+# Bria Produkt halten und virtuelles Anprobieren in ComfyUI - ComfyUI
+
+> Source: https://docs.comfy.org/de/tutorials/partner-nodes/bria/product-compositing/
+
+## Auf dieser Seite
+
+Nach oben
+
+  * Verfügbare Workflows
+    * Product Holding
+    * Virtual Try-On
+  * Node-Steuerung
+  * Tipps zum Prompting
+  * Loslegen
+
+
+
+Bria
+
+# Bria Produkt halten und virtuelles Anprobieren in ComfyUI
+
+Seite kopierenSeite kopieren
+
+Produkte in die Hand nehmen oder Kleidung virtuell anprobieren mit den Bria Partner-Nodes für Produkt halten und Virtual Try-On in ComfyUI.
+
+Seite kopierenSeite kopieren
+
+**Bria Product Holding** nimmt ein Foto einer Person und ein bis drei Fotos eines Produkts auf und rendert dann die Person, die dieses Produkt hält. **Bria Virtual Try-On** macht dasselbe mit Kleidungsstücken und Accessoires: Jedes Element ersetzt das passende Element, das die Person bereits trägt, und wird an den Körper angepasst. Beide Nodes behalten das Gesicht, die Pose und den Hintergrund der Person. Die Szene wird mit etwa einem Megapixel neu gerendert, sodass ein Handyfoto plus eine Produktaufnahme für ein Lifestyle-Bild oder einen Katalog-Look ohne Fotoshooting ausreicht. Es sind Cloud-API-Nodes: Sie benötigen ein Comfy-Konto mit Credits, laden keine Modelldateien lokal herunter und geben ein Bild zurück, das Sie mit einem Save Image Node speichern.
+
+## Verfügbare Workflows
+
+### Product Holding
+
+Platzieren Sie ein Produkt in den Händen der Person auf dem Foto. Der Node startet mit einem Produkt-Socket; über die Plus-Schaltfläche am Node fügen Sie Sockets für bis zu drei Bilder desselben Produkts hinzu, etwa das Produkt selbst, seine Verpackung, einen anderen Winkel oder einen Begleitartikel. ![Bria: Product Holding Workflow-Vorschau](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_bria_product_holding-1.webp)
+
+## Auf Comfy Cloud ausführen
+
+In Comfy Cloud öffnen
+
+## Workflow herunterladen
+
+JSON herunterladen oder in der Vorlagenbibliothek nach „Bria: Product Holding“ suchen
+
+**Eingabematerialien**
+
+## bria_holding_person.png
+
+In die Eingabe `person_image` laden
+
+## bria_holding_product.png
+
+In die Eingabe `product_images` laden
+
+### Virtual Try-On
+
+Ziehen Sie der Person ein Kleidungsstück oder Accessoire aus einer separaten Produktaufnahme an. Jedes verbundene Element ersetzt das passende getragene Teil, und zwei Kleidungsstücke werden zu einem kombinierten Outfit zusammengeführt, sodass ein Oberteil und ein Rock in denselben Durchlauf gehören statt in zwei Durchläufe. ![Bria: Virtual Try-On Workflow-Vorschau](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_bria_virtual_try_on-1.webp)
+
+## Auf Comfy Cloud ausführen
+
+In Comfy Cloud öffnen
+
+## Workflow herunterladen
+
+JSON herunterladen oder in der Vorlagenbibliothek nach „Bria: Virtual Try-On“ suchen
+
+**Eingabematerialien**
+
+## bria_tryon_man.png
+
+In die Eingabe `person_image` laden
+
+## bria_tryon_shirt.png
+
+In die Eingabe `garment_images` laden
+
+Ein Kleidungsstück, das auf einem Bügel fotografiert oder flach ausgelegt wurde, funktioniert genauso gut wie eines, das ein Modell trägt.
+
+## Node-Steuerung
+
+Steuerelement| Werte| Gilt für| Wirkung  
+---|---|---|---  
+`person_image`| ein Bild| beide Nodes| Das Foto, auf das das Produkt oder Kleidungsstück platziert wird. Gesicht, Pose und Hintergrund bleiben erhalten  
+`product_images`| 1 bis 3 Bilder| Product Holding| Bilder eines Produkts. Eine gebündelte Eingabe zählt einmal pro Bild, und transparente Bereiche werden als Weiß behandelt  
+`garment_images`| 1 bis 3 Bilder| Virtual Try-On| Kleidungsstücke oder Accessoires, die zusammen getragen werden; jedes ersetzt das passende getragene Teil  
+`instruction`| Text, optional| beide Nodes| Ergänzende Anweisung zur integrierten Anweisung von Bria, etwa `hold the bag in one hand` oder `roll the sleeves up`  
+`aspect_ratio`| `auto`, `1:1`, `2:3`, `3:2`, `3:4`, `4:3`, `4:5`, `5:4`, `9:16`, `16:9`| beide Nodes| `auto` behält den Bildausschnitt des Personenfotos bei. Ein festes Seitenverhältnis liefert 0.6 bis 1 Megapixel, zum Beispiel 768x1024 bei 3:4  
+`seed`| Ganzzahl, standardmäßig festgelegt| beide Nodes| Ändern Sie ihn, um Variationen derselben Eingaben zu erkunden  
+`moderation`| `true`, `false`| beide Nodes| Schaltet die Moderation der visuellen Ausgabe ein  
+  
+## Tipps zum Prompting
+
+  * **Beginnen Sie mit leeren Händen.** Ein Foto einer Person mit sichtbaren, leeren Händen gibt dem Modell Raum, das Produkt zu platzieren. Eine geschlossene Faust oder eine besetzte Hand führt meist zu einem unpassenden Ergebnis.
+  * **Halten Sie die Produktaufnahmen konsistent.** Am besten funktionieren ein bis drei Bilder desselben Produkts: die Vorderseite, die Verpackung und ein alternativer Winkel. Das Mischen zweier unterschiedlicher Produkte teilt das Rendering auf.
+  * **Lassen Sie`instruction` zunächst leer.** Die integrierte Steuerung deckt die meisten Fälle ab. Ergänzen Sie eine Zeile nur für eine bestimmte Pose oder ein bestimmtes Gesicht, etwa `hold the bag in one hand` oder `face the label to the camera`.
+  * **Verwenden Sie eine Aufnahme des Kleidungsstücks, kein komplettes Outfit.** Eine Bügelaufnahme oder ein Flat Lay des einzelnen Artikels wird an den Körper neu eingepasst. Ein vollständiger Look in einem Bild ersetzt tendenziell mehr als beabsichtigt.
+  * **Legen Sie Kleidungsstücke in einem Durchlauf übereinander.** Zwei verbundene Kleidungsstücke werden zu einem Outfit, wodurch Licht und Passform über die Teile hinweg konsistent bleiben.
+  * **Belassen Sie`aspect_ratio` auf `auto` für eine passende Bearbeitung.** Es bewahrt den Bildausschnitt des Originalfotos, sodass Vorher und Nachher übereinstimmen.
+
+
+
+## Loslegen
+
+  1. Aktualisieren Sie ComfyUI auf die neueste Version
+  2. Öffnen Sie die Vorlagenbibliothek und suchen Sie nach `Bria`
+
+
+
+War diese Seite hilfreich?
+
+JaNein
+
+[Änderungen vorschlagen](https://github.com/comfy-org/docs/edit/main/de/tutorials/partner-nodes/bria/product-compositing.mdx)[Problem melden](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/de/tutorials/partner-nodes/bria/product-compositing)
+
+[Upscale Exact](https://docs.comfy.org/de/tutorials/partner-nodes/bria/upscale-exact)[Bildbearbeitung](https://docs.comfy.org/de/tutorials/partner-nodes/bria/image-editing)

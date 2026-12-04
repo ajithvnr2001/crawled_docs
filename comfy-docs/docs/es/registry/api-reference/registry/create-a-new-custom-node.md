@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/registry/api-reference/registry/create-a-new-custom-node/
 title: Create a new custom node - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:54.926063+00:00
+fetched_at: 2026-12-04T15:47:32.389612+00:00
 ---
 
 # Create a new custom node - ComfyUI
@@ -531,7 +531,7 @@ cURL
       "message": "<string>"
     }
 
-Registry
+Registry API Reference
 
 # Create a new custom node
 
@@ -1435,4 +1435,4 @@ SíNo
 
 [Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/registry/api-reference/registry/create-a-new-custom-node.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/registry/api-reference/registry/create-a-new-custom-node)
 
-[Retrieve all nodes](https://docs.comfy.org/es/registry/api-reference/registry/retrieve-all-nodes)[Retrieve all nodes](https://docs.comfy.org/es/registry/api-reference/registry/retrieve-all-nodes-1)
+[Retrieve all nodes](https://docs.comfy.org/es/registry/api-reference/registry/retrieve-all-nodes)[Update a specific node](https://docs.comfy.org/es/registry/api-reference/registry/update-a-specific-node)

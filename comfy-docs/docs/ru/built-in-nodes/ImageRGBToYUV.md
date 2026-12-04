@@ -1,0 +1,52 @@
+---
+url: https://docs.comfy.org/ru/built-in-nodes/ImageRGBToYUV/
+title: ImageRGBToYUV - ComfyUI Built-in Node Documentation - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-12-04T15:46:29.333291+00:00
+---
+
+# ImageRGBToYUV - ComfyUI Built-in Node Documentation - ComfyUI
+
+> Source: https://docs.comfy.org/ru/built-in-nodes/ImageRGBToYUV/
+
+Color
+
+# ImageRGBToYUV - ComfyUI Built-in Node Documentation
+
+Копировать страницуКопировать страницу
+
+Узел ImageRGBToYUV преобразует RGB-изображение в компоненты цвета в стиле YUV, используя цветовое преобразование RGB в YCbCr.
+
+Копировать страницуКопировать страницу
+
+Узел ImageRGBToYUV преобразует RGB-изображение в компоненты цвета в стиле YUV, используя цветовое преобразование RGB в YCbCr. Он разделяет результат на три отдельных изображения — Y (яркость), U (цветность с разностью синего) и V (цветность с разностью красного) — и возвращает каждый компонент с той же шириной и высотой, что и входное изображение.
+
+## Входы
+
+Параметр| Описание| Тип данных| Обязательный| Диапазон  
+---|---|---|---|---  
+`изображение`| Входное RGB-изображение для преобразования в компоненты Y, U и V. Если изображение содержит альфа-канал, используются только первые три (RGB) канала.| IMAGE| Да| -  
+  
+## Выходы
+
+Имя выхода| Описание| Тип данных  
+---|---|---  
+`Y`| Компонент яркости цветового пространства YUV, возвращаемый как трёхканальное изображение| IMAGE  
+`U`| Компонент цветности с разностью синего цветового пространства YUV, возвращаемый как трёхканальное изображение| IMAGE  
+`V`| Компонент цветности с разностью красного цветового пространства YUV, возвращаемый как трёхканальное изображение| IMAGE  
+  
+Каждый выход имеет такую же ширину и высоту, как входное изображение. Соответствующий компонент Y, U или V повторяется по всем трём каналам, так что каждый выход возвращается как стандартное трёхканальное изображение.
+
+> Эта документация была создана с помощью ИИ. Если вы обнаружите ошибки или у вас есть предложения по улучшению, пожалуйста, внесите свой вклад! [Редактировать на GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ImageRGBToYUV/ru.md)
+
+* * *
+
+**Source fingerprint (SHA-256):** `1a75ce64dfaec316a8f4b3a210cede388c9ba12d3ab3ec5ec14b0027be383744`
+
+Была ли эта страница полезной?
+
+ДаНет
+
+[Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/built-in-nodes/ImageRGBToYUV.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/built-in-nodes/ImageRGBToYUV)
+
+[Преобразовать цветовое пространство изображения](https://docs.comfy.org/ru/built-in-nodes/ImageColorSpace)[Преобразовать SDR в HDR](https://docs.comfy.org/ru/built-in-nodes/ImageSDRToHDR)

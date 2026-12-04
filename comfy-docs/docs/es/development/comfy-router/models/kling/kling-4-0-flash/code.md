@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/development/comfy-router/models/kling/kling-4-0-flash/code/
 title: Usa Kling 4.0 Flash con Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:48.613641+00:00
+fetched_at: 2026-12-04T15:47:26.429357+00:00
 ---
 
 # Usa Kling 4.0 Flash con Comfy Router - ComfyUI
@@ -34,7 +34,7 @@ Llama a kling/kling-4.0-flash mediante Comfy Router: endpoint, forma de la solic
 
 Copiar páginaCopiar página
 
-Referencia de API para `kling/kling-4.0-flash`, servido por Comfy Router desde Kling. **Entrada:** Texto · **Salida:** Video
+Referencia de API para `kling/kling-4.0-flash`, servido por Comfy Router desde Kling. **Entrada:** Texto, Imagen, Video · **Salida:** Video
 
 ## Inicio rápido
 
@@ -62,9 +62,17 @@ cURL
         result = client.models.run(
             "kling/kling-4.0-flash",
             {
-                "prompt": "A neon-lit alley in the rain, slow dolly forward.",
+                "contents": [
+                    {
+                        "text": "The fox turns toward the camera.",
+                        "type": "prompt",
+                    },
+                    {
+                        "type": "first_frame",
+                        "url": "https://example.com/fox.png",
+                    },
+                ],
                 "settings": {
-                    "aspect_ratio": "16:9",
                     "duration": 5,
                     "resolution": "720p",
                 },
@@ -80,9 +88,17 @@ cURL
     // Lee COMFY_API_KEY del entorno.
     // El SDK crea automáticamente una clave de idempotencia y la reutiliza en los reintentos automáticos.
     const { data } = await comfy.models.run("kling/kling-4.0-flash", {
-      prompt: "A neon-lit alley in the rain, slow dolly forward.",
+      contents: [
+        {
+          text: "The fox turns toward the camera.",
+          type: "prompt",
+        },
+        {
+          type: "first_frame",
+          url: "https://example.com/fox.png",
+        },
+      ],
       settings: {
-        aspect_ratio: "16:9",
         duration: 5,
         resolution: "720p",
       },
@@ -96,7 +112,7 @@ cURL
       -H "X-API-Key: $COMFY_API_KEY" \
       -H "Idempotency-Key: $(uuidgen)" \
       -H "Content-Type: application/json" \
-      -d "{\"prompt\": \"A neon-lit alley in the rain, slow dolly forward.\", \"settings\": {\"aspect_ratio\":\"16:9\",\"duration\":5,\"resolution\":\"720p\"}}"
+      -d "{\"contents\": [{\"text\":\"The fox turns toward the camera.\",\"type\":\"prompt\"},{\"type\":\"first_frame\",\"url\":\"https://example.com/fox.png\"}], \"settings\": {\"duration\":5,\"resolution\":\"720p\"}}"
     
 
 El mismo cuerpo, enviado a `POST https://api.comfy.org/v2/models/kling/kling-4.0-flash/requests`. Router responde `201` con un `request_id` en cuanto se admite la ejecución, y el resultado se recoge cuando está listo, desde este proceso o desde otro. [Entrega en cola](https://docs.comfy.org/es/development/comfy-router/queue) explica el estado, la cancelación y la recogida.
@@ -118,9 +134,17 @@ cURL
             handle = await client.models.submit(
                 "kling/kling-4.0-flash",
                 {
-                    "prompt": "A neon-lit alley in the rain, slow dolly forward.",
+                    "contents": [
+                        {
+                            "text": "The fox turns toward the camera.",
+                            "type": "prompt",
+                        },
+                        {
+                            "type": "first_frame",
+                            "url": "https://example.com/fox.png",
+                        },
+                    ],
                     "settings": {
-                        "aspect_ratio": "16:9",
                         "duration": 5,
                         "resolution": "720p",
                     },
@@ -147,9 +171,17 @@ cURL
     // Lee COMFY_API_KEY del entorno.
     // Cada llamada a submit() genera su propia Idempotency-Key y la reutiliza en los reintentos automáticos.
     const handle = await comfy.models.submit("kling/kling-4.0-flash", {
-      prompt: "A neon-lit alley in the rain, slow dolly forward.",
+      contents: [
+        {
+          text: "The fox turns toward the camera.",
+          type: "prompt",
+        },
+        {
+          type: "first_frame",
+          url: "https://example.com/fox.png",
+        },
+      ],
       settings: {
-        aspect_ratio: "16:9",
         duration: 5,
         resolution: "720p",
       },
@@ -173,7 +205,7 @@ cURL
       -H "X-API-Key: $COMFY_API_KEY" \
       -H "Idempotency-Key: $(uuidgen)" \
       -H "Content-Type: application/json" \
-      -d "{\"prompt\": \"A neon-lit alley in the rain, slow dolly forward.\", \"settings\": {\"aspect_ratio\":\"16:9\",\"duration\":5,\"resolution\":\"720p\"}}"
+      -d "{\"contents\": [{\"text\":\"The fox turns toward the camera.\",\"type\":\"prompt\"},{\"type\":\"first_frame\",\"url\":\"https://example.com/fox.png\"}], \"settings\": {\"duration\":5,\"resolution\":\"720p\"}}"
     
     # 2. Consulta hasta que el estado sea COMPLETED, esperando los segundos de Retry-After que indica cada respuesta.
     REQUEST_ID="<request_id from the 201 body>"
@@ -189,31 +221,73 @@ cURL
 
 ### Entrada
 
-options
+contents
 
-object
+object[]
 
-Configuración general, como las opciones de marca de agua. `options.callback_url` y `options.external_task_id` no son compatibles con Kling 4.0; Comfy Router rechaza toda solicitud que establezca alguno de ellos dentro de `options`. Un `callback_url` o un `external_task_id` de nivel superior no forma parte de este esquema y se elimina antes de que la solicitud llegue a Kling.
+El prompt y los medios de entrada. Los tipos de elemento eligen la operación de Kling 4.0 Flash: si solo hay elementos “prompt” y “first_frame”, se selecciona imagen a video (un prompt y un primer fotograma, 2 elementos como máximo); si hay cualquier otro tipo de elemento, se selecciona video omni; un `contents` ausente o vacío (o null) se queda en texto a video. El video omni acepta elementos “prompt”, “first_frame”, “refer_image”, “feature_video”, “base_video” y “element”, hasta 16 elementos en total, con un máximo de 10 imágenes (“first_frame” y “refer_image”), 5 videos (“feature_video” y “base_video”, como máximo un “base_video”) y 7 elementos; una solicitud que supere cualquiera de estos límites, o que incluya un elemento “middle_frame”, “last_frame” o “voice”, se rechaza con un 422 que nombra `contents`. Para usar un sujeto, agrega un elemento `{"type": "element", "element_id": "<Kling element ID>", "id": "hero"}`; el elemento prompt se refiere a él como @hero. Los IDs de elemento pertenecen a la cuenta de Kling que los creó.
 
-options.watermark_info
+contents[].element_id
 
-object
+string
 
-Indica si se generan resultados con marca de agua de forma simultánea. No se admiten marcas de agua personalizadas. Un null explícito se interpreta como ausente, igual que lo hacen la comprobación de Kling 4.0 en /proxy y Kling.
+ID de elemento de Kling, cuando type es “element”. Un elemento es un sujeto (un personaje o un objeto) que ya existe en Kling; este elemento lo nombra y no lo sube. Kling limita los IDs de elemento a la cuenta de Kling que los creó, por lo que un ID creado en otra cuenta de Kling no se resuelve. Hasta 7 elementos por solicitud de video omni. Un elemento de personaje de video se factura a la tarifa de entrada de video; comfy-api no puede distinguirlo a partir del `element_id`, así que la estimación puede contarlo a la tarifa más baja.
 
-options.watermark_info.enabled
+contents[].id
 
-boolean
+string
 
-true significa generar el resultado con marca de agua; false significa no generarlo. Predeterminado: false.
+ID de referencia para esta entrada, elegido por quien llama, que el prompt usa como @id. Debe ser único dentro de la tarea. Requerido para “element” y “voice”.
 
-prompt
+contents[].text
+
+string
+
+Prompt de texto, cuando type es “prompt”. Hasta 26,000 caracteres en inglés o 11,000 caracteres en otros idiomas; comfy-api exige de 1 a 26,000 caracteres, y Kling mismo rechaza textos más largos en otros idiomas. Para referirte a otro elemento, escribe @ seguido del `id` de ese elemento: con un elemento de tipo element cuyo `id` es “hero” y un elemento de tipo voice cuyo `id` es “narrator”, escribe por ejemplo “@hero walks into the room and @narrator says hello”.
+
+contents[].type
 
 string
 
 requerido
 
-Prompt que puede incluir descripciones positivas y negativas. Hasta 26,000 caracteres en inglés u 11,000 caracteres en otros idiomas; comfy-api aplica el límite de 1 a 26,000 caracteres y Kling rechaza por su cuenta el texto no inglés más largo.
+Tipo de entrada. Imagen a video acepta solo “prompt”, “first_frame”, “middle_frame” y “last_frame”, y rechaza cualquier otro tipo. El video omni también acepta “refer_image”, “feature_video” (un video de referencia), “base_video” (el video que se va a editar, como máximo uno), “element” (un sujeto, nombrado por `element_id`) y “voice” (una voz, nombrada por `voice_id`). Kling 4.0 Flash, tanto en su ruta /proxy de imagen a video y de video omni como con el id de Comfy Router kling/kling-4.0-flash, acepta un conjunto más reducido que Kling 4.0: “prompt” y “first_frame” para imagen a video, y “prompt”, “first_frame”, “refer_image”, “feature_video”, “base_video” y “element” para video omni, sin “voice”.Valores posibles: `prompt`, `first_frame`, `middle_frame`, `last_frame`, `refer_image`, `feature_video`, `base_video`, `element`, `voice`
+
+contents[].url
+
+string
+
+URL de imagen o video, cuando type es un fotograma, “refer_image”, “feature_video” o “base_video”. Las imágenes también pueden estar en Base64. Las imágenes son .jpg, .jpeg o .png de hasta 30MB, con al menos 300px por lado y una relación de aspecto entre 2:5 y 5:2. Los videos son .mp4 o .mov de hasta 300MB y de 3 a 30 segundos de duración.
+
+contents[].voice_id
+
+string
+
+ID de voz de Kling, cuando type es “voice”: una voz predefinida de Kling o una voz personalizada. Kling limita los IDs de voz personalizada a la cuenta de Kling que los creó. Hasta 3 voces por solicitud de video omni. Kling 4.0 Flash (sus rutas /proxy y el id de Router kling/kling-4.0-flash) no acepta elementos de voz.
+
+options
+
+object
+
+Configuración general, como las opciones de marca de agua. `options.callback_url` y `options.external_task_id` no son compatibles con Kling 4.0; Comfy Router rechaza una solicitud que defina cualquiera de los dos dentro de `options`. Un `callback_url` o `external_task_id` de nivel superior no forma parte de este esquema y se elimina antes de que la solicitud llegue a Kling.
+
+options.watermark_info
+
+object
+
+Si se generan resultados con marca de agua simultáneamente. Las marcas de agua personalizadas no son compatibles. Un null explícito se trata como ausente, igual que lo hacen la comprobación /proxy de Kling 4.0 y Kling.
+
+options.watermark_info.enabled
+
+boolean
+
+verdadero significa generar el resultado con marca de agua, falso significa no generarlo. Predeterminado: falso.
+
+prompt
+
+string
+
+Prompt de texto a video. Requerido cuando `contents` está ausente o vacío, y rechazado junto con un `contents` no vacío. Hasta 26,000 caracteres en inglés o 11,000 caracteres en otros idiomas; comfy-api exige de 1 a 26,000 caracteres, y Kling mismo rechaza textos más largos en otros idiomas.
 
 settings
 
@@ -221,21 +295,19 @@ object
 
 requerido
 
-Configuración de salida, como la resolución, la relación de aspecto y la duración.
+Configuración de salida, como resolución, relación de aspecto y duración.
 
 settings.aspect_ratio
 
 string
 
-Relación de aspecto (ancho:alto) de los fotogramas generados. Uno de “21:9”, “16:9”, “9:16”, “1:1”, “4:3” o “3:4”. Predeterminado: “16:9”.Valores posibles: `21:9`, `16:9`, `9:16`, `1:1`, `4:3`, `3:4`
+Relación de aspecto (ancho:alto) de los fotogramas generados. Una de “21:9”, “16:9”, “9:16”, “1:1”, “4:3” o “3:4” para texto a video (predeterminada “16:9”), esas mismas o “adaptive” para video omni (predeterminada “adaptive”). Imagen a video sigue a la imagen. Un null explícito se trata como ausente.Valores posibles: `21:9`, `16:9`, `9:16`, `1:1`, `4:3`, `3:4`, `adaptive`
 
 settings.duration
 
 integer
 
-requerido
-
-Duración del video en segundos, de 3 a 20. Requerido.Alcance: `3` a `20`
+Duración del video en segundos, de 3 a 20. Requerido a menos que `contents` incluya un “base_video”, donde una edición puede omitirlo para mantener la duración del video base.Alcance: `3` a `20`
 
 settings.resolution
 
@@ -243,9 +315,9 @@ string
 
 requerido
 
-Resolución del video generado. Kling 4.0 Flash solo genera “720p”. Requerido.Valores posibles: `720p`
+Resolución del video generado. Kling 4.0 Flash solo renderiza “720p”. Requerido.Valores posibles: `720p`
 
-Generado a partir del esquema que Router publica en `GET /v2/models/kling/kling-4.0-flash/openapi.json`, el mismo documento con el que valida una llamada antes de que la solicitud llegue al proveedor.
+Generado a partir del esquema que ofrece el Router en `GET /v2/models/kling/kling-4.0-flash/openapi.json`, el mismo documento contra el que valida una llamada antes de que la solicitud llegue al proveedor.
 
 ### Salida
 
@@ -283,13 +355,13 @@ data[].message
 
 string
 
-Información del estado de la tarea, que muestra el motivo del fallo cuando la tarea falla.
+Información del estado de la tarea; muestra el motivo del fallo cuando la tarea falla.
 
 data[].outputs
 
 object[]
 
-Salidas generadas para la tarea.
+Salidas generadas de la tarea.
 
 data[].outputs[].duration
 
@@ -319,7 +391,7 @@ data[].outputs[].mp3_url
 
 string
 
-URL del MP3 del audio generado (protegida contra enlaces directos).
+URL del MP3 del audio generado (protegida contra hotlinking).
 
 data[].outputs[].name
 
@@ -331,7 +403,7 @@ data[].outputs[].owned_by
 
 string
 
-Fuente del material. “kling” indica la biblioteca oficial; los números son ID de creador.
+Fuente del material. “kling” indica la biblioteca oficial; los números son IDs de creador.
 
 data[].outputs[].status
 
@@ -349,13 +421,13 @@ data[].outputs[].url
 
 string
 
-URL del resultado generado (protegida contra enlaces directos). Se borra después de 30 días.
+URL del resultado generado (protegida contra hotlinking). Se borra después de 30 días.
 
 data[].outputs[].watermark_url
 
 string
 
-URL del resultado con marca de agua (protegida contra enlaces directos).
+URL del resultado con marca de agua (protegida contra hotlinking).
 
 data[].outputs[].wav_duration
 
@@ -367,7 +439,7 @@ data[].outputs[].wav_url
 
 string
 
-URL del WAV del audio generado (protegida contra enlaces directos).
+URL del WAV del audio generado (protegida contra hotlinking).
 
 data[].status
 
@@ -399,9 +471,17 @@ ID de solicitud generado por el sistema.
     
     
     {
-      "prompt": "A neon-lit alley in the rain, slow dolly forward.",
+      "contents": [
+        {
+          "text": "The fox turns toward the camera.",
+          "type": "prompt"
+        },
+        {
+          "type": "first_frame",
+          "url": "https://example.com/fox.png"
+        }
+      ],
       "settings": {
-        "aspect_ratio": "16:9",
         "duration": 5,
         "resolution": "720p"
       }
@@ -457,4 +537,4 @@ SíNo
 
 [Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/development/comfy-router/models/kling/kling-4-0-flash/code.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/development/comfy-router/models/kling/kling-4-0-flash/code)
 
-[Kling 4.0](https://docs.comfy.org/es/development/comfy-router/models/kling/kling-4-0/code)[Kling Image 4.0](https://docs.comfy.org/es/development/comfy-router/models/kling/kling-image-4-0/code)
+[Kling 3.0 Turbo](https://docs.comfy.org/es/development/comfy-router/models/kling/kling-3-0-turbo/code)[Kling 4.0](https://docs.comfy.org/es/development/comfy-router/models/kling/kling-4-0/code)

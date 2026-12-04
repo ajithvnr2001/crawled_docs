@@ -1,0 +1,311 @@
+---
+url: https://docs.comfy.org/de/tutorials/image/sensenova/sensenova-u1-6/
+title: SenseNova U1.6 in ComfyUI: Text zu Bild und Bildbearbeitung - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-12-04T15:45:42.643960+00:00
+---
+
+# SenseNova U1.6 in ComfyUI: Text zu Bild und Bildbearbeitung - ComfyUI
+
+> Source: https://docs.comfy.org/de/tutorials/image/sensenova/sensenova-u1-6/
+
+## Auf dieser Seite
+
+Nach oben
+
+  * Showcase
+    * Fotografie, Illustration und Poster
+  * Selbstkorrektur in der Praxis
+  * Text-zu-Bild-Workflow
+    * SenseNova U1.6: Text zu Bild
+    * Workflowdatei
+    * Modelle herunterladen
+    * Sampling-Einstellungen
+    * Tipps zum Prompting
+  * Bildbearbeitungs-Workflow
+    * SenseNova U1.6: Bildbearbeitung
+    * Workflow-Datei
+    * Modell-Download
+    * Sampling-Einstellungen
+    * Tipps zum Prompting
+    * Bearbeitung über mehrere Durchläufe
+  * Über den Prompt-Enhancer
+
+
+
+Sensenova
+
+# SenseNova U1.6 in ComfyUI: Text zu Bild und Bildbearbeitung
+
+Seite kopierenSeite kopieren
+
+SenseNova U1.6 in ComfyUI für Text zu Bild und referenzbasierte Bildbearbeitung: ein 8B-Multimodal-Backbone, 8-Schritt-Turbo oder 50-Schritt-Quality-Sampling.
+
+Seite kopierenSeite kopieren
+
+![SenseNova U1.6 Showcase: bewegungsunscharfes Porträt, gemalte Straße, illustriertes Poster, Makrofotografie, Charakterillustration](https://mintcdn.com/dripart/0MQZqNdYRIECbRVF/images/tutorial/image/sensenova/sensenova-u1-6/showcase-hero.webp?fit=max&auto=format&n=0MQZqNdYRIECbRVF&q=85&s=4a6ff8eeed454dc97fa18eb383115758) **SenseNova-U1.6** ist ein vereinheitlichtes multimodales Modell. Visuelles Verstehen und Bilderzeugung laufen in einem einzigen 8B-`mot`-Backbone, sodass dasselbe Modell einen Prompt oder ein Quellbild liest und das Ergebnis zurückgibt. Es zielt auf Arbeiten, bei denen Genauigkeit und Erscheinungsbild gleichermaßen zählen, darunter Porträts, Poster, Illustrationen und Infografiken. Zusätzlich führt es einen autonomen Selbstkorrektur-Durchlauf aus. Nachdem ein Ergebnis zurückgekommen ist, vergleicht das Modell seine eigene Ausgabe mit dem Prompt und generiert neu, wenn etwas nicht passt, und zwar bis zu 5 Durchläufe. **Highlights** :
+
+  * **Ein Backbone, zwei Richtungen** : Dasselbe 8B-`mot`-Modell übernimmt Interpretation und Rendering, sowohl für Text zu Bild als auch für Bearbeitungen, die von einem Quellbild gesteuert werden.
+  * **Autonome Selbstkorrektur** : Das Modell vergleicht seine eigene Ausgabe mit dem Prompt und generiert neu, bis zu 5 Durchläufe.
+  * **Zwei Sampling-Modi** : Turbo mit dem 8-Schritt-LoRA bei 8 Schritten und CFG 1.0 oder Quality ohne LoRA bei 50 Schritten und CFG 4.0.
+  * **Verfeinerte Ästhetik, ausdrucksstärkere Ergebnisse** : **10 % Verbesserung der gesamten ästhetischen Qualität gegenüber U1.5** in subjektiven Benutzerbewertungen, wobei ästhetische Reward-Modelle getrennt für Porträts und fotorealistische Szenen, für künstlerische Arbeiten und für Infografiken abgestimmt sind.
+  * **Autonome Reflexion** : Bei dichten Infografik-Aufgaben in UltraTextBench erzielt die Selbstkorrektur-Schleife eine **durchschnittliche relative Verbesserung von 7 % gegenüber einer Generierung mit einem einzigen Durchlauf**.
+  * **Optionaler PE-Prompt-Rewriter** : Ein Qwen Image 2.1 PE Text-Encoder erweitert einen kurzen Prompt zu einer vollständigen visuellen Beschreibung und füllt den exakten Text im Bild ein.
+
+**Offizielle Links** :
+
+  * [Hugging Face: Comfy-Org/SenseNova-U1](https://huggingface.co/Comfy-Org/SenseNova-U1) (Checkpoint und 8-Schritt-LoRA)
+  * [GitHub: OpenSenseNova/SenseNova-U1](https://github.com/OpenSenseNova/SenseNova-U1)
+  * [Hugging Face: sensenova/SenseNova-U1.6-8B-MoT](https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT) (offizielle Modellgewichte)
+  * [Hugging Face: sensenova/SenseNova-U1.6-8B-MoT-LoRAs](https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT-LoRAs) (offizieller 8-Schritt-LoRA)
+
+Beide Vorlagen erfordern ComfyUI 0.46.0 oder neuer.
+
+## Showcase
+
+Sechs offizielle Beispiele von SenseNova, die die kreativen Richtungen abdecken, auf die das Modell abzielt. Sie wurden vom SenseNova-Team veröffentlicht und nicht mit diesen Workflows erzeugt. Das Team positioniert das Modell gleichzeitig anhand von zwei Zielen, kreativem visuellem Ausdruck und nativer Selbstkorrektur, sodass Genauigkeit und Schönheit Hand in Hand gehen sollen.
+
+### Fotografie, Illustration und Poster
+
+![Lange Belichtungszeit: Das Motiv bleibt scharf, während die Menge vorbeizieht.](https://mintcdn.com/dripart/0MQZqNdYRIECbRVF/images/tutorial/image/sensenova/sensenova-u1-6/case-slow-shutter.webp?fit=max&auto=format&n=0MQZqNdYRIECbRVF&q=85&s=e3f928499b6cdfb6b866f3fbe5042c3b)
+
+Lange Belichtungszeit: Das Motiv bleibt scharf, während die Menge vorbeizieht.
+
+![High-Speed-Produktaufnahme: ein Glaskrug mitten in der Luft mit seiner Spritzwelle.](https://mintcdn.com/dripart/0MQZqNdYRIECbRVF/images/tutorial/image/sensenova/sensenova-u1-6/case-glass-mug.webp?fit=max&auto=format&n=0MQZqNdYRIECbRVF&q=85&s=6a5960442733eb4c41a825c47660f02d)
+
+High-Speed-Produktaufnahme: ein Glaskrug mitten in der Luft mit seiner Spritzwelle.
+
+![Illustration: ein Mädchen in Blau zwischen Blumen und Katzen.](https://mintcdn.com/dripart/0MQZqNdYRIECbRVF/images/tutorial/image/sensenova/sensenova-u1-6/case-blue-girl.webp?fit=max&auto=format&n=0MQZqNdYRIECbRVF&q=85&s=2c0eeb7171e1d772fbb8470a6e0f35a0)
+
+Illustration: ein Mädchen in Blau zwischen Blumen und Katzen.
+
+![Illustration: neblige Berge unter orangefarbenem Licht.](https://mintcdn.com/dripart/0MQZqNdYRIECbRVF/images/tutorial/image/sensenova/sensenova-u1-6/case-orange-mountains.webp?fit=max&auto=format&n=0MQZqNdYRIECbRVF&q=85&s=b83c457b55cb66443204095befbe1bd4)
+
+Illustration: neblige Berge unter orangefarbenem Licht.
+
+![Poster mit Überschriftentypografie: „Tasty ideas. Fresh design.“](https://mintcdn.com/dripart/0MQZqNdYRIECbRVF/images/tutorial/image/sensenova/sensenova-u1-6/case-tasty-ideas.webp?fit=max&auto=format&n=0MQZqNdYRIECbRVF&q=85&s=f11375c552eb2f3809903573d6fb9e8f)
+
+Poster mit Überschriftentypografie: „Tasty ideas. Fresh design.“
+
+![Poster: Y2K-Modefestival, Pixelblock-Typografie über einer flachen Studioszene.](https://mintcdn.com/dripart/0MQZqNdYRIECbRVF/images/tutorial/image/sensenova/sensenova-u1-6/case-y2k-poster.webp?fit=max&auto=format&n=0MQZqNdYRIECbRVF&q=85&s=04d9d37c49b5ae4f26df7e03be574460)
+
+Poster: Y2K-Modefestival, Pixelblock-Typografie über einer flachen Studioszene.
+
+## Selbstkorrektur in der Praxis
+
+Jedes Paar unten verwendet denselben Prompt und denselben Seed: einmal ein einzelner Durchlauf, dann die Schleife aus Generieren, Prüfen und Verfeinern. Das dritte Bild ist ein Detailausschnitt des Texts, den die Schleife korrigiert hat.
+
+![Rotes Haustier-Poster VOR](https://mintcdn.com/dripart/0MQZqNdYRIECbRVF/images/tutorial/image/sensenova/sensenova-u1-6/sc-dog-before.webp?fit=max&auto=format&n=0MQZqNdYRIECbRVF&q=85&s=cf19620f9370a12a275f5eefba2bf153)
+
+Rotes Haustier-Poster · VOR
+
+![Rotes Haustier-Poster NACH](https://mintcdn.com/dripart/0MQZqNdYRIECbRVF/images/tutorial/image/sensenova/sensenova-u1-6/sc-dog-after.webp?fit=max&auto=format&n=0MQZqNdYRIECbRVF&q=85&s=4d5965dd66c9f0cfa39ba30cbbdc6005)
+
+Rotes Haustier-Poster · NACH
+
+![Rotes Haustier-Poster Detailvergleich](https://mintcdn.com/dripart/0MQZqNdYRIECbRVF/images/tutorial/image/sensenova/sensenova-u1-6/sc-dog-detail.webp?fit=max&auto=format&n=0MQZqNdYRIECbRVF&q=85&s=5a5e91bac9dd061fde4df0479cb0eefe)
+
+Rotes Haustier-Poster · Detailvergleich
+
+![Getränkeposter der Showa-Ära VOR](https://mintcdn.com/dripart/0MQZqNdYRIECbRVF/images/tutorial/image/sensenova/sensenova-u1-6/sc-showa-before.webp?fit=max&auto=format&n=0MQZqNdYRIECbRVF&q=85&s=618dbcc6375f447473d77d0634b3f5a6)
+
+Getränkeposter der Showa-Ära · VOR
+
+![Getränkeposter der Showa-Ära NACH](https://mintcdn.com/dripart/0MQZqNdYRIECbRVF/images/tutorial/image/sensenova/sensenova-u1-6/sc-showa-after.webp?fit=max&auto=format&n=0MQZqNdYRIECbRVF&q=85&s=dd85dad132bb973158f18b158bb6dcc7)
+
+Getränkeposter der Showa-Ära · NACH
+
+![Getränkeposter der Showa-Ära Detailvergleich](https://mintcdn.com/dripart/0MQZqNdYRIECbRVF/images/tutorial/image/sensenova/sensenova-u1-6/sc-showa-detail.webp?fit=max&auto=format&n=0MQZqNdYRIECbRVF&q=85&s=df3fbcfda4dda66ccdf0cccfc1f9955c)
+
+Getränkeposter der Showa-Ära · Detailvergleich
+
+## Text-zu-Bild-Workflow
+
+  * Lokale Nutzer
+
+  * Cloud-Nutzer
+
+
+
+
+Stellen Sie sicher, dass Ihr ComfyUI aktualisiert ist.
+
+  * [ComfyUI herunterladen](https://www.comfy.org/download)
+  * [Aktualisierungsleitfaden](https://docs.comfy.org/de/installation/update_comfyui)
+
+Die Workflows in dieser Anleitung finden Sie in den [Workflow-Vorlagen](https://docs.comfy.org/de/interface/features/template). Wenn Sie sie nicht in den Vorlagen finden, ist Ihr ComfyUI möglicherweise veraltet.Wenn beim Laden eines Workflows Nodes fehlen, kommen folgende Ursachen infrage:
+
+  1. Sie verwenden nicht die neueste ComfyUI-Version (Nightly-Version)
+  2. Einige Nodes konnten beim Start nicht importiert werden
+
+
+
+  * [Cloud](https://cloud.comfy.org) wird nach der Veröffentlichung der stabilen ComfyUI-Version aktualisiert.
+
+Wenn Sie also in diesem Dokument einen fehlenden Core-Node finden, kann das daran liegen, dass die neuen Core-Nodes noch nicht in der neuesten stabilen Version veröffentlicht wurden. Bitte warten Sie auf die nächste stabile Version.
+
+### SenseNova U1.6: Text zu Bild
+
+Verwandeln Sie eine beschriebene Szene in ein fertiges Bild. Das Modell liest den Prompt, ergänzt die visuellen Details und gibt ein Bild mit 4 Megapixeln im von Ihnen gewählten Seitenverhältnis zurück. ![Vorschau des Text-zu-Bild-Workflows für SenseNova U1.6](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/image_sensenova_u16_t2i-1.webp)
+
+## Auf Comfy Cloud ausführen
+
+In Comfy Cloud öffnen
+
+## Workflow herunterladen
+
+Laden Sie die JSON-Datei herunter oder suchen Sie in der Vorlagenbibliothek nach „SenseNova U1.6: Text to Image“
+
+**Beispielausgabe** ![Beispielausgabe des Text-zu-Bild-Workflows für SenseNova U1.6](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/image_sensenova_u16_t2i.png)
+
+#### Workflowdatei
+
+Nach dem Aktualisieren von ComfyUI finden Sie die Vorlage in der Vorlagenbibliothek, oder ziehen Sie die oben gezeigte Vorschau in ComfyUI, um sie zu laden. Der Workflow umfasst zwei Pipelines:
+
+  * **Basis-Pipeline** : ein einzelner Generierungsdurchlauf für Porträts, Fotografie, Poster und allgemeine Illustration.
+  * **Selbstkorrektur-Pipeline** : Generieren, Prüfen und Verfeinern mit bis zu 5 Durchläufen, danach Dekodieren. Am besten für Infografiken, dichten Text, Diagramme und Schritt-für-Schritt-Diagramme.
+
+Über Schalter auf dem Canvas wählen Sie die Pipeline, die Turbo-LoRA sowie die Schritt- und CFG-Werte aus.
+
+#### Modelle herunterladen
+
+**Checkpoint**
+
+  * [sensenova_u1.6_8b_mot_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/SenseNova-U1/resolve/main/checkpoints/sensenova_u1.6_8b_mot_int8_convrot.safetensors)
+
+**LoRA (Turbo-Modus)**
+
+  * [sensenova_u1.6_8b_mot_8step_lora_bf16.safetensors](https://huggingface.co/Comfy-Org/SenseNova-U1/resolve/main/loras/sensenova_u1.6_8b_mot_8step_lora_bf16.safetensors)
+
+**Text-Encoder (optionales PE)**
+
+  * [qwen3.5_9b_qwen_image_2.1_pe_t2i.int8_convrot.safetensors](https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/text_encoders/qwen3.5_9b_qwen_image_2.1_pe_t2i.int8_convrot.safetensors) (8.82 GB)
+
+**Speicherort der Modelle**
+    
+    
+    📂 ComfyUI/
+    ├── 📂 models/
+    │   ├── 📂 checkpoints/
+    │   │   └── sensenova_u1.6_8b_mot_int8_convrot.safetensors
+    │   ├── 📂 loras/
+    │   │   └── sensenova_u1.6_8b_mot_8step_lora_bf16.safetensors
+    │   └── 📂 text_encoders/
+    │       └── qwen3.5_9b_qwen_image_2.1_pe_t2i.int8_convrot.safetensors
+    
+
+#### Sampling-Einstellungen
+
+Modus| Schritte| CFG  
+---|---|---  
+**Turbo** (8-Step-LoRA)| 8| 1.0  
+**Quality** (ohne LoRA)| 50| 4.0  
+  
+  * **Turbo Mode?** lädt die 8-Step-LoRA oder überspringt sie. Lassen Sie sie aktiviert, während Sie iterieren, und deaktivieren Sie sie für maximale Texttreue und feinste Details.
+  * **Self-Correction** fügt die Schleife aus Generieren, Prüfen und Verfeinern hinzu. Aktivieren Sie sie für textlastige Layouts und deaktivieren Sie sie für schlichte Porträts, da jeder Durchlauf ein weiterer Sampling-Lauf ist.
+  * **Enable PE** fügt den oben beschriebenen Prompt-Umschreiber hinzu.
+  * **Auflösung** legt ein Gesamtbudget in Megapixeln fest, mit Voreinstellungen von 1:1 bis 21:9. Die Voreinstellung ist 4:3 (Standard) bei 4 Megapixeln, also 2368 × 1760.
+
+
+
+#### Tipps zum Prompting
+
+  * Setzen Sie jedes Wort in Anführungszeichen, das im Bild erscheinen muss. In Anführungszeichen gesetzter Text wird wörtlich wiedergegeben, und Text ohne Anführungszeichen ist die Fehlerquelle.
+  * Bei deaktiviertem PE schreiben Sie die vollständige visuelle Beschreibung selbst. Eine einzeilige Anfrage schöpft die Stärken des Modells bei Typografie und Layout nicht aus.
+
+
+
+## Bildbearbeitungs-Workflow
+
+### SenseNova U1.6: Bildbearbeitung
+
+Bearbeiten Sie ein Foto, indem Sie es als Referenz anhängen und die gewünschte Änderung beschreiben. Dasselbe 8B-Backbone liest die Quelle, arbeitet sie um und gibt die Bearbeitung in der Auflösung und im Seitenverhältnis der Quelle zurück. ![Vorschau des SenseNova U1.6 Image-Edit-Workflows](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/image_sensenova_u16_image_edit-1.webp)
+
+## Auf Comfy Cloud ausführen
+
+In Comfy Cloud öffnen
+
+## Workflow herunterladen
+
+Laden Sie die JSON herunter oder suchen Sie in der Vorlagenbibliothek nach „SenseNova U1.6: Image Edit“
+
+**Eingabematerialien** Laden Sie diese Datei in den passenden `LoadImage`-Node hoch:
+
+## sensenova_u16_edit_women_in_car.png
+
+`LoadImage` Node 79 · `sensenova_u16_edit_women_in_car.png`
+
+![sensenova_u16_edit_women_in_car.png](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/input/sensenova_u16_edit_women_in_car.png)
+
+**Beispielausgabe**
+
+![Eingabebild](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/input/sensenova_u16_edit_women_in_car.png)![Beispielausgabe des SenseNova U1.6 Image Edit](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/image_sensenova_u16_image_edit.png)
+
+#### Workflow-Datei
+
+Nachdem Sie ComfyUI aktualisiert haben, finden Sie die Vorlage in der Vorlagenbibliothek, oder ziehen Sie die Vorschau oben in ComfyUI, um sie zu laden. Das Quellbild wird auf 4 Megapixel skaliert, den Bereich, mit dem das Modell trainiert wurde, und anschließend auf ein Vielfaches von 32 aufgefüllt. Die Ausgabe folgt der Auflösung und dem Seitenverhältnis der Quelle, sodass die Bearbeitung die ursprüngliche Bildkomposition beibehält. Das Modell akzeptiert bis zu 5 Referenzbilder. Der sinnvolle Bereich liegt bei 1 bis 4 Referenzen, und jede einzelne kostet Vision-Tokens und Speicher. `ImageCompare` zeigt Quelle und Ergebnis nebeneinander.
+
+#### Modell-Download
+
+**Checkpoint**
+
+  * [sensenova_u1.6_8b_mot_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/SenseNova-U1/resolve/main/checkpoints/sensenova_u1.6_8b_mot_int8_convrot.safetensors)
+
+**LoRA (Turbo-Modus)**
+
+  * [sensenova_u1.6_8b_mot_8step_lora_bf16.safetensors](https://huggingface.co/Comfy-Org/SenseNova-U1/resolve/main/loras/sensenova_u1.6_8b_mot_8step_lora_bf16.safetensors)
+
+**Text-Encoder (optionales PE, Image Edit)**
+
+  * [qwen3.5_9b_qwen_image_2.1_pe_i2i.int8_convrot.safetensors](https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/text_encoders/qwen3.5_9b_qwen_image_2.1_pe_i2i.int8_convrot.safetensors) (8.82 GB)
+
+**Speicherort der Modelle**
+    
+    
+    📂 ComfyUI/
+    ├── 📂 models/
+    │   ├── 📂 checkpoints/
+    │   │   └── sensenova_u1.6_8b_mot_int8_convrot.safetensors
+    │   ├── 📂 loras/
+    │   │   └── sensenova_u1.6_8b_mot_8step_lora_bf16.safetensors
+    │   └── 📂 text_encoders/
+    │       └── qwen3.5_9b_qwen_image_2.1_pe_i2i.int8_convrot.safetensors
+    
+
+#### Sampling-Einstellungen
+
+Modus| Schritte| CFG  
+---|---|---  
+**Turbo** (8-Schritt-LoRA)| 8| 1.0  
+**Quality** (ohne LoRA)| 50| 4.0  
+  
+  * **Turbo Mode?** lädt die 8-Schritt-LoRA oder überspringt sie. Lassen Sie sie beim Iterieren aktiv und schalten Sie sie für maximale Texttreue und feine Details aus.
+  * **Self-Correction** ergänzt die Schleife aus Bearbeiten, Prüfen und Verfeinern, die sich besonders auszahlt, wenn das Layout Text enthält.
+  * **Enable PE** liest das Quellbild zusammen mit Ihrer Anweisung und erweitert beides zu einem vollständigen Bearbeitungs-Prompt.
+  * **Reference images** bestimmen die Bildkomposition. Die Ausgabegröße folgt der Quelle, daher sollten Sie die Referenz vor dem Einreihen in die Warteschlange zuschneiden oder in der Größe ändern, wenn Sie eine andere Form benötigen.
+
+
+
+#### Tipps zum Prompting
+
+  * Geben Sie an, was geändert werden soll, und listen Sie auf, was unverändert bleiben muss. Identität, Bildkomposition, Beleuchtung und Hintergrund sind die Details, die Sie nennen sollten.
+  * Setzen Sie jedes Wort in Anführungszeichen, das im bearbeiteten Bild erscheinen muss. Text in Anführungszeichen wird wörtlich wiedergegeben.
+  * Bei deaktiviertem PE schreiben Sie die vollständige Bearbeitungsanweisung selbst, einschließlich der Änderung und der Liste des zu Erhaltenden.
+
+
+
+#### Bearbeitung über mehrere Durchläufe
+
+Diese Version enthält keine Bearbeitung über mehrere Durchläufe. Jeder Durchlauf ist eine einzelne Anweisung, die auf das von Ihnen geladene Referenzbild angewendet wird, und das Modell führt zwischen den Durchläufen keinen Gesprächsverlauf mit. Eine LoRA oder eine eigene Verzweigung für die Bearbeitung über mehrere Durchläufe könnte folgen. Verketten Sie die Bearbeitungen vorerst selbst: Speichern Sie das Ergebnis, laden Sie es als nächste Referenz und beschreiben Sie die nächste Änderung.
+
+## Über den Prompt-Enhancer
+
+SenseNova U1.6 bringt kein eigenes dediziertes Prompt-Enhancer-Modell mit. Beide Vorlagen laden optional den **Qwen Image 2.1** -PE-Textencoder: `qwen3.5_9b_qwen_image_2.1_pe_t2i` für Text zu Bild, `..._pe_i2i` für Bildbearbeitung. Dieser schreibt einen kurzen Prompt in eine vollständige visuelle Beschreibung um und ergänzt den exakten Bildtext. Schalten Sie **Enable PE** aus, um stattdessen mit Ihrem unveränderten Prompt zu arbeiten.
+
+War diese Seite hilfreich?
+
+JaNein
+
+[Änderungen vorschlagen](https://github.com/comfy-org/docs/edit/main/de/tutorials/image/sensenova/sensenova-u1-6.mdx)[Problem melden](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/de/tutorials/image/sensenova/sensenova-u1-6)
+
+[Qwen-Image-Layered](https://docs.comfy.org/de/tutorials/image/qwen/qwen-image-layered)[Z-Image](https://docs.comfy.org/de/tutorials/image/z-image/z-image)

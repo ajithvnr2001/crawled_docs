@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/registry/api-reference/registry/retrieve-a-specific-version-of-a-node/
 title: Retrieve a specific version of a node - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-02T04:06:59.024698+00:00
+fetched_at: 2026-12-04T15:47:30.954905+00:00
 ---
 
 # Retrieve a specific version of a node - ComfyUI
@@ -153,7 +153,7 @@ cURL
       "message": "<string>"
     }
 
-Registry
+Registry API Reference
 
 # Retrieve a specific version of a node
 
@@ -461,4 +461,4 @@ SíNo
 
 [Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/registry/api-reference/registry/retrieve-a-specific-version-of-a-node.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/registry/api-reference/registry/retrieve-a-specific-version-of-a-node)
 
-[List all versions of a node](https://docs.comfy.org/es/registry/api-reference/registry/list-all-versions-of-a-node)[list comfy-nodes for node version](https://docs.comfy.org/es/registry/api-reference/registry/list-comfy-nodes-for-node-version)
+[List all versions of a node](https://docs.comfy.org/es/registry/api-reference/registry/list-all-versions-of-a-node)[Retrieve multiple node versions in a single request](https://docs.comfy.org/es/registry/api-reference/registry/retrieve-multiple-node-versions-in-a-single-request)

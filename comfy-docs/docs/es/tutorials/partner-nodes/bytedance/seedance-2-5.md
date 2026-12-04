@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/tutorials/partner-nodes/bytedance/seedance-2-5/
 title: Seedance 2.5: generaci\u00f3n de video con IA y audio - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-16T16:52:03.881914+00:00
+fetched_at: 2026-12-04T15:47:25.441565+00:00
 ---
 
 # Seedance 2.5: generación de video con IA y audio - ComfyUI
@@ -20,6 +20,7 @@ Volver arriba
     * Imagen a video (I2V)
     * Primer y último fotograma a video (FLF2V)
     * Referencia a video (R2V)
+    * Blocaje 3D a video
     * Editar video
     * Flash: 480p y 720p más rápidos
     * Modo borrador (vista previa en 480p y luego final en 1080p o 4K)
@@ -44,6 +45,7 @@ Seedance 2.5 es el modelo de creación de video de nueva generación de ByteDanc
   * **Generación de 30 segundos** : produce clips de audio y video de alta calidad de 30 segundos en una sola pasada, con extensión en varias rondas
   * **Sincronización de audio y video** : genera el video y el audio juntos, incluidos los diálogos y el habla con sincronización labial
   * **Referencia multimodal totalmente mejorada** : acepta hasta 30 imágenes de referencia, 10 clips de video y 10 clips de audio para controlar la consistencia de los personajes, el estilo visual y el ritmo del movimiento
+  * **Control por blocaje 3D** : un previz 3D en gris fija el recorrido de cámara, el bloqueo y el orden de planos, mientras las imágenes de referencia definen el reparto y la localización
   * **Edición precisa** : ofrece control a nivel de marca de tiempo para editar puntos concretos del video y del audio, además de edición con pantalla verde y edición basada en referencias
   * **Extensión en varias rondas** : extiende los clips para crear contenido de varios minutos con un lenguaje audiovisual consistente
   * **Casos de uso versátiles** : ideal para películas de marca, series por episodios, contenido de comercio electrónico, presentaciones de productos y series cortas centradas en personajes
@@ -140,6 +142,23 @@ Prueba el flujo de trabajo Referencia a video al instante en Comfy Cloud.
 
 Descarga el JSON del flujo de trabajo.
 
+### Blocaje 3D a video
+
+Entrega un blocaje 3D en gris y el modelo conserva ese movimiento de cámara, el bloqueo y el ritmo, mientras las imágenes de referencia definen el reparto y el decorado. Un blocaje suele salir de Blender, Cinema 4D, Maya o Unreal: una escena de pocos polígonos renderizada como un pase gris, sin texturas y con luz uniforme. Fija lo que un prompt no puede precisar: el recorrido de cámara y la altura de la lente, cómo entran los personajes en cuadro y lo cruzan, y cuánto dura cada beat. Seedance 2.5 lo toma como referencia para cámara, bloqueo, orden de planos y duración, y renderiza el metraje final alrededor de él. Eso convierte la escena 3D en el lugar donde diriges el plano: mueve un personaje o una clave de cámara en el layout y la siguiente generación lo sigue, sin reescribir la descripción del plano. Un mismo blocaje también puede contener varios planos y sus cortes, así que una sola generación puede volver como una secuencia ya montada. El prompt tiene que seguir coincidiendo con el layout: si un cambio contradice una frase del prompt, por ejemplo un personaje que ahora camina donde el prompt dice que se queda quieto, cambia también esa frase. Los flujos de trabajo de la comunidad lo usan para:
+
+  * **Del previz al plano final** : blocaje de un layout aproximado y después el plano terminado con el reparto y el decorado reales a partir de imágenes de referencia
+  * **Réplica de cámara** : montar una vez un movimiento de cámara aprobado y meter dentro personajes y localizaciones nuevos
+  * **Acción y coreografía** : resolver peleas, baile, acrobacias y movimiento de extras en 3D, donde el tiempo es exacto
+  * **Secuencias de varios planos** : blocaje del montaje primero y después los planos en una sola pasada, para conservar el ritmo y la continuidad
+
+![Vista previa del flujo Blocaje 3D a video de Seedance 2.5](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_seedance2_5_blockout_to_video-1.webp)
+
+## Descargar el flujo Blocaje 3D a video
+
+Descargar el JSON del flujo.
+
+Conecta el blocaje a `video_1` y una imagen por personaje, objeto o localización a `image_1`, `image_2`, etc. Nombra el papel de cada referencia en las primeras líneas del prompt y ajusta la duración a la del blocaje, de 4 a 30 segundos. Mantén `auto_downscale` activo si el vídeo de referencia supera el presupuesto de píxeles de la resolución elegida. Mantén el pase sin texturas y con luz uniforme para que el modelo lo lea como estructura y no como la imagen final. Deja el tiempo en manos del blocaje: descripciones de planos adicionales o marcas de tiempo repetidas en el prompt compiten con él.
+
 ### Editar video
 
 Edita clips de video existentes describiendo los cambios en lenguaje natural. Reemplaza objetos, intercambia fondos, cambia escenas o transfiere estilos mientras conservas la composición y el movimiento originales. También puedes extender un clip existente hacia adelante o hacia atrás. Conecta el clip como video de referencia, define la opción **task_type** en **extend** y describe la continuación en el prompt, por ejemplo “extend forward”, “extend backward” o “continue”. La salida contiene únicamente el segmento recién generado con la duración que definas, y su relación de aspecto sigue la del clip de origen. ![Vista previa del flujo de trabajo Video Editing de Seedance 2.5](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_seedance2_5_video_editing-1.webp)
@@ -185,4 +204,4 @@ SíNo
 
 [Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/tutorials/partner-nodes/bytedance/seedance-2-5.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/tutorials/partner-nodes/bytedance/seedance-2-5)
 
-[Flux Video Upscale](https://docs.comfy.org/es/tutorials/partner-nodes/black-forest-labs/flux-video-upscale)[Seedance 2.5 Draft](https://docs.comfy.org/es/tutorials/partner-nodes/bytedance/seedance-2-5-draft)
+[OmniHuman 2.0](https://docs.comfy.org/es/tutorials/partner-nodes/bytedance/omnihuman-2-0)[Seedance 2.5 Draft](https://docs.comfy.org/es/tutorials/partner-nodes/bytedance/seedance-2-5-draft)

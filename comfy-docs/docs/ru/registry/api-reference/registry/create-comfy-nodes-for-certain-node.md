@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/registry/api-reference/registry/create-comfy-nodes-for-certain-node/
 title: create comfy-nodes for certain node - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:17.426093+00:00
+fetched_at: 2026-12-04T15:47:27.558345+00:00
 ---
 
 # create comfy-nodes for certain node - ComfyUI
@@ -204,7 +204,7 @@ cURL
       "message": "<string>"
     }
 
-Registry
+Справочник API реестра
 
 # create comfy-nodes for certain node
 
@@ -485,4 +485,4 @@ Comy Nodes created successfully
 
 [Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/registry/api-reference/registry/create-comfy-nodes-for-certain-node.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/registry/api-reference/registry/create-comfy-nodes-for-certain-node)
 
-[list comfy-nodes for node version](https://docs.comfy.org/ru/registry/api-reference/registry/list-comfy-nodes-for-node-version)[get specify comfy-node based on its id](https://docs.comfy.org/ru/registry/api-reference/registry/get-specify-comfy-node-based-on-its-id)
+[Retrieve a node by ComfyUI node name](https://docs.comfy.org/ru/registry/api-reference/registry/retrieve-a-node-by-comfyui-node-name)[list comfy-nodes for node version](https://docs.comfy.org/ru/registry/api-reference/registry/list-comfy-nodes-for-node-version)

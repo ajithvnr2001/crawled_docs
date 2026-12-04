@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/registry/api-reference/registry/list-comfy-nodes-for-node-version/
 title: list comfy-nodes for node version - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:19.794690+00:00
+fetched_at: 2026-12-04T15:47:27.314916+00:00
 ---
 
 # list comfy-nodes for node version - ComfyUI
@@ -150,7 +150,7 @@ cURL
       "message": "<string>"
     }
 
-Registry
+Справочник API реестра
 
 # list comfy-nodes for node version
 
@@ -381,4 +381,4 @@ integer
 
 [Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/registry/api-reference/registry/list-comfy-nodes-for-node-version.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/registry/api-reference/registry/list-comfy-nodes-for-node-version)
 
-[Retrieve a specific version of a node](https://docs.comfy.org/ru/registry/api-reference/registry/retrieve-a-specific-version-of-a-node)[create comfy-nodes for certain node](https://docs.comfy.org/ru/registry/api-reference/registry/create-comfy-nodes-for-certain-node)
+[create comfy-nodes for certain node](https://docs.comfy.org/ru/registry/api-reference/registry/create-comfy-nodes-for-certain-node)[get specify comfy-node based on its id](https://docs.comfy.org/ru/registry/api-reference/registry/get-specify-comfy-node-based-on-its-id)

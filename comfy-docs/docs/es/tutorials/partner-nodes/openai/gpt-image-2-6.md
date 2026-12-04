@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/tutorials/partner-nodes/openai/gpt-image-2-6/
 title: OpenAI GPT Image 2.6: flujos de trabajo Flare y Sunburst - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-07T13:48:28.253954+00:00
+fetched_at: 2026-12-04T15:47:25.660939+00:00
 ---
 
 # OpenAI GPT Image 2.6: flujos de trabajo Flare y Sunburst - ComfyUI
@@ -19,6 +19,8 @@ Volver arriba
   * GPT Image 2.6 Flare: edición de imagen
   * GPT Image 2.6 Sunburst: Texto a imagen
   * GPT Image 2.6 Sunburst: edición de imagen
+  * GPT Image 2.6 GIF: salida animada
+  * GPT Image 2.6 SVG: salida vectorial
 
 
 
@@ -28,7 +30,7 @@ OpenAI
 
 Copiar páginaCopiar página
 
-Genera y edita imágenes con los nodos asociados OpenAI GPT Image 2.6 Flare y Sunburst: borradores rápidos y cuatro plantillas de flujo de trabajo.
+Nodos GPT Image 2.6 Flare y Sunburst en ComfyUI: borradores rápidos, render detallado y seis plantillas, incluidas GIF y SVG.
 
 Copiar páginaCopiar página
 
@@ -37,7 +39,7 @@ GPT Image 2.6 es la familia de modelos de imagen de OpenAI, disponible en ComfyU
   * **Flare** (`gpt-image-2.6-flare`): devuelve un borrador en segundos y mantiene la composición sobre carteles densos y fotos de producto. Úsala para primeras pasadas de concepto, mood boards y borradores con mucha tipografía
   * **Sunburst** (`gpt-image-2.6-sunburst`): invierte su presupuesto de render en textura fina, tipografía pequeña y materiales, y mantiene sujetos e iluminación consistentes entre pasadas. Úsala para visuales finalizados y composiciones densas donde el detalle tiene que resistir
 
-Ambas variantes hacen texto a imagen y edición de imagen, con hasta 16 imágenes de referencia, una máscara opcional para relleno inteligente, niveles de calidad de `low` a `max` y un control de `complexity` que define cuánto planifica la imagen el modelo antes de renderizar. El nodo también sigue ofreciendo GPT Image 2.5, GPT Image 2 y GPT Image 1.5.
+Ambas variantes hacen texto a imagen y edición de imagen, con hasta 16 imágenes de referencia, una capa de anotación opcional para ediciones locales, niveles de calidad de `low` a `max` y un control de `complexity` que define cuánto planifica la imagen el modelo antes de renderizar. El nodo devuelve una imagen por ejecución. El nodo **OpenAI GPT Image** ofrece las mismas variantes 2.6 y 2.5 con `n` hasta 8 e inpainting con máscara, y es donde se selecciona GPT Image 2.
 
 Para usar los Nodos asociados, debes asegurarte de haber iniciado sesión correctamente y de estar utilizando un entorno de red permitido. Consulta la sección [Descripción general de los Nodos asociados](https://docs.comfy.org/es/tutorials/partner-nodes/overview) de la documentación para conocer los requisitos específicos de uso de los Nodos asociados.
 
@@ -64,24 +66,16 @@ Los flujos de trabajo de esta guía se encuentran en las [Plantillas de flujos d
 
 Por lo tanto, si notas que falta algún nodo central en este documento, puede deberse a que los nuevos nodos centrales aún no se han publicado en la última versión estable. Espera al próximo lanzamiento estable.
 
-## 
+## Primeros pasos
 
-​
-
-Primeros pasos
-
-  1. Actualiza ComfyUI a 0.44.1 o una versión posterior
+  1. Actualiza ComfyUI a una compilación nocturna posterior a 0.44.2. La capa de anotación y los nodos GIF y SVG no están en 0.44.2 ni en compilaciones anteriores; en Desktop, cambia el canal de actualización a **Latest on GitHub**
   2. En la Biblioteca de nodos, busca **OpenAI GPT Image 2.6** y agrega el nodo
   3. Establece `model` en `gpt-image-2.6-flare` o `gpt-image-2.6-sunburst`
-  4. Conecta la salida de imagen del nodo a un nodo Guardar Imagen, o abre una de las cuatro plantillas que aparecen a continuación
+  4. Conecta la salida de imagen del nodo a un nodo Guardar Imagen, o abre una de las seis plantillas que aparecen a continuación
 
 
 
-## 
-
-​
-
-Configuraciones del nodo
+## Configuraciones del nodo
 
   * **modelo** : `gpt-image-2.6-flare` para iterar rápido, `gpt-image-2.6-sunburst` para renders que priorizan el detalle
   * **prompt** : qué generar, o la instrucción de edición cuando hay imágenes de referencia conectadas
@@ -91,19 +85,18 @@ Configuraciones del nodo
   * **calidad** : `low`, `medium`, `high`, `xhigh` o `max`. Afecta el costo y el tiempo de generación
   * **complejidad** : `low`, `medium` o `high` (predeterminado). Cuánto planifica el modelo la imagen antes de renderizarla
   * **imágenes** : imágenes de referencia opcionales para edición, hasta 16
-  * **máscara** : máscara opcional para relleno inteligente, las áreas blancas se reemplazan. Requiere exactamente una imagen de referencia
-  * **n** : cuántas imágenes generar, de 1 a 8
+  * **markup / markup_alpha** : capa de anotación opcional para ediciones locales. Conecta a `markup` una imagen dibujada sobre la primera imagen de referencia y a `markup_alpha` una máscara donde el blanco marca los píxeles de la anotación, no toda el área que quieres editar. Conecta las dos o ninguna, y ambas deben tener el mismo tamaño que la imagen de referencia. La salida de máscara del nodo Painter sirve directamente en `markup_alpha`; una máscara de Load Image necesita Invert Mask antes
   * **semilla** : se conserva por compatibilidad con la API, el backend todavía no la usa
 
 Flare es la forma más económica de encontrar un prompt que funcione. Ejecútalo con calidad `low` o `medium` hasta que la composición quede bien y, después, vuelve a ejecutar el prompt ganador en Sunburst para obtener la imagen final.
 
-## 
-
-​
-
-GPT Image 2.6 Flare: Texto a imagen
+## GPT Image 2.6 Flare: Texto a imagen
 
 Genera un póster a partir de un prompt de texto. La plantilla pide texto renderizado y una composición densa, y ahí es donde importa la velocidad de Flare: puedes iterar sobre el texto sin pagar por la calidad final en cada intento.
+
+## Ejecutar en Comfy Cloud
+
+Abrir en Comfy Cloud
 
 ## Descargar flujo de trabajo
 
@@ -111,13 +104,13 @@ Descarga el JSON o busca “GPT Image 2.6 Flare” en la Biblioteca de plantilla
 
 ![Vista previa del flujo de trabajo GPT Image 2.6 Flare Texto a imagen](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_openai_gpt_image_26_flare_t2i-1.webp)
 
-## 
-
-​
-
-GPT Image 2.6 Flare: edición de imagen
+## GPT Image 2.6 Flare: edición de imagen
 
 Cambia un solo detalle de una foto y deja el resto intacto: conserva el rostro, la pose, el encuadre y la iluminación, y luego cambia la ropa, el cabello o un solo objeto.
+
+## Ejecutar en Comfy Cloud
+
+Abrir en Comfy Cloud
 
 ## Descargar flujo de trabajo
 
@@ -129,13 +122,13 @@ Descarga el JSON o busca “GPT Image 2.6 Flare” en la Biblioteca de plantilla
 
 La imagen de entrada de ejemplo, o usa la tuya
 
-## 
-
-​
-
-GPT Image 2.6 Sunburst: Texto a imagen
+## GPT Image 2.6 Sunburst: Texto a imagen
 
 Genera un póster terminado con tipografía renderizada y textura fina. El prompt de la plantilla describe una capa a la vez: escena, sujeto, tipografía, pequeños elementos gráficos y, por último, la paleta y el estilo de renderizado.
+
+## Ejecutar en Comfy Cloud
+
+Abrir en Comfy Cloud
 
 ## Descargar flujo de trabajo
 
@@ -143,13 +136,13 @@ Descarga el JSON o busca “GPT Image 2.6 Sunburst” en la Biblioteca de planti
 
 ![Vista previa del flujo de trabajo GPT Image 2.6 Sunburst Texto a imagen](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_openai_gpt_image_26_sunburst_t2i-1.webp)
 
-## 
-
-​
-
-GPT Image 2.6 Sunburst: edición de imagen
+## GPT Image 2.6 Sunburst: edición de imagen
 
 Edita una foto manteniendo idénticos el ángulo de cámara, el encuadre, la posición del sujeto y la luz. Sunburst renderiza texturas finas y letras pequeñas, así que los pósteres y las escenas densas se mantienen bien en la segunda o tercera pasada.
+
+## Ejecutar en Comfy Cloud
+
+Abrir en Comfy Cloud
 
 ## Descargar flujo de trabajo
 
@@ -161,10 +154,48 @@ Descarga el JSON o busca “GPT Image 2.6 Sunburst” en la Biblioteca de planti
 
 La imagen de entrada del ejemplo, o usa la tuya
 
+## GPT Image 2.6 GIF: salida animada
+
+El nodo **OpenAI GPT Image 2.6 GIF** genera un GIF animado a partir de un prompt y devuelve sus cuadros y la frecuencia de cuadros. Conecta `frames` y `fps` a **Save Animated WEBP** , **Save Animated PNG** o **Save WEBM** para escribir el archivo.
+
+  * **model** : `gpt-image-2.6-flare` o `gpt-image-2.6-sunburst`
+  * **size** : 12 tamaños de cuadro desde `384x384` hasta `1280x720` o `720x1280`, `512x512` por defecto. Los cuadros más grandes solo admiten menos cuadros
+  * **frame_count** : de 2 a 16 cuadros, 9 por defecto. Los cuadros se facturan por tramos: 2-8, 9, 10-12, 13-16
+  * **frame_duration_ms** : cuánto tiempo permanece cada cuadro en pantalla, de 20 a 2000 ms, 200 por defecto. `fps` se deriva de este valor, así que 200 ms dan 5 fps
+  * **background** : `opaque` o `transparent`. La transparencia se conserva en Save Animated WEBP, Save Animated PNG y Save WEBM con vp9
+  * **quality** y **complexity** : la calidad de cada cuadro y cuánto planifica el modelo la animación
+  * **seed** : controla si el nodo se vuelve a ejecutar; los resultados no son deterministas independientemente de la semilla
+
+![Vista previa del flujo de trabajo del GIF animado de GPT Image 2.6 Flare](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_openai_gpt_image_26_flare_gif-1.webp)
+
+## Descargar flujo de trabajo
+
+Descarga el JSON o busca “GPT Image 2.6 Flare: Animated GIF Loop” en Template Library
+
+La plantilla pide un bucle de sticker plano y guarda el resultado como WebP animado, ya que ComfyUI core no incluye un codificador GIF. Pide el movimiento en el prompt: un bucle de 9 cuadros a 200 ms se reproduce a 5 fps.
+
+## GPT Image 2.6 SVG: salida vectorial
+
+El nodo **OpenAI GPT Image 2.6 SVG** genera un SVG editable a partir de un prompt. El resultado es marcado vectorial, así que las formas y el texto siguen siendo editables en un editor vectorial. Conecta su salida `svg` a **Save SVG** para escribir el archivo `.svg`.
+
+  * **model** : `gpt-image-2.6-flare` o `gpt-image-2.6-sunburst`
+  * **size** : `1024x1024`, `1024x1536` o `1536x1024`
+  * **background** : `auto`, `opaque` o `transparent`
+  * **quality** y **complexity** : calidad de la imagen de referencia a partir de la cual se dibuja el SVG y cuánto la planifica el modelo
+  * **seed** : controla si el nodo se vuelve a ejecutar; los resultados no son deterministas independientemente de la semilla
+
+![Vista previa del flujo de trabajo GPT Image 2.6 Sunburst con SVG vectorial](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_openai_gpt_image_26_sunburst_svg-1.webp)
+
+## Descargar flujo de trabajo
+
+Descarga el JSON o busca “GPT Image 2.6 Sunburst: Vector SVG” en la Biblioteca de plantillas
+
+La plantilla pide una paleta hex explícita y un solo grosor de trazo marcado, que es lo que mantiene las formas cerradas. El arte con letras todavía no es fiable, así que se pide que no haya texto. El lienzo no puede abrir un archivo `.svg`; vuelve a abrir el gráfico desde el JSON de la plantilla o desde la cola.
+
 ¿Esta página le ayudó?
 
 SíNo
 
 [Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/tutorials/partner-nodes/openai/gpt-image-2-6.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/tutorials/partner-nodes/openai/gpt-image-2-6)
 
-[Muse Image](https://docs.comfy.org/es/tutorials/partner-nodes/meta/muse-image)[GPT Image 2.5](https://docs.comfy.org/es/tutorials/partner-nodes/openai/gpt-image-2-5)
+[MiniMax H3 Image](https://docs.comfy.org/es/tutorials/partner-nodes/minimax/minimax-h3-image)[GPT Image 2.5](https://docs.comfy.org/es/tutorials/partner-nodes/openai/gpt-image-2-5)

@@ -1,0 +1,55 @@
+---
+url: https://docs.comfy.org/ru/built-in-nodes/MoGeRender/
+title: MoGe Render - ComfyUI Built-in Node Documentation - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-12-04T15:46:44.068674+00:00
+---
+
+# MoGe Render - ComfyUI Built-in Node Documentation - ComfyUI
+
+> Source: https://docs.comfy.org/ru/built-in-nodes/MoGeRender/
+
+Geometry Estimation
+
+# MoGe Render - ComfyUI Built-in Node Documentation
+
+Копировать страницуКопировать страницу
+
+Этот узел принимает пакет MOGEGEOMETRY (создаваемый узлом оценки глубины/нормалей MoGe) и отрисовывает его в стандартном формате изображения.
+
+Копировать страницуКопировать страницу
+
+Этот узел принимает пакет MOGE_GEOMETRY (создаваемый узлом оценки глубины/нормалей MoGe) и отрисовывает его в стандартном формате изображения. Вы можете выбрать вывод карты глубины, цветной карты глубины, карты нормалей или маски.
+
+## Входы
+
+Параметр| Описание| Тип данных| Обязательный| Диапазон  
+---|---|---|---|---  
+`moge_geometry`| Пакет геометрических данных из узла оценки MoGe.| MOGE_GEOMETRY| Да| Н/Д  
+`output`| Тип изображения, которое нужно отрисовать из данных геометрии. `depth` выводит карту глубины в оттенках серого, `depth_colored` выводит цветную карту глубины, `normal_opengl` и `normal_directx` выводят карты нормалей, а `mask` выводит маску. Выбор DirectX или OpenGL управляет соглашением для зелёного канала карты нормалей. DirectX: зелёный = -Y вниз (Unreal). OpenGL: зелёный = +Y вверх (Blender, Substance, Unity, glTF). (по умолчанию: “depth”)| COMBO| Да| `"depth"`  
+`"depth_colored"`  
+`"normal_opengl"`  
+`"normal_directx"`  
+`"mask"`  
+  
+**Примечание:** Пакет геометрии должен содержать данные, соответствующие выбранному режиму `output`. Режимы `depth` и `depth_colored` требуют наличия в пакете данных глубины. Режимы `normal_opengl` и `normal_directx` требуют данных нормалей или данных точек, из которых вычисляются нормали. Режим `mask` требует данных маски. Если необходимые данные отсутствуют, узел выдаёт ошибку.
+
+## Выходы
+
+Имя выхода| Описание| Тип данных  
+---|---|---  
+`IMAGE`| Отрисованное изображение в виде батча RGB-тензоров. Содержимое зависит от режима `output`: карта глубины в оттенках серого, цветная карта глубины, карта нормалей или маска, преобразованная в RGB. Размер батча вывода соответствует размеру батча входной геометрии.| IMAGE  
+  
+> Эта документация была создана с помощью ИИ. Если вы обнаружите ошибки или у вас есть предложения по улучшению, пожалуйста, внесите свой вклад! [Редактировать на GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MoGeRender/ru.md)
+
+* * *
+
+**Source fingerprint (SHA-256):** `ca602f7a7d6eb1b1d00986459621d94ecf9331266ff1d3ce7bb759d24448a346`
+
+Была ли эта страница полезной?
+
+ДаНет
+
+[Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/built-in-nodes/MoGeRender.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/built-in-nodes/MoGeRender)
+
+[MoGe Point Map to Mesh](https://docs.comfy.org/ru/built-in-nodes/MoGePointMapToMesh)[Пакет масок](https://docs.comfy.org/ru/built-in-nodes/BatchMasksNode)

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/registry/api-reference/registry/unpublish-delete-a-specific-version-of-a-node/
 title: Unpublish (delete) a specific version of a node - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:54.518043+00:00
+fetched_at: 2026-12-04T15:47:31.653530+00:00
 ---
 
 # Unpublish (delete) a specific version of a node - ComfyUI
@@ -138,7 +138,7 @@ cURL
       "message": "<string>"
     }
 
-Registry
+Registry API Reference
 
 # Unpublish (delete) a specific version of a node
 
@@ -347,4 +347,4 @@ SíNo
 
 [Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/registry/api-reference/registry/unpublish-delete-a-specific-version-of-a-node.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/registry/api-reference/registry/unpublish-delete-a-specific-version-of-a-node)
 
-[Update changelog and deprecation status of a node version](https://docs.comfy.org/es/registry/api-reference/registry/update-changelog-and-deprecation-status-of-a-node-version)[Retrieve permissions the user has for a given publisher](https://docs.comfy.org/es/registry/api-reference/registry/retrieve-permissions-the-user-has-for-a-given-publisher-1)
+[Update changelog and deprecation status of a node version](https://docs.comfy.org/es/registry/api-reference/registry/update-changelog-and-deprecation-status-of-a-node-version)[Retrieves a list of nodes](https://docs.comfy.org/es/registry/api-reference/registry/retrieves-a-list-of-nodes)

@@ -1,0 +1,98 @@
+---
+url: https://docs.comfy.org/de/support/payment/accepted-payment-methods/
+title: Akzeptierte Zahlungsmethoden f\u00fcr Comfy Cloud - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-12-04T15:45:37.572122+00:00
+---
+
+# Akzeptierte Zahlungsmethoden für Comfy Cloud - ComfyUI
+
+> Source: https://docs.comfy.org/de/support/payment/accepted-payment-methods/
+
+## Auf dieser Seite
+
+Nach oben
+
+  * Kredit- und Debitkarten
+  * Digitale Wallets
+  * Alternative Zahlungsmethoden
+  * Anforderungen
+  * Sicherheit
+  * Zahlungsabwicklung
+
+
+
+Zahlung
+
+# Akzeptierte Zahlungsmethoden für Comfy Cloud
+
+Seite kopierenSeite kopieren
+
+Zahlen Sie Comfy Cloud mit gängigen Karten, Google Pay oder Link. Alipay (USD) für Cloud-Abonnements und API-Credits, WeChat Pay nur für API-Credits.
+
+Seite kopierenSeite kopieren
+
+Die Zahlungsmethoden, die Ihnen an der Kasse angezeigt werden, sind die, die für Ihren Standort und Ihre Währung verfügbar sind. Comfy Organization Inc verarbeitet Zahlungen über Stripe.
+
+## Kredit- und Debitkarten
+
+Wir akzeptieren die folgenden gängigen Kredit- und Debitkarten:
+
+  * Visa
+  * Mastercard
+  * American Express
+
+
+
+## Digitale Wallets
+
+Sie können auch mit digitalen Wallet-Diensten bezahlen:
+
+  * Google Pay
+  * Link
+
+
+
+## Alternative Zahlungsmethoden
+
+Diese Methoden sind nur verfügbar, wenn Sie in **USD** bezahlen:
+
+  * **Alipay** : lokale API-Credits und Comfy Cloud-Abonnements
+  * **WeChat Pay** : nur lokale API-Credits
+
+
+
+WeChat Pay und Alipay sind nur in bestimmten Regionen verfügbar. Prüfen Sie den Abschnitt `Business locations` in der Stripe-Dokumentation, um die Verfügbarkeit in Ihrem Land zu überprüfen:
+
+  * [Stripe-Dokumentation zu WeChat Pay](https://docs.stripe.com/payments/wechat-pay#get-started)
+  * [Stripe-Dokumentation zu Alipay](https://docs.stripe.com/payments/alipay)
+
+
+
+Um Alipay oder WeChat Pay zu nutzen, wählen Sie an der Kasse **USD** als Zahlungswährung. Daraufhin erscheinen diese Optionen in der Liste der Zahlungsmethoden, sofern sie in Ihrer Region verfügbar sind. ![Kassenansicht mit ausgewähltem USD, in der die Optionen Alipay und WeChat Pay erscheinen](https://mintcdn.com/dripart/-4dXqBBjO7AVe0YV/images/support/payment/active-wechat-and-alipay.jpg?fit=max&auto=format&n=-4dXqBBjO7AVe0YV&q=85&s=d43ddcb60a99cb5d33822e900003c997)
+
+## Anforderungen
+
+Damit Ihre Zahlung erfolgreich verarbeitet werden kann:
+
+  * Ihre Karte muss über ausreichend Guthaben oder verfügbaren Kreditrahmen verfügen
+  * Ihre Rechnungsadresse muss mit der Adresse übereinstimmen, die bei Ihrem Kartenherausgeber hinterlegt ist
+  * Internationale Karten werden akzeptiert, können jedoch Währungsumrechnungsgebühren Ihrer Bank verursachen
+
+
+
+## Sicherheit
+
+Stripe ist ein PCI Service Provider Level 1, die strengste Zertifizierungsstufe, die in der Zahlungsbranche verfügbar ist. Alle Zahlungsinformationen werden sicher mit branchenüblicher Verschlüsselung verarbeitet. Comfy Organization Inc speichert Ihre vollständigen Kartendaten nicht auf unseren Servern.
+
+## Zahlungsabwicklung
+
+Zahlungen werden unmittelbar beim Abschluss oder bei der Verlängerung eines Abonnements verarbeitet. Sie erhalten eine Bestätigungs-E-Mail, sobald Ihre Zahlung erfolgreich verarbeitet wurde. Wenn bei der Zahlungsabwicklung Probleme auftreten, wenden Sie sich bitte an unser [Support-Team](https://support.comfy.org/), um Unterstützung zu erhalten.
+
+War diese Seite hilfreich?
+
+JaNein
+
+[Änderungen vorschlagen](https://github.com/comfy-org/docs/edit/main/de/support/payment/accepted-payment-methods.mdx)[Problem melden](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/de/support/payment/accepted-payment-methods)
+
+[Abonnement kündigen](https://docs.comfy.org/de/support/subscription/canceling)[Zahlungsinfo bearbeiten](https://docs.comfy.org/de/support/payment/editing-payment-information)

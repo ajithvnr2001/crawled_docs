@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/registry/api-reference/registry/retrieve-a-node-by-comfyui-node-name/
 title: Retrieve a node by ComfyUI node name - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-02T04:06:59.771385+00:00
+fetched_at: 2026-12-04T15:47:30.879761+00:00
 ---
 
 # Retrieve a node by ComfyUI node name - ComfyUI
@@ -209,7 +209,7 @@ cURL
       "message": "<string>"
     }
 
-Registry
+Registry API Reference
 
 # Retrieve a node by ComfyUI node name
 
@@ -619,4 +619,4 @@ SíNo
 
 [Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/registry/api-reference/registry/retrieve-a-node-by-comfyui-node-name.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/registry/api-reference/registry/retrieve-a-node-by-comfyui-node-name)
 
-[list all comfy-nodes](https://docs.comfy.org/es/registry/api-reference/registry/list-all-comfy-nodes)[Get server feature flags](https://docs.comfy.org/es/registry/api-reference/registry/get-server-feature-flags)
+[list all comfy-nodes](https://docs.comfy.org/es/registry/api-reference/registry/list-all-comfy-nodes)[create comfy-nodes for certain node](https://docs.comfy.org/es/registry/api-reference/registry/create-comfy-nodes-for-certain-node)

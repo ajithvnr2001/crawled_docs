@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/registry/api-reference/registry/validate-if-a-publisher-username-is-available/
 title: Validate if a publisher username is available - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:21.755873+00:00
+fetched_at: 2026-12-04T15:47:29.932046+00:00
 ---
 
 # Validate if a publisher username is available - ComfyUI
@@ -125,7 +125,7 @@ cURL
       "message": "<string>"
     }
 
-Registry
+Справочник API реестра
 
 # Validate if a publisher username is available
 
@@ -293,4 +293,4 @@ True if the username is available, false otherwise.
 
 [Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/registry/api-reference/registry/validate-if-a-publisher-username-is-available.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/registry/api-reference/registry/validate-if-a-publisher-username-is-available)
 
-[Create a new publisher](https://docs.comfy.org/ru/registry/api-reference/registry/create-a-new-publisher)[Retrieve a publisher by ID](https://docs.comfy.org/ru/registry/api-reference/registry/retrieve-a-publisher-by-id)
+[Retrieve all publishers for a given user](https://docs.comfy.org/ru/registry/api-reference/registry/retrieve-all-publishers-for-a-given-user)[Create a new publisher](https://docs.comfy.org/ru/registry/api-reference/registry/create-a-new-publisher)

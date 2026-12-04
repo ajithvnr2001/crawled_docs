@@ -1,11 +1,11 @@
 ---
 url: https://docs.comfy.org/tutorials/partner-nodes/deprecations/
-title: Partner model deprecations - ComfyUI
+title: Partner model deprecations: retirement dates, replacements - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T20:02:37.278069+00:00
+fetched_at: 2026-12-04T15:47:24.676200+00:00
 ---
 
-# Partner model deprecations - ComfyUI
+# Partner model deprecations: retirement dates, replacements - ComfyUI
 
 > Source: https://docs.comfy.org/tutorials/partner-nodes/deprecations/
 
@@ -22,11 +22,11 @@ Back to top
 
 Partner Nodes
 
-# Partner model deprecations
+# Partner model deprecations: retirement dates, replacements
 
 Copy pageCopy page
 
-Track retired and retiring partner models in ComfyUI and Comfy Router: the last date each one runs, the model that replaces it, and what happens to saved workflows.
+Track retired and retiring partner models in ComfyUI and Comfy Router: when each one stops, replacements where available, and what happens to saved workflows.
 
 Copy pageCopy page
 
@@ -40,7 +40,6 @@ Model| Last day| Replacement| Notes
 ---|---|---|---  
 Fish Audio `s1`| 2026-12-31| `s2.1-pro`| The `s1` option stays in the node and runs on `s2.1-pro` at the same price. Rewrite `(tag)` emotion cues as `[tag]`. See [Fish Audio](https://docs.comfy.org/tutorials/partner-nodes/fishaudio/fish-audio) and the [prompt guide](https://docs.comfy.org/tutorials/partner-nodes/fishaudio/prompt-guide)  
 Fish Audio `transcribe-1`| 2026-12-31| `transcribe-1-pro`| The Speech to Text node already sends `transcribe-1-pro`, so nothing changes on your side  
-OpenAI `gpt-image-1.5`| 2026-12-01| `gpt-image-2.5-sunburst`| See [GPT Image 2.5](https://docs.comfy.org/tutorials/partner-nodes/openai/gpt-image-2-5)  
 OpenAI `o3`, `gpt-5`| 2026-12-11| `gpt-5.6-sol`| See [OpenAI chat models](https://docs.comfy.org/tutorials/partner-nodes/openai/chat)  
 OpenAI `gpt-5-mini`| 2026-12-11| `gpt-5.6-terra`| See [OpenAI chat models](https://docs.comfy.org/tutorials/partner-nodes/openai/chat)  
 OpenAI `gpt-5-nano`| 2026-12-11| `gpt-5.6-luna`| See [OpenAI chat models](https://docs.comfy.org/tutorials/partner-nodes/openai/chat)  
@@ -52,6 +51,9 @@ Newest first. A Comfy Router id stops resolving on its date: `GET /v2/models` dr
 
 Model| Retired on| Replacement| Notes  
 ---|---|---|---  
+OpenAI `gpt-image-1.5`| 2026-12-01| `gpt-image-2.5-sunburst`| See [GPT Image 2.5](https://docs.comfy.org/tutorials/partner-nodes/openai/gpt-image-2-5)  
+Anthropic `claude-sonnet-4-5-20250929`| 2026-11-30| `claude-sonnet-5-5`| See [Claude](https://docs.comfy.org/tutorials/partner-nodes/anthropic/claude)  
+Moonvalley (Marey), all models| 2026-11-30| No replacement| Full provider exit: Moonvalley closed public access to Marey. See [Moonvalley](https://docs.comfy.org/tutorials/partner-nodes/moonvalley/moonvalley-video-generation)  
 Vertex AI `gemini-3-pro-preview`| 2026-11-16| `gemini-3.1-pro-preview`| Router alias only. The proxy route still maps the spelling. See [Gemini](https://docs.comfy.org/tutorials/partner-nodes/google/gemini)  
 BytePlus `seedance-1-5-pro-251215`| 2026-11-11| `dreamina-seedance-2-5-260628`| See [Seedance 2.5](https://docs.comfy.org/tutorials/partner-nodes/bytedance/seedance-2-5)  
 Luma `photon-1`, `photon-flash-1`| 2026-11-06| No replacement| Luma shut down the legacy image API. The image-to-video ids are unaffected  
@@ -90,6 +92,7 @@ Reve Image| Partner nodes retired, workflows archived| [Reve node reference](htt
 ByteDance Image (Seedream 3.0)| Node removed. Pricing retained for reference| [Seedream 5.5](https://docs.comfy.org/tutorials/partner-nodes/bytedance/seedream-5-5)  
 Kling V1.5, V1.6, V2.1, V2.1 Master| Options dropped from the Kling nodes on September 15, 2026| [Kling 3.0](https://docs.comfy.org/tutorials/partner-nodes/kling/kling-3-0)  
 Fish Audio `s1`| Not removed. Runs `s2.1-pro` after 2026-12-31 at the same price| [Fish Audio](https://docs.comfy.org/tutorials/partner-nodes/fishaudio/fish-audio)  
+Moonvalley Text to Video, Image to Video, Video to Video (partner nodes)| Nodes removed from ComfyUI in May 2026. Pages kept for reference| No replacement  
   
 ## Checking the current list
 

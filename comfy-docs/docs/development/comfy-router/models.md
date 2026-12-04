@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/
 title: Comfy Router models - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:47.323142+00:00
+fetched_at: 2026-12-04T15:47:26.714442+00:00
 ---
 
 # Comfy Router models - ComfyUI
@@ -74,7 +74,7 @@ Every model below is served by the same route, `POST /v2/models/{provider}/{mode
 
 ## Find by output
 
-Video (100)
+Video (101)
 
   * [SwitchX](https://docs.comfy.org/development/comfy-router/models/beeble/switchx/code): `beeble/switchx`
   * [FLUX 3 Video](https://docs.comfy.org/development/comfy-router/models/black-forest-labs/flux-3-video/code): `bfl/flux-3-video`
@@ -118,6 +118,7 @@ Video (100)
   * [LTX 2.5 Fast](https://docs.comfy.org/development/comfy-router/models/ltx/ltx-2-5-fast/code): `ltx/ltx-2-5-fast`
   * [LTX 2.5 Pro](https://docs.comfy.org/development/comfy-router/models/ltx/ltx-2-5-pro/code): `ltx/ltx-2-5-pro`
   * [LTX Video Alpha Gen](https://docs.comfy.org/development/comfy-router/models/ltx/ltx-video-alpha-gen/code): `ltx/ltx-video-alpha-gen`
+  * [LTX Video Compositing](https://docs.comfy.org/development/comfy-router/models/ltx/ltx-video-compositing/code): `ltx/ltx-video-compositing`
   * [LTX Video To Video Hdr](https://docs.comfy.org/development/comfy-router/models/ltx/ltx-video-to-video-hdr/code): `ltx/ltx-video-to-video-hdr`
   * [LTX Video To Video Reframe](https://docs.comfy.org/development/comfy-router/models/ltx/ltx-video-to-video-reframe/code): `ltx/ltx-video-to-video-reframe`
   * [LTX Video Upscale](https://docs.comfy.org/development/comfy-router/models/ltx/ltx-video-upscale/code): `ltx/ltx-video-upscale`
@@ -179,7 +180,7 @@ Video (100)
 
 
 
-Image (132)
+Image (133)
 
   * [SwitchX](https://docs.comfy.org/development/comfy-router/models/beeble/switchx/code): `beeble/switchx`
   * [Erase V1](https://docs.comfy.org/development/comfy-router/models/black-forest-labs/erase-v1/code): `bfl/erase-v1`
@@ -187,6 +188,7 @@ Image (132)
   * [FLUX.1 Kontext](https://docs.comfy.org/development/comfy-router/models/black-forest-labs/flux-1-kontext/code): `bfl/flux-kontext-pro`
   * [FLUX 2 Max](https://docs.comfy.org/development/comfy-router/models/black-forest-labs/flux-2-max/code): `bfl/flux-2-max`
   * [FLUX 2 Pro](https://docs.comfy.org/development/comfy-router/models/black-forest-labs/flux-2-pro/code): `bfl/flux-2-pro`
+  * [FLUX 3.1 Image](https://docs.comfy.org/development/comfy-router/models/black-forest-labs/flux-3-1-image/code): `bfl/flux-3.1-image`
   * [FLUX 3 Image](https://docs.comfy.org/development/comfy-router/models/black-forest-labs/flux-3-image/code): `bfl/flux-3-image`
   * [FLUX Pro 1.0 Expand](https://docs.comfy.org/development/comfy-router/models/black-forest-labs/flux-pro-1-0-expand/code): `bfl/flux-pro-1.0-expand`
   * [FLUX Pro 1.0 Fill](https://docs.comfy.org/development/comfy-router/models/black-forest-labs/flux-pro-1-0-fill/code): `bfl/flux-pro-1.0-fill`
@@ -316,7 +318,7 @@ Image (132)
 
 
 
-Audio (60)
+Audio (62)
 
   * [FLUX 3 Video](https://docs.comfy.org/development/comfy-router/models/black-forest-labs/flux-3-video/code): `bfl/flux-3-video`
   * [Dreamina Seedance 2.0 260128](https://docs.comfy.org/development/comfy-router/models/byteplus/dreamina-seedance-2-0-260128/code): `byteplus/dreamina-seedance-2-0-260128`
@@ -339,6 +341,7 @@ Audio (60)
   * [H3 Max](https://docs.comfy.org/development/comfy-router/models/fal/h3-max/code): `fal/h3-max`
   * [Gemini Omni 1.1 Flash](https://docs.comfy.org/development/comfy-router/models/gemini-interactions/gemini-omni-1-1-flash/code): `gemini-interactions/gemini-omni-1.1-flash`
   * [Gemini Omni Flash Preview](https://docs.comfy.org/development/comfy-router/models/gemini-interactions/gemini-omni-flash-preview/code): `gemini-interactions/gemini-omni-flash-preview`
+  * [Lyria 3.5](https://docs.comfy.org/development/comfy-router/models/gemini-interactions/lyria-3-5/code): `gemini-interactions/lyria-3.5`
   * [Starfish](https://docs.comfy.org/development/comfy-router/models/heygen/starfish/code): `heygen/starfish`
   * [Higgsfield Kling 3.4k](https://docs.comfy.org/development/comfy-router/models/higgsfield/higgsfield-kling-3-4k/code): `higgsfield/higgsfield-kling-3-4k`
   * [Higgsfield Kling 3 Pro](https://docs.comfy.org/development/comfy-router/models/higgsfield/higgsfield-kling-3-pro/code): `higgsfield/higgsfield-kling-3-pro`
@@ -347,6 +350,7 @@ Audio (60)
   * [Kelly Seedance 2.5](https://docs.comfy.org/development/comfy-router/models/kelly/kelly-seedance-2-5/code): `kelly/kelly-seedance-2.5`
   * [LTX 2.5 Fast](https://docs.comfy.org/development/comfy-router/models/ltx/ltx-2-5-fast/code): `ltx/ltx-2-5-fast`
   * [LTX 2.5 Pro](https://docs.comfy.org/development/comfy-router/models/ltx/ltx-2-5-pro/code): `ltx/ltx-2-5-pro`
+  * [LTX Video Compositing](https://docs.comfy.org/development/comfy-router/models/ltx/ltx-video-compositing/code): `ltx/ltx-video-compositing`
   * [LTX Video Upscale](https://docs.comfy.org/development/comfy-router/models/ltx/ltx-video-upscale/code): `ltx/ltx-video-upscale`
   * [MiniMax H3](https://docs.comfy.org/development/comfy-router/models/minimax/minimax-h3/code): `minimax/minimax-h3`
   * [Pika H3 Flex Image To Video](https://docs.comfy.org/development/comfy-router/models/pika/pika-h3-flex-image-to-video/code): `pika/pika-h3-flex-image-to-video`
@@ -418,7 +422,7 @@ Audio (60)
 
 
 
-Text (53)
+Text (54)
 
   * [Claude Fable 5.1](https://docs.comfy.org/development/comfy-router/models/anthropic/claude-fable-5-1/code): `anthropic/claude-fable-5-1`
   * [Claude Fable 5.2](https://docs.comfy.org/development/comfy-router/models/anthropic/claude-fable-5-2/code): `anthropic/claude-fable-5-2`
@@ -438,6 +442,7 @@ Text (53)
   * [Gemini Omni 1.1 Flash](https://docs.comfy.org/development/comfy-router/models/gemini-interactions/gemini-omni-1-1-flash/code): `gemini-interactions/gemini-omni-1.1-flash`
   * [Gemini Omni 1.2 Flash](https://docs.comfy.org/development/comfy-router/models/gemini-interactions/gemini-omni-1-2-flash/code): `gemini-interactions/gemini-omni-1.2-flash`
   * [Gemini Omni Flash Preview](https://docs.comfy.org/development/comfy-router/models/gemini-interactions/gemini-omni-flash-preview/code): `gemini-interactions/gemini-omni-flash-preview`
+  * [Lyria 3.5](https://docs.comfy.org/development/comfy-router/models/gemini-interactions/lyria-3-5/code): `gemini-interactions/lyria-3.5`
   * [Gemini 2.5 Flash Image](https://docs.comfy.org/development/comfy-router/models/google/gemini-2-5-flash-image/code): `vertexai/gemini-2.5-flash-image`
   * [Gemini 3.1 Flash Lite](https://docs.comfy.org/development/comfy-router/models/google/gemini-3-1-flash-lite/code): `vertexai/gemini-3.1-flash-lite`
   * [Gemini 3.7 Flash](https://docs.comfy.org/development/comfy-router/models/google/gemini-3-7-flash/code): `vertexai/gemini-3.7-flash`
@@ -508,6 +513,7 @@ Model| ID| Input| Output
 [FLUX.1 Kontext](https://docs.comfy.org/development/comfy-router/models/black-forest-labs/flux-1-kontext/code)| `bfl/flux-kontext-pro`| Image, Text| Image  
 [FLUX 2 Max](https://docs.comfy.org/development/comfy-router/models/black-forest-labs/flux-2-max/code)| `bfl/flux-2-max`| Text, Image| Image  
 [FLUX 2 Pro](https://docs.comfy.org/development/comfy-router/models/black-forest-labs/flux-2-pro/code)| `bfl/flux-2-pro`| Text, Image| Image  
+[FLUX 3.1 Image](https://docs.comfy.org/development/comfy-router/models/black-forest-labs/flux-3-1-image/code)| `bfl/flux-3.1-image`| Text, Image| Image  
 [FLUX 3 Image](https://docs.comfy.org/development/comfy-router/models/black-forest-labs/flux-3-image/code)| `bfl/flux-3-image`| Text, Image| Image  
 [FLUX 3 Video](https://docs.comfy.org/development/comfy-router/models/black-forest-labs/flux-3-video/code)| `bfl/flux-3-video`| Text, Image| Video + Audio  
 [FLUX Pro 1.0 Expand](https://docs.comfy.org/development/comfy-router/models/black-forest-labs/flux-pro-1-0-expand/code)| `bfl/flux-pro-1.0-expand`| Image, Text| Image  
@@ -621,6 +627,7 @@ Model| ID| Input| Output
 [Gemini Omni 1.1 Flash](https://docs.comfy.org/development/comfy-router/models/gemini-interactions/gemini-omni-1-1-flash/code)| `gemini-interactions/gemini-omni-1.1-flash`| Text, Image, Audio, Video| Text + Image + Audio  
 [Gemini Omni 1.2 Flash](https://docs.comfy.org/development/comfy-router/models/gemini-interactions/gemini-omni-1-2-flash/code)| `gemini-interactions/gemini-omni-1.2-flash`| Text, Image, Audio, Video| Text + Video  
 [Gemini Omni Flash Preview](https://docs.comfy.org/development/comfy-router/models/gemini-interactions/gemini-omni-flash-preview/code)| `gemini-interactions/gemini-omni-flash-preview`| Text, Image, Audio, Video| Text + Image + Audio  
+[Lyria 3.5](https://docs.comfy.org/development/comfy-router/models/gemini-interactions/lyria-3-5/code)| `gemini-interactions/lyria-3.5`| Text, Image| Audio + Text  
   
 ## Google
 
@@ -708,6 +715,7 @@ Model| ID| Input| Output
 [LTX 2.5 Fast](https://docs.comfy.org/development/comfy-router/models/ltx/ltx-2-5-fast/code)| `ltx/ltx-2-5-fast`| Text| Video + Audio  
 [LTX 2.5 Pro](https://docs.comfy.org/development/comfy-router/models/ltx/ltx-2-5-pro/code)| `ltx/ltx-2-5-pro`| Text| Video + Audio  
 [LTX Video Alpha Gen](https://docs.comfy.org/development/comfy-router/models/ltx/ltx-video-alpha-gen/code)| `ltx/ltx-video-alpha-gen`| Video| Video  
+[LTX Video Compositing](https://docs.comfy.org/development/comfy-router/models/ltx/ltx-video-compositing/code)| `ltx/ltx-video-compositing`| Video, Text| Video + Audio  
 [LTX Video To Video Hdr](https://docs.comfy.org/development/comfy-router/models/ltx/ltx-video-to-video-hdr/code)| `ltx/ltx-video-to-video-hdr`| Video| Video  
 [LTX Video To Video Reframe](https://docs.comfy.org/development/comfy-router/models/ltx/ltx-video-to-video-reframe/code)| `ltx/ltx-video-to-video-reframe`| Video| Video  
 [LTX Video Upscale](https://docs.comfy.org/development/comfy-router/models/ltx/ltx-video-upscale/code)| `ltx/ltx-video-upscale`| Video| Video + Audio  

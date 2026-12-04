@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/kling/kling-4-0/code/
 title: Use Kling 4.0 with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:46.979422+00:00
+fetched_at: 2026-12-04T15:47:26.164703+00:00
 ---
 
 # Use Kling 4.0 with Comfy Router - ComfyUI

@@ -1,0 +1,58 @@
+---
+url: https://docs.comfy.org/ru/built-in-nodes/MinimaxHailuoVideoNode/
+title: MiniMax Hailuo \u0412\u0438\u0434\u0435\u043e - ComfyUI Built-in Node Documentation - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-12-04T15:46:43.530427+00:00
+---
+
+# MiniMax Hailuo Видео - ComfyUI Built-in Node Documentation - ComfyUI
+
+> Source: https://docs.comfy.org/ru/built-in-nodes/MinimaxHailuoVideoNode/
+
+Minimax
+
+# MiniMax Hailuo Видео - ComfyUI Built-in Node Documentation
+
+Копировать страницуКопировать страницу
+
+Генерирует видео по текстовым запросам с использованием модели MiniMax Hailuo-02.
+
+Копировать страницуКопировать страницу
+
+Генерирует видео по текстовым запросам с использованием модели MiniMax Hailuo-02. При необходимости можно предоставить исходное изображение, которое будет использоваться в качестве первого кадра; в этом случае создаётся видео, продолжающее это изображение.
+
+## Входы
+
+Параметр| Описание| Тип данных| Обязательный| Диапазон  
+---|---|---|---|---  
+`текстовый_промпт`| Текстовый запрос для управления генерацией видео (по умолчанию: пусто).| STRING| Да| -  
+`сид`| Случайное зерно, используемое для создания шума (по умолчанию: 0).| INT| Нет| от 0 до 18446744073709551615  
+`изображение_первого_кадра`| Необязательное изображение, используемое в качестве первого кадра для генерации видео.| IMAGE| Нет| -  
+`оптимизатор_промпта`| Оптимизировать запрос для улучшения качества генерации при необходимости (по умолчанию: True).| BOOLEAN| Нет| True  
+False  
+`длительность`| Длительность выходного видео в секундах (по умолчанию: 6).| COMBO| Нет| 6  
+10  
+`разрешение`| Размеры отображаемого видео. 1080p — это 1920x1080, 768p — это 1366x768 (по умолчанию: “768P”).| COMBO| Нет| ”768P"  
+"1080P”  
+  
+**Примечание:** Если для `resolution` задано значение “1080P”, `duration` ограничивается 6 секундами. Если `first_frame_image` не указан, `prompt_text` не должен быть пустым.
+
+## Выходы
+
+Имя выхода| Описание| Тип данных  
+---|---|---  
+`output`| Сгенерированный видеофайл.| VIDEO  
+  
+> Эта документация была создана с помощью ИИ. Если вы обнаружите ошибки или у вас есть предложения по улучшению, пожалуйста, внесите свой вклад! [Редактировать на GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MinimaxHailuoVideoNode/ru.md)
+
+* * *
+
+**Source fingerprint (SHA-256):** `f371aae15cfbe7353236bc679c8a6d558703c5037e49ab7ddb9bdf5c50ef0995`
+
+Была ли эта страница полезной?
+
+ДаНет
+
+[Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/built-in-nodes/MinimaxHailuoVideoNode.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/built-in-nodes/MinimaxHailuoVideoNode)
+
+[MiniMax H3: Текст в видео](https://docs.comfy.org/ru/built-in-nodes/MinimaxHailuo03TextToVideoNode)[MiniMax: изображение в видео](https://docs.comfy.org/ru/built-in-nodes/MinimaxImageToVideoNode)

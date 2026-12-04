@@ -1,11 +1,11 @@
 ---
 url: https://docs.comfy.org/es/tutorials/partner-nodes/deprecations/
-title: Modelos de socios obsoletos - ComfyUI
+title: Modelos de socios obsoletos: retirada y reemplazos - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T20:02:36.128450+00:00
+fetched_at: 2026-12-04T15:47:25.370498+00:00
 ---
 
-# Modelos de socios obsoletos - ComfyUI
+# Modelos de socios obsoletos: retirada y reemplazos - ComfyUI
 
 > Source: https://docs.comfy.org/es/tutorials/partner-nodes/deprecations/
 
@@ -22,11 +22,11 @@ Volver arriba
 
 Nodos asociados
 
-# Modelos de socios obsoletos
+# Modelos de socios obsoletos: retirada y reemplazos
 
 Copiar páginaCopiar página
 
-Consulta los modelos de socios retirados y por retirar en ComfyUI y Comfy Router: última fecha de uso, modelo de reemplazo y qué pasa con los flujos guardados.
+Modelos de socios retirados y por retirar en ComfyUI y Comfy Router: cuándo deja de funcionar cada uno, reemplazo si existe y el efecto en los flujos guardados.
 
 Copiar páginaCopiar página
 
@@ -40,7 +40,6 @@ Modelo| Último día| Reemplazo| Notas
 ---|---|---|---  
 Fish Audio `s1`| 2026-12-31| `s2.1-pro`| La opción `s1` permanece en el nodo y se ejecuta con `s2.1-pro` al mismo precio. Reescribe las indicaciones de emoción `(tag)` como `[tag]`. Consulta [Fish Audio](https://docs.comfy.org/es/tutorials/partner-nodes/fishaudio/fish-audio) y la [guía de prompts](https://docs.comfy.org/es/tutorials/partner-nodes/fishaudio/prompt-guide)  
 Fish Audio `transcribe-1`| 2026-12-31| `transcribe-1-pro`| El nodo Speech to Text ya envía `transcribe-1-pro`, así que nada cambia de tu lado  
-OpenAI `gpt-image-1.5`| 2026-12-01| `gpt-image-2.5-sunburst`| Consulta [GPT Image 2.5](https://docs.comfy.org/es/tutorials/partner-nodes/openai/gpt-image-2-5)  
 OpenAI `o3`, `gpt-5`| 2026-12-11| `gpt-5.6-sol`| Consulta [modelos de chat de OpenAI](https://docs.comfy.org/es/tutorials/partner-nodes/openai/chat)  
 OpenAI `gpt-5-mini`| 2026-12-11| `gpt-5.6-terra`| Consulta [modelos de chat de OpenAI](https://docs.comfy.org/es/tutorials/partner-nodes/openai/chat)  
 OpenAI `gpt-5-nano`| 2026-12-11| `gpt-5.6-luna`| Consulta [modelos de chat de OpenAI](https://docs.comfy.org/es/tutorials/partner-nodes/openai/chat)  
@@ -52,6 +51,9 @@ Más recientes primero. Un id de Comfy Router deja de resolverse en su fecha: `G
 
 Modelo| Fecha de retiro| Reemplazo| Notas  
 ---|---|---|---  
+OpenAI `gpt-image-1.5`| 2026-12-01| `gpt-image-2.5-sunburst`| Consulta [GPT Image 2.5](https://docs.comfy.org/es/tutorials/partner-nodes/openai/gpt-image-2-5)  
+Anthropic `claude-sonnet-4-5-20250929`| 2026-11-30| `claude-sonnet-5-5`| Consulta [Claude](https://docs.comfy.org/es/tutorials/partner-nodes/anthropic/claude)  
+Moonvalley (Marey), todos los modelos| 2026-11-30| Sin reemplazo| Salida completa de la plataforma: Moonvalley cerró el acceso público a Marey. Consulta [Moonvalley](https://docs.comfy.org/es/tutorials/partner-nodes/moonvalley/moonvalley-video-generation)  
 Vertex AI `gemini-3-pro-preview`| 2026-11-16| `gemini-3.1-pro-preview`| Solo es un alias del Router. La ruta del proxy sigue asignando esa forma. Consulta [Gemini](https://docs.comfy.org/es/tutorials/partner-nodes/google/gemini)  
 BytePlus `seedance-1-5-pro-251215`| 2026-11-11| `dreamina-seedance-2-5-260628`| Consulta [Seedance 2.5](https://docs.comfy.org/es/tutorials/partner-nodes/bytedance/seedance-2-5)  
 Luma `photon-1`, `photon-flash-1`| 2026-11-06| Sin reemplazo| Luma descontinuó la API de imagen clásica. Los ids de imagen a video no se ven afectados  
@@ -90,6 +92,7 @@ Reve Image| Nodos asociados retirados, flujos de trabajo archivados| [Referencia
 ByteDance Image (Seedream 3.0)| Nodo eliminado. El precio se conserva como referencia| [Seedream 5.5](https://docs.comfy.org/es/tutorials/partner-nodes/bytedance/seedream-5-5)  
 Kling V1.5, V1.6, V2.1, V2.1 Master| Opciones eliminadas de los nodos Kling el 15 de septiembre de 2026| [Kling 3.0](https://docs.comfy.org/es/tutorials/partner-nodes/kling/kling-3-0)  
 Fish Audio `s1`| No se elimina. Ejecuta `s2.1-pro` después de 2026-12-31 al mismo precio| [Fish Audio](https://docs.comfy.org/es/tutorials/partner-nodes/fishaudio/fish-audio)  
+Moonvalley texto a video, imagen a vídeo, vídeo a vídeo (nodos de socio)| Nodos eliminados de ComfyUI en mayo de 2026. Las páginas se conservan como referencia| Sin reemplazo  
   
 ## Comprobar la lista actual
 

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/registry/api-reference/releases/get-release-notes/
 title: Get release notes - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:53.364692+00:00
+fetched_at: 2026-12-04T15:47:30.269664+00:00
 ---
 
 # Get release notes - ComfyUI
@@ -132,7 +132,7 @@ cURL
       "message": "<string>"
     }
 
-Releases
+Registry API Reference
 
 # Get release notes
 
@@ -409,4 +409,4 @@ SíNo
 
 [Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/registry/api-reference/releases/get-release-notes.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/registry/api-reference/releases/get-release-notes)
 
-[Post proxyvidutext2video](https://docs.comfy.org/es/registry/api-reference/api-nodes/post-proxyvidutext2video)[List the models Comfy Router can run.](https://docs.comfy.org/es/registry/api-reference/comfy-router/list-the-models-comfy-router-can-run)
+[Get server feature flags](https://docs.comfy.org/es/registry/api-reference/registry/get-server-feature-flags)

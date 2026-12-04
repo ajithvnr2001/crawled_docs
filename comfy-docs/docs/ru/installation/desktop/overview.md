@@ -1,11 +1,11 @@
 ---
 url: https://docs.comfy.org/ru/installation/desktop/overview/
-title: \u041e\u0431\u0437\u043e\u0440 Comfy Desktop - ComfyUI
+title: Comfy Desktop: \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u043a\u0430 ComfyUI \u0432 Windows, macOS \u0438 Linux - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:08.987371+00:00
+fetched_at: 2026-12-04T15:47:25.938587+00:00
 ---
 
-# Обзор Comfy Desktop - ComfyUI
+# Comfy Desktop: установка ComfyUI в Windows, macOS и Linux - ComfyUI
 
 > Source: https://docs.comfy.org/ru/installation/desktop/overview/
 
@@ -31,11 +31,11 @@ fetched_at: 2026-12-03T08:49:08.987371+00:00
 
 Comfy Desktop
 
-# Обзор Comfy Desktop
+# Comfy Desktop: установка ComfyUI в Windows, macOS и Linux
 
 Копировать страницуКопировать страницу
 
-Comfy Desktop: настольное приложение для установки, управления и запуска нескольких экземпляров ComfyUI, узлового движка генеративного ИИ.
+Рекомендуемый способ установить ComfyUI. Скачайте Comfy Desktop для Windows, macOS или Linux, затем запустите ComfyUI на своём компьютере или в Comfy Cloud.
 
 Копировать страницуКопировать страницу
 
@@ -190,7 +190,7 @@ Comfy Desktop подбирает настройки для вашего комп
 Два других флажка необязательны:
 
   * **Help improve Comfy by sharing anonymous usage data** : отправляет анонимные данные об использовании. **Узнать больше** открывает политику конфиденциальности.
-  * **Opt in to beta features and help test what ships next** : позволяет Comfy Desktop включать ранние функции ComfyUI в сборках на этом компьютере. Его можно включить только при включённом обмене данными.
+  * **Opt-in to beta features and help test what ships next** : позволяет Comfy Desktop включать ранние функции ComfyUI в сборках на этом компьютере. Его можно включить только при включённом обмене данными.
 
 Если вы нажмете **Install** , не установив флажок условий, рядом с ним появится **Agree to install.**
 
@@ -198,14 +198,14 @@ Comfy Desktop подбирает настройки для вашего комп
 
 ### Оставить существующие сборки или мигрировать
 
-  * **Use my builds** : появляется рядом с **Install** , если на этом компьютере уже есть локальная сборка, отличная от Классического десктопа. Установите флажок условий и нажмите её, чтобы пропустить установку. **Home** открывается с вашими сборками.
+  * **Use my builds** : появляется рядом с **Install** , если на этом компьютере уже есть локальная сборка, отличная от Классического десктопа. Установите флажок условий и нажмите эту кнопку, чтобы пропустить установку. **Home** открывается с вашими сборками.
   * **Migrate** : заменяет **Install** , если Comfy Desktop обнаружил установку Классического десктопа. В разделе [Мигрировать из Классического десктопа](https://docs.comfy.org/ru/installation/desktop/usage/migrate) перечислено, что переносится.
 
 
 
 ## Наблюдать за установкой на Home
 
-Экран настройки закрывается, и открывается **Home**. Карточка вашей сборки в строке Builds показывает прогресс, например **Установка ComfyUI · 60%** , затем **Запуск ComfyUI**. ![Карточка сборки в строке Builds на Home показывает Установка ComfyUI · 60%, имя сборки ComfyUI и индикатор выполнения в нижней части карточки](https://mintcdn.com/dripart/wAHuujrGBCdG2NB1/images/desktop/installation/comfy-desktop-installing-build.png?fit=max&auto=format&n=wAHuujrGBCdG2NB1&q=85&s=98803f813470756dd1effac55bc69c5b) Пока идёт установка, карточка может показывать более старую версию ComfyUI. На последнем шаге установки сборка обновляется до версии, которая была указана на экране настройки. По умолчанию ComfyUI открывается в собственном окне, когда готов, и на карточке отображается **Работает**. Если установка или запуск завершатся ошибкой, см. раздел Устранение неполадок.
+Экран настройки закрывается, и открывается **Home**. Карточка вашей сборки в строке Builds показывает прогресс, например **Установка ComfyUI · 60%** , затем **Запуск ComfyUI**. ![Карточка сборки в строке Builds на Home показывает Установка ComfyUI · 60%, имя сборки ComfyUI и индикатор выполнения в нижней части карточки](https://mintcdn.com/dripart/wAHuujrGBCdG2NB1/images/desktop/installation/comfy-desktop-installing-build.png?fit=max&auto=format&n=wAHuujrGBCdG2NB1&q=85&s=98803f813470756dd1effac55bc69c5b) Пока идёт установка, карточка может показывать более старую версию ComfyUI. На последнем шаге установки сборка обновляется до версии, которая была указана на экране настройки. По умолчанию ComfyUI открывается в собственном окне, когда готов, и на карточке отображается **Running**. Если установка или запуск завершатся ошибкой, см. раздел Устранение неполадок.
 
 ## Открыть Comfy Cloud в Comfy Desktop
 
@@ -377,4 +377,4 @@ Comfy Cloud откроется в отдельном окне.
 
 [Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/installation/desktop/overview.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/installation/desktop/overview)
 
-[Главная](https://docs.comfy.org/ru)[Обзор](https://docs.comfy.org/ru/installation/desktop/overview)
+[Что нового в Comfy](https://docs.comfy.org/ru/whats-new/index)[Обзор](https://docs.comfy.org/ru/installation/desktop/overview)

@@ -1,0 +1,49 @@
+---
+url: https://docs.comfy.org/ru/built-in-nodes/ReferenceTimbreAudio/
+title: ReferenceTimbreAudio - ComfyUI Built-in Node Documentation - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-12-04T15:46:54.456430+00:00
+---
+
+# ReferenceTimbreAudio - ComfyUI Built-in Node Documentation - ComfyUI
+
+> Source: https://docs.comfy.org/ru/built-in-nodes/ReferenceTimbreAudio/
+
+Conditioning
+
+# ReferenceTimbreAudio - ComfyUI Built-in Node Documentation
+
+Копировать страницуКопировать страницу
+
+Этот узел задаёт эталонное аудио для процесса «ace step 1.5».
+
+Копировать страницуКопировать страницу
+
+Этот узел задаёт эталонное аудио для процесса «ace step 1.5». Он принимает вход `conditioning` и, опционально, латентное представление аудио, после чего присоединяет эти латентные данные к conditioning, чтобы последующие узлы могли использовать их как латентные представления тембра эталонного аудио. Этот узел помечен как экспериментальный.
+
+## Входы
+
+Параметр| Описание| Тип данных| Обязательный| Диапазон  
+---|---|---|---|---  
+`conditioning`| Данные conditioning, к которым будет присоединена информация об эталонном аудио.| CONDITIONING| Да|   
+`latent`| Опциональное латентное представление эталонного аудио (по умолчанию: None). Если оно предоставлено, его сэмплы добавляются к conditioning как латентные представления тембра эталонного аудио.| LATENT| Нет|   
+  
+## Выходы
+
+Имя выхода| Описание| Тип данных  
+---|---|---  
+`conditioning`| Изменённые данные conditioning, теперь содержащие латентные представления тембра эталонного аудио, если был предоставлен опциональный вход `latent`.| CONDITIONING  
+  
+> Эта документация была создана с помощью ИИ. Если вы обнаружите ошибки или у вас есть предложения по улучшению, пожалуйста, внесите свой вклад! [Редактировать на GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ReferenceTimbreAudio/ru.md)
+
+* * *
+
+**Source fingerprint (SHA-256):** `2ddccb7676fc45a5324ba32dde0cd2f8f24388ceec20c88a475e1aa9d4276be0`
+
+Была ли эта страница полезной?
+
+ДаНет
+
+[Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/built-in-nodes/ReferenceTimbreAudio.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/built-in-nodes/ReferenceTimbreAudio)
+
+[Задать эталонный мульти-латент](https://docs.comfy.org/ru/built-in-nodes/ReferenceMultiLatent)[Сохранить кондиционирование](https://docs.comfy.org/ru/built-in-nodes/SaveConditioning)

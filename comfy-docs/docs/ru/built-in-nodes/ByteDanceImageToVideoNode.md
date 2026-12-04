@@ -1,0 +1,71 @@
+---
+url: https://docs.comfy.org/ru/built-in-nodes/ByteDanceImageToVideoNode/
+title: ByteDance Image to Video - ComfyUI Built-in Node Documentation - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-12-04T15:46:10.006115+00:00
+---
+
+# ByteDance Image to Video - ComfyUI Built-in Node Documentation - ComfyUI
+
+> Source: https://docs.comfy.org/ru/built-in-nodes/ByteDanceImageToVideoNode/
+
+Bytedance
+
+# ByteDance Image to Video - ComfyUI Built-in Node Documentation
+
+Копировать страницуКопировать страницу
+
+Узел ByteDance Image to Video генерирует видео с использованием моделей ByteDance через API на основе входного изображения и текстового запроса.
+
+Копировать страницуКопировать страницу
+
+Узел ByteDance Image to Video генерирует видео с использованием моделей ByteDance через API на основе входного изображения и текстового запроса. Он принимает начальный кадр изображения и создает видеопоследовательность, соответствующую указанному описанию. Узел предоставляет различные параметры настройки разрешения видео, соотношения сторон, длительности и других параметров генерации. **Примечание:** В исходном коде этот узел помечен как устаревший. **Примечание:** BytePlus отключает модель Seedance 1.5 Pro 11 ноября 2026 года, поэтому этот узел больше её не предлагает, а сохранённые с ней workflow перестают работать. Используйте `seedance-1-0-pro-250528`, `seedance-1-0-pro-fast-251015` или [партнёрский узел Seedance 2.5](https://docs.comfy.org/ru/tutorials/partner-nodes/bytedance/seedance-2-5).
+
+## Входы
+
+Параметр| Описание| Тип данных| Обязательный| Диапазон  
+---|---|---|---|---  
+`model`| Модель ByteDance, используемая для генерации видео (по умолчанию: `"seedance-1-0-pro-fast-251015"`).| COMBO| Да| `"seedance-1-0-pro-250528"`  
+`"seedance-1-0-pro-fast-251015"`  
+`prompt`| Текстовый запрос, используемый для генерации видео. Должен содержать не менее 1 символа после удаления пробелов.| STRING| Да| -  
+`image`| Первый кадр для видео. Размер должен быть от 300x300 до 6000x6000 пикселей, соотношение сторон — от 0.4 до 2.5.| IMAGE| Да| -  
+`resolution`| Разрешение выходного видео.| COMBO| Да| `"480p"`  
+`"720p"`  
+`"1080p"`  
+`aspect_ratio`| Соотношение сторон выходного видео.| COMBO| Да| `"adaptive"`  
+`"16:9"`  
+`"4:3"`  
+`"1:1"`  
+`"3:4"`  
+`"9:16"`  
+`"21:9"`  
+`duration`| Длительность выходного видео в секундах (по умолчанию: 5).| INT| Да| 3 - 12  
+`seed`| Зерно (seed) для генерации (по умолчанию: 0).| INT| Нет| 0 - 2147483647  
+`camera_fixed`| Указывает, следует ли зафиксировать камеру. Платформа добавляет инструкцию зафиксировать камеру к вашему запросу, но не гарантирует фактический результат (по умолчанию: False).| BOOLEAN| Нет| `False`  
+`True`  
+`watermark`| Добавлять ли водяной знак “AI generated” на видео (по умолчанию: False).| BOOLEAN| Нет| `False`  
+`True`  
+`generate_audio`| Добавляет аудиодорожку, созданную ИИ. Остальные модели игнорируют этот вход (по умолчанию: False).| BOOLEAN| Нет| `False`  
+`True`  
+  
+**Примечание:** Запрос не должен содержать следующие слова (без учета регистра): `resolution`, `ratio`, `duration`, `seed`, `camerafixed`, `watermark`. Эти параметры задаются через соответствующие отдельные входы.
+
+## Выходы
+
+Имя выхода| Описание| Тип данных  
+---|---|---  
+`output`| Сгенерированный видеофайл на основе входного изображения и параметров запроса.| VIDEO  
+  
+> Эта документация была создана с помощью ИИ. Если вы обнаружите ошибки или у вас есть предложения по улучшению, пожалуйста, внесите свой вклад! [Редактировать на GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ByteDanceImageToVideoNode/ru.md)
+
+* * *
+
+**Source fingerprint (SHA-256):** `a1841a368e625bd90583e0f0dbdc32369e6701a44cf985f01de8faa3d999b224`
+
+Была ли эта страница полезной?
+
+ДаНет
+
+[Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/built-in-nodes/ByteDanceImageToVideoNode.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/built-in-nodes/ByteDanceImageToVideoNode)
+
+[ByteDance - Преобразование первого-последнего кадра в видео](https://docs.comfy.org/ru/built-in-nodes/ByteDanceFirstLastFrameNode)[ByteDance Текст в Видео](https://docs.comfy.org/ru/built-in-nodes/ByteDanceTextToVideoNode)

@@ -1,0 +1,57 @@
+---
+url: https://docs.comfy.org/ru/built-in-nodes/TextEncodeMOSSImageEdit/
+title: \u041a\u043e\u0434\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435 \u0442\u0435\u043a\u0441\u0442\u0430 \u0434\u043b\u044f \u0440\u0435\u0434\u0430\u043a\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u044f MOSS-Image - ComfyUI Built-in Node Documentation - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-12-04T15:47:11.992250+00:00
+---
+
+# Кодирование текста для редактирования MOSS-Image - ComfyUI Built-in Node Documentation - ComfyUI
+
+> Source: https://docs.comfy.org/ru/built-in-nodes/TextEncodeMOSSImageEdit/
+
+Conditioning
+
+# Кодирование текста для редактирования MOSS-Image - ComfyUI Built-in Node Documentation
+
+Копировать страницуКопировать страницу
+
+Кодирует инструкцию редактирования вместе с референсными изображениями в conditioning для LoRA редактирования MOSS-Image.
+
+Копировать страницуКопировать страницу
+
+Кодирует инструкцию редактирования вместе с референсными изображениями в conditioning для LoRA редактирования MOSS-Image. Подключите выход как положительный conditioning и запустите второй экземпляр с теми же референсами для отрицательного. Референсы используются в том размере, в котором поступают, поэтому масштабируйте их перед подключением. Этот узел помечен в ComfyUI как экспериментальный. Без VAE изображения попадают только в текстовый энкодер.
+
+## Входы
+
+Параметр| Описание| Тип данных| Обязательный| Диапазон  
+---|---|---|---|---  
+`clip`| Модель CLIP, которая токенизирует инструкцию и кодирует её.| CLIP| Да| -  
+`промпт`| Инструкция, описывающая редактирование. Поддерживает многострочный текст и динамические промпты.| STRING| Да| Любой текст  
+`vae`| VAE, используемый для кодирования референсных изображений в референсные латенты. Необязательно: без него изображения попадают только в текстовый энкодер.| VAE| Нет| -  
+`edit_format`| Схема, с которой обучалась LoRA редактирования. Она выбирает метод референсных латентов и то, видит ли текстовый энкодер также референсы.| COMBO| Да| `"ai-toolkit"`  
+`"ai-toolkit (kv_cache off)"`  
+`"Moss-Изображение-Edit"`  
+`изображения`| Расширяемый слот: подключите одно или несколько референсных изображений (`image_1`, `image_2`, …). Каждое изображение используется в том размере, в котором поступило, его альфа-канал отбрасывается, а изображение кодируется через VAE в референсный латент. При подключённом VAE альфа отбрасывается и каждое изображение кодируется в референсный латент; без VAE изображения попадают только в текстовый энкодер.| IMAGE| Да| 1 или более изображений  
+`image_strength`| Масштабирует внимание модели к изображениям, которые видит текстовый энкодер (форматы ai-toolkit или без VAE): 0 игнорирует, 1 без изменений, выше 1 усиливает. Расширенный. По умолчанию: 1.0.| FLOAT| Да| от 0.0 до 100.0 (шаг: 0.05)  
+  
+**Примечание:** With `"ai-toolkit"` and `"ai-toolkit (kv_cache off)"`, or when no VAE is connected and `image_strength` is above 0, the text encoder also sees every reference, downscaled to at most 384x384 pixels and preceded by a `Picture N:` marker in the prompt, so the instruction can refer to them by number. With `"Moss-Image-Edit"` and a VAE connected, the references reach the model only as reference latents and the text encoder sees the instruction alone. `"ai-toolkit (kv_cache off)"` additionally keeps the references attending to the image being generated, so they are recomputed on every sampling step.
+
+## Выходы
+
+Имя выхода| Описание| Тип данных  
+---|---|---  
+`conditioning`| Закодированная инструкция с прикреплёнными референсными латентами и соответствующим методом референсных латентов.| CONDITIONING  
+  
+> Эта документация была создана с помощью ИИ. Если вы обнаружите ошибки или у вас есть предложения по улучшению, пожалуйста, внесите свой вклад! [Редактировать на GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TextEncodeMOSSImageEdit/ru.md)
+
+* * *
+
+**Source fingerprint (SHA-256):** `673f098df6a8e466a5c8060009f446eac8f7556311a870de626c5f4bfc3ab196`
+
+Была ли эта страница полезной?
+
+ДаНет
+
+[Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/built-in-nodes/TextEncodeMOSSImageEdit.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/built-in-nodes/TextEncodeMOSSImageEdit)
+
+[TextEncodeFibo2](https://docs.comfy.org/ru/built-in-nodes/TextEncodeFibo2)[Кондиционирование p-h3-image](https://docs.comfy.org/ru/built-in-nodes/PH3ImageConditioning)

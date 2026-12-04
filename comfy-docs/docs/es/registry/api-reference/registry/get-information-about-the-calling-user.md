@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/registry/api-reference/registry/get-information-about-the-calling-user/
 title: Get information about the calling user. - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:53.429622+00:00
+fetched_at: 2026-12-04T15:47:33.526773+00:00
 ---
 
 # Get information about the calling user. - ComfyUI
@@ -123,7 +123,7 @@ cURL
       "name": "<string>"
     }
 
-Registry
+Registry API Reference
 
 # Get information about the calling user.
 
@@ -309,4 +309,4 @@ SíNo
 
 [Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/registry/api-reference/registry/get-information-about-the-calling-user.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/registry/api-reference/registry/get-information-about-the-calling-user)
 
-[Delete a specific personal access token](https://docs.comfy.org/es/registry/api-reference/registry/delete-a-specific-personal-access-token)[Retrieve all publishers for a given user](https://docs.comfy.org/es/registry/api-reference/registry/retrieve-all-publishers-for-a-given-user)
+[Descripción general de la API](https://docs.comfy.org/es/registry/api-reference/overview)[Retrieve all publishers for a given user](https://docs.comfy.org/es/registry/api-reference/registry/retrieve-all-publishers-for-a-given-user)

@@ -1,0 +1,83 @@
+---
+url: https://docs.comfy.org/de/tutorials/utility/frame-interpolation/
+title: Frame-Interpolation in ComfyUI: Workflows mit FILM und RIFE - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-12-04T15:45:53.877644+00:00
+---
+
+# Frame-Interpolation in ComfyUI: Workflows mit FILM und RIFE - ComfyUI
+
+> Source: https://docs.comfy.org/de/tutorials/utility/frame-interpolation/
+
+## Auf dieser Seite
+
+Nach oben
+
+  * Was ist Frame-Interpolation?
+  * Anwendungsfälle
+  * Warum Frame-Interpolation wichtig ist
+  * Workflow zur Frame-Interpolation
+  * Loslegen
+
+
+
+Video
+
+# Frame-Interpolation in ComfyUI: Workflows mit FILM und RIFE
+
+Seite kopierenSeite kopieren
+
+Erhöhen Sie die Bildrate eines Clips in ComfyUI mit FILM oder RIFE durch Zwischenbilder und glätten Sie 16-fps-Ruckeln, ohne das Quellvideo neu zu erzeugen.
+
+Seite kopierenSeite kopieren
+
+## Was ist Frame-Interpolation?
+
+Dieser Workflow enthält Custom Nodes. Sie müssen diese mit dem [ComfyUI Manager](https://docs.comfy.org/de/manager/overview) installieren, bevor Sie den Workflow ausführen.
+
+Frame-Interpolation erzeugt Zwischenbilder zwischen vorhandenen Frames, was zu flüssigeren Bewegungen und einer besseren zeitlichen Konsistenz führt. Diese Technik ist für die Videonachbearbeitung unerlässlich und kann die Qualität generierter Videos deutlich verbessern.
+
+## Anwendungsfälle
+
+Frame-Interpolation unterstützt:
+
+  * **Bildrate in kurzen Clips erhöhen** : Videos mit niedriger FPS in höhere Bildraten umwandeln
+  * **Bewegungen in generierten oder bearbeiteten Videos glätten** : Ruckeln und Stufenartefakte reduzieren
+  * **Sequenzen für nachgelagerte Videomodelle vorbereiten** : Bildrate für eine konsistente Verarbeitung standardisieren
+  * **Generierungen mit niedriger FPS korrigieren** : Viele Video-Workflows verwenden standardmäßig 16fps, was zu sichtbarem Ruckeln führen kann
+
+
+
+## Warum Frame-Interpolation wichtig ist
+
+Viele Workflows zur Bild- und Videogenerierung verwenden standardmäßig noch 16fps. Das kann zu sichtbarem Ruckeln, Stufenbildung und ungleichmäßiger Bewegung führen, insbesondere bei Kamerabewegungen und Charakteranimation. Die Frame-Interpolation ist ein effektives Mittel, um diese Artefakte zu glätten, ohne die Quell-Frames neu zu generieren. Dadurch wirkt die Bewegung natürlicher, während die ursprüngliche Komposition und das Timing erhalten bleiben. Anstatt die Interpolation immer als abschließenden Nachbearbeitungsschritt zu behandeln, können Sie sie auch als Vorverarbeitungsschritt einsetzen. So können Sie die Bildrate früh vereinheitlichen und sauberere zeitliche Daten in größere Animations- und Video-Pipelines einspeisen.
+
+## Workflow zur Frame-Interpolation
+
+Der Workflow zur Frame-Interpolation ist in der Vorlagenbibliothek von ComfyUI verfügbar. Er fügt mit einem FILM- oder RIFE-Modell neue Frames zwischen bestehende ein, sodass Sie die Bildrate eines Clips erhöhen können, ohne ihn neu zu generieren. ![Vorschau des Workflows zur Frame-Interpolation](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/utility_video_frame_interpolation-1.webp)
+
+## Auf Comfy Cloud ausführen
+
+In Comfy Cloud öffnen
+
+## Workflow herunterladen
+
+JSON herunterladen oder in der Vorlagenbibliothek nach „Frame Interpolation: FILM or RIFE“ suchen
+
+Der Workflow lädt ein Interpolationsmodell aus `ComfyUI/models/frame_interpolation/`. Laden Sie [film_net_fp16.safetensors](https://huggingface.co/Comfy-Org/frame_interpolation/resolve/main/frame_interpolation/film_net_fp16.safetensors) in diesen Ordner herunter oder wählen Sie eine RIFE-Variante aus dem Repository [Comfy-Org/frame_interpolation](https://huggingface.co/Comfy-Org/frame_interpolation) aus.
+
+## Loslegen
+
+  1. Aktualisieren Sie ComfyUI auf die neueste Version und installieren Sie die erforderlichen Custom Nodes mit [ComfyUI Manager](https://docs.comfy.org/de/manager/overview).
+  2. Laden Sie das FILM-Modell nach `ComfyUI/models/frame_interpolation/` herunter.
+  3. Öffnen Sie die Vorlagenbibliothek und suchen Sie nach `Frame Interpolation`.
+
+
+
+War diese Seite hilfreich?
+
+JaNein
+
+[Änderungen vorschlagen](https://github.com/comfy-org/docs/edit/main/de/tutorials/utility/frame-interpolation.mdx)[Problem melden](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/de/tutorials/utility/frame-interpolation)
+
+[MoGe](https://docs.comfy.org/de/tutorials/utility/moge)[VOID Video-Inpainting](https://docs.comfy.org/de/tutorials/utility/void-video-inpainting)

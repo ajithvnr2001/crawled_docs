@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/tutorials/partner-nodes/video/overview/
 title: Modelos de video en ComfyUI: texto, imagen y mejora - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-08T14:09:46.525625+00:00
+fetched_at: 2026-12-04T15:47:24.971016+00:00
 ---
 
 # Modelos de video en ComfyUI: texto, imagen y mejora - ComfyUI
@@ -36,11 +36,7 @@ Copiar páginaCopiar página
 
 Los Nodos asociados de ComfyUI te dan acceso a modelos de video alojados de proveedores como Black Forest Labs, ByteDance, Google, Kling, Luma, Runway, Topaz y VEED, para que puedas generar video sin una GPU local. Esta página te ayuda a elegir el modelo adecuado para texto a video, imagen a video, mejora de video o control de movimiento.
 
-## 
-
-​
-
-Explorar modelos de video
+## Explorar modelos de video
 
 ## FLUX 3 Video
 
@@ -52,7 +48,7 @@ Amplía y mejora el video generado
 
 ## Seedance 2.5
 
-Generación integral y potente de texto a video
+Generación potente y versátil de texto a video
 
 ## Seedance 2.0
 
@@ -110,10 +106,6 @@ Convierte una sola imagen en un clip animado corto
 
 Generación de video de MiniMax
 
-## Moonvalley
-
-Generación de video de Moonvalley
-
 ## Pruna P-Video-2
 
 Generación de video centrada en la calidad y con audio nativo
@@ -121,6 +113,10 @@ Generación de video centrada en la calidad y con audio nativo
 ## Runway Video Generation
 
 Imagen a video y texto a video con calidad cinematográfica
+
+## MAGI-2
+
+Video 1080p con audio nativo a partir de texto, fotogramas o referencias
 
 ## Topaz Astra 2
 
@@ -146,11 +142,7 @@ Generación de video con modelos abiertos y buena calidad de movimiento
 
 Generación de video con modelos abiertos de Wan
 
-## 
-
-​
-
-Qué puedes hacer con los modelos de video
+## Qué puedes hacer con los modelos de video
 
   * **Texto a video** : Genera un video a partir de un prompt de texto
   * **Imagen a video** : Anima una imagen fija para dar vida a una foto o una obra de arte
@@ -159,17 +151,9 @@ Qué puedes hacer con los modelos de video
 
 
 
-## 
+## Elegir un modelo según la tarea
 
-​
-
-Elegir un modelo según la tarea
-
-### 
-
-​
-
-Texto a video de uso general
+### Texto a video de uso general
 
   * **Seedance 2.5 / 2.0** (ByteDance): generación de texto a video sólida y versátil
   * **FLUX 3 Video** (Black Forest Labs): el modelo de video de Black Forest Labs, basado en la familia FLUX
@@ -178,11 +162,7 @@ Texto a video de uso general
 
 
 
-### 
-
-​
-
-Imagen a video
+### Imagen a video
 
   * **Luma Image-to-Video** (Luma): convierte una sola imagen en un clip animado corto
   * **Kling 3.0** (Kling): imagen a video y texto a video con movimiento intenso
@@ -191,11 +171,7 @@ Imagen a video
 
 
 
-### 
-
-​
-
-Mejora y ampliación de video
+### Mejora y ampliación de video
 
   * **FLUX Video Upscale** (Black Forest Labs): amplía y mejora el video generado
   * **Topaz Video Enhance Starlight Precise 2.5** (Topaz): ampliación y mejora
@@ -203,22 +179,14 @@ Mejora y ampliación de video
 
 
 
-### 
-
-​
-
-Control de movimiento y animación de personajes
+### Control de movimiento y animación de personajes
 
   * **Kling Motion Control** (Kling): control del movimiento de la cámara y del sujeto
   * **Seedance 2.0 Real Human** (ByteDance): movimiento humano y animación de personajes
 
 
 
-## 
-
-​
-
-Todos los asociados de video
+## Todos los asociados de video
 
 Asociado| Modelos  
 ---|---  
@@ -231,7 +199,6 @@ Kling| [Kling 3.0](https://docs.comfy.org/es/tutorials/partner-nodes/kling/kling
 Lightricks| [LTX-2.5](https://docs.comfy.org/es/tutorials/partner-nodes/lightricks/ltx-2-5)  
 Luma| [Luma Text-to-Video](https://docs.comfy.org/es/tutorials/partner-nodes/luma/luma-text-to-video), [Luma Image-to-Video](https://docs.comfy.org/es/tutorials/partner-nodes/luma/luma-image-to-video)  
 MiniMax| [MiniMax H3](https://docs.comfy.org/es/tutorials/partner-nodes/minimax/minimax-h3)  
-Moonvalley| [Moonvalley](https://docs.comfy.org/es/tutorials/partner-nodes/moonvalley/moonvalley-video-generation)  
 Pruna| [P-Video-2](https://docs.comfy.org/es/tutorials/partner-nodes/pruna/p-video-2)  
 Runway| [Video Generation](https://docs.comfy.org/es/tutorials/partner-nodes/runway/video-generation)  
 Topaz| [Video Enhance Starlight Precise 2.5](https://docs.comfy.org/es/tutorials/partner-nodes/topaz/video-enhance-starlight-precise-2-5), [Video Enhance Astra](https://docs.comfy.org/es/tutorials/partner-nodes/topaz/video-enhance-astra), [Astra 2](https://docs.comfy.org/es/tutorials/partner-nodes/topaz/astra-2)  

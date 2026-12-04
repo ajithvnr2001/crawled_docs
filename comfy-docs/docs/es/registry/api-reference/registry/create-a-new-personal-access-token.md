@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/registry/api-reference/registry/create-a-new-personal-access-token/
 title: Create a new personal access token - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:53.661222+00:00
+fetched_at: 2026-12-04T15:47:32.570839+00:00
 ---
 
 # Create a new personal access token - ComfyUI
@@ -189,7 +189,7 @@ cURL
       "message": "<string>"
     }
 
-Registry
+Registry API Reference
 
 # Create a new personal access token
 
@@ -467,4 +467,4 @@ SíNo
 
 [Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/registry/api-reference/registry/create-a-new-personal-access-token.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/registry/api-reference/registry/create-a-new-personal-access-token)
 
-[Retrieve permissions the user has for a given publisher](https://docs.comfy.org/es/registry/api-reference/registry/retrieve-permissions-the-user-has-for-a-given-publisher-1)[Delete a specific personal access token](https://docs.comfy.org/es/registry/api-reference/registry/delete-a-specific-personal-access-token)
+[Retrieve permissions the user has for a given publisher](https://docs.comfy.org/es/registry/api-reference/registry/retrieve-permissions-the-user-has-for-a-given-publisher)[Delete a specific personal access token](https://docs.comfy.org/es/registry/api-reference/registry/delete-a-specific-personal-access-token)

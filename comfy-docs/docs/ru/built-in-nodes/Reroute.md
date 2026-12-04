@@ -1,0 +1,43 @@
+---
+url: https://docs.comfy.org/ru/built-in-nodes/Reroute/
+title: Reroute - ComfyUI Built-in Node Documentation - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-12-04T15:46:55.785191+00:00
+---
+
+# Reroute - ComfyUI Built-in Node Documentation - ComfyUI
+
+> Source: https://docs.comfy.org/ru/built-in-nodes/Reroute/
+
+Utils
+
+# Reroute - ComfyUI Built-in Node Documentation
+
+Копировать страницуКопировать страницу
+
+Название узла: Узел перенаправления (Reroute Node) Назначение узла: В основном используется для упорядочивания логики чрезмерно длинных линий
+
+Копировать страницуКопировать страницу
+
+**Название узла:** Узел перенаправления (Reroute Node) **Назначение узла:** В основном используется для упорядочивания логики чрезмерно длинных линий соединения в рабочем процессе ComfyUI.
+
+## Как использовать узлы перенаправления
+
+Параметры меню| Описание  
+---|---  
+Show Type| Отобразить свойство типа узла  
+Hide Type By Default| Скрыть свойство типа узла по умолчанию  
+Set Vertical| Установить вертикальное направление проводки узла  
+Set Horizontal| Установить горизонтальное направление проводки узла  
+  
+Когда ваша логика соединений становится слишком длинной и сложной, и вы хотите привести интерфейс в порядок, вы можете вставить узел `Reroute` между двумя точками подключения. Вход и выход этого узла не имеют ограничений по типу, а стиль по умолчанию — горизонтальный. Вы можете изменить направление проводки на вертикальное через контекстное меню, вызываемое правой кнопкой мыши.
+
+> Эта документация была создана с помощью ИИ. Если вы обнаружите ошибки или у вас есть предложения по улучшению, пожалуйста, внесите свой вклад! [Редактировать на GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Reroute/ru.md)
+
+Была ли эта страница полезной?
+
+ДаНет
+
+[Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/built-in-nodes/Reroute.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/built-in-nodes/Reroute)
+
+[Note](https://docs.comfy.org/ru/built-in-nodes/Note)[TerminalLog](https://docs.comfy.org/ru/built-in-nodes/TerminalLog)

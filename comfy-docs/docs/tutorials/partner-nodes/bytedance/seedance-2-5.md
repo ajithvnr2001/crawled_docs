@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/bytedance/seedance-2-5/
 title: Seedance 2.5 - AI video generation with audio - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-16T16:52:01.448210+00:00
+fetched_at: 2026-12-04T15:47:25.246138+00:00
 ---
 
 # Seedance 2.5 - AI video generation with audio - ComfyUI
@@ -20,6 +20,7 @@ Back to top
     * Image to video (I2V)
     * First-last-frame to video (FLF2V)
     * Reference to video (R2V)
+    * Blockout to video
     * Video editing
     * Flash: faster 480p and 720p
     * Draft mode (480p preview, then 1080p or 4K final)
@@ -44,6 +45,7 @@ Seedance 2.5 is ByteDance’s new-generation video creation model, launched on J
   * **30-second generation** : Produces high-quality, 30-second audio-video clips in a single pass with multi-round extension
   * **Audio-video sync** : Generates video and audio together, including dialogue and lip-synced speech
   * **Fully upgraded multimodal referencing** : Accepts up to 30 reference images, 10 video clips, and 10 audio clips for character consistency, visual style, and motion rhythm control
+  * **3D blockout control** : A grey-box 3D previz sets the camera path, blocking, and shot order, while reference images define the cast and the location
   * **Precise editing** : Offers timestamp-level control for targeted edits of video and audio, plus green screen and reference-based editing
   * **Multi-round extension** : Extends clips to build multi-minute content with consistent audiovisual language
   * **Flash tier** : A faster, lower-cost Seedance 2.5 option that renders 480p and 720p clips up to 30 seconds
@@ -140,6 +142,23 @@ Try the Reference-to-Video workflow instantly on Comfy Cloud.
 
 Download the workflow JSON.
 
+### Blockout to video
+
+Give the model a grey-box 3D blockout and it keeps that camera move, blocking, and timing, while reference images define the cast and the set. A blockout is a low-poly scene rendered as a plain, evenly lit pass, typically from Blender, Cinema 4D, Maya, or Unreal. It pins down what a prompt cannot: the camera path and lens height, how characters enter and cross the frame, and how long each beat lasts. Seedance 2.5 treats it as the authority for camera, blocking, shot order, and duration, then renders finished footage around it. That makes the 3D scene the place where you direct the shot. Move a character or a camera key in the layout and the next generation follows, without retyping the shot description. One blockout can also hold several shots and their cuts, so a single generation can come back as an edited sequence. The prompt still has to agree with the layout. When an edit contradicts a line in the prompt, such as a character who now walks where the prompt says she stays put, change that line too. Community workflows use this setup for:
+
+  * **Previz to final** : block out a rough layout, then generate the finished shot with the real cast and set from reference stills
+  * **Camera replication** : stage an approved camera move once and drop new characters and locations into it
+  * **Action and choreography** : work out fight beats, dance, stunts, and crowd movement in 3D, where the timing is exact
+  * **Multi-shot sequences** : block the cut first, then generate the shots in one pass so pacing and continuity survive
+
+![Seedance 2.5 blockout to video workflow preview](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_seedance2_5_blockout_to_video-1.webp)
+
+## Download Blockout to Video workflow
+
+Download the workflow JSON.
+
+Connect the blockout to `video_1`, and one image per character, prop, or location to `image_1`, `image_2`, and so on. Name each reference’s role in the first lines of the prompt, then set the duration to the blockout length, from 4 to 30 seconds. Keep `auto_downscale` on when a reference video exceeds the pixel budget of the selected resolution. Keep the pass untextured and evenly lit so the model reads it as layout rather than as the look of the shot. Leave timing to the blockout: extra shot descriptions or restated timestamps in the prompt compete with it.
+
 ### Video editing
 
 Edit existing video clips by describing changes in natural language. Replace objects, swap backgrounds, change scenes, or transfer styles while preserving the original composition and motion. You can also extend an existing clip forward or backward. Connect the clip as the reference video, set the **task_type** option to **extend** , and describe the continuation in the prompt, for example “extend forward”, “extend backward”, or “continue”. The output contains only the newly generated segment at the duration you set, and its aspect ratio follows the source clip. ![Seedance 2.5 Video Editing workflow preview](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_seedance2_5_video_editing-1.webp)
@@ -185,4 +204,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/tutorials/partner-nodes/bytedance/seedance-2-5.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/tutorials/partner-nodes/bytedance/seedance-2-5)
 
-[Flux Video Upscale](https://docs.comfy.org/tutorials/partner-nodes/black-forest-labs/flux-video-upscale)[Seedance 2.5 Draft](https://docs.comfy.org/tutorials/partner-nodes/bytedance/seedance-2-5-draft)
+[OmniHuman 2.0](https://docs.comfy.org/tutorials/partner-nodes/bytedance/omnihuman-2-0)[Seedance 2.5 Draft](https://docs.comfy.org/tutorials/partner-nodes/bytedance/seedance-2-5-draft)

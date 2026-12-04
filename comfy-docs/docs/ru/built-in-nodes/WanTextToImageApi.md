@@ -1,0 +1,55 @@
+---
+url: https://docs.comfy.org/ru/built-in-nodes/WanTextToImageApi/
+title: Wan \u0422\u0435\u043a\u0441\u0442 \u0432 \u0438\u0437\u043e\u0431\u0440\u0430\u0436\u0435\u043d\u0438\u0435 - ComfyUI Built-in Node Documentation - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-12-04T15:47:23.308235+00:00
+---
+
+# Wan Текст в изображение - ComfyUI Built-in Node Documentation - ComfyUI
+
+> Source: https://docs.comfy.org/ru/built-in-nodes/WanTextToImageApi/
+
+Wan
+
+# Wan Текст в изображение - ComfyUI Built-in Node Documentation
+
+Копировать страницуКопировать страницу
+
+Узел Wan Text to Image генерирует изображения на основе текстовых описаний.
+
+Копировать страницуКопировать страницу
+
+Узел Wan Text to Image генерирует изображения на основе текстовых описаний. Он использует модели ИИ для создания визуального контента по текстовым промптам, поддерживая ввод текста как на английском, так и на китайском языке. Узел предоставляет различные элементы управления для настройки размера выходного изображения, качества и предпочтений по стилю.
+
+## Входы
+
+Параметр| Описание| Тип данных| Обязательный| Диапазон  
+---|---|---|---|---  
+`model`| Используемая модель (по умолчанию: “wan2.5-t2i-preview”)| STRING| Да| ”wan2.5-t2i-preview”  
+`prompt`| Промпт, описывающий элементы и визуальные особенности. Поддерживает английский и китайский языки (по умолчанию: пусто)| STRING| Да| -  
+`negative_prompt`| Негативный промпт, описывающий, чего следует избегать (по умолчанию: пусто)| STRING| Нет| -  
+`width`| Ширина изображения в пикселях (по умолчанию: 1024, шаг: 32)| INT| Нет| 768-1440  
+`height`| Высота изображения в пикселях (по умолчанию: 1024, шаг: 32)| INT| Нет| 768-1440  
+`seed`| Сид, используемый для генерации (по умолчанию: 0)| INT| Нет| 0-2147483647  
+`prompt_extend`| Улучшать ли промпт с помощью ИИ (по умолчанию: True)| BOOLEAN| Нет| -  
+`watermark`| Добавлять ли сгенерированный ИИ водяной знак к результату (по умолчанию: False)| BOOLEAN| Нет| -  
+  
+## Выходы
+
+Имя выхода| Описание| Тип данных  
+---|---|---  
+`output`| Сгенерированное изображение на основе текстового промпта| IMAGE  
+  
+> Эта документация была создана с помощью ИИ. Если вы обнаружите ошибки или у вас есть предложения по улучшению, пожалуйста, внесите свой вклад! [Редактировать на GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/WanTextToImageApi/ru.md)
+
+* * *
+
+**Source fingerprint (SHA-256):** `208b7c839da45316aeb1a14a3e9d176eeb09b2f931f764fb8a296da15ae3bd4e`
+
+Была ли эта страница полезной?
+
+ДаНет
+
+[Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/built-in-nodes/WanTextToImageApi.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/built-in-nodes/WanTextToImageApi)
+
+[Wan Image to Image](https://docs.comfy.org/ru/built-in-nodes/WanImageToImageApi)[WaveSpeed Апскейл Изображения](https://docs.comfy.org/ru/built-in-nodes/WavespeedImageUpscaleNode)

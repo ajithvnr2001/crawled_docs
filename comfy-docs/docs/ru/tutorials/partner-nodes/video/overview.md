@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/tutorials/partner-nodes/video/overview/
 title: \u0412\u0438\u0434\u0435\u043e\u043c\u043e\u0434\u0435\u043b\u0438 \u0432 ComfyUI: \u0442\u0435\u043a\u0441\u0442, \u0438\u0437\u043e\u0431\u0440\u0430\u0436\u0435\u043d\u0438\u0435, \u0443\u043b\u0443\u0447\u0448\u0435\u043d\u0438\u0435 \u0438 \u0434\u0432\u0438\u0436\u0435\u043d\u0438\u0435 - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:41.333498+00:00
+fetched_at: 2026-12-04T15:47:24.902872+00:00
 ---
 
 # Видеомодели в ComfyUI: текст, изображение, улучшение и движение - ComfyUI
@@ -106,10 +106,6 @@ fetched_at: 2026-12-03T08:49:41.333498+00:00
 
 Генерация видео от MiniMax
 
-## Moonvalley
-
-Генерация видео от Moonvalley
-
 ## Pruna P-Video-2
 
 Генерация видео с упором на качество и нативным аудио
@@ -203,7 +199,6 @@ Kling| [Kling 3.0](https://docs.comfy.org/ru/tutorials/partner-nodes/kling/kling
 Lightricks| [LTX-2.5](https://docs.comfy.org/ru/tutorials/partner-nodes/lightricks/ltx-2-5)  
 Luma| [Luma Text-to-Video](https://docs.comfy.org/ru/tutorials/partner-nodes/luma/luma-text-to-video), [Luma Image-to-Video](https://docs.comfy.org/ru/tutorials/partner-nodes/luma/luma-image-to-video)  
 MiniMax| [MiniMax H3](https://docs.comfy.org/ru/tutorials/partner-nodes/minimax/minimax-h3)  
-Moonvalley| [Moonvalley](https://docs.comfy.org/ru/tutorials/partner-nodes/moonvalley/moonvalley-video-generation)  
 Pruna| [P-Video-2](https://docs.comfy.org/ru/tutorials/partner-nodes/pruna/p-video-2)  
 Runway| [Video Generation](https://docs.comfy.org/ru/tutorials/partner-nodes/runway/video-generation)  
 Topaz| [Video Enhance Starlight Precise 2.5](https://docs.comfy.org/ru/tutorials/partner-nodes/topaz/video-enhance-starlight-precise-2-5), [Video Enhance Astra](https://docs.comfy.org/ru/tutorials/partner-nodes/topaz/video-enhance-astra), [Astra 2](https://docs.comfy.org/ru/tutorials/partner-nodes/topaz/astra-2)  

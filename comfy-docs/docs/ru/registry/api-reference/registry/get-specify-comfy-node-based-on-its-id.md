@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/registry/api-reference/registry/get-specify-comfy-node-based-on-its-id/
 title: get specify comfy-node based on its id - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:19.871256+00:00
+fetched_at: 2026-12-04T15:47:27.383685+00:00
 ---
 
 # get specify comfy-node based on its id - ComfyUI
@@ -145,7 +145,7 @@ cURL
       "message": "<string>"
     }
 
-Registry
+Справочник API реестра
 
 # get specify comfy-node based on its id
 
@@ -423,4 +423,4 @@ Specifies the types of outputs produced by the node.
 
 [Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/registry/api-reference/registry/get-specify-comfy-node-based-on-its-id.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/registry/api-reference/registry/get-specify-comfy-node-based-on-its-id)
 
-[create comfy-nodes for certain node](https://docs.comfy.org/ru/registry/api-reference/registry/create-comfy-nodes-for-certain-node)[Update a specific comfy-node](https://docs.comfy.org/ru/registry/api-reference/registry/update-a-specific-comfy-node)
+[list comfy-nodes for node version](https://docs.comfy.org/ru/registry/api-reference/registry/list-comfy-nodes-for-node-version)[Update a specific comfy-node](https://docs.comfy.org/ru/registry/api-reference/registry/update-a-specific-comfy-node)

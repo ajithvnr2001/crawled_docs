@@ -1,0 +1,111 @@
+---
+url: https://docs.comfy.org/de/development/comfy-router/kling-4-0-elements-voices/
+title: Kling 4.0 Elemente und Stimmen in Comfy Router - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-12-04T15:44:56.113835+00:00
+---
+
+# Kling 4.0 Elemente und Stimmen in Comfy Router - ComfyUI
+
+> Source: https://docs.comfy.org/de/development/comfy-router/kling-4-0-elements-voices/
+
+## Auf dieser Seite
+
+Nach oben
+
+  * Element- und Stimmeneinträge
+  * Elemente und Stimmen im Prompt referenzieren
+  * Wie Router den Modus auswählt
+  * Grenzwerte
+  * Beispielanfrage
+  * Element- und Stimmen-IDs abrufen
+
+
+
+Router API
+
+# Kling 4.0 Elemente und Stimmen in Comfy Router
+
+Seite kopierenSeite kopieren
+
+Subjekt- (Element-) und Stimmen-Eingänge von Kling 4.0 über Comfy Router senden: contents-Einträge, Limits, Modusauswahl und @id-Prompt-Referenzen.
+
+Seite kopierenSeite kopieren
+
+Kling 4.0 kann ein Motiv über eine Generierung hinweg konsistent halten, indem Sie ein **Element** (ein gespeichertes Motiv, etwa eine Figur) verwenden und ihm eine bestimmte **Stimme** zuweisen. Über Comfy Router sind beide Elemente Einträge im `contents`-Array einer `kling/kling-4.0`-Anfrage. Diese Seite beschreibt, wie Sie sie senden. Das vollständige Anfrageschema finden Sie auf der [Kling 4.0 Modellseite](https://docs.comfy.org/de/development/comfy-router/models/kling/kling-4-0/code).
+
+## Element- und Stimmeneinträge
+
+Jeder Eintrag in `contents` hat einen `type`. Elemente und Stimmen verwenden diese Felder:
+
+`type`| Erforderliche Felder| Beschreibung  
+---|---|---  
+`element`| `id`, `element_id`| Eine Kling-Element-ID, die ein gespeichertes Subjekt benennt.  
+`voice`| `id`, `voice_id`| Eine Kling-Voice-ID: eine voreingestellte Stimme oder eine benutzerdefinierte Stimme.  
+  
+`id` ist ein Referenzname, den Sie für den Eintrag auswählen. Kling verlangt ihn bei jedem Eintrag des Typs `element` und `voice`, und er muss innerhalb der Anfrage eindeutig sein. `element_id` und `voice_id` müssen Zeichenketten sein.
+
+## Elemente und Stimmen im Prompt referenzieren
+
+Legen Sie den Prompt in `contents` als Element vom Typ `prompt` ab und verweisen Sie auf andere Eingänge, indem Sie `@` gefolgt von deren `id` schreiben. Bei einem Element mit der `id` `hero` und einer Stimme mit der `id` `narrator` kann der Prompt `@hero` und `@narrator` enthalten. Senden Sie kein `prompt`-Feld auf oberster Ebene zusammen mit einem nicht leeren `contents`-Array. Router lehnt diese Kombination ab; der Prompt gehört in `contents`.
+
+## Wie Router den Modus auswählt
+
+`kling/kling-4.0` hat eine Modell-ID und drei Modi. Router wählt den Modus anhand des Request-Bodys aus:
+
+  * **Text zu Video** : ein `prompt` auf oberster Ebene und kein `contents` (oder ein leeres `contents`).
+  * **Bild zu Video** : `contents` mit ausschließlich `prompt`, `first_frame`, `middle_frame` und `last_frame`-Einträgen.
+  * **Omni Video** : `contents` mit einem anderen Typ, einschließlich `refer_image`, `feature_video`, `base_video`, `element` oder `voice`.
+
+Jeder `element`\- oder `voice`-Eintrag leitet die Anfrage daher an Omni Video weiter. Den Modus legen Sie nicht selbst fest.
+
+## Grenzwerte
+
+Omni video akzeptiert bis zu 15 Eingänge plus den Prompt, daher lehnt Router ein `contents`-Array mit mehr als 16 Elementen ab. Innerhalb dieser Grenze darf eine Anfrage höchstens enthalten:
+
+  * 10 Bilder (`first_frame`, `middle_frame`, `last_frame` und `refer_image` zusammengezählt)
+  * 5 Videos (`feature_video` und `base_video` zusammengezählt), davon höchstens ein `base_video`
+  * 7 Elemente
+  * 3 Stimmen
+
+Router prüft diese Grenzwerte, bevor die Anfrage Kling erreicht, und beantwortet eine Anfrage, die einen davon überschreitet, mit `422` und einem `detail[]`-Eintrag, der `contents` nennt. Siehe [Validierungsfehler](https://docs.comfy.org/de/development/comfy-router/errors#validierungsfehler). Eine Anfrage, die ein Video-Charakter-Element enthält, wird zum Preis für Videoeingaben abgerechnet, ebenso Anfragen mit einem `feature_video` oder `base_video`.
+
+## Beispielanfrage
+
+Hiermit wird eine Omni-Videogenerierung mit einem Element und einer Voice in die Warteschlange gestellt. Ersetzen Sie die Platzhalter-IDs durch Ihre eigenen.
+    
+    
+    curl https://api.comfy.org/v2/models/kling/kling-4.0/requests \
+      -H "X-API-Key: $COMFY_API_KEY" \
+      -H "Idempotency-Key: $(uuidgen)" \
+      -H "Content-Type: application/json" \
+      -d '{
+        "contents": [
+          {
+            "type": "prompt",
+            "text": "@hero walks down a rainy neon street, turns to the camera and says \"We made it.\" in the voice of @narrator."
+          },
+          { "type": "element", "id": "hero", "element_id": "<your-element-id>" },
+          { "type": "voice", "id": "narrator", "voice_id": "<your-voice-id>" }
+        ],
+        "settings": {
+          "duration": 5,
+          "resolution": "720p",
+          "aspect_ratio": "16:9"
+        }
+      }'
+    
+
+Der Router antwortet mit `201` und einer `request_id`. Fragen Sie das Ergebnis ab und rufen Sie es ab, wie unter [In Warteschlange gestellte Auslieferung](https://docs.comfy.org/de/development/comfy-router/queue) beschrieben. Wenn Sie stattdessen in einem einzigen Aufruf auf das Ergebnis warten möchten, senden Sie denselben Body an `POST https://api.comfy.org/v2/models/kling/kling-4.0`.
+
+## Element- und Stimmen-IDs abrufen
+
+Router bietet keine Endpunkte zum Erstellen, Hochladen oder Auflisten von Kling-Elementen oder -Stimmen. Er reicht lediglich die von Ihnen an Kling gesendeten Werte für `element_id` und `voice_id` an Kling weiter. Kling verknüpft Element-IDs und IDs benutzerdefinierter Stimmen mit dem Kling-Konto, das sie erstellt hat. Router sendet Anfragen an Kling mit den Zugangsdaten von Comfy, nicht mit Ihren. Daher kann ein in Ihrem eigenen Kling-Konto erstelltes Element oder eine dort erstellte benutzerdefinierte Stimme abgelehnt werden. Um ein Motiv ohne ein Element konsistent zu halten, senden Sie Referenzbilder als `refer_image`-Einträge oder ein Referenzvideo als `feature_video`-Eintrag und geben Sie jedem Eintrag eine `id`, auf die Sie im Prompt verweisen.
+
+War diese Seite hilfreich?
+
+JaNein
+
+[Änderungen vorschlagen](https://github.com/comfy-org/docs/edit/main/de/development/comfy-router/kling-4-0-elements-voices.mdx)[Problem melden](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/de/development/comfy-router/kling-4-0-elements-voices)
+
+[Echtzeitmodelle](https://docs.comfy.org/de/development/comfy-router/realtime)[Von der Stability API migrieren](https://docs.comfy.org/de/development/comfy-router/stability-migration)

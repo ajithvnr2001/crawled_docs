@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/registry/api-reference/registry/retrieve-permissions-the-user-has-for-a-given-publisher/
 title: Retrieve permissions the user has for a given publisher - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:21.583613+00:00
+fetched_at: 2026-12-04T15:47:29.602630+00:00
 ---
 
 # Retrieve permissions the user has for a given publisher - ComfyUI
@@ -125,7 +125,7 @@ cURL
       "message": "<string>"
     }
 
-Registry
+Справочник API реестра
 
 # Retrieve permissions the user has for a given publisher
 
@@ -305,4 +305,4 @@ boolean
 
 [Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/registry/api-reference/registry/retrieve-permissions-the-user-has-for-a-given-publisher.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/registry/api-reference/registry/retrieve-permissions-the-user-has-for-a-given-publisher)
 
-[Claim nodeId into publisherId for the authenticated publisher](https://docs.comfy.org/ru/registry/api-reference/registry/claim-nodeid-into-publisherid-for-the-authenticated-publisher)[Publish a new version of a node](https://docs.comfy.org/ru/registry/api-reference/registry/publish-a-new-version-of-a-node)
+[Delete a publisher](https://docs.comfy.org/ru/registry/api-reference/registry/delete-a-publisher)[Create a new personal access token](https://docs.comfy.org/ru/registry/api-reference/registry/create-a-new-personal-access-token)

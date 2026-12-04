@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/kling/kling-4-0-flash/code/
 title: Use Kling 4.0 Flash with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:47.073900+00:00
+fetched_at: 2026-12-04T15:47:26.262140+00:00
 ---
 
 # Use Kling 4.0 Flash with Comfy Router - ComfyUI

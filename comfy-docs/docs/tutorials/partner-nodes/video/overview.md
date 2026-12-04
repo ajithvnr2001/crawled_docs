@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/video/overview/
 title: Video Models in ComfyUI: Text, Image, Enhance, and Motion - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-08T14:09:46.745029+00:00
+fetched_at: 2026-12-04T15:47:24.571401+00:00
 ---
 
 # Video Models in ComfyUI: Text, Image, Enhance, and Motion - ComfyUI
@@ -36,11 +36,7 @@ Copy pageCopy page
 
 ComfyUI Partner Nodes give you access to hosted video models from providers such as Black Forest Labs, ByteDance, Google, Kling, Luma, Runway, Topaz, and VEED, so you can generate video without a local GPU. This page helps you pick the right model for text-to-video, image-to-video, video enhancement, or motion control.
 
-## 
-
-​
-
-Browse video models
+## Browse video models
 
 ## FLUX 3 Video
 
@@ -110,10 +106,6 @@ Turn a single image into a short animated clip
 
 Video generation from MiniMax
 
-## Moonvalley
-
-Video generation from Moonvalley
-
 ## Pruna P-Video-2
 
 Quality-focused video generation with native audio
@@ -121,6 +113,10 @@ Quality-focused video generation with native audio
 ## Runway Video Generation
 
 Image-to-video and text-to-video with cinematic quality
+
+## MAGI-2
+
+1080p video with native audio from text, frames, or references
 
 ## Topaz Astra 2
 
@@ -146,11 +142,7 @@ Open-model video generation with good motion quality
 
 Open-model video generation from Wan
 
-## 
-
-​
-
-What you can do with video models
+## What you can do with video models
 
   * **Text-to-video** : Generate a video from a text prompt
   * **Image-to-video** : Animate a still image to bring a photo or artwork to life
@@ -159,17 +151,9 @@ What you can do with video models
 
 
 
-## 
+## Choosing a model by task
 
-​
-
-Choosing a model by task
-
-### 
-
-​
-
-General-purpose text-to-video
+### General-purpose text-to-video
 
   * **Seedance 2.5 / 2.0** (ByteDance): strong all-round text-to-video generation
   * **FLUX 3 Video** (Black Forest Labs): Black Forest Labs’ video model, built on the FLUX family
@@ -178,11 +162,7 @@ General-purpose text-to-video
 
 
 
-### 
-
-​
-
-Image-to-video
+### Image-to-video
 
   * **Luma Image-to-Video** (Luma): turn a single image into a short animated clip
   * **Kling 3.0** (Kling): image-to-video and text-to-video with strong motion
@@ -191,11 +171,7 @@ Image-to-video
 
 
 
-### 
-
-​
-
-Video enhancement & upscaling
+### Video enhancement & upscaling
 
   * **FLUX Video Upscale** (Black Forest Labs): upscale and enhance generated video
   * **Topaz Video Enhance Starlight Precise 2.5** (Topaz): upscaling and enhancement
@@ -203,22 +179,14 @@ Video enhancement & upscaling
 
 
 
-### 
-
-​
-
-Motion control & character animation
+### Motion control & character animation
 
   * **Kling Motion Control** (Kling): control camera and subject motion
   * **Seedance 2.0 Real Human** (ByteDance): human motion and character animation
 
 
 
-## 
-
-​
-
-All video partners
+## All video partners
 
 Partner| Models  
 ---|---  
@@ -231,7 +199,6 @@ Kling| [Kling 3.0](https://docs.comfy.org/tutorials/partner-nodes/kling/kling-3-
 Lightricks| [LTX-2.5](https://docs.comfy.org/tutorials/partner-nodes/lightricks/ltx-2-5)  
 Luma| [Luma Text-to-Video](https://docs.comfy.org/tutorials/partner-nodes/luma/luma-text-to-video), [Luma Image-to-Video](https://docs.comfy.org/tutorials/partner-nodes/luma/luma-image-to-video)  
 MiniMax| [MiniMax H3](https://docs.comfy.org/tutorials/partner-nodes/minimax/minimax-h3)  
-Moonvalley| [Moonvalley](https://docs.comfy.org/tutorials/partner-nodes/moonvalley/moonvalley-video-generation)  
 Pruna| [P-Video-2](https://docs.comfy.org/tutorials/partner-nodes/pruna/p-video-2)  
 Runway| [Video Generation](https://docs.comfy.org/tutorials/partner-nodes/runway/video-generation)  
 Topaz| [Video Enhance Starlight Precise 2.5](https://docs.comfy.org/tutorials/partner-nodes/topaz/video-enhance-starlight-precise-2-5), [Video Enhance Astra](https://docs.comfy.org/tutorials/partner-nodes/topaz/video-enhance-astra), [Astra 2](https://docs.comfy.org/tutorials/partner-nodes/topaz/astra-2)  

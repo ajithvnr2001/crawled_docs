@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/tutorials/partner-nodes/deprecations/
 title: \u0423\u0441\u0442\u0430\u0440\u0435\u0432\u0430\u043d\u0438\u0435 \u043f\u0430\u0440\u0442\u043d\u0451\u0440\u0441\u043a\u0438\u0445 \u043c\u043e\u0434\u0435\u043b\u0435\u0439 - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:33.173192+00:00
+fetched_at: 2026-12-04T15:47:25.034501+00:00
 ---
 
 # Устаревание партнёрских моделей - ComfyUI
@@ -40,7 +40,6 @@ fetched_at: 2026-12-03T08:49:33.173192+00:00
 ---|---|---|---  
 Fish Audio `s1`| 2026-12-31| `s2.1-pro`| Опция `s1` остаётся в узле и работает на `s2.1-pro` по той же цене. Перепишите эмоциональные метки в формате `(tag)` в формат `[tag]`. См. [Fish Audio](https://docs.comfy.org/ru/tutorials/partner-nodes/fishaudio/fish-audio) и [руководство по промптам](https://docs.comfy.org/ru/tutorials/partner-nodes/fishaudio/prompt-guide)  
 Fish Audio `transcribe-1`| 2026-12-31| `transcribe-1-pro`| Узел Speech to Text уже отправляет `transcribe-1-pro`, поэтому на вашей стороне ничего не меняется  
-OpenAI `gpt-image-1.5`| 2026-12-01| `gpt-image-2.5-sunburst`| См. [GPT Image 2.5](https://docs.comfy.org/ru/tutorials/partner-nodes/openai/gpt-image-2-5)  
 OpenAI `o3`, `gpt-5`| 2026-12-11| `gpt-5.6-sol`| См. [чат-модели OpenAI](https://docs.comfy.org/ru/tutorials/partner-nodes/openai/chat)  
 OpenAI `gpt-5-mini`| 2026-12-11| `gpt-5.6-terra`| См. [чат-модели OpenAI](https://docs.comfy.org/ru/tutorials/partner-nodes/openai/chat)  
 OpenAI `gpt-5-nano`| 2026-12-11| `gpt-5.6-luna`| См. [чат-модели OpenAI](https://docs.comfy.org/ru/tutorials/partner-nodes/openai/chat)  
@@ -52,6 +51,9 @@ OpenAI `gpt-4o`, `gpt-4.1`, `gpt-4.1-mini`| 2027-01-14| `gpt-6-luna`| См. [ч�
 
 Модель| Снято с поддержки| Замена| Примечания  
 ---|---|---|---  
+OpenAI `gpt-image-1.5`| 2026-12-01| `gpt-image-2.5-sunburst`| См. [GPT Image 2.5](https://docs.comfy.org/ru/tutorials/partner-nodes/openai/gpt-image-2-5)  
+Anthropic `claude-sonnet-4-5-20250929`| 2026-11-30| `claude-sonnet-5-5`| См. [Claude](https://docs.comfy.org/ru/tutorials/partner-nodes/anthropic/claude)  
+Moonvalley (Marey), все модели| 2026-11-30| Замены нет| Полный уход с платформы: Moonvalley закрыла публичный доступ к Marey. См. [Moonvalley](https://docs.comfy.org/ru/tutorials/partner-nodes/moonvalley/moonvalley-video-generation)  
 Vertex AI `gemini-3-pro-preview`| 2026-11-16| `gemini-3.1-pro-preview`| Только псевдоним Router. Маршрут прокси по-прежнему сопоставляет это написание. См. [Gemini](https://docs.comfy.org/ru/tutorials/partner-nodes/google/gemini)  
 BytePlus `seedance-1-5-pro-251215`| 2026-11-11| `dreamina-seedance-2-5-260628`| См. [Seedance 2.5](https://docs.comfy.org/ru/tutorials/partner-nodes/bytedance/seedance-2-5)  
 Luma `photon-1`, `photon-flash-1`| 2026-11-06| Замены нет| Luma закрыла классический API изображений. Идентификаторы для изображение в видео не затронуты  
@@ -83,13 +85,14 @@ Vertex AI Imagen 3 (`imagen-3.0-generate-001`, `-002`, `imagen-3.0-fast-generate
 Узел или опция| Что происходит| Чем заменить  
 ---|---|---  
 Grok `grok-imagine-image-quality`| Опция остаётся и запускает `grok-imagine-image-2.0` с низким качеством| [Grok Imagine Image 2.0](https://docs.comfy.org/ru/tutorials/partner-nodes/grok/grok-image-2-0)  
-Luma Text to Video, Luma Image to Video (классические узлы)| Устаревшие, эндпоинты удалены 24 октября 2026 года| [Luma Ray 3.2 Text to Video](https://docs.comfy.org/built-in-nodes/LumaRay32TextToVideoNode), [Luma Ray 3.2 Image to Video](https://docs.comfy.org/built-in-nodes/LumaRay32ImageToVideoNode)  
+Luma Text to Video, Luma Image to Video (классические узлы)| Устаревшие, эндпоинты удалены 24 октября 2026 года| [Luma Ray 3.2 Text to Video](https://docs.comfy.org/ru/built-in-nodes/LumaRay32TextToVideoNode), [Luma Ray 3.2 Image to Video](https://docs.comfy.org/ru/built-in-nodes/LumaRay32ImageToVideoNode)  
 Узел Veo 2.0| Удалён из ComfyUI, рабочий процесс архивирован| [Veo 3.1](https://docs.comfy.org/ru/tutorials/partner-nodes/veo/veo-3-1)  
 OpenAI DALL·E 2, DALL·E 3| Узлы удалены. Страницы сохранены для справки| [GPT Image 2.5](https://docs.comfy.org/ru/tutorials/partner-nodes/openai/gpt-image-2-5)  
 Reve Image| Партнёрские узлы выведены из эксплуатации, рабочие процессы архивированы| [Ссылка на узел Reve](https://docs.comfy.org/ru/tutorials/partner-nodes/reve/reve-image)  
 ByteDance Image (Seedream 3.0)| Узел удалён. Информация о ценах сохранена для справки| [Seedream 5.5](https://docs.comfy.org/ru/tutorials/partner-nodes/bytedance/seedream-5-5)  
 Kling V1.5, V1.6, V2.1, V2.1 Master| Опции удалены из узлов Kling 15 сентября 2026 года| [Kling 3.0](https://docs.comfy.org/ru/tutorials/partner-nodes/kling/kling-3-0)  
 Fish Audio `s1`| Не удалена. После 2026-12-31 запускает `s2.1-pro` по той же цене| [Fish Audio](https://docs.comfy.org/ru/tutorials/partner-nodes/fishaudio/fish-audio)  
+Moonvalley текст в видео, изображение в видео, видео в видео (партнёрские узлы)| Узлы удалены из ComfyUI в мае 2026 года. Страницы оставлены для справки| Замены нет  
   
 ## Проверка текущего списка
 

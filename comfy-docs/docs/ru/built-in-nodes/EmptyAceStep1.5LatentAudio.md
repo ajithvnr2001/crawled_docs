@@ -1,0 +1,49 @@
+---
+url: https://docs.comfy.org/ru/built-in-nodes/EmptyAceStep1.5LatentAudio
+title: EmptyAceStep1.5LatentAudio - ComfyUI Built-in Node Documentation - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-12-04T15:46:18.985403+00:00
+---
+
+# EmptyAceStep1.5LatentAudio - ComfyUI Built-in Node Documentation - ComfyUI
+
+> Source: https://docs.comfy.org/ru/built-in-nodes/EmptyAceStep1.5LatentAudio
+
+Ace
+
+# EmptyAceStep1.5LatentAudio - ComfyUI Built-in Node Documentation
+
+Копировать страницуКопировать страницу
+
+Узел Empty Ace Step 1.5 Latent Audio создает пустой (тихий) аудиолатентный тензор для рабочих процессов генерации аудио.
+
+Копировать страницуКопировать страницу
+
+Узел Empty Ace Step 1.5 Latent Audio создает пустой (тихий) аудиолатентный тензор для рабочих процессов генерации аудио. Он формирует латент с 64 каналами, временная длина которого рассчитывается из запрошенной длительности, и помечает его как аудиоданные для использования последующими аудиоузлами.
+
+## Входы
+
+Параметр| Описание| Тип данных| Обязательный| Диапазон  
+---|---|---|---|---  
+`seconds`| Длительность генерируемого аудио в секундах (по умолчанию: 120.0). Длина латента вычисляется как `seconds * 48000 / 1920` с округлением до ближайшего целого числа.| FLOAT| Да| 1.0 - 1000.0 (шаг: 0.01)  
+`batch_size`| Количество латентных изображений в пакете (по умолчанию: 1).| INT| Да| 1 - 4096  
+  
+## Выходы
+
+Имя выхода| Описание| Тип данных  
+---|---|---  
+`LATENT`| Пустой латентный тензор, представляющий тихое аудио. Тензор имеет форму [batch_size, 64, length], где length вычисляется из `seconds`. Выход также содержит идентификатор типа “audio” и значение `downscale_ratio_temporal`, равное 1764, которое используется для понижения разрешения по временной оси при обработке аудио.| LATENT  
+  
+> Эта документация была создана с помощью ИИ. Если вы обнаружите ошибки или у вас есть предложения по улучшению, пожалуйста, внесите свой вклад! [Редактировать на GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/EmptyAceStep1.5LatentAudio/ru.md)
+
+* * *
+
+**Source fingerprint (SHA-256):** `bb7120c91ce5d779147cb8553d6f96fa160d87468d4d87550fb6dd4ec89b1557`
+
+Была ли эта страница полезной?
+
+ДаНет
+
+[Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/built-in-nodes/EmptyAceStep1.5LatentAudio.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/built-in-nodes/EmptyAceStep1.5LatentAudio)
+
+[RelayVSRConditioning](https://docs.comfy.org/ru/built-in-nodes/RelayVSRConditioning)[EmptyAceStepLatentAudio](https://docs.comfy.org/ru/built-in-nodes/EmptyAceStepLatentAudio)

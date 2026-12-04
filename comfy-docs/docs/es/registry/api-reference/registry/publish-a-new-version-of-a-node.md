@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/registry/api-reference/registry/publish-a-new-version-of-a-node/
 title: Publish a new version of a node - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:53.998194+00:00
+fetched_at: 2026-12-04T15:47:32.170393+00:00
 ---
 
 # Publish a new version of a node - ComfyUI
@@ -588,7 +588,7 @@ cURL
       "message": "<string>"
     }
 
-Registry
+Registry API Reference
 
 # Publish a new version of a node
 
@@ -1277,4 +1277,4 @@ SíNo
 
 [Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/registry/api-reference/registry/publish-a-new-version-of-a-node.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/registry/api-reference/registry/publish-a-new-version-of-a-node)
 
-[Retrieve permissions the user has for a given publisher](https://docs.comfy.org/es/registry/api-reference/registry/retrieve-permissions-the-user-has-for-a-given-publisher)[Update changelog and deprecation status of a node version](https://docs.comfy.org/es/registry/api-reference/registry/update-changelog-and-deprecation-status-of-a-node-version)
+[Claim nodeId into publisherId for the authenticated publisher](https://docs.comfy.org/es/registry/api-reference/registry/claim-nodeid-into-publisherid-for-the-authenticated-publisher)[Update changelog and deprecation status of a node version](https://docs.comfy.org/es/registry/api-reference/registry/update-changelog-and-deprecation-status-of-a-node-version)

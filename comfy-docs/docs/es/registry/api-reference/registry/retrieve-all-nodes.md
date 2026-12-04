@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/registry/api-reference/registry/retrieve-all-nodes/
 title: Retrieve all nodes - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:54.724097+00:00
+fetched_at: 2026-12-04T15:47:32.927489+00:00
 ---
 
 # Retrieve all nodes - ComfyUI
@@ -15,12 +15,12 @@ cURL
     
     
     curl --request GET \
-      --url https://api.comfy.org/publishers/{publisherId}/nodes
+      --url https://api.comfy.org/publishers/{publisherId}/nodes/v2
     
     
     import requests
     
-    url = "https://api.comfy.org/publishers/{publisherId}/nodes"
+    url = "https://api.comfy.org/publishers/{publisherId}/nodes/v2"
     
     response = requests.get(url)
     
@@ -29,7 +29,7 @@ cURL
     
     const options = {method: 'GET'};
     
-    fetch('https://api.comfy.org/publishers/{publisherId}/nodes', options)
+    fetch('https://api.comfy.org/publishers/{publisherId}/nodes/v2', options)
       .then(res => res.json())
       .then(res => console.log(res))
       .catch(err => console.error(err));
@@ -40,7 +40,7 @@ cURL
     $curl = curl_init();
     
     curl_setopt_array($curl, [
-      CURLOPT_URL => "https://api.comfy.org/publishers/{publisherId}/nodes",
+      CURLOPT_URL => "https://api.comfy.org/publishers/{publisherId}/nodes/v2",
       CURLOPT_RETURNTRANSFER => true,
       CURLOPT_ENCODING => "",
       CURLOPT_MAXREDIRS => 10,
@@ -71,7 +71,7 @@ cURL
     
     func main() {
     
-    	url := "https://api.comfy.org/publishers/{publisherId}/nodes"
+    	url := "https://api.comfy.org/publishers/{publisherId}/nodes/v2"
     
     	req, _ := http.NewRequest("GET", url, nil)
     
@@ -85,14 +85,14 @@ cURL
     }
     
     
-    HttpResponse<String> response = Unirest.get("https://api.comfy.org/publishers/{publisherId}/nodes")
+    HttpResponse<String> response = Unirest.get("https://api.comfy.org/publishers/{publisherId}/nodes/v2")
       .asString();
     
     
     require 'uri'
     require 'net/http'
     
-    url = URI("https://api.comfy.org/publishers/{publisherId}/nodes")
+    url = URI("https://api.comfy.org/publishers/{publisherId}/nodes/v2")
     
     http = Net::HTTP.new(url.host, url.port)
     http.use_ssl = true
@@ -109,30 +109,80 @@ cURL
 500
     
     
-    [
-      {
-        "author": "<string>",
-        "banner_url": "<string>",
-        "category": "<string>",
-        "created_at": "2023-11-07T05:31:56Z",
-        "description": "<string>",
-        "downloads": 123,
-        "github_stars": 123,
-        "icon": "<string>",
-        "id": "<string>",
-        "latest_version": {
-          "changelog": "<string>",
-          "comfy_node_extract_status": "<string>",
-          "createdAt": "2023-11-07T05:31:56Z",
-          "dependencies": [
+    {
+      "limit": 123,
+      "nodes": [
+        {
+          "author": "<string>",
+          "banner_url": "<string>",
+          "category": "<string>",
+          "created_at": "2023-11-07T05:31:56Z",
+          "description": "<string>",
+          "downloads": 123,
+          "github_stars": 123,
+          "icon": "<string>",
+          "id": "<string>",
+          "latest_version": {
+            "changelog": "<string>",
+            "comfy_node_extract_status": "<string>",
+            "createdAt": "2023-11-07T05:31:56Z",
+            "dependencies": [
+              "<string>"
+            ],
+            "deprecated": true,
+            "downloadUrl": "<string>",
+            "id": "<string>",
+            "node_id": "<string>",
+            "status": "NodeVersionStatusActive",
+            "status_reason": "<string>",
+            "supported_accelerators": [
+              "<string>"
+            ],
+            "supported_comfyui_frontend_version": "<string>",
+            "supported_comfyui_version": "<string>",
+            "supported_os": [
+              "<string>"
+            ],
+            "tags": [
+              "<string>"
+            ],
+            "tags_admin": [
+              "<string>"
+            ],
+            "version": "<string>"
+          },
+          "license": "<string>",
+          "name": "<string>",
+          "preempted_comfy_node_names": [
             "<string>"
           ],
-          "deprecated": true,
-          "downloadUrl": "<string>",
-          "id": "<string>",
-          "node_id": "<string>",
-          "status": "NodeVersionStatusActive",
-          "status_reason": "<string>",
+          "publisher": {
+            "createdAt": "2023-11-07T05:31:56Z",
+            "description": "<string>",
+            "id": "<string>",
+            "logo": "<string>",
+            "members": [
+              {
+                "id": "<string>",
+                "role": "<string>",
+                "user": {
+                  "email": "<string>",
+                  "id": "<string>",
+                  "name": "<string>"
+                }
+              }
+            ],
+            "name": "<string>",
+            "source_code_repo": "<string>",
+            "status": "PublisherStatusActive",
+            "support": "<string>",
+            "website": "<string>"
+          },
+          "rating": 123,
+          "repository": "<string>",
+          "search_ranking": 123,
+          "status": "NodeStatusActive",
+          "status_detail": "<string>",
           "supported_accelerators": [
             "<string>"
           ],
@@ -147,57 +197,13 @@ cURL
           "tags_admin": [
             "<string>"
           ],
-          "version": "<string>"
-        },
-        "license": "<string>",
-        "name": "<string>",
-        "preempted_comfy_node_names": [
-          "<string>"
-        ],
-        "publisher": {
-          "createdAt": "2023-11-07T05:31:56Z",
-          "description": "<string>",
-          "id": "<string>",
-          "logo": "<string>",
-          "members": [
-            {
-              "id": "<string>",
-              "role": "<string>",
-              "user": {
-                "email": "<string>",
-                "id": "<string>",
-                "name": "<string>"
-              }
-            }
-          ],
-          "name": "<string>",
-          "source_code_repo": "<string>",
-          "status": "PublisherStatusActive",
-          "support": "<string>",
-          "website": "<string>"
-        },
-        "rating": 123,
-        "repository": "<string>",
-        "search_ranking": 123,
-        "status": "NodeStatusActive",
-        "status_detail": "<string>",
-        "supported_accelerators": [
-          "<string>"
-        ],
-        "supported_comfyui_frontend_version": "<string>",
-        "supported_comfyui_version": "<string>",
-        "supported_os": [
-          "<string>"
-        ],
-        "tags": [
-          "<string>"
-        ],
-        "tags_admin": [
-          "<string>"
-        ],
-        "translations": {}
-      }
-    ]
+          "translations": {}
+        }
+      ],
+      "page": 123,
+      "total": 123,
+      "totalPages": 123
+    }
     
     
     {
@@ -211,13 +217,11 @@ cURL
       "message": "<string>"
     }
 
-Registry
+Registry API Reference
 
 # Retrieve all nodes
 
 Copiar páginaCopiar página
-
-Returns at most the first 10 nodes for the publisher. This operation takes no pagination parameters and its response carries no total or page metadata, so a truncated result is indistinguishable from a complete one — including when the default excludes banned nodes from the list. Use listNodesForPublisherV2 for a complete, paginated listing.
 
 Copiar páginaCopiar página
 
@@ -235,6 +239,10 @@ publishers
 
 nodes
 
+/
+
+v2
+
 Pruébalo
 
 Retrieve all nodes
@@ -243,12 +251,12 @@ cURL
     
     
     curl --request GET \
-      --url https://api.comfy.org/publishers/{publisherId}/nodes
+      --url https://api.comfy.org/publishers/{publisherId}/nodes/v2
     
     
     import requests
     
-    url = "https://api.comfy.org/publishers/{publisherId}/nodes"
+    url = "https://api.comfy.org/publishers/{publisherId}/nodes/v2"
     
     response = requests.get(url)
     
@@ -257,7 +265,7 @@ cURL
     
     const options = {method: 'GET'};
     
-    fetch('https://api.comfy.org/publishers/{publisherId}/nodes', options)
+    fetch('https://api.comfy.org/publishers/{publisherId}/nodes/v2', options)
       .then(res => res.json())
       .then(res => console.log(res))
       .catch(err => console.error(err));
@@ -268,7 +276,7 @@ cURL
     $curl = curl_init();
     
     curl_setopt_array($curl, [
-      CURLOPT_URL => "https://api.comfy.org/publishers/{publisherId}/nodes",
+      CURLOPT_URL => "https://api.comfy.org/publishers/{publisherId}/nodes/v2",
       CURLOPT_RETURNTRANSFER => true,
       CURLOPT_ENCODING => "",
       CURLOPT_MAXREDIRS => 10,
@@ -299,7 +307,7 @@ cURL
     
     func main() {
     
-    	url := "https://api.comfy.org/publishers/{publisherId}/nodes"
+    	url := "https://api.comfy.org/publishers/{publisherId}/nodes/v2"
     
     	req, _ := http.NewRequest("GET", url, nil)
     
@@ -313,14 +321,14 @@ cURL
     }
     
     
-    HttpResponse<String> response = Unirest.get("https://api.comfy.org/publishers/{publisherId}/nodes")
+    HttpResponse<String> response = Unirest.get("https://api.comfy.org/publishers/{publisherId}/nodes/v2")
       .asString();
     
     
     require 'uri'
     require 'net/http'
     
-    url = URI("https://api.comfy.org/publishers/{publisherId}/nodes")
+    url = URI("https://api.comfy.org/publishers/{publisherId}/nodes/v2")
     
     http = Net::HTTP.new(url.host, url.port)
     http.use_ssl = true
@@ -337,30 +345,80 @@ cURL
 500
     
     
-    [
-      {
-        "author": "<string>",
-        "banner_url": "<string>",
-        "category": "<string>",
-        "created_at": "2023-11-07T05:31:56Z",
-        "description": "<string>",
-        "downloads": 123,
-        "github_stars": 123,
-        "icon": "<string>",
-        "id": "<string>",
-        "latest_version": {
-          "changelog": "<string>",
-          "comfy_node_extract_status": "<string>",
-          "createdAt": "2023-11-07T05:31:56Z",
-          "dependencies": [
+    {
+      "limit": 123,
+      "nodes": [
+        {
+          "author": "<string>",
+          "banner_url": "<string>",
+          "category": "<string>",
+          "created_at": "2023-11-07T05:31:56Z",
+          "description": "<string>",
+          "downloads": 123,
+          "github_stars": 123,
+          "icon": "<string>",
+          "id": "<string>",
+          "latest_version": {
+            "changelog": "<string>",
+            "comfy_node_extract_status": "<string>",
+            "createdAt": "2023-11-07T05:31:56Z",
+            "dependencies": [
+              "<string>"
+            ],
+            "deprecated": true,
+            "downloadUrl": "<string>",
+            "id": "<string>",
+            "node_id": "<string>",
+            "status": "NodeVersionStatusActive",
+            "status_reason": "<string>",
+            "supported_accelerators": [
+              "<string>"
+            ],
+            "supported_comfyui_frontend_version": "<string>",
+            "supported_comfyui_version": "<string>",
+            "supported_os": [
+              "<string>"
+            ],
+            "tags": [
+              "<string>"
+            ],
+            "tags_admin": [
+              "<string>"
+            ],
+            "version": "<string>"
+          },
+          "license": "<string>",
+          "name": "<string>",
+          "preempted_comfy_node_names": [
             "<string>"
           ],
-          "deprecated": true,
-          "downloadUrl": "<string>",
-          "id": "<string>",
-          "node_id": "<string>",
-          "status": "NodeVersionStatusActive",
-          "status_reason": "<string>",
+          "publisher": {
+            "createdAt": "2023-11-07T05:31:56Z",
+            "description": "<string>",
+            "id": "<string>",
+            "logo": "<string>",
+            "members": [
+              {
+                "id": "<string>",
+                "role": "<string>",
+                "user": {
+                  "email": "<string>",
+                  "id": "<string>",
+                  "name": "<string>"
+                }
+              }
+            ],
+            "name": "<string>",
+            "source_code_repo": "<string>",
+            "status": "PublisherStatusActive",
+            "support": "<string>",
+            "website": "<string>"
+          },
+          "rating": 123,
+          "repository": "<string>",
+          "search_ranking": 123,
+          "status": "NodeStatusActive",
+          "status_detail": "<string>",
           "supported_accelerators": [
             "<string>"
           ],
@@ -375,57 +433,13 @@ cURL
           "tags_admin": [
             "<string>"
           ],
-          "version": "<string>"
-        },
-        "license": "<string>",
-        "name": "<string>",
-        "preempted_comfy_node_names": [
-          "<string>"
-        ],
-        "publisher": {
-          "createdAt": "2023-11-07T05:31:56Z",
-          "description": "<string>",
-          "id": "<string>",
-          "logo": "<string>",
-          "members": [
-            {
-              "id": "<string>",
-              "role": "<string>",
-              "user": {
-                "email": "<string>",
-                "id": "<string>",
-                "name": "<string>"
-              }
-            }
-          ],
-          "name": "<string>",
-          "source_code_repo": "<string>",
-          "status": "PublisherStatusActive",
-          "support": "<string>",
-          "website": "<string>"
-        },
-        "rating": 123,
-        "repository": "<string>",
-        "search_ranking": 123,
-        "status": "NodeStatusActive",
-        "status_detail": "<string>",
-        "supported_accelerators": [
-          "<string>"
-        ],
-        "supported_comfyui_frontend_version": "<string>",
-        "supported_comfyui_version": "<string>",
-        "supported_os": [
-          "<string>"
-        ],
-        "tags": [
-          "<string>"
-        ],
-        "tags_admin": [
-          "<string>"
-        ],
-        "translations": {}
-      }
-    ]
+          "translations": {}
+        }
+      ],
+      "page": 123,
+      "total": 123,
+      "totalPages": 123
+    }
     
     
     {
@@ -455,6 +469,24 @@ boolean
 
 Whether to include banned nodes in the results. Defaults to excluding them; pass true to include.
 
+page
+
+integer
+
+predeterminado:1
+
+Page number of the nodes list
+
+limit
+
+integer
+
+predeterminado:10
+
+Number of nodes to return per page. Values above the declared maximum are outside the contract, but this service does not reject them: it serves the maximum instead, and the page size actually served is echoed back as limit (and drives totalPages), so a clamp is always detectable by the caller. Treat the maximum as the real page stride — a client that asks for more and assumes it received more will miss rows. 0 and negative values are also accepted and select the default, which is why no minimum is declared: sub-1 is meaningful here, not invalid.
+
+Rango requerido: `x <= 100`
+
 #### Respuesta
 
 200
@@ -463,165 +495,35 @@ application/json
 
 List of all nodes
 
-author
-
-string
-
-banner_url
-
-string
-
-URL to the node's banner.
-
-category
-
-string
-
-obsoleto
-
-DEPRECATED: The category of the node. Use 'tags' field instead. This field will be removed in a future version.
-
-created_at
-
-string<date-time>
-
-The date and time when the node was created
-
-description
-
-string
-
-downloads
+limit
 
 integer
 
-The number of downloads of the node.
+Maximum number of nodes per page
 
-github_stars
+nodes
+
+object[]
+
+Show child attributes
+
+page
 
 integer
 
-Number of stars on the GitHub repository.
+Current page number
 
-icon
-
-string
-
-URL to the node's icon.
-
-id
-
-string
-
-The unique identifier of the node.
-
-latest_version
-
-object
-
-Show child attributes
-
-license
-
-string
-
-The path to the LICENSE file in the node's repository.
-
-name
-
-string
-
-The display name of the node.
-
-preempted_comfy_node_names
-
-string[]
-
-A list of Comfy node names that are preempted by this node.
-
-publisher
-
-object
-
-Show child attributes
-
-rating
-
-number
-
-The average rating of the node.
-
-repository
-
-string
-
-URL to the node's repository.
-
-search_ranking
+total
 
 integer
 
-A numerical value representing the node's search ranking, used for sorting search results.
+Total number of nodes available
 
-status
+totalPages
 
-enum<string>
+integer
 
-Opciones disponibles: 
-
-`NodeStatusActive`, 
-
-`NodeStatusDeleted`, 
-
-`NodeStatusBanned`
-
-status_detail
-
-string
-
-The status detail of the node.
-
-supported_accelerators
-
-string[]
-
-List of accelerators (e.g. CUDA, DirectML, ROCm) that this node supports
-
-supported_comfyui_frontend_version
-
-string
-
-Supported versions of ComfyUI frontend
-
-supported_comfyui_version
-
-string
-
-Supported versions of ComfyUI
-
-supported_os
-
-string[]
-
-List of operating systems that this node supports
-
-tags
-
-string[]
-
-tags_admin
-
-string[]
-
-Admin-only tags for security warnings and admin metadata
-
-translations
-
-object
-
-Translations of node metadata in different languages.
-
-Show child attributes
+Total number of pages available
 
 ¿Esta página le ayudó?
 
@@ -629,4 +531,4 @@ SíNo
 
 [Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/registry/api-reference/registry/retrieve-all-nodes.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/registry/api-reference/registry/retrieve-all-nodes)
 
-[Delete a publisher](https://docs.comfy.org/es/registry/api-reference/registry/delete-a-publisher)[Create a new custom node](https://docs.comfy.org/es/registry/api-reference/registry/create-a-new-custom-node)
+[Delete a specific personal access token](https://docs.comfy.org/es/registry/api-reference/registry/delete-a-specific-personal-access-token)[Retrieve all nodes](https://docs.comfy.org/es/registry/api-reference/registry/retrieve-all-nodes)

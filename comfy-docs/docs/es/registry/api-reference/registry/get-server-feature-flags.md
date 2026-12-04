@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/registry/api-reference/registry/get-server-feature-flags/
 title: Get server feature flags - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-02T04:06:59.713444+00:00
+fetched_at: 2026-12-04T15:47:30.198120+00:00
 ---
 
 # Get server feature flags - ComfyUI
@@ -109,7 +109,7 @@ cURL
       "partner_node_conversion_rate": 0.5
     }
 
-Registry
+Registry API Reference
 
 # Get server feature flags
 
@@ -251,4 +251,4 @@ SíNo
 
 [Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/registry/api-reference/registry/get-server-feature-flags.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/registry/api-reference/registry/get-server-feature-flags)
 
-[Retrieve a node by ComfyUI node name](https://docs.comfy.org/es/registry/api-reference/registry/retrieve-a-node-by-comfyui-node-name)[Retrieves a list of nodes](https://docs.comfy.org/es/registry/api-reference/registry/retrieves-a-list-of-nodes)
+[Update a specific comfy-node](https://docs.comfy.org/es/registry/api-reference/registry/update-a-specific-comfy-node)[Get release notes](https://docs.comfy.org/es/registry/api-reference/releases/get-release-notes)

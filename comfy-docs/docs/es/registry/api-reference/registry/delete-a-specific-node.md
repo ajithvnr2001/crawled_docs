@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/registry/api-reference/registry/delete-a-specific-node/
 title: Delete a specific node - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:54.639956+00:00
+fetched_at: 2026-12-04T15:47:32.071277+00:00
 ---
 
 # Delete a specific node - ComfyUI
@@ -136,7 +136,7 @@ cURL
       "message": "<string>"
     }
 
-Registry
+Registry API Reference
 
 # Delete a specific node
 
@@ -329,4 +329,4 @@ SíNo
 
 [Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/registry/api-reference/registry/delete-a-specific-node.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/registry/api-reference/registry/delete-a-specific-node)
 
-[Update a specific node](https://docs.comfy.org/es/registry/api-reference/registry/update-a-specific-node)[Claim nodeId into publisherId for the authenticated publisher](https://docs.comfy.org/es/registry/api-reference/registry/claim-nodeid-into-publisherid-for-the-authenticated-publisher)
+[Update a specific node](https://docs.comfy.org/es/registry/api-reference/registry/update-a-specific-node)[Retrieve permissions the user has for a given publisher](https://docs.comfy.org/es/registry/api-reference/registry/retrieve-permissions-the-user-has-for-a-given-publisher)

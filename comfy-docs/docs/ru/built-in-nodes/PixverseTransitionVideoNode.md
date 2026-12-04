@@ -1,0 +1,62 @@
+---
+url: https://docs.comfy.org/ru/built-in-nodes/PixverseTransitionVideoNode/
+title: PixVerse \u041f\u0435\u0440\u0435\u0445\u043e\u0434\u043d\u043e\u0435 \u0412\u0438\u0434\u0435\u043e - ComfyUI Built-in Node Documentation - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-12-04T15:46:49.278443+00:00
+---
+
+# PixVerse Переходное Видео - ComfyUI Built-in Node Documentation - ComfyUI
+
+> Source: https://docs.comfy.org/ru/built-in-nodes/PixverseTransitionVideoNode/
+
+Pixverse
+
+# PixVerse Переходное Видео - ComfyUI Built-in Node Documentation
+
+Копировать страницуКопировать страницу
+
+Генерирует видео перехода между двумя входными изображениями с помощью API PixVerse.
+
+Копировать страницуКопировать страницу
+
+Генерирует видео перехода между двумя входными изображениями с помощью API PixVerse. Вы предоставляете начальное и конечное изображение, а узел создаёт плавное видео, которое переходит от одного к другому, руководствуясь вашим текстовым запросом и выбранными настройками.
+
+## Входы
+
+Parameter| Description| Data Type| Required| Range  
+---|---|---|---|---  
+`первый кадр`| Начальное изображение для видео перехода| IMAGE| Да| -  
+`последний кадр`| Конечное изображение для видео перехода| IMAGE| Да| -  
+`промпт`| Запрос для генерации видео (по умолчанию: пустая строка)| STRING| Да| -  
+`качество`| Настройка качества видео (по умолчанию: `"540p"`)| COMBO| Да| `"360p"`  
+`"540p"`  
+`"720p"`  
+`"1080p"`  
+`длительность (секунды)`| Продолжительность видео в секундах| COMBO| Да| `5`  
+`8`  
+`режим движения`| Стиль движения для перехода (по умолчанию: `"normal"`)| COMBO| Да| `"normal"`  
+`"fast"`  
+`seed`| Сид для генерации видео (по умолчанию: 0)| INT| Да| 0 до 2147483647  
+`негативный промпт`| Необязательное текстовое описание нежелательных элементов на изображении (по умолчанию: пустая строка)| STRING| Нет| -  
+  
+**Примечание об ограничениях параметров:** При использовании качества 1080p режим движения автоматически устанавливается в `"normal"`, а длительность ограничивается 5 секундами. Для любой длительности, отличной от 5 секунд, режим движения также автоматически устанавливается в `"normal"`.
+
+## Выходы
+
+Output Name| Description| Data Type  
+---|---|---  
+`output`| Сгенерированное видео перехода| VIDEO  
+  
+> Эта документация была создана с помощью ИИ. Если вы обнаружите ошибки или у вас есть предложения по улучшению, пожалуйста, внесите свой вклад! [Редактировать на GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/PixverseTransitionVideoNode/ru.md)
+
+* * *
+
+**Source fingerprint (SHA-256):** `9774f15ae93377d4768cee9f51ce004a791ecaad3cadd0a2467d354c4dbc6f23`
+
+Была ли эта страница полезной?
+
+ДаНет
+
+[Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/built-in-nodes/PixverseTransitionVideoNode.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/built-in-nodes/PixverseTransitionVideoNode)
+
+[PixVerse: текст в видео](https://docs.comfy.org/ru/built-in-nodes/PixverseTextToVideoNode)[PixVerse V6: продление видео](https://docs.comfy.org/ru/built-in-nodes/PixverseV6ExtendVideoNode)

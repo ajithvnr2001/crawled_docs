@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/registry/api-reference/registry/update-a-specific-node/
 title: Update a specific node - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:54.456435+00:00
+fetched_at: 2026-12-04T15:47:32.013051+00:00
 ---
 
 # Update a specific node - ComfyUI
@@ -547,7 +547,7 @@ cURL
       "message": "<string>"
     }
 
-Registry
+Registry API Reference
 
 # Update a specific node
 
@@ -1477,4 +1477,4 @@ SíNo
 
 [Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/registry/api-reference/registry/update-a-specific-node.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/registry/api-reference/registry/update-a-specific-node)
 
-[Retrieve all nodes](https://docs.comfy.org/es/registry/api-reference/registry/retrieve-all-nodes-1)[Delete a specific node](https://docs.comfy.org/es/registry/api-reference/registry/delete-a-specific-node)
+[Create a new custom node](https://docs.comfy.org/es/registry/api-reference/registry/create-a-new-custom-node)[Delete a specific node](https://docs.comfy.org/es/registry/api-reference/registry/delete-a-specific-node)

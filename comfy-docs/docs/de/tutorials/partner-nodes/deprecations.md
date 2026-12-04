@@ -1,0 +1,114 @@
+---
+url: https://docs.comfy.org/de/tutorials/partner-nodes/deprecations/
+title: Abk\u00fcndigung von Partnermodellen - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-12-04T15:45:45.049890+00:00
+---
+
+# Abkündigung von Partnermodellen - ComfyUI
+
+> Source: https://docs.comfy.org/de/tutorials/partner-nodes/deprecations/
+
+## Auf dieser Seite
+
+Nach oben
+
+  * Demnächst eingestellt
+  * Eingestellte Modelle
+  * Stillgelegte Nodes und gespeicherte Modelloptionen
+  * Aktuelle Liste prüfen
+
+
+
+Partner-Nodes
+
+# Abkündigung von Partnermodellen
+
+Seite kopierenSeite kopieren
+
+Abgekündigte und auslaufende Partnermodelle in ComfyUI und Comfy Router: letzter Betriebstag, Nachfolgemodell und Folgen für gespeicherte Workflows.
+
+Seite kopierenSeite kopieren
+
+Partner nehmen Modellversionen nach ihrem eigenen Zeitplan außer Betrieb. Diese Seite listet alle Partner-Modelle auf, die Comfy außer Betrieb genommen hat oder für die ein Datum für die Außerbetriebnahme feststeht, jeweils mit der ID, die das Modell ersetzt.
+
+Diese Liste wird aktualisiert, wenn ein Partner ein Datum für die Außerbetriebnahme bekannt gibt. Die Datumsangaben stammen von den Partnern und beziehen sich auf UTC. Bis zu diesem Datum läuft ein Modell normal weiter. Informationen zu neuen Modellen finden Sie im [Changelog](https://docs.comfy.org/de/changelog).
+
+## Demnächst eingestellt
+
+Modell| Letzter Tag| Ersatz| Hinweise  
+---|---|---|---  
+Fish Audio `s1`| 2026-12-31| `s2.1-pro`| Die Option `s1` bleibt im Node erhalten und läuft zum gleichen Preis auf `s2.1-pro`. Schreiben Sie `(tag)`-Emotionshinweise als `[tag]` um. Siehe [Fish Audio](https://docs.comfy.org/de/tutorials/partner-nodes/fishaudio/fish-audio) und den [Prompt-Leitfaden](https://docs.comfy.org/de/tutorials/partner-nodes/fishaudio/prompt-guide)  
+Fish Audio `transcribe-1`| 2026-12-31| `transcribe-1-pro`| Der Node Speech to Text sendet bereits `transcribe-1-pro`, daher ändert sich für Sie nichts  
+OpenAI `o3`, `gpt-5`| 2026-12-11| `gpt-5.6-sol`| Siehe [OpenAI-Chatmodelle](https://docs.comfy.org/de/tutorials/partner-nodes/openai/chat)  
+OpenAI `gpt-5-mini`| 2026-12-11| `gpt-5.6-terra`| Siehe [OpenAI-Chatmodelle](https://docs.comfy.org/de/tutorials/partner-nodes/openai/chat)  
+OpenAI `gpt-5-nano`| 2026-12-11| `gpt-5.6-luna`| Siehe [OpenAI-Chatmodelle](https://docs.comfy.org/de/tutorials/partner-nodes/openai/chat)  
+OpenAI `gpt-4o`, `gpt-4.1`, `gpt-4.1-mini`| 2027-01-14| `gpt-6-luna`| Siehe [OpenAI-Chatmodelle](https://docs.comfy.org/de/tutorials/partner-nodes/openai/chat)  
+  
+## Eingestellte Modelle
+
+Neueste zuerst. Eine Comfy Router-ID löst ab ihrem Datum nicht mehr auf: `GET /v2/models` führt sie nicht mehr, und ein Aufruf mit ihr antwortet mit `model_not_found`. Ist ein Nachfolger hinterlegt und für den Aufrufer sichtbar, nennt das Fehlerdetail ihn. Andernfalls enthält das Detail nur das Datum der Einstellung.
+
+Modell| Eingestellt am| Ersatz| Hinweise  
+---|---|---|---  
+OpenAI `gpt-image-1.5`| 2026-12-01| `gpt-image-2.5-sunburst`| Siehe [GPT Image 2.5](https://docs.comfy.org/de/tutorials/partner-nodes/openai/gpt-image-2-5)  
+Anthropic `claude-sonnet-4-5-20250929`| 2026-11-30| `claude-sonnet-5-5`| Siehe [Claude](https://docs.comfy.org/de/tutorials/partner-nodes/anthropic/claude)  
+Moonvalley (Marey), alle Modelle| 2026-11-30| Kein Ersatz| Vollständiger Rückzug von der Plattform: Moonvalley hat den öffentlichen Zugang zu Marey geschlossen. Siehe [Moonvalley](https://docs.comfy.org/de/tutorials/partner-nodes/moonvalley/moonvalley-video-generation)  
+Vertex AI `gemini-3-pro-preview`| 2026-11-16| `gemini-3.1-pro-preview`| Nur Router-Alias. Die Proxy-Route ordnet die Schreibweise weiterhin zu. Siehe [Gemini](https://docs.comfy.org/de/tutorials/partner-nodes/google/gemini)  
+BytePlus `seedance-1-5-pro-251215`| 2026-11-11| `dreamina-seedance-2-5-260628`| Siehe [Seedance 2.5](https://docs.comfy.org/de/tutorials/partner-nodes/bytedance/seedance-2-5)  
+Luma `photon-1`, `photon-flash-1`| 2026-11-06| Kein Ersatz| Luma hat die alte Bild-API abgeschaltet. Die IDs für Bild zu Video sind nicht betroffen  
+OpenAI `o1`, `o1-pro`| 2026-10-23| `gpt-5.6-sol`| Siehe [OpenAI Chat-Modelle](https://docs.comfy.org/de/tutorials/partner-nodes/openai/chat)  
+OpenAI `o4-mini`| 2026-10-23| `gpt-5.6-terra`| Siehe [OpenAI Chat-Modelle](https://docs.comfy.org/de/tutorials/partner-nodes/openai/chat)  
+OpenAI `gpt-4.1-nano`| 2026-10-23| `gpt-5.6-luna`| Siehe [OpenAI Chat-Modelle](https://docs.comfy.org/de/tutorials/partner-nodes/openai/chat)  
+OpenAI `gpt-image-1`| 2026-10-23| `gpt-image-2.5-sunburst`| Siehe [GPT Image 2.5](https://docs.comfy.org/de/tutorials/partner-nodes/openai/gpt-image-2-5)  
+Vertex AI `gemini-2.5-flash`| 2026-10-16| `gemini-3.5-flash`| Siehe [Gemini](https://docs.comfy.org/de/tutorials/partner-nodes/google/gemini)  
+Vertex AI `gemini-2.5-pro`| 2026-10-16| `gemini-3.1-pro-preview`| Siehe [Gemini](https://docs.comfy.org/de/tutorials/partner-nodes/google/gemini)  
+Meshy `meshy-5`| 2026-10-10| `meshy-6`| Siehe [Meshy 6](https://docs.comfy.org/de/tutorials/partner-nodes/meshy/meshy-6)  
+Kling Video Extend (`v1`, `v1.5`, `v1.6`, `v2.1`)| 2026-09-15| Kein Ersatz| Extend funktionierte nur mit den eingestellten V1.x-Modellen. Siehe [Kling 3.0](https://docs.comfy.org/de/tutorials/partner-nodes/kling/kling-3-0)  
+LTX `ltx-2-fast`| 2026-08-15| `ltx-2-5-fast`| Siehe [LTX 2.5](https://docs.comfy.org/de/tutorials/partner-nodes/lightricks/ltx-2-5)  
+LTX `ltx-2-pro`| 2026-08-15| `ltx-2-5-pro`| Siehe [LTX 2.5](https://docs.comfy.org/de/tutorials/partner-nodes/lightricks/ltx-2-5)  
+Runway `gen3a_turbo`| 2026-07-30| `gen4_turbo`| Siehe [Runway Videogenerierung](https://docs.comfy.org/de/tutorials/partner-nodes/runway/video-generation)  
+Veo `veo-2.0-generate-001`| 2026-06-30| `veo-3.1-generate-001`| Siehe [Veo 3.1](https://docs.comfy.org/de/tutorials/partner-nodes/veo/veo-3-1)  
+Veo `veo-3.0-generate-001`| 2026-06-30| `veo-3.1-generate-001`| Siehe [Veo 3.1](https://docs.comfy.org/de/tutorials/partner-nodes/veo/veo-3-1)  
+Veo `veo-3.0-fast-generate-001`| 2026-06-30| `veo-3.1-fast-generate-001`| Siehe [Veo 3.1](https://docs.comfy.org/de/tutorials/partner-nodes/veo/veo-3-1)  
+Vertex AI Imagen 3 (`imagen-3.0-generate-001`, `-002`, `imagen-3.0-fast-generate-001`)| 2026-06-30| Kein Ersatz| Google hat die Imagen 3-IDs eingestellt  
+  
+## Stillgelegte Nodes und gespeicherte Modelloptionen
+
+Einige Stilllegungen erfolgen innerhalb eines ComfyUI-Nodes statt in Comfy Router. Es gibt zwei Formen, die sich unterschiedlich verhalten:
+
+  * **Die Option bleibt im Node und leitet um.** Gespeicherte Workflows laufen weiter, aber die Ausgabe und der Preis können sich ändern. Der Node zeigt weiterhin den alten Wert an, prüfen Sie also, welcher ausgeführt wird.
+  * **Der Node wird entfernt.** Ein gespeicherter Workflow, der ihn verwendet, meldet einen fehlenden Node-Typ, und es wird keine Anfrage gesendet.
+
+
+
+Node oder Option| Was passiert| Stattdessen verwenden  
+---|---|---  
+Grok `grok-imagine-image-quality`| Option bleibt erhalten und führt `grok-imagine-image-2.0` mit niedriger Qualität aus| [Grok Imagine Image 2.0](https://docs.comfy.org/de/tutorials/partner-nodes/grok/grok-image-2-0)  
+Luma Text to Video, Luma Image to Video (Legacy-Nodes)| Veraltet, Endpunkte am 24. Oktober 2026 entfernt| [Luma Ray 3.2 Text to Video](https://docs.comfy.org/built-in-nodes/LumaRay32TextToVideoNode), [Luma Ray 3.2 Image to Video](https://docs.comfy.org/built-in-nodes/LumaRay32ImageToVideoNode)  
+Veo 2.0 Node| Aus ComfyUI entfernt, Workflow archiviert| [Veo 3.1](https://docs.comfy.org/de/tutorials/partner-nodes/veo/veo-3-1)  
+OpenAI DALL·E 2, DALL·E 3| Nodes entfernt. Seiten als Referenz beibehalten| [GPT Image 2.5](https://docs.comfy.org/de/tutorials/partner-nodes/openai/gpt-image-2-5)  
+Reve Image| Partner-Nodes stillgelegt, Workflows archiviert| [Reve Node-Referenz](https://docs.comfy.org/de/tutorials/partner-nodes/reve/reve-image)  
+ByteDance Image (Seedream 3.0)| Node entfernt. Preisangaben als Referenz beibehalten| [Seedream 5.5](https://docs.comfy.org/de/tutorials/partner-nodes/bytedance/seedream-5-5)  
+Kling V1.5, V1.6, V2.1, V2.1 Master| Optionen am 15. September 2026 aus den Kling-Nodes entfernt| [Kling 3.0](https://docs.comfy.org/de/tutorials/partner-nodes/kling/kling-3-0)  
+Fish Audio `s1`| Nicht entfernt. Führt `s2.1-pro` nach dem 2026-12-31 zum gleichen Preis aus| [Fish Audio](https://docs.comfy.org/de/tutorials/partner-nodes/fishaudio/fish-audio)  
+Moonvalley Text zu Video, Bild zu Video, Video zu Video (Partner-Nodes)| Nodes im Mai 2026 aus ComfyUI entfernt. Seiten als Referenz beibehalten| Kein Ersatz  
+  
+## Aktuelle Liste prüfen
+
+Die eigene Modellliste des Routers ist maßgeblich dafür, was heute läuft. Senden Sie den API-Schlüssel aus dem [Quickstart](https://docs.comfy.org/de/development/comfy-router/quickstart). Der Endpunkt zum Auflisten von Modellen wird in [Modelle entdecken](https://docs.comfy.org/de/development/comfy-router/discover-models) beschrieben:
+    
+    
+    curl -H "X-API-Key: $COMFY_API_KEY" \
+      "https://api.comfy.org/v2/models?limit=50"
+    
+
+In ComfyUI listet das `model`-Widget eines Partner-Nodes auf, was dieser Node derzeit anbietet, und ein veralteter Node zeigt `(DEPRECATED)` in seinem Namen an.
+
+War diese Seite hilfreich?
+
+JaNein
+
+[Änderungen vorschlagen](https://github.com/comfy-org/docs/edit/main/de/tutorials/partner-nodes/deprecations.mdx)[Problem melden](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/de/tutorials/partner-nodes/deprecations)
+
+[Preise](https://docs.comfy.org/de/tutorials/partner-nodes/pricing)[Parallelitätslimits](https://docs.comfy.org/de/tutorials/partner-nodes/concurrency-limits)

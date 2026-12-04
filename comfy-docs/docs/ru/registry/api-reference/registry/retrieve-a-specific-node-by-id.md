@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/registry/api-reference/registry/retrieve-a-specific-node-by-id/
 title: Retrieve a specific node by ID - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:19.602369+00:00
+fetched_at: 2026-12-04T15:47:28.468484+00:00
 ---
 
 # Retrieve a specific node by ID - ComfyUI
@@ -217,7 +217,7 @@ cURL
       "message": "<string>"
     }
 
-Registry
+Справочник API реестра
 
 # Retrieve a specific node by ID
 
@@ -637,4 +637,4 @@ Show child attributes
 
 [Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/registry/api-reference/registry/retrieve-a-specific-node-by-id.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/registry/api-reference/registry/retrieve-a-specific-node-by-id)
 
-[Retrieves a list of nodes](https://docs.comfy.org/ru/registry/api-reference/registry/retrieves-a-list-of-nodes-1)[Returns a node version to be installed.](https://docs.comfy.org/ru/registry/api-reference/registry/returns-a-node-version-to-be-installed)
+[Retrieves a list of nodes](https://docs.comfy.org/ru/registry/api-reference/registry/retrieves-a-list-of-nodes)[Returns a node version to be installed.](https://docs.comfy.org/ru/registry/api-reference/registry/returns-a-node-version-to-be-installed)

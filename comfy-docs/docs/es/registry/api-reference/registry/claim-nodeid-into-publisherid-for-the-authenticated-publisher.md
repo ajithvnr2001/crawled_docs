@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/registry/api-reference/registry/claim-nodeid-into-publisherid-for-the-authenticated-publisher/
 title: Claim nodeId into publisherId for the authenticated publisher - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:54.581618+00:00
+fetched_at: 2026-12-04T15:47:31.882366+00:00
 ---
 
 # Claim nodeId into publisherId for the authenticated publisher - ComfyUI
@@ -178,7 +178,7 @@ cURL
       "message": "<string>"
     }
 
-Registry
+Registry API Reference
 
 # Claim nodeId into publisherId for the authenticated publisher
 
@@ -431,4 +431,4 @@ SíNo
 
 [Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/registry/api-reference/registry/claim-nodeid-into-publisherid-for-the-authenticated-publisher.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/registry/api-reference/registry/claim-nodeid-into-publisherid-for-the-authenticated-publisher)
 
-[Delete a specific node](https://docs.comfy.org/es/registry/api-reference/registry/delete-a-specific-node)[Retrieve permissions the user has for a given publisher](https://docs.comfy.org/es/registry/api-reference/registry/retrieve-permissions-the-user-has-for-a-given-publisher)
+[Retrieve permissions the user has for a given publisher](https://docs.comfy.org/es/registry/api-reference/registry/retrieve-permissions-the-user-has-for-a-given-publisher)[Publish a new version of a node](https://docs.comfy.org/es/registry/api-reference/registry/publish-a-new-version-of-a-node)

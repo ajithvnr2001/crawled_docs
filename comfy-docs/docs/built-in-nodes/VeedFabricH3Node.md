@@ -1,0 +1,61 @@
+---
+url: https://docs.comfy.org/built-in-nodes/VeedFabricH3Node/
+title: VeedFabricH3Node - ComfyUI Built-in Node Documentation - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-12-04T15:44:41.152813+00:00
+---
+
+# VeedFabricH3Node - ComfyUI Built-in Node Documentation - ComfyUI
+
+> Source: https://docs.comfy.org/built-in-nodes/VeedFabricH3Node/
+
+Video
+
+# VeedFabricH3Node - ComfyUI Built-in Node Documentation
+
+Copy pageCopy page
+
+Turn a still image and a speech track into a talking, lip-synced video with VEED Fabric H3.
+
+Copy pageCopy page
+
+Turn a still image and a speech track into a talking, lip-synced video with VEED Fabric H3. The prompt can direct gestures, objects, emotion and camera movement; the video keeps the image’s aspect ratio and is as long as the audio.
+
+## Inputs
+
+Parameter| Description| Data Type| Required| Range  
+---|---|---|---|---  
+`image`| Image with a clearly visible face. The video keeps its aspect ratio.| IMAGE| Yes| -  
+`audio`| Speech to lip-sync to, 1 to 14 seconds. Sets the video length.| AUDIO| Yes| 1 to 14 seconds  
+`prompt`| Optional. Describe what you want to see: gestures, objects, emotion and one camera move, for example `Lifts the mug, takes a sip, then keeps talking. Static camera.` Do not write the spoken words. (default: `""`)| STRING| Yes| -  
+`seed`| Seed controls whether the node should re-run; results are non-deterministic regardless of seed. (default: 42)| INT| Yes| 0 to 2147483647  
+`resolution`| Short side of the video. The model renders 768p; 1080p and 2k are upscaled from it. (default: `"768p"`)| COMBO| Yes| `"768p"`  
+`"1080p"`  
+`"2k"`  
+  
+**Constraints:**
+
+  * The image must be at least 128 pixels on the short side, with an aspect ratio between 1:4 and 4:1.
+  * The speech track must be between 1 and 14 seconds long; it sets the video length.
+
+
+
+## Outputs
+
+Output Name| Description| Data Type  
+---|---|---  
+`VIDEO`| The talking video: the input image animated to match the speech track.| VIDEO  
+  
+> This documentation was AI-generated. If you find any errors or have suggestions for improvement, please feel free to contribute! [Edit on GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/VeedFabricH3Node/en.md)
+
+* * *
+
+**Source fingerprint (SHA-256):** `529b07cda009100b29bbc5bb3ee14fca2f8301eb51ddfc0f5f3fba5233eb0ec3`
+
+Was this page helpful?
+
+YesNo
+
+[Suggest edits](https://github.com/comfy-org/docs/edit/main/built-in-nodes/VeedFabricH3Node.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/built-in-nodes/VeedFabricH3Node)
+
+[MAGI-2 Reference to Video](https://docs.comfy.org/built-in-nodes/Magi2ReferenceToVideoApi)[SamplerDpmpp2mSde](https://docs.comfy.org/built-in-nodes/SamplerDpmpp2mSde)

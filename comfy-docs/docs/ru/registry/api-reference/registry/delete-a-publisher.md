@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/registry/api-reference/registry/delete-a-publisher/
 title: Delete a publisher - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:18.273679+00:00
+fetched_at: 2026-12-04T15:47:29.856828+00:00
 ---
 
 # Delete a publisher - ComfyUI
@@ -128,7 +128,7 @@ cURL
       "message": "<string>"
     }
 
-Registry
+Справочник API реестра
 
 # Delete a publisher
 
@@ -299,4 +299,4 @@ Publisher deleted successfully
 
 [Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/registry/api-reference/registry/delete-a-publisher.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/registry/api-reference/registry/delete-a-publisher)
 
-[Update a publisher](https://docs.comfy.org/ru/registry/api-reference/registry/update-a-publisher)[Retrieve all nodes](https://docs.comfy.org/ru/registry/api-reference/registry/retrieve-all-nodes)
+[Update a publisher](https://docs.comfy.org/ru/registry/api-reference/registry/update-a-publisher)[Retrieve permissions the user has for a given publisher](https://docs.comfy.org/ru/registry/api-reference/registry/retrieve-permissions-the-user-has-for-a-given-publisher)

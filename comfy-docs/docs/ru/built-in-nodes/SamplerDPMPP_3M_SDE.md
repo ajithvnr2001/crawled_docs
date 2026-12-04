@@ -1,0 +1,53 @@
+---
+url: https://docs.comfy.org/ru/built-in-nodes/SamplerDPMPP_3M_SDE/
+title: \u0421\u044d\u043c\u043f\u043b\u0435\u0440 DPMPP_3M_SDE - ComfyUI Built-in Node Documentation - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-12-04T15:47:00.547001+00:00
+---
+
+# Сэмплер DPMPP_3M_SDE - ComfyUI Built-in Node Documentation - ComfyUI
+
+> Source: https://docs.comfy.org/ru/built-in-nodes/SamplerDPMPP_3M_SDE/
+
+Samplers
+
+# Сэмплер DPMPP_3M_SDE - ComfyUI Built-in Node Documentation
+
+Копировать страницуКопировать страницу
+
+Узел SamplerDPMPP3MSDE создает сэмплер DPM++ 3M SDE для использования в процессе сэмплирования.
+
+Копировать страницуКопировать страницу
+
+Узел SamplerDPMPP_3M_SDE создает сэмплер DPM++ 3M SDE для использования в процессе сэмплирования. Этот сэмплер использует многошаговый метод стохастических дифференциальных уравнений третьего порядка с настраиваемыми параметрами шума. Узел позволяет выбрать, выполняются ли вычисления шума на GPU или CPU.
+
+## Входы
+
+Параметр| Описание| Тип данных| Обязательный| Диапазон  
+---|---|---|---|---  
+`eta`| Управляет стохастичностью процесса сэмплирования (по умолчанию: 1.0)| FLOAT| Да| 0.0 - 100.0  
+`s_noise`| Управляет количеством шума, добавляемого во время сэмплирования (по умолчанию: 1.0)| FLOAT| Да| 0.0 - 100.0  
+`устройство_шума`| Выбирает устройство для вычислений шума: GPU или CPU (по умолчанию: “gpu”)| COMBO| Да| ”gpu"  
+"cpu”  
+  
+Примечание: все три входа являются расширенными параметрами. Когда `noise_device` имеет значение “cpu”, создается стандартный сэмплер `dpmpp_3m_sde`; когда значение “gpu” — GPU-ускоренный сэмплер `dpmpp_3m_sde_gpu`.
+
+## Выходы
+
+Имя выхода| Описание| Тип данных  
+---|---|---  
+`sampler`| Возвращает настроенный объект сэмплера для использования в рабочих процессах сэмплирования| SAMPLER  
+  
+> Эта документация была создана с помощью ИИ. Если вы обнаружите ошибки или у вас есть предложения по улучшению, пожалуйста, внесите свой вклад! [Редактировать на GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/SamplerDPMPP_3M_SDE/ru.md)
+
+* * *
+
+**Source fingerprint (SHA-256):** `0f624398c67e50639fc41384b50b91bab93797bd785dda25f1f5fc649e46825b`
+
+Была ли эта страница полезной?
+
+ДаНет
+
+[Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/built-in-nodes/SamplerDPMPP_3M_SDE.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/built-in-nodes/SamplerDPMPP_3M_SDE)
+
+[Сэмплер DPMPP_2S_Ancestral](https://docs.comfy.org/ru/built-in-nodes/SamplerDPMPP_2S_Ancestral)[Сэмплер DPMPP_SDE](https://docs.comfy.org/ru/built-in-nodes/SamplerDPMPP_SDE)

@@ -1,0 +1,250 @@
+---
+url: https://docs.comfy.org/de/tutorials/utility/pose-detection-sdpose/
+title: SDPose: Pose-Erkennung in ComfyUI - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-12-04T15:45:54.327538+00:00
+---
+
+# SDPose: Pose-Erkennung in ComfyUI - ComfyUI
+
+> Source: https://docs.comfy.org/de/tutorials/utility/pose-detection-sdpose/
+
+## Auf dieser Seite
+
+Nach oben
+
+  * Wichtige Stärken
+  * SDPose-Workflows
+    * 1\. Workflows herunterladen
+    * SDPose: Mehrpersonenerkennung in Bildern
+    * SDPose: Mehrpersonenerkennung in Videos
+    * SDPose-OOD: Bild zu Pose-Map
+    * SDPose-OOD: Video zu Pose-Map
+    * 2\. Modelle herunterladen
+    * 3\. Workflows verwenden
+    * Multi-Person (Bild)
+    * Multi-Person (Video)
+    * OOD-Bild zu Pose
+    * OOD-Video zu Pose-Map
+  * Weitere Hinweise
+
+
+
+Posen & Erkennung
+
+# SDPose: Pose-Erkennung in ComfyUI
+
+Seite kopierenSeite kopieren
+
+Ganzkörper-Pose-Keypoints und Pose-Maps aus Bildern und Videos mit SDPose in ComfyUI extrahieren, plus RT-DETRv4 für Multi-Personen-Erkennung.
+
+Seite kopierenSeite kopieren
+
+  * Lokale Nutzer
+
+  * Cloud-Nutzer
+
+
+
+
+Stellen Sie sicher, dass Ihr ComfyUI aktualisiert ist.
+
+  * [ComfyUI herunterladen](https://www.comfy.org/download)
+  * [Aktualisierungsleitfaden](https://docs.comfy.org/de/installation/update_comfyui)
+
+Die Workflows in dieser Anleitung finden Sie in den [Workflow-Vorlagen](https://docs.comfy.org/de/interface/features/template). Wenn Sie sie nicht in den Vorlagen finden, ist Ihr ComfyUI möglicherweise veraltet.Wenn beim Laden eines Workflows Nodes fehlen, kommen folgende Ursachen infrage:
+
+  1. Sie verwenden nicht die neueste ComfyUI-Version (Nightly-Version)
+  2. Einige Nodes konnten beim Start nicht importiert werden
+
+
+
+  * [Cloud](https://cloud.comfy.org) wird nach der Veröffentlichung der stabilen ComfyUI-Version aktualisiert.
+
+Wenn Sie also in diesem Dokument einen fehlenden Core-Node finden, kann das daran liegen, dass die neuen Core-Nodes noch nicht in der neuesten stabilen Version veröffentlicht wurden. Bitte warten Sie auf die nächste stabile Version.
+
+SDPose ist ein Modell zur Ganzkörper-Posenerkennung, das menschliche Keypoints aus Bildern und Videos extrahiert. In Kombination mit dem RT-DETRv4-Objektdetektor unterstützt es die Erkennung mehrerer Personen sowie die Out-of-Domain-Posenschätzung (OOD). Damit ist es ein vielseitiges Werkzeug für Animations-Pipelines, posengesteuerte Generierung und Motion-Tracking-Workflows. SDPose + RT-DETRv4 werden in ComfyUI nativ unterstützt (PR [#12748](https://github.com/Comfy-Org/ComfyUI/pull/12748)). Die Modellgewichte sind auf Hugging Face verfügbar. [SDPose-Modell auf Hugging Face](https://huggingface.co/Comfy-Org/SDPose) | [RT-DETRv4-Paper (arXiv)](https://arxiv.org/abs/2510.25257) | [SDPose-Paper (arXiv)](https://arxiv.org/abs/2509.24980)
+
+### Wichtige Stärken
+
+  * **Ganzkörper-Keypoints** : erkennt Keypoints für Körper, Hände, Gesicht und Füße in einem einheitlichen Modell
+  * **Unterstützung mehrerer Personen** : erkennt und beschriftet mehrere Personen in einem einzelnen Bild oder Video
+  * **Konfigurierbare Ausgaben** : wählen Sie die zu visualisierenden Körperteile (Körper, Hände, Gesicht, Füße) und steuern Sie die Größe der Verbindungslinien und der Schrift
+  * **Bounding-Box-Erkennung** : umfasst Objekterkennung mit anpassbaren Schwellenwerten und Klassenauswahl
+  * **Unterstützung für Bilder und Videos** : dedizierte Workflows für einzelne Bilder, Videos und OOD-Posenschätzung
+
+
+
+> **Einschränkungen:** Die Erkennungsgenauigkeit hängt von der Auflösung des Bildes und der Sichtbarkeit des Motivs ab. Stark verdeckte oder sehr kleine Motive können weniger Keypoints liefern.
+
+## SDPose-Workflows
+
+Je nach Anwendungsfall stehen vier Workflows zur Verfügung:
+
+Workflow| Eingabe| Ausgabe| Anwendungsfall  
+---|---|---|---  
+Mehrere Personen (Bild)| Einzelnes Bild| Pose-Map + BBoxes| Fotos mit mehreren Personen  
+Mehrere Personen (Video)| Video| Pose-Map pro Frame + BBoxes| Pose-Tracking in Videos  
+OOD-Bild zu Pose| Einzelnes Bild| Pose-Map| Style Transfer / Bild zu Pose  
+OOD-Video zu Pose-Map| Video| Pose-Map pro Frame| Animation von Video zu Pose  
+  
+### 1\. Workflows herunterladen
+
+Aktualisieren Sie ComfyUI auf die neueste Version, gehen Sie dann zu `Workflow` -> `Browse Templates` und suchen Sie die SDPose-Workflows in der Kategorie Utility.
+
+### SDPose: Mehrpersonenerkennung in Bildern
+
+Laden Sie ein Bild hoch, um menschliche Posen zu erkennen. Die Erkennung unterstützt sowohl einzelne Personen als auch mehrere Personen in derselben Szene. ![Vorschau des Workflows zur Mehrpersonenerkennung in Bildern mit SDPose](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/utility_sdpose_multi_person-1.webp)
+
+## Auf Comfy Cloud ausführen
+
+In Comfy Cloud öffnen
+
+## Workflow herunterladen
+
+JSON herunterladen oder in der Vorlagenbibliothek nach „SDPose: Image Multi-Person Detection“ suchen
+
+**Eingabematerialien** Laden Sie diese Datei in den passenden `LoadImage`-Node hoch:
+
+## group_photo.png
+
+`LoadImage`-Node 679 · `group_photo.png`
+
+![Eingabebild](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/input/group_photo.png)
+
+### SDPose: Mehrpersonenerkennung in Videos
+
+Laden Sie ein Video hoch, um menschliche Posen zu erkennen. Die Erkennung unterstützt sowohl einzelne Personen als auch mehrere Personen in derselben Szene. ![Vorschau des Workflows zur Mehrpersonenerkennung in Videos mit SDPose](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/utility_sdpose_multi_person_video-1.webp)
+
+## Auf Comfy Cloud ausführen
+
+In Comfy Cloud öffnen
+
+## Workflow herunterladen
+
+JSON herunterladen oder in der Vorlagenbibliothek nach “SDPose: Video Multi-Person Detection” suchen
+
+**Eingabematerialien** Laden Sie diese Datei in den passenden `LoadVideo`-Node hoch:
+
+## man_playing_violin.mp4
+
+`LoadVideo`-Node 694 · `man_playing_violin.mp4`
+
+### SDPose-OOD: Bild zu Pose-Map
+
+Laden Sie ein Bild hoch, um Pose-Keypoints zu extrahieren und mit dem SDPose-OOD-Modell eine passende Pose-Map zu generieren. ![Vorschau des Workflows SDPose-OOD Bild zu Pose-Map](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/utility_sdpose_ood_image_to_pose-1.webp)
+
+## Auf Comfy Cloud ausführen
+
+In Comfy Cloud öffnen
+
+## Workflow herunterladen
+
+JSON herunterladen oder in der Vorlagenbibliothek nach „SDPose-OOD: Image to Pose Map“ suchen
+
+**Eingabematerialien** Laden Sie diese Datei in den passenden `LoadImage`-Node hoch:
+
+## dancer.png
+
+`LoadImage`-Node 667 · `dancer.png`
+
+**Beispielausgabe**
+
+![Eingabebild](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/input/dancer.png)![Beispielausgabe SDPose-OOD Bild zu Pose-Map](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/utility_sdpose_ood_image_to_pose.png)
+
+### SDPose-OOD: Video zu Pose-Map
+
+Laden Sie ein Video hoch, um Pose-Keypoints zu extrahieren und eine Pose-Map zu generieren. Der Workflow unterstützt die Erkennung mehrerer Personen und verwendet ein erweitertes SDPose-Modell für eine präzise Ganzkörper-Feature-Extraktion. ![Vorschau des Workflows SDPose-OOD Video zu Pose-Map](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/utility_sdpose_ood_video_to_pose_map-1.webp)
+
+## Auf Comfy Cloud ausführen
+
+In Comfy Cloud öffnen
+
+## Workflow herunterladen
+
+JSON herunterladen oder in der Vorlagenbibliothek nach “SDPose-OOD: Video to Pose Map” suchen
+
+**Eingabematerialien** Laden Sie diese Datei in den passenden `LoadVideo`-Node hoch:
+
+## man_in_the_rain.mp4
+
+`LoadVideo`-Node 679 · `man_in_the_rain.mp4`
+
+**Beispielausgabe**
+
+### 2\. Modelle herunterladen
+
+Die Modell-Checkpoints von SDPose und RT-DETRv4 finden Sie im [Comfy-Org SDPose Model Repository](https://huggingface.co/Comfy-Org/SDPose). **checkpoints** (SDPose-Modell):
+
+  * [sdpose_wholebody_fp16.safetensors](https://huggingface.co/Comfy-Org/SDPose/blob/main/checkpoints/sdpose_wholebody_fp16.safetensors)
+
+**diffusion_models** (RT-DETRv4-Detektor):
+
+  * [rt_detr_v4-x-hgnet_fp16.safetensors](https://huggingface.co/Comfy-Org/SDPose/blob/main/diffusion_models/rt_detr_v4-x-hgnet_fp16.safetensors) (empfohlen)
+  * [rt_detr_v4-x-hgnet_fp32.safetensors](https://huggingface.co/Comfy-Org/SDPose/blob/main/diffusion_models/rt_detr_v4-x-hgnet_fp32.safetensors) (volle Präzision, größer)
+
+Legen Sie die Dateien in folgender Verzeichnisstruktur ab:
+    
+    
+    📂 ComfyUI/
+    └── 📂 models/
+        ├── 📂 checkpoints/
+        │   └── sdpose_wholebody_fp16.safetensors
+        └── 📂 diffusion_models/
+            ├── rt_detr_v4-x-hgnet_fp16.safetensors
+            └── rt_detr_v4-x-hgnet_fp32.safetensors
+    
+
+### 3\. Workflows verwenden
+
+#### Multi-Person (Bild)
+
+  * **Eingabe** : Laden Sie ein Bild über den Node `Load Image`. Verwenden Sie ein Bild mit einer oder mehreren Personen (Beispiel: `group_photo.png`).
+  * **Erkennung** : Der Subgraph `Image to Pose Map (SDPose Multi-Person)` verarbeitet das Bild und liefert folgende Ausgaben: 
+    * **IMAGE** : Visualisierung des Pose-Skeletts, auf das Bild überlagert
+    * **keypoints** : Rohdaten der Ganzkörper-Keypoints
+    * **bboxes** : Koordinaten der Bounding-Box
+  * **Zeichenoptionen** : Legen Sie fest, welche Körperteile gezeichnet werden: 
+    * `draw_body`, `draw_hands`, `draw_face`, `draw_feet`: Sichtbarkeit umschalten
+    * `stick_width`, `face_point_size`: visuellen Stil anpassen
+    * `score_threshold`: Mindestkonfidenz für die Anzeige von Keypoints
+  * **Erkennungsoptionen** : 
+    * `resize_type.longer_size`: die längere Dimension vor der Erkennung skalieren
+    * `max_detections`: maximale Anzahl zu erkennender Personen
+    * `detect_threshold`: Konfidenzschwelle für die Erkennung
+    * `detect_class`: zu erkennende Objektklasse (Standard: person)
+
+
+
+#### Multi-Person (Video)
+
+Entspricht dem Bild-Workflow, verarbeitet jedoch Videoframes nacheinander. Verwenden Sie `Load Video`, um eine Videodatei zu laden, und `Save Video`, um das Ergebnis zu exportieren.
+
+#### OOD-Bild zu Pose
+
+Verwendet das SDPose-Modell, um aus einem Bild eine saubere Pose-Map zu generieren, ohne Bounding-Box-Visualisierung. Das ist nützlich für Style-Transfer, bei dem Sie die Skelettpose aus einem Bild extrahieren und auf ein anderes anwenden möchten.
+
+#### OOD-Video zu Pose-Map
+
+Generiert Pose-Maps pro Frame aus einem Video. Die Ausgabe ist eine Videodatei, in der jeder Frame das extrahierte Pose-Skelett enthält, geeignet für nachgelagerte Animations- oder ControlNet-Workflows.
+
+## Mehr über Subgraph
+
+Diese Workflows verwenden Subgraph-Nodes für die modulare Verarbeitung. In der Subgraph-Dokumentation erfahren Sie, wie Sie die Workflows anpassen und erweitern können.
+
+## Weitere Hinweise
+
+  * **Modellverzeichnis** : Der SDPose Checkpoint gehört in `models/checkpoints/`, der RT-DETRv4-Detektor in `models/diffusion_models/`.
+  * **Beispiel für ein Eingabebild** : Die Datei `group_photo.png` steht im Verzeichnis `input/` der Workflow-Vorlage zum Testen zur Verfügung.
+  * **Keypoint-Ausgabe** : Der Typ POSE_KEYPOINT kann mit nachgelagerten Nodes verbunden werden, die Posedaten für die konditionale Generierung akzeptieren.
+  * **Aktualisierung erforderlich** : Der Support für SDPose + RT-DETRv4 ist in aktuellen ComfyUI-Versionen verfügbar. Stellen Sie sicher, dass Ihr ComfyUI auf dem neuesten Stand ist.
+
+
+
+War diese Seite hilfreich?
+
+JaNein
+
+[Änderungen vorschlagen](https://github.com/comfy-org/docs/edit/main/de/tutorials/utility/pose-detection-sdpose.mdx)[Problem melden](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/de/tutorials/utility/pose-detection-sdpose)
+
+[MediaPipe Gesichtserkennung](https://docs.comfy.org/de/tutorials/utility/face-detection/mediapipe)[Marigold V2](https://docs.comfy.org/de/tutorials/utility/marigold-v2)

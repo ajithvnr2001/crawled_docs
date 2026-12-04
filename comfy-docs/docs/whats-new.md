@@ -1,0 +1,444 @@
+---
+url: https://docs.comfy.org/whats-new/
+title: What's New in Comfy - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-12-04T15:47:24.513646+00:00
+---
+
+# What's New in Comfy - ComfyUI
+
+> Source: https://docs.comfy.org/whats-new/
+
+FiltersClear
+
+ComfyUIComfy DesktopComfy RouterComfy Cloud
+
+# What's New in Comfy
+
+Copy pageCopy page
+
+New and updated guides on docs.comfy.org each week, grouped by ComfyUI, Comfy Desktop, Comfy Cloud and Comfy Router.
+
+Copy pageCopy page
+
+This page lists the guides we added or substantially updated each week, grouped by product: ComfyUI, Comfy Desktop, Comfy Cloud and Comfy Router. For ComfyUI software releases, see the [Changelog](https://docs.comfy.org/changelog). Use the tags in the table of contents to show one product. Subscribe to new editions with the RSS feed at `https://docs.comfy.org/whats-new/rss.xml`.
+
+Nov 29, 2026 · ComfyUI
+
+ComfyUI
+
+Week of November 29, 2026 (in progress, through December 2)
+
+**Using ComfyUI**
+
+  * **New** : [Comfy menu](https://docs.comfy.org/interface/comfy-menu). A reference for every File, Edit, View and Help entry in the Comfy menu, including the commands that free GPU memory without a restart.
+  * **Updated** : [System requirements](https://docs.comfy.org/installation/system_requirements). Python 3.12 to 3.14 are now recommended, and Python 3.15 works with some dependency and custom node issues.
+  * **Updated** : [Templates](https://docs.comfy.org/interface/features/template). On the desktop app, a Template requirements view lists each missing model and lets you download it before the workflow loads.
+  * **Updated** : [Text to image](https://docs.comfy.org/tutorials/basic/text-to-image). A new Compare settings section shows one prompt at different CFG values and step counts, with a link to the full Comfy Hub grid.
+
+**Partner Nodes**
+
+  * **New** : [Meshy Image to Relief](https://docs.comfy.org/tutorials/partner-nodes/meshy/meshy-image-to-relief). Turn one photo into a bas-relief 3D model and a 16-bit depth map for 3D printing, laser engraving and CNC carving.
+  * **New** : [Partner model deprecations](https://docs.comfy.org/tutorials/partner-nodes/deprecations). Check the last date each retiring partner model runs, the model that replaces it, and what happens to saved workflows.
+
+**Open models**
+
+  * **New** : [Idol](https://docs.comfy.org/tutorials/3d/idol). Turn one image into a 3D Gaussian splat with Idol, Comfy-Org’s TripoSplat fine-tune, and export SPZ, GLB or video.
+  * **Updated** : [FLUX 3 Image Klein](https://docs.comfy.org/tutorials/flux/flux-3-klein). Explains how bounding boxes reach the model through Flux3LayoutPrompt in each template, and adds a Compare settings grid.
+  * **Updated** : [FLUX.1 text to image](https://docs.comfy.org/tutorials/flux/flux-1-text-to-image). New Compare settings sections show Dev at different guidance values and Schnell at different CFG values, each with step counts and a Comfy Hub grid.
+  * **Updated** : [FLUX.2 Dev](https://docs.comfy.org/tutorials/flux/flux-2-dev). A new Compare settings section shows one prompt at different guidance values and step counts, with a link to the full Comfy Hub grid.
+  * **Updated** : [Gemma 4](https://docs.comfy.org/tutorials/llm/gemma4/gemma4). Downloads now list the int8 E4B text encoder the workflow loads, with the smaller E2B file for low VRAM.
+  * **Updated** : [Krea-2](https://docs.comfy.org/tutorials/image/krea/krea-2). A new Resolution section gives the pixel range for RAW and Turbo, and RAW’s step and CFG settings, plus a Compare settings grid.
+  * **Updated** : [LTX-2.5 DFR](https://docs.comfy.org/tutorials/video/ltx/ltx-2-5-dfr). New sections cover when to skip the slow third stage, refine pass noise, and fixing stutter on dark, low-contrast clips.
+  * **Updated** : [Ming Image 0.2 Design](https://docs.comfy.org/tutorials/image/ming-image/ming-image-0-1-design). The page now follows the template to the Ming Image 0.2 Design checkpoints, and adds a Compare settings grid.
+  * **Updated** : [MiniMax H3 prompt guide](https://docs.comfy.org/tutorials/video/minimax/minimax-h3-prompt-guide). A new Canvas size section lists each template’s starting resolution and how to raise it with the Resolution Selector.
+  * **Updated** : [Qwen 3.0](https://docs.comfy.org/tutorials/llm/qwen/qwen3). Clarifies that Qwen 3.0 supports only the 4B text encoder, 7.5 GB on disk.
+  * **Updated** : [Qwen3.5](https://docs.comfy.org/tutorials/llm/qwen/qwen3_5). The workflow now loads the 9B w4a8 text encoder, 7.3 GB on disk, and you can switch sizes after downloading.
+  * **Updated** : [Anima Base v1](https://docs.comfy.org/tutorials/image/anima/anima), [FLUX.2 Klein](https://docs.comfy.org/tutorials/flux/flux-2-klein), [Ideogram 4.0](https://docs.comfy.org/tutorials/image/ideogram/ideogram-v4), [Mage-Flow](https://docs.comfy.org/tutorials/image/mage-flow/mage-flow), [MOSS-Image](https://docs.comfy.org/tutorials/image/moss-image/moss-image), [Qwen-Image](https://docs.comfy.org/tutorials/image/qwen/qwen-image), [Qwen-Image-2.1](https://docs.comfy.org/tutorials/image/qwen/qwen-image-2-1), [Qwen-Image-2512](https://docs.comfy.org/tutorials/image/qwen/qwen-image-2512), [Z-Image](https://docs.comfy.org/tutorials/image/z-image/z-image) and [Z-Image-Turbo](https://docs.comfy.org/tutorials/image/z-image/z-image-turbo). A new Compare settings section shows one prompt at different CFG values and step counts, with a link to the full Comfy Hub grid.
+
+
+
+Nov 29, 2026 · Desktop
+
+Comfy Desktop
+
+Week of November 29, 2026 (in progress, through December 2)
+
+  * **New** : [Build folders](https://docs.comfy.org/installation/desktop/usage/build-folders). Point a build at its own or shared model, input and output folders, and set output downloads for remote and Comfy Cloud builds.
+  * **New** : [Duplicate or remove a build](https://docs.comfy.org/installation/desktop/usage/build-duplicate-and-remove). Copy a build to change it safely, forget a build and keep its files, or uninstall it and delete them.
+  * **New** : [Fix a build that fails](https://docs.comfy.org/installation/desktop/usage/build-troubleshooting). Read the message for a build that didn’t install, didn’t start or crashed, and fix a missing folder, busy port or stalled ComfyUI.
+  * **New** : [Manage a build](https://docs.comfy.org/installation/desktop/usage/build-management). Read a build’s page and tabs, update ComfyUI, switch the update channel and change PyTorch.
+  * **New** : [Snapshots](https://docs.comfy.org/installation/desktop/usage/build-snapshots). Save a snapshot of a build’s ComfyUI version, Custom Nodes and packages, restore it after a bad update, and export or import it.
+  * **New** : [Startup arguments](https://docs.comfy.org/installation/desktop/usage/build-startup-arguments). Set a build’s command-line flags, ComfyUI Manager security and network mode, port behavior and environment variables.
+  * **New** : [Terminal](https://docs.comfy.org/installation/desktop/usage/build-terminal). Open a shell in a build’s ComfyUI folder with its Python environment active, so pip commands act on that build.
+  * **Updated** : [Comfy Desktop for Windows](https://docs.comfy.org/installation/desktop/windows). Decode a Windows crash code such as 0xC0000005, read the full log, and find the faulting module in Event Viewer.
+  * **Updated** : [Downloads](https://docs.comfy.org/installation/desktop/usage/downloads). Track model and asset downloads in the title bar tray, pause or retry a transfer, and open the folder a file landed in.
+
+
+
+Nov 29, 2026 · Cloud
+
+Comfy Cloud
+
+Week of November 29, 2026 (in progress, through December 2)
+
+  * **New** : [API Keys & Secrets](https://docs.comfy.org/cloud/api-keys-and-secrets). Add provider API keys to Comfy Cloud secrets, including Runway and Google Gemini BYOK keys for partner nodes and tokens for private models.
+  * **Updated** : [Deploying ComfyUI](https://docs.comfy.org/development/deploy/overview). Run the Comfy Cloud editor on one of your workspace deployments with the Run on switcher, and let owners set a default deployment.
+  * **Updated** : [Fix a failed payment](https://docs.comfy.org/support/payment/unsuccessful-payments). Explains how a failed payment can pause the subscription, why top-ups are declined while an invoice is open, and how to restore it.
+  * **Updated** : [Usage and Limits](https://docs.comfy.org/development/deploy/cloud-usage). The queue now holds 150 workflows, per member per workspace on Team and Enterprise, and models added to a deployment count toward its storage.
+
+
+
+Nov 29, 2026 · Router
+
+Comfy Router
+
+Week of November 29, 2026 (in progress, through December 2)
+
+  * **New** : [Stability API migration](https://docs.comfy.org/development/comfy-router/stability-migration). Move Stability API calls to Comfy by swapping the base URL to stability.comfy.org, or call Stability models natively on Comfy Router.
+
+**New models on Comfy Router**
+
+  * **BytePlus** : [Seed Audio 1.5 261128](https://docs.comfy.org/development/comfy-router/models/byteplus/seed-audio-1-5-261128/code)
+
+
+
+Nov 22, 2026 · ComfyUI
+
+ComfyUI
+
+Week of November 22 to 28, 2026
+
+**Using ComfyUI**
+
+  * **Updated** : [Appearance](https://docs.comfy.org/interface/appearance). Lists the nine built-in themes, including the new Morning Class, and notes that any of them can be exported as a custom theme starting point.
+  * **Updated** : [Canvas controls](https://docs.comfy.org/interface/canvas-controls). Hide every wire on the canvas at once with the Node Links button or View > Node Links, without removing any link.
+  * **Updated** : [Nodes](https://docs.comfy.org/basic-concepts/nodes). In Nodes 2.0, switch a large image preview between the downscaled copy and the full resolution original from the node menu.
+  * **Updated** : [Right Side Panel](https://docs.comfy.org/interface/right-side-panel). The Errors tab now lists deprecated nodes with a Replace action, and Comfy Cloud shows which outputs a run skipped and why.
+  * **Updated** : [Subgraph](https://docs.comfy.org/interface/features/subgraph). Reorder a subgraph’s input and output ports by dragging the grip handle or pressing Alt + Up/Down; every instance follows.
+  * **Updated** : [Workflows](https://docs.comfy.org/basic-concepts/workflow). Export a workflow as a PNG of the canvas that still loads back as a workflow, with Export (Workflow Image).
+
+**Partner Nodes**
+
+  * **New** : [Ideogram 4.6](https://docs.comfy.org/tutorials/partner-nodes/ideogram/ideogram-4-6). Run native 4K text to image, image edit and precise edit that keeps untouched pixels unchanged.
+  * **New** : [Kling Image 4.0](https://docs.comfy.org/tutorials/partner-nodes/kling/kling-image-4-0). Generate stills up to 8K, edit images while keeping the face and framing, and make long pages for webpages and ecommerce.
+  * **Updated** : [Gemini 4 Hydrogen](https://docs.comfy.org/tutorials/partner-nodes/google/gemini-4-hydrogen). Adds Gemini 4 Neon to the Google Gemini node, with LOW to XHIGH thinking levels and 65536 output tokens.
+  * **Updated** : [Kling 4.0](https://docs.comfy.org/tutorials/partner-nodes/kling/kling-4-0). Kling 4.0 video now renders at 4K as well as 720p and 1080p, with HDR output at 1080p and 4K.
+
+**Open models**
+
+  * **New** : [RMBG 3.0](https://docs.comfy.org/tutorials/utility/rmbg-3-0). Remove image backgrounds with a 4-step matting model that returns a soft alpha matte, an RGBA cutout and the background plate.
+  * **New** : [SenseNova U1.6](https://docs.comfy.org/tutorials/image/sensenova/sensenova-u1-6). Run text to image and reference-based image edits on one 8B model, with 8-step Turbo or 50-step Quality sampling.
+  * **New** : [UltraTex](https://docs.comfy.org/tutorials/3d/ultratex). Texture an untextured 3D mesh with UltraTex on FLUX.2 Klein 9B and bake a PBR GLB.
+  * **Updated** : [MiniMax-H3-Image](https://docs.comfy.org/tutorials/image/minimax/minimax-h3-image). The templates now open at 16 MP with the prompt expander on, and the page explains when to lower the resolution or turn the expander off. A new Character Swap template replaces the person in a photo with a reference character, plus resize and edit-size guidance and a Compare settings grid.
+  * **Updated** : [P-H3-Image](https://docs.comfy.org/tutorials/image/pruna/p-h3-image). Downloads now point at the renamed P-Image-OSS files, and a Compare settings grid shows CFG and step trade-offs.
+
+
+
+Nov 22, 2026 · Desktop
+
+Comfy Desktop
+
+Week of November 22 to 28, 2026
+
+  * **New** : [Apps](https://docs.comfy.org/installation/desktop/usage/apps). Find and open ready-made apps, run them on Comfy Cloud or a local build, and see when they spend Credits.
+  * **New** : [Assets](https://docs.comfy.org/installation/desktop/usage/assets). Browse images, video, audio and 3D outputs from Comfy Cloud and your local builds, then open, copy, download or delete them.
+  * **Updated** : [Builds](https://docs.comfy.org/installation/desktop/usage/instance-management). Explains local, Cloud and remote builds, the Builds page filters and build menu, and how to install, add or connect a ComfyUI server.
+  * **Updated** : [Comfy Desktop overview](https://docs.comfy.org/installation/desktop/overview). Covers Comfy Desktop 1.2.1: choose a local build or Comfy Cloud, download the installer for your OS, and confirm the first-launch setup screen.
+  * **Updated** : [Comfy Desktop settings](https://docs.comfy.org/installation/desktop/usage/settings). Walks through the five Desktop settings tabs, including the option to hide Comfy Cloud from Home and to opt in to beta features.
+  * **Updated** : [Get around Comfy Desktop](https://docs.comfy.org/installation/desktop/usage/overview). Tours Home, the guided tour and how to replay it, the sidebar with its build status dots, the title bar menu and Credits.
+  * **Updated** : [Migrate from Legacy Desktop](https://docs.comfy.org/installation/desktop/usage/migrate). Lists what migration keeps in place, from Workflows and Custom Nodes to models and startup arguments, and how Comfy Desktop finds Legacy Desktop.
+  * **Updated** : [Performance tests and Benchmarks](https://docs.comfy.org/installation/desktop/usage/performance-tests). Time a Workflow on one of your builds, then compare runs across GPUs, Workflows and builds in Benchmarks.
+  * **Updated** : [Team builds](https://docs.comfy.org/installation/desktop/usage/workspaces-and-builds). Install and update your team’s Developer Platform Builds by workspace, and upload a local build to the Developer Platform as a draft.
+
+
+
+Nov 22, 2026 · Cloud
+
+Comfy Cloud
+
+Week of November 22 to 28, 2026
+
+  * **Updated** : [Comfy Agent](https://docs.comfy.org/agent-tools/in-app-agent). Queue follow-up messages while the Agent works, answer its questions, approve node deletions, and check the per-person and workspace task limits.
+  * **Updated** : [Comfy Agent skills](https://docs.comfy.org/agent-tools/in-app-agent-skills). Attach or manage skills from the Skills submenu in the message box, and check the name, field and size limits.
+  * **Updated** : [Deploy on Comfy Cloud](https://docs.comfy.org/development/deploy/cloud). Run a Comfy Cloud workflow from your app with the Comfy SDK, on the standard build first or on a custom Build with your own custom nodes.
+  * **Updated** : [Manage deployments](https://docs.comfy.org/development/serverless/overview). Release Build versions, change the GPU and workers, call a deployment from your app, and stop or delete it in the browser or with comfy-cli. Add a model or LoRA to a running deployment without publishing a new Build version, from the Developer Platform, comfy-cli or the Cloud editor.
+  * **Updated** : [Usage and Limits](https://docs.comfy.org/development/deploy/cloud-usage). A new Deployment billing section explains how deployments bill GPU time, model storage and always-warm workers, and where to find the rates.
+
+
+
+Nov 22, 2026 · Router
+
+Comfy Router
+
+Week of November 22 to 28, 2026
+
+  * **New** : [Kling 4.0 elements and voices](https://docs.comfy.org/development/comfy-router/kling-4-0-elements-voices). Send Kling 4.0 subject and voice inputs through Comfy Router, with contents items, limits, mode selection and @id prompt references.
+  * **New** : [Model rankings](https://docs.comfy.org/rankings/index). Compare generative models in ranking charts built from Comfy Dev Platform usage and public datasets, refreshed daily.
+
+**New models on Comfy Router**
+
+  * **Byteplusomnihuman** : [Omnihuman 2.0](https://docs.comfy.org/development/comfy-router/models/byteplusomnihuman/omnihuman-2-0/code)
+  * **Cartwheel** : [Swing Choreo](https://docs.comfy.org/development/comfy-router/models/cartwheel/swing-choreo/code) and [Swing Sketch](https://docs.comfy.org/development/comfy-router/models/cartwheel/swing-sketch/code)
+  * **Kling** : [Kling 4.0 Flash](https://docs.comfy.org/development/comfy-router/models/kling/kling-4-0-flash/code)
+  * **Meshy** : [Meshy N1](https://docs.comfy.org/development/comfy-router/models/meshy/meshy-n1/code) and [Relief](https://docs.comfy.org/development/comfy-router/models/meshy/relief/code)
+  * **OpenAI** : [GPT 6.2 Astra](https://docs.comfy.org/development/comfy-router/models/openai/gpt-6-2-astra/code) and [GPT 6.2 Sol](https://docs.comfy.org/development/comfy-router/models/openai/gpt-6-2-sol/code)
+  * **Openrouter** : [Images](https://docs.comfy.org/development/comfy-router/models/openrouter/images/code)
+  * **Pruna** : [P Video 2 Pro Avatar](https://docs.comfy.org/development/comfy-router/models/pruna/p-video-2-pro-avatar/code), [P Video 2 Pro Reference](https://docs.comfy.org/development/comfy-router/models/pruna/p-video-2-pro-reference/code) and [P Video Upscale](https://docs.comfy.org/development/comfy-router/models/pruna/p-video-upscale/code)
+  * **Recraft** : [Images Vectorize](https://docs.comfy.org/development/comfy-router/models/recraft/images-vectorize/code) and [Recraft V4.1 Flash V2](https://docs.comfy.org/development/comfy-router/models/recraft/recraftv4-1-flash-v2/code)
+  * **Sandbase** : [Magi 2 Image To Video](https://docs.comfy.org/development/comfy-router/models/sandbase/magi-2-image-to-video/code), [Magi 2 Reference To Video](https://docs.comfy.org/development/comfy-router/models/sandbase/magi-2-reference-to-video/code) and [Magi 2 Text To Video](https://docs.comfy.org/development/comfy-router/models/sandbase/magi-2-text-to-video/code)
+  * **Tencent** : [Hunyuan Image 3.5](https://docs.comfy.org/development/comfy-router/models/tencent/hunyuan-image-3-5/code) and [Hy 3D 3.6](https://docs.comfy.org/development/comfy-router/models/tencent/hy-3d-3-6/code)
+  * **Tripo** : [P1 20260311 Image To Model](https://docs.comfy.org/development/comfy-router/models/tripo/p1-20260311-image-to-model/code), [P1 20260311 Multiview To Model](https://docs.comfy.org/development/comfy-router/models/tripo/p1-20260311-multiview-to-model/code), [P1 20260311 Text To Model](https://docs.comfy.org/development/comfy-router/models/tripo/p1-20260311-text-to-model/code), [P2 20260801 Image To Model](https://docs.comfy.org/development/comfy-router/models/tripo/p2-20260801-image-to-model/code), [P2 20260801 Multiview To Model](https://docs.comfy.org/development/comfy-router/models/tripo/p2-20260801-multiview-to-model/code), [P2 20260801 Text To Model](https://docs.comfy.org/development/comfy-router/models/tripo/p2-20260801-text-to-model/code), [V3.0 20250812 Image To Model](https://docs.comfy.org/development/comfy-router/models/tripo/v3-0-20250812-image-to-model/code), [V3.0 20250812 Multiview To Model](https://docs.comfy.org/development/comfy-router/models/tripo/v3-0-20250812-multiview-to-model/code), [V3.0 20250812 Text To Model](https://docs.comfy.org/development/comfy-router/models/tripo/v3-0-20250812-text-to-model/code), [V3.1 20260211 Image To Model](https://docs.comfy.org/development/comfy-router/models/tripo/v3-1-20260211-image-to-model/code), [V3.1 20260211 Multiview To Model](https://docs.comfy.org/development/comfy-router/models/tripo/v3-1-20260211-multiview-to-model/code) and [V3.1 20260211 Text To Model](https://docs.comfy.org/development/comfy-router/models/tripo/v3-1-20260211-text-to-model/code)
+  * **Viggle** : [Jst 2 Scene](https://docs.comfy.org/development/comfy-router/models/viggle/jst-2-scene/code), [Jst 2 Scene View](https://docs.comfy.org/development/comfy-router/models/viggle/jst-2-scene-view/code), [Motion Capture](https://docs.comfy.org/development/comfy-router/models/viggle/motion-capture/code), [Text To Motion](https://docs.comfy.org/development/comfy-router/models/viggle/text-to-motion/code) and [Video Remix](https://docs.comfy.org/development/comfy-router/models/viggle/video-remix/code)
+
+
+
+Nov 15, 2026 · ComfyUI
+
+ComfyUI
+
+Week of November 15 to 21, 2026
+
+**Using ComfyUI**
+
+  * **New** : [Batch Generation](https://docs.comfy.org/tutorials/basic/batch-generation). Run one workflow many times with different seeds, prompts or settings, compare results in a settings grid, or use the Comfy Hub Grid tab.
+
+**Partner Nodes**
+
+  * **New** : [Breeze TTS 2](https://docs.comfy.org/tutorials/partner-nodes/breeze/breeze-tts-2). Turn a script into speech in 51 languages, with voice cloning, voice design, remix and localization.
+  * **New** : [HeyGen Avatar 6](https://docs.comfy.org/tutorials/partner-nodes/heygen/heygen-avatar-6). Make a photo, a stylized character or a HeyGen avatar speak from your own audio or a script, at 1080p or 2K.
+  * **New** : [MiniMax H3 Image API](https://docs.comfy.org/tutorials/partner-nodes/minimax/minimax-h3-image). Generate 2K or 4K images from a prompt, or edit with up to 16 reference images, through the partner API.
+  * **Updated** : [Bria Background Removal](https://docs.comfy.org/tutorials/partner-nodes/bria/background-removal). Switch the node’s model between RMBG2, the default, and RMBG3.
+  * **Updated** : [Claude](https://docs.comfy.org/tutorials/partner-nodes/anthropic/claude). The model list adds Fable 5 and drops the retired Sonnet 4.5.
+  * **Updated** : [OpenRouter LLM](https://docs.comfy.org/tutorials/partner-nodes/openrouter/llm). Pick Claude Opus 5 or the Meta Muse models, which take reference videos and always reason.
+  * **Updated** : [Seedance 2.5](https://docs.comfy.org/tutorials/partner-nodes/bytedance/seedance-2-5). 4K output no longer needs an enterprise account, and the faster Flash tier renders 480p and 720p clips up to 30 seconds.
+
+**Open models**
+
+  * **New** : [WeVisOne-VL](https://docs.comfy.org/tutorials/utility/wevisone-vl). Segment, detect, count and read text in images from one short text query, with mattes, boxes or points as output.
+
+**Custom nodes and tools**
+
+  * **Updated** : [Startup Flags](https://docs.comfy.org/development/comfyui-server/startup-flags). Adds —force-output-rerun, —previews-directory and —enable-agent to the startup flag reference.
+
+
+
+Nov 15, 2026 · Desktop
+
+Comfy Desktop
+
+Week of November 15 to 21, 2026
+
+  * **Updated** : [Migrate from Legacy Desktop](https://docs.comfy.org/installation/desktop/usage/migrate). Legacy Desktop and a migrated instance share one data folder, port and database, so run only one at a time, and re-add a custom —database-url.
+
+
+
+Nov 15, 2026 · Cloud
+
+Comfy Cloud
+
+Week of November 15 to 21, 2026
+
+  * **Updated** : [Comfy MCP](https://docs.comfy.org/agent-tools/mcp). Lists the billing and usage tools and estimate_credits, and explains that standard-model runs still cost credits for GPU time.
+  * **Updated** : [Plan & Credits](https://docs.comfy.org/interface/credits). Use the Billing panel to see plan and top-up credits and set up auto top-up, and see which team member ran each Activity row.
+  * **Updated** : [SDKs](https://docs.comfy.org/development/api-development/sdks). A failed job on a Comfy API deployment now carries an error category, such as out_of_gpu_memory, that your code can act on.
+
+
+
+Nov 15, 2026 · Router
+
+Comfy Router
+
+Week of November 15 to 21, 2026
+
+  * **Updated** : [Comfy Router pricing](https://docs.comfy.org/development/comfy-router/pricing). Per-model Router prices now live on router.comfy.org, and the page shows how to estimate a call’s cost through the API.
+
+**New models on Comfy Router**
+
+  * **Anthropic** : [Claude Fable 5.2](https://docs.comfy.org/development/comfy-router/models/anthropic/claude-fable-5-2/code)
+  * **Elevenlabs** : [Eleven Sfx V3](https://docs.comfy.org/development/comfy-router/models/elevenlabs/eleven-sfx-v3/code)
+  * **Freepik** : [AI Image Relight](https://docs.comfy.org/development/comfy-router/models/freepik/ai-image-relight/code) and [AI Image Style Transfer](https://docs.comfy.org/development/comfy-router/models/freepik/ai-image-style-transfer/code)
+  * **Google** : [Gemini 4 Neon](https://docs.comfy.org/development/comfy-router/models/google/gemini-4-neon/code)
+  * **Ideogram** : [Ideogram 4.6](https://docs.comfy.org/development/comfy-router/models/ideogram/ideogram-4-6/code)
+  * **Kelly** : [Kelly Kling 4.0](https://docs.comfy.org/development/comfy-router/models/kelly/kelly-kling-4-0/code), [Kelly Seedance 2.0](https://docs.comfy.org/development/comfy-router/models/kelly/kelly-seedance-2-0/code), [Kelly Seedance 2.0 Fast](https://docs.comfy.org/development/comfy-router/models/kelly/kelly-seedance-2-0-fast/code) and [Kelly Seedance 2.5](https://docs.comfy.org/development/comfy-router/models/kelly/kelly-seedance-2-5/code)
+  * **Kling** : [Kling Image 4.0](https://docs.comfy.org/development/comfy-router/models/kling/kling-image-4-0/code) and [Kling Long Image 4.0](https://docs.comfy.org/development/comfy-router/models/kling/kling-long-image-4-0/code)
+  * **Typesafe** : [Jev 1.13.0](https://docs.comfy.org/development/comfy-router/models/typesafe/jev-1-13-0/code) and [Jev 1.14.0](https://docs.comfy.org/development/comfy-router/models/typesafe/jev-1-14-0/code)
+
+**Removed from Comfy Router**
+
+  * Luma Photon 1, Luma Photon Flash 1, Moonvalley Image To Video, Moonvalley Text To Video and Moonvalley Video To Video
+
+
+
+Nov 8, 2026 · ComfyUI
+
+ComfyUI
+
+Week of November 8 to 14, 2026
+
+**Using ComfyUI**
+
+  * **Updated** : [How to Update ComfyUI](https://docs.comfy.org/installation/update_comfyui). Check whether your portable build is the standard CUDA 13.0 (cu130) package or the cu126 legacy package for older Nvidia GPUs before updating.
+  * **Updated** : [Keyboard and Mouse Shortcuts](https://docs.comfy.org/interface/shortcuts). Undo and redo inside the Painter, crop, curve and other widgets that keep their own edit history.
+
+**Partner Nodes**
+
+  * **New** : [Gemini 4 Hydrogen](https://docs.comfy.org/tutorials/partner-nodes/google/gemini-4-hydrogen). Read a reference image and write art-directed prompts, detailed captions or structured visual breakdowns.
+  * **New** : [Gemini Omni Flash 1.2](https://docs.comfy.org/tutorials/partner-nodes/google/gemini-omni-flash-1-2). Generate and edit video with text, image, reference, edit and extend workflows, with native audio on every clip.
+  * **New** : [Kling 4.0](https://docs.comfy.org/tutorials/partner-nodes/kling/kling-4-0). Generate and edit video with stereo audio: text to video, ten-keyframe animation, reference shots and prompt-driven edits.
+  * **New** : [LTX Video VFX](https://docs.comfy.org/tutorials/partner-nodes/lightricks/ltx-video-vfx). Reframe a clip to a new aspect ratio, upscale to 1080p, 4K or 8K, convert SDR to HDR, or pull an alpha matte.
+  * **New** : [Patina texture nodes](https://docs.comfy.org/tutorials/partner-nodes/patina/material-generation). Turn a photo or prompt into tiling PBR materials with basecolor, normal, roughness, metalness and height maps.
+  * **New** : [Pika H3 Flex](https://docs.comfy.org/tutorials/partner-nodes/pika/pika-h3-flex). Run text, image, first-last-frame and reference video with generated audio, from 480p to 4K output.
+  * **New** : [Pika Music and Pika SFX](https://docs.comfy.org/tutorials/partner-nodes/pika/pika-audio). Generate a song from a style prompt and lyrics, cover a track, or make 1 to 20 second sound effects.
+  * **New** : [Pruna P-Video Upscale](https://docs.comfy.org/tutorials/partner-nodes/pruna/p-video-upscale). Upscale video to 720p, 1080p, 2K or 4K, keeping aspect ratio and audio, with optional interpolation up to 60 fps.
+  * **New** : [Seedream 5.5](https://docs.comfy.org/tutorials/partner-nodes/bytedance/seedream-5-5). Create images from text, edit with multiple references, and get native transparent output at 1K to 2K.
+  * **New** : [Topaz Image Enhance Wonder 4](https://docs.comfy.org/tutorials/partner-nodes/topaz/image-enhance-wonder-4). Upscale soft, compressed images in one pass at the target size.
+  * **Updated** : [Anthropic Claude](https://docs.comfy.org/tutorials/partner-nodes/anthropic/claude). Fable 5.2 is now in the Claude node’s model list, with thinking always enabled.
+  * **Updated** : [Grok Imagine Image Quality](https://docs.comfy.org/tutorials/partner-nodes/grok/grok-image-quality). xAI retired this model, so runs now go to Grok Imagine Image 2.0 at low quality.
+  * **Updated** : [HeyGen Video 1.0](https://docs.comfy.org/tutorials/partner-nodes/heygen/heygen-video-1). Clips now run 5 to 30 seconds, add a 1080p option, accept up to 15 references, and can follow the dialogue length.
+  * **Updated** : [OpenAI GPT Image](https://docs.comfy.org/tutorials/partner-nodes/openai/gpt-image-1). The node no longer offers gpt-image-1, so select gpt-image-1.5 or newer; the steps and parameters still apply.
+  * **Updated** : [Partner Node Data Retention](https://docs.comfy.org/tutorials/partner-nodes/data-retention). Tripo keeps task IDs for 7 days, and re-importing the model with Tripo: Import Model lets you texture or rig it again.
+  * **Updated** : [Seedance 2.5](https://docs.comfy.org/tutorials/partner-nodes/bytedance/seedance-2-5). Seedance 2.5 and its Draft mode final render now offer 4K output for enterprise accounts.
+
+**Open models**
+
+  * **New** : [Bria FIBO 2.0](https://docs.comfy.org/tutorials/image/bria/fibo-2-0). Edit images locally with the Turbo and Dev open-weight FIBO 2.0 workflows.
+  * **New** : [MiniMax-H3-Image](https://docs.comfy.org/tutorials/image/minimax/minimax-h3-image). Run one open-weights checkpoint for text to image and image editing at about 16 MP, distilled to 6 sampler steps.
+  * **New** : [RelayVSR](https://docs.comfy.org/tutorials/utility/relayvsr). Upscale video 2x or 4x with a one-step Wan2.2 model, using the 2x and 4x templates.
+
+**Custom nodes and tools**
+
+  * **Updated** : [Comfy CLI Troubleshooting](https://docs.comfy.org/comfy-cli/troubleshooting). ComfyUI no longer supports DirectML, so AMD on Windows needs the ROCm PyTorch build and an RDNA 2 or newer GPU.
+
+
+
+Nov 8, 2026 · Desktop
+
+Comfy Desktop
+
+Week of November 8 to 14, 2026
+
+  * **Updated** : [Comfy Desktop FAQ](https://docs.comfy.org/installation/desktop/faq). Learn what the Operation failed screen offers during install or update, and which log files to collect if it keeps failing.
+  * **Updated** : [Comfy Desktop on Linux](https://docs.comfy.org/installation/desktop/linux). The .deb now updates through APT and installs an AppArmor profile, and the AppImage needs FUSE 2 installed first.
+  * **Updated** : [Desktop Settings](https://docs.comfy.org/installation/desktop/usage/settings). The download cache lets a later install of the same ComfyUI bundle skip the download; keep its folder dedicated.
+  * **Updated** : [Downloads](https://docs.comfy.org/installation/desktop/usage/downloads). Download generated assets from the Assets sidebar to a folder you choose, with several Cloud assets arriving as one zip.
+  * **Updated** : [Migrate from Legacy Desktop](https://docs.comfy.org/installation/desktop/usage/migrate). See which settings files the migration backs up and where, the nine migration steps, and how to answer a step that stops.
+
+
+
+Nov 8, 2026 · Cloud
+
+Comfy Cloud
+
+Week of November 8 to 14, 2026
+
+  * **New** : [Custom Builds on Comfy Cloud](https://docs.comfy.org/development/deploy/cloud-custom-builds). Run a Workflow with your own Custom Nodes on Comfy Cloud: create a Build, run its deployment from the editor, and upload a LoRA.
+  * **Updated** : [Comfy API Deployment](https://docs.comfy.org/development/serverless/overview). Use `.safetensors` models from your workspace library in API requests, even when the deployment’s release does not include them.
+  * **Updated** : [Comfy Cloud](https://docs.comfy.org/get_started/cloud). Check the maximum workflow runtime for each plan and how many workflows the queue holds.
+  * **Updated** : [Comfy SDKs](https://docs.comfy.org/development/api-development/sdks). Install the `comfy-sdk` skill so a coding agent builds a Comfy Router integration with the right client, timeouts and error handling.
+  * **Updated** : [Deploying ComfyUI](https://docs.comfy.org/development/deploy/overview). Start a custom deployment from the menu next to Run on Comfy Cloud, and run Workflows on it from the Cloud editor.
+  * **Updated** : [Log in to your Comfy account](https://docs.comfy.org/account/login). Sign in with Continue with SSO once your organization enables single sign-on through its identity provider.
+
+
+
+Nov 8, 2026 · Router
+
+Comfy Router
+
+Week of November 8 to 14, 2026
+
+**New models on Comfy Router**
+
+  * **BytePlus** : [Seedream 5.5 261028](https://docs.comfy.org/development/comfy-router/models/byteplus/seedream-5-5-261028/code)
+  * **Gemini Interactions** : [Gemini Omni 1.2 Flash](https://docs.comfy.org/development/comfy-router/models/gemini-interactions/gemini-omni-1-2-flash/code)
+  * **Google** : [Gemini 4 Argon](https://docs.comfy.org/development/comfy-router/models/google/gemini-4-argon/code), [Gemini 4 Carbon](https://docs.comfy.org/development/comfy-router/models/google/gemini-4-carbon/code) and [Gemini 4 Hydrogen](https://docs.comfy.org/development/comfy-router/models/google/gemini-4-hydrogen/code)
+  * **Kling** : [Kling 4.0](https://docs.comfy.org/development/comfy-router/models/kling/kling-4-0/code)
+  * **LTX** : [LTX Video Alpha Gen](https://docs.comfy.org/development/comfy-router/models/ltx/ltx-video-alpha-gen/code), [LTX Video To Video Hdr](https://docs.comfy.org/development/comfy-router/models/ltx/ltx-video-to-video-hdr/code), [LTX Video To Video Reframe](https://docs.comfy.org/development/comfy-router/models/ltx/ltx-video-to-video-reframe/code) and [LTX Video Upscale](https://docs.comfy.org/development/comfy-router/models/ltx/ltx-video-upscale/code)
+  * **MiniMax** : [MiniMax H3 Image](https://docs.comfy.org/development/comfy-router/models/minimax/minimax-h3-image/code) and [MiniMax H3 Image Highspeed](https://docs.comfy.org/development/comfy-router/models/minimax/minimax-h3-image-highspeed/code)
+  * **OpenAI** : [GPT Image 2.6 Flare](https://docs.comfy.org/development/comfy-router/models/openai/gpt-image-2-6-flare/code) and [GPT Image 2.6 Sunburst](https://docs.comfy.org/development/comfy-router/models/openai/gpt-image-2-6-sunburst/code)
+  * **Pika** : [Pika H3 Flex Image To Video](https://docs.comfy.org/development/comfy-router/models/pika/pika-h3-flex-image-to-video/code), [Pika H3 Flex Reference To Video](https://docs.comfy.org/development/comfy-router/models/pika/pika-h3-flex-reference-to-video/code) and [Pika H3 Flex Text To Video](https://docs.comfy.org/development/comfy-router/models/pika/pika-h3-flex-text-to-video/code)
+  * **Pixverse** : [V3.5](https://docs.comfy.org/development/comfy-router/models/pixverse/v3-5/code), [V6](https://docs.comfy.org/development/comfy-router/models/pixverse/v6/code) and [V6 Max](https://docs.comfy.org/development/comfy-router/models/pixverse/v6-max/code)
+  * **Quiver** : [Arrow 2](https://docs.comfy.org/development/comfy-router/models/quiver/arrow-2/code) and [Arrow 2 Telos](https://docs.comfy.org/development/comfy-router/models/quiver/arrow-2-telos/code)
+  * **Stability** : [Control Sketch](https://docs.comfy.org/development/comfy-router/models/stability/control-sketch/code), [Control Structure](https://docs.comfy.org/development/comfy-router/models/stability/control-structure/code), [Control Style](https://docs.comfy.org/development/comfy-router/models/stability/control-style/code), [Control Style Transfer](https://docs.comfy.org/development/comfy-router/models/stability/control-style-transfer/code), [Edit Erase](https://docs.comfy.org/development/comfy-router/models/stability/edit-erase/code), [Edit Inpaint](https://docs.comfy.org/development/comfy-router/models/stability/edit-inpaint/code), [Edit Outpaint](https://docs.comfy.org/development/comfy-router/models/stability/edit-outpaint/code), [Edit Remove Background](https://docs.comfy.org/development/comfy-router/models/stability/edit-remove-background/code), [Edit Replace Background And Relight](https://docs.comfy.org/development/comfy-router/models/stability/edit-replace-background-and-relight/code), [Edit Search And Recolor](https://docs.comfy.org/development/comfy-router/models/stability/edit-search-and-recolor/code), [Edit Search And Replace](https://docs.comfy.org/development/comfy-router/models/stability/edit-search-and-replace/code), [Generate Core](https://docs.comfy.org/development/comfy-router/models/stability/generate-core/code), [Generate Ultra](https://docs.comfy.org/development/comfy-router/models/stability/generate-ultra/code), [Sd3.5 Flash](https://docs.comfy.org/development/comfy-router/models/stability/sd3-5-flash/code), [Sd3.5 Large](https://docs.comfy.org/development/comfy-router/models/stability/sd3-5-large/code), [Sd3.5 Large Turbo](https://docs.comfy.org/development/comfy-router/models/stability/sd3-5-large-turbo/code), [Sd3.5 Medium](https://docs.comfy.org/development/comfy-router/models/stability/sd3-5-medium/code), [Sdxl 1.0 Image To Image](https://docs.comfy.org/development/comfy-router/models/stability/sdxl-1-0-image-to-image/code), [Sdxl 1.0 Masking](https://docs.comfy.org/development/comfy-router/models/stability/sdxl-1-0-masking/code), [Sdxl 1.0 Text To Image](https://docs.comfy.org/development/comfy-router/models/stability/sdxl-1-0-text-to-image/code), [Stable Fast 3D](https://docs.comfy.org/development/comfy-router/models/stability/stable-fast-3d/code), [Stable Point Aware 3D](https://docs.comfy.org/development/comfy-router/models/stability/stable-point-aware-3d/code), [Upscale Conservative](https://docs.comfy.org/development/comfy-router/models/stability/upscale-conservative/code), [Upscale Creative](https://docs.comfy.org/development/comfy-router/models/stability/upscale-creative/code) and [Upscale Fast](https://docs.comfy.org/development/comfy-router/models/stability/upscale-fast/code)
+
+**Removed from Comfy Router**
+
+  * BytePlus Seedance 1.5 Pro 251215 and Kling Videos Video Extend
+
+
+
+Nov 1, 2026 · ComfyUI
+
+ComfyUI
+
+Week of November 1 to 7, 2026
+
+**Using ComfyUI**
+
+  * **Updated** : [Account Management](https://docs.comfy.org/interface/user). A new FAQ explains why name and email are read-only in Settings and where to change them for Google or GitHub sign-in.
+  * **Updated** : [Canvas controls](https://docs.comfy.org/interface/canvas-controls). Click a node’s input or output point to select all its links and act on them from the selection toolbox, in frontend 1.60.0 or later.
+  * **Updated** : [Keyboard shortcuts](https://docs.comfy.org/interface/shortcuts). Press L to hide or show the links on the selected nodes.
+  * **Updated** : [Your First Image](https://docs.comfy.org/get_started/first_generation). Rewritten tutorial: build a Stable Diffusion 1.5 text-to-image workflow node by node from a blank canvas, then fix a missing model.
+
+**Partner Nodes**
+
+  * **New** : [GPT Image 2.6](https://docs.comfy.org/tutorials/partner-nodes/openai/gpt-image-2-6). Generate and edit images with the Flare and Sunburst nodes, for fast drafts or detail-first renders, across four templates.
+  * **New** : [Sonilo Music 1.5](https://docs.comfy.org/tutorials/partner-nodes/sonilo/music-1-5). Generate a full song with sung vocals from lyrics, with the prompt format, lyrics tags and duration control.
+  * **New** : [Tencent HY4](https://docs.comfy.org/tutorials/partner-nodes/tencent/hy-4). Turn a reference image into an art prompt, a caption or a chart breakdown, with reasoning, multi-image and token controls.
+  * **Updated** : [Ideogram 4.5](https://docs.comfy.org/tutorials/partner-nodes/ideogram/ideogram-4-5). Precise Edit’s context_window edits one masked or boxed region and keeps the original size of sources up to 8192x8192 pixels.
+  * **Updated** : [Partner Node Pricing](https://docs.comfy.org/tutorials/partner-nodes/pricing). Adds Mirelo, Patina, VEED and Tencent HY4 rates and Krea 3 ultra, halves Flux Video Upscale rates, and drops retired Seedance 1.5 Pro and OpenAI models.
+  * **Updated** : [Veo 2.0](https://docs.comfy.org/tutorials/partner-nodes/veo/veo-2-0). Veo 2.0 is retired and its node removed, so the page now points you to Veo 3.1 for image to video.
+  * **Updated** : [Veo 3.1](https://docs.comfy.org/tutorials/partner-nodes/veo/veo-3-1). The page lists both Veo 3.1 nodes and the Standard, Fast and Lite tiers, with resolutions, 4 to 8 second clips and audio.
+
+**Open models**
+
+  * **New** : [P-H3-Image](https://docs.comfy.org/tutorials/image/pruna/p-h3-image). Render 8 MP photoreal images in 8 steps without CFG, and edit photos with up to eight reference images.
+  * **Updated** : [MOSS-Image](https://docs.comfy.org/tutorials/image/moss-image/moss-image). Two new templates edit a photo with an edit LoRA or re-style it with color and depth control, on ComfyUI 0.43.0 or later.
+  * **Updated** : [Qwen-Image-Edit-2511](https://docs.comfy.org/tutorials/image/qwen/qwen-image-edit-2511). A multiple angles template renders the same subject from any viewpoint you pick in the Camera Angle node’s 3D viewport.
+
+**Custom nodes and tools**
+
+  * **New** : [Canvas Pointer API](https://docs.comfy.org/custom-nodes/js/canvas-pointer-api). Handle clicks, double-clicks and drags on custom canvas widgets with onPointerDown, and control canvas cursors from a frontend extension.
+  * **New** : [Connection callback migration](https://docs.comfy.org/custom-nodes/js/connection-callbacks-migration). Covers the ordering of onConnectionsChange and node removal callbacks, SubgraphIO at subgraph boundaries, and graph.events.
+  * **New** : [Link registration migration](https://docs.comfy.org/custom-nodes/js/link-registration-migration). Handle addFloatingLink returning undefined, store-backed graph.links views and link ID collisions in frontend extensions.
+  * **New** : [Node geometry migration](https://docs.comfy.org/custom-nodes/js/node-geometry-migration). Explains node size versus rendered bounds, the applyNodePositions rename and draw-order z-order after the layout store change.
+  * **New** : [Node ID migration](https://docs.comfy.org/custom-nodes/js/node-id-migration). Move extensions to branded string node IDs and the SUBGRAPH_INPUT_ID and SUBGRAPH_OUTPUT_ID sentinels.
+  * **New** : [PrimeVue removal migration](https://docs.comfy.org/custom-nodes/js/primevue-removal-migration). Replace $primevue, PrimeVue components, —p-* CSS variables and PrimeVue tooltip selectors now that the frontend no longer ships PrimeVue.
+  * **New** : [Serialization callback migration](https://docs.comfy.org/custom-nodes/js/serialization-callbacks-migration). Learn how onSerialize and onConfigure behave with store-backed graphs and where extensions should persist custom data.
+  * **New** : [Widget system migration](https://docs.comfy.org/custom-nodes/js/widgets-migration). Covers store-backed widget values: unique widget names, undefined node.widgets, widget renames, addCustomWidget and Agent setValue calls.
+  * **Updated** : [About Panel Badges](https://docs.comfy.org/custom-nodes/js/javascript_about_panel_badges). Badge icons now use Lucide classes in the form icon-[lucide—name] instead of PrimeIcons.
+  * **Updated** : [Settings API](https://docs.comfy.org/custom-nodes/js/javascript_settings). Setting attrs now pass props to ComfyUI frontend components, with a pointer to migrate old PrimeVue props such as showButtons.
+
+
+
+Nov 1, 2026 · Desktop
+
+Comfy Desktop
+
+Week of November 1 to 7, 2026
+
+  * **Updated** : [Comfy Desktop for macOS](https://docs.comfy.org/installation/desktop/macos). Run the reset script when the app starts unstyled or unresponsive after an update, and find app.log for bug reports.
+  * **Updated** : [Performance Tests](https://docs.comfy.org/installation/desktop/usage/performance-tests). Pick an example workflow by modality and Comfy Desktop downloads its models, and warm-up runs can now be set to 0.
+
+
+
+Nov 1, 2026 · Router
+
+Comfy Router
+
+Week of November 1 to 7, 2026
+
+**New models on Comfy Router**
+
+  * **OpenAI** : [GPT 6.1 Sol](https://docs.comfy.org/development/comfy-router/models/openai/gpt-6-1-sol/code) and [GPT 6.1 Terra](https://docs.comfy.org/development/comfy-router/models/openai/gpt-6-1-terra/code)
+  * **Pika** : [Pika Music](https://docs.comfy.org/development/comfy-router/models/pika/pika-music/code) and [Pika Soundtrack](https://docs.comfy.org/development/comfy-router/models/pika/pika-soundtrack/code)
+
+
+
+Was this page helpful?
+
+YesNo
+
+[Suggest edits](https://github.com/comfy-org/docs/edit/main/whats-new/index.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/whats-new)
+
+[Home](https://docs.comfy.org/)[Overview](https://docs.comfy.org/installation/desktop/overview)

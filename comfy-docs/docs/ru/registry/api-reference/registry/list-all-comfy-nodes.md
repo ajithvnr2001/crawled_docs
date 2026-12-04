@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/registry/api-reference/registry/list-all-comfy-nodes/
 title: list all comfy-nodes - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:18.689514+00:00
+fetched_at: 2026-12-04T15:47:27.621925+00:00
 ---
 
 # list all comfy-nodes - ComfyUI
@@ -151,7 +151,7 @@ cURL
       "message": "<string>"
     }
 
-Registry
+Справочник API реестра
 
 # list all comfy-nodes
 
@@ -379,4 +379,4 @@ Total number of comfy nodes
 
 [Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/registry/api-reference/registry/list-all-comfy-nodes.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/registry/api-reference/registry/list-all-comfy-nodes)
 
-[Retrieve multiple node versions in a single request](https://docs.comfy.org/ru/registry/api-reference/registry/retrieve-multiple-node-versions-in-a-single-request)[Retrieve a node by ComfyUI node name](https://docs.comfy.org/ru/registry/api-reference/registry/retrieve-a-node-by-comfyui-node-name)
+[List all node versions given some filters.](https://docs.comfy.org/ru/registry/api-reference/registry/list-all-node-versions-given-some-filters)[Retrieve a node by ComfyUI node name](https://docs.comfy.org/ru/registry/api-reference/registry/retrieve-a-node-by-comfyui-node-name)

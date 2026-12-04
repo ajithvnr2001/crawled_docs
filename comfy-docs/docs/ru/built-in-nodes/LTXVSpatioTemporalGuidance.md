@@ -1,0 +1,54 @@
+---
+url: https://docs.comfy.org/ru/built-in-nodes/LTXVSpatioTemporalGuidance/
+title: LTXV Spatio-Temporal Guidance (STG) - ComfyUI Built-in Node Documentation - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-12-04T15:46:34.237805+00:00
+---
+
+# LTXV Spatio-Temporal Guidance (STG) - ComfyUI Built-in Node Documentation - ComfyUI
+
+> Source: https://docs.comfy.org/ru/built-in-nodes/LTXVSpatioTemporalGuidance/
+
+Guidance
+
+# LTXV Spatio-Temporal Guidance (STG) - ComfyUI Built-in Node Documentation
+
+Копировать страницуКопировать страницу
+
+Этот узел улучшает пространственную детализацию и согласованность движения при генерации видео LTXV
+
+Копировать страницуКопировать страницу
+
+Этот узел улучшает пространственную детализацию и согласованность движения при генерации видео LTXV, выполняя один дополнительный проход на каждом шаге сэмплирования. Во время этого прохода самовнимание выбранных блоков трансформера деградируется до сквозной передачи значения, и генерация направляется в сторону от этого деградированного результата.
+
+## Входы
+
+Параметр| Описание| Тип данных| Обязательный| Диапазон  
+---|---|---|---|---  
+`model`| Базовая модель, к которой применяется пространственно-временное управление. Модель клонируется, и к клону прикрепляется функция post-CFG-управления.| MODEL| Да| —  
+`scale`| Сила управления, применяемого к денойзенному результату. При значении 0 управление не оказывает эффекта. (по умолчанию: 1.0)| FLOAT| Да| от 0.0 до 100.0 (шаг 0.01)  
+`blocks`| Индексы блоков трансформера, разделённые запятыми, которые нужно возмутить. Используются только числовые значения; любые другие символы игнорируются. (по умолчанию: “29”)| STRING| Да| —  
+`start_percent`| Доля процесса сэмплирования, с которой начинается управление. Это расширенный параметр. (по умолчанию: 0.0)| FLOAT| Да| от 0.0 до 1.0 (шаг 0.001)  
+`end_percent`| Доля процесса сэмплирования, на которой управление завершается. Это расширенный параметр. (по умолчанию: 1.0)| FLOAT| Да| от 0.0 до 1.0 (шаг 0.001)  
+  
+Примечание: Управление применяется только в течение интервала сэмплирования между `start_percent` и `end_percent`. Вне этого интервала исходный денойзенный результат возвращается без изменений. Если `scale` равен 0 или `blocks` не содержит числовых значений, проход с управлением не влияет на процесс сэмплирования.
+
+## Выходы
+
+Имя выхода| Описание| Тип данных  
+---|---|---  
+`MODEL`| Клонированная модель с прикреплённой функцией пространственно-временного управления.| MODEL  
+  
+> Эта документация была создана с помощью ИИ. Если вы обнаружите ошибки или у вас есть предложения по улучшению, пожалуйста, внесите свой вклад! [Редактировать на GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/LTXVSpatioTemporalGuidance/ru.md)
+
+* * *
+
+**Source fingerprint (SHA-256):** `0e14137b3bf416d36005b6b4b6db46495b1523f88b2bf574e2dc582175422a48`
+
+Была ли эта страница полезной?
+
+ДаНет
+
+[Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/built-in-nodes/LTXVSpatioTemporalGuidance.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/built-in-nodes/LTXVSpatioTemporalGuidance)
+
+[LTXV Modality Guidance (A/V coupling)](https://docs.comfy.org/ru/built-in-nodes/LTXVModalityGuidance)[Нормализованное управление вниманием](https://docs.comfy.org/ru/built-in-nodes/NAGuidance)

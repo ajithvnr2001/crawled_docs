@@ -1,0 +1,68 @@
+---
+url: https://docs.comfy.org/ru/built-in-nodes/MinimaxHailuo03MaxReframeVideoNode/
+title: MiniMax H3 Max Reframe Video - ComfyUI Built-in Node Documentation - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-12-04T15:46:43.481099+00:00
+---
+
+# MiniMax H3 Max Reframe Video - ComfyUI Built-in Node Documentation - ComfyUI
+
+> Source: https://docs.comfy.org/ru/built-in-nodes/MinimaxHailuo03MaxReframeVideoNode/
+
+Video
+
+# MiniMax H3 Max Reframe Video - ComfyUI Built-in Node Documentation
+
+Копировать страницуКопировать страницу
+
+Этот узел адаптирует видео к новому соотношению сторон, размещая его на новом холсте и генерируя окружающие области.
+
+Копировать страницуКопировать страницу
+
+Этот узел адаптирует видео к новому соотношению сторон, размещая его на новом холсте и генерируя окружающие области. Тайминг и звук исходного видео сохраняются. Используйте его, чтобы превратить горизонтальный клип в вертикальный или наоборот без обрезки объекта за пределами кадра.
+
+## Входы
+
+### Общие входы
+
+Параметр| Описание| Тип данных| Обязательный| Диапазон  
+---|---|---|---|---  
+`модель`| Модель для генерации видео.| DYNAMIC_COMBO| Да| ”MiniMax H3 Max”  
+  
+### Входы MiniMax H3 Max
+
+Параметр| Описание| Тип данных| Обязательный| Диапазон  
+---|---|---|---|---  
+`video`| Исходное видео для перекадрирования длительностью от 0,5 до 300 секунд.| VIDEO| Да| 0.5 до 300 секунд  
+`aspect_ratio`| Соотношение сторон выходного холста (по умолчанию: “9:16”).| COMBO| Да| ”16:9"  
+"9:16"  
+"1:1"  
+"4:3"  
+"3:4"  
+"21:9"  
+"9:21”  
+`resolution`| Разрешение выходного видео (по умолчанию: “768P”).| COMBO| Да| ”480P"  
+"768P"  
+"1080P”  
+`prompt`| Необязательное указание для генерируемых окружающих областей.| STRING| Да| 0 до 50000 символов  
+`seed`| Случайное зерно. Одинаковый запрос с одинаковым seed даёт похожие, но не гарантированно идентичные результаты (по умолчанию: 42).| INT| Да| 0 до 4294967295  
+  
+## Выходы
+
+Имя выхода| Описание| Тип данных  
+---|---|---  
+`video`| Видео после перекадрирования с выбранным соотношением сторон.| VIDEO  
+  
+> Эта документация была создана с помощью ИИ. Если вы обнаружите ошибки или у вас есть предложения по улучшению, пожалуйста, внесите свой вклад! [Редактировать на GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MinimaxHailuo03MaxReframeVideoNode/ru.md)
+
+* * *
+
+**Source fingerprint (SHA-256):** `83d780c2fe8c42475d4ad25ad5b318f2a4c135edef9c0ca1ff0d1fd07d90c1c6`
+
+Была ли эта страница полезной?
+
+ДаНет
+
+[Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/built-in-nodes/MinimaxHailuo03MaxReframeVideoNode.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/built-in-nodes/MinimaxHailuo03MaxReframeVideoNode)
+
+[MiniMax H3 Max Recast](https://docs.comfy.org/ru/built-in-nodes/MinimaxHailuo03MaxRecastNode)[Pruna P-Video Upscale](https://docs.comfy.org/ru/built-in-nodes/PrunaPVideoUpscaleNode)

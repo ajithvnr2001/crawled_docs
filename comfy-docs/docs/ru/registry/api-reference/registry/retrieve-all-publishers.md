@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/registry/api-reference/registry/retrieve-all-publishers/
 title: Retrieve all publishers - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:20.164590+00:00
+fetched_at: 2026-12-04T15:47:29.801563+00:00
 ---
 
 # Retrieve all publishers - ComfyUI
@@ -146,7 +146,7 @@ cURL
       "message": "<string>"
     }
 
-Registry
+Справочник API реестра
 
 # Retrieve all publishers
 
@@ -369,4 +369,4 @@ string
 
 [Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/registry/api-reference/registry/retrieve-all-publishers.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/registry/api-reference/registry/retrieve-all-publishers)
 
-[Update a specific comfy-node](https://docs.comfy.org/ru/registry/api-reference/registry/update-a-specific-comfy-node)[Create a new publisher](https://docs.comfy.org/ru/registry/api-reference/registry/create-a-new-publisher)
+[Create a new publisher](https://docs.comfy.org/ru/registry/api-reference/registry/create-a-new-publisher)[Retrieve a publisher by ID](https://docs.comfy.org/ru/registry/api-reference/registry/retrieve-a-publisher-by-id)

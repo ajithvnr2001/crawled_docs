@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/registry/api-reference/registry/delete-a-specific-personal-access-token/
 title: Delete a specific personal access token - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:53.496379+00:00
+fetched_at: 2026-12-04T15:47:32.848732+00:00
 ---
 
 # Delete a specific personal access token - ComfyUI
@@ -136,7 +136,7 @@ cURL
       "message": "<string>"
     }
 
-Registry
+Registry API Reference
 
 # Delete a specific personal access token
 
@@ -329,4 +329,4 @@ SíNo
 
 [Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/registry/api-reference/registry/delete-a-specific-personal-access-token.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/registry/api-reference/registry/delete-a-specific-personal-access-token)
 
-[Create a new personal access token](https://docs.comfy.org/es/registry/api-reference/registry/create-a-new-personal-access-token)[Get information about the calling user.](https://docs.comfy.org/es/registry/api-reference/registry/get-information-about-the-calling-user)
+[Create a new personal access token](https://docs.comfy.org/es/registry/api-reference/registry/create-a-new-personal-access-token)[Retrieve all nodes](https://docs.comfy.org/es/registry/api-reference/registry/retrieve-all-nodes)

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/registry/api-reference/registry/list-all-node-versions-given-some-filters/
 title: List all node versions given some filters. - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:52.115905+00:00
+fetched_at: 2026-12-04T15:47:30.792125+00:00
 ---
 
 # List all node versions given some filters. - ComfyUI
@@ -167,7 +167,7 @@ cURL
       "message": "<string>"
     }
 
-Registry
+Registry API Reference
 
 # List all node versions given some filters.
 
@@ -435,4 +435,4 @@ SíNo
 
 [Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/registry/api-reference/registry/list-all-node-versions-given-some-filters.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/registry/api-reference/registry/list-all-node-versions-given-some-filters)
 
-[Retrieve all publishers for a given user](https://docs.comfy.org/es/registry/api-reference/registry/retrieve-all-publishers-for-a-given-user)[Relight an image](https://docs.comfy.org/es/registry/api-reference/freepik/relight-an-image)
+[Retrieve multiple node versions in a single request](https://docs.comfy.org/es/registry/api-reference/registry/retrieve-multiple-node-versions-in-a-single-request)[list all comfy-nodes](https://docs.comfy.org/es/registry/api-reference/registry/list-all-comfy-nodes)

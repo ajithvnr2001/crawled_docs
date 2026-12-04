@@ -1,0 +1,114 @@
+---
+url: https://docs.comfy.org/de/tutorials/partner-nodes/kling/kling-virtual-try-on/
+title: Kling Virtuelles Anprobieren in ComfyUI: Eine Person in jedes Kleidungsst\u00fcck kleiden - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-12-04T15:45:48.128244+00:00
+---
+
+# Kling Virtuelles Anprobieren in ComfyUI: Eine Person in jedes Kleidungsstück kleiden - ComfyUI
+
+> Source: https://docs.comfy.org/de/tutorials/partner-nodes/kling/kling-virtual-try-on/
+
+## Auf dieser Seite
+
+Nach oben
+
+  * Verfügbare Workflows
+    * Virtuelles Anprobieren
+    * Workflow-Übersicht
+    * Schritte zum Ausführen
+  * Node-Steuerung
+  * Tipps
+  * Loslegen
+
+
+
+Kling
+
+# Kling Virtuelles Anprobieren in ComfyUI: Eine Person in jedes Kleidungsstück kleiden
+
+Seite kopierenSeite kopieren
+
+Kleiden Sie eine Person mit dem Kling Virtual Try-On Partner-Node in ComfyUI in jedes Kleidungsstück; Gesicht und Pose bleiben im Cloud-Workflow erhalten.
+
+Seite kopierenSeite kopieren
+
+**Kling Virtual Try-On** ist ein Partner-Node in ComfyUI, der einer Person auf einem Foto ein Kleidungsstück anzieht. Sie verbinden zwei Bilder, ein Foto einer Person und ein Foto des Kleidungsstücks, und der Node gibt dieselbe Person zurück, die den Artikel trägt, wobei Gesicht und Körper erhalten bleiben. Er akzeptiert Produktfotos, Flat Lays, Mannequin-Aufnahmen und Fotos mit Model. In ComfyUI läuft das Modell über den Partner-Node **Kling Virtual Try-On**. Es handelt sich um einen Cloud-API-Node: Er benötigt ein Comfy-Konto mit Credits und lädt kein lokales Modell herunter. Sie geben zwei Bilder hinein und erhalten ein Bild heraus, dazu einen Side-by-Side-Vergleich. Die Kosten pro Lauf finden Sie unter [Preise für Partner-Nodes](https://docs.comfy.org/de/tutorials/partner-nodes/pricing). Das Ergebnis entspricht der Größe des Personenbilds, begrenzt auf 2048 Pixel an der längsten Seite. Größere Bilder werden vor dem Lauf herunterskaliert.
+
+## Verfügbare Workflows
+
+### Virtuelles Anprobieren
+
+Ziehen Sie einer Person ein Kleidungsstück an und vergleichen Sie das Ergebnis mit dem ursprünglichen Personenbild. Die Vorlage lädt ein Personenfoto und ein Kleidungsfoto, führt die Anprobe in voller 2048px-Treue aus und zeigt eine `ImageCompare`-Ansicht der eingegebenen Person und der Ausgabe. ![Vorschau des Kling-Workflows für virtuelles Anprobieren](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/api_kling_vto-1.webp)
+
+## Auf Comfy Cloud ausführen
+
+In Comfy Cloud öffnen
+
+## Workflow herunterladen
+
+JSON herunterladen oder in der Vorlagenbibliothek nach „Kling: Virtual Try On“ suchen
+
+**Eingabematerialien**
+
+## model_colorful_outfit.png
+
+In den `LoadImage`-Node für die Person laden, der den Node Kling Virtual Try-On mit Daten versorgt
+
+## green_floral_dress.png
+
+In den `LoadImage`-Node für das Kleidungsstück laden, der den Node Kling Virtual Try-On mit Daten versorgt
+
+### Workflow-Übersicht
+
+Die Vorlage verwendet fünf funktionale Nodes sowie einen `MarkdownNote`, der die Eingabe-Assets auflistet:
+
+  * **LoadImage** (Person): stellt das Foto der Person bereit
+  * **LoadImage** (Kleidungsstück): stellt die anzuziehende Kleidung bereit
+  * **KlingTryOnNode** : der zentrale Node, der die beiden Bilder kombiniert
+  * **SaveImageAdvanced** und **ImageCompare** : speichern das Ergebnis und zeigen es neben dem Personenbild an
+
+
+
+### Schritte zum Ausführen
+
+  1. **Personenfoto laden** : Laden Sie im **LoadImage** -Node für die Person ein Foto einer Person hoch oder wählen Sie eines aus
+  2. **Kleidungsstück laden** : Laden Sie im **LoadImage** -Node für das Kleidungsstück die Kleidung hoch oder wählen Sie sie aus
+  3. **`keep_pose` festlegen**: Lassen Sie die Option aktiviert, um die Pose beizubehalten, oder deaktivieren Sie sie, damit sich die Pose für eine bessere Darstellung anpassen kann
+  4. **Auf Warteschlange klicken** oder `Ctrl+Enter` drücken, um zu generieren
+
+
+
+## Node-Steuerung
+
+Steuerung| Werte| Wirkung  
+---|---|---  
+`person_image`| ein Bild| Foto einer Person, idealerweise frontal oder in Dreiviertelansicht. Bilder mit einer Seite über 2048px werden zuerst herunterskaliert  
+`garment_image`| ein Bild| Das Kleidungsstück, das angezogen werden soll: Produktfoto, Flat Lay, Schaufensterpuppe oder Foto am Modell. Ein Foto am Modell kann den Rest des Outfits übernehmen. Nur Kleidung; Schuhe, Taschen und Accessoires werden nicht unterstützt  
+`keep_pose`| an (Standard), aus| Erweitert. Ausschalten, damit sich die Pose für eine bessere Präsentation des Outfits ändern kann  
+`seed`| Ganzzahl| Steuert, ob der Node erneut ausgeführt wird. Die Ergebnisse sind unabhängig vom Seed nicht deterministisch  
+  
+## Tipps
+
+  * **Verwenden Sie ein sauberes, frontales Foto der Person.** Am besten funktioniert der Node, wenn die Person direkt in die Kamera blickt oder etwa um drei Viertel zur Kamera gedreht ist.
+  * **Nur Kleidung.** Schuhe, Taschen und Accessoires werden nicht unterstützt; verbinden Sie das Kleidungsstück selbst.
+  * **Ein Foto des Kleidungsstücks am Modell enthält mehr als nur das Kleidungsstück.** Wenn das Kleidungsbild eine Aufnahme am Modell ist, kann der Rest des Outfits mitkommen, was hilft, wenn Sie einen kompletten Look möchten.
+  * **Das Ergebnis behält die Größe des Personenbilds bei.** Die Ausgabe hat dieselbe Form wie das Personenfoto, begrenzt auf 2048 Pixel an der längsten Seite.
+  * **Rechnen Sie mit Unterschieden zwischen den Durchläufen.** Der Seed legt das Ergebnis nicht fest; dieselben Einstellungen können trotzdem eine andere Variante erzeugen.
+
+
+
+## Loslegen
+
+  1. ComfyUI aktualisieren auf die neueste Version
+  2. In der Vorlagenbibliothek nach `Kling: Virtual Try On` suchen
+
+
+
+War diese Seite hilfreich?
+
+JaNein
+
+[Änderungen vorschlagen](https://github.com/comfy-org/docs/edit/main/de/tutorials/partner-nodes/kling/kling-virtual-try-on.mdx)[Problem melden](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/de/tutorials/partner-nodes/kling/kling-virtual-try-on)
+
+[Kling 3.0](https://docs.comfy.org/de/tutorials/partner-nodes/kling/kling-3-0)[Kling Motion Control](https://docs.comfy.org/de/tutorials/partner-nodes/kling/kling-motion-control)
