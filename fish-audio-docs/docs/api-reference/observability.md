@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/observability/
 title: Tracing & Performance Analysis - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:21.389319+00:00
+fetched_at: 2026-12-04T16:09:54.693883+00:00
 ---
 
 # Tracing & Performance Analysis - Fish Audio
@@ -20,6 +20,7 @@ Back to top
   * SDK Examples
   * WebSocket Tracing
   * Trace ID in Responses
+    * Read It with the SDKs
   * Speech-to-Text Request IDs
   * Enterprise Performance Analysis
 
@@ -275,7 +276,7 @@ app.ts
     });
     
 
-**By hand.** A client header can be a function. The SDK calls it for every HTTP request and when `speechToText.convertRealtime` connects, so each request carries the span that is active at that moment:
+**By hand.** A client header can be a function. The SDK calls it for every HTTP request and when `textToSpeech.convertRealtime` (`fish-audio` 0.4.0 or later) or `speechToText.convertRealtime` connects, so each request carries the span that is active at that moment:
     
     
     import { context, propagation, trace } from "@opentelemetry/api";
@@ -365,13 +366,16 @@ You can also pass `{ headers: { traceparent } }` as the request options argument
     )
     
 
-Some SDK calls cannot carry `traceparent` yet:
+`TTS.StreamWebSocket` does not go through the transport. Pass the header in `WebSocketOptions.Header` (`fish-audio-go` v1.3.0 or later):
+    
+    
+    opts := fishaudio.DefaultWebSocketOptions()
+    opts.Header = http.Header{}
+    otel.GetTextMapPropagator().Inject(ctx, propagation.HeaderCarrier(opts.Header))
+    stream, err := client.TTS.StreamWebSocket(ctx, textChan, &fishaudio.StreamParams{}, opts)
+    
 
-  * **TypeScript** `textToSpeech.convertRealtime` (`/v1/tts/live`) does not send headers you set on the client. It carries `traceparent` only when `@opentelemetry/instrumentation-http` is active.
-  * **Go** `TTS.StreamWebSocket` (`/v1/tts/live`) cannot send `traceparent`.
-  * **Go** `TTS.Convert`, `TTS.Stream` and `ASR.Transcribe` do not take per-request headers. Use a custom transport as shown above.
-
-For these calls, use the raw WebSocket example or the REST example.
+Before `fish-audio` 0.4.0, `textToSpeech.convertRealtime` does not send headers you set on the client, and before `fish-audio-go` v1.3.0, `TTS.StreamWebSocket` cannot send `traceparent`. Upgrade, or use the raw WebSocket example. In Go, `TTS.Convert`, `TTS.Stream` and `ASR.Transcribe` do not take per-request headers; use a custom transport as shown above.
 
 ## WebSocket Tracing
 
@@ -409,9 +413,68 @@ Inference responses include an `x-fish-trace-id` header with the trace ID Fish A
     x-fish-trace-id: 4bf92f3577b34da6a3ce929d0e0e4736
     
 
+### Read It with the SDKs
+
+What an SDK call returns carries the response headers, so you can read the trace ID of a request that succeeded, or of a stream that broke after it started. A header the API did not send reads as missing (`None`, `null`, `""`).
+
+  * Python
+
+  * TypeScript
+
+  * Go
+
+
+
+
+Requires `fish-audio-sdk` 1.8.0 or later.
+    
+    
+    from fishaudio import FishAudio
+    
+    client = FishAudio()
+    
+    stream = client.tts.stream(text="Hello from a traced request.")
+    try:
+        audio = stream.collect()
+    finally:
+        trace_id = stream.headers.get("x-fish-trace-id")
+    
+
+The same `headers` attribute is on the streams of `tts.stream_with_timestamps` and `asr.stream_websocket` (empty until the connection opens on the first iteration), and on the results of `tts.convert_with_timestamps` and `asr.transcribe`. `tts.convert` returns only the audio; use `tts.stream` as above. `tts.stream_websocket` does not expose the headers yet.
+
+HTTP calls work with any version; `stream.rawResponse` requires `fish-audio` 0.4.0 or later.
+    
+    
+    import { FishAudioClient } from "fish-audio";
+    
+    const client = new FishAudioClient();
+    
+    const { data: audio, rawResponse } = await client.textToSpeech
+      .convert({ text: "Hello from a traced request." })
+      .withRawResponse();
+    const traceId = rawResponse.headers.get("x-fish-trace-id");
+    
+
+`speechToText.convert` works the same way. The stream that `speechToText.convertRealtime` returns has the handshake response as `stream.rawResponse` once the first event has arrived. `textToSpeech.convertRealtime` does not expose it yet.
+
+Requires `fish-audio-go` v1.3.0 or later.
+    
+    
+    stream, err := client.TTS.Stream(ctx, &fishaudio.StreamParams{
+    	Text: "Hello from a traced request.",
+    })
+    if err != nil {
+    	log.Fatal(err)
+    }
+    audio, err := stream.Collect()
+    traceID := stream.Header.Get("x-fish-trace-id") // also set when Collect fails
+    
+
+The stream that `TTS.StreamWebSocket` returns has the same `Header` field, and `ASR.Transcribe` returns the headers as `result.Header`. `TTS.Convert` returns only the audio; use `TTS.Stream` and `Collect` as above.
+
 ## Speech-to-Text Request IDs
 
-`transcribe-1-pro` and `transcribe-2-pro` responses from `POST /v1/asr` include a `request_id` field in the JSON body, on success and on their own error responses, and the same value in the `x-request-id` response header. Platform errors, such as authentication, credit, and concurrency errors, and errors from the network edge do not carry it. Include it when you contact support about a transcription request. See [Speech to Text](https://docs.fish.audio/api-reference/endpoint/openapi-v1/speech-to-text#read-the-response).
+`transcribe-1-pro` and `transcribe-2-pro` responses from `POST /v1/asr` include a `request_id` field in the JSON body, on success and on their own error responses, and the same value in the `x-request-id` response header. Platform errors, such as authentication, credit, and concurrency errors, and errors from the network edge do not carry it. Include it when you contact support about a transcription request. The SDKs return it as `request_id` (Python, TypeScript) or `RequestID` (Go) on the transcription result. See [Speech to Text](https://docs.fish.audio/api-reference/endpoint/openapi-v1/speech-to-text#read-the-response).
 
 ## Enterprise Performance Analysis
 

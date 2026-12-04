@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/compat/migrate-from-groq/
 title: Migrate from Groq - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:23.324288+00:00
+fetched_at: 2026-12-04T16:09:54.597286+00:00
 ---
 
 # Migrate from Groq - Fish Audio
@@ -79,7 +79,7 @@ curl
     
     
     resp = client.audio.speech.create(
-        model="fish-audio/s2.1-pro",
+        model="fish-audio/s3-pro",
         input="Hello from Fish Audio!",
         voice="",  # a voice ID from your Fish voice library; "" = model default
         response_format="mp3",
@@ -91,7 +91,7 @@ curl
     import fs from "node:fs";
     
     const resp = await client.audio.speech.create({
-      model: "fish-audio/s2.1-pro",
+      model: "fish-audio/s3-pro",
       input: "Hello from Fish Audio!",
       voice: "", // a voice ID from your Fish voice library; "" = model default
       response_format: "mp3",
@@ -103,7 +103,7 @@ curl
     curl https://api.fish.audio/compat/openai/v1/audio/speech \
       -H "Authorization: Bearer $FISH_API_KEY" \
       -H "Content-Type: application/json" \
-      -d '{"model": "fish-audio/s2.1-pro",
+      -d '{"model": "fish-audio/s3-pro",
            "input": "Hello from Fish Audio!",
            "response_format": "mp3"}' \
       --output hello.mp3
@@ -139,7 +139,7 @@ curl
     
     
     tr = client.audio.transcriptions.create(
-        model="fish-audio/transcribe-1",
+        model="fish-audio/transcribe-2-pro",
         file=open("hello.mp3", "rb"),
     )
     print(tr.text)
@@ -150,7 +150,7 @@ curl
     
     const buf = fs.readFileSync("hello.mp3");
     const tr = await client.audio.transcriptions.create({
-      model: "fish-audio/transcribe-1",
+      model: "fish-audio/transcribe-2-pro",
       file: new File([buf], "hello.mp3"),
     });
     console.log(tr.text);
@@ -159,7 +159,7 @@ curl
     
     curl https://api.fish.audio/compat/openai/v1/audio/transcriptions \
       -H "Authorization: Bearer $FISH_API_KEY" \
-      -F model=fish-audio/transcribe-1 \
+      -F model=fish-audio/transcribe-2-pro \
       -F file=@hello.mp3
     
 
@@ -175,13 +175,13 @@ curl
     
     
     ids = [m.id for m in client.models.list().data]
-    # ["fish-audio/s2.1-pro", "fish-audio/s2-pro", ...]
+    # ["fish-audio/s3-pro", "fish-audio/s3-pro-free", ...]
     
     
     
     const models = await client.models.list();
     const ids = models.data.map(m => m.id);
-    // ["fish-audio/s2.1-pro", "fish-audio/s2-pro", ...]
+    // ["fish-audio/s3-pro", "fish-audio/s3-pro-free", ...]
     
     
     

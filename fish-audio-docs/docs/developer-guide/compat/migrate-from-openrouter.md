@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/compat/migrate-from-openrouter/
 title: Migrate from OpenRouter - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:21.092715+00:00
+fetched_at: 2026-12-04T16:09:54.142656+00:00
 ---
 
 # Migrate from OpenRouter - Fish Audio
@@ -56,7 +56,7 @@ From Python, OpenRouter’s own SDK works the same way: `pip install openrouter`
     )
     
     res = client.tts.create_speech(
-        model="fish-audio/s2.1-pro",
+        model="fish-audio/s3-pro",
         input="Hello from Fish Audio!",
         response_format="mp3",
     )
@@ -89,7 +89,7 @@ curl
     
     const stream = await client.tts.createSpeech({
       speechRequest: {
-        model: "fish-audio/s2.1-pro",
+        model: "fish-audio/s3-pro",
         input: "Hello from Fish Audio!",
         responseFormat: "mp3", // defaults to pcm when omitted
       },
@@ -111,7 +111,7 @@ curl
     )
     
     with client.audio.speech.with_streaming_response.create(
-        model="fish-audio/s2.1-pro",
+        model="fish-audio/s3-pro",
         input="Hello from Fish Audio!",
         voice="",  # a voice ID from your Fish voice library; "" = model default
         response_format="mp3",
@@ -123,7 +123,7 @@ curl
     curl https://api.fish.audio/compat/api/v1/audio/speech \
       -H "Authorization: Bearer $FISH_API_KEY" \
       -H "Content-Type: application/json" \
-      -d '{"model": "fish-audio/s2.1-pro",
+      -d '{"model": "fish-audio/s3-pro",
            "input": "Hello from Fish Audio!",
            "response_format": "mp3"}' \
       --output hello.mp3
@@ -137,7 +137,7 @@ These three sit **at the top level of the speech request body** , next to `model
     
     
     {
-      "model": "fish-audio/s2.1-pro",
+      "model": "fish-audio/s3-pro",
       "input": "Hello from Fish Audio!",
       "response_format": "mp3",
       "temperature": 0.4,
@@ -146,7 +146,7 @@ These three sit **at the top level of the speech request body** , next to `model
     }
     
 
-Neither SDK’s speech type declares them, so they still have to go around the typed request: as raw JSON via `fetch`, or through the OpenAI SDK’s `extra_body`. The same three are also reachable through `provider.options.fish-audio` and the `X-Fish-*` headers, and if you set a value two ways the more specific one wins: **`X-Fish-*` header beats `provider.options`, and `provider.options` beats the top level.** Everything else in the Fish parameter set (`latency`, `chunk_length`, `normalize`, `prosody`, references) is available only through those two channels, not at the top level. See [Fish-native parameters](https://docs.fish.audio/developer-guide/compat/capabilities#reaching-fish-native-parameters).
+Neither SDK’s speech type declares them, so they still have to go around the typed request: as raw JSON via `fetch`, or through the OpenAI SDK’s `extra_body`. The same three are also reachable through `provider.options.fish-audio` and the `X-Fish-*` headers, set [per request](https://docs.fish.audio/developer-guide/compat/capabilities#on-transcription-requests), and if you set a value two ways the more specific one wins: **`X-Fish-*` header beats `provider.options`, and `provider.options` beats the top level.** Everything else in the Fish parameter set (`latency`, `chunk_length`, `normalize`, `prosody`, references) is available only through those two channels, not at the top level. See [Fish-native parameters](https://docs.fish.audio/developer-guide/compat/capabilities#reaching-fish-native-parameters).
 
 ## Transcription
 
@@ -161,7 +161,7 @@ curl
     
     const result = await client.stt.createTranscriptionMultipart({
       requestBody: {
-        model: "fish-audio/transcribe-1",
+        model: "fish-audio/transcribe-2-pro",
         file: { fileName: "hello.mp3", content: audio },
       },
     });
@@ -179,7 +179,7 @@ curl
     )
     
     tr = client.audio.transcriptions.create(
-        model="fish-audio/transcribe-1",
+        model="fish-audio/transcribe-2-pro",
         file=open("hello.mp3", "rb"),
     )
     print(tr.text)
@@ -188,11 +188,11 @@ curl
     
     curl https://api.fish.audio/compat/api/v1/audio/transcriptions \
       -H "Authorization: Bearer $FISH_API_KEY" \
-      -F model=fish-audio/transcribe-1 \
+      -F model=fish-audio/transcribe-2-pro \
       -F file=@hello.mp3
     
 
-JSON bodies with base64 `input_audio` also work, matching OpenRouter’s schema. For word-level timing, ask for `response_format="verbose_json"` together with `timestamp_granularities=["word"]`. For speaker turns, long recordings, and inline emotion cues, use `transcribe-2-pro` on the native [Speech to Text API](https://docs.fish.audio/features/speech-to-text) instead.
+JSON bodies with base64 `input_audio` also work, matching OpenRouter’s schema. For word-level timing, ask for `response_format="verbose_json"` together with `timestamp_granularities=["word"]`. For speaker labels, long recordings, and inline emotion cues, use [`transcribe-2-pro`](https://docs.fish.audio/features/speech-to-text) here: send `model: "fish-audio/transcribe-2-pro"`, as in the samples above.
 
 ## Model catalog
 
@@ -205,7 +205,7 @@ curl
     
     const page = await client.models.list({});
     const ids = page.result.data.map(m => m.id);
-    // ["fish-audio/s2.1-pro", "fish-audio/s2-pro", ...]
+    // ["fish-audio/s3-pro", "fish-audio/s3-pro-free", ...]
     
     
     
@@ -219,7 +219,7 @@ curl
     )
     
     ids = [m.id for m in client.models.list()]
-    # ["fish-audio/s2.1-pro", "fish-audio/s2-pro", ...]
+    # ["fish-audio/s3-pro", "fish-audio/s3-pro-free", ...]
     
     
     
@@ -241,7 +241,7 @@ The full contract: mappings, limits, and explicit refusals.
 
 ## Fish-native parameters
 
-Reach `latency`, `chunk_length`, `normalize`, and more via `provider.options` or `X-Fish-*` headers.
+Reach `latency`, `chunk_length`, `normalize`, and more via `provider.options` or per-request `X-Fish-*` headers.
 
 Was this page helpful?
 

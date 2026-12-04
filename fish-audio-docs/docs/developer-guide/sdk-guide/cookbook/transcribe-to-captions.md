@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/transcribe-to-captions/
 title: Transcribe audio to SRT/VTT captions - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-27T17:34:40.368902+00:00
+fetched_at: 2026-12-04T16:09:55.090373+00:00
 ---
 
 # Transcribe audio to SRT/VTT captions - Fish Audio
@@ -55,7 +55,9 @@ Keep your API key secret! Never commit it to version control or share it publicl
 
 ## Recipe
 
-This recipe uses `transcribe-1-pro`, which handles recordings up to 60 minutes long. Both tabs select it with the `model` request header; without that header, the request is served and billed as `transcribe-1`. Call [`asr.transcribe()`](https://docs.fish.audio/api-reference/sdk/python/resources#transcribe) with `include_timestamps=True` (in JavaScript, `ignore_timestamps: false`) to get timed segments ([`ASRSegment`](https://docs.fish.audio/api-reference/sdk/python/types#asrsegment-objects)). Segments are word-level (one character, or a few, in Chinese and Japanese) and carry no punctuation, so group consecutive segments into caption-sized cues before you format them. Segment `start` / `end` are in **seconds** ; SRT wants `HH:MM:SS,mmm` (comma), WebVTT wants `HH:MM:SS.mmm` (dot). The recipe starts a new cue after a pause longer than 0.6 seconds, or when the cue would grow past 42 characters or 6 seconds. It joins words with a space, except between Chinese or Japanese characters, which are written without spaces. A segment can have `start` equal to `end`, so a cue with no duration gets a short one that ends no later than the next cue starts. Every cue therefore ends after it starts, as SRT and WebVTT players expect. Install the Python SDK first: `pip install fish-audio-sdk`.
+This recipe uses `transcribe-1-pro`, which handles recordings up to 60 minutes long. Both tabs select it with the `model` request header, which the Python SDK sends for its `model` argument; without that header, the request is served and billed as `transcribe-1`. Call [`asr.transcribe()`](https://docs.fish.audio/api-reference/sdk/python/resources#transcribe) with `include_timestamps=True` (in JavaScript, `ignore_timestamps: false`) to get timed segments ([`ASRSegment`](https://docs.fish.audio/api-reference/sdk/python/types#asrsegment-objects)). Segments are word-level (one character, or a few, in Chinese and Japanese) and carry no punctuation, so group consecutive segments into caption-sized cues before you format them. Segment `start` / `end` are in **seconds** ; SRT wants `HH:MM:SS,mmm` (comma), WebVTT wants `HH:MM:SS.mmm` (dot). The recipe starts a new cue after a pause longer than 0.6 seconds, or when the cue would grow past 42 characters or 6 seconds. It joins words with a space, except between Chinese or Japanese characters, which are written without spaces. A segment can have `start` equal to `end`, so a cue with no duration gets a short one that ends no later than the next cue starts. Every cue therefore ends after it starts, as SRT and WebVTT players expect. Install the Python SDK first: `pip install --upgrade fish-audio-sdk`.
+
+The `model` argument of `asr.transcribe()` requires `fish-audio-sdk` 1.5.0 or later.
 
 Python
 
@@ -126,11 +128,10 @@ JavaScript
     with open("speech.wav", "rb") as f:
         result = client.asr.transcribe(
             audio=f.read(),
+            model="transcribe-1-pro",
             include_timestamps=True,
-            request_options=RequestOptions(
-                timeout=900,  # long recordings can take several minutes
-                additional_headers={"model": "transcribe-1-pro"},
-            ),
+            # long recordings can take several minutes
+            request_options=RequestOptions(timeout=900),
         )
     
     cues = group_cues(result.segments)

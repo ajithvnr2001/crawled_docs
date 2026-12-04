@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/text-to-speech/realtime/
 title: Realtime Text to Speech - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:15.667919+00:00
+fetched_at: 2026-12-04T16:09:55.864562+00:00
 ---
 
 # Realtime Text to Speech - Fish Audio
@@ -151,7 +151,7 @@ API (WebSocket)
         ["ffplay", "-nodisp", "-autoexit", "-loglevel", "error", "-i", "-"],
         stdin=subprocess.PIPE,
     ) as player:
-        for chunk in client.tts.stream_websocket(llm_tokens(), reference_id="YOUR_VOICE_ID"):
+        for chunk in client.tts.stream_websocket(llm_tokens()):
             player.stdin.write(chunk)  # play each chunk the moment it arrives
             player.stdin.flush()
     
@@ -163,7 +163,7 @@ API (WebSocket)
     #   /api-reference/endpoint/websocket/tts-live
     
 
-`fishaudio.utils.play()` is not a streaming player: it collects every chunk it is given before it starts playing, and each call starts a new player. Calling it per chunk plays fragments one after another with a gap, and calling it on the stream waits for the last chunk.
+The samples on this page use the default voice. To speak in another voice, pass its id as `reference_id`, for example `reference_id="9a9cf47702da476aa4629e2506d4a857"` (a public English voice; replace it with any voice from the [Voice Library](https://docs.fish.audio/overview/platform) or your own [clone](https://docs.fish.audio/features/voice-cloning)). The id is the last part of the voice’s page URL (`https://fish.audio/m/<id>`). If no voice has that id, the server answers with an `error` event (`Reference not found`), sends no audio, and does not always close the connection. With `fish-audio-sdk` 1.8.1, `stream_websocket` does not raise on that event and waits for as long as the connection stays open. To catch a wrong id before you stream, look it up first: `client.voices.get(voice_id)` (with `AsyncFishAudio`, `await client.voices.get(voice_id)`) raises `NotFoundError` for an id that doesn’t exist. `fishaudio.utils.play()` is not a streaming player: it collects every chunk it is given before it starts playing, and each call starts a new player. Calling it per chunk plays fragments one after another with a gap, and calling it on the stream waits for the last chunk.
 
 ## Implementation details
 
@@ -198,7 +198,7 @@ The WebSocket buffers incoming text and generates audio once it has enough conte
         yield FlushEvent()        # generate everything buffered so far, now
         yield "Third sentence."
     
-    for chunk in client.tts.stream_websocket(script(), reference_id="YOUR_VOICE_ID"):
+    for chunk in client.tts.stream_websocket(script()):
         ...  # play or forward each chunk
     
 
@@ -207,7 +207,7 @@ The WebSocket buffers incoming text and generates audio once it has enough conte
 Both streaming paths take a `latency` mode:
 
   * `latency="balanced"` (default): low time-to-first-audio. Use it for voice agents and live LLM output.
-  * `latency="normal"`: slightly higher latency, best audio quality. Use it for narration where you can afford a beat.
+  * `latency="normal"`: higher latency, best audio quality. Use it for narration and other output where you can wait for the first audio. On `s3-pro`, you receive no audio until the whole first chunk of text has been turned into audio, so a long first chunk (about 400–600 characters) can delay the first audio by several seconds. If time to first audio matters, use `balanced` or `low`.
   * `"latency": "low"`: lowest latency, in the API request body, with the JavaScript SDK, or with the Python SDK: `TTSConfig(latency="low")` and the `LatencyMode` type accept it from `fish-audio-sdk` 1.8.1; in 1.8.0, `latency="low"` passed directly to a method is already sent, while `TTSConfig` rejects it. `latency: "low"` is not available on `s3-pro-free`.
 
 
@@ -224,13 +224,15 @@ For finer control, pass a `TTSConfig` with chunk tuning. Smaller chunks emit aud
     
     config = TTSConfig(
         latency="balanced",
-        chunk_length=200,       # target tokens per generated chunk
+        chunk_length=200,       # target size of each generated chunk
         min_chunk_length=100,   # don't emit a chunk shorter than this
     )
     
     for chunk in client.tts.stream(text="...", config=config):
         ...
     
+
+On `s3-pro`, chunking is managed automatically by the service: `chunk_length` and `min_chunk_length` are still validated but don’t change how the text is split.
 
 ## Stream asynchronously
 
@@ -244,14 +246,14 @@ For asyncio apps, `AsyncFishAudio` exposes the same streaming methods. `stream_w
         client = AsyncFishAudio()
     
         async def llm_tokens():
-            async for token in your_async_llm():
+            # Replace with your async LLM client's token stream
+            for token in ["The ", "first ", "move ", "sets ", "everything ", "in ", "motion."]:
                 yield token
     
         # stream_websocket is an async generator: iterate it, don't await the call
-        async for chunk in client.tts.stream_websocket(
-            llm_tokens(), reference_id="YOUR_VOICE_ID", latency="balanced"
-        ):
-            ...  # play or forward each chunk
+        with open("out.mp3", "wb") as f:
+            async for chunk in client.tts.stream_websocket(llm_tokens(), latency="balanced"):
+                f.write(chunk)  # or play or forward each chunk
     
     asyncio.run(main())
     

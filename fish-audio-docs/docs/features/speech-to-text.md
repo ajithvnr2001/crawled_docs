@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/speech-to-text/
 title: Speech to Text - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:19.862594+00:00
+fetched_at: 2026-12-04T16:09:54.983309+00:00
 ---
 
 # Speech to Text - Fish Audio
@@ -109,7 +109,7 @@ Make audio and video content readable.
 
 ## Quick start
 
-Create an [API key](https://docs.fish.audio/developer-guide/getting-started/api-key) and set `FISH_API_KEY` in your environment. For the Python examples, [install the Fish Audio SDK](https://docs.fish.audio/developer-guide/sdk-guide/quickstart). Every example on this page selects `transcribe-2-pro`, except the `transcribe-1-pro` language hint example under Language. The examples below also request timestamps. Install the Python SDK first: `pip install fish-audio-sdk`.
+Create an [API key](https://docs.fish.audio/developer-guide/getting-started/api-key) and set `FISH_API_KEY` in your environment. For the Python examples, [install the Fish Audio SDK](https://docs.fish.audio/developer-guide/sdk-guide/quickstart). Every example on this page selects `transcribe-2-pro`, except the `transcribe-1-pro` language hint example under Language. The examples below also request timestamps. Install the Python SDK first: `pip install --upgrade "fish-audio-sdk>=1.5.0"`.
 
 Python
 
@@ -126,11 +126,10 @@ JavaScript (Node.js 20+)
     with open("speech.wav", "rb") as f:
         result = client.asr.transcribe(
             audio=f.read(),
+            model="transcribe-2-pro",
             include_timestamps=True,
-            request_options=RequestOptions(
-                timeout=900,  # long recordings can take several minutes
-                additional_headers={"model": "transcribe-2-pro"},
-            ),
+            # long recordings can take several minutes
+            request_options=RequestOptions(timeout=900),
         )
     
     print(result.text)
@@ -181,10 +180,8 @@ API (curl)
     
     result = client.asr.transcribe(
         audio=audio_bytes,
+        model="transcribe-2-pro",
         include_timestamps=True,
-        request_options=RequestOptions(
-            additional_headers={"model": "transcribe-2-pro"}
-        ),
     )
     
     print(f"{result.duration:.1f}s total")
@@ -492,14 +489,12 @@ Python
 API (curl)
     
     
-    pro = RequestOptions(additional_headers={"model": "transcribe-1-pro"})
-    
     # Auto-detect
-    result = client.asr.transcribe(audio=audio_bytes, request_options=pro)
+    result = client.asr.transcribe(audio=audio_bytes, model="transcribe-1-pro")
     
     # Provide a language hint
     result = client.asr.transcribe(
-        audio=audio_bytes, language="zh", request_options=pro
+        audio=audio_bytes, language="zh", model="transcribe-1-pro"
     )
     
     
@@ -605,12 +600,7 @@ Retry 429 and 5xx responses with exponential backoff; 429 responses have no `Ret
     from fishaudio.exceptions import APIError
     
     try:
-        result = client.asr.transcribe(
-            audio=audio_bytes,
-            request_options=RequestOptions(
-                additional_headers={"model": "transcribe-2-pro"}
-            ),
-        )
+        result = client.asr.transcribe(audio=audio_bytes, model="transcribe-2-pro")
     except APIError as e:
         try:
             error = json.loads(e.body or "{}")
@@ -636,10 +626,8 @@ The Python SDK ships an async client with the same surface, useful when you’re
         with open("speech.wav", "rb") as f:
             result = await client.asr.transcribe(
                 audio=f.read(),
-                request_options=RequestOptions(
-                    timeout=900,
-                    additional_headers={"model": "transcribe-2-pro"},
-                ),
+                model="transcribe-2-pro",
+                request_options=RequestOptions(timeout=900),
             )
         print(result.text)
     
@@ -655,12 +643,13 @@ To run several files in parallel, gather the coroutines:
     
     async def transcribe_all(paths):
         client = AsyncFishAudio()
-        pro = RequestOptions(
-            timeout=900, additional_headers={"model": "transcribe-2-pro"}
-        )
+        options = RequestOptions(timeout=900)
         clips = [open(p, "rb").read() for p in paths]
         return await asyncio.gather(*[
-            client.asr.transcribe(audio=clip, request_options=pro) for clip in clips
+            client.asr.transcribe(
+                audio=clip, model="transcribe-2-pro", request_options=options
+            )
+            for clip in clips
         ])
     
     for result in asyncio.run(transcribe_all(["speech.wav"])):
@@ -669,7 +658,7 @@ To run several files in parallel, gather the coroutines:
 
 ### Direct API (MessagePack)
 
-`POST /v1/asr` also accepts a [MessagePack](https://msgpack.org) body instead of multipart form data, the same path the API reference links to for low-overhead, server-side calls. Calling the API directly also lets you send the request fields the Python SDK cannot, such as `diarize`. Pack the audio bytes and options into one payload and set `Content-Type: application/msgpack`:
+`POST /v1/asr` also accepts a [MessagePack](https://msgpack.org) body instead of multipart form data, the same path the API reference links to for low-overhead, server-side calls. Calling the API directly also lets you send request fields that Python SDK versions before 1.9.0 cannot, such as `diarize`. Pack the audio bytes and options into one payload and set `Content-Type: application/msgpack`:
     
     
     import os

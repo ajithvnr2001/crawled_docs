@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/realtime-llm-to-speech/
 title: Realtime: LLM tokens \u2192 speech - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:16.550145+00:00
+fetched_at: 2026-12-04T16:09:56.377156+00:00
 ---
 
 # Realtime: LLM tokens → speech - Fish Audio
@@ -75,7 +75,7 @@ Asynchronous
         for token in ["The ", "first ", "move ", "sets ", "everything ", "in ", "motion."]:
             yield token
     
-    audio_stream = client.tts.stream_websocket(llm_tokens(), reference_id="<voice-id>", model="s3-pro")
+    audio_stream = client.tts.stream_websocket(llm_tokens(), model="s3-pro")
     
     # One ffplay process (part of ffmpeg) plays the audio from a pipe as it arrives.
     # Leaving the with block closes the pipe and waits for ffplay, even if the stream fails.
@@ -123,7 +123,7 @@ By default the engine buffers text until it has enough for natural prosody. Yiel
 
 The SDK sends the start/stop frames for you.
 
-Errors mid-stream surface as `WebSocketError`. Reconnect with a fresh call rather than retrying on the same socket.
+In `fish-audio-sdk` 1.8.1, a `finish` with reason `error` or a close from the server raises `fishaudio.WebSocketError`, and a connection cut without a close raises `httpx_ws.WebSocketNetworkError`. With `AsyncFishAudio` and `httpx-ws` 0.9 or later, the exception arrives inside an exception group; the original is in its `exceptions` list. Retry with a new call. An `error` event from the server, such as `Reference not found` for an unknown voice, raises nothing: the stream keeps waiting. See the [Realtime WebSocket guide](https://docs.fish.audio/features/text-to-speech/realtime).
 
 ## Related
 

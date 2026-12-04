@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/compat/capabilities/
 title: Compatibility - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:20.809599+00:00
+fetched_at: 2026-12-04T16:09:53.452955+00:00
 ---
 
 # Compatibility - Fish Audio
@@ -22,6 +22,7 @@ Back to top
   * Reaching Fish-native parameters
     * provider.options in the request body
     * X-Fish-* request headers
+    * On transcription requests
   * Limits and operational contract
   * Known client-side limitations
 
@@ -84,7 +85,7 @@ Each returns a 4xx in the protocol’s own error format (or, on WebSockets, an i
 
 Endpoint| Refused options  
 ---|---  
-ElevenLabs STT| `diarize`, `entity_redaction`, `entity_detection`, `entity_redaction_mode`, `use_multi_channel`, `additional_formats`, `tag_audio_events`, `no_verbatim`, `webhook`, `webhook_id`, `source_url`, `cloud_storage_url`, `enable_logging=false`, `timestamps_granularity=character`  
+ElevenLabs STT| `entity_redaction`, `entity_detection`, `entity_redaction_mode`, `use_multi_channel`, `additional_formats`, `no_verbatim`, `webhook`, `webhook_id`, `source_url`, `cloud_storage_url`, `enable_logging=false`, `timestamps_granularity=character`; `tag_audio_events` on `transcribe-1`; `diarize` when `model_id` names `transcribe-1`, and on the realtime socket  
 ElevenLabs realtime STT| any `commit_strategy` other than `manual`  
 ElevenLabs TTS| `ulaw_*` / `alaw_*` output formats  
 OpenAI TTS| `response_format` of `aac` or `flac`; `instructions`; any `stream_format` other than `audio`  
@@ -92,7 +93,7 @@ OpenAI STT| `include`, `known_speaker_names`, `known_speaker_references`
 OpenAI chat| `n ≠ 1`; audio input combined with audio output in one call  
 OpenAI Realtime| `audio/pcmu`, `audio/pcma`; any `turn_detection` with a type (`server_vad`, `semantic_vad`, anything else; only `null` and `"none"` pass); `output_modalities` that omits `"audio"`; a second concurrent response (`response_already_active`)  
   
-ElevenLabs STT refuses `diarize` and `tag_audio_events`. For speaker turns and event tags, use the native [Speech to Text API](https://docs.fish.audio/features/speech-to-text#multi-speaker-conversations) with `transcribe-2-pro`. On OpenAI transcription, `languages`, `keywords`, `prompt`, and `temperature` are in the ignored tier. Booleans count as requested only when true: `false`, `"False"`, `0`, `none`, and `off` are treated as unset, so SDK defaults never trigger a refusal.
+For speaker labels and event tags on ElevenLabs STT, name a Pro model: `model_id="fish-audio/transcribe-2-pro"` keeps event tags in the transcript, and `diarize=true` puts a speaker on every word (`words[].speaker_id`). With `diarize=true` and no Fish model named, a Pro model is selected for you. See [Speech to Text](https://docs.fish.audio/features/speech-to-text#multi-speaker-conversations) for what the Pro models return; here, `diarize=false` does not remove the speaker markers from `text`. On OpenAI transcription, `languages`, `keywords`, `prompt`, and `temperature` are in the ignored tier. Booleans count as requested only when true: `false`, `"False"`, `0`, `none`, and `off` are treated as unset, so SDK defaults never trigger a refusal.
 
 ## Placeholder values
 
@@ -100,7 +101,7 @@ Protocol fields with no Fish counterpart are filled with neutral constants; don�
 
   * OpenAI `verbose_json`: the Whisper-engine internals (`avg_logprob`, `no_speech_prob`, `compression_ratio`, `temperature`, `seek`, `tokens`) are neutral constants.
   * ElevenLabs STT `language_probability` is always `1.0`, and `words[].logprob` is always `0`. Neither is a confidence score.
-  * `speaker_id` is always `null`; requesting diarization returns an explicit error instead.
+  * ElevenLabs STT `words[].speaker_id` is `null` unless you send `diarize=true`.
   * `language` in responses echoes your request, never a detection result. Send none and you get `language: ""` alongside `language_probability: 1.0`.
 
 
@@ -158,7 +159,7 @@ Inline `references` (base64 audio plus its transcript) enable zero-shot voice cl
 
 ### `X-Fish-*` request headers
 
-On every synthesis endpoint (OpenAI `POST /v1/audio/speech` and chat synthesis, the ElevenLabs endpoints, and OpenAI Realtime synthesis sessions, including their WebSocket handshakes), an `X-Fish-<Param>` header sets the corresponding native TTS field:
+On every synthesis endpoint (OpenAI `POST /v1/audio/speech` and chat synthesis, the ElevenLabs text-to-speech endpoints, and OpenAI Realtime synthesis sessions, including their WebSocket handshakes), an `X-Fish-<Param>` header sets the corresponding native TTS field:
 
 Code examples (Python · Node · curl)
 
@@ -200,9 +201,23 @@ curl
       --output hello.mp3
     
 
-Values parse as JSON when possible, and headers win over mapped values. Neither channel applies to transcription: every STT endpoint returns a 400 when sent `provider.options.fish-audio` or `X-Fish-*`. That includes a Realtime socket whose handshake carried `X-Fish-*` headers: the `input_audio_buffer.commit` there is refused with `unsupported_native_options`, so open a second socket without the headers to transcribe. On the native `/v1/tts/live` WebSocket, put native fields in each `start.request` payload rather than in handshake headers.
+Values parse as JSON when possible, and headers win over mapped values. On the native `/v1/tts/live` WebSocket, put native fields in each `start.request` payload rather than in handshake headers. Header names starting with `X-Fish-Edge-` are reserved for Fish Audio’s infrastructure. If you send one, it is dropped without an error and is not listed in `Fish-Ignored-Headers`.
 
-Synthesis on the Compatible APIs defaults to `latency: "low"` (streaming-optimized). For maximum quality on non-interactive workloads, set `X-Fish-Latency: normal`; your explicit value always wins.
+Synthesis on the Compatible APIs defaults to `latency: "low"` (streaming-optimized). For maximum quality on non-interactive workloads, set `X-Fish-Latency: normal` on the synthesis request; your explicit value always wins. `s3-pro-free` gets no `low` default, because low-latency mode is not available on it.
+
+### On transcription requests
+
+Set `X-Fish-*` headers on each synthesis request, not as a client’s default headers. Headers that do reach a transcription request are read by the rules below, on OpenAI `POST /v1/audio/transcriptions`, chat requests with audio input, ElevenLabs speech to text (REST and realtime), and OpenAI Realtime transcription. On the OpenAI protocol, `provider.options.fish-audio` follows the same rules.
+
+Sent on a transcription request| Result  
+---|---  
+`X-Fish-Model` naming a transcription model (`transcribe-2-pro`, bare or with `fish-audio/`)| Selects that model  
+`X-Fish-Language`| Sent to the model as the language hint  
+A synthesis-only field (`X-Fish-Latency`, `X-Fish-Temperature`, `X-Fish-Reference-Id`, …), an `X-Fish-Model` naming a speech model, or a name Fish doesn’t define| Ignored; the transcription runs as usual  
+A speech-to-text option (`X-Fish-Diarize`, `X-Fish-Tag-Audio-Events`, `X-Fish-Num-Speakers`, …)| 400 naming the header; use the protocol’s own field  
+An `X-Fish-Model` that names no Fish model (a typo, different case)| 400 naming the header  
+  
+`X-Fish-Model` and `X-Fish-Language` win over the request’s own model and language fields, as on synthesis. Ignored headers are listed in the `Fish-Ignored-Headers` response header (names only, never values), and ignored `provider.options.fish-audio` keys in `Fish-Ignored-Provider-Options`. On a WebSocket, these headers are on the handshake response. A Realtime session opened for synthesis can still commit audio for transcription: a header the table refuses fails the commit with an `unsupported_native_options` error event, and ignored headers are not listed there, because no Realtime event carries them. Realtime has one exception. A session opened for transcription (`?intent=transcription`, or a transcription model) applies its handshake headers to transcription only. If they include synthesis parameters (`X-Fish-Reference-Id`, `X-Fish-Latency`, an `X-Fish-Model` naming a speech model, `X-Fish-Language`, …) and the session later asks for speech, for example after a `session.update` to `fish-audio/s3-pro`, `response.create` returns an `error` event with code `unsupported_native_options` and nothing is synthesized. Open a synthesis session to synthesize with those headers.
 
 ## Limits and operational contract
 

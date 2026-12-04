@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/best-practices/real-time-streaming/
 title: Real-time Voice Streaming - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:16.894839+00:00
+fetched_at: 2026-12-04T16:09:55.603459+00:00
 ---
 
 # Real-time Voice Streaming - Fish Audio
@@ -102,8 +102,8 @@ Stream text as it’s being written: Install the Python SDK first: `pip install 
     
     from fishaudio import FishAudio
     
-    # Initialize client
-    client = FishAudio(api_key="your_api_key")
+    # Initialize client (reads FISH_API_KEY)
+    client = FishAudio()
     
     # Stream text word by word
     def stream_text():
@@ -114,7 +114,6 @@ Stream text as it’s being written: Install the Python SDK first: `pip install 
     # Generate speech as text streams
     audio_stream = client.tts.stream_websocket(
         stream_text(),
-        reference_id="your_voice_model_id",
         model="s3-pro",
         latency="balanced",
     )
@@ -129,8 +128,6 @@ Stream text as it’s being written: Install the Python SDK first: `pip install 
     import { writeFile } from "fs/promises";
     import path from "path";
     
-    const apiKey = "your_api_key";
-    const referenceId = "your_voice_model_id";
     
     async function* makeTextStream() {
       const chunks = [
@@ -145,12 +142,12 @@ Stream text as it’s being written: Install the Python SDK first: `pip install 
     }
     
     async function main() {
-      const client = new FishAudioClient({ apiKey });
+      const client = new FishAudioClient({ apiKey: process.env.FISH_API_KEY });
     
-      // For realtime, set text to "" and stream content via makeTextStream
+      // For realtime, set text to "" and stream content via makeTextStream.
+      // Add reference_id to speak in a voice from the Voice Library or your clone.
       const request = {
         text: "",
-        reference_id: referenceId,
       };
     
       const connection = await client.textToSpeech.convertRealtime(
@@ -160,16 +157,23 @@ Stream text as it’s being written: Install the Python SDK first: `pip install 
     
       // Collect audio and write to a file when the stream ends
       const chunks = [];
+      let failed = false;
       connection.on(RealtimeEvents.OPEN, () => console.log("WebSocket opened"));
       connection.on(RealtimeEvents.AUDIO_CHUNK, (audio) => {
         if (audio instanceof Uint8Array || Buffer.isBuffer(audio)) {
           chunks.push(Buffer.from(audio));
         }
       });
-      connection.on(RealtimeEvents.ERROR, (err) =>
-        console.error("WebSocket error:", err)
-      );
+      // Needs fish-audio 0.5.0 or later, which also reports a text source that throws.
+      connection.on(RealtimeEvents.ERROR, (err) => {
+        failed = true; // for example "Reference not found"; CLOSE follows
+        console.error("WebSocket error:", err);
+      });
       connection.on(RealtimeEvents.CLOSE, async () => {
+        if (failed) {
+          process.exitCode = 1;
+          return; // write nothing for a failed stream
+        }
         const outPath = path.resolve(process.cwd(), "out.mp3");
         await writeFile(outPath, Buffer.concat(chunks));
         console.log("Saved to", outPath);
@@ -188,8 +192,8 @@ Stream text as it’s being written: Install the Python SDK first: `pip install 
 
 **Latency Modes:**
 
-  * **Normal:** Best quality, ~500ms latency
-  * **Balanced:** Good quality, ~300ms latency
+  * **Normal:** Best quality, higher latency
+  * **Balanced:** Good quality, lower latency
 
 
 
@@ -204,7 +208,6 @@ Stream text as it’s being written: Install the Python SDK first: `pip install 
     # Use latency parameter with stream_websocket
     audio_stream = client.tts.stream_websocket(
         text_chunks(),
-        reference_id="model_id",
         latency="balanced"  # For faster response
     )
     
@@ -212,7 +215,6 @@ Stream text as it’s being written: Install the Python SDK first: `pip install 
     
     const request = {
       text: "",
-      reference_id: "model_id",
       latency: "balanced", // For faster response
     };
     
@@ -499,7 +501,7 @@ For smooth playback:
 
 ### Dynamic Voice Switching
 
-Change voices mid-stream:
+The set of voices is fixed when a stream starts: one `reference_id`, or, in JavaScript (`fish-audio` 0.5.0), a list of them for a multi-speaker dialogue. The Python SDK (`fish-audio-sdk` 1.8.1) officially supports one id per stream. To speak in a voice outside that set, start a new stream with its `reference_id`. These fragments use `client` from the examples above; `play_audio` and `streamSpeech` stand for your own playback and stream functions; `streamSpeech` returns a promise that resolves when its audio has finished playing, so each turn waits for the one before it.
 
   * Python
 
@@ -513,7 +515,8 @@ Change voices mid-stream:
     def text1():
         yield "Hello from voice one."
     
-    audio1 = client.tts.stream_websocket(text1(), reference_id="voice1")
+    # Public voices from the Voice Library; replace them with your own voice ids
+    audio1 = client.tts.stream_websocket(text1(), reference_id="9a9cf47702da476aa4629e2506d4a857")
     for chunk in audio1:
         play_audio(chunk)
     
@@ -521,19 +524,22 @@ Change voices mid-stream:
     def text2():
         yield "And now voice two!"
     
-    audio2 = client.tts.stream_websocket(text2(), reference_id="voice2")
+    audio2 = client.tts.stream_websocket(text2(), reference_id="933563129e564b19a115bedd57b7406a")
     for chunk in audio2:
         play_audio(chunk)
     
     
     
+    // Fragment: streamSpeech(text, request) stands for your own function that runs
+    // one realtime stream, like the example above, and resolves after playback ends.
     // Start with one voice
-    const request1 = { reference_id: "voice1" };
-    streamSpeech("Hello from voice one.", request1);
+    // Public voices from the Voice Library; replace them with your own voice ids
+    const request1 = { reference_id: "9a9cf47702da476aa4629e2506d4a857" };
+    await streamSpeech("Hello from voice one.", request1);
     
     // Switch to another
-    const request2 = { reference_id: "voice2" };
-    streamSpeech("And now voice two!", request2);
+    const request2 = { reference_id: "933563129e564b19a115bedd57b7406a" };
+    await streamSpeech("And now voice two!", request2);
     
 
 ### Emotion Injection

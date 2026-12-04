@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/migration/
 title: Migrate to Fish Audio - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:20.175783+00:00
+fetched_at: 2026-12-04T16:09:53.538871+00:00
 ---
 
 # Migrate to Fish Audio - Fish Audio
@@ -14,6 +14,7 @@ fetched_at: 2026-12-03T09:16:20.175783+00:00
 Back to top
 
   * From a framework
+  * Speech to text
   * Models
   * Voices
   * Going further
@@ -78,7 +79,7 @@ curl
     )
     
     with client.audio.speech.with_streaming_response.create(
-        model="fish-audio/s2.1-pro",
+        model="fish-audio/s3-pro",
         input="Hello from Fish Audio!",
         voice="",  # "" = default voice; see Voices below to pick one
         response_format="mp3",
@@ -96,7 +97,7 @@ curl
     });
     
     const response = await client.audio.speech.create({
-      model: "fish-audio/s2.1-pro",
+      model: "fish-audio/s3-pro",
       input: "Hello from Fish Audio!",
       voice: "", // "" = default voice; see Voices below to pick one
       response_format: "mp3",
@@ -108,7 +109,7 @@ curl
     curl https://api.fish.audio/compat/v1/audio/speech \
       -H "Authorization: Bearer $FISH_API_KEY" \
       -H "Content-Type: application/json" \
-      -d '{"model": "fish-audio/s2.1-pro",
+      -d '{"model": "fish-audio/s3-pro",
            "input": "Hello from Fish Audio!",
            "response_format": "mp3"}' \
       --output hello.mp3
@@ -149,7 +150,7 @@ curl
     
     const stream = await client.tts.createSpeech({
       speechRequest: {
-        model: "fish-audio/s2.1-pro",
+        model: "fish-audio/s3-pro",
         input: "Hello from Fish Audio!",
         responseFormat: "mp3",
       },
@@ -169,7 +170,7 @@ curl
     )
     
     with client.audio.speech.with_streaming_response.create(
-        model="fish-audio/s2.1-pro",
+        model="fish-audio/s3-pro",
         input="Hello from Fish Audio!",
         voice="",  # "" = default voice; see Voices below to pick one
         response_format="mp3",
@@ -181,7 +182,7 @@ curl
     curl https://api.fish.audio/compat/api/v1/audio/speech \
       -H "Authorization: Bearer $FISH_API_KEY" \
       -H "Content-Type: application/json" \
-      -d '{"model": "fish-audio/s2.1-pro",
+      -d '{"model": "fish-audio/s3-pro",
            "input": "Hello from Fish Audio!",
            "response_format": "mp3"}' \
       --output hello.mp3
@@ -223,7 +224,7 @@ curl
     audio = b"".join(client.text_to_speech.convert(
         voice_id="default",  # "default" = default voice; see Voices below
         text="Hello from Fish Audio!",
-        model_id="fish-audio/s2.1-pro",
+        model_id="fish-audio/s3-pro",
         output_format="mp3_44100_128",
     ))
     open("hello.mp3", "wb").write(audio)
@@ -241,7 +242,7 @@ curl
     // "default" = default voice; see Voices below to pick one
     const stream = await client.textToSpeech.convert("default", {
       text: "Hello from Fish Audio!",
-      modelId: "fish-audio/s2.1-pro",
+      modelId: "fish-audio/s3-pro",
       outputFormat: "mp3_44100_128",
     });
     const chunks = [];
@@ -254,7 +255,7 @@ curl
       -H "xi-api-key: $FISH_API_KEY" \
       -H "Content-Type: application/json" \
       -d '{"text": "Hello from Fish Audio!",
-           "model_id": "fish-audio/s2.1-pro"}' \
+           "model_id": "fish-audio/s3-pro"}' \
       --output hello.mp3
     
 
@@ -292,7 +293,7 @@ curl
     )
     
     resp = client.audio.speech.create(
-        model="fish-audio/s2.1-pro",
+        model="fish-audio/s3-pro",
         input="Hello from Fish Audio!",
         voice="",  # "" = default voice; see Voices below to pick one
         response_format="mp3",
@@ -310,7 +311,7 @@ curl
     });
     
     const resp = await client.audio.speech.create({
-      model: "fish-audio/s2.1-pro",
+      model: "fish-audio/s3-pro",
       input: "Hello from Fish Audio!",
       voice: "", // "" = default voice; see Voices below to pick one
       response_format: "mp3",
@@ -322,7 +323,7 @@ curl
     curl https://api.fish.audio/compat/openai/v1/audio/speech \
       -H "Authorization: Bearer $FISH_API_KEY" \
       -H "Content-Type: application/json" \
-      -d '{"model": "fish-audio/s2.1-pro",
+      -d '{"model": "fish-audio/s3-pro",
            "input": "Hello from Fish Audio!",
            "response_format": "mp3"}' \
       --output hello.mp3
@@ -346,7 +347,7 @@ Vercel AI SDK
     llm = ChatOpenAI(
         base_url="https://api.fish.audio/compat/v1",
         api_key=os.environ["FISH_API_KEY"],
-        model="fish-audio/s2.1-pro",
+        model="fish-audio/s3-pro",
         model_kwargs={"modalities": ["text", "audio"],
                       "audio": {"voice": "", "format": "mp3"}},
     )
@@ -367,7 +368,7 @@ Vercel AI SDK
     });
     
     const { audio } = await generateSpeech({
-      model: openai.speech("fish-audio/s2.1-pro"),
+      model: openai.speech("fish-audio/s3-pro"),
       text: "Hello from Fish Audio!",
       voice: "",
       outputFormat: "mp3",
@@ -377,16 +378,131 @@ Vercel AI SDK
 
 Building a voice agent with Pipecat or LiveKit? Fish Audio has [native integrations](https://docs.fish.audio/developer-guide/integrations/pipecat) for those.
 
+## Speech to text
+
+The same clients transcribe audio. Send a file to your protocol’s transcription endpoint:
+
+  * OpenAI
+
+  * ElevenLabs
+
+
+
+
+`POST /compat/v1/audio/transcriptions`. The OpenRouter and Groq base URLs serve the same endpoint.
+
+Python
+
+Node
+
+curl
+    
+    
+    import os
+    from openai import OpenAI
+    
+    client = OpenAI(
+        base_url="https://api.fish.audio/compat/v1",
+        api_key=os.environ["FISH_API_KEY"],
+    )
+    
+    transcript = client.audio.transcriptions.create(
+        model="fish-audio/transcribe-2-pro",
+        file=open("hello.mp3", "rb"),
+    )
+    print(transcript.text)
+    
+    
+    
+    import OpenAI from "openai";
+    import fs from "node:fs";
+    
+    const client = new OpenAI({
+      baseURL: "https://api.fish.audio/compat/v1",
+      apiKey: process.env.FISH_API_KEY,
+    });
+    
+    const transcript = await client.audio.transcriptions.create({
+      model: "fish-audio/transcribe-2-pro",
+      file: fs.createReadStream("hello.mp3"),
+    });
+    console.log(transcript.text);
+    
+    
+    
+    curl https://api.fish.audio/compat/v1/audio/transcriptions \
+      -H "Authorization: Bearer $FISH_API_KEY" \
+      -F model=fish-audio/transcribe-2-pro \
+      -F file=@hello.mp3
+    
+
+`POST /compat/elevenlabs/v1/speech-to-text`:
+
+Python
+
+Node
+
+curl
+    
+    
+    import os
+    from elevenlabs import ElevenLabs
+    
+    client = ElevenLabs(
+        base_url="https://api.fish.audio/compat/elevenlabs",
+        api_key=os.environ["FISH_API_KEY"],
+    )
+    
+    result = client.speech_to_text.convert(
+        file=open("hello.mp3", "rb"),
+        model_id="fish-audio/transcribe-2-pro",
+    )
+    print(result.text)
+    
+    
+    
+    import { ElevenLabsClient } from "@elevenlabs/elevenlabs-js";
+    import fs from "node:fs";
+    
+    const client = new ElevenLabsClient({
+      baseUrl: "https://api.fish.audio/compat/elevenlabs",
+      apiKey: process.env.FISH_API_KEY,
+    });
+    
+    const buf = fs.readFileSync("hello.mp3");
+    const result = await client.speechToText.convert({
+      file: new File([buf], "hello.mp3"),
+      modelId: "fish-audio/transcribe-2-pro",
+    });
+    console.log(result.text);
+    
+    
+    
+    curl https://api.fish.audio/compat/elevenlabs/v1/speech-to-text \
+      -H "xi-api-key: $FISH_API_KEY" \
+      -F model_id=fish-audio/transcribe-2-pro \
+      -F file=@hello.mp3
+    
+
+With `fish-audio/transcribe-2-pro` or `fish-audio/transcribe-1-pro`, the transcript text comes back as the model writes it, including inline [speaker markers](https://docs.fish.audio/features/speech-to-text#speaker-markers) such as `<|speaker:0|>` and cues such as `[laughter]`. On the ElevenLabs protocol, `tag_audio_events=false` leaves out the cues, and `diarize=false` does not remove the markers.
+
+Set `X-Fish-*` headers on each synthesis request (for example `extra_headers` or `request_options` in Python), not as a client’s default headers. On a transcription request, synthesis-only headers such as `X-Fish-Latency` are ignored and listed in the `Fish-Ignored-Headers` response header. See [Compatibility](https://docs.fish.audio/developer-guide/compat/capabilities#on-transcription-requests).
+
 ## Models
 
 Model| What it is  
 ---|---  
-`fish-audio/s2.1-pro`| Production multilingual TTS with voice cloning  
-`fish-audio/s2-pro`| Expressive TTS for narration and multi-speaker content  
-`fish-audio/s1`| Multilingual TTS (deprecated; retires December 31, 2026)  
-`fish-audio/transcribe-1`| Multilingual speech-to-text with word-level timestamps  
+`fish-audio/s3-pro`| Multilingual TTS with voice cloning and lower latency (recommended)  
+`fish-audio/s3-pro-free`| S3 Pro at no cost under fair-use limits, for testing and prototyping  
+`fish-audio/drama-3`| Expressive TTS you direct line by line, for content and entertainment; not with timestamps (ElevenLabs `with-timestamps`, `sync_alignment=true`) or on `/v1/tts/live`  
+`fish-audio/s2.1-pro`| Production multilingual TTS with voice cloning (legacy)  
+`fish-audio/s2-pro`| Expressive TTS for narration and multi-speaker content (legacy)  
+`fish-audio/s1`| Multilingual TTS (deprecated; retires December 31, 2026, then served by `s3-pro`)  
+`fish-audio/transcribe-2-pro`| Speech-to-text for recordings, with speakers and audio tags (recommended)  
+`fish-audio/transcribe-1-pro`| Speech-to-text for recordings, with speakers and audio tags (legacy; followed by `transcribe-2-pro`)  
+`fish-audio/transcribe-1`| Multilingual speech-to-text with word-level timestamps (deprecated; retires December 31, 2026, then served by `transcribe-2-pro`)  
   
-`transcribe-1` needs no language hint. The `language` field in a transcription response echoes what you sent: empty when you sent none, never a detection result (the [ElevenLabs protocol](https://docs.fish.audio/developer-guide/compat/migrate-from-elevenlabs#speech-to-text) echoes `language_code` the same way). For speaker turns, long recordings, and inline emotion cues, use `transcribe-2-pro` on the native [Speech to Text API](https://docs.fish.audio/features/speech-to-text).
+`transcribe-1` needs no language hint. The `language` field in a transcription response echoes what you sent: empty when you sent none, never a detection result (the [ElevenLabs protocol](https://docs.fish.audio/developer-guide/compat/migrate-from-elevenlabs#speech-to-text) echoes `language_code` the same way). For speaker labels, long recordings, and inline emotion cues, use [`transcribe-2-pro`](https://docs.fish.audio/features/speech-to-text) on the same endpoints: send `model="fish-audio/transcribe-2-pro"` on the OpenAI protocol, or `model_id="fish-audio/transcribe-2-pro"` with `diarize=true` on the ElevenLabs protocol to get a speaker on every word.
 
 ## Voices
 

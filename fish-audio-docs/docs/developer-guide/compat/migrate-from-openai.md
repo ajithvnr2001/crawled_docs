@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/compat/migrate-from-openai/
 title: Migrate from OpenAI - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:21.197911+00:00
+fetched_at: 2026-12-04T16:09:54.272075+00:00
 ---
 
 # Migrate from OpenAI - Fish Audio
@@ -73,7 +73,7 @@ Voice library listing| –
   
 ## Text to speech
 
-`POST /v1/audio/speech` These samples use `fish-audio/s2.1-pro`; the OpenAI model names below map to it.
+`POST /v1/audio/speech` These samples use `fish-audio/s3-pro`; the OpenAI model names below map to `fish-audio/s2.1-pro`.
 
 Python
 
@@ -83,7 +83,7 @@ curl
     
     
     with client.audio.speech.with_streaming_response.create(
-        model="fish-audio/s2.1-pro",
+        model="fish-audio/s3-pro",
         input="Hello from Fish Audio!",
         voice="",  # a voice ID from your Fish voice library; "" = model default
         response_format="mp3",  # mp3 | wav | opus | pcm | pcm16
@@ -96,7 +96,7 @@ curl
     import fs from "node:fs";
     
     const response = await client.audio.speech.create({
-      model: "fish-audio/s2.1-pro",
+      model: "fish-audio/s3-pro",
       input: "Hello from Fish Audio!",
       voice: "", // a voice ID from your Fish voice library; "" = model default
       response_format: "mp3", // mp3 | wav | opus | pcm | pcm16
@@ -109,7 +109,7 @@ curl
     curl https://api.fish.audio/compat/v1/audio/speech \
       -H "Authorization: Bearer $FISH_API_KEY" \
       -H "Content-Type: application/json" \
-      -d '{"model": "fish-audio/s2.1-pro",
+      -d '{"model": "fish-audio/s3-pro",
            "input": "Hello from Fish Audio!",
            "response_format": "mp3",
            "speed": 1.1}' \
@@ -120,14 +120,14 @@ Differences from OpenAI:
 
   * **Set`response_format` explicitly.** It defaults to `pcm` here, not `mp3` as on OpenAI. Code that omits it and writes the bytes to `out.mp3` produces a file that won’t play.
   * **`voice` is a Fish voice ID**; see [Voices](https://docs.fish.audio/developer-guide/getting-started/migration#voices). Preset names (`nova`, `echo`, …) are a 400, except `alloy`, which happens to synthesize in an unrelated voice; see [capabilities](https://docs.fish.audio/developer-guide/compat/capabilities#what-each-protocol-supports).
-  * **`instructions` is refused with a 400.** Use `X-Fish-*` headers or `provider.options` for delivery control instead.
+  * **`instructions` is refused with a 400.** Use `X-Fish-*` headers [per request](https://docs.fish.audio/developer-guide/compat/capabilities#on-transcription-requests) or `provider.options` for delivery control instead.
   * **`stream_format` must be `audio`.** `stream_format: "sse"` is a first-class parameter in current OpenAI SDKs and is refused with a 400 here; the response is always the raw audio stream.
 
 `speed` works as on OpenAI. `sample_rate` (Hz) triggers a real resample, but each codec accepts only certain rates and asking for one it doesn’t take is a **400, not a silent fallback** ; the per-codec rate table is in [Audio formats](https://docs.fish.audio/developer-guide/compat/capabilities#audio-formats). One asymmetry between the two SDKs: `sample_rate` is not a first-class parameter in the OpenAI **Python** SDK, so passing it to `create()` raises `TypeError`. Send it through `extra_body`. The Node SDK is more permissive and accepts it inline in the request object.
     
     
     with client.audio.speech.with_streaming_response.create(
-        model="fish-audio/s2.1-pro",
+        model="fish-audio/s3-pro",
         input="Hello from Fish Audio!",
         voice="",
         response_format="wav",
@@ -150,7 +150,7 @@ curl
     
     
     tr = client.audio.transcriptions.create(
-        model="fish-audio/transcribe-1",
+        model="fish-audio/transcribe-2-pro",
         file=open("meeting.wav", "rb"),
         response_format="verbose_json",  # json | verbose_json | text | srt | vtt
         timestamp_granularities=["word"],
@@ -161,7 +161,7 @@ curl
     import fs from "node:fs";
     
     const tr = await client.audio.transcriptions.create({
-      model: "fish-audio/transcribe-1",
+      model: "fish-audio/transcribe-2-pro",
       file: fs.createReadStream("meeting.wav"),
       response_format: "verbose_json", // json | verbose_json | text | srt | vtt
       timestamp_granularities: ["word"],
@@ -171,13 +171,13 @@ curl
     
     curl https://api.fish.audio/compat/v1/audio/transcriptions \
       -H "Authorization: Bearer $FISH_API_KEY" \
-      -F model=fish-audio/transcribe-1 \
+      -F model=fish-audio/transcribe-2-pro \
       -F file=@meeting.wav \
       -F response_format=verbose_json \
       -F 'timestamp_granularities[]=word'
     
 
-`timestamp_granularities=["word"]` is what adds the top-level `words` array; without it `verbose_json` returns `segments[]` alone. (Fish times every word, so `segments[]` is per-word either way; the flag controls the `words` array, not the precision.) Subtitle formats (`srt`, `vtt`) are aggregated from Fish’s word-level timestamps into phrase-length cues, so they won’t line up one-to-one with the per-word entries `verbose_json` returns in `segments[]`. In `verbose_json`, the `language` field echoes the language **you** sent, not a detection result; `transcribe-1` needs no hint to work. Send none and the field comes back as an empty string, not a failure. Don’t route on it. (The value you send is still passed to Fish’s ASR; it’s only the reported field that is an echo rather than a measurement.) Transcription model names carry over the same way: `whisper-1`, `gpt-4o-transcribe`, and `gpt-4o-mini-transcribe` are accepted as aliases for `fish-audio/transcribe-1`; an unrecognized name is refused with the same 400. For speaker turns, long recordings, and inline emotion cues, use `transcribe-2-pro` on the native [Speech to Text API](https://docs.fish.audio/features/speech-to-text) instead.
+`timestamp_granularities=["word"]` is what adds the top-level `words` array; without it `verbose_json` returns `segments[]` alone. (Fish times every word, so `segments[]` is per-word either way; the flag controls the `words` array, not the precision.) Subtitle formats (`srt`, `vtt`) are aggregated from Fish’s word-level timestamps into phrase-length cues, so they won’t line up one-to-one with the per-word entries `verbose_json` returns in `segments[]`. In `verbose_json`, the `language` field echoes the language **you** sent, not a detection result; `transcribe-1` needs no hint to work. Send none and the field comes back as an empty string, not a failure. Don’t route on it. (The value you send is still passed to Fish’s ASR; it’s only the reported field that is an echo rather than a measurement.) Transcription model names carry over the same way: `whisper-1`, `gpt-4o-transcribe`, and `gpt-4o-mini-transcribe` are accepted as aliases for `fish-audio/transcribe-1`; an unrecognized name is refused with the same 400. For speaker labels, long recordings, and inline emotion cues, use [`transcribe-2-pro`](https://docs.fish.audio/features/speech-to-text) here: send `model="fish-audio/transcribe-2-pro"`, as in the samples above.
 
 In `verbose_json`, the Whisper-engine internals (`avg_logprob`, `no_speech_prob`, `compression_ratio`, `temperature`) are neutral constants; don’t build quality filters on them.
 
@@ -197,7 +197,7 @@ curl
     import base64
     
     resp = client.chat.completions.create(
-        model="fish-audio/s2.1-pro",
+        model="fish-audio/s3-pro",
         modalities=["text", "audio"],
         audio={"voice": "", "format": "mp3"},
         messages=[{"role": "user", "content": "Hello from Fish Audio!"}],
@@ -209,7 +209,7 @@ curl
     import fs from "node:fs";
     
     const resp = await client.chat.completions.create({
-      model: "fish-audio/s2.1-pro",
+      model: "fish-audio/s3-pro",
       modalities: ["text", "audio"],
       audio: { voice: "", format: "mp3" },
       messages: [{ role: "user", content: "Hello from Fish Audio!" }],
@@ -224,7 +224,7 @@ curl
     curl https://api.fish.audio/compat/v1/chat/completions \
       -H "Authorization: Bearer $FISH_API_KEY" \
       -H "Content-Type: application/json" \
-      -d '{"model": "fish-audio/s2.1-pro",
+      -d '{"model": "fish-audio/s3-pro",
            "modalities": ["text", "audio"],
            "audio": {"voice": "", "format": "mp3"},
            "messages": [{"role": "user", "content": "Hello from Fish Audio!"}]}'
@@ -234,7 +234,7 @@ With `stream: true` the audio arrives over SSE in base64 chunks that are safe to
 
 ## Realtime WebSocket
 
-`wss://api.fish.audio/compat/v1/realtime?model=fish-audio/s2.1-pro` The SDK derives the WebSocket URL from the same client:
+`wss://api.fish.audio/compat/v1/realtime?model=fish-audio/s3-pro` The SDK derives the WebSocket URL from the same client:
     
     
     import OpenAI from "openai";
@@ -244,7 +244,7 @@ With `stream: true` the audio arrives over SSE in base64 chunks that are safe to
       baseURL: "https://api.fish.audio/compat/v1",
       apiKey: process.env.FISH_API_KEY,
     });
-    const rt = new OpenAIRealtimeWS({ model: "fish-audio/s2.1-pro" }, client);
+    const rt = new OpenAIRealtimeWS({ model: "fish-audio/s3-pro" }, client);
     // Stand-in for your audio pipeline; deltas are base64 chunks.
     const playChunk = b64 => process.stdout.write(`audio: ${b64.length} b64 chars\n`);
     

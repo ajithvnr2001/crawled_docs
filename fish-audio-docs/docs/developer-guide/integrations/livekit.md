@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/integrations/livekit/
 title: LiveKit - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:16.666031+00:00
+fetched_at: 2026-12-04T16:09:55.518875+00:00
 ---
 
 # LiveKit - Fish Audio
@@ -84,7 +84,7 @@ Parameter| Description
 `sample_rate`| Audio sample rate in Hz (default: `24000` for `wav` and `pcm`, `32000` for `mp3`, `48000` for `opus`)  
 `num_channels`| Number of audio channels (default: `1`)  
 `base_url`| Custom API endpoint (default: `https://api.fish.audio`)  
-`latency_mode`| `normal` (~500ms) or `balanced` (~300ms, default)  
+`latency_mode`| `normal` or `balanced` (default)  
   
 ### Streaming modes
 

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/text-to-speech/
 title: Text to Speech - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:16.038519+00:00
+fetched_at: 2026-12-04T16:09:54.454358+00:00
 ---
 
 # Text to Speech - Fish Audio
@@ -323,7 +323,7 @@ Format| Notes
 `latency` trades stability for speed; `chunk_length` controls how much text the engine batches before it starts generating.
 
   * `latency="balanced"` (default): lower time-to-first-audio. Good for interactive use. For the measured time to first audio on `s3-pro` with `balanced` and `low`, see [S3 Pro benchmarks](https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro#benchmarks).
-  * `latency="normal"`: most stable output, at slightly higher latency.
+  * `latency="normal"`: most stable output, at higher latency. On `s3-pro`, you receive no audio until the whole first chunk of text has been turned into audio, so time to first audio grows with the length of that chunk: a long first chunk can delay the first audio by several seconds (3–5 seconds measured at the inference service for a first chunk of about 400–600 characters). If time to first audio matters, use `balanced` or `low`.
   * `latency="low"`: lowest latency. Send it in the API request body, with the JavaScript SDK, or with the Python SDK: `TTSConfig(latency="low")` and the `LatencyMode` type accept it from `fish-audio-sdk` 1.8.1; in 1.8.0, `latency="low"` passed directly to a method is already sent, while `TTSConfig` rejects it. `latency: "low"` is not available on `s3-pro-free`.
   * `chunk_length` (`100`–`300`): smaller chunks start audio sooner; larger chunks are more efficient for long text. The API default is `300`; the Python SDK’s `TTSConfig` sends `200` unless you set it. On `s3-pro`, chunking is managed automatically by the service.
 
@@ -400,9 +400,15 @@ On `s3-pro`, sampling and chunking parameters are managed automatically by the s
 
 ### Language
 
-`language` is an optional BCP-47 tag for the language of your text, such as `en`, `es-MX`, `zh-CN`, or `zh-TW`. It is case-insensitive, and `_` is read as `-`. It is used only by text normalization (how numbers, dates, units, and symbols are spelled out before synthesis) and by word-timestamp alignment. It is not passed to the speech model and does not change the voice, accent, or audio quality. A wrong tag only changes how those tokens are spelled out. The official SDKs don’t expose `language` yet, so send it in the request body:
+`language` is an optional BCP-47 tag for the language of your text, such as `en`, `es-MX`, `zh-CN`, or `zh-TW`. It is case-insensitive, and `_` is read as `-`. It is used only by text normalization (how numbers, dates, units, and symbols are spelled out before synthesis) and by word-timestamp alignment. It is not passed to the speech model and does not change the voice, accent, or audio quality. A wrong tag only changes how those tokens are spelled out. The Python, JavaScript, and Go SDKs send it as `language`. The Python SDK has it from `fish-audio-sdk` 1.9.0, on every `tts` method and on `TTSConfig`; the JavaScript SDK declares the field from `fish-audio` 0.4.0, and the Go SDK has it from v1.3.0.
 
 API (curl)
+
+Python
+
+JavaScript
+
+Go
     
     
     curl --request POST https://api.fish.audio/v1/tts \
@@ -411,6 +417,59 @@ API (curl)
       --header "model: s2.1-pro" \
       --data '{ "text": "La entrada cuesta $300.", "language": "es-MX" }' \
       --output out.mp3
+    
+    
+    
+    from fishaudio import FishAudio
+    from fishaudio.utils import save
+    
+    client = FishAudio()  # reads FISH_API_KEY
+    
+    audio = client.tts.convert(
+        text="La entrada cuesta $300.", language="es-MX", model="s2.1-pro"
+    )
+    save(audio, "out.mp3")
+    
+    
+    
+    import { FishAudioClient } from "fish-audio";
+    import { writeFile } from "node:fs/promises";
+    
+    const client = new FishAudioClient({ apiKey: process.env.FISH_API_KEY });
+    
+    const audio = await client.textToSpeech.convert(
+      { text: "La entrada cuesta $300.", language: "es-MX" },
+      "s2.1-pro"
+    );
+    await writeFile("out.mp3", audio);
+    
+    
+    
+    package main
+    
+    import (
+    	"context"
+    	"log"
+    	"os"
+    
+    	fishaudio "github.com/fishaudio/fish-audio-go"
+    )
+    
+    func main() {
+    	client := fishaudio.NewClient() // reads FISH_API_KEY
+    
+    	audio, err := client.TTS.Convert(context.Background(), &fishaudio.ConvertParams{
+    		Text:     "La entrada cuesta $300.",
+    		Language: "es-MX",
+    		Model:    "s2.1-pro",
+    	})
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	if err := os.WriteFile("out.mp3", audio, 0o644); err != nil {
+    		log.Fatal(err)
+    	}
+    }
     
 
   * **Default** : omit `language`, or send `"auto"` or an empty string, and the language is detected for each text chunk. This is the same behavior as before the field was added.

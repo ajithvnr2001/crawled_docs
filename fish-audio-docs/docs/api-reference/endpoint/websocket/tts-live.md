@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/websocket/tts-live/
 title: WebSocket TTS Streaming - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-10-17T10:47:22.526186+00:00
+fetched_at: 2026-12-04T16:09:55.996618+00:00
 ---
 
 # WebSocket TTS Streaming - Fish Audio
@@ -63,6 +63,14 @@ Session Complete
       "reason": "stop"  
     }
 
+Request Error
+    
+    
+    {  
+      "event": "error",  
+      "error": "Reference not found"  
+    }
+
 TTS (v1)
 
 # WebSocket TTS Streaming
@@ -90,6 +98,8 @@ live
 The WebSocket TTS endpoint enables bidirectional streaming for low-latency text-to-speech generation with MessagePack serialization.
 
 The `request` payload inside `StartEvent` uses the same parameters as the HTTP [Text to Speech API](https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech). For more detailed field guidance, model-specific behavior, and examples, see that page. In WebSocket mode, `request.text` is typically empty in `StartEvent`, and the text content is sent through subsequent `TextEvent` messages.
+
+To connect directly from a browser, mobile, or desktop client without exposing your `sk-fish-` API key, mint a single-use `ek-fish-` token with `tts:write` and pass `["bearer", token]` as the WebSocket subprotocol. Because browser `WebSocket` connections cannot send custom headers like `model`, browser-direct sessions use the default model (`s2.1-pro`); relay through your server or use HTTP `fetch` with CORS when you need a specific `model` header. See [Ephemeral Tokens for Browsers and Client Apps](https://docs.fish.audio/developer-guide/getting-started/ephemeral-tokens).
 
 Messages
 
@@ -145,6 +155,14 @@ Session Complete
       "reason": "stop"  
     }
 
+Request Error
+    
+    
+    {  
+      "event": "error",  
+      "error": "Reference not found"  
+    }
+
 Security Schemes
 
 bearerAuth
@@ -169,9 +187,9 @@ model
 
 type:enum
 
-TTS model to use for this session. If omitted or set to an unrecognized value, the session falls back to `s2.1-pro`. Use `s2-pro` or an S2.1-Pro model for multi-speaker dialogue synthesis. `s1` is deprecated and will be retired on December 31, 2026. After that date, requests that specify `s1` are served by `s2.1-pro`.
+TTS model to use for this session. If omitted or set to an unrecognized value, the session falls back to `s2.1-pro`. Use `s3-pro`, `s3-pro-free`, an S2.1-Pro model, or `s2-pro` for multi-speaker dialogue synthesis. `s1` is deprecated and will be retired on December 31, 2026. After that date, requests that specify `s1` are served by `s3-pro`.
 
-Available options: `s1`, `s2-pro`, `s2.1-pro`, `s2.1-pro-free`, `drama-3`
+Available options: `s1`, `s2-pro`, `s2.1-pro`, `drama-3`, `s3-pro`, `s3-pro-free`
 
 Send
 
@@ -217,7 +235,7 @@ show 1 property
 
 Signals the end of the text stream.
 
-After sending this event, the server will finish synthesizing any remaining buffered text and send a FinishEvent before closing the connection.
+After sending this event, the server will finish synthesizing any remaining buffered text and send a FinishEvent. The connection stays open.
 
 Receive
 
@@ -244,7 +262,15 @@ Signals that the TTS session has completed.
 
 
 
-The WebSocket connection will close after this event.
+After a session that completed (reason='stop'), the WebSocket connection stays open. To run another session, send a new StartEvent on it. When you no longer need the connection, close it with code 1000. An open connection between sessions does not count against your concurrency limit.
+
+Request Error
+
+type:object
+
+show 3 properties
+
+Reports a request-level failure. After an invalid StartEvent, a missing voice reference, or another error in what you sent, the session ends but the socket stays open, so you can send another StartEvent. After a concurrency refusal the socket closes, and a server-side failure can close it too.
 
 Was this page helpful?
 

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/voice-agent-loop/
 title: Build a voice agent loop: speech in, reply, speech out - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:20.060159+00:00
+fetched_at: 2026-12-04T16:09:54.749735+00:00
 ---
 
 # Build a voice agent loop: speech in, reply, speech out - Fish Audio
@@ -56,7 +56,9 @@ Keep your API key secret! Never commit it to version control or share it publicl
 
 ## Recipe
 
-A voice agent is three stages chained together: [`asr.transcribe()`](https://docs.fish.audio/api-reference/sdk/python/resources#transcribe) turns the caller’s audio into text, your own LLM turns that text into a reply, and [`tts.stream()`](https://docs.fish.audio/api-reference/sdk/python/resources#stream) turns the reply back into speech. The transcript and the reply are just strings, so the only Fish Audio-specific parts are the first and last calls. Streaming the reply lets you start writing (or forwarding) audio before the whole sentence is synthesized. The recipe transcribes with `transcribe-1-pro`. Every tab selects it with the `model` request header; without that header, the request is served and billed as `transcribe-1`. Install the Python SDK first: `pip install fish-audio-sdk`.
+A voice agent is three stages chained together: [`asr.transcribe()`](https://docs.fish.audio/api-reference/sdk/python/resources#transcribe) turns the caller’s audio into text, your own LLM turns that text into a reply, and [`tts.stream()`](https://docs.fish.audio/api-reference/sdk/python/resources#stream) turns the reply back into speech. The transcript and the reply are just strings, so the only Fish Audio-specific parts are the first and last calls. Streaming the reply lets you start writing (or forwarding) audio before the whole sentence is synthesized. The recipe transcribes with `transcribe-1-pro`. Every tab selects it with the `model` request header, which the Python SDK sends for its `model` argument; without that header, the request is served and billed as `transcribe-1`. Install the Python SDK first: `pip install --upgrade fish-audio-sdk`.
+
+The `model` argument of `asr.transcribe()` requires `fish-audio-sdk` 1.5.0 or later.
 
 Synchronous
 
@@ -68,7 +70,6 @@ JavaScript
     import re
     
     from fishaudio import FishAudio
-    from fishaudio.core import RequestOptions
     from fishaudio.utils import save
     
     client = FishAudio()
@@ -83,10 +84,8 @@ JavaScript
         with open(audio_path, "rb") as f:
             heard = client.asr.transcribe(
                 audio=f.read(),
+                model="transcribe-1-pro",
                 include_timestamps=False,
-                request_options=RequestOptions(
-                    additional_headers={"model": "transcribe-1-pro"}
-                ),
             )
     
         # Drop speaker markers such as <|speaker:0|>; keep cues such as [laughter].
@@ -106,7 +105,6 @@ JavaScript
     import re
     
     from fishaudio import AsyncFishAudio
-    from fishaudio.core import RequestOptions
     from fishaudio.utils import save
     
     def reply_from_llm(text: str) -> str:
@@ -119,10 +117,8 @@ JavaScript
             with open("speech.wav", "rb") as f:
                 heard = await client.asr.transcribe(
                     audio=f.read(),
+                    model="transcribe-1-pro",
                     include_timestamps=False,
-                    request_options=RequestOptions(
-                        additional_headers={"model": "transcribe-1-pro"}
-                    ),
                 )
     
             # Drop speaker markers such as <|speaker:0|>; keep cues such as [laughter].

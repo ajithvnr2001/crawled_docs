@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech-live-with-timestamps/
 title: WebSocket TTS with Timestamps - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:15.752527+00:00
+fetched_at: 2026-12-04T16:09:56.337493+00:00
 ---
 
 # WebSocket TTS with Timestamps - Fish Audio
@@ -88,8 +88,7 @@ Request Error
     
     {  
       "event": "error",  
-      "error": "Concurrency limit exceeded",  
-      "max_concurrency": 8  
+      "error": "Reference not found"  
     }
 
 TTS (v1)
@@ -130,7 +129,13 @@ You need a [Fish Audio API key](https://docs.fish.audio/developer-guide/getting-
     pip install ormsgpack websockets
     
 
-Replace `<token>` in the example with your API key and set `reference_id` to your voice model ID. The `start.request` object accepts the same parameters as the [Text to Speech API](https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech). Send text and receive audio concurrently, then keep reading after sending `stop` until the server sends `finish`.
+Replace `<token>` in the example with your API key and set `reference_id` to your voice model ID. The `start.request` object accepts the same parameters as the [Text to Speech API](https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech). Send text and receive audio concurrently, then keep reading after sending `stop` until the session ends. Only `finish` with `reason: "stop"` means success. The session can also end with:
+
+  * `finish` with `reason: "error"`: synthesis failed; show its `message`.
+  * `error`: the session failed, for example with `Reference not found` for an unknown `reference_id`. No `finish` follows. After an error in what you sent, the socket stays open for another `start`; after a concurrency refusal it closes.
+  * The server closes the socket without either event, for example for an unsupported `format`. Treat this as a failed session.
+
+
 
 ## Preserve the final timestamps
 
@@ -222,8 +227,7 @@ Request Error
     
     {  
       "event": "error",  
-      "error": "Concurrency limit exceeded",  
-      "max_concurrency": 8  
+      "error": "Reference not found"  
     }
 
 Security Schemes

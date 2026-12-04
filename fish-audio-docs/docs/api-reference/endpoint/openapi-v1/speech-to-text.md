@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/openapi-v1/speech-to-text/
 title: Speech to Text - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:21.968722+00:00
+fetched_at: 2026-12-04T16:09:55.708001+00:00
 ---
 
 # Speech to Text - Fish Audio
@@ -141,6 +141,8 @@ cURL
 
 402
 
+403
+
 503
     
     
@@ -156,6 +158,13 @@ cURL
       ],
       "language_code": "<string>",
       "language": "<string>"
+    }
+    
+    
+    {
+      "status": 123,
+      "message": "<string>",
+      "reason": "<string>"
     }
     
     
@@ -333,6 +342,8 @@ cURL
 
 402
 
+403
+
 503
     
     
@@ -348,6 +359,13 @@ cURL
       ],
       "language_code": "<string>",
       "language": "<string>"
+    }
+    
+    
+    {
+      "status": 123,
+      "message": "<string>",
+      "reason": "<string>"
     }
     
     
@@ -484,7 +502,7 @@ Field| Description
   
 A field that is not returned is absent from the JSON, never `null`. Do not depend on the order of keys in the JSON. **If you use`transcribe-1`:** rely on `text`, `duration`, `segments`, `language`, and `language_code`. Speaker markers, `speaker_turns`, and `request_id` are features of the Pro models.
 
-Both SDKs select the model through the `model` header. In Python, pass `request_options=RequestOptions(additional_headers={"model": "transcribe-2-pro"})` to `asr.transcribe()`. In JavaScript, pass `{ headers: { model: "transcribe-2-pro" } }` as the second argument to `speechToText.convert()`. Select `transcribe-1-pro` the same way. Neither SDK can send `tag_audio_events`, `diarize`, the speaker-count hints, `text_format`, `verbatim`, or `keyterms`. To use them, call the API directly, as in the examples above. The Python SDK returns the fields listed above (`fish-audio-sdk` 1.4.0 or later; earlier versions keep only `text`, `duration`, and `segments`). The JavaScript SDK returns the whole response body, but its `STTResponse` type declares only `text`, `duration`, and `segments`.
+Both SDKs select the model through the `model` header. In Python, pass `model="transcribe-2-pro"` to `asr.transcribe()` (`fish-audio-sdk` 1.5.0 or later; on earlier versions, pass `request_options=RequestOptions(additional_headers={"model": "transcribe-2-pro"})`). In JavaScript, pass `model: "transcribe-2-pro"` in the request to `speechToText.convert()` (`fish-audio` 0.2.0 or later; on 0.1.0, pass `{ headers: { model: "transcribe-2-pro" } }` as the second argument). Select `transcribe-1-pro` the same way. `fish-audio-sdk` 1.9.0 or later and `fish-audio` 0.6.0 or later also send `tag_audio_events`, `diarize`, the speaker-count hints, `text_format`, `verbatim`, and `keyterms`, under the same names; with earlier versions, call the API directly, as in the examples above. The Python SDK returns the fields listed above (`fish-audio-sdk` 1.4.0 or later; earlier versions keep only `text`, `duration`, and `segments`). The JavaScript SDK returns the whole response body; its `STTResponse` type declares `text`, `duration`, `segments`, `request_id` (0.4.0 or later), and `speaker_turns` (0.6.0 or later).
 
 ### Multi-speaker response format
 

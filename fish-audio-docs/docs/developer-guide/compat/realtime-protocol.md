@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/compat/realtime-protocol/
 title: Realtime protocol reference - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:20.711343+00:00
+fetched_at: 2026-12-04T16:09:54.180055+00:00
 ---
 
 # Realtime protocol reference - Fish Audio
@@ -34,7 +34,7 @@ What the OpenAI-compatible Realtime WebSocket speaks: events, formats, turn dete
 Copy pageCopy page
     
     
-    wss://api.fish.audio/compat/v1/realtime?model=fish-audio/s2.1-pro
+    wss://api.fish.audio/compat/v1/realtime?model=fish-audio/s3-pro
     
 
 Authentication is the standard `Authorization: Bearer` header, or `?api_key=<key>` in the URL. The OpenAI SDK derives this URL from the same client you configured for REST; a working example is in [Migrate from OpenAI](https://docs.fish.audio/developer-guide/compat/migrate-from-openai#realtime-websocket).

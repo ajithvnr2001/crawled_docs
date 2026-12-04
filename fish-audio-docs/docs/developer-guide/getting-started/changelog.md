@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/changelog/
 title: Changelog - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:16.355245+00:00
+fetched_at: 2026-12-04T16:09:53.697267+00:00
 ---
 
 # Changelog - Fish Audio
@@ -22,6 +22,16 @@ Copy pageCopy page
 Complete release history and version updates for all Fish Audio products
 
 Copy pageCopy page
+
+Compatible APIs: /tts/live WebSocket handshakes
+
+Fish Audio
+
+December 4, 2026
+
+## Compatible APIs: /tts/live WebSocket handshakes
+
+Until December 4, 2026, handshakes on the `/tts/live` WebSocket of the Compatible APIs (`wss://api.fish.audio/compat/v1/tts/live`, and the same path under `/compat/api/v1` and `/compat/openai/v1`) were refused with a 400 error, even when they carried no `X-Fish-*` headers. This is fixed.[Compatibility](https://docs.fish.audio/developer-guide/compat/capabilities#x-fish-request-headers)
 
 Fish Audio S3 Pro Free
 

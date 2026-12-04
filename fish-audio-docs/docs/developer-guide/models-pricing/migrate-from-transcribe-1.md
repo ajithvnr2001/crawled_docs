@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/models-pricing/migrate-from-transcribe-1/
 title: Migrate from transcribe-1 - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:19.551139+00:00
+fetched_at: 2026-12-04T16:09:54.014147+00:00
 ---
 
 # Migrate from transcribe-1 - Fish Audio
@@ -39,7 +39,7 @@ This guide is for you if your speech-to-text requests are served by `transcribe-
   * `POST /v1/asr` requests with no `model` header, or with a value that is not an exact, lowercase match, such as `Transcribe-1-Pro`.
   * The Python and JavaScript SDKs, when you don’t set the `model` header.
   * The OpenAI-, Groq-, and OpenRouter-compatible transcription endpoints, with `fish-audio/transcribe-1` or an alias such as `whisper-1`, `gpt-4o-transcribe`, or `whisper-large-v3`.
-  * The ElevenLabs-compatible speech-to-text endpoint, which ignores `model_id`.
+  * The ElevenLabs-compatible speech-to-text endpoint, with no `model_id`, an ElevenLabs model name such as `scribe_v1`, or `fish-audio/transcribe-1`, and without `diarize=true`.
   * OpenAI Realtime-compatible transcription sessions opened with `?intent=transcription` and no `model`, or with `fish-audio/transcribe-1`.
 
 
@@ -80,17 +80,12 @@ JavaScript
     
     
     from fishaudio import FishAudio
-    from fishaudio.core import RequestOptions
     
     client = FishAudio()  # reads FISH_API_KEY
     
     with open("speech.wav", "rb") as f:
-        result = client.asr.transcribe(
-            audio=f.read(),
-            request_options=RequestOptions(
-                additional_headers={"model": "transcribe-2-pro"}
-            ),
-        )
+        # model sends the header; it requires fish-audio-sdk 1.5.0 or later
+        result = client.asr.transcribe(audio=f.read(), model="transcribe-2-pro")
     
     print(result.text)
     
@@ -122,11 +117,11 @@ If your code expects `text` without speaker markers or event cues, send `diarize
       --form tag_audio_events=false
     
 
-The Python and JavaScript SDKs can’t send `diarize` or `tag_audio_events`. If you need plain transcripts, call `POST /v1/asr` directly, as above, or remove the markers and cues from `text` in your code. To use the speaker markers instead, see [Multi-speaker conversations](https://docs.fish.audio/features/speech-to-text#multi-speaker-conversations) and [Emotion and vocal-event cues](https://docs.fish.audio/features/speech-to-text#emotion-and-vocal-event-cues).
+With the Python SDK (`fish-audio-sdk` 1.9.0 or later), pass `diarize=False` and `tag_audio_events=False` to `asr.transcribe()`. With the JavaScript SDK (`fish-audio` 0.6.0 or later), pass `diarize: false` and `tag_audio_events: false` to `speechToText.convert()`. Earlier SDK versions can’t send them: call `POST /v1/asr` directly, as above, or remove the markers and cues from `text` in your code. To use the speaker markers instead, see [Multi-speaker conversations](https://docs.fish.audio/features/speech-to-text#multi-speaker-conversations) and [Emotion and vocal-event cues](https://docs.fish.audio/features/speech-to-text#emotion-and-vocal-event-cues).
 
 ### If you use a compatible endpoint
 
-The OpenAI-, Groq-, OpenRouter-, and ElevenLabs-compatible endpoints, and OpenAI Realtime-compatible transcription sessions, keep working after December 31, 2026, and their requests are served by `transcribe-2-pro`. You don’t need to change the model name you send. These endpoints don’t accept `diarize` or `tag_audio_events`. If your application needs plain transcripts, or you want to control speaker markers and event cues, move to the native [Speech to Text API](https://docs.fish.audio/features/speech-to-text) with `model: transcribe-2-pro`, and test before December 31, 2026.
+The OpenAI-, Groq-, OpenRouter-, and ElevenLabs-compatible endpoints, and OpenAI Realtime-compatible transcription sessions, keep working after December 31, 2026, and their requests are served by `transcribe-2-pro`. You don’t need to change the model name you send. On the ElevenLabs-compatible endpoint, name `fish-audio/transcribe-2-pro` in `model_id`; you can then send `tag_audio_events=false` to leave out event cues and, on the REST endpoint, `diarize=true` for a speaker on every word. `diarize=false` does not remove speaker markers there. The OpenAI-, Groq-, and OpenRouter-compatible endpoints and OpenAI Realtime-compatible transcription sessions don’t accept either option. If your application needs transcripts without speaker markers, or without cues on those endpoints and sessions, move to the native [Speech to Text API](https://docs.fish.audio/features/speech-to-text) with `model: transcribe-2-pro`, and test before December 31, 2026.
 
 ### Check your error handling
 
