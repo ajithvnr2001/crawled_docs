@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/stream/edit-videos/adding-captions/
 title: Add captions \u00b7 Cloudflare Stream docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:30.101869+00:00
+fetched_at: 2026-12-04T02:58:51.178623+00:00
 ---
 
 # Add captions · Cloudflare Stream docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-13T08:48:30.101869+00:00
 
 # Add captions
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAdd or modify a caption Generate a caption Upload a file Example Response to Add or Modify a CaptionList the captions associated with a video Example response to get the captions associated with a videoFetch a caption file Example response to get the caption file for a videoDelete the captions Example response to delete the captionLimitationsMost common language codes
 
@@ -285,6 +285,24 @@ To view the WebVTT caption file, you may make a GET request:
     curl \
     -H 'Authorization: Bearer <API_TOKEN>' \
     https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/stream/<VIDEO_UID>/captions/<LANGUAGE_TAG>/vtt
+
+With the [Workers binding](https://developers.cloudflare.com/stream/manage-video-library/bindings/), `captions.get()` returns the WebVTT file as a `ReadableStream`:
+    
+    
+    export default {
+    	async fetch(request, env, ctx) {
+    		const vtt = await env.STREAM.video("<VIDEO_UID>").captions.get("en");
+    		return new Response(vtt, { headers: { "Content-Type": "text/vtt" } });
+    	},
+    };
+    
+    
+    export default {
+    	async fetch(request, env, ctx): Promise<Response> {
+    		const vtt = await env.STREAM.video("<VIDEO_UID>").captions.get("en");
+    		return new Response(vtt, { headers: { "Content-Type": "text/vtt" } });
+    	},
+    } satisfies ExportedHandler<{ STREAM: StreamBinding }>;
 
 ### Example response to get the caption file for a video
     

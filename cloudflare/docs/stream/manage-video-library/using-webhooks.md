@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/stream/manage-video-library/using-webhooks/
 title: Use webhooks \u00b7 Cloudflare Stream docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:15:49.389696+00:00
+fetched_at: 2026-12-04T02:58:49.835640+00:00
 ---
 
 # Use webhooks · Cloudflare Stream docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:15:49.389696+00:00
 
 # Use webhooks
 
-Last updated Sep 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/stream/manage-video-library/using-webhooks/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSubscribe to webhook notificationsNotificationsError codesVerify webhook authenticity 1\. Parse the signature 2\. Create the signature source string 3\. Create the expected signature 4\. Compare expected and actual signaturesLimitationsExamples
 
@@ -27,6 +27,10 @@ Webhooks notify your service when videos successfully finish processing and are 
 Note
 
 Webhooks works differently for live broadcasting. For more information, refer to [Receive Live Webhooks](https://developers.cloudflare.com/stream/stream-live/webhooks/).
+
+Need more control over events?
+
+Webhooks send all video ready and error events to one URL. To choose which events you receive and route them to multiple destinations, use [event subscriptions](https://developers.cloudflare.com/stream/event-subscriptions/) instead. Event subscriptions also include caption, download, and video update events.
 
 ## Subscribe to webhook notifications
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-vpc/examples/private-api/
 title: Access a private API or website \u00b7 Cloudflare Workers VPC
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:29.451028+00:00
+fetched_at: 2026-12-04T02:58:52.188570+00:00
 ---
 
 # Access a private API or website · Cloudflare Workers VPC
@@ -18,7 +18,7 @@ fetched_at: 2026-10-13T08:48:29.451028+00:00
 
 # Access a private API or website
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Set up Cloudflare Tunnel2\. Create the Workers VPC Service3\. Configure your Worker4\. Implement the Worker5\. Deploy and testNext steps
 
@@ -51,9 +51,38 @@ A Cloudflare Tunnel creates a secure connection from your private network to Clo
 
 The dashboard will confirm when your tunnel is successfully connected. Note the tunnel ID for the next step.
 
+[Install the Cloudflare CLI (`cf`) and sign in](https://developers.cloudflare.com/cf/get-started/). Then create a remotely-managed tunnel and get its token:
+    
+    
+    TUNNEL_ID=$(cf tunnels create --name private-api-tunnel --config-source cloudflare | jq -r '.id')
+    cf tunnels token get "$TUNNEL_ID" | jq -r '.'
+
+On the machine that can reach your private services, run the tunnel with the token:
+    
+    
+    cf tunnels run --token <TUNNEL_TOKEN>
+
+`cf tunnels run` keeps the tunnel running in your terminal and offers to download `cloudflared` if it is not installed. To run the tunnel as a system service instead, [install `cloudflared`](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/downloads/) and run `sudo cloudflared service install <TUNNEL_TOKEN>`.
+
+To confirm that the tunnel is connected, run `cf tunnels connections list --tunnel-id "$TUNNEL_ID"`. Note the tunnel ID for the next step.
+
 ## 2\. Create the Workers VPC Service
 
 First, create a Workers VPC Service for your internal API:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf workers-vpc services create \
+      --name api-service \
+      --type http \
+      --host-ipv4 10.0.1.50 \
+      --host-network-tunnel-id <YOUR_TUNNEL_ID> \
+      --http-port 8080
+
+Wrangler
     
     
     npx wrangler vpc service create api-service \
@@ -63,6 +92,19 @@ First, create a Workers VPC Service for your internal API:
       --http-port 8080
 
 You can also create a VPC Service for a service using its hostname:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf workers-vpc services create \
+      --name api-service \
+      --type http \
+      --host-hostname internal-hostname.example.com \
+      --host-resolver-network-tunnel-id <YOUR_TUNNEL_ID>
+
+Wrangler
     
     
     npx wrangler vpc service create api-service \
@@ -70,7 +112,7 @@ You can also create a VPC Service for a service using its hostname:
       --tunnel-id <YOUR_TUNNEL_ID> \
       --hostname internal-hostname.example.com
 
-Note the service ID returned for the next step.
+Note the service ID returned for the next step. `cf` returns the service as JSON, with the ID in the `id` field.
 
 ## 3\. Configure your Worker
 
@@ -83,7 +125,7 @@ Update your Wrangler configuration file:
     	"main": "src/index.js",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-10-13",
+    	"compatibility_date": "2026-12-04",
     	"vpc_services": [
     		{
     			"binding": "INTERNAL_API",
@@ -99,7 +141,7 @@ Update your Wrangler configuration file:
     main = "src/index.js"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-10-13"
+    compatibility_date = "2026-12-04"
     
     [[vpc_services]]
     binding = "INTERNAL_API"

@@ -1,32 +1,74 @@
 ---
 url: https://developers.cloudflare.com/containers/configuration/wrangler/
-title: Wrangler configuration \u00b7 Cloudflare Containers docs
+title: Configure Containers \u00b7 Cloudflare Containers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:33.028996+00:00
+fetched_at: 2026-12-04T02:58:48.736176+00:00
 ---
 
-# Wrangler configuration · Cloudflare Containers docs
+# Configure Containers · Cloudflare Containers docs
 
 > Source: https://developers.cloudflare.com/containers/configuration/wrangler/
 
   1. [Home](https://developers.cloudflare.com/)
   2. /[Containers](https://developers.cloudflare.com/containers/)
   3. /Configuration
-  4. /Wrangler configuration
+  4. /Configure Containers
 
 
 
-# Wrangler configuration
+# Configure Containers
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewMinimal configurationContainer settingsNext steps
 
-Define Containers in the Wrangler configuration file for your Worker. Each Container is associated with a Durable Object class, which provides access to the Container at runtime.
+Define Containers in `cloudflare.config.ts` or the Wrangler configuration file for your Worker. Each Container is associated with a Durable Object class, which provides access to the Container at runtime.
 
 ## Minimal configuration
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+A new Container application requires a Container definition via `defineContainer()`, a Durable Object class export referencing that Container, and the Container added to the top-level `containers` array:
+
+Wrangler
+
 A new Container application requires a Container definition, a Durable Object binding, and a Durable Object class export:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { defineConfig, defineContainer, exports } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    const myContainer = defineContainer({
+      name: "my-container",
+      image: { dockerfile: "./Dockerfile" },
+      maxInstances: 10,
+    });
+    
+    export default defineConfig({
+      worker: {
+      	name: "my-container-worker",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-04",
+      	exports: {
+      		MyContainer: exports.durableObject({
+      			storage: "sqlite",
+      			container: myContainer,
+      		}),
+      	},
+      },
+      containers: [myContainer],
+    });
+
+Wrangler
     
     
     {
@@ -35,7 +77,7 @@ A new Container application requires a Container definition, a Durable Object bi
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-10-13",
+    	"compatibility_date": "2026-12-04",
     	"containers": [
     		{
     			"class_name": "MyContainer",
@@ -65,7 +107,7 @@ A new Container application requires a Container definition, a Durable Object bi
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-10-13"
+    compatibility_date = "2026-12-04"
     
     [[containers]]
     class_name = "MyContainer"
@@ -79,6 +121,22 @@ A new Container application requires a Container definition, a Durable Object bi
     [exports.MyContainer]
     type = "durable-object"
     storage = "sqlite"
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+The configuration connects three pieces:
+
+  1. **`defineContainer()`** defines the Container application, including its unique `name` and image configuration.
+  2. **`worker.exports`** declares the Durable Object class with SQLite storage and attaches the Container via `container: myContainer`. Access the Durable Object namespace from your Worker handlers through `ctx.exports.MyContainer` without adding a separate `worker.env` binding.
+  3. **`containers`** includes the Container definition in the top-level `defineConfig()` export so `cf deploy` manages it.
+
+
+
+The key under `worker.exports` must match the exported Durable Object class in your Worker.
+
+Wrangler
 
 The configuration uses three sections:
 
@@ -95,6 +153,16 @@ Existing applications
 Existing applications that use the legacy `migrations` array can continue to use it. Do not configure `exports` and `migrations` together. To switch an existing application to `exports`, refer to [Migrate from the legacy `migrations` flow](https://developers.cloudflare.com/durable-objects/reference/durable-objects-migrations/#migrate-from-the-legacy-migrations-flow).
 
 ## Container settings
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+`defineContainer()` can also configure the scheduling policy (`"durable-object"`, `"default"`, or `"regional"`), named `images`, `instanceType`, `maxInstances`, `constraints`, `rollout`, `observability`, `ssh`, and `authorizedKeys`.
+
+For more information, refer to [Attach a Container](https://developers.cloudflare.com/cf/projects/cloudflare-config/#attach-a-container) and the [configuration explorer](https://developers.cloudflare.com/cf/projects/config-explorer/).
+
+Wrangler
 
 The `containers` entry can also configure the instance type, maximum number of running instances, image build, placement constraints, rollouts, and SSH access.
 

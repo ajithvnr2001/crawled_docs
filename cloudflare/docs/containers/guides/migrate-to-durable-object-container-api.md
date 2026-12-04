@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/containers/guides/migrate-to-durable-object-container-api/
 title: Migrate from the Container class to the Durable Object Container API \u00b7 Cloudflare Containers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-10T09:28:47.534655+00:00
+fetched_at: 2026-12-04T02:58:46.592558+00:00
 ---
 
 # Migrate from the Container class to the Durable Object Container API · Cloudflare Containers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-10T09:28:47.534655+00:00
 
 # Migrate from the Container class to the Durable Object Container API
 
-Last updated Nov 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewMap Container class helpersReplace Container class helpers
 
@@ -47,7 +47,7 @@ Concurrent start handling | One shared startup promise in the Durable Object
   
 ## Replace Container class helpers
 
-  1. In your Worker, change the class to extend `DurableObject` from `cloudflare:workers`. Keep the exported class name to retain its existing container definition and Durable Object binding. Do not add a new Durable Object migration solely because you changed the base class. Refer to [Wrangler configuration](https://developers.cloudflare.com/containers/configuration/wrangler/).
+  1. In your Worker, change the class to extend `DurableObject` from `cloudflare:workers`. Keep the exported class name to retain its existing container definition and Durable Object binding. Do not add a new Durable Object migration solely because you changed the base class. Refer to [Configure Containers](https://developers.cloudflare.com/containers/configuration/wrangler/).
   2. Replace `start()` calls with [`ctx.container.start()`](https://developers.cloudflare.com/containers/api/durable-object-container/#start). Pass `enableInternet: true` if the container needs Internet access. Replace `stop()` calls with [`signal()`](https://developers.cloudflare.com/containers/api/durable-object-container/#signal) or [`destroy()`](https://developers.cloudflare.com/containers/api/durable-object-container/#destroy), as appropriate. Do not assume `start()` waits for a port to become ready.
   3. Replace `defaultPort`, `containerFetch()`, and automatic `fetch()` routing with [`getTcpPort(port).fetch()`](https://developers.cloudflare.com/containers/api/durable-object-container/#gettcpport) and your own request routing. Check port readiness before forwarding requests. For a complete example, refer to [Stateless instances](https://developers.cloudflare.com/containers/examples/stateless/).
   4. Replace `sleepAfter` with [`setInactivityTimeout()`](https://developers.cloudflare.com/containers/api/durable-object-container/#setinactivitytimeout). Replace lifecycle hooks and `schedule()` with application code, [`monitor()`](https://developers.cloudflare.com/containers/api/durable-object-container/#monitor), and [Durable Object alarms](https://developers.cloudflare.com/durable-objects/api/alarms/) where appropriate. For an example, refer to [Status hooks](https://developers.cloudflare.com/containers/examples/status-hooks/).
@@ -57,7 +57,7 @@ Concurrent start handling | One shared startup promise in the Durable Object
 
 
 
-Keep the same image in the `containers` section of your Wrangler configuration unless you intend to change the container application itself. The direct API still runs the image associated with its Durable Object class.
+Keep the same image in your `cloudflare.config.ts` or Wrangler configuration unless you intend to change the container application itself. The direct API still runs the image associated with its Durable Object class.
 
 For process handling and output, refer to [Execute commands](https://developers.cloudflare.com/containers/guides/execute-commands/) and the [`exec()` reference](https://developers.cloudflare.com/containers/api/durable-object-container/#exec).
 

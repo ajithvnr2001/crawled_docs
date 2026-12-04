@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/tunnel/observability/
 title: Observability \u00b7 Cloudflare Docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:16:05.238599+00:00
+fetched_at: 2026-12-04T02:58:51.458904+00:00
 ---
 
 # Observability · Cloudflare Docs
@@ -17,7 +17,7 @@ fetched_at: 2026-10-08T07:16:05.238599+00:00
 
 # Observability
 
-Last updated Oct 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/tunnel/observability/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewTunnel health NotificationsLogs Server-side logs Remote log streaming Network session logsMetrics Default metrics server address Configure a custom addressDiagnostic logs Generate diagnostics Diagnostic file contents
 
@@ -25,7 +25,7 @@ Cloudflare Tunnel exposes logs, metrics, and diagnostic tools to help you monito
 
 ## Tunnel health
 
-You can check your tunnel connection status in the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/) by going to **Networking** > **Tunnels** , or by running `cloudflared tunnel list`.
+You can check your tunnel connection status in the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/) by going to **Networking** > **Tunnels** , by running `cf tunnels list --tun-types cfd_tunnel --is-deleted false` with the [Cloudflare CLI](https://developers.cloudflare.com/cf/), or by running `cloudflared tunnel list`. To filter by health with `cf`, add `--status healthy`, `--status degraded`, `--status down`, or `--status inactive`. To list a tunnel's active connections, run `cf tunnels connections list --tunnel-id <TUNNEL_ID>`.
 
 [ Go to **Tunnels** ↗ ](https://dash.cloudflare.com/?to=/:account/tunnels)
 
@@ -119,6 +119,53 @@ Use the [`--logfile` flag](https://developers.cloudflare.com/tunnel/reference/ru
 
 You can stream real-time logs from a running tunnel without SSH access to the server.
 
+To stream tunnel logs from the dashboard:
+
+  1. In the Cloudflare dashboard, go to **Networking** > **Tunnels** and select your tunnel.
+
+[ Go to **Tunnels** ↗ ](https://dash.cloudflare.com/?to=/:account/tunnels)
+  2. Go to the **Live logs** tab.
+
+  3. Select **Live** to start streaming.
+
+
+
+
+#### View logs for a replica
+
+If you are running multiple `cloudflared` instances for the same tunnel (also known as [replicas](https://developers.cloudflare.com/tunnel/configuration/#replicas-and-high-availability)), logs from all connected replicas are streamed automatically and grouped by hostname, making it easy to identify which host machine produced each log entry.
+
+To filter the stream to specific replicas, select the **Filter** icon and expand the **Replicas** section. You can also filter by **Log Level** and **Event Type**.
+
+The [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/) runs `cloudflared tail` for you with your `cf` sign-in, so you do not need to authenticate `cloudflared`. If `cloudflared` is not installed, `cf` offers to download it.
+
+  1. [Install `cf` and sign in](https://developers.cloudflare.com/cf/get-started/).
+
+  2. Stream logs for a specific tunnel:
+         
+         cf tunnels tail <TUNNEL_ID>
+
+  3. If you are running multiple [replicas](https://developers.cloudflare.com/tunnel/configuration/#replicas-and-high-availability), you can specify which replica to stream logs from:
+         
+         cf tunnels tail <TUNNEL_ID> --connector-id <CONNECTOR_ID>
+
+To find the replica's connector ID, run `cf tunnels connections list --tunnel-id <TUNNEL_ID>`.
+
+  4. To filter the logs, use the following flags:
+
+Flag | Values  
+---|---  
+`--event` | `cloudflared`, `http`, `tcp`, or `udp`. Can be repeated.  
+`--level` | `debug`, `info`, `warn`, or `error`.  
+`--sample` | A fraction greater than `0.0` and no greater than `1.0`.  
+  
+For example, to stream only HTTP errors:
+         
+         cf tunnels tail <TUNNEL_ID> --event http --level error
+
+
+
+
 The `cloudflared` daemon can stream logs from any tunnel in your account to the local command line. `cloudflared` must be installed on both your local machine and the origin server.
 
   1. On your local machine, authenticate `cloudflared` to your Cloudflare account:
@@ -156,24 +203,6 @@ Flag | Description | Allowed values | Default value
 `--level` | Return logs at this level and above. Works independently of the [`--loglevel`](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/run-parameters/#loglevel) setting on the server. | `debug`, `info`, `warn`, `error`, `fatal` | `debug`  
 `--sampling` | Sample a fraction of the total logs. | Number from `0.0` to `1.0` | `1.0`  
   
-To stream tunnel logs from the dashboard:
-
-  1. In the Cloudflare dashboard, go to **Networking** > **Tunnels** and select your tunnel.
-
-[ Go to **Tunnels** ↗ ](https://dash.cloudflare.com/?to=/:account/tunnels)
-  2. Go to the **Live logs** tab.
-
-  3. Select **Live** to start streaming.
-
-
-
-
-#### View logs for a replica
-
-If you are running multiple `cloudflared` instances for the same tunnel (also known as [replicas](https://developers.cloudflare.com/tunnel/configuration/#replicas-and-high-availability)), logs from all connected replicas are streamed automatically and grouped by hostname, making it easy to identify which host machine produced each log entry.
-
-To filter the stream to specific replicas, select the **Filter** icon and expand the **Replicas** section. You can also filter by **Log Level** and **Event Type**.
-
 ### Network session logs
 
 [Zero Trust Network Session Logs](https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/account/zero_trust_network_sessions/) record each private network session that Cloudflare routes to a tunnel. Sessions routed to a Cloudflare Tunnel report `Offramp` as `TUNNEL`. Two fields show exactly where a session was sent:
@@ -241,14 +270,30 @@ Name | Description | Type | Labels
 `cloudflared_udp_active_sessions` | Concurrent number of UDP sessions that are being proxied to any origin. | GAUGE |   
 `cloudflared_udp_total_sessions` | Total number of UDP sessions that have been proxied to any origin. | COUNTER |   
 `coredns_panics_total` | Number of panics. | COUNTER |   
+`quic_client_buffered_packets` | Number of packets buffered on a connection. | COUNTER | `conn_index`, `packet_type`  
 `quic_client_closed_connections` | Number of connections that have been closed. | COUNTER |   
+`quic_client_congestion_state` | Current congestion control state (`0` = slow start, `1` = congestion avoidance, `2` = application limited, `3` = recovery, `-1` = unknown). | GAUGE | `conn_index`  
+`quic_client_congestion_window` | Current congestion window size in bytes. | GAUGE | `conn_index`  
+`quic_client_dropped_packets` | Number of bytes from packets dropped on a connection. | COUNTER | `conn_index`, `packet_type`, `reason`  
 `quic_client_latest_rtt` | Latest round-trip time (RTT) measured on a connection. | GAUGE | `conn_index`  
 `quic_client_lost_packets` | Number of packets that have been lost from a connection. | COUNTER | `conn_index`, `reason`  
+`quic_client_max_udp_payload` | Maximum UDP payload size in bytes for a QUIC packet. | GAUGE | `conn_index`  
 `quic_client_min_rtt` | Lowest RTT measured on a connection in ms. | GAUGE | `conn_index`  
+`quic_client_mtu` | Current maximum transmission unit (MTU) of a connection. | GAUGE | `conn_index`  
 `quic_client_packet_too_big_dropped` | Number of packets received from origin that are too big to send to Cloudflare and are dropped as a result. | COUNTER |   
+`quic_client_receive_bytes` | Number of bytes received through a connection. | COUNTER | `conn_index`  
+`quic_client_received_frames` | Number of QUIC frames received through a connection, labeled by frame type (for example, `Ack` or `Stream`). | COUNTER | `conn_index`, `frame_type`  
+`quic_client_sent_bytes` | Number of bytes sent through a connection. | COUNTER | `conn_index`  
+`quic_client_sent_frames` | Number of QUIC frames sent through a connection, labeled by frame type (for example, `Ack` or `Stream`). | COUNTER | `conn_index`, `frame_type`  
 `quic_client_smoothed_rtt` | Smoothed RTT calculated for a connection in ms. | GAUGE | `conn_index`  
 `quic_client_total_connections` | Number of connections initiated. For all QUIC metrics, client means the side initiating the connection. | COUNTER |   
   
+Transport visibility by protocol
+
+`cloudflared` exports per-connection (`conn_index`) packet loss (`quic_client_lost_packets`), frame counts including `Ack` frames (`quic_client_sent_frames` and `quic_client_received_frames`), RTT, and congestion metrics for `quic` connections.
+
+When `cloudflared` connects over `http2`, it does not expose TCP-level packet loss, retransmission, or ACK metrics — use host OS networking tools (such as `ss` or packet captures) to inspect the underlying TCP connection. Cloudflare does not expose edge-side tunnel transport metrics.
+
 Prometheus metrics
 
 Name | Description | Type | Labels  
@@ -290,6 +335,32 @@ Name | Description | Type | Labels
 Cloudflare Tunnel generates diagnostic reports that collect data from a single `cloudflared` instance running on the local machine. This requires `cloudflared` version 2024.12.2 or later.
 
 ### Generate diagnostics
+
+  1. (Linux only) To include network diagnostics in the logs, allow the `cloudflared` user to create RAW and PACKET sockets without root permissions:
+         
+         sudo setcap cap_net_raw+ep /usr/bin/traceroute
+
+If you do not set `cap_net_raw`, then traceroute data will be unavailable.
+
+  2. Get diagnostic logs:
+         
+         cf tunnels diag
+
+If multiple instances of `cloudflared` are running on the same host, specify the metrics server IP and port for the instance you want to diagnose. For example:
+         
+         cf tunnels diag --metrics 127.0.0.1:20241
+
+To collect logs from a Docker container or Kubernetes pod, add `--diag-container-id <CONTAINER>` or `--diag-pod-id <POD>`. To leave out a section of the report, add `--no-diag-logs`, `--no-diag-metrics`, `--no-diag-network`, `--no-diag-runtime`, or `--no-diag-system`.
+
+
+
+
+This command will output the status of each diagnostic task and place a `cloudflared-diag-YYYY-MM-DDThh-mm-ss.zip` file in your working directory.
+
+To check whether a local `cloudflared` instance is ready to serve traffic, query its `/ready` endpoint:
+    
+    
+    cf tunnels ready --metrics 127.0.0.1:20241
 
   1. (Linux only) To include network diagnostics in the logs, allow the `cloudflared` user to create RAW and PACKET sockets without root permissions:
          
@@ -338,13 +409,15 @@ This command should return a JSON:
            "icmp_sources": ["192.168.1.243", "fe80::c59:bd4a:e815:ed6"]
          }
 
-  4. Run the diagnostic using the Docker container ID:
+  4. Run the diagnostic using the local metrics address and Docker container ID:
          
-         cloudflared tunnel diag --diag-container-id=<containerID>
+         cloudflared tunnel diag --metrics localhost:20241 --diag-container-id=<containerID>
 
 Alternatively, you can specify the container's name instead of its ID:
          
-         cloudflared tunnel diag --diag-container-id=<containerName>
+         cloudflared tunnel diag --metrics localhost:20241 --diag-container-id=<containerName>
+
+If you forwarded a different local port in Step 2, replace `20241` with that port.
 
 Running the diagnostic command with the container ID allows `cloudflared` to collect information from the Docker environment such as logs and container details.
 

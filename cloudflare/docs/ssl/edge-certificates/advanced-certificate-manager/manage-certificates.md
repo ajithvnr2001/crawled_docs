@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ssl/edge-certificates/advanced-certificate-manager/manage-certificates/
 title: Manage advanced certificates \u00b7 Cloudflare SSL/TLS docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:15:39.096987+00:00
+fetched_at: 2026-12-04T02:58:53.647683+00:00
 ---
 
 # Manage advanced certificates · Cloudflare SSL/TLS docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:15:39.096987+00:00
 
 # Manage advanced certificates
 
-Last updated Apr 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ssl/edge-certificates/advanced-certificate-manager/manage-certificates/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCreate a certificateDelete a certificateRestart validationRestrict cipher suitesPerform domain control validation (DCV)Set up alertsAdvanced certificate renewal
 
@@ -79,11 +79,22 @@ To delete an advanced certificate in the dashboard:
 
 To delete a certificate using the API, send a [DELETE request](https://developers.cloudflare.com/api/resources/ssl/subresources/certificate_packs/methods/delete/) to the Cloudflare API.
 
+Certificate revocation
+
+Deleting a certificate removes it from Cloudflare's network immediately. Cloudflare does not automatically submit a revocation request to the CA. Because the certificate is not revoked, it does not appear in the CA's CRL. Where the CA runs an OCSP responder, it reports the certificate as good until it expires. If you need explicit CA revocation, contact [Cloudflare Support ↗︎](https://support.cloudflare.com).
+
 * * *
 
 ## Restart validation
 
-To restart validation for a certificate in a `validation_timed_out` status, send a [PATCH request](https://developers.cloudflare.com/api/resources/ssl/subresources/certificate_packs/methods/edit/) to the API.
+The Cloudflare dashboard does not have a **Retry** or **Re-validate** button for Advanced Certificate Manager certificates. Use the API depending on your certificate's status:
+
+  * **Pending Validation** — The certificate is waiting for DCV to complete. Use the [Edit SSL Certificate Pack Validation Method](https://developers.cloudflare.com/api/resources/ssl/subresources/verification/methods/edit/) endpoint with the same `validation_method` currently in use. Refer to [Request another DCV attempt](https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/troubleshooting/#request-another-dcv-attempt) for full instructions.
+
+  * **Validation timed out** — Send a [PATCH request](https://developers.cloudflare.com/api/resources/ssl/subresources/certificate_packs/methods/edit/) to the API to restart validation.
+
+
+
 
 * * *
 

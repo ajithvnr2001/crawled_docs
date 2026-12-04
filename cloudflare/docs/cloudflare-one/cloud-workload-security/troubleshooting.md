@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/troubleshooting/
 title: Troubleshooting \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-11T09:01:00.924548+00:00
+fetched_at: 2026-12-04T02:58:56.119714+00:00
 ---
 
 # Troubleshooting · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-11T09:01:00.924548+00:00
 
 # Troubleshooting
 
-Last updated Nov 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewProxy does not start Symptoms Possible causes and solutions Verify the fixProxy cannot load the deployment Symptoms Possible causes and solutions Verify the fixClient connections or certificate verification fail Symptoms Possible causes and solutions Verify the fixRequests expected to be blocked succeed Symptoms Possible causes and solutions Verify the fixRequests receive an unexpected 403 Symptoms Possible causes and solutions Verify the fixSaved changes do not affect requests Symptoms Possible causes and solutions Verify the fixRequests receive an Action Mapper 503 Symptoms Possible causes and solutions Verify the fixRequests receive 421 Misdirected Request Symptoms Possible causes and solutions Verify the fixDashboard resources cannot be loaded or saved Symptoms Possible causes and solutions Verify the fixRead proxy logsHow do I contact support? Collect proxy details
 
@@ -340,6 +340,8 @@ Confirm that the resource saves and reloads successfully. For a policy change, a
 ## Read proxy logs
 
 The configuration in Get started uses JSON logging at `INFO`. Read records from the proxy process that handled the request. Use the timestamp and `cws.request_id`, when present, to relate records.
+
+If you run the systemd service from the `cws-proxy` package, version 0.2.0 or later, read records from `/var/log/cws-proxy/cws-proxy.log`. Refer to [Package service logs](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/configuration/#package-service-logs).
 
 For evaluated HTTP requests, inspect these events and fields:
 

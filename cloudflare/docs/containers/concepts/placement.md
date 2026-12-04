@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/containers/concepts/placement/
 title: Placement \u00b7 Cloudflare Containers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-24T12:11:03.245377+00:00
+fetched_at: 2026-12-04T02:58:48.926038+00:00
 ---
 
 # Placement · Cloudflare Containers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-24T12:11:03.245377+00:00
 
 # Placement
 
-Last updated Nov 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPlacement and routingJurisdictionPlacement constraints for the default policy Regional constraints Jurisdictional constraints Configure placement
 
@@ -44,7 +44,7 @@ For Data Localization Suite support, refer to [Product compatibility](https://de
 
 ## Placement constraints for the default policy
 
-Applications that use the [`default` scheduling policy](https://developers.cloudflare.com/containers/configuration/scheduling-policy/#use-the-default-scheduling-policy) can set application-level placement constraints in their Wrangler configuration.
+Applications that use the [`default` scheduling policy](https://developers.cloudflare.com/containers/configuration/scheduling-policy/#use-the-default-scheduling-policy) can set application-level placement constraints in `cloudflare.config.ts` or Wrangler configuration.
 
 ### Regional constraints
 
@@ -78,7 +78,44 @@ When you specify both `jurisdiction` and `regions`, the regions must be valid fo
 
 ### Configure placement
 
-Set placement constraints in your Wrangler configuration:
+Set placement constraints in your Worker configuration:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { defineConfig, defineContainer, exports } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    const myContainer = defineContainer({
+      name: "my-container",
+      image: { reference: "docker.io/my-org/my-image:latest" },
+      constraints: {
+      	regions: ["ENAM", "WNAM"],
+      	jurisdiction: "fedramp",
+      },
+    });
+    
+    export default defineConfig({
+      worker: {
+      	name: "my-container-worker",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-04",
+      	exports: {
+      		MyContainer: exports.durableObject({
+      			storage: "sqlite",
+      			container: myContainer,
+      		}),
+      	},
+      },
+      containers: [myContainer],
+    });
+
+Wrangler
     
     
     {

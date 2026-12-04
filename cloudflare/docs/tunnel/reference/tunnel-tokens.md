@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/tunnel/reference/tunnel-tokens/
 title: Tunnel tokens \u00b7 Cloudflare Docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:16:05.835664+00:00
+fetched_at: 2026-12-04T02:58:50.930808+00:00
 ---
 
 # Tunnel tokens · Cloudflare Docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:16:05.835664+00:00
 
 # Tunnel tokens
 
-Last updated Sep 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/tunnel/reference/tunnel-tokens/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewGet the tokenRotate a token
 
@@ -33,12 +33,17 @@ To get the token for a remotely-managed tunnel:
 [ Go to **Tunnels** ↗ ](https://dash.cloudflare.com/?to=/:account/tunnels)
   2. Select your tunnel.
 
-  3. Select **Add a replica**.
+  3. On the **Overview** tab, go to the **Tunnel token** card. The token is masked by default.
 
-  4. Copy the `cloudflared` installation command into a text editor (do not run the command). The token is the `eyJ...` string.
+  4. Copy the token. You can also reveal it to view the `eyJ...` string.
 
 
 
+    
+    
+    cf tunnels token get <TUNNEL_ID> | jq -r '.'
+
+To find the tunnel ID, run `cf tunnels list --tun-types cfd_tunnel --is-deleted false`.
 
 Required API token permissions
 
@@ -64,9 +69,11 @@ Rotate tokens regularly to reduce the risk of compromise. For tunnels with multi
 [ Go to **Tunnels** ↗ ](https://dash.cloudflare.com/?to=/:account/tunnels)
   2. Select your tunnel.
 
-  3. Select **Rotate token**. After rotating the token, `cloudflared` cannot establish new connections with the old token. Existing connectors remain active until restarted.
+  3. On the **Overview** tab, in the **Tunnel token** card, select **Rotate token**.
 
-  4. Select **Add replica** and copy the new `cloudflared` installation command.
+  4. Select **Rotate token** to confirm, then copy the new token from the dialog.
+
+After rotating the token, `cloudflared` cannot establish new connections with the old token. Replicas that are already connected stay active until they restart or are disconnected.
 
   5. On each replica, reinstall the `cloudflared` service using the new token:
          
@@ -78,7 +85,42 @@ Rotate tokens regularly to reduce the risk of compromise. For tunnels with multi
 
 Rotate a compromised token
 
-If your tunnel token is compromised, immediately rotate the token, then force-disconnect all existing connections:
+If your tunnel token is compromised, rotate the token and disconnect every replica at the same time. Traffic through the tunnel stops until you reinstall your replicas with the new token.
+
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Networking** > **Tunnels**.
+
+[ Go to **Tunnels** ↗ ](https://dash.cloudflare.com/?to=/:account/tunnels)
+  2. Select your tunnel.
+
+  3. On the **Overview** tab, in the **Tunnel token** card, select **Rotate token**.
+
+  4. Select **Also disconnect existing replicas** , then select **Rotate token** to confirm.
+
+  5. Copy the new token from the dialog, and reinstall the `cloudflared` service on all replicas using the new token.
+
+
+
+
+To do the same with the Cloudflare CLI or the API:
+
+  1. Rotate the token by setting a new tunnel secret:
+         
+         cf tunnels edit <TUNNEL_ID> --tunnel-secret "$(openssl rand -base64 32)"
+
+  2. Disconnect every replica:
+         
+         cf tunnels connections cleanup <TUNNEL_ID>
+
+To disconnect a single replica, add `--client-id <CONNECTOR_ID>`.
+
+  3. Get the new token, and reinstall the `cloudflared` service on all replicas using the new token:
+         
+         cf tunnels token get <TUNNEL_ID> | jq -r '.'
+
+
+
+
+[Rotate the token](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/remote-tunnel-permissions/#rotate-a-token-without-service-disruption), then disconnect every replica:
 
 Required API token permissions
 
@@ -95,7 +137,7 @@ Clean up Cloudflare Tunnel connectionsbash
     	--request DELETE \
     	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
 
-Then reinstall the `cloudflared` service on all replicas using the new token.
+To disconnect replicas without rotating the token, refer to [Disconnect replicas](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/remote-tunnel-permissions/#disconnect-replicas).
 
 [PreviousOrigin parameters](https://developers.cloudflare.com/tunnel/reference/origin-parameters/)[NextObservability](https://developers.cloudflare.com/tunnel/observability/)
 

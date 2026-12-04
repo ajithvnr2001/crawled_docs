@@ -1,24 +1,24 @@
 ---
 url: https://developers.cloudflare.com/pages/how-to/redirect-to-custom-domain/
-title: Redirecting *.pages.dev to a Custom Domain \u00b7 Cloudflare Pages docs
+title: Redirect *.pages.dev to a custom domain \u00b7 Cloudflare Pages docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T09:57:35.653612+00:00
+fetched_at: 2026-12-04T02:58:43.409009+00:00
 ---
 
-# Redirecting *.pages.dev to a Custom Domain · Cloudflare Pages docs
+# Redirect *.pages.dev to a custom domain · Cloudflare Pages docs
 
 > Source: https://developers.cloudflare.com/pages/how-to/redirect-to-custom-domain/
 
   1. [Home](https://developers.cloudflare.com/)
   2. /[Pages](https://developers.cloudflare.com/pages/)
   3. /How to
-  4. /Redirecting *.pages.dev to a Custom Domain
+  4. /Redirect *.pages.dev to a custom domain
 
 
 
-# Redirecting *.pages.dev to a Custom Domain
+# Redirect *.pages.dev to a custom domain
 
-Last updated Nov 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSetupRelated resources
 
@@ -40,7 +40,7 @@ To redirect a `<project>.pages.dev` subdomain to your custom domain:
   4. In the Cloudflare dashboard, go to the **Bulk Redirects** page.
 
 [ Go to **Bulk redirects** ↗ ](https://dash.cloudflare.com/?to=/:account/bulk-redirects)
-  5. [Create a bulk redirect list](https://developers.cloudflare.com/rules/url-forwarding/bulk-redirects/create-dashboard/#1-create-a-bulk-redirect-list) modeled after the following (replacing the values as appropriate):
+  5. [Create a Bulk Redirect List](https://developers.cloudflare.com/rules/url-forwarding/bulk-redirects/create-dashboard/#1-create-a-bulk-redirect-list) modeled after the following (replacing the values as appropriate):
 
 Source URL | Target URL | Status | Parameters  
 ---|---|---|---  
@@ -50,7 +50,7 @@ Source URL | Target URL | Status | Parameters
      * Preserve path suffix
      * Include subdomains  
   
-  6. [Create a bulk redirect rule](https://developers.cloudflare.com/rules/url-forwarding/bulk-redirects/create-dashboard/#2-create-a-bulk-redirect-rule) using the list you just created.
+  6. [Create a Bulk Redirect Rule](https://developers.cloudflare.com/rules/url-forwarding/bulk-redirects/create-dashboard/#2-create-a-bulk-redirect-rule) using the list you just created.
 
 
 
@@ -64,7 +64,7 @@ To test that your redirect worked, go to your `<project>.pages.dev` domain. If t
 
 
 
-[PreviousPreview Local Projects with Cloudflare Tunnel](https://developers.cloudflare.com/pages/how-to/preview-with-cloudflare-tunnel/)[NextRedirecting www to domain apex](https://developers.cloudflare.com/pages/how-to/www-redirect/)
+[PreviousPreview local projects with Cloudflare Tunnel](https://developers.cloudflare.com/pages/how-to/preview-with-cloudflare-tunnel/)[NextRedirect www to domain apex](https://developers.cloudflare.com/pages/how-to/www-redirect/)
 
 Was this helpful?
 

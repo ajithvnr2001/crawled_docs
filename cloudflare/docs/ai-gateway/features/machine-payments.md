@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/features/machine-payments/
 title: Machine Payments (x402) \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:04:30.077859+00:00
+fetched_at: 2026-12-04T02:58:53.146671+00:00
 ---
 
 # Machine Payments (x402) · Cloudflare AI Gateway docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:04:30.077859+00:00
 
 # Machine Payments (x402)
 
-Last updated Sep 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ai-gateway/features/machine-payments/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesEligible endpointsEligible modelsUse Machine Payments Transaction flow REST API
 
@@ -35,7 +35,7 @@ The `Payment-Method: x402` header tells Cloudflare to negotiate payment through 
 
 ## Eligible endpoints
 
-  * [POST /ai/run](https://developers.cloudflare.com/ai-gateway/usage/rest-api/#airun-universal-endpoint)
+  * [POST /ai/run](https://developers.cloudflare.com/ai-gateway/usage/rest-api/#airun--universal-endpoint)
 
 
 

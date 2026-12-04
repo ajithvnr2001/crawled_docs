@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/
 title: Multi-provider routing \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T00:04:52.066906+00:00
+fetched_at: 2026-12-04T02:58:49.650532+00:00
 ---
 
 # Multi-provider routing · Cloudflare AI Gateway docs
@@ -22,13 +22,13 @@ fetched_at: 2026-12-03T00:04:52.066906+00:00
 
 # Multi-provider routing
 
-Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow multi-provider routing worksTurn on multi-provider routingChoose providers for a request ExampleCheck which provider served a request
 
 Many models are served by more than one provider. For example, Anthropic Claude models are available from Anthropic and from Google Vertex AI. With multi-provider routing, AI Gateway can send a request for a model to any provider that serves it. If one provider fails or is unhealthy, AI Gateway can use another.
 
-To find the providers that serve a model, open the model in the [model catalog ↗︎](https://dash.cloudflare.com/?to=/:account/ai/models) in the Cloudflare dashboard.
+To find the providers that serve a model, open the model in the [AI model catalog](https://developers.cloudflare.com/ai/models/). The **Providers** section lists each provider, its ID, and its prices.
 
 ## How multi-provider routing works
 
@@ -79,7 +79,7 @@ Header | Value | Effect
 `cf-aig-provider-order` | A comma-separated list of provider IDs, such as `groq,workers-ai` | Try these providers first, in this order. List each provider once.  
 `cf-aig-provider-sort` | `price` | Order the providers that `cf-aig-provider-order` does not list by their input and output token price, lowest first. Providers without a price keep their default order.  
   
-For provider IDs, use the provider slugs shown for the model in the [model catalog ↗︎](https://dash.cloudflare.com/?to=/:account/ai/models) in the Cloudflare dashboard.
+For provider IDs, use the IDs in the **Providers** section of the model's page in the [AI model catalog](https://developers.cloudflare.com/ai/models/).
 
 The provider order (`cf-aig-provider-order`) is a preference:
 

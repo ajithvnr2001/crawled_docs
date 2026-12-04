@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-vpc/configuration/vpc-services/
 title: VPC Services \u00b7 Cloudflare Workers VPC
 method: scrapling+scrapegraph
-fetched_at: 2026-11-27T10:39:59.885444+00:00
+fetched_at: 2026-12-04T02:58:52.361842+00:00
 ---
 
 # VPC Services · Cloudflare Workers VPC
@@ -18,9 +18,9 @@ fetched_at: 2026-11-27T10:39:59.885444+00:00
 
 # VPC Services
 
-Last updated Nov 26, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewVPC Service configuration HTTP services TCP services Supported TLS certificates TLS certificate verification modeCustom CA and client certificates Upload certificates Attach certificates to a VPC Service Rotate or remove certificatesConfiguration examples HTTP service with IP addresses HTTP service with hostname TCP service (for example, PostgreSQL) Service with TLS certificate verification Service with a custom CA and client certificateWorkers binding configurationRequired rolesNext steps
+OverviewVPC Service configuration HTTP services TCP services Supported TLS certificates TLS certificate verification modeCustom CA and client certificates Upload certificates Attach certificates to a VPC Service Rotate or remove certificatesConfiguration examples HTTP service with IP addresses HTTP service with hostname TCP service (for example, PostgreSQL) Service with TLS certificate verification Service with a custom CA and client certificateManage VPC Services with the Cloudflare CLIWorkers binding configurationRequired rolesNext steps
 
 VPC Services are the core building block of Workers VPC. They represent specific resources in your private network that Workers can access through Cloudflare Tunnel.
 
@@ -109,7 +109,7 @@ Private services often use certificates issued by a private certificate authorit
 
 You can configure a custom CA, a client certificate, or both. For `http` services, these settings apply to connections that use the `https` scheme, not plaintext HTTP. For `tcp` services, they apply to the TLS connection to your service, including PostgreSQL databases used with [Hyperdrive](https://developers.cloudflare.com/hyperdrive/configuration/connect-to-private-database-vpc/).
 
-You can configure custom CA and client certificates in the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/?to=/:account/workers/vpc), with Wrangler, the [API](https://developers.cloudflare.com/api/resources/connectivity/subresources/directory/subresources/services/), or [Terraform](https://developers.cloudflare.com/workers-vpc/configuration/vpc-services/terraform/#custom-ca-and-client-certificates).
+You can configure custom CA and client certificates in the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/?to=/:account/workers/vpc), with the [Cloudflare CLI](https://developers.cloudflare.com/cf/), Wrangler, the [API](https://developers.cloudflare.com/api/resources/connectivity/subresources/directory/subresources/services/), or [Terraform](https://developers.cloudflare.com/workers-vpc/configuration/vpc-services/terraform/#custom-ca-and-client-certificates).
 
 ### Upload certificates
 
@@ -130,9 +130,17 @@ You can upload certificates without leaving the VPC Service form, when you creat
 
 
 
-The dashboard uploads the certificate to your account and selects it in the VPC Service form. Certificates uploaded with Wrangler or the API also appear in the **Custom certificate authority** and **Client certificate** lists.
+The dashboard uploads the certificate to your account and selects it in the VPC Service form. Certificates uploaded with the Cloudflare CLI, Wrangler, or the API also appear in the **Custom certificate authority** and **Client certificate** lists.
 
 If you do not have permission to upload certificates, the dashboard shows a link to these instructions instead of the upload buttons. You can still select certificates that are already uploaded to the account.
+
+Upload the CA certificate with `--ca true`, and the client certificate and its private key with `--ca false`:
+    
+    
+    cf ssl mtls-certificates create --name private-ca --ca true --certificates @./ca.pem
+    cf ssl mtls-certificates create --name private-client --ca false --certificates @./client.pem --private-key @./client-key.pem
+
+Each command returns the uploaded certificate as JSON. Use its `id` as the certificate ID.
     
     
     npx wrangler cert upload certificate-authority --ca-cert ./ca.pem --name private-ca
@@ -222,6 +230,17 @@ To add or change certificates on an existing VPC Service:
 The **TLS settings** section shows the verification mode and the names of the certificates attached to the service.
     
     
+    cf workers-vpc services create \
+      --name private-api \
+      --type http \
+      --https-port 443 \
+      --host-hostname api.internal.example \
+      --host-resolver-network-tunnel-id <TUNNEL_ID> \
+      --tls-settings-certificate-authority <CA_CERTIFICATE_ID> \
+      --tls-settings-client-certificate <CLIENT_CERTIFICATE_ID> \
+      --tls-settings-cert-verification-mode verify_full
+    
+    
     npx wrangler vpc service create private-api \
       --type http \
       --https-port 443 \
@@ -230,6 +249,12 @@ The **TLS settings** section shows the verification mode and the names of the ce
       --certificate-authority <CA_CERTIFICATE_ID> \
       --client-certificate <CLIENT_CERTIFICATE_ID> \
       --cert-verification-mode verify_full
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Connectivity Directory Admin`
 
 Create Workers VPC connectivity servicebash
     
@@ -290,6 +315,23 @@ Updating a VPC Service replaces its complete configuration, including TLS settin
 For example, to rotate the client certificate while keeping the custom CA:
     
     
+    cf workers-vpc services update <SERVICE_ID> \
+      --name private-api \
+      --type http \
+      --https-port 443 \
+      --host-hostname api.internal.example \
+      --host-resolver-network-tunnel-id <TUNNEL_ID> \
+      --tls-settings-certificate-authority <CA_CERTIFICATE_ID> \
+      --tls-settings-client-certificate <NEW_CLIENT_CERTIFICATE_ID> \
+      --tls-settings-cert-verification-mode verify_full
+
+To check the current configuration before you update it, run `cf workers-vpc services get <SERVICE_ID>`.
+
+Updating a VPC Service replaces its complete configuration, including TLS settings. Include every TLS setting the service should keep. Certificate references and the verification mode that you omit are cleared, and an update without TLS settings returns the service to the default verification (`verify_full` with publicly trusted CAs and Cloudflare Origin CA).
+
+For example, to rotate the client certificate while keeping the custom CA:
+    
+    
     npx wrangler vpc service update <SERVICE_ID> \
       --name private-api \
       --type http \
@@ -302,7 +344,7 @@ For example, to rotate the client certificate while keeping the custom CA:
 
 Updating a VPC Service with the [API](https://developers.cloudflare.com/api/resources/connectivity/subresources/directory/subresources/services/) replaces its complete configuration, including TLS settings. Send the complete `tls_settings` object, including the certificate IDs and verification mode the service should keep. Certificate references and the verification mode that you omit are cleared, and an update without `tls_settings` returns the service to the default verification (`verify_full` with publicly trusted CAs and Cloudflare Origin CA).
 
-Removing a certificate reference from a VPC Service, or deleting the VPC Service, does not delete the uploaded certificate. To delete it, use `wrangler cert delete` or the [Delete mTLS certificate endpoint](https://developers.cloudflare.com/api/resources/mtls_certificates/methods/delete/).
+Removing a certificate reference from a VPC Service, or deleting the VPC Service, does not delete the uploaded certificate. To delete it, use `cf ssl mtls-certificates delete <CERTIFICATE_ID>`, `wrangler cert delete`, or the [Delete mTLS certificate endpoint](https://developers.cloudflare.com/api/resources/mtls_certificates/methods/delete/).
 
 If a certificate does not match your origin, the connection fails instead of falling back to weaker verification, and `fetch()` throws an exception that includes the reason, for example `CERTIFICATE_VERIFY_FAILED`. Refer to [Troubleshooting](https://developers.cloudflare.com/workers-vpc/reference/troubleshooting/) for TLS errors.
 
@@ -422,6 +464,34 @@ The following example creates a TCP service for a PostgreSQL database that prese
     		"cert_verification_mode": "verify_full", // Required when a certificate is set
     	},
     }
+
+## Manage VPC Services with the Cloudflare CLI
+
+The [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/) can create, inspect, update, and delete VPC Services. To install `cf` and sign in, refer to [Install and sign in](https://developers.cloudflare.com/cf/get-started/). Your account needs one of the required roles.
+
+Command | Description  
+---|---  
+`cf workers-vpc services list` | Lists the VPC Services in your account. Filter by service type with `--type http` or `--type tcp`.  
+`cf workers-vpc services get <SERVICE_ID>` | Gets the configuration of a VPC Service.  
+`cf workers-vpc services create` | Creates a VPC Service. Returns the service as JSON, with its ID in the `id` field.  
+`cf workers-vpc services update <SERVICE_ID>` | Replaces the complete configuration of a VPC Service. Include every setting the service should keep.  
+`cf workers-vpc services delete <SERVICE_ID>` | Deletes a VPC Service. Worker bindings that reference the service stop working. Add `--force` to skip the confirmation prompt.  
+  
+`create` and `update` accept the following options:
+
+Option | Description  
+---|---  
+`--name` | The name of the VPC Service.  
+`--type` | `http` or `tcp`.  
+`--http-port`, `--https-port` | The ports of an `http` service.  
+`--tcp-port`, `--app-protocol` | The port and application protocol (`postgresql` or `mysql`) of a `tcp` service.  
+`--host-ipv4`, `--host-ipv6`, `--host-network-tunnel-id` | The IP addresses of the service, and the tunnel that reaches them.  
+`--host-hostname`, `--host-resolver-network-tunnel-id` | The hostname of the service, and the tunnel that resolves and reaches it.  
+`--host-resolver-network-resolver-ips` | Optional DNS resolver IPs for a hostname.  
+`--tls-settings-cert-verification-mode` | `verify_full`, `verify_ca`, or `disabled`. Refer to TLS certificate verification mode.  
+`--tls-settings-certificate-authority`, `--tls-settings-client-certificate` | Certificate IDs for a custom CA and client certificate.  
+  
+To set the whole configuration from a JSON file, pass `--body @service.json`. The file uses the same format as the configuration examples. To preview a request without sending it, add `--dry-run`.
 
 ## Workers binding configuration
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/bots/account-abuse-protection/
 title: Account Abuse Protection (Early Access) \u00b7 Cloudflare bot solutions docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-05T09:11:08.151075+00:00
+fetched_at: 2026-12-04T02:58:45.217310+00:00
 ---
 
 # Account Abuse Protection (Early Access) · Cloudflare bot solutions docs
@@ -17,7 +17,7 @@ fetched_at: 2026-11-05T09:11:08.151075+00:00
 
 # Account Abuse Protection (Early Access)
 
-Last updated Nov 5, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAvailabilityConcepts User ID AI assistants Ephemeral IDs Account takeover detectionsGet started PrerequisitesAnalytics dashboard Population overview Individual account overview Respond to an account Security AnalyticsDetections Bulk account creation Account creation Suspicious emailsMitigations Security Rules Other rules LogpushTroubleshooting Account Abuse Protection is not visible The dashboard has no data Events appear, but accounts do not Login outcomes are incorrect Personally identifiable information is hidden Leaked credential results show Not checked
 
@@ -102,9 +102,11 @@ AI assistant visibility covers login and sign up events only. Requests from assi
 
 ### Ephemeral IDs
 
-Customers using Cloudflare [Turnstile](https://developers.cloudflare.com/turnstile/) can utilize ephemeral IDs for Fraud detection.
+Account Abuse Protection estimates **Unique devices** from the distinct Ephemeral IDs observed on login and sign-up events. [Managed Challenges](https://developers.cloudflare.com/cloudflare-challenges/challenge-types/challenge-pages/#managed-challenges) can contribute to this count with or without an embedded Turnstile widget.
 
-Refer to [Fraud detection with ephemeral IDs](https://developers.cloudflare.com/turnstile/tutorials/fraud-detection-with-ephemeral-ids/) for more information.
+When an event has an Ephemeral ID, you can export it as `EphemeralID` through [Account Abuse Protection Events Logpush](https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/zone/account_abuse_protection_events/#ephemeralid). You can also query `ephemeralId` in `userProfilesRawEventsGroups` through the [GraphQL Analytics API](https://developers.cloudflare.com/analytics/graphql-api/).
+
+For a Turnstile integration that uses Ephemeral IDs, refer to [Fraud detection with Ephemeral IDs](https://developers.cloudflare.com/turnstile/tutorials/fraud-detection-with-ephemeral-ids/).
 
 ### Account takeover detections
 

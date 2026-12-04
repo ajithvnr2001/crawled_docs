@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/pages/functions/metrics/
 title: Metrics \u00b7 Cloudflare Pages docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:32.793367+00:00
+fetched_at: 2026-12-04T02:58:45.076169+00:00
 ---
 
 # Metrics · Cloudflare Pages docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:12:32.793367+00:00
 
 # Metrics
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/pages/functions/metrics/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewFunctions metrics Requests Invocation statuses CPU time per execution Duration per execution Metrics retention
 
@@ -50,10 +50,10 @@ There are three metrics that can help you understand the health of your Function
 
 In **Functions metrics** , you can see historical request counts broken down into total requests, successful requests and errored requests. Information on subrequests is available by selecting **Subrequests**.
 
-  * **Total** : All incoming requests registered by a Function. Requests blocked by [Web Application Firewall (WAF) ↗︎](https://www.cloudflare.com/waf/) or other security features will not count.
+  * **Total** : All incoming requests registered by a Function. Requests blocked by [Web Application Firewall (WAF)](https://developers.cloudflare.com/waf/) or other security features will not count.
   * **Success** : Requests that returned a `Success` or `Client Disconnected` invocation status.
-  * **Errors** : Requests that returned a `Script Threw Exception`, `Exceeded Resources`, or `Internal Error` invocation status
-  * **Subrequests** : Requests triggered by calling `fetch` from within a Function. When your Function fetches a static asset, it will count as a subrequest. A subrequest that throws an uncaught error will not be counted.
+  * **Errors** : Requests that returned a `Script Threw Exception`, `Exceeded Resources`, or `Internal Error` invocation status.
+  * **Subrequests** : Requests triggered by calling `fetch` from within a Function. When your Function fetches a static asset, it counts as a subrequest. A subrequest that throws an uncaught error will not be counted.
 
 
 
@@ -63,20 +63,20 @@ Request traffic data may display a drop off near the last few minutes displayed 
 
 Function invocation statuses indicate whether a Function executed successfully or failed to generate a response in the Workers runtime. Invocation statuses differ from HTTP status codes. In some cases, a Function invocation succeeds but does not generate a successful HTTP status because of another error encountered outside of the Workers runtime. Some invocation statuses result in a Workers error code being returned to the client.
 
-Invocation status | Definition | Workers error code | Graph QL field  
+Invocation status | Definition | Workers error code | GraphQL field  
 ---|---|---|---  
 Success | Worker script executed successfully |  | success  
 Client disconnected | HTTP client disconnected before the request completed |  | clientDisconnected  
 Script threw exception | Worker script threw an unhandled JavaScript exception | 1101 | scriptThrewException  
-Exceeded resources^1 | Worker script exceeded runtime limits | 1102, 1027 | exceededResources  
-Internal error^2 | Workers runtime encountered an error |  | internalError  
+Exceeded resources (1) | Worker script exceeded runtime limits | 1102, 1027 | exceededResources  
+Internal error (2) | Workers runtime encountered an error |  | internalError  
   
-  1. The Exceeded Resources status may appear when the Worker exceeds a [runtime limit](https://developers.cloudflare.com/workers/platform/limits/#request-and-response-limits). The most common cause is excessive CPU time, but is also caused by a script exceeding startup time or free tier limits.
-  2. The Internal Error status may appear when the Workers runtime fails to process a request due to an internal failure in our system. These errors are not caused by any issue with the Function code nor any resource limit. While requests with Internal Error status are rare, some may appear during normal operation. These requests are not counted towards usage for billing purposes. If you notice an elevated rate of requests with Internal Error status, review [www.cloudflarestatus.com ↗︎](http://www.cloudflarestatus.com).
+  1. The Exceeded Resources status may appear when the Worker exceeds a [runtime limit](https://developers.cloudflare.com/workers/platform/limits/#request-and-response-limits). The most common cause is excessive CPU time, but it can also be caused by a script exceeding startup time or free tier limits.
+  2. The Internal Error status may appear when the Workers runtime fails to process a request due to an internal failure in our system. These errors are not caused by any issue with the Function code or any resource limit. While requests with Internal Error status are rare, some may appear during normal operation. These requests are not counted toward usage for billing purposes. If you notice an elevated rate of requests with Internal Error status, review [cloudflarestatus.com ↗︎](https://www.cloudflarestatus.com/).
 
 
 
-To further investigate exceptions, refer to [Debugging and Logging](https://developers.cloudflare.com/pages/functions/debugging-and-logging)
+To further investigate exceptions, refer to [Debugging and Logging](https://developers.cloudflare.com/pages/functions/debugging-and-logging/).
 
 ### CPU time per execution
 
@@ -88,9 +88,7 @@ In some cases, higher quantiles may appear to exceed [CPU time limits](https://d
 
 The **Duration** chart underneath **Median CPU time** in the **Functions metrics** dashboard shows historical [duration](https://developers.cloudflare.com/workers/platform/limits/#duration) per Function execution. The data is broken down into relevant quantiles, similar to the CPU time chart.
 
-Understanding duration on your Function is useful when you are intending to do a significant amount of computation on the Function itself. This is because you may have to use the Standard or Unbound usage model which allows up to 30 seconds of CPU time.
-
-Workers on the [Bundled Usage Model](https://developers.cloudflare.com/workers/platform/pricing/#workers) may have high durations, even with a 50 ms CPU time limit, if they are running many network-bound operations like fetch requests and waiting on responses.
+Understanding duration on your Function is useful when your Function performs significant computation or waits on multiple network-bound operations (such as `fetch` requests). Even with low CPU time, a Function waiting on external network responses can have a high wall-clock duration. Refer to [Workers Limits](https://developers.cloudflare.com/workers/platform/limits/#cpu-time) and [Workers Pricing](https://developers.cloudflare.com/workers/platform/pricing/#workers) for details on CPU time and billing under the Standard usage model.
 
 ### Metrics retention
 

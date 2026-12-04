@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/pages/functions/plugins/hcaptcha/
 title: hCaptcha \u00b7 Cloudflare Pages docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:33.458245+00:00
+fetched_at: 2026-12-04T02:58:44.670814+00:00
 ---
 
 # hCaptcha · Cloudflare Pages docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:12:33.458245+00:00
 
 # hCaptcha
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/pages/functions/plugins/hcaptcha/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewInstallationUsage
 
@@ -49,11 +49,19 @@ npmyarnpnpmbun
     
     import hCaptchaPlugin from "@cloudflare/pages-plugin-hcaptcha";
     
-    export const onRequestPost: PagesFunction[] = [
-    	hCaptchaPlugin({
-    		secret: "0x0000000000000000000000000000000000000000",
-    		sitekey: "10000000-ffff-ffff-ffff-000000000001",
-    	}),
+    interface Env {
+    	HCAPTCHA_SECRET: string;
+    	HCAPTCHA_SITEKEY: string;
+    }
+    
+    export const onRequestPost: PagesFunction<Env>[] = [
+    	(context) =>
+    		hCaptchaPlugin({
+    			// Store your production secret key as an encrypted Pages secret
+    			// and your matching sitekey as an environment variable.
+    			secret: context.env.HCAPTCHA_SECRET,
+    			sitekey: context.env.HCAPTCHA_SITEKEY,
+    		})(context),
     	async (context) => {
     		// Request has been validated as coming from a human
     
@@ -67,9 +75,9 @@ npmyarnpnpmbun
 
 This Plugin only exposes a single route. It will be available wherever it is mounted. In the above example, because it is mounted in `functions/register.ts`, it will validate requests to `/register`. The Plugin is mounted with a single object parameter with the following properties.
 
-[`secret` ↗︎](https://dashboard.hcaptcha.com/settings) (mandatory) and [`sitekey` ↗︎](https://dashboard.hcaptcha.com/sites) (optional) can both be found in your hCaptcha dashboard.
+[`secret` ↗︎](https://dashboard.hcaptcha.com/settings) (mandatory) and [`sitekey` ↗︎](https://dashboard.hcaptcha.com/sites) (optional) can both be found in your hCaptcha dashboard. Store `secret` as an encrypted [secret](https://developers.cloudflare.com/pages/functions/bindings/#secrets) in your Pages project.
 
-`response` and `remoteip` are optional strings. `response` the hCaptcha token to verify (defaults to extracting `h-captcha-response` from a `multipart/form-data` request). `remoteip` should be requester's IP address (defaults to the `CF-Connecting-IP` header of the request).
+`response` and `remoteip` are optional strings. `response` is the hCaptcha token to verify (defaults to extracting `h-captcha-response` from a `multipart/form-data` request). `remoteip` should be the requester's IP address (defaults to the `CF-Connecting-IP` header of the request).
 
 `onError` is an optional function which takes the Pages Function context object and returns a `Promise` of a `Response`. By default, it will return a human-readable error `Response`.
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/containers/faq/
 title: Frequently Asked Questions \u00b7 Cloudflare Containers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-24T12:11:03.198644+00:00
+fetched_at: 2026-12-04T02:58:47.318882+00:00
 ---
 
 # Frequently Asked Questions · Cloudflare Containers docs
@@ -17,15 +17,39 @@ fetched_at: 2026-11-24T12:11:03.198644+00:00
 
 # Frequently Asked Questions
 
-Last updated Nov 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow do Container logs work?How are container instance locations selected?How do container updates and rollouts work?How do Workers Builds work with Containers?How does scaling work? Is built-in autoscaling for stateless applications available?Can a Container receive inbound TCP or gRPC traffic?What are cold starts? How fast are they?How do I use an existing container image?Is disk persistent? What happens to my disk when my container sleeps?What happens if I run out of memory?How long can instances run for? What happens when a host server is shut down?How can I pass secrets to my container?Can I run Docker inside a container (Docker-in-Docker)?How do I allow or disallow egress from my container?
 
 ## How do Container logs work?
 
-To get logs in the Dashboard, including live tailing of logs, turn on observability in your Wrangler config.
+To get logs in the Dashboard, including live tailing of logs, turn on observability in `cloudflare.config.ts` or your Wrangler config.
 
 You can turn it on at the Worker level, which applies to containers by default:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    worker: {
+    	name: "my-container-worker",
+    	entrypoint,
+    	// Set this to today's date
+    	compatibilityDate: "2026-12-04",
+    	observability: {
+    		enabled: true,
+    	},
+    },
+    });
+
+Wrangler
     
     
     {
@@ -39,6 +63,42 @@ You can turn it on at the Worker level, which applies to containers by default:
     enabled = true
 
 You can also configure observability per container:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { defineConfig, defineContainer, exports } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    const myContainer = defineContainer({
+    name: "my-container",
+    image: { dockerfile: "./Dockerfile" },
+    observability: {
+    	enabled: true,
+    },
+    });
+    
+    export default defineConfig({
+    worker: {
+    	name: "my-container-worker",
+    	entrypoint,
+    	// Set this to today's date
+    	compatibilityDate: "2026-12-04",
+    	exports: {
+    		MyContainer: exports.durableObject({
+    			storage: "sqlite",
+    			container: myContainer,
+    		}),
+    	},
+    },
+    containers: [myContainer],
+    });
+
+Wrangler
     
     
     {
@@ -77,11 +137,11 @@ While the container is running, requests through its Durable Object reach that s
 
 ## How do container updates and rollouts work?
 
-On `wrangler deploy`, the Worker goes live first. Container instances update with a gradual rollout by default. Refer to [Rollouts](https://developers.cloudflare.com/containers/configuration/rollouts/) for steps, grace periods, and modes. Refer to [Deploy Containers](https://developers.cloudflare.com/containers/guides/deploy/) to run a deploy.
+On `cf deploy` or `wrangler deploy`, the Worker goes live first. For the `default` scheduling policy, container instances update with a gradual rollout by default. Refer to [Rollouts](https://developers.cloudflare.com/containers/configuration/rollouts/) for steps, grace periods, and modes. Refer to [Deploy Containers](https://developers.cloudflare.com/containers/guides/deploy/) to run a deploy.
 
 ## How do Workers Builds work with Containers?
 
-On the production branch, Workers Builds should run `wrangler deploy` so images and container instances can update. Non-production Workers Builds defaults to `wrangler versions upload`, which does not update images. Containers Workers implement Durable Objects, so preview URLs are not generated for them. Refer to [Deploy Containers](https://developers.cloudflare.com/containers/guides/deploy/#before-production).
+On the production branch, Workers Builds should run `cf deploy` or `wrangler deploy` so images and container instances can update. Non-production Workers Builds defaults to `wrangler versions upload` (or `cf workers versions create` for `cf` projects), which does not apply Container applications or rollouts. Containers Workers implement Durable Objects, so preview URLs are not generated for them. Refer to [Deploy Containers](https://developers.cloudflare.com/containers/guides/deploy/#before-production).
 
 ## How does scaling work?
 
@@ -178,7 +238,7 @@ entrypoint.shsh
 
 Refer to [Handle outbound traffic](https://developers.cloudflare.com/containers/configuration/outbound-traffic/) for how to control outbound traffic and internet access.
 
-[PreviousWrangler Commands ↗︎](https://developers.cloudflare.com/workers/wrangler/commands/containers/)[NextLimits and Instance Types](https://developers.cloudflare.com/containers/platform/limits/)
+[PreviousCLI commands ↗︎](https://developers.cloudflare.com/workers/wrangler/commands/containers/)[NextLimits and Instance Types](https://developers.cloudflare.com/containers/platform/limits/)
 
 Was this helpful?
 

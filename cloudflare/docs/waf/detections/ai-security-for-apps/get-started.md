@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/waf/detections/ai-security-for-apps/get-started/
 title: Get started with AI Security for Apps \u00b7 Cloudflare Web Application Firewall (WAF) docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-25T10:59:50.576573+00:00
+fetched_at: 2026-12-04T02:58:55.433412+00:00
 ---
 
 # Get started with AI Security for Apps · Cloudflare Web Application Firewall (WAF) docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-25T10:59:50.576573+00:00
 
 # Get started with AI Security for Apps
 
-Last updated Nov 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview1\. Turn on AI Security for Apps2\. Review or add an LLM-related operation3\. Add cf-llm label to endpoint4\. (Optional) Configure custom prompt extraction5\. (Optional) Generate API traffic6\. Review labeled traffic and detection behavior7\. (Optional) Log prompts for matching rules8\. Mitigate harmful requests
 
@@ -161,7 +161,7 @@ The displayed logs now refer to incoming requests where personally identifiable 
 
 ## 7\. (Optional) Log prompts for matching rules
 
-To store prompt content for matching requests, configure [payload logging via API](https://developers.cloudflare.com/waf/payload-logging/configure-api/) at the account or zone level. Payload logging applies to any matching custom rule that uses a field with the `cf.llm.prompt` prefix.
+To store prompt content for matching requests, configure [payload logging](https://developers.cloudflare.com/waf/payload-logging/configuration/) at the account or zone level. Payload logging applies to any matching custom rule that uses a field with the `cf.llm.prompt` prefix.
 
 When AI Security for Apps extracts a prompt, payload logging stores the extracted prompt. If no prompt is extracted and analysis falls back to the full request body, payload logging stores the full request body.
 

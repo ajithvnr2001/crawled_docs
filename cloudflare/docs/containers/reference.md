@@ -1,20 +1,27 @@
 ---
 url: https://developers.cloudflare.com/containers/reference/
 title: Reference \u00b7 Cloudflare Containers docs
-method: crawl4ai+scrapegraph (scrapling: scrapling thin content (673 chars), fallback to crawl4ai)
-fetched_at: 2026-10-08T07:10:49.253406+00:00
+method: httpx+scrapegraph (scrapling: scrapling thin content (717 chars), fallback to crawl4ai | crawl4ai: BrowserType.launch: Target page, context or browser has been closed)
+fetched_at: 2026-12-04T02:58:58.209064+00:00
 ---
 
 # Reference · Cloudflare Containers docs
 
 > Source: https://developers.cloudflare.com/containers/reference/
 
-[Skip to content](https://developers.cloudflare.com/containers/reference/#main-content)
-> Documentation Index  
-> Fetch the complete documentation index at: https://developers.cloudflare.com/containers/llms.txt  
-> Use this file to discover all available pages before exploring further.
+  1. [Home](https://developers.cloudflare.com/)
+  2. /[Containers](https://developers.cloudflare.com/containers/)
+  3. /[Containers](https://developers.cloudflare.com/containers/)
+  4. /Reference
+
+
+
 # Reference
-Last updated Sep 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/containers/reference/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+
 Was this helpful?
+
 YesNo
-[![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
+
+[Edit page](https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/containers/reference/index.mdx)[Report issue](https://github.com/cloudflare/cloudflare-docs/issues/new/choose)

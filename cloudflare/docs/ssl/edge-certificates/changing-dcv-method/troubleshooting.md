@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/troubleshooting/
 title: Troubleshooting Domain Control Validation \u00b7 Cloudflare SSL/TLS docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:40.906480+00:00
+fetched_at: 2026-12-04T02:58:53.484536+00:00
 ---
 
 # Troubleshooting Domain Control Validation · Cloudflare SSL/TLS docs
@@ -22,9 +22,9 @@ fetched_at: 2026-10-13T08:48:40.906480+00:00
 
 # Troubleshooting
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewQuick checklistBlocked validation URLRedirectionDNS settings and records CAA records Stale or conflicting DCV recordsCertificate authority (CA) errors Rate limiting CAA records block issuance Multiple perspective validation errors DNS lookup errors Rejected identifier Internal errorsDCV token values changedValidation method changed to TXT HTTP DCV not available for your certificate HTTP DCV configured but falling back to TXT over time Certificate renewal falling back to TXT
+OverviewQuick checklistRequest another DCV attemptBlocked validation URLRedirectionDNS settings and records CAA records Stale or conflicting DCV recordsCertificate authority (CA) errors Rate limiting CAA records block issuance Multiple perspective validation errors DNS lookup errors Rejected identifier Internal errorsDCV token values changedValidation method changed to TXT HTTP DCV not available for your certificate HTTP DCV configured but falling back to TXT over time Certificate renewal falling back to TXT
 
 If your certificate is stuck in **Pending Validation** or failing to issue, the certificate authority (CA) may be unable to complete [domain control validation (DCV)](https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/dcv-flow/). This page helps you identify and resolve common DCV issues.
 
@@ -46,6 +46,33 @@ Use this checklist to identify common DCV issues:
 
 
 * * *
+
+## Request another DCV attempt
+
+The Cloudflare dashboard does not have a **Retry** or **Re-validate** button for edge certificates (Universal SSL and Advanced Certificate Manager). To request another DCV attempt — rather than waiting for the next scheduled retry — use the [Edit SSL Certificate Pack Validation Method](https://developers.cloudflare.com/api/resources/ssl/subresources/verification/methods/edit/) endpoint. Cloudflare may queue the attempt, so validation may not complete before the API call returns.
+
+Set `validation_method` to the same method your certificate is currently using (`http` or `txt`).
+    
+    
+    curl --request PATCH \
+      "https://api.cloudflare.com/client/v4/zones/{zone_id}/ssl/verification/{cert_pack_uuid}" \
+      --header "Authorization: Bearer <API_TOKEN>" \
+      --header "Content-Type: application/json" \
+      --data '{"validation_method":"txt"}'
+
+To find your certificate pack UUID and current validation method, use the [SSL Verification Details](https://developers.cloudflare.com/api/resources/ssl/subresources/verification/methods/get/) endpoint:
+    
+    
+    curl "https://api.cloudflare.com/client/v4/zones/{zone_id}/ssl/verification" \
+      --header "Authorization: Bearer <API_TOKEN>"
+
+Note
+
+For Cloudflare for SaaS custom hostnames, use the [Edit Custom Hostname](https://developers.cloudflare.com/api/resources/custom_hostnames/methods/edit/) endpoint instead. Refer to [Custom hostname certificate troubleshooting](https://developers.cloudflare.com/cloudflare-for-platforms/cloudflare-for-saas/security/certificate-management/issue-and-validate/validate-certificates/troubleshooting/).
+
+Tip
+
+To avoid managing DCV tokens and rechecks manually, consider [Delegated DCV](https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/methods/delegated-dcv/). Cloudflare handles token rotation and revalidation automatically.
 
 ## Blocked validation URL
 
@@ -131,7 +158,7 @@ To confirm, query the record from your authoritative nameservers:
     
     dig _acme-challenge.example.com TXT +short @<AUTHORITATIVE_NAMESERVER>
 
-Compare each value that `dig` returns with the tokens listed for your certificates that are pending validation (refer to [Get DCV values](https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/methods/txt/#get-dcv-values)). If a value matches none of them and you can find the record in your DNS settings (under **DNS** > **Records** , or at your external DNS provider), it is yours to remove. If a value matches none of them and you cannot find the record in your DNS settings, [contact Cloudflare Support](https://developers.cloudflare.com/support/contacting-cloudflare-support/) to have the stale records removed. After the records are removed, you can send a `PATCH` request to the [validation endpoint](https://developers.cloudflare.com/api/resources/ssl/subresources/verification/methods/edit/) using the same DCV method to trigger revalidation.
+Compare each value that `dig` returns with the tokens listed for your certificates that are pending validation (refer to [Get DCV values](https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/methods/txt/#get-dcv-values)). If a value matches none of them and you can find the record in your DNS settings (under **DNS** > **Records** , or at your external DNS provider), it is yours to remove. If a value matches none of them and you cannot find the record in your DNS settings, [contact Cloudflare Support](https://developers.cloudflare.com/support/contacting-cloudflare-support/) to have the stale records removed. After the records are removed, you can request another DCV attempt using the same DCV method.
 
 ## Certificate authority (CA) errors
 
@@ -220,7 +247,7 @@ SSL.com | 14 days
   
 In both cases — expiry and failure — the token value changes. If you are managing DCV manually, always retrieve the current token value via the [SSL Verification API](https://developers.cloudflare.com/api/resources/ssl/subresources/verification/methods/list/) immediately before placing or updating your DNS record. Do not reuse a previously noted token value.
 
-To trigger an immediate DCV recheck after placing your record — rather than waiting for Cloudflare's next scheduled attempt — use the [Edit SSL Certificate Pack Validation Method](https://developers.cloudflare.com/api/resources/ssl/subresources/verification/methods/edit/) endpoint, specifying the same `validation_method` you are currently using.
+To request another DCV attempt after placing your record — rather than waiting for Cloudflare's next scheduled attempt — use the [Edit SSL Certificate Pack Validation Method](https://developers.cloudflare.com/api/resources/ssl/subresources/verification/methods/edit/) endpoint, specifying the same `validation_method` you are currently using.
 
 Refer to [Validation backoff schedule](https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/validation-backoff-schedule/) for the full retry schedule and token validity details.
 

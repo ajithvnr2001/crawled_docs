@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/containers/configuration/scheduling-policy/
 title: Scheduling Policies \u00b7 Cloudflare Containers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-24T12:11:03.333911+00:00
+fetched_at: 2026-12-04T02:58:49.019951+00:00
 ---
 
 # Scheduling Policies · Cloudflare Containers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-24T12:11:03.333911+00:00
 
 # Scheduling Policies
 
-Last updated Nov 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewUse the default scheduling policyUse the Durable Object scheduling policy Use the Cloudflare-managed image Configure named images Choose an instance size at runtime Start from an image or snapshot Manage updates from application code Configure SSHRelated resources
 
@@ -26,26 +26,62 @@ A scheduling policy determines where you configure a Container image and [instan
 
 Default scheduling is deprecated
 
-The `default` scheduling policy is deprecated. This includes applications that omit `scheduling_policy`, which selects `default` automatically.
+The `default` scheduling policy is deprecated. This includes applications that omit `scheduling_policy` (or `schedulingPolicy` in `cloudflare.config.ts`), which selects `default` automatically.
 
 Migrate to the `durable_object` scheduling policy. Existing applications require code changes and a replacement application. Changing the setting alone does not migrate them. Refer to [Migrate to the Durable Object scheduling policy](https://developers.cloudflare.com/containers/guides/migrate-to-durable-object-scheduling-policy/).
 
 Policy | Configure image and instance size | Image updates | Best for  
 ---|---|---|---  
-`default` | In Wrangler configuration | Cloudflare applies application-wide configuration changes with [rollouts](https://developers.cloudflare.com/containers/configuration/rollouts/) | Services whose instances use the same image and instance size  
+`default` | In Worker configuration (`cloudflare.config.ts` or Wrangler) | Cloudflare applies application-wide configuration changes with [rollouts](https://developers.cloudflare.com/containers/configuration/rollouts/) | Services whose instances use the same image and instance size  
 `durable_object` (beta) | In Durable Object code when calling `ctx.container.start()` | Application code selects an image each time it starts an instance | Sandboxes, agent environments, and other workloads that need per-instance configuration  
   
 Note
 
-The `durable_object` scheduling policy is in public beta.
+The `durable_object` scheduling policy is in public beta. In `cloudflare.config.ts`, set `schedulingPolicy: "durable-object"`.
 
-One Wrangler configuration can contain applications with both policies. This lets a Worker use centrally managed service Containers alongside Durable Object-managed sandboxes.
+One configuration file can contain applications with both policies. This lets a Worker use centrally managed service Containers alongside Durable Object-managed sandboxes.
 
 The scheduling policy is immutable. To use a different policy, create a new Container application. Deleting an application also deletes its Container instances, so switching policies means replacing every running instance. To move an existing application, refer to [Migrate to the Durable Object scheduling policy](https://developers.cloudflare.com/containers/guides/migrate-to-durable-object-scheduling-policy/).
 
 ## Use the default scheduling policy
 
-With the `default` policy, Wrangler configuration defines one application-wide `image`, one [`instance_type`](https://developers.cloudflare.com/containers/platform/limits/#instance-types), and settings such as `max_instances`. Omitting `scheduling_policy` selects `default`.
+With the `default` policy, Worker configuration defines one application-wide image, one [instance type](https://developers.cloudflare.com/containers/platform/limits/#instance-types), and settings such as maximum instances. Omitting `scheduling_policy` (or `schedulingPolicy` in `cloudflare.config.ts`) selects `default`.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { defineConfig, defineContainer, exports } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    const apiContainer = defineContainer({
+      name: "api-container",
+      schedulingPolicy: "default",
+      image: { dockerfile: "./api/Dockerfile" },
+      instanceType: "standard-1",
+      maxInstances: 5,
+    });
+    
+    export default defineConfig({
+      worker: {
+      	name: "api-worker",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-04",
+      	exports: {
+      		ApiContainer: exports.durableObject({
+      			storage: "sqlite",
+      			container: apiContainer,
+      		}),
+      	},
+      },
+      containers: [apiContainer],
+    });
+
+Wrangler
     
     
     {
@@ -72,16 +108,55 @@ When you change the image or instance type and deploy, Cloudflare rolls out that
 
 ## Use the Durable Object scheduling policy
 
-The `durable_object` policy moves per-instance decisions into your Durable Object. Wrangler associates the Container application with the Durable Object class, and your code supplies a startup image or snapshot and an optional instance size to `ctx.container.start()`.
+The `durable_object` policy (`schedulingPolicy: "durable-object"` in `cloudflare.config.ts`) moves per-instance decisions into your Durable Object. Your configuration associates the Container application with the Durable Object class, and your code supplies a startup image or snapshot and an optional instance size to `ctx.container.start()`.
 
 Configure the policy. To use custom images, add the images that the Durable Object can start:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { defineConfig, defineContainer, exports } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    const agentComputer = defineContainer({
+      name: "agent-computer",
+      schedulingPolicy: "durable-object",
+      images: {
+      	base: {
+      		dockerfile: "./container/Dockerfile",
+      	},
+      },
+    });
+    
+    export default defineConfig({
+      worker: {
+      	name: "agent-computer",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-04",
+      	exports: {
+      		AgentComputer: exports.durableObject({
+      			storage: "sqlite",
+      			container: agentComputer,
+      		}),
+      	},
+      },
+      containers: [agentComputer],
+    });
+
+Wrangler
     
     
     {
     	"name": "agent-computer",
     	"main": "src/index.ts",
     	"upload_source_maps": true,
-    	"compatibility_date": "2026-09-29",
+    	// Set this to today's date
+    	"compatibility_date": "2026-12-04",
     	"containers": [
     		{
     			"class_name": "AgentComputer",
@@ -113,7 +188,8 @@ Configure the policy. To use custom images, add the images that the Durable Obje
     name = "agent-computer"
     main = "src/index.ts"
     upload_source_maps = true
-    compatibility_date = "2026-09-29"
+    # Set this to today's date
+    compatibility_date = "2026-12-04"
     
     [[containers]]
     class_name = "AgentComputer"
@@ -130,7 +206,7 @@ Configure the policy. To use custom images, add the images that the Durable Obje
     type = "durable-object"
     storage = "sqlite"
 
-Wrangler builds or resolves each named image, prepares it for the Containers runtime, and exposes its digest-pinned reference on `ctx.container.images`. Select an image and instance size when the Durable Object starts its Container:
+On deploy, `cf` or Wrangler builds or resolves each named image, prepares it for the Containers runtime, and exposes its digest-pinned reference on `ctx.container.images`. Select an image and instance size when the Durable Object starts its Container:
 
 src/index.jsjs
     
@@ -176,7 +252,7 @@ The `durable_object` policy does not support `max_instances`. Running instances 
 
 ### Use the Cloudflare-managed image
 
-If you do not need a custom image, start the [`cloudflare/debian-trixie` Cloudflare-managed image](https://developers.cloudflare.com/containers/guides/image-management/#use-the-cloudflare-managed-image) directly without adding a named image to Wrangler. It includes Node.js 24.20.0 on Debian Trixie slim:
+If you do not need a custom image, start the [`cloudflare/debian-trixie` Cloudflare-managed image](https://developers.cloudflare.com/containers/guides/image-management/#use-the-cloudflare-managed-image) directly without adding a named image to your configuration. It includes Node.js 24.20.0 on Debian Trixie slim:
 
 src/index.jsjs
     
@@ -197,6 +273,16 @@ src/index.tsts
     });
 
 ### Configure named images
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Each key under `images` in `defineContainer()` becomes a property on `ctx.container.images`. For example, `images.base` is available to the Durable Object as `ctx.container.images.base`. Each value must specify exactly one image source. Use `dockerfile` for a path to a Dockerfile. When you run `cf deploy`, `cf` builds and uploads that image. You can also set `buildContext` and `buildVars` for that image.
+
+Use `reference` for a digest-pinned image in the Cloudflare managed registry. Use the form `registry.cloudflare.com/<ACCOUNT_ID>/<REPOSITORY>@sha256:<DIGEST>`. Direct references to Docker Hub, Amazon ECR, or Google Artifact Registry are not supported. To use an image from another registry, [push it to the Cloudflare managed registry](https://developers.cloudflare.com/containers/guides/image-management/#use-an-external-image) first.
+
+Wrangler
 
 Each key under `containers[].images` in your Wrangler configuration becomes a property on `ctx.container.images`. For example, `containers[].images.base` is available to the Durable Object as `ctx.container.images.base`. Each value must specify exactly one image source. Use `dockerfile` for a path to a Dockerfile. When you run `wrangler deploy`, Wrangler builds and uploads that image. You can also set `build_context` and `build_vars` for that image.
 
@@ -249,7 +335,7 @@ src/index.tsts
     	},
     });
 
-The runtime uses camel case (`memoryMib` and `diskMb`). Wrangler's application-level `instance_type` object uses snake case (`memory_mib` and `disk_mb`) and only applies to the `default` policy.
+The runtime and `cloudflare.config.ts` (`instanceType`) both use camel case (`memoryMib` and `diskMb`). Wrangler's application-level `instance_type` object uses snake case (`memory_mib` and `disk_mb`) and only applies to the `default` policy.
 
 ### Start from an image or snapshot
 
@@ -265,18 +351,19 @@ Container instances that use the `durable_object` policy do not participate in a
 
 ### Configure SSH
 
-The `durable_object` policy supports the `ssh` and `authorized_keys` fields. Refer to [SSH](https://developers.cloudflare.com/containers/guides/ssh/).
+The `durable_object` policy supports the `ssh` and `authorizedKeys` (`authorized_keys` in Wrangler) fields. Refer to [SSH](https://developers.cloudflare.com/containers/guides/ssh/).
 
 ## Related resources
 
   * [Durable Object Container API](https://developers.cloudflare.com/containers/api/durable-object-container/)
   * [Lifecycle of a Container](https://developers.cloudflare.com/containers/concepts/architecture/)
   * [Image Management](https://developers.cloudflare.com/containers/guides/image-management/)
+  * [Programmatic configuration (`cloudflare.config.ts`)](https://developers.cloudflare.com/cf/projects/cloudflare-config/#attach-a-container)
   * [Wrangler Containers configuration](https://developers.cloudflare.com/workers/wrangler/configuration/#containers)
 
 
 
-[PreviousWrangler configuration](https://developers.cloudflare.com/containers/configuration/wrangler/)[NextConnect to Workers and Bindings](https://developers.cloudflare.com/containers/configuration/workers-connections/)
+[PreviousConfigure Containers](https://developers.cloudflare.com/containers/configuration/wrangler/)[NextConnect to Workers and Bindings](https://developers.cloudflare.com/containers/configuration/workers-connections/)
 
 Was this helpful?
 

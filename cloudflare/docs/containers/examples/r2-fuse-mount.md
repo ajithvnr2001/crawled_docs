@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/containers/examples/r2-fuse-mount/
 title: Mount R2 buckets with FUSE \u00b7 Cloudflare Containers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:45.048315+00:00
+fetched_at: 2026-12-04T02:58:47.712835+00:00
 ---
 
 # Mount R2 buckets with FUSE · Cloudflare Containers docs
@@ -20,7 +20,7 @@ fetched_at: 2026-12-01T18:53:45.048315+00:00
 
 Mount R2 buckets as filesystems using FUSE in Containers
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewConfigure the WorkerDefine the containerStart the taskTest the mountAccess a bucket prefixAllow writes
 
@@ -35,6 +35,51 @@ If your container only needs to read R2 objects over HTTP, [use a Worker with an
 ## Configure the Worker
 
 Create a bucket and [R2 API credentials](https://developers.cloudflare.com/r2/api/tokens/) with Object Read access scoped to that bucket. Replace the bucket name and account ID in this configuration:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    const fuseDemo = defineContainer({
+      name: "r2-fuse-container",
+      schedulingPolicy: "durable-object",
+      images: {
+      	base: {
+      		dockerfile: "./Dockerfile",
+      	},
+      },
+    });
+    
+    export default defineConfig({
+      worker: {
+      	name: "r2-fuse-container",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-04",
+      	observability: { enabled: true },
+      	env: {
+      		R2_BUCKET_NAME: bindings.text("<BUCKET_NAME>"),
+      		R2_ACCOUNT_ID: bindings.text("<ACCOUNT_ID>"),
+      		AWS_ACCESS_KEY_ID: bindings.secret(),
+      		AWS_SECRET_ACCESS_KEY: bindings.secret(),
+      	},
+      	exports: {
+      		FUSEDemo: exports.durableObject({
+      			storage: "sqlite",
+      			container: fuseDemo,
+      		}),
+      	},
+      },
+      containers: [fuseDemo],
+    });
+
+Wrangler
     
     
     {
@@ -43,7 +88,7 @@ Create a bucket and [R2 API credentials](https://developers.cloudflare.com/r2/ap
       "main": "src/index.ts",
       "upload_source_maps": true,
       // Set this to today's date
-      "compatibility_date": "2026-12-01",
+      "compatibility_date": "2026-12-04",
       "observability": {
         "enabled": true
       },
@@ -83,7 +128,7 @@ Create a bucket and [R2 API credentials](https://developers.cloudflare.com/r2/ap
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-12-01"
+    compatibility_date = "2026-12-04"
     
     [observability]
     enabled = true
@@ -106,6 +151,17 @@ Create a bucket and [R2 API credentials](https://developers.cloudflare.com/r2/ap
     [vars]
     R2_BUCKET_NAME = "<BUCKET_NAME>"
     R2_ACCOUNT_ID = "<ACCOUNT_ID>"
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+When deploying, upload `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` from an uncommitted `.env` or JSON secrets file (or update them on an already-deployed Worker with `cf workers secrets update`):
+    
+    
+    cf deploy --secrets-file .dev.vars
+
+Wrangler
 
 Store the credentials as Worker secrets:
 
@@ -186,6 +242,116 @@ The main process exits after listing the bucket. For a long-running application,
 ## Start the task
 
 Pass credentials through `env` when starting the Container. Set `enableInternet: true` so tigrisfs can reach the R2 endpoint.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+src/index.jsjs
+    
+    
+    import { DurableObject } from "cloudflare:workers";
+    
+    export class FUSEDemo extends DurableObject {
+    	currentRun;
+    
+    	run() {
+    		this.currentRun ??= this.runOnce().finally(() => {
+    			this.currentRun = undefined;
+    		});
+    		return this.currentRun;
+    	}
+    
+    	async runOnce() {
+    		const container = this.ctx.container;
+    		if (!container.running) {
+    			container.start({
+    				image: container.images.base,
+    				instance: "lite",
+    				enableInternet: true,
+    				env: {
+    					AWS_ACCESS_KEY_ID: this.env.AWS_ACCESS_KEY_ID,
+    					AWS_SECRET_ACCESS_KEY: this.env.AWS_SECRET_ACCESS_KEY,
+    					R2_BUCKET_NAME: this.env.R2_BUCKET_NAME,
+    					R2_ACCOUNT_ID: this.env.R2_ACCOUNT_ID,
+    				},
+    			});
+    		}
+    		await container.monitor();
+    	}
+    }
+    
+    export default {
+    	async fetch(request, _env, ctx) {
+    		if (new URL(request.url).pathname !== "/run") {
+    			return new Response("Not found", { status: 404 });
+    		}
+    		if (request.method !== "POST") {
+    			return new Response("Use POST /run", {
+    				status: 405,
+    				headers: { Allow: "POST" },
+    			});
+    		}
+    		await ctx.exports.FUSEDemo.getByName("demo").run();
+    		return new Response("Bucket listing complete. Check the container logs.");
+    	},
+    };
+
+src/index.tsts
+    
+    
+    import { DurableObject } from "cloudflare:workers";
+    
+    export class FUSEDemo extends DurableObject<Env> {
+    	private currentRun: Promise<void> | undefined;
+    
+    	run(): Promise<void> {
+    		this.currentRun ??= this.runOnce().finally(() => {
+    			this.currentRun = undefined;
+    		});
+    		return this.currentRun;
+    	}
+    
+    	private async runOnce(): Promise<void> {
+    		const container = this.ctx.container!;
+    		if (!container.running) {
+    			container.start({
+    				image: container.images.base,
+    				instance: "lite",
+    				enableInternet: true,
+    				env: {
+    					AWS_ACCESS_KEY_ID: this.env.AWS_ACCESS_KEY_ID,
+    					AWS_SECRET_ACCESS_KEY: this.env.AWS_SECRET_ACCESS_KEY,
+    					R2_BUCKET_NAME: this.env.R2_BUCKET_NAME,
+    					R2_ACCOUNT_ID: this.env.R2_ACCOUNT_ID,
+    				},
+    			});
+    		}
+    		await container.monitor();
+    	}
+    }
+    
+    export default {
+    	async fetch(
+    		request: Request,
+    		_env: Env,
+    		ctx: ExecutionContext,
+    	): Promise<Response> {
+    		if (new URL(request.url).pathname !== "/run") {
+    			return new Response("Not found", { status: 404 });
+    		}
+    		if (request.method !== "POST") {
+    			return new Response("Use POST /run", {
+    				status: 405,
+    				headers: { Allow: "POST" },
+    			});
+    		}
+    		await ctx.exports.FUSEDemo.getByName("demo").run();
+    		return new Response("Bucket listing complete. Check the container logs.");
+    	},
+    } satisfies ExportedHandler<Env>;
+
+Wrangler
 
 src/index.jsjs
     
@@ -300,6 +466,22 @@ Concurrent calls share the active task. A later call starts another run after co
 ## Test the mount
 
 For local development, put the R2 credentials in `.dev.vars` as `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`. Do not commit that file. The local container connects to the configured R2 bucket.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Start a Docker-compatible engine that supports [FUSE during local development](https://developers.cloudflare.com/containers/guides/local-dev/#fuse-support). Create a project with [`cf init`](https://developers.cloudflare.com/cf/get-started/first-worker/) (which installs `cf`, `@cloudflare/vite-plugin`, and Vite), replace `cloudflare.config.ts` and `src/index.ts` with the files in this example, add the `Dockerfile` and mount script, and run:
+    
+    
+    cf dev
+
+In another terminal, start the task:
+    
+    
+    curl -X POST http://localhost:5173/run
+
+Wrangler
 
 Start a Docker-compatible engine that supports [FUSE during local development](https://developers.cloudflare.com/containers/guides/local-dev/#fuse-support). Use Wrangler 4.136.0 or later.
 

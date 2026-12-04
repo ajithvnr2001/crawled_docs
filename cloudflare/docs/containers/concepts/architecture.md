@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/containers/concepts/architecture/
 title: Lifecycle of a Container \u00b7 Cloudflare Containers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-24T12:11:03.647257+00:00
+fetched_at: 2026-12-04T02:58:49.249144+00:00
 ---
 
 # Lifecycle of a Container · Cloudflare Containers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-24T12:11:03.647257+00:00
 
 # Lifecycle of a Container
 
-Last updated Nov 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewDeploymentContainer instance lifecycleLifecycle of a request Client to Worker Worker to Durable Object Starting a Container Requests to running Containers Container runtime Container shutdown Lifecycle eventsAn example request
 
@@ -26,9 +26,9 @@ OverviewDeploymentContainer instance lifecycleLifecycle of a request Client to W
 
 How images and running Container instances update depends on the [scheduling policy](https://developers.cloudflare.com/containers/configuration/scheduling-policy/) for the application.
 
-With the `durable_object` policy, Wrangler prepares the named images for the application. Durable Object code can access their immutable references and selects an image and instance size when it calls `ctx.container.start()`. When an image reference changes, the Durable Object code decides whether to stop the running Container and start it with the new image or let it continue with the previous image. This application-controlled restart is how you roll out image changes with the `durable_object` policy. These instances do not participate in application-wide image rollouts.
+With the `durable_object` policy (`schedulingPolicy: "durable-object"` in `cloudflare.config.ts`), `cf` or Wrangler prepares the named images for the application. Durable Object code can access their immutable references and selects an image and instance size when it calls `ctx.container.start()`. When an image reference changes, the Durable Object code decides whether to stop the running Container and start it with the new image or let it continue with the previous image. This application-controlled restart is how you roll out image changes with the `durable_object` policy. These instances do not participate in application-wide image rollouts.
 
-With the `default` policy, Wrangler uploads or resolves the application image. Cloudflare distributes that image across its network and prepares capacity for new instances. Changes to the image or instance type use a [rollout](https://developers.cloudflare.com/containers/configuration/rollouts/).
+With the `default` policy, `cf` or Wrangler uploads or resolves the application image. Cloudflare distributes that image across its network and prepares capacity for new instances. Changes to the image or instance type use a [rollout](https://developers.cloudflare.com/containers/configuration/rollouts/).
 
 Worker code goes live on deploy before any application-wide Container rollout finishes. Refer to [Deploy Containers](https://developers.cloudflare.com/containers/guides/deploy/).
 
@@ -83,7 +83,7 @@ From the Worker, a request passes through a Durable Object instance. The Durable
 
 ### Starting a Container
 
-When a Durable Object requests a new Container instance, Cloudflare selects eligible capacity with the required image available. The `durable_object` policy uses the `image` and `instance` options supplied to `ctx.container.start()`. The `default` policy uses the application image and instance type from Wrangler configuration.
+When a Durable Object requests a new Container instance, Cloudflare selects eligible capacity with the required image available. The `durable_object` policy uses the `image` and `instance` options supplied to `ctx.container.start()`. The `default` policy uses the application image and instance type from `cloudflare.config.ts` or Wrangler configuration.
 
 Note
 

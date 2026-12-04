@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/stream/stream-live/webhooks/
 title: Receive Live Webhooks \u00b7 Cloudflare Stream docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-20T09:50:41.158048+00:00
+fetched_at: 2026-12-04T02:58:50.016879+00:00
 ---
 
 # Receive Live Webhooks · Cloudflare Stream docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-20T09:50:41.158048+00:00
 
 # Receive Live Webhooks
 
-Last updated Nov 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSubscribe to Stream Live Webhooks
 
@@ -27,6 +27,10 @@ Stream Live offers webhooks to notify your service when an Input connects, disco
 Note
 
 Webhooks works differently for uploaded / on-demand videos. For more information, refer to [Using Webhooks](https://developers.cloudflare.com/stream/manage-video-library/using-webhooks/).
+
+Need more control over events?
+
+To choose which live input, video, caption, and download events you receive and route them to multiple queues, use [event subscriptions](https://developers.cloudflare.com/stream/event-subscriptions/) instead of webhooks.
 
 Stream Live Notifications
 
@@ -85,15 +89,15 @@ Example webhook payloadjson
     
     
     {
-      "name": "Live Webhook Test",
-      "text": "Notification type: Stream Live Input\nInput ID: eb222fcca08eeb1ae84c981ebe8aeeb6\nEvent type: live_input.disconnected\nUpdated at: 2022-01-13T11:43:41.855717910Z",
-      "data": {
-        "notification_name": "Stream Live Input",
-        "input_id": "eb222fcca08eeb1ae84c981ebe8aeeb6",
-        "event_type": "live_input.disconnected",
-        "updated_at": "2022-01-13T11:43:41.855717910Z"
-      },
-      "ts": 1642074233
+    	"name": "Live Webhook Test",
+    	"text": "Notification type: Stream Live Input\nInput ID: eb222fcca08eeb1ae84c981ebe8aeeb6\nEvent type: live_input.disconnected\nUpdated at: 2022-01-13T11:43:41.855717910Z",
+    	"data": {
+    		"notification_name": "Stream Live Input",
+    		"input_id": "eb222fcca08eeb1ae84c981ebe8aeeb6",
+    		"event_type": "live_input.disconnected",
+    		"updated_at": "2022-01-13T11:43:41.855717910Z"
+    	},
+    	"ts": 1642074233
     }
 
 The `event_type` property of the data object will either be `live_input.connected`, `live_input.disconnected`, or `live_input.errored`.

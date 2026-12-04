@@ -1,11 +1,11 @@
 ---
 url: https://developers.cloudflare.com/waf/payload-logging/
-title: Log the payload of matched rules \u00b7 Cloudflare Web Application Firewall (WAF) docs
+title: Payload logging \u00b7 Cloudflare Web Application Firewall (WAF) docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-17T10:23:32.733783+00:00
+fetched_at: 2026-12-04T02:58:55.156657+00:00
 ---
 
-# Log the payload of matched rules · Cloudflare Web Application Firewall (WAF) docs
+# Payload logging · Cloudflare Web Application Firewall (WAF) docs
 
 > Source: https://developers.cloudflare.com/waf/payload-logging/
 
@@ -15,47 +15,47 @@ fetched_at: 2026-11-17T10:23:32.733783+00:00
 
 
 
-# Log the payload of matched rules
+# Payload logging
 
-Last updated Nov 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewTurn on payload loggingView payload contentUser role requirements
+OverviewRecommended configurationSupported rulesView payload content
 
-The WAF allows you to log the request information that triggered a managed rule or custom rule. This information is known as the payload. Payload information includes the specific string that triggered the rule, along with the text that appears immediately before and after the match.
+Payload logging records the request information that triggers a supported WAF rule. The payload includes the matched string and nearby request content.
 
-Payload logging is especially useful when diagnosing the behavior of WAF rules. Since the values that triggered a rule may contain sensitive data, they are encrypted with a customer-provided public key so that only you can examine them later.
+Use payload logging to diagnose rule behavior and investigate false positives. Cloudflare encrypts payloads with your public key because they may contain sensitive data.
 
 Note
 
 This feature is only available for customers on an Enterprise plan.
 
-## Turn on payload logging
+## Recommended configuration
 
-To turn on payload logging, configure a public key to encrypt the logged payload. You can configure the key at one of the following scopes:
+Configure one **account default** as your starting point when you want payload logging for both Managed Rules and Custom Rules. This public key applies to supported rule matches across every zone in the account.
 
-  * **Account** : Applies to supported rule matches for every zone in the account that does not have a zone-level key.
-  * **Zone** : Applies to supported rule matches in the zone. A zone-level key takes precedence over an account-level key.
-  * **Managed ruleset** : Applies only to matches for a specific managed ruleset. This is the legacy configuration method.
+Add a **zone override** only when a zone needs a different key. The zone key replaces the account default for that zone.
 
+Ruleset-level payload logging is a legacy configuration for Managed Rules. It remains supported, but Cloudflare recommends migrating to an account default or zone override. A managed ruleset key does not capture payloads for Custom Rules.
 
+To get started, [configure payload logging in the dashboard](https://developers.cloudflare.com/waf/payload-logging/configuration/dashboard/). You can generate a key pair in your browser or enter an existing public key.
 
-An account-level or zone-level key takes precedence over a managed ruleset key. Configuring a key at either of these scopes does not delete existing managed ruleset keys. If no account-level or zone-level key applies, an existing managed ruleset key becomes effective again.
+For automated configuration, use the [payload logging API](https://developers.cloudflare.com/waf/payload-logging/configuration/api/). Both methods configure the same account and zone settings.
 
-You can generate a key pair in the Cloudflare dashboard when configuring a managed ruleset, or use your own public key at any scope.
+For scope precedence and migration details, refer to [Configure payload logging](https://developers.cloudflare.com/waf/payload-logging/configuration/).
 
-Once enabled, the WAF saves the payload of supported rule matches and encrypts it with your public key. If multiple rules checking the same request field match (for example, for the field `http.cookie`), the logged payload for that field will refer to the last matched rule.
+## Supported rules
 
 Payload logging supports WAF managed rules and custom rules. It does not currently support rate limiting rules.
+
+Once configured, the WAF saves supported payloads and encrypts them with your public key. If multiple rules inspect the same request field, the logged payload refers to the last match for that field.
 
 Important
 
 Payload logging only captures data for requests that trigger a supported rule match **after** the feature is enabled. Existing or past Security Events will not have payload data.
 
-For more information, refer to [Configure payload logging for Managed Rules](https://developers.cloudflare.com/waf/payload-logging/configure/) or [Configure payload logging via API](https://developers.cloudflare.com/waf/payload-logging/configure-api/).
-
 Important
 
-When you generate a key pair in the dashboard, Cloudflare will only save the generated public key, not the private key. You must store your private key safely.
+When you generate a key pair in the dashboard, Cloudflare only saves the public key. You must store the private key safely.
 
 ## View payload content
 
@@ -75,11 +75,7 @@ Make sure you store your private key safely. If you lose the private key, config
 
 Cloudflare cannot decrypt encrypted payloads, since this operation requires your private key. Cloudflare staff will never ask for the private key.
 
-## User role requirements
-
-Only users with the [Super Administrator role](https://developers.cloudflare.com/fundamentals/manage-members/roles/) can enable payload logging or edit the payload logging configuration in the dashboard.
-
-[PreviousResponse firewall](https://developers.cloudflare.com/waf/response-firewall/)[NextManaged Rules in the dashboard](https://developers.cloudflare.com/waf/payload-logging/configure/)
+[PreviousResponse firewall](https://developers.cloudflare.com/waf/response-firewall/)[NextOverview](https://developers.cloudflare.com/waf/payload-logging/configuration/)
 
 Was this helpful?
 

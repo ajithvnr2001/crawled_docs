@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-vpc/configuration/tunnel/
 title: Cloudflare Tunnel \u00b7 Cloudflare Workers VPC
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:17:07.243338+00:00
+fetched_at: 2026-12-04T02:58:52.125102+00:00
 ---
 
 # Cloudflare Tunnel · Cloudflare Workers VPC
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:17:07.243338+00:00
 
 # Cloudflare Tunnel
 
-Last updated Apr 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/workers-vpc/configuration/tunnel/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCreate and run tunnel (cloudflared)Cloud platform setup guidesNext steps
 
@@ -46,12 +46,12 @@ Workers VPC also requires Cloudflare Tunnel to connect using the [QUIC transport
 
 Cloudflare Tunnels can be created one of two ways:
 
-  1. **Remotely-managed tunnels (recommended):** Remotely-managed configurations are stored on Cloudflare, allowing you to manage the tunnel from any machine using the dashboard, API, or Terraform.
+  1. **Remotely-managed tunnels (recommended):** Remotely-managed configurations are stored on Cloudflare, allowing you to manage the tunnel from any machine using the dashboard, the [Cloudflare CLI](https://developers.cloudflare.com/cf/), API, or Terraform.
   2. **Locally-managed tunnels:** A locally-managed tunnel is created by running `cloudflared tunnel create <NAME>` on the command line. Tunnel configuration is stored in your local cloudflared directory.
 
 
 
-For Workers VPC, we recommend creating a remotely-managed tunnel through the dashboard. Follow the [Tunnels for Workers VPC dashboard setup guide](https://developers.cloudflare.com/workers-vpc/get-started/) to create your tunnel with provided installation commands shown in the dashboard.
+For Workers VPC, we recommend creating a remotely-managed tunnel through the dashboard or the Cloudflare CLI. Follow the [Workers VPC setup guide](https://developers.cloudflare.com/workers-vpc/get-started/#2-set-up-cloudflare-tunnel) to create your tunnel. For all `cf tunnels` commands, refer to [Useful commands](https://developers.cloudflare.com/tunnel/features/locally-managed-tunnels/tunnel-useful-commands/).
 
 For locally-managed tunnels, refer to the [`cloudflared` locally-managed tunnels](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/do-more-with-tunnels/local-management/) guide. For manual installation, refer to the [`cloudflared` downloads page](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/downloads/) for platform-specific installation instructions.
 

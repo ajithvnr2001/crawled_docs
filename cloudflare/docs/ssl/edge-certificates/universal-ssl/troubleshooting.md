@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ssl/edge-certificates/universal-ssl/troubleshooting/
 title: Troubleshooting Universal SSL \u00b7 Cloudflare SSL/TLS docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-10T14:39:26.164111+00:00
+fetched_at: 2026-12-04T02:58:53.205295+00:00
 ---
 
 # Troubleshooting Universal SSL · Cloudflare SSL/TLS docs
@@ -22,9 +22,17 @@ fetched_at: 2026-10-10T14:39:26.164111+00:00
 
 # Troubleshooting
 
-Last updated Oct 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewResolve a timed out stateDelete certificatesRSA certificate not available after plan upgradeOther issues
+OverviewCertificate stuck in pending validationResolve a timed out stateDelete certificatesRSA certificate not available after plan upgradeOther issues
+
+## Certificate stuck in pending validation
+
+The Cloudflare dashboard does not have a **Retry** or **Re-validate** button for Universal SSL certificates. If your certificate shows **Pending Validation** after you have placed the required DNS records, you can request another DCV attempt using the API.
+
+For instructions, refer to [Request another DCV attempt](https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/troubleshooting/#request-another-dcv-attempt). For help diagnosing why validation is failing, refer to [DCV troubleshooting](https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/troubleshooting/).
+
+* * *
 
 ## Resolve a timed out state
 

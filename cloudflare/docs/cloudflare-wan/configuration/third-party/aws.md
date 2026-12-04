@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-wan/configuration/third-party/aws/
 title: Amazon AWS Transit Gateway \u00b7 Cloudflare WAN docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-15T14:53:08.984159+00:00
+fetched_at: 2026-12-04T02:58:57.286135+00:00
 ---
 
 # Amazon AWS Transit Gateway · Cloudflare WAN docs
@@ -22,7 +22,7 @@ Configuration
 
 # Amazon AWS Transit Gateway
 
-Last updated Oct 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewArchitectureTest environmentIKE/IPsec and BGP settings Pre-shared key requirementsConfiguration settingsAssumptionsConfiguration workflowChoose a deployment methodGather Cloudflare WAN information Check existing tunnel names and interface addressesConfigure the AWS Transit Gateway Verify the Transit Gateway options Verify the workload VPC attachment Create a dedicated Transit Gateway route tableCreate the AWS customer gatewayCreate the AWS Site-to-Site VPN connection Record the AWS resource IDsConfigure the AWS VPN tunnels Configure tunnel 01 Configure tunnel 02Create the Cloudflare WAN IPsec tunnels Verify tunnel-to-VPN pairing Verify health check settingsConfigure BGP in Cloudflare WAN Record the CF Account ASN Enable BGP on each tunnel Understand route exchangeConfigure AWS Transit Gateway routing Associate the attachments Enable VPC route propagation Enable VPN route propagation Configure workload subnet routes Review security controlsBGP design considerations BGP timers and convergence AS path loop prevention Prefix control Block unwanted prefixesMSS and MTUVerification Verify AWS tunnel and BGP status Verify the Transit Gateway routes Verify Cloudflare tunnel and route status Test end-to-end connectivityTroubleshooting All tunnels are down One tunnel is down IPsec is up but BGP is down BGP is up but routes are missing Routes exist but traffic does not pass Tunnel health is degraded but IPsec is up Traffic uses fewer tunnels than expected Unexpected prefixes appear in AWS or Cloudflare Small packets work but applications failDesign notesSummaryConfiguration recordTerraform reference deployment Reference deployment layout Terraform prerequisites Configure the Terraform variables Complete Terraform configuration Initialize and validate Terraform Review the Terraform plan Apply the Terraform plan Display Terraform outputs Verify the Terraform deployment Remove the Terraform deploymentResources Cloudflare documentation AWS documentation
 
@@ -275,7 +275,7 @@ For more information about Cloudflare anycast IPs and tunnel addressing, refer t
   1. Log in to the Cloudflare dashboard.
   2. Go to **Address Space** > **Leased IPs**.
   3. Confirm the account has the baseline IPv4 anycast IP `162.159.135.1`.
-  4. Go to **Networking** > **Routes** > **WAN configuration**.
+  4. Go to **Networking** > **Routes** > **BGP settings**.
   5. Confirm Unified Routing and BGP over IPsec are available for the account.
   6. Record the **CF Account ASN**. The default is `13335`.
   7. Inventory the eligible routes in the Unified Routing dataplane that AWS should learn.
@@ -602,12 +602,12 @@ BGP over IPsec requires Unified Routing. AWS initiates each BGP session; Cloudfl
 ### Record the CF Account ASN
 
   1. Go to **Networking** > **Routes**.
-  2. Select **WAN configuration**.
+  2. Select **BGP settings**.
   3. Record the **CF Account ASN**.
 
 
 
-The CF Account ASN defaults to `13335` and can be changed to a private ASN from `64512` through `65534`. It applies to every BGP session in the Cloudflare account and must differ from the AWS Transit Gateway ASN. This guide uses `13335` as the reference value. If your account uses a different CF Account ASN, use that value wherever this guide shows `13335`, including the BGP ASN of each AWS customer gateway.
+The CF Account ASN defaults to `13335` and can be changed to any ASN from `1` to `4294967294`, except `23456` and `65535`. AWS customer gateways configured with the `bgp_asn` argument accept ASNs up to `2147483647`, so the Terraform reference deployment accepts only ASNs in that range. It applies to every BGP session in the Cloudflare account and must differ from the AWS Transit Gateway ASN. This guide uses `13335` as the reference value. If your account uses a different CF Account ASN, use that value wherever this guide shows `13335`, including the BGP ASN of each AWS customer gateway.
 
 For more information, refer to [Configure routes](https://developers.cloudflare.com/cloudflare-wan/configuration/how-to/configure-routes/#choose-an-asn-for-bgp-peering).
 
@@ -1118,7 +1118,7 @@ PowerShell:
     
     $env:CLOUDFLARE_API_TOKEN = "<API_TOKEN>"
 
-Run `terraform plan` and `terraform apply` from the same environment where the token is set. In the Cloudflare dashboard, select the target account and copy its Account ID from the account overview; avoid relying on a fixed navigation path because the dashboard can change. Set this 32-character value as `cloudflare_account_id` in `terraform.tfvars`. Set `cloudflare_asn` to the account's CF Account ASN, recorded under **Networking** > **Routes** > **WAN configuration**. Terraform accepts `13335` or a private ASN from `64512` through `65534` that differs from `aws_transit_gateway_asn`. Terraform does not change the CF Account ASN because Cloudflare provider v5.27 does not expose the account-wide BGP settings as a resource.
+Run `terraform plan` and `terraform apply` from the same environment where the token is set. In the Cloudflare dashboard, select the target account and copy its Account ID from the account overview; avoid relying on a fixed navigation path because the dashboard can change. Set this 32-character value as `cloudflare_account_id` in `terraform.tfvars`. Set `cloudflare_asn` to the account's CF Account ASN, recorded under **Networking** > **Routes** > **BGP settings**. Terraform accepts an ASN from `1` to `2147483647`, except `23456` and `65535`, that differs from `aws_transit_gateway_asn`. Terraform does not change the CF Account ASN because Cloudflare provider v5.27 does not expose the account-wide BGP settings as a resource.
 
 Confirm that every value in `cloudflare_anycast_ips` appears under **Address Space** > **Leased IPs** in the account identified by `cloudflare_account_id`. These values are the public Cloudflare anycast IPs, not Cloudflare WAN routed prefixes or link-local tunnel interface addresses.
 
@@ -1446,9 +1446,10 @@ Create `variables.tf` to declare deployment inputs and reject invalid account ID
       default     = 13335
     
       validation {
-        # Cloudflare defaults to 13335 and permits a private 2-byte ASN instead.
-        condition     = floor(var.cloudflare_asn) == var.cloudflare_asn && (var.cloudflare_asn == 13335 || (var.cloudflare_asn >= 64512 && var.cloudflare_asn <= 65534))
-        error_message = "cloudflare_asn must match the CF Account ASN: 13335 or a private ASN from 64512 through 65534."
+        # Cloudflare rejects 23456 (AS_TRANS) and 65535. The AWS customer gateway
+        # bgp_asn argument accepts ASNs from 1 through 2147483647.
+        condition     = floor(var.cloudflare_asn) == var.cloudflare_asn && var.cloudflare_asn >= 1 && var.cloudflare_asn <= 2147483647 && !contains([23456, 65535], var.cloudflare_asn)
+        error_message = "cloudflare_asn must match the CF Account ASN: an ASN from 1 through 2147483647, except 23456 and 65535."
       }
     
       validation {
@@ -1945,7 +1946,7 @@ Create `terraform.tfvars.example` as the reviewed input template. Copy it to `te
     # One anycast IP is the baseline and backs tunnels 01-02.
     cloudflare_anycast_ips  = ["162.159.135.1"]
     aws_transit_gateway_asn = 65020
-    # Set to the CF Account ASN shown under Networking > Routes > WAN configuration.
+    # Set to the CF Account ASN shown under Networking > Routes > BGP settings.
     cloudflare_asn                            = 13335
     cloudflare_additional_advertised_prefixes = []
     
@@ -1998,7 +1999,7 @@ Create `terraform.tfvars.two-anycast-ips.example` as the input template for cust
     # connection 01; anycast IP 2 backs tunnels 03-04 and VPN connection 02.
     cloudflare_anycast_ips  = ["162.159.135.1", "172.64.135.1"]
     aws_transit_gateway_asn = 65020
-    # Set to the CF Account ASN shown under Networking > Routes > WAN configuration.
+    # Set to the CF Account ASN shown under Networking > Routes > BGP settings.
     cloudflare_asn                            = 13335
     cloudflare_additional_advertised_prefixes = []
     
@@ -2348,7 +2349,7 @@ Create the `tests/` directory first, then create `tests/reference.tftest.hcl` to
       command = plan
     
       variables {
-        cloudflare_asn = 64511
+        cloudflare_asn = 23456
       }
     
       expect_failures = [var.cloudflare_asn]
@@ -2558,7 +2559,7 @@ The configuration validates the following conditions before creating resources:
   * `tunnel_inside_cidrs` contains exactly two unique `/30` networks within `169.254.240.0/20` per configured anycast IP
   * `vpn_preshared_keys` contains exactly two unique PSKs per configured anycast IP, and each PSK meets the AWS requirements of 8-64 letters, numbers, periods, or underscores without a leading `0`
   * `cloudflare_anycast_ips` contains one or two distinct IPv4 addresses
-  * `cloudflare_asn` is `13335` or a private ASN from `64512` through `65534`, and differs from `aws_transit_gateway_asn`
+  * `cloudflare_asn` is an ASN from `1` through `2147483647`, except `23456` and `65535`, and differs from `aws_transit_gateway_asn`
   * `cloudflare_tunnel_names` is empty or contains two unique names per configured anycast IP, using only letters, numbers, hyphens, and underscores
   * The Cloudflare account ID is a 32-character hexadecimal identifier
   * Additional advertised prefixes are unique IPv4 network CIDRs

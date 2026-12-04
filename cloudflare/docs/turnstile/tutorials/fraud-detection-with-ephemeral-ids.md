@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/turnstile/tutorials/fraud-detection-with-ephemeral-ids/
 title: Fraud detection with Ephemeral IDs \u00b7 Cloudflare Turnstile docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:16:09.288897+00:00
+fetched_at: 2026-12-04T02:58:45.310495+00:00
 ---
 
 # Fraud detection with Ephemeral IDs · Cloudflare Turnstile docs
@@ -12,13 +12,13 @@ fetched_at: 2026-10-08T07:16:09.288897+00:00
   1. [Home](https://developers.cloudflare.com/)
   2. /[Turnstile](https://developers.cloudflare.com/turnstile/)
   3. /[Tutorials](https://developers.cloudflare.com/turnstile/tutorials/)
-  4. /Fraud Detection With Ephemeral Ids
+  4. /Fraud detection with Ephemeral IDs
 
 
 
 # Fraud detection with Ephemeral IDs
 
-Last updated May 5, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/turnstile/tutorials/fraud-detection-with-ephemeral-ids/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you begin Set up logging Extract and log the Ephemeral IDs Use the Ephemeral ID in your sign up flow Detect fraud patterns Investigate and take actionRecommendationsRelated resources
 
@@ -28,9 +28,11 @@ Attackers often create hundreds of fake accounts to abuse promotions, rotate thr
 
 Traditional IP-based detection fails because each request appears to come from a different address. Ephemeral IDs solve this by identifying the underlying client device, even when IP addresses change.
 
+For device analytics on login and sign-up events, refer to [Ephemeral IDs in Account Abuse Protection](https://developers.cloudflare.com/bots/account-abuse-protection/#ephemeral-ids).
+
 ## Before you begin
 
-  * Ephemeral IDs require [Enterprise Bot Management](https://developers.cloudflare.com/bots/plans/bm-subscription/) with the [Enterprise Turnstile add-on](https://developers.cloudflare.com/turnstile/plans/), or [standalone Enterprise Turnstile](https://developers.cloudflare.com/turnstile/plans/). Contact your account team to enable this feature.
+  * This tutorial requires [Enterprise Bot Management](https://developers.cloudflare.com/bots/plans/bm-subscription/) with the [Enterprise Turnstile add-on](https://developers.cloudflare.com/turnstile/plans/), or [standalone Enterprise Turnstile](https://developers.cloudflare.com/turnstile/plans/). Contact your account team to enable Ephemeral IDs for Turnstile.
   * You must have basic familiarity with Turnstile integration. Refer to [Get started with Turnstile](https://developers.cloudflare.com/turnstile/get-started/) for more information.
 
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/pages/functions/examples/ab-testing/
 title: A/B testing with middleware \u00b7 Cloudflare Pages docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-12T08:23:32.231582+00:00
+fetched_at: 2026-12-04T02:58:45.130408+00:00
 ---
 
 # A/B testing with middleware · Cloudflare Pages docs
@@ -24,7 +24,7 @@ fetched_at: 2026-10-12T08:23:32.231582+00:00
 
 Set up an A/B test by controlling what page is served based on cookies. This version supports passing the request through to test and control on the origin.
 
-Last updated Oct 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
     
     
     const cookieName = "ab-test-cookie";
@@ -34,29 +34,33 @@ Last updated Oct 10, 2026|Copy as Markdown|[View as Markdown](https://developers
     	const url = new URL(context.request.url);
     	// if homepage
     	if (url.pathname === "/") {
-    		// if cookie ab-test-cookie=new then change the request to go to /test
-    		// if no cookie set, pass x% of traffic and set a cookie value to "current" or "new"
+    		// if cookie ab-test-cookie=new, serve /test
+    		// if cookie ab-test-cookie=current, serve the default homepage
+    		// if no cookie is set, split 50% of traffic and set a cookie value to "current" or "new"
     
-    		let cookie = context.request.headers.get("cookie");
-    		// is cookie set?
+    		const cookie = context.request.headers.get("cookie");
     		if (cookie && cookie.includes(`${cookieName}=new`)) {
     			// pass the request to /test
     			url.pathname = newHomepagePathName;
     			return context.env.ASSETS.fetch(url);
-    		} else {
-    			const percentage = Math.floor(Math.random() * 100);
-    			let version = "current"; // default version
-    			// change pathname and version name for 50% of traffic
-    			if (percentage < 50) {
-    				url.pathname = newHomepagePathName;
-    				version = "new";
-    			}
-    			// get the static file from ASSETS, and attach a cookie
-    			const asset = await context.env.ASSETS.fetch(url);
-    			let response = new Response(asset.body, asset);
-    			response.headers.append("Set-Cookie", `${cookieName}=${version}; path=/`);
-    			return response;
     		}
+    		if (cookie && cookie.includes(`${cookieName}=current`)) {
+    			// keep returning visitors in the control group
+    			return context.next();
+    		}
+    
+    		const percentage = Math.floor(Math.random() * 100);
+    		let version = "current"; // default version
+    		// change pathname and version name for 50% of traffic
+    		if (percentage < 50) {
+    			url.pathname = newHomepagePathName;
+    			version = "new";
+    		}
+    		// get the static file from ASSETS, and attach a cookie
+    		const asset = await context.env.ASSETS.fetch(url);
+    		const response = new Response(asset.body, asset);
+    		response.headers.append("Set-Cookie", `${cookieName}=${version}; path=/`);
+    		return response;
     	}
     	return context.next();
     };

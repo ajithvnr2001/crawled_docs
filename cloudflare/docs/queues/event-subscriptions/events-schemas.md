@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/queues/event-subscriptions/events-schemas/
 title: Events & schemas \u00b7 Cloudflare Queues docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:40.883643+00:00
+fetched_at: 2026-12-04T02:58:50.740917+00:00
 ---
 
 # Events & schemas · Cloudflare Queues docs
@@ -18,9 +18,9 @@ fetched_at: 2026-10-08T07:12:40.883643+00:00
 
 # Events & schemas
 
-Last updated Sep 25, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/queues/event-subscriptions/events-schemas/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewSources Access Artifacts Browser Run Email Sending R2 Super Slurper Vectorize Workers AI Workers Builds Workers KV WorkflowsCommon schema fields
+OverviewSources Access Artifacts Browser Run Email Sending R2 Stream Super Slurper Vectorize Workers AI Workers Builds Workers KV WorkflowsCommon schema fields
 
 This page provides a comprehensive reference of available event sources and their corresponding events with schemas for [event subscriptions](https://developers.cloudflare.com/queues/event-subscriptions/). All events include common metadata fields and follow a consistent structure.
 
@@ -481,7 +481,7 @@ Triggered when a crawl job finishes.
 
 Email Sending event subscriptions publish outbound transactional email lifecycle events for messages sent from an enabled sending domain. Each subscription is scoped to one sending domain: either the zone apex, such as `example.com`, or a verified sending subdomain, such as `send.example.com`.
 
-Email Routing events, including inbound forwards, replies, Worker-emitted routing events, and deliveries to verified routing recipients, are not published as Email Sending events.
+Email Service publishes Email Sending events for messages sent from an enabled sending domain to [verified destination addresses](https://developers.cloudflare.com/email-service/configuration/destination-addresses/). It does not publish Email Routing events as Email Sending events. These include inbound forwards, replies, Worker-emitted routing events, and messages sent from a domain that has only Email Routing configured.
 
 #### `message.delivered`
 
@@ -766,6 +766,524 @@ Triggered when a bucket is deleted.
         "eventSchemaVersion": 1,
         "eventTimestamp": "2025-05-01T02:48:57.132Z"
       }
+    }
+
+### Stream
+
+Stream publishes events for all videos and live inputs in your account. Stream subscriptions are account-level and do not take source-specific options.
+
+#### `live_input.connected`
+
+Triggered when a broadcast connects to a live input. The `payload` matches the live input object returned by the [Stream API](https://developers.cloudflare.com/api/resources/stream/subresources/live_inputs/methods/get/), with `status` set to the live input's connection status when the event was sent.
+
+**Example:**
+    
+    
+    {
+    	"type": "cf.stream.live_input.connected",
+    	"source": {
+    		"type": "stream"
+    	},
+    	"payload": {
+    		"id": "1a553f11a88915d093d45eda660d2f8c",
+    		"created": "2026-12-01T02:48:57Z",
+    		"modified": "2026-12-01T02:48:57Z",
+    		"meta": {
+    			"name": "My live input"
+    		},
+    		"status": "connected",
+    		"rtmps": {
+    			"url": "rtmps://live.cloudflare.com:443/live/",
+    			"streamKey": "<RTMPS_STREAM_KEY>"
+    		},
+    		"enabled": true,
+    		"deleteRecordingAfterDays": null,
+    		"defaultCreator": null,
+    		"rtmpsPlayback": {
+    			"url": "rtmps://live.cloudflare.com:443/live/",
+    			"streamKey": "<RTMPS_PLAYBACK_KEY>"
+    		},
+    		"srt": {
+    			"url": "srt://live.cloudflare.com:778",
+    			"streamId": "<SRT_STREAM_ID>",
+    			"passphrase": "<SRT_PASSPHRASE>"
+    		},
+    		"srtPlayback": {
+    			"url": "srt://live.cloudflare.com:778",
+    			"streamId": "<SRT_PLAYBACK_STREAM_ID>",
+    			"passphrase": "<SRT_PLAYBACK_PASSPHRASE>"
+    		},
+    		"webRTC": {
+    			"url": "https://customer-f33zs165nr7gyfy4.cloudflarestream.com/<WEBRTC_KEY>/webRTC/publish"
+    		},
+    		"webRTCPlayback": {
+    			"url": "https://customer-f33zs165nr7gyfy4.cloudflarestream.com/1a553f11a88915d093d45eda660d2f8c/webRTC/play"
+    		},
+    		"recording": {
+    			"mode": "automatic",
+    			"requireSignedURLs": false,
+    			"allowedOrigins": null,
+    			"hideLiveViewerCount": false
+    		}
+    	},
+    	"metadata": {
+    		"accountId": "f9f79265f388666de8122cfb508d7776",
+    		"eventSubscriptionId": "1830c4bb612e43c3af7f4cada31fbf3f",
+    		"eventSchemaVersion": 1,
+    		"eventTimestamp": "2026-12-01T02:48:57.132Z"
+    	}
+    }
+
+#### `live_input.disconnected`
+
+Triggered when a broadcast disconnects from a live input. The `payload` has the same shape as `live_input.connected`.
+
+**Example:**
+    
+    
+    {
+    	"type": "cf.stream.live_input.disconnected",
+    	"source": {
+    		"type": "stream"
+    	},
+    	"payload": {
+    		"id": "1a553f11a88915d093d45eda660d2f8c",
+    		"created": "2026-12-01T02:48:57Z",
+    		"modified": "2026-12-01T02:48:57Z",
+    		"meta": {
+    			"name": "My live input"
+    		},
+    		"status": "client_disconnect",
+    		"rtmps": {
+    			"url": "rtmps://live.cloudflare.com:443/live/",
+    			"streamKey": "<RTMPS_STREAM_KEY>"
+    		},
+    		"enabled": true,
+    		"deleteRecordingAfterDays": null,
+    		"defaultCreator": null
+    	},
+    	"metadata": {
+    		"accountId": "f9f79265f388666de8122cfb508d7776",
+    		"eventSubscriptionId": "1830c4bb612e43c3af7f4cada31fbf3f",
+    		"eventSchemaVersion": 1,
+    		"eventTimestamp": "2026-12-01T03:12:04.517Z"
+    	}
+    }
+
+#### `live_input.errored`
+
+Triggered when a live input encounters an error, such as an unsupported codec or exhausted storage quota. The `payload` has the same shape as `live_input.connected` and does not include the error code. To receive error codes, use [Live Webhooks](https://developers.cloudflare.com/stream/stream-live/webhooks/).
+
+**Example:**
+    
+    
+    {
+    	"type": "cf.stream.live_input.errored",
+    	"source": {
+    		"type": "stream"
+    	},
+    	"payload": {
+    		"id": "1a553f11a88915d093d45eda660d2f8c",
+    		"created": "2026-12-01T02:48:57Z",
+    		"modified": "2026-12-01T02:48:57Z",
+    		"meta": {
+    			"name": "My live input"
+    		},
+    		"status": "connected",
+    		"rtmps": {
+    			"url": "rtmps://live.cloudflare.com:443/live/",
+    			"streamKey": "<RTMPS_STREAM_KEY>"
+    		},
+    		"enabled": true,
+    		"deleteRecordingAfterDays": null,
+    		"defaultCreator": null
+    	},
+    	"metadata": {
+    		"accountId": "f9f79265f388666de8122cfb508d7776",
+    		"eventSubscriptionId": "1830c4bb612e43c3af7f4cada31fbf3f",
+    		"eventSchemaVersion": 1,
+    		"eventTimestamp": "2026-12-01T03:12:04.517Z"
+    	}
+    }
+
+#### `video_state.ready`
+
+Triggered when a video finishes processing and is ready to stream. The `payload` matches the video object returned by the [Stream API](https://developers.cloudflare.com/api/resources/stream/methods/get/).
+
+**Example:**
+    
+    
+    {
+    	"type": "cf.stream.video_state.ready",
+    	"source": {
+    		"type": "stream"
+    	},
+    	"payload": {
+    		"id": "6b9e68b07dfee8cc2d116e4c51d6a957",
+    		"allowedOrigins": [],
+    		"created": "2026-12-01T02:40:12Z",
+    		"creator": null,
+    		"duration": 26.17,
+    		"input": {
+    			"width": 1920,
+    			"height": 1080
+    		},
+    		"maxSizeBytes": null,
+    		"maxDurationSeconds": null,
+    		"meta": {
+    			"name": "My video"
+    		},
+    		"modified": "2026-12-01T02:48:57Z",
+    		"hlsPlaybackUrl": "https://customer-f33zs165nr7gyfy4.cloudflarestream.com/6b9e68b07dfee8cc2d116e4c51d6a957/manifest/video.m3u8",
+    		"dashPlaybackUrl": "https://customer-f33zs165nr7gyfy4.cloudflarestream.com/6b9e68b07dfee8cc2d116e4c51d6a957/manifest/video.mpd",
+    		"preview": "https://customer-f33zs165nr7gyfy4.cloudflarestream.com/6b9e68b07dfee8cc2d116e4c51d6a957/watch",
+    		"readyToStream": true,
+    		"readyToStreamAt": "2026-12-01T02:48:57Z",
+    		"requireSignedURLs": false,
+    		"scheduledDeletion": null,
+    		"size": 4190963,
+    		"status": {
+    			"state": "ready",
+    			"pctComplete": "100.000000",
+    			"errorReasonCode": "",
+    			"errorReasonText": ""
+    		},
+    		"thumbnail": "https://customer-f33zs165nr7gyfy4.cloudflarestream.com/6b9e68b07dfee8cc2d116e4c51d6a957/thumbnails/thumbnail.jpg",
+    		"thumbnailTimestampPct": 0,
+    		"uploaded": "2026-12-01T02:40:15Z",
+    		"uploadExpiry": null,
+    		"clippedFromId": null,
+    		"publicDetails": null,
+    		"watermark": null
+    	},
+    	"metadata": {
+    		"accountId": "f9f79265f388666de8122cfb508d7776",
+    		"eventSubscriptionId": "1830c4bb612e43c3af7f4cada31fbf3f",
+    		"eventSchemaVersion": 1,
+    		"eventTimestamp": "2026-12-01T02:48:57.132Z"
+    	}
+    }
+
+#### `video_state.updated`
+
+Triggered when a video's properties are updated, for example, through the [Stream API](https://developers.cloudflare.com/api/resources/stream/methods/edit/). The `payload` has the same shape as `video_state.ready` and reflects the video after the update.
+
+**Example:**
+    
+    
+    {
+    	"type": "cf.stream.video_state.updated",
+    	"source": {
+    		"type": "stream"
+    	},
+    	"payload": {
+    		"id": "6b9e68b07dfee8cc2d116e4c51d6a957",
+    		"allowedOrigins": ["example.com"],
+    		"created": "2026-12-01T02:40:12Z",
+    		"creator": null,
+    		"duration": 26.17,
+    		"input": {
+    			"width": 1920,
+    			"height": 1080
+    		},
+    		"maxSizeBytes": null,
+    		"maxDurationSeconds": null,
+    		"meta": {
+    			"name": "My renamed video"
+    		},
+    		"modified": "2026-12-01T04:05:33Z",
+    		"hlsPlaybackUrl": "https://customer-f33zs165nr7gyfy4.cloudflarestream.com/6b9e68b07dfee8cc2d116e4c51d6a957/manifest/video.m3u8",
+    		"dashPlaybackUrl": "https://customer-f33zs165nr7gyfy4.cloudflarestream.com/6b9e68b07dfee8cc2d116e4c51d6a957/manifest/video.mpd",
+    		"preview": "https://customer-f33zs165nr7gyfy4.cloudflarestream.com/6b9e68b07dfee8cc2d116e4c51d6a957/watch",
+    		"readyToStream": true,
+    		"readyToStreamAt": "2026-12-01T02:48:57Z",
+    		"requireSignedURLs": true,
+    		"scheduledDeletion": null,
+    		"size": 4190963,
+    		"status": {
+    			"state": "ready",
+    			"pctComplete": "100.000000",
+    			"errorReasonCode": "",
+    			"errorReasonText": ""
+    		},
+    		"thumbnail": "https://customer-f33zs165nr7gyfy4.cloudflarestream.com/6b9e68b07dfee8cc2d116e4c51d6a957/thumbnails/thumbnail.jpg",
+    		"thumbnailTimestampPct": 0,
+    		"uploaded": "2026-12-01T02:40:15Z",
+    		"uploadExpiry": null,
+    		"clippedFromId": null,
+    		"publicDetails": null,
+    		"watermark": null
+    	},
+    	"metadata": {
+    		"accountId": "f9f79265f388666de8122cfb508d7776",
+    		"eventSubscriptionId": "1830c4bb612e43c3af7f4cada31fbf3f",
+    		"eventSchemaVersion": 1,
+    		"eventTimestamp": "2026-12-01T04:05:33.410Z"
+    	}
+    }
+
+#### `video_state.errored`
+
+Triggered when a video enters the error state. `status.errorReasonCode` and `status.errorReasonText` describe the failure. For a list of codes, refer to [Error codes](https://developers.cloudflare.com/stream/manage-video-library/using-webhooks/#error-codes).
+
+**Example:**
+    
+    
+    {
+    	"type": "cf.stream.video_state.errored",
+    	"source": {
+    		"type": "stream"
+    	},
+    	"payload": {
+    		"id": "6b9e68b07dfee8cc2d116e4c51d6a957",
+    		"allowedOrigins": [],
+    		"created": "2026-12-01T02:40:12Z",
+    		"creator": null,
+    		"duration": -1,
+    		"input": {
+    			"width": -1,
+    			"height": -1
+    		},
+    		"maxSizeBytes": null,
+    		"maxDurationSeconds": null,
+    		"meta": {
+    			"name": "My video"
+    		},
+    		"modified": "2026-12-01T02:41:03Z",
+    		"hlsPlaybackUrl": "https://customer-f33zs165nr7gyfy4.cloudflarestream.com/6b9e68b07dfee8cc2d116e4c51d6a957/manifest/video.m3u8",
+    		"dashPlaybackUrl": "https://customer-f33zs165nr7gyfy4.cloudflarestream.com/6b9e68b07dfee8cc2d116e4c51d6a957/manifest/video.mpd",
+    		"preview": "https://customer-f33zs165nr7gyfy4.cloudflarestream.com/6b9e68b07dfee8cc2d116e4c51d6a957/watch",
+    		"readyToStream": false,
+    		"readyToStreamAt": null,
+    		"requireSignedURLs": false,
+    		"scheduledDeletion": null,
+    		"size": 4190963,
+    		"status": {
+    			"state": "error",
+    			"errorReasonCode": "ERR_NON_VIDEO",
+    			"errorReasonText": "The file was not recognized as a valid video file."
+    		},
+    		"thumbnail": "https://customer-f33zs165nr7gyfy4.cloudflarestream.com/6b9e68b07dfee8cc2d116e4c51d6a957/thumbnails/thumbnail.jpg",
+    		"thumbnailTimestampPct": 0,
+    		"uploaded": "2026-12-01T02:40:15Z",
+    		"uploadExpiry": null,
+    		"clippedFromId": null,
+    		"publicDetails": null,
+    		"watermark": null
+    	},
+    	"metadata": {
+    		"accountId": "f9f79265f388666de8122cfb508d7776",
+    		"eventSubscriptionId": "1830c4bb612e43c3af7f4cada31fbf3f",
+    		"eventSchemaVersion": 1,
+    		"eventTimestamp": "2026-12-01T02:41:03.208Z"
+    	}
+    }
+
+#### `caption.created`
+
+Triggered when a caption file is uploaded or caption generation starts. For generated captions, `status` is `inprogress`. For uploaded captions, `status` is `ready`.
+
+**Example:**
+    
+    
+    {
+    	"type": "cf.stream.caption.created",
+    	"source": {
+    		"type": "stream"
+    	},
+    	"payload": {
+    		"videoId": "6b9e68b07dfee8cc2d116e4c51d6a957",
+    		"language": "en",
+    		"label": "English (auto-generated)",
+    		"generated": true,
+    		"status": "inprogress"
+    	},
+    	"metadata": {
+    		"accountId": "f9f79265f388666de8122cfb508d7776",
+    		"eventSubscriptionId": "1830c4bb612e43c3af7f4cada31fbf3f",
+    		"eventSchemaVersion": 1,
+    		"eventTimestamp": "2026-12-01T02:50:10.004Z"
+    	}
+    }
+
+#### `caption.updated`
+
+Triggered when a caption's status changes, such as when generation finishes or fails, or when an uploaded caption replaces an existing one. `status` is `ready`, `inprogress`, or `error`.
+
+**Example:**
+    
+    
+    {
+    	"type": "cf.stream.caption.updated",
+    	"source": {
+    		"type": "stream"
+    	},
+    	"payload": {
+    		"videoId": "6b9e68b07dfee8cc2d116e4c51d6a957",
+    		"language": "en",
+    		"label": "English (auto-generated)",
+    		"generated": true,
+    		"status": "ready"
+    	},
+    	"metadata": {
+    		"accountId": "f9f79265f388666de8122cfb508d7776",
+    		"eventSubscriptionId": "1830c4bb612e43c3af7f4cada31fbf3f",
+    		"eventSchemaVersion": 1,
+    		"eventTimestamp": "2026-12-01T02:52:41.775Z"
+    	}
+    }
+
+#### `caption.ready`
+
+Triggered when a caption is ready to use.
+
+**Example:**
+    
+    
+    {
+    	"type": "cf.stream.caption.ready",
+    	"source": {
+    		"type": "stream"
+    	},
+    	"payload": {
+    		"videoId": "6b9e68b07dfee8cc2d116e4c51d6a957",
+    		"language": "en",
+    		"label": "English (auto-generated)",
+    		"generated": true,
+    		"status": "ready"
+    	},
+    	"metadata": {
+    		"accountId": "f9f79265f388666de8122cfb508d7776",
+    		"eventSubscriptionId": "1830c4bb612e43c3af7f4cada31fbf3f",
+    		"eventSchemaVersion": 1,
+    		"eventTimestamp": "2026-12-01T02:52:41.775Z"
+    	}
+    }
+
+#### `caption.deleted`
+
+Triggered when a caption is deleted.
+
+**Example:**
+    
+    
+    {
+    	"type": "cf.stream.caption.deleted",
+    	"source": {
+    		"type": "stream"
+    	},
+    	"payload": {
+    		"videoId": "6b9e68b07dfee8cc2d116e4c51d6a957",
+    		"language": "en"
+    	},
+    	"metadata": {
+    		"accountId": "f9f79265f388666de8122cfb508d7776",
+    		"eventSubscriptionId": "1830c4bb612e43c3af7f4cada31fbf3f",
+    		"eventSchemaVersion": 1,
+    		"eventTimestamp": "2026-12-01T05:01:19.320Z"
+    	}
+    }
+
+#### `download.created`
+
+Triggered when a [downloadable file](https://developers.cloudflare.com/stream/viewing-videos/download-videos/) is requested for a video.
+
+**Example:**
+    
+    
+    {
+    	"type": "cf.stream.download.created",
+    	"source": {
+    		"type": "stream"
+    	},
+    	"payload": {
+    		"videoId": "6b9e68b07dfee8cc2d116e4c51d6a957",
+    		"percentComplete": 0,
+    		"status": "inprogress",
+    		"url": "https://customer-f33zs165nr7gyfy4.cloudflarestream.com/6b9e68b07dfee8cc2d116e4c51d6a957/downloads/default.mp4"
+    	},
+    	"metadata": {
+    		"accountId": "f9f79265f388666de8122cfb508d7776",
+    		"eventSubscriptionId": "1830c4bb612e43c3af7f4cada31fbf3f",
+    		"eventSchemaVersion": 1,
+    		"eventTimestamp": "2026-12-01T03:00:00.000Z"
+    	}
+    }
+
+#### `download.updated`
+
+Triggered when a download's status changes. `status` is `ready`, `inprogress`, or `error`.
+
+**Example:**
+    
+    
+    {
+    	"type": "cf.stream.download.updated",
+    	"source": {
+    		"type": "stream"
+    	},
+    	"payload": {
+    		"videoId": "6b9e68b07dfee8cc2d116e4c51d6a957",
+    		"percentComplete": 100,
+    		"status": "ready",
+    		"url": "https://customer-f33zs165nr7gyfy4.cloudflarestream.com/6b9e68b07dfee8cc2d116e4c51d6a957/downloads/default.mp4"
+    	},
+    	"metadata": {
+    		"accountId": "f9f79265f388666de8122cfb508d7776",
+    		"eventSubscriptionId": "1830c4bb612e43c3af7f4cada31fbf3f",
+    		"eventSchemaVersion": 1,
+    		"eventTimestamp": "2026-12-01T03:00:42.118Z"
+    	}
+    }
+
+#### `download.ready`
+
+Triggered when a download is ready to retrieve from `url`.
+
+**Example:**
+    
+    
+    {
+    	"type": "cf.stream.download.ready",
+    	"source": {
+    		"type": "stream"
+    	},
+    	"payload": {
+    		"videoId": "6b9e68b07dfee8cc2d116e4c51d6a957",
+    		"percentComplete": 100,
+    		"status": "ready",
+    		"url": "https://customer-f33zs165nr7gyfy4.cloudflarestream.com/6b9e68b07dfee8cc2d116e4c51d6a957/downloads/default.mp4"
+    	},
+    	"metadata": {
+    		"accountId": "f9f79265f388666de8122cfb508d7776",
+    		"eventSubscriptionId": "1830c4bb612e43c3af7f4cada31fbf3f",
+    		"eventSchemaVersion": 1,
+    		"eventTimestamp": "2026-12-01T03:00:42.118Z"
+    	}
+    }
+
+#### `download.deleted`
+
+Triggered when a download is deleted.
+
+**Example:**
+    
+    
+    {
+    	"type": "cf.stream.download.deleted",
+    	"source": {
+    		"type": "stream"
+    	},
+    	"payload": {
+    		"videoId": "6b9e68b07dfee8cc2d116e4c51d6a957",
+    		"url": "https://customer-f33zs165nr7gyfy4.cloudflarestream.com/6b9e68b07dfee8cc2d116e4c51d6a957/downloads/default.mp4"
+    	},
+    	"metadata": {
+    		"accountId": "f9f79265f388666de8122cfb508d7776",
+    		"eventSubscriptionId": "1830c4bb612e43c3af7f4cada31fbf3f",
+    		"eventSchemaVersion": 1,
+    		"eventTimestamp": "2026-12-01T05:10:00.000Z"
+    	}
     }
 
 ### Super Slurper

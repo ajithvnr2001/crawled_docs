@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/features/routing/auto-router/
 title: Auto Router \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-05T09:11:07.194047+00:00
+fetched_at: 2026-12-04T02:58:53.098181+00:00
 ---
 
 # Auto Router · Cloudflare AI Gateway docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-05T09:11:07.194047+00:00
 
 # Auto Router
 
-Last updated Nov 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow it worksGet startedSession affinityHeaders Routing reasonsModels Default models Choose your own modelsUse with OpenCode Install the AI Gateway plugin
 
@@ -40,7 +40,7 @@ To use Auto Router, send requests to your AI Gateway and specify `cloudflare/aut
 
 Note
 
-Auto Router supports the Chat Completions and Responses API formats. The [WebSockets API](https://developers.cloudflare.com/ai-gateway/usage/websockets-api/) is not yet supported.
+Auto Router supports the Chat Completions, Responses, and [Anthropic Messages](https://developers.cloudflare.com/ai-gateway/usage/rest-api/#aiv1messages--anthropic-compatible) API formats. The [WebSockets API](https://developers.cloudflare.com/ai-gateway/usage/websockets-api/) is not yet supported.
     
     
     curl -i -X POST "https://gateway.ai.cloudflare.com/v1/$CLOUDFLARE_ACCOUNT_ID/$CLOUDFLARE_GATEWAY_ID/compat/chat/completions" \

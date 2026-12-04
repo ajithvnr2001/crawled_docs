@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/pages/functions/pricing/
 title: Pricing \u00b7 Cloudflare Pages docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:34.390768+00:00
+fetched_at: 2026-12-04T02:58:44.236538+00:00
 ---
 
 # Pricing · Cloudflare Pages docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:12:34.390768+00:00
 
 # Pricing
 
-Last updated Sep 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/pages/functions/pricing/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPaid Plans Static asset requestsFree Plan
 
@@ -26,9 +26,9 @@ Requests to your Functions are billed as Cloudflare Workers requests. Workers pl
 
 ## Paid Plans
 
-Requests to your Pages functions count towards your quota for Workers Paid plans, including requests from your Function to KV or Durable Object bindings.
+Requests to your Pages Functions count toward your Workers Paid plan request quota and CPU limits. Subrequests from a Function to bindings such as KV or Durable Objects do not count as additional Workers requests, though each bound service has its own usage quotas and pricing.
 
-Pages supports the [Standard usage model](https://developers.cloudflare.com/workers/platform/pricing/#example-pricing-standard-usage-model).
+Pages supports the [Workers Standard usage model](https://developers.cloudflare.com/workers/platform/pricing/#workers).
 
 Note
 

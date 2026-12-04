@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/pages/how-to/build-commands-branches/
 title: Set build commands per branch \u00b7 Cloudflare Pages docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:35.236779+00:00
+fetched_at: 2026-12-04T02:58:43.688327+00:00
 ---
 
 # Set build commands per branch · Cloudflare Pages docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:12:35.236779+00:00
 
 # Set build commands per branch
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/pages/how-to/build-commands-branches/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSet upPublish your changes
 
@@ -31,17 +31,17 @@ Create a `.sh` file in your project directory. You can choose your file's name, 
 In the following script, you will use the `CF_PAGES_BRANCH` environment variable to check which branch is currently being built. Populate your `.sh` file with the following:
     
     
-    # !/bin/bash
+    #!/bin/bash
     
-    if [ "$CF_PAGES_BRANCH" == "production" ]; then
+    if [ "$CF_PAGES_BRANCH" = "production" ]; then
       # Run the "production" script in `package.json` on the "production" branch
-      # "production" should be replaced with the name of your Production branch
+      # Replace "production" with the name of your Production branch
     
       npm run production
     
-    elif [ "$CF_PAGES_BRANCH" == "staging" ]; then
+    elif [ "$CF_PAGES_BRANCH" = "staging" ]; then
       # Run the "staging" script in `package.json` on the "staging" branch
-      # "staging" should be replaced with the name of your specific branch
+      # Replace "staging" with the name of your specific branch
     
       npm run staging
     
@@ -59,7 +59,7 @@ To put your changes into effect:
 [ Go to **Workers & Pages** ↗ ](https://dash.cloudflare.com/?to=/:account/workers-and-pages)
   2. Select your Pages project.
 
-  3. Go to **Settings** > **Build & deployments** > **Build configurations** > **Edit configurations**.
+  3. Go to **Settings** > **Build** > **Build configuration**.
 
   4. Update the **Build command** field value to `bash build.sh` and select **Save**.
 
@@ -68,7 +68,7 @@ To put your changes into effect:
 
 To test that your build is successful, deploy your project.
 
-[PreviousRedirecting www to domain apex](https://developers.cloudflare.com/pages/how-to/www-redirect/)[NextUse Direct Upload with continuous integration](https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/)
+[PreviousRedirect www to domain apex](https://developers.cloudflare.com/pages/how-to/www-redirect/)[NextUse Direct Upload with continuous integration](https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/)
 
 Was this helpful?
 

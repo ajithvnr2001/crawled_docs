@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/reference/pricing/
 title: Pricing \u00b7 Cloudflare for Platforms docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:08:05.700334+00:00
+fetched_at: 2026-12-04T02:58:52.883713+00:00
 ---
 
 # Pricing · Cloudflare for Platforms docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:08:05.700334+00:00
 
 # Pricing
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/reference/pricing/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewExample pricing:
 
@@ -38,8 +38,8 @@ Workers for Platforms comes with the following usage allotments and overage pric
   
 +$0.02 per additional million CPU milliseconds  
   
-Max of 30 seconds of CPU time per invocation   
-Max of 15 minutes of CPU time per [Cron Trigger](https://developers.cloudflare.com/workers/configuration/cron-triggers/) or [Queue Consumer](https://developers.cloudflare.com/queues/configuration/javascript-apis/#consumer) invocation | 1000 scripts   
+Max of [5 minutes of CPU time](https://developers.cloudflare.com/workers/platform/limits/#cpu-time) per invocation (default: 30 seconds)   
+Max of [15 minutes of CPU time](https://developers.cloudflare.com/workers/platform/limits/#cpu-time) per [Cron Trigger](https://developers.cloudflare.com/workers/configuration/cron-triggers/) invocation for intervals of 1 hour or more | 1000 scripts   
   
 +$0.02 per additional script  
   

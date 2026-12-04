@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/containers/configuration/workers-connections/
 title: Connect to Workers and Bindings \u00b7 Cloudflare Containers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-10T09:28:47.933212+00:00
+fetched_at: 2026-12-04T02:58:48.380327+00:00
 ---
 
 # Connect to Workers and Bindings · Cloudflare Containers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-10T09:28:47.933212+00:00
 
 # Connect to Workers and Bindings
 
-Last updated Nov 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewUse bindings in an entrypointAccess Durable Object stateRelated resources
 
@@ -28,7 +28,7 @@ The container makes a plain HTTP request to a virtual hostname (for example, `ht
 
 ## Use bindings in an entrypoint
 
-Define a `WorkerEntrypoint` for each virtual hostname. `this.env` gives you access to every binding declared in your Wrangler configuration. Pass per-instance values, such as the Durable Object ID, in `props`. `ctx.exports` requires a [compatibility date](https://developers.cloudflare.com/workers/configuration/compatibility-dates/) of `2025-11-17` or later, or the `enable_ctx_exports` compatibility flag.
+Define a `WorkerEntrypoint` for each virtual hostname. `this.env` gives you access to every binding declared in `cloudflare.config.ts` or your Wrangler configuration. Pass per-instance values, such as the Durable Object ID, in `props`. `ctx.exports` requires a [compatibility date](https://developers.cloudflare.com/workers/configuration/compatibility-dates/) of `2025-11-17` or later, or the `enable_ctx_exports` compatibility flag.
     
     
     import { DurableObject, WorkerEntrypoint } from "cloudflare:workers";

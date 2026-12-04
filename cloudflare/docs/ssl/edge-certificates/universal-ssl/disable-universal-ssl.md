@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ssl/edge-certificates/universal-ssl/disable-universal-ssl/
 title: Disable Universal SSL certificates \u00b7 Cloudflare SSL/TLS docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:15:41.162910+00:00
+fetched_at: 2026-12-04T02:58:54.838385+00:00
 ---
 
 # Disable Universal SSL certificates · Cloudflare SSL/TLS docs
@@ -22,9 +22,9 @@ fetched_at: 2026-10-08T07:15:41.162910+00:00
 
 # Disable Universal SSL certificates
 
-Last updated Sep 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ssl/edge-certificates/universal-ssl/disable-universal-ssl/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewPotential errorsDisable Universal SSL certificateRe-enable Universal SSL
+OverviewPotential errorsDisable Universal SSL certificateRe-enable Universal SSLCertificate revocation
 
 Some customers may need to manage their own SSL certificates or rely on specific Certificate Authorities.
 
@@ -85,6 +85,14 @@ To re-enable Universal SSL in the dashboard:
 
 
 To re-enable Universal SSL with the Cloudflare API, send a [`PATCH`](https://developers.cloudflare.com/api/resources/ssl/subresources/universal/subresources/settings/methods/edit/) request and include the `"enabled": true` parameter.
+
+## Certificate revocation
+
+Disabling Universal SSL removes the certificate from Cloudflare's network immediately — it is no longer served to visitors.
+
+However, Cloudflare does not automatically submit a revocation request to the CA. Because the certificate is not revoked, it does not appear in the CA's CRL. Where the CA runs an OCSP responder, it reports the certificate as good until it expires.
+
+If you need the certificate to be explicitly revoked at the CA — for example, to satisfy a compliance or security audit requirement — contact [Cloudflare Support ↗︎](https://support.cloudflare.com) to request a CA revocation submission.
 
 [PreviousEnable Universal SSL certificates](https://developers.cloudflare.com/ssl/edge-certificates/universal-ssl/enable-universal-ssl/)[NextAlerts](https://developers.cloudflare.com/ssl/edge-certificates/universal-ssl/alerts/)
 

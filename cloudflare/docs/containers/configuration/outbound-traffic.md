@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/containers/configuration/outbound-traffic/
 title: Handle outbound traffic \u00b7 Cloudflare Containers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-10T09:28:48.637296+00:00
+fetched_at: 2026-12-04T02:58:49.186211+00:00
 ---
 
 # Handle outbound traffic · Cloudflare Containers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-10T09:28:48.637296+00:00
 
 # Handle outbound traffic
 
-Last updated Nov 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBlock outbound trafficAllow traffic to specific hostsBlock traffic to specific hostsDefine outbound handlersSecurely inject credentialsHTTPS traffic Trust the CA certificateNon-HTTP trafficChange policies at runtimeHandler precedenceTroubleshoot outbound uploadsLocal developmentRelated resources
 
@@ -523,7 +523,7 @@ The error `Can't read from request stream after responding with an exception.` c
 
 ## Local development
 
-`wrangler dev` supports outbound interception. A sidecar process is spawned inside the container's network namespace. It applies `TPROXY` rules to route matching traffic to the local Workerd instance, mirroring production behavior.
+`cf dev` and `wrangler dev` support outbound interception. A sidecar process is spawned inside the container's network namespace. It applies `TPROXY` rules to route matching traffic to the local Workerd instance, mirroring production behavior.
 
 ## Related resources
 

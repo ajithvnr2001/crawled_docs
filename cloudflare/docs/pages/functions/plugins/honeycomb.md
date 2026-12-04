@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/pages/functions/plugins/honeycomb/
 title: Honeycomb \u00b7 Cloudflare Pages docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:33.560265+00:00
+fetched_at: 2026-12-04T02:58:44.305159+00:00
 ---
 
 # Honeycomb · Cloudflare Pages docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:12:33.560265+00:00
 
 # Honeycomb
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/pages/functions/plugins/honeycomb/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewInstallationUsage Additional context
 
@@ -46,7 +46,7 @@ npmyarnpnpmbun
 
 ## Usage
 
-The following usage example uses environment variables you will need to set in your Pages project settings.
+The following example reads your Honeycomb API key and dataset from [secrets and environment variables](https://developers.cloudflare.com/pages/functions/bindings/#secrets) configured in your Pages project settings:
     
     
     import honeycombPlugin from "@cloudflare/pages-plugin-honeycomb";
@@ -61,17 +61,7 @@ The following usage example uses environment variables you will need to set in y
     	})(context);
     };
 
-Alternatively, you can hard-code (not advisable for API key) your settings the following way:
-    
-    
-    import honeycombPlugin from "@cloudflare/pages-plugin-honeycomb";
-    
-    export const onRequest = honeycombPlugin({
-    	apiKey: "YOUR_HONEYCOMB_API_KEY",
-    	dataset: "YOUR_HONEYCOMB_DATASET_NAME",
-    });
-
-This Plugin is based on the `@cloudflare/workers-honeycomb-logger` and accepts the same [configuration options ↗︎](https://github.com/cloudflare/workers-honeycomb-logger#config).
+This Plugin is based on `@cloudflare/workers-honeycomb-logger` and accepts the same [configuration options ↗︎](https://github.com/cloudflare/workers-honeycomb-logger#config).
 
 Ensure that you enable the option to **Automatically unpack nested JSON** and set the **Maximum unpacking depth** to **5** in your Honeycomb dataset settings.
 

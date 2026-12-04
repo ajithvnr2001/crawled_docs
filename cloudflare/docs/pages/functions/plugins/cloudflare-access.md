@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/pages/functions/plugins/cloudflare-access/
 title: Cloudflare Access \u00b7 Cloudflare Pages docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:33.217770+00:00
+fetched_at: 2026-12-04T02:58:44.825084+00:00
 ---
 
 # Cloudflare Access · Cloudflare Pages docs
@@ -22,11 +22,11 @@ fetched_at: 2026-10-08T07:12:33.217770+00:00
 
 # Cloudflare Access
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/pages/functions/plugins/cloudflare-access/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewInstallationUsage Access the JWT payload Look up identity Login and logout URLs
 
-The Cloudflare Access Pages Plugin is a middleware to validate Cloudflare Access JWT assertions. It also includes an API to lookup additional information about a given user's JWT.
+The Cloudflare Access Pages Plugin is a middleware to validate Cloudflare Access JWT assertions. It also includes an API to look up additional information about a given user's JWT.
 
 ## Installation
 
@@ -82,9 +82,9 @@ In order to get more information about a given user's identity, use the provided
     
     import { getIdentity } from "@cloudflare/pages-plugin-cloudflare-access/api";
     
-    export const onRequest: PagesFunction = async ({ data }) => {
+    export const onRequest: PagesFunction = async () => {
     	const identity = await getIdentity({
-    		jwt: "eyJhbGciOiJIUzI1NiIsImtpZCI6IjkzMzhhYmUxYmFmMmZlNDkyZjY0NmE3MzZmMjVhZmJmN2IwMjVlMzVjNjI3YmU0ZjYwYzQxNGQ0YzczMDY5YjgiLCJ0eXAiOiJKV1QifQ.eyJhdWQiOlsiOTdlMmFhZTEyMDEyMWY5MDJkZjhiYzk5ZmMzNDU5MTNhYjE4NmQxNzRmMzA3OWVhNzI5MjM2NzY2YjJlN2M0YSJdLCJlbWFpbCI6ImFkbWluQGV4YW1wbGUuY29tIiwiZXhwIjoxNTE5NDE4MjE0LCJpYXQiOjE1MTkzMzE4MTUsImlzcyI6Imh0dHBzOi8vdGVzdC5jbG91ZGZsYXJlYWNjZXNzLmNvbSIsIm5vbmNlIjoiMWQ4MDgzZjcwOGE0Nzk4MjI5NmYyZDk4OTZkNzBmMjA3YTI3OTM4ZjAyNjU0MGMzOTJiOTAzZTVmZGY0ZDZlOSIsInN1YiI6ImNhNjM5YmI5LTI2YWItNDJlNS1iOWJmLTNhZWEyN2IzMzFmZCJ9.05vGt-_0Mw6WEFJF3jpaqkNb88PUMplsjzlEUvCEfnQ",
+    		jwt: "<YOUR_JWT_TOKEN>",
     		domain: "https://test.cloudflareaccess.com",
     	});
     
@@ -93,7 +93,7 @@ In order to get more information about a given user's identity, use the provided
 
 The `getIdentity` function takes an object with two properties: a `jwt` string, and a `domain` string. It returns a `Promise` of [the object returned by the `/cdn-cgi/access/get-identity` endpoint](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/application-token/#user-identity). This is particularly useful if you want to use a user's group membership for something like application permissions.
 
-For convenience, this same information can be fetched for the current request's JWT with the `data.cloudflareAccess.JWT.getIdentity` function, (assuming you have already validated the request with the Plugin as above):
+For convenience, this same information can be fetched for the current request's JWT with the `data.cloudflareAccess.JWT.getIdentity` function (assuming you have already validated the request with the Plugin as above):
     
     
     import type { PluginData } from "@cloudflare/pages-plugin-cloudflare-access";

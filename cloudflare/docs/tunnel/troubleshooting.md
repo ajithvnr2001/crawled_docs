@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/tunnel/troubleshooting/
 title: Troubleshooting \u00b7 Cloudflare Docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:16:05.921580+00:00
+fetched_at: 2026-12-04T02:58:51.043060+00:00
 ---
 
 # Troubleshooting · Cloudflare Docs
@@ -17,7 +17,7 @@ fetched_at: 2026-10-08T07:16:05.921580+00:00
 
 # Troubleshooting
 
-Last updated Sep 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/tunnel/troubleshooting/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewConnection errors DNS resolution failures QUIC handshake timeout TCP connection timeoutI see cloudflared service is already installed.I see An A, AAAA, or CNAME record with that host already exists.Tunnel credentials file does not exist or is not a file.My tunnel fails to authenticate.I see an error: x509: certificate signed by unknown authority.I see an error 1033 when attempting to run a tunnel.I see a 502 Bad Gateway error when connecting to an HTTP or HTTPS application through tunnel.A published application returns ERR_TOO_MANY_REDIRECTS.cloudflared access shows an error websocket: bad handshake.Tunnel connections fail with SSL error.Tunnel connections fail with Too many open files error.I see failed to sufficiently increase receive buffer size in my cloudflared logs.Cloudflare Tunnel is buffering my streaming response instead of streaming it live.Cloudflare Tunnel fails to connect through Palo Alto Networks Next-Generation Firewall Option 1: Revert the App-ID database Option 2: Configure an explicit firewall policyHow do I contact support? Collect debug logs
 
@@ -207,6 +207,8 @@ Status | Meaning | Recommended Action
 2\. Investigate local network and firewall rules to ensure they are not blocking connections to the [Cloudflare Tunnel IPs and ports](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/tunnel-with-firewall/).   
   
   
+If your tunnel is `Active` but you still receive `1033` errors, verify that your DNS record points to the correct tunnel subdomain. On accounts in Cloudflare's [FedRAMP High ↗︎](https://www.cloudflare.com/cloudflare-for-government/) environment, CNAME records must point to `<UUID>.fed-cfargotunnel.com`. A CNAME record that points to `<UUID>.cfargotunnel.com` returns `1033` errors even when the tunnel is healthy. For more information, refer to [DNS records](https://developers.cloudflare.com/tunnel/concepts/routing/#dns-records).
+
 For more information, refer to the [comprehensive list of Cloudflare 1xxx errors](https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/).
 
 ## I see a 502 Bad Gateway error when connecting to an HTTP or HTTPS application through tunnel.
@@ -434,11 +436,13 @@ Acme Corp attempted to establish a tunnel connection on October 30, 2025, at app
 
 To capture verbose output for troubleshooting:
 
-  * **Locally-managed tunnels** : Run `cloudflared` with the `--loglevel debug` flag:
+  * **Locally-managed tunnels** : Run the tunnel with debug logging:
+        
+        cf tunnels run <TUNNEL_ID or NAME> --log-level debug
         
         cloudflared tunnel --loglevel debug run
 
-To persist logs to a file, add the `--logfile` flag:
+`--logfile` is a `cloudflared` flag, so to persist logs to a file, run `cloudflared` directly:
         
         cloudflared tunnel --loglevel debug --logfile /var/log/cloudflared/cloudflared.log run
 

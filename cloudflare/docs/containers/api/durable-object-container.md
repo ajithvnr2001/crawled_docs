@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/containers/api/durable-object-container/
 title: Durable Object Container API \u00b7 Cloudflare Containers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:47.451268+00:00
+fetched_at: 2026-12-04T02:58:49.590693+00:00
 ---
 
 # Durable Object Container API · Cloudflare Containers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-01T18:53:47.451268+00:00
 
 # Durable Object Container API
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAttributes images  runningMethods start inspect exec snapshotContainer  destroy signal setInactivityTimeout getTcpPort monitor interceptOutboundHttp interceptAllOutboundHttp interceptOutboundHttpsRelated resources
 
@@ -98,7 +98,7 @@ index.tsts
 
 ### `images` durable_object policy only
 
-`images` is a read-only map generated from the [`images` field in the application's Wrangler configuration](https://developers.cloudflare.com/workers/wrangler/configuration/#durable_object-scheduling-policy). Wrangler builds or resolves each named image and exposes its digest-pinned reference under the same key. This attribute is available only for applications that use the [`durable_object` scheduling policy](https://developers.cloudflare.com/containers/configuration/scheduling-policy/#use-the-durable-object-scheduling-policy).
+`images` is a read-only map generated from the `images` field in `cloudflare.config.ts` or [Wrangler configuration](https://developers.cloudflare.com/workers/wrangler/configuration/#durable_object-scheduling-policy). On deploy, `cf` or Wrangler builds or resolves each named image and exposes its digest-pinned reference under the same key. This attribute is available only for applications that use the [`durable_object` scheduling policy](https://developers.cloudflare.com/containers/configuration/scheduling-policy/#use-the-durable-object-scheduling-policy).
     
     
     const image = this.ctx.container.images.base;
@@ -124,7 +124,7 @@ The required options depend on the application's scheduling policy.
     
     
     // `default` scheduling policy:
-    // The image and instance size come from Wrangler configuration.
+    // The image and instance size come from Worker configuration.
     this.ctx.container.start();
     
     // `durable_object` scheduling policy:

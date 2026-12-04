@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/insights/logs/dashboard-logs/access-authentication-logs/
 title: Access authentication logs \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:08:51.394887+00:00
+fetched_at: 2026-12-04T02:58:49.972468+00:00
 ---
 
 # Access authentication logs · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:08:51.394887+00:00
 
 # Access authentication logs
 
-Last updated May 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/insights/logs/dashboard-logs/access-authentication-logs/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAuthentication logs Identity-based authentication Non-identity authenticationPer-request logs Using Cloudflare Logs Using the cf-access-user field
 
@@ -41,7 +41,7 @@ Cloudflare Access logs an authentication event whenever a user or service attemp
 
 Identity-based authentication refers to login attempts that were evaluated based on who the user is — for example, their email address, identity provider (IdP) group, SAML group, or OIDC claim.
 
-Non-identity authentication refers to login attempts that were evaluated based on context rather than user identity — for example, IP address, device posture, country, valid certificate, or service token.
+Non-identity authentication refers to requests allowed by a **Service Auth** policy. These policies can check service tokens, client certificates, IP addresses, country, or device posture.
 
 Note
 
@@ -72,13 +72,15 @@ Querying for fewer fields improves log loading performance.
 
 
 
-The [Access authentication logs](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/logs/subresources/access_requests/methods/list/) API endpoint provides a custom URL to export audit log events for your account.
+The [Access authentication logs](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/logs/subresources/access_requests/methods/list/) API endpoint returns authentication events for your account.
 
 Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
 
   * `Access: Audit Logs Read`
+  * `Zero Trust Read`
+  * `Zero Trust Write`
 
 Get Access authentication logsbash
     
@@ -144,7 +146,20 @@ Field | Description
   
 ### Non-identity authentication
 
-To retrieve logs for non-identity authentication events, use the [GraphQL Analytics API](https://developers.cloudflare.com/analytics/graphql-api/tutorials/querying-access-login-events/). These logs are not available in the Cloudflare One dashboard.
+To include non-identity authentication events in the dashboard:
+
+  1. Open the Access authentication log viewer.
+  2. Set the **Service auth logs** filter to **Show service auth logs**.
+
+
+
+This includes non-identity events alongside identity-based events. The default **Hide service auth logs** setting excludes non-identity events.
+
+The [Access authentication logs API](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/logs/subresources/access_requests/methods/list/) includes non-identity events by default. To exclude them, set `non_identity=false`.
+
+Blocked non-identity events
+
+The dashboard and the Access authentication logs REST API usually do not show blocked non-identity events. Some blocked service-token requests are included. To retrieve blocked non-identity events, use the [GraphQL Analytics API](https://developers.cloudflare.com/analytics/graphql-api/tutorials/querying-access-login-events/).
 
 ## Per-request logs
 
@@ -160,30 +175,17 @@ When a user requests a URL, Access appends the user identity from that token as 
     
     
     {
-       "ClientIP": "198.51.100.206",
-       "ClientRequestHost": "jira.widgetcorp.tech",
-       "ClientRequestMethod": "GET",
-       "ClientRequestURI": "/secure/Dashboard/jspa",
-       "ClientRequestUserAgent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_14_6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/78.0.3904.87 Safari/537.36",
-       "EdgeEndTimestamp": "2019-11-10T09:51:07Z",
-       "EdgeResponseBytes": 4600,
-       "EdgeResponseStatus": 200,
-       "EdgeStartTimestamp": "2019-11-10T09:51:07Z",
-       "RayID": "5y1250bcjd621y99",
-       "RequestHeaders":{"cf-access-user":"srhea"}
-    },
-    {
-       "ClientIP": "198.51.100.206",
-       "ClientRequestHost": "jira.widgetcorp.tech",
-       "ClientRequestMethod": "GET",
-       "ClientRequestURI": "/browse/EXP-12",
-       "ClientRequestUserAgent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_14_6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/78.0.3904.87 Safari/537.36",
-       "EdgeEndTimestamp": "2019-11-10T09:51:27Z",
-       "EdgeResponseBytes": 4570,
-       "EdgeResponseStatus": 200,
-       "EdgeStartTimestamp": "2019-11-10T09:51:27Z",
-       "RayID": "yzrCqUhRd6DVz72a",
-       "RequestHeaders":{"cf-access-user":"srhea"}
+    	"ClientIP": "198.51.100.206",
+    	"ClientRequestHost": "jira.widgetcorp.tech",
+    	"ClientRequestMethod": "GET",
+    	"ClientRequestURI": "/secure/Dashboard/jspa",
+    	"ClientRequestUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_14_6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/78.0.3904.87 Safari/537.36",
+    	"EdgeEndTimestamp": "2019-11-10T09:51:07Z",
+    	"EdgeResponseBytes": 4600,
+    	"EdgeResponseStatus": 200,
+    	"EdgeStartTimestamp": "2019-11-10T09:51:07Z",
+    	"RayID": "5d1250bcad621d99",
+    	"RequestHeaders": { "cf-access-user": "srhea" }
     }
 
 ### Using the `cf-access-user` field

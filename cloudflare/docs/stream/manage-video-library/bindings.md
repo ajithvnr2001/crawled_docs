@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/stream/manage-video-library/bindings/
 title: Bind to Workers API \u00b7 Cloudflare Stream docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:15:48.339602+00:00
+fetched_at: 2026-12-04T02:58:50.312429+00:00
 ---
 
 # Bind to Workers API · Cloudflare Stream docs
@@ -18,9 +18,9 @@ fetched_at: 2026-10-08T07:15:48.339602+00:00
 
 # Bind to Workers API
 
-Last updated May 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/stream/manage-video-library/bindings/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewSetupMethods Binding-level methods Video-scoped methods Watermark methodsExamples Upload a video from a URL Create a direct upload List videos Get video details Update video metadata Delete a video Generate a signed URL token Upload captions Generate AI captions List and delete captions Generate and list downloads Create a watermark profile List and delete watermark profilesType definitions StreamVideo StreamVideoStatus StreamVideoInput StreamPublicDetails StreamDirectUpload StreamCaption StreamDownloadGetResponse StreamDownload StreamWatermark StreamWatermarkPosition StreamDownloadStatus StreamDownloadType StreamUrlUploadParams StreamDirectUploadCreateParams StreamDirectUploadWatermark StreamUpdateVideoParams StreamVideosListParams StreamPaginationComparison StreamWatermarkCreateParamsError handling
+OverviewSetupMethods Binding-level methods Video-scoped methods Watermark methodsExamples Upload a video from a URL Create a direct upload List videos Get video details Update video metadata Delete a video Generate a signed URL token Generate a restricted signed URL token Clip a video Upload captions Generate AI captions List and delete captions Serve a caption file Generate and list downloads Create a watermark profile List and delete watermark profilesType definitions StreamVideo StreamVideoStatus StreamVideoInput StreamPublicDetails StreamDirectUpload StreamCaption StreamClipParams StreamSignedTokenOptions StreamSigningKey StreamSignedTokenFlags StreamAccessRule StreamDownloadGetResponse StreamDownload StreamWatermark StreamWatermarkPosition StreamDownloadStatus StreamDownloadType StreamUrlUploadParams StreamDirectUploadCreateParams StreamDirectUploadWatermark StreamUpdateVideoParams StreamVideosListParams StreamPaginationComparison StreamWatermarkCreateParamsLocal developmentError handling
 
 A [binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/) connects your [Worker](https://developers.cloudflare.com/workers/) to external resources on the Developer Platform, like [Stream](https://developers.cloudflare.com/stream/), [R2 buckets](https://developers.cloudflare.com/r2/buckets/), or [KV namespaces](https://developers.cloudflare.com/kv/concepts/kv-namespaces/).
 
@@ -96,6 +96,21 @@ _This method does not currently support files over 200MB._ For larger direct upl
 
 
 
+#### `clip(videoId, params)`
+
+Create a new video from a time range of an existing video. Returns `Promise<``StreamVideo``>`. The new video's `clippedFromId` is set to `videoId`.
+
+  * `videoId` (required): The ID of the source video.
+  * `params` (required): A `StreamClipParams` object with the following properties: 
+    * `startTimeSeconds` (required): Where the clip starts in the source video, in whole seconds.
+    * `endTimeSeconds` (required): Where the clip ends in the source video, in whole seconds. Must be greater than `startTimeSeconds` and no later than the end of the source video.
+
+
+
+To clip a live stream recording, use [live instant clipping](https://developers.cloudflare.com/stream/stream-live/live-instant-clipping/) instead.
+
+Throws: `NotFoundError` if the source video is not found. `BadRequestError` if the time range is invalid, extends past the end of the source video, or the source video is a live stream recording. Also `QuotaReachedError`, `RateLimitedError`, `InternalError`.
+
 #### `videos.list(params?)`
 
 List all videos in the account. Returns `Promise<``StreamVideo``[]>`.
@@ -136,9 +151,21 @@ Update video metadata. Returns `Promise<``StreamVideo``>`.
 
 Delete a video and its copies. Returns `Promise<void>`.
 
-#### `generateToken()`
+#### `generateToken(options?)`
 
-Create a signed URL token for a video. Returns `Promise<string>`.
+Create a [signed URL token](https://developers.cloudflare.com/stream/viewing-videos/securing-your-stream/) for a video. Returns `Promise<string>`.
+
+  * `options` (optional): A `StreamSignedTokenOptions` object with the following properties: 
+    * `signingKey`: A `StreamSigningKey` (`{ id, pem }`) to sign the token with. If you omit it, Stream signs the token with a key it manages for the account.
+    * `expiresAt`: When the token expires, as a `Date` or a Unix timestamp in seconds. Must be in the future and no more than 24 hours from now. Defaults to one hour from now.
+    * `notBefore`: When the token becomes valid, as a `Date` or a Unix timestamp in seconds. Must be earlier than `expiresAt`. Defaults to one hour ago.
+    * `downloadable`: Whether the token also grants access to the video's MP4 downloads. Defaults to `false`.
+    * `accessRules`: An array of `StreamAccessRule` objects that allow or block viewers by IP address or country. Stream checks the rules in order and applies the first one that matches.
+    * `flags`: A `StreamSignedTokenFlags` object. Set `original: true` to serve the original video without transformations.
+
+
+
+Throws: `NotFoundError` if the video is not found. `BadRequestError` if the options are invalid, for example if `expiresAt` is in the past or more than 24 hours away, `notBefore` is not before `expiresAt`, or the signing key is not found or does not belong to the account. `InternalError` if the token cannot be signed.
 
 #### `downloads`
 
@@ -157,6 +184,7 @@ Namespace for caption operations on a video.
   * `upload(language, input)`: Upload a caption file for a BCP 47 language tag. `input` is a `ReadableStream`. Returns `Promise<``StreamCaption``>`.
   * `generate(language)`: Generate captions via AI for a BCP 47 language tag. Returns `Promise<``StreamCaption``>`.
   * `list(language?)`: List captions, optionally filtered by language. Returns `Promise<``StreamCaption``[]>`.
+  * `get(language)`: Get the WebVTT file for a caption track. Returns `Promise<ReadableStream>`. Throws `NotFoundError` if the video has no caption for this language or a generated caption has not finished, and `BadRequestError` if `language` is not a valid BCP 47 tag.
   * `delete(language)`: Delete captions for a language. Returns `Promise<void>`.
 
 
@@ -355,6 +383,64 @@ Delete a watermark profile. Returns `Promise<void>`.
     	},
     };
 
+### Generate a restricted signed URL token
+
+This token expires in 30 minutes, also grants access to MP4 downloads, and blocks viewers outside the United States.
+    
+    
+    export default {
+    	async fetch(request, env) {
+    		const token = await env.STREAM.video("VIDEO_ID").generateToken({
+    			expiresAt: new Date(Date.now() + 30 * 60 * 1000),
+    			downloadable: true,
+    			accessRules: [
+    				{ type: "ip.geoip.country", action: "allow", country: ["US"] },
+    				{ type: "any", action: "block" },
+    			],
+    		});
+    		return Response.json({ token });
+    	},
+    };
+    
+    
+    export default {
+    	async fetch(request, env) {
+    		const token = await env.STREAM.video("VIDEO_ID").generateToken({
+    			expiresAt: new Date(Date.now() + 30 * 60 * 1000),
+    			downloadable: true,
+    			accessRules: [
+    				{ type: "ip.geoip.country", action: "allow", country: ["US"] },
+    				{ type: "any", action: "block" },
+    			],
+    		});
+    		return Response.json({ token });
+    	},
+    };
+
+### Clip a video
+    
+    
+    export default {
+    	async fetch(request, env) {
+    		const clip = await env.STREAM.clip("VIDEO_ID", {
+    			startTimeSeconds: 10,
+    			endTimeSeconds: 40,
+    		});
+    		return Response.json(clip);
+    	},
+    };
+    
+    
+    export default {
+    	async fetch(request, env) {
+    		const clip = await env.STREAM.clip("VIDEO_ID", {
+    			startTimeSeconds: 10,
+    			endTimeSeconds: 40,
+    		});
+    		return Response.json(clip);
+    	},
+    };
+
 ### Upload captions
     
     
@@ -418,6 +504,28 @@ Delete a watermark profile. Returns `Promise<void>`.
     		const captions = await video.captions.list();
     		await video.captions.delete("en");
     		return Response.json(captions);
+    	},
+    };
+
+### Serve a caption file
+    
+    
+    export default {
+    	async fetch(request, env) {
+    		const vtt = await env.STREAM.video("VIDEO_ID").captions.get("en");
+    		return new Response(vtt, {
+    			headers: { "Content-Type": "text/vtt" },
+    		});
+    	},
+    };
+    
+    
+    export default {
+    	async fetch(request, env) {
+    		const vtt = await env.STREAM.video("VIDEO_ID").captions.get("en");
+    		return new Response(vtt, {
+    			headers: { "Content-Type": "text/vtt" },
+    		});
     	},
     };
 
@@ -685,6 +793,75 @@ Represents a caption or subtitle track for a video.
 
 
 
+### StreamClipParams
+
+The time range to clip from a source video.
+
+  * `startTimeSeconds` `number`
+
+    * Where the clip starts in the source video, in whole seconds.
+  * `endTimeSeconds` `number`
+
+    * Where the clip ends in the source video, in whole seconds. Must be greater than `startTimeSeconds` and no later than the end of the source video.
+
+
+
+### StreamSignedTokenOptions
+
+Options for a signed URL token.
+
+  * `signingKey` `StreamSigningKey` optional
+
+    * The signing key to sign the token with. If you omit it, Stream signs the token with a key it manages for the account. Refer to StreamSigningKey.
+  * `expiresAt` `Date | number` optional
+
+    * When the token expires, as a `Date` or a Unix timestamp in seconds. Must be in the future and no more than 24 hours from now. Defaults to one hour from now.
+  * `notBefore` `Date | number` optional
+
+    * When the token becomes valid, as a `Date` or a Unix timestamp in seconds. Must be earlier than `expiresAt`. Defaults to one hour ago.
+  * `downloadable` `boolean` optional
+
+    * Whether the token also grants access to the video's MP4 downloads. Defaults to `false`.
+  * `accessRules` `StreamAccessRule[]` optional
+
+    * Rules that allow or block viewers by IP address or country. Stream checks the rules in order and applies the first one that matches. Refer to StreamAccessRule.
+  * `flags` `StreamSignedTokenFlags` optional
+
+    * Additional flags for the token. Refer to StreamSignedTokenFlags.
+
+
+
+### StreamSigningKey
+
+A [signing key](https://developers.cloudflare.com/stream/viewing-videos/securing-your-stream/#option-3-using-a-signing-key-to-create-signed-tokens) to sign a token with.
+
+  * `id` `string`
+
+    * The ID of the signing key.
+  * `pem` `string`
+
+    * The base64-encoded private key, in PEM format.
+
+
+
+### StreamSignedTokenFlags
+
+  * `original` `boolean` optional
+
+    * Whether the token serves the original video without transformations. Defaults to `false`.
+
+
+
+### StreamAccessRule
+
+A rule that allows or blocks viewers. Every rule has an `action` of `allow` or `block`, and one of the following `type` values:
+
+  * `any`: Matches every request. Use it as the last rule to set a default action.
+  * `ip.src`: Matches requests from the IPv4 or IPv6 addresses or CIDR ranges in `ip` `string[]`.
+  * `ip.geoip.country`: Matches requests from the two-letter ISO 3166-1 alpha-2 country codes in `country` `string[]`.
+
+
+
 ### StreamDownloadGetResponse
 
 An object with download type keys. Each key is optional and only present if that download type has been created.
@@ -948,6 +1125,35 @@ Parameters for creating a watermark profile.
     * The location of the image. Refer to StreamWatermarkPosition.
 
 
+
+## Local development
+
+During local development with [`wrangler dev`](https://developers.cloudflare.com/workers/wrangler/commands/general/#dev), the [Cloudflare Vite plugin](https://developers.cloudflare.com/workers/vite-plugin/), or the [Vitest integration](https://developers.cloudflare.com/workers/testing/vitest-integration/), the Stream binding uses a local simulation by default. Videos, captions, downloads, and watermark profiles are stored on disk with your other [local data](https://developers.cloudflare.com/workers/local-development/local-data/), and the binding validates inputs and throws the same errors as production.
+
+The local simulation has the following limitations:
+
+  * `createDirectUpload()` is not supported and throws a `BadRequestError`.
+  * Videos are not transcoded. The `preview` URL serves the uploaded file from your local server, and `hlsPlaybackUrl`, `dashPlaybackUrl`, and `thumbnail` are placeholder URLs.
+  * `clip()` cannot trim video, so the clip stores a copy of the full source file. Uploaded videos have no duration locally, so `endTimeSeconds` is only checked against the end of the source when the source is itself a clip.
+  * `captions.generate()` creates a placeholder WebVTT file instead of a transcript.
+  * `generateToken()` returns tokens with the same header and claims as production tokens, but they are not cryptographically signed. Do not use them outside local development.
+
+
+
+To use your real Stream account instead, set `remote: true` on the binding to use a [remote binding](https://developers.cloudflare.com/workers/local-development/#remote-bindings):
+    
+    
+    {
+    	"stream": {
+    		"binding": "STREAM",
+    		"remote": true
+    	}
+    }
+    
+    
+    [stream]
+    binding = "STREAM"
+    remote = true
 
 ## Error handling
 

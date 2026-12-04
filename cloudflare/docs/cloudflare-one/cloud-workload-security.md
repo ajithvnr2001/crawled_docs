@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/
 title: Cloud Workload Security \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-19T07:09:47.662598+00:00
+fetched_at: 2026-12-04T02:58:56.376506+00:00
 ---
 
 # Cloud Workload Security · Cloudflare One docs
@@ -17,7 +17,7 @@ fetched_at: 2026-10-19T07:09:47.662598+00:00
 
 # Cloud Workload Security
 
-Last updated Oct 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow it worksCWS entities Workloads Policies Policy sets Deployments Proxies Domain ACLs Basic Auth credentials Credential secrets Rego modules Rego metadata Tenant structuresTarget security profiles with workloadsNext steps
 
@@ -101,7 +101,7 @@ A [tenant structure](https://developers.cloudflare.com/cloudflare-one/cloud-work
 
 Use workloads to apply different security profiles to different environments. For example, production accounts can require stricter policies than non-production accounts.
 
-Create separate policy sets for production and non-production. Use workload filters to target AWS accounts or organizational units, or Cloudflare accounts or organizations.
+Create separate policy sets for production and non-production. Use workload filters to target AWS accounts or organizational units, Cloudflare accounts or organizations, or Google Cloud projects.
 
 Include the matching workload in each policy set. Attach both policy sets to the same deployment.
 
@@ -115,7 +115,7 @@ Include the matching workload in each policy set. Attach both policy sets to the
 
 
 
-For availability, proxy deployment options, and connection requirements, refer to [Platform](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/platform/).
+For availability, supported cloud providers, proxy deployment options, and connection requirements, refer to [Platform](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/platform/).
 
 [PreviousTroubleshoot Email security](https://developers.cloudflare.com/cloudflare-one/email-security/troubleshooting/)[NextGet started](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/get-started/)
 

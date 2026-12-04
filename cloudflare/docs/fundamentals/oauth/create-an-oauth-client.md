@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/fundamentals/oauth/create-an-oauth-client/
 title: Create your OAuth client \u00b7 Cloudflare Fundamentals docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-11T09:01:03.418547+00:00
+fetched_at: 2026-12-04T02:58:45.383644+00:00
 ---
 
 # Create your OAuth client · Cloudflare Fundamentals docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-11T09:01:03.418547+00:00
 
 # Create your OAuth client
 
-Last updated Nov 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesSelect scopesSupported OAuth flows Choose a flow Client secret PKCEPrivate and public clients Required fields Required actions Promote a client to publicClient URL domain ownership verification Restart verificationRotate client secrets
 
@@ -74,7 +74,7 @@ After you create an OAuth client, Cloudflare displays the client secret if the c
 
 ## Select scopes
 
-OAuth scope names correspond to Cloudflare API token permission names. Use the [List OAuth scopes](https://developers.cloudflare.com/api/resources/oauth/subresources/scopes/methods/list/) endpoint as the source of truth for supported scopes, and use the Cloudflare API documentation to identify the permissions your client needs.
+OAuth scope names correspond to Cloudflare API token permission names. Use the [List OAuth scopes](https://developers.cloudflare.com/api/resources/iam/subresources/oauth_scopes/methods/list/) endpoint as the source of truth for supported scopes, and use the Cloudflare API documentation to identify the permissions your client needs.
 
 When you create or edit an OAuth client, select at least one scope. All selected scopes are required by default.
 

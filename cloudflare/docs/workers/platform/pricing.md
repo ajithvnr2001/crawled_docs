@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/platform/pricing/
 title: Pricing \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-19T10:02:06.301642+00:00
+fetched_at: 2026-12-04T02:58:54.228097+00:00
 ---
 
 # Pricing · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-19T10:02:06.301642+00:00
 
 # Pricing
 
-Last updated Nov 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewControl usage costsWorkers Example pricing How to switch usage modelsWorkers LogsWorkers Trace Events LogpushWorkers KVHyperdriveQueuesWorkflowsD1 DefinitionsDurable Objects Compute billing Storage billingVectorize Calculating vector dimensionsR2Containers Network EgressService bindingsFine Print
 
@@ -169,21 +169,13 @@ Existing Workers will not be impacted when changing the default usage model. You
 
 ## Workers Logs
 
-Workers Logs is included in both the Free and Paid [Workers plans](https://developers.cloudflare.com/workers/platform/pricing/).
+Workers Logs follows [Cloudflare Observability pricing](https://developers.cloudflare.com/observability/pricing/). Ingestion and storage allowances are shared across included products at the account level.
 
-| Log Events Written | Retention  
----|---|---  
-**Workers Free** | 200,000 per day | 3 Days  
-**Workers Paid** | 20 million included per month   
-+$0.60 per additional million | 7 Days  
-  
-Pricing change
-
-Beginning December 1, 2026, Workers Logs will use [Cloudflare Observability pricing](https://developers.cloudflare.com/observability/pricing/). Until then, the Workers Logs pricing in this table applies.
+This pricing applies starting December 1, 2026. Existing Enterprise customers retain their contract terms until renewal. Refer to [Existing customers](https://developers.cloudflare.com/observability/pricing/#existing-customers) for details.
 
 Workers Logs documentation
 
-For more information and [examples of Workers Logs billing](https://developers.cloudflare.com/workers/observability/logs/workers-logs/#example-pricing), refer to the [Workers Logs documentation](https://developers.cloudflare.com/workers/observability/logs/workers-logs/).
+For more information, refer to the [Workers Logs documentation](https://developers.cloudflare.com/workers/observability/logs/workers-logs/) and the [Observability pricing example](https://developers.cloudflare.com/observability/pricing/#pricing-example).
 
 ## Workers Trace Events Logpush
 

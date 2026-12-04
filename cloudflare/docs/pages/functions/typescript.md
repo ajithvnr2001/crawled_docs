@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/pages/functions/typescript/
 title: TypeScript \u00b7 Cloudflare Pages docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T09:55:21.527717+00:00
+fetched_at: 2026-12-04T02:58:43.635996+00:00
 ---
 
 # TypeScript · Cloudflare Pages docs
@@ -18,22 +18,22 @@ fetched_at: 2026-11-18T09:55:21.527717+00:00
 
 # TypeScript
 
-Last updated Nov 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Pages Functions supports TypeScript. Author any files in your `/functions` directory with a `.ts` extension instead of a `.js` extension to start using TypeScript.
 
-You can add runtime types and Env types by running:
+You can add runtime types and `Env` types by running:
 
 npmyarnpnpm
     
     
-    npx wrangler types --path='./functions/types.d.ts'
+    npx wrangler types ./functions/types.d.ts
     
     
-    yarn wrangler types --path='./functions/types.d.ts'
+    yarn wrangler types ./functions/types.d.ts
     
     
-    pnpm wrangler types --path='./functions/types.d.ts'
+    pnpm wrangler types ./functions/types.d.ts
 
 Then configure the types by creating a `functions/tsconfig.json` file:
     

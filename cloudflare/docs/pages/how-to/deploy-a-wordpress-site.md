@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/pages/how-to/deploy-a-wordpress-site/
 title: Deploy a static WordPress site \u00b7 Cloudflare Pages docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:35.206235+00:00
+fetched_at: 2026-12-04T02:58:43.312445+00:00
 ---
 
 # Deploy a static WordPress site · Cloudflare Pages docs
@@ -18,13 +18,13 @@ fetched_at: 2026-10-08T07:12:35.206235+00:00
 
 # Deploy a static WordPress site
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/pages/how-to/deploy-a-wordpress-site/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewOverviewPrerequisitesSetup Export your WordPress site Deploy your WordPress site with PagesLimitationsConclusion
 
 ## Overview
 
-In this guide, you will use a WordPress plugin, [Simply Static ↗︎](https://wordpress.org/plugins/simply-static/), to convert your existing WordPress site to a static website deployed with Cloudflare Pages.
+In this guide, you will use a WordPress plugin, [Simply Static ↗︎](https://wordpress.org/plugins/simply-static/), to convert your existing WordPress site to a static website deployed with Cloudflare Pages. For new static sites, you can also deploy static exports directly to [Cloudflare Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/).
 
 ## Prerequisites
 
@@ -58,7 +58,7 @@ With your ZIP file downloaded, deploy your site to Pages:
   1. In the Cloudflare dashboard, go to the **Workers & Pages** page.
 
 [ Go to **Workers & Pages** ↗ ](https://dash.cloudflare.com/?to=/:account/workers-and-pages)
-  2. Select **Create application** > **Pages** > **Use direct upload**.
+  2. Select **Create application** (if prompted), select the link at the bottom of the page to continue to Cloudflare Pages (**Get started** or **Continue to Pages**), and select **Drag and drop your files**.
 
   3. Name your project, then select **Create project**.
 
@@ -91,7 +91,7 @@ With a static version of your site being served, you can:
 
   * Move your WordPress site to a custom domain or subdomain. Refer to [Custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/) to learn more.
   * Run your WordPress instance locally, or put your WordPress site behind [Cloudflare Access](https://developers.cloudflare.com/pages/configuration/preview-deployments/#customize-preview-deployments-access) to only give access to your contributors. This has a significant effect on the number of attack vectors for your WordPress site and its content.
-  * Downgrade your WordPress hosting plan to a cheaper plan. Because the memory and bandwidth requirements for your WordPress instance are now smaller, you can often host it on a cheaper plan, or moving to shared hosting.
+  * Downgrade your WordPress hosting plan to a cheaper plan. Because the memory and bandwidth requirements for your WordPress instance are now smaller, you can often host it on a cheaper plan or move to shared hosting.
 
 
 

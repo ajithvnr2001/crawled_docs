@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/dns/zone-setups/troubleshooting/cannot-add-domain/
 title: Cannot add domain to Cloudflare \u00b7 Cloudflare DNS docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:11:03.960293+00:00
+fetched_at: 2026-12-04T02:58:54.908780+00:00
 ---
 
 # Cannot add domain to Cloudflare · Cloudflare DNS docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:11:03.960293+00:00
 
 # Cannot add domain
 
-Last updated Sep 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/dns/zone-setups/troubleshooting/cannot-add-domain/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewDisable DNSSECRegister the domainResolve DNS for apex domainCheck if the domain is restricted at CloudflareContact the zone owner in case of zone hold error
 
@@ -102,6 +102,7 @@ If Cloudflare has temporary or permanent restrictions on a domain, you will rece
     * **Resolution** : Verify that you are entering the apex domain. If you are and still experience issues, contact [Cloudflare Support](https://developers.cloudflare.com/support/contacting-cloudflare-support/).
   * **Error 1097**
     * **Message** : `This web property cannot be added to Cloudflare at this time. If you are an Enterprise customer, contact your account team. Otherwise, email abusereply@cloudflare.com with a detailed explanation of your association with this zone. (Code: 1097)`
+    * You can also receive this error when re-checking activation of a pending domain, and the domain will remain pending.
     * **Resolution** : Contact [abusereply@cloudflare.com](mailto:abusereply@cloudflare.com) with a detailed explanation of your association with this zone.
   * **Error: Cannot be found** OR **`<your domain>` is not a registered domain (code: 1049)**
     * This can happen if the domain has not been registered yet. Some domains, like `.gov` domains, have special requirements that require the domain be added first.

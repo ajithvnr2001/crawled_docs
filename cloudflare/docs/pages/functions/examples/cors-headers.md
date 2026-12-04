@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/pages/functions/examples/cors-headers/
 title: Adding CORS headers \u00b7 Cloudflare Pages docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:32.510012+00:00
+fetched_at: 2026-12-04T02:58:45.027304+00:00
 ---
 
 # Adding CORS headers · Cloudflare Pages docs
@@ -22,11 +22,11 @@ fetched_at: 2026-10-08T07:12:32.510012+00:00
 
 # Adding CORS headers
 
-A Pages Functions for appending CORS headers.
+A Pages Function for appending CORS headers.
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/pages/functions/examples/cors-headers/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-This example is a snippet from our Cloudflare Pages Template repo.
+Save this middleware as `functions/api/_middleware.ts` to add CORS headers to all `/api/*` routes in your Pages project.
     
     
     // Respond to OPTIONS method

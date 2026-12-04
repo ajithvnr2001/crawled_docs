@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/waf/managed-rules/reference/exposed-credentials-check/
 title: Cloudflare Exposed Credentials Check Managed Ruleset \u00b7 Cloudflare Web Application Firewall (WAF) docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-17T10:23:33.309277+00:00
+fetched_at: 2026-12-04T02:58:55.327417+00:00
 ---
 
 # Cloudflare Exposed Credentials Check Managed Ruleset · Cloudflare Web Application Firewall (WAF) docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-17T10:23:33.309277+00:00
 
 # Cloudflare Exposed Credentials Check Managed Ruleset
 
-Last updated Nov 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewConfigure in the dashboardConfigure via API Example Next steps More resources
 
@@ -71,7 +71,7 @@ You can configure the following settings of the Cloudflare Exposed Credentials C
   * **Override the action performed by individual rules.** The available actions are: _Exposed-Credential-Check Header_ , _Block_ , _Log_ , _Non-Interactive Challenge_ , _Managed Challenge_ , and _Interactive Challenge_. For more information, refer to [Available actions](https://developers.cloudflare.com/waf/managed-rules/check-for-exposed-credentials/#available-actions).
   * **Disable specific rules.**
   * **Customize the filter expression.** With a custom expression, the Cloudflare Exposed Credentials Check Managed Ruleset applies only to a subset of the incoming requests.
-  * **Configure[payload logging](https://developers.cloudflare.com/waf/payload-logging/configure/)**.
+  * **Configure[payload logging](https://developers.cloudflare.com/waf/payload-logging/configuration/)**.
 
 
 

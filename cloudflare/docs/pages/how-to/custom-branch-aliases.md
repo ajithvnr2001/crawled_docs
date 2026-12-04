@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/pages/how-to/custom-branch-aliases/
 title: Add a custom domain to a branch \u00b7 Cloudflare Pages docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:35.170819+00:00
+fetched_at: 2026-12-04T02:58:43.263428+00:00
 ---
 
 # Add a custom domain to a branch · Cloudflare Pages docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:12:35.170819+00:00
 
 # Add a custom domain to a branch
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/pages/how-to/custom-branch-aliases/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 In this guide, you will learn how to add a custom domain (`staging.example.com`) that will point to a specific branch (`staging`) on your Pages project.
 
@@ -43,11 +43,11 @@ To do this:
 [ Go to **Workers & Pages** ↗ ](https://dash.cloudflare.com/?to=/:account/workers-and-pages)
   2. Select your Pages project.
 
-  3. Select **Custom domains** > **Setup a custom domain**.
+  3. Select **Custom domains** > **Set up a custom domain**.
 
-  4. Input the domain you would like to use, such as `staging.example.com`
+  4. Input the domain you would like to use, such as `staging.example.com`.
 
-  5. Select **Continue** > **Activate domain**
+  5. Select **Continue** > **Activate domain**.
 
 
 ![After selecting your custom domain, you will be asked to activate it.](https://developers.cloudflare.com/cdn-cgi/image/onerror=redirect,width=1816,height=869,format=webp/_astro/pages_custom_domain-2.BTtd80-v.png)
@@ -60,7 +60,7 @@ In this instance, change `your-project.pages.dev` to `staging.your-project.pages
 
 Now the `staging` branch of your Pages project will be available on `staging.example.com`.
 
-[PreviousDemos and architectures](https://developers.cloudflare.com/pages/demos/)[NextAdd custom HTTP headers](https://developers.cloudflare.com/pages/how-to/add-custom-http-headers/)
+[PreviousTutorials](https://developers.cloudflare.com/pages/tutorials/)[NextAdd custom HTTP headers](https://developers.cloudflare.com/pages/how-to/add-custom-http-headers/)
 
 Was this helpful?
 

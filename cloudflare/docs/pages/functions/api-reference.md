@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/pages/functions/api-reference/
 title: API reference \u00b7 Cloudflare Pages docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:31.914672+00:00
+fetched_at: 2026-12-04T02:58:45.436979+00:00
 ---
 
 # API reference · Cloudflare Pages docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:12:31.914672+00:00
 
 # API reference
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/pages/functions/api-reference/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewMethods onRequests env.ASSETS.fetch()Types EventContext EnvWithFetch
 
@@ -28,32 +28,24 @@ The following methods can be used to configure your Pages Function.
 
 ### `onRequests`
 
-The `onRequest` method will be called unless a more specific `onRequestVerb` method is exported. For example, if both `onRequest` and `onRequestGet` are exported, only `onRequestGet` will be called for `GET` requests.
+The `onRequest` method is called unless a more specific `onRequestVerb` method is exported. For example, if both `onRequest` and `onRequestGet` are exported, only `onRequestGet` is called for `GET` requests. Each method receives a `context` (`EventContext`) parameter.
 
-  * `onRequest(contextEventContext)` Response | Promise<Response>
-
-    * This function will be invoked on all requests no matter what the request method is, as long as no specific request verb (like one of the methods below) is exported.
-  * `onRequestGet(contextEventContext)` Response | Promise<Response>
-
-    * This function will be invoked on all `GET` requests.
-  * `onRequestPost(contextEventContext)` Response | Promise<Response>
-
-    * This function will be invoked on all `POST` requests.
-  * `onRequestPatch(contextEventContext)` Response | Promise<Response>
-
-    * This function will be invoked on all `PATCH` requests.
-  * `onRequestPut(contextEventContext)` Response | Promise<Response>
-
-    * This function will be invoked on all `PUT` requests.
-  * `onRequestDelete(contextEventContext)` Response | Promise<Response>
-
-    * This function will be invoked on all `DELETE` requests.
-  * `onRequestHead(contextEventContext)` Response | Promise<Response>
-
-    * This function will be invoked on all `HEAD` requests.
-  * `onRequestOptions(contextEventContext)` Response | Promise<Response>
-
-    * This function will be invoked on all `OPTIONS` requests.
+  * `onRequest(context)` `Response | Promise<Response>`
+    * Invoked on all requests regardless of HTTP method, as long as no method-specific handler (such as one of the methods below) is exported.
+  * `onRequestGet(context)` `Response | Promise<Response>`
+    * Invoked on all `GET` requests.
+  * `onRequestPost(context)` `Response | Promise<Response>`
+    * Invoked on all `POST` requests.
+  * `onRequestPatch(context)` `Response | Promise<Response>`
+    * Invoked on all `PATCH` requests.
+  * `onRequestPut(context)` `Response | Promise<Response>`
+    * Invoked on all `PUT` requests.
+  * `onRequestDelete(context)` `Response | Promise<Response>`
+    * Invoked on all `DELETE` requests.
+  * `onRequestHead(context)` `Response | Promise<Response>`
+    * Invoked on all `HEAD` requests.
+  * `onRequestOptions(context)` `Response | Promise<Response>`
+    * Invoked on all `OPTIONS` requests.
 
 
 
@@ -61,62 +53,64 @@ The `onRequest` method will be called unless a more specific `onRequestVerb` met
 
 The `env.ASSETS.fetch()` function allows you to fetch a static asset from your Pages project.
 
-You can pass a [Request object](https://developers.cloudflare.com/workers/runtime-apis/request/), URL string, or URL object to `env.ASSETS.fetch()` function. The URL must be to the pretty path, not directly to the asset. For example, if you had the path `/users/index.html`, you will request `/users/` instead of `/users/index.html`. This method call will run the header and redirect rules, modifying the response that is returned.
+You can pass a [Request object](https://developers.cloudflare.com/workers/runtime-apis/request/), URL string, or URL object to `env.ASSETS.fetch()`. The URL must be to the pretty path, not directly to the asset. For example, if you had the path `/users/index.html`, request `/users/` instead of `/users/index.html`. This method call runs the header and redirect rules, modifying the response that is returned.
 
 ## Types
 
 ### `EventContext`
 
-The following are the properties on the `context` object which are passed through on the `onRequest` methods:
+The following are the properties on the `context` object passed to `onRequest` methods:
 
-  * `request` [Request](https://developers.cloudflare.com/workers/runtime-apis/request/)
+  * `request` `Request`
 
-This is the incoming [Request](https://developers.cloudflare.com/workers/runtime-apis/request/).
+The incoming [`Request`](https://developers.cloudflare.com/workers/runtime-apis/request/).
 
-  * `functionPath` string
+  * `functionPath` `string`
 
-This is the path of the request.
+The path of the request.
 
-  * `waitUntil(promisePromise<any>)` void
+  * `waitUntil(promise: Promise<any>)` `void`
 
 Refer to [`waitUntil` documentation](https://developers.cloudflare.com/workers/runtime-apis/context/#waituntil) for more information.
 
-  * `passThroughOnException()` void
+  * `passThroughOnException()` `void`
 
-Refer to [`passThroughOnException` documentation](https://developers.cloudflare.com/workers/runtime-apis/context/#passthroughonexception) for more information. Note that this will not work on an [advanced mode project](https://developers.cloudflare.com/pages/functions/advanced-mode/).
+Refer to [`passThroughOnException` documentation](https://developers.cloudflare.com/workers/runtime-apis/context/#passthroughonexception) for more information. Note that this does not work on an [advanced mode project](https://developers.cloudflare.com/pages/functions/advanced-mode/).
 
-  * `next(input?Request | string, init?RequestInit)` Promise<Response>
+  * `next(input?: Request | string, init?: RequestInit)` `Promise<Response>`
 
 Passes the request through to the next Function or to the asset server if no other Function is available.
 
-  * `env` EnvWithFetch
+  * `env` `EnvWithFetch`
 
-  * `params` Params<P>
+Refer to `EnvWithFetch`.
+
+  * `params` `Params<P>`
 
 Holds the values from [dynamic routing](https://developers.cloudflare.com/pages/functions/routing/#dynamic-routes).
 
-In the following example, you have a dynamic path that is `/users/[user].js`. When you visit the site on `/users/nevi` the `params` object would look like:
+In the following example, you have a dynamic path that is `functions/users/[user].js`. When you visit the site on `/users/nevi`, the `params` object looks like:
         
         {
-        	user: "nevi";
+        	"user": "nevi"
         }
 
-This allows you fetch the dynamic value from the path:
+This allows you to fetch the dynamic value from the path:
         
         export function onRequest(context) {
         	return new Response(`Hello ${context.params.user}`);
         }
 
-Which would return `"Hello nevi"`.
+Which returns `"Hello nevi"`.
 
-  * `data` Data
+  * `data` `Data`
 
 
 
 
 ### `EnvWithFetch`
 
-Holds the environment variables, secrets, and bindings for a Function. This also holds the `ASSETS` binding which is how you can fallback to the asset-serving behavior.
+Holds the environment variables, secrets, and bindings for a Function. This also holds the `ASSETS` binding, which is how you can fall back to the asset-serving behavior.
 
 [PreviousRouting](https://developers.cloudflare.com/pages/functions/routing/)[NextA/B testing with middleware](https://developers.cloudflare.com/pages/functions/examples/ab-testing/)
 

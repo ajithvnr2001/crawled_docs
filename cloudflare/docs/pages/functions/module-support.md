@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/pages/functions/module-support/
 title: Module support \u00b7 Cloudflare Pages docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:33.071388+00:00
+fetched_at: 2026-12-04T02:58:44.764550+00:00
 ---
 
 # Module support · Cloudflare Pages docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:12:33.071388+00:00
 
 # Module support
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/pages/functions/module-support/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewECMAScript ModulesWebAssembly ModulesText ModulesBinary Modules
 
@@ -30,15 +30,15 @@ This guide will instruct you on how to use these different module types inside y
 
 ECMAScript modules (or in short ES Modules) is the official, [standardized ↗︎](https://tc39.es/ecma262/#sec-modules) module system for JavaScript. It is the recommended mechanism for writing modular and reusable JavaScript code.
 
-[ES Modules ↗︎](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules) are defined by the use of `import` and `export` statements. Below is an example of a script written in ES Modules format, and a Pages Function that imports that module:
+[ES Modules ↗︎](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules) are defined by the use of `import` and `export` statements. The following example shows a TypeScript module and a Pages Function that imports it:
     
     
     export function greeting(name: string): string {
-      return `Hello ${name}!`;
+    	return `Hello ${name}!`;
     }
     
     
-    import { greeting } from "../src/greeting.ts";
+    import { greeting } from "../src/greeting";
     
     export async function onRequest(context) {
     	return new Response(`${greeting("Pages Functions")}`);
@@ -50,15 +50,15 @@ ECMAScript modules (or in short ES Modules) is the official, [standardized ↗�
 
 The distributable, loadable, and executable unit of code in WebAssembly is called a [module ↗︎](https://webassembly.github.io/spec/core/syntax/modules.html).
 
-Below is a basic example of how you can import Wasm Modules inside your Pages Functions code:
+The following example shows how to import a Wasm module inside Pages Functions code:
     
     
-    import addModule from "add.wasm";
+    import addModule from "./add.wasm";
     
     export async function onRequest() {
     	const addInstance = await WebAssembly.instantiate(addModule);
     	return new Response(
-    		`The meaning of life is ${addInstance.exports.add(20, 1)}`,
+    		`The meaning of life is ${addInstance.exports.add(21, 21)}`,
     	);
     }
 

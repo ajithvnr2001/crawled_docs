@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/pages/functions/plugins/vercel-og/
 title: vercel/og \u00b7 Cloudflare Pages docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:34.095481+00:00
+fetched_at: 2026-12-04T02:58:44.046824+00:00
 ---
 
 # vercel/og · Cloudflare Pages docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:12:34.095481+00:00
 
 # vercel/og
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/pages/functions/plugins/vercel-og/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewInstallUse Generate arbitrary images
 
@@ -49,6 +49,8 @@ npmyarnpnpmbun
     bun add @cloudflare/pages-plugin-vercel-og
 
 ## Use
+
+Save this middleware with a `.tsx` extension (for example, `functions/blog/_middleware.tsx`) because it uses JSX:
     
     
     import React from "react";
@@ -79,18 +81,12 @@ npmyarnpnpmbun
 
 The Plugin takes an object with six properties:
 
-  * `imagePathSuffix`: the path suffix to make the generate image available at. For example, if you mount this Plugin at `functions/blog/_middleware.ts`, set the `imagePathSuffix` as `/social-image.png` and have a `/blog/hello-world` page, the image will be available at `/blog/hello-world/social-image.png`.
-
+  * `imagePathSuffix`: the path suffix to make the generated image available at. For example, if you mount this Plugin at `functions/blog/_middleware.tsx`, set the `imagePathSuffix` as `/social-image.png` and have a `/blog/hello-world` page, the image will be available at `/blog/hello-world/social-image.png`.
   * `component`: the React component that will be used to render the image. By default, the React component is given a `pathname` property equal to the pathname of the underlying webpage (for example, `/blog/hello-world`), but more dynamic properties can be provided with the `extractors` option.
-
-  * `extractors`: an optional object with two optional properties: `on` and `onDocument`. These properties can be set to a function which takes an object and returns a [`HTMLRewriter` element handler](https://developers.cloudflare.com/workers/runtime-apis/html-rewriter/#element-handlers) or [document handler](https://developers.cloudflare.com/workers/runtime-apis/html-rewriter/#document-handlers) respectively. The object parameter can be mutated in order to provide the React component with additional properties. In the example above, you will use an element handler to extract the `og:title` meta tag from the webpage and pass that to the React component as the `ogTitle` property. This is the primary mechanism you will use to create dynamic images which use values from the underlying webpage.
-
+  * `extractors`: an optional object with two optional properties: `on` and `onDocument`. These properties can be set to a function which takes an object and returns a [`HTMLRewriter` element handler](https://developers.cloudflare.com/workers/runtime-apis/html-rewriter/#element-handlers) or [document handler](https://developers.cloudflare.com/workers/runtime-apis/html-rewriter/#document-handlers) respectively. The object parameter can be mutated in order to provide the React component with additional properties. In the example above, you use an element handler to extract the `og:title` meta tag from the webpage and pass that to the React component as the `ogTitle` property. This is the primary mechanism you use to create dynamic images which use values from the underlying webpage.
   * `options`: [an optional object which is given directly to the `@vercel/og` library ↗︎](https://vercel.com/docs/concepts/functions/edge-functions/og-image-generation/og-image-api).
-
   * `onError`: an optional function which returns a `Response` or a promise of a `Response`. This function is called when a request is made to the `imagePathSuffix` and `extractors` are provided but the underlying webpage is not valid HTML. Defaults to returning a `404` response.
-
   * `autoInject`: an optional object with an optional property: `openGraph`. If set to `true`, the Plugin will automatically set the `og:image`, `og:image:height` and `og:image:width` meta tags on the underlying webpage.
-
 
 
 
@@ -98,20 +94,20 @@ The Plugin takes an object with six properties:
 
 Use this Plugin's API to generate arbitrary images, not just as middleware.
 
-For example, the below code will generate an image saying "Hello, world!" which is available at `/greet`.
+For example, saving the following code as `functions/greet.tsx` generates an image saying "Hello, world!" at `/greet`:
     
     
     import React from "react";
     import { ImageResponse } from "@cloudflare/pages-plugin-vercel-og/api";
     
     export const onRequest: PagesFunction = async () => {
-      return new ImageResponse(
-        <div style={{ display: "flex" }}>Hello, world!</div>,
-        {
-          width: 1200,
-          height: 630,
-        }
-      );
+    	return new ImageResponse(
+    		<div style={{ display: "flex" }}>Hello, world!</div>,
+    		{
+    			width: 1200,
+    			height: 630,
+    		},
+    	);
     };
 
 This is the same API that the underlying [`@vercel/og` library ↗︎](https://vercel.com/docs/concepts/functions/edge-functions/og-image-generation/og-image-api) offers.

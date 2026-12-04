@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/features/routing/dynamic-routing/usage/
 title: Using a dynamic route \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-05T09:11:07.437620+00:00
+fetched_at: 2026-12-04T02:58:52.832279+00:00
 ---
 
 # Using a dynamic route · Cloudflare AI Gateway docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-05T09:11:07.437620+00:00
 
 # Using a dynamic route
 
-Last updated Nov 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewExamples REST API OpenAI SDK Fetch WorkersResponse Metadata
 
@@ -38,7 +38,7 @@ Routes are scoped to the gateway you created them on. On the REST API and the AI
 
 ### REST API
 
-Send the route name as the `model` to [`/ai/v1/chat/completions`](https://developers.cloudflare.com/ai-gateway/usage/rest-api/#aiv1chatcompletions-openai-compatible), and set `cf-aig-gateway-id` to the gateway that owns the route.
+Send the route name as the `model` to [`/ai/v1/chat/completions`](https://developers.cloudflare.com/ai-gateway/usage/rest-api/#aiv1chatcompletions--openai-compatible), and set `cf-aig-gateway-id` to the gateway that owns the route.
     
     
     curl -X POST "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1/chat/completions" \

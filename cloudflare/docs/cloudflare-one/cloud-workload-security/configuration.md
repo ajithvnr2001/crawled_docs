@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/configuration/
 title: Proxy configuration \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-19T07:09:47.805616+00:00
+fetched_at: 2026-12-04T02:58:55.953744+00:00
 ---
 
 # Proxy configuration · Cloudflare One docs
@@ -18,9 +18,9 @@ fetched_at: 2026-10-19T07:09:47.805616+00:00
 
 # Proxy configuration
 
-Last updated Oct 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewValidate a configurationAPI connection and authentication API token Global API Key Environment referencesListener and loggingTLS certificates and trustOutbound proxy chaining Chain both traffic types Direct-connection rulesCache and Redis Memory only Redis with URL credentials ElastiCache IAM Redis settings reference
+OverviewValidate a configurationAPI connection and authentication API token Global API Key Environment referencesListener and logging Package service logsTLS certificates and trustOutbound proxy chaining Chain both traffic types Direct-connection rulesCache and Redis Memory only Redis with URL credentials ElastiCache IAM Redis settings reference
 
 Use `config.yaml` to configure the Cloud Workload Security (CWS) proxy process. Start with the complete local configuration in [Get started](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/get-started/#configure-the-proxy), then replace the relevant blocks with the options in this reference.
 
@@ -134,6 +134,24 @@ Text loggingyaml
       verbosity: INFO
 
 For log events, decision fields, and redaction guidance, refer to [Read proxy logs](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/troubleshooting/#read-proxy-logs).
+
+### Package service logs
+
+Starting in `cws-proxy` 0.2.0, the systemd service installed by the DEB and RPM packages writes its logs to files instead of the systemd journal:
+
+File | Content  
+---|---  
+`/var/log/cws-proxy/cws-proxy.log` | Standard output. Contains the proxy's log records, including request decisions.  
+`/var/log/cws-proxy/cws-proxy.err.log` | Standard error. Contains startup output and errors written before structured logging starts.  
+  
+The files belong to the `cws-proxy` user and group. Read them as `root` or as a member of the `cws-proxy` group:
+    
+    
+    sudo tail -f /var/log/cws-proxy/cws-proxy.log
+
+The package installs a logrotate policy at `/etc/logrotate.d/cws-proxy`. It rotates non-empty log files daily on the host's logrotate schedule and keeps 14 compressed archives. To change rotation or retention, edit that file. Package upgrades preserve your changes.
+
+A proxy that you start from a terminal or another process manager writes logs to that process's standard output and standard error.
 
 ## TLS certificates and trust
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/tunnel/get-started/
 title: Set up Cloudflare Tunnel \u00b7 Cloudflare Docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:16:03.720290+00:00
+fetched_at: 2026-12-04T02:58:51.531325+00:00
 ---
 
 # Set up Cloudflare Tunnel · Cloudflare Docs
@@ -17,7 +17,7 @@ fetched_at: 2026-10-08T07:16:03.720290+00:00
 
 # Get started
 
-Last updated Sep 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/tunnel/get-started/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesCreate a tunnelPublish an applicationQuick Tunnels (development)Next steps
 
@@ -58,6 +58,21 @@ To create a new Cloudflare Tunnel:
 
 
 Your tunnel should appear on the **Tunnels** page with a `Healthy` [status](https://developers.cloudflare.com/tunnel/observability/#tunnel-health).
+
+  1. [Install the Cloudflare CLI (`cf`) and sign in](https://developers.cloudflare.com/cf/get-started/). If you sign in to `cf` with an API token, the token needs the **Cloudflare Tunnel Edit** permission, and **DNS Edit** to create the DNS record in Publish an application.
+
+  2. Create a tunnel and save its ID:
+         
+         TUNNEL_ID=$(cf tunnels create --name production-web --config-source cloudflare | jq -r '.id')
+
+This command uses `jq` to read the `id` value from the output. Install `jq` before you run it. You will need the tunnel ID to configure and run the tunnel.
+
+  3. Get the tunnel token:
+         
+         cf tunnels token get "$TUNNEL_ID" | jq -r '.'
+
+
+
 
   1. [Create an API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) with the following permissions:
 
@@ -115,6 +130,33 @@ If your web server runs on a different machine: `http://192.0.2.1:80`
 If the origin certificate covers the public hostname rather than the service address, set **Origin Server Name** to the certificate hostname and keep **Disable TLS certificate verification** turned off. Refer to [Troubleshoot HTTPS origins](https://developers.cloudflare.com/tunnel/troubleshooting/https-origins/) for the complete configuration.
 
   6. Select **Add route**.
+
+
+
+
+  1. Configure your tunnel's ingress rules:
+         
+         cf tunnels config update <TUNNEL_ID> \
+           --tunnel-config-ingress '[{"hostname": "app.example.com", "service": "http://localhost:80"}, {"service": "http_status:404"}]'
+
+Your ingress rules must include a catch-all rule at the end. In this example, `cloudflared` will respond with a 404 status code when the request does not match any hostname.
+
+To check the configuration, run `cf tunnels config get <TUNNEL_ID>`.
+
+  2. Create a DNS record for your application:
+         
+         cf dns records create --zone example.com \
+           --body '{"type": "CNAME", "name": "app.example.com", "content": "<TUNNEL_ID>.cfargotunnel.com", "proxied": true}'
+
+  3. Run the tunnel on your server with the token from [Create a tunnel](https://developers.cloudflare.com/tunnel/get-started/#create-a-tunnel):
+         
+         cf tunnels run --token <TUNNEL_TOKEN>
+
+`cf` uses the `cloudflared` binary set in `CLOUDFLARED_PATH`, then the one in your `PATH`. If it finds neither, `cf` offers to download `cloudflared`.
+
+To run `cloudflared` as a system service instead, [install `cloudflared`](https://developers.cloudflare.com/tunnel/downloads/) on your server, then run:
+         
+         sudo cloudflared service install <TUNNEL_TOKEN>
 
 
 

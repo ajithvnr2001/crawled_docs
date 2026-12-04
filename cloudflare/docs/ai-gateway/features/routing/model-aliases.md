@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/features/routing/model-aliases/
 title: Model aliases \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-05T09:11:07.267114+00:00
+fetched_at: 2026-12-04T02:58:52.945344+00:00
 ---
 
 # Model aliases · Cloudflare AI Gateway docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-05T09:11:07.267114+00:00
 
 # Model aliases
 
-Last updated Nov 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you startCreate an aliasRouting algorithmCall an aliasConfigure an alias through the APILimits and errors
 
@@ -84,7 +84,7 @@ Only models and providers that support the request format and pass gateway check
 
 ## Call an alias
 
-Use the [REST API](https://developers.cloudflare.com/ai-gateway/usage/rest-api/) with `custom/<alias-name>` as the model. Include the `cf-aig-gateway-id` header to select the gateway where you created the alias.
+Use the [REST API](https://developers.cloudflare.com/ai-gateway/usage/rest-api/) with `custom/<alias-name>` as the model. Aliases work with the `/ai/run`, `/ai/v1/chat/completions`, `/ai/v1/responses`, and `/ai/v1/messages` endpoints. Include the `cf-aig-gateway-id` header to select the gateway where you created the alias.
 
 Set `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` to your account ID and API token. Replace `my-gateway` with your gateway ID and `custom/support-fast` with your alias.
     

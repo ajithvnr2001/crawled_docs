@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/basin-catalog/manage-catalogs/
 title: Manage catalogs \u00b7 Cloudflare Basin Catalog docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:24.128841+00:00
+fetched_at: 2026-12-04T02:58:52.719230+00:00
 ---
 
 # Manage catalogs · Cloudflare Basin Catalog docs
@@ -17,7 +17,7 @@ fetched_at: 2026-10-08T07:05:24.128841+00:00
 
 # Manage catalogs
 
-Last updated Oct 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/basin-catalog/manage-catalogs/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewEnable Basin Catalog on a bucketDisable Basin Catalog on a bucketEnable compactionDisable compactionEnable snapshot expirationDisable snapshot expirationAuthenticate your Iceberg engine Create API token in the dashboard Create API token via APIR2 Local UploadsLimitationsLearn more
 
@@ -325,6 +325,8 @@ Basin Catalog supports both read-only and read-write tokens:
 
 
 Use a read-only token for query engines and clients that only read data (such as Basin SQL, DuckDB, or PyIceberg readers), and a read-write token for engines and pipelines that create tables or write data.
+
+To limit a token to specific catalogs, namespaces, tables, or views, refer to [Role-based access control](https://developers.cloudflare.com/basin-catalog/platform/role-based-access-control/).
 
 Vended credentials inherit your token's R2 storage permissions
 

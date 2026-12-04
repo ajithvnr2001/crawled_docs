@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/validation-backoff-schedule/
 title: Validation backoff schedule \u00b7 Cloudflare SSL/TLS docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:15:40.231887+00:00
+fetched_at: 2026-12-04T02:58:53.382450+00:00
 ---
 
 # Validation backoff schedule · Cloudflare SSL/TLS docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:15:40.231887+00:00
 
 # Validation backoff schedule
 
-Last updated Jun 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/validation-backoff-schedule/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewDCV tokens validitySuccessive checks functionCapped attempts reference table Cloudflare for SaaS
 
@@ -30,9 +30,9 @@ Domain control validation (DCV) has to happen before a certificate authority (CA
 
 If you use [Delegated DCV](https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/methods/delegated-dcv/) or if [Cloudflare automatically performs DCV for you](https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/), this page is only informational. If you have to manually perform DCV, consider the following sections about the validation schedule and remember that DCV tokens have a fixed validity period.
 
-Note
+Tip
 
-You can also request an immediate recheck by using the [Edit SSL Certificate Pack Validation Method endpoint](https://developers.cloudflare.com/api/resources/ssl/subresources/verification/methods/edit/), specifying the same `validation_method` as the [method](https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/methods/) you currently use.
+To request another validation attempt now rather than waiting for the next scheduled retry, use the [Edit SSL Certificate Pack Validation Method](https://developers.cloudflare.com/api/resources/ssl/subresources/verification/methods/edit/) endpoint with the same `validation_method` you are currently using. Cloudflare may queue the attempt, so validation may not finish before the API call returns. Refer to [Request another DCV attempt](https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/troubleshooting/#request-another-dcv-attempt).
 
 * * *
 

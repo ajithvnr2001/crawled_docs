@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/containers/platform/limits/
 title: Limits and Instance Types \u00b7 Cloudflare Containers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:47.577172+00:00
+fetched_at: 2026-12-04T02:58:45.496628+00:00
 ---
 
 # Limits and Instance Types · Cloudflare Containers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-01T18:53:47.577172+00:00
 
 # Limits and Instance Types
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewInstance Types Custom Instance TypesAccount limitsEnvironment variable limitsOutbound HTTP request body sizeSnapshot limits
 
@@ -39,7 +39,7 @@ standard-2 | 1 | 6 GiB | 12 GB
 standard-3 | 2 | 8 GiB | 16 GB  
 standard-4 | 4 | 12 GiB | 20 GB  
   
-For an application that uses the [`default` scheduling policy](https://developers.cloudflare.com/containers/configuration/scheduling-policy/), specify the size with the [`instance_type` property](https://developers.cloudflare.com/workers/wrangler/configuration/#containers) in your Worker's Wrangler configuration file. For the `durable_object` policy, pass the named size to `ctx.container.start()` with the runtime `instance` property.
+For an application that uses the [`default` scheduling policy](https://developers.cloudflare.com/containers/configuration/scheduling-policy/), specify the size with `instanceType` in [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/#attach-a-container) or [`instance_type`](https://developers.cloudflare.com/workers/wrangler/configuration/#containers) in your Wrangler configuration file. For the `durable_object` policy, pass the named size to `ctx.container.start()` with the runtime `instance` property.
 
 Note
 
@@ -47,9 +47,9 @@ The `dev` and `standard` instance types are preserved for backward compatibility
 
 ### Custom Instance Types
 
-In addition to the predefined instance types, you can configure custom instance types. Field names depend on where you configure the size. Wrangler configuration for the `default` policy uses `vcpu`, `memory_mib`, and `disk_mb`. A `ctx.container.start()` call for the `durable_object` policy uses `vcpu`, `memoryMib`, and `diskMb`.
+In addition to the predefined instance types, you can configure custom instance types. Field names depend on where you configure the size. `cloudflare.config.ts` (`instanceType`) and `ctx.container.start()` (`instance`) both use `vcpu`, `memoryMib`, and `diskMb`. Wrangler configuration for the `default` policy uses `vcpu`, `memory_mib`, and `disk_mb`.
 
-Refer to the [Wrangler configuration documentation](https://developers.cloudflare.com/workers/wrangler/configuration/#custom-instance-types) or [scheduling policy documentation](https://developers.cloudflare.com/containers/configuration/scheduling-policy/#choose-an-instance-size-at-runtime) for examples.
+Refer to [Programmatic configuration (`cloudflare.config.ts`)](https://developers.cloudflare.com/cf/projects/cloudflare-config/#attach-a-container), the [Wrangler configuration documentation](https://developers.cloudflare.com/workers/wrangler/configuration/#custom-instance-types), or the [scheduling policy documentation](https://developers.cloudflare.com/containers/configuration/scheduling-policy/#choose-an-instance-size-at-runtime) for examples.
 
 Custom instance types using the `durable_object` scheduling policy have the following minimums:
 
@@ -132,7 +132,7 @@ Restoring a snapshot refreshes its 30-day time-to-live.
 
 ## Footnotes
 
-  1. Delete a tagged container image with [`wrangler containers images delete IMAGE:TAG`](https://developers.cloudflare.com/workers/wrangler/commands/containers/#containers-images-delete) to free up space. If you delete a container image and then [roll back](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/) your Worker to a previous version, this version may no longer work. ↩
+  1. Delete a tagged container image with [`cf containers images delete <IMAGE>:<TAG>`](https://developers.cloudflare.com/workers/wrangler/commands/containers/#cf-containers-images-delete) (or `wrangler containers images delete <IMAGE>:<TAG>`) to free up space. If you delete a container image and then [roll back](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/) your Worker to a previous version, this version may no longer work. ↩
 
 
 

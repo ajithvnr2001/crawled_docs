@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-wan/configuration/how-to/configure-routes/
 title: Configure routes \u00b7 Cloudflare WAN docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-20T09:50:41.450139+00:00
+fetched_at: 2026-12-04T02:58:57.564533+00:00
 ---
 
 # Configure routes · Cloudflare WAN docs
@@ -22,9 +22,9 @@ Configuration
 
 # Configure routes
 
-Last updated Nov 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewConfigure static routes Create a static route Edit a static route Delete static routeConfigure Automatic Return RoutingConfigure BGP routes Choose an ASN for BGP peering Set up BGP peering Important remarks for GRE/IPsec tunnels Filter BGP routesNext steps
+OverviewConfigure static routes Create a static route Edit a static route Delete static routeConfigure Automatic Return RoutingConfigure BGP routes Choose an ASN for BGP peering Configure route redistribution Set up BGP peering Important remarks for GRE/IPsec tunnels Filter BGP routesNext steps
 
 Cloudflare Virtual Network uses a routing table to steer your traffic from Cloudflare's global network to your connected networks via next-hop. You can add entries to the Cloudflare Virtual Network routing table through static route configuration or routes learned from BGP peering over IPsec and GRE tunnels or CNI with Dataplane v2 (closed beta).
 
@@ -360,25 +360,35 @@ BGP peering is available when using the following on-ramps:
 
 The Cloudflare Virtual Network routing table is managed by the customer. You can select both the Cloudflare-side ASN (Autonomous System Number) and the ASN for your customer device. The customer device ASN can be 2-byte or 4-byte.
 
-By default, each BGP peering session uses the same Cloudflare-side ASN to represent peering with the Cloudflare Virtual Network routing table. This ASN is called the **CF Account ASN** and is set to `13335`. You can configure this to a private 2-byte ASN (any value between `64512` and `65534`, such as `65000`).
+By default, each BGP peering session uses the same Cloudflare-side ASN to represent peering with the Cloudflare Virtual Network routing table. This ASN is called the **CF Account ASN** and is set to `13335`. You can change it to any ASN from `1` to `4294967294`, except `23456` (`AS_TRANS`) and `65535`. For example, you can use a private ASN such as `65000`.
 
-The CF Account ASN applies to all BGP sessions in your account, over both IPsec/GRE tunnels and CNI. It must be different from the customer device ASN on each tunnel.
+The CF Account ASN applies to all BGP sessions in your account, over both IPsec/GRE tunnels and CNI. It must be different from the customer device ASN on each tunnel and interconnect.
+
+Caution
+
+Changing the CF Account ASN restarts all BGP sessions in your account. Traffic over BGP-enabled tunnels and interconnects may be disrupted until the sessions re-establish.
 
 To set this ASN:
 
-  1. Go to the Routes page.
+  1. Go to the **Routes** page.
 
 [ Go to **Routes** ↗ ](https://dash.cloudflare.com/?to=/:account/magic-networks/routes)
-  2. Select **WAN configuration**.
+  2. Select **BGP settings**.
 
   3. In **CF Account ASN** , enter Cloudflare's ASN.
 
   4. Select **Update**.
 
+  5. If you changed the ASN, select **Change ASN** to confirm.
 
 
 
-Create a `PUT` request to update the BGP settings for your account. The following example sets the CF Account ASN to `65000`:
+
+Note
+
+You will need your [account ID](https://developers.cloudflare.com/fundamentals/account/find-account-and-zone-ids/) and [API token](https://developers.cloudflare.com/fundamentals/api/get-started/account-owned-tokens/) to use the API.
+
+Create a `PUT` request to update the BGP settings for your account. Fields you omit keep their current values, so this request does not change your route redistribution settings. The following example sets the CF Account ASN to `65000`:
 
 Update BGP Settingsbash
     
@@ -389,6 +399,22 @@ Update BGP Settingsbash
     	--json '{
     		"cloudflare_asn": 65000
     	}'
+    
+    
+    {
+      "errors": [],
+      "messages": [],
+      "result": {
+        "cloudflare_asn": 65000,
+        "redistribute": {
+          "static:wan": true
+        },
+        "modified_on": "2026-01-01T00:00:00Z"
+      },
+      "success": true
+    }
+
+Cloudflare rejects the request if the new ASN matches the customer device ASN of any BGP-enabled tunnel or interconnect in your account.
 
 Cloudflare WAN customers should also be aware of the following:
 
@@ -400,6 +426,94 @@ To enable routing between private networks over Cloudflare WAN, you should eithe
     * Configure your edge CPE to accept BGP routes that include its own ASN in the `AS_PATH`.
 
 
+
+### Configure route redistribution
+
+Route redistribution controls which types of routes Cloudflare advertises to your BGP peers. The settings apply to all BGP sessions over IPsec and GRE tunnels in your account.
+
+You can turn redistribution on or off for the following route types:
+
+Route type | API field | Default  
+---|---|---  
+Static WAN routes | `redistribute.static:wan` | On  
+  
+If you turn off static route redistribution, BGP peers still receive routes learned from your other BGP peers and the prefixes in each tunnel's **Additional Advertised prefix list**. For more information, refer to [BGP route distribution and convergence](https://developers.cloudflare.com/cloudflare-wan/reference/traffic-steering/#bgp-route-distribution-and-convergence).
+
+To turn redistribution on or off for a route type:
+
+  1. Go to the **Routes** page.
+
+[ Go to **Routes** ↗ ](https://dash.cloudflare.com/?to=/:account/magic-networks/routes)
+  2. Select **BGP settings**.
+
+  3. In **Route redistribution** , turn the route type on or off. For example, turn off **Static WAN routes**.
+
+  4. Select **Save**.
+
+
+
+
+Note
+
+You will need your [account ID](https://developers.cloudflare.com/fundamentals/account/find-account-and-zone-ids/) and [API token](https://developers.cloudflare.com/fundamentals/api/get-started/account-owned-tokens/) to use the API.
+
+To check the current setting, create a `GET` request to retrieve the BGP settings for your account:
+
+Get BGP Settingsbash
+    
+    
+    curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/magic/bgp/settings" \
+    	--request GET \
+    	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+    
+    
+    {
+      "errors": [],
+      "messages": [],
+      "result": {
+        "cloudflare_asn": 13335,
+        "redistribute": {
+          "static:wan": true
+        }
+      },
+      "success": true
+    }
+
+To turn off static route redistribution, create a `PUT` request that sets `static:wan` to `false`. Fields you omit keep their current values, so this request does not change your CF Account ASN:
+
+Update BGP Settingsbash
+    
+    
+    curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/magic/bgp/settings" \
+    	--request PUT \
+    	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+    	--json '{
+    		"redistribute": {
+    				"static:wan": false
+    		}
+    	}'
+    
+    
+    {
+      "errors": [],
+      "messages": [],
+      "result": {
+        "cloudflare_asn": 13335,
+        "redistribute": {
+          "static:wan": false
+        },
+        "modified_on": "2026-01-01T00:00:00Z"
+      },
+      "success": true
+    }
+
+To turn static route redistribution back on, send the same request with `static:wan` set to `true`.
+
+Changes to route redistribution settings apply to established BGP sessions without resetting them. Cloudflare advertises or withdraws routes as needed. Prefixes in a tunnel's **Additional Advertised prefix list** are always advertised, regardless of this setting, and bypass export filters.
+
+Caution
+
+Cloudflare applies this setting after it selects the preferred route for each prefix. When static route redistribution is off, Cloudflare does not advertise a prefix whose preferred route is a static route, even if a BGP route for that prefix also exists. The preferred route is the route with the lowest priority value.
 
 ### Set up BGP peering
 
@@ -421,9 +535,9 @@ BGP over CNI is in closed beta and is not currently available to new customers. 
   1. Go to the Routes page.
 
 [ Go to **Routes** ↗ ](https://dash.cloudflare.com/?to=/:account/magic-networks/routes)
-  2. Select **WAN configuration**.
+  2. Select **BGP settings**.
 
-  3. In **CF Account ASN** , enter Cloudflare's ASN, and select **Update**.
+  3. In **CF Account ASN** , enter Cloudflare's ASN, and select **Update**. If you changed the ASN, select **Change ASN** to confirm.
 
   4. Go to **Interconnects**.
 
@@ -453,9 +567,9 @@ Multiple tunnels or interconnects with the same ASN will not exchange routes if 
   1. Go to the Routes page.
 
 [ Go to **Routes** ↗ ](https://dash.cloudflare.com/?to=/:account/magic-networks/routes)
-  2. Select **WAN configuration**.
+  2. Select **BGP settings**.
 
-  3. In **CF Account ASN** , enter Cloudflare's ASN, and select **Update**.
+  3. In **CF Account ASN** , enter Cloudflare's ASN, and select **Update**. If you changed the ASN, select **Change ASN** to confirm.
 
   4. Go to **Connectors**.
 

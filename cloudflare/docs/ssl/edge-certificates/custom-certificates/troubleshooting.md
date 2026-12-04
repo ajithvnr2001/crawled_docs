@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ssl/edge-certificates/custom-certificates/troubleshooting/
 title: Troubleshooting \u00b7 Cloudflare SSL/TLS docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:15:40.589006+00:00
+fetched_at: 2026-12-04T02:58:53.847213+00:00
 ---
 
 # Troubleshooting · Cloudflare SSL/TLS docs
@@ -22,9 +22,9 @@ fetched_at: 2026-10-08T07:15:40.589006+00:00
 
 # Troubleshooting
 
-Last updated Jun 25, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ssl/edge-certificates/custom-certificates/troubleshooting/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewGeneric troubleshooting Make sure your key and certificate match Check the certificate details Remove password from private key Private key format requirementsMoved domainsLet's Encrypt chain updateError codes Invalid certificate. (Code: 1002) You have reached the maximum number of custom certificates. (Code: 1212) This certificate has already been submitted. (Code: 1220) You already have a certificate of this signature type. (Code: 1228) This certificate cannot be deleted at this time. (Code: 1305) Only root CA certificate is allowed. (Code: 1411) The SSL attribute is invalid. Please refer to the API documentation, check your input and try again. (Code: 1434) You have reached your quota for the requested resource. (Code: 2005) The certificate chain you uploaded cannot be bundled using Cloudflare's trust store. Please check your input and try again. (Code: 2100) The certificate chain you uploaded has no leaf certificates. Please check your input and try again. (Code: 2101) The certificate chain you uploaded does not include any hostnames from your zone. Please check your input and try again. (Code: 2103) The private key you uploaded is invalid. Please check your input and try again. (Code: 2106) The certificate and private key pair you uploaded is invalid. (Code: 2200) An unknown error has occurred. (Code: 2000)
+OverviewGeneric troubleshooting Make sure your key and certificate match Check the certificate details Remove password from private key Private key format requirementsMoved domainsLet's Encrypt chain updateServed chain is different from the uploaded chainKnown issues Certificates expiring in less than 14 days are not always rejectedError codes Invalid certificate. (Code: 1002) Missing certificate key (Code: 1202) You have reached the maximum number of custom certificates. (Code: 1212) This certificate has already been submitted. (Code: 1220) Custom certificate IP quota exceeded for this zone (Code: 1221) You already have a certificate of this signature type. (Code: 1228) This certificate cannot be deleted at this time. (Code: 1305) Rate limit reached for the update operation. Please try again in a minute. (Code: 1400) Only root CA certificate is allowed. (Code: 1411) The SSL attribute is invalid. Please refer to the API documentation, check your input and try again. (Code: 1434) Hit maximum cert allocation (Code: 1445) You have reached your quota for the requested resource. (Code: 2005) The certificate chain you uploaded cannot be bundled using Cloudflare's trust store. Please check your input and try again. (Code: 2100) The certificate chain you uploaded has no leaf certificates. Please check your input and try again. (Code: 2101) The certificate chain you uploaded does not include any hostnames from your zone. Please check your input and try again. (Code: 2103) The private key you uploaded is invalid. Please check your input and try again. (Code: 2106) The certificate and private key pair you uploaded is invalid. (Code: 2200) An unknown error has occurred. (Code: 2000)
 
 ## Generic troubleshooting
 
@@ -85,6 +85,31 @@ If you are using a Let's Encrypt certificate uploaded by yourself as a custom ce
 
 
 
+## Served chain is different from the uploaded chain
+
+If you use **compatible** or **modern** [bundle method](https://developers.cloudflare.com/ssl/edge-certificates/custom-certificates/bundling-methodologies/), Cloudflare builds the chain itself and may discard intermediate or cross-signed certificates you upload. The chain is built when you upload or update the certificate and is not updated automatically afterwards.
+
+  * To pick up a newer chain from Cloudflare's trust store, [update your custom certificate](https://developers.cloudflare.com/ssl/edge-certificates/custom-certificates/uploading/#update-or-renew-an-existing-custom-certificate).
+  * To serve a specific chain, for example one that includes a cross-signed certificate required by older clients, use the **user-defined** bundle method.
+
+
+
+## Known issues
+
+### Certificates expiring in less than 14 days are not always rejected
+
+Custom certificates must [not expire in less than 14 days from the time of upload](https://developers.cloudflare.com/ssl/edge-certificates/custom-certificates/uploading/#certificate-requirements). Currently, this requirement is not consistently enforced:
+
+  * Certificates that expire in less than 14 days may be accepted with any bundle method.
+  * Certificates that have already expired may be accepted through the API when using the **user-defined** bundle method.
+
+
+
+An accepted certificate that is expired, or expires soon, causes TLS errors for your visitors. Always check the certificate validity dates before uploading:
+    
+    
+    openssl x509 -in certificate.crt -noout -dates
+
 ## Error codes
 
 ### Invalid certificate. (Code: 1002)
@@ -103,6 +128,16 @@ Carefully check the content of the certificate. You may use `openssl` to check a
     openssl x509 -in certificate.crt -noout -text
 
 When using the API, carefully check the `{custom_certificate_id}` path parameter. You can confirm the certificate ID by [listing the existing custom certificates](https://developers.cloudflare.com/api/resources/custom_certificates/methods/list/) (`id` in the response).
+
+### Missing certificate key (Code: 1202)
+
+**Root cause**
+
+The request did not include a private key. This can happen when an update request (`PATCH`) only contains other fields, for example `type`, which some automation tools send to correct configuration drift.
+
+**Solution**
+
+Include both `certificate` and `private_key` when updating a certificate. If you use Terraform, set `type` explicitly in your configuration and check that `terraform plan` does not propose an unexpected type-only update.
 
 ### You have reached the maximum number of custom certificates. (Code: 1212)
 
@@ -130,6 +165,18 @@ You are trying to upload a custom certificate that you have already uploaded.
 
 If you are renewing the certificate with updated expiry or key material, [update the existing certificate](https://developers.cloudflare.com/ssl/edge-certificates/custom-certificates/uploading/#update-or-renew-an-existing-custom-certificate) instead of uploading a new one. Updating via the dashboard (or the API `PATCH` method) avoids downtime and does not consume an additional quota slot.
 
+### Custom certificate IP quota exceeded for this zone (Code: 1221)
+
+**Root cause**
+
+You have reached the quota for **Custom Legacy** (non-SNI) certificates on this zone.
+
+**Solution**
+
+If you are renewing a certificate, [update the existing certificate](https://developers.cloudflare.com/ssl/edge-certificates/custom-certificates/uploading/#update-or-renew-an-existing-custom-certificate) instead of uploading a new one. If you do not need non-SNI support, upload the certificate with **Legacy Client Support** set to **Modern** (API `type`: `sni_custom`).
+
+By design, Cloudflare allows you to upload one **Custom Legacy** certificate more than your quota. This lets you upload a new certificate and then delete the previous one during renewal, instead of updating the existing certificate. After the new certificate is active, delete the previous certificate to return within your quota. While your zone is above its quota, replacing an existing Legacy certificate may fail with this error.
+
 ### You already have a certificate of this signature type. (Code: 1228)
 
 **Root cause**
@@ -149,6 +196,16 @@ This error occurs when there is an issue with the certificate pack structure. Yo
 **Solution**
 
 Delete the other certificates in the certificate pack first, then delete this certificate. If the issue persists, [contact Cloudflare Support](https://developers.cloudflare.com/support/contacting-cloudflare-support/).
+
+### Rate limit reached for the update operation. Please try again in a minute. (Code: 1400)
+
+**Root cause**
+
+Too many failed requests to create or update custom certificates were sent in a short period.
+
+**Solution**
+
+Stop retrying for at least one minute. Check that each request is valid, including the certificate, private key, and `type`, before sending it again. If you use automation, reduce parallelism and fix the failing request rather than retrying it.
 
 ### Only root CA certificate is allowed. (Code: 1411)
 
@@ -170,6 +227,16 @@ You are trying to upload a custom certificate that does not support any cipher t
 
 Modify the certificate so that it supports chromium-supported ciphers and try again.
 
+### Hit maximum cert allocation (Code: 1445)
+
+**Root cause**
+
+You have reached the maximum number of custom certificates allowed for this zone.
+
+**Solution**
+
+Follow the steps for Code: 1212.
+
 ### You have reached your quota for the requested resource. (Code: 2005)
 
 **Root cause**
@@ -188,17 +255,28 @@ Then, when actually uploading or editing the certificate, make sure you select t
 
 **Root cause**
 
-You are trying to upload a custom certificate that contains the root and leaf certificate at the same time.
+Cloudflare cannot build a chain from your certificate to a root certificate in [Cloudflare's trust store ↗︎](https://github.com/cloudflare/cfssl_trust). Common causes include:
+
+  * The certificate was issued by a private or internal CA.
+  * The certificate chains to a root or cross-signed certificate that is not in Cloudflare's trust store, for example after a CA hierarchy change.
+
+
 
 **Solution**
 
-Upload the leaf certificate only.
+  * If your certificate is from a publicly trusted CA, upload the leaf certificate only.
+  * If your certificate is from a private CA, or you need to serve a chain that is not in Cloudflare's trust store, use the **user-defined** [bundle method](https://developers.cloudflare.com/ssl/edge-certificates/custom-certificates/bundling-methodologies/#user-defined) and upload the full chain. Clients must trust the root of this chain.
+  * If you believe a publicly trusted root or intermediate is missing from the trust store, open an issue in the [trust store repository ↗︎](https://github.com/cloudflare/cfssl_trust/issues) or contact [Cloudflare Support](https://developers.cloudflare.com/support/contacting-cloudflare-support/).
+
+
 
 ### The certificate chain you uploaded has no leaf certificates. Please check your input and try again. (Code: 2101)
 
 **Root cause**
 
 You are trying to upload a root + intermediate + intermediate `.crt` file, but the actual leaf certificate is in a separate file.
+
+This error also occurs when every certificate in the file is a CA certificate (basic constraint `CA:TRUE`). The leaf certificate must have `CA:FALSE`.
 
 **Solution**
 

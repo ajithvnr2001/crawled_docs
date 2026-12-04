@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/stream/edit-videos/video-clipping/
 title: Clip videos \u00b7 Cloudflare Stream docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:15:46.683535+00:00
+fetched_at: 2026-12-04T02:58:51.256645+00:00
 ---
 
 # Clip videos · Cloudflare Stream docs
@@ -18,9 +18,9 @@ fetched_at: 2026-10-08T07:15:46.683535+00:00
 
 # Clip videos
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/stream/edit-videos/video-clipping/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewPrerequisitesRequired parametersSet video nameAdd a watermarkRequire signed URLsSpecify a thumbnail image
+OverviewPrerequisitesRequired parametersClip with the Workers bindingSet video nameAdd a watermarkRequire signed URLsSpecify a thumbnail image
 
 With video clipping, also referred to as "trimming" or changing the length of the video, you can change the start and end points of a video so viewers only see a specific "clip" of the video. For example, if you have a 20 minute video but only want to share a five minute clip from the middle of the video, you can clip the video to remove the content before and after the five minute clip.
 
@@ -76,6 +76,32 @@ You can check whether your video is ready to play on the **Stream** page of the 
 While the clipped video processes, the video status response displays **Queued**. When the clipping process is complete, the video status changes to **Ready** and displays the new name of the clipped video and the new duration.
 
 To receive a notification when your video is done processing and ready to play, you can [subscribe to webhook notifications](https://developers.cloudflare.com/stream/manage-video-library/using-webhooks/).
+
+## Clip with the Workers binding
+
+From a Worker, call `clip()` on the [Stream binding](https://developers.cloudflare.com/stream/manage-video-library/bindings/#clipvideoid-params). It returns the new video, with `clippedFromId` set to the source video's ID.
+    
+    
+    export default {
+    	async fetch(request, env, ctx) {
+    		const clip = await env.STREAM.clip("0ea62994907491cf9ebefb0a34c1e2c6", {
+    			startTimeSeconds: 10,
+    			endTimeSeconds: 15,
+    		});
+    		return Response.json(clip);
+    	},
+    };
+    
+    
+    export default {
+    	async fetch(request, env, ctx): Promise<Response> {
+    		const clip = await env.STREAM.clip("0ea62994907491cf9ebefb0a34c1e2c6", {
+    			startTimeSeconds: 10,
+    			endTimeSeconds: 15,
+    		});
+    		return Response.json(clip);
+    	},
+    } satisfies ExportedHandler<{ STREAM: StreamBinding }>;
 
 ## Set video name
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-vpc/examples/route-across-private-services/
 title: Route to private services from Workers \u00b7 Cloudflare Workers VPC
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:29.717073+00:00
+fetched_at: 2026-12-04T02:58:52.073772+00:00
 ---
 
 # Route to private services from Workers · Cloudflare Workers VPC
@@ -18,7 +18,7 @@ fetched_at: 2026-10-13T08:48:29.717073+00:00
 
 # Route to private services from Workers
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Create the VPC Services2\. Configure your Worker3\. Implement the Worker4\. Deploy and testNext steps
 
@@ -35,6 +35,27 @@ This example shows how to use Workers VPC to create a centralized gateway that r
 ## 1\. Create the VPC Services
 
 First, create services for your internal APIs using hostnames:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    # Create user service
+    cf workers-vpc services create \
+      --name user-service \
+      --type http \
+      --host-hostname user-api.internal.example.com \
+      --host-resolver-network-tunnel-id <YOUR_TUNNEL_ID>
+    
+    # Create orders service
+    cf workers-vpc services create \
+      --name order-service \
+      --type http \
+      --host-hostname orders-api.internal.example.com \
+      --host-resolver-network-tunnel-id <YOUR_TUNNEL_ID>
+
+Wrangler
     
     
     # Create user service
@@ -62,7 +83,7 @@ Update your Wrangler configuration file:
     	"main": "src/index.js",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-10-13",
+    	"compatibility_date": "2026-12-04",
     	"vpc_services": [
     		{
     			"binding": "USER_SERVICE",
@@ -81,7 +102,7 @@ Update your Wrangler configuration file:
     main = "src/index.js"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-10-13"
+    compatibility_date = "2026-12-04"
     
     [[vpc_services]]
     binding = "USER_SERVICE"

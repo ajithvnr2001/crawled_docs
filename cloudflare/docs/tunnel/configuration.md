@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/tunnel/configuration/
 title: Configuration \u00b7 Cloudflare Docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:16:02.761914+00:00
+fetched_at: 2026-12-04T02:58:51.826904+00:00
 ---
 
 # Configuration · Cloudflare Docs
@@ -17,7 +17,7 @@ fetched_at: 2026-10-08T07:16:02.761914+00:00
 
 # Configuration
 
-Last updated Sep 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/tunnel/configuration/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewReplicas and high availability Deploy a replicaFirewall rules Required portsRun parametersOrigin parametersPermissions
 
@@ -28,26 +28,29 @@ This page covers the most common configuration options for `cloudflared` tunnels
 When you run a tunnel, `cloudflared` establishes four outbound-only, [post-quantum encrypted](https://developers.cloudflare.com/ssl/post-quantum-cryptography/) connections to at least two distinct Cloudflare data centers. If any connection, server, or data center goes offline, your resources remain available.
 
 A replica is an additional `cloudflared` instance that points to the same tunnel. Each replica creates four new connections, providing additional ingress points to your origin. You can run up to 25 replicas (100 connections) per tunnel. Traffic routes to the geographically closest replica. To see which replica received a specific session, refer to [Network session logs](https://developers.cloudflare.com/tunnel/observability/#network-session-logs).
-    
-    
-    graph LR
-        C((Cloudflare))
-        subgraph E[Your network]
-            cf1["cloudflared <br> (Replica for tunnel-01)"]
-            cf2["cloudflared <br> (Replica for tunnel-01)"]
-            S1[Application]
-            cf1-->S1
-            cf2-->S1
-        end
-        C -- "Connections x 4 <br>"--> cf1
-        C --> cf1
-        C --> cf1
-        C --> cf1
-        C -- Connections x 4--> cf2
-        C --> cf2
-        C --> cf2
-        C --> cf2
-    
+
+Cloudflare network
+
+Forwards each request to the geographically closest replica
+
+4 outbound connections per replica
+
+Your network
+
+  * cloudflared
+
+Replica 1 on `host-a`
+
+tunnel-01
+  * cloudflared
+
+Replica 2 on `host-b`
+
+tunnel-01
+
+
+
+Application
 
 ### Deploy a replica
 
@@ -66,6 +69,25 @@ To deploy a replica for a remotely-managed tunnel:
 
 
 
+
+To deploy a replica for a remotely-managed or [locally-managed tunnel](https://developers.cloudflare.com/tunnel/features/locally-managed-tunnels/):
+
+  1. Get the tunnel token:
+         
+         cf tunnels token get <TUNNEL_ID> | jq -r '.'
+
+  2. On the additional host, run the tunnel with the token:
+         
+         cf tunnels run --token <TUNNEL_TOKEN>
+
+If `cf` is signed in on that host with access to read tunnel tokens, you can run `cf tunnels run <TUNNEL_ID or NAME>` instead.
+
+For a locally-managed tunnel, the host also needs the same [configuration file](https://developers.cloudflare.com/tunnel/features/locally-managed-tunnels/configuration-file/), which defines the tunnel's ingress rules.
+
+
+
+
+To confirm that the replica connected, run `cf tunnels connections list --tunnel-id <TUNNEL_ID>`. Each replica appears as a separate connector.
 
 To deploy a replica for a [locally-managed tunnel](https://developers.cloudflare.com/tunnel/features/locally-managed-tunnels/), run `cloudflared tunnel run <NAME>` on an additional host using the same [tunnel credentials](https://developers.cloudflare.com/tunnel/features/locally-managed-tunnels/tunnel-permissions/).
 

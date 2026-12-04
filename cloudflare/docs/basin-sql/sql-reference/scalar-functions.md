@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/basin-sql/sql-reference/scalar-functions/
 title: Scalar functions \u00b7 Basin SQL docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:28.789444+00:00
+fetched_at: 2026-12-04T02:58:54.648981+00:00
 ---
 
 # Scalar functions · Basin SQL docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:05:28.789444+00:00
 
 # Scalar functions
 
-Last updated Oct 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/basin-sql/sql-reference/scalar-functions/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCore functions arrow_cast arrow_typeof coalesce get_field greatest least named_struct nullif nvl nvl2 overlay structCrypto functions digest md5 sha224 sha256 sha384 sha512Datetime functions current_date current_time date_bin date_part date_trunc from_unixtime make_date make_time now to_char to_date to_local_time to_time to_timestamp to_timestamp_micros to_timestamp_millis to_timestamp_nanos to_timestamp_seconds to_unixtimeEncoding functions decode encodeJSON functions json_as_text json_contains json_get json_get_array json_get_bool json_get_float json_get_int json_get_json json_get_str json_lengthMath functions abs cbrt ceil degrees exp factorial floor gcd Hyperbolic functions isnan iszero lcm ln log log2 log10 nanvl pi power radians random round signum sqrt Trigonometric functions truncRegex functions regexp_count regexp_instr regexp_like regexp_match regexp_replaceString functions ascii bit_length btrim chr concat concat_ws contains ends_with levenshtein lower ltrim octet_length repeat replace rtrim split_part starts_with to_hex upper uuidUnicode functions character_length find_in_set initcap left lpad reverse right rpad strpos substr substr_index translate
 
@@ -414,6 +414,10 @@ Encodes binary data to a string. Supported encoding: `base64`.
 * * *
 
 ## JSON functions
+
+Note
+
+JSON functions accept JSON documents up to 16 MiB (16,777,216 bytes). Larger inputs return an error.
 
 ### json_as_text
 

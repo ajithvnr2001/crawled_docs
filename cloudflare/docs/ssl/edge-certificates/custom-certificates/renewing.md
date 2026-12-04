@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ssl/edge-certificates/custom-certificates/renewing/
 title: Renewal and expiration \u00b7 Cloudflare SSL/TLS docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:40.945759+00:00
+fetched_at: 2026-12-04T02:58:53.905834+00:00
 ---
 
 # Renewal and expiration · Cloudflare SSL/TLS docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-13T08:48:40.945759+00:00
 
 # Renewal and expiration
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewRenew custom certificatesExpired certificatesMigrate to other certificate types
 
@@ -40,11 +40,19 @@ When renewing a custom certificate, you can reuse a [previously generated CSR](h
 
 If you are on an Enterprise plan and want to renew a custom (modern) certificate, consider requesting access to [Staging environment (Beta)](https://developers.cloudflare.com/ssl/edge-certificates/staging-environment/).
 
+Renewing a certificate also rebuilds its certificate chain using Cloudflare's current trust store. Refer to [How Cloudflare builds the certificate chain](https://developers.cloudflare.com/ssl/edge-certificates/custom-certificates/bundling-methodologies/#how-cloudflare-builds-the-certificate-chain).
+
 ## Expired certificates
 
-If a valid replacement - covering some or all of the SANs in the expiring custom certificate - is already available, Cloudflare will remove the expiring custom certificate in the 24 hours before expiration. There is no expected downtime due to certificate transition.
+If another active certificate - custom, [advanced](https://developers.cloudflare.com/ssl/edge-certificates/advanced-certificate-manager/), or [universal](https://developers.cloudflare.com/ssl/edge-certificates/universal-ssl/) \- already covers some or all of the SANs in the expiring custom certificate, Cloudflare may remove the expiring custom certificate up to 24 hours before its expiration date (`Not After`, in UTC). There is no expected downtime due to certificate transition.
 
-If no valid replacement is available, Cloudflare will remove the custom certificate after it expires.
+If no other certificate covers these hostnames, Cloudflare keeps the custom certificate until it expires, and then removes it.
+
+Note
+
+This 24-hour window is an automated fallback, not a deadline for renewal. You can [update your custom certificate](https://developers.cloudflare.com/ssl/edge-certificates/custom-certificates/uploading/#update-or-renew-an-existing-custom-certificate) as soon as your CA issues the renewed certificate.
+
+If the fallback certificate is not the one you want served, update your custom certificate before this window starts.
 
 Affected domains and subdomains will fall back to any other active certificate covering the hostnames on the expiring certificate.
 

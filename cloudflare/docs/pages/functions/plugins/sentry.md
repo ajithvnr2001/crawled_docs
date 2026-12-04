@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/pages/functions/plugins/sentry/
 title: Sentry \u00b7 Cloudflare Pages docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:33.732792+00:00
+fetched_at: 2026-12-04T02:58:43.834134+00:00
 ---
 
 # Sentry · Cloudflare Pages docs
@@ -22,13 +22,13 @@ fetched_at: 2026-10-08T07:12:33.732792+00:00
 
 # Sentry
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/pages/functions/plugins/sentry/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewInstallationUsage Additional context
 
 Note
 
-Sentry now provides official support for Cloudflare Workers and Pages. Refer to the [Sentry documentation ↗︎](https://docs.sentry.io/platforms/javascript/guides/cloudflare/) for more details.
+Sentry provides official support for Cloudflare Workers and Pages. Refer to the [Sentry documentation ↗︎](https://docs.sentry.io/platforms/javascript/guides/cloudflare/) for more details.
 
 The Sentry Pages Plugin captures and logs all exceptions which occur below it in the execution chain of your Pages Functions. It is therefore recommended that you install this Plugin at the root of your application in `functions/_middleware.ts` as the very first Plugin.
 
@@ -91,6 +91,7 @@ For example, you can access `data.sentry` and set user information like so:
     export const onRequest: PagesFunction<unknown, any, PluginData> = async ({
     	data,
     	next,
+    	request,
     }) => {
     	// Authenticate the user from the request and extract user's email address
     	const email = await getEmailFromRequest(request);

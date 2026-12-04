@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/basin-sql/troubleshooting/
 title: Troubleshooting guide \u00b7 Basin SQL docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-23T16:40:05.978503+00:00
+fetched_at: 2026-12-04T02:58:54.767781+00:00
 ---
 
 # Troubleshooting guide · Basin SQL docs
@@ -17,9 +17,9 @@ fetched_at: 2026-10-23T16:40:05.978503+00:00
 
 # Troubleshooting guide
 
-Last updated Oct 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/basin-sql/troubleshooting/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewQuery structure errors Missing required clausesFROM clause issues Join performance issues NOT IN on nullable columns Correlated subquery performanceWHERE clause issues JSON object filteringLIMIT clause issues Invalid limit valuesSchema issues DDL and DML operationsPerformance optimization Query performance issues
+OverviewQuery structure errors Missing required clausesFROM clause issues Join performance issues NOT IN on nullable columns Correlated subquery performanceLIMIT clause issues Invalid limit valuesSchema issues DDL and DML operationsPerformance optimization Query performance issues
 
 This guide covers potential errors and limitations you may encounter when using Basin SQL.
 
@@ -129,37 +129,6 @@ This guide covers potential errors and limitations you may encounter when using 
   * Use an `IN` subquery with pre-aggregated results instead of `EXISTS`.
 
 
-
-* * *
-
-## WHERE clause issues
-
-### JSON object filtering
-
-**Error** : `unsupported binary operator` or `Error during planning: could not parse compound`
-
-**Problem** : JSON functions are not yet implemented. You cannot filter on fields inside JSON objects using JSON path operators.
-    
-    
-    -- Invalid - JSON path operators not supported
-    SELECT * FROM my_namespace.requests WHERE json_data->>'level' = 'error'
-    
-    -- Valid - Filter on the entire JSON column
-    SELECT * FROM my_namespace.logs WHERE json_data IS NOT NULL LIMIT 100
-
-**Solution** :
-
-  * Denormalize frequently queried JSON fields into separate columns.
-  * Filter on the entire JSON field, and handle parsing in your application.
-
-
-
-Note
-
-Struct columns are supported and can be filtered using bracket notation. Refer to [Complex types](https://developers.cloudflare.com/basin-sql/sql-reference/complex-types/) for details.
-    
-    
-    SELECT * FROM my_namespace.products WHERE pricing['price'] > 50 LIMIT 100
 
 * * *
 
