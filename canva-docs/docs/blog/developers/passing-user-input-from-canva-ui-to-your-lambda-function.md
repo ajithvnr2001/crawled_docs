@@ -2,7 +2,7 @@
 url: https://www.canva.dev/blog/developers/passing-user-input-from-canva-ui-to-your-lambda-function/
 title: Passing User Input from Canva UI to your Lambda Function - Canva Developers Blog
 method: scrapling+scrapegraph
-fetched_at: 2026-10-27T15:35:53.024797+00:00
+fetched_at: 2026-12-04T18:27:12.182653+00:00
 ---
 
 # Passing User Input from Canva UI to your Lambda Function - Canva Developers Blog
@@ -215,7 +215,7 @@ Once you get a response back from the Lambda Function, you can share it in your 
 
   1. In your code editor, open your Canva app’s frontend found in the app.tsx file.
 
-  2. In our previous walkthrough, we already set up the Add Native Element method to handle changes from our response. So, no new changes are needed here 😀
+  2. In our previous walkthrough, we already set up the `addElementAtPoint` method to handle changes from our response. So, no new changes are needed here 😀
 
   3. A handy tip is to show an element in the UI Side Panel with information about the response. Conditionally rendered elements can display the returned values if you create state variables to handle them.
          
@@ -276,20 +276,20 @@ You’ve successfully passed data provided by a user to your Lambda function and
 
 ## More from the Developers Blog
 
-[![](https://www.canva.dev/_next/static/media/thumbnail.9247b03d.png)](https://www.canva.dev/blog/developers/best-app-ideas/)
+[![](https://www.canva.dev/_next/static/media/thumbnail.f5e81b12.png)](https://www.canva.dev/blog/developers/gen-ai-startup-solved-product-gaps-with-apps-sdk/)
 
-[Apps SDK15 ideas for buzz-worthy apps that Canva users wantThe best ideas for apps based on Canva's latest research.](https://www.canva.dev/blog/developers/best-app-ideas/)
+[Apps SDKHow a Gen AI Startup solved its product gaps with the Canva Apps SDKHow Krikey AI developed an App on Canva to fill their product gaps.](https://www.canva.dev/blog/developers/gen-ai-startup-solved-product-gaps-with-apps-sdk/)
 
-[Meredith Hassett⁠(opens in a new tab or window)](https://www.linkedin.com/in/meredith-hassett/)Feb 9, 2024
+[Meredith Hassett⁠(opens in a new tab or window)](https://www.linkedin.com/in/meredith-hassett/)Mar 1, 2024
 
-[![](https://www.canva.dev/_next/static/media/thumbnail.7785249e.jpg)](https://www.canva.dev/blog/developers/user-favorite-canva-apps/)
+[![](https://www.canva.dev/_next/static/media/thumbnail.088a2bca.png)](https://www.canva.dev/blog/developers/canva-dev-mcp-server/)
 
-[Apps SDKWhat makes these 3 Canva apps user favorites?Uncover and apply elements that resonate with users.](https://www.canva.dev/blog/developers/user-favorite-canva-apps/)
+[AIIntroducing the Canva Dev MCP ServerHarness the full power of AI coding agents with the Canva Dev MCP Server.](https://www.canva.dev/blog/developers/canva-dev-mcp-server/)
 
-[Faria Anzum⁠(opens in a new tab or window)](https://www.linkedin.com/in/farianzum)Feb 12, 2025
+[Anto Lepejian⁠(opens in a new tab or window)](https://www.linkedin.com/in/anto-lepejian/)Apr 16, 2025
 
-[![](https://www.canva.dev/_next/static/media/thumbnail.3a2aa29c.jpg)](https://www.canva.dev/blog/developers/streamlining-real-estate/)
+[![](https://www.canva.dev/_next/static/media/thumbnail.8a859554.jpg)](https://www.canva.dev/blog/developers/searchable-list-view-config/)
 
-[Real estateStreamlining Real Estate content creationLearn how to architect your Canva App to supercharge your real estate marketing content creation.](https://www.canva.dev/blog/developers/streamlining-real-estate/)
+[App componentConfiguring your SearchableListViewYour guide to all of the properties of the SearchableListView app component configs](https://www.canva.dev/blog/developers/searchable-list-view-config/)
 
-[Meredith Hassett⁠(opens in a new tab or window)](https://www.linkedin.com/in/meredith-hassett/)May 6, 2025
+[Meredith Hassett⁠(opens in a new tab or window)](https://www.linkedin.com/in/meredith-hassett/)May 16, 2025

@@ -2,7 +2,7 @@
 url: https://www.canva.dev/docs/apps/feature-examples/autofill/
 title: Autofill - Canva Developers SDK Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-11-17T18:48:18.383780+00:00
+fetched_at: 2026-12-04T18:27:10.661286+00:00
 ---
 
 # Autofill - Canva Developers SDK Documentation
@@ -322,6 +322,63 @@ README.mdREADME.md
     
     
     
+      const renderDatasetFields = () => {
+    
+        if (isLoadingDataset) {
+    
+          return <LoadingIndicator size="small" />;
+    
+        }
+    
+    
+    
+    
+        if (datasetFields.length === 0) {
+    
+          return (
+    
+            <Text tone="secondary">
+    
+              No fields are tagged for Autofill in this design yet.
+    
+            </Text>
+    
+          );
+    
+        }
+    
+    
+    
+    
+        return (
+    
+          <Rows spacing="0.5u">
+    
+            <Text size="small" tone="secondary">
+    
+              Tagged fields:
+    
+            </Text>
+    
+            {datasetFields.map((field) => (
+    
+              <Text key={field.label} size="small">
+    
+                {`• ${field.label} (${field.type})`}
+    
+              </Text>
+    
+            ))}
+    
+          </Rows>
+    
+        );
+    
+      };
+    
+    
+    
+    
       return (
     
         <div className={styles.scrollContainer}>
@@ -341,41 +398,7 @@ README.mdREADME.md
     
     
     
-            {isLoadingDataset ? (
-    
-              <LoadingIndicator size="small" />
-    
-            ) : datasetFields.length === 0 ? (
-    
-              <Text tone="secondary">
-    
-                No fields are tagged for Autofill in this design yet.
-    
-              </Text>
-    
-            ) : (
-    
-              <Rows spacing="0.5u">
-    
-                <Text size="small" tone="secondary">
-    
-                  Tagged fields:
-    
-                </Text>
-    
-                {datasetFields.map((field) => (
-    
-                  <Text key={field.label} size="small">
-    
-                    {`• ${field.label} (${field.type})`}
-    
-                  </Text>
-    
-                ))}
-    
-              </Rows>
-    
-            )}
+            {renderDatasetFields()}
     
     
     

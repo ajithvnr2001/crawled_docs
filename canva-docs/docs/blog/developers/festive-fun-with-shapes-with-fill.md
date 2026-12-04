@@ -2,7 +2,7 @@
 url: https://www.canva.dev/blog/developers/festive-fun-with-shapes-with-fill/
 title: Add some Festive Fun to your App with Shapes with Fill - Canva Developers Blog
 method: scrapling+scrapegraph
-fetched_at: 2026-10-21T14:20:06.016012+00:00
+fetched_at: 2026-12-04T18:27:12.370326+00:00
 ---
 
 # Add some Festive Fun to your App with Shapes with Fill - Canva Developers Blog
@@ -111,7 +111,7 @@ TS
 
 Copy
 
-Then, for the fill, instead of passing in a color to the `addNativeElement` shape type, we will set `dropTarget` to true and add in an asset object which takes in a type and reference.
+Then, for the fill, instead of passing in a color to the `addElementAtPoint` shape type, we will set `dropTarget` to true and add in an asset object which takes in a type and reference.
     
     
     fill: {
@@ -120,7 +120,7 @@ Then, for the fill, instead of passing in a color to the `addNativeElement` shap
     
       asset: {
     
-        type: "IMAGE",
+        type: "image",
     
         ref: image.ref
     
@@ -154,7 +154,7 @@ So this is what you button handler might look like:
     
               asset: {
     
-                type: "IMAGE",
+                type: "image",
     
                 ref: image.ref
     
@@ -183,9 +183,9 @@ So this is what you button handler might look like:
     
     
     
-      addNativeElement({
+      addElementAtPoint({
     
-        type: "SHAPE",
+        type: "shape",
     
         paths: shapeToAdd.paths,
     
@@ -207,20 +207,20 @@ I hope you have some fun with holiday flair this season! Let your creativity shi
 
 ## More from the Developers Blog
 
-[![](https://www.canva.dev/_next/static/media/thumbnail.f388d5fa.jpg)](https://www.canva.dev/blog/developers/lambda-functions-for-canva-apps/)
+[![](https://www.canva.dev/_next/static/media/thumbnail.832cdac2.png)](https://www.canva.dev/blog/developers/passing-user-input-from-canva-ui-to-your-lambda-function/)
 
-[lambdaGetting Started with Lambda Functions for Canva AppsLearn how to use Lambda functions](https://www.canva.dev/blog/developers/lambda-functions-for-canva-apps/)
+[LambdaPassing User Input from Canva UI to your Lambda FunctionLearn how to pass Canva user inputs with Lambda Functions.](https://www.canva.dev/blog/developers/passing-user-input-from-canva-ui-to-your-lambda-function/)
 
-[Meredith Hassett⁠(opens in a new tab or window)](https://www.linkedin.com/in/meredith-hassett/)Oct 4, 2023
+[Meredith Hassett⁠(opens in a new tab or window)](https://www.linkedin.com/in/meredith-hassett/)Oct 20, 2023
 
-[![](https://www.canva.dev/_next/static/media/thumbnail.3a2aa29c.jpg)](https://www.canva.dev/blog/developers/streamlining-real-estate/)
+[![](https://www.canva.dev/_next/static/media/thumbnail.7611d581.jpg)](https://www.canva.dev/blog/developers/simplifying-dx/)
 
-[Real EstateStreamlining Real Estate content creationLearn how to architect your Canva App to supercharge your real estate marketing content creation.](https://www.canva.dev/blog/developers/streamlining-real-estate/)
+[Developer experienceSimplifying developer experiences at scaleHow Canva is bridging the gap between complex developer experience and the simplicity our users love](https://www.canva.dev/blog/developers/simplifying-dx/)
 
-[Meredith Hassett⁠(opens in a new tab or window)](https://www.linkedin.com/in/meredith-hassett/)May 6, 2025
+[Faria Anzum⁠(opens in a new tab or window)](https://www.linkedin.com/in/farianzum)May 20, 2025
 
-[![](https://www.canva.dev/_next/static/media/thumbnail.eab8445b.png)](https://www.canva.dev/blog/developers/spotlight-on-the-background/)
+[![](https://www.canva.dev/_next/static/media/thumbnail.9247b03d.png)](https://www.canva.dev/blog/developers/best-app-ideas/)
 
-[BackgroundSpotlight on the background](https://www.canva.dev/blog/developers/spotlight-on-the-background/)
+[Apps SDK15 ideas for buzz-worthy apps that Canva users wantThe best ideas for apps based on Canva's latest research.](https://www.canva.dev/blog/developers/best-app-ideas/)
 
-[Meredith Hassett⁠(opens in a new tab or window)](https://www.linkedin.com/in/meredith-hassett/)Jan 22, 2024
+[Meredith Hassett⁠(opens in a new tab or window)](https://www.linkedin.com/in/meredith-hassett/)Feb 9, 2024

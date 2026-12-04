@@ -1,450 +1,1231 @@
 ---
 url: https://www.canva.dev/docs/apps/api/latest/design-ui-start-drag/
-title: ui.startDrag - GA API reference - Canva Developers SDK Documentation
+title: Drag and drop - Apps inside Canva - Canva Developers SDK Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-10-21T13:54:55.700135+00:00
+fetched_at: 2026-12-04T18:27:13.273906+00:00
 ---
 
-# ui.startDrag - GA API reference - Canva Developers SDK Documentation
+# Drag and drop - Apps inside Canva - Canva Developers SDK Documentation
 
 > Source: https://www.canva.dev/docs/apps/api/latest/design-ui-start-drag/
 
-API reference
+Apps inside Canva
 
-Latest (GA)
+[Overview](https://www.canva.dev/docs/apps/apps-inside-canva/)[How apps work in Canva](https://www.canva.dev/docs/apps/integrating-canva/)[Set up your app](https://www.canva.dev/docs/apps/app-configuration/)
 
-Asset
+Fundamentals
 
-[getTemporaryUrl](https://www.canva.dev/docs/apps/api/latest/asset-get-temporary-url/)[findFonts](https://www.canva.dev/docs/apps/api/latest/asset-find-fonts/)[openColorSelector](https://www.canva.dev/docs/apps/api/latest/asset-open-color-selector/)[requestFontSelection](https://www.canva.dev/docs/apps/api/latest/asset-request-font-selection/)[upload](https://www.canva.dev/docs/apps/api/latest/asset-upload/)[Changelog](https://www.canva.dev/docs/apps/api/latest/asset-changelog/)
+[Previewing apps](https://www.canva.dev/docs/apps/previewing-apps/)[Using a backend](https://www.canva.dev/docs/apps/using-backend/)[Bundling apps](https://www.canva.dev/docs/apps/bundling-apps/)[Adapt to feature context](https://www.canva.dev/docs/apps/feature-support/)
 
-Asset: Test
+App intents
 
-[initTestEnvironment](https://www.canva.dev/docs/apps/api/latest/asset-test-init-test-environment/)
+[Overview](https://www.canva.dev/docs/apps/intents/)
 
-Design
+Design Editor
 
-[addAudioTrack](https://www.canva.dev/docs/apps/api/latest/design-add-audio-track/)[addElementAtCursor](https://www.canva.dev/docs/apps/api/latest/design-add-element-at-cursor/)[addElementAtPoint](https://www.canva.dev/docs/apps/api/latest/design-add-element-at-point/)[addNativeElement](https://www.canva.dev/docs/apps/api/latest/design-add-native-element/)[addPage](https://www.canva.dev/docs/apps/api/latest/design-add-page/)[bulkCreate.launch](https://www.canva.dev/docs/apps/api/latest/design-bulk-create-launch/)[createRichtextRange](https://www.canva.dev/docs/apps/api/latest/design-create-richtext-range/)[editContent](https://www.canva.dev/docs/apps/api/latest/design-edit-content/)[getBrandKitColors](https://www.canva.dev/docs/apps/api/latest/design-get-brand-kit-colors/)[getCurrentPageContext](https://www.canva.dev/docs/apps/api/latest/design-get-current-page-context/)[getCurrentPageMetadata](https://www.canva.dev/docs/apps/api/latest/design-get-current-page-metadata/)[getDefaultPageDimensions](https://www.canva.dev/docs/apps/api/latest/design-get-default-page-dimensions/)[getDesignColors](https://www.canva.dev/docs/apps/api/latest/design-get-design-colors/)[getDesignMetadata](https://www.canva.dev/docs/apps/api/latest/design-get-design-metadata/)[getDesignTemplateMetadata](https://www.canva.dev/docs/apps/api/latest/design-get-design-template-metadata/)[getDesignToken](https://www.canva.dev/docs/apps/api/latest/design-get-design-token/)[initAppElement](https://www.canva.dev/docs/apps/api/latest/design-init-app-element/)[openDesign](https://www.canva.dev/docs/apps/api/latest/design-open-design/)[overlay.registerOnCanOpen](https://www.canva.dev/docs/apps/api/latest/design-overlay-register-on-can-open/)[publish.launch](https://www.canva.dev/docs/apps/api/latest/design-publish-launch/)[requestExport](https://www.canva.dev/docs/apps/api/latest/design-request-export/)[selection.registerOnChange](https://www.canva.dev/docs/apps/api/latest/design-selection-register-on-change/)[setCurrentPageBackground](https://www.canva.dev/docs/apps/api/latest/design-set-current-page-background/)[ui.startDragToCursor](https://www.canva.dev/docs/apps/api/latest/design-ui-start-drag-to-cursor/)[ui.startDragToPoint](https://www.canva.dev/docs/apps/api/latest/design-ui-start-drag-to-point/)[ui.startDrag](https://www.canva.dev/docs/apps/api/latest/design-ui-start-drag/)[Changelog](https://www.canva.dev/docs/apps/api/latest/design-changelog/)
+[Overview](https://www.canva.dev/docs/apps/intents/design-editor/)[Implementation guide](https://www.canva.dev/docs/apps/intents/design-editor/implementation-guide/)
 
-Design: Test
+Creating elements
 
-[initTestEnvironment](https://www.canva.dev/docs/apps/api/latest/design-test-init-test-environment/)
+[Creating app elements](https://www.canva.dev/docs/apps/creating-app-elements/)[Creating audio tracks](https://www.canva.dev/docs/apps/creating-audio-tracks/)[Creating images](https://www.canva.dev/docs/apps/creating-images/)[Creating image overlays](https://www.canva.dev/docs/apps/creating-image-overlays/)[Creating shapes](https://www.canva.dev/docs/apps/creating-shapes/)[Creating tables](https://www.canva.dev/docs/apps/creating-tables/)[Creating text](https://www.canva.dev/docs/apps/creating-text/)[Creating videos](https://www.canva.dev/docs/apps/creating-videos/)[Embedding rich media](https://www.canva.dev/docs/apps/embedding-rich-media/)
 
-Error
+Working with elements
 
-[Changelog](https://www.canva.dev/docs/apps/api/latest/error-changelog/)
+[Grouping elements](https://www.canva.dev/docs/apps/grouping-elements/)[Positioning elements](https://www.canva.dev/docs/apps/positioning-elements/)[Supporting drag and drop](https://www.canva.dev/docs/apps/supporting-drag-drop/)[Using fonts](https://www.canva.dev/docs/apps/fonts/)[Using color selectors](https://www.canva.dev/docs/apps/using-color-selectors/)
 
-Error: Test
+Interacting with designs
 
-[initTestEnvironment](https://www.canva.dev/docs/apps/api/latest/error-test-init-test-environment/)
+[Content Querying API](https://www.canva.dev/docs/apps/querying/)[Design Editing API](https://www.canva.dev/docs/apps/design-editing/)[Selection API](https://www.canva.dev/docs/apps/selection/)
 
-Intents
+[Using design IDs](https://www.canva.dev/docs/apps/using-design-ids/)[Exporting designs](https://www.canva.dev/docs/apps/exporting-designs/)
 
-[Changelog](https://www.canva.dev/docs/apps/api/latest/intents-changelog/)
+Data Connector
 
-Intents: Content
+[Overview](https://www.canva.dev/docs/apps/intents/data-connector/)[Implementation guide](https://www.canva.dev/docs/apps/intents/data-connector/implementation-guide/)
 
-[prepareContentPublisher](https://www.canva.dev/docs/apps/api/latest/intents-content-prepare-content-publisher/)
+Content Publisher
 
-Intents: Data
+[Overview](https://www.canva.dev/docs/apps/intents/content-publisher/)[Implementation guide](https://www.canva.dev/docs/apps/intents/content-publisher/implementation-guide/)
 
-[prepareDataConnector](https://www.canva.dev/docs/apps/api/latest/intents-data-prepare-data-connector/)
+URL Expander
 
-Intents: Design
+[Overview](https://www.canva.dev/docs/apps/intents/url-expander/)[Implementation guide](https://www.canva.dev/docs/apps/intents/url-expander/implementation-guide/)[URL pattern validation rules](https://www.canva.dev/docs/apps/intents/url-expander/url-pattern-validation-rules/)
 
-[prepareDesignEditor](https://www.canva.dev/docs/apps/api/latest/intents-design-prepare-design-editor/)
+Development guides
 
-Intents: Test
+Authenticate users
 
-[initTestEnvironment](https://www.canva.dev/docs/apps/api/latest/intents-test-init-test-environment/)
+[Overview](https://www.canva.dev/docs/apps/authenticating-users/)[Frictionless authentication](https://www.canva.dev/docs/apps/authenticating-users/frictionless/)
 
-Platform
+OAuth integration
 
-[appProcess](https://www.canva.dev/docs/apps/api/latest/platform-app-process/)[appProcess.broadcastMessage](https://www.canva.dev/docs/apps/api/latest/platform-app-process-broadcast-message/)[appProcess.current](https://www.canva.dev/docs/apps/api/latest/platform-app-process-current/)[appProcess.current.getInfo](https://www.canva.dev/docs/apps/api/latest/platform-app-process-current-get-info/)[appProcess.current.requestClose](https://www.canva.dev/docs/apps/api/latest/platform-app-process-current-request-close/)[appProcess.current.setOnDispose](https://www.canva.dev/docs/apps/api/latest/platform-app-process-current-set-on-dispose/)[appProcess.requestClose](https://www.canva.dev/docs/apps/api/latest/platform-app-process-request-close/)[appProcess.registerOnMessage](https://www.canva.dev/docs/apps/api/latest/platform-app-process-register-on-message/)[appProcess.registerOnStateChange](https://www.canva.dev/docs/apps/api/latest/platform-app-process-register-on-state-change/)[features.isSupported](https://www.canva.dev/docs/apps/api/latest/platform-features-is-supported/)[features.registerOnSupportChange](https://www.canva.dev/docs/apps/api/latest/platform-features-register-on-support-change/)[getPlatformInfo](https://www.canva.dev/docs/apps/api/latest/platform-get-platform-info/)[notification.addToast](https://www.canva.dev/docs/apps/api/latest/platform-notification-add-toast/)[requestOpenExternalUrl](https://www.canva.dev/docs/apps/api/latest/platform-request-open-external-url/)[Changelog](https://www.canva.dev/docs/apps/api/latest/platform-changelog/)
+[Overview](https://www.canva.dev/docs/apps/authenticating-users/oauth/)[Dynamic domains](https://www.canva.dev/docs/apps/authenticating-users/oauth-dynamic-domains/)[Multi-account](https://www.canva.dev/docs/apps/authenticating-users/oauth-multi-account/)[Multi-provider](https://www.canva.dev/docs/apps/authenticating-users/oauth-multi-provider/)[Troubleshooting](https://www.canva.dev/docs/apps/authenticating-users/oauth-troubleshooting/)
 
-Platform: Test
+[Manual authentication](https://www.canva.dev/docs/apps/authenticating-users/manual/)[Alternative authentication experiences](https://www.canva.dev/docs/apps/authenticating-users/alternative-auth-experiences/)
 
-[initTestEnvironment](https://www.canva.dev/docs/apps/api/latest/platform-test-init-test-environment/)
+[Handling errors](https://www.canva.dev/docs/apps/handling-errors/)
 
-User
+Prepare for localization
 
-[auth.getCanvaUserToken](https://www.canva.dev/docs/apps/api/latest/user-auth-get-canva-user-token/)[auth.initOauth](https://www.canva.dev/docs/apps/api/latest/user-auth-init-oauth/)[monetization.isEnabled](https://www.canva.dev/docs/apps/api/latest/user-monetization-is-enabled/)[monetization.openTrackingSession](https://www.canva.dev/docs/apps/api/latest/user-monetization-open-tracking-session/)[monetization.requestEnableBillableAction](https://www.canva.dev/docs/apps/api/latest/user-monetization-request-enable-billable-action/)[Changelog](https://www.canva.dev/docs/apps/api/latest/user-changelog/)
+[Localization overview](https://www.canva.dev/docs/apps/localization/)[Recommended workflow](https://www.canva.dev/docs/apps/localization/recommended-workflow/)[Migrate an existing app](https://www.canva.dev/docs/apps/localization/migrate-an-existing-app/)[Localize backend responses](https://www.canva.dev/docs/apps/localization/backend-responses/)[Localize outside React components](https://www.canva.dev/docs/apps/localization/outside-react-components/)[ICU syntax](https://www.canva.dev/docs/apps/localization/icu-syntax/)[Bad practices](https://www.canva.dev/docs/apps/localization/bad-practices/)
 
-User: Test
+Securing your app
 
-[initTestEnvironment](https://www.canva.dev/docs/apps/api/latest/user-test-init-test-environment/)
+[Cross-Origin Resource Sharing](https://www.canva.dev/docs/apps/cross-origin-resource-sharing/)[HTTP request verification](https://www.canva.dev/docs/apps/verifying-http-requests/)[JSON Web Tokens](https://www.canva.dev/docs/apps/verifying-jwts/)[Security guidelines](https://www.canva.dev/docs/apps/security-guidelines/)[Content Security Policy](https://www.canva.dev/docs/apps/content-security-policy/)
 
-App scripts
+Test your app
 
-[build](https://www.canva.dev/docs/apps/api/latest/app-scripts-build/)[defineConfig](https://www.canva.dev/docs/apps/api/latest/app-scripts-define-config/)[dev](https://www.canva.dev/docs/apps/api/latest/app-scripts-dev/)[extractTranslations](https://www.canva.dev/docs/apps/api/latest/app-scripts-extract-translations/)[prepareConfig](https://www.canva.dev/docs/apps/api/latest/app-scripts-prepare-config/)[Changelog](https://www.canva.dev/docs/apps/api/latest/app-scripts-changelog/)
+[Unit testing](https://www.canva.dev/docs/apps/testing/)[Test harness](https://www.canva.dev/docs/apps/test-harness/)
 
-Test
+Designing your app
 
-[initTestEnvironment](https://www.canva.dev/docs/apps/api/latest/test-init-test-environment/)
+[Overview](https://www.canva.dev/docs/apps/design-guidelines/)
 
-# ui.startDrag
+Design foundations
 
-API reference for the ui.startDrag method.
+[Layout](https://www.canva.dev/docs/apps/design-guidelines/layout/)[Colors](https://www.canva.dev/docs/apps/design-guidelines/colors/)[Content](https://www.canva.dev/docs/apps/design-guidelines/content/)[Written content](https://www.canva.dev/docs/apps/design-guidelines/written-content/)[Typography](https://www.canva.dev/docs/apps/design-guidelines/typography/)[Icons](https://www.canva.dev/docs/apps/design-guidelines/icons/)[Spacing](https://www.canva.dev/docs/apps/design-guidelines/spacing/)[Accessibility](https://www.canva.dev/docs/apps/design-guidelines/accessibility/)[Localization](https://www.canva.dev/docs/apps/design-guidelines/localization/)
+
+Design patterns
+
+[Alerts](https://www.canva.dev/docs/apps/design-guidelines/alerts/)[Authentication](https://www.canva.dev/docs/apps/design-guidelines/authentication/)[Color selection](https://www.canva.dev/docs/apps/design-guidelines/color-selection/)[Content publisher](https://www.canva.dev/docs/apps/design-guidelines/content-publisher/)[Content Querying API](https://www.canva.dev/docs/apps/design-guidelines/content-querying-api/)[Data Connector](https://www.canva.dev/docs/apps/design-guidelines/data-connector/)[Design Editing API](https://www.canva.dev/docs/apps/design-guidelines/design-editing-api/)[Drag and drop](https://www.canva.dev/docs/apps/design-guidelines/drag-drop/)[Empty states](https://www.canva.dev/docs/apps/design-guidelines/empty-states/)[Errors](https://www.canva.dev/docs/apps/design-guidelines/errors/)[External links](https://www.canva.dev/docs/apps/design-guidelines/external-links/)[Feature support](https://www.canva.dev/docs/apps/design-guidelines/feature-support/)[Fonts](https://www.canva.dev/docs/apps/design-guidelines/fonts/)[Forms](https://www.canva.dev/docs/apps/design-guidelines/forms/)[Loading](https://www.canva.dev/docs/apps/design-guidelines/loading/)[Mobile](https://www.canva.dev/docs/apps/design-guidelines/mobile/)[Monetization status](https://www.canva.dev/docs/apps/design-guidelines/monetization-status/)[Overlays](https://www.canva.dev/docs/apps/design-guidelines/overlays/)[Performance](https://www.canva.dev/docs/apps/design-guidelines/performance/)[Premium apps](https://www.canva.dev/docs/apps/design-guidelines/premium-apps/)[Richtext](https://www.canva.dev/docs/apps/design-guidelines/rich-text/)[Search](https://www.canva.dev/docs/apps/design-guidelines/search/)[Selection](https://www.canva.dev/docs/apps/design-guidelines/selection/)[Suspension](https://www.canva.dev/docs/apps/design-guidelines/suspension/)[Tables](https://www.canva.dev/docs/apps/design-guidelines/tables/)[Toasts](https://www.canva.dev/docs/apps/design-guidelines/toasts/)
+
+App UI Kit
+
+[Overview](https://www.canva.dev/docs/apps/app-ui-kit/)[Quickstart](https://www.canva.dev/docs/apps/app-ui-kit/quickstart/)[Design tokens](https://www.canva.dev/docs/apps/app-ui-kit/design-tokens/)[Components](https://www.canva.dev/docs/apps/app-ui-kit/storybook/)[Patterns](https://www.canva.dev/docs/apps/app-ui-kit/storybook/?path=/docs/patterns/)
+
+Prebuilt UI
+
+[SearchableListView](https://www.canva.dev/docs/apps/app-components/searchable-list-view/)[Changelog](https://www.canva.dev/docs/apps/app-components/changelog/)
+
+[Figma resource](https://www.canva.dev/docs/apps/figma-resource/)
+
+# Drag and drop
+
+How apps can support drag and drop.
 
 Copy page
 
-This API is deprecated, and is no longer recommended for use, and should be removed from your app.
+Something that Canva users love is the ability to drag and drop [content](https://www.canva.dev/docs/apps/content/) straight into their designs. Apps can use the Canva Developers SDK to support this behavior, ensuring that the user experience is delightfully consistent.
 
-The method has been superseded by `startDragToPoint`.
+**Check out the[Drag and drop design guidelines](https://www.canva.dev/docs/apps/design-guidelines/drag-drop/)**
 
-Adds the specified element or content to a design at the end of a drag event.
+Our design guidelines help you create a high-quality app that easily passes app review.
 
-## Parameters
+![](https://www.canva.dev/_next/static/media/developing-apps-other.00aad9b5.png)
 
-Expand all
+## Content types
 
-`event``DragStartEvent<E>`
+Apps can enable drag and drop for various types of content, including:
 
-RequiredView type definition
+  * [Audio tracks](https://www.canva.dev/docs/apps/creating-audio-tracks/)
+  * [Embeds](https://www.canva.dev/docs/apps/embedding-rich-media/)
+  * [Images](https://www.canva.dev/docs/apps/creating-images/)
+  * [Text](https://www.canva.dev/docs/apps/creating-text/)
+  * [Videos](https://www.canva.dev/docs/apps/creating-videos/)
 
-A drag start event.
 
-Properties of **event**
 
-`currentTarget``E`
+Additional content types may be supported in the future.
 
-RequiredView type definition
+## Feature support considerations
 
-`dragData``object`
+Drag and drop methods are supported in responsive and fixed [Canva design types](https://www.canva.dev/docs/apps/designs/#design-types) depending on the method:
 
-RequiredView type definition
+  * `startDragToPoint` only works in fixed design types, such as Presentations.
+  * `startDragToCursor` only works in responsive design types, such as Docs.
 
-Element or content to be added to the design at the end of the drag event.
+
+
+To learn more, see [Feature support](https://www.canva.dev/docs/apps/feature-support/).
+
+## Rendering the UI
+
+Apps need to render something in their UI that can be dragged.
+
+This can be as simple as an `HTMLDivElement` with a `draggable` attribute:
+    
+    
+    <div draggable>This text can be dragged.</div>
+
+TSX
+
+Copy
+
+In the [App UI Kit](https://www.canva.dev/docs/apps/app-ui-kit/) though, we've also provided a number of card components that are designed to work seamlessly with drag and drop. The components include:
+
+  * `AudioCard`
+  * `EmbedCard`
+  * `ImageCard`
+  * `TypographyCard`
+  * `VideoCard`
+
+
+
+To see how to use these components, see [Code samples](https://www.canva.dev/docs/apps/supporting-drag-drop/#code-samples).
+
+## Handling drag events
+
+Apps can handle drag events by registering an `onDragStart` callback and passing the drag event into either of the following methods:
+
+  * `startDragToPoint`
+  * `startDragToCursor`
+
+
+
+Both methods add content to the user's design, but:
+
+  * `startDragToPoint` is only compatible with design types that support absolute positions, which is all design types except for documents.
+  * `startDragToCursor` is only compatible with design types that contain streams of text, which is only the document design type.
+
+
+
+The supported content types also depend on the method being called:
+
+Content Type| startDragToPoint| startDragToCursor  
+---|---|---  
+Audio tracks| ✅| ❌  
+Embeds| ✅| ✅  
+Images| ✅| ✅  
+Text| ✅| ❌  
+Videos| ✅| ✅  
+  
+Where possible, apps should determine the context in which the app is running and either call the compatible method or make it obvious when functionality isn't available. To learn more, see [Feature support](https://www.canva.dev/docs/apps/feature-support/).
+
+## Handling clicks
+
+For accessibility reasons, drag and drop should not be the only way that users can add content to a design. Apps should also support click events. This behavior is built into the App UI Kit components and demonstrated below.
+
+## Code samples
 
 AudioAudio
 
 EmbedsEmbeds
 
+ImagesImages
+
 TextText
 
 VideosVideos
-
-ImagesImages
-
-Audio track to be added to the design at the end of a drag event.
-
-`type``string`
-
-RequiredView type definition
-
-The type of element.
-
-The only valid value is `"audio"`.
-
-`resolveAudioRef``function`
-
-RequiredView type definition
-
-A function that returns a reference (ref) to an audio asset in Canva's backend.
-
-**Returns**
-
-A `Promise` that resolves with the following object:
-
-`ref``AudioRef`
-
-View type definition
-
-A unique identifier that references an audio asset in Canva's backend.
-
-`durationMs``number`
-
-RequiredView type definition
-
-The duration of the audio track, in milliseconds.
-
-`title``string`
-
-RequiredView type definition
-
-A human readable title for the audio track.
-
-Embed element to be added to the design at the end of a drag event.
-
-`type``string`
-
-RequiredView type definition
-
-The type of element.
-
-The only valid value is `"embed"`.
-
-`previewSize``Dimensions`
-
-RequiredView type definition
-
-The dimensions of the preview image.
-
-Properties of **previewSize**
-
-`width``number`
-
-RequiredView type definition
-
-A width, in pixels.
-
-`height``number`
-
-RequiredView type definition
-
-A height, in pixels.
-
-`previewUrl``string`
-
-RequiredView type definition
-
-The URL of an image to display under the user's cursor during the drag and drop event.
-
-`embedUrl``string`
-
-RequiredView type definition
-
-The URL of media that can be embedded, such as the URL of a YouTube video.
-
-This URL must be supported by the Iframely API.
-
-Text element or content to be added to the design at the end of a drag event.
-
-`type``string`
-
-RequiredView type definition
-
-The type of element.
-
-The only valid value is `"text"`.
-
-`children``string[]`
-
-OptionalView type definition
-
-The text content to drag.
-
-`textAlign``string`
-
-OptionalView type definition
-
-The alignment of the text.
-
-**Default value** : `"start"`
-
-**Available values** :
-
-  * `"start"`
-  * `"center"`
-  * `"end"`
-  * `"justify"`
-
-
-
-`fontWeight``FontWeight`
-
-OptionalView type definition
-
-The weight (thickness) of the font.
-
-**Default value** : `"normal"`
-
-**Available values** :
-
-  * `"normal"`
-  * `"thin"`
-  * `"extralight"`
-  * `"light"`
-  * `"medium"`
-  * `"semibold"`
-  * `"bold"`
-  * `"ultrabold"`
-  * `"heavy"`
-
-
-
-`fontStyle``string`
-
-OptionalView type definition
-
-The style of the font.
-
-**Default value** : `"normal"`
-
-**Available values** :
-
-  * `"normal"`
-  * `"italic"`
-
-
-
-`decoration``string`
-
-OptionalView type definition
-
-The decoration of the font.
-
-**Default value** : `"none"`
-
-**Available values** :
-
-  * `"none"`
-  * `"underline"`
-
-
-
-Video element or content to be added to the design at the end of a drag event.
-
-`type``string`
-
-RequiredView type definition
-
-The type of element.
-
-The only valid value is `"video"`.
-
-`resolveVideoRef``function`
-
-RequiredView type definition
-
-A function that returns a reference (ref) to a video asset in Canva's backend.
-
-**Returns**
-
-A `Promise` that resolves with the following object:
-
-`ref``VideoRef`
-
-View type definition
-
-A unique identifier that references a video asset in Canva's backend.
-
-`previewSize``Dimensions`
-
-RequiredView type definition
-
-The dimensions of the preview image.
-
-Properties of **previewSize**
-
-`width``number`
-
-RequiredView type definition
-
-A width, in pixels.
-
-`height``number`
-
-RequiredView type definition
-
-A height, in pixels.
-
-`previewUrl``string`
-
-RequiredView type definition
-
-The URL of an image to display under the user's cursor during the drag and drop event.
-
-`fullSize``Dimensions`
-
-OptionalView type definition
-
-The dimensions of the full-size video.
-
-  * These dimensions are used when adding the video to the design
-  * If omitted, the `previewSize` dimensions are used as a fallback.
-
-
-
-Properties of **fullSize**
-
-`width``number`
-
-RequiredView type definition
-
-A width, in pixels.
-
-`height``number`
-
-RequiredView type definition
-
-A height, in pixels.
-
-Image element or content to be added to the design at the end of a drag event.
-
-`type``string`
-
-RequiredView type definition
-
-The type of element.
-
-The only valid value is `"image"`.
-
-`previewSize``Dimensions`
-
-RequiredView type definition
-
-The dimensions of the preview image.
-
-Properties of **previewSize**
-
-`width``number`
-
-RequiredView type definition
-
-A width, in pixels.
-
-`height``number`
-
-RequiredView type definition
-
-A height, in pixels.
-
-`resolveImageRef``function`
-
-RequiredView type definition
-
-A function that returns a reference (ref) to an audio asset in Canva's backend.
-
-**Returns**
-
-A `Promise` that resolves with the following object:
-
-`ref``ImageRef`
-
-View type definition
-
-A unique identifier that references an image asset in Canva's backend.
-
-`previewUrl``string`
-
-RequiredView type definition
-
-The URL of an image to display under the user's cursor during the drag and drop event.
-
-`fullSize``Dimensions`
-
-OptionalView type definition
-
-The dimensions of the full-size image.
-
-Properties of **fullSize**
-
-`width``number`
-
-RequiredView type definition
-
-A width, in pixels.
-
-`height``number`
-
-RequiredView type definition
-
-A height, in pixels.
-
-## Returns
-
-`Promise<void>`
-
-## Permissions
-
-To use this method, the `canva:design:content:write` permission must be enabled for the app. To learn more, see [Permissions](https://www.canva.dev/docs/apps/configuring-intents-permissions/).
+    
+    
+    import React from "react";
+    
+    import { AudioCard, AudioContextProvider, Rows } from "@canva/app-ui-kit";
+    
+    import { upload } from "@canva/asset";
+    
+    import { addAudioTrack, ui } from "@canva/design";
+    
+    import { useFeatureSupport } from "@canva/app-hooks";
+    
+    import * as styles from "styles/components.css";
+    
+    
+    
+    
+    export function App() {
+    
+      const isSupported = useFeatureSupport();
+    
+    
+    
+    
+      async function handleClick() {
+    
+        if (isSupported(addAudioTrack)) {
+    
+          const asset = await upload({
+    
+            type: "audio",
+    
+            title: "Example audio",
+    
+            mimeType: "audio/mp3",
+    
+            url: "https://www.canva.dev/example-assets/audio-import/audio.mp3",
+    
+            aiDisclosure: "none",
+    
+          });
+    
+    
+    
+    
+          addAudioTrack({
+    
+            ref: asset.ref,
+    
+          });
+    
+        }
+    
+      }
+    
+    
+    
+    
+      function handleDragStart(event: React.DragEvent<HTMLElement>) {
+    
+        if (isSupported(ui.startDragToPoint)) {
+    
+          ui.startDragToPoint(event, {
+    
+            type: "audio",
+    
+            title: "Example audio",
+    
+            resolveAudioRef: () => {
+    
+              return upload({
+    
+                type: "audio",
+    
+                title: "Example audio",
+    
+                mimeType: "audio/mp3",
+    
+                url: "https://www.canva.dev/example-assets/audio-import/audio.mp3",
+    
+                aiDisclosure: "none",
+    
+              });
+    
+            },
+    
+          });
+    
+        }
+    
+    
+    
+    
+        if (isSupported(ui.startDragToCursor)) {
+    
+          ui.startDragToCursor(event, {
+    
+            type: "audio",
+    
+            title: "Example audio",
+    
+            resolveAudioRef: () => {
+    
+              return upload({
+    
+                type: "audio",
+    
+                title: "Example audio",
+    
+                mimeType: "audio/mp3",
+    
+                url: "https://www.canva.dev/example-assets/audio-import/audio.mp3",
+    
+                aiDisclosure: "none",
+    
+              });
+    
+            },
+    
+          });
+    
+        }
+    
+      }
+    
+    
+    
+    
+      return (
+    
+        <div className={styles.scrollContainer}>
+    
+          <Rows spacing="1u">
+    
+            {/* A single `AudioContextProvider` component must be an ancestor to all `AudioCard` components*/}
+    
+            <AudioContextProvider>
+    
+              <AudioCard
+    
+                title="Example audio"
+    
+                audioPreviewUrl="https://www.canva.dev/example-assets/audio-import/audio.mp3"
+    
+                durationInSeconds={86}
+    
+                onClick={handleClick}
+    
+                onDragStart={handleDragStart}
+    
+              />
+    
+            </AudioContextProvider>
+    
+          </Rows>
+    
+        </div>
+    
+      );
+    
+    }
+
+TSX
+
+Copy
+    
+    
+    import React from "react";
+    
+    import { EmbedCard, Rows } from "@canva/app-ui-kit";
+    
+    import { addElementAtCursor, addElementAtPoint, ui } from "@canva/design";
+    
+    import { useFeatureSupport } from "@canva/app-hooks";
+    
+    import * as styles from "styles/components.css";
+    
+    
+    
+    
+    export function App() {
+    
+      const isSupported = useFeatureSupport();
+    
+    
+    
+    
+      function handleClick() {
+    
+        if (isSupported(addElementAtPoint)) {
+    
+          addElementAtPoint({
+    
+            type: "embed",
+    
+            url: "https://www.youtube.com/embed/L3MtFGWRXAA",
+    
+          });
+    
+        }
+    
+    
+    
+    
+        if (isSupported(addElementAtCursor)) {
+    
+          addElementAtCursor({
+    
+            type: "embed",
+    
+            url: "https://www.youtube.com/embed/L3MtFGWRXAA",
+    
+          });
+    
+        }
+    
+      }
+    
+    
+    
+    
+      function handleDragStart(event: React.DragEvent<HTMLElement>) {
+    
+        if (isSupported(ui.startDragToPoint)) {
+    
+          ui.startDragToPoint(event, {
+    
+            type: "embed",
+    
+            embedUrl: "https://www.youtube.com/embed/L3MtFGWRXAA",
+    
+            previewSize: { width: 300, height: 200 },
+    
+            previewUrl: "https://www.canva.dev/example-assets/images/puppyhood.jpg",
+    
+          });
+    
+        }
+    
+    
+    
+    
+        if (isSupported(ui.startDragToCursor)) {
+    
+          ui.startDragToCursor(event, {
+    
+            type: "embed",
+    
+            embedUrl: "https://www.youtube.com/embed/L3MtFGWRXAA",
+    
+            previewSize: { width: 300, height: 200 },
+    
+            previewUrl: "https://www.canva.dev/example-assets/images/puppyhood.jpg",
+    
+          });
+    
+        }
+    
+      }
+    
+    
+    
+    
+      return (
+    
+        <div className={styles.scrollContainer}>
+    
+          <Rows spacing="1u">
+    
+            <EmbedCard
+    
+              title="Heartwarming Chatter: Adorable Conversation with a Puppy"
+    
+              description="Puppyhood"
+    
+              ariaLabel="Add embed to design"
+    
+              thumbnailUrl="https://www.canva.dev/example-assets/images/puppyhood.jpg"
+    
+              onClick={handleClick}
+    
+              onDragStart={handleDragStart}
+    
+            />
+    
+          </Rows>
+    
+        </div>
+    
+      );
+    
+    }
+
+TSX
+
+Copy
+    
+    
+    import React from "react";
+    
+    import { ImageCard, Rows } from "@canva/app-ui-kit";
+    
+    import { upload } from "@canva/asset";
+    
+    import { addElementAtCursor, addElementAtPoint, ui } from "@canva/design";
+    
+    import { useFeatureSupport } from "@canva/app-hooks";
+    
+    import * as styles from "styles/components.css";
+    
+    
+    
+    
+    export function App() {
+    
+      const isSupported = useFeatureSupport();
+    
+    
+    
+    
+      async function handleClick() {
+    
+        if (isSupported(addElementAtPoint)) {
+    
+          const asset = await upload({
+    
+            mimeType: "image/jpeg",
+    
+            thumbnailUrl:
+    
+              "https://www.canva.dev/example-assets/image-import/grass-image-thumbnail.jpg",
+    
+            type: "image",
+    
+            url: "https://www.canva.dev/example-assets/image-import/grass-image.jpg",
+    
+            width: 320,
+    
+            height: 212,
+    
+            altText: {
+    
+              text: "Example grass image",
+    
+              decorative: false,
+    
+            },
+    
+            aiDisclosure: "none",
+    
+          });
+    
+    
+    
+    
+          addElementAtPoint({
+    
+            type: "image",
+    
+            ref: asset.ref,
+    
+            altText: {
+    
+              text: "Example grass image",
+    
+              decorative: false,
+    
+            },
+    
+          });
+    
+        }
+    
+    
+    
+    
+        if (isSupported(addElementAtCursor)) {
+    
+          const asset = await upload({
+    
+            mimeType: "image/jpeg",
+    
+            thumbnailUrl:
+    
+              "https://www.canva.dev/example-assets/image-import/grass-image-thumbnail.jpg",
+    
+            type: "image",
+    
+            url: "https://www.canva.dev/example-assets/image-import/grass-image.jpg",
+    
+            width: 320,
+    
+            height: 212,
+    
+            altText: {
+    
+              text: "Example grass image",
+    
+              decorative: false,
+    
+            },
+    
+            aiDisclosure: "none",
+    
+          });
+    
+    
+    
+    
+          addElementAtCursor({
+    
+            type: "image",
+    
+            ref: asset.ref,
+    
+            altText: {
+    
+              text: "Example grass image",
+    
+              decorative: false,
+    
+            },
+    
+          });
+    
+        }
+    
+      }
+    
+    
+    
+    
+      function handleDragStart(event: React.DragEvent<HTMLElement>) {
+    
+        if (isSupported(ui.startDragToPoint)) {
+    
+          ui.startDragToPoint(event, {
+    
+            type: "image",
+    
+            resolveImageRef: () => {
+    
+              return upload({
+    
+                mimeType: "image/jpeg",
+    
+                thumbnailUrl:
+    
+                  "https://www.canva.dev/example-assets/image-import/grass-image-thumbnail.jpg",
+    
+                type: "image",
+    
+                url: "https://www.canva.dev/example-assets/image-import/grass-image.jpg",
+    
+                width: 320,
+    
+                height: 212,
+    
+                altText: {
+    
+                  text: "Example grass image",
+    
+                  decorative: false,
+    
+                },
+    
+                aiDisclosure: "none",
+    
+              });
+    
+            },
+    
+            previewUrl:
+    
+              "https://www.canva.dev/example-assets/image-import/grass-image.jpg",
+    
+            previewSize: {
+    
+              width: 320,
+    
+              height: 212,
+    
+            },
+    
+            fullSize: {
+    
+              width: 320,
+    
+              height: 212,
+    
+            },
+    
+            altText: {
+    
+              text: "Example grass image",
+    
+              decorative: false,
+    
+            },
+    
+          });
+    
+        }
+    
+    
+    
+    
+        if (isSupported(ui.startDragToCursor)) {
+    
+          ui.startDragToCursor(event, {
+    
+            type: "image",
+    
+            resolveImageRef: () => {
+    
+              return upload({
+    
+                mimeType: "image/jpeg",
+    
+                thumbnailUrl:
+    
+                  "https://www.canva.dev/example-assets/image-import/grass-image-thumbnail.jpg",
+    
+                type: "image",
+    
+                url: "https://www.canva.dev/example-assets/image-import/grass-image.jpg",
+    
+                width: 320,
+    
+                height: 212,
+    
+                altText: {
+    
+                  text: "Example grass image",
+    
+                  decorative: false,
+    
+                },
+    
+                aiDisclosure: "none",
+    
+              });
+    
+            },
+    
+            previewUrl:
+    
+              "https://www.canva.dev/example-assets/image-import/grass-image.jpg",
+    
+            previewSize: {
+    
+              width: 320,
+    
+              height: 212,
+    
+            },
+    
+            fullSize: {
+    
+              width: 320,
+    
+              height: 212,
+    
+            },
+    
+            altText: {
+    
+              text: "Example grass image",
+    
+              decorative: false,
+    
+            },
+    
+          });
+    
+        }
+    
+      }
+    
+    
+    
+    
+      return (
+    
+        <div className={styles.scrollContainer}>
+    
+          <Rows spacing="1u">
+    
+            <ImageCard
+    
+              ariaLabel="Add image to design"
+    
+              alt="Grass image"
+    
+              thumbnailUrl="https://www.canva.dev/example-assets/image-import/grass-image-thumbnail.jpg"
+    
+              onDragStart={handleDragStart}
+    
+              onClick={handleClick}
+    
+            />
+    
+          </Rows>
+    
+        </div>
+    
+      );
+    
+    }
+
+TSX
+
+Copy
+    
+    
+    import React from "react";
+    
+    import { Rows, Text, TypographyCard } from "@canva/app-ui-kit";
+    
+    import { addElementAtCursor, addElementAtPoint, ui } from "@canva/design";
+    
+    import { useFeatureSupport } from "@canva/app-hooks";
+    
+    import * as styles from "styles/components.css";
+    
+    
+    
+    
+    export function App() {
+    
+      const isSupported = useFeatureSupport();
+    
+    
+    
+    
+      function handleClick() {
+    
+        if (isSupported(addElementAtPoint)) {
+    
+          addElementAtPoint({
+    
+            type: "text",
+    
+            children: ["This is some text"],
+    
+          });
+    
+        }
+    
+    
+    
+    
+        if (isSupported(addElementAtCursor)) {
+    
+          addElementAtCursor({
+    
+            type: "text",
+    
+            children: ["This is some text"],
+    
+          });
+    
+        }
+    
+      }
+    
+    
+    
+    
+      function handleDragStart(event: React.DragEvent<HTMLElement>) {
+    
+        if (isSupported(ui.startDragToPoint)) {
+    
+          ui.startDragToPoint(event, {
+    
+            type: "text",
+    
+            children: ["This is some text"],
+    
+          });
+    
+        }
+    
+    
+    
+    
+        if (isSupported(ui.startDragToCursor)) {
+    
+          ui.startDragToCursor(event, {
+    
+            type: "text",
+    
+            children: ["This is some text"],
+    
+          });
+    
+        }
+    
+      }
+    
+    
+    
+    
+      return (
+    
+        <div className={styles.scrollContainer}>
+    
+          <Rows spacing="1u">
+    
+            <TypographyCard
+    
+              ariaLabel="Hello world"
+    
+              onClick={handleClick}
+    
+              onDragStart={handleDragStart}
+    
+            >
+    
+              <Text>This is some text</Text>
+    
+            </TypographyCard>
+    
+          </Rows>
+    
+        </div>
+    
+      );
+    
+    }
+
+TSX
+
+Copy
+    
+    
+    import React from "react";
+    
+    import { Rows, VideoCard } from "@canva/app-ui-kit";
+    
+    import { upload } from "@canva/asset";
+    
+    import { addElementAtCursor, addElementAtPoint, ui } from "@canva/design";
+    
+    import { useFeatureSupport } from "@canva/app-hooks";
+    
+    import * as styles from "styles/components.css";
+    
+    
+    
+    
+    export function App() {
+    
+      const isSupported = useFeatureSupport();
+    
+    
+    
+    
+      async function handleClick() {
+    
+        if (isSupported(addElementAtPoint)) {
+    
+          const asset = await upload({
+    
+            mimeType: "video/mp4",
+    
+            thumbnailImageUrl:
+    
+              "https://www.canva.dev/example-assets/video-import/beach-thumbnail-image.jpg",
+    
+            thumbnailVideoUrl:
+    
+              "https://www.canva.dev/example-assets/video-import/beach-thumbnail-video.mp4",
+    
+            type: "video",
+    
+            url: "https://www.canva.dev/example-assets/video-import/beach-video.mp4",
+    
+            width: 320,
+    
+            height: 180,
+    
+            aiDisclosure: "none",
+    
+          });
+    
+    
+    
+    
+          addElementAtPoint({
+    
+            type: "video",
+    
+            ref: asset.ref,
+    
+            altText: {
+    
+              text: "Example video",
+    
+              decorative: false,
+    
+            },
+    
+          });
+    
+        }
+    
+    
+    
+    
+        if (isSupported(addElementAtCursor)) {
+    
+          const asset = await upload({
+    
+            mimeType: "video/mp4",
+    
+            thumbnailImageUrl:
+    
+              "https://www.canva.dev/example-assets/video-import/beach-thumbnail-image.jpg",
+    
+            thumbnailVideoUrl:
+    
+              "https://www.canva.dev/example-assets/video-import/beach-thumbnail-video.mp4",
+    
+            type: "video",
+    
+            url: "https://www.canva.dev/example-assets/video-import/beach-video.mp4",
+    
+            width: 320,
+    
+            height: 180,
+    
+            aiDisclosure: "none",
+    
+          });
+    
+    
+    
+    
+          addElementAtCursor({
+    
+            type: "video",
+    
+            ref: asset.ref,
+    
+            altText: {
+    
+              text: "Example video",
+    
+              decorative: false,
+    
+            },
+    
+          });
+    
+        }
+    
+      }
+    
+    
+    
+    
+      function handleDragStart(event: React.DragEvent<HTMLElement>) {
+    
+        if (isSupported(ui.startDragToPoint)) {
+    
+          ui.startDragToPoint(event, {
+    
+            type: "video",
+    
+            resolveVideoRef: () => {
+    
+              return upload({
+    
+                mimeType: "video/mp4",
+    
+                thumbnailImageUrl:
+    
+                  "https://www.canva.dev/example-assets/video-import/beach-thumbnail-image.jpg",
+    
+                thumbnailVideoUrl:
+    
+                  "https://www.canva.dev/example-assets/video-import/beach-thumbnail-video.mp4",
+    
+                type: "video",
+    
+                url: "https://www.canva.dev/example-assets/video-import/beach-video.mp4",
+    
+                width: 320,
+    
+                height: 180,
+    
+                aiDisclosure: "none",
+    
+              });
+    
+            },
+    
+            previewSize: {
+    
+              width: 320,
+    
+              height: 180,
+    
+            },
+    
+            previewUrl:
+    
+              "https://www.canva.dev/example-assets/video-import/beach-thumbnail-image.jpg",
+    
+            altText: {
+    
+              text: "Example video",
+    
+              decorative: false,
+    
+            },
+    
+          });
+    
+        }
+    
+    
+    
+    
+        if (isSupported(ui.startDragToCursor)) {
+    
+          ui.startDragToCursor(event, {
+    
+            type: "video",
+    
+            resolveVideoRef: () => {
+    
+              return upload({
+    
+                mimeType: "video/mp4",
+    
+                thumbnailImageUrl:
+    
+                  "https://www.canva.dev/example-assets/video-import/beach-thumbnail-image.jpg",
+    
+                thumbnailVideoUrl:
+    
+                  "https://www.canva.dev/example-assets/video-import/beach-thumbnail-video.mp4",
+    
+                type: "video",
+    
+                url: "https://www.canva.dev/example-assets/video-import/beach-video.mp4",
+    
+                width: 320,
+    
+                height: 180,
+    
+                aiDisclosure: "none",
+    
+              });
+    
+            },
+    
+            previewSize: {
+    
+              width: 320,
+    
+              height: 180,
+    
+            },
+    
+            previewUrl:
+    
+              "https://www.canva.dev/example-assets/video-import/beach-thumbnail-image.jpg",
+    
+            altText: {
+    
+              text: "Example video",
+    
+              decorative: false,
+    
+            },
+    
+          });
+    
+        }
+    
+      }
+    
+    
+    
+    
+      return (
+    
+        <div className={styles.scrollContainer}>
+    
+          <Rows spacing="1u">
+    
+            <VideoCard
+    
+              ariaLabel="Add video to design"
+    
+              thumbnailUrl="https://www.canva.dev/example-assets/video-import/beach-thumbnail-image.jpg"
+    
+              videoPreviewUrl="https://www.canva.dev/example-assets/video-import/beach-thumbnail-video.mp4"
+    
+              durationInSeconds={7}
+    
+              mimeType="video/mp4"
+    
+              onDragStart={handleDragStart}
+    
+              onClick={handleClick}
+    
+            />
+    
+          </Rows>
+    
+        </div>
+    
+      );
+    
+    }
+
+TSX
+
+Copy

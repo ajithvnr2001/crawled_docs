@@ -2,7 +2,7 @@
 url: https://www.canva.dev/docs/apps/configuring-permissions/
 title: Permissions - Canva Developers SDK Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-11-06T16:58:52.339704+00:00
+fetched_at: 2026-12-04T18:27:15.475430+00:00
 ---
 
 # Permissions - Canva Developers SDK Documentation
@@ -161,14 +161,12 @@ The following methods require this permission to be enabled:
   * [`addAudioTrack`](https://www.canva.dev/docs/apps/api/latest/design-add-audio-track/)
   * [`addElementAtCursor`](https://www.canva.dev/docs/apps/api/latest/design-add-element-at-cursor/)
   * [`addElementAtPoint`](https://www.canva.dev/docs/apps/api/latest/design-add-element-at-point/)
-  * [`addNativeElement`](https://www.canva.dev/docs/apps/api/latest/design-add-native-element/)
   * [`addPage`](https://www.canva.dev/docs/apps/api/latest/design-add-page/)
   * [`editContent`](https://www.canva.dev/docs/apps/api/latest/design-edit-content/), if the app calls the `sync` method
   * [`initAppElement`](https://www.canva.dev/docs/apps/api/latest/design-init-app-element/), if the app calls the `addElement`, `addOrUpdateElement`, or `update` methods
   * [`openDesign`](https://www.canva.dev/docs/apps/api/latest/design-open-design/), if the app calls the `sync` method
   * [`selection.registerOnChange`](https://www.canva.dev/docs/apps/api/latest/design-selection-register-on-change/), if the app calls the `save` method
   * [`setCurrentPageBackground`](https://www.canva.dev/docs/apps/api/latest/design-set-current-page-background/)
-  * [`ui.startDrag`](https://www.canva.dev/docs/apps/api/latest/design-ui-start-drag/)
   * [`ui.startDragToCursor`](https://www.canva.dev/docs/apps/api/latest/design-ui-start-drag-to-cursor/)
   * [`ui.startDragToPoint`](https://www.canva.dev/docs/apps/api/latest/design-ui-start-drag-to-point/)
 

@@ -2,7 +2,7 @@
 url: https://www.canva.dev/docs/apps/creating-text/
 title: Creating text - Apps inside Canva - Canva Developers SDK Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-10-21T13:55:32.417261+00:00
+fetched_at: 2026-12-04T18:27:10.516183+00:00
 ---
 
 # Creating text - Apps inside Canva - Canva Developers SDK Documentation
@@ -215,7 +215,7 @@ In the case of richtext, there are two types of formatting:
 
 Paragraph formatting options can only be applied to entire paragraphs, while inline formatting options can be applied to any range of text, including paragraphs. To learn more, see [Formatting richtext](https://www.canva.dev/docs/apps/creating-text/#formatting-richtext).
 
-In the case of plaintext, formatting can only be applied to the text as a whole. To view all of the available options, see the [API reference](https://www.canva.dev/docs/apps/api/latest/design-add-native-element/).
+In the case of plaintext, formatting can only be applied to the text as a whole. To view all of the available options, see the [API reference](https://www.canva.dev/docs/apps/api/latest/design-add-element-at-point/).
 
 ## Paragraphs
 

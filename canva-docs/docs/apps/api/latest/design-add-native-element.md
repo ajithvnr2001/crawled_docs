@@ -1,1605 +1,499 @@
 ---
 url: https://www.canva.dev/docs/apps/api/latest/design-add-native-element/
-title: addNativeElement - GA API reference - Canva Developers SDK Documentation
+title: Elements - Canva Developers SDK Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-10-21T13:54:44.158305+00:00
+fetched_at: 2026-12-04T18:27:12.915518+00:00
 ---
 
-# addNativeElement - GA API reference - Canva Developers SDK Documentation
+# Elements - Canva Developers SDK Documentation
 
 > Source: https://www.canva.dev/docs/apps/api/latest/design-add-native-element/
 
-API reference
+[Overview](https://www.canva.dev/docs/apps/)
 
-Latest (GA)
+Build your first app
 
-Asset
+[Prerequisites](https://www.canva.dev/docs/apps/prerequisites/)[Quickstart](https://www.canva.dev/docs/apps/quickstart/)
 
-[getTemporaryUrl](https://www.canva.dev/docs/apps/api/latest/asset-get-temporary-url/)[findFonts](https://www.canva.dev/docs/apps/api/latest/asset-find-fonts/)[openColorSelector](https://www.canva.dev/docs/apps/api/latest/asset-open-color-selector/)[requestFontSelection](https://www.canva.dev/docs/apps/api/latest/asset-request-font-selection/)[upload](https://www.canva.dev/docs/apps/api/latest/asset-upload/)[Changelog](https://www.canva.dev/docs/apps/api/latest/asset-changelog/)
+Starter resources
 
-Asset: Test
+[Starter kit](https://www.canva.dev/docs/apps/setting-up-starter-kit/)[Use a starter template](https://www.canva.dev/docs/apps/app-templates/)[Explore reference apps](https://www.canva.dev/docs/apps/reference-apps/)
 
-[initTestEnvironment](https://www.canva.dev/docs/apps/api/latest/asset-test-init-test-environment/)
+Learn
 
-Design
+Platform concepts
 
-[addAudioTrack](https://www.canva.dev/docs/apps/api/latest/design-add-audio-track/)[addElementAtCursor](https://www.canva.dev/docs/apps/api/latest/design-add-element-at-cursor/)[addElementAtPoint](https://www.canva.dev/docs/apps/api/latest/design-add-element-at-point/)[addNativeElement](https://www.canva.dev/docs/apps/api/latest/design-add-native-element/)[addPage](https://www.canva.dev/docs/apps/api/latest/design-add-page/)[bulkCreate.launch](https://www.canva.dev/docs/apps/api/latest/design-bulk-create-launch/)[createRichtextRange](https://www.canva.dev/docs/apps/api/latest/design-create-richtext-range/)[editContent](https://www.canva.dev/docs/apps/api/latest/design-edit-content/)[getBrandKitColors](https://www.canva.dev/docs/apps/api/latest/design-get-brand-kit-colors/)[getCurrentPageContext](https://www.canva.dev/docs/apps/api/latest/design-get-current-page-context/)[getCurrentPageMetadata](https://www.canva.dev/docs/apps/api/latest/design-get-current-page-metadata/)[getDefaultPageDimensions](https://www.canva.dev/docs/apps/api/latest/design-get-default-page-dimensions/)[getDesignColors](https://www.canva.dev/docs/apps/api/latest/design-get-design-colors/)[getDesignMetadata](https://www.canva.dev/docs/apps/api/latest/design-get-design-metadata/)[getDesignTemplateMetadata](https://www.canva.dev/docs/apps/api/latest/design-get-design-template-metadata/)[getDesignToken](https://www.canva.dev/docs/apps/api/latest/design-get-design-token/)[initAppElement](https://www.canva.dev/docs/apps/api/latest/design-init-app-element/)[openDesign](https://www.canva.dev/docs/apps/api/latest/design-open-design/)[overlay.registerOnCanOpen](https://www.canva.dev/docs/apps/api/latest/design-overlay-register-on-can-open/)[publish.launch](https://www.canva.dev/docs/apps/api/latest/design-publish-launch/)[requestExport](https://www.canva.dev/docs/apps/api/latest/design-request-export/)[selection.registerOnChange](https://www.canva.dev/docs/apps/api/latest/design-selection-register-on-change/)[setCurrentPageBackground](https://www.canva.dev/docs/apps/api/latest/design-set-current-page-background/)[ui.startDragToCursor](https://www.canva.dev/docs/apps/api/latest/design-ui-start-drag-to-cursor/)[ui.startDragToPoint](https://www.canva.dev/docs/apps/api/latest/design-ui-start-drag-to-point/)[ui.startDrag](https://www.canva.dev/docs/apps/api/latest/design-ui-start-drag/)[Changelog](https://www.canva.dev/docs/apps/api/latest/design-changelog/)
+[Apps](https://www.canva.dev/docs/apps/platform-concepts-apps/)[Designs](https://www.canva.dev/docs/apps/designs/)[Elements](https://www.canva.dev/docs/apps/elements/)[Content](https://www.canva.dev/docs/apps/content/)[Assets](https://www.canva.dev/docs/apps/uploading-assets/)[Folders](https://www.canva.dev/docs/apps/platform-concepts-folders/)[Teams, groups, and users](https://www.canva.dev/docs/apps/platform-concepts-teams-groups-and-users/)[Suspension](https://www.canva.dev/docs/apps/suspension/)
 
-Design: Test
+[Recommended practices](https://www.canva.dev/docs/apps/rest-apis/recommended-practices/)
 
-[initTestEnvironment](https://www.canva.dev/docs/apps/api/latest/design-test-init-test-environment/)
+# Elements
 
-Error
-
-[Changelog](https://www.canva.dev/docs/apps/api/latest/error-changelog/)
-
-Error: Test
-
-[initTestEnvironment](https://www.canva.dev/docs/apps/api/latest/error-test-init-test-environment/)
-
-Intents
-
-[Changelog](https://www.canva.dev/docs/apps/api/latest/intents-changelog/)
-
-Intents: Content
-
-[prepareContentPublisher](https://www.canva.dev/docs/apps/api/latest/intents-content-prepare-content-publisher/)
-
-Intents: Data
-
-[prepareDataConnector](https://www.canva.dev/docs/apps/api/latest/intents-data-prepare-data-connector/)
-
-Intents: Design
-
-[prepareDesignEditor](https://www.canva.dev/docs/apps/api/latest/intents-design-prepare-design-editor/)
-
-Intents: Test
-
-[initTestEnvironment](https://www.canva.dev/docs/apps/api/latest/intents-test-init-test-environment/)
-
-Platform
-
-[appProcess](https://www.canva.dev/docs/apps/api/latest/platform-app-process/)[appProcess.broadcastMessage](https://www.canva.dev/docs/apps/api/latest/platform-app-process-broadcast-message/)[appProcess.current](https://www.canva.dev/docs/apps/api/latest/platform-app-process-current/)[appProcess.current.getInfo](https://www.canva.dev/docs/apps/api/latest/platform-app-process-current-get-info/)[appProcess.current.requestClose](https://www.canva.dev/docs/apps/api/latest/platform-app-process-current-request-close/)[appProcess.current.setOnDispose](https://www.canva.dev/docs/apps/api/latest/platform-app-process-current-set-on-dispose/)[appProcess.requestClose](https://www.canva.dev/docs/apps/api/latest/platform-app-process-request-close/)[appProcess.registerOnMessage](https://www.canva.dev/docs/apps/api/latest/platform-app-process-register-on-message/)[appProcess.registerOnStateChange](https://www.canva.dev/docs/apps/api/latest/platform-app-process-register-on-state-change/)[features.isSupported](https://www.canva.dev/docs/apps/api/latest/platform-features-is-supported/)[features.registerOnSupportChange](https://www.canva.dev/docs/apps/api/latest/platform-features-register-on-support-change/)[getPlatformInfo](https://www.canva.dev/docs/apps/api/latest/platform-get-platform-info/)[notification.addToast](https://www.canva.dev/docs/apps/api/latest/platform-notification-add-toast/)[requestOpenExternalUrl](https://www.canva.dev/docs/apps/api/latest/platform-request-open-external-url/)[Changelog](https://www.canva.dev/docs/apps/api/latest/platform-changelog/)
-
-Platform: Test
-
-[initTestEnvironment](https://www.canva.dev/docs/apps/api/latest/platform-test-init-test-environment/)
-
-User
-
-[auth.getCanvaUserToken](https://www.canva.dev/docs/apps/api/latest/user-auth-get-canva-user-token/)[auth.initOauth](https://www.canva.dev/docs/apps/api/latest/user-auth-init-oauth/)[monetization.isEnabled](https://www.canva.dev/docs/apps/api/latest/user-monetization-is-enabled/)[monetization.openTrackingSession](https://www.canva.dev/docs/apps/api/latest/user-monetization-open-tracking-session/)[monetization.requestEnableBillableAction](https://www.canva.dev/docs/apps/api/latest/user-monetization-request-enable-billable-action/)[Changelog](https://www.canva.dev/docs/apps/api/latest/user-changelog/)
-
-User: Test
-
-[initTestEnvironment](https://www.canva.dev/docs/apps/api/latest/user-test-init-test-environment/)
-
-App scripts
-
-[build](https://www.canva.dev/docs/apps/api/latest/app-scripts-build/)[defineConfig](https://www.canva.dev/docs/apps/api/latest/app-scripts-define-config/)[dev](https://www.canva.dev/docs/apps/api/latest/app-scripts-dev/)[extractTranslations](https://www.canva.dev/docs/apps/api/latest/app-scripts-extract-translations/)[prepareConfig](https://www.canva.dev/docs/apps/api/latest/app-scripts-prepare-config/)[Changelog](https://www.canva.dev/docs/apps/api/latest/app-scripts-changelog/)
-
-Test
-
-[initTestEnvironment](https://www.canva.dev/docs/apps/api/latest/test-init-test-environment/)
-
-# addNativeElement
-
-API reference for the addNativeElement method.
+An introduction to elements in the Canva Developers SDK.
 
 Copy page
 
-This API is deprecated, and is no longer recommended for use, and should be removed from your app.
+In Canva, users can add _elements_ to their designs.
 
-Adds a native element to the user's design.
+An element is a container that holds some kind of [content](https://www.canva.dev/docs/apps/content/), such as image content, and can be arranged in a user's design, such as by setting its dimensions and position.
 
-## Usage: Basic usage
+Apps inside Canva can create and otherwise interact with elements in a variety of ways.
+
+## Elements vs. content
+
+Content is the underlying media or text that exists within an element. Elements are a container with a specific set of dimensions that holds content. For example, a user uploads their image content into the image element on their design.
+
+**Content, however, doesn't always align with an element.**
+
+For example, a page background may contain image content, but the page background isn't an image element. Similarly, a table cell may contain text content, but table cells aren't text elements.
+
+If your app needs to operate on the elements of a design, see the following sections and code samples, as well as the [Design Editing](https://www.canva.dev/docs/apps/design-guidelines/design-editing-api/) guidelines for more information. If instead your app needs to edit the text, image, or video content found within the elements of a design, see the [Content](https://www.canva.dev/docs/apps/content/) guide, and the [Content Querying](https://www.canva.dev/docs/apps/design-guidelines/content-querying-api/) guidelines for more information.
+
+## Element types
+
+Apps can interact with wide variety of element types, including:
+
+  * [Embeds](https://www.canva.dev/docs/apps/embedding-rich-media/)
+  * [Images](https://www.canva.dev/docs/apps/creating-images/)
+  * [Groups](https://www.canva.dev/docs/apps/grouping-elements/)
+  * [Shapes](https://www.canva.dev/docs/apps/creating-shapes/)
+  * [Tables](https://www.canva.dev/docs/apps/creating-tables/)
+  * [Text](https://www.canva.dev/docs/apps/creating-text/)
+  * [Richtext](https://www.canva.dev/docs/apps/creating-text/)
+  * [Videos](https://www.canva.dev/docs/apps/creating-videos/)
+
+
+
+To learn more about each element type, see the linked pages.
+
+Additional types will be supported in the future.
+
+## App elements
+
+There's a special type of element called an _app element_. An app element is essentially a group element with metadata attached to it. This metadata allows the app to create custom, re-editable elements.
+
+Although app elements share characteristics with elements in general, they're unique enough that they're documented separately. To learn more, see [App elements](https://www.canva.dev/docs/apps/creating-app-elements/).
+
+## Creating elements
+
+Apps can create elements by calling either of the following methods:
+
+  * `addElementAtPoint`
+  * `addElementAtCursor`
+
+
+
+Both methods add an element to the user's design, but:
+
+  * `addElementAtPoint` accepts an (optional) position and is only compatible with design types that support absolute positions, which is all design types except for documents.
+  * `addElementAtCursor` doesn't accept a position and is only compatible with design types that contain streams of text, which is only the document design type.
+
+
+
+The supported elements also depend on the method being called:
+
+Element type| addElementAtPoint| addElementAtCursor  
+---|---|---  
+Embeds| ✅| ✅  
+Images| ✅| ✅  
+Groups| ✅| ❌  
+Shapes| ✅| ❌  
+Tables| ✅| ✅  
+Text| ✅| ✅  
+Richtext| ✅| ✅  
+Videos| ✅| ✅  
+  
+Where possible, apps should determine the context in which the app is running and either call the compatible method or make it obvious when functionality isn't available:
     
     
-    import { addNativeElement } from "@canva/design";
+    import { Button, Rows } from "@canva/app-ui-kit";
     
-    import type { NativeElementWithBox } from "@canva/design";
+    import { addElementAtCursor, addElementAtPoint } from "@canva/design";
+    
+    import { useFeatureSupport } from "@canva/app-hooks";
+    
+    import * as styles from "styles/components.css";
     
     
     
     
-    const element: NativeElementWithBox = {
+    export const App = () => {
     
-      type: 'text',
+      const isSupported = useFeatureSupport();
     
-      children: ['Legacy element'],
+      const addElement = [addElementAtPoint, addElementAtCursor].find((fn) =>
     
-      top: 100,
+        isSupported(fn),
     
-      left: 100,
+      );
     
-      width: 200
+    
+    
+    
+      function handleClick() {
+    
+        addElement?.({
+    
+          type: "text",
+    
+          children: ["Hello world"],
+    
+        });
+    
+      }
+    
+    
+    
+    
+      return (
+    
+        <div className={styles.scrollContainer}>
+    
+          <Rows spacing="1u">
+    
+            <Button
+    
+              variant="primary"
+    
+              onClick={handleClick}
+    
+              disabled={!addElement}
+    
+              tooltipLabel={!addElement ? "This feature is not supported in the current page" : undefined}
+    
+            >
+    
+              Add element
+    
+            </Button>
+    
+          </Rows>
+    
+        </div>
+    
+      );
     
     };
-    
-    
-    
-    
-    await addNativeElement(element);
 
-TYPESCRIPT
+TSX
 
 Copy
 
-## Parameters
+To learn more, see [Feature support](https://www.canva.dev/docs/apps/feature-support/).
 
-Expand all
+## Positioning elements
 
-`element``object`
-
-RequiredView type definition
-
-The element to add to the user's design.
-
-NativeElement
-
-NativeElement
-
-NativeElementWithBox
-
-NativeElementWithBox
-
-The type has been superseded by `DesignElement`.
-
-An element that's natively supported by the Canva editor.
-
-Images
-
-Images
-
-Videos
-
-Videos
-
-Embeds
-
-Embeds
-
-Text
-
-Text
-
-Shapes
-
-Shapes
-
-Groups
-
-Groups
-
-The type has been superseded by `ImageElement`.
-
-An element that renders image content.
-
-`type``string`
-
-RequiredView type definition
-
-The type of element.
-
-The only valid value is `"image"`.
-
-`altText``AltText | undefined`
-
-RequiredView type definition
-
-A description of the image content.
-
-Use `undefined` for content with no description.
-
-Properties of **altText**
-
-`text``string`
-
-RequiredView type definition
-
-The text content.
-
-`decorative``boolean | undefined`
-
-RequiredView type definition
-
-Indicates where the alternative text should be displayed.
-
-  * If `true`, the alternative text will only be displayed in the editor.
-  * If `false`, the alternative text will be displayed in the editor and in view-only mode.
-
-
-
-`dataUrl``string`
-
-OptionalView type definition
-
-A data URL that contains the image data.
-
-`ref``ImageRef`
-
-OptionalView type definition
-
-A unique identifier that points to an image asset in Canva's backend.
-
-The type has been superseded by `VideoElement`.
-
-An element that renders video content.
-
-`type``string`
-
-RequiredView type definition
-
-The type of element.
-
-The only valid value is `"video"`.
-
-`ref``VideoRef`
-
-RequiredView type definition
-
-A unique identifier that points to a video asset in Canva's backend.
-
-`altText``AltText | undefined`
-
-RequiredView type definition
-
-A description of the video content.
-
-Use `undefined` for content with no description.
-
-Properties of **altText**
-
-`text``string`
-
-RequiredView type definition
-
-The text content.
-
-`decorative``boolean | undefined`
-
-RequiredView type definition
-
-Indicates where the alternative text should be displayed.
-
-  * If `true`, the alternative text will only be displayed in the editor.
-  * If `false`, the alternative text will be displayed in the editor and in view-only mode.
-
-
-
-The type has been superseded by `EmbedElement`.
-
-An element that renders rich media, such as a YouTube video.
-
-`type``string`
-
-RequiredView type definition
-
-The type of element.
-
-The only valid value is `"embed"`.
-
-`url``string`
-
-RequiredView type definition
-
-The URL of the rich media.
-
-This URL must be supported by the Iframely API.
-
-The type has been superseded by `TextElement`.
-
-An element that renders text content.
-
-`type``string`
-
-RequiredView type definition
-
-The type of element.
-
-The only valid value is `"text"`.
-
-`children``string[]`
-
-RequiredView type definition
-
-The text content.
-
-Only the first element in this array is used.
-
-`fontSize``number`
-
-OptionalView type definition
-
-The size of the text.
-
-**Minimum** : `1`
-
-**Maximum** : `1000`
-
-**Default value** : `16`
-
-`textAlign``string`
-
-OptionalView type definition
-
-The alignment of the text.
-
-**Default value** : `"start"`
-
-**Available values** :
-
-  * `"start"`
-  * `"center"`
-  * `"end"`
-  * `"justify"`
-
-
-
-`color``string`
-
-OptionalView type definition
-
-The color of the text as a hex code.
-
-The hex code must include all six characters and be prefixed with a `#` symbol.
-
-**Example**
+The `addElementAtPoint` method accepts an optional set of dimensions and position:
     
     
-     "#ff0099"
+    import { addElementAtPoint } from "@canva/design";
+    
+    
+    
+    
+    // Upload an image asset
+    
+    const asset = await upload({
+    
+      type: "image",
+    
+      mimeType: "image/jpeg",
+    
+      url: "https://www.canva.dev/example-assets/image-import/image.jpg",
+    
+      thumbnailUrl:
+    
+        "https://www.canva.dev/example-assets/image-import/thumbnail.jpg",
+    
+      aiDisclosure: "none",
+    
+    });
+    
+    
+    
+    
+    // Add the image to the design
+    
+    await addElementAtPoint({
+    
+      type: "image",
+    
+      ref: asset.ref,
+    
+      top: 50,
+    
+      left: 50,
+    
+      width: 1280,
+    
+      height: 720,
+    
+    });
 
-TS
+TSX
 
 Copy
 
-`fontRef``FontRef`
+These properties must be used together or not at all. If a position isn't provided, the element is added to the center of the design.
 
-OptionalView type definition
+### Auto-calculating dimensions
 
-A unique identifier that points to a font asset in Canva's backend.
-
-`fontWeight``FontWeight`
-
-OptionalView type definition
-
-The weight (thickness) of the font.
-
-**Default value** : `"normal"`
-
-**Available values** :
-
-  * `"normal"`
-  * `"thin"`
-  * `"extralight"`
-  * `"light"`
-  * `"medium"`
-  * `"semibold"`
-  * `"bold"`
-  * `"ultrabold"`
-  * `"heavy"`
-
-
-
-`fontStyle``string`
-
-OptionalView type definition
-
-The style of the font.
-
-**Default value** : `"normal"`
-
-**Available values** :
-
-  * `"normal"`
-  * `"italic"`
-
-
-
-`decoration``string`
-
-OptionalView type definition
-
-The decoration of the font.
-
-**Default value** : `"none"`
-
-**Available values** :
-
-  * `"none"`
-  * `"underline"`
-
-
-
-The type has been superseded by `ShapeElement`.
-
-An element that renders a vector shape.
-
-`type``string`
-
-RequiredView type definition
-
-The type of element.
-
-The only valid value is `"shape"`.
-
-`viewBox``ShapeViewBox`
-
-RequiredView type definition
-
-Options for configuring the scale and cropping of the shape.
-
-Properties of **viewBox**
-
-`top``number`
-
-RequiredView type definition
-
-The distance of the shape from the top edge of the element, in pixels.
-
-`left``number`
-
-RequiredView type definition
-
-The distance of the shape from the left edge of the element, in pixels.
-
-`width``number`
-
-RequiredView type definition
-
-The width of the view box, in pixels.
-
-`height``number`
-
-RequiredView type definition
-
-The height of the view box, in pixels.
-
-`paths``ShapePath[]`
-
-RequiredView type definition
-
-The paths that define the structure of the shape.
-
-  * There must be between 1 and 30 paths (inclusive).
-  * The maximum combined size of all paths must not exceed 2kb.
-  * The maximum number of unique fill colors across all paths is 6.
-
-
-
-Properties of **paths**
-
-`d``string`
-
-RequiredView type definition
-
-The shape of the path.
-
-This is similar to the `d` attribute of an SVG's `path` element, with some limitations:
-
-  * The path must start with an M command.
-  * The path must not have more than one M command.
-  * The path must not use the Q command.
-  * The path must be closed, either by: 
-    * Using a Z command at the end of the path
-    * Having the last coordinate match the first coordinate
-
-
-
-`fill``Fill`
-
-RequiredView type definition
-
-The appearance of the path's interior.
-
-Properties of **fill**
-
-`dropTarget``boolean`
-
-OptionalView type definition
-
-If `true`, users can replace a fill by dropping an image or video onto it.
-
-`color``string`
-
-OptionalView type definition
-
-The color of the fill as a hex code.
-
-The hex code must include all six characters and be prefixed with a `#` symbol.
-
-**Example**
+You can set either the `width` or `height` properties to `"auto"`:
     
     
-     "#ff0099"
+    import { addElementAtPoint } from "@canva/design";
+    
+    
+    
+    
+    // Upload an image asset
+    
+    const asset = await upload({
+    
+      type: "image",
+    
+      mimeType: "image/jpeg",
+    
+      url: "https://www.canva.dev/example-assets/image-import/image.jpg",
+    
+      thumbnailUrl:
+    
+        "https://www.canva.dev/example-assets/image-import/thumbnail.jpg",
+    
+      aiDisclosure: "none",
+    
+    });
+    
+    
+    
+    
+    // Add the image to the design
+    
+    await addElementAtPoint({
+    
+      type: "image",
+    
+      ref: asset.ref,
+    
+      top: 0,
+    
+      left: 0,
+    
+      width: 1280,
+    
+      height: "auto",
+    
+    });
 
-TS
+TSX
 
 Copy
 
-`asset``object`
+This maintains the aspect ratio of the element without having to specify a pixel value.
 
-OptionalView type definition
+### Rotating elements
 
-An image or video to use as the fill.
-
-ImagesImages
-
-VideosVideos
-
-An image asset that fills a path's interior.
-
-`type``string`
-
-RequiredView type definition
-
-The type of fill.
-
-The only valid value is `"image"`.
-
-`ref``ImageRef`
-
-RequiredView type definition
-
-A unique identifier that points to an image asset in Canva's backend.
-
-`altText``AltText`
-
-OptionalView type definition
-
-A description of the image content.
-
-Use `undefined` for content with no description.
-
-Properties of **altText**
-
-`text``string`
-
-RequiredView type definition
-
-The text content.
-
-`decorative``boolean | undefined`
-
-RequiredView type definition
-
-Indicates where the alternative text should be displayed.
-
-  * If `true`, the alternative text will only be displayed in the editor.
-  * If `false`, the alternative text will be displayed in the editor and in view-only mode.
-
-
-
-A video asset that fills a path's interior.
-
-`type``string`
-
-RequiredView type definition
-
-The type of fill.
-
-The only valid value is `"video"`.
-
-`ref``VideoRef`
-
-RequiredView type definition
-
-A unique identifier that points to a video asset in Canva's backend.
-
-`altText``AltText`
-
-OptionalView type definition
-
-A description of the image content.
-
-Use `undefined` for content with no description.
-
-Properties of **altText**
-
-`text``string`
-
-RequiredView type definition
-
-The text content.
-
-`decorative``boolean | undefined`
-
-RequiredView type definition
-
-Indicates where the alternative text should be displayed.
-
-  * If `true`, the alternative text will only be displayed in the editor.
-  * If `false`, the alternative text will be displayed in the editor and in view-only mode.
-
-
-
-`stroke``PathStroke`
-
-OptionalView type definition
-
-The outline of the path.
-
-Properties of **stroke**
-
-`weight``number`
-
-RequiredView type definition
-
-The weight (thickness) of the stroke.
-
-**Minimum** : `0`
-
-**Maximum** : `100`
-
-`color``string`
-
-RequiredView type definition
-
-The color of the stroke as a hex code.
-
-The hex code must include all six characters and be prefixed with a `#` symbol.
-
-**Example**
+The `addElementAtPoint` method accepts a rotation:
     
     
-     "#ff0099"
+    import { addElementAtPoint } from "@canva/design";
+    
+    
+    
+    
+    // Upload an image asset
+    
+    const asset = await upload({
+    
+      type: "image",
+    
+      mimeType: "image/jpeg",
+    
+      url: "https://www.canva.dev/example-assets/image-import/image.jpg",
+    
+      thumbnailUrl:
+    
+        "https://www.canva.dev/example-assets/image-import/thumbnail.jpg",
+    
+      aiDisclosure: "none",
+    
+    });
+    
+    
+    
+    
+    // Add the image to the design
+    
+    await addElementAtPoint({
+    
+      type: "image",
+    
+      ref: asset.ref,
+    
+      top: 0,
+    
+      left: 0,
+    
+      width: 1280,
+    
+      height: "auto",
+    
+      rotation: 90,
+    
+    });
 
-TS
+TSX
 
 Copy
 
-`strokeAlign``string`
+This rotation only has an effect if the element has dimensions and a position.
 
-RequiredView type definition
+### Feature support for positioned elements
 
-The alignment of the stroke.
+When positioning elements, you should check for feature support to make sure `addElementAtPoint` is supported in the current design type.
 
-The only valid value is `"inset"`.
+The positioning properties (`top`, `left`, `width`, `height`, and `rotation`) are only available when using the `addElementAtPoint` method. These properties aren't available with `addElementAtCursor`, which is designed for responsive documents that use a text-based flow.
 
-The type has been superseded by `GroupElement`.
-
-An element that contains two or more elements.
-
-`type``string`
-
-RequiredView type definition
-
-The type of element.
-
-The only valid value is `"group"`.
-
-`children``GroupContentAtPoint[]`
-
-RequiredView type definition
-
-The elements to render within the group.
-
-  * Each element within a group must have dimensions and a position.
-  * The dimensions and positions are relative to the dimensions and positions of the group.
-
-
-
-The type has been superseded by `ElementAtPoint`.
-
-An element that's natively supported by the Canva editor and has positional properties.
-
-Images
-
-Images
-
-Videos
-
-Videos
-
-Embeds
-
-Embeds
-
-Text
-
-Text
-
-Shapes
-
-Shapes
-
-Groups
-
-Groups
-
-The type has been superseded by `ImageElementAtPoint`.
-
-An element that renders image content and has positional properties.
-
-`type``string`
-
-RequiredView type definition
-
-The type of element.
-
-The only valid value is `"image"`.
-
-`altText``AltText | undefined`
-
-RequiredView type definition
-
-A description of the image content.
-
-Use `undefined` for content with no description.
-
-Properties of **altText**
-
-`text``string`
-
-RequiredView type definition
-
-The text content.
-
-`decorative``boolean | undefined`
-
-RequiredView type definition
-
-Indicates where the alternative text should be displayed.
-
-  * If `true`, the alternative text will only be displayed in the editor.
-  * If `false`, the alternative text will be displayed in the editor and in view-only mode.
-
-
-
-`top``number`
-
-RequiredView type definition
-
-The distance from the top edge of the container, in pixels.
-
-  * The pixels are relative to their container.
-
-
-
-**Minimum** : `-32768`
-
-**Maximum** : `32767`
-
-`left``number`
-
-RequiredView type definition
-
-The distance from the left edge of the container, in pixels.
-
-  * The pixels are relative to their container.
-
-
-
-**Minimum** : `-32768`
-
-**Maximum** : `32767`
-
-`width``number`
-
-RequiredView type definition
-
-A width, in pixels.
-
-  * The pixels are relative to their container.
-
-
-
-**Minimum** : `0`
-
-**Maximum** : `32767`
-
-`height``number`
-
-RequiredView type definition
-
-A height, in pixels.
-
-  * The pixels are relative to their container.
-
-
-
-**Minimum** : `0`
-
-**Maximum** : `32767`
-
-`rotation``number`
-
-OptionalView type definition
-
-A rotation, in degrees.
-
-**Minimum** : `-180`
-
-**Maximum** : `180`
-
-`dataUrl``string`
-
-OptionalView type definition
-
-A data URL that contains the image data.
-
-`ref``ImageRef`
-
-OptionalView type definition
-
-A unique identifier that points to an image asset in Canva's backend.
-
-The type has been superseded by `VideoElementAtPoint`.
-
-An element that renders video content and has positional properties.
-
-`type``string`
-
-RequiredView type definition
-
-The type of element.
-
-The only valid value is `"video"`.
-
-`ref``VideoRef`
-
-RequiredView type definition
-
-A unique identifier that points to a video asset in Canva's backend.
-
-`altText``AltText | undefined`
-
-RequiredView type definition
-
-A description of the video content.
-
-Use `undefined` for content with no description.
-
-Properties of **altText**
-
-`text``string`
-
-RequiredView type definition
-
-The text content.
-
-`decorative``boolean | undefined`
-
-RequiredView type definition
-
-Indicates where the alternative text should be displayed.
-
-  * If `true`, the alternative text will only be displayed in the editor.
-  * If `false`, the alternative text will be displayed in the editor and in view-only mode.
-
-
-
-`top``number`
-
-RequiredView type definition
-
-The distance from the top edge of the container, in pixels.
-
-  * The pixels are relative to their container.
-
-
-
-**Minimum** : `-32768`
-
-**Maximum** : `32767`
-
-`left``number`
-
-RequiredView type definition
-
-The distance from the left edge of the container, in pixels.
-
-  * The pixels are relative to their container.
-
-
-
-**Minimum** : `-32768`
-
-**Maximum** : `32767`
-
-`width``number`
-
-RequiredView type definition
-
-A width, in pixels.
-
-  * The pixels are relative to their container.
-
-
-
-**Minimum** : `0`
-
-**Maximum** : `32767`
-
-`height``number`
-
-RequiredView type definition
-
-A height, in pixels.
-
-  * The pixels are relative to their container.
-
-
-
-**Minimum** : `0`
-
-**Maximum** : `32767`
-
-`rotation``number`
-
-OptionalView type definition
-
-A rotation, in degrees.
-
-**Minimum** : `-180`
-
-**Maximum** : `180`
-
-The type has been superseded by `EmbedElementAtPoint`.
-
-An element that renders rich media, such as a YouTube video, and has positional properties.
-
-`type``string`
-
-RequiredView type definition
-
-The type of element.
-
-The only valid value is `"embed"`.
-
-`url``string`
-
-RequiredView type definition
-
-The URL of the rich media.
-
-This URL must be supported by the Iframely API.
-
-`top``number`
-
-RequiredView type definition
-
-The distance from the top edge of the container, in pixels.
-
-  * The pixels are relative to their container.
-
-
-
-**Minimum** : `-32768`
-
-**Maximum** : `32767`
-
-`left``number`
-
-RequiredView type definition
-
-The distance from the left edge of the container, in pixels.
-
-  * The pixels are relative to their container.
-
-
-
-**Minimum** : `-32768`
-
-**Maximum** : `32767`
-
-`width``number`
-
-RequiredView type definition
-
-A width, in pixels.
-
-  * The pixels are relative to their container.
-
-
-
-**Minimum** : `0`
-
-**Maximum** : `32767`
-
-`height``number`
-
-RequiredView type definition
-
-A height, in pixels.
-
-  * The pixels are relative to their container.
-
-
-
-**Minimum** : `0`
-
-**Maximum** : `32767`
-
-`rotation``number`
-
-OptionalView type definition
-
-A rotation, in degrees.
-
-**Minimum** : `-180`
-
-**Maximum** : `180`
-
-The type has been superseded by `TextElementAtPoint`.
-
-An element that renders text content and has positional properties.
-
-`type``string`
-
-RequiredView type definition
-
-The type of element.
-
-The only valid value is `"text"`.
-
-`children``string[]`
-
-RequiredView type definition
-
-The text content.
-
-Only the first element in this array is used.
-
-`top``number`
-
-RequiredView type definition
-
-The distance from the top edge of the container, in pixels.
-
-  * The pixels are relative to their container.
-
-
-
-**Minimum** : `-32768`
-
-**Maximum** : `32767`
-
-`left``number`
-
-RequiredView type definition
-
-The distance from the left edge of the container, in pixels.
-
-  * The pixels are relative to their container.
-
-
-
-**Minimum** : `-32768`
-
-**Maximum** : `32767`
-
-`fontSize``number`
-
-OptionalView type definition
-
-The size of the text.
-
-**Minimum** : `1`
-
-**Maximum** : `1000`
-
-**Default value** : `16`
-
-`textAlign``string`
-
-OptionalView type definition
-
-The alignment of the text.
-
-**Default value** : `"start"`
-
-**Available values** :
-
-  * `"start"`
-  * `"center"`
-  * `"end"`
-  * `"justify"`
-
-
-
-`color``string`
-
-OptionalView type definition
-
-The color of the text as a hex code.
-
-The hex code must include all six characters and be prefixed with a `#` symbol.
-
-**Example**
+Some element types, such as groups and shapes, require these positioning properties. For example, when creating a group, each child element must have `top`, `left`, `width`, and `height` properties to define their position within the group.
     
     
-     "#ff0099"
+    import { Button, Rows } from "@canva/app-ui-kit";
+    
+    import { addElementAtPoint } from "@canva/design";
+    
+    import { useFeatureSupport } from "@canva/app-hooks";
+    
+    import * as styles from "styles/components.css";
+    
+    
+    
+    
+    export const App = () => {
+    
+      const isSupported = useFeatureSupport();
+    
+      const isAddElementAtPointSupported = isSupported(addElementAtPoint);
+    
+    
+    
+    
+      function handleClick() {
+    
+        addElementAtPoint({
+    
+          type: "group",
+    
+          children: [
+    
+            {
+    
+              type: "shape",
+    
+              paths: [
+    
+                {
+    
+                  d: "M 0 0 H 100 V 100 H 0 L 0 0",
+    
+                  fill: { color: "#ff0099" },
+    
+                },
+    
+              ],
+    
+              viewBox: { width: 100, height: 100, top: 0, left: 0 },
+    
+              top: 0,
+    
+              left: 0,
+    
+              width: 100,
+    
+              height: 100,
+    
+            },
+    
+            {
+    
+              type: "shape",
+    
+              paths: [
+    
+                {
+    
+                  d: "M 50 0 L 100 100 L 0 100 Z",
+    
+                  fill: { color: "#00ff99" },
+    
+                },
+    
+              ],
+    
+              viewBox: { width: 100, height: 100, top: 0, left: 0 },
+    
+              top: 0,
+    
+              left: 110,
+    
+              width: 100,
+    
+              height: 100,
+    
+            },
+    
+          ],
+    
+        });
+    
+      }
+    
+    
+    
+    
+      return (
+    
+        <div className={styles.scrollContainer}>
+    
+          <Rows spacing="1u">
+    
+            <Button
+    
+              variant="primary"
+    
+              onClick={handleClick}
+    
+              disabled={!isAddElementAtPointSupported}
+    
+              tooltipLabel={
+    
+                !isAddElementAtPointSupported
+    
+                  ? "Positioned elements are not supported in this design type"
+    
+                  : undefined
+    
+              }
+    
+            >
+    
+              Add positioned group
+    
+            </Button>
+    
+          </Rows>
+    
+        </div>
+    
+      );
+    
+    };
 
-TS
+TSX
 
 Copy
 
-`fontRef``FontRef`
+To learn more about feature support, see [Feature support](https://www.canva.dev/docs/apps/feature-support/). For more information about groups and shapes, see [Grouping elements](https://www.canva.dev/docs/apps/grouping-elements/) and [Creating shapes](https://www.canva.dev/docs/apps/creating-shapes/).
 
-OptionalView type definition
+## Element traversal
 
-A unique identifier that points to a font asset in Canva's backend.
-
-`fontWeight``FontWeight`
-
-OptionalView type definition
-
-The weight (thickness) of the font.
-
-**Default value** : `"normal"`
-
-**Available values** :
-
-  * `"normal"`
-  * `"thin"`
-  * `"extralight"`
-  * `"light"`
-  * `"medium"`
-  * `"semibold"`
-  * `"bold"`
-  * `"ultrabold"`
-  * `"heavy"`
-
-
-
-`fontStyle``string`
-
-OptionalView type definition
-
-The style of the font.
-
-**Default value** : `"normal"`
-
-**Available values** :
-
-  * `"normal"`
-  * `"italic"`
-
-
-
-`decoration``string`
-
-OptionalView type definition
-
-The decoration of the font.
-
-**Default value** : `"none"`
-
-**Available values** :
-
-  * `"none"`
-  * `"underline"`
-
-
-
-`rotation``number`
-
-OptionalView type definition
-
-A rotation, in degrees.
-
-**Minimum** : `-180`
-
-**Maximum** : `180`
-
-`width``number`
-
-OptionalView type definition
-
-The width of the element, in pixels.
-
-**Minimum** : `0`
-
-**Maximum** : `32767`
-
-The type has been superseded by `ShapeElementAtPoint`.
-
-An element that renders a vector shape and has positional properties.
-
-`type``string`
-
-RequiredView type definition
-
-The type of element.
-
-The only valid value is `"shape"`.
-
-`viewBox``ShapeViewBox`
-
-RequiredView type definition
-
-Options for configuring the scale and cropping of the shape.
-
-Properties of **viewBox**
-
-`top``number`
-
-RequiredView type definition
-
-The distance of the shape from the top edge of the element, in pixels.
-
-`left``number`
-
-RequiredView type definition
-
-The distance of the shape from the left edge of the element, in pixels.
-
-`width``number`
-
-RequiredView type definition
-
-The width of the view box, in pixels.
-
-`height``number`
-
-RequiredView type definition
-
-The height of the view box, in pixels.
-
-`paths``ShapePath[]`
-
-RequiredView type definition
-
-The paths that define the structure of the shape.
-
-  * There must be between 1 and 30 paths (inclusive).
-  * The maximum combined size of all paths must not exceed 2kb.
-  * The maximum number of unique fill colors across all paths is 6.
-
-
-
-Properties of **paths**
-
-`d``string`
-
-RequiredView type definition
-
-The shape of the path.
-
-This is similar to the `d` attribute of an SVG's `path` element, with some limitations:
-
-  * The path must start with an M command.
-  * The path must not have more than one M command.
-  * The path must not use the Q command.
-  * The path must be closed, either by: 
-    * Using a Z command at the end of the path
-    * Having the last coordinate match the first coordinate
-
-
-
-`fill``Fill`
-
-RequiredView type definition
-
-The appearance of the path's interior.
-
-Properties of **fill**
-
-`dropTarget``boolean`
-
-OptionalView type definition
-
-If `true`, users can replace a fill by dropping an image or video onto it.
-
-`color``string`
-
-OptionalView type definition
-
-The color of the fill as a hex code.
-
-The hex code must include all six characters and be prefixed with a `#` symbol.
-
-**Example**
-    
-    
-     "#ff0099"
-
-TS
-
-Copy
-
-`asset``object`
-
-OptionalView type definition
-
-An image or video to use as the fill.
-
-ImagesImages
-
-VideosVideos
-
-An image asset that fills a path's interior.
-
-`type``string`
-
-RequiredView type definition
-
-The type of fill.
-
-The only valid value is `"image"`.
-
-`ref``ImageRef`
-
-RequiredView type definition
-
-A unique identifier that points to an image asset in Canva's backend.
-
-`altText``AltText`
-
-OptionalView type definition
-
-A description of the image content.
-
-Use `undefined` for content with no description.
-
-Properties of **altText**
-
-`text``string`
-
-RequiredView type definition
-
-The text content.
-
-`decorative``boolean | undefined`
-
-RequiredView type definition
-
-Indicates where the alternative text should be displayed.
-
-  * If `true`, the alternative text will only be displayed in the editor.
-  * If `false`, the alternative text will be displayed in the editor and in view-only mode.
-
-
-
-A video asset that fills a path's interior.
-
-`type``string`
-
-RequiredView type definition
-
-The type of fill.
-
-The only valid value is `"video"`.
-
-`ref``VideoRef`
-
-RequiredView type definition
-
-A unique identifier that points to a video asset in Canva's backend.
-
-`altText``AltText`
-
-OptionalView type definition
-
-A description of the image content.
-
-Use `undefined` for content with no description.
-
-Properties of **altText**
-
-`text``string`
-
-RequiredView type definition
-
-The text content.
-
-`decorative``boolean | undefined`
-
-RequiredView type definition
-
-Indicates where the alternative text should be displayed.
-
-  * If `true`, the alternative text will only be displayed in the editor.
-  * If `false`, the alternative text will be displayed in the editor and in view-only mode.
-
-
-
-`stroke``PathStroke`
-
-OptionalView type definition
-
-The outline of the path.
-
-Properties of **stroke**
-
-`weight``number`
-
-RequiredView type definition
-
-The weight (thickness) of the stroke.
-
-**Minimum** : `0`
-
-**Maximum** : `100`
-
-`color``string`
-
-RequiredView type definition
-
-The color of the stroke as a hex code.
-
-The hex code must include all six characters and be prefixed with a `#` symbol.
-
-**Example**
-    
-    
-     "#ff0099"
-
-TS
-
-Copy
-
-`strokeAlign``string`
-
-RequiredView type definition
-
-The alignment of the stroke.
-
-The only valid value is `"inset"`.
-
-`top``number`
-
-RequiredView type definition
-
-The distance from the top edge of the container, in pixels.
-
-  * The pixels are relative to their container.
-
-
-
-**Minimum** : `-32768`
-
-**Maximum** : `32767`
-
-`left``number`
-
-RequiredView type definition
-
-The distance from the left edge of the container, in pixels.
-
-  * The pixels are relative to their container.
-
-
-
-**Minimum** : `-32768`
-
-**Maximum** : `32767`
-
-`width``number`
-
-RequiredView type definition
-
-A width, in pixels.
-
-  * The pixels are relative to their container.
-
-
-
-**Minimum** : `0`
-
-**Maximum** : `32767`
-
-`height``number`
-
-RequiredView type definition
-
-A height, in pixels.
-
-  * The pixels are relative to their container.
-
-
-
-**Minimum** : `0`
-
-**Maximum** : `32767`
-
-`rotation``number`
-
-OptionalView type definition
-
-A rotation, in degrees.
-
-**Minimum** : `-180`
-
-**Maximum** : `180`
-
-The type has been superseded by `GroupElementAtPoint`.
-
-An element that contains two or more elements and has positional properties.
-
-`type``string`
-
-RequiredView type definition
-
-The type of element.
-
-The only valid value is `"group"`.
-
-`children``GroupContentAtPoint[]`
-
-RequiredView type definition
-
-The elements to render within the group.
-
-  * Each element within a group must have dimensions and a position.
-  * The dimensions and positions are relative to the dimensions and positions of the group.
-
-
-
-`top``number`
-
-RequiredView type definition
-
-The distance from the top edge of the container, in pixels.
-
-  * The pixels are relative to their container.
-
-
-
-**Minimum** : `-32768`
-
-**Maximum** : `32767`
-
-`left``number`
-
-RequiredView type definition
-
-The distance from the left edge of the container, in pixels.
-
-  * The pixels are relative to their container.
-
-
-
-**Minimum** : `-32768`
-
-**Maximum** : `32767`
-
-`width``number`
-
-RequiredView type definition
-
-A width, in pixels.
-
-  * The pixels are relative to their container.
-
-
-
-**Minimum** : `0`
-
-**Maximum** : `32767`
-
-`height``number`
-
-RequiredView type definition
-
-A height, in pixels.
-
-  * The pixels are relative to their container.
-
-
-
-**Minimum** : `0`
-
-**Maximum** : `32767`
-
-`rotation``number`
-
-OptionalView type definition
-
-A rotation, in degrees.
-
-**Minimum** : `-180`
-
-**Maximum** : `180`
-
-## Returns
-
-`Promise<void>`
-
-## Permissions
-
-To use this method, the `canva:design:content:write` permission must be enabled for the app. To learn more, see [Permissions](https://www.canva.dev/docs/apps/configuring-intents-permissions/).
-
-## Rate limit
-
-This method has a rate limit of 30 requests every 10 seconds. This limit is shared with the `addElementAtPoint` and `addElementAtCursor` methods.
+Apps can traverse the elements in a user's design. This allows the app to read and update the structure of the design and the content of its elements. To learn more, see [Design Editing API](https://www.canva.dev/docs/apps/design-editing/).

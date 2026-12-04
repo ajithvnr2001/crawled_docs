@@ -2,7 +2,7 @@
 url: https://www.canva.dev/docs/apps/creating-image-overlays/
 title: Creating image overlays - Apps inside Canva - Canva Developers SDK Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-10-21T13:55:31.321898+00:00
+fetched_at: 2026-12-04T18:27:11.203500+00:00
 ---
 
 # Creating image overlays - Apps inside Canva - Canva Developers SDK Documentation
@@ -1550,7 +1550,6 @@ The disabled APIs include:
   * `@canva/design`
     * `overlay.registerOnCanOpen`
     * `requestExport`
-    * `ui.startDrag`
     * `ui.startDragToPoint`
     * `ui.startDragToCursor`
   * `@canva/user`

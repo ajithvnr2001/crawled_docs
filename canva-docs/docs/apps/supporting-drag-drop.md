@@ -2,7 +2,7 @@
 url: https://www.canva.dev/docs/apps/supporting-drag-drop/
 title: Drag and drop - Apps inside Canva - Canva Developers SDK Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-10-21T13:56:44.590706+00:00
+fetched_at: 2026-12-04T18:27:10.337238+00:00
 ---
 
 # Drag and drop - Apps inside Canva - Canva Developers SDK Documentation
@@ -131,8 +131,8 @@ Additional content types may be supported in the future.
 
 Drag and drop methods are supported in responsive and fixed [Canva design types](https://www.canva.dev/docs/apps/designs/#design-types) depending on the method:
 
-  * `startDragToCursor` only works in fixed design types, such as Presentations.
-  * `startDragToPoint` only works in responsive design types, such as Docs.
+  * `startDragToPoint` only works in fixed design types, such as Presentations.
+  * `startDragToCursor` only works in responsive design types, such as Docs.
 
 
 

@@ -2,7 +2,7 @@
 url: https://www.canva.dev/docs/apps/configuring-intents-permissions/
 title: Permissions - Canva Developers SDK Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-10-21T13:55:29.059480+00:00
+fetched_at: 2026-12-04T18:27:11.448335+00:00
 ---
 
 # Permissions - Canva Developers SDK Documentation
@@ -13,29 +13,15 @@ fetched_at: 2026-10-21T13:55:29.059480+00:00
 
 Apps inside Canva
 
-API reference
-
-[Permissions](https://www.canva.dev/docs/apps/configuring-intents-permissions/)[Error codes](https://www.canva.dev/docs/apps/intents-error-codes/)
-
-App UI Kit reference
-
-[Apps Scripts config reference](https://www.canva.dev/docs/apps/canva-app-scripts/configuration-reference/)[Localization syntax](https://www.canva.dev/docs/apps/localization/icu-syntax/)
+[API reference](https://www.canva.dev/docs/apps/api/)[Permissions](https://www.canva.dev/docs/apps/configuring-intents-permissions/)[Error codes](https://www.canva.dev/docs/apps/intents-error-codes/)[App UI Kit reference](https://www.canva.dev/docs/apps/app-ui-kit/changelog/)[Apps Scripts config reference](https://www.canva.dev/docs/apps/canva-app-scripts/configuration-reference/)[Localization syntax](https://www.canva.dev/docs/apps/localization/icu-syntax/)
 
 Canva for your platform
 
-Canva REST API reference
-
-[Keys](https://www.canva.dev/docs/apps/rest-apis/reference/webhooks/keys/)[Scopes](https://www.canva.dev/docs/apps/rest-apis/scopes/)[Error responses](https://www.canva.dev/docs/apps/rest-apis/error-responses/)
-
-Webhooks notification reference
-
-[Changelog](https://www.canva.dev/docs/apps/rest-apis/changelog/)
+[Canva REST API reference](https://www.canva.dev/docs/apps/rest-apis/reference/)[Keys](https://www.canva.dev/docs/apps/rest-apis/reference/webhooks/keys/)[Scopes](https://www.canva.dev/docs/apps/rest-apis/scopes/)[Error responses](https://www.canva.dev/docs/apps/rest-apis/error-responses/)[Credit rates](https://www.canva.dev/docs/apps/rest-apis/credit-rates/)[Webhooks notification reference](https://www.canva.dev/docs/apps/rest-apis/webhooks/)[Changelog](https://www.canva.dev/docs/apps/rest-apis/changelog/)
 
 Canva for AI assistants
 
-Tools
-
-[Rate limits](https://www.canva.dev/docs/apps/mcp/tools/)[Usage policy](https://www.canva.dev/docs/apps/mcp/usage-policy/)[Prohibited use](https://www.canva.dev/docs/apps/mcp/prohibited-use/)
+[Tools](https://www.canva.dev/docs/apps/mcp/tools/search-designs/)[Rate limits](https://www.canva.dev/docs/apps/mcp/tools/)[Usage policy](https://www.canva.dev/docs/apps/mcp/usage-policy/)[Prohibited use](https://www.canva.dev/docs/apps/mcp/prohibited-use/)
 
 Security
 
@@ -53,7 +39,7 @@ Canva CLI
 
 Policies
 
-[Deprecation policy](https://www.canva.dev/docs/apps/deprecation-policy/)
+[Deprecation policy](https://www.canva.dev/docs/apps/deprecation-policy/)[Restricted uses](https://www.canva.dev/docs/apps/restricted-uses/)
 
 # Permissions
 
@@ -175,14 +161,12 @@ The following methods require this permission to be enabled:
   * [`addAudioTrack`](https://www.canva.dev/docs/apps/api/latest/design-add-audio-track/)
   * [`addElementAtCursor`](https://www.canva.dev/docs/apps/api/latest/design-add-element-at-cursor/)
   * [`addElementAtPoint`](https://www.canva.dev/docs/apps/api/latest/design-add-element-at-point/)
-  * [`addNativeElement`](https://www.canva.dev/docs/apps/api/latest/design-add-native-element/)
   * [`addPage`](https://www.canva.dev/docs/apps/api/latest/design-add-page/)
   * [`editContent`](https://www.canva.dev/docs/apps/api/latest/design-edit-content/), if the app calls the `sync` method
   * [`initAppElement`](https://www.canva.dev/docs/apps/api/latest/design-init-app-element/), if the app calls the `addElement`, `addOrUpdateElement`, or `update` methods
   * [`openDesign`](https://www.canva.dev/docs/apps/api/latest/design-open-design/), if the app calls the `sync` method
   * [`selection.registerOnChange`](https://www.canva.dev/docs/apps/api/latest/design-selection-register-on-change/), if the app calls the `save` method
   * [`setCurrentPageBackground`](https://www.canva.dev/docs/apps/api/latest/design-set-current-page-background/)
-  * [`ui.startDrag`](https://www.canva.dev/docs/apps/api/latest/design-ui-start-drag/)
   * [`ui.startDragToCursor`](https://www.canva.dev/docs/apps/api/latest/design-ui-start-drag-to-cursor/)
   * [`ui.startDragToPoint`](https://www.canva.dev/docs/apps/api/latest/design-ui-start-drag-to-point/)
 

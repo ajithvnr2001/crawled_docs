@@ -2,7 +2,7 @@
 url: https://www.canva.dev/docs/apps/api/v1/design-add-page/
 title: addPage - v1 API reference - Canva Developers SDK Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-10-21T13:58:29.463971+00:00
+fetched_at: 2026-12-04T18:27:19.193860+00:00
 ---
 
 # addPage - v1 API reference - Canva Developers SDK Documentation
@@ -227,7 +227,7 @@ An individual element object to add to a new page.
 
 If this array is provided, it must contain at least one element.
 
-The expected parameters for an element object depend on the type of element being added. For the expected parameters, see the parameters for the [`addNativeElement`](https://www.canva.dev/docs/apps/api/latest/design-add-native-element/#parameters) method.
+The expected parameters for an element object depend on the type of element being added. For the expected parameters, see the parameters for the [`addNativeElement`](https://www.canva.dev/docs/apps/api/v1/design-add-native-element/#parameters) method.
 
 `options.title``string`
 

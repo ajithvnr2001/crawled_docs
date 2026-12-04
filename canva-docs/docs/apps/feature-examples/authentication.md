@@ -2,7 +2,7 @@
 url: https://www.canva.dev/docs/apps/feature-examples/authentication/
 title: Authentication - Canva Developers SDK Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-11-17T18:48:17.227588+00:00
+fetched_at: 2026-12-04T18:27:10.876422+00:00
 ---
 
 # Authentication - Canva Developers SDK Documentation
@@ -315,7 +315,143 @@ SETUP.mdSETUP.md
     
     
     
-      const result = (
+      const renderContent = () => {
+    
+        if (error) {
+    
+          return (
+    
+            <Rows spacing="2u">
+    
+              <Title>Authorization error</Title>
+    
+              <Text>{error}</Text>
+    
+              <Button variant="primary" onClick={authorize}>
+    
+                Try again
+    
+              </Button>
+    
+            </Rows>
+    
+          );
+    
+        }
+    
+    
+    
+    
+        if (loading) {
+    
+          return <LoadingIndicator />;
+    
+        }
+    
+    
+    
+    
+        if (!accessTokenResponse) {
+    
+          return (
+    
+            <Rows spacing="2u">
+    
+              <Title>Sign in required</Title>
+    
+              <Text>
+    
+                This example demonstrates how apps can allow users to authorize with
+    
+                the app via a third-party platform.
+    
+              </Text>
+    
+              <Text>
+    
+                To set up please see the README.md in the
+    
+                /examples/fundamentals/authentication folder
+    
+              </Text>
+    
+              <Text>
+    
+                To use "Example App", you must sign in with your "Example" account.
+    
+              </Text>
+    
+              <Button variant="primary" onClick={authorize}>
+    
+                Sign in to Example
+    
+              </Button>
+    
+            </Rows>
+    
+          );
+    
+        }
+    
+    
+    
+    
+        return (
+    
+          <Rows spacing="2u">
+    
+            <Text>Logged in!</Text>
+    
+            <Button
+    
+              variant="primary"
+    
+              onClick={async () => {
+    
+                logout();
+    
+              }}
+    
+            >
+    
+              Log out
+    
+            </Button>
+    
+            <Button variant="primary" onClick={fetchData}>
+    
+              Fetch data
+    
+            </Button>
+    
+            {responseBody ? (
+    
+              <FormField
+    
+                label="Response"
+    
+                value={JSON.stringify(responseBody, null, 2)}
+    
+                control={(props) => (
+    
+                  <MultilineInput {...props} maxRows={5} autoGrow readOnly />
+    
+                )}
+    
+              />
+    
+            ) : null}
+    
+          </Rows>
+    
+        );
+    
+      };
+    
+    
+    
+    
+      return (
     
         <div className={styles.scrollContainer}>
     
@@ -333,124 +469,13 @@ SETUP.mdSETUP.md
     
           >
     
-            {error ? (
-    
-              <Rows spacing="2u">
-    
-                <Title>Authorization error</Title>
-    
-                <Text>{error}</Text>
-    
-                <Button variant="primary" onClick={authorize}>
-    
-                  Try again
-    
-                </Button>
-    
-              </Rows>
-    
-            ) : loading ? (
-    
-              <LoadingIndicator />
-    
-            ) : !accessTokenResponse ? (
-    
-              <Rows spacing="2u">
-    
-                <Title>Sign in required</Title>
-    
-                <Text>
-    
-                  This example demonstrates how apps can allow users to authorize
-    
-                  with the app via a third-party platform.
-    
-                </Text>
-    
-                <Text>
-    
-                  To set up please see the README.md in the
-    
-                  /examples/fundamentals/authentication folder
-    
-                </Text>
-    
-                <Text>
-    
-                  To use "Example App", you must sign in with your "Example"
-    
-                  account.
-    
-                </Text>
-    
-                <Button variant="primary" onClick={authorize}>
-    
-                  Sign in to Example
-    
-                </Button>
-    
-              </Rows>
-    
-            ) : (
-    
-              <Rows spacing="2u">
-    
-                <Text>Logged in!</Text>
-    
-                <Button
-    
-                  variant="primary"
-    
-                  onClick={async () => {
-    
-                    logout();
-    
-                  }}
-    
-                >
-    
-                  Log out
-    
-                </Button>
-    
-                <Button variant="primary" onClick={fetchData}>
-    
-                  Fetch data
-    
-                </Button>
-    
-                {responseBody ? (
-    
-                  <FormField
-    
-                    label="Response"
-    
-                    value={JSON.stringify(responseBody, null, 2)}
-    
-                    control={(props) => (
-    
-                      <MultilineInput {...props} maxRows={5} autoGrow readOnly />
-    
-                    )}
-    
-                  />
-    
-                ) : null}
-    
-              </Rows>
-    
-            )}
+            {renderContent()}
     
           </Box>
     
         </div>
     
       );
-    
-    
-    
-    
-      return result;
     
     }
 

@@ -2,7 +2,7 @@
 url: https://www.canva.dev/blog/developers/lambda-functions-for-canva-apps/
 title: Getting Started with Lambda Functions for Canva Apps - Canva Developers Blog
 method: scrapling+scrapegraph
-fetched_at: 2026-10-27T15:35:53.123572+00:00
+fetched_at: 2026-12-04T18:27:12.257739+00:00
 ---
 
 # Getting Started with Lambda Functions for Canva Apps - Canva Developers Blog
@@ -173,19 +173,19 @@ JS
 
 Copy
 
-  6. You’ll use the response to add a new element to the design. Make sure you’ve imported the `addNativeElement` method from `@canva/design`.
+  6. You’ll use the response to add a new element to the design. Make sure you’ve imported the `addElementAtPoint` method from `@canva/design`.
          
-         import { addNativeElement } from "@canva/design";
+         import { addElementAtPoint } from "@canva/design";
 
 JS
 
 Copy
 
-  7. To add a text element, you’ll need to add the props of type as TEXT and children as an array of strings. Since the example function is returning a string of “Hello World”, you can wrap it as an array [ ].
+  7. To add a text element, you’ll need to add the props of type as `text` and children as an array of strings. Since the example function is returning a string of “Hello World”, you can wrap it as an array [ ].
          
-         addNativeElement({
+         addElementAtPoint({
          
-         type: "TEXT",
+         type: "text",
          
          children: [body],
          
@@ -275,17 +275,17 @@ In our next Blog Post, you can learn about how to pass data from User Inputs in 
 
 ## More from the Developers Blog
 
-[![](https://www.canva.dev/_next/static/media/thumbnail.b66d472b.jpg)](https://www.canva.dev/blog/developers/simplebooklet-partner-solution/)
+[![](https://www.canva.dev/_next/static/media/thumbnail.d9204a0c.jpg)](https://www.canva.dev/blog/developers/canva-and-coding-agents-platforms/)
 
-[Content Publisher intentSimplebooklet partner solutionHow Simplebooklet achieved a 10x user increase with Canva's Content Publisher Intent.](https://www.canva.dev/blog/developers/simplebooklet-partner-solution/)
+[Connect APIUsing Canva with your coding agentGuidance for using Canva with coding assistants, Dev MCP, remote MCP, and the Connect APIs.](https://www.canva.dev/blog/developers/canva-and-coding-agents-platforms/)
 
-[Meredith Hassett⁠(opens in a new tab or window)](https://www.linkedin.com/in/meredith-hassett/)May 19, 2026
+[Meredith Hassett⁠(opens in a new tab or window)](https://www.linkedin.com/in/meredith-hassett/)Jun 9, 2026
 
-[![](https://www.canva.dev/_next/static/media/thumbnail.b5a49b24.png)](https://www.canva.dev/blog/developers/automate-canva-with-n8n/)
+[![](https://www.canva.dev/_next/static/media/thumbnail.3524a884.jpg)](https://www.canva.dev/blog/developers/image-gen-with-craft/)
 
-[Autofill platformAutomate Canva with n8n using the official Canva nodeTurn structured data into editable Canva designs with Autofill, then review, share, export, and deliver creative work across your stack.](https://www.canva.dev/blog/developers/automate-canva-with-n8n/)
+[Generative AIBuild AI image generation into your app with Canva CraftGenerate visual assets with Canva Craft (`craft_v1_2k`) using Canva’s preview Image generation API, then download the result or save it to a user’s Canva account.](https://www.canva.dev/blog/developers/image-gen-with-craft/)
 
-[Meredith Hassett⁠(opens in a new tab or window)](https://www.linkedin.com/in/meredith-hassett/)Aug 26, 2026
+[Meredith Hassett⁠(opens in a new tab or window)](https://www.linkedin.com/in/meredith-hassett/)Oct 28, 2026
 
 [![](https://www.canva.dev/_next/static/media/thumbnail.f9835b74.jpg)](https://www.canva.dev/blog/developers/welcome-to-the-brand-new-era/)
 

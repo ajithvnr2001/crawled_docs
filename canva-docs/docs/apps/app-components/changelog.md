@@ -2,7 +2,7 @@
 url: https://www.canva.dev/docs/apps/app-components/changelog/
 title: Changelog - Apps inside Canva - Canva Developers SDK Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-11-09T20:12:20.446693+00:00
+fetched_at: 2026-12-04T18:27:05.459441+00:00
 ---
 
 # Changelog - Apps inside Canva - Canva Developers SDK Documentation
@@ -104,6 +104,14 @@ Prebuilt UI
 The latest changes to the App Components.
 
 Copy page
+
+## 2.10.0 - 2026-12-03
+
+### 🔧 Changed
+
+  * Added support for `@canva/design` v3 by widening the peer dependency range to also accept `^3.0.0`.
+
+
 
 ## 2.9.0 - 2026-11-01
 

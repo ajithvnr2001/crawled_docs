@@ -2,7 +2,7 @@
 url: https://www.canva.dev/docs/apps/v2-migration-guide/
 title: Apps SDK v2 Upgrade guide - Canva Developers SDK Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-10-21T14:20:38.768424+00:00
+fetched_at: 2026-12-04T18:27:32.335876+00:00
 ---
 
 # Apps SDK v2 Upgrade guide - Canva Developers SDK Documentation
@@ -520,7 +520,7 @@ Copy
 In v2, all discriminator values are lowercase:
     
     
-    await addNativeElement({
+    await addElementAtPoint({
     
       type: "embed",
     

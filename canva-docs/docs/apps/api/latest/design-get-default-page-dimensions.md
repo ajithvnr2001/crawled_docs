@@ -1,11 +1,11 @@
 ---
 url: https://www.canva.dev/docs/apps/api/latest/design-get-default-page-dimensions/
-title: getDefaultPageDimensions - GA API reference - Canva Developers SDK Documentation
+title: getDesignMetadata - GA API reference - Canva Developers SDK Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-10-21T13:54:47.983196+00:00
+fetched_at: 2026-12-04T18:27:12.699475+00:00
 ---
 
-# getDefaultPageDimensions - GA API reference - Canva Developers SDK Documentation
+# getDesignMetadata - GA API reference - Canva Developers SDK Documentation
 
 > Source: https://www.canva.dev/docs/apps/api/latest/design-get-default-page-dimensions/
 
@@ -15,7 +15,7 @@ Latest (GA)
 
 Asset
 
-[getTemporaryUrl](https://www.canva.dev/docs/apps/api/latest/asset-get-temporary-url/)[findFonts](https://www.canva.dev/docs/apps/api/latest/asset-find-fonts/)[openColorSelector](https://www.canva.dev/docs/apps/api/latest/asset-open-color-selector/)[requestFontSelection](https://www.canva.dev/docs/apps/api/latest/asset-request-font-selection/)[upload](https://www.canva.dev/docs/apps/api/latest/asset-upload/)[Changelog](https://www.canva.dev/docs/apps/api/latest/asset-changelog/)
+[getTemporaryUrl](https://www.canva.dev/docs/apps/api/latest/asset-get-temporary-url/)[findFonts](https://www.canva.dev/docs/apps/api/latest/asset-find-fonts/)[openColorSelector](https://www.canva.dev/docs/apps/api/latest/asset-open-color-selector/)[requestFontSelection](https://www.canva.dev/docs/apps/api/latest/asset-request-font-selection/)[searchFonts](https://www.canva.dev/docs/apps/api/latest/asset-search-fonts/)[upload](https://www.canva.dev/docs/apps/api/latest/asset-upload/)[Changelog](https://www.canva.dev/docs/apps/api/latest/asset-changelog/)
 
 Asset: Test
 
@@ -23,7 +23,7 @@ Asset: Test
 
 Design
 
-[addAudioTrack](https://www.canva.dev/docs/apps/api/latest/design-add-audio-track/)[addElementAtCursor](https://www.canva.dev/docs/apps/api/latest/design-add-element-at-cursor/)[addElementAtPoint](https://www.canva.dev/docs/apps/api/latest/design-add-element-at-point/)[addNativeElement](https://www.canva.dev/docs/apps/api/latest/design-add-native-element/)[addPage](https://www.canva.dev/docs/apps/api/latest/design-add-page/)[bulkCreate.launch](https://www.canva.dev/docs/apps/api/latest/design-bulk-create-launch/)[createRichtextRange](https://www.canva.dev/docs/apps/api/latest/design-create-richtext-range/)[editContent](https://www.canva.dev/docs/apps/api/latest/design-edit-content/)[getBrandKitColors](https://www.canva.dev/docs/apps/api/latest/design-get-brand-kit-colors/)[getCurrentPageContext](https://www.canva.dev/docs/apps/api/latest/design-get-current-page-context/)[getCurrentPageMetadata](https://www.canva.dev/docs/apps/api/latest/design-get-current-page-metadata/)[getDefaultPageDimensions](https://www.canva.dev/docs/apps/api/latest/design-get-default-page-dimensions/)[getDesignColors](https://www.canva.dev/docs/apps/api/latest/design-get-design-colors/)[getDesignMetadata](https://www.canva.dev/docs/apps/api/latest/design-get-design-metadata/)[getDesignTemplateMetadata](https://www.canva.dev/docs/apps/api/latest/design-get-design-template-metadata/)[getDesignToken](https://www.canva.dev/docs/apps/api/latest/design-get-design-token/)[initAppElement](https://www.canva.dev/docs/apps/api/latest/design-init-app-element/)[openDesign](https://www.canva.dev/docs/apps/api/latest/design-open-design/)[overlay.registerOnCanOpen](https://www.canva.dev/docs/apps/api/latest/design-overlay-register-on-can-open/)[publish.launch](https://www.canva.dev/docs/apps/api/latest/design-publish-launch/)[requestExport](https://www.canva.dev/docs/apps/api/latest/design-request-export/)[selection.registerOnChange](https://www.canva.dev/docs/apps/api/latest/design-selection-register-on-change/)[setCurrentPageBackground](https://www.canva.dev/docs/apps/api/latest/design-set-current-page-background/)[ui.startDragToCursor](https://www.canva.dev/docs/apps/api/latest/design-ui-start-drag-to-cursor/)[ui.startDragToPoint](https://www.canva.dev/docs/apps/api/latest/design-ui-start-drag-to-point/)[ui.startDrag](https://www.canva.dev/docs/apps/api/latest/design-ui-start-drag/)[Changelog](https://www.canva.dev/docs/apps/api/latest/design-changelog/)
+[addAudioTrack](https://www.canva.dev/docs/apps/api/latest/design-add-audio-track/)[addElementAtCursor](https://www.canva.dev/docs/apps/api/latest/design-add-element-at-cursor/)[addElementAtPoint](https://www.canva.dev/docs/apps/api/latest/design-add-element-at-point/)[addPage](https://www.canva.dev/docs/apps/api/latest/design-add-page/)[applyTemplate](https://www.canva.dev/docs/apps/api/latest/design-apply-template/)[autofillDesign](https://www.canva.dev/docs/apps/api/latest/design-autofill-design/)[bulkCreate.launch](https://www.canva.dev/docs/apps/api/latest/design-bulk-create-launch/)[createRichtextRange](https://www.canva.dev/docs/apps/api/latest/design-create-richtext-range/)[editContent](https://www.canva.dev/docs/apps/api/latest/design-edit-content/)[getBrandKitColors](https://www.canva.dev/docs/apps/api/latest/design-get-brand-kit-colors/)[getBrandTemplateMetadata](https://www.canva.dev/docs/apps/api/latest/design-get-brand-template-metadata/)[getCurrentPageContext](https://www.canva.dev/docs/apps/api/latest/design-get-current-page-context/)[getCurrentPageMetadata](https://www.canva.dev/docs/apps/api/latest/design-get-current-page-metadata/)[getDesignColors](https://www.canva.dev/docs/apps/api/latest/design-get-design-colors/)[getDesignMetadata](https://www.canva.dev/docs/apps/api/latest/design-get-design-metadata/)[getDesignTemplateMetadata](https://www.canva.dev/docs/apps/api/latest/design-get-design-template-metadata/)[getDesignToken](https://www.canva.dev/docs/apps/api/latest/design-get-design-token/)[initAppElement](https://www.canva.dev/docs/apps/api/latest/design-init-app-element/)[openDesign](https://www.canva.dev/docs/apps/api/latest/design-open-design/)[overlay.registerOnCanOpen](https://www.canva.dev/docs/apps/api/latest/design-overlay-register-on-can-open/)[publish.launch](https://www.canva.dev/docs/apps/api/latest/design-publish-launch/)[requestApplyPublicTemplate](https://www.canva.dev/docs/apps/api/latest/design-request-apply-public-template/)[requestBrandTemplates](https://www.canva.dev/docs/apps/api/latest/design-request-brand-templates/)[requestDataFieldMatching](https://www.canva.dev/docs/apps/api/latest/design-request-data-field-matching/)[requestExport](https://www.canva.dev/docs/apps/api/latest/design-request-export/)[selection.registerOnChange](https://www.canva.dev/docs/apps/api/latest/design-selection-register-on-change/)[setCurrentPageBackground](https://www.canva.dev/docs/apps/api/latest/design-set-current-page-background/)[setDataFieldLabelVisibility](https://www.canva.dev/docs/apps/api/latest/design-set-data-field-label-visibility/)[ui.startDragToCursor](https://www.canva.dev/docs/apps/api/latest/design-ui-start-drag-to-cursor/)[ui.startDragToPoint](https://www.canva.dev/docs/apps/api/latest/design-ui-start-drag-to-point/)[Changelog](https://www.canva.dev/docs/apps/api/latest/design-changelog/)
 
 Design: Test
 
@@ -47,7 +47,7 @@ Intents: Content
 
 Intents: Data
 
-[prepareDataConnector](https://www.canva.dev/docs/apps/api/latest/intents-data-prepare-data-connector/)
+[prepareDataConnector](https://www.canva.dev/docs/apps/api/latest/intents-data-prepare-data-connector/)[requestDataTable](https://www.canva.dev/docs/apps/api/latest/intents-data-request-data-table/)
 
 Intents: Design
 
@@ -81,95 +81,28 @@ Test
 
 [initTestEnvironment](https://www.canva.dev/docs/apps/api/latest/test-init-test-environment/)
 
-# getDefaultPageDimensions
+# getDesignMetadata
 
-API reference for the getDefaultPageDimensions method.
+API reference for the getDesignMetadata method.
 
 Copy page
 
-This API is deprecated, and is no longer recommended for use, and should be removed from your app.
+Retrieves information about the design.
 
-Gets the default dimensions that a new page will have when it is added to a design. It is possible for a user to resize a page without resizing the entire design, e.g. by clicking "Expand to Whiteboard". However, there will always be a single set of default dimensions for a design that is applied whenever a new page is created.
-
-Returns `undefined` if the design is unbounded (e.g. Whiteboard or Doc).
-
-## Usage
-
-### Get default page dimensions
+## Usage: Get design metadata
     
     
-    import { getDefaultPageDimensions } from "@canva/design";
+    import { getDesignMetadata } from "@canva/design";
     
     
     
     
-    const dimensions = await getDefaultPageDimensions();
+    const metadata = await getDesignMetadata();
     
     
     
     
-    if (dimensions) {
-    
-      // Do something with the dimensions, e.g. `dimensions.width` and `dimensions.height`
-    
-    } else {
-    
-      // This design type does not have fixed dimensions, e.g. Whiteboard or Doc
-    
-    }
-
-TYPESCRIPT
-
-Copy
-
-### Center element using page dimensions
-    
-    
-    import { getDefaultPageDimensions, addElementAtPoint } from "@canva/design";
-    
-    import type { ImageElementAtPoint } from "@canva/design";
-    
-    
-    
-    
-    const dimensions = await getDefaultPageDimensions();
-    
-    
-    
-    
-    if (dimensions) {
-    
-      const elementWidth = 300;
-    
-      const elementHeight = 200;
-    
-    
-    
-    
-      const element: ImageElementAtPoint = {
-    
-        type: 'image',
-    
-        dataUrl: 'data:image/png;base64,...',
-    
-        altText: { text: 'Centered image', decorative: false },
-    
-        top: (dimensions.height - elementHeight) / 2,
-    
-        left: (dimensions.width - elementWidth) / 2,
-    
-        width: elementWidth,
-    
-        height: elementHeight
-    
-      };
-    
-    
-    
-    
-      await addElementAtPoint(element);
-    
-    }
+    const { title, defaultPageDimensions,  pageMetadata, durationInSeconds } = metadata;
 
 TYPESCRIPT
 
@@ -177,16 +110,142 @@ Copy
 
 ## Returns
 
-A `Promise` that resolves with either `undefined` or the following object:
+Expand all
+
+Information about the design. This is a `Promise` that resolves with the following object:
+
+`pageMetadata``Iterable<PageMetadata>`
+
+View type definition
+
+The information associated with each page of the design.
+
+The order of pages is not guaranteed.
+
+AbsolutePageMetadataAbsolutePageMetadata
+
+UnsupportedPageMetadataUnsupportedPageMetadata
+
+Information about a page within a design with fixed or unbounded dimensions.
+
+`type``string`
+
+View type definition
+
+The type of page.
+
+The only valid value is `"absolute"`.
+
+`id``PageId`
+
+OptionalView type definition
+
+Stable identifier for this page within the design.
+
+`dimensions``PageDimensions`
+
+OptionalView type definition
+
+The dimensions of the page, in pixels.
+
+This may be `undefined` because some types of pages don't have dimensions, such as whiteboards.
+
+Properties of **dimensions**
 
 `width``number`
 
 View type definition
 
-A width, in pixels.
+The width of the page, in pixels.
 
 `height``number`
 
 View type definition
 
-A height, in pixels.
+The height of the page, in pixels.
+
+`title``string`
+
+OptionalView type definition
+
+The name of the page.
+
+This is optional and will be empty if the user hasn't set a title.
+
+Pages that do not have fixed or unbounded dimensions currently do not return metadata.
+
+`type``string`
+
+View type definition
+
+The type of page.
+
+The only valid value is `"unsupported"`.
+
+`durationInSeconds``number`
+
+View type definition
+
+The duration of the whole design in seconds.
+
+This is the precise value, which differs from what is displayed in the UI as duration in Canva UI is formatted differently.
+
+`title``string`
+
+OptionalView type definition
+
+The title of the user's design.
+
+This is optional and will be `undefined` if the user hasn't set a title.
+
+`defaultPageDimensions``PageDimensions`
+
+OptionalView type definition
+
+The default dimensions that a new page will have when it is added to a design. It is possible for a user to resize a page without resizing the entire design, e.g. by clicking "Expand to Whiteboard". However, there will always be a single set of default dimensions for a design that is applied whenever a new page is created.
+
+This is optional and will be `undefined` if the design is unbounded (e.g. Whiteboard or Doc).
+
+Properties of **defaultPageDimensions**
+
+`width``number`
+
+View type definition
+
+The width of the page, in pixels.
+
+`height``number`
+
+View type definition
+
+The height of the page, in pixels.
+
+`dataset``DataField[]`
+
+OptionalView type definition
+
+The set of data fields that were tagged for Autofill.
+
+This field might be undefined or empty to represent a design that has no tagged fields.
+
+Properties of **dataset**
+
+`label``string`
+
+View type definition
+
+`type``string`
+
+View type definition
+
+**Available values** :
+
+  * `"image"`
+  * `"text"`
+  * `"chart"`
+
+
+
+## Permissions
+
+To use this method, the `canva:design:content:read` permission must be enabled for the app. To learn more, see [Permissions](https://www.canva.dev/docs/apps/configuring-intents-permissions/).

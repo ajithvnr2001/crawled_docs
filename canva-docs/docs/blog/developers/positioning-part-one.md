@@ -2,7 +2,7 @@
 url: https://www.canva.dev/blog/developers/positioning-part-one/
 title: Deep Diving into Positioning, Part 1 - The Overview - Canva Developers Blog
 method: scrapling+scrapegraph
-fetched_at: 2026-10-27T15:35:53.047260+00:00
+fetched_at: 2026-12-04T18:27:12.303987+00:00
 ---
 
 # Deep Diving into Positioning, Part 1 - The Overview - Canva Developers Blog
@@ -87,13 +87,13 @@ When placing elements in a group, it’s also best to size the group appropriate
 Groups with defined size and positioning properties (`height`, `width`, `top`, and `left`) also require that the box encompassing the group has the same aspect ratio as the elements inside the group. This means you can’t place a square element in a circular hole 😅. For all text element groups, this means you shouldn’t define a height for the group because text elements are auto-sized for height based on the content, width, and font size. You’ll always run into an aspect ratio constraint error when you try to define the height of a group and the group contains only text elements.
     
     
-    addNativeElement({
+    addElementAtPoint({
     
-         type: "GROUP",
+         type: "group",
     
          children: [{
     
-           type: "TEXT",
+           type: "text",
     
            children: ["TITLE,"],
     
@@ -113,7 +113,7 @@ Groups with defined size and positioning properties (`height`, `width`, `top`, a
     
          {
     
-           type: "TEXT",
+           type: "text",
     
            children: ["Subtitle"],
     
@@ -161,17 +161,17 @@ In the coming weeks, as part of this series, we’ll look deeper into placement 
 
 ## More from the Developers Blog
 
-[![](https://www.canva.dev/_next/static/media/thumbnail.58070274.jpg)](https://www.canva.dev/blog/developers/canva-mcp-ga/)
+[![](https://www.canva.dev/_next/static/media/thumbnail.e8448eeb.jpg)](https://www.canva.dev/blog/developers/canva-service-accounts/)
 
-[MCPCanva MCP is now generally available to developersConnect your AI assistant or platform to Canva's design capabilities with self-serve access to the Canva MCP server.](https://www.canva.dev/blog/developers/canva-mcp-ga/)
+[Canva REST APIsCanva service accounts, bring Canva APIs into your productBuild Canva capabilities into your software with service accounts—secure backend access to Canva APIs for automation, assets, and AI-powered workflows.](https://www.canva.dev/blog/developers/canva-service-accounts/)
 
-[Meredith Hassett⁠(opens in a new tab or window)](https://www.linkedin.com/in/meredith-hassett/)Oct 27, 2026
+[Meredith Hassett⁠(opens in a new tab or window)](https://www.linkedin.com/in/meredith-hassett/)Nov 6, 2026
 
-[![](https://www.canva.dev/_next/static/media/thumbnail.4b7da7e8.jpg)](https://www.canva.dev/blog/developers/external-monetization-community-tips/)
+[![](https://www.canva.dev/_next/static/media/thumbnail.d9204a0c.jpg)](https://www.canva.dev/blog/developers/canva-and-coding-agents-platforms/)
 
-[MonetizationExternal monetization for Canva AppsA community member's tips and tricks for monetizing your app](https://www.canva.dev/blog/developers/external-monetization-community-tips/)
+[Connect APIUsing Canva with your coding agentGuidance for using Canva with coding assistants, Dev MCP, remote MCP, and the Connect APIs.](https://www.canva.dev/blog/developers/canva-and-coding-agents-platforms/)
 
-[Meredith Hassett⁠(opens in a new tab or window)](https://www.linkedin.com/in/meredith-hassett/)Jun 4, 2026
+[Meredith Hassett⁠(opens in a new tab or window)](https://www.linkedin.com/in/meredith-hassett/)Jun 9, 2026
 
 [![](https://www.canva.dev/_next/static/media/thumbnail.a4fb80d1.jpg)](https://www.canva.dev/blog/developers/helping-your-users-write-better-prompts/)
 

@@ -2,7 +2,7 @@
 url: https://www.canva.dev/docs/apps/feature-examples/multi-provider-authentication/
 title: Multi-provider authentication - Canva Developers SDK Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-11-17T18:48:13.706899+00:00
+fetched_at: 2026-12-04T18:27:11.388155+00:00
 ---
 
 # Multi-provider authentication - Canva Developers SDK Documentation
@@ -559,6 +559,166 @@ SETUP.mdSETUP.md
     
     
     
+      const renderProviderStatus = (
+    
+        provider: typeof META_PROVIDER | typeof GOOGLE_PROVIDER,
+    
+        providerDisplayName: string,
+    
+        status: ProviderStatus,
+    
+        loading: boolean,
+    
+      ) => {
+    
+        if (status.error) {
+    
+          return (
+    
+            <Rows spacing="1u">
+    
+              <Text tone="critical">Error: {status.error}</Text>
+    
+              <Button
+    
+                variant="primary"
+    
+                onClick={() => authorize(provider)}
+    
+                disabled={loading}
+    
+              >
+    
+                Try again
+    
+              </Button>
+    
+            </Rows>
+    
+          );
+    
+        }
+    
+    
+    
+    
+        if (loading) {
+    
+          return <LoadingIndicator />;
+    
+        }
+    
+    
+    
+    
+        if (status.accessTokenResponse == null) {
+    
+          return (
+    
+            <Rows spacing="2u">
+    
+              <Text>
+    
+                Connect your {providerDisplayName} account to use this provider.
+    
+              </Text>
+    
+              <Button
+    
+                variant="primary"
+    
+                onClick={() => authorize(provider)}
+    
+                disabled={loading}
+    
+              >
+    
+                {`Sign in to ${providerDisplayName}`}
+    
+              </Button>
+    
+            </Rows>
+    
+          );
+    
+        }
+    
+    
+    
+    
+        return (
+    
+          <Rows spacing="2u">
+    
+            <Text>Connected to {providerDisplayName}!</Text>
+    
+            <Columns spacing="1u">
+    
+              <Column>
+    
+                <Button
+    
+                  variant="secondary"
+    
+                  onClick={() => logout(provider)}
+    
+                  disabled={loading}
+    
+                >
+    
+                  Log out
+    
+                </Button>
+    
+              </Column>
+    
+              <Column>
+    
+                <Button
+    
+                  variant="primary"
+    
+                  onClick={() => fetchData(provider)}
+    
+                  disabled={loading}
+    
+                >
+    
+                  Fetch data
+    
+                </Button>
+    
+              </Column>
+    
+            </Columns>
+    
+            {status.responseBody ? (
+    
+              <FormField
+    
+                label="Response"
+    
+                value={JSON.stringify(status.responseBody, null, 2)}
+    
+                control={(props) => (
+    
+                  <MultilineInput {...props} maxRows={5} autoGrow readOnly />
+    
+                )}
+    
+              />
+    
+            ) : null}
+    
+          </Rows>
+    
+        );
+    
+      };
+    
+    
+    
+    
       const renderProviderSection = (
     
         provider: typeof META_PROVIDER | typeof GOOGLE_PROVIDER,
@@ -570,8 +730,6 @@ SETUP.mdSETUP.md
         const status = getStatus(provider);
     
         const loading = status.loading && status.accessTokenResponse === undefined;
-    
-        const isConnected = status.accessTokenResponse != null;
     
     
     
@@ -594,128 +752,7 @@ SETUP.mdSETUP.md
     
               <Title size="small">{providerDisplayName} Provider</Title>
     
-    
-    
-    
-              {status.error ? (
-    
-                <Rows spacing="1u">
-    
-                  <Text tone="critical">Error: {status.error}</Text>
-    
-                  <Button
-    
-                    variant="primary"
-    
-                    onClick={() => authorize(provider)}
-    
-                    disabled={loading}
-    
-                  >
-    
-                    Try again
-    
-                  </Button>
-    
-                </Rows>
-    
-              ) : loading ? (
-    
-                <LoadingIndicator />
-    
-              ) : !isConnected ? (
-    
-                <Rows spacing="2u">
-    
-                  <Text>
-    
-                    Connect your {providerDisplayName} account to use this provider.
-    
-                  </Text>
-    
-                  <Button
-    
-                    variant="primary"
-    
-                    onClick={() => authorize(provider)}
-    
-                    disabled={loading}
-    
-                  >
-    
-                    {`Sign in to ${providerDisplayName}`}
-    
-                  </Button>
-    
-                </Rows>
-    
-              ) : (
-    
-                <Rows spacing="2u">
-    
-                  <Text>Connected to {providerDisplayName}!</Text>
-    
-                  <Columns spacing="1u">
-    
-                    <Column>
-    
-                      <Button
-    
-                        variant="secondary"
-    
-                        onClick={() => logout(provider)}
-    
-                        disabled={loading}
-    
-                      >
-    
-                        Log out
-    
-                      </Button>
-    
-                    </Column>
-    
-                    <Column>
-    
-                      <Button
-    
-                        variant="primary"
-    
-                        onClick={() => fetchData(provider)}
-    
-                        disabled={loading}
-    
-                      >
-    
-                        Fetch data
-    
-                      </Button>
-    
-                    </Column>
-    
-                  </Columns>
-    
-                  {status.responseBody ? (
-    
-                    <FormField
-    
-                      label="Response"
-    
-                      value={JSON.stringify(status.responseBody, null, 2)}
-    
-                      control={(props) => (
-    
-                        <MultilineInput {...props} maxRows={5} autoGrow readOnly />
-    
-                      )}
-    
-                    />
-    
-                  ) : null}
-    
-                </Rows>
-    
-              )}
+              {renderProviderStatus(provider, providerDisplayName, status, loading)}
     
             </Rows>
     

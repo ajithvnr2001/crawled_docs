@@ -2,7 +2,7 @@
 url: https://www.canva.dev/docs/apps/api/v1/design-ui-make-draggable/
 title: ui.makeDraggable - v1 API reference - Canva Developers SDK Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-10-21T13:58:32.126215+00:00
+fetched_at: 2026-12-04T18:27:25.024810+00:00
 ---
 
 # ui.makeDraggable - v1 API reference - Canva Developers SDK Documentation
@@ -37,7 +37,7 @@ Copy page
 
 **This version of the API is deprecated.** This version will soon be unsupported. You should use a stable version of the API in your app.
 
-The `ui.makeDraggable` method has been deprecated. You should instead handle drag and drop events with the [`ui.startDrag`](https://www.canva.dev/docs/apps/api/latest/design-ui-start-drag/) method.
+The `ui.makeDraggable` method has been deprecated. You should instead handle drag and drop events with the [`ui.startDrag`](https://www.canva.dev/docs/apps/api/v1/design-ui-start-drag/) method.
 
 Makes a DOM node draggable. When the user drags and drops the node into their design, a specified type of element — for example, an image — will be added at the drop coordinates.
 
