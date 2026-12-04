@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/v1/hooks/useCopilotChatHeadless_c/
 title: useCopilotChatHeadless_c
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T20:47:41.559374+00:00
+fetched_at: 2026-12-04T04:05:57.600490+00:00
 ---
 
 # useCopilotChatHeadless_c

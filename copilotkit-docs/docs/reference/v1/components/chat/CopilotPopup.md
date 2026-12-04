@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/v1/components/chat/CopilotPopup/
 title: CopilotPopup
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T20:47:42.359952+00:00
+fetched_at: 2026-12-04T04:05:58.917411+00:00
 ---
 
 # CopilotPopup

@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/
 title: CopilotKit: bring your agent into any app
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T20:47:38.310113+00:00
+fetched_at: 2026-12-04T04:05:52.789640+00:00
 ---
 
 # CopilotKit: bring your agent into any app
@@ -35,7 +35,7 @@ Start the quickstart
 
 Copy prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
 
-[](https://docs.copilotkit.ai/whatsapp "WhatsApp")[](https://docs.copilotkit.ai/sms "SMS")[](https://docs.copilotkit.ai/rcs "RCS")[](https://docs.copilotkit.ai/mastra "React")[](https://docs.copilotkit.ai/vue/mastra "Vue")[](https://docs.copilotkit.ai/angular/mastra "Angular")[](https://docs.copilotkit.ai/slack/mastra "Slack")[](https://docs.copilotkit.ai/openai-agents-python "OpenAI Agents SDK")[](https://docs.copilotkit.ai/deepagents "Deep Agents")[![](https://docs.copilotkit.ai/logos/oracle-agent-spec.png)](https://docs.copilotkit.ai/agent-spec "Agent Spec")[![](https://docs.copilotkit.ai/logos/frameworks/mastra.svg)](https://docs.copilotkit.ai/mastra "Mastra")[![](https://docs.copilotkit.ai/logos/frameworks/langgraph.png)](https://docs.copilotkit.ai/langgraph-python "LangGraph \(Python\)")[![](https://docs.copilotkit.ai/logos/frameworks/crewai-crews.png)](https://docs.copilotkit.ai/crewai-crews "CrewAI Flows")[![](https://docs.copilotkit.ai/logos/frameworks/pydantic-ai.svg)](https://docs.copilotkit.ai/pydantic-ai "Pydantic AI")
+[](https://docs.copilotkit.ai/whatsapp "WhatsApp")[](https://docs.copilotkit.ai/sms "SMS")[](https://docs.copilotkit.ai/rcs "RCS")[](https://docs.copilotkit.ai/mastra "React")[](https://docs.copilotkit.ai/vue/mastra "Vue")[](https://docs.copilotkit.ai/angular/mastra "Angular")[](https://docs.copilotkit.ai/slack/mastra "Slack")[](https://docs.copilotkit.ai/openai-agents-python "OpenAI Agents SDK")[](https://docs.copilotkit.ai/deepagents "Deep Agents")[![](https://docs.copilotkit.ai/logos/oracle-agent-spec.png)](https://docs.copilotkit.ai/agent-spec "Agent Spec")[![](https://docs.copilotkit.ai/logos/frameworks/mastra.svg)](https://docs.copilotkit.ai/mastra "Mastra")[![](https://docs.copilotkit.ai/logos/frameworks/langgraph.png)](https://docs.copilotkit.ai/langgraph-python "LangChain \(Python\)")[![](https://docs.copilotkit.ai/logos/frameworks/crewai-crews.png)](https://docs.copilotkit.ai/crewai-crews "CrewAI Flows")[![](https://docs.copilotkit.ai/logos/frameworks/pydantic-ai.svg)](https://docs.copilotkit.ai/pydantic-ai "Pydantic AI")
 
 ## Guides
 
@@ -51,11 +51,11 @@ Copy prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://
 
 ![](https://docs.copilotkit.ai/logos/frameworks/langgraph.png)
 
-LangGraph
+LangChain
 
-LangChain's low-level orchestration framework for stateful agents.
+LangChain's agent framework, built on the LangGraph runtime.
 
-PythonTypeScriptFastAPI
+PythonJavaScriptFastAPI
 
 [![](https://docs.copilotkit.ai/logos/frameworks/crewai-crews.png)CrewAI FlowsStructured, event-driven workflows that chain together Crews and tasks.](https://docs.copilotkit.ai/crewai-crews/quickstart)[![](https://docs.copilotkit.ai/logos/frameworks/pydantic-ai.svg)Pydantic AIA type-safe Python framework for building agents and LLM applications.](https://docs.copilotkit.ai/pydantic-ai/quickstart)[![](https://docs.copilotkit.ai/logos/frameworks/google-adk.png)Agent Development Kit (ADK)Google's open-source framework to build, debug, and deploy AI agents.](https://docs.copilotkit.ai/google-adk/quickstart)[![](https://docs.copilotkit.ai/logos/frameworks/llamaindex.png)LlamaIndexA Python toolkit for building LLM-powered agents over your data.](https://docs.copilotkit.ai/llamaindex/quickstart)[![](https://docs.copilotkit.ai/logos/frameworks/agno.png)AgnoThe self-improving agent platform.](https://docs.copilotkit.ai/agno/quickstart)[![](https://docs.copilotkit.ai/logos/frameworks/ag2-light.svg)![](https://docs.copilotkit.ai/logos/frameworks/ag2-dark.svg)AG2An open-source multi-agent framework, formerly AutoGen.](https://docs.copilotkit.ai/ag2/quickstart)
 

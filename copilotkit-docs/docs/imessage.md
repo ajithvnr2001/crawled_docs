@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/imessage/
 title: Bring your AI agent to iMessage (early access) | CopilotKit
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T20:47:38.678351+00:00
+fetched_at: 2026-12-04T04:05:53.141591+00:00
 ---
 
 # Bring your AI agent to iMessage (early access) | CopilotKit
@@ -136,7 +136,7 @@ And much more: every feature of [CopilotKit](https://docs.copilotkit.ai/) and [C
 Keep the agent you already built. CopilotKit connects to it over [AG-UI](https://docs.copilotkit.ai/ag-ui), on any of these frameworks or your own.
 
   * [![](https://docs.copilotkit.ai/logos/frameworks/mastra.svg)Mastra](https://docs.copilotkit.ai/mastra)
-  * [![](https://docs.copilotkit.ai/logos/frameworks/langgraph.png)LangGraph](https://docs.copilotkit.ai/langgraph-python)
+  * [![](https://docs.copilotkit.ai/logos/frameworks/langgraph.png)LangChain](https://docs.copilotkit.ai/langgraph-python)
   * [![](https://docs.copilotkit.ai/logos/frameworks/crewai-crews.png)CrewAI](https://docs.copilotkit.ai/crewai-crews)
   * [![](https://docs.copilotkit.ai/logos/frameworks/pydantic-ai.svg)Pydantic AI](https://docs.copilotkit.ai/pydantic-ai)
   * [![](https://docs.copilotkit.ai/logos/frameworks/google-adk.png)ADK](https://docs.copilotkit.ai/google-adk)

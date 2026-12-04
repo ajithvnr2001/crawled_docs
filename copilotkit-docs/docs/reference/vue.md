@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/vue/
 title: Vue
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T20:47:40.634401+00:00
+fetched_at: 2026-12-04T04:05:55.953692+00:00
 ---
 
 # Vue

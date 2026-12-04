@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/react-native/components/CopilotSidebar/
 title: CopilotSidebar
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T20:47:44.153422+00:00
+fetched_at: 2026-12-04T04:06:02.705939+00:00
 ---
 
 # CopilotSidebar

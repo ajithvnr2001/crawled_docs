@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/v1/hooks/useCoAgentStateRender/
 title: useCoAgentStateRender
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T20:47:41.617445+00:00
+fetched_at: 2026-12-04T04:05:58.969779+00:00
 ---
 
 # useCoAgentStateRender

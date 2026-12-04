@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/react-native/hooks/useHumanInTheLoop/
 title: useHumanInTheLoop
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T20:47:43.594200+00:00
+fetched_at: 2026-12-04T04:06:01.598953+00:00
 ---
 
 # useHumanInTheLoop

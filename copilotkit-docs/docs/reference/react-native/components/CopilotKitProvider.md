@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/react-native/components/CopilotKitProvider/
 title: CopilotKitProvider
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T20:47:44.735532+00:00
+fetched_at: 2026-12-04T04:06:02.866243+00:00
 ---
 
 # CopilotKitProvider

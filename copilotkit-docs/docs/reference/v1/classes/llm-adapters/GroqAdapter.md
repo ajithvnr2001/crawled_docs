@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/v1/classes/llm-adapters/GroqAdapter/
 title: GroqAdapter
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T20:47:42.881901+00:00
+fetched_at: 2026-12-04T04:05:59.981237+00:00
 ---
 
 # GroqAdapter

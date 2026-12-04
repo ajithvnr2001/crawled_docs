@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/vue/components/CopilotKitProvider/
 title: CopilotKitProvider
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T20:47:39.978636+00:00
+fetched_at: 2026-12-04T04:05:55.462727+00:00
 ---
 
 # CopilotKitProvider
@@ -94,6 +94,8 @@ Type
 `frontendTools?`VueFrontendTool[]
 
 `humanInTheLoop?`VueHumanInTheLoop[]
+
+`defaultWebMCPTools?`boolean
 
 `openGenerativeUI?`{ sandboxFunctions?: SandboxFunction[]; designSkill?: string }
 
