@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cf/agents/
 title: Use cf with coding agents \u00b7 Cloudflare CLI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:48.790590+00:00
+fetched_at: 2026-12-05T10:23:41.747141+00:00
 ---
 
 # Use cf with coding agents · Cloudflare CLI docs
@@ -17,7 +17,7 @@ fetched_at: 2026-12-01T18:53:48.790590+00:00
 
 # Use cf with coding agents
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSet up cf for your agentHelp your agent find commandsFind Cloudflare documentationSend agent feedbackRead command output Paginate list resultsRun commands safelyControl usage costsWork in Wrangler projectsAuthenticate unattended agentsInspect local resourcesRelated resources
 
@@ -207,7 +207,7 @@ The following example captures `stdout` and `stderr` separately and paginates `c
 
   * **Preview changes.** Add `--dry-run` to print the request as JSON without sending it. Dry runs need no credentials.
   * **Check for aborted deletes.** In a non-interactive session, a destructive command without `--force` prints `Aborted.` to standard error, makes no change, and exits with status `1`.
-  * **Review`--force` before you allow it.** On some commands, `--force` is also an API parameter. For example, `cf workers delete --force` also deletes a Worker that other Workers still reference.
+  * **Review the Worker delete flags.** For `cf workers delete`, `--force` only skips the confirmation prompt. `--delete-with-references` allows deletion even when other Workers still reference the target Worker. To delete a referenced Worker, pass `--delete-with-references` and confirm when prompted. In a non-interactive session, pass both flags instead.
   * **Use local data where supported.** `--local` works only for a few resources that local development provides, mainly KV keys, D1 databases through `cf d1 raw`, `cf d1 migrations list`, and `cf d1 migrations apply`, and R2 objects. Commands without a local equivalent, including `cf d1 query`, return an error instead of calling the Cloudflare API.
 
 

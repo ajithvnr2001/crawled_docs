@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/network-quality/get-started/
 title: Get started \u00b7 Cloudflare Network Quality docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:36.890589+00:00
+fetched_at: 2026-12-05T10:23:42.176168+00:00
 ---
 
 # Get started · Cloudflare Network Quality docs
@@ -17,7 +17,7 @@ fetched_at: 2026-12-01T18:53:36.890589+00:00
 
 # Get started
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Turn on Network Quality2\. Create an API token3\. Request authorization tokens from your service4\. Send the token with measurement requestsNext steps
 
@@ -67,7 +67,7 @@ To turn off Network Quality later, use the **Network Quality API** toggle at the
 
 You need the **Network Quality Edit** permission to change this setting.
 
-Send a `PUT` request to the Network Quality settings endpoint:
+Send a `PUT` request to the [Network Quality settings endpoint](https://developers.cloudflare.com/api/resources/network_quality/subresources/settings/methods/update/):
     
     
     curl --request PUT \
@@ -119,7 +119,7 @@ Your service requests an authorization token from Cloudflare when a client is ab
 
 
 
-To request a token, send a `POST` request to the token endpoint:
+To request a token, send a `POST` request to the [token endpoint](https://developers.cloudflare.com/api/resources/network_quality/subresources/tokens/methods/create/):
     
     
     curl --request POST \
@@ -172,7 +172,7 @@ For setup, select the following options:
            "name": "my-token-server",
            "main": "src/index.ts",
            // Set this to today's date
-           "compatibility_date": "2026-12-01",
+           "compatibility_date": "2026-12-05",
            "vars": {
              "ACCOUNT_ID": "<ACCOUNT_ID>"
            }
@@ -181,7 +181,7 @@ For setup, select the following options:
          name = "my-token-server"
          main = "src/index.ts"
          # Set this to today's date
-         compatibility_date = "2026-12-01"
+         compatibility_date = "2026-12-05"
          
          [vars]
          ACCOUNT_ID = "<ACCOUNT_ID>"

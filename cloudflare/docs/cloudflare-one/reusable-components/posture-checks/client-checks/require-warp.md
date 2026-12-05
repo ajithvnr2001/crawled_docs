@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/require-warp/
 title: Require WARP \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-29T08:14:01.863666+00:00
+fetched_at: 2026-12-05T10:23:40.526154+00:00
 ---
 
 # Require WARP · Cloudflare One docs
@@ -22,7 +22,7 @@ Reusable components[Posture checks](https://developers.cloudflare.com/cloudflare
 
 # Require WARP
 
-Last updated Oct 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCheck result per client modePrerequisites1\. Enable the WARP check2\. Add the check to an Access policy
 
@@ -53,7 +53,7 @@ Posture only mode | ❌ Fail | The client is enrolled and collects posture data,
 
 ## 1\. Enable the WARP check
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Traffic settings**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Traffic settings**.
   2. Ensure that _Allow Secure Web Gateway to proxy traffic_ * is enabled.
   3. Go to **Reusable components** > **Posture checks**.
   4. In **Cloudflare One Client checks** , select **Add a check**.

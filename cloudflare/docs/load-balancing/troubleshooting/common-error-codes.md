@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/load-balancing/troubleshooting/common-error-codes/
 title: Common error codes \u00b7 Cloudflare Load Balancing docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T00:04:56.917487+00:00
+fetched_at: 2026-12-05T10:23:28.813853+00:00
 ---
 
 # Common error codes · Cloudflare Load Balancing docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-03T00:04:56.917487+00:00
 
 # Common error codes
 
-Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewTCP connection failed Cause SolutionHTTP timeout occurred Cause SolutionResponse code mismatch error Cause Solution Alternate cause SolutionResponse body mismatch error Cause SolutionTLS untrusted certificate error Cause SolutionTLS name mismatch error Cause SolutionTLS protocol error Cause SolutionTLS unrecognized name error Cause SolutionNo route to host error Cause SolutionExceeded quota error Cause SolutionTCP Timeout Cause SolutionTLS Handshake Failure Cause SolutionNetwork Unreachable Cause SolutionHTTP Invalid Response Cause SolutionDNS Unknown Host Cause SolutionConnection Reset by Peer Cause SolutionMonitor Config Error Cause SolutionDNS Internal Cause SolutionLoad Balancing Not Enabled Cause SolutionValidation failed error Cause SolutionObject referenced by other objects Cause SolutionOther Failure Cause Solution
 
@@ -302,13 +302,31 @@ Cloudflare now restricts configured [endpoint host headers](https://developers.c
 
 ### Cause
 
-You will receive this error when you attempt to delete a pool that is referenced by a load balancer [geo steering](https://developers.cloudflare.com/load-balancing/understand-basics/traffic-steering/steering-policies/geo-steering/) region, or by a [pool set](https://developers.cloudflare.com/load-balancing/understand-basics/traffic-steering/pool-sets/).
+You will receive this error when you attempt to delete a pool that is still referenced by a load balancer. References can exist in the following locations:
+
+  * **Standard load balancer fields** : the pool appears in `default_pools` or `fallback_pool` on any load balancer.
+  * **Geo steering** : the pool is assigned to a geographic region (`country_pools`, `region_pools`, or `pop_pools`) in the load balancer's [geo steering](https://developers.cloudflare.com/load-balancing/understand-basics/traffic-steering/steering-policies/geo-steering/) configuration.
+  * **Pool set** : the pool is a member of a [pool set](https://developers.cloudflare.com/load-balancing/understand-basics/traffic-steering/pool-sets/), including disabled pool sets.
+  * **Custom rule override** : the pool is referenced in a custom rule's `overrides.default_pools`, `overrides.pools`, `overrides.fallback_pool`, `overrides.pool_weights`, or `overrides.random_steering.pool_weights` field. This applies to disabled rules as well as enabled ones.
+
+
 
 ### Solution
 
-For a geo steering reference, remove the pool from the load balancer's geo steering configuration. If your load balancer no longer uses geo steering, you will need to [re-enable geo steering](https://developers.cloudflare.com/load-balancing/understand-basics/traffic-steering/steering-policies/geo-steering/) and then remove the pool.
+To identify all references to a pool before attempting deletion, use the pool references endpoint:
+    
+    
+    GET /accounts/{account_id}/load_balancers/pools/{pool_id}/references
 
-For a pool set reference, remove the pool from every pool set that references it, including any `overrides.pool_weights` and `overrides.fallback_pool` entries.
+This returns the enabled load balancers that reference the pool. Inspect each returned load balancer's configuration, including disabled rules and pool sets, to locate and remove the reference.
+
+Once you have identified the references, clear them as follows:
+
+  * **Geo steering region** : remove the pool from the load balancer's geo steering configuration. If your load balancer no longer uses geo steering, you will need to [re-enable geo steering](https://developers.cloudflare.com/load-balancing/understand-basics/traffic-steering/steering-policies/geo-steering/) and then remove the pool.
+  * **Pool set** : remove the pool from every pool set that references it, including disabled pool sets. For each pool set entry, check and clear `overrides.pools`, `overrides.pool_weights`, and `overrides.fallback_pool`.
+  * **Custom rule override** : edit the rule (re-enable it temporarily if needed), remove the pool from the override field (`overrides.default_pools`, `overrides.pools`, `overrides.fallback_pool`, `overrides.pool_weights`, or `overrides.random_steering.pool_weights`), and save.
+
+
 
 * * *
 

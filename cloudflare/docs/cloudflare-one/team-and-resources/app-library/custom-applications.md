@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/team-and-resources/app-library/custom-applications/
 title: Custom applications \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-30T08:19:28.184336+00:00
+fetched_at: 2026-12-05T10:23:39.798431+00:00
 ---
 
 # Custom applications · Cloudflare One docs
@@ -22,7 +22,7 @@ Team and resources
 
 # Custom applications
 
-Last updated Oct 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCreate a custom applicationEdit a custom applicationUse a custom application in GatewayDelete a custom applicationRequired API token permissionsCustom application limits
 
@@ -63,7 +63,7 @@ You can also [change the application's review status](https://developers.cloudfl
 
 ## Use a custom application in Gateway
 
-  1. In **Traffic policies** , create or edit a DNS, HTTP, or network policy.
+  1. In **Traffic controls** , create or edit a DNS, HTTP, or network policy.
   2. For the traffic condition, select **Application** and choose the custom application by name. You can select custom and Cloudflare-managed applications in the same condition.
   3. Choose the policy action and save the policy.
 

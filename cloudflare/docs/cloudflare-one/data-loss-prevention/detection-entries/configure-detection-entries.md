@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/detection-entries/configure-detection-entries/
 title: Configure detection entries \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-16T06:38:32.974323+00:00
+fetched_at: 2026-12-05T10:23:31.337254+00:00
 ---
 
 # Configure detection entries · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-16T06:38:32.974323+00:00
 
 # Configure detection entries
 
-Last updated Oct 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewManage detection entriesTest a detection entryPredefined detection entriesPattern entries Create a pattern entryExact Data Match datasets Prepare Exact Data Match datasets Upload a new Exact Data Match dataset Manage existing Exact Data Match datasetsCustom Wordlist datasets Prepare Custom Wordlist datasets Upload a new Custom Wordlist dataset Manage existing Custom Wordlist datasetsDocument entries Prepare document entries Upload a new document entry Manage existing document entriesAI prompt topics
 
@@ -80,6 +80,8 @@ DLP does not support regular expressions with `+` or `*` operators because they 
 
 
 
+Use `cf zero-trust dlp patterns validate` to check a regex against the CLI validator, then `cf zero-trust dlp entries create` to create a custom detection entry. Validation does not waive the DLP pattern limits described above: keep patterns bounded and avoid `+` and `*`. See the [DLP CLI commands reference](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/cli-commands/#detection-entries-and-patterns) for supported fields and flags.
+
 To use a pattern entry, add it as an existing entry to one or more [custom DLP profiles](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-profiles/#build-a-custom-profile).
 
 To apply organization-specific checks to pattern matches, refer to [Validate data loss prevention matches with Cloudflare Workers](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/detection-entries/custom-validation-workers/).
@@ -118,6 +120,8 @@ To select which Exact Data Match columns to use, you will need to reupload any E
 
 
 
+The CLI supports dataset creation and upload workflows with `cf zero-trust dlp datasets`. In the CLI version covered by the command reference, `datasets prepare-upload` is documented for single-column Exact Data Match datasets and Custom Wordlists. This does not document the multi-column EDM column-selection flow described here; use the dashboard for that workflow. Check `--help` for the required file and upload arguments. See [DLP CLI commands](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/cli-commands/#datasets-and-document-fingerprints).
+
 DLP will encrypt your dataset and save its hash.
 
 The dataset will appear in the list with an **Uploading** status. Once the upload is complete, the status will change to **Complete**. You can then add the dataset as an existing entry to one or more [custom DLP profiles](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-profiles/#build-a-custom-profile).
@@ -133,6 +137,8 @@ Uploaded Exact Data Match datasets are read-only. To update a dataset, you must 
   5. Select **Save dataset**.
 
 
+
+Use `cf zero-trust dlp datasets prepare-upload` and `cf zero-trust dlp datasets upload` to upload a new dataset version. The command reference documents this flow for single-column EDM and Custom Wordlists; for multi-column EDM updates, use the dashboard unless the help for your installed CLI version documents an equivalent flow. Confirm the expected file format and arguments with `--help`; see [DLP CLI commands](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/cli-commands/#datasets-and-document-fingerprints).
 
 Your new dataset will replace the original dataset.
 
@@ -162,6 +168,8 @@ Column title cells may result in false positives in Custom Wordlist datasets and
 
 
 
+Use `cf zero-trust dlp datasets create` to create a dataset and the dataset upload commands to add its content. Confirm whether the current CLI schema exposes the wordlist options you need by checking `--help`; see [DLP CLI commands](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/cli-commands/#datasets-and-document-fingerprints).
+
 DLP will save your dataset in cleartext.
 
 The dataset will appear in the list with an **Uploading** status. Once the upload is complete, the status will change to **Complete**. You can then add the dataset as an existing entry to one or more [custom DLP profiles](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-profiles/#build-a-custom-profile).
@@ -176,6 +184,8 @@ Uploaded Custom Wordlist datasets are read-only. To update a dataset, you must u
   4. Select **Save dataset**.
 
 
+
+Use `cf zero-trust dlp datasets prepare-upload` and `cf zero-trust dlp datasets upload` to upload a new dataset version. Check the subcommand help for the required file arguments and upload flow.
 
 Your new dataset will replace the original dataset.
 
@@ -200,6 +210,8 @@ DLP supports documents in `.docx` and `.txt` format. Documents must be under 10 
 
 
 
+Use the `cf zero-trust dlp document-fingerprints` commands to manage document fingerprints. Check the command's `--help` output for supported upload options and limits; see [DLP CLI commands](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/cli-commands/#datasets-and-document-fingerprints).
+
 The document will appear in the list with a **Pending** status. Once the upload is complete, the status will change to **Complete**. If you created a document entry with Terraform, the status will be **No file** until you upload a file.
 
 To use your uploaded document fingerprint, add it as an existing entry to one or more [custom DLP profiles](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-profiles/#build-a-custom-profile).
@@ -215,6 +227,8 @@ Uploaded document entries are read-only. To update a document entry, you must up
   5. Select **Save**.
 
 
+
+The CLI includes document-fingerprint management commands. Review `cf zero-trust dlp document-fingerprints --help` for update/upload support before using it to replace a document; see [DLP CLI commands](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/cli-commands/#datasets-and-document-fingerprints).
 
 Your new document entry will replace the original document entry. If your file upload fails, DLP will still use the original document fingerprint to scan traffic until you delete the entry.
 

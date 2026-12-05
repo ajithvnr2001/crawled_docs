@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/file-sandboxing/
 title: File sandboxing \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:46:34.066325+00:00
+fetched_at: 2026-12-05T10:23:38.167027+00:00
 ---
 
 # File sandboxing · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-13T08:46:34.066325+00:00
 
 # File sandboxing
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewGet startedCreate test policySandbox environmentCompatibility Supported file types Non-scannable files
 
@@ -68,7 +68,7 @@ Gateway will log any file sandbox decisions in your [HTTP logs](https://develope
 
 To begin quarantining downloaded files, turn on file sandboxing:
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Traffic settings**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Traffic settings**.
   2. In **Policy settings** , turn on **Open previously unseen files in a sandbox environment**.
   3. (Optional) To block requests containing non-scannable files, select **Block requests for files that cannot be scanned**.
 
@@ -80,7 +80,7 @@ You can now create [Quarantine HTTP policies](https://developers.cloudflare.com/
 
 To test if file sandboxing is working, you can create a Quarantine policy that matches the [Cloudflare Sandbox Test ↗︎](https://sandbox.cloudflaredemos.com/):
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Firewall policies** > **HTTP**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Firewall policies** > **HTTP**.
 
   2. Select **Add a policy**.
 

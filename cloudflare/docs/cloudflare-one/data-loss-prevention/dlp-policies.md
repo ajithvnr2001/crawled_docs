@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-policies/
 title: Scan HTTP traffic \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-16T06:38:32.560800+00:00
+fetched_at: 2026-12-05T10:23:31.226328+00:00
 ---
 
 # Scan HTTP traffic · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-16T06:38:32.560800+00:00
 
 # Scan HTTP traffic
 
-Last updated Oct 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Configure a DLP profile2\. Create a DLP policy DLP with the Forward action 3\. Test DLP policy4\. View DLP logs Report false positives
 
@@ -46,7 +46,7 @@ A DLP profile defines the sensitive data patterns you want to detect — for exa
 
 DLP Profiles may be used alongside other Cloudflare One rules in a [Gateway HTTP policy](https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/). To start logging or blocking traffic, create a policy for DLP:
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Firewall policies**. Select **HTTP**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Firewall policies**. Select **HTTP**.
 
   2. Select **Add a policy**.
 
@@ -62,6 +62,8 @@ Application | not in | _Workday_ |  |
 
 
 
+
+The Cloudflare CLI exposes Gateway rule creation through `cf zero-trust gateway rules create`. Use the [Gateway rules command reference](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/cli-commands/#gateway-http-policies) to review available flags. The exact DLP Profile selector expression and live behavior still require verification in a test account before using a CLI-created rule in production.
 
 Gateway now applies the configured action when traffic matches the complete HTTP policy.
 
@@ -83,6 +85,8 @@ You can test your DLP policy on any device connected to your [Zero Trust organiz
 
 
 
+The DLP CLI namespace does not provide a command to send test traffic through Gateway or inspect a DLP policy decision. Use the dashboard test procedure and then review the resulting DLP logs.
+
 The request will be allowed or blocked according to your DLP policies. If the data matches a DLP policy, you will see the request in your DLP logs.
 
 Different sites will send requests in different ways. For example, some sites will split a file upload into multiple requests. Therefore, even if the policy works on `dlptest.com`, it is not guaranteed to work the same way on another site or application.
@@ -99,6 +103,8 @@ If the request is not blocked as expected, use [Test scan](https://developers.cl
 
 
 
+The DLP CLI namespace does not expose a command for the Gateway HTTP request logs described here. Use the dashboard procedure to review matching events.
+
 You can expand an individual row to view details about the request. By default, logs show that a match occurred but do not include the actual matched content. To see the data that triggered the DLP policy, [configure logging options](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-policies/logging-options/).
 
 ### Report false positives
@@ -111,9 +117,11 @@ If DLP flags a request that does not actually contain sensitive data (a false po
 
 
 
+Reporting a false positive from a DLP log is a dashboard workflow; no equivalent command was found in the DLP CLI namespace.
+
 Cloudflare will not respond directly to your report, but reporting false positives helps us improve our products. If you require technical assistance, reach out to [support ↗︎](https://dash.cloudflare.com/?to=/:account/support).
 
-[PreviousPassive Detection](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/passive-detection/)[NextCommon policies](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-policies/common-policies/)
+[PreviousDLP settings](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-settings/)[NextCommon policies](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-policies/common-policies/)
 
 Was this helpful?
 

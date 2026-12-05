@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/fundamentals/user-profiles/account-recovery/
 title: Account recovery \u00b7 Cloudflare Fundamentals docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:11:28.014015+00:00
+fetched_at: 2026-12-05T10:23:42.412115+00:00
 ---
 
 # Account recovery · Cloudflare Fundamentals docs
@@ -18,37 +18,100 @@ fetched_at: 2026-10-08T07:11:28.014015+00:00
 
 # Account recovery
 
-Last updated Apr 20, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/fundamentals/user-profiles/account-recovery/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-If you do not have access to your 2FA account or backup codes and cannot currently generate a 2FA code, use a verified device that you have logged in from before to request a temporary access code.
+OverviewRecover with device-cookie verificationRecover with email and billing verification Wait for recovery to complete Troubleshoot verificationAfter recovery
 
-  1. Log into the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/login).
+If you lose access to your two-factor authentication (2FA) device, first try another configured method or a [backup code](https://developers.cloudflare.com/fundamentals/user-profiles/2fa/#use-a-backup-code). If neither is available, recover your user profile through device-cookie verification or email and billing verification.
 
-[ Go to **Account home** ↗ ](https://dash.cloudflare.com/?to=/:account/home)
-  2. On the **Two-Factor Authentication** page, select **Try recovery** on **Lost all 2FA devices and backup codes?**.
+Both methods require access to your sign-in email. If you cannot receive email there, use [login help ↗︎](https://dash.cloudflare.com/login-help).
+
+## Recover with device-cookie verification
+
+Use a device and browser that you previously used to sign in to Cloudflare. Cloudflare uses browser cookies to recognize the device.
+
+  1. On the **Cloudflare login** page, enter your sign-in email and password.
+
+[ Go to **Cloudflare login** ↗ ](https://dash.cloudflare.com/login)
+  2. On the **Two-Factor Authentication** page, select **Try recovery** under **Lost all 2FA devices and backup codes?**.
 
   3. Select **Begin recovery**.
 
-  4. An access code will be sent to the email address associated with your Cloudflare account.
+  4. Enter the temporary access code sent to your sign-in email and select **Verify email**.
 
-  5. Enter the temporary access code into the Cloudflare Dashboard and select **Verify email**.
-
-  6. Select **Verify device**. This checks whether you are using a device that has previously logged into your account.
+  5. Select **Verify device**.
 
 
 
 
-If you see **Device verified** , you will receive an email within 3-5 days with instructions to regain access to your account. It is important to note this process cannot be expedited, so you will need to wait until that email arrives before you can proceed.
+Review time
 
-If you see **Device verification failed** , you may be able to try again considering the following:
+If you see **Device verified** , Cloudflare emails instructions to regain access within three to five days. This review cannot be expedited.
 
-  * If you clear your cookies often or are logging in from a different IP address, you have wiped Cloudflare's memory of your device and will need to use a different device to verify.
-  * Your browser may be set to clear cookies on exit or after browser or OS upgrades. This interferes with the device verification process.
-  * You may be using anti-malware or other software that automatically clears your browser cookies and makes your device unregognizable by Cloudflare's Dashboard.
+If you see **Device verification failed** , try another previously used device or browser. A different IP address or cleared cookies can prevent recognition. Browsers, operating system updates, and anti-malware software may clear cookies automatically.
+
+If Cloudflare still cannot verify your device, select **Request manual verification** on the **Device verification failed** page.
+
+## Recover with email and billing verification
+
+This method requires a sign-in email already verified in Cloudflare and a successful card or PayPal payment on your personal account. You do not need a recognized device.
+
+Billing eligibility
+
+You cannot use billing details from another account you joined, even with administrative or billing permissions. A paid plan is not required, but a saved payment method without a successful payment is insufficient.
+
+If Cloudflare directs you to your account team, contact that team to continue recovery.
+
+  1. In the **Recovery center** , select **I have lost access to my 2FA device**.
+
+[ Go to **Recovery center** ↗ ](https://dash.cloudflare.com/account-recovery)
+  2. Enter your sign-in email, complete the security check, and select **Continue**.
+
+  3. Check your inbox for the recovery email. Open its link or enter the verification code, then select **Verify code**.
+
+  4. If billing verification is available, enter the details of your most recent successful payment and select **Confirm details**.
 
 
 
-If you are still unable to verify your device, follow the instructions to _Request manual verification_ on the **Device verification failed** page.
+
+Enter these details for your most recent successful payment:
+
+Field | What to enter  
+---|---  
+Most recent charge amount | The exact amount, in your billing currency.  
+Most recent charge date | The charge date in UTC, which may differ from the invoice issue date or your bank's posting date.  
+Card details | The last four digits and expiration date of the card used for that payment.  
+PayPal details | The PayPal payer email used for that payment.  
+  
+Use the payment method used for that charge, even if you have since replaced it. Cloudflare does not make a new verification charge.
+
+### Wait for recovery to complete
+
+After verification, Cloudflare schedules removal of your old 2FA methods. The default wait is 24 hours; your confirmation email includes the schedule. The old methods remain active until removal completes.
+
+Wait for the completion email before signing in. Delivery or processing delays can extend the wait.
+
+Unexpected recovery request
+
+If you did not request recovery, use the cancellation link in the email. You do not need to sign in to cancel a pending request.
+
+### Troubleshoot verification
+
+  * **No email:** Check your spam folder and sign-in address. For an existing request, use the original recovery email.
+  * **Expired code:** Request a new code from the verification screen. Resending replaces the previous code.
+  * **Billing mismatch:** Check the payment details before retrying. The form shows remaining attempts; too many failures temporarily block new recovery requests.
+
+
+
+If recovery is unavailable or needs review, follow the instructions shown or use [login help ↗︎](https://dash.cloudflare.com/login-help).
+
+## After recovery
+
+Review your [2FA settings](https://developers.cloudflare.com/fundamentals/user-profiles/2fa/) and [generate and save backup codes](https://developers.cloudflare.com/fundamentals/user-profiles/2fa/#regenerate-backup-codes).
+
+Billing recovery preserves existing email authentication and may enroll eligible profiles in email authentication. It does not reset your password or change your sign-in email.
+
+For a forgotten password or sign-in email, use the [Recovery center ↗︎](https://dash.cloudflare.com/account-recovery).
 
 [PreviousProfile settings](https://developers.cloudflare.com/fundamentals/user-profiles/customize-account/)[NextDelete your Cloudflare account](https://developers.cloudflare.com/fundamentals/user-profiles/delete-account/)
 

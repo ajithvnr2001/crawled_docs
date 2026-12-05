@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/load-balancing/additional-options/load-balancing-rules/reference/
 title: Supported fields and operators \u00b7 Cloudflare Load Balancing docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:03.792630+00:00
+fetched_at: 2026-12-05T10:23:28.970975+00:00
 ---
 
 # Supported fields and operators · Cloudflare Load Balancing docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:12:03.792630+00:00
 
 # Supported fields and operators
 
-Last updated Apr 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/load-balancing/additional-options/load-balancing-rules/reference/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewExpression Builder field setsFields supported regardless of proxyProxied-only fieldsUnproxied-only fieldsOperators and grouping symbols
 
@@ -76,7 +76,7 @@ Field| Name in Expression Builder| Description
 `session=8521F670545D7865F79C3D7BEDC29CCE;-background=light`  
 [`http.host`](https://developers.cloudflare.com/ruleset-engine/rules-language/fields/reference/http.host/)  
 `String`| ([Manual entry only](https://developers.cloudflare.com/load-balancing/additional-options/load-balancing-rules/expressions/#expression-editor))| Represents the hostname used in the full request URI.Example value:   
-`[www.example.org ↗︎](http://www.example.org)`  
+`[www.example.org ↗︎](http://www.example.org)`This field matches the value of the `Host` header only — it does not include the request path or query string. To match the URI path, use `http.request.uri.path` instead. If an `http.host` condition is not matching as expected, verify that the value does not include a port suffix and that the load balancer is in proxied mode — DNS-only load balancers support a reduced set of expression fields.  
 [`http.referer`](https://developers.cloudflare.com/ruleset-engine/rules-language/fields/reference/http.referer/)  
 `String`| ([Manual entry only](https://developers.cloudflare.com/load-balancing/additional-options/load-balancing-rules/expressions/#expression-editor))| Represents the HTTP Referer request header, which contains the address of the web page that linked to the currently requested page.Example value:   
 `Referer: htt­ps://developer.example.org/en-US/docs/Web/JavaScript`  

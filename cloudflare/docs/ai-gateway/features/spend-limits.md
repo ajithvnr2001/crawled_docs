@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/features/spend-limits/
 title: Spend limits \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T09:55:29.847736+00:00
+fetched_at: 2026-12-05T10:23:29.851787+00:00
 ---
 
 # Spend limits · Cloudflare AI Gateway docs
@@ -18,9 +18,13 @@ fetched_at: 2026-11-18T09:55:29.847736+00:00
 
 # Spend limits
 
-Last updated Nov 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow it worksScoping with dimensions Dimension examplesConfigure spend limits Set spend limits by userBehavior when a limit is reachedMonitoring spendLimitations
+
+Deprecated
+
+Spend limits are deprecated. [Policies](https://developers.cloudflare.com/ai-gateway/features/policies/) replace spend limits, and existing spend limit rules continue to work until you migrate. Policies support the same metadata-based budgets, and can also use the verified identity of the caller and block or allow access to models. To move your rules, refer to [Migrate from spend limits](https://developers.cloudflare.com/ai-gateway/features/policies/#migrate-from-spend-limits).
 
 Spend limits let you set cost-based budgets on your AI Gateway. When cumulative spend reaches the limit within a time window, AI Gateway blocks further requests with a `429` response until the window resets.
 
@@ -125,7 +129,7 @@ You can track spend on the [Analytics dashboard](https://developers.cloudflare.c
 
 
 
-[PreviousCaching](https://developers.cloudflare.com/ai-gateway/features/caching/)[NextRate limiting](https://developers.cloudflare.com/ai-gateway/features/rate-limiting/)
+[PreviousPolicies](https://developers.cloudflare.com/ai-gateway/features/policies/)[NextRate limiting](https://developers.cloudflare.com/ai-gateway/features/rate-limiting/)
 
 Was this helpful?
 

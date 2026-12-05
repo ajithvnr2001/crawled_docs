@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/learning-paths/holistic-ai-security/build-security-policies/set-policy-approval/
 title: Set policy based on approval status \u00b7 Cloudflare Learning Paths
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:12.453131+00:00
+fetched_at: 2026-12-05T10:23:34.626938+00:00
 ---
 
 # Set policy based on approval status · Cloudflare Learning Paths
@@ -22,7 +22,7 @@ Holistic Ai Security
 
 # Set policy based on approval status
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCreate a Gateway policy for monitoring and evaluating all AI tool usageCreate a Gateway policy to redirect users towards approved AI toolsRedirect users towards approved AI toolsCapture prompts to prevent data lossConfigure Gateway to use ChatGPT workspace headerOrder your policies for specific inspection and enforcement
 
@@ -30,7 +30,7 @@ If you use specific AI tools within your organization, you may want to create po
 
 ## Create a Gateway policy for monitoring and evaluating all AI tool usage
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Firewall policies**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Firewall policies**.
 
   2. In the **HTTP** tab, select **Add a policy**.
 
@@ -61,7 +61,7 @@ Cloudflare Workers are an easy method to stand up custom user coaching pages. Th
 
 ## Redirect users towards approved AI tools
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Firewall policies**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Firewall policies**.
 
   2. In the **HTTP** tab, select **Add a policy**.
 
@@ -94,7 +94,7 @@ For more information, refer to [Configure policy block behavior](https://develop
 
 You can build policies that enable Prompt Capture for AI applications in specific, complex scenarios. This gives you the flexibility to apply advanced functionality to certain applications, tool types, or user groups, such as contractors or new employees, especially if they pose a higher risk for using unsanctioned applications due to lack of awareness or training.
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Firewall policies**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Firewall policies**.
 
   2. In the **HTTP** tab, select **Add a policy**.
 
@@ -125,7 +125,7 @@ If your organization uses [ChatGPT Business ↗︎](https://chatgpt.com/business
 
 To create this policy, you will add a custom HTTP header to your Gateway policy. This header, `Chatgpt-Allowed-Workspace-Id`, ensures that only requests with your organization's unique workspace ID are permitted.
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Firewall policies**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Firewall policies**.
 
   2. In the **HTTP** tab, select **Add a policy**.
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/use-cases/ssh/ssh-infrastructure-access/
 title: SSH with Access for Infrastructure \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T00:04:56.679476+00:00
+fetched_at: 2026-12-05T10:23:41.046585+00:00
 ---
 
 # SSH with Access for Infrastructure · Cloudflare One docs
@@ -22,7 +22,7 @@ NetworksConnectors[Cloudflare Tunnel](https://developers.cloudflare.com/cloudfla
 
 # SSH with Access for Infrastructure
 
-Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview1\. Connect the server to Cloudflare2\. Set up the client3\. Route server IPs through the Cloudflare One Client4\. Add a target5\. Add an infrastructure application6\. (Recommended) Configure network policies Catch-all block policy Allow Access infrastructure targets7\. Configure SSH server Generate a Cloudflare SSH CA Save the public key Modify your sshd_config file Reload your SSH server8\. (Optional) Require independent MFA for SSH9\. Connect as a userSSH command logs Download encrypted SSH logs Export SSH logs with LogpushPost-quantum encryptionKnown limitations SSH features Session durationTroubleshooting 1\. Review Access policies 2\. Check client routing 3\. Check target connection 4\. Confirm user existence on the server 5\. Debug sshd_config file misconfiguration 6\. Get help
 
@@ -377,7 +377,7 @@ To prevent Cloudflare One Client users from accessing your entire private networ
 
 By default, Cloudflare will evaluate Access application policies after evaluating all [Gateway network policies](https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/). To evaluate Access applications before or after specific Gateway policies:
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Firewall policies**. In **Network** , [create a Network policy](https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/) with the following configuration:
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Firewall policies**. In **Network** , [create a Network policy](https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/) with the following configuration:
 
 Selector | Operator | Value | Action  
 ---|---|---|---  
@@ -586,7 +586,7 @@ To log SSH commands, you will need to generate an HPKE key pair and upload the p
 
 This command outputs two files, an `sshkey.pub` public key and a matching `sshkey` private key.
 
-  3. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Traffic settings**.
+  3. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Traffic settings**.
 
   4. In **SSH log encryption public key** , paste the contents of `sshkey.pub` and select **Save**. 
 
@@ -599,7 +599,7 @@ All proxied SSH commands are immediately encrypted using this public key. The ma
 
 To turn off SSH command logging, delete your uploaded public key:
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Traffic settings** > **SSH log encryption public key**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Traffic settings** > **SSH log encryption public key**.
   2. Select **Remove**.
   3. Select **Remove key** to confirm.
 

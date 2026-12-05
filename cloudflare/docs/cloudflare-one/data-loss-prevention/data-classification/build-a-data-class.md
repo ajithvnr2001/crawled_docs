@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/data-classification/build-a-data-class/
 title: Build a data class \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:08:29.745066+00:00
+fetched_at: 2026-12-05T10:23:31.028923+00:00
 ---
 
 # Build a data class · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:08:29.745066+00:00
 
 # Build a data class
 
-Last updated May 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/data-classification/build-a-data-class/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWhat a data class doesCreate a data classBuild detection rulesAssign labelsUse a data class in a DLP profile
 
@@ -48,6 +48,8 @@ Data classes can also assign labels to matched content. This lets you connect ra
   6. Select **Save**.
 
 
+
+Use `cf zero-trust dlp data-classes create` to create a data class. The CLI also supports listing, retrieving, updating, and deleting data classes. Refer to the [DLP CLI commands reference](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/cli-commands/#data-classification) for command options.
 
 ## Build detection rules
 
@@ -89,6 +91,8 @@ After you create a data class, you can add it to a custom DLP profile.
   6. Select **Save profile**.
 
 
+
+Use `cf zero-trust dlp profiles custom create` or `update` to manage custom profiles and include supported data-class criteria. Confirm the relevant field format with `--help`; see [DLP CLI commands](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/cli-commands/#profiles).
 
 Custom DLP profiles can combine direct detection entries, data classes, and labels in the same profile.
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/insights/dex/rules/
 title: Rules \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:21.926690+00:00
+fetched_at: 2026-12-05T10:23:31.724296+00:00
 ---
 
 # Rules · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-13T08:48:21.926690+00:00
 
 # Rules
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCreate a rule SelectorsAdd a rule to a testCreate a test using a ruleRelated resources
 
@@ -41,6 +41,26 @@ To create a rule:
   5. Select **Create rule** to finalize your rule.
 
 
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Cloudflare DEX Write** permission.
+
+To create a rule, run [`cf zero-trust dex rules create`](https://developers.cloudflare.com/cloudflare-one/insights/dex/cli-commands/#cf-zero-trust-dex-rules-create) and pass the rule expression with `--match`:
+    
+    
+    cf zero-trust dex rules create \
+      --name "Finance team" \
+      --description "Devices used by the finance department" \
+      --match 'any(identity.groups.name[*] in {"finance"})'
+
+`--match` takes the same expression that the dashboard builds from selectors. For example:
+
+Rule scope | `--match` expression  
+---|---  
+Specific users | `identity.email in {"user1@example.com" "user2@example.com"}`  
+Members of an identity group | `any(identity.groups.name[*] in {"finance"})`  
+macOS and Windows devices | `os.name in {"macos" "windows"}`  
+  
+To get the expression for a rule that was built in the dashboard, run `cf zero-trust dex rules get <RULE_ID>` and copy the `match` field. Note the `id` in the output to add the rule to a test.
 
 ### Selectors
 
@@ -74,6 +94,30 @@ To add a rule to a test:
 
 
 
+[`cf zero-trust dex tests update`](https://developers.cloudflare.com/cloudflare-one/insights/dex/cli-commands/#cf-zero-trust-dex-tests-update) replaces the whole test, so you must pass the test's current settings along with the rules you want to apply.
+
+  1. Get the current settings of the test:
+         
+         cf zero-trust dex tests get <TEST_ID>
+
+  2. Update the test with the same `name`, `data`, `interval`, and `enabled` values, and list the rules to apply in `--target-policies`:
+         
+         cf zero-trust dex tests update <TEST_ID> \
+           --name "Internal Jira" \
+           --data-kind http \
+           --data-method GET \
+           --data-host https://jira.example.com \
+           --interval 0h30m0s \
+           --enabled true \
+           --target-policies '[{"id":"<RULE_ID>"}]'
+
+`--target-policies` replaces the rules on the test. To keep existing rules, include their IDs in the array. To remove all rules so the test runs on your entire fleet, pass `--target-policies '[]'`. If you omit `--target-policies`, the existing rules are kept.
+
+
+
+
+To create a new test with a rule, pass `--target-policies` to `cf zero-trust dex tests create`. For an example, refer to [Create an HTTP test](https://developers.cloudflare.com/cloudflare-one/insights/dex/tests/http/#create-a-test).
+
 Note
 
 It may take up to 10 minutes for newly updated settings to propagate to devices.
@@ -86,6 +130,13 @@ To view which tests a rule is being applied to:
   4. Select the **DEX tests** tab and review the list of tests that include your selected rule.
 
 
+
+Get the rule and review the `targeted_tests` array in the output:
+    
+    
+    cf zero-trust dex rules get <RULE_ID>
+
+To find a rule ID by name, run `cf zero-trust dex rules list --page 1 --per-page 50 --name "<RULE_NAME>"`.
 
 ## Create a test using a rule
 

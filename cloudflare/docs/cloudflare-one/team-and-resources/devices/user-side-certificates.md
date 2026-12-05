@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/user-side-certificates/
 title: User-side certificates \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:15.584889+00:00
+fetched_at: 2026-12-05T10:23:40.311967+00:00
 ---
 
 # User-side certificates · Cloudflare One docs
@@ -22,7 +22,7 @@ Team and resources
 
 # User-side certificates
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCertificate statusGenerate a Cloudflare root certificateActivate a root certificate
 
@@ -51,8 +51,8 @@ Available and In-Use | The certificate is turned on. Gateway will use the certif
 
 To generate a new Cloudflare root certificate for your Zero Trust organization:
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Traffic settings**.
-  2. Select **Certificates**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Traffic settings**.
+  2. Select **Inspection certificates**.
   3. Select **Generate certificate**.
   4. Choose a duration of time before the certificate expires. Cloudflare recommends expiration after five years. Alternatively, choose _Custom_ and enter a custom amount in days.
   5. Select **Generate certificate**.
@@ -60,6 +60,12 @@ To generate a new Cloudflare root certificate for your Zero Trust organization:
 
 
 Send a `POST` request to the [Create Zero Trust certificate](https://developers.cloudflare.com/api/resources/zero_trust/subresources/gateway/subresources/certificates/methods/create/) endpoint.
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
 
 Create Zero Trust certificatebash
     
@@ -84,14 +90,20 @@ Once a certificate is generated in or uploaded to Zero Trust, you need to activa
 
 To activate your root certificate:
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Traffic settings**.
-  2. Select **Certificates**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Traffic settings**.
+  2. Select **Inspection certificates**.
   3. Select the certificate you want to activate.
   4. Select **Activate**.
 
 
 
 Send a `POST` request to the [Activate a Zero Trust certificate](https://developers.cloudflare.com/api/resources/zero_trust/subresources/gateway/subresources/certificates/methods/activate/) endpoint.
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
 
 Activate a Zero Trust certificatebash
     
@@ -104,14 +116,20 @@ The status of the certificate will change to **Pending** while it deploys. Once 
 
 Once you deploy and install your certificate, you can turn it on for use in inspection:
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Traffic settings**.
-  2. Select **Certificates**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Traffic settings**.
+  2. Select **Inspection certificates**.
   3. Select the certificate you want to turn on.
   4. In **Basic information** , select **Confirm and turn on certificate**.
 
 
 
 Send a `PUT` request to the [Update Zero Trust account configuration](https://developers.cloudflare.com/api/resources/zero_trust/subresources/gateway/subresources/configurations/methods/update/) endpoint. For example:
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
 
 Update Zero Trust account configurationbash
     

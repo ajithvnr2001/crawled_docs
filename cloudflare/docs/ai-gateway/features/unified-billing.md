@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/features/unified-billing/
 title: Unified Billing \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-19T10:02:07.934565+00:00
+fetched_at: 2026-12-05T10:23:29.945347+00:00
 ---
 
 # Unified Billing · Cloudflare AI Gateway docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-19T10:02:07.934565+00:00
 
 # Unified Billing
 
-Last updated Nov 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesLoad credits Auto top-upCredential precedencePrevent Unified Billing fallback for BYOK third-party providersUse Unified Billing AI binding HTTP API Spend limits Zero Data Retention (ZDR)
 
@@ -208,7 +208,7 @@ The HTTP API supports the following providers:
 
 ### Spend limits
 
-Set [spend limit rules](https://developers.cloudflare.com/ai-gateway/features/spend-limits/) on individual gateways to cap spend, scoped by model, provider, or custom metadata dimensions like user or team.
+Set [policies](https://developers.cloudflare.com/ai-gateway/features/policies/) on individual gateways to cap spend by user, email domain, model, provider, or custom metadata like team. Policies replace [spend limit rules](https://developers.cloudflare.com/ai-gateway/features/spend-limits/).
 
 ### Zero Data Retention (ZDR)
 

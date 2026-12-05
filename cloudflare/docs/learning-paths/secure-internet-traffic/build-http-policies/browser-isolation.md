@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/learning-paths/secure-internet-traffic/build-http-policies/browser-isolation/
 title: Configure Browser Isolation \u00b7 Cloudflare Learning Paths
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:11:56.027917+00:00
+fetched_at: 2026-12-05T10:23:34.162660+00:00
 ---
 
 # Configure Browser Isolation · Cloudflare Learning Paths
@@ -22,7 +22,7 @@ Secure Internet Traffic
 
 # Configure Browser Isolation
 
-Last updated May 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/learning-paths/secure-internet-traffic/build-http-policies/browser-isolation/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewGet the most out of Browser Isolation Block copy, paste, and upload/download for shadow IT Isolate all "gray-listed" traffic Vendor-chain using link-based isolation
 
@@ -42,7 +42,7 @@ As you have begun deploying Cloudflare Zero Trust, you may have started to visua
 
 You can control potential risk and shape user behavior without applying heavy-handed block policies by applying policies to isolate user traffic to applications that match your defined categories. You can then set additional parameters in the policy, such as the ability to restrict copy/paste and upload/download. Users can still access information in the tools -- if not use the tools to a lesser extent -- while you minimize the risk of data loss.
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Firewall policies**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Firewall policies**.
 
   2. In the **HTTP** tab, select **Add a policy**.
 
@@ -63,6 +63,12 @@ Host | in list | _Shadow IT_ | Isolate
 
 
 
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
 
 Create a Zero Trust Gateway rulebash
     
@@ -132,6 +138,12 @@ Host | matches regex | `.*` | Isolate
 
 
 
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -157,6 +169,12 @@ Create a Zero Trust Gateway rulebash
     		}
     	}'
 
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -181,6 +199,12 @@ Create a Zero Trust Gateway rulebash
     				"l4override": null
     		}
     	}'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
 
 Create a Zero Trust Gateway rulebash
     

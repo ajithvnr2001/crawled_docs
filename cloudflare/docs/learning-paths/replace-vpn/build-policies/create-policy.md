@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/learning-paths/replace-vpn/build-policies/create-policy/
 title: Secure your first application \u00b7 Cloudflare Learning Paths
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:12.260980+00:00
+fetched_at: 2026-12-05T10:23:34.352617+00:00
 ---
 
 # Secure your first application · Cloudflare Learning Paths
@@ -22,7 +22,7 @@ Replace Vpn
 
 # Secure your first application
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCreate a Gateway policyExample DNS policyExample network policy Catch-all policy
 
@@ -37,7 +37,7 @@ To ensure holistic security precautions, we recommend securing each distinct pri
 
 ## Create a Gateway policy
 
-To create a new policy, open the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/) and go to **Zero Trust** > **Traffic policies** > **Firewall policies**.
+To create a new policy, open the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/) and go to **Zero Trust** > **Traffic controls** > **Firewall policies**.
 
 ## Example DNS policy
 

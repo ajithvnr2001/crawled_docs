@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-profiles/
 title: DLP profiles \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:39.672952+00:00
+fetched_at: 2026-12-05T10:23:30.636005+00:00
 ---
 
 # DLP profiles · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-13T08:48:39.672952+00:00
 
 # DLP profiles
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewConfigure a predefined profileBuild a custom profile
 
@@ -50,6 +50,8 @@ To decide which data types to focus on, use [Passive Detection](https://develope
 
 
 Most predefined profiles match when any enabled detection entry matches. The **Personally Identifiable Information (PII) Record** profile is an exception and requires at least three unique detection entries in close proximity before the profile matches.
+
+Use `cf zero-trust dlp profiles list` to inspect profiles. The CLI supports predefined-profile updates; see the [DLP CLI commands reference](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/cli-commands/#profiles) for available commands and flags.
 
 You can now use this profile in a [DLP policy](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-policies/#2-create-a-dlp-policy), [CASB integration](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/casb-dlp/), [AI Gateway DLP policy](https://developers.cloudflare.com/ai-gateway/features/dlp/set-up-dlp/), or [Email Security outbound DLP policy](https://developers.cloudflare.com/cloudflare-one/email-security/policies/outbound/outbound-dlp/).
 
@@ -97,6 +99,8 @@ For more information on labels, templates, and data classes, refer to [Data Clas
 
 
 
+
+Use `cf zero-trust dlp profiles custom` to create, update, or delete custom profiles. See the [DLP CLI commands reference](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/cli-commands/#profiles) for available commands and flags.
 
 Before you apply a custom profile to production traffic, use [Test scan](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/test-scan/) to confirm that it detects the content you expect.
 

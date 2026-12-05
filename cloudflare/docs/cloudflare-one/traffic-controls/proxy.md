@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/proxy/
 title: Proxy \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:46:36.377402+00:00
+fetched_at: 2026-12-05T10:23:37.491507+00:00
 ---
 
 # Proxy · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-13T08:46:36.377402+00:00
 
 # Proxy
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewProxy algorithmSupported protocols TCP UDP ICMP (Internet Control Message Protocol)Turn on the Gateway proxy
 
@@ -130,7 +130,7 @@ By default the [`cloudflared` Docker container ↗︎](https://github.com/cloudf
 
 The Gateway proxy toggle only applies to traffic from Cloudflare One Client devices. Gateway will always proxy traffic sent with [PAC files](https://developers.cloudflare.com/cloudflare-one/traffic-controls/proxy-endpoints/) or [Browser Isolation](https://developers.cloudflare.com/cloudflare-one/remote-browser-isolation/) regardless of this setting.
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Traffic settings**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Traffic settings**.
   2. In **Proxy and inspection settings** , turn on **Allow Secure Web Gateway to proxy traffic**.
   3. Select **TCP**.
   4. (Optional) Depending on your use case, you can select **UDP** and/or **ICMP**.

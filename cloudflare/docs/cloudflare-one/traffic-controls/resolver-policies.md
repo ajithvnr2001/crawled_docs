@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/resolver-policies/
 title: Resolver policies \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:46:36.640642+00:00
+fetched_at: 2026-12-05T10:23:37.706320+00:00
 ---
 
 # Resolver policies · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-13T08:46:36.640642+00:00
 
 # Resolver policies
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewUse cases Internal DNS Local Domain FallbackResolver connections Cloudflare Tunnel Cloudflare WAN Available DNS endpointsCreate a resolver policySend DNS queries sourced from dedicated egress IPs  Prerequisites Enable dedicated egress on a resolver policy API configurationSelectors Content Categories DNS Resolver IP DoH Subdomain Domain Host Location Query Record Type Security Categories Source Continent Source Country Source IP UsersComparison operatorsValue Regular expressionsLogical operators
 
@@ -107,7 +107,7 @@ Resolver policies do not automatically update when you change the virtual networ
 
 To create a resolver policy:
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Resolver policies**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Resolver policies**.
 
   2. Select **Add a policy**.
 
@@ -205,7 +205,7 @@ By default, DNS requests that Gateway sends to your custom resolvers use shared 
 
 ### Enable dedicated egress on a resolver policy
 
-  1. In the [Cloudflare One dashboard ↗︎](https://dash.cloudflare.com/one), go to **Traffic policies** > **Resolver policies**.
+  1. In the [Cloudflare One dashboard ↗︎](https://dash.cloudflare.com/one), go to **Traffic controls** > **Resolver policies**.
   2. Create or edit a resolver policy that uses custom DNS resolvers.
   3. Under the custom resolver configuration, turn on **Use dedicated egress IPs for DNS requests to custom resolvers**.
   4. Select a **Primary IPv4** , **IPv6** , and optionally a **Secondary IPv4** address from the available dedicated egress IPs.
@@ -384,6 +384,8 @@ In the **Value** field, you can input a single value when using an equality comp
 ### Regular expressions
 
 Regular expressions are evaluated using Rust. The Rust implementation is slightly different than regex libraries used elsewhere. For more information, refer to our guide for [Wildcards](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/app-paths/#wildcards). To evaluate if your regex matches, you can use [Rustexp ↗︎](https://rustexp.lpil.uk/).
+
+Gateway evaluates regular expressions with Unicode support turned off, so a pattern with non-ASCII characters, such as Cyrillic letters, returns an error. To turn Unicode on, add the `u` flag: `(?u)` at the start applies it to the whole expression, and `(?u:...)` applies it to part of it. Domain names with non-ASCII characters reach Gateway in their punycode form, which starts with `xn--`. To match such a domain, write the regular expression against its punycode form.
 
 If you want to match multiple values, you can use the pipe symbol (`|`) as an OR operator. You do not need to use an escape character (`\`) before the pipe symbol. For example, the following expression evaluates to true when the hostname matches either `.*whispersystems.org` or `.*signal.org`:
 

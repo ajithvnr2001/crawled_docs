@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/insights/dex/ip-visibility/
 title: IP visibility \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:08:49.246551+00:00
+fetched_at: 2026-12-05T10:23:32.420046+00:00
 ---
 
 # IP visibility · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:08:49.246551+00:00
 
 # IP visibility
 
-Last updated Apr 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/insights/dex/ip-visibility/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewView a device's IP informationView a device's IP historyTroubleshoot with IP visibility
 
@@ -72,6 +72,21 @@ To view IP information for a user device:
 
 
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Cloudflare DEX Read** permission.
+
+  1. Find the device ID:
+         
+         cf zero-trust devices list --search "<DEVICE_NAME>"
+
+  2. Get the device's latest status:
+         
+         cf zero-trust dex devices get <DEVICE_ID> --since-minutes 60
+
+The device, gateway, and ISP IP addresses are in the `deviceIpv4`, `gatewayIpv4`, and `ispIpv4` fields, along with their IPv6 equivalents when available.
+
+
+
+
 ## View a device's IP history
 
 DEX's IP visibility allows you to review an event log of a device's IP history for the last seven days. To view a device's IP history:
@@ -81,6 +96,13 @@ DEX's IP visibility allows you to review an event log of a device's IP history f
   3. Select **View all ISPs**.
 
 
+
+List the ISPs that the device has connected through:
+    
+    
+    cf zero-trust dex isps list --device-id <DEVICE_ID> --per-page 50
+
+To request more results, pass the `cursor` value from the `result_info:` line on standard error to `--cursor`.
 
 ## Troubleshoot with IP visibility
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cf/get-started/resources/
 title: Manage resources from the command line \u00b7 Cloudflare CLI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:48.907258+00:00
+fetched_at: 2026-12-05T10:23:41.678309+00:00
 ---
 
 # Manage resources from the command line · Cloudflare CLI docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-01T18:53:48.907258+00:00
 
 # Manage resources from the command line
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you begin1\. Find a zone2\. List DNS records Paginate results3\. Preview a change4\. Create the record5\. Filter the output6\. Delete the record7\. Find other commandsNext steps
 
@@ -143,7 +143,7 @@ In a non-interactive session, such as a script or CI job, `cf` cannot ask. It pr
 
 Caution
 
-On some commands, `--force` also changes what the API operation does. Read the `--help` output of a command before you pass `--force` in a script.
+Before you pass `--force` in a script, read the command's `--help` output. The flag can do more than skip a confirmation, depending on the command.
 
 ## 7\. Find other commands
 

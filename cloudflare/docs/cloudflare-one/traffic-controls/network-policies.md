@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/
 title: Network policies \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:46:34.855357+00:00
+fetched_at: 2026-12-05T10:23:38.302103+00:00
 ---
 
 # Network policies · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-13T08:46:34.855357+00:00
 
 # Network policies
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewActions Allow Block Network OverrideSelectors Access Infrastructure Target Access Private App Application Browser Isolation  Content Categories Destination Continent Destination Country Destination IP Destination Port Detected Protocol Device Posture Protocol Proxy Endpoint Security Categories SNI SNI Domain Source Continent Source Country Source Internal IP Source IP Source Port Traffic Destination  Traffic Source  Users Virtual NetworkComparison operatorsValue Regular expressionsLogical operators
 
@@ -291,12 +291,14 @@ Self-hosted Access App with Private Address | `access.private_app`
   
 ### Application
 
-You can apply network policies to a growing list of popular web applications. Refer to [Application and app types](https://developers.cloudflare.com/cloudflare-one/traffic-controls/application-app-types/) for more information.
+You can apply network policies to Cloudflare-managed applications and [custom applications](https://developers.cloudflare.com/cloudflare-one/team-and-resources/app-library/custom-applications/) created in your account with the same Application selector. Refer to [Applications and app types](https://developers.cloudflare.com/cloudflare-one/traffic-controls/application-app-types/) for more information.
 
 UI name | API example  
 ---|---  
 Application | `any(app.ids[*] in {505})`  
   
+For custom applications, a hostname or destination IP must match the application's definition. Configured ports and protocols further restrict the match. Refer to [custom application matching](https://developers.cloudflare.com/cloudflare-one/traffic-controls/application-app-types/#custom-application-matching).
+
 ### Browser Isolation Beta
 
 Whether the current session is running inside [Remote Browser Isolation](https://developers.cloudflare.com/cloudflare-one/remote-browser-isolation/). Use this selector to apply different policy behavior to isolated and non-isolated traffic.
@@ -383,7 +385,7 @@ Protocol | `net.protocol == "tcp"`
   
 Note
 
-To enable Gateway filtering on TCP and UDP, go to **Traffic policies** > **Traffic settings** > **Allow Secure Web Gateway to proxy traffic**. Network policies apply to all enabled protocols unless you use the **Protocol** selector within a policy.
+To enable Gateway filtering on TCP and UDP, go to **Traffic controls** > **Traffic settings** > **Allow Secure Web Gateway to proxy traffic**. Network policies apply to all enabled protocols unless you use the **Protocol** selector within a policy.
 
 ### Proxy Endpoint
 
@@ -546,6 +548,8 @@ In the **Value** field, you can input a single value when using an equality comp
 ### Regular expressions
 
 Regular expressions are evaluated using Rust. The Rust implementation is slightly different than regex libraries used elsewhere. For more information, refer to our guide for [Wildcards](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/app-paths/#wildcards). To evaluate if your regex matches, you can use [Rustexp ↗︎](https://rustexp.lpil.uk/).
+
+Gateway evaluates regular expressions with Unicode support turned off, so a pattern with non-ASCII characters, such as Cyrillic letters, returns an error. To turn Unicode on, add the `u` flag: `(?u)` at the start applies it to the whole expression, and `(?u:...)` applies it to part of it. Domain names with non-ASCII characters reach Gateway in their punycode form, which starts with `xn--`. To match such a domain, write the regular expression against its punycode form.
 
 If you want to match multiple values, you can use the pipe symbol (`|`) as an OR operator. You do not need to use an escape character (`\`) before the pipe symbol. For example, the following expression evaluates to true when the SNI host matches either `.*whispersystems.org` or `.*signal.org`:
 

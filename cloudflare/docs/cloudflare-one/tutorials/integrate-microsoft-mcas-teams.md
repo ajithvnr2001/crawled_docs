@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/tutorials/integrate-microsoft-mcas-teams/
 title: Integrate Microsoft MCAS with Cloudflare Zero Trust \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:10:22.440805+00:00
+fetched_at: 2026-12-05T10:23:36.146173+00:00
 ---
 
 # Integrate Microsoft MCAS with Cloudflare Zero Trust · Cloudflare One docs
@@ -12,13 +12,13 @@ fetched_at: 2026-10-08T07:10:22.440805+00:00
   1. [Home](https://developers.cloudflare.com/)
   2. /[Cloudflare One](https://developers.cloudflare.com/cloudflare-one/)
   3. /[Tutorials](https://developers.cloudflare.com/cloudflare-one/tutorials/)
-  4. /Integrate Microsoft Mcas Teams
+  4. /Integrate Microsoft MCAS with Cloudflare Zero Trust
 
 
 
 # Integrate Microsoft MCAS with Cloudflare Zero Trust
 
-Last updated Apr 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/tutorials/integrate-microsoft-mcas-teams/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBasic configurationUsing the API to query banned applications Processing the outputUsing the API to query allowed applicationsAdding a hostname list in Cloudflare OneCreating an HTTP policy
 
@@ -86,7 +86,7 @@ Your list is now ready to be referenced by Gateway HTTP policies.
 
 ## Creating an HTTP policy
 
-  1. Go to **Traffic policies** > **Traffic policies** > **HTTP**.
+  1. Go to **Traffic controls** > **Firewall policies** > **HTTP**.
 
   2. Select **Add a policy**.
 

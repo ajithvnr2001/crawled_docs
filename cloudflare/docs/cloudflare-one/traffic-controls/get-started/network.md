@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/get-started/network/
 title: Set up network filtering \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:46:33.591714+00:00
+fetched_at: 2026-12-05T10:23:38.838898+00:00
 ---
 
 # Set up network filtering · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-13T08:46:33.591714+00:00
 
 # Network filtering
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview1\. Connect to Gateway Connect devices Connect private networks2\. Verify device connectivity3\. Create your first network policy4\. Add optional policies
 
@@ -57,7 +57,7 @@ Verifying connectivity ensures that traffic from your device is actually flowing
 
 To verify your device is connected to Cloudflare One:
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Traffic settings**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Traffic settings**.
   2. Under **Log traffic activity** , enable activity logging for all Network logs. This tells Cloudflare to record network-level traffic so you can confirm your device appears in the logs.
   3. On your Cloudflare One Client device, open a browser and visit any website. This generates traffic that should appear in the logs.
   4. Determine the **Source IP** for your device (the public-facing address Cloudflare sees for your connection):
@@ -88,7 +88,7 @@ A network policy has two parts: a matcher that selects which traffic to act on (
 
 To create a new network policy:
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Firewall policies**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Firewall policies**.
 
   2. In the **Network** tab, select **Add a network policy**.
 
@@ -118,24 +118,28 @@ Account | Zero Trust | Edit
 
   3. Send a `POST` request to the [Create a Zero Trust Gateway rule](https://developers.cloudflare.com/api/resources/zero_trust/subresources/gateway/subresources/rules/methods/create/) endpoint. For example, you can use a list of [device serial numbers](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/corp-device/) to ensure users can only access an application if they connect with the Cloudflare One Client from a company device:
 
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+     * `Zero Trust Write`
 Create a Zero Trust Gateway rulebash
-         
-         curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/gateway/rules" \
-         	--request POST \
-         	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
-         	--json '{
-         		"name": "Enforce device posture",
-         		"description": "Ensure only devices in Zero Trust organization can connect to application",
-         		"precedence": 0,
-         		"enabled": true,
-         		"action": "block",
-         		"filters": [
-         				"l4"
-         		],
-         		"traffic": "any(net.sni.domains[*] == \"internalapp.com\")",
-         		"identity": "",
-         		"device_posture": "not(any(device_posture.checks.passed[*] in {\"LIST_UUID\"}))"
-         	}'
+    
+    curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/gateway/rules" \
+    	--request POST \
+    	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+    	--json '{
+    		"name": "Enforce device posture",
+    		"description": "Ensure only devices in Zero Trust organization can connect to application",
+    		"precedence": 0,
+    		"enabled": true,
+    		"action": "block",
+    		"filters": [
+    				"l4"
+    		],
+    		"traffic": "any(net.sni.domains[*] == \"internalapp.com\")",
+    		"identity": "",
+    		"device_posture": "not(any(device_posture.checks.passed[*] in {\"LIST_UUID\"}))"
+    	}'
 
 
 

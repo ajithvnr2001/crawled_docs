@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/use-cases/rdp/rdp-browser/
 title: Connect to RDP in a browser \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:21.048780+00:00
+fetched_at: 2026-12-05T10:23:41.630037+00:00
 ---
 
 # Connect to RDP in a browser · Cloudflare One docs
@@ -22,7 +22,7 @@ NetworksConnectors[Cloudflare Tunnel](https://developers.cloudflare.com/cloudfla
 
 # Connect to RDP in a browser
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Connect the server to Cloudflare2\. Add a target3\. Create a DNS record4\. Create an Access application5\. (Recommended) Modify order of precedence in Gateway6\. Connect as a userConnection settings Default behavior Available settings Configure connection settings Transfer files Compatibility RDP server operating systems Browsers Powershell User identifier formats Cloudflare productsKnown limitations
 
@@ -93,6 +93,12 @@ If the target IP does not appear in the dropdown, go to **Networking** > **Route
 
 
 Make a `POST` request to the [Infrastructure Access Targets](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/infrastructure/subresources/targets/methods/create/) endpoint:
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
 
 Create new targetbash
     
@@ -260,7 +266,7 @@ Ensure that users match an Allow rule in your [App Launcher policies](https://de
 
 By default, Cloudflare will evaluate Access application policies after evaluating all [Gateway network policies](https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/). To evaluate Access applications before or after specific Gateway policies:
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Firewall policies**. In **Network** , [create a Network policy](https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/) with the following configuration:
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Firewall policies**. In **Network** , [create a Network policy](https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/) with the following configuration:
 
 Selector | Operator | Value | Action  
 ---|---|---|---  
@@ -360,6 +366,9 @@ Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
 
+  * `Individual Access Policy Admin`
+  * `Access: Policies Write`
+  * `Zero Trust Write`
   * `Access: Apps and Policies Write`
 
 Create an Access reusable policybash

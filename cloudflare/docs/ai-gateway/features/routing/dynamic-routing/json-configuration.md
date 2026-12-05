@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/features/routing/dynamic-routing/json-configuration/
 title: JSON Configuration \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-25T10:59:48.707910+00:00
+fetched_at: 2026-12-05T10:23:29.996407+00:00
 ---
 
 # JSON Configuration · Cloudflare AI Gateway docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-25T10:59:48.707910+00:00
 
 # JSON Configuration
 
-Last updated Nov 25, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewRequest metadataSupported elements Start Element Conditional Element (If/Else) Percentage Split Rate/Budget Limit Model End element
 
@@ -139,6 +139,8 @@ Routes requests probabilistically across multiple outputs, useful for A/B testin
 
 Apply limits based on request metadata. Supports both count-based and cost-based limits.
 
+To enforce budgets without falling back to another model, use [policies](https://developers.cloudflare.com/ai-gateway/features/policies/) instead. Use a cost-based limit in a route when you want requests to fall back to another model after a budget is used up.
+
   * **Inputs** : Request
   * **Outputs** : 
     * `success`: Forwards request to provided element if request is not rate limited
@@ -223,7 +225,7 @@ Marks the end of a route. Returns the last successful model response, or an erro
     	"outputs": {}
     }
 
-[PreviousUsing a dynamic route](https://developers.cloudflare.com/ai-gateway/features/routing/dynamic-routing/usage/)[NextOverview](https://developers.cloudflare.com/ai-gateway/features/dlp/)
+[PreviousUsing a dynamic route](https://developers.cloudflare.com/ai-gateway/features/routing/dynamic-routing/usage/)[NextMulti-provider routing](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/)
 
 Was this helpful?
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/learning-paths/secure-internet-traffic/build-dns-policies/test-policy/
 title: Test a policy \u00b7 Cloudflare Learning Paths
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:12.011534+00:00
+fetched_at: 2026-12-05T10:23:34.428156+00:00
 ---
 
 # Test a policy · Cloudflare Learning Paths
@@ -22,7 +22,7 @@ Secure Internet Traffic
 
 # Test a policy
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewTest a policy in the browser
 
@@ -30,7 +30,7 @@ It is common for a misconfigured Gateway policy to accidentally block traffic to
 
 ## Test a policy in the browser
 
-  1. Go to **Traffic policies** > **Firewall policies**.
+  1. Go to **Traffic controls** > **Firewall policies**.
   2. Turn off all existing DNS policies.
   3. Turn on any existing security policies or create a policy to block all security categories: 
 

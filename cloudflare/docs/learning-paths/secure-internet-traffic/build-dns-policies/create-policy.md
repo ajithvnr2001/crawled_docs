@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/learning-paths/secure-internet-traffic/build-dns-policies/create-policy/
 title: Create your first DNS policy \u00b7 Cloudflare Learning Paths
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:12.048904+00:00
+fetched_at: 2026-12-05T10:23:34.394556+00:00
 ---
 
 # Create your first DNS policy · Cloudflare Learning Paths
@@ -22,7 +22,7 @@ Secure Internet Traffic
 
 # Create your first DNS policy
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 DNS policies determine how Gateway should handle a DNS request. When a user sends a DNS request, Gateway matches the request against your filters and either allows the query to resolve, blocks the query, or responds to the query with a different IP.
 
@@ -30,7 +30,7 @@ You can filter DNS traffic based on query or response parameters (such as domain
 
 To create a new DNS policy:
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Firewall policies**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Firewall policies**.
   2. In the **DNS** tab, select **Add a policy**.
   3. Name the policy.
   4. Under **Traffic** , build a logical expression that defines the traffic you want to allow or block.
@@ -47,6 +47,12 @@ Security Categories | in | _All security risks_ | Block
 For more information, refer to [DNS policies](https://developers.cloudflare.com/cloudflare-one/traffic-controls/dns-policies/).
 
 To create a new DNS policy using cURL:
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
 
 Create a Zero Trust Gateway rulebash
     

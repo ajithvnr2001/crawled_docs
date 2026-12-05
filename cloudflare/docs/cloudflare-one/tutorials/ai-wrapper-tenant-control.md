@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/tutorials/ai-wrapper-tenant-control/
 title: Create and secure an AI agent wrapper using AI Gateway and Zero Trust \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:14.811241+00:00
+fetched_at: 2026-12-05T10:23:37.177541+00:00
 ---
 
 # Create and secure an AI agent wrapper using AI Gateway and Zero Trust · Cloudflare One docs
@@ -12,13 +12,13 @@ fetched_at: 2026-10-13T08:48:14.811241+00:00
   1. [Home](https://developers.cloudflare.com/)
   2. /[Cloudflare One](https://developers.cloudflare.com/cloudflare-one/)
   3. /[Tutorials](https://developers.cloudflare.com/cloudflare-one/tutorials/)
-  4. /Ai Wrapper Tenant Control
+  4. /Create and secure an AI agent wrapper using AI Gateway and Zero Trust
 
 
 
 # Create and secure an AI agent wrapper using AI Gateway and Zero Trust
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you begin1\. Create an AI gateway2\. (Optional) Use Guardrails to block unsafe or inappropriate content3\. Build a Worker to serve the wrapper 1\. Create the Worker 2\. Build the Worker 3\. Publish the Worker4\. Secure the wrapper with Access5\. Block access to public AI agents with Gateway6\. Enforce Data Loss Prevention and Clientless Browser Isolation Apply Data Loss Prevention profiles Execute in a clientless isolated browserAdditional benefits Visibility Configurability
 
@@ -441,7 +441,7 @@ Now your AI wrapper can only be accessed by your users that successfully match y
 
 You can now block access to all unauthorized public AI agents with a Gateway [HTTP policy](https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/).
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Firewall policies** > **HTTP**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Firewall policies** > **HTTP**.
 
   2. Select **Add a policy**.
 

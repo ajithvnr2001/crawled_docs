@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/configuration/cloudflare-access/
 title: Cloudflare Access \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:04:27.864133+00:00
+fetched_at: 2026-12-05T10:23:30.038956+00:00
 ---
 
 # Cloudflare Access · Cloudflare AI Gateway docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:04:27.864133+00:00
 
 # Cloudflare Access
 
-Last updated Oct 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ai-gateway/configuration/cloudflare-access/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow it worksSet up Access on a gatewayMake a requestLimitations
 
@@ -31,6 +31,8 @@ To put AI Gateway behind Access, you must first [set a custom domain](https://de
 When a request to a custom domain includes a valid Cloudflare Access JWT, AI Gateway accepts the Access JWT as the request credential. The client does not need to send an AI Gateway token for that request.
 
 AI Gateway also adds the verified Access user ID to request metadata as [`cf.user_id`](https://developers.cloudflare.com/ai-gateway/observability/custom-metadata/#reserved-metadata). This value is the Access JWT `sub` claim, not the user's email address. You can then filter logs, analytics, and spend by the authenticated user.
+
+The user ID, email, IdP groups, and custom claims from Access are also available to [policies](https://developers.cloudflare.com/ai-gateway/features/policies/), so you can set budgets and model access rules for each user or group.
 
 Before AI Gateway forwards the request to the upstream provider, it removes Cloudflare-only credentials such as the Access JWT and AI Gateway authorization headers.
 

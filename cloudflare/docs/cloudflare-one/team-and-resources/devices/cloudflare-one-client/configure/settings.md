@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/settings/
 title: Device client settings \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-05T09:11:14.091709+00:00
+fetched_at: 2026-12-05T10:23:29.119871+00:00
 ---
 
 # Device client settings · Cloudflare One docs
@@ -22,7 +22,7 @@ Team and resources[Devices](https://developers.cloudflare.com/cloudflare-one/tea
 
 # Device client settings
 
-Last updated Nov 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewGlobal device client settings Allow admin override codes Install CA to system certificate store Assign a unique IP address to each device Allow all Cloudflare One traffic to reach enrolled devicesGlobal disconnection settings Disconnect the Cloudflare One Client on all devices Manage device connection using an external signal Manage device connection using a local fileDevice profile settings Captive portal detection Mode switch Device tunnel protocol Lock device client switch Allow device to leave organization Device Management Protection  Allow updates Auto connect Support URL Service mode Local Domain Fallback Split Tunnels Directly route Microsoft 365 traffic Allow users to enable local network exclusion Client interface IP DNS registration SCCM VPN boundary support NetBIOS over TCPIP VNET availability  DNS search suffixes 
 
@@ -541,6 +541,10 @@ ChromeOS | ❌ |
 When `Enabled`, the operating system will register the Cloudflare One Client's local interface IP (CGNAT IP or `172.16.0.2`) with your on-premise DNS server when the DNS server is reachable.
 
 If you use on-premise DNS infrastructure (such as Active Directory), we recommend turning this setting on for remote [device profiles](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/device-profiles/) and turning it off for [managed network](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/managed-networks/) device profiles. In this configuration, remote devices will register their client interface IP, while on-premise devices will only register their local DHCP address. This allows the on-premise DNS server to resolve device hostnames no matter where the device is located.
+
+Warning
+
+Note that this feature will be no-op on Windows builds older than 19044 (specifically, Windows 10 19H2 LTSC and WS2019 are affected).
 
 ### SCCM VPN boundary support
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/features/routing/dynamic-routing/
 title: Dynamic routes \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-20T09:50:38.211381+00:00
+fetched_at: 2026-12-05T10:23:29.894058+00:00
 ---
 
 # Dynamic routes · Cloudflare AI Gateway docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-20T09:50:38.211381+00:00
 
 # Dynamic routes
 
-Last updated Nov 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewIntroductionCore ConceptsGetting Started
 
@@ -55,6 +55,10 @@ while making it accessible to both developers and non-technical team members.
   * **Versions** : Each change produces a new draft. Deploy to make it live with instant rollback.
 
 
+
+Budgets without fallbacks
+
+To set budgets or control model access for users and teams without falling back to another model, use [policies](https://developers.cloudflare.com/ai-gateway/features/policies/) instead of a **Budget Limit** node. Policies apply to every request on the gateway and reject requests that exceed a budget. Use a **Budget Limit** node when you want requests to fall back to a cheaper model after a budget is used up.
 
 ## Getting Started
 

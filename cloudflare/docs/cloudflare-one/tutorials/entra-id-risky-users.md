@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/tutorials/entra-id-risky-users/
 title: Isolate risky Entra ID users \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:14.428232+00:00
+fetched_at: 2026-12-05T10:23:37.049270+00:00
 ---
 
 # Isolate risky Entra ID users · Cloudflare One docs
@@ -12,13 +12,13 @@ fetched_at: 2026-10-13T08:48:14.428232+00:00
   1. [Home](https://developers.cloudflare.com/)
   2. /[Cloudflare One](https://developers.cloudflare.com/cloudflare-one/)
   3. /[Tutorials](https://developers.cloudflare.com/cloudflare-one/tutorials/)
-  4. /Entra Id Risky Users
+  4. /Isolate risky Entra ID users
 
 
 
 # Isolate risky Entra ID users
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Set up Entra ID as an identity provider2\. Add Entra ID API permissions3\. Add risky users to Entra ID group4\. Synchronize risky user groups5\. Create a browser isolation policy
 
@@ -104,7 +104,7 @@ To get started quickly, deploy our example Cloudflare Workers script by followin
     	"$schema": "./node_modules/wrangler/config-schema.json",
     	"name": "risky-users",
     	// Set this to today's date
-    	"compatibility_date": "2026-10-13",
+    	"compatibility_date": "2026-12-05",
     	"main": "src/index.js",
         "upload_source_maps": true,
     	"workers_dev": false,
@@ -121,7 +121,7 @@ To get started quickly, deploy our example Cloudflare Workers script by followin
     "$schema" = "./node_modules/wrangler/config-schema.json"
     name = "risky-users"
     # Set this to today's date
-    compatibility_date = "2026-10-13"
+    compatibility_date = "2026-12-05"
     main = "src/index.js"
     upload_source_maps = true
     workers_dev = false
@@ -183,7 +183,7 @@ Cloudflare Access will now synchronize changes in group membership with Entra ID
 
 Finally, create a [Gateway HTTP policy](https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/) to isolate traffic for risky user groups.
 
-  1. In [Cloudflare One ↗︎](https://one.dash.cloudflare.com), go to **Traffic policies** > **Firewall policies** > **HTTP**.
+  1. In [Cloudflare One ↗︎](https://one.dash.cloudflare.com), go to **Traffic controls** > **Firewall policies** > **HTTP**.
 
   2. Select **Add a policy**.
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/get-started/dns/
 title: Set up DNS filtering \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:46:33.419984+00:00
+fetched_at: 2026-12-05T10:23:38.740318+00:00
 ---
 
 # Set up DNS filtering · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-13T08:46:33.419984+00:00
 
 # DNS filtering
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview1\. Connect to Gateway Connect devices Connect DNS locations2\. Verify device connectivity3\. Create your first DNS policy4\. Add optional policies
 
@@ -68,7 +68,7 @@ Gateway uses different methods to identify which location a query comes from, de
 
 To confirm that your device's DNS queries are flowing through Gateway:
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Traffic settings**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Traffic settings**.
   2. Under **Log traffic activity** , enable activity logging for all DNS logs.
   3. On your device, open a browser and go to any website.
   4. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Insights** > **Logs** > **DNS**.
@@ -80,7 +80,7 @@ To confirm that your device's DNS queries are flowing through Gateway:
 
 A DNS policy has two parts: a **traffic condition** that defines which queries to match (for example, all queries to gambling sites) and an **action** that defines what to do with matching queries (for example, block them). To create a new DNS policy:
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Firewall policies**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Firewall policies**.
   2. In the **DNS** tab, select **Add a policy**.
   3. Name the policy.
   4. Under **Traffic** , use the condition builder to define which DNS queries this policy applies to. Select a selector (such as **Security Categories**), an operator (such as **in**), and one or more values.
@@ -104,29 +104,33 @@ Account | Zero Trust | Edit
 
   3. Send a `POST` request to the [Create a Zero Trust Gateway rule](https://developers.cloudflare.com/api/resources/zero_trust/subresources/gateway/subresources/rules/methods/create/) endpoint. For example, the following request creates a policy that blocks all default [security categories](https://developers.cloudflare.com/cloudflare-one/traffic-controls/domain-categories/#security-categories). The numeric IDs in the `traffic` field (such as `68`, `178`, `80`) correspond to Cloudflare's predefined security threat categories — refer to [domain categories](https://developers.cloudflare.com/cloudflare-one/traffic-controls/domain-categories/#security-categories) for the full mapping. The `precedence` field controls evaluation order when multiple policies match (`0` means this policy is evaluated first).
 
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+     * `Zero Trust Write`
 Create a Zero Trust Gateway rulebash
-         
-         curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/gateway/rules" \
-         	--request POST \
-         	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
-         	--json '{
-         		"name": "Block security threats",
-         		"description": "Block all default Cloudflare DNS security categories",
-         		"precedence": 0,
-         		"enabled": true,
-         		"action": "block",
-         		"filters": [
-         				"dns"
-         		],
-         		"traffic": "any(dns.security_category[*] in {68 178 80 83 176 175 117 131 134 151 153})",
-         		"identity": ""
-         	}'
-         
-         {
-         	 "success": true,
-         	 "errors": [],
-         	 "messages": []
-         }
+    
+    curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/gateway/rules" \
+    	--request POST \
+    	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+    	--json '{
+    		"name": "Block security threats",
+    		"description": "Block all default Cloudflare DNS security categories",
+    		"precedence": 0,
+    		"enabled": true,
+    		"action": "block",
+    		"filters": [
+    				"dns"
+    		],
+    		"traffic": "any(dns.security_category[*] in {68 178 80 83 176 175 117 131 134 151 153})",
+    		"identity": ""
+    	}'
+    
+    {
+    	 "success": true,
+    	 "errors": [],
+    	 "messages": []
+    }
 
 The API will respond with a summary of the policy and the result of your request.
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/fundamentals/user-profiles/2fa/
 title: Two-factor authentication \u00b7 Cloudflare Fundamentals docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-25T10:59:48.803825+00:00
+fetched_at: 2026-12-05T10:23:42.469615+00:00
 ---
 
 # Two-factor authentication · Cloudflare Fundamentals docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-25T10:59:48.803825+00:00
 
 # Two-factor authentication
 
-Last updated Nov 25, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewConfirm your identityConfigure security key authentication for two-factor Cloudflare login Built-in authenticators Security keysConfigure TOTP mobile application authentication Reconfigure TOTP mobile application authenticationConfigure email two factor authenticationRegenerate backup codesDisable two-factor authentication for your Cloudflare accountUse a backup codeRelated resources
 
@@ -221,6 +221,8 @@ When setting up 2FA, you should have saved your backup codes in a secure locatio
 Note
 
 Once you use a backup code, it becomes invalid.
+
+If you cannot use any configured 2FA method or backup code, refer to [Account recovery](https://developers.cloudflare.com/fundamentals/user-profiles/account-recovery/) for recovery options.
 
 ## Related resources
 

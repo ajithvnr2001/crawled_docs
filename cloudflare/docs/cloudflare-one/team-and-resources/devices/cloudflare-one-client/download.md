@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/download/
 title: Download Cloudflare One Client stable releases \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:40.285692+00:00
+fetched_at: 2026-12-05T10:23:33.322945+00:00
 ---
 
 # Download Cloudflare One Client stable releases · Cloudflare One docs
@@ -22,7 +22,7 @@ Team and resources[Devices](https://developers.cloudflare.com/cloudflare-one/tea
 
 # Download Cloudflare One Client stable releases
 
-Last updated Dec 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWindowsmacOSLinuxiOSAndroidChromeOS
 
@@ -54,6 +54,18 @@ For more details on Cloudflare One Client support timelines and end-of-life (EOL
 
 
 Latest release
+
+**Version:** Windows 2026.9.4083.0**Date:** 2026-12-01**Size:** 68.6 MB
+
+[ Download ](https://downloads.cloudflareclient.com/v1/download/windows/version/2026.9.4083.0)
+
+#### Release notes
+
+This hotfix resolves a regression specific to client versions 2026.7.1343.0 - 2026.9.3927.0 on Windows, where the in-app captive portal login window did not appear after a captive portal was detected, and selecting Open login page had no effect.
+
+Previous version history (18)
+
+Windows 2026.9.3927.0
 
 **Version:** Windows 2026.9.3927.0**Date:** 2026-11-30**Size:** 68.6 MB
 
@@ -133,8 +145,6 @@ This release includes the following highlights:
 
 For Zero Trust documentation, see: <https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/>  
 For Consumer documentation, see: <https://developers.cloudflare.com/warp-client/>
-
-Previous version history (17)
 
 Windows 2026.8.2115.0
 
@@ -984,11 +994,11 @@ The `cloudflare-mesh` package is available in version 2026.9 and later. You cann
 
 Install from the package repository
 
-Cloudflare recommends that you install the client from the [package repository ↗︎](https://pkg.cloudflareclient.com/) instead of downloading a package file. Your package manager verifies each package, installs its dependencies, and delivers new releases with your regular system updates.
+Cloudflare recommends that you install the client from the [package repository](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/download/linux-package-repository/) instead of downloading a package file. Your package manager verifies each package, installs its dependencies, and delivers new releases with your regular system updates.
 
 Download a package file only when the device cannot reach the repository, or when you distribute the package with your own tooling.
 
-[Package repository](https://pkg.cloudflareclient.com/)
+[Package repository](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/download/linux-package-repository/)
 
 **OS version** | RHEL 9 1, RHEL 10, Debian 12, Debian 13, Fedora 43, Fedora 44, Ubuntu 22.04 LTS, Ubuntu 24.04 LTS, Ubuntu 26.04 LTS  
 ---|---  

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/insights/dex/tests/view-results/
 title: View test results \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-17T10:23:34.776749+00:00
+fetched_at: 2026-12-05T10:23:31.914159+00:00
 ---
 
 # View test results · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-17T10:23:34.776749+00:00
 
 # View test results
 
-Last updated Nov 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesView results for all devicesView results for an individual deviceExport DEX application test logsRelated resources
 
@@ -45,6 +45,34 @@ To view an overview of test results for all devices:
 
 
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Cloudflare DEX Read** permission.
+
+  1. List your tests with their average availability and response times:
+         
+         cf zero-trust dex overview tests list
+
+To show a single test, add `--test-name "<TEST_NAME>"`. To show one type of test, add `--kind http` or `--kind traceroute`. Note the `id` of the test.
+
+  2. Get detailed results for an HTTP test over a time range:
+         
+         cf zero-trust dex test-results http get <TEST_ID> \
+           --from <START_TIME> \
+           --to <END_TIME> \
+           --interval hour
+
+Replace `<START_TIME>` and `<END_TIME>` with ISO 8601 timestamps in UTC, for example `2026-01-01T00:00:00Z`. Test results are kept for 7 days.
+
+  3. Get response time percentiles (p50, p90, p95, p99) for the same time range:
+         
+         cf zero-trust dex test-results http percentiles get <TEST_ID> \
+           --from <START_TIME> \
+           --to <END_TIME>
+
+For a traceroute test, use `cf zero-trust dex test-results traceroute percentiles get` with the same options.
+
+
+
+
 ## View results for an individual device
 
 To view analytics on a per-device level:
@@ -53,6 +81,17 @@ To view analytics on a per-device level:
   2. Select the device you want to view, and then select **View details**.
   3. Select the **Tests** tab.
   4. Select a test to view detailed results.
+
+
+
+  1. Find the device ID:
+         
+         cf zero-trust devices list --search "<DEVICE_NAME>"
+
+  2. Add `--device-id <DEVICE_ID>` to the commands in View results for all devices. For example:
+         
+         cf zero-trust dex overview tests list --device-id <DEVICE_ID>
+
 
 
 

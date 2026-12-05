@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/pages/tutorials/add-an-html-form-with-formspree/
 title: Add an HTML form with Formspree \u00b7 Cloudflare Pages docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T09:57:35.278174+00:00
+fetched_at: 2026-12-05T10:23:41.854214+00:00
 ---
 
 # Add an HTML form with Formspree · Cloudflare Pages docs
@@ -18,11 +18,11 @@ fetched_at: 2026-11-28T09:57:35.278174+00:00
 
 # Add an HTML form with Formspree
 
-Last updated Nov 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSetupThe website markupThe Formspree back endDeploymentRelated resources
 
-Almost every website, whether it is a simple HTML portfolio page or a complex JavaScript application, will need a form to collect user data. [Formspree ↗︎](https://formspree.io) is a back-end service that handles form processing and storage, allowing developers to include forms on their website without writing server-side code or functions.
+Almost every website, whether it is a simple HTML portfolio page or a complex JavaScript application, will need a form to collect user data. [Formspree ↗︎](https://formspree.io/?utm_source=cloudflare&utm_medium=referral&utm_campaign=cloudflare-docs) is a back-end service that handles form processing and storage, allowing developers to include forms on their website without writing server-side code or functions.
 
 In this tutorial, you will create a `<form>` using plain HTML and CSS and add it to a static HTML website hosted on Cloudflare Pages. Refer to the [Get started guide](https://developers.cloudflare.com/pages/get-started/) to familiarize yourself with the platform. You will use Formspree to collect the submitted data and send out email notifications when new submissions arrive, without requiring any JavaScript or back-end coding.
 
@@ -113,7 +113,7 @@ The source code for this example is [available on GitHub ↗︎](https://github.
 
 The HTML form is complete, however, when the user submits this form, the data will be sent in a `POST` request to the `/` URL. No server exists to process the data at that URL, so it will cause an error. To fix that, create a new Formspree form, and copy its unique URL into the form's `action`.
 
-To create a Formspree form, sign up for [an account on Formspree ↗︎](https://formspree.io/register).
+To create a Formspree form, sign up for [an account on Formspree ↗︎](https://formspree.io/register?utm_source=cloudflare&utm_medium=referral&utm_campaign=cloudflare-docs).
 
 Next, create a new form with the **\+ New form** button. Name it `Contact-us form` and update the recipient email to an email where you wish to receive your form submissions. Then select **Create Form**.
 
@@ -130,15 +130,15 @@ Copy the `Form Endpoint` URL and paste it into the `action` attribute of the for
     	<!-- replace with your own formspree endpoint -->
     </form>
 
-Now when you submit your form, you should be redirected to a Thank You page. The form data will be submitted to your account on [Formspree.io ↗︎](https://formspree.io/).
+Now when you submit your form, you should be redirected to a Thank You page. The form data will be submitted to your account on [Formspree.io ↗︎](https://formspree.io/?utm_source=cloudflare&utm_medium=referral&utm_campaign=cloudflare-docs).
 
 You can now adjust your form processing logic to change the [redirect page ↗︎](https://help.formspree.io/hc/en-us/articles/360012378333--Thank-You-redirect), update the [notification email address ↗︎](https://help.formspree.io/hc/en-us/articles/115008379348-Changing-a-form-email-address), or add plugins like [Google Sheets ↗︎](https://help.formspree.io/hc/en-us/articles/360036563573-Use-Google-Sheets-to-send-your-submissions-to-a-spreadsheet), [Slack ↗︎](https://help.formspree.io/hc/en-us/articles/360045648933-Send-Slack-notifications) and more.
 
 For more help setting up Formspree, refer to the following resources:
 
   * For general help with Formspree, refer to the [Formspree help site ↗︎](https://help.formspree.io/hc/en-us).
-  * For examples and inspiration for your own HTML forms, review the [Formspree form library ↗︎](https://formspree.io/library).
-  * For tips on integrating Formspree with popular platforms like Next.js, Gatsby and Eleventy, refer to the [Formspree guides ↗︎](https://formspree.io/guides).
+  * For examples and inspiration for your own HTML forms, review the [Formspree form library ↗︎](https://formspree.io/library?utm_source=cloudflare&utm_medium=referral&utm_campaign=cloudflare-docs).
+  * For tips on integrating Formspree with popular platforms like Next.js, Gatsby and Eleventy, refer to the [Formspree guides ↗︎](https://formspree.io/guides?utm_source=cloudflare&utm_medium=referral&utm_campaign=cloudflare-docs).
 
 
 

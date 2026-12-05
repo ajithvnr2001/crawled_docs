@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/reusable-components/custom-pages/gateway-block-page/
 title: Block page \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:18.024341+00:00
+fetched_at: 2026-12-05T10:23:40.868228+00:00
 ---
 
 # Block page · Cloudflare One docs
@@ -22,7 +22,7 @@ Reusable components
 
 # Block page
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesConfigure the block page Use the default block page Redirect to a block page Customize the block pageConfigure policy block behaviorLimitations Certificate error Incompatible DNS record types Third-party filtering conflict Data center and IP address matching Dual-stack networks
 
@@ -168,7 +168,7 @@ For DNS Block policies, you will need to turn on the block page for each policy 
 
 To turn on the block page or override your global block page setting for an individual policy:
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Firewall policies** > **DNS**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Firewall policies** > **DNS**.
   2. Select **Add a policy** to create a new policy, or choose the policy you want to customize and select **Edit**. You can only edit the block page for policies with a Block action.
   3. Under **Configure policy settings** , turn on **Modify Gateway block behavior**.
   4. Choose your block behavior: 
@@ -181,7 +181,7 @@ To turn on the block page or override your global block page setting for an indi
 
 Depending on your settings, Gateway will display a block page in your users' browsers or redirect them to a specified URL when they are blocked by this policy.
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Firewall policies** > **HTTP**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Firewall policies** > **HTTP**.
   2. Select **Add a policy** to create a new policy, or choose the policy you want to customize and select **Edit**. You can only edit the block page for policies with a Block action.
   3. Under **Configure policy settings** , go to **Modify Gateway block behavior**.
   4. Choose your block behavior: 

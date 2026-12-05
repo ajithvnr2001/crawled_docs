@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/user-side-certificates/custom-certificate/
 title: Deploy custom certificate \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:14.953032+00:00
+fetched_at: 2026-12-05T10:23:39.927014+00:00
 ---
 
 # Deploy custom certificate · Cloudflare One docs
@@ -22,7 +22,7 @@ Team and resources[Devices](https://developers.cloudflare.com/cloudflare-one/tea
 
 # Deploy custom certificate
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewGenerate a custom root CADeploy a custom root certificateUse a custom root certificateTroubleshooting Error 526: Invalid SSL certificate Python 3.13+ SSL errors with the Cloudflare One Client
 
@@ -117,7 +117,7 @@ When preparing your certificate and private key for upload, be sure to remove an
 
 You can upload a single root certificate or a full certificate chain. When uploading a certificate chain via the dashboard, API, or Terraform, concatenate the root certificate and any intermediate certificates in PEM format, with the root certificate first.
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Traffic settings** > **Certificates**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Traffic settings** > **Inspection certificates**.
 
   2. Select **Upload certificate**.
 
@@ -167,66 +167,83 @@ When uploading a certificate chain, the `certificates` field should contain all 
 
   2. Set the certificate as available for use in inspection with the [Activate a Zero Trust certificate endpoint](https://developers.cloudflare.com/api/resources/zero_trust/subresources/gateway/subresources/certificates/methods/activate/). This will deploy the certificate across the Cloudflare global network.
 
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+     * `Zero Trust Write`
 Activate a Zero Trust certificatebash
-         
-         curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/gateway/certificates/$CERTIFICATE_ID/activate" \
-         	--request POST \
-         	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+    
+    curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/gateway/certificates/$CERTIFICATE_ID/activate" \
+    	--request POST \
+    	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
 
 The response will return the certificate and a `pending_deployment` binding status. For example:
-         
-         {
-         	"errors": [],
-         	"messages": [],
-         	"success": true,
-         	"result": {
-         		"in_use": false,
-         		"id": "f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
-         		"certificate": "-----BEGIN CERTIFICATE-----\\n ... \\n-----END CERTIFICATE-----\\n",
-         		"issuer_org": "Example Inc.",
-         		"issuer_raw": "O=Example Inc.,L=California,ST=San Francisco,C=US",
-         		"fingerprint": "E9:19:49:AA:DD:D8:1E:C1:20:2A:D8:22:BF:A5:F8:FC:1A:F7:10:9F:C7:5B:69:AB:0:31:91:8B:61:B4:BF:1C",
-         		"binding_status": "pending_deployment",
-         		"type": "custom",
-         		"updated_at": "2014-01-01T05:20:00.12345Z",
-         		"uploaded_on": "2014-01-01T05:20:00.12345Z",
-         		"created_at": "2014-01-01T05:20:00.12345Z",
-         		"expires_on": "2014-01-01T05:20:00.12345Z"
-         	}
-         }
+    
+    {
+    	"errors": [],
+    	"messages": [],
+    	"success": true,
+    	"result": {
+    		"in_use": false,
+    		"id": "f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
+    		"certificate": "-----BEGIN CERTIFICATE-----\\n ... \\n-----END CERTIFICATE-----\\n",
+    		"issuer_org": "Example Inc.",
+    		"issuer_raw": "O=Example Inc.,L=California,ST=San Francisco,C=US",
+    		"fingerprint": "E9:19:49:AA:DD:D8:1E:C1:20:2A:D8:22:BF:A5:F8:FC:1A:F7:10:9F:C7:5B:69:AB:0:31:91:8B:61:B4:BF:1C",
+    		"binding_status": "pending_deployment",
+    		"type": "custom",
+    		"updated_at": "2014-01-01T05:20:00.12345Z",
+    		"uploaded_on": "2014-01-01T05:20:00.12345Z",
+    		"created_at": "2014-01-01T05:20:00.12345Z",
+    		"expires_on": "2014-01-01T05:20:00.12345Z"
+    	}
+    }
 
   3. Use the [Get Zero Trust certificate details endpoint](https://developers.cloudflare.com/api/resources/zero_trust/subresources/gateway/subresources/certificates/methods/get/) to verify the certificate's binding status is set to `available`.
 
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+     * `Zero Trust Read`
+     * `Zero Trust Write`
 Get Zero Trust certificate detailsbash
-         
-         curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/gateway/certificates/$CERTIFICATE_ID" \
-         	--request GET \
-         	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
-         
-         {
-         	"errors": [],
-         	"messages": [],
-         	"success": true,
-         	"result": {
-         		"in_use": false,
-         		"id": "f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
-         		"certificate": "-----BEGIN CERTIFICATE-----\\n ... \\n-----END CERTIFICATE-----\\n",
-         		"issuer_org": "Example Inc.",
-         		"issuer_raw": "O=Example Inc.,L=California,ST=San Francisco,C=US",
-         		"fingerprint": "E9:19:49:AA:DD:D8:1E:C1:20:2A:D8:22:BF:A5:F8:FC:1A:F7:10:9F:C7:5B:69:AB:0:31:91:8B:61:B4:BF:1C",
-         		"binding_status": "available",
-         		"type": "custom",
-         		"updated_at": "2014-01-01T05:20:00.12345Z",
-         		"uploaded_on": "2014-01-01T05:20:00.12345Z",
-         		"created_at": "2014-01-01T05:20:00.12345Z",
-         		"expires_on": "2014-01-01T05:20:00.12345Z"
-         	}
-         }
+    
+    curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/gateway/certificates/$CERTIFICATE_ID" \
+    	--request GET \
+    	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+    
+    {
+    	"errors": [],
+    	"messages": [],
+    	"success": true,
+    	"result": {
+    		"in_use": false,
+    		"id": "f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
+    		"certificate": "-----BEGIN CERTIFICATE-----\\n ... \\n-----END CERTIFICATE-----\\n",
+    		"issuer_org": "Example Inc.",
+    		"issuer_raw": "O=Example Inc.,L=California,ST=San Francisco,C=US",
+    		"fingerprint": "E9:19:49:AA:DD:D8:1E:C1:20:2A:D8:22:BF:A5:F8:FC:1A:F7:10:9F:C7:5B:69:AB:0:31:91:8B:61:B4:BF:1C",
+    		"binding_status": "available",
+    		"type": "custom",
+    		"updated_at": "2014-01-01T05:20:00.12345Z",
+    		"uploaded_on": "2014-01-01T05:20:00.12345Z",
+    		"created_at": "2014-01-01T05:20:00.12345Z",
+    		"expires_on": "2014-01-01T05:20:00.12345Z"
+    	}
+    }
 
   4. (Optional) Verify the certificate is installed on your user's devices either [with the Cloudflare One Client](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/user-side-certificates/automated-deployment/) or [manually](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/user-side-certificates/manual-deployment/).
 
   5. Use the [Patch Zero Trust account configuration endpoint](https://developers.cloudflare.com/api/resources/zero_trust/subresources/gateway/subresources/configurations/methods/edit/) to turn on the certificate for use in inspection. For example:
 
+
+
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
 
 Patch Zero Trust account configurationbash
     

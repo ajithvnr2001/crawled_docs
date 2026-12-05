@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/load-balancing/private-network/warp-to-tunnel/
 title: Set up Private Network Load Balancing with Client-to-Tunnel \u00b7 Cloudflare Load Balancing docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-05T09:11:10.349851+00:00
+fetched_at: 2026-12-05T10:23:34.222288+00:00
 ---
 
 # Set up Private Network Load Balancing with Client-to-Tunnel · Cloudflare Load Balancing docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-05T09:11:10.349851+00:00
 
 # Set up Private Network Load Balancing with Client-to-Tunnel
 
-Last updated Nov 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Create load balancer pools2\. Create a private load balancer3\. Route the load balancer IP through the Cloudflare One Client4\. (Optional) Assign a hostname to the load balancer
 
@@ -167,7 +167,7 @@ To keep each device on the same endpoint, set the pool's endpoint steering to [*
 
 If you want your load balancer and its endpoints to be transparently accessible to users via a hostname, you can create a Gateway DNS [Override policy](https://developers.cloudflare.com/cloudflare-one/traffic-controls/dns-policies/#override) that maps the hostname to the load balancer's IP address. This ensures that traffic destined for the hostname resolves to the correct IP.
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Firewall policies** > **DNS**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Firewall policies** > **DNS**.
 
   2. Select **Add a policy**.
 

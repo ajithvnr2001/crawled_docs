@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-settings/
 title: DLP settings \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-17T10:23:33.618546+00:00
+fetched_at: 2026-12-05T10:23:30.462958+00:00
 ---
 
 # DLP settings · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-17T10:23:33.618546+00:00
 
 # DLP settings
 
-Last updated Nov 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewOptical Character Recognition (OCR)AI context analysisPayload encryption key Generate a key pair Upload the public key to CloudflarePayload log maskingMigrate from profile-level settings
 
@@ -36,6 +36,8 @@ To turn on OCR:
   2. Turn on **Optical Character Recognition (OCR)**.
 
 
+
+Use `cf zero-trust dlp settings get` to inspect account-level settings and `cf zero-trust dlp settings edit` to update them. Refer to [DLP CLI commands](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/cli-commands/#account-settings-validators-and-limits) for options. Verify the resulting setting in your account before relying on OCR behavior.
 
 ## AI context analysis
 
@@ -55,6 +57,8 @@ To turn on AI context analysis:
   4. When configuring the DLP policy, turn on [payload logging](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-policies/logging-options/#log-the-payload-of-matched-rules).
 
 
+
+Use `cf zero-trust dlp settings edit` to change account-level AI context analysis settings. The linked Gateway policy and payload-logging steps remain dashboard workflows in this draft; the DLP CLI namespaces inspected did not expose equivalent commands for those steps. See [DLP CLI commands](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/cli-commands/).
 
 AI context analysis results will appear in the payload section of your [DLP logs](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-policies/#4-view-dlp-logs). To improve future detections of sensitive data, you need to [report false and true positives](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-policies/logging-options/#report-false-and-true-positives-to-ai-context-analysis).
 
@@ -76,6 +80,8 @@ To generate a public/private key pair in the command line, refer to [Generate a 
 
 
 
+Use `cf zero-trust dlp settings edit --payload-logging-public-key <base64-public-key>` to set the DLP payload encryption public key. The CLI help describes this as a base64-encoded public key; never provide your private key. See [DLP CLI commands](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/cli-commands/#account-settings-validators-and-limits) for the generated command reference.
+
 Note
 
 The matching private key is required to view logs. If you lose your private key, you will need to generate and upload a new public key. The payload of new requests will be encrypted with the new public key. Previously logged data encrypted with the old key will be permanently unreadable.
@@ -94,6 +100,8 @@ To configure payload log masking:
      * **Clear Text:** Stores the full, unmasked match for detailed investigation. For example, `123-45-6789`.
 
 
+
+Use `cf zero-trust dlp settings edit --payload-logging-masking-level <level>` to set the account-level masking behavior. The supported values in `cf` v1.0.0-rc.7 are `full`, `partial`, `clear`, and `default`. See [DLP CLI commands](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/cli-commands/#account-settings-validators-and-limits).
 
 Note
 
@@ -118,6 +126,8 @@ To migrate:
   5. Select **Save profile**.
 
 
+
+For account-level settings, `cf zero-trust dlp settings edit` exposes `--ocr` and `--ai-context-analysis`. Custom profile create/update exposes `--ocr-enabled` and `--ai-context-enabled`. These flags are shown in `cf` v1.0.0-rc.7 help; see [DLP CLI commands](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/cli-commands/).
 
 [PreviousValidate data loss prevention matches with Cloudflare Workers](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/detection-entries/custom-validation-workers/)[NextCreate DLP policies](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-policies/)
 

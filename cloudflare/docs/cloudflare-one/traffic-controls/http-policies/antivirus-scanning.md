@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/antivirus-scanning/
 title: AV scanning \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:46:34.284705+00:00
+fetched_at: 2026-12-05T10:23:38.497233+00:00
 ---
 
 # AV scanning · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-13T08:46:34.284705+00:00
 
 # AV scanning
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewGet started Cloudflare One Client block notificationsFile scan criteriaOpt content out from scanningCompatibility Supported compressed file types Non-scannable files
 
@@ -34,7 +34,7 @@ In addition to AV scanning, Gateway can quarantine previously unseen files into 
 
 To turn on AV scanning:
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Traffic settings**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Traffic settings**.
   2. In **Policy settings** , turn on **Scan files for malware**.
   3. Choose whether to scan files for malicious payloads during uploads, downloads, or both. You can also block requests containing non-scannable files.
   4. (Optional) Turn on **Display AV block notification for Cloudflare One Client** to send block notifications to users connected to Gateway with the Cloudflare One Client when AV inspection blocks a file.

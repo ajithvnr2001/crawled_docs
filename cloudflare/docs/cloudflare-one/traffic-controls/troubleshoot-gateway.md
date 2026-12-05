@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/troubleshoot-gateway/
 title: Troubleshoot Gateway \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:46:37.205175+00:00
+fetched_at: 2026-12-05T10:23:36.633782+00:00
 ---
 
 # Troubleshoot Gateway · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-13T08:46:37.205175+00:00
 
 # Troubleshoot Gateway
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewEgress policies do not work as expected Symptom: traffic is not using your dedicated egress IP Symptom: failover is not working or is using the wrong IP Symptom: users are egressing from a geographically distant locationGateway does not apply policies in the correct order Symptom: a Block policy is overriding a more specific Allow or Do Not Scan policyTLS decryption breaks applications Symptom: command-line tools (CLI tools) or native applications fail with certificate errors Symptom: the custom block page is not displayedPrivate DNS and internal resources are not working
 
@@ -70,7 +70,7 @@ The most important concept is [Gateway policy precedence](https://developers.clo
 
 To resolve Gateway policy precedence issues:
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Firewall policies**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Firewall policies**.
   2. Review the order of your DNS, Network, and HTTP policies.
   3. Ensure that your most specific Allow, Do Not Scan, or Do Not Inspect policies have a lower order number than your general Block policies.
   4. Drag and drop policies to reorder them as needed. An Allow policy for `teams.microsoft.com` should be placed before a general Block policy for all file sharing applications.
@@ -119,7 +119,7 @@ You have configured Gateway to resolve internal hostnames, but users are unable 
 
 Common causes | Solution  
 ---|---  
-Missing or incorrect resolver policy | Go to **Traffic policies** > **Resolver policies**. Create a policy that matches your internal domain suffix and forwards queries to your internal DNS servers' IP addresses.  
+Missing or incorrect resolver policy | Go to **Traffic controls** > **Resolver policies**. Create a policy that matches your internal domain suffix and forwards queries to your internal DNS servers' IP addresses.  
 Split Tunnel excludes the private IP range | If your internal resources are in a private IP range (such as `10.0.0.0/8`), that range must be included in the tunnel. If it is in the Exclude list of your Split Tunnel configuration, the Cloudflare One Client will not proxy the traffic.  
 Local Domain Fallback misconfiguration | Use resolver policies for corporate DNS. Only use Local Domain Fallback for domains specific to a user's immediate physical network.  
   

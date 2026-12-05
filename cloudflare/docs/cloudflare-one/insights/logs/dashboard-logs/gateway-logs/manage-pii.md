@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/insights/logs/dashboard-logs/gateway-logs/manage-pii/
 title: Manage PII \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:08:51.818636+00:00
+fetched_at: 2026-12-05T10:23:41.491859+00:00
 ---
 
 # Manage PII · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:08:51.818636+00:00
 
 # Manage PII
 
-Last updated Apr 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/insights/logs/dashboard-logs/gateway-logs/manage-pii/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewTypes of PIIExclude PII
 
@@ -61,7 +61,7 @@ Changes to this setting do not affect PII already stored in previous logs.
 
 To turn on the setting to exclude PII:
 
-  1. In [Cloudflare One ↗︎](https://one.dash.cloudflare.com/), go to **Traffic policies** > **Traffic settings**.
+  1. In [Cloudflare One ↗︎](https://one.dash.cloudflare.com/), go to **Traffic controls** > **Traffic settings**.
   2. In **Traffic logging** , turn on **Exclude personally identifiable information (PII) from logs**.
 
 

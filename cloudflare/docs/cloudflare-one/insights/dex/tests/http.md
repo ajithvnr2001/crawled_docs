@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/insights/dex/tests/http/
 title: HTTP test \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:08:50.011392+00:00
+fetched_at: 2026-12-05T10:23:31.531371+00:00
 ---
 
 # HTTP test · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:08:50.011392+00:00
 
 # HTTP test
 
-Last updated Aug 25, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/insights/dex/tests/http/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCreate a testTest resultsExport DEX application test logsRelated resources
 
@@ -64,6 +64,26 @@ To set up an HTTP test for an application:
      * **Test frequency** : Specify how often the test will run. Input a minute value between 5 and 60.
   5. Select **Add test**.
   6. After the test is created and running, you can [view the results](https://developers.cloudflare.com/cloudflare-one/insights/dex/tests/view-results/) of your test.
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Cloudflare DEX Write** permission.
+
+  1. Create the test with [`cf zero-trust dex tests create`](https://developers.cloudflare.com/cloudflare-one/insights/dex/cli-commands/#cf-zero-trust-dex-tests-create):
+         
+         cf zero-trust dex tests create \
+           --name "Internal Jira" \
+           --data-kind http \
+           --data-method GET \
+           --data-host https://jira.example.com \
+           --interval 0h30m0s \
+           --enabled true
+
+     * `--data-host`: The URL of the website or application that you want to test. Both public and private hostnames are supported. If testing a private hostname, ensure that the domain is on your [local domain fallback](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/route-traffic/local-domains/) list.
+     * `--interval`: How often the test runs, between `0h5m0s` and `1h0m0s`. Use the full `<hours>h<minutes>m<seconds>s` format. Shorter forms such as `30m` are rejected.
+     * `--target-policies`: (Optional) Scope the test to one or more [DEX rules](https://developers.cloudflare.com/cloudflare-one/insights/dex/rules/), for example `--target-policies '[{"id":"<RULE_ID>"}]'`. If you omit this option, the test runs on all supported devices connected to your Zero Trust organization.
+  2. Note the `test_id` in the output. After the test is created and running, you can [view the results](https://developers.cloudflare.com/cloudflare-one/insights/dex/tests/view-results/) of your test.
+
 
 
 

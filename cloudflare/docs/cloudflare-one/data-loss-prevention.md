@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/
 title: Data loss prevention \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:22.924429+00:00
+fetched_at: 2026-12-05T10:23:32.006331+00:00
 ---
 
 # Data loss prevention · Cloudflare One docs
@@ -17,7 +17,7 @@ fetched_at: 2026-10-13T08:48:22.924429+00:00
 
 # Data loss prevention
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewData in transitData at restAI applications and controlsEmail securityTroubleshootingSupported file types Formats
 
@@ -33,7 +33,7 @@ DLP scans HTTP traffic, SaaS application files, and AI prompts for sensitive dat
 
 Cloudflare does not write scanned content to disk. DLP encrypts and temporarily stores content in memory only. To retain matched content for review, configure [payload logging](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-policies/logging-options/#log-the-payload-of-matched-rules) for encrypted payload copies or a [Logpush destination](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-policies/logging-options/#send-dlp-forensic-copies-to-logpush-destination) to export full matching HTTP requests.
 
-DLP uses [**profiles**](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-profiles/) to define what to detect, [**detection entries**](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/detection-entries/) to identify specific patterns and data, and optional [**Data Classification**](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/data-classification/) to organize and label findings at scale.
+DLP uses [**profiles**](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-profiles/) to define what to detect, [**detection entries**](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/detection-entries/) to identify specific patterns and data, and optional [**Data Classification**](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/data-classification/) to organize and label findings at scale. You can manage supported DLP resources from the command line with the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/cli-commands/); not every dashboard workflow has a CLI equivalent.
 
 ## Data in transit
 
@@ -90,7 +90,7 @@ Note
 
 ZIP files can be recursively compressed a maximum of 10 times.
 
-[PreviousTroubleshoot Email security](https://developers.cloudflare.com/cloudflare-one/email-security/troubleshooting/)[NextConfigure DLP profiles](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-profiles/)
+[PreviousLegal](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/legal/)[NextConfigure DLP profiles](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-profiles/)
 
 Was this helpful?
 

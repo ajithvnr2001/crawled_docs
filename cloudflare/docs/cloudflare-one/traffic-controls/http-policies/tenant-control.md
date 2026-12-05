@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/tenant-control/
 title: Modify HTTP request headers in Gateway \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-16T06:38:32.521499+00:00
+fetched_at: 2026-12-05T10:23:37.845289+00:00
 ---
 
 # Modify HTTP request headers in Gateway · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-16T06:38:32.521499+00:00
 
 # Modify HTTP request headers in Gateway
 
-Last updated Oct 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHeader operations Add headers Overwrite headers Delete headersDynamic header valuesConfigure header operations Dashboard API Verify custom headersUse cases SaaS tenant control Forward user identity to upstream services Strip internal headers Exempt users in Cloudflare WAF Use custom headers with Browser Isolation
 
@@ -85,7 +85,7 @@ Dynamic variables require an active identity session. If Gateway cannot resolve 
 
 To create an HTTP policy with header operations:
 
-  1. In the [Cloudflare One dashboard ↗︎](https://dash.cloudflare.com/one), go to **Traffic policies** > **Firewall policies** > **HTTP**.
+  1. In the [Cloudflare One dashboard ↗︎](https://dash.cloudflare.com/one), go to **Traffic controls** > **Firewall policies** > **HTTP**.
   2. Select **Add a policy**.
   3. Build an expression to match the traffic you want to modify.
   4. In **Action** , select _Allow_.

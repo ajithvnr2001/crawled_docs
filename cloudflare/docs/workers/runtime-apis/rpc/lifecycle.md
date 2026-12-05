@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/runtime-apis/rpc/lifecycle/
 title: Workers RPC \u2014 Lifecycle \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-10T14:39:26.944538+00:00
+fetched_at: 2026-12-05T10:23:30.219834+00:00
 ---
 
 # Workers RPC — Lifecycle · Cloudflare Workers docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-10T14:39:26.944538+00:00
 
 # Lifecycle
 
-Last updated Oct 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewLifetimes, Memory and Resource ManagementExplicit Resource Management How to use the using declaration in your WorkerAutomatic disposal and execution contexts End of event handler / execution context Stubs received as parameters in an RPC call Disposing RPC objects disposes stubs that are part of that objectDisposers and RpcTarget classesThe dup() method
 
@@ -118,6 +118,8 @@ For example, the Worker below does not make use of the `using` declaration, but 
     };
 
 A Worker invoked via RPC also has an execution context. The context begins when an RPC method on a `WorkerEntrypoint` is invoked. If no stubs are passed in the parameters or results of this RPC, the context ends (the event is "done") when the RPC returns. However, if any stubs are passed, then the execution context is implicitly extended until all such stubs are disposed (and all calls made through them have returned). As with HTTP, if the client disconnects, the server's execution context is canceled immediately, regardless of whether stubs still exist. A client that is itself another Worker is considered to have disconnected when its own execution context ends. Again, the context can be extended with [`ctx.waitUntil()`](https://developers.cloudflare.com/workers/runtime-apis/context).
+
+With the [`rpc_dispose_cancels_call`](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#disposing-a-pending-rpc-call-cancels-it) compatibility flag, disposing the promise returned by an RPC call before it settles cancels the call: the promise rejects with an `AbortError`, and the callee releases the stubs it received for that call. A Durable Object's method still runs to completion when its call is canceled.
 
 ### Stubs received as parameters in an RPC call
 

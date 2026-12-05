@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/learning-paths/cybersafe/gateway-onboarding/gateway-update-local-resolver/
 title: Update local DNS resolver \u00b7 Cloudflare Learning Paths
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:12.306888+00:00
+fetched_at: 2026-12-05T10:23:34.541156+00:00
 ---
 
 # Update local DNS resolver · Cloudflare Learning Paths
@@ -22,7 +22,7 @@ Cybersafe
 
 # Update local DNS resolver
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewChange DNS resolver at the network levelChange DNS resolver in the browserMore locations
 
@@ -63,7 +63,7 @@ To configure your browser to send traffic to Gateway:
 
   1. Obtain your DNS over HTTPS (DoH) address:
 
-     1. Go to **Traffic policies** > **DNS locations**.
+     1. Go to **Traffic controls** > **Resolver endpoints**.
      2. Select the default location.
      3. Copy your **DNS over HTTPS** hostname: `https://<YOUR_DOH_SUBDOMAIN>.cloudflare-gateway.com/dns-query`
   2. Follow the configuration instructions for your browser:

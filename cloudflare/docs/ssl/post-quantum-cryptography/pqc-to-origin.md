@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-to-origin/
 title: Post-quantum between Cloudflare and origin servers \u00b7 Cloudflare SSL/TLS docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-24T12:11:04.480663+00:00
+fetched_at: 2026-12-05T10:23:28.606550+00:00
 ---
 
 # Post-quantum between Cloudflare and origin servers · Cloudflare SSL/TLS docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-24T12:11:04.480663+00:00
 
 # Post-quantum between Cloudflare and origin servers
 
-Last updated Nov 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPost-quantum key agreement ClientHello from Cloudflare Set upPost-quantum signatures Requirements Generate an ML-DSA certificate authority and leaf certificate Set up Authenticated Origin Pulls with an ML-DSA client certificate Set up Custom Origin Trust Store with an ML-DSA CA Verify end-to-end Avoid downgrades
 
@@ -48,7 +48,7 @@ Cloudflare continues to advertise other allowed key agreements. If an origin req
 
 Use **Automatic key exchange** to control scanning and preferred key share selection. Compliance requirements apply only to TLS 1.3 connections.
 
-The [Origin Post-Quantum Encryption API](https://developers.cloudflare.com/api/resources/origin_post_quantum_encryption/methods/update/) remains available. Requests to this API are no-ops and do not change a zone's post-quantum key agreement behavior. Cloudflare plans to deprecate this API, but a deprecation date has not been established.
+The [Origin Post-Quantum Encryption API](https://developers.cloudflare.com/api/resources/origin_post_quantum_encryption/methods/update/) is deprecated. A value set through this API applies only while the zone has no preferred key share selected by automatic key exchange and no compliance requirement. Cloudflare ignores the value after automatic key exchange selects a preferred key share or after you set a compliance requirement.
 
 Note
 

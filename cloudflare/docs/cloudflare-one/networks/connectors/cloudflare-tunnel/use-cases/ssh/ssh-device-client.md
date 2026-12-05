@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/use-cases/ssh/ssh-device-client/
 title: Connect with self-managed SSH keys \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:20.492739+00:00
+fetched_at: 2026-12-05T10:23:40.645839+00:00
 ---
 
 # Connect with self-managed SSH keys · Cloudflare One docs
@@ -22,7 +22,7 @@ NetworksConnectors[Cloudflare Tunnel](https://developers.cloudflare.com/cloudfla
 
 # Connect with self-managed SSH keys
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Create an example SSH server 1.1 Create an SSH key pair 1.2 Create a VM instance in GCP2\. Connect the server to Cloudflare3\. Use hostname routes 3.1 Add a hostname route 3.2 Configure DNS resolution 3.3 Configure Cloudflare One Clients4\. (Optional) Use IP routes 4.1 Add an IP route 4.2 Configure Cloudflare One Clients5\. (Optional) Create Gateway network policies Example policies Additional security with DNS policies6\. Connect as a user Troubleshooting
 
@@ -196,7 +196,7 @@ If you need `cloudflared` to use a specific internal DNS server that is differen
 
   2. To create a resolver policy:
 
-     1. Go to **Traffic policies** > **Resolver policies**.
+     1. Go to **Traffic controls** > **Resolver policies**.
      2. Select **Create a policy**.
      3. Create an expression that matches the private hostname: Selector| Operator| Value  
 ---|---|---  
@@ -287,7 +287,7 @@ If you are using **Include** mode:
 
 By default, all devices enrolled in your organization can SSH to the server unless you build Gateway network policies to allow or block specific users. You can create policies based on user identity, device posture, location, and other criteria.
 
-  1. Go to **Traffic policies** > **Traffic settings**.
+  1. Go to **Traffic controls** > **Traffic settings**.
   2. In **Proxy and inspection** , turn on **Allow Secure Web Gateway to proxy traffic**.
   3. Select **TCP**.
   4. Select **UDP** (required to proxy traffic to internal DNS resolvers).
@@ -317,7 +317,7 @@ The following example consists of two policies: the first allows specific users 
 
 #### Policy 1: Allow authorized users
 
-  1. Go to **Traffic policies** > **Firewall policies** > **Network**.
+  1. Go to **Traffic controls** > **Firewall policies** > **Network**.
 
   2. Select **Create a policy**.
 
@@ -345,7 +345,7 @@ To prevent Cloudflare One Client users from accessing your entire private networ
 
 For an additional layer of protection, create a Gateway DNS policy to control DNS resolution:
 
-  1. Go to **Traffic policies** > **Firewall Policies** > **DNS**.
+  1. Go to **Traffic controls** > **Firewall Policies** > **DNS**.
 
   2. Select **Create a policy**.
 

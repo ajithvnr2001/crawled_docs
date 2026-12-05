@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cf/ci/
 title: Use cf in CI \u00b7 Cloudflare CLI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-19T10:02:09.832172+00:00
+fetched_at: 2026-12-05T10:23:41.803460+00:00
 ---
 
 # Use cf in CI · Cloudflare CLI docs
@@ -17,7 +17,7 @@ fetched_at: 2026-11-19T10:02:09.832172+00:00
 
 # Use cf in CI
 
-Last updated Nov 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewDeploy from GitHub ActionsProvide credentials Use a .env file for local automationPin the cf versionUnderstand non-interactive behavior Commit the project configurationBuild once, then deploy the buildCheck pull requests with a dry runDeploy previews from CITurn off telemetryRelated resources
 
@@ -129,7 +129,7 @@ Use the latest version of a Node.js LTS release or the latest active release of 
 
 
 
-Before you pass `--force` in a job, read the command's `--help` output. On some commands, `--force` is also an API parameter.
+Before you pass `--force` in a job, read the command's `--help` output. For example, `cf deploy --force` lets a deployment proceed even when the remote Worker has conflicting changes.
 
 ### Commit the project configuration
 
@@ -231,7 +231,7 @@ You can also use `--preview-name` to override the detected branch name. For the 
 
 
 
-[PreviousCoding agents](https://developers.cloudflare.com/cf/agents/)[NextEnvironment variables](https://developers.cloudflare.com/cf/environment-variables/)
+[PreviousAgent feedback](https://developers.cloudflare.com/cf/agent-feedback/)[NextEnvironment variables](https://developers.cloudflare.com/cf/environment-variables/)
 
 Was this helpful?
 

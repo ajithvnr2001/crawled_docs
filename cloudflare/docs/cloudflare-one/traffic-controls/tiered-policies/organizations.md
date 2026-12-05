@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/tiered-policies/organizations/
 title: Cloudflare Organizations \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:46:36.939289+00:00
+fetched_at: 2026-12-05T10:23:36.755937+00:00
 ---
 
 # Cloudflare Organizations · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-13T08:46:36.939289+00:00
 
 # Cloudflare Organizations
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewGet startedAccount typesLimitationsManage policies Share policy Edit share recipients Unshare policy Edit shared policyManage Gateway settings Share Gateway block page Share extended email address matching
 
@@ -132,8 +132,8 @@ You can create, configure, and share your tiered policies in the source account 
 
 To share a Gateway policy from a source account to a recipient account:
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Firewall policies**.
-  2. Choose the policy type you want to share. If you want to share a resolver policy, go to **Traffic policies** > **Resolver policies**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Firewall policies**.
+  2. Choose the policy type you want to share. If you want to share a resolver policy, go to **Traffic controls** > **Resolver policies**.
   3. Find the policy you want to share from the list. In the three-dot menu, select **Share**. Alternatively, to bulk share multiple policies, you can select each policy you want to share, then select **Actions** > **Share**.
   4. In **Select account** , choose the accounts you want to share the policy with. To share the policy with all existing and future recipient accounts in your Organization, choose _Select all accounts in org_.
   5. Select **Continue** , then select **Share**.
@@ -152,8 +152,8 @@ If a policy fails to share to recipient accounts, Gateway will retry deploying t
 
 To change or remove recipients for a Gateway policy:
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Firewall policies**.
-  2. Choose the policy type you want to edit. If you want to edit a resolver policy, go to **Traffic policies** > **Resolver policies**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Firewall policies**.
+  2. Choose the policy type you want to edit. If you want to edit a resolver policy, go to **Traffic controls** > **Resolver policies**.
   3. Find the policy you want to edit from the list.
   4. In the three-dot menu, select **Edit shared configuration recipients**.
   5. In **Select account** , choose the accounts you want to share the policy with. To remove a recipient, select **Remove** next to the recipient account's name.
@@ -171,8 +171,8 @@ If you selected _Select all accounts in org_ when sharing the policy, you will n
 
 To stop sharing a policy with all recipient accounts:
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Firewall policies**.
-  2. Choose the policy type you want to remove. If you want to remove a resolver policy, go to **Traffic policies** > **Resolver policies**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Firewall policies**.
+  2. Choose the policy type you want to remove. If you want to remove a resolver policy, go to **Traffic controls** > **Resolver policies**.
   3. Find the policy you want to remove from the list. In the three-dot menu, select **Unshare**. Alternatively, to bulk remove multiple policies, you can select each policy you want to remove, then select **Actions** > **Unshare**.
   4. Select **Unshare**.
 
@@ -207,7 +207,7 @@ To modify share recipients or unshare the setting, select the three-dot menu and
 
 To share your [extended email address matching](https://developers.cloudflare.com/cloudflare-one/traffic-controls/identity-selectors/#extended-email-addresses) settings from a source account to a recipient account:
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Traffic settings**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Traffic settings**.
   2. In **Firewall** > **Matched extended email address** , select the three-dot menu and choose **Share**.
   3. In **Select account** , choose the accounts you want to share the settings with. To share the settings with all existing and future recipient accounts in your Organization, choose _Select all accounts in org_.
   4. Select **Continue** , then select **Share**.

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/passive-detection/
 title: Passive Detection \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:22.863957+00:00
+fetched_at: 2026-12-05T10:23:30.832906+00:00
 ---
 
 # Passive Detection · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-13T08:48:22.863957+00:00
 
 # Passive Detection
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewGet started Prerequisites View Passive DetectionLearn from the data Start with the account summary Find sensitive data Trace where data goes Find policy coverage gapsCreate a DLP policyLimitations
 
@@ -60,6 +60,8 @@ For uploaded or downloaded files, refer to the [supported file types](https://de
 
 
 
+
+No `cf` command was found for querying Passive Detection results. Use the dashboard to explore sampled detections; see [DLP CLI commands](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/cli-commands/) for supported account-management operations.
 
 Use **Request** to see data sent to destinations and **Response** to see data received from them. **Unknown** includes HTTP bodies without a recorded traffic direction. Remove the filter to include all traffic directions. Request and response bodies are counted separately.
 
@@ -144,6 +146,8 @@ Once you understand what data was detected and where it appeared, turn those fin
   5. [Test the policy with Gateway traffic](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-policies/#3-test-dlp-policy) and confirm that it takes the expected action in [HTTP request logs](https://developers.cloudflare.com/cloudflare-one/insights/logs/dashboard-logs/gateway-logs/).
 
 
+
+Use `cf zero-trust dlp profiles` to manage the profile and `cf zero-trust gateway rules` to create or manage a Gateway rule. Passive Detection findings, Test scan, and Gateway log review remain dashboard workflows in the command groups inspected. Verify the DLP Profile expression and behavior with a test account before production use.
 
 For an existing policy, use your findings to review its scope and detection settings. [Data security analytics](https://developers.cloudflare.com/cloudflare-one/insights/analytics/data-analytics/) shows activity from DLP policies after they are configured.
 

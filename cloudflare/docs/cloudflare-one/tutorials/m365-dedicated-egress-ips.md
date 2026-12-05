@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/tutorials/m365-dedicated-egress-ips/
 title: Protect access to Microsoft 365 with dedicated egress IPs \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:14.139956+00:00
+fetched_at: 2026-12-05T10:23:36.267865+00:00
 ---
 
 # Protect access to Microsoft 365 with dedicated egress IPs · Cloudflare One docs
@@ -12,13 +12,13 @@ fetched_at: 2026-10-13T08:48:14.139956+00:00
   1. [Home](https://developers.cloudflare.com/)
   2. /[Cloudflare One](https://developers.cloudflare.com/cloudflare-one/)
   3. /[Tutorials](https://developers.cloudflare.com/cloudflare-one/tutorials/)
-  4. /M365 Dedicated Egress Ips
+  4. /Protect access to Microsoft 365 with dedicated egress IPs
 
 
 
 # Protect access to Microsoft 365 with dedicated egress IPs
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you beginCreate an egress policy in Cloudflare GatewayCreate a named IP range location in Microsoft Entra IDCreate a conditional access policy in Microsoft Entra IDTest your policies
 
@@ -41,7 +41,7 @@ Make sure you have:
 
 ## Create an egress policy in Cloudflare Gateway
 
-  1. In [Cloudflare One ↗︎](https://one.dash.cloudflare.com/), go to **Traffic policies** > **Egress policies**.
+  1. In [Cloudflare One ↗︎](https://one.dash.cloudflare.com/), go to **Traffic controls** > **Egress policies**.
 
   2. Select **Add a policy**.
 

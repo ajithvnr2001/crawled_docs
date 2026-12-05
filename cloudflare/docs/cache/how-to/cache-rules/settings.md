@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cache/how-to/cache-rules/settings/
 title: Cache Rules settings \u00b7 Cloudflare Cache (CDN) docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-16T06:38:29.514287+00:00
+fetched_at: 2026-12-05T10:23:34.000009+00:00
 ---
 
 # Cache Rules settings · Cloudflare Cache (CDN) docs
@@ -22,7 +22,7 @@ Cache configuration
 
 # Available settings
 
-Last updated Oct 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewFieldsOperatorsCache eligibility Bypass cache Eligible for cache settings
 
@@ -320,7 +320,7 @@ API configuration examplejson
     
     
     "action_parameters": {
-      "cache": true
+      "cache": true,
       "cache_reserve": {
         "eligible": true,
         "minimum_file_size": 100000
@@ -333,9 +333,9 @@ If `minimum_file_size` is omitted and `eligible` is true, Cloudflare will use 0 
 
 Refer to [Create a cache rule via API](https://developers.cloudflare.com/cache/how-to/cache-rules/create-api/#example-requests) for complete API examples.
 
-#### Caching on Port (Enterprise-only)
+#### Caching on Port
 
-Cloudflare supports several [network ports](https://developers.cloudflare.com/fundamentals/reference/network-ports/#network-ports-compatible-with-cloudflares-proxy) by default, like 80 or 443. Some ports, traditionally admin ports, are supported but have caching disabled as they are used to manage sensitive information that should be ineligible for cache. Enterprise customers wanting to enable caching on these admin ports can cache on these ports by entering their desired port.
+Cloudflare supports several [network ports](https://developers.cloudflare.com/fundamentals/reference/network-ports/#network-ports-compatible-with-cloudflares-proxy) by default, like 80 or 443. Some ports, traditionally admin ports, are supported but have caching disabled as they are used to manage sensitive information that should be ineligible for cache. To enable caching on these admin ports, enter your desired port.
 
 Note
 
@@ -349,9 +349,8 @@ API configuration examplejson
     
     
     "action_parameters": {
-        "cache": true
-        "additional_cacheable_ports": [8443, 8080]
-      }
+      "cache": true,
+      "additional_cacheable_ports": [8443, 2053]
     }
 
 Refer to [Create a cache rule via API](https://developers.cloudflare.com/cache/how-to/cache-rules/create-api/#example-requests) for complete API examples.
@@ -489,7 +488,7 @@ API configuration examplejson
     
     
     "action_parameters": {
-      "cache": true
+      "cache": true,
       "origin_cache_control": true
     }
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/dns-policies/timed-policies/
 title: Timed DNS policies \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:46:32.856831+00:00
+fetched_at: 2026-12-05T10:23:39.565726+00:00
 ---
 
 # Timed DNS policies · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-13T08:46:32.856831+00:00
 
 # Timed DNS policies
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPolicy duration Reset a policy's durationPolicy schedule How Gateway determines time zone
 
@@ -41,7 +41,7 @@ You can use a time-based policy duration to set a specific time frame for the po
 
 To set a duration for a DNS policy:
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Firewall policies** > **DNS**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Firewall policies** > **DNS**.
   2. Create a new DNS policy or choose an existing policy and select **Edit**.
   3. In **Apply durations and schedules** , turn on **Policy duration**.
   4. In **Input method** , choose the type of duration: 
@@ -77,7 +77,7 @@ For policies with an exact end time, you can change the time before the policy t
 
 You can use Gateway to create a new DNS policy with a schedule or add a schedule to an existing policy.
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Firewall policies** > **DNS**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Firewall policies** > **DNS**.
   2. Create a new DNS policy or choose an existing policy and select **Edit**.
   3. In **Apply durations and schedules** , turn on **Policy schedule**.
   4. (Optional) In **Time Zone** , choose a time zone to apply the policy based on the time zone you select, regardless of the user's location. By default, Gateway will use the end user's time zone to apply the policy based on the local time of the user making the DNS query.
@@ -87,6 +87,12 @@ You can use Gateway to create a new DNS policy with a schedule or add a schedule
 
 
 To schedule a policy with the API, use the [Create a Zero Trust Gateway rule endpoint](https://developers.cloudflare.com/api/resources/zero_trust/subresources/gateway/subresources/rules/methods/create/) with the `schedule` parameter set to your desired days of the week, times of day, and an optional time zone. For example:
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
 
 Create a Zero Trust Gateway rulebash
     
@@ -105,7 +111,7 @@ Create a Zero Trust Gateway rulebash
     		}
     	}'
 
-The policy's schedule will appear in the Cloudflare dashboard under **Zero Trust** > **Traffic policies** > **Firewall policies** > **DNS** when you select the policy.
+The policy's schedule will appear in the Cloudflare dashboard under **Zero Trust** > **Traffic controls** > **Firewall policies** > **DNS** when you select the policy.
 
 ### How Gateway determines time zone
 
@@ -120,6 +126,12 @@ Users on VPNs or corporate proxies may have their time zone inferred incorrectly
 #### Example: Fixed time zone
 
 The following command creates a DNS policy to block `facebook.com` only on weekdays from 8:00 AM - 12:30 PM and 1:30 PM - 5:00 PM in the Chicago, USA time zone.
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
 
 Create a Zero Trust Gateway rulebash
     
@@ -147,6 +159,12 @@ Refer to [this table ↗︎](https://en.wikipedia.org/wiki/List_of_tz_database_t
 #### Example: User's time zone
 
 The following command creates a DNS policy to block `clockin.com` only on weekends in the time zone where the user is currently located.
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
 
 Create a Zero Trust Gateway rulebash
     

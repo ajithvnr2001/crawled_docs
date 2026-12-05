@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/tutorials/clientless-access-private-dns/
 title: Access a web application via its private hostname without the Cloudflare One Client \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:14.571391+00:00
+fetched_at: 2026-12-05T10:23:36.851459+00:00
 ---
 
 # Access a web application via its private hostname without the Cloudflare One Client · Cloudflare One docs
@@ -12,13 +12,13 @@ fetched_at: 2026-10-13T08:48:14.571391+00:00
   1. [Home](https://developers.cloudflare.com/)
   2. /[Cloudflare One](https://developers.cloudflare.com/cloudflare-one/)
   3. /[Tutorials](https://developers.cloudflare.com/cloudflare-one/tutorials/)
-  4. /Clientless Access Private Dns
+  4. /Access a web application via its private hostname without the Cloudflare One Client
 
 
 
 # Access a web application via its private hostname without the Cloudflare One Client
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you beginCreate a Cloudflare TunnelAdd private network routesEnable Clientless Web IsolationCreate a Gateway resolver policyCreate a Gateway network policy (recommended)Connect as a user
 
@@ -91,7 +91,7 @@ To test, open a browser and go to `https://<team-name>.cloudflareaccess.com/brow
 
 ## Create a Gateway resolver policy
 
-  1. Go to **Traffic policies** > **Resolver policies**.
+  1. Go to **Traffic controls** > **Resolver policies**.
 
   2. Select **Add a policy**.
 
@@ -118,7 +118,7 @@ To test, open a browser and go to `https://<team-name>.cloudflareaccess.com/brow
 
 ## Create a Gateway network policy (recommended)
 
-  1. Go to **Traffic policies** > **Firewall policies** > **Network**.
+  1. Go to **Traffic controls** > **Firewall policies** > **Network**.
 
   2. Add a [network policy](https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/) that targets the private IP address of your application. You can optionally include any ports or protocols relevant for application access. For example,
 

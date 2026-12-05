@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-policies/common-policies/
 title: Common DLP policies \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:22.536425+00:00
+fetched_at: 2026-12-05T10:23:30.735567+00:00
 ---
 
 # Common DLP policies · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-13T08:48:22.536425+00:00
 
 # Common policies
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewLog uploads/downloadsBlock file typesBlock uploads/downloads for specific usersExclude Android applicationsExclude specific sites
 
@@ -41,6 +41,8 @@ Selector | Operator | Value | Logic | Action
 DLP Profile | in | _Financial Information_ | And | Allow  
 Content Categories | in | _File Sharing_ |  |   
   
+Use `cf zero-trust gateway rules create` to create a Gateway rule. The exact DLP Profile and Content Categories selector expression for this example still needs live verification; do not copy an untested expression into a production account. See [Gateway HTTP policy commands](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/cli-commands/#gateway-http-policies).
+
 ## Block file types
 
 Block the upload or download of files based on their type.
@@ -50,6 +52,12 @@ Selector | Operator | Value | Logic | Action
 Upload File Types | in | _Microsoft Office Word Document (docx)_ | And | Block  
 Download File Types | in | _PDF (pdf)_ |  |   
   
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -69,6 +77,8 @@ Create a Zero Trust Gateway rulebash
     		"device_posture": ""
     	}'
 
+Use `cf zero-trust gateway rules create` to create a Gateway rule. Confirm the file-type selector syntax and DLP Profile condition with the Gateway rule command help and test in a non-production account before using the rule. See [Gateway HTTP policy commands](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/cli-commands/#gateway-http-policies).
+
 For more information on what file formats DLP can scan, refer to [Supported file types](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/#supported-file-types).
 
 ## Block uploads/downloads for specific users
@@ -83,6 +93,8 @@ DLP Profile | in | _Financial Information_ | And | Block
 Content Categories | in | _File Sharing_ | And |   
 User Group Names | in | _Contractors_ |  |   
   
+Use `cf zero-trust gateway rules create` to create a Gateway rule. Verify the DLP profile, content-category, and identity selector expressions in a test account first. See [Gateway HTTP policy commands](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/cli-commands/#gateway-http-policies).
+
 ## Exclude Android applications
 
 Many Android applications (such as Google Drive) use [certificate pinning](https://developers.cloudflare.com/ssl/reference/certificate-pinning/), which is incompatible with Gateway TLS decryption. These applications verify they are connecting directly to their own servers and will reject Gateway's inspection certificate. If needed, you can create a [Do Not Inspect policy](https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/#do-not-inspect) so that the app can continue to function on Android:
@@ -98,6 +110,8 @@ Passed Device Posture Checks | in | _OS Version Android_ |  |
   
 
 
+
+Use `cf zero-trust gateway rules create` to manage Gateway rules. The DLP CLI command reference does not verify the expression syntax for this Do Not Inspect policy; confirm the posture-check and application selector expressions in a test account before applying the rule.
 
 Android users can now use the app, but the app traffic will bypass Gateway inspection entirely — including DLP scanning, HTTP logging, and antivirus scanning.
 
@@ -118,7 +132,9 @@ Domain | not in list | _Do not DLP - SSN_ |  |
 
 
 
-[PreviousCreate DLP policies](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-policies/)[NextLogging options](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-policies/logging-options/)
+Use `cf zero-trust gateway rules create` to manage Gateway rules. Confirm the list and DLP selector expressions using CLI help and a test account before deploying this policy. See [Gateway HTTP policy commands](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/cli-commands/#gateway-http-policies).
+
+[PreviousCreate DLP policies](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-policies/)[NextScan AI Gateway traffic ↗︎](https://developers.cloudflare.com/ai-gateway/features/dlp/)
 
 Was this helpful?
 

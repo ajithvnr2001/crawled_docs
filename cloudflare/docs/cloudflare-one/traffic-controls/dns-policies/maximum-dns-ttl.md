@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/dns-policies/maximum-dns-ttl/
 title: Maximum DNS TTL \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:46:32.540678+00:00
+fetched_at: 2026-12-05T10:23:39.253556+00:00
 ---
 
 # Maximum DNS TTL · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-13T08:46:32.540678+00:00
 
 # Maximum DNS TTL
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow it worksConfigure the account-level maximum TTLConfigure a per-location maximum TTLDNS log fields
 
@@ -46,7 +46,7 @@ The valid range for any maximum TTL value is **60 to 36,000 seconds** (1 minute 
 
 The account-level setting applies to all DNS locations that do not have a per-location override.
 
-  1. In [Zero Trust ↗︎](https://dash.cloudflare.com/one), go to **Traffic Policies** > **Traffic Settings**.
+  1. In [Zero Trust ↗︎](https://dash.cloudflare.com/one), go to **Traffic controls** > **Traffic settings**.
   2. Under **Proxy and inspection** , find the **Configure time-to-live for DNS resolution** section.
   3. Enter a value in seconds (between 60 and 36,000).
   4. Select **Save**.

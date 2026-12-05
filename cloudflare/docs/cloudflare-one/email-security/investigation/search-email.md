@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/email-security/investigation/search-email/
 title: Search email \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:39.735948+00:00
+fetched_at: 2026-12-05T10:23:41.301063+00:00
 ---
 
 # Search email · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-13T08:48:39.735948+00:00
 
 # Search email
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewScreen criteria Popular screen Regular screen Advanced screenMove messagesFind similar emailsExport messagesEmail statusEmail details Details Action log Raw message Mail trace
 
@@ -264,16 +264,7 @@ Warning
 
 You may encounter a `400 Bad Request` error after turning Clientless Web Isolation on.
 
-If you encounter this error:
-
-  1. In [Cloudflare One ↗︎](https://one.dash.cloudflare.com), go to **Settings** > **Resources**.
-  2. Select **Generate certificate**.
-  3. Choose the **Expiration** (5 years is recommended), then select **Generate certificate**. Your certificate is now generated, and the dashboard will display its Deployment Status as INACTIVE.
-  4. Select the three dots, and then select **Activate** to activate your certificate.
-  5. Select the three dots, and then select **Mark as in-use**.
-  6. Your certificate deployment status should display AVAILABLE IN-USE.
-
-
+To resolve this error, [generate a Cloudflare root certificate](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/user-side-certificates/#generate-a-cloudflare-root-certificate), then [activate and turn it on for inspection](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/user-side-certificates/#activate-a-root-certificate). The certificate status should be **Available and In-Use**.
 
 ### Action log
 

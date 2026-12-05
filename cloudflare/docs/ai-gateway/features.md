@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/features/
 title: Features \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-05T09:11:12.240888+00:00
+fetched_at: 2026-12-05T10:23:30.361902+00:00
 ---
 
 # Features · Cloudflare AI Gateway docs
@@ -17,7 +17,7 @@ fetched_at: 2026-11-05T09:11:12.240888+00:00
 
 # Features
 
-Last updated Nov 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCore Features Performance & Cost Optimization Security & Safety Observability & Analytics Advanced ConfigurationFeature Comparison by Use CaseGetting Started with Features
 
@@ -42,20 +42,21 @@ Serve identical requests directly from Cloudflare's global cache, reducing laten
 
 Use Caching
 
-[Spend Limits](https://developers.cloudflare.com/ai-gateway/features/spend-limits/)
+[Spend and Model Access Policies](https://developers.cloudflare.com/ai-gateway/features/policies/)
 
-Set cost-based budgets that track cumulative dollar spend across requests. Scope limits by model, provider, or custom metadata dimensions like user, team, or application.
+Control how much each user or group can spend, and which models and providers they can call. Policies use the verified identity of the caller from Cloudflare Access or [custom metadata](https://developers.cloudflare.com/ai-gateway/observability/custom-metadata/). Policies replace [spend limits](https://developers.cloudflare.com/ai-gateway/features/spend-limits/).
 
 **Key benefits:**
 
-  * Per-provider or per-model budgets
-  * Per-user or per-team budgets using [custom metadata](https://developers.cloudflare.com/ai-gateway/observability/custom-metadata/)
-  * Configurable time windows (daily, weekly, monthly)
-  * Automatic request blocking when budget is exceeded
+  * Shared budgets for teams or email domains
+  * Individual spend caps for each user
+  * Hourly, daily, weekly, or monthly budgets
+  * Block or allowlist models by IdP group, user, email domain, or custom metadata
+  * Test policies before they affect live traffic
 
 
 
-Use Spend Limits
+Use Spend and Model Access Policies
 
 [Rate Limiting](https://developers.cloudflare.com/ai-gateway/features/rate-limiting/)
 
@@ -237,7 +238,7 @@ Use Custom Costs
 
 Use Case | Recommended Features  
 ---|---  
-**Cost Optimization** | Caching, Auto Router, Spend Limits, Rate Limiting, Custom Costs  
+**Cost Optimization** | Caching, Auto Router, Policies, Rate Limiting, Custom Costs  
 **High Availability** | Fallbacks using Dynamic Routing  
 **Security & Compliance** | Guardrails, DLP, Authentication, BYOK, Logging  
 **Performance Monitoring** | Analytics, Logging, Custom Metadata  

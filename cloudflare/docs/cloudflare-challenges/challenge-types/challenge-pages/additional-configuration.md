@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-challenges/challenge-types/challenge-pages/additional-configuration/
 title: Additional configuration \u00b7 Cloudflare challenges docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:07:58.441128+00:00
+fetched_at: 2026-12-05T10:23:34.106951+00:00
 ---
 
 # Additional configuration · Cloudflare challenges docs
@@ -22,7 +22,7 @@ Available Challenges
 
 # Additional configuration
 
-Last updated May 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-challenges/challenge-types/challenge-pages/additional-configuration/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewMulti-language supportFavicon customizationCustom Content Security Policy (CSP) and error pagesCustom Challenge Pages How it works Placeholder tokens Requirements Templates
 
@@ -56,7 +56,7 @@ If you have a [Transform Rule](https://developers.cloudflare.com/rules/transform
 To prevent this, modify your Transform Rule expression to exclude challenge page responses. Add the following condition to the beginning of your expression:
     
     
-    not cf.response.error_type in {"managed_challenge" "iuam" "legacy_challenge" "country_challenge"}
+    not cf.response.error_type in {"managed_challenge" "iuam" "legacy_challenge" "country_challenge" "precursor_interstitial"}
 
 This expression skips your header modifications when Cloudflare serves a challenge page, so the challenge scripts load correctly.
 

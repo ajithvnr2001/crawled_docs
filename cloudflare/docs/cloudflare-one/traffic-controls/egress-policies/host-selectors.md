@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/egress-policies/host-selectors/
 title: Host selectors \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:46:33.537199+00:00
+fetched_at: 2026-12-05T10:23:39.465107+00:00
 ---
 
 # Host selectors · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-13T08:46:33.537199+00:00
 
 # Host selectors
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewTurn on Host selectorsPrerequisites Configuration changesKnown issues DNS resolution location Google Chrome restricts local network access DNS Override policies bypass host selectors HTTPS DNS records not supported
 
@@ -73,12 +73,18 @@ These selectors require additional configuration before they work.
 
 To turn on the selectors for your account:
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Traffic settings**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Traffic settings**.
   2. In **Policy settings** , turn on **Allow egress policy host selectors**.
 
 
 
 Use the [Patch Zero Trust account configuration](https://developers.cloudflare.com/api/resources/zero_trust/subresources/gateway/subresources/configurations/methods/edit/) endpoint to update your Zero Trust configuration. For example:
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
 
 Patch Zero Trust account configurationbash
     
@@ -194,7 +200,7 @@ Host selectors do not support HTTPS DNS record types. When a domain uses HTTPS r
 
 If you need to apply egress policies to a domain that uses HTTPS records, use an IP-based selector (such as [Destination IP](https://developers.cloudflare.com/cloudflare-one/traffic-controls/egress-policies/#destination-ip)) instead.
 
-[PreviousEgress through Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/traffic-controls/egress-policies/egress-cloudflared/)[NextEnable IDS](https://developers.cloudflare.com/cloudflare-one/traffic-controls/enable-ids/)
+[PreviousEgress through Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/traffic-controls/egress-policies/egress-cloudflared/)[NextOverview](https://developers.cloudflare.com/cloudflare-one/traffic-controls/integrate-workers/)
 
 Was this helpful?
 

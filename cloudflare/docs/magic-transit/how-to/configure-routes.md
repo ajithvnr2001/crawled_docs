@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/magic-transit/how-to/configure-routes/
 title: Configure routes \u00b7 Cloudflare Magic Transit docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T02:58:56.502546+00:00
+fetched_at: 2026-12-05T10:23:28.923437+00:00
 ---
 
 # Configure routes · Cloudflare Magic Transit docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-04T02:58:56.502546+00:00
 
 # Configure routes
 
-Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewConfigure static routes Create a static route Edit a static route Delete static routeConfigure BGP routes Choose an ASN for BGP peering Configure route redistribution Set up BGP peering Important remarks for GRE/IPsec tunnels Filter BGP routes
 
@@ -535,6 +535,8 @@ BGP over CNI is in closed beta and is not currently available to new customers. 
 If you are configuring BGP peering for a tunnel (GRE or IPsec) you must be aware of the following:
 
   * Your Customer Premises Equipment (CPE) must initiate the BGP peering session. Cloudflare will not initiate.
+
+  * Each tunnel supports a single BGP session. Cloudflare does not support separate BGP sessions per IP address family on the same tunnel. To exchange both IPv4 and IPv6 routes over a tunnel, use a single Multiprotocol BGP (MP-BGP) session.
 
   * Your BGP speaker must peer with the tunnel's IPv4 interface address. Your CPE may use any IPv4 address for its side of the peering connection; it does not need to use the other address from the `/31` or `/30` interface subnet.
 

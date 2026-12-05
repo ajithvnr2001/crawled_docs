@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/access-controls/applications/non-http/self-hosted-private-app/
 title: Secure a private IP or hostname \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:23.845514+00:00
+fetched_at: 2026-12-05T10:23:41.963536+00:00
 ---
 
 # Secure a private IP or hostname · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-13T08:48:23.845514+00:00
 
 # Secure a private IP or hostname
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesAdd your application to AccessAuthentication flow HTTPS applications Plaintext HTTP applications Other non-HTTP applicationsOrder of precedence Access vs Gateway policies Private hostname vs private IP Overlapping private application destinationsLimitations Browser Isolation is not compatible with apps on non-443 ports Google Chrome restricts access to private hostnames
 
@@ -154,7 +154,7 @@ While authentication is pending, the Cloudflare icon in the macOS menu bar or Wi
 
 By default, Cloudflare will evaluate Access application policies after evaluating all [Gateway network policies](https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/). To evaluate Access applications before or after specific Gateway policies:
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Firewall policies**. In **Network** , [create a Network policy](https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/) with the following configuration:
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Firewall policies**. In **Network** , [create a Network policy](https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/) with the following configuration:
 
 Selector | Operator | Value | Action  
 ---|---|---|---  

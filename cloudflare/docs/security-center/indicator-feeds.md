@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/security-center/indicator-feeds/
 title: Custom Indicator Feeds \u00b7 Cloudflare Security Center docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:10.702433+00:00
+fetched_at: 2026-12-05T10:23:34.266983+00:00
 ---
 
 # Custom Indicator Feeds · Cloudflare Security Center docs
@@ -17,7 +17,7 @@ fetched_at: 2026-10-13T08:48:10.702433+00:00
 
 # Custom Indicator Feeds
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPublicly available feedsGet started Create a Custom Indicator Feed Use a feed in Gateway
 
@@ -148,7 +148,7 @@ Update indicator feed databash
 
 Once an account is granted access to a feed, it will be available to match traffic as a [selector in Gateway DNS policies](https://developers.cloudflare.com/cloudflare-one/traffic-controls/dns-policies/#indicator-feeds).
 
-  1. In [Cloudflare One ↗︎](https://one.dash.cloudflare.com/), go to **Traffic policies** > **Firewall policies**. Select **DNS**.
+  1. In [Cloudflare One ↗︎](https://one.dash.cloudflare.com/), go to **Traffic controls** > **Firewall policies**. Select **DNS**.
 
   2. To create a new DNS policy, select **Add a policy**.
 

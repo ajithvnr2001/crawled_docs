@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/packet-filtering/ruleset-logic/
 title: Ruleset logic \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:46:35.898618+00:00
+fetched_at: 2026-12-05T10:23:37.271005+00:00
 ---
 
 # Ruleset logic · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-13T08:46:35.898618+00:00
 
 # Ruleset logic
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSecurity policyPacket filtering policies and Magic Transit endpoint health checksCloudflare Network Firewall phases Custom phase ruleset Managed phase ruleset
 
@@ -39,7 +39,7 @@ You have two options for configuring a security policy:
 
 
 
-Traffic is matched in order of the configured rules. As soon as traffic is matched by an enabled rule, it is no longer validated against the later rules. Disabled rules are skipped entirely — traffic is not evaluated against them. In the dashboard under **Traffic policies** > **Firewall policies** , rule order begins from the top and flows down your list of rules.
+Traffic is matched in order of the configured rules. As soon as traffic is matched by an enabled rule, it is no longer validated against the later rules. Disabled rules are skipped entirely — traffic is not evaluated against them. In the dashboard under **Traffic controls** > **Firewall policies** , rule order begins from the top and flows down your list of rules.
 
 For example, permitting all TCP traffic in a rule #4 would mean all TCP traffic is permitted. A rule #5 to block traffic for IP address `x.x.x.x` would not be checked.
 

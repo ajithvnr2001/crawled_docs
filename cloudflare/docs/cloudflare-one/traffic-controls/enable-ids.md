@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/enable-ids/
 title: Enable Intrusion Detection System (IDS) \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-16T06:38:32.750888+00:00
+fetched_at: 2026-12-05T10:23:38.930301+00:00
 ---
 
 # Enable Intrusion Detection System (IDS) · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-16T06:38:32.750888+00:00
 
 # Enable IDS
 
-Last updated Oct 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewEnable IDSIDS rulesNext steps
 
@@ -44,7 +44,7 @@ Note
 
 This feature is available for Cloudflare Advanced Network Firewall users. For access, contact your account team.
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls**.
   2. Select **Policy settings** and turn on **IDS**.
 
 

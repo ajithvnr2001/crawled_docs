@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/insights/dex/diagnostics/speed-test/
 title: Speed test \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:08:49.101432+00:00
+fetched_at: 2026-12-05T10:23:32.566954+00:00
 ---
 
 # Speed test · Cloudflare One docs
@@ -22,9 +22,9 @@ fetched_at: 2026-10-08T07:08:49.101432+00:00
 
 # Speed test
 
-Last updated May 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/insights/dex/diagnostics/speed-test/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewSpeed test metrics Internet speed Latency Network quality score
+OverviewRun a speed testSpeed test metrics Internet speed Latency Network quality score
 
 Speed tests allow administrators to remotely measure network performance from end-user devices running the [Cloudflare One client](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/). Each test runs from the client to Cloudflare's network edge and reports metrics for internet speed, latency, and network quality.
 
@@ -62,6 +62,8 @@ iOS | ❌
 Android | ❌  
 ChromeOS | ❌  
   
+## Run a speed test
+
 To run a speed test from a device:
 
   1. In [Zero Trust ↗︎](https://dash.cloudflare.com/one), go to **Insights** > **Digital experience** > **Diagnostics**.
@@ -71,7 +73,37 @@ To run a speed test from a device:
 
 
 
-The test runs in the background on the selected device. Results appear in the diagnostics view once the test completes.
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Cloudflare DEX Write** permission.
+
+  1. Find the device ID and user email of the device, and confirm that `eligible` is `true`:
+         
+         cf zero-trust dex commands eligible-devices list --page 1 --per-page 50 --search "<DEVICE_NAME>"
+
+  2. Create a JSON file for the speed test:
+
+speed-test.jsonjson
+         
+         [
+         	{
+         		"device_id": "<DEVICE_ID>",
+         		"user_email": "<USER_EMAIL>",
+         		"type": "speed-test",
+         		"args": { "interfaces": ["tunnel"] }
+         	}
+         ]
+
+`interfaces` sets which network interface the test runs on: `tunnel` (inside the WARP tunnel), `default` (the device's primary network interface), or both.
+
+  3. Start the speed test with [`cf zero-trust dex commands create`](https://developers.cloudflare.com/cloudflare-one/insights/dex/cli-commands/#cf-zero-trust-dex-commands-create):
+         
+         cf zero-trust dex commands create --commands @speed-test.json
+
+  4. To check whether the test has finished, run `cf zero-trust dex commands list --page 1 --per-page 20 --device-id <DEVICE_ID>` and review the `status` of the `speed-test` command.
+
+
+
+
+The test runs in the background on the selected device. Results appear in the diagnostics view in the dashboard once the test completes.
 
 ## Speed test metrics
 

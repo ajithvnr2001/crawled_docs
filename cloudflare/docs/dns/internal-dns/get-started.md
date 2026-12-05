@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/dns/internal-dns/get-started/
 title: Get started \u00b7 Cloudflare DNS docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:12.698278+00:00
+fetched_at: 2026-12-05T10:23:35.562442+00:00
 ---
 
 # Get started · Cloudflare DNS docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-13T08:48:12.698278+00:00
 
 # Get started
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you begin1\. Set up your internal DNS zone (Optional) Reference a zone from another zone2\. Link your internal zone to a view3\. Configure Gateway policiesManage with Terraform
 
@@ -261,7 +261,7 @@ The Gateway configuration must exist within the same Cloudflare account where th
 
 Besides selecting an internal DNS view when setting up your resolver policies, you can also enable the **fallback through public DNS** option.
 
-  1. In [Cloudflare One ↗︎](https://one.dash.cloudflare.com/), go to **Traffic policies** > **Firewall policies** > **Resolver policies**.
+  1. In [Cloudflare One ↗︎](https://one.dash.cloudflare.com/), go to **Traffic controls** > **Firewall policies** > **Resolver policies**.
   2. Select **Add a policy** and enter a name and description.
   3. Create an expression for the traffic you wish to route. For guidance about selectors, operators, and values, refer to [Gateway resolver policies](https://developers.cloudflare.com/cloudflare-one/traffic-controls/resolver-policies/#selectors).
   4. Select **Use Internal DNS**. Choose the view that queries matching the expression should be sent to.

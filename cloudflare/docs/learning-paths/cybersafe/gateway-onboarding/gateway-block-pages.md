@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/learning-paths/cybersafe/gateway-onboarding/gateway-block-pages/
 title: Block pages \u00b7 Cloudflare Learning Paths
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:11:46.519209+00:00
+fetched_at: 2026-12-05T10:23:36.048328+00:00
 ---
 
 # Block pages · Cloudflare Learning Paths
@@ -22,7 +22,7 @@ Cybersafe
 
 # Block pages
 
-Last updated Apr 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/learning-paths/cybersafe/gateway-onboarding/gateway-block-pages/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewEnable the block page for DNS policiesCustomize the block page Add a logo image
 
@@ -30,7 +30,7 @@ OverviewEnable the block page for DNS policiesCustomize the block page Add a log
 
 For DNS policies, you will need to enable the block page on a per-policy basis.
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Firewall policies** > **DNS**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Firewall policies** > **DNS**.
   2. Select **Add a policy** to create a new policy, or choose the policy you want to customize and select **Edit**. You can only edit the block page for policies with a Block action.
   3. Under **Configure policy settings** , turn on **Modify Gateway block behavior**.
   4. Choose your block behavior: 

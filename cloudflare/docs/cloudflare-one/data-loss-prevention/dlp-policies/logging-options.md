@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-policies/logging-options/
 title: Logging options \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:22.593377+00:00
+fetched_at: 2026-12-05T10:23:30.931708+00:00
 ---
 
 # Logging options · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-13T08:48:22.593377+00:00
 
 # Logging options
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSet a DLP payload encryption public keyLog the payload of matched rules Turn on payload logging for a DLP policy View payload logs Report false and true positives to AI context analysis Data privacyLog generative AI prompt content Turn on AI prompt content logging for a DLP policy View prompt logsSend DLP forensic copies to Logpush destination
 
@@ -52,12 +52,14 @@ DLP can log the payload of matched HTTP requests in your Cloudflare logs. Use pa
 
 You can enable payload logging for any Allow or Block HTTP policy that uses the [_DLP Profile_](https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/#dlp-profile) selector — the filter condition that matches traffic against your DLP detection profiles.
 
-  1. Go to **Traffic policies** > **Firewall policies** > **HTTP**.
+  1. Go to **Traffic controls** > **Firewall policies** > **HTTP**.
   2. Edit an existing Allow or Block DLP policy, or [create a new policy](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-policies/#2-create-a-dlp-policy).
   3. In the policy builder, scroll down to **Configure policy settings** and turn on **Log the payload of matched rules**.
   4. Select **Save**.
 
 
+
+The Gateway rule create help in `cf` v1.0.0-rc.7 exposes `--rule-settings-payload-log-enabled` for DLP payload logging. The DLP Profile traffic expression and end-to-end policy behavior have not been live-tested; use the dashboard workflow unless you have verified the expression and rule behavior in a safe test environment.
 
 Data Loss Prevention will now store a portion of the payload for HTTP requests that match this policy.
 
@@ -71,6 +73,8 @@ To view DLP payload logs:
   4. Enter your private key and select **Decrypt**.
 
 
+
+The CLI command groups inspected do not decrypt or display payload log content. Use the dashboard procedure; keep your private key local and never provide it to Cloudflare support or an agent.
 
 You will see the [ID of the matched DLP Profile](https://developers.cloudflare.com/api/resources/zero_trust/subresources/dlp/subresources/profiles/methods/list/) followed by the decrypted payload.
 
@@ -91,6 +95,8 @@ To report a DLP match payload as a false or true positive:
 
 
 
+Reporting AI context analysis feedback from a matched payload is a dashboard workflow; the DLP command groups inspected do not expose an equivalent command.
+
 Based on your report, DLP's machine learning will adjust its confidence in future matches for the associated profile.
 
 ### Data privacy
@@ -110,12 +116,14 @@ DLP can detect and log the prompt topic sent to an AI tool.
 
 You can enable AI prompt content logging for any Allow or Block HTTP policy that uses the [_Application_](https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/#application) selector with a supported [Application Granular Controls](https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/#granular-controls) application. This means your policy must target a specific AI application (such as ChatGPT) that Gateway can inspect at a granular level.
 
-  1. Go to **Traffic policies** > **Firewall policies** > **HTTP**.
+  1. Go to **Traffic controls** > **Firewall policies** > **HTTP**.
   2. Edit an existing Allow or Block DLP policy, or [create a new policy](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-policies/#2-create-a-dlp-policy).
   3. In the policy builder, scroll down to **Configure policy settings** and turn on **Capture generative AI prompt content in logs**.
   4. Select **Save**.
 
 
+
+The Gateway rule create help in `cf` v1.0.0-rc.7 does not show a dedicated option for AI prompt content capture. Use the dashboard workflow; do not treat the payload-logging option as an equivalent.
 
 Data Loss Prevention will now store the user prompt and AI model response for requests that match this policy.
 
@@ -130,6 +138,8 @@ To view generative AI prompt log details:
   5. In **Summary** > **GenAI prompt captured** , select **View prompt**.
 
 
+
+The CLI command groups inspected do not decrypt or display prompt log content. Use the dashboard procedure and keep your private key local.
 
 Gateway logs will provide a summary of the conversation, including the topic and AI model used, and the user prompt and AI model's raw response if available. A text prompt must be present for DLP to capture the prompt.
 
@@ -149,13 +159,15 @@ To set up the DLP Forensic Copy Logpush job:
   2. In Logpush, select **Create a Logpush job**.
   3. Choose a [Logpush destination](https://developers.cloudflare.com/logs/logpush/logpush-job/enable-destinations/).
   4. In **Configure logpush job** , choose the _DLP forensic copies_ dataset. Select **Create Logpush job**.
-  5. Return to **Zero Trust** and go to **Traffic policies** > **Firewall policies** > **HTTP**.
+  5. Return to **Zero Trust** and go to **Traffic controls** > **Firewall policies** > **HTTP**.
   6. Edit an existing Allow or Block policy, or [create a new policy](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-policies/#2-create-a-dlp-policy). Your policy does not need to include a DLP profile — any Gateway HTTP policy can send forensic copies.
   7. In the policy builder, scroll down to **Configure policy settings** and turn on **Send DLP forensic copies to storage**.
   8. Select a storage destination. Gateway will list any configured Logpush jobs or integrations that can receive HTTP requests.
   9. Select **Save policy**.
 
 
+
+The Gateway rule create help in `cf` v1.0.0-rc.7 exposes `--rule-settings-forensic-copy-enabled` for sending copies to storage. The Logpush destination and end-to-end delivery workflow have not been live-tested, so use the dashboard instructions for setup.
 
 DLP will now send a copy of HTTP requests that match this policy to your Logpush destination.
 

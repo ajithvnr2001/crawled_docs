@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/tutorials/user-selectable-egress-ips/
 title: Use virtual networks to change user egress IPs \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:13.818629+00:00
+fetched_at: 2026-12-05T10:23:36.014760+00:00
 ---
 
 # Use virtual networks to change user egress IPs · Cloudflare One docs
@@ -12,13 +12,13 @@ fetched_at: 2026-10-13T08:48:13.818629+00:00
   1. [Home](https://developers.cloudflare.com/)
   2. /[Cloudflare One](https://developers.cloudflare.com/cloudflare-one/)
   3. /[Tutorials](https://developers.cloudflare.com/cloudflare-one/tutorials/)
-  4. /User Selectable Egress Ips
+  4. /Use virtual networks to change user egress IPs
 
 
 
 # Use virtual networks to change user egress IPs
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you beginCreate a virtual network for each egress routeAssign each virtual network to each tunnelCreate virtual network egress policiesTest virtual network egress
 
@@ -164,7 +164,7 @@ Tunnel | CIDR | Virtual network
 
 Next, assign your dedicated egress IPs to each virtual network using Gateway egress policies.
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Egress policies**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Egress policies**.
 
   2. Select **Add a policy**.
 
@@ -187,29 +187,33 @@ Virtual Network | is | _vnet-AMER_
 
   1. Add a Gateway egress policy that matches the corresponding virtual network. For example:
 
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+     * `Zero Trust Write`
 Create a Zero Trust Gateway rulebash
-         
-         curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/gateway/rules" \
-         	--request POST \
-         	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
-         	--json '{
-         		"action": "egress",
-         		"description": "Egress via North America by connecting to vnet-AMER",
-         		"enabled": true,
-         		"filters": [
-         				"egress"
-         		],
-         		"name": "Egress AMER vnet",
-         		"precedence": 0,
-         		"traffic": "net.vnet_id == <VNET_AMER_UUID>",
-         		"rule_settings": {
-         				"egress": {
-         						"ipv4": "<DEDICATED_IPV4_ADDRESS>",
-         						"ipv4_fallback": "<SECONDARY_DEDICATED_IPV6_ADDRESS>",
-         						"ipv6": "<DEDICATED_IPV6_ADDRESS>"
-         				}
-         		}
-         	}'
+    
+    curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/gateway/rules" \
+    	--request POST \
+    	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+    	--json '{
+    		"action": "egress",
+    		"description": "Egress via North America by connecting to vnet-AMER",
+    		"enabled": true,
+    		"filters": [
+    				"egress"
+    		],
+    		"name": "Egress AMER vnet",
+    		"precedence": 0,
+    		"traffic": "net.vnet_id == <VNET_AMER_UUID>",
+    		"rule_settings": {
+    				"egress": {
+    						"ipv4": "<DEDICATED_IPV4_ADDRESS>",
+    						"ipv4_fallback": "<SECONDARY_DEDICATED_IPV6_ADDRESS>",
+    						"ipv6": "<DEDICATED_IPV6_ADDRESS>"
+    				}
+    		}
+    	}'
 
 For more information, refer to [Create a Zero Trust Gateway rule](https://developers.cloudflare.com/api/resources/zero_trust/subresources/gateway/subresources/rules/methods/create/).
 

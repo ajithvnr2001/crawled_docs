@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/insights/dex/monitoring/
 title: Device monitoring \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:08:49.360477+00:00
+fetched_at: 2026-12-05T10:23:32.327784+00:00
 ---
 
 # Device monitoring · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:08:49.360477+00:00
 
 # Device monitoring
 
-Last updated Aug 25, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/insights/dex/monitoring/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewDevice overview View metrics Available metricsDevice monitoring View a device's performance Network and device performance metricsExport DEX device state event logs
 
@@ -40,6 +40,15 @@ To view fleet status:
   2. Review the information under **Live analytics**.
 
 
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Cloudflare DEX Read** permission.
+
+Get live device counts for your fleet over a recent time window, in minutes:
+    
+    
+    cf zero-trust dex devices aggregates live get --since-minutes 60
+
+The output includes the total number of unique devices and breakdowns by Cloudflare data center (`byColo`), client mode (`byMode`), platform (`byPlatform`), connectivity status (`byStatus`), and client version (`byVersion`).
 
 ### View metrics
 
@@ -87,6 +96,30 @@ To view a device's network and device performance metrics:
   2. Select a device > **View details**.
   3. Select the **DEX** tab.
   4. In **Device Monitoring** , scroll down to **Network performance** and **Device Performance**.
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Cloudflare DEX Read** permission.
+
+  1. Find the device ID:
+         
+         cf zero-trust devices list --search "<DEVICE_NAME>"
+
+  2. Get the latest status and performance of the device over a recent time window, in minutes:
+         
+         cf zero-trust dex devices get <DEVICE_ID> --since-minutes 60
+
+The output includes connectivity status, client mode and version, the Cloudflare data center, and performance fields such as `cpuPct`, `ramUsedPct`, `diskUsagePct`, `networkSentBps`, and `networkRcvdBps`.
+
+  3. (Optional) To review the device's status over a longer period, run:
+         
+         cf zero-trust dex devices over-time get <DEVICE_ID> \
+           --from <START_TIME> \
+           --to <END_TIME> \
+           --interval hour
+
+Replace `<START_TIME>` and `<END_TIME>` with ISO 8601 timestamps in UTC, for example `2026-01-01T00:00:00Z`.
+
 
 
 

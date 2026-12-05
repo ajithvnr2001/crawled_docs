@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/runtime-apis/cache/
 title: Cache \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-30T08:19:20.403498+00:00
+fetched_at: 2026-12-05T10:23:33.545412+00:00
 ---
 
 # Cache · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-30T08:19:20.403498+00:00
 
 # Cache
 
-Last updated Oct 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBackgroundAccessing CacheHeadersMethods Put Match DeleteRelated resources
 
@@ -38,7 +38,7 @@ The `cache.put` method is not compatible with tiered caching. Refer to [Cache AP
 
 Workers deployed to custom domains have access to functional `cache` operations. So do [Pages functions](https://developers.cloudflare.com/pages/functions/), whether attached to custom domains or `*.pages.dev` domains.
 
-However, any Cache API operations in the Cloudflare Workers dashboard editor and [Playground](https://developers.cloudflare.com/workers/playground/) previews will have no impact. For Workers fronted by [Cloudflare Access](https://developers.cloudflare.com/workers/configuration/cloudflare-access/), the Cache API is not currently available.
+However, any Cache API operations in the Cloudflare Workers dashboard editor and [Playground](https://developers.cloudflare.com/workers/playground/) previews will have no impact.
 
 Note
 

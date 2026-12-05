@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/network-quality/guides/authorization-tokens/
 title: Authorization tokens \u00b7 Cloudflare Network Quality docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:37.112548+00:00
+fetched_at: 2026-12-05T10:23:42.086584+00:00
 ---
 
 # Authorization tokens · Cloudflare Network Quality docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-01T18:53:37.112548+00:00
 
 # Authorization tokens
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you beginDecide who can get a tokenRequest a tokenHow tokens workUse the tokenHandle expired or rejected tokensSecurity recommendations
 
@@ -84,7 +84,7 @@ Field | Type | Required | Description
 `eyeball_id` | `string` | Yes | Identifier you choose for the end user or device that the token is for. Must contain 8 to 128 characters from `A-Z`, `a-z`, `0-9`, `_`, `.`, `:`, or `-`.  
 `source_ips` | `array` of strings | No | Up to eight IPv4 or IPv6 addresses or CIDR ranges that can use the token. Defaults to an empty list, which does not restrict the token.  
   
-The API rejects requests with any other fields.
+The API rejects requests with any other fields. For all parameters and responses, refer to the [API reference](https://developers.cloudflare.com/api/resources/network_quality/subresources/tokens/methods/create/).
 
 Treat the token as an opaque string. Do not parse it or depend on its format.
 

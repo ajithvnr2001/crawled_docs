@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/tutorials/regional-private-dns-resolver-policies/
 title: Implement regional private DNS servers with Gateway resolver policies \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:14.073046+00:00
+fetched_at: 2026-12-05T10:23:36.536411+00:00
 ---
 
 # Implement regional private DNS servers with Gateway resolver policies · Cloudflare One docs
@@ -12,13 +12,13 @@ fetched_at: 2026-10-13T08:48:14.073046+00:00
   1. [Home](https://developers.cloudflare.com/)
   2. /[Cloudflare One](https://developers.cloudflare.com/cloudflare-one/)
   3. /[Tutorials](https://developers.cloudflare.com/cloudflare-one/tutorials/)
-  4. /Regional Private Dns Resolver Policies
+  4. /Implement regional private DNS servers with Gateway resolver policies
 
 
 
 # Implement regional private DNS servers with Gateway resolver policies
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Connect private DNS servers with Cloudflare Tunnel2\. Create Gateway resolver policies for each region Create resolver policies for each region Create a fallback resolver policy3\. Configure policy order4\. Test your configuration Test from different regions Verify in Gateway logsBest practicesRelated resources
 
@@ -57,7 +57,7 @@ Once your private DNS servers are connected to Cloudflare, configure Gateway res
 
 For each region where you have a private DNS server:
 
-  1. Go to **Traffic policies** > **Resolver policies**.
+  1. Go to **Traffic controls** > **Resolver policies**.
 
   2. Select **Add a policy**.
 
@@ -94,7 +94,7 @@ Source Country IP Geolocation | in | _Austria_ , _Belgium_ , _France_ , _Germany
 
 Create a catch-all policy for users in regions without a dedicated DNS server, or if no policies match your traffic:
 
-  1. Go to **Traffic policies** > **Resolver policies**.
+  1. Go to **Traffic controls** > **Resolver policies**.
 
   2. Select **Add a policy**.
 
@@ -119,7 +119,7 @@ Domain | in | `internal.example.com`
 
 Gateway will apply resolver policies based on [order of precedence](https://developers.cloudflare.com/cloudflare-one/traffic-controls/order-of-enforcement/#order-of-precedence). Ensure your policies are ordered from most specific to least specific:
 
-  1. Go to **Traffic policies** > **Resolver policies**.
+  1. Go to **Traffic controls** > **Resolver policies**.
   2. Use the drag handle to reorder policies: 
      * Resolver policies with regional coverage first
      * Your fallback resolver policy last

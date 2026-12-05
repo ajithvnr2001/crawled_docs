@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/tutorials/mysql-network-policy/
 title: Access and secure a MySQL database using Cloudflare Tunnel and network policies \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:13.999400+00:00
+fetched_at: 2026-12-05T10:23:36.360788+00:00
 ---
 
 # Access and secure a MySQL database using Cloudflare Tunnel and network policies · Cloudflare One docs
@@ -12,13 +12,13 @@ fetched_at: 2026-10-13T08:48:13.999400+00:00
   1. [Home](https://developers.cloudflare.com/)
   2. /[Cloudflare One](https://developers.cloudflare.com/cloudflare-one/)
   3. /[Tutorials](https://developers.cloudflare.com/cloudflare-one/tutorials/)
-  4. /Mysql Network Policy
+  4. /Access and secure a MySQL database using Cloudflare Tunnel and network policies
 
 
 
 # Access and secure a MySQL database using Cloudflare Tunnel and network policies
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you beginCreate a Cloudflare TunnelAdd private network routesCreate a Gateway network policy(Optional) Create a Gateway resolver policy
 
@@ -71,7 +71,7 @@ The application and (optional) DNS server are now connected to Cloudflare.
 
 ## Create a Gateway network policy
 
-  1. Go to **Traffic policies** > **Network policies**.
+  1. Go to **Traffic controls** > **Network policies**.
   2. Add a [network policy](https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/) that targets the private IP address and the port of the MySQL database (port 3306 by default). The following example allows access to the database to the users that enrolled into the Cloudflare One Client using an `@example.com` email address. The network policies can also take into consideration [device posture checks](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/).
 
 
@@ -90,7 +90,7 @@ Allowed Cloudflare One Client users can now connect to the MySQL server at `10.1
 
 To allow users to access the MySQL database using an internal hostname instead of the private IP address, configure a Gateway resolver policy.
 
-  1. Go to **Traffic policies** > **Resolver policies**.
+  1. Go to **Traffic controls** > **Resolver policies**.
 
   2. Select **Add a policy**.
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/learning-paths/secure-internet-traffic/configure-device-agent/enable-proxy/
 title: Proxy traffic through Gateway \u00b7 Cloudflare Learning Paths
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:11.844363+00:00
+fetched_at: 2026-12-05T10:23:34.295392+00:00
 ---
 
 # Proxy traffic through Gateway · Cloudflare Learning Paths
@@ -22,7 +22,7 @@ Secure Internet Traffic
 
 # Proxy traffic through Gateway
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewEnable the proxy
 
@@ -30,7 +30,7 @@ With Cloudflare Gateway, you can log and filter DNS, network, and HTTP traffic f
 
 ## Enable the proxy
 
-  1. Go to **Traffic policies** > **Traffic settings**.
+  1. Go to **Traffic controls** > **Traffic settings**.
   2. Enable **Allow Secure Web Gateway to proxy traffic** for TCP.
   3. (Recommended) To proxy all port `443` traffic, including internal DNS queries, select **UDP**.
   4. (Optional) To scan file uploads and downloads for malware, [enable anti-virus scanning](https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/antivirus-scanning/).

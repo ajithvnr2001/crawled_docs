@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/learning-paths/replace-vpn/build-policies/block-page/
 title: Gateway block page \u00b7 Cloudflare Learning Paths
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:50.079876+00:00
+fetched_at: 2026-12-05T10:23:34.501715+00:00
 ---
 
 # Gateway block page · Cloudflare Learning Paths
@@ -22,7 +22,7 @@ Replace Vpn
 
 # Gateway block page
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCustom block page Enable the block page for DNS policies Customize the block pageCloudflare One Client block notifications
 
@@ -57,7 +57,7 @@ The Gateway custom block page is a different concept from [Access custom block p
 
 For DNS policies, you will need to enable the block page on a per-policy basis.
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Firewall policies** > **DNS**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Firewall policies** > **DNS**.
   2. Select **Add a policy** to create a new policy, or choose the policy you want to customize and select **Edit**. You can only edit the block page for policies with a Block action.
   3. Under **Configure policy settings** , turn on **Modify Gateway block behavior**.
   4. Choose your block behavior: 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-wan/configuration/third-party/cisco-meraki-static/
 title: Cisco Meraki MX (static routing) \u00b7 Cloudflare WAN docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-16T06:38:33.672820+00:00
+fetched_at: 2026-12-05T10:23:35.834430+00:00
 ---
 
 # Cisco Meraki MX (static routing) · Cloudflare WAN docs
@@ -22,7 +22,7 @@ Configuration
 
 # Cisco Meraki MX (static routing)
 
-Last updated Oct 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewTest environmentIKE and IPsec crypto settingsCloudflare WAN and Cisco Meraki MX configuration Cloudflare WAN tunnel 1 of 2 Cloudflare WAN tunnel 2 of 2Customer premise equipment: Cisco MerakiAssumptions and constraints Meraki implementation and compatibility notes CloudflarePrerequisites: MX platform site-to-site VPN configuration CF_WAN_TUN_01 CF_WAN_TUN_02 Remote subnetsCloudflare Authorize the Meraki tunnel health probe source IP Cloudflare Gateway HTTP policy Diagram: Meraki tunnel monitoring with Cloudflare WANMeraki configuration Meraki management model and Cloudflare WAN integration Meraki Organization Network Tag Traffic steeringMX site-to-site VPN configuration Type VPN settingsTroubleshooting MX platform routing table MX tunnel monitoring Cloudflare and Meraki IPsec logs Cloudflare tunnel health checksMeraki references
 
@@ -247,7 +247,7 @@ Note
 
 The IP/URL is available from the **Configure health checks** section of the Meraki Dashboard (**Security & SD-WAN** > **Site-to-site VPN** > **Configure health checks**).
 
-In the Cloudflare dashboard, go to **Zero Trust** > **Traffic policies** > **Firewall policies** > **HTTP**.
+In the Cloudflare dashboard, go to **Zero Trust** > **Traffic controls** > **Firewall policies** > **HTTP**.
 
   1. Add a new rule.
   2. For **Policy Name** , enter `Meraki Tunnel Health Checks - HTTP Policy`.

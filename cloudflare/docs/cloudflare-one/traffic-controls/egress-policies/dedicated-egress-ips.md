@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/egress-policies/dedicated-egress-ips/
 title: Dedicated egress IPs \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:46:32.801838+00:00
+fetched_at: 2026-12-05T10:23:39.360964+00:00
 ---
 
 # Dedicated egress IPs · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-13T08:46:32.801838+00:00
 
 # Dedicated egress IPs
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewTurn on egress IPsVerify egress IPsIPs Bring your own IP address (BYOIP) Cloudflare IPsLimitations Concurrent connections Unsupported traffic Traffic resilience IP geolocation Egress locationFrequently asked questions (FAQ) Can I provision the same egress IP address to multiple data centers? Can my users in different locations egress from their closest data center via a single egress IP? Can I use dedicated egress IPs with traffic proxied via PAC files? What happens when I use dedicated egress IPs with Cloudflare Browser Isolation? Do dedicated egress IPs work on the Cloudflare China Network?
 
@@ -41,7 +41,7 @@ You can request additional dedicated egress IPs at any time. Contact your accoun
 To start routing traffic through dedicated egress IPs:
 
   1. Contact your account team to obtain a dedicated egress IP.
-  2. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Traffic settings**.
+  2. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Traffic settings**.
   3. Turn on **Allow Secure Web Gateway to proxy traffic**.
   4. Select **TCP**.
   5. (Optional) Select **UDP**. This will allow HTTP/3 traffic to egress with your dedicated IPs.

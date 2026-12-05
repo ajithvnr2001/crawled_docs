@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/test-scan/
 title: Test scan \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:08:32.413339+00:00
+fetched_at: 2026-12-05T10:23:30.316542+00:00
 ---
 
 # Test scan · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:08:32.413339+00:00
 
 # Test scan
 
-Last updated Aug 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/test-scan/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWhen to use Test scanRun a test scanReview scan resultsExampleTroubleshoot scan results Expected content does not match Test scan matches content that should not match OCR extracted text but no entries matched Test scan matches but Gateway does not A scan returns an errorLimitations
 
@@ -63,6 +63,8 @@ Use this tool to:
 
 
 
+The DLP CLI command groups inspected do not include a Test scan operation. Test scans run directly in the dashboard and do not evaluate Gateway policies or create Gateway activity logs.
+
 ## Review scan results
 
 Depending on the input and scan result, the results can include the following sections:
@@ -97,6 +99,8 @@ A Gateway policy that uses a custom profile is not blocking a spreadsheet that c
 
 
 
+
+The CLI has no Test scan command. Use the dashboard to test sample content; use the DLP CLI reference only for supported profile and detection-entry management tasks.
 
 ## Troubleshoot scan results
 
@@ -138,7 +142,7 @@ Note
 
 Fair use rate limits apply. This tool is intended for validating configuration, not for bulk or automated scanning.
 
-[PreviousScan AI Gateway traffic ↗︎](https://developers.cloudflare.com/ai-gateway/features/dlp/)[NextTroubleshoot DLP](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/troubleshoot-dlp/)
+[PreviousScan AI Gateway traffic ↗︎](https://developers.cloudflare.com/ai-gateway/features/dlp/)[NextCLI commands](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/cli-commands/)
 
 Was this helpful?
 

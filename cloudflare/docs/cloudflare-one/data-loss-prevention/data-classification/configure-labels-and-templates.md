@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/data-classification/configure-labels-and-templates/
 title: Configure labels and templates \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:08:30.115910+00:00
+fetched_at: 2026-12-05T10:23:31.433163+00:00
 ---
 
 # Configure labels and templates · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:08:30.115910+00:00
 
 # Configure labels and templates
 
-Last updated May 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/data-classification/configure-labels-and-templates/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewLabels Sensitivity schemas and levels Create a sensitivity schema Data tag groups and tags Create a data tag groupTemplates Build from a template from the Templates tabUse labels in DLP
 
@@ -64,6 +64,8 @@ When creating a sensitivity schema, you can either create a custom schema from s
 
 
 
+Use `cf zero-trust dlp sensitivity-groups` and `cf zero-trust dlp sensitivity-levels` to manage sensitivity schemas and levels. See [DLP CLI commands](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/cli-commands/#data-classification) for available operations.
+
 You can edit the resulting sensitivity schema after creation.
 
 ### Data tag groups and tags
@@ -84,6 +86,8 @@ When creating a data tag group, you can either create a custom group from scratc
   6. Select **Save**.
 
 
+
+Use `cf zero-trust dlp data-tag-categories` and `cf zero-trust dlp data-tags` to manage data tag groups and tags. See [DLP CLI commands](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/cli-commands/#data-classification) for available operations.
 
 You can edit the resulting data tag group after creation.
 
@@ -109,6 +113,8 @@ You can start from a template in either of the following ways:
   5. Select **Save**.
 
 
+
+The CLI provides template-listing commands for sensitivity groups and data-tag categories. To create a resource, use the corresponding `cf zero-trust dlp sensitivity-groups` or `cf zero-trust dlp data-tag-categories` commands; the template-building dashboard flow is not exposed as a single CLI operation. See [DLP CLI commands](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/cli-commands/#data-classification).
 
 After you build from a template, the resulting object appears in the **Labels** tab and can be used in data classes and DLP profiles.
 

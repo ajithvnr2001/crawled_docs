@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/insights/dex/tests/traceroute/
 title: Traceroute test \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:08:50.253503+00:00
+fetched_at: 2026-12-05T10:23:31.819577+00:00
 ---
 
 # Traceroute test · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:08:50.253503+00:00
 
 # Traceroute test
 
-Last updated Aug 25, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/insights/dex/tests/traceroute/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCreate a testTest resultsExport DEX application test logsRelated resources
 
@@ -61,6 +61,25 @@ To set up a traceroute test for an application:
      * **Test type** : Select _Traceroute_.
      * **Test frequency** : Specify how often the test will run. Input a minute value between 5 and 60.
   5. Select **Add test**.
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Cloudflare DEX Write** permission.
+
+  1. Create the test with [`cf zero-trust dex tests create`](https://developers.cloudflare.com/cloudflare-one/insights/dex/cli-commands/#cf-zero-trust-dex-tests-create):
+         
+         cf zero-trust dex tests create \
+           --name "Branch router" \
+           --data-kind traceroute \
+           --data-host 192.0.2.0 \
+           --interval 0h30m0s \
+           --enabled true
+
+     * `--data-host`: The IP address of the server you want to test. You can test either a public-facing endpoint or a private endpoint you have connected to Cloudflare.
+     * `--interval`: How often the test runs, between `0h5m0s` and `1h0m0s`. Use the full `<hours>h<minutes>m<seconds>s` format. Shorter forms such as `30m` are rejected.
+     * `--target-policies`: (Optional) Scope the test to one or more [DEX rules](https://developers.cloudflare.com/cloudflare-one/insights/dex/rules/), for example `--target-policies '[{"id":"<RULE_ID>"}]'`. If you omit this option, the test runs on all supported devices connected to your Zero Trust organization.
+  2. Note the `test_id` in the output.
+
 
 
 

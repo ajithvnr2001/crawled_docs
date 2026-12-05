@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/manual-deployment/
 title: Manual deployment \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:09:57.887895+00:00
+fetched_at: 2026-12-05T10:23:32.937231+00:00
 ---
 
 # Manual deployment · Cloudflare One docs
@@ -22,7 +22,7 @@ Team and resources[Devices](https://developers.cloudflare.com/cloudflare-one/tea
 
 # Manual deployment
 
-Last updated Sep 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/manual-deployment/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesWindows, macOS, and Linux Enroll using the GUI Enroll using the CLIiOS, Android, and ChromeOS Enroll manually Enroll using a URLVirtual machines
 
@@ -87,7 +87,7 @@ The device is now protected by your organization's Zero Trust policies.
 
 To enroll your device using the terminal:
 
-  1. [Download ↗︎](https://pkg.cloudflareclient.com/) and install the Cloudflare One Client package.
+  1. [Download](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/download/linux-package-repository/) and install the Cloudflare One Client package.
 
   2. Open a terminal window. Ensure that you are logged into the terminal as the current user and not as root.
 

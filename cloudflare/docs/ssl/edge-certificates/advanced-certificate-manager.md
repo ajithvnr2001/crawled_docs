@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ssl/edge-certificates/advanced-certificate-manager/
 title: Advanced certificates \u00b7 Cloudflare SSL/TLS docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:15:39.156909+00:00
+fetched_at: 2026-12-05T10:23:29.792438+00:00
 ---
 
 # Advanced certificates · Cloudflare SSL/TLS docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:15:39.156909+00:00
 
 # Advanced certificates
 
-Last updated Aug 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ssl/edge-certificates/advanced-certificate-manager/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWhat the add-on includesAvailabilityLimitationsMulti-level subdomain support Domain name length limits Wildcard coverage Hostnames per certificate Consistency across certificate authoritiesRelated resources
 
@@ -34,7 +34,7 @@ To order advanced certificates, you must purchase the Advanced Certificate Manag
 Advanced Certificate Manager allows you to:
 
   * Order advanced certificates that can: 
-    * Include up to 50 hosts as covered hostnames (the zone apex must be one of these 50).
+    * Cover up to 50 hostnames or wildcards, with or without the zone apex.
     * Cover more than one level of subdomain.
     * Be issued by the certificate authority (CA) you choose.
     * Use your preferred validation method.
@@ -106,7 +106,7 @@ Wildcard certificates only cover **one subdomain level** :
 
 ### Hostnames per certificate
 
-A single advanced certificate can include up to **50 hosts** (SANs) total. The zone apex must be one of these 50, leaving room for up to 49 additional hostnames or wildcards.
+A single advanced certificate can include up to **50 hostnames or wildcards** as subject alternative names (SANs). The zone apex is optional and counts toward the limit only if you include it.
 
 ### Consistency across certificate authorities
 

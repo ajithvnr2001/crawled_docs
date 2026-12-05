@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/insights/dex/
 title: Digital experience \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:21.795293+00:00
+fetched_at: 2026-12-05T10:23:32.662987+00:00
 ---
 
 # Digital experience · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-13T08:48:21.795293+00:00
 
 # Digital experience
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWhen a user reports a problemTroubleshooting other Cloudflare One features Get started Troubleshooting Directory
 
@@ -65,6 +65,8 @@ To start using DEX for device, network, and application monitoring:
 
 
 
+You can also create tests and rules, run diagnostics, and monitor your fleet with the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/). To manage DEX from a terminal, a script, or a coding agent, refer to [DEX CLI commands](https://developers.cloudflare.com/cloudflare-one/insights/dex/cli-commands/).
+
 ### Troubleshooting
 
 For help resolving common issues with Digital Experience Monitoring, refer to [Troubleshoot Digital Experience Monitoring](https://developers.cloudflare.com/cloudflare-one/insights/dex/troubleshooting/).
@@ -81,6 +83,7 @@ Review all available documentation for DEX capabilities.
   * [IP visibility](https://developers.cloudflare.com/cloudflare-one/insights/dex/ip-visibility/)
   * [DEX MCP server](https://developers.cloudflare.com/cloudflare-one/insights/dex/dex-mcp-server/)
   * [Troubleshoot Digital Experience Monitoring](https://developers.cloudflare.com/cloudflare-one/insights/dex/troubleshooting/)
+  * [DEX CLI commands](https://developers.cloudflare.com/cloudflare-one/insights/dex/cli-commands/)
   * [MCP server](https://github.com/cloudflare/mcp-server-cloudflare/tree/main/apps/dex-analysis)
 
 

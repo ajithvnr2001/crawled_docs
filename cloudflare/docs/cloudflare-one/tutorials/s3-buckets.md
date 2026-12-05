@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/tutorials/s3-buckets/
 title: Protect access to Amazon S3 buckets with Cloudflare Zero Trust \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:13.738352+00:00
+fetched_at: 2026-12-05T10:23:35.706498+00:00
 ---
 
 # Protect access to Amazon S3 buckets with Cloudflare Zero Trust · Cloudflare One docs
@@ -12,13 +12,13 @@ fetched_at: 2026-10-13T08:48:13.738352+00:00
   1. [Home](https://developers.cloudflare.com/)
   2. /[Cloudflare One](https://developers.cloudflare.com/cloudflare-one/)
   3. /[Tutorials](https://developers.cloudflare.com/cloudflare-one/tutorials/)
-  4. /S3 Buckets
+  4. /Protect access to Amazon S3 buckets with Cloudflare Zero Trust
 
 
 
 # Protect access to Amazon S3 buckets with Cloudflare Zero Trust
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewMethod 1: Via Cloudflare Access and VPC endpoints Prerequisites 1\. Create a VPC endpoint in AWS 2\. Set up a bucket policy for VPC access 3\. Enable static website hosting for the S3 bucket 4\. Add a published application to the Cloudflare Tunnel 5\. Restrict S3 access with an Access policyMethod 2: Via Cloudflare Gateway egress policies Prerequisites 1\. Set up a bucket policy to restrict access to a specific IP address 2\. Enable static website hosting for the S3 bucket 3\. Setup a dedicated egress IP policy
 
@@ -220,7 +220,7 @@ A bucket website endpoint will be available at `http://<your-S3-bucket02>.s3-web
 
 ### 3\. Setup a dedicated egress IP policy
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Egress policies**. Select **Add a policy**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Egress policies**. Select **Add a policy**.
   2. Create a policy that specifies which proxied traffic Gateway should assign a [dedicated egress IP](https://developers.cloudflare.com/cloudflare-one/traffic-controls/egress-policies/dedicated-egress-ips/) to. For more information, refer to [Egress policies](https://developers.cloudflare.com/cloudflare-one/traffic-controls/egress-policies/).
   3. In **Select an egress IP** , choose _Use dedicated Cloudflare egress IPs_. Select the dedicated egress IP defined in your bucket policy.
   4. Select **Create policy**.

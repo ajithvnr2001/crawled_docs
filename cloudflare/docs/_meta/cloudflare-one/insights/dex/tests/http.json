@@ -3,8 +3,5 @@
   "file": "cloudflare-one/insights/dex/tests/http.md",
   "title": "HTTP test \u00b7 Cloudflare One docs",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-08T07:08:50.011634+00:00",
-  "html_len": 281678,
-  "md_len": 5557,
-  "depth": 0
+  "fetched_at": "2026-12-05T10:23:31.532179+00:00"
 }

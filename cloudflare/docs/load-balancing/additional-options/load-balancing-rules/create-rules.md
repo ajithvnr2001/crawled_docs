@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/load-balancing/additional-options/load-balancing-rules/create-rules/
 title: Create custom rules \u00b7 Cloudflare Load Balancing docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:03.943872+00:00
+fetched_at: 2026-12-05T10:23:28.747160+00:00
 ---
 
 # Create custom rules · Cloudflare Load Balancing docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:12:03.943872+00:00
 
 # Create custom rules
 
-Last updated Apr 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/load-balancing/additional-options/load-balancing-rules/create-rules/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesExample WorkflowExample use case URL-based routing
 
@@ -98,6 +98,10 @@ Action | Options | Value
 ---|---|---  
 Overrides | Pools | `<BLOG_SERVER>`  
   
+Terraform: set `priority` explicitly on every rule
+
+We recommend setting the `priority` field explicitly on every rule in the `cloudflare_load_balancer` resource. Explicit priorities ensure deterministic rule ordering and maintain compatibility with provider versions prior to v5.29.0, where omitting `priority` could cause perpetual `terraform plan` drift.
+
 [PreviousOverview](https://developers.cloudflare.com/load-balancing/additional-options/load-balancing-rules/)[NextExpressions](https://developers.cloudflare.com/load-balancing/additional-options/load-balancing-rules/expressions/)
 
 Was this helpful?

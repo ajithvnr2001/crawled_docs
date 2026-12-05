@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/fundamentals/reference/network-ports/
 title: Network ports \u00b7 Cloudflare Fundamentals docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:11:26.089362+00:00
+fetched_at: 2026-12-05T10:23:33.785670+00:00
 ---
 
 # Network ports · Cloudflare Fundamentals docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:11:26.089362+00:00
 
 # Network ports
 
-Last updated Apr 20, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/fundamentals/reference/network-ports/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewNetwork ports compatible with Cloudflare's proxyHow to enable Cloudflare's proxy for additional portsHow to block traffic on additional portsRelated resources
 
@@ -68,7 +68,7 @@ Ports supported by Cloudflare, but with caching disabled
 
 Note
 
-Enterprise customers that want to enable caching on these ports can do so by creating a [cache rule](https://developers.cloudflare.com/cache/how-to/cache-rules/settings/#caching-on-port-enterprise-only).
+To enable caching on these ports, create a [cache rule](https://developers.cloudflare.com/cache/how-to/cache-rules/settings/#caching-on-port).
 
 ## How to enable Cloudflare's proxy for additional ports
 

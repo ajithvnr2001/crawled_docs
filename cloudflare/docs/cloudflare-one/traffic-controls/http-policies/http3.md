@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/http3/
 title: HTTP/3 inspection \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:46:34.333921+00:00
+fetched_at: 2026-12-05T10:23:38.391110+00:00
 ---
 
 # HTTP/3 inspection · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-13T08:46:34.333921+00:00
 
 # HTTP/3 inspection
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewTurn on HTTP/3 inspection Application limitationsExempt HTTP/3 traffic from inspectionForce HTTP/2 traffic
 
@@ -36,7 +36,7 @@ Before you can inspect any HTTPS traffic, you must deploy a [user-side certifica
 
 To turn on the Gateway proxy for UDP and TLS decryption:
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Traffic settings**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Traffic settings**.
   2. In **Proxy and inspection** , turn on **Allow Secure Web Gateway to proxy traffic**.
   3. Select **TCP** and **UDP**.
   4. Turn on **TLS decryption**.

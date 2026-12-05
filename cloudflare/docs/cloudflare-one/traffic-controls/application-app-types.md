@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/application-app-types/
 title: Applications and app types \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-15T14:53:06.561633+00:00
+fetched_at: 2026-12-05T10:23:39.040594+00:00
 ---
 
 # Applications and app types · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-15T14:53:06.561633+00:00
 
 # Applications and app types
 
-Last updated Oct 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewApplications Custom applicationsApp typesApplication hostnames Hostnames Support hostnamesApplication controlsUsage Overlapping hostnames Do Not Inspect applications Terraform
 
@@ -185,9 +185,9 @@ To optimize performance for Microsoft 365 applications and services, you can byp
 
 To turn on the Microsoft 365 integration:
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Traffic settings** > **Policy settings**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Traffic settings** > **Policy settings**.
   2. In **Bypass decryption of Microsoft 365 traffic** , select **Create policy**.
-  3. To verify the policy was created, select **View policy**. Alternatively, go to **Traffic policies** > **HTTP policies**. A policy named Microsoft 365 Auto Generated will be enabled in your list.
+  3. To verify the policy was created, select **View policy**. Alternatively, go to **Traffic controls** > **HTTP policies**. A policy named Microsoft 365 Auto Generated will be enabled in your list.
 
 
 

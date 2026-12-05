@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workflows/build/rules-of-workflows/
 title: Rules of Workflows \u00b7 Cloudflare Workflows docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T09:57:28.029775+00:00
+fetched_at: 2026-12-05T10:23:29.593597+00:00
 ---
 
 # Rules of Workflows · Cloudflare Workflows docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-28T09:57:28.029775+00:00
 
 # Rules of Workflows
 
-Last updated Nov 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview Ensure API/Binding calls are idempotent Make your steps granular Do not rely on state outside of a step Avoid doing side effects outside of a step.do Do not mutate your incoming events Name steps deterministically Take care with Promise.race() and Promise.any() Instance IDs are unique await your steps Use conditional logic carefully Batch multiple Workflow invocations Limit timeouts to 30 minutes or less Keep non-stream step return values under 1 MiBRelated resources
 
@@ -374,7 +374,7 @@ It is not recommended to write code with any side effects outside of steps, unle
 
 For example, a `console.log()` outside of workflow steps may cause the logs to print twice when the engine restarts.
 
-However, logic involving non-serializable resources, like a database connection, should be executed outside of steps. Operations outside of a `step.do` might be repeated more than once, due to the nature of the Workflows' instance lifecycle.
+However, you cannot return a non-serializable resource, such as a database client, from a step. Create the client outside of steps only if creating it makes no network requests. Otherwise, create it inside each step that uses it. Code outside of a `step.do` can run more than once for the same instance, so run your queries inside steps.
 
 Note
 
@@ -414,9 +414,10 @@ index.jsjs
     			return Math.random();
     		});
     
-    		// ✅ Good: calls that have no side effects can be done outside of steps
-    		// For Hyperdrive, create the connection inside each step instead of here.
-    		const db = createDBConnection(this.env.DB_URL, this.env.DB_TOKEN);
+    		// ✅ Good: create a database client outside of steps only if creating it makes no network requests.
+    		// Code outside of steps can run more than once. Run database queries inside a step.
+    		// For Hyperdrive, create a new client inside each step instead of here.
+    		const db = createDBClient(this.env.DB_URL, this.env.DB_TOKEN);
     
     		// ✅ Good: run functions with side effects inside of a step
     		// after running successfully will not run again
@@ -465,9 +466,10 @@ index.tsts
     			return Math.random();
     		});
     
-    		// ✅ Good: calls that have no side effects can be done outside of steps
-    		// For Hyperdrive, create the connection inside each step instead of here.
-    		const db = createDBConnection(this.env.DB_URL, this.env.DB_TOKEN);
+    		// ✅ Good: create a database client outside of steps only if creating it makes no network requests.
+    		// Code outside of steps can run more than once. Run database queries inside a step.
+    		// For Hyperdrive, create a new client inside each step instead of here.
+    		const db = createDBClient(this.env.DB_URL, this.env.DB_TOKEN);
     
     		// ✅ Good: run functions with side effects inside of a step
     		// after running successfully will not run again

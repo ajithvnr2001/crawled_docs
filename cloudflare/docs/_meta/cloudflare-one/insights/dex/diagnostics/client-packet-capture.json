@@ -3,8 +3,5 @@
   "file": "cloudflare-one/insights/dex/diagnostics/client-packet-capture.md",
   "title": "Client packet capture \u00b7 Cloudflare One docs",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-08T07:08:48.610110+00:00",
-  "html_len": 305384,
-  "md_len": 10028,
-  "depth": 0
+  "fetched_at": "2026-12-05T10:23:32.228965+00:00"
 }

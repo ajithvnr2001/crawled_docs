@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/remote-browser-isolation/setup/
 title: Set up Browser Isolation \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:18.184084+00:00
+fetched_at: 2026-12-05T10:23:40.409427+00:00
 ---
 
 # Set up Browser Isolation · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-13T08:48:18.184084+00:00
 
 # Set up Browser Isolation
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview1\. Connect devices to Cloudflare2\. Build an Isolation policy3\. Check if a web page is isolated Normal browsing Isolated browsing
 
@@ -43,7 +43,7 @@ Connection | Mode | Description
 
 To configure Browser Isolation policies:
 
-  1. In [Cloudflare One ↗︎](https://one.dash.cloudflare.com), go to **Traffic policies** > **Firewall policies** > **HTTP**.
+  1. In [Cloudflare One ↗︎](https://one.dash.cloudflare.com), go to **Traffic controls** > **Firewall policies** > **HTTP**.
   2. Select **Add a policy** and enter a name for the policy.
   3. Use the HTTP policy [selectors](https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/#selectors) and [operators](https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/#comparison-operators) to specify the websites or content you want to isolate.
   4. For **Action** , choose either [_Isolate_](https://developers.cloudflare.com/cloudflare-one/remote-browser-isolation/isolation-policies/#isolate) or [_Do not Isolate_](https://developers.cloudflare.com/cloudflare-one/remote-browser-isolation/isolation-policies/#do-not-isolate).

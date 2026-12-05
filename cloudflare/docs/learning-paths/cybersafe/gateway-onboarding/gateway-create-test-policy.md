@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/learning-paths/cybersafe/gateway-onboarding/gateway-create-test-policy/
 title: Create a test policy \u00b7 Cloudflare Learning Paths
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:12.430296+00:00
+fetched_at: 2026-12-05T10:23:34.654931+00:00
 ---
 
 # Create a test policy · Cloudflare Learning Paths
@@ -22,7 +22,7 @@ Cybersafe
 
 # Create a test policy
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewTest a policy in the browser
 
@@ -30,7 +30,7 @@ To ensure a smooth deployment, we recommend testing a simple policy before deplo
 
 ## Test a policy in the browser
 
-  1. Go to **Traffic policies** > **Firewall policies**.
+  1. Go to **Traffic controls** > **Firewall policies**.
   2. Create a policy to block all security categories: 
 
 Selector | Operator | Value | Action  
