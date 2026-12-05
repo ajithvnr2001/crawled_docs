@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/changelog/
 title: Changelog - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T16:09:53.697267+00:00
+fetched_at: 2026-12-05T16:29:26.601492+00:00
 ---
 
 # Changelog - Fish Audio
@@ -22,6 +22,26 @@ Copy pageCopy page
 Complete release history and version updates for all Fish Audio products
 
 Copy pageCopy page
+
+Python SDK 1.10: one error family
+
+Fish Audio
+
+December 5, 2026
+
+## Python SDK 1.10: one error family
+
+In `fish-audio-sdk` 1.10.0, every failure of the API or of the connection raises a `FishAudioError`, so one `except FishAudioError` catches them all. Connection failures and timeouts raise `APIConnectionError` and `APITimeoutError` instead of httpx’s errors, a refused `tts.stream_websocket` handshake raises the class for its status (such as `AuthenticationError`) instead of `httpx_ws.WebSocketUpgradeError`, a lost realtime connection raises `WebSocketConnectionError`, and `400`, `402` and `422` get `BadRequestError`, `PaymentRequiredError` and `UnprocessableEntityError`. Every error has `trace_id` and `error_code`; include both when you contact support. Code that catches the httpx and httpx-ws classes keeps working, but those catches are deprecated.[Errors & Retries](https://docs.fish.audio/developer-guide/sdk-guide/python/errors) | [Release notes](https://github.com/fishaudio/fish-audio-python/releases/tag/fish-audio-sdk-v1.10.0)
+
+JavaScript SDK 0.7.0: realtime text-to-speech errors
+
+Fish Audio
+
+December 4, 2026
+
+## JavaScript SDK 0.7.0: realtime text-to-speech errors
+
+In `fish-audio` 0.7.0, a refused `textToSpeech.convertRealtime()` connection emits the SDK’s error class for its status, the same as a refused realtime transcription: for a wrong API key, `UnauthorizedError` with the message `HTTP 401: Invalid Token`, `statusCode`, `body` and `rawResponse`, instead of a plain `Error` with the message `Unexpected server response: 401`. A stream that fails after the connection was made emits `RealtimeTTSError`, a new subclass of `FishAudioError`, with the same message as before, `closeCode` when the connection closed before the stream finished, and `rawResponse`, whose headers carry the trace id. A refusal is the stream’s only `ERROR`, and `CLOSE` follows it. If your code matched the old message text or checked for a plain `Error`, use `instanceof` or `statusCode` instead.[Realtime text to speech](https://docs.fish.audio/features/text-to-speech/realtime) | [Release notes](https://github.com/fishaudio/fish-audio-typescript/releases/tag/v0.7.0)
 
 Compatible APIs: /tts/live WebSocket handshakes
 

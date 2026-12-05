@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-04",
-  "at": "2026-12-04T16:09:53.172573+00:00",
+  "date": "2026-12-05",
+  "at": "2026-12-05T16:29:26.093021+00:00",
   "new": {
-    "docs": 4
+    "docs": 0
   },
-  "refreshed": 30,
-  "stale_total": 30,
-  "total_index": 257
+  "refreshed": 10,
+  "stale_total": 10,
+  "total_index": 261
 }

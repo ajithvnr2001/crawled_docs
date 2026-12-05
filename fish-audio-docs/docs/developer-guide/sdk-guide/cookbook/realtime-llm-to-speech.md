@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/realtime-llm-to-speech/
 title: Realtime: LLM tokens \u2192 speech - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T16:09:56.377156+00:00
+fetched_at: 2026-12-05T16:29:27.064621+00:00
 ---
 
 # Realtime: LLM tokens → speech - Fish Audio
@@ -123,7 +123,7 @@ By default the engine buffers text until it has enough for natural prosody. Yiel
 
 The SDK sends the start/stop frames for you.
 
-In `fish-audio-sdk` 1.8.1, a `finish` with reason `error` or a close from the server raises `fishaudio.WebSocketError`, and a connection cut without a close raises `httpx_ws.WebSocketNetworkError`. With `AsyncFishAudio` and `httpx-ws` 0.9 or later, the exception arrives inside an exception group; the original is in its `exceptions` list. Retry with a new call. An `error` event from the server, such as `Reference not found` for an unknown voice, raises nothing: the stream keeps waiting. See the [Realtime WebSocket guide](https://docs.fish.audio/features/text-to-speech/realtime).
+A stream the server ends with an error, such as `Reference not found` for an unknown voice, raises `fishaudio.WebSocketError` (since `fish-audio-sdk` 1.9.0). Since 1.10.0, a lost connection raises `WebSocketConnectionError`, a subclass of it, and both carry `e.trace_id`. Retry with a new call. In 1.8.1, a lost connection raised `httpx_ws.WebSocketNetworkError` (with `AsyncFishAudio` and `httpx-ws` 0.9 or later, inside an exception group), and an `error` event such as `Reference not found` raised nothing: the stream kept waiting. See [Errors & Retries](https://docs.fish.audio/developer-guide/sdk-guide/python/errors) and the [Realtime WebSocket guide](https://docs.fish.audio/features/text-to-speech/realtime).
 
 ## Related
 

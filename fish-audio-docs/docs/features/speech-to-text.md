@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/speech-to-text/
 title: Speech to Text - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T16:09:54.983309+00:00
+fetched_at: 2026-12-05T16:29:26.531550+00:00
 ---
 
 # Speech to Text - Fish Audio
@@ -592,7 +592,7 @@ Status| `code`| What to do
 429| | Usually your account is at its concurrency limit. Retry with backoff.  
 5xx| For example `upstream_unavailable`, `upstream_timeout`, `diarization_failed`| The service is temporarily unavailable or could not finish. Retry with backoff.  
   
-Retry 429 and 5xx responses with exponential backoff; 429 responses have no `Retry-After` header. Do not retry other 4xx responses; change the request first. New `code` values may be added; handle unknown codes by HTTP status. See the [API reference](https://docs.fish.audio/api-reference/endpoint/openapi-v1/speech-to-text#errors) for every status and code. With the Python SDK, a failed request raises `APIError` (`RateLimitError` for 429, `ServerError` for 5xx). `e.status` is the HTTP status, and `e.body` is the raw response body, where Pro model errors carry `code` and `request_id`:
+Retry 429 and 5xx responses with exponential backoff; 429 responses have no `Retry-After` header. Do not retry other 4xx responses; change the request first. New `code` values may be added; handle unknown codes by HTTP status. See the [API reference](https://docs.fish.audio/api-reference/endpoint/openapi-v1/speech-to-text#errors) for every status and code. With the Python SDK, a failed request raises `APIError` (`RateLimitError` for 429, `ServerError` for 5xx; since `fish-audio-sdk` 1.10.0 also `BadRequestError` for 400, and `e.trace_id` and `e.error_code` for support). A request that gets no response raises `APIConnectionError` since 1.10.0 (httpx’s own error before). `e.status` is the HTTP status, and `e.body` is the raw response body, where Pro model errors carry `code` and `request_id`:
     
     
     import json

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/batch-transcribe-with-language-hint/
 title: Batch-transcribe files with a language hint - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T16:09:55.475627+00:00
+fetched_at: 2026-12-05T16:29:27.123008+00:00
 ---
 
 # Batch-transcribe files with a language hint - Fish Audio
@@ -57,7 +57,7 @@ Keep your API key secret! Never commit it to version control or share it publicl
 
 This recipe uses `transcribe-1-pro`, which handles recordings up to 60 minutes long. Every tab selects it with the `model` request header, which the Python SDK sends for its `model` argument; without that header, the request is served and billed as `transcribe-1`. Read each file’s bytes from disk and pass them to [`asr.transcribe()`](https://docs.fish.audio/api-reference/sdk/python/resources#transcribe) with `language` set to a lowercase ISO 639-1 code such as `en`, `zh`, or `ja`. Other forms, such as `en-US` or `English`, may be rejected with 400. Pass `language` when you know the source language. Detection still runs, and the hint does not force the transcript into that language; the hint is reported as `language_code` when the language cannot be determined. See [Language](https://docs.fish.audio/features/speech-to-text#language) for details. Collect one result row per file as you go. If a file cannot be read, its request fails with a network error such as a timeout, or the API returns an error for it, record the error in that file’s row and move on to the next file. Install the Python SDK first: `pip install --upgrade fish-audio-sdk`.
 
-The `model` argument of `asr.transcribe()` requires `fish-audio-sdk` 1.5.0 or later.
+The `model` argument of `asr.transcribe()` requires `fish-audio-sdk` 1.5.0 or later. The Python examples catch `FishAudioError`, which covers timeouts and network errors since 1.10.0. On 1.5.0 to 1.9.x, a timeout raises httpx’s own error: add `import httpx` and `from fishaudio.exceptions import APIError`, and catch `(OSError, httpx.HTTPError, APIError)` instead.
 
 Synchronous
 
@@ -66,10 +66,9 @@ Asynchronous
 JavaScript
     
     
-    import httpx
     from fishaudio import FishAudio
     from fishaudio.core import RequestOptions
-    from fishaudio.exceptions import APIError
+    from fishaudio.exceptions import FishAudioError
     
     client = FishAudio()
     
@@ -89,7 +88,7 @@ JavaScript
                 include_timestamps=False,
                 request_options=options,
             )
-        except (OSError, httpx.HTTPError, APIError) as e:
+        except (OSError, FishAudioError) as e:
             # Record the failure and continue with the next file.
             results.append({"file": path, "error": f"{type(e).__name__}: {e}"})
             continue
@@ -113,10 +112,9 @@ JavaScript
     
     import asyncio
     
-    import httpx
     from fishaudio import AsyncFishAudio
     from fishaudio.core import RequestOptions
-    from fishaudio.exceptions import APIError
+    from fishaudio.exceptions import FishAudioError
     
     async def main():
         async with AsyncFishAudio() as client:
@@ -137,7 +135,7 @@ JavaScript
                         include_timestamps=False,
                         request_options=options,
                     )
-                except (OSError, httpx.HTTPError, APIError) as e:
+                except (OSError, FishAudioError) as e:
                     # Record the failure and continue with the next file.
                     results.append({"file": path, "error": f"{type(e).__name__}: {e}"})
                     continue

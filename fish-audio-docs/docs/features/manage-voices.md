@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/manage-voices/
 title: Manage Voices - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:17.667934+00:00
+fetched_at: 2026-12-05T16:29:27.234863+00:00
 ---
 
 # Manage Voices - Fish Audio
@@ -99,7 +99,7 @@ JavaScript
     
     const client = new FishAudioClient({ apiKey: process.env.FISH_API_KEY });
     
-    const page = await client.voices.search({ page_size: 20 });
+    const page = await client.voices.search({ self: true, page_size: 20 });
     
     console.log(`${page.total} voices`);
     for (const v of page.items) {

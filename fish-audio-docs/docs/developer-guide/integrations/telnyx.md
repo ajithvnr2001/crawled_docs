@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/integrations/telnyx/
 title: Telnyx - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:23.135013+00:00
+fetched_at: 2026-12-05T16:29:26.398658+00:00
 ---
 
 # Telnyx - Fish Audio
@@ -42,13 +42,15 @@ Copy pageCopy page
 
 ## Voices
 
-Telnyx exposes a curated shortlist of voices from the [Fish Audio Voice Library](https://fish.audio/discovery/) rather than accepting arbitrary voice IDs. Voices use the format `FishAudio.<Model>.<VoiceId>`, where the model is `s2.1-pro` (default), `s2-pro`, or `s1` (deprecated):
+Telnyx exposes a curated shortlist of voices from the [Fish Audio Voice Library](https://fish.audio/discovery/) rather than accepting arbitrary voice IDs. Voices use the format `FishAudio.<Model>.<VoiceId>`, where the model is `s3-pro`, `s2.1-pro` (Telnyx’s default), or `s2-pro`:
     
     
     FishAudio.s2.1-pro.933563129e564b19a115bedd57b7406a
     
 
-All curated voices are cross-lingual: any voice can speak any language present in the input text. On S2 models, you can also control delivery with inline emotion tags like `[happy]` or `[whispering]`; see [emotion control](https://docs.fish.audio/developer-guide/best-practices/emotion-control) for the full syntax. See the [Telnyx Fish Audio provider page](https://developers.telnyx.com/docs/voice/tts/providers/fishaudio) for the current voice roster, supported audio formats, and sample rates.
+S1: Telnyx no longer lists `s1`, but voice strings that still name it keep working. After S1 retires on December 31, 2026, Telnyx synthesizes them with `s2.1-pro`, according to [Telnyx’s provider page](https://developers.telnyx.com/docs/voice/tts/providers/fishaudio); on the Fish Audio API itself, `s1` requests move to `s3-pro`. `s2.1-pro` does not read `(happy)`-style tags, so write `[happy]`. See [Migrate from S1](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-s1).
+
+All curated voices are cross-lingual: any voice can speak any language present in the input text. On S3 and S2 models, you can also control delivery with inline emotion tags like `[happy]` or `[whispering]`; see [emotion control](https://docs.fish.audio/developer-guide/best-practices/emotion-control) for the full syntax. See the [Telnyx Fish Audio provider page](https://developers.telnyx.com/docs/voice/tts/providers/fishaudio) for the current voice roster, supported audio formats, and sample rates.
 
 ## WebSocket streaming
 

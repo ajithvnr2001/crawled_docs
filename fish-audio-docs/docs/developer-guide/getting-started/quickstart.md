@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/quickstart/
 title: Quick Start - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:17.130300+00:00
+fetched_at: 2026-12-05T16:29:27.188839+00:00
 ---
 
 # Quick Start - Fish Audio
@@ -331,7 +331,7 @@ See [Errors](https://docs.fish.audio/api-reference/errors) for the full table an
 
 ## Customizing Your Voice
 
-The examples above use the default voice. To use a different voice, add the `reference_id` parameter with a model ID from [fish.audio](https://fish.audio). You can find the model ID in the URL or use the copy button when viewing any voice. Choose a voice to try:
+The examples above use the default voice. To use a different voice, add the `reference_id` parameter with a model ID from [fish.audio](https://fish.audio). You can find the model ID in the URL or use the copy button when viewing any voice. A voice you created or cloned is used the same way: pass its ID as `reference_id` with an API key from the account that owns it. To find the ID, open [My Voices](https://fish.audio/app/my-voices/), open the voice’s menu, and choose **Copy Model Id**. To list your own voices from code, call `GET /model?self=true` (Python: `client.voices.list(self_only=True)`; JavaScript: `client.voices.search({ self: true })`); see [Manage Voices](https://docs.fish.audio/features/manage-voices). Choose a voice to try:
 
   * E-Girl Voice
 
