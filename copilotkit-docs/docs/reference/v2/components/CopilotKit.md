@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/v2/components/CopilotKit/
 title: CopilotKit
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T01:58:23.461606+00:00
+fetched_at: 2026-12-05T11:44:42.119532+00:00
 ---
 
 # CopilotKit
@@ -87,6 +87,8 @@ Type
 `openGenerativeUI?`{ sandboxFunctions?: SandboxFunction[]; designSkill?: string }
 
 `defaultThrottleMs?`number
+
+`defaultWebMCPTools?`boolean
 
 `agent?`string
 

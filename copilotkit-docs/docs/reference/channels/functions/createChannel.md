@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/channels/functions/createChannel/
 title: createChannel
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T01:58:26.133750+00:00
+fetched_at: 2026-12-05T11:44:45.099097+00:00
 ---
 
 # createChannel

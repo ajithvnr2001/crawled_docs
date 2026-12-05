@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/angular/production-lifecycle/
 title: Production and lifecycle
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T01:58:28.205905+00:00
+fetched_at: 2026-12-05T11:44:46.624972+00:00
 ---
 
 # Production and lifecycle

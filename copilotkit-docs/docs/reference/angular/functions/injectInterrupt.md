@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/angular/functions/injectInterrupt/
 title: injectInterrupt
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T01:58:28.773829+00:00
+fetched_at: 2026-12-05T11:44:47.123348+00:00
 ---
 
 # injectInterrupt

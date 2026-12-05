@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/core/types/SuggestionsConfig/
 title: SuggestionsConfig
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T01:58:23.944154+00:00
+fetched_at: 2026-12-05T11:44:42.464421+00:00
 ---
 
 # SuggestionsConfig

@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/v2/hooks/useCopilotKit/
 title: useCopilotKit
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T20:47:45.320638+00:00
+fetched_at: 2026-12-05T11:44:40.719419+00:00
 ---
 
 # useCopilotKit

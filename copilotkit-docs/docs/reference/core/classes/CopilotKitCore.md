@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/core/classes/CopilotKitCore/
 title: CopilotKitCore
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T01:58:24.846841+00:00
+fetched_at: 2026-12-05T11:44:43.636095+00:00
 ---
 
 # CopilotKitCore
@@ -78,6 +78,12 @@ Type
 `getTool`(params: CopilotKitCoreGetToolParams) => FrontendTool<any> | undefined
 
 `setTools`(tools: FrontendTool<any>[]) => void
+
+`setDefaultWebMCPTools`(enabled: boolean) => void
+
+`startWebMCP`() => void
+
+`stopWebMCP`() => void
 
 `runTool`(params: CopilotKitCoreRunToolParams) => Promise<CopilotKitCoreRunToolResult>
 

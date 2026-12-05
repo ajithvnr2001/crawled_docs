@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/angular/components/CopilotActivity/
 title: CopilotActivity
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T01:58:30.492369+00:00
+fetched_at: 2026-12-05T11:44:48.086691+00:00
 ---
 
 # CopilotActivity

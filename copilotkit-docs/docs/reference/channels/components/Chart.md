@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/channels/components/Chart/
 title: Chart
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T01:58:27.182815+00:00
+fetched_at: 2026-12-05T11:44:45.650397+00:00
 ---
 
 # Chart

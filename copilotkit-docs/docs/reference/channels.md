@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/channels/
 title: Channels SDK
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T01:58:28.096125+00:00
+fetched_at: 2026-12-05T11:44:46.573114+00:00
 ---
 
 # Channels SDK

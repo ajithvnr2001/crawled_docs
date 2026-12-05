@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/channels/types/IncomingMessage/
 title: IncomingMessage
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T01:58:25.441407+00:00
+fetched_at: 2026-12-05T11:44:44.206055+00:00
 ---
 
 # IncomingMessage

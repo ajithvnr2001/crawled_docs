@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/angular/functions/registerFrontendTool/
 title: registerFrontendTool
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T01:58:28.872724+00:00
+fetched_at: 2026-12-05T11:44:46.865422+00:00
 ---
 
 # registerFrontendTool
@@ -59,7 +59,7 @@ Type
   * **Cleanup by key.** When the owning component or service is destroyed, CopilotKit removes frontend tools, human-in-the-loop tools, and tool-call renderers with the same `name` and optional `agentId`. Registrations sharing that key are removed together.
   * **Calls after destroy.** If the agent calls the tool after it was removed (for example, the owning component was destroyed while the run was in flight), CopilotKit answers the call with a `Tool not found` error result and reports a `TOOL_NOT_FOUND` error, so the conversation can continue. This applies only to tools that were sent to the agent for that run, and only when the run finishes normally; an interrupted, stopped or failed run leaves the call open. A call to a name that was not sent to the agent for that run stays unanswered; register a wildcard tool (`name: "*"`) to handle those.
   * **Optional renderer.** When you pass a `component`, it is registered alongside the tool so the chat can render the tool call's progress and result.
-  * **WebMCP registration.** With `webmcp` set, the tool is also registered on `document.modelContext` for as long as the owning injector is alive. The tool needs a `description` for this (WebMCP rejects tools without one).
+  * **WebMCP registration.** A tool that sets `webmcp: true` or `webmcp: { annotations }` is also registered on `document.modelContext` for as long as the owning injector is alive. With `defaultWebMCPTools` on in `provideCopilotKit`, a tool with a `handler` and a `description` is registered without `webmcp`. Set `webmcp: false` to keep it private. See [WebMCP](https://docs.copilotkit.ai/webmcp).
 
 
 

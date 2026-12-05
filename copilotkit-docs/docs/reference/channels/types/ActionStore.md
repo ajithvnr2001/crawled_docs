@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/channels/types/ActionStore/
 title: ActionStore
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T01:58:25.749246+00:00
+fetched_at: 2026-12-05T11:44:44.442711+00:00
 ---
 
 # ActionStore

@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/angular/functions/provideCopilotChatLabels/
 title: provideCopilotChatLabels
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T01:58:29.166021+00:00
+fetched_at: 2026-12-05T11:44:47.171037+00:00
 ---
 
 # provideCopilotChatLabels

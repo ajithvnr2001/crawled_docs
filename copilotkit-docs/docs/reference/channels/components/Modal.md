@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/channels/components/Modal/
 title: Modal
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T01:58:26.375071+00:00
+fetched_at: 2026-12-05T11:44:45.242790+00:00
 ---
 
 # Modal

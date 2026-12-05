@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/core/types/CopilotKitCoreConfig/
 title: CopilotKitCoreConfig
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T01:58:24.485050+00:00
+fetched_at: 2026-12-05T11:44:43.514649+00:00
 ---
 
 # CopilotKitCoreConfig
@@ -43,6 +43,8 @@ Copy Text
       messageFilter?: CopilotKitMessageFilter;
       properties?: Record<string, unknown>;
       tools?: FrontendTool<any>[];
+      defaultWebMCPTools?: boolean;
+      deferWebMCP?: boolean;
       suggestionsConfig?: SuggestionsConfig[];
       debug?: DebugConfig;
       learning?: LearningConfig;
@@ -71,6 +73,10 @@ Type
 `properties?`Record<string, unknown>
 
 `tools?`FrontendTool<any>[]
+
+`defaultWebMCPTools?`boolean
+
+`deferWebMCP?`boolean
 
 `suggestionsConfig?`SuggestionsConfig[]
 

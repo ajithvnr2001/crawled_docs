@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/angular/functions/registerRenderActivityMessage/
 title: registerRenderActivityMessage
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T01:58:28.282314+00:00
+fetched_at: 2026-12-05T11:44:46.447984+00:00
 ---
 
 # registerRenderActivityMessage

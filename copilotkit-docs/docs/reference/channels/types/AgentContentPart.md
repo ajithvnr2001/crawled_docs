@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/channels/types/AgentContentPart/
 title: AgentContentPart
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T01:58:25.600583+00:00
+fetched_at: 2026-12-05T11:44:44.398475+00:00
 ---
 
 # AgentContentPart

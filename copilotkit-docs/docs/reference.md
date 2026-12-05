@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/
 title: Reference
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T01:58:22.065511+00:00
+fetched_at: 2026-12-05T11:44:41.024374+00:00
 ---
 
 # Reference

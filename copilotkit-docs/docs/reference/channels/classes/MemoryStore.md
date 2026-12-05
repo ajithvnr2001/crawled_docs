@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/channels/classes/MemoryStore/
 title: MemoryStore
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T01:58:27.696791+00:00
+fetched_at: 2026-12-05T11:44:46.075469+00:00
 ---
 
 # MemoryStore

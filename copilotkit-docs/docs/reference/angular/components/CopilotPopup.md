@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/angular/components/CopilotPopup/
 title: CopilotPopup
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T01:58:29.806427+00:00
+fetched_at: 2026-12-05T11:44:47.770514+00:00
 ---
 
 # CopilotPopup

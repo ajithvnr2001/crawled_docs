@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/v2/hooks/useFrontendTool/
 title: useFrontendTool
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T20:47:45.176067+00:00
+fetched_at: 2026-12-05T11:44:40.577950+00:00
 ---
 
 # useFrontendTool
@@ -159,9 +159,9 @@ Copy Text
       return <div>{/* admin UI */}</div>;
     }
 
-### Expose a Tool to Browser Agents (WebMCP)Copy Anchor Link
+### Add WebMCP AnnotationsCopy Anchor Link
 
-Pass `webmcp` to also register the tool on `document.modelContext`. Browser agents that support [WebMCP](https://developer.chrome.com/docs/ai/webmcp) can then discover and call the tool while the page is open.
+Set `webmcp: true` to register the tool on `document.modelContext` too. Browser agents that support [WebMCP](https://docs.copilotkit.ai/webmcp) can then discover and call the tool while the page is open. Pass an object to add annotations.
 
 Copy Text
     
@@ -191,7 +191,7 @@ Copy Text
   * **Mount/Unmount lifecycle** : The tool and its optional render component are registered on mount. On unmount, the hook removes the tool. The render component stays registered, so past tool calls still render in the chat history.
   * **Calls after unmount** : If the agent calls the tool after it was removed (for example, the component unmounted while the run was in flight), CopilotKit answers the call with a `Tool not found` error result and reports a `TOOL_NOT_FOUND` error, so the conversation can continue. This applies only to tools that were sent to the agent for that run, and only when the run finishes normally; an interrupted, stopped or failed run leaves the call open. A call to a name that was not sent to the agent for that run stays unanswered; register a wildcard tool (`name: "*"`) to handle those.
   * **Dependency tracking** : When `deps` is provided, the tool registration is refreshed whenever a dependency changes. Plain data compares by value. A function never counts as changed. Class instances and other objects compare by identity.
-  * **WebMCP registration** : With `webmcp` set, the tool is also registered on `document.modelContext` and unregistered on unmount. The tool needs a `description` for this (WebMCP rejects tools without one).
+  * **WebMCP registration** : A tool that sets `webmcp: true` or `webmcp: { annotations }` is also registered on `document.modelContext`, and unregistered on unmount. With the provider's `defaultWebMCPTools` on, a tool with a `handler` and a `description` is registered without `webmcp`. Set `webmcp: false` to keep it private. See [WebMCP](https://docs.copilotkit.ai/webmcp).
   * **Render component lifecycle** : If a `render` function is provided, it is added to the internal render tool calls registry. It receives streaming `args` (partial during `InProgress`, complete during `Executing` and `Complete`).
   * **No return value** : The hook returns `void`.
 
