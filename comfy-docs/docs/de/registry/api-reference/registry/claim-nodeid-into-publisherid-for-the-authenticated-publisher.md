@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/registry/api-reference/registry/claim-nodeid-into-publisherid-for-the-authenticated-publisher/
 title: Claim nodeId into publisherId for the authenticated publisher - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:45:32.885340+00:00
+fetched_at: 2026-12-05T16:11:26.656860+00:00
 ---
 
 # Claim nodeId into publisherId for the authenticated publisher - ComfyUI

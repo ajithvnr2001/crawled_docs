@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/registry/api-reference/releases/get-release-notes/
 title: Get release notes - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:45:37.008322+00:00
+fetched_at: 2026-12-05T16:11:24.307872+00:00
 ---
 
 # Get release notes - ComfyUI

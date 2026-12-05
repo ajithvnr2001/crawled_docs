@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/bytedance/seedream-5-5/
 title: Seedream 5.5 in ComfyUI: Text to Image and Image Edit - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T15:12:12.521644+00:00
+fetched_at: 2026-12-05T16:11:19.058674+00:00
 ---
 
 # Seedream 5.5 in ComfyUI: Text to Image and Image Edit - ComfyUI
@@ -27,7 +27,7 @@ ByteDance
 
 Copy pageCopy page
 
-Run ByteDance Seedream 5.5 in ComfyUI through the partner API: text to image, multi-reference editing and native transparent output at 1K to 2K.
+Run ByteDance Seedream 5.5 in ComfyUI through the partner API: text to image, multi-reference editing and native transparent output at 1K to 4K.
 
 Copy pageCopy page
 
@@ -35,7 +35,7 @@ Seedream 5.5 is ByteDance Seed’s image model, released on November 9, 2026 as 
 
 ## What it does
 
-  * **Text to image** : one prompt in, one image out, at any preset from 1K to 2K
+  * **Text to image** : one prompt in, one image out, at any preset from 1K to 4K
   * **Image edit** : up to 10 reference images, one output, source resolution kept when you feed the size back in
   * **Transparent output** : choose `transparent` on the node and the returned image carries an alpha channel
   * **Typography** : captions, labels and headline text render inside the picture, no separate overlay step
@@ -92,15 +92,15 @@ Source portrait the template edits
 
 ## Size and transparency
 
-The size preset covers 1K, 1.5K and 2K in eight aspect ratios each, plus `Custom`. Custom width and height accept 240 to 8594 px, but the model only renders between 0.92 MP and 4.62 MP, so a small canvas is rejected before the request goes out. Aspect ratio must stay between 1:16 and 16:1. At the 4.62 MP ceiling a square tops out near 2150 x 2150 px, which is why the largest square preset is `(2K) 2048x2048`. The edit template inherits that floor: a source picture below 0.92 MP has to be scaled up before it can be edited. `background` has three values: `auto` decides from the prompt and returns transparency mainly for stickers and logos, `opaque` paints a backdrop, and `transparent` forces an alpha channel. Transparent works best when the prompt describes an isolated subject on a plain background. Save the result as PNG to keep the alpha channel; JPEG drops it.
+The size preset covers 1K, 1.5K, 2K and 4K in eight aspect ratios each, plus `Custom`. Three `Auto` presets, `(1K) Auto`, `(1.5K) Auto` and `(2K) Auto`, let the model choose the aspect ratio: it usually keeps the shape of a single reference image and otherwise picks one that fits the prompt. Custom width and height accept 240 to 11520 px, but the model only renders between 0.92 MP and 8.29 MP, so a small canvas is rejected before the request goes out. Aspect ratio must stay between 1:16 and 16:1. At the 8.29 MP ceiling a square tops out at 2880 x 2880 px, which is the `(4K) 2880x2880 (1:1)` preset. The edit template inherits that floor: a source picture below 0.92 MP has to be scaled up before it can be edited. `background` has three values: `auto` decides from the prompt and returns transparency mainly for stickers and logos, `opaque` paints a backdrop, and `transparent` forces an alpha channel. Transparent works best when the prompt describes an isolated subject on a plain background. Save the result as PNG to keep the alpha channel; JPEG drops it.
 
 ## Get started
 
-  1. Update ComfyUI to 0.45.0 or later.
+  1. Update ComfyUI to the latest version. The Auto presets are newer than 0.47.0.
   2. Open the Template Library, search `Seedream 5.5`, and open either workflow.
   3. On the node, pick the model `seedream 5.5` and a size preset, then run.
 
-Switch the model dropdown on the node to another Seedream version to reuse the same workflow. Seedream 5.0 Pro and Flash stay at selectable presets too, while 5.0 Lite and 4.5 expose 3K and 4K rows.
+Switch the model dropdown on the node to another Seedream version to reuse the same workflow. Seedream 5.0 Pro offers `(1K) Auto` and `(2K) Auto`, and 5.0 Flash all three Auto tiers, while 5.0 Lite and 4.5 expose 3K and 4K rows instead.
 
 Was this page helpful?
 

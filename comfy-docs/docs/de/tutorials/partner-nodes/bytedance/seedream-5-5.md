@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/tutorials/partner-nodes/bytedance/seedream-5-5/
 title: Seedream 5.5 in ComfyUI: Text zu Bild und Image Edit - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:45:44.229327+00:00
+fetched_at: 2026-12-05T16:11:19.564583+00:00
 ---
 
 # Seedream 5.5 in ComfyUI: Text zu Bild und Image Edit - ComfyUI
@@ -27,7 +27,7 @@ ByteDance
 
 Seite kopierenSeite kopieren
 
-ByteDance Seedream 5.5 in ComfyUI über die Partner-API nutzen: Text zu Bild, Multi-Referenz-Editing und transparente Ausgabe in 1K bis 2K.
+ByteDance Seedream 5.5 in ComfyUI über die Partner-API nutzen: Text zu Bild, Multi-Referenz-Editing und transparente Ausgabe in 1K bis 4K.
 
 Seite kopierenSeite kopieren
 
@@ -35,7 +35,7 @@ Seedream 5.5 ist das Bildmodell von ByteDance Seed und wurde am 9. November 2026
 
 ## Funktionsumfang
 
-  * **Text zu Bild** : ein Prompt hinein, ein Bild heraus, in jeder Voreinstellung von 1K bis 2K
+  * **Text zu Bild** : ein Prompt hinein, ein Bild heraus, in jeder Voreinstellung von 1K bis 4K
   * **Bildbearbeitung** : bis zu 10 Referenzbilder, eine Ausgabe, die Quellauflösung bleibt erhalten, wenn Sie die Größe wieder übergeben
   * **Transparente Ausgabe** : wählen Sie `transparent` am Node, und das zurückgegebene Bild enthält einen Alpha-Kanal
   * **Typografie** : Bildunterschriften, Beschriftungen und Überschriftentext werden direkt im Bild gerendert, kein separater Schritt zum Ineinanderkopieren nötig
@@ -92,7 +92,7 @@ Quellporträt, das die Vorlage bearbeitet
 
 ## Größe und Transparenz
 
-Das Größen-Preset umfasst 1K, 1.5K und 2K in jeweils acht Seitenverhältnissen, plus `Custom`. Drei `Auto`-Presets, `(1K) Auto`, `(1.5K) Auto` und `(2K) Auto`, lassen das Modell das Seitenverhältnis wählen: Es behält in der Regel die Form eines einzelnen Referenzbildes bei und wählt ansonsten eines, das zum Prompt passt. Benutzerdefinierte Breite und Höhe akzeptieren 240 bis 8594 px, aber das Modell rendert nur zwischen 0.92 MP und 4.62 MP, daher wird ein kleiner Canvas abgelehnt, bevor die Anfrage gesendet wird. Das Seitenverhältnis muss zwischen 1:16 und 16:1 bleiben. Bei der Obergrenze von 4.62 MP erreicht ein Quadrat maximal etwa 2150 x 2150 px, weshalb das größte quadratische Preset `(2K) 2048x2048` ist. Die Bearbeitungsvorlage erbt diese Untergrenze: Ein Quellbild unter 0.92 MP muss hochskaliert werden, bevor es bearbeitet werden kann. `background` hat drei Werte: `auto` entscheidet anhand des Prompts und liefert Transparenz hauptsächlich für Sticker und Logos, `opaque` malt einen Hintergrund, und `transparent` erzwingt einen Alpha-Kanal. Transparent funktioniert am besten, wenn der Prompt ein isoliertes Motiv auf einem einfachen Hintergrund beschreibt. Speichern Sie das Ergebnis als PNG, um den Alpha-Kanal zu behalten; JPEG verwirft ihn.
+Das Größen-Preset umfasst 1K, 1.5K, 2K und 4K in jeweils acht Seitenverhältnissen, plus `Custom`. Drei `Auto`-Presets, `(1K) Auto`, `(1.5K) Auto` und `(2K) Auto`, lassen das Modell das Seitenverhältnis wählen: Es behält in der Regel die Form eines einzelnen Referenzbildes bei und wählt ansonsten eines, das zum Prompt passt. Benutzerdefinierte Breite und Höhe akzeptieren 240 bis 11520 px, aber das Modell rendert nur zwischen 0.92 MP und 8.29 MP, daher wird ein kleiner Canvas abgelehnt, bevor die Anfrage gesendet wird. Das Seitenverhältnis muss zwischen 1:16 und 16:1 bleiben. Bei der Obergrenze von 8.29 MP erreicht ein Quadrat 2880 x 2880 px, was dem Preset `(4K) 2880x2880 (1:1)` entspricht. Die Bearbeitungsvorlage erbt diese Untergrenze: Ein Quellbild unter 0.92 MP muss hochskaliert werden, bevor es bearbeitet werden kann. `background` hat drei Werte: `auto` entscheidet anhand des Prompts und liefert Transparenz hauptsächlich für Sticker und Logos, `opaque` malt einen Hintergrund, und `transparent` erzwingt einen Alpha-Kanal. Transparent funktioniert am besten, wenn der Prompt ein isoliertes Motiv auf einem einfachen Hintergrund beschreibt. Speichern Sie das Ergebnis als PNG, um den Alpha-Kanal zu behalten; JPEG verwirft ihn.
 
 ## Loslegen
 
