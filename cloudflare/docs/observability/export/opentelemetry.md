@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/observability/export/opentelemetry/
 title: OpenTelemetry export \u00b7 Cloudflare Observability docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-19T10:02:05.767717+00:00
+fetched_at: 2026-12-06T10:03:46.280413+00:00
 ---
 
 # OpenTelemetry export · Cloudflare Observability docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-19T10:02:05.767717+00:00
 
 # OpenTelemetry export
 
-Last updated Nov 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 5, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSupported telemetryAvailable destinationsCreate a destinationCustom receiver requirementsEnable export for Cloudflare TracesEnable OpenTelemetry export for your WorkerCheck destination statusKnown limitations
 
@@ -42,16 +42,19 @@ Provider | Traces endpoint | Logs endpoint
 ---|---|---  
 [**Honeycomb**](https://developers.cloudflare.com/observability/export/opentelemetry/honeycomb/) | `https://api.honeycomb.io/v1/traces` | `https://api.honeycomb.io/v1/logs`  
 [**Grafana Cloud**](https://developers.cloudflare.com/observability/export/opentelemetry/grafana-cloud/) | `https://otlp-gateway-<REGION>.grafana.net/otlp/v1/traces` | `https://otlp-gateway-<REGION>.grafana.net/otlp/v1/logs`  
+[**Flowhawk** ↗︎](https://flowhawk.dev/integrations/cloudflare-workers) | `https://ingest.flowhawk.dev/v1/traces` | `https://ingest.flowhawk.dev/v1/logs`  
 [**Firetiger** ↗︎](https://docs.firetiger.com/ingest/cloudflare-workers.html) | `https://ingest.cloud.firetiger.com/v1/traces` | `https://ingest.cloud.firetiger.com/v1/logs`  
 [**Axiom**](https://developers.cloudflare.com/observability/export/opentelemetry/axiom/) | `https://api.axiom.co/v1/traces` | `https://api.axiom.co/v1/logs`  
 [**Sentry**](https://developers.cloudflare.com/observability/export/opentelemetry/sentry/) | `https://<HOST>/api/<PROJECT_ID>/integration/otlp/v1/traces` | `https://<HOST>/api/<PROJECT_ID>/integration/otlp/v1/logs`  
 [**Sematext** ↗︎](https://sematext.com/docs/guide/managed-otlp-endpoint/) | `https://otlp-receiver.sematext.com` (US), `https://otlp-receiver.eu.sematext.com` (EU) | `https://otlp-receiver.sematext.com` (US), `https://otlp-receiver.eu.sematext.com` (EU)  
 [**PostHog**](https://developers.cloudflare.com/observability/export/opentelemetry/posthog/) | Not supported | `https://<REGION>.i.posthog.com/i/v1/logs`  
+[**FlareLog** ↗︎](https://docs.flarelog.dev/platforms/cloudflare-workers#cloudflare-export) | Not supported | `https://flarelog.dev/api/v1/drains/cloudflare`  
 [**Datadog** ↗︎](https://docs.datadoghq.com/opentelemetry/setup/otlp_ingest/managed_platforms/) | `https://cloudflare.integrations.otlp.<DD_SITE>/v1/traces` | `https://cloudflare.integrations.otlp.<DD_SITE>/v1/logs`  
 [**New Relic** ↗︎](https://docs.newrelic.com/docs/opentelemetry/best-practices/opentelemetry-otlp/) | `https://otlp.nr-data.net/v1/traces` | `https://otlp.nr-data.net/v1/logs`  
 [**Splunk Observability** ↗︎](https://dev.splunk.com/observability/reference/api/ingest_data/latest) | `https://ingest.<REALM>.signalfx.com/v2/trace/otlp` | N/A  
 [**Splunk Platform** ↗︎](https://github.com/splunk/splunk-connect-for-otlp) | `http://splunk.internal:4318/v1/traces` | `http://splunk.internal:4318/v1/logs`  
 [**SigNoz** ↗︎](https://signoz.io/docs/integrations/outposts/cloudflare-workers/) | `https://ingest.<region>.signoz.cloud:443/v1/traces` | `https://ingest.<region>.signoz.cloud:443/v1/logs`  
+[**Bronto** ↗︎](https://docs.bronto.io/getting-started/bronto-endpoints) | `https://ingestion.<REGION>.bronto.io/v1/traces` | `https://ingestion.<REGION>.bronto.io/v1/logs`  
   
 Authentication
 

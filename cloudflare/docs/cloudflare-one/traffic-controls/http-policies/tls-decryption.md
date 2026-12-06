@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/tls-decryption/
 title: TLS decryption \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-17T10:23:33.711529+00:00
+fetched_at: 2026-12-06T10:03:46.432594+00:00
 ---
 
 # TLS decryption · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-17T10:23:33.711529+00:00
 
 # TLS decryption
 
-Last updated Nov 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 5, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewTurn on TLS decryptionInspection limitations Inspect on all ports Incompatible certificates macOS software updates Google Chrome automatic HTTPS upgrades Mutual TLS (mTLS) ESNI and ECHPost-quantum supportFIPS compliance Enable FIPS compliance LimitationsFedRAMP complianceCipher suites
 
@@ -44,7 +44,7 @@ Before you turn on TLS decryption, ensure you have installed either a [Cloudflar
 
 To turn on TLS decryption:
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Traffic settings**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Traffic settings**.
   2. In **Proxy and inspection** , turn on **Inspect HTTPS requests with TLS decryption**.
 
 
@@ -155,11 +155,11 @@ Refer to [Post-quantum cryptography](https://developers.cloudflare.com/ssl/post-
 
 ## FIPS compliance
 
-By default, TLS decryption can use both TLS version 1.2 and 1.3. However, some environments such as FedRAMP may require cipher suites and TLS versions compliant with FIPS 140-3. FIPS compliance currently requires TLS version 1.2.
+By default, TLS decryption can use both TLS version 1.2 and 1.3. However, some environments such as FedRAMP may require cipher suites and TLS versions compliant with FIPS 140-3. FIPS compliance supports both TLS version 1.2 and 1.3, and restricts Gateway to FIPS-compliant cipher suites. Post-quantum key agreement remains available over TLS 1.3 when FIPS compliance is turned on.
 
 ### Enable FIPS compliance
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Traffic settings**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Traffic settings**.
   2. In **Proxy and inspection** , turn on **Inspect HTTPS requests with TLS decryption**.
 
 
@@ -232,7 +232,7 @@ ECDHE-ECDSA-AES128-GCM-SHA256 | TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256 | ✅
 ECDHE-ECDSA-AES256-GCM-SHA384 | TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384 | ✅  
 ECDHE-RSA-AES128-GCM-SHA256 | TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256 | ✅  
 ECDHE-RSA-AES256-GCM-SHA384 | TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 | ✅  
-ECDHE-RSA-AES128-SHA | TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256 | ❌  
+ECDHE-RSA-AES128-SHA | TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA | ❌  
 ECDHE-RSA-AES256-SHA384 | TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384 | ✅  
 AES128-GCM-SHA256 | TLS_RSA_WITH_AES_128_GCM_SHA256 | ✅  
 AES256-GCM-SHA384 | TLS_RSA_WITH_AES_256_GCM_SHA384 | ✅  
