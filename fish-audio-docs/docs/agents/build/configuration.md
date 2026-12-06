@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/build/configuration/
 title: Voice Agent Configuration - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-02T04:48:05.047164+00:00
+fetched_at: 2026-12-06T16:30:18.007853+00:00
 ---
 
 # Voice Agent Configuration - Fish Audio
@@ -292,7 +292,7 @@ Section| What it holds| Documented in
 `asr`| Speech recognition model, multilingual recognition, strict language, and recognition keyterms| [Voice & language](https://docs.fish.audio/agents/build/voice-language#speech-recognition-model)  
 `conversation`| Call duration, turn-taking, interruption behavior, timezone, and storage| This page; storage in [Conversation history](https://docs.fish.audio/agents/monitor/conversation-history#what-gets-stored)  
 `context`| Facts the platform tells the agent on its own, currently the current date and time| This page  
-`tools`| Attached webhook tools and system tool switches| [Tools](https://docs.fish.audio/agents/build/tools)  
+`tools`| Attached custom tools and system tool switches| [Tools](https://docs.fish.audio/agents/build/tools)  
 `knowledge_base`| Attached knowledge sources| [Knowledge base](https://docs.fish.audio/agents/build/knowledge-base)  
 `analysis`| Post-call summary, data fields, and success criteria| [Post-call analysis](https://docs.fish.audio/agents/monitor/post-call-analysis)  
 `webhooks`| Post-call webhook delivery and the inbound call webhook| [Webhooks](https://docs.fish.audio/agents/monitor/webhooks)  

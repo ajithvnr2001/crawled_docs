@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/resources/
 title: Resources - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:18.453586+00:00
+fetched_at: 2026-12-06T16:30:19.055172+00:00
 ---
 
 # Resources - Fish Audio
@@ -40,6 +40,29 @@ Back to top
     * convert_with_timestamps
     * stream_websocket
   * fishaudio.resources.realtime
+  * _AutoFlush Objects
+    * sent
+    * sync_text_source
+    * async_text_source
+  * AsyncTTSSession Objects
+    * record
+    * stop
+    * next_audio
+    * start
+    * aclose
+    * run
+  * SyncTTSSession Objects
+    * connected
+    * record
+    * stop
+    * send
+  * StopRequest Objects
+    * detach
+  * TTSAudioStream Objects
+    * close
+  * AsyncTTSAudioStream Objects
+    * aclose
+    * closing_after_outcome
     * iter_websocket_audio
     * aiter_websocket_audio
   * fishaudio.resources.account
@@ -60,7 +83,10 @@ Back to top
     * encode_config
     * encode_message
     * decode_event
+  * _Protocol Objects
+    * on_close
   * _Link Objects
+    * headers
     * close
   * ASRRealtimeStream Objects
     * headers
@@ -71,6 +97,8 @@ Back to top
     * add_context
     * configure
     * keepalive
+  * _AsyncLink Objects
+    * headers
   * AsyncASRRealtimeStream Objects
     * headers
     * aclose
@@ -371,6 +399,7 @@ Synchronous TTS operations.
                format: Optional[AudioFormat] = None,
                latency: Optional[LatencyMode] = None,
                speed: Optional[float] = None,
+               language: Optional[str] = None,
                config: TTSConfig = TTSConfig(),
                model: Union[Model, str] = "s3-pro",
                request_options: Optional[RequestOptions] = None) -> AudioStream
@@ -384,6 +413,7 @@ Stream text-to-speech audio chunks. **Arguments** :
   * `format` \- Audio format - “mp3”, “wav”, “pcm”, or “opus” (overrides config.format if provided)
   * `latency` \- Latency mode - “normal”, “balanced” or “low” (overrides config.latency if provided)
   * `speed` \- Speech speed multiplier, e.g. 1.5 for 1.5x speed (overrides config.prosody.speed if provided)
+  * `language` \- BCP-47 tag of the text, e.g. “es-MX”, for text normalization (overrides config.language if provided)
   * `config` \- TTS configuration (audio settings, voice, model parameters)
   * `model` \- TTS model to use. Deprecated models (“s1”, which will be retired on December 31, 2026, and “speech-1.5”/“speech-1.6”) emit a FutureWarning.
   * `request_options` \- Request-level overrides
@@ -413,6 +443,7 @@ Stream text-to-speech audio chunks. **Arguments** :
                 format: Optional[AudioFormat] = None,
                 latency: Optional[LatencyMode] = None,
                 speed: Optional[float] = None,
+                language: Optional[str] = None,
                 config: TTSConfig = TTSConfig(),
                 model: Union[Model, str] = "s3-pro",
                 request_options: Optional[RequestOptions] = None) -> bytes
@@ -426,6 +457,7 @@ Convert text to speech and return complete audio as bytes. This is a convenience
   * `format` \- Audio format - “mp3”, “wav”, “pcm”, or “opus” (overrides config.format if provided)
   * `latency` \- Latency mode - “normal”, “balanced” or “low” (overrides config.latency if provided)
   * `speed` \- Speech speed multiplier, e.g. 1.5 for 1.5x speed (overrides config.prosody.speed if provided)
+  * `language` \- BCP-47 tag of the text, e.g. “es-MX”, for text normalization (overrides config.language if provided)
   * `config` \- TTS configuration (audio settings, voice, model parameters)
   * `model` \- TTS model to use. Deprecated models (“s1”, which will be retired on December 31, 2026, and “speech-1.5”/“speech-1.6”) emit a FutureWarning.
   * `request_options` \- Request-level overrides
@@ -459,6 +491,7 @@ Convert text to speech and return complete audio as bytes. This is a convenience
             format: Optional[AudioFormat] = None,
             latency: Optional[LatencyMode] = None,
             speed: Optional[float] = None,
+            language: Optional[str] = None,
             config: TTSConfig = TTSConfig(),
             model: Union[Model, str] = "s3-pro",
             request_options: Optional[RequestOptions] = None
@@ -473,6 +506,7 @@ Stream text-to-speech audio together with word-level timestamps. Each event carr
   * `format` \- Audio format - “mp3”, “wav”, “pcm”, or “opus” (overrides config.format if provided). “opus” is the best fit for playing audio while it streams; “wav” and “pcm” are uncompressed, which keeps sample positions exact.
   * `latency` \- Latency mode - “normal”, “balanced” or “low” (overrides config.latency if provided)
   * `speed` \- Speech speed multiplier, e.g. 1.5 for 1.5x speed (overrides config.prosody.speed if provided)
+  * `language` \- BCP-47 tag of the text, e.g. “es-MX”, for text normalization (overrides config.language if provided)
   * `config` \- TTS configuration (audio settings, voice, model parameters)
   * `model` \- TTS model to use. Deprecated models (“s1”, which will be retired on December 31, 2026, and “speech-1.5”/“speech-1.6”) emit a FutureWarning.
   * `request_options` \- Request-level overrides
@@ -504,6 +538,7 @@ Stream text-to-speech audio together with word-level timestamps. Each event carr
             format: Optional[AudioFormat] = None,
             latency: Optional[LatencyMode] = None,
             speed: Optional[float] = None,
+            language: Optional[str] = None,
             config: TTSConfig = TTSConfig(),
             model: Union[Model, str] = "s3-pro",
             request_options: Optional[RequestOptions] = None
@@ -518,6 +553,7 @@ Convert text to speech and return the audio with word-level timestamps. This is 
   * `format` \- Audio format - “mp3”, “wav”, “pcm”, or “opus” (overrides config.format if provided). “opus” is the best fit for playing audio while it streams; “wav” and “pcm” are uncompressed, which keeps sample positions exact.
   * `latency` \- Latency mode - “normal”, “balanced” or “low” (overrides config.latency if provided)
   * `speed` \- Speech speed multiplier, e.g. 1.5 for 1.5x speed (overrides config.prosody.speed if provided)
+  * `language` \- BCP-47 tag of the text, e.g. “es-MX”, for text normalization (overrides config.language if provided)
   * `config` \- TTS configuration (audio settings, voice, model parameters)
   * `model` \- TTS model to use. Deprecated models (“s1”, which will be retired on December 31, 2026, and “speech-1.5”/“speech-1.6”) emit a FutureWarning.
   * `request_options` \- Request-level overrides
@@ -540,35 +576,49 @@ Convert text to speech and return the audio with word-level timestamps. This is 
 #### stream_websocket
     
     
-    @_warns_when_called
+    @_checked_when_called(sync_text_source)
     def stream_websocket(
-            text_stream: Iterable[Union[str, TextEvent, FlushEvent]],
+            text_stream: Union[str, TextEvent, FlushEvent,
+                               Iterable[Union[str, TextEvent, FlushEvent]]],
             *,
             reference_id: Optional[str] = None,
             references: Optional[list[ReferenceAudio]] = None,
             format: Optional[AudioFormat] = None,
             latency: Optional[LatencyMode] = None,
             speed: Optional[float] = None,
+            language: Optional[str] = None,
             config: TTSConfig = TTSConfig(),
             model: Union[Model, str] = "s3-pro",
             max_workers: int = 10,
-            ws_options: Optional[WebSocketOptions] = None) -> Iterator[bytes]
+            ws_options: Optional[WebSocketOptions] = None,
+            auto_flush: bool = AUTO_FLUSH_DEFAULT) -> Generator[bytes, None, None]
     
 
 Stream text and receive audio in real-time via WebSocket. Perfect for conversational AI, live captioning, and streaming applications. **Arguments** :
 
-  * `text_stream` \- Iterator of text chunks to stream
+  * `text_stream` \- Text chunks to stream: a list, a generator or any other iterable of str, TextEvent and FlushEvent. A single str, TextEvent or FlushEvent is sent as one item (a str is not sent one character at a time).
   * `reference_id` \- Voice reference ID (overrides config.reference_id if provided)
   * `references` \- Reference audio samples (overrides config.references if provided)
   * `format` \- Audio format - “mp3”, “wav”, “pcm”, or “opus” (overrides config.format if provided)
   * `latency` \- Latency mode - “normal”, “balanced” or “low” (overrides config.latency if provided)
   * `speed` \- Speech speed multiplier, e.g. 1.5 for 1.5x speed (overrides config.prosody.speed if provided)
+  * `language` \- BCP-47 tag of the text, e.g. “es-MX”, for text normalization (overrides config.language if provided)
   * `config` \- TTS configuration (audio settings, voice, model parameters)
   * `model` \- TTS model to use. Deprecated models (“s1”, which will be retired on December 31, 2026, and “speech-1.5”/“speech-1.6”) emit a FutureWarning.
   * `max_workers` \- ThreadPoolExecutor workers for concurrent sender
   * `ws_options` \- WebSocket connection options for configuring timeouts, message size limits, etc. Useful for long-running generations that may exceed default timeout values. See WebSocketOptions class for available parameters.
+  * `auto_flush` \- When the text sent so far ends a sentence and text_stream then gives nothing for 300 ms, send one FlushEvent, so the server speaks that sentence during the pause instead of holding it until more text or the end of the stream. Not after a number followed by a period (“3.”). Set False to decide every flush yourself with FlushEvent.
 
-**Returns** : Iterator of audio bytes **Example** :
+**Returns** : Iterator of audio bytes. `close()` it from any thread, for example a timer: a loop waiting for audio in another thread then stops waiting within a quarter second, ends without an error and closes the connection. **Raises** :
+
+  * `APIError` \- The server refused the connection, as the class for its status (for example `AuthenticationError` for 401). It is also an `httpx_ws.WebSocketUpgradeError` with `.response`, as raised before 1.10; the original is the `__cause__`.
+  * `APIConnectionError` \- The connection could not be opened (`APITimeoutError` if it timed out).
+  * `WebSocketConnectionError` \- The connection was lost (the underlying error is the `__cause__`). When that error is httpx-ws’s `WebSocketNetworkError`, this is also one, as in 1.9.1.
+  * `WebSocketError` \- The server reported an error (its message is kept), or the connection closed before the server finished.
+  * `TypeError` \- `text_stream` cannot be read; raised by this call, before any connection is opened.
+  * `Exception` \- Whatever `text_stream` raises, as the same object, unchanged. To stop early (for example when the user interrupts), close the stream: `stream.close()` or `with contextlib.closing(stream)`. On CPython, a `break` in a `for` loop written over the call closes it as well (other Python implementations close it only when it is garbage collected); a stream kept in a variable stays open until it is closed or the session ends on its own.
+
+**Example** :
     
     
     from fishaudio import FishAudio, TTSConfig, ReferenceAudio, WebSocketOptions
@@ -647,6 +697,7 @@ Asynchronous TTS operations.
             format: Optional[AudioFormat] = None,
             latency: Optional[LatencyMode] = None,
             speed: Optional[float] = None,
+            language: Optional[str] = None,
             config: TTSConfig = TTSConfig(),
             model: Union[Model, str] = "s3-pro",
             request_options: Optional[RequestOptions] = None) -> AsyncAudioStream
@@ -660,6 +711,7 @@ Stream text-to-speech audio chunks (async). **Arguments** :
   * `format` \- Audio format - “mp3”, “wav”, “pcm”, or “opus” (overrides config.format if provided)
   * `latency` \- Latency mode - “normal”, “balanced” or “low” (overrides config.latency if provided)
   * `speed` \- Speech speed multiplier, e.g. 1.5 for 1.5x speed (overrides config.prosody.speed if provided)
+  * `language` \- BCP-47 tag of the text, e.g. “es-MX”, for text normalization (overrides config.language if provided)
   * `config` \- TTS configuration (audio settings, voice, model parameters)
   * `model` \- TTS model to use. Deprecated models (“s1”, which will be retired on December 31, 2026, and “speech-1.5”/“speech-1.6”) emit a FutureWarning.
   * `request_options` \- Request-level overrides
@@ -690,6 +742,7 @@ Stream text-to-speech audio chunks (async). **Arguments** :
                       format: Optional[AudioFormat] = None,
                       latency: Optional[LatencyMode] = None,
                       speed: Optional[float] = None,
+                      language: Optional[str] = None,
                       config: TTSConfig = TTSConfig(),
                       model: Union[Model, str] = "s3-pro",
                       request_options: Optional[RequestOptions] = None) -> bytes
@@ -703,6 +756,7 @@ Convert text to speech and return complete audio as bytes (async). This is a con
   * `format` \- Audio format - “mp3”, “wav”, “pcm”, or “opus” (overrides config.format if provided)
   * `latency` \- Latency mode - “normal”, “balanced” or “low” (overrides config.latency if provided)
   * `speed` \- Speech speed multiplier, e.g. 1.5 for 1.5x speed (overrides config.prosody.speed if provided)
+  * `language` \- BCP-47 tag of the text, e.g. “es-MX”, for text normalization (overrides config.language if provided)
   * `config` \- TTS configuration (audio settings, voice, model parameters)
   * `model` \- TTS model to use. Deprecated models (“s1”, which will be retired on December 31, 2026, and “speech-1.5”/“speech-1.6”) emit a FutureWarning.
   * `request_options` \- Request-level overrides
@@ -736,6 +790,7 @@ Convert text to speech and return complete audio as bytes (async). This is a con
         format: Optional[AudioFormat] = None,
         latency: Optional[LatencyMode] = None,
         speed: Optional[float] = None,
+        language: Optional[str] = None,
         config: TTSConfig = TTSConfig(),
         model: Union[Model, str] = "s3-pro",
         request_options: Optional[RequestOptions] = None
@@ -750,6 +805,7 @@ Stream text-to-speech audio together with word-level timestamps (async). Each ev
   * `format` \- Audio format - “mp3”, “wav”, “pcm”, or “opus” (overrides config.format if provided). “opus” is the best fit for playing audio while it streams; “wav” and “pcm” are uncompressed, which keeps sample positions exact.
   * `latency` \- Latency mode - “normal”, “balanced” or “low” (overrides config.latency if provided)
   * `speed` \- Speech speed multiplier, e.g. 1.5 for 1.5x speed (overrides config.prosody.speed if provided)
+  * `language` \- BCP-47 tag of the text, e.g. “es-MX”, for text normalization (overrides config.language if provided)
   * `config` \- TTS configuration (audio settings, voice, model parameters)
   * `model` \- TTS model to use. Deprecated models (“s1”, which will be retired on December 31, 2026, and “speech-1.5”/“speech-1.6”) emit a FutureWarning.
   * `request_options` \- Request-level overrides
@@ -782,6 +838,7 @@ Stream text-to-speech audio together with word-level timestamps (async). Each ev
             format: Optional[AudioFormat] = None,
             latency: Optional[LatencyMode] = None,
             speed: Optional[float] = None,
+            language: Optional[str] = None,
             config: TTSConfig = TTSConfig(),
             model: Union[Model, str] = "s3-pro",
             request_options: Optional[RequestOptions] = None
@@ -796,6 +853,7 @@ Convert text to speech and return the audio with word-level timestamps (async). 
   * `format` \- Audio format - “mp3”, “wav”, “pcm”, or “opus” (overrides config.format if provided). “opus” is the best fit for playing audio while it streams; “wav” and “pcm” are uncompressed, which keeps sample positions exact.
   * `latency` \- Latency mode - “normal”, “balanced” or “low” (overrides config.latency if provided)
   * `speed` \- Speech speed multiplier, e.g. 1.5 for 1.5x speed (overrides config.prosody.speed if provided)
+  * `language` \- BCP-47 tag of the text, e.g. “es-MX”, for text normalization (overrides config.language if provided)
   * `config` \- TTS configuration (audio settings, voice, model parameters)
   * `model` \- TTS model to use. Deprecated models (“s1”, which will be retired on December 31, 2026, and “speech-1.5”/“speech-1.6”) emit a FutureWarning.
   * `request_options` \- Request-level overrides
@@ -818,33 +876,51 @@ Convert text to speech and return the audio with word-level timestamps (async). 
 #### stream_websocket
     
     
-    @_warns_when_called
-    async def stream_websocket(text_stream: AsyncIterable[Union[str, TextEvent,
-                                                                FlushEvent]],
-                               *,
-                               reference_id: Optional[str] = None,
-                               references: Optional[list[ReferenceAudio]] = None,
-                               format: Optional[AudioFormat] = None,
-                               latency: Optional[LatencyMode] = None,
-                               speed: Optional[float] = None,
-                               config: TTSConfig = TTSConfig(),
-                               model: Union[Model, str] = "s3-pro",
-                               ws_options: Optional[WebSocketOptions] = None)
+    @_checked_when_called(async_text_source)
+    def stream_websocket(
+            text_stream: Union[
+                str,
+                TextEvent,
+                FlushEvent,
+                AsyncIterable[Union[str, TextEvent, FlushEvent]],
+            ],
+            *,
+            reference_id: Optional[str] = None,
+            references: Optional[list[ReferenceAudio]] = None,
+            format: Optional[AudioFormat] = None,
+            latency: Optional[LatencyMode] = None,
+            speed: Optional[float] = None,
+            language: Optional[str] = None,
+            config: TTSConfig = TTSConfig(),
+            model: Union[Model, str] = "s3-pro",
+            ws_options: Optional[WebSocketOptions] = None,
+            auto_flush: bool = AUTO_FLUSH_DEFAULT) -> AsyncGenerator[bytes, None]
     
 
 Stream text and receive audio in real-time via WebSocket (async). Perfect for conversational AI, live captioning, and streaming applications. **Arguments** :
 
-  * `text_stream` \- Async iterator of text chunks to stream
+  * `text_stream` \- Text chunks to stream: an async generator or any other async iterable of str, TextEvent and FlushEvent. A single str, TextEvent or FlushEvent is sent as one item. A sync iterable such as a list raises TypeError when the method is called: use FishAudio for it, or yield its items from an async generator.
   * `reference_id` \- Voice reference ID (overrides config.reference_id if provided)
   * `references` \- Reference audio samples (overrides config.references if provided)
   * `format` \- Audio format - “mp3”, “wav”, “pcm”, or “opus” (overrides config.format if provided)
   * `latency` \- Latency mode - “normal”, “balanced” or “low” (overrides config.latency if provided)
   * `speed` \- Speech speed multiplier, e.g. 1.5 for 1.5x speed (overrides config.prosody.speed if provided)
+  * `language` \- BCP-47 tag of the text, e.g. “es-MX”, for text normalization (overrides config.language if provided)
   * `config` \- TTS configuration (audio settings, voice, model parameters)
   * `model` \- TTS model to use. Deprecated models (“s1”, which will be retired on December 31, 2026, and “speech-1.5”/“speech-1.6”) emit a FutureWarning.
   * `ws_options` \- WebSocket connection options for configuring timeouts, message size limits, etc. Useful for long-running generations that may exceed default timeout values. See WebSocketOptions class for available parameters.
+  * `auto_flush` \- When the text sent so far ends a sentence and text_stream then gives nothing for 300 ms, send one FlushEvent, so the server speaks that sentence during the pause instead of holding it until more text or the end of the stream. Not after a number followed by a period (“3.”). Set False to decide every flush yourself with FlushEvent.
 
-**Returns** : Async iterator of audio bytes **Example** :
+**Returns** : Async iterator of audio bytes. `await aclose()` it from another task to stop a loop that is waiting for audio: that loop ends without an error, and `aclose()` returns once the connection has closed, or after a bounded wait (about 1.5 s) when the server is not reading; the close then finishes in the background. **Raises** :
+
+  * `APIError` \- The server refused the connection, as the class for its status (for example `AuthenticationError` for 401). It is also an `httpx_ws.WebSocketUpgradeError` with `.response`, as raised before 1.10; the original is the `__cause__`.
+  * `APIConnectionError` \- The connection could not be opened (`APITimeoutError` if it timed out).
+  * `WebSocketConnectionError` \- The connection was lost (the underlying error is the `__cause__`). When that error is httpx-ws’s `WebSocketNetworkError`, this is also one, as in 1.9.1.
+  * `WebSocketError` \- The server reported an error (its message is kept), or the connection closed before the server finished.
+  * `TypeError` \- `text_stream` cannot be read; raised by this call, before any connection is opened.
+  * `Exception` \- Any `Exception` that `text_stream` raises, as the same object. A `CancelledError` from it becomes `WebSocketError`. To stop early (for example when the user interrupts), close the stream: `await stream.aclose()` in a `finally`, or `async with contextlib.aclosing(stream)` on Python 3.10+. Without it, a `break` leaves the closing to Python’s garbage collection, and a stream kept in a variable stays open until it is closed or the session ends on its own.
+
+**Example** :
     
     
     from fishaudio import AsyncFishAudio, TTSConfig, ReferenceAudio, WebSocketOptions
@@ -906,37 +982,232 @@ Stream text and receive audio in real-time via WebSocket (async). Perfect for co
 
 # fishaudio.resources.realtime
 
-Real-time WebSocket streaming helpers.
+Real-time text-to-speech sessions over WebSocket (`tts.stream_websocket`). How a session ends is decided in one place: `record()`. Whatever sees the end first (the server’s `finish` or `error`, the connection breaking, the text source failing, the caller stopping) records it there, at the moment it sees it, and that first outcome is what the caller gets. Anything that goes wrong afterwards, while closing, is logged and never raised.
+
+## _AutoFlush Objects
+    
+    
+    class _AutoFlush()
+    
+
+Whether a pause now needs a flush: the text sent since the last flush ends a sentence.
+
+#### sent
+    
+    
+    def sent(item: TextItem) -> bool
+    
+
+Note an item that was sent; True when a pause after it should flush.
+
+#### sync_text_source
+    
+    
+    def sync_text_source(text_stream: Any) -> Iterable[TextItem]
+    
+
+The text source of a sync stream, checked before connecting. **Raises** :
+
+  * `TypeError` \- `text_stream` cannot be iterated with `for`
+
+
+
+#### async_text_source
+    
+    
+    def async_text_source(text_stream: Any) -> AsyncIterable[TextItem]
+    
+
+The text source of an async stream, checked before connecting. A sync iterable is refused rather than read on the event loop, where a generator that waits for its next text would block every other task. **Raises** :
+
+  * `TypeError` \- `text_stream` cannot be iterated with `async for`
+
+
+
+## AsyncTTSSession Objects
+    
+    
+    class AsyncTTSSession()
+    
+
+One text-to-speech session: connect, send the text, receive the audio. httpx-ws keeps an anyio task group open while the connection is open, and a task group must be left by the task that entered it. An async generator cannot promise that (Python finalizes an abandoned one from another task), so the connection lives in `run()`, one task the SDK owns. The caller’s generator only reads the audio and the outcome.
+
+#### record
+    
+    
+    def record(error: Optional[BaseException]) -> None
+    
+
+Record how the session ends: None for a normal end. The first one wins. `error` is recorded as it is: the SDK’s own errors are given the trace id where they are built (`_own`), and an exception of the caller’s text source is never written to.
+
+#### stop
+    
+    
+    def stop() -> None
+    
+
+The caller closed the stream: end now; nothing more is handed out.
+
+#### next_audio
+    
+    
+    async def next_audio() -> Optional[bytes]
+    
+
+The next audio chunk; None at the end; raises the recorded error.
+
+#### start
+    
+    
+    def start() -> None
+    
+
+Start the task that owns the connection. The task copies the caller’s context, so a tracing span reaches the handshake as before.
+
+#### aclose
+    
+    
+    async def aclose() -> None
+    
+
+Stop, if nothing else has ended the session, and wait for the close (bounded). Whatever is still closing after the wait goes on in the background.
+
+#### run
+    
+    
+    async def run() -> None
+    
+
+Owns the connection, from connect to close.
+
+## SyncTTSSession Objects
+    
+    
+    class SyncTTSSession()
+    
+
+The sync stream: the caller’s thread reads, an executor thread sends. A sync generator is closed in the thread that closes it, so the connection can stay in the caller’s generator. The receive loop polls so that a text source that fails while the server is silent is noticed. Order between the two threads: the outcome is whichever is recorded first. Audio the caller’s thread has read is always handed out before it.
+
+#### connected
+    
+    
+    def connected(ws: WebSocketSession) -> None
+    
+
+Called once the handshake is accepted, before anything is sent.
+
+#### record
+    
+    
+    def record(error: Optional[BaseException]) -> None
+    
+
+Record how the session ends: None for a normal end. The first one wins. `error` is recorded as it is (see `AsyncTTSSession.record`).
+
+#### stop
+    
+    
+    def stop() -> None
+    
+
+The caller closed the stream, possibly from another thread. The reading loop ends at its next check (within `_POLL_SECONDS`) without an error, and hands out nothing more.
+
+#### send
+    
+    
+    def send(ws: WebSocketSession) -> None
+    
+
+The sender thread.
+
+## StopRequest Objects
+    
+    
+    class StopRequest()
+    
+
+`close()` of a stream, passed to the session it runs. Set from any thread or task. A session made after the request ends at once; one made before is stopped by the request.
+
+#### detach
+    
+    
+    def detach() -> None
+    
+
+The session is over: a stream kept afterwards keeps nothing of it.
+
+## TTSAudioStream Objects
+    
+    
+    class TTSAudioStream(Generator[bytes, None, None])
+    
+
+The audio of a realtime TTS session (sync), as returned by `stream_websocket`. A generator, with one addition: `close()` can be called from any thread.
+
+#### close
+    
+    
+    def close() -> None
+    
+
+Stop the session and close the connection. Safe to call more than once, and from any thread. Called while another thread is waiting for audio, it returns at once; that loop stops waiting within a quarter second (or once a handshake in progress finishes), ends without an error and closes the connection itself. Audio that arrives after the call is not handed out.
+
+## AsyncTTSAudioStream Objects
+    
+    
+    class AsyncTTSAudioStream(AsyncGenerator[bytes, None])
+    
+
+The audio of a realtime TTS session (async), as returned by `stream_websocket`. An async generator, with one addition: `aclose()` can be awaited from another task, also while a read is waiting.
+
+#### aclose
+    
+    
+    async def aclose() -> None
+    
+
+Stop the session and close the connection. Safe to call more than once. Awaited from another task while a read is waiting, it ends that read without an error. It returns once the session has stopped and its connection has closed, or, when the server is not reading, after the same bounded wait (about 1.5 s) as leaving the loop: the close then finishes in the background.
+
+#### closing_after_outcome
+    
+    
+    @contextlib.contextmanager
+    def closing_after_outcome(
+        connection: AbstractContextManager[WebSocketSession]
+    ) -> Generator[WebSocketSession, None, None]
+    
+
+Enter a sync connection; an error while leaving it never replaces the outcome. By the time the connection is left the stream has ended one way or another, so a failure while closing is logged instead.
 
 #### iter_websocket_audio
     
     
-    def iter_websocket_audio(ws) -> Iterator[bytes]
+    def iter_websocket_audio(ws: Any) -> Iterator[bytes]
     
 
-Process WebSocket audio messages (sync). Receives messages from WebSocket, yields audio chunks, handles errors. Unknown events are ignored and iteration continues. **Arguments** :
+Process WebSocket audio messages (sync). Deprecated. Receives messages from WebSocket, yields audio chunks, handles errors. Unknown events are ignored and iteration continues. **Arguments** :
 
   * `ws` \- WebSocket connection from httpx_ws.connect_ws
 
 **Yields** : Audio bytes **Raises** :
 
-  * `WebSocketError` \- On disconnect or error finish event
+  * `WebSocketError` \- On disconnect or error finish event; a message larger than `WebSocketOptions.max_message_size_bytes` gives one that names that option
 
 
 
 #### aiter_websocket_audio
     
     
-    async def aiter_websocket_audio(ws) -> AsyncIterator[bytes]
+    def aiter_websocket_audio(ws: Any) -> AsyncIterator[bytes]
     
 
-Process WebSocket audio messages (async). Receives messages from WebSocket, yields audio chunks, handles errors. Unknown events are ignored and iteration continues. **Arguments** :
+Process WebSocket audio messages (async). Deprecated. Receives messages from WebSocket, yields audio chunks, handles errors. Unknown events are ignored and iteration continues. **Arguments** :
 
   * `ws` \- WebSocket connection from httpx_ws.aconnect_ws
 
 **Yields** : Audio bytes **Raises** :
 
-  * `WebSocketError` \- On disconnect or error finish event
+  * `WebSocketError` \- On disconnect or error finish event; a message larger than `WebSocketOptions.max_message_size_bytes` gives one that names that option
 
 
 
@@ -1072,6 +1343,14 @@ Synchronous ASR operations.
             audio: bytes,
             language: Optional[str] = OMIT,
             include_timestamps: bool = True,
+            tag_audio_events: Optional[bool] = None,
+            diarize: Optional[ASRDiarize] = None,
+            num_speakers: Optional[int] = None,
+            min_speakers: Optional[int] = None,
+            max_speakers: Optional[int] = None,
+            text_format: Optional[ASRTextFormat] = None,
+            verbatim: Optional[bool] = None,
+            keyterms: Optional[Sequence[str]] = None,
             model: Optional[str] = None,
             request_options: Optional[RequestOptions] = None) -> ASRResponse
     
@@ -1081,7 +1360,15 @@ Transcribe audio to text. **Arguments** :
   * `audio` \- Audio file bytes
   * `language` \- Language code (e.g., “en”, “zh”). Auto-detected if not provided.
   * `include_timestamps` \- Whether to include timestamp information for segments (and speaker turns, on models that return them)
-  * `model` \- ASR model, e.g. “transcribe-2-pro” (recommended). Sent as the `model` header and takes precedence over one in request_options. If not provided and request_options sets no `model` header, the request runs on the API’s default model, transcribe-1. transcribe-1 is deprecated and will be retired on December 31, 2026; after that date, the requests it serves, including those with no `model` header, are served by transcribe-2-pro. Passing “transcribe-1” emits a FutureWarning.
+  * `tag_audio_events` \- Pro models. False removes emotion and vocal-event cues such as `[laughter]` from the text and speaker turns. Server default: True
+  * `diarize` \- Pro models. False removes the `<|speaker:N|>` markers from the text and omits speaker turns. Server default: “auto”
+  * `num_speakers` \- Pro models. Expected number of speakers, a best-effort hint. Not with min_speakers, max_speakers or diarize=False
+  * `min_speakers` \- Pro models. Lower bound on the number of speakers
+  * `max_speakers` \- Pro models. Upper bound on the number of speakers
+  * `text_format` \- transcribe-2-pro. “written” (default) or “spoken” numbers, dates, times and amounts
+  * `verbatim` \- transcribe-2-pro. False asks the model to leave out filler sounds, stutters and false starts. Server default: True
+  * `keyterms` \- transcribe-2-pro. Up to 128 words or short phrases, such as names and products, to spell as listed. With keyterms, the API may not follow text_format=“spoken” or verbatim=False
+  * `model` \- ASR model, e.g. “transcribe-2-pro” (recommended). Sent as the `model` header and takes precedence over one in request_options. When the outgoing request carries no `model` header (from this argument, request_options, or headers set on a custom httpx client), it runs on the API’s default model, transcribe-1. transcribe-1 is deprecated and will be retired on December 31, 2026; after that date, the requests it serves, including those with no `model` header, are served by transcribe-2-pro. A request that carries no model, or an empty one, emits a FutureWarning; pass a model (this argument or a `model` header) to silence it. A model that only an httpx request hook adds is not seen, so such a request still gets it. “transcribe-1” given as `model`, or as a `model` header in request_options when `model` is not given, emits a FutureWarning; one set only in a custom httpx client’s headers is not seen.
   * `request_options` \- Request-level overrides
 
 **Returns** : ASRResponse with transcription text, duration (in seconds), and segments, plus language, request ID and speaker turns when the API returns them **Example** :
@@ -1099,6 +1386,15 @@ Transcribe audio to text. **Arguments** :
     for segment in result.segments:
         print(f"{segment.start}-{segment.end}: {segment.text}")
     
+    # Plain transcript on transcribe-2-pro: no speaker markers, no cues
+    plain = client.asr.transcribe(
+        audio=audio_bytes,
+        model="transcribe-2-pro",
+        diarize=False,
+        tag_audio_events=False,
+    )
+    print(plain.text)
+    
 
 #### stream_websocket
     
@@ -1112,6 +1408,9 @@ Transcribe audio to text. **Arguments** :
             drafts: Optional[bool] = None,
             diarize: Optional[bool] = None,
             terms: Optional[list[str]] = None,
+            text_format: Optional[ASRTextFormat] = None,
+            primary_speaker: Optional[bool] = None,
+            language_hints: Optional[list[str]] = None,
             config: ASRRealtimeConfig = ASRRealtimeConfig(),
             model: str = "transcribe-stream-1",
             ws_options: Optional[WebSocketOptions] = None) -> ASRRealtimeStream
@@ -1126,8 +1425,11 @@ Stream audio and receive transcripts in real-time via WebSocket. Audio is divide
   * `drafts` \- Send live draft events (overrides config.results.drafts if provided)
   * `diarize` \- Speaker tags such as `<|speaker:0|>` in the transcript text. The server adds them by default; pass False for plain text (overrides config.results.diarize if provided)
   * `terms` \- Names, products and jargon to recognize (overrides config.context.terms if provided)
+  * `text_format` \- `transcribe-stream-2` only. The style for numbers, amounts and times: “written” (digits and symbols, the server default) or “spoken” (words, the way they were said). `transcribe-stream-1` refuses it with invalid_config. None keeps the value in config; the field is sent only when it ends up set (overrides config.results.text_format if provided)
+  * `primary_speaker` \- `transcribe-stream-2` only. True transcribes the person speaking to your agent and leaves out other voices in the background (server default: False). `transcribe-stream-1` refuses it with invalid_config. None keeps the value in config; the field is sent only when it ends up set (overrides config.results.primary_speaker if provided)
+  * `language_hints` \- `transcribe-stream-2` only. The language you expect in the session, as a language code such as `["en"]`, so accented speech is transcribed in the right language. The server currently takes one language and refuses more with invalid_config. `transcribe-stream-1` ignores it without an error. None keeps the value in config; the field is sent only when it ends up set (overrides config.language_hints if provided)
   * `config` \- Session configuration (audio, turn detection, results, context)
-  * `model` \- Realtime speech-to-text model
+  * `model` \- Realtime speech-to-text model: “transcribe-stream-1” (Preview, the default) or “transcribe-stream-2”. Any other value gets a transcribe-stream-1 session; the started event’s `config["model"]` names the model that serves the session
   * `ws_options` \- WebSocket connection options for configuring timeouts, message size limits, etc. See WebSocketOptions class for available parameters.
 
 **Returns** :
@@ -1137,8 +1439,10 @@ Stream audio and receive transcripts in real-time via WebSocket. Audio is divide
 **Raises** :
 
   * `ASRRealtimeError` \- If the server reports an error that ends the session, or closes the connection abnormally (see error_type and close_code)
-  * `APIError` \- If the connection is refused (e.g. AuthenticationError for 401)
-  * `WebSocketError` \- If the connection is lost
+  * `APIError` \- If the connection is refused, as the class for its status (e.g. AuthenticationError for 401)
+  * `APIConnectionError` \- If the connection cannot be opened (APITimeoutError if it timed out)
+  * `WebSocketConnectionError` \- If the connection is lost
+  * `WebSocketError` \- If the server sends a text message where an event was expected (the connection is not lost)
 
 **Example** :
     
@@ -1192,6 +1496,14 @@ Asynchronous ASR operations.
             audio: bytes,
             language: Optional[str] = OMIT,
             include_timestamps: bool = True,
+            tag_audio_events: Optional[bool] = None,
+            diarize: Optional[ASRDiarize] = None,
+            num_speakers: Optional[int] = None,
+            min_speakers: Optional[int] = None,
+            max_speakers: Optional[int] = None,
+            text_format: Optional[ASRTextFormat] = None,
+            verbatim: Optional[bool] = None,
+            keyterms: Optional[Sequence[str]] = None,
             model: Optional[str] = None,
             request_options: Optional[RequestOptions] = None) -> ASRResponse
     
@@ -1201,7 +1513,15 @@ Transcribe audio to text (async). **Arguments** :
   * `audio` \- Audio file bytes
   * `language` \- Language code (e.g., “en”, “zh”). Auto-detected if not provided.
   * `include_timestamps` \- Whether to include timestamp information for segments (and speaker turns, on models that return them)
-  * `model` \- ASR model, e.g. “transcribe-2-pro” (recommended). Sent as the `model` header and takes precedence over one in request_options. If not provided and request_options sets no `model` header, the request runs on the API’s default model, transcribe-1. transcribe-1 is deprecated and will be retired on December 31, 2026; after that date, the requests it serves, including those with no `model` header, are served by transcribe-2-pro. Passing “transcribe-1” emits a FutureWarning.
+  * `tag_audio_events` \- Pro models. False removes emotion and vocal-event cues such as `[laughter]` from the text and speaker turns. Server default: True
+  * `diarize` \- Pro models. False removes the `<|speaker:N|>` markers from the text and omits speaker turns. Server default: “auto”
+  * `num_speakers` \- Pro models. Expected number of speakers, a best-effort hint. Not with min_speakers, max_speakers or diarize=False
+  * `min_speakers` \- Pro models. Lower bound on the number of speakers
+  * `max_speakers` \- Pro models. Upper bound on the number of speakers
+  * `text_format` \- transcribe-2-pro. “written” (default) or “spoken” numbers, dates, times and amounts
+  * `verbatim` \- transcribe-2-pro. False asks the model to leave out filler sounds, stutters and false starts. Server default: True
+  * `keyterms` \- transcribe-2-pro. Up to 128 words or short phrases, such as names and products, to spell as listed. With keyterms, the API may not follow text_format=“spoken” or verbatim=False
+  * `model` \- ASR model, e.g. “transcribe-2-pro” (recommended). Sent as the `model` header and takes precedence over one in request_options. When the outgoing request carries no `model` header (from this argument, request_options, or headers set on a custom httpx client), it runs on the API’s default model, transcribe-1. transcribe-1 is deprecated and will be retired on December 31, 2026; after that date, the requests it serves, including those with no `model` header, are served by transcribe-2-pro. A request that carries no model, or an empty one, emits a FutureWarning; pass a model (this argument or a `model` header) to silence it. A model that only an httpx request hook adds is not seen, so such a request still gets it. “transcribe-1” given as `model`, or as a `model` header in request_options when `model` is not given, emits a FutureWarning; one set only in a custom httpx client’s headers is not seen.
   * `request_options` \- Request-level overrides
 
 **Returns** : ASRResponse with transcription text, duration (in seconds), and segments, plus language, request ID and speaker turns when the API returns them **Example** :
@@ -1219,6 +1539,15 @@ Transcribe audio to text (async). **Arguments** :
     for segment in result.segments:
         print(f"{segment.start}-{segment.end}: {segment.text}")
     
+    # Plain transcript on transcribe-2-pro: no speaker markers, no cues
+    plain = await client.asr.transcribe(
+        audio=audio_bytes,
+        model="transcribe-2-pro",
+        diarize=False,
+        tag_audio_events=False,
+    )
+    print(plain.text)
+    
 
 #### stream_websocket
     
@@ -1232,6 +1561,9 @@ Transcribe audio to text (async). **Arguments** :
             drafts: Optional[bool] = None,
             diarize: Optional[bool] = None,
             terms: Optional[list[str]] = None,
+            text_format: Optional[ASRTextFormat] = None,
+            primary_speaker: Optional[bool] = None,
+            language_hints: Optional[list[str]] = None,
             config: ASRRealtimeConfig = ASRRealtimeConfig(),
             model: str = "transcribe-stream-1",
             ws_options: Optional[WebSocketOptions] = None
@@ -1247,8 +1579,11 @@ Stream audio and receive transcripts in real-time via WebSocket (async). Audio i
   * `drafts` \- Send live draft events (overrides config.results.drafts if provided)
   * `diarize` \- Speaker tags such as `<|speaker:0|>` in the transcript text. The server adds them by default; pass False for plain text (overrides config.results.diarize if provided)
   * `terms` \- Names, products and jargon to recognize (overrides config.context.terms if provided)
+  * `text_format` \- `transcribe-stream-2` only. The style for numbers, amounts and times: “written” (digits and symbols, the server default) or “spoken” (words, the way they were said). `transcribe-stream-1` refuses it with invalid_config. None keeps the value in config; the field is sent only when it ends up set (overrides config.results.text_format if provided)
+  * `primary_speaker` \- `transcribe-stream-2` only. True transcribes the person speaking to your agent and leaves out other voices in the background (server default: False). `transcribe-stream-1` refuses it with invalid_config. None keeps the value in config; the field is sent only when it ends up set (overrides config.results.primary_speaker if provided)
+  * `language_hints` \- `transcribe-stream-2` only. The language you expect in the session, as a language code such as `["en"]`, so accented speech is transcribed in the right language. The server currently takes one language and refuses more with invalid_config. `transcribe-stream-1` ignores it without an error. None keeps the value in config; the field is sent only when it ends up set (overrides config.language_hints if provided)
   * `config` \- Session configuration (audio, turn detection, results, context)
-  * `model` \- Realtime speech-to-text model
+  * `model` \- Realtime speech-to-text model: “transcribe-stream-1” (Preview, the default) or “transcribe-stream-2”. Any other value gets a transcribe-stream-1 session; the started event’s `config["model"]` names the model that serves the session
   * `ws_options` \- WebSocket connection options for configuring timeouts, message size limits, etc. See WebSocketOptions class for available parameters.
 
 **Returns** :
@@ -1258,8 +1593,10 @@ Stream audio and receive transcripts in real-time via WebSocket (async). Audio i
 **Raises** :
 
   * `ASRRealtimeError` \- If the server reports an error that ends the session, or closes the connection abnormally (see error_type and close_code)
-  * `APIError` \- If the connection is refused (e.g. AuthenticationError for 401)
-  * `WebSocketError` \- If the connection is lost
+  * `APIError` \- If the connection is refused, as the class for its status (e.g. AuthenticationError for 401)
+  * `APIConnectionError` \- If the connection cannot be opened (APITimeoutError if it timed out)
+  * `WebSocketConnectionError` \- If the connection is lost
+  * `WebSocketError` \- If the server sends a text message where an event was expected (the connection is not lost)
 
 **Example** :
     
@@ -1325,6 +1662,22 @@ Pack an audio chunk or a control message for the wire.
 
 Parse a server message. Returns None for message types this SDK does not know.
 
+## _Protocol Objects
+    
+    
+    class _Protocol()
+    
+
+Turns server messages and closes into events or exceptions (sync and async).
+
+#### on_close
+    
+    
+    def on_close(disconnect: WebSocketDisconnect) -> NoReturn
+    
+
+Raise for a close the session reads before session_done. The normal end is session_done (read loops stop there), so any close before it, even 1000, means the transcript may be incomplete.
+
 ## _Link Objects
     
     
@@ -1332,6 +1685,15 @@ Parse a server message. Returns None for message types this SDK does not know.
     
 
 The open connection, shared by the audio sender thread and control methods.
+
+#### headers
+    
+    
+    @property
+    def headers() -> httpx.Headers
+    
+
+The handshake response’s headers (empty before it).
 
 #### close
     
@@ -1347,7 +1709,7 @@ End the link. Does not wait for a write that is blocked.
     class ASRRealtimeStream()
     
 
-A realtime speech-to-text session (sync). Iterate it for the server’s events. The connection opens on the first iteration and closes when the session ends, when an error is raised, or when you leave the loop early. Use it as a context manager (or call `close()`) if you keep a reference to it after leaving the loop. The audio stream is read on a background thread. When the session ends before the audio does, that thread stops as soon as the audio stream yields its next chunk, and closes the stream if it is a generator. The SDK cannot interrupt an audio stream that is blocked waiting for audio (for example a microphone read with no timeout): make your audio source end, or yield regularly, so the thread can exit. Closing does not wait for a server that has stopped reading: a write that is still pending after half a second is interrupted by cutting the connection, without a close frame. Read the events from one thread at a time. The control methods send a message at the current position in the audio stream; they can be called from any thread once `session_started` has been received.
+A realtime speech-to-text session (sync). Iterate it for the server’s events. The connection opens on the first iteration and closes when the session ends, when an error is raised, or when you leave the loop early. Use it as a context manager (or call `close()`) if you keep a reference to it after leaving the loop. The audio stream is read on a background thread. When the session ends before the audio does, that thread stops as soon as the audio stream yields its next chunk, and closes the stream if it is a generator. The SDK cannot interrupt an audio stream that is blocked waiting for audio (for example a microphone read with no timeout): make your audio source end, or yield regularly, so the thread can exit. Closing does not wait for a server that has stopped reading: a write that is still pending after half a second is interrupted by cutting the connection, without a close frame. Read the events from one thread at a time. `close()` can be called from any thread, for example a timer that enforces a deadline: a loop running in another thread then ends without an error, within a quarter second (or once a handshake or write in progress finishes), and the events that arrived after the call are not delivered. Once `close()` has been called, the loop ends without an error, whatever ends the session. The control methods send a message at the current position in the audio stream; they can be called from any thread once `session_started` has been received.
 
 #### headers
     
@@ -1364,7 +1726,7 @@ Headers of the handshake response, for example `x-fish-trace-id`. Empty until th
     def close() -> None
     
 
-Close the connection. Safe to call more than once.
+Close the connection. Safe to call more than once, and from any thread. Called while another thread is waiting for an event, it returns at once; that loop ends without an error at its next check (within a quarter second, or once a handshake or write in progress finishes) and closes the connection itself.
 
 #### send
     
@@ -1422,6 +1784,23 @@ Change settings during the session. The server answers with a configured event.
     
 
 Keep an idle session open. Rarely needed: WebSocket pings count as activity.
+
+## _AsyncLink Objects
+    
+    
+    class _AsyncLink()
+    
+
+The open connection, shared by the audio sender task and control methods.
+
+#### headers
+    
+    
+    @property
+    def headers() -> httpx.Headers
+    
+
+The handshake response’s headers (empty before it).
 
 ## AsyncASRRealtimeStream Objects
     

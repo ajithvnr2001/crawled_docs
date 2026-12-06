@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/core/
 title: Core - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:17.803915+00:00
+fetched_at: 2026-12-06T16:30:19.530804+00:00
 ---
 
 # Core - Fish Audio
@@ -14,14 +14,21 @@ fetched_at: 2026-12-03T09:16:17.803915+00:00
 Back to top
 
   * fishaudio.core.websocket_options
+    * DEFAULT_MAX_MESSAGE_SIZE_BYTES
+    * MESSAGE_TOO_BIG
+    * MESSAGE_TOO_BIG_ERROR
   * WebSocketOptions Objects
     * to_httpx_ws_kwargs
+    * httpx_ws_kwargs
+    * disconnect_message
   * fishaudio.core._sse
   * ServerSentEvent Objects
   * SSEDecoder Objects
     * feed
   * fishaudio.core.omit
   * fishaudio.core.client_wrapper
+    * iter_body
+    * aiter_body
     * PRODUCT
     * build_user_agent
     * USER_AGENT
@@ -80,6 +87,18 @@ Copy pageCopy page
 
 WebSocket-level options for WebSocket connections.
 
+#### DEFAULT_MAX_MESSAGE_SIZE_BYTES
+
+The largest message the SDK accepts from the server unless `WebSocketOptions.max_message_size_bytes` says otherwise: 64 MiB. The server sends each piece of audio as one message, and how big that is depends on the request. With `latency="balanced"` or `"low"` a message holds at most about 3 seconds of audio (measured: 512 KiB of PCM at speed 0.5). With `latency="normal"` a message holds a whole generated segment, which grows with the text up to the next sentence break: 540 KB of PCM for ordinary sentences, 7.1 MB for 100 words without punctuation at speed 0.5. httpx-ws 0.10 closes the connection (code 1009) on a larger message than its own default of 64 KiB, which is too small for any of these. 64 MiB is about 12 minutes of 44.1 kHz PCM in one message. It is a guard against a broken server or proxy, not a budget: the SDK holds each message whole anyway, so memory follows what the server sends, and that follows the text you send.
+
+#### MESSAGE_TOO_BIG
+
+WebSocket close code for a message larger than the receiver accepts.
+
+#### MESSAGE_TOO_BIG_ERROR
+
+The error text when httpx-ws closed the connection over a server message.
+
 ## WebSocketOptions Objects
     
     
@@ -90,8 +109,7 @@ Options for configuring WebSocket connections. All options except `additional_he
 
   * `keepalive_ping_timeout_seconds` \- Maximum delay the client will wait for an answer to its Ping event. If the delay is exceeded, WebSocketNetworkError will be raised and the connection closed. Default: 20 seconds.
   * `keepalive_ping_interval_seconds` \- Interval at which the client will automatically send a Ping event to keep the connection alive. Set to None to disable this mechanism. Default: 20 seconds.
-  * `max_message_size_bytes` \- Message size in bytes to receive from the server.
-  * `Default` \- 65536 bytes (64 KiB).
+  * `max_message_size_bytes` \- The largest message, in bytes, accepted from the server. A larger one closes the connection with a WebSocketError that says so (with httpx-ws 0.10 and later; older httpx-ws accepts any size). Default: 64 MiB, see `DEFAULT_MAX_MESSAGE_SIZE_BYTES`. The SDK passes this default itself, so httpx-ws’s own default of 64 KiB is never used.
   * `queue_size` \- Size of the queue where received messages will be held until they are consumed. If the queue is full, the client will stop receiving messages from the server until the queue has room available. Default: 512.
   * `additional_headers` \- Extra headers to send on the WebSocket handshake, for example `{"traceparent": ...}`. They are merged as `RequestOptions.additional_headers` are on an HTTP call: an `Authorization` here replaces the API key and a `User-Agent` is appended to the SDK’s own, in any casing; each is sent once, and with two spellings the last one given is used. `model` is always the method’s argument. The dict is not modified.
 
@@ -104,6 +122,22 @@ Options for configuring WebSocket connections. All options except `additional_he
     
 
 Convert to kwargs dict for httpx_ws aconnect_ws/connect_ws.
+
+#### httpx_ws_kwargs
+    
+    
+    def httpx_ws_kwargs(ws_options: Optional[WebSocketOptions]) -> dict[str, Any]
+    
+
+The httpx-ws connect arguments for `ws_options`, or for the defaults when it is None. Every WebSocket connection of the SDK is opened with these.
+
+#### disconnect_message
+    
+    
+    def disconnect_message(code: int, reason: Optional[str]) -> str
+    
+
+The error text for a connection that closed with `code` and `reason` while the SDK still expected messages.
 
 # fishaudio.core._sse
 
@@ -140,6 +174,22 @@ OMIT sentinel for distinguishing None from not-provided parameters.
 # fishaudio.core.client_wrapper
 
 HTTP client wrapper for managing requests and authentication.
+
+#### iter_body
+    
+    
+    def iter_body(response: httpx.Response) -> Iterator[bytes]
+    
+
+`response.iter_bytes()`, with a connection that breaks off raising `APIConnectionError` as on the request itself, with the response’s trace id.
+
+#### aiter_body
+    
+    
+    async def aiter_body(response: httpx.Response) -> AsyncIterator[bytes]
+    
+
+`response.aiter_bytes()`, as `iter_body`.
 
 #### PRODUCT
 
@@ -211,7 +261,8 @@ Make an HTTP request with error handling. **Arguments** :
 
 **Returns** : httpx.Response object **Raises** :
 
-  * `APIError` \- On non-2xx responses
+  * `APIError` \- On non-2xx responses (the subclass for the status)
+  * `APIConnectionError` \- If the connection fails, breaks or times out (APITimeoutError)
 
 
 
@@ -261,7 +312,8 @@ Make an async HTTP request with error handling. **Arguments** :
 
 **Returns** : httpx.Response object **Raises** :
 
-  * `APIError` \- On non-2xx responses
+  * `APIError` \- On non-2xx responses (the subclass for the status)
+  * `APIConnectionError` \- If the connection fails, breaks or times out (APITimeoutError)
 
 
 

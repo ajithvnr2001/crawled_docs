@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/utils/
 title: Utils - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:17.026792+00:00
+fetched_at: 2026-12-06T16:30:18.500259+00:00
 ---
 
 # Utils - Fish Audio
@@ -46,12 +46,13 @@ Audio playback utility.
 Play audio using various playback methods. **Arguments** :
 
   * `audio` \- Audio bytes or iterable of bytes
-  * `notebook` \- Use Jupyter notebook playback (IPython.display.Audio)
-  * `use_ffmpeg` \- Use ffplay for playback (default, falls back to sounddevice)
+  * `notebook` \- Use Jupyter notebook playback (IPython.display.Audio). `use_ffmpeg` is then ignored: neither ffplay nor sounddevice is used.
+  * `use_ffmpeg` \- Outside notebook mode, play with ffplay (the default). If ffplay is not installed, DependencyError is raised; there is no fallback. Playback falls back to sounddevice only when ffplay exits with a non-zero status (an ffplay that reports a problem but exits with 0 counts as played). False plays with sounddevice (the `[utils]` extra).
 
 **Raises** :
 
-  * `DependencyError` \- If required playback tool is not installed
+  * `DependencyError` \- If IPython is not installed (`notebook=True`, which is checked first), if ffplay is not installed (`use_ffmpeg=True`), or sounddevice or soundfile cannot be imported when sounddevice is
+  * `used` \- any ImportError from importing them (a missing package, or a missing native binding) is raised as DependencyError, with the original error chained to it. Other errors from importing them (an OSError for a missing PortAudio library, say) are raised as they are.
 
 **Examples** :
     
@@ -67,7 +68,7 @@ Play audio using various playback methods. **Arguments** :
     # In Jupyter notebook
     play(audio, notebook=True)
     
-    # Force sounddevice fallback
+    # Play with sounddevice instead of ffplay
     play(audio, use_ffmpeg=False)
     
 
@@ -109,12 +110,12 @@ Audio streaming utility.
 #### stream
     
     
-    def stream(audio_stream: Iterator[bytes]) -> bytes
+    def stream(audio_stream: Iterable[bytes]) -> bytes
     
 
 Stream audio in real-time while playing it with mpv. This function plays the audio as it’s being generated and simultaneously captures it to return the complete audio buffer. **Arguments** :
 
-  * `audio_stream` \- Iterator of audio byte chunks
+  * `audio_stream` \- Audio byte chunks, such as `client.tts.stream(...)`
 
 **Returns** : Complete audio bytes after streaming finishes **Raises** :
 
@@ -126,10 +127,11 @@ Stream audio in real-time while playing it with mpv. This function plays the aud
     from fishaudio import FishAudio, stream
     
     client = FishAudio(api_key="...")
-    audio_stream = client.tts.convert(text="Hello world")
     
-    # Stream and play in real-time, get complete audio
-    complete_audio = stream(audio_stream)
+    # Stream and play in real-time, get complete audio. The with block
+    # closes the response even if playback fails (mpv missing, say).
+    with client.tts.stream(text="Hello world") as audio_stream:
+        complete_audio = stream(audio_stream)
     
     # Save the captured audio
     with open("output.mp3", "wb") as f:

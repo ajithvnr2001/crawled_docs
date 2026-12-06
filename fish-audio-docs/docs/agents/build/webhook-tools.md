@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/build/webhook-tools/
 title: Webhook Tools for Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-02T04:48:04.949582+00:00
+fetched_at: 2026-12-06T16:30:18.076146+00:00
 ---
 
 # Webhook Tools for Voice Agents - Fish Audio
@@ -227,7 +227,7 @@ The tool editor’s **Test** tab fires a real request at your endpoint. Fill in 
 
 ## Create tools via the API
 
-`POST /v1/agent/tools` creates a tool in your workspace. Tools created this way are not attached to any agent. Enable them per agent afterwards.
+`POST /v1/agent/tools` creates a tool in your workspace. Tools created this way are not attached to any agent. [Attach them](https://docs.fish.audio/agents/build/tools#attach-a-tool-to-an-agent) afterwards.
 
 Create a webhook tool
     

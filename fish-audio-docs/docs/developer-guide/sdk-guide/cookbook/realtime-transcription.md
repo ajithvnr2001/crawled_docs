@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/realtime-transcription/
 title: Transcribe a live audio stream in realtime - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T16:29:26.911757+00:00
+fetched_at: 2026-12-06T16:30:18.642993+00:00
 ---
 
 # Transcribe a live audio stream in realtime - Fish Audio
@@ -29,7 +29,7 @@ Speech to Text
 
 Copy pageCopy page
 
-Stream audio to transcribe-stream-1 over a WebSocket and print drafts, turn events and final transcripts as they arrive
+Stream audio to transcribe-stream-2 over a WebSocket and print drafts, turn events and final transcripts as they arrive
 
 Copy pageCopy page
 
@@ -141,7 +141,11 @@ TypeScript
     
         client = FishAudio()  # reads FISH_API_KEY
         for event in client.asr.stream_websocket(
-            microphone(wav, rate), sample_rate=rate, eager=True, drafts=True
+            microphone(wav, rate),
+            model="transcribe-stream-2",
+            sample_rate=rate,
+            eager=True,
+            drafts=True,
         ):
             show(event)
     
@@ -180,7 +184,11 @@ TypeScript
     
         client = AsyncFishAudio()  # reads FISH_API_KEY
         async for event in client.asr.stream_websocket(
-            microphone(wav, rate), sample_rate=rate, eager=True, drafts=True
+            microphone(wav, rate),
+            model="transcribe-stream-2",
+            sample_rate=rate,
+            eager=True,
+            drafts=True,
         ):
             if event.type == "draft":
                 print(f"  draft     #{event.turn_index}: {event.text}")
@@ -282,7 +290,12 @@ TypeScript
     const { rate, data } = readWav(process.argv[2]);
     const client = new FishAudioClient(); // reads FISH_API_KEY
     const stream = client.speechToText.convertRealtime(
-      { sample_rate: rate as RealtimeSTTSampleRate, eager: true, drafts: true },
+      {
+        model: "transcribe-stream-2",
+        sample_rate: rate as RealtimeSTTSampleRate,
+        eager: true,
+        drafts: true,
+      },
       microphone(data, rate)
     );
     for await (const event of stream) show(event);
@@ -302,34 +315,34 @@ TypeScript
     node transcribe_file.ts speech.wav
     
 
-Node.js 22.18 or later runs TypeScript files directly; on an earlier version, compile the script with `tsc` first. The script uses `import`: inside a project whose `package.json` sets `"type": "commonjs"`, name it `transcribe_file.mts`. For a 15-second customer-support clip, the output looks like this (`...` marks drafts left out):
+Node.js 22.18 or later runs TypeScript files directly; on an earlier version, compile the script with `tsc` first. The script uses `import`: inside a project whose `package.json` sets `"type": "commonjs"`, name it `transcribe_file.mts`. For a 13-second customer-support clip, the output looks like this (`...` marks drafts left out):
     
     
     session s_ab12cd34 (request 0b6f4c1e-7d2a-4e8b-9f3c-5a1d2e3f4b6c)
       speech_start #0
-      draft     #0: <|speaker:0|>Can you...
-      draft     #0: <|speaker:0|>Can you tell
       user_turn_taken #0
-      draft     #0: <|speaker:0|>Can you tell me what...
+      draft     #0: <|speaker:0|>Can you tell
+      draft     #0: <|speaker:0|>Can you tell me
       ...
       draft     #0: <|speaker:0|>Can you tell me what time the pharmacy on Main Street closes tonight?
       eager     #0: <|speaker:0|>Can you tell me what time the pharmacy on Main Street closes tonight?
-    committed   #0 [user ] 2768-8000 ms (eot, en): <|speaker:0|>Can you tell me what time the pharmacy on Main Street closes tonight?
+    committed   #0 [user ] 2352-7040 ms (eot, en): <|speaker:0|>Can you tell me what time the pharmacy on Main Street closes tonight?
       speech_start #1
-      draft     #1: <|speaker:0|>Uh-huh.
-      user_turn_taken #1
-      eager     #1: <|speaker:0|>Uh-huh.
-    committed   #1 [user ] 9840-11840 ms (eot, ?): <|speaker:0|>Uh-huh.
+      draft     #1: <|speaker:1|>Uh-huh.
+      draft     #1: <|speaker:1|>Uh-huh.
+    committed   #1 [other] 8256-9920 ms (eot, ?): <|speaker:0|>Uh-huh.
       speech_start #2
-      draft     #2: <|speaker:0|>I'd like
       user_turn_taken #2
+      draft     #2: <|speaker:0|>I'd like...
       ...
-      draft     #2: <|speaker:0|>I'd like to change my deli-
-    committed   #2 [user ] 13168-14992 ms (audio_done, en): <|speaker:0|>I'd like to change my delivery
-    done: 15000 ms of audio, 3 turns
+      draft     #2: <|speaker:0|>I'd like to change my del-
+      draft     #2: <|speaker:0|>I'd like to change my delivery
+      draft     #2: <|speaker:0|>I'd like to change my delivery address
+    committed   #2 [user ] 10320-12688 ms (audio_done, en): <|speaker:0|>I'd like to change my delivery address to my
+    done: 12700 ms of audio, 3 turns
     
 
-The clip ends mid-sentence, so the last turn is committed by `audio_done`. Drafts can hold partial words, such as `deli-`; the committed text is final.
+The clip ends mid-sentence, so the last turn is committed by `audio_done`. Drafts can hold partial words, such as `del-`, and a draft’s speaker tag can differ from the committed one; the committed text is final. Turn 1, a short “Uh-huh.”, is committed as a non-user turn (`other`).
 
 ## Read the events
 
@@ -352,6 +365,7 @@ The keyword arguments of `stream_websocket()`, and the fields of the first argum
 
 Argument| Default| What it does  
 ---|---|---  
+`model`| | `"transcribe-stream-2"` (recommended) or `"transcribe-stream-1"`. Name it: SDK versions up to `fish-audio-sdk` 1.11 and `fish-audio` 0.8 use `transcribe-stream-1` when you leave it out.  
 `sample_rate`| `16000`| The sample rate of your audio, in Hz. The server converts it, so do not resample.  
 `drafts`| off| Turn on to receive live `draft` events while a turn is open.  
 `eager`| off| Turn on to receive `eager_end_of_turn` as soon as a turn has probably ended.  
@@ -367,14 +381,16 @@ Python
 TypeScript
     
     
-    for event in client.asr.stream_websocket(audio_chunks, sample_rate=16000, diarize=False):
+    for event in client.asr.stream_websocket(
+        audio_chunks, model="transcribe-stream-2", sample_rate=16000, diarize=False
+    ):
         if event.type == "committed":
             print(event.text)  # Can you tell me what time the pharmacy on Main Street closes tonight?
     
     
     
     const stream = client.speechToText.convertRealtime(
-      { sample_rate: 16000, diarize: false },
+      { model: "transcribe-stream-2", sample_rate: 16000, diarize: false },
       audioChunks
     );
     for await (const event of stream) {
@@ -448,7 +464,10 @@ JavaScript (ws)
         if wav.getsampwidth() != 2 or wav.getnchannels() != 1:
             sys.exit("need a 16-bit mono WAV")
         rate = wav.getframerate()
-        headers = {"Authorization": f"Bearer {os.environ['FISH_API_KEY']}"}
+        headers = {
+            "Authorization": f"Bearer {os.environ['FISH_API_KEY']}",
+            "model": "transcribe-stream-2",
+        }
     
         try:
             ws = await websockets.connect(URL, additional_headers=headers)
@@ -530,7 +549,10 @@ JavaScript (ws)
     
     const { rate, data } = readWav(process.argv[2]);
     const ws = new WebSocket(URL, {
-      headers: { Authorization: `Bearer ${process.env.FISH_API_KEY}` },
+      headers: {
+        Authorization: `Bearer ${process.env.FISH_API_KEY}`,
+        model: "transcribe-stream-2",
+      },
     });
     const send = message => ws.send(encode(message)); // Buffers are sent as MessagePack bin
     
@@ -629,7 +651,7 @@ index.html
         python relay.py          # then open http://localhost:8080
     
     The page speaks the realtime protocol itself (MessagePack binary frames); the relay adds the
-    Authorization header and pipes binary frames both ways, unchanged.
+    Authorization and model headers and pipes binary frames both ways, unchanged.
     """
     import asyncio
     import os
@@ -652,7 +674,12 @@ index.html
             try:
                 # autoclose=False keeps the API's close code (1000, 4400, ...) readable below
                 upstream = await http.ws_connect(
-                    URL, headers={"Authorization": f"Bearer {API_KEY}"}, autoclose=False
+                    URL,
+                    headers={
+                        "Authorization": f"Bearer {API_KEY}",
+                        "model": "transcribe-stream-2",
+                    },
+                    autoclose=False,
                 )
             except WSServerHandshakeError as e:  # 401 / 402 / 403 / 429 / 503 ...
                 await browser.close(code=1013 if e.status in (429, 503) else 1011, message=f"HTTP {e.status}".encode())

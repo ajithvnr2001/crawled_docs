@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/exceptions/
 title: Exceptions - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:18.192894+00:00
+fetched_at: 2026-12-06T16:30:19.226062+00:00
 ---
 
 # Exceptions - Fish Audio
@@ -16,12 +16,18 @@ Back to top
   * fishaudio.exceptions
   * FishAudioError Objects
   * APIError Objects
+  * BadRequestError Objects
   * AuthenticationError Objects
+  * PaymentRequiredError Objects
   * PermissionError Objects
   * NotFoundError Objects
+  * UnprocessableEntityError Objects
   * RateLimitError Objects
   * ServerError Objects
+  * APIConnectionError Objects
+  * APITimeoutError Objects
   * WebSocketError Objects
+  * WebSocketConnectionError Objects
   * ASRRealtimeError Objects
   * ValidationError Objects
   * DependencyError Objects
@@ -46,7 +52,13 @@ Custom exceptions for the Fish Audio SDK.
     class FishAudioError(Exception)
     
 
-Base exception for all Fish Audio SDK errors.
+Base exception for all Fish Audio SDK errors. **Attributes** :
+
+  * `trace_id` \- The `x-fish-trace-id` of the response the error belongs
+  * `to` \- the error response, or the handshake of the WebSocket session it happened in. Quote it when you contact support. None when there was no response (the connection failed) or the server sent none.
+  * `error_code` \- A machine-readable code from the server: the `x-fish-error-code` header of an error response, or the `error_type` of a realtime speech-to-text error. None if the server sent none.
+
+
 
 ## APIError Objects
     
@@ -60,8 +72,18 @@ Raised when the API returns an error response. **Attributes** :
   * `message` \- Error message from the response, or the HTTP reason phrase for a refused WebSocket handshake
   * `body` \- Response body, if it was read
   * `headers` \- Headers of the error response (empty if there are none)
+  * `trace_id` \- `headers["x-fish-trace-id"]`, or None
+  * `error_code` \- `headers["x-fish-error-code"]`, or None
 
 
+
+## BadRequestError Objects
+    
+    
+    class BadRequestError(APIError)
+    
+
+Raised when the API rejects the request as invalid (400).
 
 ## AuthenticationError Objects
     
@@ -70,6 +92,14 @@ Raised when the API returns an error response. **Attributes** :
     
 
 Raised when authentication fails (401).
+
+## PaymentRequiredError Objects
+    
+    
+    class PaymentRequiredError(APIError)
+    
+
+Raised when the account has no credit or plan for the request (402).
 
 ## PermissionError Objects
     
@@ -87,6 +117,14 @@ Raised when permission is denied (403).
 
 Raised when a resource is not found (404).
 
+## UnprocessableEntityError Objects
+    
+    
+    class UnprocessableEntityError(APIError)
+    
+
+Raised when the API cannot process the request’s values (422).
+
 ## RateLimitError Objects
     
     
@@ -103,6 +141,22 @@ Raised when rate limit is exceeded (429).
 
 Raised when the server encounters an error (5xx).
 
+## APIConnectionError Objects
+    
+    
+    class APIConnectionError(FishAudioError, httpx.TransportError)
+    
+
+Raised when the connection to the API fails or breaks: refused, DNS, TLS, or lost in the middle of a response or a WebSocket session. The httpx (or httpx-ws) error is the `__cause__`. The error raised is also an instance of that error’s class (`httpx.ConnectError`, `httpx.ReadError`, …), so code that caught httpx’s errors keeps working.
+
+## APITimeoutError Objects
+    
+    
+    class APITimeoutError(APIConnectionError, httpx.TimeoutException)
+    
+
+Raised when a request or a WebSocket handshake times out. Also an `httpx.TimeoutException`.
+
 ## WebSocketError Objects
     
     
@@ -110,6 +164,14 @@ Raised when the server encounters an error (5xx).
     
 
 Raised when WebSocket connection or streaming fails.
+
+## WebSocketConnectionError Objects
+    
+    
+    class WebSocketConnectionError(WebSocketError, APIConnectionError)
+    
+
+Raised when a WebSocket session’s connection is lost. Both a `WebSocketError` and an `APIConnectionError`.
 
 ## ASRRealtimeError Objects
     
@@ -120,7 +182,7 @@ Raised when WebSocket connection or streaming fails.
 Raised when a realtime speech-to-text session ends with an error. **Attributes** :
 
   * `message` \- A short English description, for humans
-  * `error_type` \- Machine-readable error type from the server’s error event (e.g., “invalid_config”, “idle_timeout”). None if the connection closed without one
+  * `error_type` \- Machine-readable error type from the server’s error event (e.g., “invalid_config”, “idle_timeout”). None if the connection closed without one. Also available as `error_code`
   * `code` \- HTTP-style status from the server’s error event. None if not sent
   * `request_id` \- Identifier of the request; quote it when reporting a problem
   * `close_code` \- WebSocket close code (e.g., 4400, 4408, 1012). None if the error was raised before the connection closed

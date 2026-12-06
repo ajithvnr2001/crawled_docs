@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/client/
 title: Client - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:18.694669+00:00
+fetched_at: 2026-12-06T16:30:19.437062+00:00
 ---
 
 # Client - Fish Audio
@@ -59,8 +59,7 @@ Synchronous Fish Audio API client. **Example** :
     # Generate speech
     audio = client.tts.convert(text="Hello world")
     with open("output.mp3", "wb") as f:
-        for chunk in audio:
-            f.write(chunk)
+        f.write(audio)
     
     # List voices
     voices = client.voices.list(page_size=20)
@@ -139,16 +138,17 @@ Close the HTTP client.
 Asynchronous Fish Audio API client. **Example** :
     
     
+    import asyncio
+    
     from fishaudio import AsyncFishAudio
     
     async def main():
         client = AsyncFishAudio(api_key="your_api_key")
     
         # Generate speech
-        audio = client.tts.convert(text="Hello world")
-        async with aiofiles.open("output.mp3", "wb") as f:
-            async for chunk in audio:
-                await f.write(chunk)
+        audio = await client.tts.convert(text="Hello world")
+        with open("output.mp3", "wb") as f:
+            f.write(audio)
     
         # List voices
         voices = await client.voices.list(page_size=20)

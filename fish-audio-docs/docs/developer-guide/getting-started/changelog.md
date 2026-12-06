@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/changelog/
 title: Changelog - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T16:29:26.601492+00:00
+fetched_at: 2026-12-06T16:30:17.882705+00:00
 ---
 
 # Changelog - Fish Audio
@@ -22,6 +22,16 @@ Copy pageCopy page
 Complete release history and version updates for all Fish Audio products
 
 Copy pageCopy page
+
+SDKs: realtime speech during pauses, and transcribe-stream-2 options
+
+Fish Audio
+
+December 5, 2026
+
+## SDKs: realtime speech during pauses, and transcribe-stream-2 options
+
+`fish-audio-sdk` 1.11.0 (Python), `fish-audio` 0.8.0 (JavaScript) and `fish-audio-go` 1.5.0 send a `flush` for you in realtime text to speech. The server keeps the last sentence it has received until more text, a `flush` or the end of the stream arrives, so a line such as “One moment.” was not spoken until your LLM’s tool call had finished. Now, when the text sent so far ends a sentence and your text source then gives nothing for 300 ms, the SDK sends one `flush` and the sentence is spoken during the pause. It checks punctuation only, and does not flush after a number such as “3.”, so a line that ends in a number (“Your gate is 2.”) needs a flush of your own. This is on by default; turn it off with `auto_flush=False`, `{ autoFlush: false }` or `WebSocketOptions.AutoFlush`. To flush at a place you choose, put `FlushEvent` (Python, JavaScript) or `fishaudio.Flush` (Go) in the text stream.The Python and JavaScript SDKs also take the `transcribe-stream-2` options for realtime transcription, `text_format`, `primary_speaker` and `language_hints`; the default model stays `transcribe-stream-1`. In both, a realtime transcription whose connection is closed before `session_done`, other than by your own `close()`, now raises an error (`ASRRealtimeError` with `close_code` 1000, `RealtimeSTTError` with `closeCode` 1000) instead of ending as if the transcript were complete. In Python, `close()` on a realtime stream works from another thread, and `tts.stream_websocket` returns a `TTSAudioStream`: check `isinstance(x, collections.abc.Generator)` instead of `inspect.isgenerator(x)`.[Realtime text to speech](https://docs.fish.audio/features/text-to-speech/realtime) | [Realtime speech to text](https://docs.fish.audio/features/speech-to-text/realtime) | Release notes: [Python](https://github.com/fishaudio/fish-audio-python/releases/tag/fish-audio-sdk-v1.11.0), [JavaScript](https://github.com/fishaudio/fish-audio-typescript/releases/tag/v0.8.0), [Go](https://github.com/fishaudio/fish-audio-go/releases/tag/v1.5.0)
 
 Python SDK 1.10: one error family
 

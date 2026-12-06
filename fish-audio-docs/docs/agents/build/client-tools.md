@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/build/client-tools/
 title: Client Tools for Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-22T15:30:42.844232+00:00
+fetched_at: 2026-12-06T16:30:18.134118+00:00
 ---
 
 # Client Tools for Voice Agents - Fish Audio
@@ -66,27 +66,41 @@ The handler’s return value is JSON-serialized and sent back, and the agent con
 
 ## Declare a client tool
 
-Client tools sit alongside webhook tools in the agent’s tool list. A declaration looks like this:
+  * Console
 
-Tool definition
+  * API
+
+
+
+
+In the Builder, open **Tools** and choose **Add tool → Client**. A tool created from the Builder is attached to the current agent.
+
+Create the tool with [`POST /v1/agent/tools`](https://docs.fish.audio/api-reference/endpoint/agent/create-tool), then [attach it to the agent](https://docs.fish.audio/agents/build/tools#attach-a-tool-to-an-agent).
+
+Create a client tool
     
     
-    {
-      "tool_type": "client",
-      "name": "highlight_product",
-      "description": "Visually highlight a product on the page the user is viewing.",
-      "parameters": {
-        "type": "object",
-        "properties": {
-          "product_id": { "type": "string", "description": "ID of the product to highlight.", "minLength": 1 }
+    curl --request POST https://api.fish.audio/v1/agent/tools \
+      --header "Authorization: Bearer $FISH_API_KEY" \
+      --header "Content-Type: application/json" \
+      --data '{
+        "tool_type": "client",
+        "name": "highlight_product",
+        "description": "Visually highlight a product on the page the user is viewing.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "product_id": { "type": "string", "description": "ID of the product to highlight.", "minLength": 1 }
+          },
+          "required": ["product_id"],
+          "additionalProperties": false
         },
-        "required": ["product_id"],
-        "additionalProperties": false
-      },
-      "parameter_mode": "strict",
-      "expects_response": true
-    }
+        "parameter_mode": "strict",
+        "expects_response": true
+      }'
     
+
+The agent can call the tool once you [publish](https://docs.fish.audio/agents/deploy/versions-publishing) the agent.
 
 Field| Description  
 ---|---  

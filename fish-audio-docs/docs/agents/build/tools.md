@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/build/tools/
 title: Voice Agent Tools - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-22T15:30:41.788277+00:00
+fetched_at: 2026-12-06T16:30:18.447470+00:00
 ---
 
 # Voice Agent Tools - Fish Audio
@@ -17,6 +17,7 @@ Back to top
   * Where tools live
   * Detach vs. delete
   * Manage tools over the API
+    * Attach a tool to an agent
   * Going further
 
 
@@ -118,6 +119,21 @@ Parameters can be referenced anywhere in the request with `{{name}}` placeholder
     
 
 The response lists each dependent agent’s `agent_id` and `name`, plus a `total` count. Field-level configuration (custom headers, request body templates, timeouts, error handling, and mock responses) is covered in [Webhook tools](https://docs.fish.audio/agents/build/webhook-tools).
+
+### Attach a tool to an agent
+
+A tool created over the API starts unattached. List it in `tools.tool_ids` of the agent’s draft, then [publish](https://docs.fish.audio/agents/deploy/versions-publishing) the agent.
+
+Attach tools
+    
+    
+    curl --request PATCH "https://api.fish.audio/v1/agent/agents/$AGENT_ID/config" \
+      --header "Authorization: Bearer $FISH_API_KEY" \
+      --header "Content-Type: application/json" \
+      --data '{ "tools": { "tool_ids": ["YOUR_TOOL_ID"] } }'
+    
+
+`tool_ids` replaces the whole list, so include the tools the agent already has.
 
 ## Going further
 
