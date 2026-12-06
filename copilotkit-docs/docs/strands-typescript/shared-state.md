@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/strands-typescript/shared-state/
 title: Shared State
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T11:35:20.016174+00:00
+fetched_at: 2026-12-06T11:41:17.451714+00:00
 ---
 
 # Shared State

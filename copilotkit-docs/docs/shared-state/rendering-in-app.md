@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/shared-state/rendering-in-app/
 title: Render agent state in your app
 method: scrapling+scrapegraph
-fetched_at: 2026-11-29T11:45:54.654797+00:00
+fetched_at: 2026-12-06T11:41:20.186846+00:00
 ---
 
 # Render agent state in your app

@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/langgraph-typescript/voice/
 title: Voice
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T12:11:25.184367+00:00
+fetched_at: 2026-12-06T11:41:54.406181+00:00
 ---
 
 # Voice
@@ -91,13 +91,10 @@ Copy Text
     import type { NextRequest } from "next/server";
     import {
       CopilotRuntime,
-      TranscriptionService,
       createCopilotRuntimeHandler,
     } from "@copilotkit/runtime/v2";
-    import type { TranscribeFileOptions } from "@copilotkit/runtime/v2";
     import { LangGraphAgent } from "@copilotkit/runtime/langgraph";
-    import { TranscriptionServiceOpenAI } from "@copilotkit/voice";
-    import OpenAI from "openai";
+    import { createTranscriptionService } from "@/lib/transcription-service";
     
     const LANGGRAPH_URL =
       process.env.AGENT_URL ||
@@ -108,35 +105,6 @@ Copy Text
       deploymentUrl: `${LANGGRAPH_URL}/`,
       graphId: "starterAgent",
     });
-    
-    /**
-     * Transcription service wrapper that reports a clean, typed auth error when
-     * OPENAI_API_KEY is not configured. When the key is present we delegate to
-     * the real OpenAI-backed service; any upstream Whisper error keeps its
-     * natural categorization.
-     */
-    class GuardedOpenAITranscriptionService extends TranscriptionService {
-      private delegate: TranscriptionServiceOpenAI | null;
-    
-      constructor() {
-        super();
-        const apiKey = process.env.OPENAI_API_KEY;
-        this.delegate = apiKey
-          ? new TranscriptionServiceOpenAI({ openai: new OpenAI({ apiKey }) })
-          : null;
-      }
-    
-      async transcribeFile(options: TranscribeFileOptions): Promise<string> {
-        if (!this.delegate) {
-          // "api key" substring → handleTranscribe maps to AUTH_FAILED → 401.
-          throw new Error(
-            "OPENAI_API_KEY not configured for this deployment (api key missing). " +
-              "Set OPENAI_API_KEY to enable voice transcription.",
-          );
-        }
-        return this.delegate.transcribeFile(options);
-      }
-    }
     
     // Cache the runtime + handler across invocations so the transcription service
     // is constructed once per Node process instead of per request. The guarded
@@ -159,7 +127,7 @@ Copy Text
           // default-agent lookups resolve against the same graph.
           default: voiceDemoAgent,
         },
-        transcriptionService: new GuardedOpenAITranscriptionService(),
+        transcriptionService: createTranscriptionService(),
       });
     
       cachedHandler = createCopilotRuntimeHandler({
@@ -209,59 +177,28 @@ Let the provider's own errors propagate unchanged. The runtime classifies failur
 
 Create the service only when its API key is set. If the key is missing, omit `transcriptionService`. The runtime then reports the capability as disabled and hides the mic. A direct call to `/transcribe` returns the 503 described above:
 
-route.ts
+transcription-service.ts
 
 Copy Text
     
     
-    import type { NextRequest } from "next/server";
-    import {
-      CopilotRuntime,
-      TranscriptionService,
-      createCopilotRuntimeHandler,
-    } from "@copilotkit/runtime/v2";
-    import type { TranscribeFileOptions } from "@copilotkit/runtime/v2";
-    import { LangGraphAgent } from "@copilotkit/runtime/langgraph";
     import { TranscriptionServiceOpenAI } from "@copilotkit/voice";
-    import OpenAI from "openai";
+    import { OpenAI } from "openai";
     
-    const LANGGRAPH_URL =
-      process.env.AGENT_URL ||
-      process.env.LANGGRAPH_DEPLOYMENT_URL ||
-      "http://localhost:8123";
+    const OPENAI_TRANSCRIPTION_URL = "https://api.openai.com/v1";
     
-    const voiceDemoAgent = new LangGraphAgent({
-      deploymentUrl: `${LANGGRAPH_URL}/`,
-      graphId: "starterAgent",
-    });
+    export function createTranscriptionService(
+      env: NodeJS.ProcessEnv = process.env,
+    ): TranscriptionServiceOpenAI | undefined {
+      const apiKey = env.OPENAI_TRANSCRIPTION_API_KEY;
+      if (!apiKey) return undefined;
     
-    /**
-     * Transcription service wrapper that reports a clean, typed auth error when
-     * OPENAI_API_KEY is not configured. When the key is present we delegate to
-     * the real OpenAI-backed service; any upstream Whisper error keeps its
-     * natural categorization.
-     */
-    class GuardedOpenAITranscriptionService extends TranscriptionService {
-      private delegate: TranscriptionServiceOpenAI | null;
-    
-      constructor() {
-        super();
-        const apiKey = process.env.OPENAI_API_KEY;
-        this.delegate = apiKey
-          ? new TranscriptionServiceOpenAI({ openai: new OpenAI({ apiKey }) })
-          : null;
-      }
-    
-      async transcribeFile(options: TranscribeFileOptions): Promise<string> {
-        if (!this.delegate) {
-          // "api key" substring → handleTranscribe maps to AUTH_FAILED → 401.
-          throw new Error(
-            "OPENAI_API_KEY not configured for this deployment (api key missing). " +
-              "Set OPENAI_API_KEY to enable voice transcription.",
-          );
-        }
-        return this.delegate.transcribeFile(options);
-      }
+      return new TranscriptionServiceOpenAI({
+        openai: new OpenAI({
+          apiKey,
+          baseURL: env.OPENAI_TRANSCRIPTION_BASE_URL ?? OPENAI_TRANSCRIPTION_URL,
+        }),
+      });
     }
 
 Open the chat. Click the mic, say "What is the weather in Tokyo?", and click the mic again. The text appears in the composer, ready to send.

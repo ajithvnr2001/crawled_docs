@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/prebuilt-components/chat-controls/
 title: Open, close, and feedback
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T12:11:35.760960+00:00
+fetched_at: 2026-12-06T11:41:24.047918+00:00
 ---
 
 # Open, close, and feedback

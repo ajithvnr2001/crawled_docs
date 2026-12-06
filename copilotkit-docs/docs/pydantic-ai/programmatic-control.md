@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/pydantic-ai/programmatic-control/
 title: Programmatic Control
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T12:11:34.280613+00:00
+fetched_at: 2026-12-06T11:41:20.622700+00:00
 ---
 
 # Programmatic Control

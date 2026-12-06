@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/openai-agents-python/shared-state/agent-readonly/
 title: Agent Read-Only Context
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T12:11:35.668224+00:00
+fetched_at: 2026-12-06T11:41:25.182168+00:00
 ---
 
 # Agent Read-Only Context
@@ -107,7 +107,7 @@ Call `useAgentContext({ description, value })` once per value you want to publis
 
   * Refreshed whenever `value` changes (React re-renders).
   * Automatically removed when the component unmounts.
-  * Sent to the agent with every run. The Built-in Agent adds each entry to the system prompt. Python LangGraph agents need `CopilotKitMiddleware` to add the entries, and ADK agents need an instruction provider. Microsoft Agent Framework, CrewAI Flows and Pydantic AI agents drop the entries silently unless you wire them. The setup above shows the code for your framework.
+  * Sent to the agent with every run. The Built-in Agent adds each entry to the system prompt. Python LangChain agents need `CopilotKitMiddleware` to add the entries, and ADK agents need an instruction provider. Microsoft Agent Framework, CrewAI Flows and Pydantic AI agents drop the entries silently unless you wire them. The setup above shows the code for your framework.
 
 
 

@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/multimodal-attachments/
 title: Multimodal Attachments
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T12:11:36.134514+00:00
+fetched_at: 2026-12-06T11:41:25.512912+00:00
 ---
 
 # Multimodal Attachments
@@ -200,7 +200,7 @@ When a user attaches files and sends a message, CopilotKit:
 
 
 
-The attachments are part of the standard AG-UI `InputContent` schema, so any AG-UI-compatible agent (BuiltInAgent, LangGraph, custom) can receive them.
+The attachments are part of the standard AG-UI `InputContent` schema, so any AG-UI-compatible agent (BuiltInAgent, LangChain, custom) can receive them.
 
 How is this guide?
 

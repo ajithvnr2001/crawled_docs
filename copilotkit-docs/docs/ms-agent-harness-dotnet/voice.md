@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/ms-agent-harness-dotnet/voice/
 title: Voice
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T12:11:22.768012+00:00
+fetched_at: 2026-12-06T11:41:32.073076+00:00
 ---
 
 # Voice

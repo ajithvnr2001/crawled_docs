@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/threads-lifecycle/
 title: Thread & History Lifecycle
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T11:35:18.523335+00:00
+fetched_at: 2026-12-06T11:41:13.461845+00:00
 ---
 
 # Thread & History Lifecycle
@@ -233,7 +233,7 @@ With CrewAI Flows, `@persist` stores the Flow's own state, and the CopilotKit `t
 
 ### Future runs can remain durable in both placesCopy Anchor Link
 
-Once Intelligence is connected, conversations that run through that runtime are recorded automatically in Intelligence. Historical import is optional. If your LangGraph agent continues using a durable checkpointer or LangGraph Platform, those same runs also continue through LangGraph's native persistence. The same applies to an ADK agent that remains connected to a durable session service with retained sessions. This lets you keep native framework storage and analytics while users get replay, generative UI, multimodal history, and realtime continuity through CopilotKit.
+Once Intelligence is connected, conversations that run through that runtime are recorded automatically in Intelligence. Historical import is optional. If your LangChain agent continues using a durable checkpointer or LangSmith Deployment (formerly LangGraph Platform), those same runs also continue through LangGraph's native persistence. The same applies to an ADK agent that remains connected to a durable session service with retained sessions. This lets you keep native framework storage and analytics while users get replay, generative UI, multimodal history, and realtime continuity through CopilotKit.
 
 This is coordinated persistence during future CopilotKit-mediated runs, not general database replication. CopilotKit lifecycle actions such as rename, archive, and delete apply to the CopilotKit thread; they do not rename, archive, or delete records in the native framework store.
 

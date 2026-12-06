@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/llamaindex/prebuilt-components/chat/
 title: CopilotChat
 method: scrapling+scrapegraph
-fetched_at: 2026-11-29T11:46:11.295690+00:00
+fetched_at: 2026-12-06T11:41:53.587637+00:00
 ---
 
 # CopilotChat

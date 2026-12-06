@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/ms-agent-python/prebuilt-components/sidebar/
 title: CopilotSidebar
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T12:11:39.288311+00:00
+fetched_at: 2026-12-06T11:41:30.479766+00:00
 ---
 
 # CopilotSidebar

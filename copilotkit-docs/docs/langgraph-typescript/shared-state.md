@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/langgraph-typescript/shared-state/
 title: Shared State
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T12:11:25.404966+00:00
+fetched_at: 2026-12-06T11:41:55.711393+00:00
 ---
 
 # Shared State

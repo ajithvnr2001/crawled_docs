@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/mastra/prebuilt-components/chat/
 title: CopilotChat
 method: scrapling+scrapegraph
-fetched_at: 2026-11-29T11:46:09.169154+00:00
+fetched_at: 2026-12-06T11:41:52.868502+00:00
 ---
 
 # CopilotChat

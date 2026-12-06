@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/mastra/prebuilt-components/sidebar/
 title: CopilotSidebar
 method: scrapling+scrapegraph
-fetched_at: 2026-11-29T11:46:08.836643+00:00
+fetched_at: 2026-12-06T11:41:52.461643+00:00
 ---
 
 # CopilotSidebar

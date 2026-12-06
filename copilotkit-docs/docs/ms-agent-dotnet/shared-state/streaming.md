@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/ms-agent-dotnet/shared-state/streaming/
 title: State Streaming
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T12:11:23.077808+00:00
+fetched_at: 2026-12-06T11:41:40.258665+00:00
 ---
 
 # State Streaming
@@ -111,8 +111,8 @@ Copy Text
 
 The backend pattern is always the same: map one streaming tool argument to one shared-state key. Each framework does this in its own way:
 
-  * LangGraph Python: `StateStreamingMiddleware` with `StateItem(...)` entries.
-  * LangGraph TypeScript: `copilotkitCustomizeConfig` with an `emitIntermediateState` mapping.
+  * LangChain Python: `StateStreamingMiddleware` with `StateItem(...)` entries.
+  * LangChain TypeScript: `copilotkitCustomizeConfig` with an `emitIntermediateState` mapping.
   * Direct SDK adapters: parse partial tool arguments in the streaming loop, and emit `STATE_SNAPSHOT` whenever the mapped value changes.
   * LlamaIndex and Pydantic AI: there is no per-token mapping. A backend tool sends a state snapshot after each step or tool call instead (see the setup above).
 

@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/llamaindex/prebuilt-components/sidebar/
 title: CopilotSidebar
 method: scrapling+scrapegraph
-fetched_at: 2026-11-29T11:46:10.835461+00:00
+fetched_at: 2026-12-06T11:41:53.642271+00:00
 ---
 
 # CopilotSidebar

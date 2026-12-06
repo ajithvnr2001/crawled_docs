@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/prebuilt-components/copilot-threads-drawer/
 title: Threads Drawer
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T12:11:35.257557+00:00
+fetched_at: 2026-12-06T11:41:23.902772+00:00
 ---
 
 # Threads Drawer
@@ -225,7 +225,7 @@ The drawer lists the threads of **one** agent. It takes the first agent ID it fi
 
 
 
-Most framework quickstarts use `<CopilotKit agent="...">`. The built-in agent and LangGraph quickstarts use `<CopilotKitProvider agentId="...">`. The drawer finds the agent under either one.
+Most framework quickstarts use `<CopilotKit agent="...">`. The built-in agent and LangChain quickstarts use `<CopilotKitProvider agentId="...">`. The drawer finds the agent under either one.
 
 If your runtime registers several agents, the drawer shows only the threads of the agent it resolved. To list another agent's threads, pass that agent's ID:
 
