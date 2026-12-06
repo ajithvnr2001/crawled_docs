@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/api-reference/router/comfy-router/read-one-partner-models-catalog-entry-by-canonical-model-id/
 title: Read one partner model's catalog entry by canonical model ID. - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:44:50.240062+00:00
+fetched_at: 2026-12-06T16:13:12.540679+00:00
 ---
 
 # Read one partner model's catalog entry by canonical model ID. - ComfyUI

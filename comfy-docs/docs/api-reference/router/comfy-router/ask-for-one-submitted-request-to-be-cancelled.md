@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/api-reference/router/comfy-router/ask-for-one-submitted-request-to-be-cancelled/
 title: Ask for one submitted request to be cancelled. - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T16:01:11.147214+00:00
+fetched_at: 2026-12-06T16:13:14.251407+00:00
 ---
 
 # Ask for one submitted request to be cancelled. - ComfyUI

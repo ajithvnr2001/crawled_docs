@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/api-reference/router/comfy-router/submit-a-partner-model-run-to-the-queue-and-return-immediately/
 title: Submit a partner model run to the queue and return immediately. - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T16:01:10.479168+00:00
+fetched_at: 2026-12-06T16:13:13.652142+00:00
 ---
 
 # Submit a partner model run to the queue and return immediately. - ComfyUI
@@ -1326,6 +1326,14 @@ boolean
 predeterminado:false
 
 Opt in to refusing a top-level request-body field this model's input schema does not declare, rather than accepting it; nested fields are not checked, and nothing is refused for a model whose schema allows undeclared fields or has no authored schema, or on a queued submit sent with `strict_mode=true`.
+
+persist_outputs
+
+boolean
+
+predeterminado:false
+
+Asks Comfy to save this request's finished output into your Comfy Cloud workspace, where it is kept like any other workspace asset instead of expiring with the result's links. Only `true` and `false` are accepted; any other value is refused `400` with `error_type: invalid_input`. Omitted, or `false` (the default): nothing is saved, exactly as before. `true` is checked before the request is queued, in this order. While saving is not turned on for this environment it is refused `403` with `error_type: not_enabled`. A workspace that has zero data retention enabled can never save outputs, and is refused `403` with `error_type: persist_outputs_forbidden`; submit again without `persist_outputs` to run the request without saving. If the workspace's retention setting cannot be confirmed yet, the request is refused `503` with `error_type: service_unavailable`; retry with backoff. Otherwise the request is queued as usual and the save is recorded on it. A resubmit with the same `Idempotency-Key` must send the same `persist_outputs` value as the original, or it is refused `409`. Only the queued submit accepts it; the synchronous `POST /v2/models/{provider}/{model}` refuses `persist_outputs=true`.
 
 #### Cuerpo
 

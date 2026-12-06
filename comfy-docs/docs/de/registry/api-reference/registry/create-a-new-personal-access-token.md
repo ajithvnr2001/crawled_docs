@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/registry/api-reference/registry/create-a-new-personal-access-token/
 title: Create a new personal access token - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T16:11:26.871855+00:00
+fetched_at: 2026-12-06T16:13:21.224744+00:00
 ---
 
 # Create a new personal access token - ComfyUI

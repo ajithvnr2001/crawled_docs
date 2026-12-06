@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/api-reference/router/comfy-router/collect-the-result-of-one-submitted-request/
 title: Collect the result of one submitted request. - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T16:01:10.690145+00:00
+fetched_at: 2026-12-06T16:13:13.060401+00:00
 ---
 
 # Collect the result of one submitted request. - ComfyUI

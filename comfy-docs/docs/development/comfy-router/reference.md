@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/reference/
 title: Comfy Router API reference - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-02T04:06:53.588983+00:00
+fetched_at: 2026-12-06T16:13:10.808716+00:00
 ---
 
 # Comfy Router API reference - ComfyUI
@@ -23,6 +23,10 @@ Back to top
     * GET /v2/models/{provider}/{model}/requests/{request_id}
     * PUT /v2/models/{provider}/{model}/requests/{request_id}/cancel
     * GET /v2/models/{provider}/{model}/requests/{request_id}/status
+    * POST /v2/native/kling/image-to-video/kling-4.0
+    * POST /v2/native/kling/omni-video/kling-4.0
+    * GET /v2/native/kling/tasks
+    * POST /v2/native/kling/text-to-video/kling-4.0
   * Error buckets
     * Request-level buckets
     * Transport-level buckets
@@ -31,6 +35,15 @@ Back to top
   * Result assets
   * Per-model input and output schemas
   * Schemas
+    * KlingV2CreateTaskResponse
+    * KlingV2Output
+    * KlingV2QueryTaskResponse
+    * KlingV2Task
+    * KlingV4Content
+    * KlingV4Image2VideoRequest
+    * KlingV4OmniVideoRequest
+    * KlingV4Text2VideoOptions
+    * KlingV4Text2VideoRequest
     * RouterBilledWorkspace
     * RouterChargesOnPolicyRejection
     * RouterCostEstimate
@@ -47,6 +60,10 @@ Back to top
     * RouterModelOutput
     * RouterModelRealtime
     * RouterModelSegment
+    * RouterNativeErrorResponse
+    * RouterNativeGatewayError
+    * RouterNativeGatewayErrorResponse
+    * RouterNativeKlingErrorResponse
     * RouterPageCursor
     * RouterProviderSegment
     * RouterQueueCancelResponse
@@ -905,6 +922,284 @@ RouterErrorResponse
 
 A Router request-level failure - the request never reached the model, or failed for a reason the model itself did not report.Body: `RouterErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
 
+### `POST /v2/native/kling/image-to-video/kling-4.0`
+
+**Submit a Kling 4.0 image-to-video task in Kling’s native shape.** Optional provider-native alternative to `/v2/models/kling/kling-4.0`: the body is Kling’s own image-to-video request and the answer is Kling’s own task response shape. Poll the task on `GET /v2/native/kling/tasks`. Admission, limits and billing are the same as for the text-to-video submit, at the Kling 4.0 Router list price. `callback_url` and `external_task_id` are never forwarded to Kling, so poll by the task id the submit returns (`data.id`). Only `application/json` bodies are accepted. This pass-through is enabled per workspace; where it is not enabled the route answers `404`. **Request body** `application/json` — object (required) Kling’s native Kling 4.0 image-to-video request. **Responses**
+
+200
+
+object
+
+OK - the task-creation response, in Kling’s own shape.Headers: `X-Comfy-Request-Id`
+
+400
+
+RouterNativeErrorResponse
+
+Invalid request. Without `X-Comfy-Error-Type`, a shared gateway check refused the request or Kling answered it, and the body is the generic gateway shape or Kling’s own error body.Body: `RouterNativeErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+401
+
+RouterNativeErrorResponse
+
+Missing or invalid credentials. Without `X-Comfy-Error-Type`, a shared gateway check refused the request or Kling answered it, and the body is the generic gateway shape or Kling’s own error body.Body: `RouterNativeErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+403
+
+RouterNativeErrorResponse
+
+The request is not allowed for this caller or model. Without `X-Comfy-Error-Type`, a shared gateway check refused the request or Kling answered it, and the body is the generic gateway shape or Kling’s own error body.Body: `RouterNativeErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+404
+
+RouterNativeErrorResponse
+
+The operation is not served, the pass-through is not enabled for this workspace, or the polled task was not submitted by this account. Without `X-Comfy-Error-Type`, a shared gateway check refused the request or Kling answered it, and the body is the generic gateway shape or Kling’s own error body.Body: `RouterNativeErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+413
+
+RouterErrorResponse
+
+The request body is too large.Body: `RouterErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+415
+
+RouterErrorResponse
+
+A Router request-level failure - the request never reached the model, or failed for a reason the model itself did not report.Body: `RouterErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+429
+
+RouterNativeErrorResponse
+
+Too many requests: a caller limit, or Kling’s own rate limit. Without `X-Comfy-Error-Type`, a shared gateway check refused the request or Kling answered it, and the body is the generic gateway shape or Kling’s own error body.Body: `RouterNativeErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+500
+
+RouterNativeErrorResponse
+
+The request could not be completed. Without `X-Comfy-Error-Type`, a shared gateway check refused the request or Kling answered it, and the body is the generic gateway shape or Kling’s own error body.Body: `RouterNativeErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+503
+
+RouterNativeErrorResponse
+
+Temporarily unavailable. Retry with backoff. Without `X-Comfy-Error-Type`, a shared gateway check refused the request or Kling answered it, and the body is the generic gateway shape or Kling’s own error body.Body: `RouterNativeErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+default
+
+RouterNativeErrorResponse
+
+An error. Without `X-Comfy-Error-Type`, a shared gateway check refused the request or Kling answered it, and the body is the generic gateway shape or Kling’s own error body.Body: `RouterNativeErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+### `POST /v2/native/kling/omni-video/kling-4.0`
+
+**Submit a Kling 4.0 omni-video task in Kling’s native shape.** Optional provider-native alternative to `/v2/models/kling/kling-4.0`: the body is Kling’s own omni-video request and the answer is Kling’s own task response shape. Poll the task on `GET /v2/native/kling/tasks`. Admission, limits and billing are the same as for the text-to-video submit, at the Kling 4.0 Router list price. `callback_url` and `external_task_id` are never forwarded to Kling, so poll by the task id the submit returns (`data.id`). Only `application/json` bodies are accepted. This pass-through is enabled per workspace; where it is not enabled the route answers `404`. **Request body** `application/json` — object (required) Kling’s native Kling 4.0 omni-video request. **Responses**
+
+200
+
+object
+
+OK - the task-creation response, in Kling’s own shape.Headers: `X-Comfy-Request-Id`
+
+400
+
+RouterNativeErrorResponse
+
+Invalid request. Without `X-Comfy-Error-Type`, a shared gateway check refused the request or Kling answered it, and the body is the generic gateway shape or Kling’s own error body.Body: `RouterNativeErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+401
+
+RouterNativeErrorResponse
+
+Missing or invalid credentials. Without `X-Comfy-Error-Type`, a shared gateway check refused the request or Kling answered it, and the body is the generic gateway shape or Kling’s own error body.Body: `RouterNativeErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+403
+
+RouterNativeErrorResponse
+
+The request is not allowed for this caller or model. Without `X-Comfy-Error-Type`, a shared gateway check refused the request or Kling answered it, and the body is the generic gateway shape or Kling’s own error body.Body: `RouterNativeErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+404
+
+RouterNativeErrorResponse
+
+The operation is not served, the pass-through is not enabled for this workspace, or the polled task was not submitted by this account. Without `X-Comfy-Error-Type`, a shared gateway check refused the request or Kling answered it, and the body is the generic gateway shape or Kling’s own error body.Body: `RouterNativeErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+413
+
+RouterErrorResponse
+
+The request body is too large.Body: `RouterErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+415
+
+RouterErrorResponse
+
+A Router request-level failure - the request never reached the model, or failed for a reason the model itself did not report.Body: `RouterErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+429
+
+RouterNativeErrorResponse
+
+Too many requests: a caller limit, or Kling’s own rate limit. Without `X-Comfy-Error-Type`, a shared gateway check refused the request or Kling answered it, and the body is the generic gateway shape or Kling’s own error body.Body: `RouterNativeErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+500
+
+RouterNativeErrorResponse
+
+The request could not be completed. Without `X-Comfy-Error-Type`, a shared gateway check refused the request or Kling answered it, and the body is the generic gateway shape or Kling’s own error body.Body: `RouterNativeErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+503
+
+RouterNativeErrorResponse
+
+Temporarily unavailable. Retry with backoff. Without `X-Comfy-Error-Type`, a shared gateway check refused the request or Kling answered it, and the body is the generic gateway shape or Kling’s own error body.Body: `RouterNativeErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+default
+
+RouterNativeErrorResponse
+
+An error. Without `X-Comfy-Error-Type`, a shared gateway check refused the request or Kling answered it, and the body is the generic gateway shape or Kling’s own error body.Body: `RouterNativeErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+### `GET /v2/native/kling/tasks`
+
+**Poll Kling tasks submitted on the native pass-through.** Polls tasks submitted on `/v2/native/kling/...` and answers in Kling’s own query response shape. Pass the task ids the submits returned (`data.id`) in `task_ids`; a task can only be polled by the account that submitted it, and only here. `external_task_ids` is refused, because `external_task_id` is never forwarded on submit. When the poll returns a task finished, `X-Comfy-Credits-Used` carries the credits Comfy charges for it at the Kling 4.0 Router list price. It is absent whenever no cost is reported (an unfinished task, for one), and absent means “not reported”, not “free”. This pass-through is enabled per workspace; where it is not enabled the route answers `404`. **Parameters**
+
+task_ids
+
+string
+
+required
+
+Task IDs (`data.id`) returned by the native submit, separated by ”,”.
+
+**Responses**
+
+200
+
+object
+
+OK - the task query response, in Kling’s own shape.Headers: `X-Comfy-Request-Id`, `X-Comfy-Credits-Used`
+
+400
+
+RouterNativeErrorResponse
+
+Invalid request. Without `X-Comfy-Error-Type`, a shared gateway check refused the request or Kling answered it, and the body is the generic gateway shape or Kling’s own error body.Body: `RouterNativeErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+401
+
+RouterNativeErrorResponse
+
+Missing or invalid credentials. Without `X-Comfy-Error-Type`, a shared gateway check refused the request or Kling answered it, and the body is the generic gateway shape or Kling’s own error body.Body: `RouterNativeErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+403
+
+RouterNativeErrorResponse
+
+The request is not allowed for this caller or model. Without `X-Comfy-Error-Type`, a shared gateway check refused the request or Kling answered it, and the body is the generic gateway shape or Kling’s own error body.Body: `RouterNativeErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+404
+
+RouterNativeErrorResponse
+
+The operation is not served, the pass-through is not enabled for this workspace, or the polled task was not submitted by this account. Without `X-Comfy-Error-Type`, a shared gateway check refused the request or Kling answered it, and the body is the generic gateway shape or Kling’s own error body.Body: `RouterNativeErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+429
+
+RouterNativeErrorResponse
+
+Too many requests: a caller limit, or Kling’s own rate limit. Without `X-Comfy-Error-Type`, a shared gateway check refused the request or Kling answered it, and the body is the generic gateway shape or Kling’s own error body.Body: `RouterNativeErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+500
+
+RouterNativeErrorResponse
+
+The request could not be completed. Without `X-Comfy-Error-Type`, a shared gateway check refused the request or Kling answered it, and the body is the generic gateway shape or Kling’s own error body.Body: `RouterNativeErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+503
+
+RouterNativeErrorResponse
+
+Temporarily unavailable. Retry with backoff. Without `X-Comfy-Error-Type`, a shared gateway check refused the request or Kling answered it, and the body is the generic gateway shape or Kling’s own error body.Body: `RouterNativeErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+default
+
+RouterNativeErrorResponse
+
+An error. Without `X-Comfy-Error-Type`, a shared gateway check refused the request or Kling answered it, and the body is the generic gateway shape or Kling’s own error body.Body: `RouterNativeErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+### `POST /v2/native/kling/text-to-video/kling-4.0`
+
+**Submit a Kling 4.0 text-to-video task in Kling’s native shape.** Optional provider-native alternative to `/v2/models/kling/kling-4.0`: the body is Kling’s own text-to-video request and the answer is Kling’s own task response shape. Poll the task on `GET /v2/native/kling/tasks`. The call is authenticated, admitted against the same caller limits and concurrency slots, and billed like a Router call to the same model, at the Kling 4.0 Router list price. `callback_url` and `external_task_id` are never forwarded to Kling, so no callback is ever sent: poll by the task id the submit returns (`data.id`). Only `application/json` bodies are accepted. This pass-through is enabled per workspace; where it is not enabled the route answers `404`. **Request body** `application/json` — object (required) Kling’s native Kling 4.0 text-to-video request. **Responses**
+
+200
+
+object
+
+OK - the task-creation response, in Kling’s own shape.Headers: `X-Comfy-Request-Id`
+
+400
+
+RouterNativeErrorResponse
+
+Invalid request. Without `X-Comfy-Error-Type`, a shared gateway check refused the request or Kling answered it, and the body is the generic gateway shape or Kling’s own error body.Body: `RouterNativeErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+401
+
+RouterNativeErrorResponse
+
+Missing or invalid credentials. Without `X-Comfy-Error-Type`, a shared gateway check refused the request or Kling answered it, and the body is the generic gateway shape or Kling’s own error body.Body: `RouterNativeErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+403
+
+RouterNativeErrorResponse
+
+The request is not allowed for this caller or model. Without `X-Comfy-Error-Type`, a shared gateway check refused the request or Kling answered it, and the body is the generic gateway shape or Kling’s own error body.Body: `RouterNativeErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+404
+
+RouterNativeErrorResponse
+
+The operation is not served, the pass-through is not enabled for this workspace, or the polled task was not submitted by this account. Without `X-Comfy-Error-Type`, a shared gateway check refused the request or Kling answered it, and the body is the generic gateway shape or Kling’s own error body.Body: `RouterNativeErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+413
+
+RouterErrorResponse
+
+The request body is too large.Body: `RouterErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+415
+
+RouterErrorResponse
+
+A Router request-level failure - the request never reached the model, or failed for a reason the model itself did not report.Body: `RouterErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+429
+
+RouterNativeErrorResponse
+
+Too many requests: a caller limit, or Kling’s own rate limit. Without `X-Comfy-Error-Type`, a shared gateway check refused the request or Kling answered it, and the body is the generic gateway shape or Kling’s own error body.Body: `RouterNativeErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+500
+
+RouterNativeErrorResponse
+
+The request could not be completed. Without `X-Comfy-Error-Type`, a shared gateway check refused the request or Kling answered it, and the body is the generic gateway shape or Kling’s own error body.Body: `RouterNativeErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+503
+
+RouterNativeErrorResponse
+
+Temporarily unavailable. Retry with backoff. Without `X-Comfy-Error-Type`, a shared gateway check refused the request or Kling answered it, and the body is the generic gateway shape or Kling’s own error body.Body: `RouterNativeErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
+default
+
+RouterNativeErrorResponse
+
+An error. Without `X-Comfy-Error-Type`, a shared gateway check refused the request or Kling answered it, and the body is the generic gateway shape or Kling’s own error body.Body: `RouterNativeErrorResponse` — Headers: `X-Comfy-Error-Type`, `X-Comfy-Request-Id`
+
 Descriptions here are brief. Use [Using the Comfy Router API](https://docs.comfy.org/development/comfy-router/api) for model selection, validation, retries, and billing, and [Headers](https://docs.comfy.org/development/comfy-router/headers) for header behavior.
 
 ## Error buckets
@@ -1173,6 +1468,324 @@ These lifetimes start when the URL is signed, not when you open it. Cached or re
 Read each model’s fields from `GET /v2/models/{provider}/{model}/openapi.json`. That call needs an API key. The same document, for every model with an authored schema, is also published on this site without one, at `/router-schemas/{provider}/{model}.json`. That copy is a snapshot taken at the last docs update, so the endpoint is authoritative when they differ. The operation’s `requestBody` describes input validation; its `200` response describes the output shape and media type when authored. When `x-comfy-input-schema-authored` is false, Router accepts any JSON object without model-specific prevalidation. Provider requirements still apply. The output schemas describe results; Router does not validate returned provider payloads against them. An unauthored output may use `*/*` rather than `application/json`; inspect the response content type before decoding it.
 
 ## Schemas
+
+### KlingV2CreateTaskResponse
+
+Response returned when a Kling 3.0 Turbo task is created. **Fields**
+
+code
+
+integer
+
+Error code. 0 indicates success.
+
+message
+
+string
+
+Error message.
+
+request_id
+
+string
+
+Request ID generated by the system.
+
+data
+
+object
+
+### KlingV2Output
+
+A generated output. The fields present depend on `type` (video, image, audio, voice or element). **Fields**
+
+type
+
+string
+
+Output content type. One of “video”, “image”, “audio”, “voice” or “element”.
+
+id
+
+string
+
+Output ID generated by the system.
+
+url
+
+string
+
+URL of the generated result (hotlink-protected). Cleared after 30 days.
+
+watermark_url
+
+string
+
+URL of the watermarked result (hotlink-protected).
+
+duration
+
+string
+
+Duration of the generated video in seconds.
+
+group_id
+
+string
+
+Grouping marker, present only for grouped images.
+
+mp3_url
+
+string
+
+MP3 URL of the generated audio (hotlink-protected).
+
+wav_url
+
+string
+
+WAV URL of the generated audio (hotlink-protected).
+
+mp3_duration
+
+string
+
+Duration of the generated MP3 audio in seconds.
+
+wav_duration
+
+string
+
+Duration of the generated WAV audio in seconds.
+
+name
+
+string
+
+Name of the generated material.
+
+owned_by
+
+string
+
+Source of the material. “kling” denotes the official library; numbers are creator IDs.
+
+status
+
+string
+
+Status of the material. One of “succeeded” or “deleted”.
+
+### KlingV2QueryTaskResponse
+
+Response returned when querying Kling v2 tasks by ID. **Fields**
+
+code
+
+integer
+
+Error code. 0 indicates success.
+
+message
+
+string
+
+Error message.
+
+request_id
+
+string
+
+Request ID generated by the system.
+
+data
+
+array of object
+
+Tasks matching the query.
+
+### KlingV2Task
+
+A single Kling v2 task record. **Fields**
+
+id
+
+string
+
+The task ID.
+
+status
+
+string
+
+Task status. One of “submitted”, “processing”, “succeeded” or “failed”.
+
+message
+
+string
+
+Task status information, displaying the failure reason when the task fails.
+
+create_time
+
+integer
+
+Task creation time. Unix timestamp in milliseconds.int64
+
+update_time
+
+integer
+
+Task update time. Unix timestamp in milliseconds.int64
+
+external_id
+
+string
+
+The custom task ID for this task, if any.
+
+outputs
+
+array of object
+
+Generated outputs for the task.
+
+billing
+
+array of object
+
+Billing details for the task.
+
+### KlingV4Content
+
+One item of a Kling 4.0 `contents` array. The fields present depend on `type`: a “prompt” item carries `text`; a frame, “refer_image”, “feature_video” or “base_video” item carries `url`; an “element” item carries `element_id` and a “voice” item carries `voice_id`, each with its own `id` so the prompt can refer to it. **Fields**
+
+type
+
+string
+
+required
+
+Input type. Image-to-video accepts only “prompt”, “first_frame”, “middle_frame” and “last_frame”, and refuses any other type. Omni video also accepts “refer_image”, “feature_video” (a reference video), “base_video” (the video to edit, at most one), “element” (a subject, named by `element_id`) and “voice” (a voice, named by `voice_id`). Kling 4.0 Flash, both on its /proxy image-to-video and omni-video routes and as the Comfy Router id kling/kling-4.0-flash, takes a narrower set than Kling 4.0: “prompt” and “first_frame” for image-to-video, and “prompt”, “first_frame”, “refer_image”, “feature_video”, “base_video” and “element” for omni video, with no “voice”.
+
+text
+
+string
+
+Text prompt, when type is “prompt”. Up to 26,000 English characters or 11,000 non-English characters; comfy-api enforces 1 to 26,000 characters, and Kling itself refuses longer non-English text. Refer to another item by writing @ followed by that item’s `id`: with an element item whose `id` is “hero” and a voice item whose `id` is “narrator”, write for example “@hero walks into the room and @narrator says hello”.
+
+url
+
+string
+
+Image or video URL, when type is a frame, “refer_image”, “feature_video” or “base_video”. Images may also be Base64. Images are .jpg, .jpeg or .png up to 30MB, at least 300px per side, with an aspect ratio between 2:5 and 5:2. Videos are .mp4 or .mov up to 300MB and 3 to 30 seconds long.
+
+id
+
+string
+
+Reference ID for this input, chosen by the caller, that the prompt uses as @id. Must be unique within the task. Required for “element” and “voice”.
+
+element_id
+
+string
+
+Kling element ID, when type is “element”. An element is a subject (a character or an object) that already exists on Kling; this item names it and does not upload it. Kling scopes element IDs to the Kling account that created them, so an ID created on another Kling account does not resolve. Up to 7 elements per omni video request. A video character element bills at the video-input rate; comfy-api cannot tell one from the `element_id`, so the estimate can count it at the lower rate.
+
+voice_id
+
+string
+
+Kling voice ID, when type is “voice”: a Kling preset voice or a custom voice. Kling scopes custom voice IDs to the Kling account that created them. Up to 3 voices per omni video request. Kling 4.0 Flash (its /proxy routes and the Router id kling/kling-4.0-flash) does not accept voice items.
+
+### KlingV4Image2VideoRequest
+
+Request body for a Kling 4.0 image-to-video generation from first, middle and last frame images. The aspect ratio follows the images. The prompt is a `contents` item of type “prompt”; a top-level `prompt` is refused rather than ignored. `settings.duration` and `settings.resolution` are required so the request never falls back to Kling’s own defaults, which are the most expensive configuration. **Fields**
+
+contents
+
+array of object
+
+required
+
+The prompt and up to 10 frame images. Each item’s type is one of “prompt”, “first_frame”, “middle_frame” or “last_frame”.
+
+settings
+
+object
+
+required
+
+Output configuration such as resolution and duration.
+
+options
+
+object
+
+General configuration such as watermark options. `options.callback_url` and `options.external_task_id` are not supported on Kling 4.0; Comfy Router refuses a request that sets either inside `options`. An explicit null `options` is treated as absent.
+
+### KlingV4OmniVideoRequest
+
+Request body for a Kling 4.0 omni video generation. The prompt is a `contents` item of type “prompt”; a top-level `prompt` is refused rather than ignored. Up to 15 inputs in total, with at most 10 images, 5 videos, 7 elements and 3 voices. A request with a “feature_video”, a “base_video” or a video character element bills at the video-input rate. `settings.resolution` is required, and so is `settings.duration` unless `contents` holds a “base_video”, so the request never falls back to Kling’s own defaults, which are the most expensive configuration. **Fields**
+
+contents
+
+array of object
+
+required
+
+The prompt and the reference inputs, up to 15.
+
+settings
+
+object
+
+required
+
+Output configuration such as resolution, aspect ratio and duration.
+
+options
+
+object
+
+General configuration such as watermark options. `options.callback_url` and `options.external_task_id` are not supported on Kling 4.0; Comfy Router refuses a request that sets either inside `options`. An explicit null `options` is treated as absent.
+
+### KlingV4Text2VideoOptions
+
+General configuration such as watermark options. `options.callback_url` and `options.external_task_id` are not supported on Kling 4.0; Comfy Router refuses a request that sets either inside `options`. A top-level `callback_url` or `external_task_id` is not part of this schema and is removed before the request reaches Kling. **Fields**
+
+watermark_info
+
+object
+
+Whether to generate watermarked results simultaneously. Custom watermarks are not supported. An explicit null is treated as absent, as the /proxy Kling 4.0 check and Kling do.
+
+### KlingV4Text2VideoRequest
+
+Request body for a Kling 4.0 text-to-video generation. `settings.duration` and `settings.resolution` are required so the request never falls back to Kling’s own defaults, which are the most expensive configuration. **Fields**
+
+prompt
+
+string
+
+required
+
+Prompt that may include positive and negative descriptions. Up to 26,000 English characters or 11,000 non-English characters; comfy-api enforces 1 to 26,000 characters, and Kling itself refuses longer non-English text.1–26000 characters
+
+settings
+
+object
+
+required
+
+Output configuration such as resolution, aspect ratio and duration.
+
+options
+
+object
+
+General configuration such as watermark options. `options.callback_url` and `options.external_task_id` are not supported on Kling 4.0; Comfy Router refuses a request that sets either inside `options`. A top-level `callback_url` or `external_task_id` is not part of this schema and is removed before the request reaches Kling. An explicit null `options` is treated as absent, as the /proxy Kling 4.0 check and Kling do.
 
 ### RouterBilledWorkspace
 
@@ -1547,6 +2160,76 @@ The longest one session can run, in seconds. A session also ends sooner when the
 ### RouterModelSegment
 
 The model portion of a `{provider}/{model}` model ID. Type: `string` — Alphanumeric slug, e.g. `claude-opus-4-6`, Up to 128 characters
+
+### RouterNativeErrorResponse
+
+The native pass-through’s error body: `RouterErrorResponse` when the pass-through raised the refusal (`X-Comfy-Error-Type` is set), `RouterNativeKlingErrorResponse` when Kling’s own error is returned, otherwise `RouterNativeGatewayErrorResponse`.
+
+### RouterNativeGatewayError
+
+The refusal, when the gateway check reports it as an object. **Fields**
+
+message
+
+string
+
+Human-readable description of the refusal.
+
+code
+
+string
+
+Machine-readable refusal code, when the check sets one.
+
+type
+
+string
+
+Machine-readable refusal type, when the check sets one.
+
+provider
+
+string
+
+The provider the refusal concerns, when the check names one.
+
+### RouterNativeGatewayErrorResponse
+
+The generic error body a shared gateway check answers with on the native pass-through, before the request reaches it, and the body of the `404` for a poll of a task the caller did not submit. It carries either a top-level `message` or an `error` object; it has no `error_type`, and `X-Comfy-Error-Type` is not sent. **Fields**
+
+message
+
+string
+
+Human-readable description of the refusal.
+
+error
+
+RouterNativeGatewayError
+
+The refusal, when the gateway check reports it as an object.Type: `RouterNativeGatewayError`
+
+### RouterNativeKlingErrorResponse
+
+Kling’s own error body, returned as Kling sent it once a native call has reached Kling. `X-Comfy-Error-Type` is not sent. **Fields**
+
+code
+
+integer
+
+Kling’s error code.
+
+message
+
+string
+
+Kling’s human-readable error message.
+
+request_id
+
+string
+
+Kling’s request ID for the failed call.
 
 ### RouterPageCursor
 

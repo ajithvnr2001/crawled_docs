@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/api-reference/router/comfy-router/run-a-partner-model-synchronously-by-canonical-model-id/
 title: Run a partner model synchronously by canonical model ID. - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:44:49.776872+00:00
+fetched_at: 2026-12-06T16:13:12.445540+00:00
 ---
 
 # Run a partner model synchronously by canonical model ID. - ComfyUI

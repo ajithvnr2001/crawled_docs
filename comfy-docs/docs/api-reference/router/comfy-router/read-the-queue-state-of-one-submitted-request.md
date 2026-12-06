@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/api-reference/router/comfy-router/read-the-queue-state-of-one-submitted-request/
 title: Read the queue state of one submitted request. - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T16:01:10.962167+00:00
+fetched_at: 2026-12-06T16:13:14.626961+00:00
 ---
 
 # Read the queue state of one submitted request. - ComfyUI
@@ -1059,4 +1059,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/api-reference/router/comfy-router/read-the-queue-state-of-one-submitted-request.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/api-reference/router/comfy-router/read-the-queue-state-of-one-submitted-request)
 
-[Ask for one submitted request to be cancelled.](https://docs.comfy.org/api-reference/router/comfy-router/ask-for-one-submitted-request-to-be-cancelled)[All models](https://docs.comfy.org/development/comfy-router/models)
+[Ask for one submitted request to be cancelled.](https://docs.comfy.org/api-reference/router/comfy-router/ask-for-one-submitted-request-to-be-cancelled)[Submit a Kling 4.0 image-to-video task in Kling's native shape.](https://docs.comfy.org/api-reference/router/comfy-router/submit-a-kling-40-image-to-video-task-in-klings-native-shape)

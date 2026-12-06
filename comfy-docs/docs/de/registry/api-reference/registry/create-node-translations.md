@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/registry/api-reference/registry/create-node-translations/
 title: Create Node Translations - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T16:11:25.640073+00:00
+fetched_at: 2026-12-06T16:13:19.834425+00:00
 ---
 
 # Create Node Translations - ComfyUI

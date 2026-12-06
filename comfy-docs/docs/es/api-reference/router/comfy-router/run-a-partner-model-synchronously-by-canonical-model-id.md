@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/api-reference/router/comfy-router/run-a-partner-model-synchronously-by-canonical-model-id/
 title: Run a partner model synchronously by canonical model ID. - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T16:01:10.349250+00:00
+fetched_at: 2026-12-06T16:13:13.527259+00:00
 ---
 
 # Run a partner model synchronously by canonical model ID. - ComfyUI
@@ -1424,6 +1424,14 @@ boolean
 predeterminado:false
 
 Opt in to refusing a top-level request-body field this model's input schema does not declare, rather than accepting it; nested fields are not checked, and nothing is refused for a model whose schema allows undeclared fields or has no authored schema, or on a queued submit sent with `strict_mode=true`.
+
+persist_outputs
+
+boolean
+
+predeterminado:false
+
+Not supported on synchronous calls; to save outputs to your Comfy Cloud workspace assets, send `persist_outputs=true` on the queued submit, `POST /v2/models/{provider}/{model}/requests`. `persist_outputs=true` here is refused `400` with `error_type: invalid_input`, and nothing is run. Omitted, or `false`: no effect. Any value other than `true` or `false` is refused `400` with `error_type: invalid_input`.
 
 #### Cuerpo
 
