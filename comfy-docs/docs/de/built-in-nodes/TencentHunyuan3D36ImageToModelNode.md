@@ -1,0 +1,85 @@
+---
+url: https://docs.comfy.org/de/built-in-nodes/TencentHunyuan3D36ImageToModelNode/
+title: Hunyuan3D 3.6: Bild(er) zu Modell - ComfyUI Built-in Node Documentation - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-12-07T20:38:16.435493+00:00
+---
+
+# Hunyuan3D 3.6: Bild(er) zu Modell - ComfyUI Built-in Node Documentation - ComfyUI
+
+> Source: https://docs.comfy.org/de/built-in-nodes/TencentHunyuan3D36ImageToModelNode/
+
+3d
+
+# Hunyuan3D 3.6: Bild(er) zu Modell - ComfyUI Built-in Node Documentation
+
+Seite kopierenSeite kopieren
+
+Erzeugen Sie mit Hunyuan3D 3.6 (Hy3D 3.6) ein texturiertes 3D-Modell aus einem oder mehreren Bildern.
+
+Seite kopierenSeite kopieren
+
+Erzeugen Sie mit Hunyuan3D 3.6 (Hy3D 3.6) ein texturiertes 3D-Modell aus einem oder mehreren Bildern. Eine Vorderansicht ist erforderlich, und bis zu drei weitere Ansichten können verbunden werden, um das Ergebnis zu verbessern.
+
+## Eingaben
+
+### Gemeinsame Eingaben
+
+Parameter| Beschreibung| Datentyp| Erforderlich| Bereich  
+---|---|---|---|---  
+`image`| Vorderansicht des Motivs.| IMAGE| Ja| -  
+`image_left`| Linke Ansicht des Motivs. Optional.| IMAGE| Nein| -  
+`image_right`| Rechte Ansicht des Motivs. Optional.| IMAGE| Nein| -  
+`image_back`| Rückansicht des Motivs. Optional.| IMAGE| Nein| -  
+`face_count`| Ungefähre Ziel-Flächenanzahl; das Ergebnis kann abweichen. (Standard: 500000)| INT| Ja| 1000 bis 2000000  
+`generate_type`| Was der Node generiert. `"Geometry"` gibt ausschließlich ein untexturiertes Mesh als GLB zurück.| DYNAMIC_COMBO| Ja| `"Normal"`  
+`"Geometry"`  
+`seed`| Der Seed steuert, ob der Node erneut ausgeführt werden soll; die Ergebnisse sind unabhängig vom Seed nicht deterministisch. (Standard: 42)| INT| Ja| 0 bis 2147483647  
+  
+### ”Normal” Eingaben
+
+Diese Eingaben erscheinen, wenn `generate_type` auf `"Normal"` gesetzt ist.
+
+Parameter| Beschreibung| Datentyp| Erforderlich| Bereich  
+---|---|---|---|---  
+`texture_resolution`| Auflösung der generierten Texturen. (Standard: `"4k"`)| COMBO| Ja| `"2k"`  
+`"4k"`  
+`"8k"`  
+`pbr`| Materialkarten für physikalisch basiertes Rendering generieren. (Standard: False)| BOOLEAN| Ja| True  
+False  
+`bake_lighting`| Beleuchtung und Schatten in die Textur backen. Deaktiviert behält flache Grundfarben bei, die in 3D-Anwendungen korrekt neu beleuchtet werden. (Standard: False)| BOOLEAN| Ja| True  
+False  
+  
+**Einschränkungen:**
+
+  * Jedes Bild wird vor dem Upload auf höchstens 4900 Pixel an der langen Seite herunterskaliert und muss danach weiterhin mindestens 128 Pixel je Seite aufweisen.
+  * Das Verbinden von `image_left`, `image_right` oder `image_back` schaltet die Anfrage in den Multi-View-Modus um.
+  * `face_count` ist nur ein ungefährer Zielwert; das zurückgegebene Mesh kann eine andere Flächenanzahl haben.
+  * Wenn `generate_type` auf `"Geometry"` gesetzt ist, wird nur die GLB-Ausgabe befüllt; die OBJ- und Texturausgaben bleiben leer.
+
+
+
+## Ausgaben
+
+Ausgabename| Beschreibung| Datentyp  
+---|---|---  
+`GLB`| Das generierte Modell im GLB-Format.| FILE3DGLB  
+`OBJ`| Das generierte Modell im OBJ-Format mit seinen Texturen. Leer bei reinen Geometrie-Läufen.| FILE3DOBJ  
+`texture_image`| Die Grundfarbtextur.| IMAGE  
+`metallic`| Die Metallic-Map. Leer bei reinen Geometrie-Läufen; ein schwarzes 1x1-Bild, wenn ein OBJ-Ergebnis keine Metallic-Map hat.| IMAGE  
+`normal`| Die Normal-Map. Leer bei reinen Geometrie-Läufen; ein schwarzes 1x1-Bild, wenn ein OBJ-Ergebnis keine Normal-Map hat.| IMAGE  
+`roughness`| Die Roughness-Map. Leer bei reinen Geometrie-Läufen; ein schwarzes 1x1-Bild, wenn ein OBJ-Ergebnis keine Roughness-Map hat.| IMAGE  
+  
+> Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TencentHunyuan3D36ImageToModelNode/de.md)
+
+* * *
+
+**Source fingerprint (SHA-256):** `0e256e70748dd22eeae7c89c2d9b3cfaf391631301d31d011913b27a5f5f2407`
+
+War diese Seite hilfreich?
+
+JaNein
+
+[Änderungen vorschlagen](https://github.com/comfy-org/docs/edit/main/de/built-in-nodes/TencentHunyuan3D36ImageToModelNode.mdx)[Problem melden](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/de/built-in-nodes/TencentHunyuan3D36ImageToModelNode)
+
+[Meshy: Modell texturieren (N1)](https://docs.comfy.org/de/built-in-nodes/MeshyTextureN1Node)[Hunyuan3D 3.6: Text zu Modell](https://docs.comfy.org/de/built-in-nodes/TencentHunyuan3D36TextToModelNode)

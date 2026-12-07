@@ -1,0 +1,49 @@
+---
+url: https://docs.comfy.org/de/built-in-nodes/LTXVAudioVAEEncode/
+title: LTXV Audio VAE kodieren - ComfyUI Built-in Node Documentation - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-12-07T20:37:38.177211+00:00
+---
+
+# LTXV Audio VAE kodieren - ComfyUI Built-in Node Documentation - ComfyUI
+
+> Source: https://docs.comfy.org/de/built-in-nodes/LTXVAudioVAEEncode/
+
+Ltxv
+
+# LTXV Audio VAE kodieren - ComfyUI Built-in Node Documentation
+
+Seite kopierenSeite kopieren
+
+Der LTXV Audio VAE Encode-Node nimmt eine Audioeingabe entgegen und komprimiert sie mithilfe eines angegebenen Audio-VAE-Modells in eine kleinere latente
+
+Seite kopierenSeite kopieren
+
+Der LTXV Audio VAE Encode-Node nimmt eine Audioeingabe entgegen und komprimiert sie mithilfe eines angegebenen Audio-VAE-Modells in eine kleinere latente Repräsentation. Dieser Prozess ist essenziell für die Generierung oder Manipulation von Audio in einem Latent-Space-Workflow, da er Rohaudiodaten in ein Format umwandelt, das andere Nodes in der Pipeline verstehen und verarbeiten können.
+
+## Eingaben
+
+Parameter| Beschreibung| Datentyp| Erforderlich| Bereich  
+---|---|---|---|---  
+`audio`| Das zu kodierende Audio.| AUDIO| Ja| -  
+`audio_vae`| Das Audio-VAE-Modell, das für die Kodierung verwendet wird.| VAE| Ja| -  
+  
+## Ausgaben
+
+Ausgabenamen| Beschreibung| Datentyp  
+---|---|---  
+`Audio Latent`| Die komprimierte latente Repräsentation des Eingabeaudios. Die Ausgabe enthält die latenten Samples, die Abtastrate des VAE-Modells und eine Typkennung.| LATENT  
+  
+> Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/LTXVAudioVAEEncode/de.md)
+
+* * *
+
+**Source fingerprint (SHA-256):** `68f70e0f8048cd9ba723f52eefc93cc33564eb3e68c0cb9b677964dc99aecb97`
+
+War diese Seite hilfreich?
+
+JaNein
+
+[Änderungen vorschlagen](https://github.com/comfy-org/docs/edit/main/de/built-in-nodes/LTXVAudioVAEEncode.mdx)[Problem melden](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/de/built-in-nodes/LTXVAudioVAEEncode)
+
+[LTXV Audio VAE dekodieren](https://docs.comfy.org/de/built-in-nodes/LTXVAudioVAEDecode)[AV-Latent zusammenführen](https://docs.comfy.org/de/built-in-nodes/LTXVConcatAVLatent)

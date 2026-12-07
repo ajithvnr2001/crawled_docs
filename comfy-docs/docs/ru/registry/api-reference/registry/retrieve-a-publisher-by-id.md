@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/registry/api-reference/registry/retrieve-a-publisher-by-id/
 title: Retrieve a publisher by ID - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-06T16:13:18.102881+00:00
+fetched_at: 2026-12-07T20:38:41.549481+00:00
 ---
 
 # Retrieve a publisher by ID - ComfyUI

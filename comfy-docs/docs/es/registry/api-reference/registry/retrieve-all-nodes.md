@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/registry/api-reference/registry/retrieve-all-nodes/
 title: Retrieve all nodes - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:47:32.927489+00:00
+fetched_at: 2026-12-07T20:38:49.321353+00:00
 ---
 
 # Retrieve all nodes - ComfyUI

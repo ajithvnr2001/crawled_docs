@@ -1,0 +1,56 @@
+---
+url: https://docs.comfy.org/de/built-in-nodes/RecraftImageInpaintingNode/
+title: Recraft Bild-Inpainting - ComfyUI Built-in Node Documentation - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-12-07T20:38:01.762266+00:00
+---
+
+# Recraft Bild-Inpainting - ComfyUI Built-in Node Documentation - ComfyUI
+
+> Source: https://docs.comfy.org/de/built-in-nodes/RecraftImageInpaintingNode/
+
+Recraft
+
+# Recraft Bild-Inpainting - ComfyUI Built-in Node Documentation
+
+Seite kopierenSeite kopieren
+
+Dieser Node ändert bestimmte Bereiche eines Bildes basierend auf einem Text-Prompt und einer Maske.
+
+Seite kopierenSeite kopieren
+
+Dieser Node ändert bestimmte Bereiche eines Bildes basierend auf einem Text-Prompt und einer Maske. Er verwendet die Recraft API, um nur die maskierten Bereiche intelligent zu bearbeiten, während der Rest des Bildes unverändert bleibt.
+
+## Eingaben
+
+Parameter| Beschreibung| Datentyp| Erforderlich| Bereich  
+---|---|---|---|---  
+`Bild`| Das zu ändernde Eingabebild| IMAGE| Ja| -  
+`Maske`| Die Maske, die definiert, welche Bereiche des Bildes geändert werden sollen| MASK| Ja| -  
+`Prompt`| Prompt für die Bilderzeugung (Standard: leerer String, maximale Länge: 1000 Zeichen)| STRING| Ja| -  
+`n`| Die Anzahl der zu erzeugenden Bilder (Standard: 1, Minimum: 1, Maximum: 6)| INT| Ja| 1-6  
+`Seed`| Seed, der bestimmt, ob der Node erneut ausgeführt werden soll; die tatsächlichen Ergebnisse sind unabhängig vom Seed nicht deterministisch (Standard: 0)| INT| Ja| 0-18446744073709551615  
+`recraft_style`| Optionaler Stilparameter für die Recraft API. Wenn nicht angegeben, wird standardmäßig der Stil “realistic_image” verwendet| STYLEV3| Nein| -  
+`negative_prompt`| Eine optionale Textbeschreibung unerwünschter Elemente in einem Bild (Standard: leerer String)| STRING| Nein| -  
+  
+_Hinweis:`image` und `mask` müssen zusammen angegeben werden, damit die Inpainting-Operation funktioniert. Die Maske wird automatisch an die Bildabmessungen angepasst. Der `prompt` wird validiert und hat eine maximale Länge von 1000 Zeichen. Wenn eine `style_id` aus der Infinite Style Library verwendet wird, stellen Sie sicher, dass es sich nicht um einen Vector-Art-Stil handelt, da dies dazu führen kann, dass die API SVG-Daten statt eines Bildes zurückgibt._
+
+## Ausgaben
+
+Ausgabenname| Beschreibung| Datentyp  
+---|---|---  
+`image`| Das/die geänderten Bild(er), die basierend auf dem Prompt und der Maske erzeugt wurden. Gibt `n` Bilder pro Eingabebild zurück| IMAGE  
+  
+> Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/RecraftImageInpaintingNode/de.md)
+
+* * *
+
+**Source fingerprint (SHA-256):** `539a49aec582f529a13059388222c3998e22d52618738843d9b2b6e0fb1ea5c3`
+
+War diese Seite hilfreich?
+
+JaNein
+
+[Änderungen vorschlagen](https://github.com/comfy-org/docs/edit/main/de/built-in-nodes/RecraftImageInpaintingNode.mdx)[Problem melden](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/de/built-in-nodes/RecraftImageInpaintingNode)
+
+[Recraft Crisp Bild-Upscale](https://docs.comfy.org/de/built-in-nodes/RecraftCrispUpscaleNode)[Recraft V3 Bild zu Bild](https://docs.comfy.org/de/built-in-nodes/RecraftImageToImageNode)

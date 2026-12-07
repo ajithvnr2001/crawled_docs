@@ -1,0 +1,48 @@
+---
+url: https://docs.comfy.org/de/built-in-nodes/SamplerARVideo/
+title: Sampler AR Video - ComfyUI Built-in Node Documentation - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-12-07T20:38:08.153805+00:00
+---
+
+# Sampler AR Video - ComfyUI Built-in Node Documentation - ComfyUI
+
+> Source: https://docs.comfy.org/de/built-in-nodes/SamplerARVideo/
+
+Samplers
+
+# Sampler AR Video - ComfyUI Built-in Node Documentation
+
+Seite kopierenSeite kopieren
+
+Der Node „Sampler AR Video“ bietet eine spezialisierte Sampling-Methode für autoregressive Videomodelle, beispielsweise für Modelle
+
+Seite kopierenSeite kopieren
+
+Der Node „Sampler AR Video“ bietet eine spezialisierte Sampling-Methode für autoregressive Videomodelle, beispielsweise für Modelle, die Causal-Forcing- oder Self-Forcing-Techniken verwenden. Er verwaltet alle Parameter, die mit der autoregressiven (AR-)Schleife zusammenhängen, direkt im Workflow, sodass sich einfach konfigurieren lässt, wie das Modell Videoframes Schritt für Schritt generiert.
+
+## Eingaben
+
+Parameter| Beschreibung| Datentyp| Erforderlich| Bereich  
+---|---|---|---|---  
+`num_frame_per_block`| Frames pro autoregressivem Block. Ein Wert von 1 bedeutet, dass das Modell jeweils ein Frame auf einmal generiert (framewise), während ein Wert von 3 bedeutet, dass es drei Frames zusammen generiert (chunkwise). Diese Einstellung muss mit dem Trainingsmodus des Checkpoints übereinstimmen. Standard: 1.| INT| Ja| 1 bis 64  
+  
+## Ausgaben
+
+Ausgabename| Beschreibung| Datentyp  
+---|---|---  
+`SAMPLER`| Ein konfiguriertes Sampler-Objekt, das die Sampling-Funktion „ar_video“ mit den angegebenen autoregressiven Parametern verwendet.| SAMPLER  
+  
+> Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/SamplerARVideo/de.md)
+
+* * *
+
+**Source fingerprint (SHA-256):** `9ec72f52f5b77746f1587e64966bfa6cfd80ce8bb40a4fcb267f5197d09189fc`
+
+War diese Seite hilfreich?
+
+JaNein
+
+[Änderungen vorschlagen](https://github.com/comfy-org/docs/edit/main/de/built-in-nodes/SamplerARVideo.mdx)[Problem melden](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/de/built-in-nodes/SamplerARVideo)
+
+[KSamplerSelect](https://docs.comfy.org/de/built-in-nodes/KSamplerSelect)[SamplerDPMAdaptative](https://docs.comfy.org/de/built-in-nodes/SamplerDPMAdaptative)

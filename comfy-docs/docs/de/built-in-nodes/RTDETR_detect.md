@@ -1,0 +1,132 @@
+---
+url: https://docs.comfy.org/de/built-in-nodes/RTDETR_detect/
+title: Echtzeiterkennung ausf\u00fchren (RT-DETR) - ComfyUI Built-in Node Documentation - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-12-07T20:38:01.213277+00:00
+---
+
+# Echtzeiterkennung ausführen (RT-DETR) - ComfyUI Built-in Node Documentation - ComfyUI
+
+> Source: https://docs.comfy.org/de/built-in-nodes/RTDETR_detect/
+
+Detection
+
+# Echtzeiterkennung ausführen (RT-DETR) - ComfyUI Built-in Node Documentation
+
+Seite kopierenSeite kopieren
+
+Der Node RT-DETR Detect führt eine Objekterkennung auf Eingabebildern mithilfe eines RT-DETR-Modells durch.
+
+Seite kopierenSeite kopieren
+
+Der Node RT-DETR Detect führt eine Objekterkennung auf Eingabebildern mithilfe eines RT-DETR-Modells durch. Er identifiziert Objekte, gibt Bounding Boxes um sie herum zurück und kennzeichnet sie gemäß den Klassen des COCO-Datensatzes. Sie können die Ergebnisse nach Konfidenzwert und Objektklasse filtern und die Gesamtzahl der Erkennungen begrenzen.
+
+## Eingaben
+
+Parameter| Beschreibung| Datentyp| Erforderlich| Bereich  
+---|---|---|---|---  
+`model`| Das für die Objekterkennung verwendete RT-DETR-Modell.| MODEL| Ja| N/A  
+`image`| Das/die Eingabebild(er), in dem/denen Objekte erkannt werden sollen. Der Node verarbeitet Bilder in Stapeln von bis zu 32.| IMAGE| Ja| N/A  
+`threshold`| Der minimale Konfidenzwert, den eine Erkennung aufweisen muss, um in die Ergebnisse aufgenommen zu werden (Standard: 0.5).| FLOAT| Ja| N/A  
+`class_name`| Filtert Erkennungen nach Klasse. Auf ‘all’ setzen, um die Filterung zu deaktivieren (Standard: “all”).| COMBO| Ja| `"all"`  
+`"person"`  
+`"bicycle"`  
+`"car"`  
+`"motorcycle"`  
+`"airplane"`  
+`"bus"`  
+`"train"`  
+`"truck"`  
+`"boat"`  
+`"traffic light"`  
+`"fire hydrant"`  
+`"stop sign"`  
+`"parking meter"`  
+`"bench"`  
+`"bird"`  
+`"cat"`  
+`"dog"`  
+`"horse"`  
+`"sheep"`  
+`"cow"`  
+`"elephant"`  
+`"bear"`  
+`"zebra"`  
+`"giraffe"`  
+`"backpack"`  
+`"umbrella"`  
+`"handbag"`  
+`"tie"`  
+`"suitcase"`  
+`"frisbee"`  
+`"skis"`  
+`"snowboard"`  
+`"sports ball"`  
+`"kite"`  
+`"baseball bat"`  
+`"baseball glove"`  
+`"skateboard"`  
+`"surfboard"`  
+`"tennis racket"`  
+`"bottle"`  
+`"wine glass"`  
+`"cup"`  
+`"fork"`  
+`"knife"`  
+`"spoon"`  
+`"bowl"`  
+`"banana"`  
+`"apple"`  
+`"sandwich"`  
+`"orange"`  
+`"broccoli"`  
+`"carrot"`  
+`"hot dog"`  
+`"pizza"`  
+`"donut"`  
+`"cake"`  
+`"chair"`  
+`"couch"`  
+`"potted plant"`  
+`"bed"`  
+`"dining table"`  
+`"toilet"`  
+`"tv"`  
+`"laptop"`  
+`"mouse"`  
+`"remote"`  
+`"keyboard"`  
+`"cell phone"`  
+`"microwave"`  
+`"oven"`  
+`"toaster"`  
+`"sink"`  
+`"refrigerator"`  
+`"book"`  
+`"clock"`  
+`"vase"`  
+`"scissors"`  
+`"teddy bear"`  
+`"hair drier"`  
+`"toothbrush"`  
+`max_detections`| Maximale Anzahl der pro Bild zurückzugebenden Erkennungen. In absteigender Reihenfolge des Konfidenzwerts (Standard: 100).| INT| Ja| N/A  
+  
+## Ausgaben
+
+Ausgabename| Beschreibung| Datentyp  
+---|---|---  
+`bboxes`| Eine Liste von Bounding Boxes für jedes Eingabebild. Jede Box enthält Koordinaten (x, y, width, height), ein Klassenlabel und einen Konfidenzwert.| BOUNDINGBOX  
+  
+> Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/RTDETR_detect/de.md)
+
+* * *
+
+**Source fingerprint (SHA-256):** `658a47cae788da207a52edc6bf8a428c9f3d8cf415e5f20f71d6125ad6d49734`
+
+War diese Seite hilfreich?
+
+JaNein
+
+[Änderungen vorschlagen](https://github.com/comfy-org/docs/edit/main/de/built-in-nodes/RTDETR_detect.mdx)[Problem melden](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/de/built-in-nodes/RTDETR_detect)
+
+[Gesichtslandmarken visualisieren (MediaPipe)](https://docs.comfy.org/de/built-in-nodes/MediaPipeFaceMeshVisualize)[SAM3 Erkennung](https://docs.comfy.org/de/built-in-nodes/SAM3_Detect)

@@ -1,0 +1,65 @@
+---
+url: https://docs.comfy.org/de/built-in-nodes/WanContextWindowsManual/
+title: Wan-Kontextfenster - ComfyUI Built-in Node Documentation - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-12-07T20:38:30.550402+00:00
+---
+
+# Wan-Kontextfenster - ComfyUI Built-in Node Documentation - ComfyUI
+
+> Source: https://docs.comfy.org/de/built-in-nodes/WanContextWindowsManual/
+
+Wan
+
+# Wan-Kontextfenster - ComfyUI Built-in Node Documentation
+
+Seite kopierenSeite kopieren
+
+Der Node WAN Context Windows (Manual) ermöglicht es Ihnen, Kontextfenster für Videomodelle im Wan-Stil manuell zu konfigurieren.
+
+Seite kopierenSeite kopieren
+
+Der Node WAN Context Windows (Manual) ermöglicht es Ihnen, Kontextfenster für Videomodelle im Wan-Stil manuell zu konfigurieren. Er wendet diese Einstellungen während des Samplings an und gibt Ihnen Kontrolle über die Fensterlänge, die Überlappung, die Zeitplanung und die Fusionsmethode, die verwendet werden, während das Modell das Video verarbeitet. Kontextlänge und Überlappung werden in echten Frames angegeben und intern für die 2D-Verarbeitung des Modells umgerechnet.
+
+## Eingaben
+
+Parameter| Beschreibung| Datentyp| Erforderlich| Bereich  
+---|---|---|---|---  
+`Modell`| Das Modell, auf das die Kontextfenster während des Samplings angewendet werden.| MODEL| Ja| -  
+`Kontextlänge`| Die Länge des Kontextfensters in echten Frames. Muss 4*n + 1 sein (Standard: 81).| INT| Ja| 1 bis 16384 (MAX_RESOLUTION), Schritt 4  
+`Kontextüberlappung`| Die Überlappung des Kontextfensters in echten Frames (Standard: 30).| INT| Ja| 0 oder höher  
+`Kontextzeitplan`| Schrittabhängiger Zeitplanungsalgorithmus für Kontextfenster (Standard: “uniform_standard”).| COMBO| Ja| `"static_standard"`  
+`"uniform_standard"`  
+`"uniform_looped"`  
+`"batched"`  
+`Kontextschrittweite`| Die Schrittweite des Kontextfensters; gilt nur für uniforme Zeitpläne (Standard: 1).| INT| Ja| 1 oder höher  
+`Geschlossene Schleife`| Ob die Kontextfenster-Schleife geschlossen werden soll; gilt nur für Schleifen-Zeitpläne (Standard: False).| BOOLEAN| Ja| -  
+`Fusionsmethode`| Die Methode zum Fusionieren der Kontextfenster (Standard: “pyramid”).| COMBO| Ja| `"pyramid"`  
+`"gaussian"`  
+`"average"`  
+`"overlap"`  
+`freenoise`| Ob FreeNoise-Rauschmischung angewendet werden soll; verbessert die Fensterüberblendung (Standard: True).| BOOLEAN| Ja| -  
+`retain_first_frame`| Das erste I2V-Frame in jedem Kontextfenster beibehalten (kann helfen, die anfängliche Referenz beizubehalten) (Standard: False).| BOOLEAN| Ja| -  
+`split_conds_to_windows`| Ob mehrere Conditionings (erstellt durch ConditionCombine) basierend auf dem Region-Index auf die einzelnen Fenster aufgeteilt werden sollen (Standard: False).| BOOLEAN| Ja| -  
+  
+**Hinweis:** `context_stride` wirkt sich nur auf uniforme Zeitpläne aus, und `closed_loop` gilt nur für Schleifen-Zeitpläne. Kontextlänge und Überlappung werden in echten Frames angegeben und während der Verarbeitung automatisch umgerechnet und auf gültige Mindestwerte begrenzt (`context_length` wird zu ((length - 1) / 4) + 1, `context_overlap` wird zu overlap / 4). `context_length` muss die Form 4*n + 1 haben. `retain_first_frame` ist für die Verwendung mit Image-to-Video gedacht. `split_conds_to_windows` erwartet mehrere Conditionings, die durch den Node ConditionCombine erstellt wurden. Der Parameter `fuse_method` enthält neben “pyramid” noch mehrere Optionen.
+
+## Ausgaben
+
+Ausgabename| Beschreibung| Datentyp  
+---|---|---  
+`model`| Das Modell mit der angewendeten Kontextfenster-Konfiguration.| MODEL  
+  
+> Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/WanContextWindowsManual/de.md)
+
+* * *
+
+**Source fingerprint (SHA-256):** `cf4927371e9d4b509f2e6e5319cd6109e3ef36da6b3faee278bcf8c906672857`
+
+War diese Seite hilfreich?
+
+JaNein
+
+[Änderungen vorschlagen](https://github.com/comfy-org/docs/edit/main/de/built-in-nodes/WanContextWindowsManual.mdx)[Problem melden](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/de/built-in-nodes/WanContextWindowsManual)
+
+[TomePatchModel](https://docs.comfy.org/de/built-in-nodes/TomePatchModel)[Wan Uni3C ControlNet anwenden](https://docs.comfy.org/de/built-in-nodes/WanUni3CControlnetApply)

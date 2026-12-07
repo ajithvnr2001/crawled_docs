@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/registry/api-reference/registry/create-a-new-publisher/
 title: Create a new publisher - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T16:11:28.303001+00:00
+fetched_at: 2026-12-07T20:38:47.420044+00:00
 ---
 
 # Create a new publisher - ComfyUI

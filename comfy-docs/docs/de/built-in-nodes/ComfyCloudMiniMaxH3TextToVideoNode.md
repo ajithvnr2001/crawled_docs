@@ -1,0 +1,60 @@
+---
+url: https://docs.comfy.org/de/built-in-nodes/ComfyCloudMiniMaxH3TextToVideoNode/
+title: Comfy Cloud MiniMax H3 Text zu Video [BETA] - ComfyUI Built-in Node Documentation - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-12-07T20:37:08.132040+00:00
+---
+
+# Comfy Cloud MiniMax H3 Text zu Video [BETA] - ComfyUI Built-in Node Documentation - ComfyUI
+
+> Source: https://docs.comfy.org/de/built-in-nodes/ComfyCloudMiniMaxH3TextToVideoNode/
+
+Advanced
+
+# Comfy Cloud MiniMax H3 Text zu Video [BETA] - ComfyUI Built-in Node Documentation
+
+Seite kopierenSeite kopieren
+
+Führt den MiniMax H3 Text-zu-Video-Workflow auf einer Comfy Cloud GPU aus und gibt ein Video mit passender Tonspur zurück.
+
+Seite kopierenSeite kopieren
+
+Führt den MiniMax H3 Text-zu-Video-Workflow auf einer Comfy Cloud GPU aus und gibt ein Video mit passender Tonspur zurück. Bild und Audio entstehen im selben Durchlauf, anstatt nachträglich synchronisiert zu werden. Dies ist ein Beta-Node und wird pro GPU-Sekunde abgerechnet.
+
+## Eingaben
+
+Parameter| Beschreibung| Datentyp| Erforderlich| Bereich  
+---|---|---|---|---  
+`Prompt`| Die Textbeschreibung des Videos, einschließlich der Geräusche, die die Aufnahme enthalten soll. Führende und nachfolgende Leerzeichen werden vor der Übermittlung entfernt.| STRING| Ja| 1 bis 4096 Zeichen  
+`Seed`| Zufälliger Seed, der das generierte Ergebnis steuert (Standard: 42).| INT| Ja| 0 bis 18446744073709551615  
+`Seitenverhältnis`| Seitenverhältnis des generierten Videos (Standard: `"16:9"`).| COMBO| Ja| `"1:1"`  
+`"3:4"`  
+`"2:3"`  
+`"3:2"`  
+`"4:3"`  
+`"16:9"`  
+`"9:16"`  
+`"21:9"`  
+`Auflösung`| Budget für die Bildgröße (Standard: `"480p"`). 720p kostet etwa doppelt so viele GPU-Sekunden wie 480p.| COMBO| Ja| `"480p"`  
+`"720p"`  
+`Dauer in Sekunden`| Länge in Sekunden (Standard: 5). Die Pipeline quantisiert in 17-Frame-Schritten bei 24 fps, sodass der Clip innerhalb von etwa zwei Dritteln einer Sekunde um diesen Wert liegt.| INT| Ja| 5 bis 15  
+  
+## Ausgaben
+
+Ausgabenname| Beschreibung| Datentyp  
+---|---|---  
+`VIDEO`| Das generierte Video mit seiner Tonspur.| VIDEO  
+  
+> Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ComfyCloudMiniMaxH3TextToVideoNode/de.md)
+
+* * *
+
+**Source fingerprint (SHA-256):** `bd1cbc80baa3b77ba48b529119495052252570b949676742b4c77cfe86b70ee2`
+
+War diese Seite hilfreich?
+
+JaNein
+
+[Änderungen vorschlagen](https://github.com/comfy-org/docs/edit/main/de/built-in-nodes/ComfyCloudMiniMaxH3TextToVideoNode.mdx)[Problem melden](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/de/built-in-nodes/ComfyCloudMiniMaxH3TextToVideoNode)
+
+[Comfy Cloud MiniMax H3 Bild zu Video [BETA]](https://docs.comfy.org/de/built-in-nodes/ComfyCloudMiniMaxH3ImageToVideoNode)[Comfy Cloud MiniMax Music 3 Text zu Audio [BETA]](https://docs.comfy.org/de/built-in-nodes/ComfyCloudMiniMaxMusic3TextToAudioNode)

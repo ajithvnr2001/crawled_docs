@@ -1,0 +1,52 @@
+---
+url: https://docs.comfy.org/de/built-in-nodes/GeminiImageNode/
+title: Nano Banana (Google Gemini Image) - ComfyUI Built-in Node Documentation - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-12-07T20:37:21.932366+00:00
+---
+
+# Nano Banana (Google Gemini Image) - ComfyUI Built-in Node Documentation - ComfyUI
+
+> Source: https://docs.comfy.org/de/built-in-nodes/GeminiImageNode/
+
+Gemini
+
+# Nano Banana (Google Gemini Image) - ComfyUI Built-in Node Documentation
+
+Seite kopierenSeite kopieren
+
+Der GeminiImage-Node erzeugt Text- und Bildantworten von den Gemini-KI-Modellen von Google.
+
+Seite kopierenSeite kopieren
+
+Der GeminiImage-Node erzeugt Text- und Bildantworten von den Gemini-KI-Modellen von Google. Er ermöglicht die Bereitstellung multimodaler Eingaben, einschließlich Text-Prompts, Bildern und Dateien, um kohärente Text- und Bildausgaben zu erzeugen. Der Node übernimmt die gesamte API-Kommunikation und das Antwortparsing mit den neuesten Gemini-Modellen.
+
+## Eingaben
+
+Parameter| Beschreibung| Datentyp| Eingabetyp| Standard| Bereich  
+---|---|---|---|---|---  
+`prompt`| Text-Prompt für die Generierung| STRING| erforderlich| ""| -  
+`model`| Das Gemini-Modell, das zur Generierung von Antworten verwendet wird| COMBO| erforderlich| gemini_2_5_flash_image_preview| Verfügbare Gemini-Modelle  
+Optionen extrahiert aus dem GeminiImageModel-Enum  
+`seed`| Wenn der Seed auf einen bestimmten Wert festgelegt wird, unternimmt das Modell größte Anstrengungen, um bei wiederholten Anfragen dieselbe Antwort zu liefern. Deterministische Ausgabe ist nicht garantiert. Außerdem können Änderungen am Modell oder an Parametereinstellungen wie der Temperatur selbst bei Verwendung desselben Seed-Werts Variationen in der Antwort verursachen. Standardmäßig wird ein zufälliger Seed-Wert verwendet| INT| erforderlich| 42| 0 bis 18446744073709551615  
+`images`| Optionale(s) Bild(er), die als Kontext für das Modell verwendet werden. Um mehrere Bilder einzubinden, können Sie den Node Batch Images verwenden| IMAGE| optional| None| -  
+`files`| Optionale Datei(en), die als Kontext für das Modell verwendet werden. Akzeptiert Eingaben vom Node Gemini Generate Content Input Files| GEMINI_INPUT_FILES| optional| None| -  
+  
+_Hinweis: Der Node enthält verborgene Parameter (`auth_token`, `comfy_api_key`, `unique_id`), die automatisch vom System verarbeitet werden und keine Benutzereingabe erfordern._
+
+## Ausgaben
+
+Ausgabename| Beschreibung| Datentyp  
+---|---|---  
+`IMAGE`| Die vom Gemini-Modell generierte Bildantwort| IMAGE  
+`STRING`| Die vom Gemini-Modell generierte Textantwort| STRING  
+  
+> Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiImageNode/de.md)
+
+War diese Seite hilfreich?
+
+JaNein
+
+[Änderungen vorschlagen](https://github.com/comfy-org/docs/edit/main/de/built-in-nodes/GeminiImageNode.mdx)[Problem melden](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/de/built-in-nodes/GeminiImageNode)
+
+[Nano Banana Pro (Google Gemini Image)](https://docs.comfy.org/de/built-in-nodes/GeminiImage2Node)[Nano Banana 2](https://docs.comfy.org/de/built-in-nodes/GeminiNanoBanana2)

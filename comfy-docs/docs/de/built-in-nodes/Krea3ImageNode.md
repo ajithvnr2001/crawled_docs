@@ -1,0 +1,80 @@
+---
+url: https://docs.comfy.org/de/built-in-nodes/Krea3ImageNode/
+title: Krea 3 Bild - ComfyUI Built-in Node Documentation - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-12-07T20:37:35.629859+00:00
+---
+
+# Krea 3 Bild - ComfyUI Built-in Node Documentation - ComfyUI
+
+> Source: https://docs.comfy.org/de/built-in-nodes/Krea3ImageNode/
+
+Krea
+
+# Krea 3 Bild - ComfyUI Built-in Node Documentation
+
+Seite kopierenSeite kopieren
+
+Krea 3 Image bearbeitet Bilder mit Krea 3 oder generiert ein neues Bild aus einem Text-Prompt, wenn kein Bild verbunden ist.
+
+Seite kopierenSeite kopieren
+
+Krea 3 Image bearbeitet Bilder mit Krea 3 oder generiert ein neues Bild aus einem Text-Prompt, wenn kein Bild verbunden ist. Verbinden Sie bis zu 8 Bilder und beschreiben Sie, was geändert werden soll und was erhalten bleiben soll, wobei Sie im Prompt als @Image1, @Image2 usw. auf sie verweisen. Das Seitenverhältnis und die Auflösung legen die Ausgabegröße fest, und der Denkmodus opfert Geschwindigkeit für einen detaillierteren Plan.
+
+## Eingaben
+
+### Gemeinsame Eingaben
+
+Parameter| Beschreibung| Datentyp| Erforderlich| Bereich  
+---|---|---|---|---  
+`Modell`| Das zu verwendende Krea 3-Modell. Die Auswahl eines Modells zeigt die Parameter an, die es akzeptiert.| DYNAMIC_COMBO| Ja| `"Krea 3"`  
+  
+### Krea 3 Eingaben
+
+Diese Eingaben erscheinen, wenn `model` auf `Krea 3` gesetzt ist.
+
+Parameter| Beschreibung| Datentyp| Erforderlich| Bereich  
+---|---|---|---|---  
+`model.images`| Die zu bearbeitenden Bilder, nummeriert in Verbindungsreihenfolge. Jedes verbundene Bild zählt zum Limit von 8. Leer lassen, um nur aus Text zu generieren.| IMAGE| Nein| 0 bis 8 Bilder  
+`Prompt`| Was geändert werden soll und was erhalten bleiben soll. Verweisen Sie auf die Bilder als `@Image1`, `@Image2` usw. oder als Bild 1, Bild 2, … Der Prompt darf nicht leer sein.| STRING| Ja| -  
+`Seitenverhältnis`| Das Seitenverhältnis des Ergebnisses. `"auto"` folgt dem ersten Bild oder dem Prompt, wenn kein Bild verbunden ist. (Standard: `"auto"`)| COMBO| Ja| `"auto"`  
+`"1:1"`  
+`"4:5"`  
+`"3:4"`  
+`"2:3"`  
+`"9:16"`  
+`"5:4"`  
+`"4:3"`  
+`"3:2"`  
+`"16:9"`  
+`"21:9"`  
+`Auflösung`| Die Ausgabeauflösung. `"2K"` dauert länger und erzeugt ein größeres Bild als `"1K"`. (Standard: `"2K"`)| COMBO| Ja| `"1K"`  
+`"2K"`  
+`Denkmodus`| Wie viel Arbeit Krea 3 in die Planung der Bearbeitung investiert. `"fast"` wird empfohlen, während `"high"` komplexe Bearbeitungen detaillierter plant und länger dauert. `"ultra"` erzeugt mehrere Kandidaten und liefert den besten; es braucht mindestens ein Bild, gibt immer 2K aus und unterstützt `precise_edit` nicht. (Standard: `"fast"`)| COMBO| Ja| `"fast"`  
+`"high"`  
+`"ultra"`  
+`Präzise Bearbeitung`| Alles außerhalb des bearbeiteten Bereichs unverändert lassen. Erfordert mindestens ein verbundenes Bild. (Standard: False)| BOOLEAN| Ja| false  
+true  
+`Seed`| Der Seed für die Anfrage (Standard: 42). Krea schreibt den Prompt vor der Generierung um, daher führt derselbe Seed nicht zum selben Bild.| INT| Ja| 0 bis 2147483647  
+  
+Eine Referenz wie `@Image3` wird nur akzeptiert, wenn mindestens drei Bilder verbunden sind, andernfalls löst der Node einen Fehler aus. Referenzbilder werden hochgeladen, bevor die Anfrage gesendet wird.
+
+## Ausgaben
+
+Ausgabename| Beschreibung| Datentyp  
+---|---|---  
+`image`| Das generierte oder bearbeitete Bild.| IMAGE  
+  
+> Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Krea3ImageNode/de.md)
+
+* * *
+
+**Source fingerprint (SHA-256):** `9e8d036f1ebca81b85e6ef42a015e7e2925bf467fa32e82180ee1b76dcc91c0b`
+
+War diese Seite hilfreich?
+
+JaNein
+
+[Änderungen vorschlagen](https://github.com/comfy-org/docs/edit/main/de/built-in-nodes/Krea3ImageNode.mdx)[Problem melden](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/de/built-in-nodes/Krea3ImageNode)
+
+[Krea 2 Stilreferenz](https://docs.comfy.org/de/built-in-nodes/Krea2StyleReferenceNode)[Luma UNI-1 Image Edit](https://docs.comfy.org/de/built-in-nodes/LumaImageEditNode2)
