@@ -2,14 +2,14 @@
 url: https://docs.copilotkit.ai/langgraph-python/agent-app-context/
 title: Agent App Context
 method: scrapling+scrapegraph
-fetched_at: 2026-11-29T11:46:16.891473+00:00
+fetched_at: 2026-12-07T13:02:31.775531+00:00
 ---
 
 # Agent App Context
 
 > Source: https://docs.copilotkit.ai/langgraph-python/agent-app-context/
 
-LangGraph (Python)
+LangChain (Python)
 
 # Agent App Context
 
@@ -17,7 +17,7 @@ Share app specific context with your agent.
 
 Copy MarkdownOpen
 
-Your agent can answer only about data it can see. The signed-in user and the rows on screen live in your React app. Register them with `useAgentContext`, and CopilotKit sends them to your LangGraph agent on every run.
+Your agent can answer only about data it can see. The signed-in user and the rows on screen live in your React app. Register them with `useAgentContext`, and CopilotKit sends them to your LangChain agent on every run.
 
 ## ImplementationCopy Anchor Link
 
@@ -35,7 +35,7 @@ I'm using a custom graph, where I define the nodes and edges myself.
 
 Prebuilt agent
 
-I'm using a prebuilt agent like "create_agent" by LangGraph
+I'm using a prebuilt agent like "create_agent" by LangChain
 
 ### Add the data to the CopilotCopy Anchor Link
 

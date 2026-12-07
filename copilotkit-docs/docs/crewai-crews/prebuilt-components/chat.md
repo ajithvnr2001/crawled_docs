@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/crewai-crews/prebuilt-components/chat/
 title: CopilotChat
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T13:19:39.095510+00:00
+fetched_at: 2026-12-07T13:02:06.961433+00:00
 ---
 
 # CopilotChat

@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/google-antigravity/prebuilt-components/chat/
 title: CopilotChat
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T13:19:36.141206+00:00
+fetched_at: 2026-12-07T13:01:52.187727+00:00
 ---
 
 # CopilotChat

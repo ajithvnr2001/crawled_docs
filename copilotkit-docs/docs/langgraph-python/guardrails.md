@@ -2,14 +2,14 @@
 url: https://docs.copilotkit.ai/langgraph-python/guardrails/
 title: Guardrails & DLP
 method: scrapling+scrapegraph
-fetched_at: 2026-11-29T11:46:16.433991+00:00
+fetched_at: 2026-12-07T13:02:31.567430+00:00
 ---
 
 # Guardrails & DLP
 
 > Source: https://docs.copilotkit.ai/langgraph-python/guardrails/
 
-LangGraph (Python)
+LangChain (Python)
 
 # Guardrails & DLP
 
@@ -17,7 +17,7 @@ Screen agent input and output with LangChain middleware (PII redaction, prompt-i
 
 Copy MarkdownOpen
 
-Anything a user types reaches your model, and anything the model produces reaches your user. In LangGraph, you screen both with middleware. `AgentMiddleware` has hooks around the agent, the model call, and each tool call. `CopilotKitMiddleware` is also a middleware, so your checks sit next to it in the same list.
+Anything a user types reaches your model, and anything the model produces reaches your user. In LangChain, you screen both with middleware. `AgentMiddleware` has hooks around the agent, the model call, and each tool call. `CopilotKitMiddleware` is also a middleware, so your checks sit next to it in the same list.
 
 ## Where the hooks sitCopy Anchor Link
 

@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/strands/
 title: AWS Strands
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T11:35:20.224217+00:00
+fetched_at: 2026-12-07T13:02:32.432658+00:00
 ---
 
 # AWS Strands

@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/google-antigravity/prebuilt-components/sidebar/
 title: CopilotSidebar
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T13:19:36.314395+00:00
+fetched_at: 2026-12-07T13:01:51.691302+00:00
 ---
 
 # CopilotSidebar

@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/claude-sdk-typescript/prebuilt-components/chat/
 title: CopilotChat
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T13:19:50.489789+00:00
+fetched_at: 2026-12-07T13:02:16.179350+00:00
 ---
 
 # CopilotChat

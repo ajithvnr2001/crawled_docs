@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/pydantic-ai/
 title: Introduction
 method: scrapling+scrapegraph
-fetched_at: 2026-11-29T11:45:56.030832+00:00
+fetched_at: 2026-12-07T13:02:27.567410+00:00
 ---
 
 # Introduction

@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/ms-agent-dotnet/
 title: Introduction
 method: scrapling+scrapegraph
-fetched_at: 2026-11-29T11:46:06.278001+00:00
+fetched_at: 2026-12-07T13:02:29.252048+00:00
 ---
 
 # Introduction

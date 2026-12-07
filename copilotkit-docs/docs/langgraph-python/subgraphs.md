@@ -2,14 +2,14 @@
 url: https://docs.copilotkit.ai/langgraph-python/subgraphs/
 title: Subgraphs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-29T11:46:14.917868+00:00
+fetched_at: 2026-12-07T13:02:30.970091+00:00
 ---
 
 # Subgraphs
 
 > Source: https://docs.copilotkit.ai/langgraph-python/subgraphs/
 
-LangGraph (Python)
+LangChain (Python)
 
 # Subgraphs
 

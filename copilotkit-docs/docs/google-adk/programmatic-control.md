@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/google-adk/programmatic-control/
 title: Programmatic Control
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T13:19:37.685936+00:00
+fetched_at: 2026-12-07T13:01:54.497129+00:00
 ---
 
 # Programmatic Control

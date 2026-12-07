@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/server-tools/
 title: Server Tools
 method: scrapling+scrapegraph
-fetched_at: 2026-11-29T11:45:54.566946+00:00
+fetched_at: 2026-12-07T13:02:32.856032+00:00
 ---
 
 # Server Tools

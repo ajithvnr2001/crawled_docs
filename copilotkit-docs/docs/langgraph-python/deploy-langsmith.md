@@ -1,19 +1,19 @@
 ---
 url: https://docs.copilotkit.ai/langgraph-python/deploy-langsmith/
-title: LangSmith Platform
+title: LangSmith Deployment
 method: scrapling+scrapegraph
-fetched_at: 2026-11-29T11:46:16.816304+00:00
+fetched_at: 2026-12-07T13:02:31.376090+00:00
 ---
 
-# LangSmith Platform
+# LangSmith Deployment
 
 > Source: https://docs.copilotkit.ai/langgraph-python/deploy-langsmith/
 
-LangGraph (Python)
+LangChain (Python)
 
-# LangSmith Platform
+# LangSmith Deployment
 
-Deploy your LangGraph agent to the LangSmith Platform and connect it to CopilotKit.
+Deploy your LangChain agent to LangSmith Deployment and connect it to CopilotKit.
 
 Copy MarkdownOpen
 

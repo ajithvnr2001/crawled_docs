@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/pydantic-ai/quickstart/
 title: Quickstart
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T12:11:34.356497+00:00
+fetched_at: 2026-12-07T13:02:27.504413+00:00
 ---
 
 # Quickstart

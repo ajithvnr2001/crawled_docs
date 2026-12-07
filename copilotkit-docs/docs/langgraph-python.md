@@ -1,19 +1,19 @@
 ---
 url: https://docs.copilotkit.ai/langgraph-python/
-title: LangGraph
+title: LangChain
 method: scrapling+scrapegraph
-fetched_at: 2026-11-29T11:46:17.311962+00:00
+fetched_at: 2026-12-07T13:02:31.697348+00:00
 ---
 
-# LangGraph
+# LangChain
 
 > Source: https://docs.copilotkit.ai/langgraph-python/
 
-![](https://docs.copilotkit.ai/logos/frameworks/langgraph.png)CopilotKit + LangGraph
+![](https://docs.copilotkit.ai/logos/frameworks/langgraph.png)CopilotKit + LangChain
 
-# Bring your LangGraph agentsinto any app
+# Bring your LangChain agentsinto any app
 
-CopilotKit is an open-source framework that connects your app to LangGraph agents. Give your agents chat, generative UI, human-in-the-loop, AG-UI Streams, Automatic Learning and more.
+CopilotKit is an open-source framework that connects your app to LangChain agents. Give your agents chat, generative UI, human-in-the-loop, AG-UI Streams, Automatic Learning and more.
 
 [Quickstart](https://docs.copilotkit.ai/langgraph-python/quickstart)
 
@@ -25,9 +25,9 @@ Waking up the demo
 
 Talk to your agent in a ready-made chat interface. [Open in the showcase](https://showcase.copilotkit.ai/react/langgraph-python/agentic-chat)
 
-LangGraph and CopilotKit running together, in the React frontend. Every demo below is the same integration with one capability turned on.
+LangChain and CopilotKit running together, in the React frontend. Every demo below is the same integration with one capability turned on.
 
-## Build with LangGraph
+## Build with LangChain
 
 LangGraph gives you the graph: nodes, edges, one state object, and interrupts that stop a run mid-node. What it does not give you is the surface. Somewhere for the conversation to happen, a way to show the run while it is running, and a moment for a person to step in. Each capability below builds on something your graph already does.
 
@@ -49,11 +49,11 @@ Your graph carries one state object from node to node. CopilotKit mirrors it int
 
 [Read the docs](https://docs.copilotkit.ai/langgraph-python/shared-state)
 
-Chat surfaces, headless UI, frontend tools and subagent flows work with LangGraph too. [And more](https://docs.copilotkit.ai/langgraph-python/build-with-agents)
+Chat surfaces, headless UI, frontend tools and subagent flows work with LangChain too. [And more](https://docs.copilotkit.ai/langgraph-python/build-with-agents)
 
 ## Start building
 
-Scaffold a new app with the CLI, or follow the quickstart to connect the LangGraph agent you already run.
+Scaffold a new app with the CLI, or follow the quickstart to connect the LangChain agent you already run.
 
 Copy Text
     
@@ -64,7 +64,7 @@ Copy Text
 
 ## Connect your agent
 
-Your graph stays where it runs today: LangGraph Platform, LangSmith, or your own FastAPI service. CopilotKit reaches it over AG-UI, so nothing inside the graph changes.
+Your graph stays where it runs today: LangSmith Deployment (formerly LangGraph Platform) or your own FastAPI service. CopilotKit reaches it over AG-UI, so nothing inside the graph changes.
 
 app/api/copilotkit/[[...slug]]/route.ts
 
@@ -98,11 +98,11 @@ Copy Text
 
 ## Already have LangGraph conversations?Copy Anchor Link
 
-When you add a user-facing app to an existing LangGraph agent, your users may need to open and continue conversations they already started. [CopilotKit Intelligence](https://docs.copilotkit.ai/langgraph-python/intelligence/overview) can import supported LangGraph history as threads so your app does not start with an empty thread list.
+When you add a user-facing app to an existing LangChain agent, your users may need to open and continue conversations they already started. [CopilotKit Intelligence](https://docs.copilotkit.ai/langgraph-python/intelligence/overview) can import supported LangGraph history as threads so your app does not start with an empty thread list.
 
-The importer reads LangGraph Server, LangGraph Platform, or LangSmith Deployment thread and run APIs. For a FastAPI app with a durable checkpointer, export the threads first, then import the file. It does not import standalone LangChain message stores or LangSmith traces.
+The importer reads LangGraph Server or LangSmith Deployment (formerly LangGraph Platform) thread and run APIs. For a FastAPI app with a durable checkpointer, export the threads first, then import the file. It does not import standalone LangChain message stores or LangSmith traces.
 
-Import the history once. After that, runs that go through CopilotKit sync to Intelligence. LangGraph also keeps saving them, if your durable checkpointer or Platform deployment stays configured. This is not a continuous mirror of runs made outside CopilotKit.
+Import the history once. After that, runs that go through CopilotKit sync to Intelligence. LangGraph also keeps saving them, if your durable checkpointer or LangSmith Deployment stays configured. This is not a continuous mirror of runs made outside CopilotKit.
 
 [Import and synchronize LangGraph threads](https://docs.copilotkit.ai/langgraph-python/threads-import) for source setup, agent mapping, and thread continuity.
 

@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/intelligence/trajectories-quickstart/
 title: Quickstart
 method: scrapling+scrapegraph
-fetched_at: 2026-11-29T11:46:19.350591+00:00
+fetched_at: 2026-12-07T13:01:51.967382+00:00
 ---
 
 # Quickstart

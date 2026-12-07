@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/claude-sdk-python/programmatic-control/
 title: Programmatic Control
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T13:19:51.581682+00:00
+fetched_at: 2026-12-07T13:02:19.857924+00:00
 ---
 
 # Programmatic Control

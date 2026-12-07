@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/mastra/
 title: Introduction
 method: scrapling+scrapegraph
-fetched_at: 2026-11-29T11:46:10.531292+00:00
+fetched_at: 2026-12-07T13:02:29.626867+00:00
 ---
 
 # Introduction

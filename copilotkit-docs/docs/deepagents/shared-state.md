@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/deepagents/shared-state/
 title: Shared State
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T12:11:26.566299+00:00
+fetched_at: 2026-12-07T13:01:55.013419+00:00
 ---
 
 # Shared State
@@ -19,7 +19,7 @@ Copy MarkdownOpen
 
 Not available for Langchain DeepAgents yet
 
-The code on this page comes from the showcase's `shared-state-read-write` demo, and Langchain DeepAgents doesn't have it yet. See this page for [CopilotKit's Built-in Agent](https://docs.copilotkit.ai/shared-state), [LangGraph (Python)](https://docs.copilotkit.ai/langgraph-python/shared-state), [LangGraph (TypeScript)](https://docs.copilotkit.ai/langgraph-typescript/shared-state).
+The code on this page comes from the showcase's `shared-state-read-write` demo, and Langchain DeepAgents doesn't have it yet. See this page for [CopilotKit's Built-in Agent](https://docs.copilotkit.ai/shared-state), [LangChain (Python)](https://docs.copilotkit.ai/langgraph-python/shared-state), [LangChain (JavaScript)](https://docs.copilotkit.ai/langgraph-typescript/shared-state).
 
 ## What is shared state?Copy Anchor Link
 

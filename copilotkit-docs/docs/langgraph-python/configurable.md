@@ -2,14 +2,14 @@
 url: https://docs.copilotkit.ai/langgraph-python/configurable/
 title: Configurable
 method: scrapling+scrapegraph
-fetched_at: 2026-11-29T11:46:16.586022+00:00
+fetched_at: 2026-12-07T13:02:31.189204+00:00
 ---
 
 # Configurable
 
 > Source: https://docs.copilotkit.ai/langgraph-python/configurable/
 
-LangGraph (Python)
+LangChain (Python)
 
 # Configurable
 
@@ -39,7 +39,7 @@ In React, publish the values with [`useAgentContext`](https://docs.copilotkit.ai
 
 ## AuthenticationCopy Anchor Link
 
-Authentication belongs in request headers, not graph state or forwarded properties (`forwardedProps`). The [Authentication guide](https://docs.copilotkit.ai/langgraph-python/auth) covers both LangGraph Platform and self-hosted AG-UI endpoints. In both cases, validate the current request before the graph runs and inject only a resolved user or tenant identifier.
+Authentication belongs in request headers, not graph state or forwarded properties (`forwardedProps`). The [Authentication guide](https://docs.copilotkit.ai/langgraph-python/auth) covers both LangSmith Deployment and self-hosted AG-UI endpoints. In both cases, validate the current request before the graph runs and inject only a resolved user or tenant identifier.
 
 ## Trusted graph execution settingsCopy Anchor Link
 

@@ -2,14 +2,14 @@
 url: https://docs.copilotkit.ai/langgraph-python/threads-import/
 title: Add AG-UI Streams to LangGraph Threads
 method: scrapling+scrapegraph
-fetched_at: 2026-11-29T11:46:14.148502+00:00
+fetched_at: 2026-12-07T13:02:31.271046+00:00
 ---
 
 # Add AG-UI Streams to LangGraph Threads
 
 > Source: https://docs.copilotkit.ai/langgraph-python/threads-import/
 
-LangGraph (Python)/AG-UI Streams
+LangChain (Python)/AG-UI Streams
 
 # Add AG-UI Streams to LangGraph Threads
 
@@ -19,9 +19,9 @@ Copy MarkdownOpen
 
 ## Add Intelligence to your existing appCopy Anchor Link
 
-Give users reconnection, catch-up, and delivery across devices around your LangGraph agent. Follow the [Intelligence quickstart](https://docs.copilotkit.ai/langgraph-python/intelligence/quickstart) to connect your existing CopilotKit app and Runtime, then verify that a new conversation is saved. This enables AG-UI streams for runs through CopilotKit; no historical import is required.
+Give users reconnection, catch-up, and delivery across devices around your LangChain agent. Follow the [Intelligence quickstart](https://docs.copilotkit.ai/langgraph-python/intelligence/quickstart) to connect your existing CopilotKit app and Runtime, then verify that a new conversation is saved. This enables AG-UI streams for runs through CopilotKit; no historical import is required.
 
-Keep your LangGraph agent and its durable storage connected so you can continue the same conversations after importing them. See [how streams work with framework storage](https://docs.copilotkit.ai/langgraph-python/intelligence/threads-explained#how-threads-work-with-framework-storage).
+Keep your LangChain agent and its durable storage connected so you can continue the same conversations after importing them. See [how streams work with framework storage](https://docs.copilotkit.ai/langgraph-python/intelligence/threads-explained#how-threads-work-with-framework-storage).
 
 ## Include earlier conversations (optional)Copy Anchor Link
 
@@ -57,7 +57,7 @@ The command updates the project selected for the current directory and writes it
 
 ## Configure the sourceCopy Anchor Link
 
-Choose the same setup you use in the [LangGraph quickstart](https://docs.copilotkit.ai/langgraph-python/quickstart): **LangSmith** for Python or TypeScript agents using LangGraph Server, or **FastAPI** for a Python agent running in your own FastAPI app.
+Choose the same setup you use in the [LangChain quickstart](https://docs.copilotkit.ai/langgraph-python/quickstart): **LangSmith** for Python or TypeScript agents using LangGraph Server, or **FastAPI** for a Python agent running in your own FastAPI app.
 
 LangSmithFastAPI
 
@@ -71,7 +71,7 @@ Copy Text
     export LANGGRAPH_API_URL="https://your-langgraph-deployment"
     export LANGGRAPH_API_KEY="..."
 
-`LANGSMITH_API_KEY` or `LANGCHAIN_API_KEY` can be used instead when that is how your deployment authenticates. If your LangGraph Cloud workspace requires a tenant header, set `LANGGRAPH_TENANT_ID` or `LANGSMITH_TENANT_ID`.
+`LANGSMITH_API_KEY` or `LANGCHAIN_API_KEY` can be used instead when that is how your deployment authenticates. If your LangSmith Deployment (formerly LangGraph Platform) workspace requires a tenant header, set `LANGGRAPH_TENANT_ID` or `LANGSMITH_TENANT_ID`.
 
 The examples below assume each thread has a top-level `user_id` field in its LangGraph metadata. Its value must match the application user ID returned by your runtime's `identifyUser`. Use `--user-source metadata.user_id` to read that field. If every source thread belongs to one user, use `--user-source literal:user-123` with that user's actual ID.
 
@@ -155,14 +155,14 @@ Use `--replace` to refresh them; running or continued conversations are left unc
 
 Importing copies supported history; it does not establish ongoing database replication. Intelligence rename, archive, and delete operations affect only Intelligence records, leaving the native LangGraph thread records unchanged.
 
-Your app sends future conversations through CopilotKit to CopilotKit Intelligence. Keep the original LangGraph agent and its durable storage connected. To continue a conversation, open it from the Threads Drawer. Supported pending approvals and requests for input continue too.
+Your app sends future conversations through CopilotKit to CopilotKit Intelligence. Keep the original LangChain agent and its durable storage connected. To continue a conversation, open it from the Threads Drawer. Supported pending approvals and requests for input continue too.
 
   * **Threads Drawer:** already included in CLI-created starters. Use the [Threads Drawer guide](https://docs.copilotkit.ai/langgraph-python/prebuilt-components/copilot-threads-drawer) to customize its ready-made thread UI.
   * **Headless Threads:** use the [Headless Threads guide](https://docs.copilotkit.ai/langgraph-python/headless-threads) only when you need a custom UI. Select a thread with `useThreads`, store its `thread.id`, and pass that value to your chat component as `threadId`.
 
 
 
-If your backend maps CopilotKit thread IDs to LangGraph thread IDs, keep that mapping stable so a resumed CopilotKit thread reaches the expected LangGraph thread. LangGraph Platform thread IDs must be UUIDs, so persist a mapping rather than reusing the CopilotKit `threadId` when necessary.
+If your backend maps CopilotKit thread IDs to LangGraph thread IDs, keep that mapping stable so a resumed CopilotKit thread reaches the expected LangGraph thread. LangSmith Deployment thread IDs must be UUIDs, so persist a mapping rather than reusing the CopilotKit `threadId` when necessary.
 
 Open an imported conversation and send a follow-up to continue it.
 

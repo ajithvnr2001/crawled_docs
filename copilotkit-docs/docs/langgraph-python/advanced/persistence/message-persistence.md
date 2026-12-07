@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/langgraph-python/advanced/persistence/message-persistence/
 title: Message Persistence
 method: scrapling+scrapegraph
-fetched_at: 2026-11-29T11:46:17.248928+00:00
+fetched_at: 2026-12-07T13:02:31.634044+00:00
 ---
 
 # Message Persistence

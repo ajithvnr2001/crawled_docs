@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/mastra/threads-import/
 title: Add AG-UI Streams to Mastra Conversations
 method: scrapling+scrapegraph
-fetched_at: 2026-11-29T11:46:08.764406+00:00
+fetched_at: 2026-12-07T13:02:29.191630+00:00
 ---
 
 # Add AG-UI Streams to Mastra Conversations

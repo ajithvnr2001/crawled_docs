@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/langgraph-python/quickstart/
 title: Quickstart
 method: scrapling+scrapegraph
-fetched_at: 2026-11-29T11:46:14.847662+00:00
+fetched_at: 2026-12-07T13:02:31.126073+00:00
 ---
 
 # Quickstart
@@ -11,13 +11,13 @@ fetched_at: 2026-11-29T11:46:14.847662+00:00
 
 # Quickstart
 
-Turn your LangGraph agent into an agent-native application in 10 minutes.
+Turn your LangChain agent into an agent-native application in 10 minutes.
 
 Copy MarkdownOpen
 
 ## Start with your coding agentCopy Anchor Link
 
-Use this prompt to connect your LangGraph agent to CopilotKit and verify a working conversation. Your coding agent will follow this guide in your project, or you can work through the manual steps below.
+Use this prompt to connect your LangChain agent (built on LangGraph) to CopilotKit and verify a working conversation. Your coding agent will follow this guide in your project, or you can work through the manual steps below.
 
 Copy prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)View prompt
 
@@ -30,7 +30,7 @@ Before you begin, you'll need the following:
   * An OpenAI API key
   * Node.js 20+
   * Your favorite package manager
-  * (Optional) A LangSmith API key - only required if using an existing LangGraph agent
+  * (Optional) A LangSmith API key - only required if using an existing LangChain agent
 
 
 
@@ -46,7 +46,7 @@ You can also run Intelligence in Docker on your own machine. The CopilotKit CLI 
 
 ### Choose your starting pointCopy Anchor Link
 
-You can either start fresh with our starter template or integrate CopilotKit into your existing LangGraph agent.
+You can either start fresh with our starter template or integrate CopilotKit into your existing LangChain agent.
 
 Start from scratch
 
@@ -54,7 +54,7 @@ Get started quickly with our ready-to-go starter application.
 
 Use an existing agent
 
-I already have a LangGraph agent and want to add CopilotKit.
+I already have a LangChain agent and want to add CopilotKit.
 
 ### Run our CLICopy Anchor Link
 
@@ -67,7 +67,7 @@ The CLI walks you through:
 
   * **Project name**
   * **CopilotKit Intelligence** : persistent threads and the inspector. Choose **Yes** to scaffold a project pre-wired for the platform (the CLI walks you through sign-up, or you can [create an account](https://dashboard.operations.copilotkit.ai/?utm_source=docs&utm_medium=cta&utm_campaign=intelligence&utm_content=docs_cli_prompt) first), or **No** for a standard LangGraph setup.
-  * **Framework** : pick **LangGraph (Python)** or **LangGraph (JavaScript)**.
+  * **Framework** : pick **LangChain (Python)** or **LangChain (JavaScript)**.
 
 
 
@@ -200,7 +200,7 @@ More detail: [Inspector](https://docs.copilotkit.ai/langgraph-python/inspector).
 
 ## Deploying to AWS?Copy Anchor Link
 
-If you're planning to deploy your LangGraph agent to AWS Bedrock AgentCore, see the [AgentCore deploy guide](https://docs.copilotkit.ai/langgraph-python/deploy/agentcore).
+If you're planning to deploy your LangChain agent to AWS Bedrock AgentCore, see the [AgentCore deploy guide](https://docs.copilotkit.ai/langgraph-python/deploy/agentcore).
 
 ## What's next?Copy Anchor Link
 

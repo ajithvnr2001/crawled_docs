@@ -2,14 +2,14 @@
 url: https://docs.copilotkit.ai/langgraph-python/deploy-agentcore/
 title: AWS AgentCore
 method: scrapling+scrapegraph
-fetched_at: 2026-11-29T11:46:16.519051+00:00
+fetched_at: 2026-12-07T13:02:31.452082+00:00
 ---
 
 # AWS AgentCore
 
 > Source: https://docs.copilotkit.ai/langgraph-python/deploy-agentcore/
 
-LangGraph (Python)
+LangChain (Python)
 
 # AWS AgentCore
 
@@ -58,7 +58,7 @@ I've followed the AWS guide and have an AG-UI agent deployed on AgentCore Runtim
 
 ### Run the CLICopy Anchor Link
 
-LangGraph
+LangChain
 
 Copy Text
     
@@ -83,7 +83,7 @@ Copy Text
 
 One command deploys everything (CDK infrastructure, AgentCore Runtime, and the frontend):
 
-LangGraph
+LangChain
 
 Copy Text
     
@@ -151,4 +151,4 @@ How is this guide?
 
 GoodBad
 
-[Previous PageGuardrails & DLP](https://docs.copilotkit.ai/langgraph-python/guardrails)[Next PageLangSmith Platform](https://docs.copilotkit.ai/langgraph-python/deploy-langsmith)
+[Previous PageGuardrails & DLP](https://docs.copilotkit.ai/langgraph-python/guardrails)[Next PageLangSmith Deployment](https://docs.copilotkit.ai/langgraph-python/deploy-langsmith)

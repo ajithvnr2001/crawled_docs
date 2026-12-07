@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/google-antigravity/voice/
 title: Voice
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T12:11:25.848491+00:00
+fetched_at: 2026-12-07T13:01:52.320318+00:00
 ---
 
 # Voice

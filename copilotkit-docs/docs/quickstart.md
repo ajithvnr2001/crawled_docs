@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/quickstart/
 title: Quickstart
 method: scrapling+scrapegraph
-fetched_at: 2026-11-29T11:45:56.387507+00:00
+fetched_at: 2026-12-07T13:02:33.000698+00:00
 ---
 
 # Quickstart
@@ -95,7 +95,7 @@ Already have an agent? Do not use BuiltInAgent
 
 `BuiltInAgent` is CopilotKit's _own_ agent. It calls the model directly. Registering it as `default` means chat talks to it, not to any agent you already wrote. It replaces your agent rather than connecting to it.
 
-If you already have an agent, keep the frontend steps from this page. Take the runtime step from **your framework's** quickstart, for example [LangGraph (Python)](https://docs.copilotkit.ai/langgraph-python/quickstart). Pick yours from [the docs landing](https://docs.copilotkit.ai/).
+If you already have an agent, keep the frontend steps from this page. Take the runtime step from **your framework's** quickstart, for example [LangChain (Python)](https://docs.copilotkit.ai/langgraph-python/quickstart). Pick yours from [the docs landing](https://docs.copilotkit.ai/).
 
 app/api/copilotkit/[[...slug]]/route.ts
 
