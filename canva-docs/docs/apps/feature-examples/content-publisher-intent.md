@@ -2,7 +2,7 @@
 url: https://www.canva.dev/docs/apps/feature-examples/content-publisher-intent/
 title: Content publisher intent - Canva Developers SDK Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-10-21T13:55:45.372774+00:00
+fetched_at: 2026-12-07T23:21:56.124067+00:00
 ---
 
 # Content publisher intent - Canva Developers SDK Documentation
@@ -894,16 +894,16 @@ Copy
     
     const PreviewRenderer = ({ preview }: { preview: Preview }) => {
     
+      const intl = useIntl();
+    
+    
+    
+    
       if (preview.kind === "email") {
     
         return null;
     
       }
-    
-    
-    
-    
-      const intl = useIntl();
     
     
     

@@ -2,7 +2,7 @@
 url: https://www.canva.dev/docs/apps/feature-examples/multi-provider-authentication/
 title: Multi-provider authentication - Canva Developers SDK Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T18:27:11.388155+00:00
+fetched_at: 2026-12-07T23:21:55.804164+00:00
 ---
 
 # Multi-provider authentication - Canva Developers SDK Documentation
@@ -183,6 +183,15 @@ SETUP.mdSETUP.md
     
     
     
+    const getScope = (provider: typeof META_PROVIDER | typeof GOOGLE_PROVIDER) => {
+    
+      return provider === META_PROVIDER ? metaScope : googleScope;
+    
+    };
+    
+    
+    
+    
     type ProviderStatus = {
     
       accessTokenResponse: AccessTokenResponse | null | undefined;
@@ -261,125 +270,63 @@ SETUP.mdSETUP.md
     
     
     
-      useEffect(() => {
+      // These helpers are memoized so the callbacks below can list them as
     
-        // Check if users are already authenticated when the component mounts
+      // dependencies without being recreated on every render
     
-        retrieveAndSetToken(META_PROVIDER);
+      const getOauthClient = useCallback(
     
-        retrieveAndSetToken(GOOGLE_PROVIDER);
+        (provider: typeof META_PROVIDER | typeof GOOGLE_PROVIDER) => {
     
-      }, [metaOauth, googleOauth]);
+          return provider === META_PROVIDER ? metaOauth : googleOauth;
     
+        },
     
+        [metaOauth, googleOauth],
     
+      );
     
-      const getOauthClient = (
     
-        provider: typeof META_PROVIDER | typeof GOOGLE_PROVIDER,
     
-      ) => {
     
-        return provider === META_PROVIDER ? metaOauth : googleOauth;
+      const getStatus = useCallback(
     
-      };
+        (provider: typeof META_PROVIDER | typeof GOOGLE_PROVIDER) => {
     
+          return provider === META_PROVIDER ? metaStatus : googleStatus;
     
+        },
     
+        [metaStatus, googleStatus],
     
-      const getScope = (
+      );
     
-        provider: typeof META_PROVIDER | typeof GOOGLE_PROVIDER,
     
-      ) => {
     
-        return provider === META_PROVIDER ? metaScope : googleScope;
     
-      };
+      const setStatus = useCallback(
     
+        (
     
+          provider: typeof META_PROVIDER | typeof GOOGLE_PROVIDER,
     
+          updates: Partial<ProviderStatus>,
     
-      const getStatus = (
+        ) => {
     
-        provider: typeof META_PROVIDER | typeof GOOGLE_PROVIDER,
+          if (provider === META_PROVIDER) {
     
-      ) => {
+            setMetaStatus((prev) => ({ ...prev, ...updates }));
     
-        return provider === META_PROVIDER ? metaStatus : googleStatus;
+          } else {
     
-      };
-    
-    
-    
-    
-      const setStatus = (
-    
-        provider: typeof META_PROVIDER | typeof GOOGLE_PROVIDER,
-    
-        updates: Partial<ProviderStatus>,
-    
-      ) => {
-    
-        if (provider === META_PROVIDER) {
-    
-          setMetaStatus((prev) => ({ ...prev, ...updates }));
-    
-        } else {
-    
-          setGoogleStatus((prev) => ({ ...prev, ...updates }));
-    
-        }
-    
-      };
-    
-    
-    
-    
-      const authorize = useCallback(
-    
-        async (provider: typeof META_PROVIDER | typeof GOOGLE_PROVIDER) => {
-    
-          const oauth = getOauthClient(provider);
-    
-          const scope = getScope(provider);
-    
-    
-    
-    
-          setStatus(provider, {
-    
-            accessTokenResponse: undefined,
-    
-            error: null,
-    
-            loading: true,
-    
-          });
-    
-          try {
-    
-            // Trigger the OAuth authorization flow for the specific provider
-    
-            await oauth.requestAuthorization({ scope });
-    
-            await retrieveAndSetToken(provider);
-    
-          } catch (error) {
-    
-            setStatus(provider, {
-    
-              error: error instanceof Error ? error.message : "Unknown error",
-    
-              loading: false,
-    
-            });
+            setGoogleStatus((prev) => ({ ...prev, ...updates }));
     
           }
     
         },
     
-        [metaOauth, googleOauth],
+        [],
     
       );
     
@@ -441,7 +388,70 @@ SETUP.mdSETUP.md
     
         },
     
-        [metaOauth, googleOauth],
+        [getOauthClient, setStatus],
+    
+      );
+    
+    
+    
+    
+      useEffect(() => {
+    
+        // Check if users are already authenticated when the component mounts
+    
+        retrieveAndSetToken(META_PROVIDER);
+    
+        retrieveAndSetToken(GOOGLE_PROVIDER);
+    
+      }, [retrieveAndSetToken]);
+    
+    
+    
+    
+      const authorize = useCallback(
+    
+        async (provider: typeof META_PROVIDER | typeof GOOGLE_PROVIDER) => {
+    
+          const oauth = getOauthClient(provider);
+    
+          const scope = getScope(provider);
+    
+    
+    
+    
+          setStatus(provider, {
+    
+            accessTokenResponse: undefined,
+    
+            error: null,
+    
+            loading: true,
+    
+          });
+    
+          try {
+    
+            // Trigger the OAuth authorization flow for the specific provider
+    
+            await oauth.requestAuthorization({ scope });
+    
+            await retrieveAndSetToken(provider);
+    
+          } catch (error) {
+    
+            setStatus(provider, {
+    
+              error: error instanceof Error ? error.message : "Unknown error",
+    
+              loading: false,
+    
+            });
+    
+          }
+    
+        },
+    
+        [getOauthClient, setStatus, retrieveAndSetToken],
     
       );
     
@@ -478,7 +488,7 @@ SETUP.mdSETUP.md
     
         },
     
-        [metaOauth, googleOauth],
+        [getOauthClient, setStatus],
     
       );
     
@@ -552,7 +562,7 @@ SETUP.mdSETUP.md
     
         },
     
-        [metaStatus.accessTokenResponse, googleStatus.accessTokenResponse],
+        [getStatus, setStatus],
     
       );
     

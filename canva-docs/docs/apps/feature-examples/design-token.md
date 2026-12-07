@@ -2,7 +2,7 @@
 url: https://www.canva.dev/docs/apps/feature-examples/design-token/
 title: Design token - Canva Developers SDK Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-11-17T18:48:15.944144+00:00
+fetched_at: 2026-12-07T23:21:55.953910+00:00
 ---
 
 # Design token - Canva Developers SDK Documentation
@@ -143,7 +143,7 @@ README.mdREADME.md
     
     } from "@canva/app-ui-kit";
     
-    import { useState, useEffect } from "react";
+    import { useCallback, useState, useEffect } from "react";
     
     import * as styles from "styles/components.css";
     
@@ -190,7 +190,7 @@ README.mdREADME.md
     
       // Retrieves design data from the backend using design tokens for secure access
     
-      const getDesignData = async () => {
+      const getDesignData = useCallback(async () => {
     
         setState("loading");
     
@@ -243,7 +243,18 @@ README.mdREADME.md
     
         }
     
-      };
+      }, []);
+    
+    
+    
+    
+      const refreshDesignData = useCallback(
+    
+        () => getDesignData().then(setDesignData),
+    
+        [getDesignData],
+    
+      );
     
     
     
@@ -323,16 +334,11 @@ README.mdREADME.md
     
     
     
-      const refreshDesignData = () => getDesignData().then(setDesignData);
-    
-    
-    
-    
       useEffect(() => {
     
         refreshDesignData();
     
-      }, []);
+      }, [refreshDesignData]);
     
     
     

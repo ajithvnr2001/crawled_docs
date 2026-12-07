@@ -2,7 +2,7 @@
 url: https://www.canva.dev/docs/apps/feature-examples/table-elements/
 title: Table elements - Canva Developers SDK Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-11-17T18:48:12.359101+00:00
+fetched_at: 2026-12-07T23:21:55.679059+00:00
 ---
 
 # Table elements - Canva Developers SDK Documentation
@@ -511,7 +511,7 @@ README.mdREADME.md
     
         tableState.cells = [...(tableState.cells || []), {}];
     
-      }, []);
+      }, [tableState]);
     
     
     

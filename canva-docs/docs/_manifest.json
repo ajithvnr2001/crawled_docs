@@ -21,7 +21,7 @@
     "scrapegraph-ai (cleanup_html/convert_to_md)",
     "httpx (last resort)"
   ],
-  "generated_at": "2026-12-06T18:19:46.524675+00:00",
-  "last_verified": "2026-12-06",
+  "generated_at": "2026-12-07T23:21:50.240284+00:00",
+  "last_verified": "2026-12-07",
   "build_manifest_count": 1141
 }

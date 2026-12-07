@@ -2,7 +2,7 @@
 url: https://www.canva.dev/docs/apps/feature-examples/authentication/
 title: Authentication - Canva Developers SDK Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T18:27:10.876422+00:00
+fetched_at: 2026-12-07T23:21:56.348421+00:00
 ---
 
 # Authentication - Canva Developers SDK Documentation
@@ -194,13 +194,44 @@ SETUP.mdSETUP.md
     
     
     
+      // IMPORTANT: Always call getAccessToken when you need a token - tokens can expire.
+    
+      // Canva automatically handles caching and refreshing tokens for you.
+    
+      const retrieveAndSetToken = useCallback(
+    
+        async (forceRefresh = false) => {
+    
+          try {
+    
+            setAccessTokenResponse(
+    
+              await oauth.getAccessToken({ forceRefresh, scope }),
+    
+            );
+    
+          } catch (error) {
+    
+            setError(error instanceof Error ? error.message : "Unknown error");
+    
+          }
+    
+        },
+    
+        [oauth],
+    
+      );
+    
+    
+    
+    
       useEffect(() => {
     
         // Check if the user is already authenticated when the component mounts
     
         retrieveAndSetToken();
     
-      }, [oauth]);
+      }, [retrieveAndSetToken]);
     
     
     
@@ -225,32 +256,7 @@ SETUP.mdSETUP.md
     
         }
     
-      }, []);
-    
-    
-    
-    
-      // IMPORTANT: Always call getAccessToken when you need a token - tokens can expire.
-    
-      // Canva automatically handles caching and refreshing tokens for you.
-    
-      const retrieveAndSetToken = useCallback(async (forceRefresh = false) => {
-    
-        try {
-    
-          setAccessTokenResponse(
-    
-            await oauth.getAccessToken({ forceRefresh, scope }),
-    
-          );
-    
-        } catch (error) {
-    
-          setError(error instanceof Error ? error.message : "Unknown error");
-    
-        }
-    
-      }, []);
+      }, [oauth, retrieveAndSetToken]);
     
     
     
@@ -265,7 +271,7 @@ SETUP.mdSETUP.md
     
         setAccessTokenResponse(null);
     
-      }, []);
+      }, [oauth]);
     
     
     
