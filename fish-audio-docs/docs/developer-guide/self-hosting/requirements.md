@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/self-hosting/requirements/
 title: Requirements - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:18.840767+00:00
+fetched_at: 2026-12-07T20:56:45.486446+00:00
 ---
 
 # Requirements - Fish Audio
@@ -76,6 +76,7 @@ Docker Engine 24 or newer, with the NVIDIA Container Toolkit installed and its `
 Model| CPU| RAM| Free disk to pull the image  
 ---|---|---|---  
 S2.1 Pro| 32 vCPU; 48 to 64 recommended| 128 GiB; 192 recommended| 100 GB  
+S3 Pro| 32 vCPU| 128 GiB; 192 recommended| 140 GB  
 `transcribe-1-pro`| 40 vCPU| 256 GiB| The image, with about 31 GB of weights  
 `transcribe-stream-1`| 40 vCPU| 320 GiB| The image, with about 44 GB of weights  
   

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/models-pricing/models-overview/
 title: Models Overview - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:15.844131+00:00
+fetched_at: 2026-12-07T20:56:41.723153+00:00
 ---
 
 # Models Overview - Fish Audio
@@ -42,7 +42,7 @@ You want to| Use| Where
 Generate speech for apps, voice agents, IVR, or enterprise use| [`s3-pro`](https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro) (recommended)| `POST /v1/tts`, the with-timestamps routes, the TTS WebSocket  
 Try the API or prototype at no cost| [`s3-pro-free`](https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro#free-tier-s3-pro-free)| `POST /v1/tts`, the with-timestamps routes, the TTS WebSocket  
 Direct an expressive performance for content or entertainment| [`drama-3`](https://docs.fish.audio/features/text-to-speech/drama-3)| `POST /v1/tts`  
-Run a full-duplex voice agent| [`live3`](https://docs.fish.audio/agents/overview)| Fish Audio Agent Platform (`voice.engine: "live3"`); selected partners  
+Run a full-duplex voice agent| [`live-3`](https://docs.fish.audio/features/duplex-api)| [Duplex API](https://docs.fish.audio/features/duplex-api) (`wss://api.fish.audio/v1/duplex/converse`, 8 languages, $1.00 / session hour) and [Fish Audio Agent Platform](https://docs.fish.audio/agents/overview) (`voice.engine: "live3"`, English sessions)  
 Transcribe recordings, with audio tags and speakers| [`transcribe-2-pro`](https://docs.fish.audio/developer-guide/models-pricing/models/transcribe-2#transcribe-2-pro) (recommended)| `POST /v1/asr`  
 Transcribe live audio for a voice agent| [`transcribe-stream-2`](https://docs.fish.audio/developer-guide/models-pricing/models/transcribe-2#transcribe-stream-2) (recommended)| `wss://api.fish.audio/v1/asr/realtime`  
 Create a new voice from a text description| [`voice-design-1`](https://docs.fish.audio/features/voice-design)| `POST /v1/voice-design`  
@@ -65,7 +65,7 @@ Text to speech: S2.1-Pro branches into three model series. S3 Pro is for accurat
 
 ## Live 3 (full duplex)
 
-Listens while it speaks. English, on the Agent Platform and for selected partners.
+`live-3`. Listens while it speaks. 8 languages on the Duplex API ($1.00 / session hour), and English sessions on the Agent Platform.
 
 ## Speech to Text
 
@@ -119,4 +119,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/developer-guide/models-pricing/models-overview.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/developer-guide/models-pricing/models-overview)
 
-[Tools](https://docs.fish.audio/overview/mcp/tools)[S3 Pro](https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro)
+[One-Time Tokens](https://docs.fish.audio/developer-guide/getting-started/ephemeral-tokens)[S3 Pro](https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro)

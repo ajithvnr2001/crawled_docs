@@ -1,11 +1,11 @@
 ---
 url: https://docs.fish.audio/developer-guide/compat/migrate-from-openai/
-title: Migrate from OpenAI - Fish Audio
+title: Migrate from OpenAI TTS to Fish Audio - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T16:09:54.272075+00:00
+fetched_at: 2026-12-07T20:56:45.616678+00:00
 ---
 
-# Migrate from OpenAI - Fish Audio
+# Migrate from OpenAI TTS to Fish Audio - Fish Audio
 
 > Source: https://docs.fish.audio/developer-guide/compat/migrate-from-openai/
 
@@ -24,11 +24,11 @@ Back to top
 
 Compatible APIs
 
-# Migrate from OpenAI
+# Migrate from OpenAI TTS to Fish Audio
 
 Copy pageCopy page
 
-Point the official OpenAI SDKs at Fish Audio: speech, transcription, chat-modality audio, and the Realtime WebSocket.
+Move OpenAI TTS API code to Fish Audio by changing the base URL and key: voice mapping, text-to-speech, transcription, chat-modality audio, and the Realtime WebSocket.
 
 Copy pageCopy page
 
@@ -177,7 +177,7 @@ curl
       -F 'timestamp_granularities[]=word'
     
 
-`timestamp_granularities=["word"]` is what adds the top-level `words` array; without it `verbose_json` returns `segments[]` alone. (Fish times every word, so `segments[]` is per-word either way; the flag controls the `words` array, not the precision.) Subtitle formats (`srt`, `vtt`) are aggregated from Fish’s word-level timestamps into phrase-length cues, so they won’t line up one-to-one with the per-word entries `verbose_json` returns in `segments[]`. In `verbose_json`, the `language` field echoes the language **you** sent, not a detection result; `transcribe-1` needs no hint to work. Send none and the field comes back as an empty string, not a failure. Don’t route on it. (The value you send is still passed to Fish’s ASR; it’s only the reported field that is an echo rather than a measurement.) Transcription model names carry over the same way: `whisper-1`, `gpt-4o-transcribe`, and `gpt-4o-mini-transcribe` are accepted as aliases for `fish-audio/transcribe-1`; an unrecognized name is refused with the same 400. For speaker labels, long recordings, and inline emotion cues, use [`transcribe-2-pro`](https://docs.fish.audio/features/speech-to-text) here: send `model="fish-audio/transcribe-2-pro"`, as in the samples above.
+`timestamp_granularities=["word"]` is what adds the top-level `words` array; without it `verbose_json` returns `segments[]` alone. (Fish times every word, so `segments[]` is per-word either way; the flag controls the `words` array, not the precision.) Subtitle formats (`srt`, `vtt`) are aggregated from Fish’s word-level timestamps into phrase-length cues, so they won’t line up one-to-one with the per-word entries `verbose_json` returns in `segments[]`. In `verbose_json`, the `language` field echoes the language **you** sent, not a detection result; `transcribe-1` needs no hint to work. Send none and the field comes back as an empty string, not a failure. Don’t route on it. (The value you send is still passed to Fish’s ASR; it’s only the reported field that is an echo rather than a measurement.) Transcription model names carry over the same way: `whisper-1`, `gpt-4o-transcribe`, and `gpt-4o-mini-transcribe` are accepted as aliases for `fish-audio/transcribe-1`; an unrecognized name is refused with the same 400. `transcribe-1` will be retired on December 31, 2026. After that date, these names are served by `transcribe-2-pro`; see [Migrate from transcribe-1](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-transcribe-1). For speaker labels, long recordings, and inline emotion cues, use [`transcribe-2-pro`](https://docs.fish.audio/features/speech-to-text) here: send `model="fish-audio/transcribe-2-pro"`, as in the samples above.
 
 In `verbose_json`, the Whisper-engine internals (`avg_logprob`, `no_speech_prob`, `compression_ratio`, `temperature`) are neutral constants; don’t build quality filters on them.
 

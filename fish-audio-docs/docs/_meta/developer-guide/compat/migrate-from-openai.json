@@ -1,7 +1,7 @@
 {
   "url": "https://docs.fish.audio/developer-guide/compat/migrate-from-openai/",
   "file": "developer-guide/compat/migrate-from-openai.md",
-  "title": "Migrate from OpenAI - Fish Audio",
+  "title": "Migrate from OpenAI TTS to Fish Audio - Fish Audio",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-12-04T16:09:54.285791+00:00"
+  "fetched_at": "2026-12-07T20:56:45.617063+00:00"
 }

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/voice-cloning/
 title: Voice Cloning - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:16.765971+00:00
+fetched_at: 2026-12-07T20:56:42.448653+00:00
 ---
 
 # Voice Cloning - Fish Audio
@@ -181,6 +181,7 @@ API (curl)
       --header "Authorization: Bearer $FISH_API_KEY" \
       --form type=tts \
       --form title="My Voice" \
+      --form train_mode=fast \
       --form voices=@a.wav \
       --form voices=@b.wav
     

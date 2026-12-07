@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/resources/
 title: Resources - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-06T16:30:19.055172+00:00
+fetched_at: 2026-12-07T20:56:44.892457+00:00
 ---
 
 # Resources - Fish Audio
@@ -1412,7 +1412,7 @@ Transcribe audio to text. **Arguments** :
             primary_speaker: Optional[bool] = None,
             language_hints: Optional[list[str]] = None,
             config: ASRRealtimeConfig = ASRRealtimeConfig(),
-            model: str = "transcribe-stream-1",
+            model: str = "transcribe-stream-2",
             ws_options: Optional[WebSocketOptions] = None) -> ASRRealtimeStream
     
 
@@ -1429,7 +1429,7 @@ Stream audio and receive transcripts in real-time via WebSocket. Audio is divide
   * `primary_speaker` \- `transcribe-stream-2` only. True transcribes the person speaking to your agent and leaves out other voices in the background (server default: False). `transcribe-stream-1` refuses it with invalid_config. None keeps the value in config; the field is sent only when it ends up set (overrides config.results.primary_speaker if provided)
   * `language_hints` \- `transcribe-stream-2` only. The language you expect in the session, as a language code such as `["en"]`, so accented speech is transcribed in the right language. The server currently takes one language and refuses more with invalid_config. `transcribe-stream-1` ignores it without an error. None keeps the value in config; the field is sent only when it ends up set (overrides config.language_hints if provided)
   * `config` \- Session configuration (audio, turn detection, results, context)
-  * `model` \- Realtime speech-to-text model: “transcribe-stream-1” (Preview, the default) or “transcribe-stream-2”. Any other value gets a transcribe-stream-1 session; the started event’s `config["model"]` names the model that serves the session
+  * `model` \- Realtime speech-to-text model: “transcribe-stream-2” (the default) or “transcribe-stream-1”. Any other value gets a transcribe-stream-1 session, without an error from the API; the started event’s `config["model"]` names the model that serves the session, and the SDK emits a UserWarning when the API did not know the name and another model serves the session
   * `ws_options` \- WebSocket connection options for configuring timeouts, message size limits, etc. See WebSocketOptions class for available parameters.
 
 **Returns** :
@@ -1565,7 +1565,7 @@ Transcribe audio to text (async). **Arguments** :
             primary_speaker: Optional[bool] = None,
             language_hints: Optional[list[str]] = None,
             config: ASRRealtimeConfig = ASRRealtimeConfig(),
-            model: str = "transcribe-stream-1",
+            model: str = "transcribe-stream-2",
             ws_options: Optional[WebSocketOptions] = None
     ) -> AsyncASRRealtimeStream
     
@@ -1583,7 +1583,7 @@ Stream audio and receive transcripts in real-time via WebSocket (async). Audio i
   * `primary_speaker` \- `transcribe-stream-2` only. True transcribes the person speaking to your agent and leaves out other voices in the background (server default: False). `transcribe-stream-1` refuses it with invalid_config. None keeps the value in config; the field is sent only when it ends up set (overrides config.results.primary_speaker if provided)
   * `language_hints` \- `transcribe-stream-2` only. The language you expect in the session, as a language code such as `["en"]`, so accented speech is transcribed in the right language. The server currently takes one language and refuses more with invalid_config. `transcribe-stream-1` ignores it without an error. None keeps the value in config; the field is sent only when it ends up set (overrides config.language_hints if provided)
   * `config` \- Session configuration (audio, turn detection, results, context)
-  * `model` \- Realtime speech-to-text model: “transcribe-stream-1” (Preview, the default) or “transcribe-stream-2”. Any other value gets a transcribe-stream-1 session; the started event’s `config["model"]` names the model that serves the session
+  * `model` \- Realtime speech-to-text model: “transcribe-stream-2” (the default) or “transcribe-stream-1”. Any other value gets a transcribe-stream-1 session, without an error from the API; the started event’s `config["model"]` names the model that serves the session, and the SDK emits a UserWarning when the API did not know the name and another model serves the session
   * `ws_options` \- WebSocket connection options for configuring timeouts, message size limits, etc. See WebSocketOptions class for available parameters.
 
 **Returns** :

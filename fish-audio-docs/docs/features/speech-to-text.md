@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/speech-to-text/
 title: Speech to Text - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T16:29:26.531550+00:00
+fetched_at: 2026-12-07T20:56:45.848566+00:00
 ---
 
 # Speech to Text - Fish Audio
@@ -145,6 +145,7 @@ JavaScript (Node.js 20+)
     
     
     
+    // Save as transcribe.mjs: top-level await needs an ES module
     import { readFile } from "node:fs/promises";
     
     const form = new FormData();
@@ -432,6 +433,7 @@ JavaScript (Node.js 20+)
     
     
     
+    // Save as transcribe.mjs: top-level await needs an ES module
     import { readFile } from "node:fs/promises";
     
     const form = new FormData();
@@ -537,6 +539,7 @@ Each request returns only when the whole file has been transcribed. Processing t
 
     
     
+    // Save as transcribe.mjs: top-level await needs an ES module
     import { readFile } from "node:fs/promises";
     import { Agent, FormData, fetch } from "undici"; // npm install undici@7
     

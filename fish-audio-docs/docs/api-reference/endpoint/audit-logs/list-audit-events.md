@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/audit-logs/list-audit-events/
 title: List Audit Events - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:15.442834+00:00
+fetched_at: 2026-12-07T20:56:41.360371+00:00
 ---
 
 # List Audit Events - Fish Audio
@@ -46,13 +46,21 @@ JavaScript
     URL = "https://api.fish.audio/v1/audit-logs"
     HEADERS = {"Authorization": f"Bearer {os.environ['FISH_SIEM_KEY']}"}
     
+    
+    def get_page(params):
+        response = requests.get(URL, headers=HEADERS, params=params, timeout=30)
+        if not response.ok:  # 400, 401, 403, 429 or 503: see Errors
+            raise RuntimeError(f"Audit log request failed: {response.status_code} {response.text}")
+        return response.json()
+    
+    
     # First call: the last 24 hours
     params = {"limit": 1000}
-    page = requests.get(URL, headers=HEADERS, params=params).json()
+    page = get_page(params)
     
     # Later calls: pass the previous next_cursor
     params["cursor"] = page["next_cursor"]
-    page = requests.get(URL, headers=HEADERS, params=params).json()
+    page = get_page(params)
     
     # Optional: failed sign-ins since a given time
     # Later calls: same filters, cursor instead of since
@@ -62,19 +70,28 @@ JavaScript
         "action": "auth.sign_in",
         "outcome": "failure",
     }
-    page = requests.get(URL, headers=HEADERS, params=params).json()
+    page = get_page(params)
     
     
     
     const url = "https://api.fish.audio/v1/audit-logs";
     const headers = { Authorization: `Bearer ${process.env.FISH_SIEM_KEY}` };
     
+    async function getPage(params) {
+      const response = await fetch(`${url}?${params}`, { headers });
+      // 400, 401, 403, 429 or 503: see Errors
+      if (!response.ok) {
+        throw new Error(`Audit log request failed: ${response.status} ${await response.text()}`);
+      }
+      return response.json();
+    }
+    
     // First call: the last 24 hours
-    let page = await (await fetch(`${url}?limit=1000`, { headers })).json();
+    let page = await getPage(new URLSearchParams({ limit: "1000" }));
     
     // Later calls: pass the previous next_cursor
     let params = new URLSearchParams({ limit: "1000", cursor: page.next_cursor });
-    page = await (await fetch(`${url}?${params}`, { headers })).json();
+    page = await getPage(params);
     
     // Optional: failed sign-ins since a given time
     // Later calls: same filters, cursor instead of since
@@ -84,7 +101,7 @@ JavaScript
       action: "auth.sign_in",
       outcome: "failure",
     });
-    page = await (await fetch(`${url}?${params}`, { headers })).json();
+    page = await getPage(params);
     
 
 200
@@ -241,13 +258,21 @@ JavaScript
     URL = "https://api.fish.audio/v1/audit-logs"
     HEADERS = {"Authorization": f"Bearer {os.environ['FISH_SIEM_KEY']}"}
     
+    
+    def get_page(params):
+        response = requests.get(URL, headers=HEADERS, params=params, timeout=30)
+        if not response.ok:  # 400, 401, 403, 429 or 503: see Errors
+            raise RuntimeError(f"Audit log request failed: {response.status_code} {response.text}")
+        return response.json()
+    
+    
     # First call: the last 24 hours
     params = {"limit": 1000}
-    page = requests.get(URL, headers=HEADERS, params=params).json()
+    page = get_page(params)
     
     # Later calls: pass the previous next_cursor
     params["cursor"] = page["next_cursor"]
-    page = requests.get(URL, headers=HEADERS, params=params).json()
+    page = get_page(params)
     
     # Optional: failed sign-ins since a given time
     # Later calls: same filters, cursor instead of since
@@ -257,19 +282,28 @@ JavaScript
         "action": "auth.sign_in",
         "outcome": "failure",
     }
-    page = requests.get(URL, headers=HEADERS, params=params).json()
+    page = get_page(params)
     
     
     
     const url = "https://api.fish.audio/v1/audit-logs";
     const headers = { Authorization: `Bearer ${process.env.FISH_SIEM_KEY}` };
     
+    async function getPage(params) {
+      const response = await fetch(`${url}?${params}`, { headers });
+      // 400, 401, 403, 429 or 503: see Errors
+      if (!response.ok) {
+        throw new Error(`Audit log request failed: ${response.status} ${await response.text()}`);
+      }
+      return response.json();
+    }
+    
     // First call: the last 24 hours
-    let page = await (await fetch(`${url}?limit=1000`, { headers })).json();
+    let page = await getPage(new URLSearchParams({ limit: "1000" }));
     
     // Later calls: pass the previous next_cursor
     let params = new URLSearchParams({ limit: "1000", cursor: page.next_cursor });
-    page = await (await fetch(`${url}?${params}`, { headers })).json();
+    page = await getPage(params);
     
     // Optional: failed sign-ins since a given time
     // Later calls: same filters, cursor instead of since
@@ -279,7 +313,7 @@ JavaScript
       action: "auth.sign_in",
       outcome: "failure",
     });
-    page = await (await fetch(`${url}?${params}`, { headers })).json();
+    page = await getPage(params);
     
 
 200
@@ -556,13 +590,21 @@ JavaScript
     URL = "https://api.fish.audio/v1/audit-logs"
     HEADERS = {"Authorization": f"Bearer {os.environ['FISH_SIEM_KEY']}"}
     
+    
+    def get_page(params):
+        response = requests.get(URL, headers=HEADERS, params=params, timeout=30)
+        if not response.ok:  # 400, 401, 403, 429 or 503: see Errors
+            raise RuntimeError(f"Audit log request failed: {response.status_code} {response.text}")
+        return response.json()
+    
+    
     # First call: the last 24 hours
     params = {"limit": 1000}
-    page = requests.get(URL, headers=HEADERS, params=params).json()
+    page = get_page(params)
     
     # Later calls: pass the previous next_cursor
     params["cursor"] = page["next_cursor"]
-    page = requests.get(URL, headers=HEADERS, params=params).json()
+    page = get_page(params)
     
     # Optional: failed sign-ins since a given time
     # Later calls: same filters, cursor instead of since
@@ -572,19 +614,28 @@ JavaScript
         "action": "auth.sign_in",
         "outcome": "failure",
     }
-    page = requests.get(URL, headers=HEADERS, params=params).json()
+    page = get_page(params)
     
     
     
     const url = "https://api.fish.audio/v1/audit-logs";
     const headers = { Authorization: `Bearer ${process.env.FISH_SIEM_KEY}` };
     
+    async function getPage(params) {
+      const response = await fetch(`${url}?${params}`, { headers });
+      // 400, 401, 403, 429 or 503: see Errors
+      if (!response.ok) {
+        throw new Error(`Audit log request failed: ${response.status} ${await response.text()}`);
+      }
+      return response.json();
+    }
+    
     // First call: the last 24 hours
-    let page = await (await fetch(`${url}?limit=1000`, { headers })).json();
+    let page = await getPage(new URLSearchParams({ limit: "1000" }));
     
     // Later calls: pass the previous next_cursor
     let params = new URLSearchParams({ limit: "1000", cursor: page.next_cursor });
-    page = await (await fetch(`${url}?${params}`, { headers })).json();
+    page = await getPage(params);
     
     // Optional: failed sign-ins since a given time
     // Later calls: same filters, cursor instead of since
@@ -594,7 +645,7 @@ JavaScript
       action: "auth.sign_in",
       outcome: "failure",
     });
-    page = await (await fetch(`${url}?${params}`, { headers })).json();
+    page = await getPage(params);
     
 
 200

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/speech-to-text/realtime/
 title: Realtime Speech to Text - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T16:09:54.363921+00:00
+fetched_at: 2026-12-07T20:56:43.138795+00:00
 ---
 
 # Realtime Speech to Text - Fish Audio
@@ -47,7 +47,7 @@ Transcribe live audio turn by turn with transcribe-stream-1 or transcribe-stream
 
 Copy pageCopy page
 
-Stream live audio over a WebSocket and get the transcript turn by turn while people speak. `transcribe-stream-1` does more than transcribe: it decides when the user has finished their turn, usually tells the user talking to your app apart from background sound, and notices when a “mm-hm” is only an acknowledgement. This helps your voice agent decide when to answer, when to keep talking and when to stop. Connect to `wss://api.fish.audio/v1/asr/realtime`, send audio as you capture it, and read the events the server sends back.
+Stream live audio over a WebSocket and get the transcript turn by turn while people speak. `transcribe-stream-2` (recommended) and `transcribe-stream-1` do more than transcribe: they decide when the user has finished their turn, usually tell the user talking to your app apart from background sound, and notice when a “mm-hm” is only an acknowledgement. This helps your voice agent decide when to answer, when to keep talking and when to stop. Connect to `wss://api.fish.audio/v1/asr/realtime`, send audio as you capture it, and read the events the server sends back.
 
 ## API reference
 
@@ -79,11 +79,11 @@ Act on what the user said as soon as the turn ends, or on button release with pu
 
 Stream 8 kHz call audio as it arrives. Decode μ-law or A-law audio to 16-bit PCM first; the server converts the sample rate.
 
-To transcribe a recording you already have, use [`POST /v1/asr`](https://docs.fish.audio/features/speech-to-text) with `transcribe-1-pro` instead:
+To transcribe a recording you already have, use [`POST /v1/asr`](https://docs.fish.audio/features/speech-to-text) with `transcribe-2-pro` instead:
 
 | Realtime (`/v1/asr/realtime`)| File (`POST /v1/asr`)  
 ---|---|---  
-Model| `transcribe-stream-1`| `transcribe-1-pro`  
+Model| `transcribe-stream-2` (recommended) or `transcribe-stream-1`| `transcribe-2-pro` (recommended) or `transcribe-1-pro`  
 Input| Live 16-bit PCM over a WebSocket| A complete audio file (WAV, MP3, Opus, and more)  
 Output| Events per turn: drafts, turn signals and the final transcript| One transcript, with optional timestamps and speaker turns  
 Turn detection| Yes| No  
@@ -95,10 +95,13 @@ The realtime endpoints of the [compatible APIs](https://docs.fish.audio/develope
 
 Two models serve this endpoint, with the same turn detection, messages, and limits. Choose one with the `model` header when you connect.
 
-  * **`transcribe-stream-1`** : the default. A connection without the `model` header, or with any other value, uses it.
-  * **`transcribe-stream-2`** : send `model: transcribe-stream-2`, written exactly. It also takes `results.text_format` in `config`: `"written"` (the default) for digits and symbols, or `"spoken"` for words, the way they were said. `transcribe-stream-1` refuses a `config` that sends `text_format`, with `invalid_config`. `transcribe-stream-2` also takes `results.primary_speaker` (`true` transcribes the person speaking to your agent and leaves out background voices) and `language_hints` (the languages you expect, such as `["en"]`).
+  * **`transcribe-stream-2` (recommended)**: send `model: transcribe-stream-2`, written exactly. Adds: 
+    * **`language_hints`** : pass a single language hint (from 52 supported codes), the language you expect such as `["en"]`, in `config` or `configure` to guide recognition.
+    * **`results.text_format`** : choose `"written"` (the default) for digits and symbols, or `"spoken"` for words, the way they were said, in `config` or `configure`.
+    * **`results.primary_speaker`** : `true` transcribes the person speaking to your agent and leaves out background voices, using opt-in acoustic primary-speaker filtering on finalized multi-speaker turns (`config` or `configure`).
+  * **`transcribe-stream-1`** : the default when no `model` header is sent, or when the header is not an exact match. Refuses `results.text_format` and `results.primary_speaker` with `invalid_config` (or `configured` with `ok: false`), and ignores well-typed `language_hints`.
 
-`session_started.config.model` names the model that serves the session.
+Both models also support structured [`results.speaker_turns`](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime#speaker-turns). `session_started.config.model` names the model that serves the session. See the [Transcribe 2 model card](https://docs.fish.audio/developer-guide/models-pricing/models/transcribe-2#benchmarks) for benchmarks.
 
 ## Quick start
 
@@ -170,7 +173,7 @@ In other languages and in browsers, connect with any WebSocket client and exchan
 
 Connect
 
-Open `wss://api.fish.audio/v1/asr/realtime` from your server with the header `Authorization: Bearer <API key>`.
+Open `wss://api.fish.audio/v1/asr/realtime` from your server with the headers `Authorization: Bearer <API key>` and `model: transcribe-stream-2`. Without the `model` header the session runs on `transcribe-stream-1`.
 
 2
 
@@ -209,7 +212,7 @@ Send `audio_done`. The server commits the last turn, sends `session_done` and cl
 
 ## How a session works
 
-Audio is divided into turns. A turn opens when voice activity begins (`speech_start`), usually before the server knows what the sound is: the user speaking, a short acknowledgement, noise or another voice. It ends with exactly one `committed` message, which holds the final transcript and says why the turn ended. In between, you can receive live `draft` text and turn signals that tell you what the turn is. In the default `auto` mode, with `results.drafts` and `turn_detection.eager` turned on as in the example above:
+Audio is divided into turns. A turn opens when voice activity begins (or when non-silent audio arrives in `manual` mode), sending `speech_start`, usually before the server knows what the sound is: the user speaking, a short acknowledgement, noise or another voice. It ends with exactly one `committed` message, which holds the final transcript and says why the turn ended. In between, you can receive live `draft` text and turn signals that tell you what the turn is. In the default `auto` mode, with `results.drafts` and `turn_detection.eager` turned on as in the example above:
     
     
     The user's turn:
@@ -273,11 +276,11 @@ Eager end of turn, backchannel detection and background awareness are available 
 
 ## Languages
 
-Smart Turn Detection, including eager end of turn, backchannel detection and background awareness, works on speech in every language. In some languages, a turn can end a little later after the speaker stops. `draft`, `eager_end_of_turn` and `committed` carry the language of their own text as `language_code` when it can be identified, one of 29 [supported codes](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime#language).
+Smart Turn Detection, including eager end of turn, backchannel detection and background awareness, works on speech in every language. In some languages, a turn can end a little later after the speaker stops. `draft`, `eager_end_of_turn` and `committed` carry the language of their own text as `language_code` when it can be identified, one of 29 [detected codes](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime#language). On `transcribe-stream-2`, you can also pass a single language hint from 52 [supported hint codes](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime#language-hints) via `language_hints` in `config` or `configure`.
 
 ## Latency
 
-Measured on the production service with synthetic speech:
+Measured on the production service (`transcribe-stream-1`) with synthetic speech; see [Transcribe 2 benchmarks](https://docs.fish.audio/developer-guide/models-pricing/models/transcribe-2#benchmarks) for `transcribe-stream-2`:
 
   * The first text, a `draft` (with `results.drafts: true`), arrives about 0.5 seconds after speech starts.
   * `eager_end_of_turn` arrives about 0.6 seconds after the speaker stops.
@@ -293,7 +296,7 @@ Send 16-bit little-endian PCM, mono, at 8000, 12000, 16000, 22050, 24000, 32000,
 
 ### Speakers
 
-Transcripts contain speaker tags such as `<|speaker:0|>`, stable within a session. Strip them, or send `results.diarize: false` (`diarize=False` in the Python SDK, `diarize: false` in the TypeScript SDK) for plain text. Whitespace right after a tag can vary, so trim the text after you strip the tags. Transcripts can also contain sound tags such as `[laughter]` or `[pause]`. Strip them too, or send `results.tag_audio_events: false` to remove them; see [Sound tags](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime#sound-tags).
+Transcripts contain speaker tags such as `<|speaker:0|>`, stable within a session. Strip them, or send `results.diarize: false` (`diarize=False` in the Python SDK, `diarize: false` in the TypeScript SDK) for plain text. Whitespace right after a tag can vary, so trim the text after you strip the tags. Set `results.speaker_turns: true` for a structured [`speaker_turns`](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime#speaker-turns) list alongside `text`, or `results.primary_speaker: true` on `transcribe-stream-2` to keep the primary speaker and filter out quieter background speakers on finalized multi-speaker turns. Transcripts can also contain sound tags such as `[laughter]` or `[pause]`. Strip them too, or send `results.tag_audio_events: false` to remove them; see [Sound tags](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime#sound-tags).
 
 ### Keys and browsers
 
@@ -301,11 +304,16 @@ Never put a long-lived `sk-fish-` API key in a web page. To connect directly fro
 
 ### Limits
 
-A session lasts up to 60 minutes and a turn up to 60 seconds. Each open connection counts against the same concurrency limit as your other API requests, from the moment it opens until it closes, even while you send no audio; see [Concurrent request limits](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#concurrent-request-limits). See [Limits](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime#limits) for the full list.
+A session lasts up to 60 minutes and a turn up to 60 seconds (past 50 seconds of turn length, the server may cut at a brief pause to avoid splitting a word). Each open connection counts against the same concurrency limit as your other API requests, from the moment it opens until it closes, even while you send no audio; see [Concurrent request limits](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#concurrent-request-limits). See [Limits](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime#limits) for the full list.
 
 ### Pricing
 
-`transcribe-stream-2` costs $0.26 per session hour, with a launch price of $0.12 per session hour through December 31, 2026. `transcribe-stream-1` costs $0.36 per session hour. Both are billed per second of session duration as their own line item, Realtime ASR. See [ASR pricing](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#automatic-speech-recognition-asr-models).
+Sessions are billed per second of session duration (the time the connection is open, or the duration of the audio you send if that is longer, rounded up to the nearest second), as their own line item, Realtime ASR:
+
+  * **`transcribe-stream-2`** : launch promotion price of $0.12 / session hour through December 31, 2026; $0.26 / session hour from January 1, 2027 (08:00 UTC).
+  * **`transcribe-stream-1`** : $0.36 / session hour.
+
+See [ASR pricing](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#automatic-speech-recognition-asr-models).
 
 ## Going further
 
@@ -319,7 +327,7 @@ Speak your agent’s replies with streaming text to speech.
 
 ## Transcribe files
 
-Recordings up to 60 minutes with `transcribe-1-pro`.
+Recordings up to 60 minutes with `transcribe-2-pro`.
 
 ## WebSocket reference
 
@@ -331,4 +339,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/features/speech-to-text/realtime.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/features/speech-to-text/realtime)
 
-[Overview](https://docs.fish.audio/features/speech-to-text)[Voice Design](https://docs.fish.audio/features/voice-design)
+[Overview](https://docs.fish.audio/features/speech-to-text)[Duplex API](https://docs.fish.audio/features/duplex-api)

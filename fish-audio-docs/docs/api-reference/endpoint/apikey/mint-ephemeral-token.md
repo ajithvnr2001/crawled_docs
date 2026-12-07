@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/apikey/mint-ephemeral-token/
 title: Mint One-Time Ephemeral Token - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T16:09:53.789433+00:00
+fetched_at: 2026-12-07T20:56:43.475863+00:00
 ---
 
 # Mint One-Time Ephemeral Token - Fish Audio
@@ -16,6 +16,7 @@ Python
 JavaScript
     
     
+    # FISH_API_KEY must be a Scoped key with tokens:mint and stt:write; a Classic key gets 403
     curl -X POST https://api.fish.audio/v1/auth/tokens \
       -H "Authorization: Bearer $FISH_API_KEY" \
       -H "Content-Type: application/json" \
@@ -32,6 +33,7 @@ JavaScript
     import os
     import requests
     
+    # FISH_API_KEY must be a Scoped key with tokens:mint and stt:write; a Classic key gets 403
     response = requests.post(
         "https://api.fish.audio/v1/auth/tokens",
         headers={
@@ -52,6 +54,7 @@ JavaScript
     
     
     
+    // FISH_API_KEY must be a Scoped key with tokens:mint and stt:write; a Classic key gets 403
     const response = await fetch("https://api.fish.audio/v1/auth/tokens", {
       method: "POST",
       headers: {
@@ -66,6 +69,9 @@ JavaScript
         end_user_id: "user_42",
       }),
     });
+    if (!response.ok) {
+      throw new Error(`Token mint failed: ${response.status} ${await response.text()}`);
+    }
     const data = await response.json();
     console.log(data);
     
@@ -150,6 +156,7 @@ Python
 JavaScript
     
     
+    # FISH_API_KEY must be a Scoped key with tokens:mint and stt:write; a Classic key gets 403
     curl -X POST https://api.fish.audio/v1/auth/tokens \
       -H "Authorization: Bearer $FISH_API_KEY" \
       -H "Content-Type: application/json" \
@@ -166,6 +173,7 @@ JavaScript
     import os
     import requests
     
+    # FISH_API_KEY must be a Scoped key with tokens:mint and stt:write; a Classic key gets 403
     response = requests.post(
         "https://api.fish.audio/v1/auth/tokens",
         headers={
@@ -186,6 +194,7 @@ JavaScript
     
     
     
+    // FISH_API_KEY must be a Scoped key with tokens:mint and stt:write; a Classic key gets 403
     const response = await fetch("https://api.fish.audio/v1/auth/tokens", {
       method: "POST",
       headers: {
@@ -200,6 +209,9 @@ JavaScript
         end_user_id: "user_42",
       }),
     });
+    if (!response.ok) {
+      throw new Error(`Token mint failed: ${response.status} ${await response.text()}`);
+    }
     const data = await response.json();
     console.log(data);
     
@@ -300,6 +312,7 @@ Python
 JavaScript
     
     
+    # FISH_API_KEY must be a Scoped key with tokens:mint and stt:write; a Classic key gets 403
     curl -X POST https://api.fish.audio/v1/auth/tokens \
       -H "Authorization: Bearer $FISH_API_KEY" \
       -H "Content-Type: application/json" \
@@ -316,6 +329,7 @@ JavaScript
     import os
     import requests
     
+    # FISH_API_KEY must be a Scoped key with tokens:mint and stt:write; a Classic key gets 403
     response = requests.post(
         "https://api.fish.audio/v1/auth/tokens",
         headers={
@@ -336,6 +350,7 @@ JavaScript
     
     
     
+    // FISH_API_KEY must be a Scoped key with tokens:mint and stt:write; a Classic key gets 403
     const response = await fetch("https://api.fish.audio/v1/auth/tokens", {
       method: "POST",
       headers: {
@@ -350,6 +365,9 @@ JavaScript
         end_user_id: "user_42",
       }),
     });
+    if (!response.ok) {
+      throw new Error(`Token mint failed: ${response.status} ${await response.text()}`);
+    }
     const data = await response.json();
     console.log(data);
     

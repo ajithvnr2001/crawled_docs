@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/self-hosting/models/
 title: Models - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:19.121660+00:00
+fetched_at: 2026-12-07T20:56:46.191746+00:00
 ---
 
 # Models - Fish Audio
@@ -39,8 +39,8 @@ Each model is delivered on its own: its own Helm chart, All-in-One images where 
 Model| Serves| Minimum GPUs  
 ---|---|---  
 S2.1 Pro| Text to speech| 2; 1 on the All-in-One’s Single-GPU build, at lower throughput  
-Drama 3| Text to speech| 2; 3 on RTX 5090  
-S3 Pro| Text to speech| 2; 3 on RTX 5090  
+Drama 3| Text to speech| 2  
+S3 Pro| Text to speech| 2  
 `transcribe-1-pro`| Speech to text, recordings| 2; 1 if no recording is over 240 seconds or 50 MiB  
 `transcribe-stream-1`| Speech to text, live audio| 1  
   
@@ -48,13 +48,13 @@ Timestamps, where the model offers them, add one GPU, and the turn detector of `
 
 ## GPU types
 
-Model| H100| H200| B300| RTX 5090  
----|---|---|---|---  
-S2.1 Pro| Yes| Yes| —| —  
-Drama 3| Yes| Yes| Yes| Yes  
-S3 Pro| Yes| Yes| Yes| Yes  
-`transcribe-1-pro`| Yes| Yes| Yes¹| —  
-`transcribe-stream-1`| Yes| Yes| Yes¹| —  
+Model| H100| H200| B300  
+---|---|---|---  
+S2.1 Pro| Yes| Yes| —  
+Drama 3| Yes| Yes| Yes  
+S3 Pro| Yes| Yes| Yes  
+`transcribe-1-pro`| Yes| Yes| Yes¹  
+`transcribe-stream-1`| Yes| Yes| Yes¹  
   
 ¹ On Helm. The All-in-One needs its B300 build, once **Developer → Self Host** lists one. For a GPU not marked Yes, check with Fish Audio before you plan around it.
 
@@ -64,7 +64,7 @@ The first start compiles for your GPU. The result is cached on shared storage on
 
 ## Drama 3 and S3 Pro
 
-[Drama 3](https://docs.fish.audio/features/text-to-speech/drama-3) and S3 Pro are much larger than S2.1 Pro and need more memory, GPU memory above all. H200 and B300 leave more room for concurrent requests than H100. On RTX 5090, the worker spans two cards, and the host needs Above 4G Decoding and Resizable BAR on in its BIOS. Your deployment guide has the sizing.
+[Drama 3](https://docs.fish.audio/features/text-to-speech/drama-3) and [S3 Pro](https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro) are the same size, much larger than S2.1 Pro, and need more memory, GPU memory above all. H200 and B300 leave more room for concurrent requests than H100. Your deployment guide has the sizing.
 
 ## transcribe-1-pro
 

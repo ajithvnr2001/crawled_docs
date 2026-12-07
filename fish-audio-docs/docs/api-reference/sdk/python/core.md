@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/core/
 title: Core - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-06T16:30:19.530804+00:00
+fetched_at: 2026-12-07T20:56:43.009061+00:00
 ---
 
 # Core - Fish Audio
@@ -105,10 +105,10 @@ The error text when httpx-ws closed the connection over a server message.
     class WebSocketOptions()
     
 
-Options for configuring WebSocket connections. All options except `additional_headers` are passed directly to httpx_ws’s connect_ws/aconnect_ws functions. For complete documentation, see <https://frankie567.github.io/httpx-ws/reference/httpx_ws/> **Attributes** :
+Options for configuring WebSocket connections. All options except `additional_headers` are passed to httpx_ws’s connect_ws/aconnect_ws functions when they are set. An option left as None is not passed, so httpx-ws’s own default is used (for `max_message_size_bytes` the SDK’s default, see below). For complete documentation, see <https://frankie567.github.io/httpx-ws/reference/httpx_ws/> **Attributes** :
 
-  * `keepalive_ping_timeout_seconds` \- Maximum delay the client will wait for an answer to its Ping event. If the delay is exceeded, WebSocketNetworkError will be raised and the connection closed. Default: 20 seconds.
-  * `keepalive_ping_interval_seconds` \- Interval at which the client will automatically send a Ping event to keep the connection alive. Set to None to disable this mechanism. Default: 20 seconds.
+  * `keepalive_ping_timeout_seconds` \- Maximum delay the client will wait for an answer to its Ping event. If the delay is exceeded, the connection is closed and the SDK raises `WebSocketConnectionError`. Default: 20 seconds.
+  * `keepalive_ping_interval_seconds` \- Interval at which the client will automatically send a Ping event to keep the connection alive. Default: 20 seconds. None means the default, so pings cannot be turned off with this option; to make them rare, pass a large interval.
   * `max_message_size_bytes` \- The largest message, in bytes, accepted from the server. A larger one closes the connection with a WebSocketError that says so (with httpx-ws 0.10 and later; older httpx-ws accepts any size). Default: 64 MiB, see `DEFAULT_MAX_MESSAGE_SIZE_BYTES`. The SDK passes this default itself, so httpx-ws’s own default of 64 KiB is never used.
   * `queue_size` \- Size of the queue where received messages will be held until they are consumed. If the queue is full, the client will stop receiving messages from the server until the queue has room available. Default: 512.
   * `additional_headers` \- Extra headers to send on the WebSocket handshake, for example `{"traceparent": ...}`. They are merged as `RequestOptions.additional_headers` are on an HTTP call: an `Authorization` here replaces the API key and a `User-Agent` is appended to the SDK’s own, in any casing; each is sent once, and with two spellings the last one given is used. `model` is always the method’s argument. The dict is not modified.
@@ -347,7 +347,7 @@ Request-level options for API calls.
 Options that can be provided on a per-request basis to override client defaults. **Attributes** :
 
   * `timeout` \- Override the client’s default timeout (in seconds)
-  * `max_retries` \- Override the client’s default max retries
+  * `max_retries` \- Not used. The SDK does not retry requests, and the client has no retry setting, so this value is stored but ignored. To retry, catch the error and call again, or pass the client an `httpx_client` whose transport retries, for example `FishAudio(httpx_client=httpx.Client(base_url="https://api.fish.audio", timeout=240.0, transport=httpx.HTTPTransport(retries=3)))`; with `AsyncFishAudio` use `httpx.AsyncClient` and `httpx.AsyncHTTPTransport`. A client you pass in is used as it is, so give it the base URL and timeout. httpx retries only failed connection attempts, not error responses.
   * `additional_headers` \- Additional headers to include in the request
   * `additional_query_params` \- Additional query parameters to include
 

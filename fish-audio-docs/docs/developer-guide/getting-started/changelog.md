@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/changelog/
 title: Changelog - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-06T16:30:17.882705+00:00
+fetched_at: 2026-12-07T20:56:42.092137+00:00
 ---
 
 # Changelog - Fish Audio
@@ -22,6 +22,36 @@ Copy pageCopy page
 Complete release history and version updates for all Fish Audio products
 
 Copy pageCopy page
+
+Duplex API Converse — General Availability
+
+Fish Audio
+
+December 7, 2026
+
+## Duplex API Converse — General Availability
+
+The Duplex API (`wss://api.fish.audio/v1/duplex/converse`, powered by `live-3`) is now generally available to all developers with API credit — no invitation or preview flag required. It costs $1.00 / session hour, billed per session second rounded up to the nearest second, with a maximum session duration of 30 minutes (`1,800` seconds).Bring your own LLM and tools: Live 3 handles full-duplex listening, backchannels, turn detection (`turn.eager`, `turn.resumed`, `turn.committed`), interruption handling, and aligned `heard_text` receipts. It supports 8 agent speaking languages (`en`, `zh`, `ja`, `es`, `pt`, `fr`, `de`, `ko`), 12 preset voices plus any Voice Library or cloned voice, and optional server-side noise cancellation (`audio.noise_cancellation: true`).[Duplex API](https://docs.fish.audio/features/duplex-api) | [Converse WebSocket reference](https://docs.fish.audio/api-reference/endpoint/websocket/duplex-api-converse) | [Pricing](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#duplex-api) | [TypeScript starter](https://github.com/fishaudio/duplex-api-starter)
+
+SDKs: transcribe-stream-2 is the default realtime speech-to-text model
+
+Fish Audio
+
+December 7, 2026
+
+## SDKs: transcribe-stream-2 is the default realtime speech-to-text model
+
+In `fish-audio-sdk` 1.12.0 (Python), `fish-audio` 0.9.0 (JavaScript) and `fish-audio-go` 1.6.0, realtime transcription without a `model` uses `transcribe-stream-2`, the recommended model, instead of `transcribe-stream-1`. It costs $0.26 per session hour ($0.12 through December 31, 2026) instead of $0.36. Turns can be split differently, and `text_format` and `primary_speaker` work without naming the model. One call that worked before now fails: `language_hints` with more than one language, or with a code the API does not support, was ignored by `transcribe-stream-1` and ends a `transcribe-stream-2` session with `invalid_config`. To keep the earlier model, pass `transcribe-stream-1` as the model.The API serves a realtime model name it does not know with `transcribe-stream-1` and reports no error, so a misspelled name went unnoticed. The SDKs now compare the name they asked for with the model in `session_started` and warn when they differ: a `UserWarning` in Python, a Node.js warning with code `FISH_AUDIO_OTHER_MODEL_SERVED` in JavaScript, and a `log/slog` warning in Go. The warning changes nothing else: the session is the one the API gave you, with `transcribe-stream-1` and its rules, so it still refuses `text_format` and `primary_speaker`.The Go SDK also takes the `transcribe-stream-2` options `TextFormat`, `PrimarySpeaker` and `LanguageHints`.[Realtime speech to text](https://docs.fish.audio/features/speech-to-text/realtime) | Release notes: [Python](https://github.com/fishaudio/fish-audio-python/releases/tag/fish-audio-sdk-v1.12.0), [JavaScript](https://github.com/fishaudio/fish-audio-typescript/releases/tag/v0.9.0), [Go](https://github.com/fishaudio/fish-audio-go/releases/tag/v1.6.0)
+
+Compatible APIs: provider.options keys and Realtime ignored-header lists
+
+Fish Audio
+
+December 7, 2026
+
+## Compatible APIs: provider.options keys and Realtime ignored-header lists
+
+Until December 7, 2026, OpenAI-protocol speech and chat-synthesis requests sent every key of `provider.options.fish-audio` to Fish Audio. Now only the keys that name a native TTS parameter are sent. Any other key (`stream`, `diarize`, …) is left out, the synthesis runs as usual, and the key is listed in the `Fish-Ignored-Provider-Options` response header.On an OpenAI Realtime session, the `Fish-Ignored-Headers` list on the handshake response now holds only the headers that no operation in the session uses or refuses. A session opened for synthesis no longer lists `X-Fish-Diarize`, which fails its audio commits, and a session opened for transcription no longer lists synthesis parameters such as `X-Fish-Reference-Id`, which fail `response.create`.[`provider.options` in the request body](https://docs.fish.audio/developer-guide/compat/capabilities#provider-options-in-the-request-body) | [On transcription requests](https://docs.fish.audio/developer-guide/compat/capabilities#on-transcription-requests)
 
 SDKs: realtime speech during pauses, and transcribe-stream-2 options
 
@@ -53,15 +83,35 @@ December 4, 2026
 
 In `fish-audio` 0.7.0, a refused `textToSpeech.convertRealtime()` connection emits the SDK’s error class for its status, the same as a refused realtime transcription: for a wrong API key, `UnauthorizedError` with the message `HTTP 401: Invalid Token`, `statusCode`, `body` and `rawResponse`, instead of a plain `Error` with the message `Unexpected server response: 401`. A stream that fails after the connection was made emits `RealtimeTTSError`, a new subclass of `FishAudioError`, with the same message as before, `closeCode` when the connection closed before the stream finished, and `rawResponse`, whose headers carry the trace id. A refusal is the stream’s only `ERROR`, and `CLOSE` follows it. If your code matched the old message text or checked for a plain `Error`, use `instanceof` or `statusCode` instead.[Realtime text to speech](https://docs.fish.audio/features/text-to-speech/realtime) | [Release notes](https://github.com/fishaudio/fish-audio-typescript/releases/tag/v0.7.0)
 
-Compatible APIs: /tts/live WebSocket handshakes
+Compatible APIs: /tts/live WebSocket handshakes and X-Fish-Model on synthesis
 
 Fish Audio
 
 December 4, 2026
 
-## Compatible APIs: /tts/live WebSocket handshakes
+## Compatible APIs: /tts/live WebSocket handshakes and X-Fish-Model on synthesis
 
-Until December 4, 2026, handshakes on the `/tts/live` WebSocket of the Compatible APIs (`wss://api.fish.audio/compat/v1/tts/live`, and the same path under `/compat/api/v1` and `/compat/openai/v1`) were refused with a 400 error, even when they carried no `X-Fish-*` headers. This is fixed.[Compatibility](https://docs.fish.audio/developer-guide/compat/capabilities#x-fish-request-headers)
+Until December 4, 2026, handshakes on the `/tts/live` WebSocket of the Compatible APIs (`wss://api.fish.audio/compat/v1/tts/live`, and the same path under `/compat/api/v1` and `/compat/openai/v1`) were refused with a 400 error, even when they carried no `X-Fish-*` headers. This is fixed.Since December 4, 2026, `X-Fish-Model` (or `model` in `provider.options.fish-audio`) on a synthesis request selects the speech model. The value must be an exact Fish speech model name, such as `s3-pro` or `fish-audio/s3-pro`; any other value is refused with a 400 error.[Compatibility](https://docs.fish.audio/developer-guide/compat/capabilities#x-fish-request-headers)
+
+JavaScript SDK 0.6.0: Pro transcription options and an error class per status
+
+Fish Audio
+
+December 3, 2026
+
+## JavaScript SDK 0.6.0: Pro transcription options and an error class per status
+
+`fish-audio` 0.6.0 adds the Pro-model options to `speechToText.convert()`: `tag_audio_events`, `diarize` (`"auto"`, `true` or `false`), `num_speakers`, `min_speakers` and `max_speakers`, and for `transcribe-2-pro` also `text_format`, `verbatim` and `keyterms`. The result has `speaker_turns`. For a plain transcript on `transcribe-2-pro`, send `diarize: false` and `tag_audio_events: false`. A `speechToText.convert()` request that sends no model, and so runs on `transcribe-1` until it retires on December 31, 2026, now emits a Node.js `DeprecationWarning` (code `FISH_AUDIO_DEPRECATED_MODEL`); pass any model to silence it.An HTTP error is now thrown as the class for its status, each a subclass of `FishAudioError`: `BadRequestError`, `UnauthorizedError`, the new `PaymentRequiredError`, `ForbiddenError`, `NotFoundError`, `UnprocessableEntityError`, `TooEarlyError`, the new `TooManyRequestsError` and the new `ServerError` (500 to 599). The message is one line with the API’s reason, such as `HTTP 404: Model not found`, instead of `Status code: 404` and the body as indented JSON; the whole body stays in `error.body`. A timeout throws `FishAudioTimeoutError` instead of a `FishAudioError` with the message `"timeout"`. Voice `tags` and `texts` are sent as lists, so `tags: ["narration", "calm"]` is no longer stored as the single tag `"narration,calm"`. Realtime text to speech works with a `baseUrl` that ends in `/`, which the API refused with 403 before.Upgrade notes: if your code matched `error.message`, use `instanceof` and `statusCode`, or read `error.body`. `voices.delete()` and `voices.update()` are typed as returning nothing and `voice.samples` as `ModelSample[]`, so code that read `.status` or a field directly on `samples` no longer compiles; both were wrong at run time. A process run with `--throw-deprecation` stops on its first transcription without a model.[Status error classes](https://docs.fish.audio/api-reference/sdk/javascript/api-reference#status-error-classes) | [JavaScript SDK upgrade notes](https://docs.fish.audio/api-reference/sdk/javascript/api-reference#upgrade-notes) | [Release notes](https://github.com/fishaudio/fish-audio-typescript/releases/tag/v0.6.0)
+
+JavaScript SDK 0.5.0: retiring-model warnings and realtime text-to-speech failures
+
+Fish Audio
+
+December 3, 2026
+
+## JavaScript SDK 0.5.0: retiring-model warnings and realtime text-to-speech failures
+
+In `fish-audio` 0.5.0, a request that sends `s1` to text to speech or `transcribe-1` to speech to text emits a Node.js `DeprecationWarning` (code `FISH_AUDIO_DEPRECATED_MODEL`) with the retirement date and the replacement, once per model. Listeners of a realtime text-to-speech connection are typed per event, so `connection.on(RealtimeEvents.AUDIO_CHUNK, (chunk: Uint8Array) => …)` compiles under `strict`. `APICreditResponse.has_free_credit` is typed `boolean | null`, as the API can return `null`.In `textToSpeech.convertRealtime()`, an error thrown by your `textStream` is emitted as `RealtimeEvents.ERROR`, then `CLOSE`. Before, it was swallowed and the partial text was spoken as if the stream had succeeded.Upgrade notes: a realtime text-to-speech stream that fails now closes its connection, and `send()` then throws `WebSocket is not connected`; call `convertRealtime()` again for the next stream. A connection whose stream the server finished stays open, as before. Nothing of a stream is emitted after its `CLOSE` or after `connection.close()`, a message that cannot be decoded ends the stream, and an exception thrown by an `AUDIO_CHUNK` listener is thrown from the listener instead of being emitted as `ERROR`.[Realtime text to speech](https://docs.fish.audio/features/text-to-speech/realtime) | [JavaScript SDK upgrade notes](https://docs.fish.audio/api-reference/sdk/javascript/api-reference#upgrade-notes) | [Release notes](https://github.com/fishaudio/fish-audio-typescript/releases/tag/v0.5.0)
 
 Fish Audio S3 Pro Free
 
@@ -113,6 +163,16 @@ December 2, 2026
 
 Our most capable text-to-speech model, and the one we now recommend. S3 Pro is tied for #1 overall on the Artificial Analysis Speech Arena, is #1 on Artificial Analysis Pronunciation Robustness, scores 100% accuracy on the Cekura TTS benchmark, and has lower latency than S2.1-Pro, with a median server-side time to first audio of about 40 ms with `latency: "low"` (measured at the inference service, one request at a time, excluding network time). It costs $15.00 / M UTF-8 bytes, and TTFA, DPA, and zero data retention (ZDR) guarantees are available under an enterprise agreement. It has the same `[bracket]` natural-language control and multi-speaker dialogue as the S2 models, and accepts the paired scoped tags of Drama 3, such as `<whisper>…</whisper>`, to change the delivery of specific words.Use model ID `s3-pro` on `POST /v1/tts`, the with-timestamps routes (`POST /v1/tts/stream/with-timestamp` and the `/v1/tts/live/with-timestamp` WebSocket), and the TTS WebSocket. The Quick Start and cookbook examples now use `s3-pro`.[Models overview](https://docs.fish.audio/developer-guide/models-pricing/models-overview) | [S3 Pro model card](https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro) | [Quick Start](https://docs.fish.audio/developer-guide/getting-started/quickstart)
 
+JavaScript SDK 0.4.0: S3 Pro by default
+
+Fish Audio
+
+December 2, 2026
+
+## JavaScript SDK 0.4.0: S3 Pro by default
+
+`fish-audio` 0.4.0 changes the default text-to-speech model from `s2.1-pro` to `s3-pro`, for `textToSpeech.convert()` and `textToSpeech.convertRealtime()`. On `s3-pro` the service manages `chunk_length`, `temperature` and `top_p` itself. To keep `s2.1-pro`, pass it as the model: `convert(request, "s2.1-pro")` or `convertRealtime(request, textStream, "s2.1-pro")`. The `Backends` type names `s3-pro` and `s3-pro-free`, and the `STTModel` type names `transcribe-2-pro`, the recommended speech-to-text model. `s1` and `transcribe-1` retire on December 31, 2026.`TTSRequest.language` takes a BCP-47 tag such as `es-MX`, which changes how numbers, dates, units and symbols are spelled out, not the voice. Both realtime connections take per-call `headers`, and the client’s `headers` are now sent on the realtime text-to-speech handshake too, except `Authorization` and `model`. The stream of `speechToText.convertRealtime()` has `rawResponse`, so `stream.rawResponse?.headers.get("x-fish-trace-id")` gives a session’s trace ID, and the error of a refused realtime transcription carries `rawResponse` too. `STTResponse` has `request_id`.Fixes: a header such as `authorization` written in another spelling than the SDK’s replaces the SDK’s instead of being joined to it, which the API answered with 401. A text-to-speech field set to `undefined` is left out instead of being sent as nil, which got 400. `textToSpeech.convertRealtime()` emits a request the server rejects, such as `Reference not found`, as `RealtimeEvents.ERROR` followed by `CLOSE`; before, nothing was emitted. Its open connection no longer keeps a Node.js script running.Upgrade notes: attach a `RealtimeEvents.ERROR` listener to a realtime text-to-speech connection. A rejected request or a connection that closes during a stream now emits `ERROR` before `CLOSE`, and without a listener the connection throws it. `CLOSE` is emitted once per stream, and `convertRealtime()` stops reading `textStream` when the stream is over.[JavaScript SDK upgrade notes](https://docs.fish.audio/api-reference/sdk/javascript/api-reference#upgrade-notes) | [Release notes](https://github.com/fishaudio/fish-audio-typescript/releases/tag/v0.4.0)
+
 Python SDK 1.8: S3 Pro by default
 
 Fish Audio
@@ -142,6 +202,16 @@ November 30, 2026
 ## Voice Agent test progress, run history, cancellation, and folders
 
 An agent’s **Tests** page now shows live progress while tests are running, marks waiting tests as **Queued** , and adds **Cancel run** to stop tests that have not started while letting tests in progress finish. A new **Run history** view lists past runs from both the console and the API, lets you inspect historical results, and adds **Rerun failed** to start a new run of non-passing tests. You can also organize tests into shared workspace folders, move them by menu, multi-select, or drag and drop, and run a single folder or selection on its own.Over the API, test batches return `run_count`, `queued`, `running`, `cancelled`, and `cancelled_at`, and [Get Test Batch](https://docs.fish.audio/api-reference/endpoint/agent/get-test-batch) accepts `include_runs=false` to poll counts without run payloads. [Cancel Test Batch](https://docs.fish.audio/api-reference/endpoint/agent/cancel-test-batch) (`POST /v1/agent/agents/{agent_id}/test-batches/{batch_id}/cancel`) cancels queued runs in a batch, `/v1/agent/test-folders` manages test folders, and [Run Tests](https://docs.fish.audio/api-reference/endpoint/agent/run-tests) accepts `all` (`{"all": true}`) and `folder_id`. Test batches can also carry an optional `name`, set on [Run Tests](https://docs.fish.audio/api-reference/endpoint/agent/run-tests), updated with [Update Test Batch](https://docs.fish.audio/api-reference/endpoint/agent/update-test-batch), or edited from an opened run in **Run history**.Five updates apply to existing API clients. A test run’s `status` can now be `cancelled`, so clients validating status values must accept it. A batch can now have cancelled runs, counted in `cancelled` and not in `errors`, so a pipeline gating on `failed == 0` and `errors == 0` must also require `cancelled == 0` (or check `passed == run_count`), and a gate on `pass_rate` should require `cancelled == 0` as well, otherwise a cancelled batch passes. [List Test Batches](https://docs.fish.audio/api-reference/endpoint/agent/list-test-batches) now orders batches by their newest run rather than their first run, so overlapping batches may return in a different order. Every test object also includes `folder_id`, set to `null` outside any folder. Calling [Run Tests](https://docs.fish.audio/api-reference/endpoint/agent/run-tests) without a scope (no body or `{}`) is deprecated in favor of `{"all": true}`, though existing calls keep working.[Agent Tests](https://docs.fish.audio/agents/test/agent-tests#run-every-test-for-an-agent) | [Cancel Test Batch](https://docs.fish.audio/api-reference/endpoint/agent/cancel-test-batch) | [Test Folders API](https://docs.fish.audio/api-reference/endpoint/agent/list-test-folders)
+
+JavaScript SDK 0.3.0: User-Agent and Apache-2.0 license
+
+Fish Audio
+
+November 30, 2026
+
+## JavaScript SDK 0.3.0: User-Agent and Apache-2.0 license
+
+`fish-audio` 0.3.0 sends `User-Agent: fish-audio-typescript/<version> (<runtime> <runtime-version>; <os>)` on every HTTP request and on both realtime WebSocket handshakes, such as `fish-audio-typescript/0.3.0 (node 24.1.0; darwin)`. Before, HTTP requests sent `fish-audio` and the realtime text-to-speech handshake sent none. A `User-Agent` you set in the client’s or a request’s `headers` is appended after it instead of replacing it, so a proxy rule or log query that matches your exact value must match it as a suffix. In a browser the SDK sets no `User-Agent`.The package is licensed under Apache-2.0 and ships a `LICENSE` file; 0.1.0 and 0.2.0 said MIT in their metadata. A request that fails, such as a refused connection or one aborted through `abortSignal`, no longer keeps Node.js running until the request timeout (240 seconds by default) ends.[JavaScript SDK upgrade notes](https://docs.fish.audio/api-reference/sdk/javascript/api-reference#upgrade-notes) | [Release notes](https://github.com/fishaudio/fish-audio-typescript/releases/tag/v0.3.0)
 
 n8n node 0.5.0
 

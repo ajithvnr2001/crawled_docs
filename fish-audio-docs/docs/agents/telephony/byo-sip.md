@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/telephony/byo-sip/
 title: Bring Your Own Number to Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-29T16:26:04.983833+00:00
+fetched_at: 2026-12-07T20:56:43.253344+00:00
 ---
 
 # Bring Your Own Number to Voice Agents - Fish Audio
@@ -55,7 +55,7 @@ The SIP endpoint to point your trunk at:
 Origination URI
     
     
-    sip:1pv316az391.sip.livekit.cloud;transport=tcp
+    sip:sip.fish.audio;transport=tcp
     
 
 ## Prerequisites
@@ -120,6 +120,24 @@ At least one inbound factor (digest credentials and/or allowed addresses) is req
 
 Digest passwords are stored only in the underlying trunk objects and are never echoed back by the API.
 
+### Read the address your trunk points at
+
+The number object returned by the import, and the same number on `GET /v1/agent/phone-numbers` and `GET /v1/agent/phone-numbers/{phone_number_id}`, carries `sip_origination_uri`: the address your carrier’s trunk must send inbound calls to, in the same form as the origination URI above. Every `sip` number of your team shows the same value, the one the console shows your team. Use the value the API returns for your team when you configure the trunk.
+
+Response (trimmed)
+    
+    
+    {
+      "phone_number_id": "7c9e6f2a4b8d4e1f9a3c5d7e8f0b1a2c",
+      "phone_number": "+14155550123",
+      "provider": "sip",
+      "status": "active",
+      "sip_origination_uri": "sip:origination.example.com;transport=tcp"
+    }
+    
+
+`sip_origination_uri` is `null` on numbers that are not `sip` numbers, and when no address is configured. The same field is on the responses that update an imported number, including the configuration update.The address is read from a number, so the API cannot return it while your team has no `sip` number. Import a number first, then read it. If you need the address before you import, use the one listed above, or open **Import number** in the console, which shows it.
+
 ## Inbound authentication
 
 The SIP endpoint is shared, so an import must prove that calls really come from your trunk:
@@ -143,7 +161,7 @@ In the Twilio console, under **Elastic SIP Trunking** , create a trunk (or reuse
 
 Point origination at Fish Audio
 
-Add an origination URI: `sip:1pv316az391.sip.livekit.cloud;transport=tcp`.
+Add an origination URI: `sip:sip.fish.audio;transport=tcp`.
 
 3
 
@@ -171,7 +189,7 @@ For [cold transfers](https://docs.fish.audio/agents/telephony/transfers), enable
 
 ### Asterisk, FreePBX, and other SIP platforms
 
-  * Route the number’s inbound calls to `sip:1pv316az391.sip.livekit.cloud;transport=tcp`.
+  * Route the number’s inbound calls to `sip:sip.fish.audio;transport=tcp`.
   * Configure digest credentials on the trunk and pass the same pair as `inbound_auth_username` and `inbound_auth_password`; add your PBX’s public IPs to `inbound_allowed_addresses` for defense in depth.
   * For outbound, expose a termination host reachable from the internet and pass it as `termination_uri`, with digest credentials if your PBX requires registration or authentication.
 

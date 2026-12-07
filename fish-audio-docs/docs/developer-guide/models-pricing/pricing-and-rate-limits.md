@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits/
 title: Pricing & Rate Limits - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:18.563315+00:00
+fetched_at: 2026-12-07T20:56:41.806198+00:00
 ---
 
 # Pricing & Rate Limits - Fish Audio
@@ -16,6 +16,7 @@ Back to top
   * API Pricing
     * Text-to-Speech (TTS) Models
     * Automatic Speech Recognition (ASR) Models
+    * Duplex API
     * Voice Design
   * Rate Limits
     * Concurrent Request Limits
@@ -81,6 +82,21 @@ For recordings, we recommend `transcribe-2-pro`, which handles multi-speaker con
 
 
 
+### Duplex API
+
+Model Name| Price (USD)  
+---|---  
+`live-3` (`wss://api.fish.audio/v1/duplex/converse`)| $1.00 / session hour  
+  
+**How Duplex API billing works:**
+
+  * Charges are based on session duration from `session.started` until close (including silence and `listen.pause` time), billed per second at $1.00 / session hour, once per session (rounded up to the nearest second)
+  * Maximum session duration is 30 minutes (`1,800` seconds, or at most $0.50 per session)
+  * Connections that fail or close before `session.started` are not billed
+  * Each open Duplex WebSocket session holds one concurrency slot from the moment it opens until it closes, shared with your other API requests; see Concurrent Request Limits
+
+See [Duplex API](https://docs.fish.audio/features/duplex-api) and the [Converse WebSocket reference](https://docs.fish.audio/api-reference/endpoint/websocket/duplex-api-converse).
+
 ### Voice Design
 
 Model Name| Price (USD)  
@@ -113,7 +129,7 @@ Enterprise| Custom| Custom limits
   
 Topping up adds API credit but does not raise your concurrency limit. To get more concurrency, upgrade on the [Plans page](https://fish.audio/app/developers/billing/plans/). An upgrade applies as soon as the payment succeeds. If your account already has a higher limit, you keep it.
 
-Speech-to-text requests count against the same concurrency limit as your other API requests, shared by all API keys on your account. Each `/v1/asr` request holds one slot until its response is returned, which for long `transcribe-1-pro` recordings can be several minutes. When you are at the limit, the [native API](https://docs.fish.audio/api-reference/introduction), including `POST /v1/asr`, returns 429 without a `Retry-After` header. Retry with exponential backoff.
+Speech-to-text requests count against the same concurrency limit as your other API requests, shared by all API keys on your account. Each `/v1/asr` request holds one slot until its response is returned, which for long `transcribe-1-pro` recordings can be several minutes. Each open `/v1/duplex/converse` WebSocket session likewise holds one concurrency slot from the moment it opens until it closes, shared with your other API requests. When you are at the limit, the [native API](https://docs.fish.audio/api-reference/introduction), including `POST /v1/asr`, returns 429 without a `Retry-After` header. Retry with exponential backoff.
 
 ### Convert Concurrency to QPS or QPM
 

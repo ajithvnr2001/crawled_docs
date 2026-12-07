@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/overview/capabilities/
 title: Overview - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:18.618212+00:00
+fetched_at: 2026-12-07T20:56:40.994760+00:00
 ---
 
 # Overview - Fish Audio
@@ -30,7 +30,7 @@ Everything Fish Audio can do, and how to build with it
 
 Copy pageCopy page
 
-Fish Audio is a voice AI platform. Every core feature is available three ways: in the [web app](https://docs.fish.audio/overview/platform) (no code), through the [REST API](https://docs.fish.audio/api-reference/introduction), and via the official [SDK](https://docs.fish.audio/developer-guide/sdk-guide/quickstart).
+Fish Audio is a voice AI platform. Most core features are available three ways: in the [web app](https://docs.fish.audio/overview/platform) (no code), through the [REST API](https://docs.fish.audio/api-reference/introduction), and via the official [SDK](https://docs.fish.audio/developer-guide/sdk-guide/quickstart) (the [Duplex API](https://docs.fish.audio/features/duplex-api) is available over WebSocket).
 
 ## Core features
 
@@ -49,6 +49,10 @@ Transcribe recordings with `transcribe-2-pro`: multi-speaker conversations, long
 ## Realtime Speech to Text
 
 Transcribe live audio turn by turn with `transcribe-stream-2`, with turn detection for voice agents.
+
+## Duplex API
+
+Build full-duplex voice agents with `live-3` over a WebSocket API (not yet in the web app or SDKs): turn detection, backchannels, interruption handling, and streamed speech.
 
 ## Voice Design
 
@@ -93,7 +97,7 @@ These text-to-speech models power most capabilities:
   * **`s3-pro`** : the recommended model. Tied for #1 overall on the Artificial Analysis Speech Arena, with lower latency than S2.1-Pro, TTFA, DPA, and ZDR guarantees available under an enterprise agreement, and the same `[bracket]` natural-language control and multi-speaker dialogue as the S2 models, plus paired scoped tags such as `<whisper>…</whisper>`.
   * **`s3-pro-free`** : the same model at $0 for testing, prototyping, and development, under fair-use limits and without the TTFA, DPA, and ZDR guarantees available for `s3-pro` under an enterprise agreement.
   * **`drama-3`** : built for voice direction and content creation, with plain-language directions, sounds and pauses, and paired scoped tags such as `<whisper>…</whisper>`. See [Drama 3](https://docs.fish.audio/features/text-to-speech/drama-3).
-  * **Live 3** : full-duplex speech model for voice agents. Available to selected partners and on the [Fish Audio Agent Platform](https://docs.fish.audio/agents/overview), where it is the default for new English sessions.
+  * **Live 3** (`live-3`): full-duplex speech model for voice agents. Available on the [Duplex API](https://docs.fish.audio/features/duplex-api) (`wss://api.fish.audio/v1/duplex/converse`, 8 languages, $1.00 / session hour) and on the [Fish Audio Agent Platform](https://docs.fish.audio/agents/overview) (`voice.engine: "live3"`), where it is the default for new English sessions.
   * **`s2.1-pro`** : improved quality, latency, and throughput over S2-Pro, with TTFA and DPA guarantees available under an enterprise agreement.
   * **`s2-pro`** : the previous-generation S2 model, with multi-speaker and natural-language expression control.
   * **`s1`** : the previous generation, with `(parenthesis)` emotion tags. S1 is deprecated and will be retired on December 31, 2026. After that date, requests that specify `s1` are served by `s3-pro`. See [Migrate from S1](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-s1).

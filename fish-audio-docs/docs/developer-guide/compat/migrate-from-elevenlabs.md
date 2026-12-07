@@ -1,11 +1,11 @@
 ---
 url: https://docs.fish.audio/developer-guide/compat/migrate-from-elevenlabs/
-title: Migrate from ElevenLabs - Fish Audio
+title: Migrate from ElevenLabs to Fish Audio - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T16:09:54.520535+00:00
+fetched_at: 2026-12-07T20:56:46.130384+00:00
 ---
 
-# Migrate from ElevenLabs - Fish Audio
+# Migrate from ElevenLabs to Fish Audio - Fish Audio
 
 > Source: https://docs.fish.audio/developer-guide/compat/migrate-from-elevenlabs/
 
@@ -26,11 +26,11 @@ Back to top
 
 Compatible APIs
 
-# Migrate from ElevenLabs
+# Migrate from ElevenLabs to Fish Audio
 
 Copy pageCopy page
 
-Point the ElevenLabs SDK at Fish Audio: TTS, timestamps, realtime streaming input, speech-to-text, and your voice library.
+Move ElevenLabs API code to Fish Audio by changing the base URL and key: voice and model mapping, text-to-speech, timestamps, realtime streaming, and speech-to-text.
 
 Copy pageCopy page
 

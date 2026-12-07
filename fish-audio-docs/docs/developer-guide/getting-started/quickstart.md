@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/quickstart/
 title: Quick Start - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T16:29:27.188839+00:00
+fetched_at: 2026-12-07T20:56:43.608804+00:00
 ---
 
 # Quick Start - Fish Audio
@@ -144,7 +144,7 @@ Install the SDK
 
 Generate speech
 
-Create a Python script:
+Create `generate_speech.py`:
     
     
     from fishaudio import FishAudio
@@ -205,7 +205,7 @@ Install the SDK
 
 Generate speech
 
-Create a JavaScript script:
+Create `generate_speech.mjs`:
     
     
     import { FishAudioClient } from "fish-audio";

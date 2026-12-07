@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/javascript/api-reference/
 title: JavaScript SDK Reference - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T16:09:56.472423+00:00
+fetched_at: 2026-12-07T20:56:44.073464+00:00
 ---
 
 # JavaScript SDK Reference - Fish Audio
@@ -43,7 +43,9 @@ Back to top
   * Response Classes
     * STTResponse
     * ASRSegment
+    * STTSpeakerTurn
     * ModelEntity
+    * ModelSample
     * ModelListResponse
     * APICreditResponse
     * PackageResponse
@@ -58,8 +60,10 @@ Back to top
   * Exceptions
     * FishAudioError
     * UnprocessableEntityError
+    * Status error classes
     * FishAudioTimeoutError
     * RealtimeSTTError
+    * RealtimeTTSError
   * Upgrade notes
 
 
@@ -74,7 +78,7 @@ Complete reference for the Fish Audio JavaScript and TypeScript SDK (fish-audio 
 
 Copy pageCopy page
 
-This page describes `fish-audio` 0.5.0. Release notes are on [GitHub](https://github.com/fishaudio/fish-audio-typescript/releases/tag/v0.5.0).
+This page describes `fish-audio` 0.9.0. Release notes are on [GitHub](https://github.com/fishaudio/fish-audio-typescript/releases/tag/v0.9.0).
 
 ## Install
     
@@ -112,11 +116,11 @@ Without `apiKey`, the client reads `FISH_API_KEY` from the environment. Pass `ba
 
 ### Request options
 
-Every HTTP method takes a `requestOptions` object as its last argument. Of the realtime WebSocket methods, `speechToText.convertRealtime()` takes `abortSignal`, `timeoutInSeconds` (there, the time to connect, 30 seconds by default) and `headers`, and `textToSpeech.convertRealtime()` takes only `headers`. On both, `headers` are sent on the WebSocket handshake.
+Every HTTP method takes a `requestOptions` object as its last argument. Of the realtime WebSocket methods, `speechToText.convertRealtime()` takes `abortSignal`, `timeoutInSeconds` (there, the time to connect, 30 seconds by default) and `headers`, and `textToSpeech.convertRealtime()` takes `headers` and `autoFlush` (see Text to Speech). On both, `headers` are sent on the WebSocket handshake.
 
 Option| Default| Description  
 ---|---|---  
-`timeoutInSeconds`| `240`| Time to wait for the response to start, for each attempt. When it runs out, the call throws a `FishAudioError` with no `statusCode`, or `FishAudioTimeoutError`; see Exceptions.  
+`timeoutInSeconds`| `240`| Time to wait for the response to start, for each attempt. When it runs out, the call throws `FishAudioTimeoutError`; see Exceptions.  
 `maxRetries`| `2`| Retries after a `408`, `429`, or `5xx` response, with exponential backoff. The SDK follows a `Retry-After` header, up to 60 seconds. `0` turns retries off.  
 `abortSignal`| none| An `AbortSignal` that cancels the request.  
 `headers`| none| Extra headers for this request.  
@@ -153,8 +157,19 @@ Realtime streaming TTS over WebSocket.
     const conn = await fishAudio.textToSpeech.convertRealtime({ text: "" }, textStream(), "s3-pro");
     
 
-Parameters: `request` (TTSRequest with `text: ""`), `textStream` (`Iterable<string>` or `AsyncIterable<string>`), `backend?` (Backends, default `"s3-pro"`), `requestOptions?` (`{ headers }`, sent on the WebSocket handshake)   
-Returns: `Promise<RealtimeConnection>` (`EventEmitter`-like connection) emitting `RealtimeEvents`. Attach a `RealtimeEvents.ERROR` listener: see RealtimeEvents.
+Parameters: `request` (TTSRequest with `text: ""`), `textStream` (`Iterable<string | FlushEvent>` or `AsyncIterable<string | FlushEvent>`), `backend?` (Backends, default `"s3-pro"`), `requestOptions?` (`{ headers, autoFlush }`; `headers` are sent on the WebSocket handshake)   
+Returns: `Promise<RealtimeConnection>` (`EventEmitter`-like connection) emitting `RealtimeEvents`. Attach a `RealtimeEvents.ERROR` listener: see RealtimeEvents. The server keeps the last sentence it has received until more text, a flush or the end of the stream arrives. With `autoFlush` (on by default), the SDK sends one flush when the text sent so far ends a sentence and `textStream` then gives nothing for 300 ms, so that sentence is spoken during the pause. It flushes only after sentence-ending punctuation, not after a number such as `3.`; an abbreviation such as “Dr.” just before a pause counts as an end. New text cancels the pending flush. Pass `{ autoFlush: false }` as the fourth argument to turn it off. To flush at a place you choose, yield a `FlushEvent` in `textStream`:
+    
+    
+    import { FlushEvent } from "fish-audio";
+    
+    async function* reply() {
+      yield "Your gate is 2.";
+      yield new FlushEvent(); // speak the text so far now
+      yield " Boarding starts at noon.";
+    }
+    const conn = await fishAudio.textToSpeech.convertRealtime({ text: "" }, reply(), "s3-pro", { autoFlush: false });
+    
 
 ## Speech to Text
 
@@ -168,11 +183,11 @@ Transcribe audio to text.
     
 
 Parameters: `request` (STTRequest), `requestOptions?` (for example `timeoutInSeconds`)   
-Returns: `STTResponse` `model` is sent as the `model` header. Without it, and without a `model` header in `requestOptions.headers`, the request is served and billed as `transcribe-1`. See [Speech to Text](https://docs.fish.audio/features/speech-to-text).
+Returns: `STTResponse` `model` is sent as the `model` header. Without it, and without a `model` header in `requestOptions.headers`, the request is served and billed as `transcribe-1`, and the SDK emits a Node.js `DeprecationWarning` (code `FISH_AUDIO_DEPRECATED_MODEL`) once. See [Speech to Text](https://docs.fish.audio/features/speech-to-text).
 
 ### convertRealtime()
 
-Transcribe live audio with `transcribe-stream-1` over a WebSocket, turn by turn. Send 16-bit little-endian mono PCM in chunks of 20–40 ms as you capture it. The SDK opens the session, sends each chunk as the audio source yields it, and ends the session when the source is exhausted. It runs in Node.js only.
+Transcribe live audio over a WebSocket, turn by turn, with `transcribe-stream-2` (the default since `fish-audio` 0.9.0) or `transcribe-stream-1`. Send 16-bit little-endian mono PCM in chunks of 20–40 ms as you capture it. The SDK opens the session, sends each chunk as the audio source yields it, and ends the session when the source is exhausted. It runs in Node.js only.
     
     
     import { createReadStream } from "node:fs";
@@ -212,11 +227,14 @@ Field| Default| Meaning
 `diarize`| `true`| Speaker tags at the start of the text. `false` gives plain text.  
 `terms`| none| Names, products and jargon to recognize, up to 100 terms of up to 32 characters.  
 `results`| none| Every result setting of the protocol, such as `tag_audio_events` and `ignore_timestamps`.  
+`text_format`| none| `transcribe-stream-2` only: `"written"` (digits and symbols, the server default) or `"spoken"` (words).  
+`primary_speaker`| none| `transcribe-stream-2` only: `true` transcribes the person speaking to your agent and leaves out other voices in the background. `configure()` can change it.  
+`language_hints`| none| `transcribe-stream-2` only: the language you expect, as a code such as `["en"]`. The server takes one language: more, or a code it does not support, ends the session with `invalid_config`. `transcribe-stream-1` ignores it.  
 `context`| none| `history` (earlier conversation) and `terms`.  
 `client_reference_id`| none| Your own ID for the session, recorded with it.  
-`model`| `"transcribe-stream-1"`| The realtime model.  
+`model`| `"transcribe-stream-2"`| The realtime model: `"transcribe-stream-2"` or `"transcribe-stream-1"`. The default was `"transcribe-stream-1"` before `fish-audio` 0.9.0. The API serves a name it does not know with `transcribe-stream-1`; the SDK then emits a Node.js warning with code `FISH_AUDIO_OTHER_MODEL_SERVED`.  
   
-A top-level field (`eager`, `drafts`, `diarize`, `terms`) wins over the same setting in `turn_detection`, `results` or `context`. By default each transcript starts with a speaker tag such as `<|speaker:0|>`; pass `diarize: false` for plain text. Events are narrowed by `type`. Their fields use the protocol’s snake_case names, such as `turn_index` and `audio_end_ms`:
+`transcribe-stream-1` refuses `text_format` and `primary_speaker` with an `invalid_config` error that ends the session; the SDK sends each of the three only when you set it. A top-level field (`eager`, `drafts`, `diarize`, `terms`, `text_format`, `primary_speaker`) wins over the same setting in `turn_detection`, `results` or `context`. By default each transcript starts with a speaker tag such as `<|speaker:0|>`; pass `diarize: false` for plain text. Events are narrowed by `type`. Their fields use the protocol’s snake_case names, such as `turn_index` and `audio_end_ms`:
 
 `type`| When  
 ---|---  
@@ -255,7 +273,7 @@ See [Realtime Speech to Text](https://docs.fish.audio/features/speech-to-text/re
 
 Errors are thrown from the `for await` loop:
 
-  * `RealtimeSTTError` when the server ends the session or the connection is lost. It carries `errorType` (such as `unsupported_audio`; match on this field), `statusCode`, `requestId`, `closeCode` and `recoverable`. `statusCode` and `closeCode` are optional: a lost connection has no HTTP status, so they can be `undefined`.
+  * `RealtimeSTTError` when the server ends the session or the connection is lost. It carries `errorType` (such as `unsupported_audio`; match on this field), `statusCode`, `requestId`, `closeCode` and `recoverable`. `statusCode` and `closeCode` are optional: a lost connection has no HTTP status, so they can be `undefined`. A connection that closes with code 1000 before `session_done`, for example closed by a proxy, throws `RealtimeSTTError` with `closeCode: 1000` after the events that arrived, because the transcript may be incomplete.
   * When the connection is refused: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403) or `NotFoundError` (404), and `FishAudioError` with a `statusCode` for any other status, such as 402 or 429. All of them extend `FishAudioError`, so `err.statusCode` works for each.
   * The audio source’s own error when the audio source throws.
 
@@ -367,7 +385,7 @@ Update model metadata.
     
 
 Parameters: `voiceId` (string), `request` (UpdateModelRequest)   
-Returns: `UpdateVoiceResponse`
+Returns: `UpdateVoiceResponse` (`void`; a failed request throws)
 
 ### delete()
 
@@ -378,7 +396,7 @@ Delete a model.
     
 
 Parameters: `voiceId` (string)   
-Returns: `DeleteVoiceResponse`
+Returns: `DeleteVoiceResponse` (`void`; a failed request throws)
 
 ## User
 
@@ -439,10 +457,29 @@ Fields: `text`, `reference_id`, `references`, `format`, `mp3_bitrate`, `opus_bit
 Speech-to-text parameters.
     
     
-    { audio: File, model?: "transcribe-1" | "transcribe-1-pro" | "transcribe-2-pro" | string, language?: string, ignore_timestamps?: boolean }
+    {
+      audio: File,
+      model?: "transcribe-1" | "transcribe-1-pro" | "transcribe-2-pro" | string,
+      language?: string,
+      ignore_timestamps?: boolean,
+      tag_audio_events?: boolean,
+      diarize?: boolean | "auto",
+      num_speakers?: number,
+      min_speakers?: number,
+      max_speakers?: number,
+      text_format?: "written" | "spoken",
+      verbatim?: boolean,
+      keyterms?: string[],
+    }
     
 
-Fields: `audio`, `model?`, `language?`, `ignore_timestamps?`
+Fields: `audio`, `model?`, `language?`, `ignore_timestamps?`, `tag_audio_events?`, `diarize?`, `num_speakers?`, `min_speakers?`, `max_speakers?`, `text_format?`, `verbatim?`, `keyterms?`
+
+  * `tag_audio_events`, `diarize` (`"auto"`, `true` or `false`), `num_speakers`, `min_speakers` and `max_speakers` are for the Pro models; other models ignore them.
+  * `text_format` (`"written"` or `"spoken"`), `verbatim` and `keyterms` are for `transcribe-2-pro` only. Each term of `keyterms` is sent as its own form field; a `keyterms` that is not an array throws a `TypeError`.
+  * For a plain transcript on `transcribe-2-pro`, send `diarize: false` and `tag_audio_events: false`.
+
+
 
 ### ReferenceAudio
 
@@ -490,6 +527,7 @@ Transcription result.
     response.text      // Complete transcription
     response.duration  // Duration in seconds
     response.segments  // ASRSegment[]
+    response.speaker_turns  // STTSpeakerTurn[]; Pro models, with ignore_timestamps: false and diarize not false
     response.request_id  // optional; include it when you contact support
     
 
@@ -497,9 +535,17 @@ Transcription result.
 
 Timestamped text segment. Fields: `text` (string), `start` (number, seconds), `end` (number, seconds)
 
+### STTSpeakerTurn
+
+One turn of one speaker. Fields: `speaker` (string, such as `speaker:0`), `text` (string, without speaker markers), `start` (number, seconds), `end` (number, seconds)
+
 ### ModelEntity
 
-Voice model information. Fields: `_id`, `title`, `description`, `state`, `visibility`, `created_at`, `updated_at`, `tags`
+Voice model information. Fields: `_id`, `type`, `title`, `description`, `cover_image`, `state`, `visibility`, `created_at`, `updated_at`, `tags`, `like_count`, `mark_count`, `shared_count`, `task_count`, `author` (`_id`, `nickname`, `avatar`), `train_mode?`, `samples?` (ModelSample[]), `languages?`, `lock_visibility?`, `unliked?`, `liked?`, `marked?`
+
+### ModelSample
+
+One sample of a voice. Fields: `title`, `text`, `task_id`, `audio` (string; from `voices.get()` and `voices.search()`, a URL to download)
 
 ### ModelListResponse
 
@@ -526,7 +572,7 @@ Event| Meaning
 `ERROR`| Error occurred  
 `CLOSE`| The current stream ended  
   
-`CLOSE` is emitted once per stream. When the server rejects the request (for example `Reference not found`), the connection drops mid-stream, or your `textStream` throws, `ERROR` is emitted first, then `CLOSE`, and the SDK closes the connection: `send()` then throws `WebSocket is not connected`, so call `convertRealtime()` again for the next stream. Attach an `ERROR` listener: without one, the connection throws that error, as Node.js does for any `"error"` event. Listeners are typed per event, for example `(chunk: Uint8Array) => …` for `AUDIO_CHUNK` and `(error: Error) => …` for `ERROR`.
+`CLOSE` is emitted once per stream. When the server rejects the request (for example `Reference not found`), the connection drops mid-stream, or your `textStream` throws, `ERROR` is emitted first, then `CLOSE`, and the SDK closes the connection: `send()` then throws `WebSocket is not connected`, so call `convertRealtime()` again for the next stream. Attach an `ERROR` listener: without one, the connection throws that error, as Node.js does for any `"error"` event. Listeners are typed per event, for example `(chunk: Uint8Array) => …` for `AUDIO_CHUNK` and `(error: Error) => …` for `ERROR`. The `ERROR` of a refused connection is the class for its status, as for realtime speech to text: `BadRequestError` (400), `UnauthorizedError` (401), `ForbiddenError` (403) or `NotFoundError` (404), and `FishAudioError` with a `statusCode` for any other status. A stream that fails after the connection was made emits a `RealtimeTTSError`. The socket’s own error (such as `ECONNREFUSED`) and your `textStream`’s own error are emitted as they are. `connection.close()` drops the connection after 1 second when the server does not answer the close.
 
 ### RealtimeSTTStream
 
@@ -566,17 +612,44 @@ Thrown for `422` (invalid parameters). Extends `FishAudioError`; `body.message` 
     console.error(body?.errors || body?.message || err.body || err.message);
     
 
-It is the only error class tied to a status that the HTTP methods throw: every other status is a plain `FishAudioError`, so branch on `statusCode`.
+### Status error classes
+
+The HTTP methods throw the class for the response status, each a subclass of `FishAudioError`: `BadRequestError` (400), `UnauthorizedError` (401), `PaymentRequiredError` (402), `ForbiddenError` (403), `NotFoundError` (404), `UnprocessableEntityError` (422), `TooEarlyError` (425), `TooManyRequestsError` (429) and `ServerError` (500–599). Any other status is a plain `FishAudioError`. The message is the status and the API’s reason, such as `HTTP 404: Model not found`, or the status phrase when the body gives no reason; `body` keeps the whole response. `instanceof` does not hold between the package’s CommonJS and ES module builds, so check `statusCode` when an error can cross that boundary.
 
 ### FishAudioTimeoutError
 
-Exported for request timeouts; it extends `Error`, not `FishAudioError`. With the `fetch` built into Node.js, a request that times out reaches you as a `FishAudioError` with no `statusCode` instead (checked with `fish-audio` 0.4.0 on Node.js 24), so handle both.
+Thrown when a request takes longer than `timeoutInSeconds` to return its response headers. Extends `FishAudioError`; `name` is `"TimeoutError"`, and the message names the endpoint, such as `Timeout exceeded when calling GET /model.`
 
 ### RealtimeSTTError
 
 A realtime speech-to-text session failed. Extends `FishAudioError` with `errorType`, `requestId`, `closeCode` and `recoverable`.
 
+### RealtimeTTSError
+
+A realtime text-to-speech stream failed after the connection was made: the server sent an error (such as `Reference not found`), or the connection closed before the stream finished. Extends `FishAudioError` with `closeCode` (when the connection closed; 1006 means it was lost) and `rawResponse`, the response to the handshake, whose headers carry the trace ID.
+
 ## Upgrade notes
+
+Upgrading from 0.8.0 to 0.9.0:
+
+  * **The default realtime speech-to-text model is`transcribe-stream-2`.** `speechToText.convertRealtime()` without `model` used `transcribe-stream-1`. Turns can be split differently and punctuation can differ. `text_format` and `primary_speaker` now work without naming the model. `language_hints` with more than one language, or with a code the API does not support, was ignored by `transcribe-stream-1` and now ends the session with `invalid_config`. To keep the earlier model, pass `model: "transcribe-stream-1"`.
+
+Upgrading from 0.7.0 to 0.8.0:
+
+  * **Automatic flush is on by default.** If your text stream pauses for more than 300 ms right after a complete sentence, that sentence is now spoken during the pause instead of after it. On `s3-pro` the break after a flushed sentence is 220 to 280 ms longer. An abbreviation such as “Dr.” followed by a pause counts as a sentence end, which gives an audible break. To keep the 0.7.0 behaviour, pass `{ autoFlush: false }` as the fourth argument of `convertRealtime()`. Streams that do not pause are unchanged.
+  * **A realtime transcription that closes before`session_done` throws `RealtimeSTTError`** with `closeCode: 1000`, where the loop used to end without an error. A session the API ends normally always sends `session_done` first. `stream.close()`, leaving the loop and `abortSignal` behave as before. Test fixtures that close with 1000 and no `session_done` now get the error.
+
+Upgrading from 0.6.0 to 0.7.0:
+
+  * **A refused realtime text-to-speech connection has a new message and class.** `Unexpected server response: 401` is now an `UnauthorizedError` with the message `HTTP 401: Invalid Token`. Use `instanceof UnauthorizedError` or `statusCode` instead of the message text.
+  * **A realtime text-to-speech stream that fails after the connection was made is a`RealtimeTTSError`** with `name` `"RealtimeTTSError"`, instead of a plain `Error`. The message is unchanged. It carries `rawResponse`, so printing the whole error object prints the response headers and the URL: log `error.message` and the fields you need.
+
+Upgrading from 0.5.0 to 0.6.0:
+
+  * **HTTP errors have new messages, names and classes.** A check on the text of `error.message` (such as `Status code: 404`, the `Body:` JSON or `"timeout"`) no longer matches: use `instanceof` and `statusCode`, or `body` for the API’s fields. `error.name` is now the class name (`NotFoundError`), or `"TimeoutError"` for a timeout. A `catch` that tests `instanceof FishAudioError` catches all of them, as before; a check for `error.constructor === FishAudioError` or `error.name === "Error"` does not. A refused realtime speech-to-text connection gets the same messages and names.
+  * **A timeout throws`FishAudioTimeoutError`**, now a subclass of `FishAudioError`. Before, it came as a `FishAudioError` with the message `"timeout"`.
+  * **Code that reads`.status` from the result of `voices.delete()` or `voices.update()`, or `.title` and the other fields directly on `voice.samples`, no longer compiles.** Both were wrong at run time. Drop the `.status` check (a failed request throws), and read `samples` (now `ModelSample[]`) by index or loop over them.
+  * **A process run with`--throw-deprecation` stops on its first transcription without a model.** Pass a model, as the argument or as a `model` header, to avoid it.
 
 Upgrading from 0.4.0 to 0.5.0:
 

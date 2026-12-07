@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/migration/
 title: Migrate to Fish Audio - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T16:09:53.538871+00:00
+fetched_at: 2026-12-07T20:56:46.008499+00:00
 ---
 
 # Migrate to Fish Audio - Fish Audio
@@ -486,7 +486,7 @@ curl
 
 With `fish-audio/transcribe-2-pro` or `fish-audio/transcribe-1-pro`, the transcript text comes back as the model writes it, including inline [speaker markers](https://docs.fish.audio/features/speech-to-text#speaker-markers) such as `<|speaker:0|>` and cues such as `[laughter]`. On the ElevenLabs protocol, `tag_audio_events=false` leaves out the cues, and `diarize=false` does not remove the markers.
 
-Set `X-Fish-*` headers on each synthesis request (for example `extra_headers` or `request_options` in Python), not as a client’s default headers. On a transcription request, synthesis-only headers such as `X-Fish-Latency` are ignored and listed in the `Fish-Ignored-Headers` response header. See [Compatibility](https://docs.fish.audio/developer-guide/compat/capabilities#on-transcription-requests).
+Set `X-Fish-*` headers on each synthesis request (for example `extra_headers` or `request_options` in Python), not as a client’s default headers. On a transcription request, synthesis-only headers such as `X-Fish-Latency` are ignored and, except on OpenAI Realtime sessions, listed in the `Fish-Ignored-Headers` response header. See [Compatibility](https://docs.fish.audio/developer-guide/compat/capabilities#on-transcription-requests).
 
 ## Models
 

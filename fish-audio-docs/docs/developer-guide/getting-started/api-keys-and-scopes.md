@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/api-keys-and-scopes/
 title: API Key Types, Scopes, and Spend Limits - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T16:09:53.968268+00:00
+fetched_at: 2026-12-07T20:56:41.930895+00:00
 ---
 
 # API Key Types, Scopes, and Spend Limits - Fish Audio
@@ -19,7 +19,7 @@ Back to top
   * Per-key USD spend limits
   * Inspecting your key programmatically
   * Handling scope and spend errors
-    * Inference edge gateway (/v1/tts, /v1/asr, /v1/asr/realtime, /v1/tts/live, /v1/voice-design)
+    * Inference edge gateway (/v1/tts, /v1/asr, /v1/asr/realtime, /v1/tts/live, /v1/duplex/converse, /v1/voice-design)
     * Platform API (/v1/auth/tokens, /model/*, /wallet/*, /v1/agent/*, /v1/pronunciation-dictionaries/*)
   * Next steps
 
@@ -59,7 +59,7 @@ Scope| Category| Covers| Ephemeral-capable| Admin-only
 `tts:write`| Inference| `POST /v1/tts`, `POST /v1/tts/stream/with-timestamp`, `POST /v1/audio/infill`, `WS /v1/tts/live`, `WS /v1/tts/live/with-timestamp`, pronunciation previews, compatible speech/chat endpoints, and reading individual voice models (`GET /model/{id}`) or pronunciation dictionaries| Yes| No  
 `stt:write`| Inference| `POST /v1/asr`, `WS /v1/asr/realtime`, and compatible transcription endpoints| Yes| No  
 `voice_design:write`| Inference| `POST /v1/voice-design`| Yes| No  
-`realtime:write`| Inference| Realtime inference endpoints under `/v1/realtime` and realtime TTS backends| Yes| No  
+`realtime:write`| Inference| `WS /v1/duplex/converse`, realtime inference endpoints under `/v1/realtime`, and realtime TTS backends| Yes| No  
 `models:read`| Models| List and inspect voice models (`GET /model`, `GET /model/{id}`) and read pronunciation dictionaries| No| No  
 `models:write`| Models| Create, update, and delete voice models (`POST /model`, `PATCH /model/{id}`, `DELETE /model/{id}`) and write pronunciation dictionaries| No| No  
 `agents:read`| Voice Agents| Read agents, versions, deployments, tools, knowledge sources, tests, phone numbers, sessions, and recordings| No| No  
@@ -116,7 +116,7 @@ Any valid Classic or Scoped key can inspect its own type, effective scopes, expi
 
 Error responses differ depending on whether the check runs at the inference edge gateway or the platform API:
 
-### Inference edge gateway (`/v1/tts`, `/v1/asr`, `/v1/asr/realtime`, `/v1/tts/live`, `/v1/voice-design`)
+### Inference edge gateway (`/v1/tts`, `/v1/asr`, `/v1/asr/realtime`, `/v1/tts/live`, `/v1/duplex/converse`, `/v1/voice-design`)
 
 Gateway errors keep the JSON body fixed to `{"status": <int>, "message": <string>}` for SDK compatibility and put machine-readable codes in response headers:
 

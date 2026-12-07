@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/go/api-reference/
 title: API Reference - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-06T16:30:18.395745+00:00
+fetched_at: 2026-12-07T20:56:45.420284+00:00
 ---
 
 # API Reference - Fish Audio
@@ -16,6 +16,7 @@ Back to top
   * fishaudio
   * Constants
   * func Bool
+  * func Strings
   * type APIError
     * func (*APIError) Error
     * func (*APIError) IsFishAudioError
@@ -196,7 +197,7 @@ Copy pageCopy page
         DefaultTimeout = 240 * time.Second
     
         // Version is the SDK version.
-        Version = "1.5.0" // x-release-please-version
+        Version = "1.6.0" // x-release-please-version
     )
     
 
@@ -213,6 +214,14 @@ Flush, sent on the text channel of StreamWebSocket, makes the server synthesize 
     
 
 Bool returns a pointer to v. Optional boolean settings are pointers so that “not set” (nil, the server default applies) differs from false.
+
+## func Strings
+    
+    
+    func Strings(v ...string) *[]string
+    
+
+Strings returns a pointer to a slice of the given strings, for optional list settings such as ASRRealtimeParams.LanguageHints. Such a setting is a pointer so that the parameter struct stays comparable with ==.
 
 ## type APIError
 
@@ -522,9 +531,13 @@ ASRModel specifies a speech-to-text model.
         ASRModelTranscribe1Pro ASRModel = "transcribe-1-pro"
         // ASRModelTranscribe2Pro is the recommended model for file transcription.
         ASRModelTranscribe2Pro ASRModel = "transcribe-2-pro"
-        // ASRModelTranscribeStream1 is the realtime model (Preview), used by
-        // ASRService.StreamWebSocket.
+        // ASRModelTranscribeStream1 is the earlier realtime model. It is what
+        // the API serves when the model name is not one it knows.
         ASRModelTranscribeStream1 ASRModel = "transcribe-stream-1"
+        // ASRModelTranscribeStream2 is the recommended realtime model, and the
+        // default of ASRService.StreamWebSocket. It also takes ASRResults.TextFormat,
+        // ASRResults.PrimarySpeaker and ASRRealtimeParams.LanguageHints.
+        ASRModelTranscribeStream2 ASRModel = "transcribe-stream-2"
     )
     
 
@@ -622,12 +635,17 @@ ASRRealtimeError is returned when the server ends a realtime speech-to-text sess
 
 ## type ASRRealtimeParams
 
-ASRRealtimeParams contains parameters for a realtime speech-to-text session. The zero value is a valid session: 16 kHz audio, auto turn detection, and the server’s defaults for everything else.
+ASRRealtimeParams contains parameters for a realtime speech-to-text session. The zero value is a valid session: transcribe-stream-2, 16 kHz audio, auto turn detection, and the server’s defaults for everything else.
     
     
     type ASRRealtimeParams struct {
-        // Model is the realtime model, sent as the "model" header.
-        // Default: ASRModelTranscribeStream1.
+        // Model is the realtime model, sent as the "model" header:
+        // ASRModelTranscribeStream2 (recommended) or ASRModelTranscribeStream1.
+        // Default: ASRModelTranscribeStream2. The API serves any name it does
+        // not know with transcribe-stream-1, without an error:
+        // ASRSessionStartedEvent.Config["model"] is the model serving the
+        // session, and the SDK logs a warning with log/slog when it is not the
+        // model asked for.
         Model ASRModel
         // SampleRate is the sample rate of your audio in Hz: 8000, 12000, 16000,
         // 22050, 24000, 32000, 44100 or 48000. The server converts it, so do not
@@ -642,6 +660,13 @@ ASRRealtimeParams contains parameters for a realtime speech-to-text session. The
         Context *ASRContext
         // ClientReferenceID is your own ID for the session, up to 256 characters.
         ClientReferenceID string
+        // LanguageHints is for transcribe-stream-2 only. It names the language
+        // you expect, as a code such as "en", so accented speech is transcribed
+        // in the right language. The API takes one code at present: more than
+        // one, or a code it does not support, is an invalid_config error. Set it
+        // with Strings("en"). nil or an empty list is not sent.
+        // transcribe-stream-1 ignores the field without an error.
+        LanguageHints *[]string
     }
     
 
@@ -806,6 +831,21 @@ ASRResults selects what the server sends back. A nil field is left out, so the s
         VADEvents *bool `msgpack:"vad_events,omitempty"`
         // EOTEvents sends ASREOTProbEvent messages. Default: false.
         EOTEvents *bool `msgpack:"eot_events,omitempty"`
+        // TextFormat is for transcribe-stream-2 only. It chooses how numbers,
+        // amounts and times are written: ASRTextFormatWritten ("$25 at 3:30 PM",
+        // the default) or ASRTextFormatSpoken ("twenty-five dollars at three
+        // thirty PM"). Set it when the session starts: the API defines it for
+        // the whole session. transcribe-stream-1 refuses the field with an
+        // invalid_config error, so leave it empty there.
+        TextFormat ASRTextFormat `msgpack:"text_format,omitempty"`
+        // PrimarySpeaker is for transcribe-stream-2 only. Bool(true) transcribes
+        // the person speaking to your agent and leaves out other voices in the
+        // background. Default: false. It can be changed with Configure.
+        // transcribe-stream-1 refuses the field, also when it is Bool(false), so
+        // leave it nil there: at the start that is an invalid_config error, and
+        // a Configure that carries it changes nothing (ASRConfiguredEvent.OK is
+        // false, with the reason in Message).
+        PrimarySpeaker *bool `msgpack:"primary_speaker,omitempty"`
     }
     
 
@@ -1000,7 +1040,7 @@ ASRSpeechStartEvent says a turn opened on voice activity. In auto mode, noise an
 
 ## type ASRTextFormat
 
-ASRTextFormat chooses how transcribe-2-pro writes numbers, dates, times and amounts.
+ASRTextFormat chooses how transcribe-2-pro (file transcription) and transcribe-stream-2 (realtime) write numbers, dates, times and amounts.
     
     
     type ASRTextFormat string

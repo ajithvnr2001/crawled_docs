@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/telephony/outbound-calls/
 title: Outbound Calls with Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T17:49:33.412082+00:00
+fetched_at: 2026-12-07T20:56:42.553827+00:00
 ---
 
 # Outbound Calls with Voice Agents - Fish Audio
@@ -171,7 +171,7 @@ Different refusals can share one code. A trunk may answer `403` with a reason ab
 
 ## Allowed destinations
 
-Calls from purchased numbers can reach fixed-line and mobile numbers in the US, Canada, Japan, the UK, Italy, Australia and Mexico. Premium-rate numbers (for example UK `09`, Japan `0570` and `0990`, Australia `19`, Mexico `900`) and other service numbers such as toll-free lines are refused. The phone surcharge depends on the country and on whether the number is fixed-line or mobile; see the [pricing page](https://docs.fish.audio/agents/pricing). Calls from [imported BYO numbers](https://docs.fish.audio/agents/telephony/byo-sip) dial out through your own trunk, so the country allowlist does not apply. Numbers that live on the platform can never be dialed, so an agent cannot call another agent’s number.
+Calls from purchased numbers can reach fixed-line and mobile numbers in the US, Canada, Japan, the UK, Italy, Australia and Mexico, and toll-free numbers in the US and Canada. Premium-rate numbers (for example UK `09`, Japan `0570` and `0990`, Australia `19`, Mexico `900`) and other service numbers, such as toll-free lines outside the US and Canada, are refused. The phone surcharge depends on the country and on whether the number is fixed-line or mobile; see the [pricing page](https://docs.fish.audio/agents/pricing). Calls from [imported BYO numbers](https://docs.fish.audio/agents/telephony/byo-sip) dial out through your own trunk, so the country allowlist does not apply. Numbers that live on the platform can never be dialed, so an agent cannot call another agent’s number.
 
 ## Errors
 

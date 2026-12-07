@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/overview/
 title: Overview - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-06T16:30:19.171315+00:00
+fetched_at: 2026-12-07T20:56:42.758485+00:00
 ---
 
 # Overview - Fish Audio
@@ -251,7 +251,7 @@ With `AsyncFishAudio`, await the call: it returns once the response starts, and 
             update_captions(stream.segments)  # timings so far, in seconds from the start
     
 
-Text without words (only punctuation, or a sound tag such as `[sigh]`) still produces audio, but the API has no timings for it: `segments` is then empty and `result.duration` is `None`. `s1` and `transcribe-1` are deprecated and will be retired on December 31, 2026. After that date, requests that specify them are served by `s3-pro` and `transcribe-2-pro`. Using a deprecated model emits a `FutureWarning`; with Python’s default warning filters it is shown once per calling line. A coroutine scheduled with `asyncio.create_task` or `gather` runs from asyncio’s code, so its warning points there and is shown once in all. A transcription that names no model runs on the API’s default model (`transcribe-1` until it is retired, `transcribe-2-pro` after) and emits a `FutureWarning`, shown as the deprecation warnings above are; pass a model (the `model` argument or a `model` header) to silence it. Write the model ID exactly, for example `transcribe-2-pro`: the API runs a name it does not know on its default model, and the SDK does not check names. A model that only an httpx request hook or auth flow adds is not seen, so such a request still gets the warning; if you also turn warnings into errors, pass `model` in the call. See [Model Deprecations](https://docs.fish.audio/developer-guide/models-pricing/deprecations). [Learn more](https://docs.fish.audio/developer-guide/sdk-guide/python/text-to-speech)
+Text without words (only punctuation, or a sound tag such as `[sigh]`) still produces audio, but the API has no timings for it: `segments` is then empty and `result.duration` is `None`. `s1` and `transcribe-1` are deprecated and will be retired on December 31, 2026. After that date, requests that specify them are served by `s3-pro` and `transcribe-2-pro`. Using a deprecated model emits a `FutureWarning`; with Python’s default warning filters it is shown once per calling line. A coroutine scheduled with `asyncio.create_task` or `gather` runs from asyncio’s code, so its warning points there and is shown once in all. A file transcription (`asr.transcribe()`) that names no model runs on the API’s default model (`transcribe-1` until it is retired, `transcribe-2-pro` after) and emits a `FutureWarning`, shown as the deprecation warnings above are; pass a model (the `model` argument or a `model` header) to silence it. Write the model ID exactly, for example `transcribe-2-pro`: the API runs a name it does not know on its default model, and the SDK does not check names. A model that only an httpx request hook or auth flow adds is not seen, so such a request still gets the warning; if you also turn warnings into errors, pass `model` in the call. See [Model Deprecations](https://docs.fish.audio/developer-guide/models-pricing/deprecations). [Learn more](https://docs.fish.audio/developer-guide/sdk-guide/python/text-to-speech)
 
 ### Speech-to-Text
     
@@ -287,7 +287,7 @@ Text without words (only punctuation, or a sound tag such as `[sigh]`) still pro
     print(plain.text)
     
 
-The Pro models also take `num_speakers`, `min_speakers` and `max_speakers` (speaker-count hints), and `transcribe-2-pro` takes `text_format="spoken"` (numbers in words), `verbatim=False` (asks the model to leave out fillers and false starts) and `keyterms=["Fish Audio", ...]` (terms to spell as listed). Options left as `None` are not sent; the API ignores those a model does not use. [Learn more](https://docs.fish.audio/developer-guide/sdk-guide/python/speech-to-text) **Realtime:** stream live audio and get the transcript turn by turn, with `transcribe-stream-1` (Preview, the default) or `transcribe-stream-2`. Send 16-bit mono PCM in 20–40 ms chunks as you capture it:
+The Pro models also take `num_speakers`, `min_speakers` and `max_speakers` (speaker-count hints), and `transcribe-2-pro` takes `text_format="spoken"` (numbers in words), `verbatim=False` (asks the model to leave out fillers and false starts) and `keyterms=["Fish Audio", ...]` (terms to spell as listed). Options left as `None` are not sent; the API ignores those a model does not use. [Learn more](https://docs.fish.audio/developer-guide/sdk-guide/python/speech-to-text) **Realtime:** stream live audio and get the transcript turn by turn, with `transcribe-stream-2` (the default) or `transcribe-stream-1`. Send 16-bit mono PCM in 20–40 ms chunks as you capture it:
     
     
     import wave
@@ -312,12 +312,12 @@ The Pro models also take `num_speakers`, `min_speakers` and `max_speakers` (spea
             print(event.text)
     
 
-To use `transcribe-stream-2`, pass `model="transcribe-stream-2"`. It also takes `text_format`, the style for numbers, amounts and times: `"written"` (the default, “$25 at 3:30 PM”) or `"spoken"` (“twenty-five dollars at three thirty PM”). `transcribe-stream-1` refuses `text_format`. Two more options are `transcribe-stream-2` only:
+`transcribe-stream-2` is the default; pass `model="transcribe-stream-1"` for the earlier model. `transcribe-stream-2` also takes `text_format`, the style for numbers, amounts and times: `"written"` (the default, “$25 at 3:30 PM”) or `"spoken"` (“twenty-five dollars at three thirty PM”). `transcribe-stream-1` refuses `text_format`. Two more options are `transcribe-stream-2` only:
 
   * `primary_speaker=True` transcribes the person speaking to your agent and leaves out other voices in the background. `transcribe-stream-1` refuses it.
   * `language_hints=["en"]` names the language you expect, so accented speech is transcribed in the right language. The server currently takes one language code; more than one, or a code it does not support, ends the session with an `invalid_config` error. `transcribe-stream-1` ignores it without an error.
 
-A field you do not pass is not sent. `session_started` shows the settings in effect.
+A field you do not pass is not sent. `session_started` shows the settings in effect, and its `config["model"]` is the model serving the session: the API serves a model name it does not know with `transcribe-stream-1`, without an error. When that happens, the SDK emits a `UserWarning` that names both.
     
     
     for event in client.asr.stream_websocket(
@@ -445,7 +445,15 @@ The text source can be a list or any other iterable. A single `str` is sent as o
 The server collects text until it has about 50 characters, and it keeps the last sentence it received until more text, a flush or the end of the text arrives. When your text source pauses, for example while an LLM runs a tool after “One moment.”, that sentence would wait in silence. By default (`auto_flush=True`), the SDK sends one flush when the source gives nothing for 300 ms after text that ends a sentence, so the server speaks it during the pause. It flushes only at the end of a sentence, not after a digit and a period such as “3.”; an abbreviation such as “Dr.” just before a pause counts as an end. Pass `auto_flush=False` to decide every flush yourself. When a line before a pause does not end with punctuation, yield `FlushEvent()` yourself, at the place where the server should speak what it has:
     
     
+    import time
+    from types import SimpleNamespace
+    
     from fishaudio.types import FlushEvent
+    
+    
+    def look_up_flight():  # stands in for your tool call, which takes a while
+        time.sleep(2)
+        return SimpleNamespace(time="9:40")
     
     
     def reply():

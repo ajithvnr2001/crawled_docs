@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/telephony/whatsapp/
 title: WhatsApp Business Calling - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-19T16:42:08.340504+00:00
+fetched_at: 2026-12-07T20:56:42.210877+00:00
 ---
 
 # WhatsApp Business Calling - Fish Audio
@@ -21,6 +21,11 @@ Back to top
   * Manage the number
   * Billing
   * API
+    * Connect a number
+    * Enter the callback in Meta
+    * Check that Meta verified the webhook
+    * Turn the switches on and off
+    * List and disconnect accounts
   * Troubleshooting
   * Going further
 
@@ -85,7 +90,9 @@ Point your Meta app at Fish Audio
 
 Copy the two values from the panel into your Meta app, as described in the next section. Until then, calls do not reach the agent.
 
-A `422` means Meta refused the credentials: a wrong App secret, a token that belongs to another app, or a token without the required permissions. The error carries Meta’s own message, never your token. A `409` means the number is already connected on the platform, or the WhatsApp Business Account is connected to another workspace.
+Connecting many numbers, or one per customer? Do the same import with the API: `POST /v1/agent/whatsapp-accounts` takes the same values and returns the callback URL and verify token for your Meta app.
+
+A `422` means Meta refused the credentials or a connection step: a wrong App secret, a token that belongs to another app, a token without the required permissions, a wrong WhatsApp Business Account or Phone number ID, a System User without access to the account, or a wrong PIN. The error carries Meta’s own message, never your token. A `502` means Meta could not be reached or failed; retry later. A `409` means the number is already connected on the platform, or the WhatsApp Business Account is connected to another workspace.
 
 The App secret and the access token are stored encrypted and never shown again. The secret verifies the signature of every webhook Meta sends; the token answers and ends calls on your behalf.
 
@@ -99,7 +106,7 @@ Callback URL
     https://api.fish.audio/webhooks/whatsapp
     
 
-The **verify token** is generated for your account and shown next to it.
+The **verify token** is generated for your account and shown next to it. Over the API, the same two values come back as `webhook_callback_url` and `webhook_verify_token` on the WhatsApp account.
 
 1
 
@@ -119,7 +126,7 @@ Subscribe to calls
 
 Under **Webhook fields** , subscribe to `calls`.
 
-The badge on the panel reads **Pending** until Meta’s verification reaches the platform, then **Verified**. The first call that arrives marks the account verified too, because Meta signs every delivery with your App secret. Meta repeats its verification only when the callback URL changes, so if you edit the verify token alone, expect the badge to turn green with the first call instead.
+The badge on the panel reads **Pending** until Meta’s verification reaches the platform, then **Verified** ; over the API, that is `webhook_verified_at` turning from `null` to a timestamp. The first call that arrives marks the account verified too, because Meta signs every delivery with your App secret. Meta repeats its verification only when the callback URL changes, so if you edit the verify token alone, expect the badge to turn green with the first call instead.
 
 ## Answer calls
 
@@ -128,8 +135,10 @@ Bind an agent to the number from its row menu, the same way as for any phone num
 ## Manage the number
 
   * **Bind, unbind, label** : as for any number, from the row menu or with [`PATCH /v1/agent/phone-numbers/{phone_number_id}`](https://docs.fish.audio/agents/telephony/phone-numbers#bind-or-unbind-an-agent).
-  * **A second number on the same account** : import it the same way; it joins the account already holding the WhatsApp Business Account. One WhatsApp Business Account connects to one workspace.
+  * **Calling, messaging, voice replies, typing indicator** : the number’s four WhatsApp switches. Change them with `PATCH /v1/agent/phone-numbers/{phone_number_id}` and `whatsapp_settings`; see [WhatsApp switches](https://docs.fish.audio/agents/telephony/phone-numbers#change-whatsapp-switches).
+  * **A second number on the same account** : import it the same way, in the console or with `POST /v1/agent/whatsapp-accounts`; it joins the account already holding the WhatsApp Business Account. One WhatsApp Business Account connects to one workspace.
   * **Release** : from the row menu or with `DELETE /v1/agent/phone-numbers/{phone_number_id}`. The number stays yours at Meta. Releasing the account’s last number also disconnects the account and unsubscribes your app from its webhooks. If the same workspace connects the number again later, it keeps the same verify token, so nothing changes in your Meta app.
+  * **Disconnect the whole account** : with `DELETE /v1/agent/whatsapp-accounts/{account_id}`, which releases every number under the account in one call; see API.
 
 The number counts toward your team’s phone number quota like any other.
 
@@ -139,7 +148,124 @@ WhatsApp calls bill at the agent conversation rate only: no phone surcharge, no 
 
 ## API
 
-The public API has no endpoint for connecting a WhatsApp number; the connection happens in the console. Once connected, the number is a regular entry of [`/v1/agent/phone-numbers`](https://docs.fish.audio/agents/telephony/phone-numbers) with `provider: "whatsapp"`, and its calls are sessions with `source: "whatsapp"` on [`GET /v1/agent/sessions`](https://docs.fish.audio/agents/monitor/conversation-history).
+Everything the console does to connect a number, you can do with an API key. A WhatsApp account is one WhatsApp Business Account connected through your Meta app; its numbers are also entries of [`/v1/agent/phone-numbers`](https://docs.fish.audio/agents/telephony/phone-numbers) with `provider: "whatsapp"`, and their calls are sessions with `source: "whatsapp"` on [`GET /v1/agent/sessions`](https://docs.fish.audio/agents/monitor/conversation-history). Any key of your team can connect, change, and disconnect, whatever the role of the member who created it. You need the same prerequisites as in the console.
+
+### Connect a number
+
+Send your Meta app’s credentials and the number’s Phone number ID. The account and the number land in your default workspace, like a purchased number.
+
+Request
+    
+    
+    curl --request POST https://api.fish.audio/v1/agent/whatsapp-accounts \
+      --header "Authorization: Bearer $FISH_API_KEY" \
+      --header "Content-Type: application/json" \
+      --data '{
+        "app_id": "1234567890123456",
+        "app_secret": "your-meta-app-secret",
+        "waba_id": "109876543210987",
+        "phone_number_id": "109876543210123",
+        "access_token": "your-system-user-access-token",
+        "label": "Support line (WhatsApp)",
+        "agent_id": "4f2a8c6e1b3d5f7a9c0e2d4b6a8f1c3e"
+      }'
+    
+
+Field| Description  
+---|---  
+`app_id`| Required: the Meta app’s App ID.  
+`app_secret`| Required: the Meta app’s App secret. Write-only: stored encrypted, never returned.  
+`waba_id`| Required: the WhatsApp Business Account ID.  
+`phone_number_id`| Required: Meta’s Phone number ID of the number to connect.  
+`access_token`| Required: a System User access token for the app with `whatsapp_business_management` and `whatsapp_business_messaging`. Write-only, never returned.  
+`label`| Optional label, up to 120 characters. Defaults to the business name Meta reports.  
+`agent_id`| Optional: bind an agent right away. It must be in your default workspace.  
+`pin`| Optional: the six-digit two-step verification PIN, only when the number is not yet registered for the Cloud API.  
+  
+Returns `201` with the account and the number you just connected. The trimmed response below keeps the fields you need next:
+
+Response
+    
+    
+    {
+      "account_id": "b2d4f6a8c0e24a6c8e0f1a3b5c7d9e1f",
+      "waba_id": "109876543210987",
+      "meta_app_id": "1234567890123456",
+      "display_name": "Example Co",
+      "status": "active",
+      "status_detail": "",
+      "webhook_callback_url": "https://api.fish.audio/webhooks/whatsapp",
+      "webhook_verify_token": "example-verify-token",
+      "webhook_verified_at": null,
+      "phone_numbers": [
+        {
+          "phone_number_id": "7c9e6f2a4b8d4e1f9a3c5d7e8f0b1a2c",
+          "phone_number": "+14155550123",
+          "provider": "whatsapp",
+          "label": "Support line (WhatsApp)",
+          "agent_id": "4f2a8c6e1b3d5f7a9c0e2d4b6a8f1c3e",
+          "status": "active",
+          "whatsapp_phone_number_id": "109876543210123",
+          "whatsapp_account_id": "b2d4f6a8c0e24a6c8e0f1a3b5c7d9e1f",
+          "whatsapp_settings": {
+            "calling_enabled": true,
+            "messaging_enabled": true,
+            "audio_reply_enabled": false,
+            "typing_indicator_enabled": true
+          }
+        }
+      ],
+      "created_at": "2026-12-04T09:30:00Z"
+    }
+    
+
+The App secret and the access token never appear in a response. `webhook_callback_url` is empty (`""`) on a deployment that has no public callback address. The errors match the console import:
+
+  * `422`: Meta refused the credentials or a connection step (account or number id, asset permission, PIN). The message carries Meta’s reason, never your token.
+  * `409`: the number is already connected, or the WhatsApp Business Account is connected to another workspace.
+  * `403` with the reason `phone_number_limit_reached`: your team holds as many phone numbers as it may; see [Limits](https://docs.fish.audio/agents/pricing#phone-numbers).
+  * `404`: `agent_id` is not an agent of your default workspace.
+  * `502`: Meta could not be reached, timed out, throttled or failed; retry later. `503`: the platform cannot store credentials right now.
+
+Nothing is stored when a request fails. If Meta declines to turn calling on, the request still succeeds: the number has `calling_enabled: false` in `whatsapp_settings` and Meta’s reason in `status_detail`. A second number of the same WhatsApp Business Account joins the existing account and replaces its stored credentials with the ones you send.
+
+### Enter the callback in Meta
+
+Enter `webhook_callback_url` and `webhook_verify_token` from the response in your Meta app, with the steps above. Until Meta has verified them, calls do not reach the agent.
+
+### Check that Meta verified the webhook
+
+Read the account and look at `webhook_verified_at`. It is `null` until Meta’s verification, or the first call, reaches the platform, then a timestamp.
+
+Request
+    
+    
+    curl https://api.fish.audio/v1/agent/whatsapp-accounts/$ACCOUNT_ID \
+      --header "Authorization: Bearer $FISH_API_KEY"
+    
+
+Returns the same account object as the connect response. If the account `status` is `error` instead of `active`, its credentials stopped working (for example the token was revoked) and `status_detail` says why. Connect a number of the same WhatsApp Business Account again with fresh credentials to bring it back to `active`.
+
+### Turn the switches on and off
+
+A number’s four switches are `calling_enabled`, `messaging_enabled`, `audio_reply_enabled`, and `typing_indicator_enabled`. Change one with a `PATCH` on the number, which leaves the other three as they are. For example, once your business has completed Business Verification, turn calling on:
+
+Request
+    
+    
+    curl --request PATCH https://api.fish.audio/v1/agent/phone-numbers/$PHONE_NUMBER_ID \
+      --header "Authorization: Bearer $FISH_API_KEY" \
+      --header "Content-Type: application/json" \
+      --data '{ "whatsapp_settings": { "calling_enabled": true } }'
+    
+
+The response is the updated number, with `whatsapp_settings` showing all four switches. See [WhatsApp switches](https://docs.fish.audio/agents/telephony/phone-numbers#change-whatsapp-switches) for the rules.
+
+### List and disconnect accounts
+
+`GET /v1/agent/whatsapp-accounts` lists your team’s accounts across its workspaces, newest first, each with its numbers; the list is not paginated. `DELETE /v1/agent/whatsapp-accounts/{account_id}` returns `204`, releases every number under the account, and unsubscribes your app from the account’s webhooks; the account then disappears from the API, and a later read returns `404`.
+
+Disconnecting is irreversible: the numbers leave the platform and any bound agent stops answering them. Connect them again to use them again. The numbers themselves stay yours at Meta.
 
 ## Troubleshooting
 
