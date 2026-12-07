@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/access-controls/service-credentials/mutual-tls-authentication/
 title: Mutual TLS \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T09:55:24.697600+00:00
+fetched_at: 2026-12-07T11:11:04.452560+00:00
 ---
 
 # Mutual TLS · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-18T09:55:24.697600+00:00
 
 # Mutual TLS
 
-Last updated Nov 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewEnforce mTLS authentication Prerequisites Add mTLS to your Access applicationTest mTLS Test using cURL Test in a browserGenerate mTLS certificates OpenSSL Cloudflare PKIAdd Client-Cert and Client-Cert-Chain headers (RFC 9440) Security considerations Size limits Example Transform Rules Cloudflare WorkersForward a client certificate (legacy) Cloudflare API Managed Transforms Cloudflare WorkersKnown limitationsNotifications for mutual TLS certificates
 
@@ -128,6 +128,39 @@ Service Auth | Include | Common Name | `John Doe`
   12. In the **Policies** tab, add your mTLS policy.
 
   13. Save the application.
+
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Mutual TLS Certificates Edit** and **Access: Apps and Policies Write** permissions.
+
+  1. Save your root CA, or the entire CA chain if client certificates are signed by an intermediate certificate, to a file such as `ca-chain.pem`. Do not include any SSL/TLS server certificates.
+
+  2. Upload the certificate with [`cf zero-trust access mtls-certificates create`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-mtls-certificates-create):
+         
+         cf zero-trust access mtls-certificates create \
+           --name "Example root CA" \
+           --certificate @ca-chain.pem \
+           --associated-hostnames app.example.com
+
+     * `--certificate`: The certificate content. Pass the file with `@`. A value that starts with `-----BEGIN` is parsed as an option name.
+     * `--associated-hostnames`: The fully-qualified domain names (FQDN) of the applications that will use this certificate. Each hostname must belong to a domain in your Cloudflare account. To add more than one hostname, repeat the option.
+  3. Create an Access policy that uses the **Valid Certificate** (`certificate`) or **Common Name** (`common_name`) selector. If this is for a client who does not need to log in through an IdP, set `--decision` to `non_identity` (**Service Auth**):
+         
+         cf zero-trust access policies create \
+           --name "mTLS clients" \
+           --decision non_identity \
+           --include '[{"common_name":{"common_name":"John Doe"}}]'
+
+To allow any client certificate that can authenticate with the root CA, use `--include '[{"certificate":{}}]'`.
+
+  4. Save the configuration of the application that you want to enforce mTLS on. The application hostname must be in the certificate's associated hostnames:
+         
+         cf zero-trust access applications get <APP_ID> > app.json
+
+  5. In `app.json`, add `{"id": "<POLICY_ID>"}` to the `policies` array, then update the application:
+         
+         cf zero-trust access applications update <APP_ID> --body @app.json
 
 
 
@@ -526,6 +559,7 @@ Required API token permissions
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
 
   * `Access: Mutual TLS Certificates Write`
+  * `Zero Trust Write`
 
 Update an mTLS certificate's hostname settingsbash
     

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/access-controls/service-credentials/service-tokens/
 title: Service tokens \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T09:55:24.432744+00:00
+fetched_at: 2026-12-07T11:11:04.274088+00:00
 ---
 
 # Service tokens · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-18T09:55:24.432744+00:00
 
 # Service tokens
 
-Last updated Nov 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCreate a service token Client Secret formatTag service tokens Add or edit tags Authorize service tokens by tagConnect your service to Access RequestStrict service token authenticationRotate service token secretsRecover a leaked service tokenRenew service tokensManage inactive service tokensTurn a service token on or offRevoke service tokensSet a token expiration alertReceive leaked service token alerts
 
@@ -45,6 +45,26 @@ This section covers how to create, tag, rotate, renew, disable, and revoke a ser
   6. Select **Generate token**. You will see the generated Client ID and Client Secret for the service token, as well as their respective request headers.
 
   7. Copy the Client Secret.
+
+Caution
+
+This is the only time Cloudflare Access will display the Client Secret. If you lose the Client Secret, you must generate a new service token.
+
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Service Tokens Write** permission.
+
+  1. Create the service token with [`cf zero-trust access service-tokens create`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-service-tokens-create):
+         
+         cf zero-trust access service-tokens create \
+           --name "CI/CD token" \
+           --duration 8760h \
+           --tags '{"environment":"production"}'
+
+     * `--duration`: The **Service Token Duration** , in hours, for example `8760h` for one year. Use `forever` for a token that does not expire. Defaults to `8760h`.
+     * `--tags`: (Optional) Up to five key-value tags.
+  2. Copy the `client_id` and `client_secret` values in the output.
 
 Caution
 
@@ -177,6 +197,15 @@ Each service token supports up to five tags, with one value per key. Keys and va
 
 You can also add tags when you create a service token. Editing only the tags does not rotate the Client Secret or change the expiration date.
 
+Update the token's tags with [`cf zero-trust access service-tokens update`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-service-tokens-update). Include the token's existing name, otherwise the name is cleared:
+    
+    
+    cf zero-trust access service-tokens update <SERVICE_TOKEN_ID> \
+      --name "CI/CD token" \
+      --tags '{"environment":"production","team":"payments"}'
+
+`--tags` replaces the token's entire tag set. Include every tag you want to keep, or pass `--tags '{}'` to remove all tags. To find the token ID, run `cf zero-trust access service-tokens list`.
+
 Include a `tags` object when you [create a service token](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/service_tokens/methods/create/) or [update a service token](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/service_tokens/methods/update/). When updating, include the token's existing `name` to preserve it. For example:
     
     
@@ -225,6 +254,14 @@ The equivalent API policy configuration is:
     	]
     }
 
+To create this policy with `cf`, run:
+    
+    
+    cf zero-trust access policies create \
+      --name "Production service tokens" \
+      --decision non_identity \
+      --include '[{"service_token_tag":{"key":"environment","value":"production"}}]'
+
 Each rule matches one exact, case-sensitive key-value pair. Key-only matches and wildcards are not supported. The client must still present a valid Client ID and Client Secret; a tag does not make an expired or disabled token valid.
 
 You can use this selector in **Include** , **Require** , or **Exclude** rules. Policies that use the selector must use the **Service Auth** action. To require multiple tags, use the [Require rule type](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/#require); multiple Include rules are combined with OR.
@@ -254,11 +291,38 @@ You can configure a self-hosted Access application to accept a service token in 
 
 To authenticate using a single header:
 
+  1. Save your existing Access application configuration to a file:
+         
+         cf zero-trust access applications get <APP_ID> > app.json
+
+  2. In `app.json`, add the name of the header you want to use for service token authentication:
+
+app.jsonjson
+         
+         "read_service_tokens_from_header": "Authorization",
+
+  3. Update the application with the edited file:
+         
+         cf zero-trust access applications update <APP_ID> --body @app.json
+
+  4. Add the header to any HTTP request. For example,
+         
+         curl -H "Authorization: {\"cf-access-client-id\": \"<CLIENT_ID>\", \"cf-access-client-secret\": \"<CLIENT_SECRET>\"}" https://app.example.com
+
+
+
+
   1. Get your existing Access application configuration:
 
 Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+     * `Individual Access App Read`
+     * `Individual Access App Admin`
+     * `Access: Apps Write`
+     * `Access: Apps Read`
+     * `Zero Trust Read`
+     * `Zero Trust Write`
      * `Access: Apps and Policies Write`
      * `Access: Apps and Policies Read`
 Get an Access applicationbash
@@ -272,6 +336,9 @@ Get an Access applicationbash
 Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+     * `Individual Access App Admin`
+     * `Access: Apps Write`
+     * `Zero Trust Write`
      * `Access: Apps and Policies Write`
 Update an Access applicationbash
     
@@ -320,6 +387,15 @@ Organizations created before `2026-10-05` can turn this setting on or off.
 
 To turn off strict service token authentication, turn off the setting and select **Disable**.
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Write** permission.
+
+Turn on the setting with [`cf zero-trust organization edit`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-organization-edit):
+    
+    
+    cf zero-trust organization edit --strict-service-token-auth true
+
+To turn off strict service token authentication, pass `--strict-service-token-auth false`.
+
 Send a `PATCH` request to the [Update your Zero Trust organization](https://developers.cloudflare.com/api/resources/zero_trust/subresources/organizations/methods/update/) endpoint:
     
     
@@ -353,6 +429,14 @@ For a token reported as leaked, the previous secret must expire immediately. You
 
 
 
+
+Rotate the secret with [`cf zero-trust access service-tokens rotate`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-service-tokens-rotate). Set `--previous-client-secret-expires-at` to an RFC 3339 timestamp when the previous secret should expire:
+    
+    
+    cf zero-trust access service-tokens rotate <SERVICE_TOKEN_ID> \
+      --previous-client-secret-expires-at 2030-01-01T00:00:00Z
+
+To revoke the previous secret immediately, omit `--previous-client-secret-expires-at`. Copy the new `client_secret` in the output and update your services before the grace period ends. To change the grace period after you rotate, run `cf zero-trust access service-tokens update` with `--name` and a new `--previous-client-secret-expires-at`.
 
 Make a `POST` request to the [Rotate a service token](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/service_tokens/methods/rotate/) endpoint. Set `previous_client_secret_expires_at` to an RFC 3339 timestamp when the previous secret should expire:
 
@@ -408,13 +492,27 @@ Refreshing a service token resets its expiration to the current time plus its co
 
 
 
+To renew using the token's configured duration, run [`cf zero-trust access service-tokens refresh`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-service-tokens-refresh):
+    
+    
+    cf zero-trust access service-tokens refresh <SERVICE_TOKEN_ID>
+
+To change the duration and reset the expiration, update the token with the new `--duration`. Include the token's existing name, otherwise the name is cleared:
+    
+    
+    cf zero-trust access service-tokens update <SERVICE_TOKEN_ID> \
+      --name "CI/CD token" \
+      --duration 17520h
+
 To renew using the token's configured duration, make a `POST` request to the [Refresh a service token](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/service_tokens/methods/refresh/) endpoint:
 
 Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
 
+  * `Individual Access Service Token Admin`
   * `Access: Service Tokens Write`
+  * `Zero Trust Write`
 
 Refresh a service tokenbash
     
@@ -429,7 +527,9 @@ Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
 
+  * `Individual Access Service Token Admin`
   * `Access: Service Tokens Write`
+  * `Zero Trust Write`
 
 Update a service tokenbash
     
@@ -482,6 +582,16 @@ You can set the inactivity period to a whole number from 30 to 365 days. Disable
 
 
 
+Turn on automatic cleanup with [`cf zero-trust organization edit`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-organization-edit). Set `--service-token-inactivity-action` to `disable` or `delete`:
+    
+    
+    cf zero-trust organization edit \
+      --service-token-inactivity-enabled true \
+      --service-token-inactivity-inactivity-threshold-days 90 \
+      --service-token-inactivity-action disable
+
+To stop automatic cleanup, pass `--service-token-inactivity-enabled false`.
+
 Send a `PATCH` request to update your Zero Trust organization. Set `action` to `disable` or `delete`:
     
     
@@ -518,13 +628,24 @@ Turning off a token also stops its previous secret from working during an active
 
 
 
+Update the token with `--enabled false` to turn it off. Include the token's existing name, otherwise the name is cleared:
+    
+    
+    cf zero-trust access service-tokens update <SERVICE_TOKEN_ID> \
+      --name "CI/CD token" \
+      --enabled false
+
+To turn the token on again, pass `--enabled true`.
+
 Make a `PUT` request to the [Update a service token](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/service_tokens/methods/update/) endpoint. Set `enabled` to `false` to turn off the token:
 
 Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
 
+  * `Individual Access Service Token Admin`
   * `Access: Service Tokens Write`
+  * `Zero Trust Write`
 
 Update a service tokenbash
     
@@ -548,13 +669,20 @@ If you need to revoke access before the token expires, delete the token. Service
 
 
 
+Delete the token with [`cf zero-trust access service-tokens delete`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-service-tokens-delete):
+    
+    
+    cf zero-trust access service-tokens delete <SERVICE_TOKEN_ID> --force
+
 Make a `DELETE` request to the [Delete a service token](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/service_tokens/methods/delete/) endpoint:
 
 Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
 
+  * `Individual Access Service Token Admin`
   * `Access: Service Tokens Write`
+  * `Zero Trust Write`
 
 Delete a service tokenbash
     

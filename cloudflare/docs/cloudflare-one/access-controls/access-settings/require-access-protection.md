@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/require-access-protection/
 title: Require Access protection \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:08:09.867959+00:00
+fetched_at: 2026-12-07T11:11:06.156852+00:00
 ---
 
 # Require Access protection · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:08:09.867959+00:00
 
 # Require Access protection
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/require-access-protection/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewTurn on Access protectionAllow traffic to a hostnameBlocked request behavior
 
@@ -50,6 +50,22 @@ Cloudflare recommends limiting exemptions to hostnames that host only public-fac
 
 
 
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Write** permission.
+
+Turn on the setting with [`cf zero-trust organization edit`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-organization-edit):
+    
+    
+    cf zero-trust organization edit \
+      --deny-unmatched-requests true \
+      --deny-unmatched-requests-exempted-zone-names example.com
+
+  * `--deny-unmatched-requests`: Corresponds to **Block traffic to all domains in this account**. Traffic to all hostnames in the account is blocked unless an Access application exists for the hostname.
+  * `--deny-unmatched-requests-exempted-zone-names`: (Optional) The domains to exempt, which corresponds to **Hostnames to Exempt**. Repeat the option to exempt more than one domain, and include every domain that you want to keep exempt.
+
+
+
+To turn off the setting, pass `--deny-unmatched-requests false`.
 
 ## Allow traffic to a hostname
 

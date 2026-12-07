@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/secure-mcp-servers/
 title: Secure MCP servers \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-04T08:48:22.166623+00:00
+fetched_at: 2026-12-07T11:11:05.661542+00:00
 ---
 
 # Secure MCP servers · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-04T08:48:22.166623+00:00
 
 # Secure MCP servers
 
-Last updated Nov 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCustomer-managed third-party MCP serverSaaS-managed third-party MCP server Prerequisites 1\. Deploy an example MCP server 2\. Create an Access for SaaS app 3\. Configure your MCP server 4\. Test the connectionNext steps
 
@@ -191,11 +191,48 @@ The Worker will be deployed to your `*.workers.dev` subdomain at `mcp-server-cf-
 
 
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Apps and Policies Write** permission.
+
+  1. Create a JSON file that describes the application. The callback URL for our example MCP server is `https://mcp-server-cf-access.<YOUR_SUBDOMAIN>.workers.dev/callback`:
+
+mcp-saas-app.jsonjson
+         
+         {
+         	"name": "MCP server",
+         	"type": "saas",
+         	"saas_app": {
+         		"auth_type": "oidc",
+         		"redirect_uris": [
+         			"https://mcp-server-cf-access.<YOUR_SUBDOMAIN>.workers.dev/callback"
+         		],
+         		"grant_types": ["authorization_code", "refresh_tokens"],
+         		"refresh_token_options": { "lifetime": "90d" }
+         	},
+         	"policies": [{ "id": "<POLICY_ID>", "precedence": 1 }],
+         	"allowed_idps": []
+         }
+
+To find policy IDs, run `cf zero-trust access policies list`. Remove `refresh_tokens` and `refresh_token_options` if you do not want to issue refresh tokens.
+
+  2. Create the application with [`cf zero-trust access applications create`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-applications-create):
+         
+         cf zero-trust access applications create --body @mcp-saas-app.json
+
+  3. Copy the `client_id` and `client_secret` from the `saas_app` object in the output. The client secret is only shown when you create the application.
+
+  4. Build the OAuth endpoint URLs using your team name and the `client_id`. The token endpoint is `https://<TEAM_NAME>.cloudflareaccess.com/cdn-cgi/access/sso/oidc/<CLIENT_ID>/token`. For the authorization and key endpoints, replace `/token` with `/authorization` and `/jwks`.
+
+
+
+
   1. Make a `POST` request to the [Access applications](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/applications/methods/create/) endpoint:
 
 Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+     * `Individual Access App Admin`
+     * `Access: Apps Write`
+     * `Zero Trust Write`
      * `Access: Apps and Policies Write`
 Add an Access applicationbash
     

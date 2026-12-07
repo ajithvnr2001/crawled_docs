@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/self-hosted-public-app/
 title: Publish a self-hosted application to the Internet \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:08:18.904438+00:00
+fetched_at: 2026-12-07T11:11:04.893361+00:00
 ---
 
 # Publish a self-hosted application to the Internet · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:08:18.904438+00:00
 
 # Publish a self-hosted application to the Internet
 
-Last updated Apr 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/self-hosted-public-app/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Add your application to Access2\. Connect your origin to Cloudflare3\. Validate the Access tokenPartial (CNAME) setup Add a published application route Create a CNAME record at your DNS providerProduct compatibility
 
@@ -85,6 +85,48 @@ Cloudflare checks every HTTP request to your application for a valid application
 
 
 
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Apps and Policies Write** permission.
+
+  1. Find the ID of the [reusable Access policy](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/policy-management/#create-a-policy) that you want to apply to the application:
+         
+         cf zero-trust access policies list
+
+  2. (Optional) To limit the [identity providers](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/) that users can log in with, find their IDs:
+         
+         cf zero-trust identity-providers list
+
+  3. Create a JSON file that describes the application:
+
+app.jsonjson
+         
+         {
+         	"name": "Internal wiki",
+         	"type": "self_hosted",
+         	"destinations": [{ "type": "public", "uri": "wiki.example.com" }],
+         	"policies": [{ "id": "<POLICY_ID>", "precedence": 1 }],
+         	"allowed_idps": ["<IDP_ID>"],
+         	"auto_redirect_to_identity": true,
+         	"session_duration": "24h",
+         	"app_launcher_visible": true
+         }
+
+     * `destinations`: The public hostnames and paths that the application protects, for example `wiki.example.com/admin`. The hostname must belong to a domain in your Cloudflare account. To add more hostnames, add more `public` entries.
+     * `policies`: The reusable policies to apply, in order of precedence.
+     * `allowed_idps`: The identity providers that users can log in with. If you omit this field, all of your identity providers are allowed.
+     * `auto_redirect_to_identity`: Corresponds to **Apply instant authentication**. Requires exactly one identity provider in `allowed_idps`.
+     * `session_duration`: How long the [application token](https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/session-management/#application-session-duration) is valid.
+     * `app_launcher_visible`: Whether the application appears in the [App Launcher](https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/app-launcher/).
+  4. Create the application with [`cf zero-trust access applications create`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-applications-create):
+         
+         cf zero-trust access applications create --body @app.json
+
+  5. Note the `id` and `aud` in the output. You need the `aud` tag to validate the Access token.
+
+
+
+
+To change the application later, run `cf zero-trust access applications update <APP_ID> --body @app.json`. The update replaces the whole application, so the file must include every setting that you want to keep.
 
 ## 2\. Connect your origin to Cloudflare
 

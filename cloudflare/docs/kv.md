@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/kv/
 title: Cloudflare Workers KV \u00b7 Cloudflare Workers KV docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-25T10:59:50.506941+00:00
+fetched_at: 2026-12-07T11:11:07.776059+00:00
 ---
 
 # Cloudflare Workers KV · Cloudflare Workers KV docs
@@ -16,7 +16,7 @@ fetched_at: 2026-11-25T10:59:50.506941+00:00
 
 # Cloudflare Workers KV
 
-Last updated Nov 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewFeaturesRelated products More resources
 
@@ -177,7 +177,7 @@ Wrangler
 
 [Wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/)
 
-The Workers command-line interface, Wrangler, allows you to [create](https://developers.cloudflare.com/workers/wrangler/commands/general/#init), [test](https://developers.cloudflare.com/workers/wrangler/commands/general/#dev), and [deploy](https://developers.cloudflare.com/workers/wrangler/commands/general/#deploy) your Workers projects.
+The Workers command-line interface, Wrangler, allows you to [create](https://developers.cloudflare.com/workers/wrangler/commands/workers/#init), [test](https://developers.cloudflare.com/workers/wrangler/commands/workers/#dev), and [deploy](https://developers.cloudflare.com/workers/wrangler/commands/workers/#deploy) your Workers projects.
 
 Use Wrangler
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/skills/execution/
 title: Execution \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-30T08:19:18.689622+00:00
+fetched_at: 2026-12-07T11:11:07.070224+00:00
 ---
 
 # Execution · Cloudflare Agents docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-30T08:19:18.689622+00:00
 
 # Execution
 
-Last updated Oct 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewRun scripts in the WorkspaceScript runner JavaScript scripts Python and Bash scripts Runner optionsRelated
 
@@ -109,7 +109,7 @@ Outside Think, import the runner from `agents/skills/runner`. It is a separate e
     
     const scriptRunner = runner({ loader: env.LOADER });
 
-The runner runs JavaScript, Python, and Bash scripts under `scripts/`. Python runs as a Python Dynamic Worker, and Bash runs through `just-bash`. There is no bundler at runtime: a JavaScript script must be one self-contained module. Compile TypeScript and multi-file scripts, for example with esbuild, before you store the skill.
+The runner runs JavaScript, Python, and Bash scripts under `scripts/`. Python runs as a Python Dynamic Worker, and Bash runs through `just-bash`. `just-bash` is an optional peer dependency that the runner loads when a Bash script runs: install it if your skills have Bash scripts. A Worker that extends Think bundles without it. There is no bundler at runtime: a JavaScript script must be one self-contained module. Compile TypeScript and multi-file scripts, for example with esbuild, before you store the skill.
 
 ### JavaScript scripts
 

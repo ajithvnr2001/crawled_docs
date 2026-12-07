@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/access-controls/applications/non-http/cloudflared-authentication/
 title: Client-side cloudflared \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:08:19.858753+00:00
+fetched_at: 2026-12-07T11:11:05.111726+00:00
 ---
 
 # Client-side cloudflared · Cloudflare One docs
@@ -22,11 +22,13 @@ fetched_at: 2026-10-08T07:08:19.858753+00:00
 
 # Client-side cloudflared
 
-Last updated Apr 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/non-http/cloudflared-authentication/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 With Cloudflare Zero Trust, users can connect to non-HTTP applications via a public hostname without installing the Cloudflare One Client. This method requires you to onboard a domain to Cloudflare and install `cloudflared` on both the server and the user's device.
 
 Users log in to the application by running a `cloudflared access` command in their terminal. `cloudflared` will launch a browser window and prompt the user to authenticate with your identity provider.
+
+Users who have the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/) installed can also run the equivalent [`cf access`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#access) commands, such as `cf access login` and `cf access tcp`. These commands run `cloudflared`, so `cloudflared` must still be installed on the device.
 
 Note
 

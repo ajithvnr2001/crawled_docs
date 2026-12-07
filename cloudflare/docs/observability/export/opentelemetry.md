@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/observability/export/opentelemetry/
 title: OpenTelemetry export \u00b7 Cloudflare Observability docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-06T10:03:46.280413+00:00
+fetched_at: 2026-12-07T11:11:07.027250+00:00
 ---
 
 # OpenTelemetry export · Cloudflare Observability docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-06T10:03:46.280413+00:00
 
 # OpenTelemetry export
 
-Last updated Dec 5, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSupported telemetryAvailable destinationsCreate a destinationCustom receiver requirementsEnable export for Cloudflare TracesEnable OpenTelemetry export for your WorkerCheck destination statusKnown limitations
 
@@ -55,6 +55,7 @@ Provider | Traces endpoint | Logs endpoint
 [**Splunk Platform** ↗︎](https://github.com/splunk/splunk-connect-for-otlp) | `http://splunk.internal:4318/v1/traces` | `http://splunk.internal:4318/v1/logs`  
 [**SigNoz** ↗︎](https://signoz.io/docs/integrations/outposts/cloudflare-workers/) | `https://ingest.<region>.signoz.cloud:443/v1/traces` | `https://ingest.<region>.signoz.cloud:443/v1/logs`  
 [**Bronto** ↗︎](https://docs.bronto.io/getting-started/bronto-endpoints) | `https://ingestion.<REGION>.bronto.io/v1/traces` | `https://ingestion.<REGION>.bronto.io/v1/logs`  
+[**Polylane** ↗︎](https://docs.polylane.com/connect/telemetry#send-opentelemetry-data) | `https://otel.polylane.com/v1/traces` | `https://otel.polylane.com/v1/logs`  
   
 Authentication
 

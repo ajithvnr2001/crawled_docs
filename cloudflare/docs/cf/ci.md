@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cf/ci/
 title: Use cf in CI \u00b7 Cloudflare CLI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:41.803460+00:00
+fetched_at: 2026-12-07T11:11:07.471006+00:00
 ---
 
 # Use cf in CI · Cloudflare CLI docs
@@ -17,7 +17,7 @@ fetched_at: 2026-12-05T10:23:41.803460+00:00
 
 # Use cf in CI
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewDeploy from GitHub ActionsProvide credentials Use a .env file for local automationPin the cf versionUnderstand non-interactive behavior Commit the project configurationBuild once, then deploy the buildCheck pull requests with a dry runDeploy previews from CITurn off telemetryRelated resources
 
@@ -73,9 +73,9 @@ Projects created with `cf init` or migrated with `cf migrate` already include it
                    cache: npm
                - run: npm ci
                - run: npx cf build
-               - run: npx cf deploy --prebuilt --mode production --dry-run
+               - run: npx cf deploy --prebuilt --dry-run
                - if: github.event_name == 'push'
-                 run: npx cf deploy --prebuilt --mode production
+                 run: npx cf deploy --prebuilt
                  env:
                    CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
                    CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -83,7 +83,7 @@ Projects created with `cf init` or migrated with `cf migrate` already include it
 
 
 
-The workflow assumes a project created with `cf init`, with `package-lock.json` committed. Only the final deploy step receives secrets, so the pull request steps also work for pull requests from forks. If you pass another `--mode` to `cf build`, use the same mode in both deploy steps. The following sections explain each part.
+The workflow assumes a project created with `cf init`, with `package-lock.json` committed. Only the final deploy step receives secrets, so the pull request steps also work for pull requests from forks. If you pass `--mode` to `cf build`, both `--prebuilt` deploy steps reuse the recorded mode automatically. The following sections explain each part.
 
 ## Provide credentials
 
@@ -156,20 +156,20 @@ npmyarnpnpm
     
     pnpm cf build
 
-Then deploy that build with `--prebuilt` and the mode it recorded:
+Then deploy that build with `--prebuilt`:
 
 npmyarnpnpm
     
     
-    npx cf deploy --prebuilt --mode production
+    npx cf deploy --prebuilt
     
     
-    yarn cf deploy --prebuilt --mode production
+    yarn cf deploy --prebuilt
     
     
-    pnpm cf deploy --prebuilt --mode production
+    pnpm cf deploy --prebuilt
 
-`--prebuilt` skips the build and automatic configuration, and uses the Build Output in `.cloudflare/output`. Vite builds record `production` unless you pass `--mode`. If you build with `--mode staging`, deploy with `--mode staging`. When the modes do not match, the deploy stops before it uploads anything and prints the mode to use.
+`--prebuilt` skips the build and automatic configuration, and uses the Build Output in `.cloudflare/output`. Without `--mode`, it reuses the mode recorded in Build Output. If you pass `--mode`, it must match the recorded mode. When the modes do not match, the deploy stops before it uploads anything and prints the mode to use.
 
 If the Build Output contains more than one Worker, `cf` deploys the default Worker unless you pass `--worker <NAME>`. For the full rules, refer to [Deploy a prebuilt build](https://developers.cloudflare.com/cf/projects/#deploy-a-prebuilt-build).
 
@@ -188,7 +188,7 @@ npmyarnpnpm
     
     pnpm cf deploy --dry-run
 
-To check a build from an earlier step instead, add `--prebuilt` and the recorded `--mode`, as the example workflow does.
+To check a build from an earlier step instead, add `--prebuilt`, as the example workflow does.
 
 ## Deploy previews from CI
 

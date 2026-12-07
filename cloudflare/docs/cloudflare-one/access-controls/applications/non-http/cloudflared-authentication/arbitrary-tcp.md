@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/access-controls/applications/non-http/cloudflared-authentication/arbitrary-tcp/
 title: Arbitrary TCP \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:08:21.295416+00:00
+fetched_at: 2026-12-07T11:11:05.176245+00:00
 ---
 
 # Arbitrary TCP · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:08:21.295416+00:00
 
 # Arbitrary TCP
 
-Last updated Apr 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/non-http/cloudflared-authentication/arbitrary-tcp/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewRequirementsConnect the host to Cloudflare 1\. Install the Cloudflare daemon on the host machine 2\. Authenticate the Cloudflare daemon 3\. Secure the subdomain with Cloudflare Access 4\. Connect the resource to CloudflareConnect from a client machine 1\. Install the Cloudflare daemon on the client machine 2\. Connect to the resource
 
@@ -90,6 +90,11 @@ Run the following command to create a connection from the device to Cloudflare. 
     
     
     cloudflared access tcp --hostname tcp.site.com --url localhost:9210
+
+If the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/) is installed on the device, you can run the equivalent [`cf access tcp`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-access-tcp) command instead. It runs `cloudflared`, so `cloudflared` must still be installed:
+    
+    
+    cf access tcp --hostname tcp.site.com --url localhost:9210
 
 This command can be wrapped as a desktop shortcut so that end users do not need to use the command line.
 

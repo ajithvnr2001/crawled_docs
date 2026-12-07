@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/session-management/
 title: Session management \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-11T09:00:59.200856+00:00
+fetched_at: 2026-12-07T11:11:05.764354+00:00
 ---
 
 # Session management · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-11T09:00:59.200856+00:00
 
 # Session management
 
-Last updated Nov 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSession durations Global session duration Policy session duration Application session duration Cloudflare One Client session duration MFA session duration Order of enforcementRevoke user sessions Per-Application Per-User Subsequent LoginsLog out as a userAJAX
 
@@ -69,6 +69,15 @@ To set the global session duration:
 
 
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Write** permission.
+
+Set the global session duration with [`cf zero-trust organization edit`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-organization-edit):
+    
+    
+    cf zero-trust organization edit --session-duration 24h
+
+Use a value between 15 minutes and one month, for example `30m`, `12h`, or `168h`.
+
 The user will be required to re-authenticate with the IdP after this period of time.
 
 ### Policy session duration
@@ -86,6 +95,17 @@ To set the policy session duration:
 
 
 
+Update the policy with [`cf zero-trust access policies update`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-policies-update) and a new `--session-duration`, for example `30m` or `24h`. The update replaces the whole policy, so first run `cf zero-trust access policies get <POLICY_ID>` and pass the policy's current name, decision, and rules:
+    
+    
+    cf zero-trust access policies update <POLICY_ID> \
+      --name "Contractors" \
+      --decision allow \
+      --include '[{"email_domain":{"domain":"contractor.example.com"}}]' \
+      --session-duration 24h
+
+To use the application session duration, omit `--session-duration`.
+
 Users who match this policy will be issued an application token with this expiration time.
 
 ### Application session duration
@@ -98,6 +118,19 @@ To set the application session duration:
   2. Choose an application and select **Edit**.
   3. Select a **Session Duration** from the dropdown menu.
   4. Save the application.
+
+
+
+  1. Save the application's current configuration to a file:
+         
+         cf zero-trust access applications get <APP_ID> > app.json
+
+  2. In `app.json`, set `session_duration` to the new value, for example `"session_duration": "168h"`. Use `0s` for an immediate timeout.
+
+  3. Update the application:
+         
+         cf zero-trust access applications update <APP_ID> --body @app.json
+
 
 
 
@@ -128,6 +161,13 @@ To enable this behavior:
   3. Turn on **Return 401 response for non-browser traffic**.
 
 
+
+Turn on the setting with `cf zero-trust organization edit`. Cloudflare One Client authentication must also be turned on:
+    
+    
+    cf zero-trust organization edit \
+      --allow-authenticate-via-warp true \
+      --warp-auth-non-browser-401 true
 
 You can also set `warp_auth_non_browser_401` to `true` using the [Update your Zero Trust organization](https://developers.cloudflare.com/api/resources/zero_trust/subresources/organizations/methods/update/) API.
 
@@ -188,6 +228,13 @@ To immediately terminate all active sessions for a specific application:
 
 
 
+Revoke all application tokens with [`cf zero-trust access applications revoke-tokens`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-applications-revoke-tokens):
+    
+    
+    cf zero-trust access applications revoke-tokens <APP_ID> --force
+
+To find the application ID, run `cf zero-trust access applications list --name "<APP_NAME>"`.
+
 Unless there are changes to rules in the policy, users can start a new session if their profile in your identity provider is still active.
 
 ### Per-User
@@ -200,6 +247,17 @@ If you want to permanently revoke a user's access:
   2. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Team & Resources** > **Users**.
   3. Select the checkbox next to the user you want to revoke.
   4. Select **Action** > **Revoke**.
+
+
+
+  1. Disable their account in your identity provider so that they cannot authenticate.
+
+  2. Revoke the user's sessions with [`cf zero-trust access users revoke`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-users-revoke):
+         
+         cf zero-trust access users revoke --email user@example.com --force
+
+To also revoke the user's registered devices, add `--devices true`.
+
 
 
 

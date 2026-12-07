@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cf/projects/
 title: Develop, build, and deploy \u00b7 Cloudflare CLI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:42.045155+00:00
+fetched_at: 2026-12-07T11:11:07.528355+00:00
 ---
 
 # Develop, build, and deploy · Cloudflare CLI docs
@@ -17,7 +17,7 @@ fetched_at: 2026-12-05T10:23:42.045155+00:00
 
 # Develop, build, and deploy
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow cf runs your projectAutomatic configurationStart development Local variables and secretsBuildDeploy Deploy a static assets directoryModesDeploy a prebuilt buildUpload a versionDeploy triggersDeploy a previewProfile Worker startupGenerate typesLocal resource dataWhich configuration each command readsTroubleshooting No dev server is installed Dependencies are not installed Arguments are rejected A framework rejects --mode A prebuilt deploy rejects the mode Build Output is missing Preview output reaches a production deploy The preview name cannot be determined A local command has no local equivalent
 
@@ -286,24 +286,24 @@ import { bindings, defineConfig } from "cf/config"; import * as entrypoint from 
 
 Return one complete configuration for each mode. Programmatic configuration does not merge environment blocks the way Wrangler environments do. A mode deploys a separate Worker only when it returns a different `name`.
 
-Build Output records the mode it was built with. When you deploy an existing build, pass the same mode.
+Build Output records the mode it was built with. Deploying with `--prebuilt` reuses the recorded mode automatically. If you pass `--mode`, it must match the recorded mode.
 
 ## Deploy a prebuilt build
 
 Pass `--prebuilt` to deploy an existing `.cloudflare/output/v1/` directory without building. One CI job can build, and another can deploy the restored directory. `--prebuilt` also skips automatic configuration.
 
-The deploy command must request the mode that Build Output records:
+Without `--mode`, the deploy uses the mode that Build Output records. If you pass `--mode`, it must match that mode:
 
-  * When Build Output records a mode, pass exactly that mode with `--mode`.
+  * When Build Output records a mode, `--mode` must name that mode.
   * When Build Output records no mode, do not pass `--mode`.
 
 
 
-Vite builds always record a mode. `cf build` without `--mode` records `production`, so deploy that build with `--mode production`:
+Vite builds always record a mode. `cf build` without `--mode` records `production`, so you can deploy that build without `--mode`, or with `--mode production`:
     
     
     cf build
-    cf deploy --prebuilt --mode production
+    cf deploy --prebuilt
 
 Deploy a staging build with the staging mode:
     
@@ -442,12 +442,12 @@ Only Vite and Astro accept `--mode` when `cf` runs a framework command. Run the 
 ### A prebuilt deploy rejects the mode
     
     
-    The Build Output was created with mode "production", but this command did not specify a mode. Rerun with "--mode production".
+    The Build Output was created with mode "production", but this command requested mode "staging". To use the existing Build Output, rerun with "--mode production". To deploy in staging mode, rebuild with "--mode staging" before deploying.
     
     
     The Build Output does not record which mode it was created with, but this command requested mode "staging". Rebuild with "--mode staging" before deploying.
 
-Pass exactly the mode that Build Output records, or omit `--mode` when it records none. Refer to Deploy a prebuilt build.
+Pass the mode that Build Output records, or omit `--mode`. Refer to Deploy a prebuilt build.
 
 ### Build Output is missing
     

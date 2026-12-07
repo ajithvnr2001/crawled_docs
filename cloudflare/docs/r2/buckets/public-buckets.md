@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/r2/buckets/public-buckets/
 title: Public buckets \u00b7 Cloudflare R2 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T09:17:08.489187+00:00
+fetched_at: 2026-12-07T11:11:06.684828+00:00
 ---
 
 # Public buckets · Cloudflare R2 docs
@@ -18,9 +18,9 @@ fetched_at: 2026-11-13T09:17:08.489187+00:00
 
 # Public buckets
 
-Last updated Nov 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewCustom domains Caching Access control Minimum TLS Version & Cipher SuitesAdd your domain to CloudflareConnect a bucket to a custom domainDisable domain accessRemove domainPublic development URL Enable public development URL Disable public development URL
+OverviewCustom domains Caching Access control Minimum TLS Version & Cipher Suites HTTP protocol supportAdd your domain to CloudflareConnect a bucket to a custom domainDisable domain accessRemove domainPublic development URL Enable public development URL Disable public development URL
 
 Public Bucket is a feature that allows users to expose the contents of their R2 buckets directly to the Internet. By default, buckets are never publicly accessible and will always require explicit user permission to enable.
 
@@ -71,6 +71,16 @@ Disable public access to your `r2.dev` subdomain when using products like WAF or
 ### Minimum TLS Version & Cipher Suites
 
 To customise the minimum TLS version or cipher suites of a custom hostname of an R2 bucket, you can issue an API call to edit [R2 custom domain settings](https://developers.cloudflare.com/api/resources/r2/subresources/buckets/subresources/domains/subresources/custom/methods/update/). You will need to add the optional `minTLS` and `ciphers` parameters to the request body. For a list of the cipher suites you can specify, refer to [Supported cipher suites](https://developers.cloudflare.com/ssl/edge-certificates/additional-options/cipher-suites/supported-cipher-suites/).
+
+### HTTP protocol support
+
+R2 custom domains support HTTP/1.1 and HTTP/2. R2 enables HTTP/2 by default when you connect a custom domain.
+
+Turning off the zone-level **HTTP/2** setting does not turn off HTTP/2 for R2 custom domains.
+
+Turning on the zone-level **HTTP/3** setting does not enable HTTP/3 for R2 custom domains.
+
+The R2 dashboard and public R2 API do not provide a setting to turn HTTP/2 on or off.
 
 ## Add your domain to Cloudflare
 

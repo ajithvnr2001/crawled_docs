@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/wrangler/configuration/
 title: Configuration - Wrangler \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:41.528813+00:00
+fetched_at: 2026-12-07T11:11:07.430131+00:00
 ---
 
 # Configuration - Wrangler · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-01T18:53:41.528813+00:00
 
 # Configuration
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSample Wrangler configurationEnvironmentsAutomatic provisioningTop-level only keysInheritable keysNon-inheritable keysTypes of routes Custom Domains Routes workers.devTriggersObservability IssuesCustom buildsLimitsBindings Browser Run D1 databases Dispatch namespace bindings (Workers for Platforms) Durable Objects Email bindings Environment variables Flagship Hyperdrive Images KV namespaces AI Search namespaces AI Search instances Queues R2 buckets Vectorize indexes Service bindings Static assets Analytics Engine Datasets Analytics SQL mTLS Certificates Workers AI WorkflowsAssetsContainers default scheduling policy durable_object scheduling policy Custom instance types SSH Authorized keysBundling Importing modules within a Worker Find additional modules Unbundled Workers Python WorkersLocal development settingsSecrets secrets configuration property Local developmentModule Aliasing Bundling issues Example: Aliasing dependencies from NPM Example: Aliasing Node.js APIsSource mapsWorkers SitesProxy supportSource of truthGenerated Wrangler configuration Custom build tool example
 
@@ -48,7 +48,7 @@ It is best practice to treat Wrangler's configuration file as the source of trut
     	"main": "src/index.js",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-12-01",
+    	"compatibility_date": "2026-12-07",
     	"workers_dev": false,
     	"route": {
     		"pattern": "example.org/*",
@@ -83,7 +83,7 @@ It is best practice to treat Wrangler's configuration file as the source of trut
     main = "src/index.js"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-12-01"
+    compatibility_date = "2026-12-07"
     workers_dev = false
     
     [route]
@@ -845,39 +845,56 @@ Example:
 
 ### Email bindings
 
-You can send an email about your Worker's activity from your Worker to an email address verified on [Email Routing](https://developers.cloudflare.com/email-service/configuration/email-routing-addresses/#destination-addresses). This is useful for when you want to know about certain types of events being triggered, for example.
+Use [Email Service send bindings](https://developers.cloudflare.com/email-service/configuration/send-bindings/) (`send_email`) to send emails from your Worker.
 
-Before you can bind an email address to your Worker, you need to [enable Email Routing](https://developers.cloudflare.com/email-service/get-started/) and have at least one [verified email address](https://developers.cloudflare.com/email-service/configuration/email-routing-addresses/#destination-addresses). Then, assign an array to the object (send_email) with the type of email binding you need.
+To send emails with Email Sending, onboard a [sending domain](https://developers.cloudflare.com/email-service/configuration/domains/) on Email Service. Outbound sending does not require enabling inbound Email Routing. On the Workers Paid plan, your Worker can send to any recipient. On the Workers Free plan, your Worker can send only to [verified destination addresses](https://developers.cloudflare.com/email-service/configuration/destination-addresses/) in your account. Domains configured with only Email Routing (without Email Sending enabled) can still use `send_email` bindings to send to verified destination addresses. Refer to [Limits](https://developers.cloudflare.com/email-service/platform/limits/#verified-destination-addresses) for details.
+
+Assign an array of binding objects to the send_email key with the options you need: 
 
   * `name` `string` required
     * The binding name.
   * `destination_address` `string` optional
     * The [chosen email address](https://developers.cloudflare.com/email-service/configuration/send-bindings/#binding-types) you send emails to.
   * `allowed_destination_addresses` `string[]` optional
-    * The [allowlist of email addresses](https://developers.cloudflare.com/email-service/configuration/send-bindings/#binding-types) you send emails to.
+    * The [allowlist of destination email addresses](https://developers.cloudflare.com/email-service/configuration/send-bindings/#binding-types) you send emails to.
+  * `allowed_sender_addresses` `string[]` optional
+    * The [allowlist of sender email addresses](https://developers.cloudflare.com/email-service/configuration/send-bindings/#binding-types) your Worker can send emails from.
+  * `remote` `boolean` optional
+    * During local development, email bindings are simulated locally by default and do not send real emails. Set `remote` to `true` to send real emails through Email Service during `wrangler dev`. Refer to [Remote bindings](https://developers.cloudflare.com/email-service/observability/local-development/sending/#remote-bindings-recommended).
 
 
 
-You can add one or more types of bindings to your Wrangler file. However, each attribute must be on its own line:
+You can configure one or more email bindings in your Wrangler configuration file:
     
     
     {
     	"send_email": [
     		{
-    			"name": "<NAME_FOR_BINDING1>"
+    			"name": "<NAME_FOR_BINDING1>",
     		},
     		{
     			"name": "<NAME_FOR_BINDING2>",
-    			"destination_address": "<YOUR_EMAIL>@example.com"
+    			"destination_address": "<YOUR_EMAIL>@example.com",
     		},
     		{
     			"name": "<NAME_FOR_BINDING3>",
     			"allowed_destination_addresses": [
     				"<YOUR_EMAIL>@example.com",
-    				"<YOUR_EMAIL2>@example.com"
-    			]
-    		}
-    	]
+    				"<YOUR_EMAIL2>@example.com",
+    			],
+    		},
+    		{
+    			"name": "<NAME_FOR_BINDING4>",
+    			"allowed_sender_addresses": [
+    				"<SENDER_EMAIL>@example.com",
+    				"<SENDER_EMAIL2>@example.com",
+    			],
+    		},
+    		{
+    			"name": "<NAME_FOR_BINDING5>",
+    			"remote": true,
+    		},
+    	],
     }
     
     
@@ -891,6 +908,14 @@ You can add one or more types of bindings to your Wrangler file. However, each a
     [[send_email]]
     name = "<NAME_FOR_BINDING3>"
     allowed_destination_addresses = [ "<YOUR_EMAIL>@example.com", "<YOUR_EMAIL2>@example.com" ]
+    
+    [[send_email]]
+    name = "<NAME_FOR_BINDING4>"
+    allowed_sender_addresses = [ "<SENDER_EMAIL>@example.com", "<SENDER_EMAIL2>@example.com" ]
+    
+    [[send_email]]
+    name = "<NAME_FOR_BINDING5>"
+    remote = true
 
 ### Environment variables
 

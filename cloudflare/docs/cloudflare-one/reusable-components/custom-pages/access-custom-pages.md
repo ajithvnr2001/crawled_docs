@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/reusable-components/custom-pages/access-custom-pages/
 title: Access custom pages \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-05T09:11:09.654629+00:00
+fetched_at: 2026-12-07T11:11:03.861948+00:00
 ---
 
 # Access custom pages · Cloudflare One docs
@@ -22,7 +22,7 @@ Reusable components
 
 # Access custom pages
 
-Last updated Nov 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPage typesCreate a custom page Login template exampleAssign a page to an application Account defaultsTemplate data Template restrictionsEdit and maintain templates
 
@@ -63,6 +63,31 @@ Access inserts its own sign-in and approval controls into the required elements.
   6. Use **Variables** to check the data available to the selected type. Review **Problems** for validation errors and warnings.
 
   7. Resolve blocking errors, then select **Publish**. If validation is unavailable, select **Retry validation** before publishing.
+
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Apps and Policies Write** permission.
+
+  1. Save your HTML and Liquid template to a file, for example `login.html`. For a starting point, refer to the login template example.
+
+  2. Validate the template with [`cf zero-trust access custom-pages validate`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-custom-pages-validate):
+         
+         cf zero-trust access custom-pages validate --type login --template @login.html
+
+Set `--type` to `login`, `identity_denied`, `forbidden`, or `interstitial`. The output lists blocking `errors` and non-blocking `warnings`, and the template contract `version`. Resolve any errors before you continue.
+
+  3. Create the page with [`cf zero-trust access custom-pages create`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-custom-pages-create):
+         
+         cf zero-trust access custom-pages create \
+           --name "Corporate login" \
+           --type login \
+           --custom-html @login.html \
+           --contract-version 2
+
+Set `--contract-version` to the `version` from the validation output. If you omit `--contract-version`, Access saves the page as a legacy page and serves the HTML without rendering Liquid.
+
+  4. Note the `uid` in the output.
 
 
 
@@ -123,6 +148,27 @@ Application setting | Option | Template type
 
 
 
+  1. Save the application's current configuration to a file:
+         
+         cf zero-trust access applications get <APP_ID> > app.json
+
+  2. In `app.json`, set `custom_pages` to the `uid` of each page that you want to assign:
+
+app.jsonjson
+         
+         "custom_pages": ["<LOGIN_PAGE_UID>", "<IDENTITY_DENIED_PAGE_UID>"],
+
+  3. Update the application with [`cf zero-trust access applications update`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-applications-update):
+         
+         cf zero-trust access applications update <APP_ID> --body @app.json
+
+  4. Exercise the application flow. Allow time for configuration changes to propagate before retesting.
+
+
+
+
+To remove an assignment, remove the page `uid` from `custom_pages` and update the application again. To confirm the assignment, run `cf zero-trust access custom-pages list` and review the `app_count` of each page.
+
 To remove an application assignment, select **Cloudflare default** for that page type and save. If an account default exists, Access uses it when there is no application-specific template.
 
 ### Account defaults
@@ -130,6 +176,15 @@ To remove an application assignment, select **Cloudflare default** for that page
 The **Access custom pages** list offers **Set as default** and **Remove as default** actions. An application-specific assignment takes precedence over the account default for the same type. Without either assignment, Access uses its built-in page.
 
 An account default affects applications that inherit that page type. Test an application-specific assignment before changing an account default.
+
+To set the account default **Identity denied** or **Forbidden** page with `cf`, run [`cf zero-trust organization edit`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-organization-edit) with the page `uid`:
+    
+    
+    cf zero-trust organization edit \
+      --custom-pages-identity-denied <IDENTITY_DENIED_PAGE_UID> \
+      --custom-pages-forbidden <FORBIDDEN_PAGE_UID>
+
+`cf` does not yet support setting account default **Login** or **Interstitial** pages. Use the dashboard.
 
 ## Template data
 

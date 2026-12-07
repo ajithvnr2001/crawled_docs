@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-for-platforms/cloudflare-for-saas/reference/troubleshooting/
 title: Troubleshooting Cloudflare for SaaS \u00b7 Cloudflare for Platforms docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-05T09:11:13.425085+00:00
+fetched_at: 2026-12-07T11:11:06.584905+00:00
 ---
 
 # Troubleshooting Cloudflare for SaaS · Cloudflare for Platforms docs
@@ -22,9 +22,9 @@ fetched_at: 2026-11-05T09:11:13.425085+00:00
 
 # Troubleshooting
 
-Last updated Nov 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewCertificate stuck in pending validationRate limitsPurge cacheResolution error 1016 (Origin DNS error) when accessing the custom hostnameOld SaaS provider content after updating a CNAMECustom hostname in Moved statusCAA errorsCustom hostname matches zone name (403 Forbidden)Older devices have issues connectingCustom hostname fails to verify because the zone is heldHostnames over 64 charactersTLS handshake failure for clients without SNI Alternative architecture for non-SNI clients
+OverviewCertificate stuck in pending validationRate limitsPurge cacheResolution error 1016 (Origin DNS error) when accessing the custom hostnameOld SaaS provider content after updating a CNAME If the previous provider's configuration keeps reappearingCustom hostname in Moved statusCAA errorsCustom hostname matches zone name (403 Forbidden)Older devices have issues connectingCustom hostname fails to verify because the zone is heldHostnames over 64 charactersTLS handshake failure for clients without SNI Alternative architecture for non-SNI clients
 
 ## Certificate stuck in pending validation
 
@@ -50,7 +50,7 @@ If you require a higher rate limit, contact your account team.
 
 ## Purge cache
 
-To remove specific files from Cloudflare’s cache, [purge the cache](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-hostname/) while specifying one or more hostnames.
+To remove specific files from Cloudflare's cache, [purge the cache](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-hostname/) while specifying one or more hostnames.
 
 * * *
 
@@ -84,6 +84,24 @@ In this case there are two ways forward:
   * Ask the Super Administrator of your account to contact [Cloudflare Support](https://developers.cloudflare.com/support/contacting-cloudflare-support/) to request an update of the SaaS configuration.
 
 
+
+### If the previous provider's configuration keeps reappearing
+
+Some hosting platforms automatically re-provision Cloudflare custom hostname records for domains still registered in their systems, even after those hostnames have been manually deleted. If the old provider's certificate returns repeatedly after removal, this is likely caused by an automated process on the previous provider's platform — not a Cloudflare issue.
+
+In this case, repeatedly deleting the custom hostname is not a permanent fix. Each deletion may trigger the previous provider's system to re-add the hostname, including its associated certificate pack, within a few days.
+
+The permanent resolution requires the previous provider to remove the domain from their platform entirely — not just delete the custom hostname record:
+
+  1. Contact the previous hosting provider and request that they **remove the domain from their platform database** (for example, deleting the WordPress site or hosting environment associated with the domain).
+  2. If the previous provider is unresponsive, contact your billing partner or account team to facilitate a formal request, including any contractual obligations the previous provider may have to release the domain on migration.
+  3. While waiting for the previous provider to act, contact [Cloudflare Support](https://developers.cloudflare.com/support/contacting-cloudflare-support/) — in some cases, Cloudflare Support can coordinate directly with the previous provider's account team.
+
+
+
+Note
+
+An uploaded (custom) certificate on a custom hostname takes priority over a Cloudflare-managed certificate in another SaaS zone, regardless of whether the custom hostname has passed ownership verification. Refer to [Certificate and hostname priority](https://developers.cloudflare.com/ssl/reference/certificate-and-hostname-priority/) for details.
 
 * * *
 

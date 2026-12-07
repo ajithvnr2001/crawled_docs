@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/off/
 title: Off - SSL/TLS encryption modes \u00b7 Cloudflare SSL/TLS docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:15:44.297158+00:00
+fetched_at: 2026-12-07T11:11:06.464153+00:00
 ---
 
 # Off - SSL/TLS encryption modes · Cloudflare SSL/TLS docs
@@ -22,7 +22,7 @@ Origin server
 
 # Off (no encryption)
 
-Last updated Jul 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/off/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewUse whenRequired setupLimitations Incompatible settings
 
@@ -59,7 +59,7 @@ When you set your encryption mode to **Off** , your application:
 
   * Leaves your visitors and your application [vulnerable to attacks ↗︎](https://www.cloudflare.com/learning/ssl/why-use-https/).
   * Will be marked as "not secure" by Chrome and other browsers, reducing visitor trust.
-  * Will be penalized in [SEO rankings ↗︎](https://webmasters.googleblog.com/2014/08/https-as-ranking-signal.html).
+  * Will be penalized in [SEO rankings ↗︎](https://developers.google.com/search/blog/2014/08/https-as-ranking-signal).
 
 
 

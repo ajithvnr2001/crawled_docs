@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/saas-apps/generic-saml-saas/
 title: Generic SAML application \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:08:15.117084+00:00
+fetched_at: 2026-12-07T11:11:05.270047+00:00
 ---
 
 # Generic SAML application · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:08:15.117084+00:00
 
 # Generic SAML application
 
-Last updated Aug 25, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/saas-apps/generic-saml-saas/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Get SaaS application URLs2\. Add your application to Access3\. Configure SSO in your SaaS application Validate SAML Response4\. Test the integrationSAML attributes SAML attribute statements JSONata attribute transforms NameID transform
 
@@ -66,9 +66,6 @@ Obtain the following URLs from your SaaS application account:
 
   10. Copy the **SSO endpoint** , **Access Entity ID or Issuer** , and **Public key**.
 
-
-
-
 IdP groups
 
 If you are using Okta, Microsoft Entra ID (formerly Azure AD), Google Workspace, or GitHub as your IdP, Access will automatically send a SAML attribute titled `groups` with all of the user's associated groups as attribute values.
@@ -91,6 +88,47 @@ If you are using Okta, Microsoft Entra ID (formerly Azure AD), Google Workspace,
        * **Redirect URL** : Redirect to the specified website.
        * **Custom page template** : Display a [custom block page](https://developers.cloudflare.com/cloudflare-one/reusable-components/custom-pages/access-block-page/) hosted in Cloudflare One.
   14. Select **Create**.
+
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Apps and Policies Write** permission.
+
+  1. Create a JSON file that describes the application:
+
+saml-app.jsonjson
+         
+         {
+         	"name": "Example SAML app",
+         	"type": "saas",
+         	"saas_app": {
+         		"auth_type": "saml",
+         		"sp_entity_id": "https://app.example.com",
+         		"consumer_service_url": "https://app.example.com/sso/saml/acs",
+         		"name_id_format": "email",
+         		"custom_attributes": [
+         			{
+         				"name": "department",
+         				"name_format": "urn:oasis:names:tc:SAML:2.0:attrname-format:basic",
+         				"source": { "name": "department" }
+         			}
+         		]
+         	},
+         	"policies": [{ "id": "<POLICY_ID>", "precedence": 1 }],
+         	"allowed_idps": ["<IDP_ID>"],
+         	"app_launcher_visible": true
+         }
+
+     * `sp_entity_id` and `consumer_service_url`: The **Entity ID** and **Assertion Consumer Service URL** obtained from your SaaS application account.
+     * `name_id_format`: The **Name ID Format** expected by your SaaS application, either `email` or `id`.
+     * `custom_attributes`: (Optional) Additional SAML attribute statements. `source.name` is the name of the attribute in your identity provider.
+     * `policies`: The [reusable Access policies](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/policy-management/) to apply. To find policy IDs, run `cf zero-trust access policies list`.
+     * `allowed_idps`: (Optional) The identity providers that users can log in with. To find their IDs, run `cf zero-trust identity-providers list`.
+  2. Create the application with [`cf zero-trust access applications create`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-applications-create):
+         
+         cf zero-trust access applications create --body @saml-app.json
+
+  3. Copy the `sso_endpoint`, `idp_entity_id` (**Access Entity ID or Issuer**), and `public_key` values from the `saas_app` object in the output. To get them again later, run `cf zero-trust access applications get <APP_ID>`.
 
 
 

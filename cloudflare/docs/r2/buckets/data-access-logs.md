@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/r2/buckets/data-access-logs/
 title: Data Access Logs \u00b7 Cloudflare R2 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:44.243129+00:00
+fetched_at: 2026-12-07T11:11:06.857914+00:00
 ---
 
 # Data Access Logs · Cloudflare R2 docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:12:44.243129+00:00
 
 # Data Access Logs
 
-Last updated Oct 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/r2/buckets/data-access-logs/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSupported interfacesLogged operationsTurn on Data Access LogsView Data Access LogsTurn off Data Access LogsLog fields
 
@@ -97,7 +97,7 @@ Field | Description
 `action` | R2 operation name.  
 `actor.type` | Actor type: `user` or `service`. Public bucket requests use `service`.  
 `actor.id` | Identifier for the authenticated actor. Public bucket requests use `public`.  
-`actor.email` | Email address for a user actor.  
+`actor.email` | Email address for a user actor, when available.  
 `actor.accessKeyId` | Access key ID for a request authenticated with AWS Signature Version 4.  
 `bucket` | Target bucket name.  
 `interface` | Request interface: `S3`, `API`, `Workers`, or `Public`.  

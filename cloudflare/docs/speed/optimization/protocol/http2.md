@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/speed/optimization/protocol/http2/
 title: HTTP/2 \u00b7 Cloudflare Speed docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:15:36.313991+00:00
+fetched_at: 2026-12-07T11:11:06.512814+00:00
 ---
 
 # HTTP/2 · Cloudflare Speed docs
@@ -22,7 +22,7 @@ Settings
 
 # HTTP/2
 
-Last updated Aug 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/speed/optimization/protocol/http2/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAvailabilityEnable HTTP/2Disable HTTP/2ERR_HTTP2_PROTOCOL_ERROR Malformed HTTP response headers Compression issues
 
@@ -46,6 +46,8 @@ HTTP/2 is enabled by default for all plans (though it does require an [SSL certi
 ## Disable HTTP/2
 
 Domains on Free plans cannot disable Cloudflare's HTTP/2 setting.
+
+This setting does not apply to R2 custom domains. Refer to [HTTP protocol support for R2 custom domains](https://developers.cloudflare.com/r2/buckets/public-buckets/#http-protocol-support).
 
 To disable **HTTP/2** in the dashboard:
 

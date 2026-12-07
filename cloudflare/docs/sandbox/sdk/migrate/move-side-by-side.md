@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/sdk/migrate/move-side-by-side/
 title: Move sandboxes side by side \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-23T16:39:52.894514+00:00
+fetched_at: 2026-12-07T11:11:06.803038+00:00
 ---
 
 # Move sandboxes side by side · Cloudflare Sandboxes docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-23T16:39:52.894514+00:00
 
 # Move sandboxes side by side
 
-Last updated Oct 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/sandbox/sdk/migrate/move-side-by-side/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you startAdd the 1.0 classCheck the moveDelete the 0.12 classRelated resources
 
@@ -30,7 +30,7 @@ Run a Sandbox SDK 1.0 class next to your 0.12 class in the same Worker, and move
 
 ## Before you start
 
-  * Your application runs `@cloudflare/sandbox` 0.12.10, with a class and binding named `Sandbox`.
+  * Your application runs `@cloudflare/sandbox` 0.12.14, with a class and binding named `Sandbox`.
   * Your 1.0 class is written under a new name, such as `SandboxV1`. Choose a name you want to keep, because renaming a class later is another class migration. For the class, refer to [Replace the Sandbox class](https://developers.cloudflare.com/sandbox/sdk/migrate/replace-the-sandbox-class/).
   * You have a staging copy of the Worker with its own Wrangler configuration file, a different Worker `name`, and a different `name` for each container.
 
@@ -46,15 +46,15 @@ Keep the 0.12 exports, variables, and secrets that other migration pages tell yo
 
 npmyarnpnpmbun
          
-         npm i @cloudflare/sandbox sandbox-0x@npm:@cloudflare/sandbox@0.12.10
+         npm i @cloudflare/sandbox sandbox-0x@npm:@cloudflare/sandbox@0.12.14
          
-         yarn add @cloudflare/sandbox sandbox-0x@npm:@cloudflare/sandbox@0.12.10
+         yarn add @cloudflare/sandbox sandbox-0x@npm:@cloudflare/sandbox@0.12.14
          
-         pnpm add @cloudflare/sandbox sandbox-0x@npm:@cloudflare/sandbox@0.12.10
+         pnpm add @cloudflare/sandbox sandbox-0x@npm:@cloudflare/sandbox@0.12.14
          
-         bun add @cloudflare/sandbox sandbox-0x@npm:@cloudflare/sandbox@0.12.10
+         bun add @cloudflare/sandbox sandbox-0x@npm:@cloudflare/sandbox@0.12.14
 
-Your package manager can save a version range. In `package.json`, set `sandbox-0x` to `npm:@cloudflare/sandbox@0.12.10`, so the 0.12 code stays on that version. In your 0.12 code, change each import from `@cloudflare/sandbox` to `sandbox-0x`.
+Your package manager can save a version range. In `package.json`, set `sandbox-0x` to `npm:@cloudflare/sandbox@0.12.14`, so the 0.12 code stays on that version. In your 0.12 code, change each import from `@cloudflare/sandbox` to `sandbox-0x`.
 
   2. Give the 0.12 class a method that reports whether its container runs, and one that returns the storage that your 1.0 code reads. If your code exports the class from the package, replace that export with a subclass:
 

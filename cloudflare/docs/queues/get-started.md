@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/queues/get-started/
 title: Getting started \u00b7 Cloudflare Queues docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:41.024582+00:00
+fetched_at: 2026-12-07T11:11:06.732882+00:00
 ---
 
 # Getting started · Cloudflare Queues docs
@@ -17,7 +17,7 @@ fetched_at: 2026-10-08T07:12:41.024582+00:00
 
 # Getting started
 
-Last updated Aug 25, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/queues/get-started/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Create a Worker project2\. Create a queue3\. Set up your producer Worker Write your producer Worker Publish your producer Worker4\. Create your consumer Worker Connect the consumer Worker to your queue Publish your consumer Worker5\. Read messages from your queueRelated resources
 
@@ -34,11 +34,13 @@ To use Queues, you will need:
 
 Node.js version manager
 
-Use a Node version manager like [Volta ↗︎](https://volta.sh/) or [nvm ↗︎](https://github.com/nvm-sh/nvm) to avoid permission issues and change Node.js versions. [Wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/), discussed later in this guide, requires a Node version of `16.17.0` or later.
+Use [Vite+ (`vp env`) ↗︎](https://viteplus.dev/guide/env) to install and manage Node.js versions.
+
+For supported Node.js versions, refer to the [Wrangler system requirements](https://developers.cloudflare.com/workers/wrangler/install-and-update/#install-wrangler).
 
 ## 1\. Create a Worker project
 
-You will access your queue from a Worker, the producer Worker. You must create at least one producer Worker to publish messages onto your queue. If you are using [R2 Bucket Event Notifications](https://developers.cloudflare.com/r2/buckets/event-notifications/), then you do not need a producer Worker.
+In this tutorial, you will access your queue from a Worker, the producer Worker. If you are using [R2 Bucket Event Notifications](https://developers.cloudflare.com/r2/buckets/event-notifications/), then you do not need a producer Worker. To publish messages from a service outside of Workers, refer to [Publish to a Queue via HTTP](https://developers.cloudflare.com/queues/examples/publish-to-a-queue-via-http/).
 
 To create a producer Worker, run:
 
@@ -59,6 +61,7 @@ For setup, select the following options:
   * For _Which template would you like to use?_ , choose `Worker only`.
   * For _Which language do you want to use?_ , choose `TypeScript`.
   * For _Do you want to use git for version control?_ , choose `Yes`.
+  * For _Do you want to add an AGENTS.md file to help AI coding tools understand Cloudflare APIs?_ , choose `Yes`.
   * For _Do you want to deploy your application?_ , choose `No` (we will be making some changes before deploying).
 
 

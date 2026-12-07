@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/independent-mfa/
 title: Independent MFA \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T09:55:25.787631+00:00
+fetched_at: 2026-12-07T11:11:06.260031+00:00
 ---
 
 # Independent MFA · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-18T09:55:25.787631+00:00
 
 # Independent MFA
 
-Last updated Nov 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSupported MFA methodsTurn on independent MFA Configure PIV key requirementsRestrict authenticators by AAGUID 1\. Create an AAGUID list 2\. Assign an AAGUID list to your organizationUse identity provider MFA Supported AMR values Turn on AMR matching When AMR matching is skippedTurn off independent MFAEnroll authenticators Enroll a FIDO2 key for infrastructure apps Enroll a PIV key for infrastructure apps Delete an authenticator MFA verification for authenticator changesManage user authenticators View user authenticators Delete a user authenticator Lockout recoveryRelated links
 
@@ -58,12 +58,42 @@ The [App Launcher](https://developers.cloudflare.com/cloudflare-one/access-contr
 
 
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Write** permission.
+
+  1. Review the current `mfa_config` of your Zero Trust organization:
+         
+         cf zero-trust organization get
+
+  2. Turn on independent MFA with [`cf zero-trust organization edit`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-organization-edit):
+         
+         cf zero-trust organization edit \
+           --mfa-config-allowed-authenticators totp \
+           --mfa-config-allowed-authenticators biometrics \
+           --mfa-config-allowed-authenticators security_key \
+           --mfa-config-session-duration 24h \
+           --mfa-required-for-all-apps false
+
+     * `--mfa-config-allowed-authenticators`: Pass once for each MFA method to allow: `totp`, `biometrics`, `security_key`, `piv_key`, or `ssh_fido2_key`.
+     * `--mfa-config-session-duration`: The **Authentication duration** , for example `30m` or `24h`. To require MFA on every access, use `0m`.
+     * `--mfa-required-for-all-apps`: Corresponds to **Apply global MFA settings by default**.
+     * `--mfa-config-amr-matching-session-duration`: (Optional) Turns on **Use identity provider MFA** with the given duration.
+
+The `--mfa-config-*` options update the organization's `mfa_config` together. Pass the current values of any `mfa_config` settings that you want to keep, such as `--mfa-config-required-aaguids`.
+
+
+
+
   1. Get your existing Zero Trust organization configuration:
 
 Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+     * `Access: Organizations Write`
+     * `Access: Organizations Revoke`
+     * `Access: Organizations Read`
      * `Access: Organizations, Identity Providers, and Groups Revoke`
+     * `Zero Trust Read`
+     * `Zero Trust Write`
      * `Access: Organizations, Identity Providers, and Groups Write`
      * `Access: Organizations, Identity Providers, and Groups Read`
 Get your Zero Trust organizationbash
@@ -77,6 +107,8 @@ Get your Zero Trust organizationbash
 Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+     * `Access: Organizations Write`
+     * `Zero Trust Write`
      * `Access: Organizations, Identity Providers, and Groups Write`
 Update your Zero Trust organizationbash
     
@@ -137,6 +169,19 @@ Setting | Description | Options
 
 
 
+To configure the requirements with `cf`, run `cf zero-trust organization edit` with `piv_key` in the allowed authenticators and the `--mfa-piv-key-requirements-*` options. Include the other MFA methods that you want to keep:
+    
+    
+    cf zero-trust organization edit \
+      --mfa-config-allowed-authenticators security_key \
+      --mfa-config-allowed-authenticators piv_key \
+      --mfa-piv-key-requirements-ssh-key-type ecdsa \
+      --mfa-piv-key-requirements-pin-policy once \
+      --mfa-piv-key-requirements-touch-policy always \
+      --mfa-piv-key-requirements-require-fips-device false
+
+`cf` sends `--mfa-piv-key-requirements-ssh-key-size` values as strings instead of numbers. To set the **Key size** , use the dashboard or API.
+
 Note
 
 **PIV and FIDO2 key authenticators only work with infrastructure applications.**
@@ -180,6 +225,12 @@ AAGUIDs are managed using [Lists](https://developers.cloudflare.com/cloudflare-o
 
 Send a `POST` request to create the list:
 
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create Zero Trust listbash
     
     
@@ -215,12 +266,25 @@ You can look up AAGUIDs for common authenticators in the [FIDO Alliance Metadata
 
 After you save, only authenticators whose AAGUIDs appear in the list can be enrolled. Users with previously enrolled security keys or biometrics outside the list can continue to use them until they are deleted by an administrator. A previously enrolled FIDO2 key outside the list stops working on the next connection. To remove the restriction, unset the AAGUID list.
 
+Assign the list with `cf zero-trust organization edit`. Include the current allowed authenticators and session duration, because the `--mfa-config-*` options update `mfa_config` together:
+    
+    
+    cf zero-trust organization edit \
+      --mfa-config-allowed-authenticators security_key \
+      --mfa-config-session-duration 24h \
+      --mfa-config-required-aaguids <AAGUID_LIST_ID>
+
   1. Get your existing Zero Trust organization configuration:
 
 Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+     * `Access: Organizations Write`
+     * `Access: Organizations Revoke`
+     * `Access: Organizations Read`
      * `Access: Organizations, Identity Providers, and Groups Revoke`
+     * `Zero Trust Read`
+     * `Zero Trust Write`
      * `Access: Organizations, Identity Providers, and Groups Write`
      * `Access: Organizations, Identity Providers, and Groups Read`
 Get your Zero Trust organizationbash
@@ -234,6 +298,8 @@ Get your Zero Trust organizationbash
 Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+     * `Access: Organizations Write`
+     * `Zero Trust Write`
      * `Access: Organizations, Identity Providers, and Groups Write`
 Update your Zero Trust organizationbash
     
@@ -291,12 +357,25 @@ Access ignores AMR values that do not map to a supported authenticator type (for
 
 
 
+Turn on AMR matching with `cf zero-trust organization edit` and `--mfa-config-amr-matching-session-duration`. Include the current allowed authenticators and session duration, because the `--mfa-config-*` options update `mfa_config` together:
+    
+    
+    cf zero-trust organization edit \
+      --mfa-config-allowed-authenticators security_key \
+      --mfa-config-session-duration 24h \
+      --mfa-config-amr-matching-session-duration 24h
+
   1. Get your existing Zero Trust organization configuration:
 
 Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+     * `Access: Organizations Write`
+     * `Access: Organizations Revoke`
+     * `Access: Organizations Read`
      * `Access: Organizations, Identity Providers, and Groups Revoke`
+     * `Zero Trust Read`
+     * `Zero Trust Write`
      * `Access: Organizations, Identity Providers, and Groups Write`
      * `Access: Organizations, Identity Providers, and Groups Read`
 Get your Zero Trust organizationbash
@@ -310,6 +389,8 @@ Get your Zero Trust organizationbash
 Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+     * `Access: Organizations Write`
+     * `Zero Trust Write`
      * `Access: Organizations, Identity Providers, and Groups Write`
 Update your Zero Trust organizationbash
     
@@ -371,7 +452,12 @@ If you get an error updating MFA settings, ensure that you have removed custom M
 Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+     * `Access: Organizations Write`
+     * `Access: Organizations Revoke`
+     * `Access: Organizations Read`
      * `Access: Organizations, Identity Providers, and Groups Revoke`
+     * `Zero Trust Read`
+     * `Zero Trust Write`
      * `Access: Organizations, Identity Providers, and Groups Write`
      * `Access: Organizations, Identity Providers, and Groups Read`
 Get your Zero Trust organizationbash
@@ -385,6 +471,8 @@ Get your Zero Trust organizationbash
 Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+     * `Access: Organizations Write`
+     * `Zero Trust Write`
      * `Access: Organizations, Identity Providers, and Groups Write`
 Update your Zero Trust organizationbash
     
@@ -632,7 +720,30 @@ If a user is locked out or you need to revoke an authenticator for security reas
 
 The user can no longer use the deleted authenticator for MFA challenges. If no usable authenticators remain, they must enroll another one before completing an independent MFA challenge.
 
+  1. Find the user ID:
+         
+         cf zero-trust access users list --email user@example.com
+
+  2. Find the authenticator ID in the `mfa_authenticators` array of the user's last seen identity:
+         
+         cf zero-trust access users last-seen-identity get <USER_ID>
+
+  3. Delete the authenticator with [`cf zero-trust users mfa authenticators delete`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/cli-commands/#cf-zero-trust-users-mfa-authenticators-delete):
+         
+         cf zero-trust users mfa authenticators delete <AUTHENTICATOR_ID> --user-id <USER_ID> --force
+
+
+
+
 Send a `DELETE` request to remove a specific authenticator:
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Access: Users Write`
+  * `Zero Trust Write`
+  * `Access: Organizations, Identity Providers, and Groups Write`
 
 Delete a user's authenticatorbash
     

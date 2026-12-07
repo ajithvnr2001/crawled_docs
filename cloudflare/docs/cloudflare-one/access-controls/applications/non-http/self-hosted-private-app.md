@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/access-controls/applications/non-http/self-hosted-private-app/
 title: Secure a private IP or hostname \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:41.963536+00:00
+fetched_at: 2026-12-07T11:11:05.566944+00:00
 ---
 
 # Secure a private IP or hostname · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-05T10:23:41.963536+00:00
 
 # Secure a private IP or hostname
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesAdd your application to AccessAuthentication flow HTTPS applications Plaintext HTTP applications Other non-HTTP applicationsOrder of precedence Access vs Gateway policies Private hostname vs private IP Overlapping private application destinationsLimitations Browser Isolation is not compatible with apps on non-443 ports Google Chrome restricts access to private hostnames
 
@@ -116,6 +116,54 @@ Ensure your [remote browser permissions](https://developers.cloudflare.com/cloud
        * [**Cookie settings**](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/#cookie-settings)
        * **401 Response for Service Auth policies** : Return a `401` response code when a user (or machine) makes a request to the application without the correct [service token](https://developers.cloudflare.com/cloudflare-one/access-controls/service-credentials/service-tokens/).
   11. Select **Create**.
+
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Apps and Policies Write** permission.
+
+  1. Find the ID of the [reusable Access policy](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/policy-management/#create-a-policy) that you want to apply to the application:
+         
+         cf zero-trust access policies list
+
+  2. Create a JSON file that describes the application. The following example protects a private hostname on port `443` and a private IP on port `22`:
+
+private-app.jsonjson
+         
+         {
+         	"name": "Internal wiki",
+         	"type": "self_hosted",
+         	"destinations": [
+         		{
+         			"type": "private",
+         			"hostname": "wiki.internal.local",
+         			"port_range": "443"
+         		},
+         		{
+         			"type": "private",
+         			"cidr": "10.0.0.1/32",
+         			"port_range": "22",
+         			"l4_protocol": "tcp"
+         		}
+         	],
+         	"policies": [{ "id": "<POLICY_ID>", "precedence": 1 }],
+         	"allow_authenticate_via_warp": true,
+         	"session_duration": "24h"
+         }
+
+Each entry in `destinations` corresponds to a **Add private IP** or **Add private hostname** entry in the dashboard:
+
+     * `hostname`: The private hostname of the application. You can use [wildcards](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/app-paths/).
+     * `cidr`: The private IP or CIDR range of the application. Use `/32` for a single IPv4 address.
+     * `port_range`: A single port or a port range, for example `22` or `8000-8099`. If you omit this field, the destination matches all ports.
+     * `l4_protocol`: (Optional) `tcp` or `udp`. If you omit this field, the destination matches both.
+     * `vnet_id`: (Optional) The [virtual network](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/private-net/cloudflared/tunnel-virtual-networks/) of the destination.
+
+The `allow_authenticate_via_warp` field corresponds to **Authenticate with Cloudflare One Client**. To limit identity providers, add `allowed_idps` and `auto_redirect_to_identity` as described in [Publish a self-hosted application](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/self-hosted-public-app/#1-add-your-application-to-access).
+
+  3. Create the application with [`cf zero-trust access applications create`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-applications-create):
+         
+         cf zero-trust access applications create --body @private-app.json
 
 
 

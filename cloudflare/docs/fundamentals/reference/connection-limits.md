@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/fundamentals/reference/connection-limits/
 title: Connection limits \u00b7 Cloudflare Fundamentals docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-14T08:45:55.865506+00:00
+fetched_at: 2026-12-07T11:11:06.654286+00:00
 ---
 
 # Connection limits · Cloudflare Fundamentals docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-14T08:45:55.865506+00:00
 
 # Connection limits
 
-Last updated Nov 13, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBetween client and CloudflareBetween Cloudflare and origin server What connection means hereConfigurable limitsKeep-AlivesRequest limitsResponse limitsCache limits
 

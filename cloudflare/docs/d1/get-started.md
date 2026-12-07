@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/d1/get-started/
 title: Getting started \u00b7 Cloudflare D1 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-23T10:29:12.649452+00:00
+fetched_at: 2026-12-07T11:11:07.186232+00:00
 ---
 
 # Getting started · Cloudflare D1 docs
@@ -17,7 +17,7 @@ fetched_at: 2026-11-23T10:29:12.649452+00:00
 
 # Getting started
 
-Last updated Nov 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewQuick startPrerequisites1\. Create a Worker2\. Create a database3\. Bind your Worker to your D1 database4\. Run a query against your D1 database Populate your D1 database Write queries within your Worker5\. Deploy your application6\. (Optional) Develop locally with Wrangler7\. (Optional) Delete your databaseSummaryNext steps
 
@@ -197,7 +197,7 @@ But if you wish to add the binding manually, follow the steps below:
          {
            "d1_databases": [
              {
-               "binding": "prod_d1_tutorial", // available in your Worker on env.DB
+               "binding": "prod_d1_tutorial", // available in your Worker on env.prod_d1_tutorial
                "database_name": "prod-d1-tutorial",
                "database_id": "<unique-ID-for-your-database>"
              }
@@ -323,7 +323,7 @@ index.jsjs
          		const { pathname } = new URL(request.url);
          
          		if (pathname === "/api/beverages") {
-         			// If you did not use `DB` as your binding name, change it here
+         			// If you did not use `prod_d1_tutorial` as your binding name, change it here
          			const { results } = await env.prod_d1_tutorial
          				.prepare("SELECT * FROM Customers WHERE CompanyName = ?")
          				.bind("Bs Beverages")
@@ -341,7 +341,7 @@ index.tsts
          
          export interface Env {
          	// If you set another name in the Wrangler config file for the value for 'binding',
-         	// replace "DB" with the variable name you defined.
+         	// replace "prod_d1_tutorial" with the binding name you defined.
          	prod_d1_tutorial: D1Database;
          }
          
@@ -350,7 +350,7 @@ index.tsts
          		const { pathname } = new URL(request.url);
          
          		if (pathname === "/api/beverages") {
-         			// If you did not use `DB` as your binding name, change it here
+         			// If you did not use `prod_d1_tutorial` as your binding name, change it here
          			const { results } = await env.prod_d1_tutorial.prepare(
          				"SELECT * FROM Customers WHERE CompanyName = ?",
          			)
@@ -414,7 +414,7 @@ You can query your D1 database using your Worker.
          		const { pathname } = new URL(request.url);
          
          		if (pathname === "/api/beverages") {
-         			// If you did not use `DB` as your binding name, change it here
+         			// If you did not use `prod_d1_tutorial` as your binding name, change it here
          			const { results } = await env.prod_d1_tutorial.prepare(
          				"SELECT * FROM Customers WHERE CompanyName = ?"
          			)

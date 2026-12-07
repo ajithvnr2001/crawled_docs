@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/stream/manage-video-library/bindings/
 title: Bind to Workers API \u00b7 Cloudflare Stream docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T02:58:50.312429+00:00
+fetched_at: 2026-12-07T11:11:06.094945+00:00
 ---
 
 # Bind to Workers API · Cloudflare Stream docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-04T02:58:50.312429+00:00
 
 # Bind to Workers API
 
-Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSetupMethods Binding-level methods Video-scoped methods Watermark methodsExamples Upload a video from a URL Create a direct upload List videos Get video details Update video metadata Delete a video Generate a signed URL token Generate a restricted signed URL token Clip a video Upload captions Generate AI captions List and delete captions Serve a caption file Generate and list downloads Create a watermark profile List and delete watermark profilesType definitions StreamVideo StreamVideoStatus StreamVideoInput StreamPublicDetails StreamDirectUpload StreamCaption StreamClipParams StreamSignedTokenOptions StreamSigningKey StreamSignedTokenFlags StreamAccessRule StreamDownloadGetResponse StreamDownload StreamWatermark StreamWatermarkPosition StreamDownloadStatus StreamDownloadType StreamUrlUploadParams StreamDirectUploadCreateParams StreamDirectUploadWatermark StreamUpdateVideoParams StreamVideosListParams StreamPaginationComparison StreamWatermarkCreateParamsLocal developmentError handling
 
@@ -81,7 +81,7 @@ Throws: `BadRequestError`, `QuotaReachedError`, `MaxFileSizeError`, `RateLimited
 
 Create a basic direct upload URL for client-side uploads without an API key. Returns `Promise<``StreamDirectUpload``>` with `uploadURL` and `id`.
 
-_This method does not currently support files over 200MB._ For larger direct uploads, refer to the [API request for provisioning a TUS endpoint ↗︎](http://localhost:1111/stream/uploading-videos/direct-creator-uploads/#direct-creator-uploads-with-tus-protocol)._
+_This method does not currently support files over 200MB._ For larger direct uploads, refer to the [API request for provisioning a TUS endpoint](https://developers.cloudflare.com/stream/uploading-videos/direct-creator-uploads/#direct-creator-uploads-with-tus-protocol).
 
   * `params` (required): A `StreamDirectUploadCreateParams` object with the following properties: 
     * `maxDurationSeconds` (required): Maximum duration of the uploaded video in seconds.

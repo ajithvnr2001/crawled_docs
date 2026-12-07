@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/fundamentals/api/get-started/create-token/
 title: Create API token \u00b7 Cloudflare Fundamentals docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-07T08:31:57.784441+00:00
+fetched_at: 2026-12-07T11:11:05.833311+00:00
 ---
 
 # Create API token · Cloudflare Fundamentals docs
@@ -22,7 +22,7 @@ Cloudflare's API
 
 # Create API token
 
-Last updated Nov 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Prerequisite
 
@@ -30,30 +30,34 @@ Before you begin, [find your zone and account IDs](https://developers.cloudflare
 
   1. Determine if you want a user token or an [Account API token](https://developers.cloudflare.com/fundamentals/api/get-started/account-owned-tokens/). Use Account API tokens if you prefer service tokens that are not associated with users and your [desired API endpoints are compatible](https://developers.cloudflare.com/fundamentals/api/get-started/account-owned-tokens/#compatibility-matrix).
 
-  2. From the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/profile/api-tokens/), go to **My Profile** > **API Tokens** for user tokens. For Account Tokens, go to **Manage Account** > **API Tokens**.
+  2. From the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/profile/api-tokens/), go to **My Profile** > **API Tokens** for user tokens. For Account API tokens, go to **Manage account** > **Account API tokens**. If your dashboard shows the new **Settings** view, go to **Manage account** > **Settings** , or select your profile icon > **Settings**. Then select **User settings** > **API credentials** > **API tokens** for user tokens, or **Account settings** > **Account API tokens** for Account API tokens.
 
-  3. Select **Create Token**.
+  3. Select **Create token**.
 
   4. Add a token name to describe why or how the token is used.
 
-  5. Select a template from the available [API token templates](https://developers.cloudflare.com/fundamentals/api/reference/template/) or start from scratch. Templates include policies with predefined permissions. The following example uses the **Edit zone DNS** template.
+  5. Select a template from the available [API token templates](https://developers.cloudflare.com/fundamentals/api/reference/template/) or select **Start from scratch**. Templates include policies with predefined permissions. The following example uses the **Edit zone DNS** template.
 
 ![Token template overview screen](https://developers.cloudflare.com/cdn-cgi/image/onerror=redirect,width=2953,height=1955,format=webp/_astro/template-customize.BZQKf5iV.png)
-  6. Create a policy to organize the token's permissions. Select a policy type (_Account_ , _User_ , or _Zone_), then select resource rules within the policy to specify which resources the permissions apply to, such as specific accounts or zones.
+  6. Create a policy to organize the token's permissions. If you start from scratch, select **Start with an Account policy** , **Start with a Zone policy** , or **Start with a User policy**.
 
-  7. Choose the permissions to grant within the policy. Most permissions offer `Edit` or `Read` access. `Edit` is full CRUDL (create, read, update, delete, list) access, while `Read` is the read permission and list where appropriate. For example, `Zone DNS Read` for `example.com` allows the token to read DNS records only for that zone. Refer to the [available token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) for more information.
+     * **Account** or **Zone** policy: select **Include** or **Exclude** , then select **All accounts** or **All zones** , or choose specific accounts or zones. To add more resource rules, select **Add more**.
+     * **User** policy: choose from the **API Tokens** , **Memberships** , and **User Details** permissions. Each offers **Read** or **Edit** access.
+  7. Choose the permissions to grant within the policy. Most permissions offer `Edit` or `Read` access. `Edit` is full CRUDL (create, read, update, delete, list) access, while `Read` is the read permission and list where appropriate. For example, `Zone DNS Read` for `example.com` allows the token to read DNS records only for that zone. Refer to the [available token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) for more information. To select many permissions at once, use **Bulk Select**.
 
-  8. (Optional) Restrict how a token is used in the **Token expiration** and **Client IP Address Filtering** fields.
+  8. (Optional) Restrict how the token is used:
 
+     * Under **Token expiration** , select **No expiration** , **7 days** , **30 days** , **90 days** , **1 year** , or **Custom**.
+     * Under **Client IP address filtering** , select **Allow** or **Deny** , then enter an IP address or CIDR range.
   9. Select **Continue to summary**.
 
-  10. Review the token summary. Select **Back** to make adjustments. You can also edit a token after creation.
+  10. Review the token on the **Token Summary** screen, using the **Summary** , **JSON Payload** , and **Terraform** tabs. Select **Back** to make adjustments. You can also edit a token after creation.
 
 
 ![Token summary screen displaying the resources and permissions selected](https://developers.cloudflare.com/cdn-cgi/image/onerror=redirect,width=2953,height=1949,format=webp/_astro/token-summary.B2YcuQmd.png)
 
-  11. Select **Create Token** to generate the token's secret.
-  12. Copy the secret to a secure place.
+  11. Select **Create token** to generate the token's secret.
+  12. Copy the token to a secure place now. The token is only shown once. User API tokens start with `cfut_`. After you copy the token, select **View all API tokens** to return to the list.
 
 
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/access-controls/applications/non-http/short-lived-certificates-legacy/
 title: Short-lived certificates (legacy) \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:08:20.695353+00:00
+fetched_at: 2026-12-07T11:11:04.592175+00:00
 ---
 
 # Short-lived certificates (legacy) · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:08:20.695353+00:00
 
 # Short-lived certificates (legacy)
 
-Last updated Aug 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/non-http/short-lived-certificates-legacy/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview1\. Secure the server behind Cloudflare Access2\. Ensure Unix usernames match user SSO identities3\. Generate a short-lived certificate public key4\. Save your public key5\. Modify your sshd_config file6\. Restart your SSH server7\. Connect as a user Configure your client SSH config Connect through a browser-based terminal
 
@@ -131,6 +131,21 @@ Since this will put the security of your server entirely dependent on your Acces
 
 
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Apps and Policies Write** permission.
+
+  1. Find the ID of the Access application that represents your SSH server:
+         
+         cf zero-trust access applications list --name "<APP_NAME>"
+
+  2. Generate the certificate with [`cf zero-trust access applications short-lived-certificates create`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-applications-short-lived-certificates-create):
+         
+         cf zero-trust access applications short-lived-certificates create <APP_ID>
+
+  3. Copy the `public_key` value in the output. To get it again later, run `cf zero-trust access applications short-lived-certificates get <APP_ID>`.
+
+
+
+
 ## 4\. Save your public key
 
   1. Copy the public key generated from the dashboard in Step 3.
@@ -206,6 +221,11 @@ To save time, you can use the following cloudflared command to print the require
     
     
     cloudflared access ssh-config --hostname vm.example.com --short-lived-cert
+
+If you use the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/), [`cf access ssh-config`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-access-ssh-config) runs the same `cloudflared` command and prints the same configuration:
+    
+    
+    cf access ssh-config --hostname vm.example.com --short-lived-cert
 
 If you prefer to configure manually, this is an example of the generated SSH config:
     

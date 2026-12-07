@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/access-controls/applications/non-http/infrastructure-apps/
 title: Add an infrastructure application \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-15T14:53:09.832407+00:00
+fetched_at: 2026-12-07T11:11:05.370059+00:00
 ---
 
 # Add an infrastructure application · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-15T14:53:09.832407+00:00
 
 # Add an infrastructure application
 
-Last updated Oct 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Add a target Tag targets Filter and sort targets by tag2\. Add an infrastructure application3\. (Recommended) Modify order of precedence in Gateway4\. (Optional) Require independent MFA5\. Configure the server6\. Connect as a user Connect to different VNET Display available targetsRevoke a user's sessionTag targetsGranular target permissionsTarget criteria Operators Legacy formatInfrastructure policy selectors
 
@@ -76,9 +76,7 @@ Hostname format restrictions
      * Contain no more than 253 characters
      * Contain only alphanumeric characters, `-`, or `.` (no spaces allowed)
      * Start and end with an alphanumeric character
-  4. In **IP addresses** , enter the IPv4 and/or IPv6 address of the target resource. The dropdown menu will not populate until you type in the full IP address.
-
-
+  4. In **IP addresses** , enter the IPv4 and/or IPv6 address of the target resource. The dropdown menu will not populate until you type in the full IP address. 
 
 Note
 
@@ -90,7 +88,33 @@ If the target IP does not appear in the dropdown, go to **Networking** > **Route
 
 
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+Create the target with [`cf zero-trust access targets create`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-targets-create):
+    
+    
+    cf zero-trust access targets create \
+      --hostname infra-access-target \
+      --ip-ipv4-ip-addr 198.51.100.10 \
+      --ip-ipv4-virtual-network-id <VIRTUAL_NETWORK_ID> \
+      --tags '{"environment":"production","team":"platform"}'
+
+  * `--hostname`: The **Target hostname**. Hostnames do not need to be unique and are not used for DNS resolution.
+  * `--ip-ipv4-ip-addr` and `--ip-ipv6-ip-addr`: The IPv4 and IPv6 addresses of the target. Pass at least one.
+  * `--ip-ipv4-virtual-network-id` and `--ip-ipv6-virtual-network-id`: (Optional) The [virtual network](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/private-net/cloudflared/tunnel-virtual-networks/) where the resource is located. If you omit these options, the target uses your default virtual network.
+  * `--tags`: (Optional) Key-value tags for the target. Each key can only appear once on a target.
+
+
+
+To add many targets at once, pass a JSON array of targets to `cf zero-trust access targets bulk-create --body @targets.json`.
+
 Make a `POST` request to the [Infrastructure Access Targets](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/infrastructure/subresources/targets/methods/create/) endpoint:
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
 
 Create new targetbash
     
@@ -165,6 +189,15 @@ You can filter and sort targets by tag values.
 
 In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Access controls** > **Targets**. Use the filter and sort controls to narrow the list by tag key or value.
 
+To filter targets by tag, add one or more `--tag` options to [`cf zero-trust access targets list`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-targets-list):
+    
+    
+    cf zero-trust access targets list --tag environment:production --tag team:platform
+
+Use `:` between the tag key and value in each filter. If you add multiple `--tag` options, Cloudflare applies AND logic.
+
+`cf` does not yet support sorting targets by tag. To sort by hostname or creation date, add `--order hostname` or `--order created_at` and `--direction asc` or `--direction desc`.
+
 To filter targets by tag, add one or more `tag` query parameters:
     
     
@@ -225,6 +258,54 @@ Cloudflare will not create new users on the target. UNIX users must already be p
 
 
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Apps and Policies Write** permission.
+
+  1. Create a JSON file that describes the application and its policy. Infrastructure applications do not support reusable policies, so define the policy inline in the `policies` array:
+
+infra-app.jsonjson
+         
+         {
+         	"name": "Example infrastructure app",
+         	"type": "infrastructure",
+         	"session_duration": "24h",
+         	"target_criteria": [
+         		{
+         			"port": 22,
+         			"protocol": "SSH",
+         			"include": {
+         				"target_attributes": { "hostname": ["infra-access-target"] },
+         				"tags": { "environment": ["production", "staging"] }
+         			},
+         			"require": {
+         				"tags": { "team": ["platform"] }
+         			}
+         		}
+         	],
+         	"policies": [
+         		{
+         			"name": "Allow a specific email",
+         			"decision": "allow",
+         			"include": [{ "email": { "email": "jdoe@example.com" } }],
+         			"connection_rules": {
+         				"ssh": {
+         					"usernames": ["root", "ec2-user"],
+         					"allow_email_alias": false
+         				}
+         			}
+         		}
+         	]
+         }
+
+     * `target_criteria`: The targets that the application covers, and the **Protocol** and **Port** used to connect. Match targets by hostname, tag, or both with `include`, `require`, and `exclude`. To cover more than one port, add another entry. For details, refer to [Target criteria](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/non-http/infrastructure-apps/#target-criteria).
+     * `connection_rules.ssh.usernames`: The **SSH user** names that users can log in as.
+     * `connection_rules.ssh.allow_email_alias`: Corresponds to **Allow users to log in as their email alias**.
+  2. Create the application with [`cf zero-trust access applications create`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-applications-create):
+         
+         cf zero-trust access applications create --body @infra-app.json
+
+
+
+
 Make a `POST` request to the [Access applications](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/applications/methods/create/) endpoint:
 
 The following example uses the operator-based target criteria format with `include`, `require`, and `exclude`:
@@ -233,6 +314,9 @@ Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
 
+  * `Individual Access App Admin`
+  * `Access: Apps Write`
+  * `Zero Trust Write`
   * `Access: Apps and Policies Write`
 
 Add an Access applicationbash
@@ -359,7 +443,7 @@ The targets in this application are now secured by your infrastructure policies.
 
 By default, Cloudflare will evaluate Access application policies after evaluating all [Gateway network policies](https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/). To evaluate Access applications before or after specific Gateway policies:
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Firewall policies**. In **Network** , [create a Network policy](https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/) with the following configuration:
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Firewall policies**. In **Network** , [create a Network policy](https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/) with the following configuration:
 
 Selector | Operator | Value | Action  
 ---|---|---|---  
@@ -452,7 +536,24 @@ Attach key-value [resource tags](https://developers.cloudflare.com/resource-tagg
 
 To tag a target, you need an API token with the `Zero Trust Write` [permission](https://developers.cloudflare.com/fundamentals/api/reference/permissions/). No additional tag-specific permissions are required.
 
+Update the target with [`cf zero-trust access targets update`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-targets-update). The update replaces the target, so pass its current hostname and IP addresses along with the tags. `--tags` replaces all existing tags on the target.
+    
+    
+    cf zero-trust access targets update <TARGET_ID> \
+      --hostname infra-target-example \
+      --ip-ipv4-ip-addr 198.51.100.10 \
+      --ip-ipv4-virtual-network-id <VIRTUAL_NETWORK_ID> \
+      --tags '{"environment":"production","team":"platform"}'
+
+To get the current values, run `cf zero-trust access targets get <TARGET_ID>`. To replace the tags on many targets at once, use `cf zero-trust access targets bulk-replace-tags`.
+
 To add tags to a target, make a `PUT` request to the [Infrastructure Access Targets](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/infrastructure/subresources/targets/methods/update/) endpoint. Include a `tags` object:
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
 
 Update targetbash
     

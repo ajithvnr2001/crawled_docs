@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/r2/examples/aws/aws-sdk-js-v3/
 title: aws-sdk-js-v3 \u00b7 Cloudflare R2 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-27T07:31:31.075799+00:00
+fetched_at: 2026-12-07T11:11:05.969848+00:00
 ---
 
 # aws-sdk-js-v3 · Cloudflare R2 docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-27T07:31:31.075799+00:00
 
 # aws-sdk-js-v3
 
-Last updated Oct 26, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewGenerate presigned URLsRestrict uploads with CORS and Content-Type
 
@@ -41,7 +41,7 @@ The AWS SDK for JavaScript v3 works in [Workers](https://developers.cloudflare.c
     {
       "$schema": "./node_modules/wrangler/config-schema.json",
       // Set this to today's date
-      "compatibility_date": "2026-10-27",
+      "compatibility_date": "2026-12-07",
       "compatibility_flags": [
         "nodejs_compat"
       ],
@@ -52,17 +52,13 @@ The AWS SDK for JavaScript v3 works in [Workers](https://developers.cloudflare.c
     
     
     # Set this to today's date
-    compatibility_date = "2026-10-27"
+    compatibility_date = "2026-12-07"
     compatibility_flags = ["nodejs_compat"]
     
     [alias]
     "@aws-sdk/xml-builder" = "@aws-sdk/xml-builder/dist-cjs/index.js"
 
 If you only need object reads and writes from a Worker, the [R2 Workers API binding](https://developers.cloudflare.com/r2/api/workers/workers-api-reference/) does not require the SDK. [aws4fetch](https://developers.cloudflare.com/r2/examples/aws/aws4fetch/) is a lighter alternative for S3-compatible requests and presigned URLs.
-
-Note
-
-Currently, you cannot use AWS S3-compatible API while developing locally via `wrangler dev`.
     
     
     import {

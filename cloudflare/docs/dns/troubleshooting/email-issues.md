@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/dns/troubleshooting/email-issues/
 title: Troubleshooting email issues \u00b7 Cloudflare DNS docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:11:02.843614+00:00
+fetched_at: 2026-12-07T11:11:06.623921+00:00
 ---
 
 # Troubleshooting email issues · Cloudflare DNS docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:11:02.843614+00:00
 
 # Email issues
 
-Last updated Jun 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/dns/troubleshooting/email-issues/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAre your records correct?Are DNS records missing?Do your MX records point to a delegated subdomain?Is CNAME flattening turned on?Is your mail hostname proxied?Common provider record valuesIs Cloudflare Spectrum turned on?Is Email Routing turned on?Best practices for MX records on CloudflareContact your mail provider for assistance
 
@@ -101,7 +101,7 @@ Common examples include:
 
 Provider | MX records | SPF record  
 ---|---|---  
-Google Workspace | `ASPMX.L.GOOGLE.COM` (priority `1`), `ALT1.ASPMX.L.GOOGLE.COM` and `ALT2.ASPMX.L.GOOGLE.COM` (priority `5`), `ALT3.ASPMX.L.GOOGLE.COM` and `ALT4.ASPMX.L.GOOGLE.COM` (priority `10`) | `v=spf1 include:_spf.google.com ~all`  
+Google Workspace | `SMTP.GOOGLE.COM` (priority `1`) | `v=spf1 include:_spf.google.com ~all`  
 Microsoft 365 | `<your-domain>.mail.protection.outlook.com` (priority `0`) | `v=spf1 include:spf.protection.outlook.com -all`  
 iCloud Mail | `mx01.mail.icloud.com` and `mx02.mail.icloud.com` (priority `10`) | `v=spf1 include:icloud.com ~all`  
 Mailgun | `mxa.mailgun.org` and `mxb.mailgun.org` (priority `10`) | `v=spf1 include:mailgun.org ~all`  

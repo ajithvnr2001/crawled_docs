@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/speed/optimization/protocol/http3/
 title: HTTP/3 (with QUIC) \u00b7 Cloudflare Speed docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:15:35.905429+00:00
+fetched_at: 2026-12-07T11:11:06.488741+00:00
 ---
 
 # HTTP/3 (with QUIC) · Cloudflare Speed docs
@@ -22,7 +22,7 @@ Settings
 
 # HTTP/3 (with QUIC)
 
-Last updated Aug 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/speed/optimization/protocol/http3/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAvailabilityEnable HTTP/3
 
@@ -45,6 +45,8 @@ Availability | Yes | Yes | Yes | Yes
 ## Enable HTTP/3
 
 HTTP/3 is available to all plans (though it does require an [SSL certificate at Cloudflare’s edge network](https://developers.cloudflare.com/ssl/get-started/)).
+
+Turning on this setting does not enable HTTP/3 for R2 custom domains. Refer to [HTTP protocol support for R2 custom domains](https://developers.cloudflare.com/r2/buckets/public-buckets/#http-protocol-support).
 
 To enable **HTTP/3** in the dashboard:
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/dns/manage-dns-records/how-to/set-up-google-workspace/
 title: Set up Google Workspace DNS records \u00b7 Cloudflare DNS docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:10:59.233382+00:00
+fetched_at: 2026-12-07T11:11:06.548023+00:00
 ---
 
 # Set up Google Workspace DNS records · Cloudflare DNS docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:10:59.233382+00:00
 
 # Set up Google Workspace DNS records
 
-Last updated Sep 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/dns/manage-dns-records/how-to/set-up-google-workspace/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewVerify domain ownershipAdd MX recordsAdd email authentication records SPF DKIM DMARCApply records to multiple domains
 
@@ -87,23 +87,23 @@ If external tools such as [DNSChecker.org ↗︎](https://dnschecker.org) do not
 
 ## Add MX records
 
-MX records direct incoming email for your domain to Google's mail servers. Google Workspace requires five MX records.
+MX records direct incoming email for your domain to Google's mail servers. Google Workspace uses a single MX record.
 
   1. In the Cloudflare dashboard, go to **DNS** > **Records**.
   2. If your domain already has MX records pointing to a different mail provider, delete them.
-  3. Add each of the records in this table:
+  3. Add the record in this table:
 
 
 
 Type | Name | Mail server | Priority  
 ---|---|---|---  
-MX | `@` | `aspmx.l.google.com` | `1`  
-MX | `@` | `alt1.aspmx.l.google.com` | `5`  
-MX | `@` | `alt2.aspmx.l.google.com` | `5`  
-MX | `@` | `alt3.aspmx.l.google.com` | `10`  
-MX | `@` | `alt4.aspmx.l.google.com` | `10`  
+MX | `@` | `smtp.google.com` | `1`  
   
-Set **Proxy status** to **DNS only** for each record.
+Set **Proxy status** to **DNS only** for the record.
+
+Note
+
+Older Google Workspace accounts may use the legacy MX records that begin with `aspmx` (such as `aspmx.l.google.com`). Google still supports these values, so you do not need to change them if email is working. Refer to [Google's MX record instructions ↗︎](https://knowledge.workspace.google.com/admin/domains/set-up-mx-records-for-google-workspace) for details.
 
 Cloudflare Email Routing conflict
 

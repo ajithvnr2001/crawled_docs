@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/fundamentals/performance/improve-seo/
 title: Improve SEO \u00b7 Cloudflare Fundamentals docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:11:24.529534+00:00
+fetched_at: 2026-12-07T11:11:06.431156+00:00
 ---
 
 # Improve SEO · Cloudflare Fundamentals docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:11:24.529534+00:00
 
 # Improve SEO
 
-Last updated Apr 20, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/fundamentals/performance/improve-seo/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSEO improvements with Cloudflare Increase site speed Enable HTTPS Enable Crawler HintsTroubleshootingCommon misconceptions
 
@@ -36,13 +36,13 @@ Several Cloudflare features improve Search Engine site rankings. However, meanin
 
 ### Increase site speed
 
-Since at least 2010, Google has publicly stated that [site speed affects your Google ranking ↗︎](https://webmasters.googleblog.com/2010/04/using-site-speed-in-web-search-ranking.html).
+Since at least 2010, Google has publicly stated that [site speed affects your Google ranking ↗︎](https://developers.google.com/search/blog/2010/04/using-site-speed-in-web-search-ranking).
 
 Cloudflare offers multiple features to [optimize site performance](https://developers.cloudflare.com/speed/).
 
 ### Enable HTTPS
 
-Since search engines use HTTPS as [a ranking signal ↗︎](https://webmasters.googleblog.com/2014/08/https-as-ranking-signal.html), HTTPS is vital for SEO.
+Since search engines use HTTPS as [a ranking signal ↗︎](https://developers.google.com/search/blog/2014/08/https-as-ranking-signal), HTTPS is vital for SEO.
 
 To make sure your domain is accessible over HTTPS:
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/pages/functions/routing/
 title: Routing \u00b7 Cloudflare Pages docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:34.036052+00:00
+fetched_at: 2026-12-07T11:11:06.903129+00:00
 ---
 
 # Routing · Cloudflare Pages docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:12:34.036052+00:00
 
 # Routing
 
-Last updated Sep 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/pages/functions/routing/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewDynamic routes Single path segments Multipath segmentsFunctions invocation routes Create a _routes.json fileFail open / closed Limits
 
@@ -188,7 +188,7 @@ This file will include three different properties:
 
 Note
 
-Wildcards match any number of path segments (slashes). For example, `/users/*` will match everything after the`/users/` path.
+Wildcards match any number of path segments (slashes). For example, `/users/*` will match everything after the `/users/` path.
 
 #### Example configuration
 
@@ -211,6 +211,19 @@ Below is another example of a `_routes.json` file. Any route inside the `/build`
     	"include": ["/*"],
     	"exclude": ["/build/*"]
     }
+
+A wildcard can also appear before a file extension, and it matches at any depth. This is useful when static files and Function routes share a path, such as an API that serves pre-rendered `.json` files alongside routes handled by a Function.
+
+With the following `_routes.json`, `/api/users/1.json` and `/api/users/1/posts.json` are served as static assets without invoking the Function. `/api/users/1` and `/api/search` still invoke it.
+    
+    
+    {
+    	"version": 1,
+    	"include": ["/api/*"],
+    	"exclude": ["/api/*.json"]
+    }
+
+This rule excludes every `.json` path under `/api/`, including any `.json` response your Function generates dynamically. For example, a request to `/api/export.json` will not reach your Function, even if no matching static file exists.
 
 ## Fail open / closed
 

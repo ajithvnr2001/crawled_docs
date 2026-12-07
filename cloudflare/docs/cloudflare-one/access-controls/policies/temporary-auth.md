@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/access-controls/policies/temporary-auth/
 title: Temporary authentication \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-04T08:48:20.842706+00:00
+fetched_at: 2026-12-07T11:11:03.927073+00:00
 ---
 
 # Temporary authentication · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-04T08:48:20.842706+00:00
 
 # Temporary authentication
 
-Last updated Nov 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSet up temporary authenticationTemporary authentication requestsReview temporary authentication logs
 
@@ -42,6 +42,30 @@ Note
 Your approvers must be authenticated by Access. If they do not have an active session, Access will verify their identity against your [App Launcher Access policy](https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/app-launcher/).
 
   7. Save the policy.
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Apps and Policies Write** permission.
+
+  1. Get the current settings of the Allow policy:
+         
+         cf zero-trust access policies get <POLICY_ID>
+
+  2. Update the policy with [`cf zero-trust access policies update`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-policies-update). Pass the policy's current name, decision, rules, and other settings, because the update replaces the whole policy:
+         
+         cf zero-trust access policies update <POLICY_ID> \
+           --name "Temporary access" \
+           --decision allow \
+           --include '[{"email_domain":{"domain":"example.com"}}]' \
+           --purpose-justification-required true \
+           --approval-required true \
+           --approval-groups '[{"approvals_needed":1,"email_addresses":["approver@example.com"]}]'
+
+     * `--approval-required`: Corresponds to **Temporary authentication**. Requires `--purpose-justification-required true`.
+     * `--approval-groups`: The **Email addresses of the approvers** , and how many approvals are needed.
+
+The policy cannot be attached to a bookmark application.
+
 
 
 
