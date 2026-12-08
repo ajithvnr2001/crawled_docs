@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/built-in-nodes/ImageBlur/
 title: Desenfoque de imagen - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-26T14:01:55.504768+00:00
+fetched_at: 2026-12-08T19:24:08.109032+00:00
 ---
 
 # Desenfoque de imagen - ComfyUI Built-in Node Documentation - ComfyUI
@@ -15,35 +15,31 @@ Filtros
 
 Copiar páginaCopiar página
 
-El nodo ImageBlur aplica un desenfoque gaussiano a una imagen, permitiendo suavizar bordes y reducir detalles y ruido.
+El nodo ImageBlur aplica un desenfoque gaussiano a una imagen o una máscara, permitiendo suavizar bordes y reducir detalles y ruido.
 
 Copiar páginaCopiar página
 
-El nodo `ImageBlur` aplica un desenfoque gaussiano a una imagen, permitiendo suavizar bordes y reducir detalles y ruido. Proporciona control sobre la intensidad y propagación del desenfoque mediante parámetros.
+El nodo `ImageBlur` aplica un desenfoque gaussiano a una imagen o una máscara, permitiendo suavizar bordes y reducir detalles y ruido. Proporciona control sobre la intensidad y propagación del desenfoque mediante parámetros.
 
-## 
-
-​
-
-Entradas
+## Entradas
 
 Campo| Descripción| Tipo de Dato  
 ---|---|---  
-`imagen`| La imagen de entrada que se va a desenfocar. Este es el objetivo principal del efecto de desenfoque.| `IMAGE`  
+`imagen`| La imagen o la máscara de entrada que se va a desenfocar. Este es el objetivo principal del efecto de desenfoque.| IMAGE o MASK  
 `radio_de_desenfoque`| Determina el radio del efecto de desenfoque. Un radio mayor produce un desenfoque más pronunciado.| `INT`  
 `sigma`| Controla la propagación del desenfoque. Un valor de sigma más alto significa que el desenfoque afectará un área más amplia alrededor de cada píxel.| `FLOAT`  
   
-## 
-
-​
-
-Salidas
+## Salidas
 
 Campo| Descripción| Tipo de Dato  
 ---|---|---  
-`imagen`| La salida es la versión desenfocada de la imagen de entrada, con el grado de desenfoque determinado por los parámetros de entrada.| `IMAGE`  
+`imagen`| La salida es la versión desenfocada de la imagen o la máscara de entrada, con el grado de desenfoque determinado por los parámetros de entrada.| IMAGE o MASK  
   
 > Esta documentación fue generada por IA. Si encuentra algún error o tiene sugerencias de mejora, ¡no dude en contribuir! [Editar en GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ImageBlur/es.md)
+
+* * *
+
+**Source fingerprint (SHA-256):** `10415f25386ded63e5e2afb24c36ee4960e305ab450c8bba1b7af040ed7736cd`
 
 ¿Esta página le ayudó?
 

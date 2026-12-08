@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/interface/settings/lite-graph/
 title: ComfyUI LiteGraph (Canvas) Settings - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:50.288582+00:00
+fetched_at: 2026-12-08T19:24:13.041679+00:00
 ---
 
 # ComfyUI LiteGraph (Canvas) Settings - ComfyUI
@@ -29,6 +29,10 @@ Back to top
     * Navigation Mode
     * Left Mouse Click Behavior
     * Mouse Wheel Scroll
+  * Combo Widget
+    * Show the containing path for nested values
+    * Case insensitive sorting
+    * Hide .safetensors and .sft extensions
   * Context Menu
     * Scale node combo widget menus (lists) when zoomed in
   * Graph
@@ -200,6 +204,32 @@ The canvas menu is located in the bottom right corner of the entire ComfyUI inte
   * **Default Value** : Zoom in/out
   * **Options** : Panning, Zoom in/out
   * **Function** : Sets what the mouse wheel does on the canvas: zoom in and out, or pan vertically
+
+
+
+## Combo Widget
+
+These settings shape the model widgets in Nodes 2.0: what the closed widget shows and how the dropdown orders its options. Like the rest of Nodes 2.0, they do not apply to the classic canvas renderer.
+
+### Show the containing path for nested values
+
+  * **Default Value** : When Locked
+  * **Options** : Never, Always, When Locked
+  * **Function** : Shows the folder path in front of the filename in a closed model widget. `When Locked` shows the path only while the widget is locked to a folder; inside that folder the path is relative to the lock, and a value picked from outside shows its full path. Dropdown options and saved values are unchanged
+
+
+
+### Case insensitive sorting
+
+  * **Default Value** : Enabled
+  * **Function** : Sorts model widget options alphabetically regardless of letter case. Disabled keeps the order the server sends. Other combos, such as the sampler list, always keep server order because it can be deliberate
+
+
+
+### Hide .safetensors and .sft extensions
+
+  * **Default Value** : Enabled
+  * **Function** : Hides these two extensions in closed model widgets. Other extensions stay visible, and the dropdown options and saved values keep the full filename
 
 
 

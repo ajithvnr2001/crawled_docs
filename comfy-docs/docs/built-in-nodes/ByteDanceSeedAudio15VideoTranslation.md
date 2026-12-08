@@ -1,17 +1,17 @@
 ---
 url: https://docs.comfy.org/built-in-nodes/ByteDanceSeedAudio15VideoTranslation/
-title: ByteDanceSeedAudio15VideoTranslation - ComfyUI Built-in Node Documentation - ComfyUI
+title: ByteDance Seed Audio 1.5 Video Translation - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:44:40.911433+00:00
+fetched_at: 2026-12-08T19:24:11.641623+00:00
 ---
 
-# ByteDanceSeedAudio15VideoTranslation - ComfyUI Built-in Node Documentation - ComfyUI
+# ByteDance Seed Audio 1.5 Video Translation - ComfyUI Built-in Node Documentation - ComfyUI
 
 > Source: https://docs.comfy.org/built-in-nodes/ByteDanceSeedAudio15VideoTranslation/
 
 Audio
 
-# ByteDanceSeedAudio15VideoTranslation - ComfyUI Built-in Node Documentation
+# ByteDance Seed Audio 1.5 Video Translation - ComfyUI Built-in Node Documentation
 
 Copy pageCopy page
 
@@ -83,4 +83,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/built-in-nodes/ByteDanceSeedAudio15VideoTranslation.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/built-in-nodes/ByteDanceSeedAudio15VideoTranslation)
 
-[ByteDanceSeedAudio15VideoToAudio](https://docs.comfy.org/built-in-nodes/ByteDanceSeedAudio15VideoToAudio)[Beeble SwitchX Image Edit](https://docs.comfy.org/built-in-nodes/BeebleSwitchXImageEdit)
+[ByteDance Seed Audio 1.5 Video to Audio](https://docs.comfy.org/built-in-nodes/ByteDanceSeedAudio15VideoToAudio)[Google Gemini Text to Dialog](https://docs.comfy.org/built-in-nodes/GeminiTextToDialog)

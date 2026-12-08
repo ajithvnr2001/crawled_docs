@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/interface/settings/comfy/
 title: Comfy Settings - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:50.752251+00:00
+fetched_at: 2026-12-08T19:24:11.906449+00:00
 ---
 
 # Comfy Settings - ComfyUI
@@ -62,6 +62,7 @@ Back to top
     * Show confirmation when closing window
   * Workflow
     * Persist workflow state and restore on page (re)load
+    * Graph loaded when no workflow is open
     * Auto Save
     * Auto Save Delay (ms)
     * Show confirmation when deleting workflows
@@ -363,6 +364,14 @@ During the iteration process of ComfyUI, we will adjust some nodes and enable so
 
   * **Default Value** : Enabled
   * **Function** : Controls whether to restore workflow state on page (re)load, maintaining workflow content after page refresh
+
+
+
+### Graph loaded when no workflow is open
+
+  * **Options** : Default, Empty
+  * **Default Value** : Default
+  * **Function** : Sets what the canvas shows when no workflow is open, which happens on first load when there is nothing to restore and after you close the last tab. **Default** loads ComfyUI’s default workflow. **Empty** opens a blank canvas with no nodes
 
 
 

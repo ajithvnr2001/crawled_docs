@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/agent-tools/in-app-agent-installation/
 title: Erste Schritte mit Comfy Agent - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:44:41.588324+00:00
+fetched_at: 2026-12-08T19:24:13.215866+00:00
 ---
 
 # Erste Schritte mit Comfy Agent - ComfyUI
@@ -14,13 +14,17 @@ fetched_at: 2026-12-04T15:44:41.588324+00:00
 Nach oben
 
   * Ihr Setup wählen
+    * Comfy Desktop
+    * Git oder portables ComfyUI
   * Ihr erstes Bild erstellen
     * Agent öffnen
     * Workflow erstellen
     * Bild generieren
     * Änderung vornehmen
+  * Den Agent ausschalten
   * Fehlerbehebung
     * Die Schaltfläche „Agent“ fehlt
+    * Der Agent ist beim ersten Start nicht verfügbar
     * Der Agent kann den erwarteten Workflow nicht bearbeiten
     * Der Agent fragt nach einer Eingabe
     * Eine lokale Unterhaltung ist in Cloud nicht auffindbar
@@ -42,10 +46,40 @@ Seite kopierenSeite kopieren
 
 Sie benötigen ein Comfy-Konto.
 
-  * **Comfy Cloud:** Comfy Agent ist allgemein verfügbar. [Bei Cloud anmelden](https://cloud.comfy.org): keine lokale Installation und keine Warteliste nötig.
-  * **Comfy Desktop:** Comfy Agent für lokales ComfyUI ist demnächst verfügbar. [Der Warteliste beitreten](https://links.comfy.org/agentalpha), um benachrichtigt zu werden.
+  * **Comfy Cloud:** [Bei Cloud anmelden](https://cloud.comfy.org). Keine lokale Installation nötig.
+  * **Comfy Desktop:** Verfügbar für Windows und Apple Silicon Macs.
+  * **Git oder portables ComfyUI:** Aktivieren Sie das Agent-Panel über ein Start-Flag.
 
 
+
+### Comfy Desktop
+
+  1. [Comfy Desktop aktualisieren](https://docs.comfy.org/de/installation/update_comfyui) auf Version 1.2.4 oder später.
+  2. Wählen Sie oben rechts **Agent** aus.
+  3. Lesen Sie den Hinweis **Lernen Sie Comfy Agent kennen** und wählen Sie **Start** aus.
+  4. Melden Sie sich bei Ihrem Comfy-Konto an.
+
+Der Agent ist noch nicht für Intel Macs, Windows on ARM oder Windows-PCs mit aktivierter Smart App Control verfügbar. Ältere ComfyUI-Versionen enthalten ihn nicht. Anfragen des lokalen Agent verbrauchen Ihre Comfy Credits. Weitere Informationen unter [Was es kostet](https://docs.comfy.org/de/agent-tools/in-app-agent#was-es-kostet).
+
+### Git oder portables ComfyUI
+
+Führen Sie für eine Git-Installation diese Befehle im ComfyUI-Ordner in der Python-Umgebung aus, die Sie für ComfyUI verwenden:
+    
+    
+    git fetch --tags && git checkout v0.47.2
+    pip install -r requirements.txt
+    pip install "comfy-agent[go-nonfree]"
+    python main.py --enable-agent
+    
+
+Aktualisieren Sie für die portable Windows-Version auf v0.47.2 oder später und führen Sie dann im portablen Ordner diese Befehle aus:
+    
+    
+    python_embeded\python.exe -m pip install "comfy-agent[go-nonfree]"
+    python_embeded\python.exe -s ComfyUI\main.py --enable-agent
+    
+
+Behalten Sie das Extra `[go-nonfree]` bei. Ohne es zeigt der Agent **Agent nicht verfügbar** an. Öffnen Sie ComfyUI in Ihrem Browser, öffnen Sie das Agent-Panel und melden Sie sich an.
 
 ## Ihr erstes Bild erstellen
 
@@ -69,11 +103,23 @@ Der Agent erstellt den Workflow auf dem Canvas, füllt den Prompt und die Modell
 
 Senden Sie „Ändern Sie den Hintergrund auf Weiß und behalten Sie das Modell und die übrigen Einstellungen bei.“ Der Agent aktualisiert den bestehenden Workflow. Bitten Sie ihn, erneut auszuführen, um das Ergebnis zu vergleichen.
 
+## Den Agent ausschalten
+
+  * **Comfy Desktop 1.2.5 oder neuer:** Öffnen Sie [**Desktop settings**](https://docs.comfy.org/de/installation/desktop/usage/settings#preferences) und schalten Sie auf dem Tab **Preferences** unter **App behavior** die Option **Comfy Agent** aus. Die Änderung wird beim nächsten Start von ComfyUI wirksam. Auf demselben Weg schalten Sie ihn wieder ein.
+  * **Git- oder portable ComfyUI:** Starten Sie ComfyUI ohne `--enable-agent`.
+  * **Comfy Cloud:** Es gibt keinen Schalter zum Ausschalten. Der Agent arbeitet nur, wenn Sie ihm eine Nachricht senden.
+
+
+
 ## Fehlerbehebung
 
 ### Die Schaltfläche „Agent“ fehlt
 
-Melden Sie sich bei Ihrem Comfy-Konto an. In Comfy Desktop [aktualisieren Sie die Anwendung](https://docs.comfy.org/de/installation/update_comfyui) und starten Sie die Anwendung neu. Wenn die Schaltfläche weiterhin fehlt, prüfen Sie den Agent-Zugriff Ihres Kontos über den [Support](https://docs.comfy.org/de/support/contact-support).
+Melden Sie sich bei Ihrem Comfy-Konto an. Aktualisieren Sie in Comfy Desktop [die Anwendung](https://docs.comfy.org/de/installation/update_comfyui) und starten Sie sie neu. Stellen Sie sicher, dass Ihr Computer nicht in der Liste der nicht unterstützten Systeme unter Comfy Desktop aufgeführt ist. Wenn die Schaltfläche weiterhin fehlt, wenden Sie sich an den [Support](https://docs.comfy.org/de/support/contact-support).
+
+### Der Agent ist beim ersten Start nicht verfügbar
+
+Der Download des Agent ist möglicherweise noch nicht abgeschlossen. Beenden Sie Comfy Desktop vollständig und öffnen Sie es erneut. Bei einer Git- oder portablen Installation prüfen Sie, ob Sie `comfy-agent[go-nonfree]` installiert haben.
 
 ### Der Agent kann den erwarteten Workflow nicht bearbeiten
 
@@ -81,7 +127,7 @@ Wählen Sie im Agent-Panel den gewünschten Workflow aus und senden Sie Ihre Nac
 
 ### Der Agent fragt nach einer Eingabe
 
-Wählen Sie **Datei anhängen** aus oder ziehen Sie die angeforderte Datei in das Nachrichtenfeld, und bitten Sie den Agent dann, fortzufahren.
+Wählen Sie **Attach a file** aus oder ziehen Sie die angeforderte Datei in das Nachrichtenfeld, und bitten Sie den Agent dann, fortzufahren.
 
 ### Eine lokale Unterhaltung ist in Cloud nicht auffindbar
 

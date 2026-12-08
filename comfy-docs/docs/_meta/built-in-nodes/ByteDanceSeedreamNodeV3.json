@@ -1,10 +1,7 @@
 {
   "url": "https://docs.comfy.org/built-in-nodes/ByteDanceSeedreamNodeV3/",
   "file": "built-in-nodes/ByteDanceSeedreamNodeV3.md",
-  "title": "ByteDanceSeedreamNodeV3 - ComfyUI Built-in Node Documentation - ComfyUI",
+  "title": "ByteDance Seedream 4.5, 5.0 & 5.5 - ComfyUI Built-in Node Documentation - ComfyUI",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-17T10:47:31.171862+00:00",
-  "html_len": 681066,
-  "md_len": 12557,
-  "depth": 0
+  "fetched_at": "2026-12-08T19:24:11.329655+00:00"
 }

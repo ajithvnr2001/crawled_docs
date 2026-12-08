@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/installation/desktop/usage/settings/
 title: Comfy Desktop-Einstellungen - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:45:29.921993+00:00
+fetched_at: 2026-12-08T19:24:14.826003+00:00
 ---
 
 # Comfy Desktop-Einstellungen - ComfyUI
@@ -71,6 +71,7 @@ Einstellung| Standard| Was sie bewirkt
 **Confirm before closing a window**|  Aus| Fragt nach, bevor ein Fenster geschlossen wird, wenn dadurch ComfyUI beendet oder Comfy Desktop geschlossen wird.  
 **Warn before running multiple builds**|  Ein| Zeigt eine Warnung an, bevor Sie einen weiteren lokalen ComfyUI-Build starten, während bereits einer läuft oder gerade startet.  
 **Hide Cloud from the build picker**|  Aus| Blendet die Zeile Comfy Cloud aus **Home** aus. Comfy Cloud funktioniert weiterhin, und Sie können den Schalter jederzeit wieder ausschalten.  
+**Comfy Agent**|  On| Starts ComfyUI with Comfy Agent when it is available to you. Takes effect the next time you start ComfyUI. See [Get started with Comfy Agent](https://docs.comfy.org/de/agent-tools/in-app-agent-installation).  
   
 Unter **Privacy** :
 

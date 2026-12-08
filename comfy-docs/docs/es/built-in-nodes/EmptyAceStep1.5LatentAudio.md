@@ -1,17 +1,17 @@
 ---
 url: https://docs.comfy.org/es/built-in-nodes/EmptyAceStep1.5LatentAudio
-title: EmptyAceStep1.5LatentAudio - ComfyUI Built-in Node Documentation - ComfyUI
+title: Audio latente Ace Step 1.5 vac\u00edo - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-26T14:01:44.962154+00:00
+fetched_at: 2026-12-08T19:24:07.959778+00:00
 ---
 
-# EmptyAceStep1.5LatentAudio - ComfyUI Built-in Node Documentation - ComfyUI
+# Audio latente Ace Step 1.5 vacío - ComfyUI Built-in Node Documentation - ComfyUI
 
 > Source: https://docs.comfy.org/es/built-in-nodes/EmptyAceStep1.5LatentAudio
 
 Ace
 
-# EmptyAceStep1.5LatentAudio - ComfyUI Built-in Node Documentation
+# Audio latente Ace Step 1.5 vacío - ComfyUI Built-in Node Documentation
 
 Copiar páginaCopiar página
 
@@ -21,22 +21,14 @@ Copiar páginaCopiar página
 
 El nodo Empty Ace Step 1.5 Latent Audio crea un tensor latente de audio vacío (silencioso) para flujos de trabajo de generación de audio. Construye un latente con 64 canales cuya longitud temporal se calcula a partir de la duración solicitada y lo etiqueta como datos de audio para que lo usen los nodos de audio posteriores.
 
-## 
-
-​
-
-Entradas
+## Entradas
 
 Parámetro| Descripción| Tipo de datos| Obligatorio| Rango  
 ---|---|---|---|---  
 `seconds`| La duración del audio a generar, en segundos (predeterminado: 120.0). La longitud del latente se calcula como `seconds * 48000 / 1920`, redondeada al número entero más cercano.| FLOAT| Sí| 1.0 - 1000.0 (paso: 0.01)  
 `batch_size`| El número de imágenes latentes en el lote (predeterminado: 1).| INT| Sí| 1 - 4096  
   
-## 
-
-​
-
-Salidas
+## Salidas
 
 Nombre de salida| Descripción| Tipo de datos  
 ---|---|---  
@@ -54,4 +46,4 @@ SíNo
 
 [Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/built-in-nodes/EmptyAceStep1.5LatentAudio.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/built-in-nodes/EmptyAceStep1.5LatentAudio)
 
-[Codificar texto para edición de MOSS-Image](https://docs.comfy.org/es/built-in-nodes/TextEncodeMOSSImageEdit)[Audio latente Ace Step 1.0 vacío](https://docs.comfy.org/es/built-in-nodes/EmptyAceStepLatentAudio)
+[RelayVSRConditioning](https://docs.comfy.org/es/built-in-nodes/RelayVSRConditioning)[Audio latente Ace Step 1.0 vacío](https://docs.comfy.org/es/built-in-nodes/EmptyAceStepLatentAudio)

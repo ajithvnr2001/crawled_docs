@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/built-in-nodes/MiniMaxH3ContextWindows/
 title: Ventanas de contexto de MiniMax H3 - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-06T14:52:02.646786+00:00
+fetched_at: 2026-12-08T19:24:10.205326+00:00
 ---
 
 # Ventanas de contexto de MiniMax H3 - ComfyUI Built-in Node Documentation - ComfyUI
@@ -21,11 +21,7 @@ Copiar páginaCopiar página
 
 Divide el muestreo en ventanas de contexto superpuestas para que un video de MiniMax H3 pueda ser más largo que la ventana de una sola pasada del modelo. Las ventanas se colocan en los bloques de 17 fotogramas del modelo, lo que mantiene alineados el video y el audio generados a través de los límites de las ventanas. Conecte el modelo devuelto al muestreador en lugar del modelo original.
 
-## 
-
-​
-
-Entradas
+## Entradas
 
 Parámetro| Descripción| Tipo de datos| Obligatorio| Rango  
 ---|---|---|---|---  
@@ -40,14 +36,12 @@ Parámetro| Descripción| Tipo de datos| Obligatorio| Rango
 false  
 `split_conds_to_windows`| Si se deben dividir múltiples condicionamientos (creados por ConditionCombine) en cada ventana según el índice de región (predeterminado: False, parámetro avanzado).| BOOLEAN| Sí| true  
 false  
+`sequential_steps`| Número de pasos que se muestrean ventana por ventana antes del acabado conjunto; cada ventana continúa desde el final de la anterior. Mantiene continuos los planos largos de texto a vídeo y sustituye a FreeNoise; con 0 se muestrean todos los pasos de forma conjunta (predeterminado: 0).| INT| No| 0 a 10000  
+`carry_frames`| Fotogramas al final de la ventana anterior que cada ventana mantiene fijos durante los pasos por ventana. Debe ser 17*n + 5; los valores iguales o superiores a la superposición conservan toda la superposición (predeterminado: 5).| INT| No| 5 a 16384 (MAX_RESOLUTION), paso 17  
   
 Ambas longitudes se expresan en fotogramas reales y se convierten a latentes antes del muestreo: `context_length` pasa a ser 2 latentes con 5 fotogramas o menos; de lo contrario, `((frames - 5) / 17) * 5 + 2`. `context_overlap` se convierte de la misma manera y luego se limita a `context_length` menos 5, por lo que la superposición siempre deja un bloque completo para avanzar. El nodo siempre utiliza la programación estática con un paso de 1, aplica las ventanas en la dimensión temporal del latente y no agrega el fotograma de corrección causal, porque cada ventana comienza en un límite de bloque. `split_conds_to_windows` espera múltiples condicionamientos creados por el nodo ConditionCombine.
 
-## 
-
-​
-
-Salidas
+## Salidas
 
 Nombre de salida| Descripción| Tipo de datos  
 ---|---|---  
@@ -57,7 +51,7 @@ Nombre de salida| Descripción| Tipo de datos
 
 * * *
 
-**Source fingerprint (SHA-256):** `e9e019d0bc870abfe226ef1aafb2607f55c0cc1b297884db35fe98c465cc0d91`
+**Source fingerprint (SHA-256):** `660f82509334c12e31016973d084d450b0e680ee502a66d2ad4ac5c986c4df95`
 
 ¿Esta página le ayudó?
 

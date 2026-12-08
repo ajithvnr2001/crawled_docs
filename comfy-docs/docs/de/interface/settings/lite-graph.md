@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/interface/settings/lite-graph/
 title: ComfyUI LiteGraph-Einstellungen (Canvas) - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:45:32.229663+00:00
+fetched_at: 2026-12-08T19:24:14.301348+00:00
 ---
 
 # ComfyUI LiteGraph-Einstellungen (Canvas) - ComfyUI
@@ -29,6 +29,10 @@ Nach oben
     * Navigationsmodus
     * Verhalten bei linkem Mausklick
     * Mausradverhalten
+  * Combo Widget
+    * Pfad des übergeordneten Ordners für verschachtelte Werte anzeigen
+    * Sortierung ohne Beachtung der Groß-/Kleinschreibung
+    * Erweiterungen .safetensors und .sft ausblenden
   * Kontextmenü
     * Menüs (Listen) von Node-Combo-Widgets beim Hineinzoomen skalieren
   * Graph
@@ -200,6 +204,32 @@ Das Canvas-Menü befindet sich in der unteren rechten Ecke der gesamten ComfyUI-
   * **Standardwert** : Zoom in/out
   * **Optionen** : Panning, Zoom in/out
   * **Funktion** : Legt fest, was das Mausrad auf dem Canvas bewirkt: Vergrößern und Verkleinern oder vertikales Verschieben.
+
+
+
+## Combo Widget
+
+Diese Einstellungen bestimmen die Modellwidgets in Nodes 2.0: was das geschlossene Widget anzeigt und wie das Dropdown seine Optionen sortiert. Wie der Rest von Nodes 2.0 gelten sie nicht für den klassischen Canvas-Renderer.
+
+### Pfad des übergeordneten Ordners für verschachtelte Werte anzeigen
+
+  * **Standardwert** : When Locked
+  * **Optionen** : Never, Always, When Locked
+  * **Funktion** : Zeigt den Ordnerpfad vor dem Dateinamen in einem geschlossenen Modellwidget an. `When Locked` zeigt den Pfad nur an, solange das Widget an einen Ordner gebunden ist; innerhalb dieses Ordners ist der Pfad relativ dazu, und ein von außerhalb ausgewählter Wert zeigt seinen vollständigen Pfad. Dropdown-Optionen und gespeicherte Werte bleiben unverändert
+
+
+
+### Sortierung ohne Beachtung der Groß-/Kleinschreibung
+
+  * **Standardwert** : Aktiviert
+  * **Funktion** : Sortiert die Optionen von Modellwidgets alphabetisch, unabhängig von der Groß-/Kleinschreibung. Disabled behält die vom Server gesendete Reihenfolge bei. Andere Combos, etwa die Samplerliste, behalten immer die Reihenfolge des Servers bei, da diese beabsichtigt sein kann
+
+
+
+### Erweiterungen `.safetensors` und `.sft` ausblenden
+
+  * **Standardwert** : Aktiviert
+  * **Funktion** : Blendet diese beiden Erweiterungen in geschlossenen Modellwidgets aus. Andere Erweiterungen bleiben sichtbar, und die Dropdown-Optionen und gespeicherten Werte behalten den vollständigen Dateinamen
 
 
 

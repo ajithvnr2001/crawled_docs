@@ -1,17 +1,17 @@
 ---
 url: https://docs.comfy.org/ru/built-in-nodes/TencentHunyuan3D36ImageToModelNode/
-title: TencentHunyuan3D36ImageToModelNode - ComfyUI Built-in Node Documentation - ComfyUI
+title: Hunyuan3D 3.6: \u0418\u0437\u043e\u0431\u0440\u0430\u0436\u0435\u043d\u0438\u0435(\u044f) \u0432 \u043c\u043e\u0434\u0435\u043b\u044c - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:47:10.915345+00:00
+fetched_at: 2026-12-08T19:24:06.080863+00:00
 ---
 
-# TencentHunyuan3D36ImageToModelNode - ComfyUI Built-in Node Documentation - ComfyUI
+# Hunyuan3D 3.6: Изображение(я) в модель - ComfyUI Built-in Node Documentation - ComfyUI
 
 > Source: https://docs.comfy.org/ru/built-in-nodes/TencentHunyuan3D36ImageToModelNode/
 
 3d
 
-# TencentHunyuan3D36ImageToModelNode - ComfyUI Built-in Node Documentation
+# Hunyuan3D 3.6: Изображение(я) в модель - ComfyUI Built-in Node Documentation
 
 Копировать страницуКопировать страницу
 
@@ -82,4 +82,4 @@ False
 
 [Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/built-in-nodes/TencentHunyuan3D36ImageToModelNode.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/built-in-nodes/TencentHunyuan3D36ImageToModelNode)
 
-[Meshy: Текстурирование модели (N1)](https://docs.comfy.org/ru/built-in-nodes/MeshyTextureN1Node)[TencentHunyuan3D36TextToModelNode](https://docs.comfy.org/ru/built-in-nodes/TencentHunyuan3D36TextToModelNode)
+[Meshy: Текстурирование модели (N1)](https://docs.comfy.org/ru/built-in-nodes/MeshyTextureN1Node)[Hunyuan3D 3.6: Текст в модель](https://docs.comfy.org/ru/built-in-nodes/TencentHunyuan3D36TextToModelNode)

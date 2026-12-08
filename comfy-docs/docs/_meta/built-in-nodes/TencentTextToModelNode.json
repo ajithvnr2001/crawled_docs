@@ -1,10 +1,7 @@
 {
   "url": "https://docs.comfy.org/built-in-nodes/TencentTextToModelNode/",
   "file": "built-in-nodes/TencentTextToModelNode.md",
-  "title": "TencentTextToModelNode - ComfyUI Built-in Node Documentation - ComfyUI",
+  "title": "Hy3D: Text to Model - ComfyUI Built-in Node Documentation - ComfyUI",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-17T10:49:08.361378+00:00",
-  "html_len": 610095,
-  "md_len": 4810,
-  "depth": 0
+  "fetched_at": "2026-12-08T19:24:09.021650+00:00"
 }

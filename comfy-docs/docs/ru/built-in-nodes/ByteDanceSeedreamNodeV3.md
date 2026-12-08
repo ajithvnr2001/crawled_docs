@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/built-in-nodes/ByteDanceSeedreamNodeV3/
 title: ByteDance Seedream 4.5, 5.0 \u0438 5.5 - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:46:10.741913+00:00
+fetched_at: 2026-12-08T19:24:06.578955+00:00
 ---
 
 # ByteDance Seedream 4.5, 5.0 и 5.5 - ComfyUI Built-in Node Documentation - ComfyUI
@@ -44,8 +44,8 @@ ByteDance Seedream 4.5 & 5.0 генерирует изображения по т
 "(1.5K) Auto"  
 "(2K) Auto"  
 "Custom”  
-`width`| Пользовательская ширина изображения. Значение применяется, только если для `size_preset` выбрано `Custom`. По умолчанию: 2048.| INT| Нет| 240 до 8594 (шаг: 2)  
-`height`| Пользовательская высота изображения. Значение применяется, только если для `size_preset` выбрано `Custom`. По умолчанию: 2048.| INT| Нет| 240 до 8594 (шаг: 2)  
+`width`| Пользовательская ширина изображения. Значение применяется, только если для `size_preset` выбрано `Custom`. По умолчанию: 2048.| INT| Нет| 240 до 11520 (шаг: 2)  
+`height`| Пользовательская высота изображения. Значение применяется, только если для `size_preset` выбрано `Custom`. По умолчанию: 2048.| INT| Нет| 240 до 11520 (шаг: 2)  
 `background`| `auto` решает по промпту и возвращает прозрачность в основном для стикеров и логотипов; `opaque` никогда не возвращает прозрачность; `transparent` лучше всего подходит, когда в промпте описан изолированный объект. По умолчанию: `"auto"`.| COMBO| Нет| `"auto"`  
 `"opaque"`  
 `"transparent"`  
@@ -142,7 +142,8 @@ ByteDance Seedream 4.5 & 5.0 генерирует изображения по т
   * `prompt_optimization` доступен только в Seedream 5.0 Pro.
   * `max_images` и `fail_on_partial` доступны только в Seedream 5.0 Lite, Seedream 4.5 и Seedream 4.0; Seedream 5.0 Pro и Seedream 5.0 Flash всегда запрашивают одно изображение.
   * Требования к разрешению (ширина x высота): 
-    * Seedream 5.0 Pro и Seedream 5.0 Flash: от 0.92MP (921,600 пикселей) до 4.62MP (4,624,220 пикселей).
+    * Seedream 5.0 Pro и Seedream 5.0 Flash: от 0,92 MP (921 600 пикселей) до 4,62 MP (4 624 220 пикселей).
+    * Seedream 5.5: от 0,92 MP (921 600 пикселей) до 8,29 MP (8 294 400 пикселей).
     * Seedream 5.0 Lite и Seedream 4.5: не менее 3.68MP (3,686,400 пикселей).
     * Seedream 4.0: не менее 0.92MP (921,600 пикселей).
     * Seedream 5.0 Lite, Seedream 4.5 и Seedream 4.0: не более 16.78MP (16,777,216 пикселей).
@@ -159,7 +160,7 @@ ByteDance Seedream 4.5 & 5.0 генерирует изображения по т
 
 * * *
 
-**Source fingerprint (SHA-256):** `3860ae92d383fb7fd2e22cdebcbbbf414dd56673a283b94376ede3bd81b84ebc`
+**Source fingerprint (SHA-256):** `503ff3c137d4c7c65d11d6c0087b94cc80234524d7540d9118d27f7644f5dfbc`
 
 Была ли эта страница полезной?
 

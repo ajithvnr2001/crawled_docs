@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/interface/settings/comfy/
 title: Comfy-Einstellungen - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:45:31.866843+00:00
+fetched_at: 2026-12-08T19:24:12.790859+00:00
 ---
 
 # Comfy-Einstellungen - ComfyUI
@@ -62,6 +62,7 @@ Nach oben
     * Bestätigung beim Schließen des Fensters anzeigen
   * Workflow
     * Workflow-Zustand beibehalten und beim (erneuten) Laden der Seite wiederherstellen
+    * Geladener Graph, wenn kein Workflow geöffnet ist
     * Automatisches Speichern
     * Verzögerung für automatisches Speichern (ms)
     * Bestätigung beim Löschen von Workflows anzeigen
@@ -363,6 +364,14 @@ Im Zuge der Weiterentwicklung von ComfyUI werden einige Nodes angepasst und eini
 
   * **Standardwert** : Aktiviert
   * **Funktion** : Steuert, ob der Workflow-Zustand beim (erneuten) Laden der Seite wiederhergestellt wird, sodass der Workflow-Inhalt nach dem Neuladen der Seite erhalten bleibt
+
+
+
+### Geladener Graph, wenn kein Workflow geöffnet ist
+
+  * **Optionen** : Default, Empty
+  * **Standardwert** : Default
+  * **Funktion** : Legt fest, was die Leinwand zeigt, wenn kein Workflow geöffnet ist. Das gilt beim ersten Laden ohne wiederherstellbaren Workflow und nach dem Schließen des letzten Tabs. **Default** lädt den Standard-Workflow von ComfyUI. **Empty** öffnet eine leere Leinwand ohne Nodes
 
 
 

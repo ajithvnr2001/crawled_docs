@@ -1,7 +1,7 @@
 {
   "url": "https://docs.comfy.org/built-in-nodes/TextGenerate/",
   "file": "built-in-nodes/TextGenerate.md",
-  "title": "Generate Text - ComfyUI Built-in Node Documentation - ComfyUI",
+  "title": "Generate Text (DEPRECATED) - ComfyUI Built-in Node Documentation - ComfyUI",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-11-06T14:51:58.766196+00:00"
+  "fetched_at": "2026-12-08T19:24:08.941279+00:00"
 }

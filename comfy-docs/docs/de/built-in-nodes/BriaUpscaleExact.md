@@ -1,17 +1,17 @@
 ---
 url: https://docs.comfy.org/de/built-in-nodes/BriaUpscaleExact/
-title: BriaUpscaleExact - ComfyUI Built-in Node Documentation - ComfyUI
+title: Bria Upscale Exact - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T20:37:03.497353+00:00
+fetched_at: 2026-12-08T19:24:08.854377+00:00
 ---
 
-# BriaUpscaleExact - ComfyUI Built-in Node Documentation - ComfyUI
+# Bria Upscale Exact - ComfyUI Built-in Node Documentation - ComfyUI
 
 > Source: https://docs.comfy.org/de/built-in-nodes/BriaUpscaleExact/
 
 Image
 
-# BriaUpscaleExact - ComfyUI Built-in Node Documentation
+# Bria Upscale Exact - ComfyUI Built-in Node Documentation
 
 Seite kopierenSeite kopieren
 

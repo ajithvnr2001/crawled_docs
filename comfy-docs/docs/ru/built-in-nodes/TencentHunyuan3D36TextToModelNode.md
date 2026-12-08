@@ -1,17 +1,17 @@
 ---
 url: https://docs.comfy.org/ru/built-in-nodes/TencentHunyuan3D36TextToModelNode/
-title: TencentHunyuan3D36TextToModelNode - ComfyUI Built-in Node Documentation - ComfyUI
+title: Hunyuan3D 3.6: \u0422\u0435\u043a\u0441\u0442 \u0432 \u043c\u043e\u0434\u0435\u043b\u044c - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:47:11.042831+00:00
+fetched_at: 2026-12-08T19:24:05.653278+00:00
 ---
 
-# TencentHunyuan3D36TextToModelNode - ComfyUI Built-in Node Documentation - ComfyUI
+# Hunyuan3D 3.6: Текст в модель - ComfyUI Built-in Node Documentation - ComfyUI
 
 > Source: https://docs.comfy.org/ru/built-in-nodes/TencentHunyuan3D36TextToModelNode/
 
 3d
 
-# TencentHunyuan3D36TextToModelNode - ComfyUI Built-in Node Documentation
+# Hunyuan3D 3.6: Текст в модель - ComfyUI Built-in Node Documentation
 
 Копировать страницуКопировать страницу
 
@@ -84,4 +84,4 @@ False
 
 [Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/built-in-nodes/TencentHunyuan3D36TextToModelNode.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/built-in-nodes/TencentHunyuan3D36TextToModelNode)
 
-[TencentHunyuan3D36ImageToModelNode](https://docs.comfy.org/ru/built-in-nodes/TencentHunyuan3D36ImageToModelNode)[ByteDance Seed Audio 1.0](https://docs.comfy.org/ru/built-in-nodes/ByteDanceSeedAudio)
+[Hunyuan3D 3.6: Изображение(я) в модель](https://docs.comfy.org/ru/built-in-nodes/TencentHunyuan3D36ImageToModelNode)[ByteDance Seed Audio 1.0](https://docs.comfy.org/ru/built-in-nodes/ByteDanceSeedAudio)

@@ -1,17 +1,17 @@
 ---
 url: https://docs.comfy.org/es/built-in-nodes/TencentHunyuan3D36ImageToModelNode/
-title: TencentHunyuan3D36ImageToModelNode - ComfyUI Built-in Node Documentation - ComfyUI
+title: Hunyuan3D 3.6: Imagen(es) a modelo - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:45:58.134593+00:00
+fetched_at: 2026-12-08T19:24:07.546390+00:00
 ---
 
-# TencentHunyuan3D36ImageToModelNode - ComfyUI Built-in Node Documentation - ComfyUI
+# Hunyuan3D 3.6: Imagen(es) a modelo - ComfyUI Built-in Node Documentation - ComfyUI
 
 > Source: https://docs.comfy.org/es/built-in-nodes/TencentHunyuan3D36ImageToModelNode/
 
 3d
 
-# TencentHunyuan3D36ImageToModelNode - ComfyUI Built-in Node Documentation
+# Hunyuan3D 3.6: Imagen(es) a modelo - ComfyUI Built-in Node Documentation
 
 Copiar páginaCopiar página
 
@@ -82,4 +82,4 @@ SíNo
 
 [Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/built-in-nodes/TencentHunyuan3D36ImageToModelNode.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/built-in-nodes/TencentHunyuan3D36ImageToModelNode)
 
-[Meshy: Texturizar modelo (N1)](https://docs.comfy.org/es/built-in-nodes/MeshyTextureN1Node)[TencentHunyuan3D36TextToModelNode](https://docs.comfy.org/es/built-in-nodes/TencentHunyuan3D36TextToModelNode)
+[Meshy: Texturizar modelo (N1)](https://docs.comfy.org/es/built-in-nodes/MeshyTextureN1Node)[Hunyuan3D 3.6: Texto a modelo](https://docs.comfy.org/es/built-in-nodes/TencentHunyuan3D36TextToModelNode)

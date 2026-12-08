@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/installation/desktop/usage/settings/
 title: \u041d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438 Comfy Desktop - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:47:25.720493+00:00
+fetched_at: 2026-12-08T19:24:12.679959+00:00
 ---
 
 # Настройки Comfy Desktop - ComfyUI
@@ -71,6 +71,7 @@ Comfy Desktop запускает ваши сборки ComfyUI, а **Настр�
 **Confirm before closing a window**|  Выкл.| Запрашивает подтверждение перед закрытием окна, если это останавливает ComfyUI или завершает работу Comfy Desktop.  
 **Warn before running multiple builds**|  Вкл.| Показывает предупреждение перед запуском ещё одной локальной сборки ComfyUI, пока другая выполняется или запускается.  
 **Hide Cloud from the build picker**|  Выкл.| Скрывает строку Comfy Cloud из списка сборок на **Home**. Comfy Cloud продолжает работать, и вы можете снова выключить переключатель в любой момент.  
+**Comfy Agent**|  On| Starts ComfyUI with Comfy Agent when it is available to you. Takes effect the next time you start ComfyUI. See [Get started with Comfy Agent](https://docs.comfy.org/ru/agent-tools/in-app-agent-installation).  
   
 В разделе **Privacy** :
 

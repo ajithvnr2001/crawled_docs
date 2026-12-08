@@ -1,17 +1,17 @@
 ---
 url: https://docs.comfy.org/es/built-in-nodes/ByteDanceSeedAudio15/
-title: ByteDanceSeedAudio15 - ComfyUI Built-in Node Documentation - ComfyUI
+title: ByteDance Seed Audio 1.5 - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:45:57.895774+00:00
+fetched_at: 2026-12-08T19:24:09.103225+00:00
 ---
 
-# ByteDanceSeedAudio15 - ComfyUI Built-in Node Documentation - ComfyUI
+# ByteDance Seed Audio 1.5 - ComfyUI Built-in Node Documentation - ComfyUI
 
 > Source: https://docs.comfy.org/es/built-in-nodes/ByteDanceSeedAudio15/
 
 Audio
 
-# ByteDanceSeedAudio15 - ComfyUI Built-in Node Documentation
+# ByteDance Seed Audio 1.5 - ComfyUI Built-in Node Documentation
 
 Copiar páginaCopiar página
 
@@ -87,4 +87,4 @@ SíNo
 
 [Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/built-in-nodes/ByteDanceSeedAudio15.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/built-in-nodes/ByteDanceSeedAudio15)
 
-[HeyGen Voz 1.0 Clonación instantánea de texto a voz](https://docs.comfy.org/es/built-in-nodes/HeyGenVoiceCloneTextToSpeechNode)[ByteDanceSeedAudio15StemSeparation](https://docs.comfy.org/es/built-in-nodes/ByteDanceSeedAudio15StemSeparation)
+[HeyGen Voz 1.0 Clonación instantánea de texto a voz](https://docs.comfy.org/es/built-in-nodes/HeyGenVoiceCloneTextToSpeechNode)[Separación de pistas de ByteDance Seed Audio 1.5](https://docs.comfy.org/es/built-in-nodes/ByteDanceSeedAudio15StemSeparation)

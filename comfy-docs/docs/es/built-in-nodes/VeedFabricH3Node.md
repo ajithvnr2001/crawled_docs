@@ -1,17 +1,17 @@
 ---
 url: https://docs.comfy.org/es/built-in-nodes/VeedFabricH3Node/
-title: VeedFabricH3Node - ComfyUI Built-in Node Documentation - ComfyUI
+title: VEED Fabric H3 - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:45:58.419414+00:00
+fetched_at: 2026-12-08T19:24:07.040411+00:00
 ---
 
-# VeedFabricH3Node - ComfyUI Built-in Node Documentation - ComfyUI
+# VEED Fabric H3 - ComfyUI Built-in Node Documentation - ComfyUI
 
 > Source: https://docs.comfy.org/es/built-in-nodes/VeedFabricH3Node/
 
 Video
 
-# VeedFabricH3Node - ComfyUI Built-in Node Documentation
+# VEED Fabric H3 - ComfyUI Built-in Node Documentation
 
 Copiar páginaCopiar página
 
@@ -58,4 +58,4 @@ SíNo
 
 [Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/built-in-nodes/VeedFabricH3Node.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/built-in-nodes/VeedFabricH3Node)
 
-[MAGI-2 de referencia a video](https://docs.comfy.org/es/built-in-nodes/Magi2ReferenceToVideoApi)[Agregar prefijo de texto](https://docs.comfy.org/es/built-in-nodes/AddTextPrefix)
+[MAGI-2 de referencia a video](https://docs.comfy.org/es/built-in-nodes/Magi2ReferenceToVideoApi)[LTX Video Compositing](https://docs.comfy.org/es/built-in-nodes/LtxApiVideoCompositing)

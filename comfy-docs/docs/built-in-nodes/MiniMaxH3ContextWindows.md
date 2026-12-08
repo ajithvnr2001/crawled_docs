@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/built-in-nodes/MiniMaxH3ContextWindows/
 title: MiniMax H3 Context Windows - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-06T14:51:57.196868+00:00
+fetched_at: 2026-12-08T19:24:10.283471+00:00
 ---
 
 # MiniMax H3 Context Windows - ComfyUI Built-in Node Documentation - ComfyUI
@@ -21,11 +21,7 @@ Copy pageCopy page
 
 Splits sampling into overlapping context windows so a MiniMax H3 video can be longer than the model’s single-pass window. The windows are placed on the model’s 17-frame chunks, which keeps the generated video and audio aligned across window boundaries. Connect the returned model to the sampler in place of the original model.
 
-## 
-
-​
-
-Inputs
+## Inputs
 
 Parameter| Description| Data Type| Required| Range  
 ---|---|---|---|---  
@@ -40,14 +36,12 @@ Parameter| Description| Data Type| Required| Range
 false  
 `split_conds_to_windows`| Whether to split multiple conditionings (created by ConditionCombine) to each window based on region index (default: False, advanced parameter).| BOOLEAN| Yes| true  
 false  
+`sequential_steps`| Steps sampled window by window before the joint finish, with each window continuing from the end of the previous one. Keeps long text-to-video shots continuous and replaces FreeNoise; 0 samples every step jointly (default: 0).| INT| No| 0 to 10000  
+`carry_frames`| Frames at the end of the previous window that each window keeps fixed during the sequential steps. Must be 17*n + 5; values at or above the overlap keep the whole overlap (default: 5).| INT| No| 5 to 16384 (MAX_RESOLUTION), step 17  
   
 Both lengths are given in real frames and converted to latents before sampling: `context_length` becomes 2 latents at 5 frames or fewer, otherwise `((frames - 5) / 17) * 5 + 2`. `context_overlap` is converted the same way and then capped at `context_length` minus 5, so the overlap always leaves a full chunk to advance. The node always uses the static schedule with a stride of 1, applies the windows on the latent time dimension, and does not add the causal fix frame, because every window starts on a chunk boundary. `split_conds_to_windows` expects multiple conditionings created by the ConditionCombine node.
 
-## 
-
-​
-
-Outputs
+## Outputs
 
 Output Name| Description| Data Type  
 ---|---|---  
@@ -57,7 +51,7 @@ Output Name| Description| Data Type
 
 * * *
 
-**Source fingerprint (SHA-256):** `e9e019d0bc870abfe226ef1aafb2607f55c0cc1b297884db35fe98c465cc0d91`
+**Source fingerprint (SHA-256):** `660f82509334c12e31016973d084d450b0e680ee502a66d2ad4ac5c986c4df95`
 
 Was this page helpful?
 

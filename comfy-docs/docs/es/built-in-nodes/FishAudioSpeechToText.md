@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/built-in-nodes/FishAudioSpeechToText/
 title: Voz a texto de Fish Audio - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-26T14:01:47.294561+00:00
+fetched_at: 2026-12-08T19:24:07.702296+00:00
 ---
 
 # Voz a texto de Fish Audio - ComfyUI Built-in Node Documentation - ComfyUI
@@ -15,31 +15,25 @@ Fish Audio
 
 Copiar páginaCopiar página
 
-Este nodo transcribe audio a texto mediante el servicio de reconocimiento de voz a texto de Fish Audio.
+Este nodo transcribe audio a texto mediante el servicio de conversión de voz a texto de Fish Audio.
 
 Copiar páginaCopiar página
 
-Este nodo transcribe audio a texto mediante el servicio de reconocimiento de voz a texto de Fish Audio. Detecta automáticamente el idioma del audio y, opcionalmente, puede devolver segmentos con marcas de tiempo a nivel de palabra como JSON.
+Este nodo transcribe audio a texto mediante el servicio de conversión de voz a texto de Fish Audio. Detecta automáticamente el idioma del audio y, opcionalmente, puede devolver segmentos con marcas de tiempo a nivel de palabra como JSON.
 
-## 
-
-​
-
-Entradas
+## Entradas
 
 Parámetro| Descripción| Tipo de datos| Obligatorio| Rango  
 ---|---|---|---|---  
-`audio`| Audio a transcribir.| AUDIO| Sí| —  
-`idioma`| Sugerencia de idioma ISO 639-1 (p. ej., ‘en’, ‘zh’). El idioma se detecta automáticamente de todos modos. Predeterminado: "" (cadena vacía).| STRING| No| Cualquier código de idioma ISO 639-1, p. ej., `en`, `zh`; cadena vacía para detección automática  
+`audio`| Audio que se va a transcribir.| AUDIO| Sí| —  
+`idioma`| Sugerencia de idioma ISO 639-1 (p. ej. ‘en’, ‘zh’). El idioma se detecta automáticamente de todos modos. Predeterminado: "" (cadena vacía).| STRING| No| Cualquier código de idioma ISO 639-1, p. ej. `en`, `zh`; cadena vacía para detección automática  
 `precise_timestamps`| Devuelve segmentos con marcas de tiempo a nivel de palabra. Predeterminado: false.| BOOLEAN| No| true o false  
+`model`| Modelo que se utilizará para la conversión de voz a texto. (predeterminado: “transcribe-2-pro”)| COMBO| No| `"transcribe-2-pro"`  
+`"transcribe-1-pro"`  
   
-Nota: El parámetro `language` es solo una sugerencia: el idioma siempre se detecta automáticamente a partir del audio. Cuando `precise_timestamps` es false (el valor predeterminado), no se devuelven las marcas de tiempo a nivel de palabra; cuando es true, los segmentos de salida incluyen marcas de tiempo a nivel de palabra.
+Nota: El parámetro `language` solo es una sugerencia; el idioma siempre se detecta automáticamente a partir del audio. Cuando `precise_timestamps` es false (el valor predeterminado), no se devuelven marcas de tiempo a nivel de palabra; cuando es true, los segmentos de salida incluyen marcas de tiempo a nivel de palabra. El widget `model` usa `"transcribe-2-pro"` por defecto; si un prompt de API omite `model`, se usa `"transcribe-1-pro"`.
 
-## 
-
-​
-
-Salidas
+## Salidas
 
 Nombre de salida| Descripción| Tipo de datos  
 ---|---|---  
@@ -51,7 +45,7 @@ Nombre de salida| Descripción| Tipo de datos
 
 * * *
 
-**Source fingerprint (SHA-256):** `eaf1c9a9d2b90ec962a408615cc417b552864354c3f272144b8e239b23961920`
+**Source fingerprint (SHA-256):** `669372ff29eff2f1a5237c8d9d77aa68fc46bd8abb81ca74c5d83ae42d6da52d`
 
 ¿Esta página le ayudó?
 

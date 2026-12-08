@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/built-in-nodes/Flux3ImageNode/
 title: FLUX 3 Image - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-26T14:01:47.565626+00:00
+fetched_at: 2026-12-08T19:24:07.877084+00:00
 ---
 
 # FLUX 3 Image - ComfyUI Built-in Node Documentation - ComfyUI
@@ -15,17 +15,13 @@ BFL
 
 Copiar páginaCopiar página
 
-Flux 3 Image genera una imagen con FLUX 3 a partir de un prompt, o edita y combina imágenes de referencia.
+Flux 3 Image genera una imagen con FLUX 3 Image a partir de un prompt, o edita y combina imágenes de referencia.
 
 Copiar páginaCopiar página
 
-Flux 3 Image genera una imagen con FLUX 3 a partir de un prompt, o edita y combina imágenes de referencia. Escribe lo que deseas como instrucción, luego conecta hasta 10 imágenes de referencia y refiérete a ellas en el prompt como image 1, image 2, etcétera. El prompt se interpreta y expande antes de la generación, y el resultado se renderiza con la relación de aspecto y la resolución que elijas.
+Flux 3 Image genera una imagen con FLUX 3 Image a partir de un prompt, o edita y combina imágenes de referencia. Escribe lo que deseas como instrucción, luego conecta hasta 10 imágenes de referencia y refiérete a ellas en el prompt como image 1, image 2, etcétera. El prompt se interpreta y expande antes de la generación, y el resultado se renderiza con la relación de aspecto y la resolución que elijas.
 
-## 
-
-​
-
-Entradas
+## Entradas
 
 Parámetro| Descripción| Tipo de datos| Obligatorio| Rango  
 ---|---|---|---|---  
@@ -60,21 +56,17 @@ False
   
 `safety_tolerance` es una entrada avanzada, y `seed` incluye controles de Control After Generate en la interfaz de usuario. Las imágenes de referencia se suben antes de enviar la solicitud. Una sola ranura puede contener un lote, y cada fotograma de cada lote cuenta dentro del límite de 10 imágenes. Las filas de `bounding_boxes` se añaden al prompt, por lo que el prompt y las descripciones de los cuadros deben sumar 15000 caracteres o menos en conjunto. El precio mostrado depende de `resolution`: $0.05863 con 0.75K, $0.06864 con 1K, $0.1001 con 1.5K, $0.143 con 2K y $0.86801 con 4K.
 
-## 
-
-​
-
-Salidas
+## Salidas
 
 Nombre de salida| Descripción| Tipo de datos  
 ---|---|---  
-`IMAGE`| La imagen generada, descargada del resultado de FLUX 3.| IMAGE  
+`IMAGE`| La imagen generada, descargada del resultado de FLUX 3 Image.| IMAGE  
   
 > Esta documentación fue generada por IA. Si encuentra algún error o tiene sugerencias de mejora, ¡no dude en contribuir! [Editar en GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Flux3ImageNode/es.md)
 
 * * *
 
-**Source fingerprint (SHA-256):** `f32a90887227f9ce9e6ed04a76cde452a70f36fb97d8c36d7c55140855c1f593`
+**Source fingerprint (SHA-256):** `2f08ea56a339cce34c634f4a9bc074b39170bf5b0690c29675d1eb5ccf84caad`
 
 ¿Esta página le ayudó?
 

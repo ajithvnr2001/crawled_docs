@@ -1,17 +1,17 @@
 ---
 url: https://docs.comfy.org/ru/built-in-nodes/EmptyAceStep1.5LatentAudio
-title: EmptyAceStep1.5LatentAudio - ComfyUI Built-in Node Documentation - ComfyUI
+title: Empty Ace Step 1.5 Latent Audio - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:46:18.985403+00:00
+fetched_at: 2026-12-08T19:24:07.296701+00:00
 ---
 
-# EmptyAceStep1.5LatentAudio - ComfyUI Built-in Node Documentation - ComfyUI
+# Empty Ace Step 1.5 Latent Audio - ComfyUI Built-in Node Documentation - ComfyUI
 
 > Source: https://docs.comfy.org/ru/built-in-nodes/EmptyAceStep1.5LatentAudio
 
 Ace
 
-# EmptyAceStep1.5LatentAudio - ComfyUI Built-in Node Documentation
+# Empty Ace Step 1.5 Latent Audio - ComfyUI Built-in Node Documentation
 
 Копировать страницуКопировать страницу
 

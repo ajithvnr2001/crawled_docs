@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/interface/settings/comfy/
 title: Configuraciones de Comfy - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:51.386259+00:00
+fetched_at: 2026-12-08T19:24:14.185907+00:00
 ---
 
 # Configuraciones de Comfy - ComfyUI
@@ -62,6 +62,7 @@ Volver arriba
     * Mostrar confirmación al cerrar la ventana
   * Flujo de trabajo
     * Conservar el estado del flujo de trabajo y restaurarlo al (re)cargar la página
+    * Grafo que se carga cuando no hay ningún flujo de trabajo abierto
     * Auto guardar
     * Retraso de auto guardado (ms)
     * Mostrar confirmación al eliminar flujos de trabajo
@@ -363,6 +364,14 @@ Durante el proceso de iteración de ComfyUI, ajustaremos algunos nodos y habilit
 
   * **Valor predeterminado** : Habilitado
   * **Función** : Controla si se restaura el estado del flujo de trabajo al (re)cargar la página, manteniendo el contenido del flujo de trabajo después de actualizar la página
+
+
+
+### Grafo que se carga cuando no hay ningún flujo de trabajo abierto
+
+  * **Opciones** : Default, Empty
+  * **Valor predeterminado** : Default
+  * **Función** : Define qué muestra el lienzo cuando no hay ningún flujo de trabajo abierto, lo que ocurre en la primera carga sin nada que restaurar y después de cerrar la última pestaña. **Default** carga el flujo de trabajo predeterminado de ComfyUI. **Empty** abre un lienzo en blanco sin nodos
 
 
 

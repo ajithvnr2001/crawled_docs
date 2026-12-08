@@ -1,10 +1,7 @@
 {
   "url": "https://docs.comfy.org/built-in-nodes/DA3GeometryToPointCloud/",
   "file": "built-in-nodes/DA3GeometryToPointCloud.md",
-  "title": "DA3GeometryToPointCloud - ComfyUI Built-in Node Documentation - ComfyUI",
+  "title": "Convert DA3 Geometry to Point Cloud - ComfyUI Built-in Node Documentation - ComfyUI",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-17T10:47:49.733698+00:00",
-  "html_len": 658424,
-  "md_len": 4595,
-  "depth": 0
+  "fetched_at": "2026-12-08T19:24:11.234183+00:00"
 }

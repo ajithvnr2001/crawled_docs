@@ -1,17 +1,17 @@
 ---
 url: https://docs.comfy.org/built-in-nodes/ByteDanceSeedAudio15StemSeparation/
-title: ByteDanceSeedAudio15StemSeparation - ComfyUI Built-in Node Documentation - ComfyUI
+title: ByteDance Seed Audio 1.5 Stem Separation - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:44:41.052557+00:00
+fetched_at: 2026-12-08T19:24:11.473243+00:00
 ---
 
-# ByteDanceSeedAudio15StemSeparation - ComfyUI Built-in Node Documentation - ComfyUI
+# ByteDance Seed Audio 1.5 Stem Separation - ComfyUI Built-in Node Documentation - ComfyUI
 
 > Source: https://docs.comfy.org/built-in-nodes/ByteDanceSeedAudio15StemSeparation/
 
 Audio
 
-# ByteDanceSeedAudio15StemSeparation - ComfyUI Built-in Node Documentation
+# ByteDance Seed Audio 1.5 Stem Separation - ComfyUI Built-in Node Documentation
 
 Copy pageCopy page
 
@@ -56,4 +56,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/built-in-nodes/ByteDanceSeedAudio15StemSeparation.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/built-in-nodes/ByteDanceSeedAudio15StemSeparation)
 
-[ByteDanceSeedAudio15](https://docs.comfy.org/built-in-nodes/ByteDanceSeedAudio15)[ByteDanceSeedAudio15VideoToAudio](https://docs.comfy.org/built-in-nodes/ByteDanceSeedAudio15VideoToAudio)
+[ByteDance Seed Audio 1.5](https://docs.comfy.org/built-in-nodes/ByteDanceSeedAudio15)[ByteDance Seed Audio 1.5 Video to Audio](https://docs.comfy.org/built-in-nodes/ByteDanceSeedAudio15VideoToAudio)

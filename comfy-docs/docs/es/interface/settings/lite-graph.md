@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/interface/settings/lite-graph/
 title: Configuraciones de ComfyUI LiteGraph (Lienzo) - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:50.977134+00:00
+fetched_at: 2026-12-08T19:24:15.060620+00:00
 ---
 
 # Configuraciones de ComfyUI LiteGraph (Lienzo) - ComfyUI
@@ -29,6 +29,10 @@ Volver arriba
     * Modo de navegación del lienzo
     * Comportamiento del clic izquierdo del ratón
     * Desplazamiento de la rueda del ratón
+  * Widget combinado
+    * Mostrar la ruta contenedora para valores anidados
+    * Ordenación sin distinguir mayúsculas y minúsculas
+    * Ocultar las extensiones .safetensors y .sft
   * Menú contextual
     * Escalar los menús (listas) de los widgets combo de los nodos al hacer zoom
   * Gráfico
@@ -200,6 +204,32 @@ El menú del lienzo se encuentra en la esquina inferior derecha de toda la inter
   * **Valor predeterminado** : Acercar/alejar
   * **Opciones** : Desplazamiento, Acercar/alejar
   * **Función** : Define qué hace la rueda del ratón en el lienzo: acercar y alejar, o desplazar verticalmente.
+
+
+
+## Widget combinado
+
+Estas configuraciones definen los widgets de modelo en Nodes 2.0: qué muestra el widget cerrado y cómo ordena sus opciones el menú desplegable. Al igual que el resto de Nodes 2.0, no aplican al renderizador del lienzo clásico.
+
+### Mostrar la ruta contenedora para valores anidados
+
+  * **Valor predeterminado** : When Locked
+  * **Opciones** : Never, Always, When Locked
+  * **Función** : Muestra la ruta de la carpeta delante del nombre de archivo en un widget de modelo cerrado. `When Locked` muestra la ruta solo mientras el widget está bloqueado a una carpeta; dentro de esa carpeta, la ruta es relativa al bloqueo, y un valor elegido desde fuera muestra su ruta completa. Las opciones del menú desplegable y los valores guardados no cambian
+
+
+
+### Ordenación sin distinguir mayúsculas y minúsculas
+
+  * **Valor predeterminado** : Habilitado
+  * **Función** : Ordena alfabéticamente las opciones del widget de modelo sin distinguir entre mayúsculas y minúsculas. Disabled mantiene el orden que envía el servidor. Otros combos, como la lista de samplers, siempre mantienen el orden del servidor porque puede ser intencional
+
+
+
+### Ocultar las extensiones .safetensors y .sft
+
+  * **Valor predeterminado** : Habilitado
+  * **Función** : Oculta estas dos extensiones en los widgets de modelo cerrados. Las demás extensiones permanecen visibles, y las opciones del menú desplegable y los valores guardados conservan el nombre de archivo completo
 
 
 

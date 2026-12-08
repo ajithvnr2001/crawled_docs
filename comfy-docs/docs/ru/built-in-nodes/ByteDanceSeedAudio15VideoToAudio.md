@@ -1,17 +1,17 @@
 ---
 url: https://docs.comfy.org/ru/built-in-nodes/ByteDanceSeedAudio15VideoToAudio/
-title: ByteDanceSeedAudio15VideoToAudio - ComfyUI Built-in Node Documentation - ComfyUI
+title: \u0412\u0438\u0434\u0435\u043e \u0432 \u0430\u0443\u0434\u0438\u043e ByteDance Seed Audio 1.5 - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:46:10.295188+00:00
+fetched_at: 2026-12-08T19:24:07.222705+00:00
 ---
 
-# ByteDanceSeedAudio15VideoToAudio - ComfyUI Built-in Node Documentation - ComfyUI
+# Видео в аудио ByteDance Seed Audio 1.5 - ComfyUI Built-in Node Documentation - ComfyUI
 
 > Source: https://docs.comfy.org/ru/built-in-nodes/ByteDanceSeedAudio15VideoToAudio/
 
 Audio
 
-# ByteDanceSeedAudio15VideoToAudio - ComfyUI Built-in Node Documentation
+# Видео в аудио ByteDance Seed Audio 1.5 - ComfyUI Built-in Node Documentation
 
 Копировать страницуКопировать страницу
 
@@ -79,4 +79,4 @@ Audio
 
 [Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/built-in-nodes/ByteDanceSeedAudio15VideoToAudio.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/built-in-nodes/ByteDanceSeedAudio15VideoToAudio)
 
-[ByteDanceSeedAudio15StemSeparation](https://docs.comfy.org/ru/built-in-nodes/ByteDanceSeedAudio15StemSeparation)[ByteDanceSeedAudio15VideoTranslation](https://docs.comfy.org/ru/built-in-nodes/ByteDanceSeedAudio15VideoTranslation)
+[Разделение на стемы ByteDance Seed Audio 1.5](https://docs.comfy.org/ru/built-in-nodes/ByteDanceSeedAudio15StemSeparation)[Перевод видео ByteDance Seed Audio 1.5](https://docs.comfy.org/ru/built-in-nodes/ByteDanceSeedAudio15VideoTranslation)

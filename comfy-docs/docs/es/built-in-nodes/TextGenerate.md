@@ -1,17 +1,17 @@
 ---
 url: https://docs.comfy.org/es/built-in-nodes/TextGenerate/
-title: Generar texto - ComfyUI Built-in Node Documentation - ComfyUI
+title: Generar texto (OBSOLETO) - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-26T14:02:35.841966+00:00
+fetched_at: 2026-12-08T19:24:07.385780+00:00
 ---
 
-# Generar texto - ComfyUI Built-in Node Documentation - ComfyUI
+# Generar texto (OBSOLETO) - ComfyUI Built-in Node Documentation - ComfyUI
 
 > Source: https://docs.comfy.org/es/built-in-nodes/TextGenerate/
 
 Texto
 
-# Generar texto - ComfyUI Built-in Node Documentation
+# Generar texto (OBSOLETO) - ComfyUI Built-in Node Documentation
 
 Copiar páginaCopiar página
 
@@ -19,19 +19,11 @@ El nodo TextGenerate usa un modelo CLIP para crear texto basado en el prompt del
 
 Copiar páginaCopiar página
 
-El nodo TextGenerate usa un modelo CLIP para crear texto basado en el prompt del usuario. Opcionalmente puede usar imágenes, video o audio como contexto adicional para guiar la generación de texto. Puede controlar la longitud de la salida, habilitar un modo de pensamiento para modelos compatibles y elegir si usar muestreo aleatorio con varias configuraciones o generar texto sin muestreo.
+El nodo TextGenerate usa un modelo CLIP para crear texto basado en el prompt del usuario. Opcionalmente puede usar imágenes, video o audio como contexto adicional para guiar la generación de texto. Puede controlar la longitud de la salida, habilitar un modo de pensamiento para modelos compatibles y elegir si usar muestreo aleatorio con varias configuraciones o generar texto sin muestreo. **Nota:** Este nodo está marcado como obsoleto en el código fuente.
 
-## 
+## Entradas
 
-​
-
-Entradas
-
-### 
-
-​
-
-Entradas comunes
+### Entradas comunes
 
 Parámetro| Descripción| Tipo de datos| Requerido| Rango  
 ---|---|---|---|---  
@@ -40,11 +32,11 @@ Parámetro| Descripción| Tipo de datos| Requerido| Rango
 `clip`| El modelo CLIP usado para tokenizar el prompt y generar texto.| CLIP| Sí| N/A  
 `prompt`| El prompt de texto que guía la generación. Este campo admite varias líneas y prompts dinámicos. El valor predeterminado es una cadena vacía.| STRING| Sí| N/A  
 `imagen`| Una imagen opcional que se puede usar junto con el prompt de texto para influir en el texto generado.| IMAGE| No| N/A  
-`video`| Fotogramas de video como un lote de imágenes. Se asume 24 FPS; se submuestrea a 1 FPS internamente.| IMAGE| No| N/A  
+`video`| Fotogramas de video como un lote de imágenes. Se asume 24 FPS; se submuestrea a la velocidad de fotogramas del modelo internamente.| IMAGE| No| N/A  
 `audio`| Una entrada de audio opcional que se puede usar junto con el prompt de texto para influir en el texto generado.| AUDIO| No| N/A  
 `longitud_máxima`| El número máximo de tokens que generará el modelo. El valor predeterminado es 512.| INT| Sí| 1 a 32768  
-`pensando`| Opera en modo de pensamiento si el modelo lo admite. El valor predeterminado es False.| BOOLEAN| No| True or False  
-`use_default_template`| Usa el prompt de sistema/plantilla integrado si el modelo tiene uno. El valor predeterminado es True. Este es un parámetro avanzado.| BOOLEAN| No| True or False  
+`pensando`| Opera en modo de pensamiento si el modelo lo admite. El valor predeterminado es False.| BOOLEAN| No| True o False  
+`usar_plantilla_predeterminada`| Usa el prompt de sistema/plantilla integrado si el modelo tiene uno. El valor predeterminado es True. Este es un parámetro avanzado.| BOOLEAN| No| True o False  
 `mtp`| Decodificación especulativa con la cabeza de predicción multi-token del checkpoint. No tiene efecto sin pesos MTP. `"auto"` adapta la profundidad y la amplitud del borrador a las coincidencias de tokens observadas y al coste de ejecución; `"2"` a `"5"` fijan una profundidad constante; los modos `tree` fijan tanto la amplitud como la profundidad. La salida muestreada se mantiene correctamente distribuida, pero difiere de la salida sin MTP para la misma semilla (predeterminado: `"auto"`).| COMBO| No| `"auto"`  
 `"off"`  
 `"2"`  
@@ -56,12 +48,9 @@ Parámetro| Descripción| Tipo de datos| Requerido| Rango
 `"tree3s1"`  
 `"tree4s1m8"`  
 `system_prompt`| Reemplaza el prompt de sistema en la plantilla de chat del modelo. Se ignora cuando no se usa la plantilla predeterminada. Conecta una entrada STRING en lugar de escribirlo en el nodo (predeterminado: vacío).| STRING| No| N/A  
+`model_state`| Continúa la conversación guardada en este estado de modelo y la amplía con este turno. El prompt debe ser un único turno de texto.| MODEL_STATE| No| N/A  
   
-### 
-
-​
-
-Parámetros de muestreo (cuando `sampling_mode` está en “on”)
+### Parámetros de muestreo (cuando `sampling_mode` está en “on”)
 
 Parámetro| Descripción| Tipo de datos| Requerido| Rango  
 ---|---|---|---|---  
@@ -75,22 +64,19 @@ Parámetro| Descripción| Tipo de datos| Requerido| Rango
   
 **Nota:** Los parámetros de muestreo anteriores solo están activos y visibles en la interfaz del nodo cuando `sampling_mode` está establecido en “on”. Cuando `sampling_mode` está establecido en “off”, no hay parámetros de muestreo disponibles y el nodo genera texto sin muestreo aleatorio. **Nota:** Cuando el texto generado contiene un bloque de razonamiento (empieza con `<think>` o el prompt termina con él), el razonamiento se devuelve por separado: `generated_text` lleva la respuesta y `thinking` lleva el razonamiento sin la etiqueta de apertura. En caso contrario, `generated_text` lleva todo lo que produjo el modelo y `thinking` queda vacío.
 
-## 
-
-​
-
-Salidas
+## Salidas
 
 Nombre de salida| Descripción| Tipo de datos  
 ---|---|---  
 `generated_text`| El texto generado por el modelo basado en el prompt de entrada y la imagen, video o audio opcionales, con cualquier bloque de razonamiento separado en la salida `thinking`.| STRING  
 `thinking`| El bloque de razonamiento que produjo el modelo, sin la etiqueta de apertura `<think>`. Vacío si el modelo no produjo ningún bloque de razonamiento.| STRING  
+`model_state`| Una copia del estado de entrada ampliada con este turno; la entrada queda como estaba.| MODEL_STATE  
   
 > Esta documentación fue generada por IA. Si encuentra algún error o tiene sugerencias de mejora, ¡no dude en contribuir! [Editar en GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TextGenerate/es.md)
 
 * * *
 
-**Source fingerprint (SHA-256):** `e0854b0ce5a41e195a2634f4739c22c7dd0df1f2309cb8a02b506b8791bf3bee`
+**Source fingerprint (SHA-256):** `8a8c86f54d3187eddddb8fe5280630fd79299ecfc16ec194e6b54a7eda8b0899`
 
 ¿Esta página le ayudó?
 

@@ -1,17 +1,17 @@
 ---
 url: https://docs.comfy.org/built-in-nodes/TencentHunyuan3D36TextToModelNode/
-title: TencentHunyuan3D36TextToModelNode - ComfyUI Built-in Node Documentation - ComfyUI
+title: Hy3D 3.6: Text to Model - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:44:41.200206+00:00
+fetched_at: 2026-12-08T19:24:09.499788+00:00
 ---
 
-# TencentHunyuan3D36TextToModelNode - ComfyUI Built-in Node Documentation - ComfyUI
+# Hy3D 3.6: Text to Model - ComfyUI Built-in Node Documentation - ComfyUI
 
 > Source: https://docs.comfy.org/built-in-nodes/TencentHunyuan3D36TextToModelNode/
 
 3d
 
-# TencentHunyuan3D36TextToModelNode - ComfyUI Built-in Node Documentation
+# Hy3D 3.6: Text to Model - ComfyUI Built-in Node Documentation
 
 Copy pageCopy page
 
@@ -84,4 +84,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/built-in-nodes/TencentHunyuan3D36TextToModelNode.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/built-in-nodes/TencentHunyuan3D36TextToModelNode)
 
-[TencentHunyuan3D36ImageToModelNode](https://docs.comfy.org/built-in-nodes/TencentHunyuan3D36ImageToModelNode)[ByteDance Seed Audio 1.0](https://docs.comfy.org/built-in-nodes/ByteDanceSeedAudio)
+[Hy3D 3.6: Image(s) to Model](https://docs.comfy.org/built-in-nodes/TencentHunyuan3D36ImageToModelNode)[ByteDance Seed Audio 1.0](https://docs.comfy.org/built-in-nodes/ByteDanceSeedAudio)

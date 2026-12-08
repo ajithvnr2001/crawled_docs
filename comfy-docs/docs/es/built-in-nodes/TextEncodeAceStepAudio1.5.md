@@ -1,17 +1,17 @@
 ---
 url: https://docs.comfy.org/es/built-in-nodes/TextEncodeAceStepAudio1.5
-title: TextEncodeAceStepAudio1.5 - ComfyUI Built-in Node Documentation - ComfyUI
+title: Codificar texto Ace Step audio 1.5 - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-26T14:02:34.968485+00:00
+fetched_at: 2026-12-08T19:24:07.472055+00:00
 ---
 
-# TextEncodeAceStepAudio1.5 - ComfyUI Built-in Node Documentation - ComfyUI
+# Codificar texto Ace Step audio 1.5 - ComfyUI Built-in Node Documentation - ComfyUI
 
 > Source: https://docs.comfy.org/es/built-in-nodes/TextEncodeAceStepAudio1.5
 
 Ace
 
-# TextEncodeAceStepAudio1.5 - ComfyUI Built-in Node Documentation
+# Codificar texto Ace Step audio 1.5 - ComfyUI Built-in Node Documentation
 
 Copiar páginaCopiar página
 
@@ -21,11 +21,7 @@ Copiar páginaCopiar página
 
 El nodo TextEncodeAceStepAudio1.5 prepara texto y metadatos relacionados con audio para su uso con el modelo AceStepAudio 1.5. Toma etiquetas descriptivas, letras y parámetros musicales, y luego utiliza un modelo CLIP para convertirlos en un formato de condicionamiento adecuado para la generación de audio.
 
-## 
-
-​
-
-Entradas
+## Entradas
 
 Parámetro| Descripción| Tipo de datos| Requerido| Rango  
 ---|---|---|---|---  
@@ -131,11 +127,7 @@ Parámetro| Descripción| Tipo de datos| Requerido| Rango
 `top_k`| El número de tokens con mayor probabilidad a considerar (top-k). Predeterminado: 0.| INT| No| 0 a 100  
 `min_p`| El umbral de probabilidad mínima para el muestreo de tokens (min-p). Predeterminado: 0.000.| FLOAT| No| 0.0 a 1.0  
   
-## 
-
-​
-
-Salidas
+## Salidas
 
 Nombre de salida| Descripción| Tipo de datos  
 ---|---|---  

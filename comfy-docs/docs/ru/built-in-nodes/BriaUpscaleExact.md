@@ -1,17 +1,17 @@
 ---
 url: https://docs.comfy.org/ru/built-in-nodes/BriaUpscaleExact/
-title: BriaUpscaleExact - ComfyUI Built-in Node Documentation - ComfyUI
+title: Bria Upscale Exact - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:46:09.019915+00:00
+fetched_at: 2026-12-08T19:24:06.716533+00:00
 ---
 
-# BriaUpscaleExact - ComfyUI Built-in Node Documentation - ComfyUI
+# Bria Upscale Exact - ComfyUI Built-in Node Documentation - ComfyUI
 
 > Source: https://docs.comfy.org/ru/built-in-nodes/BriaUpscaleExact/
 
 Image
 
-# BriaUpscaleExact - ComfyUI Built-in Node Documentation
+# Bria Upscale Exact - ComfyUI Built-in Node Documentation
 
 Копировать страницуКопировать страницу
 
@@ -69,4 +69,4 @@ False
 
 [Предложить правки](https://github.com/comfy-org/docs/edit/main/ru/built-in-nodes/BriaUpscaleExact.mdx)[Поднять вопрос](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/ru/built-in-nodes/BriaUpscaleExact)
 
-[Изображение MiniMax H3](https://docs.comfy.org/ru/built-in-nodes/MinimaxH3ImageNode)[Anthropic Claude](https://docs.comfy.org/ru/built-in-nodes/ClaudeNode)
+[Изображение MiniMax H3](https://docs.comfy.org/ru/built-in-nodes/MinimaxH3ImageNode)[FLUX 3.1 Image](https://docs.comfy.org/ru/built-in-nodes/Flux31ImageNode)

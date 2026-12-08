@@ -1,10 +1,7 @@
 {
   "url": "https://docs.comfy.org/built-in-nodes/ComfySoftSwitchNode/",
   "file": "built-in-nodes/ComfySoftSwitchNode.md",
-  "title": "ComfySoftSwitchNode - ComfyUI Built-in Node Documentation - ComfyUI",
+  "title": "Soft Switch - ComfyUI Built-in Node Documentation - ComfyUI",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-17T10:47:39.898829+00:00",
-  "html_len": 622059,
-  "md_len": 4501,
-  "depth": 0
+  "fetched_at": "2026-12-08T19:24:11.141617+00:00"
 }

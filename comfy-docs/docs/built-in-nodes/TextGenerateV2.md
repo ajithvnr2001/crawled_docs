@@ -1,17 +1,17 @@
 ---
 url: https://docs.comfy.org/built-in-nodes/TextGenerateV2/
-title: TextGenerateV2 - ComfyUI Built-in Node Documentation - ComfyUI
+title: Generate Text - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-06T14:51:53.217061+00:00
+fetched_at: 2026-12-08T19:24:08.681529+00:00
 ---
 
-# TextGenerateV2 - ComfyUI Built-in Node Documentation - ComfyUI
+# Generate Text - ComfyUI Built-in Node Documentation - ComfyUI
 
 > Source: https://docs.comfy.org/built-in-nodes/TextGenerateV2/
 
 Text
 
-# TextGenerateV2 - ComfyUI Built-in Node Documentation
+# Generate Text - ComfyUI Built-in Node Documentation
 
 Copy pageCopy page
 
@@ -19,20 +19,16 @@ The Generate Text node uses a CLIP model to produce text from a prompt.
 
 Copy pageCopy page
 
-The Generate Text node uses a CLIP model to produce text from a prompt. Unlike the older single-attachment node, it accepts growable stacks of images, videos and audio files as extra context, so you can feed a whole reference set in one node. You control the output length, whether sampling is used, and whether the model’s own chat template and thinking mode apply.
+The Generate Text node uses a CLIP model to produce text from a prompt. Unlike the older single-attachment node, it accepts growable stacks of images, videos and audio files as extra context, so you can feed a whole reference set in one node. You control the output length, whether sampling is used, and whether the model’s own chat template and thinking mode apply. A connected model state carries a conversation across turns.
 
-## 
-
-​
-
-Inputs
+## Inputs
 
 Parameter| Description| Data Type| Required| Range  
 ---|---|---|---|---  
 `clip`| The CLIP model used to tokenize the prompt and generate the text.| CLIP| Yes| -  
 `prompt`| The prompt that guides the generation. Supports multiple lines and dynamic prompts (default: empty string).| STRING| Yes| -  
 `images`| Growable group of up to 50 images, `image1` through `image50`, used as visual context for the model.| AUTOGROW| No| 0 to 50 images  
-`videos`| Growable group of up to 100 video inputs, `video1` through `video100`. Each video is a batch of frames assumed to be 24 FPS and subsampled to 1 FPS internally.| AUTOGROW| No| 0 to 100 videos  
+`videos`| Growable group of up to 100 video inputs, `video1` through `video100`. Each video is a batch of frames assumed to be 24 FPS and subsampled to the model’s frame rate internally.| AUTOGROW| No| 0 to 100 videos  
 `audios`| Growable group of up to 100 audio inputs, `audio1` through `audio100`, used as audio context for the model.| AUTOGROW| No| 0 to 100 audio files  
 `max_length`| Maximum number of tokens to generate (default: 512).| INT| Yes| 1 to 32768  
 `sampling_mode`| `on` samples the output and reveals the sampling parameters below. `off` generates greedily without random sampling.| DYNAMIC_COMBO| Yes| `"on"`  
@@ -50,12 +46,9 @@ Parameter| Description| Data Type| Required| Range
 `"tree3s1"`  
 `"tree4s1m8"`  
 `system_prompt`| Replaces the system prompt in the model’s chat template. Ignored when the default template is not used. Connect a STRING input instead of typing in the node (default: empty).| STRING| No| -  
+`model_state`| Continues the conversation held by this model state and extends it with this turn. The prompt should be a single text turn.| MODEL_STATE| No| -  
   
-### 
-
-​
-
-Sampling Parameters (when `sampling_mode` is `"on"`)
+### Sampling Parameters (when `sampling_mode` is `"on"`)
 
 Parameter| Description| Data Type| Required| Range  
 ---|---|---|---|---  
@@ -67,24 +60,21 @@ Parameter| Description| Data Type| Required| Range
 `presence_penalty`| Penalizes new tokens based on whether they have appeared in the text so far, encouraging the model to move to new topics (default: 0.0).| FLOAT| Yes| 0.0 to 5.0  
 `seed`| Number used to initialize the random number generator for reproducible results (default: 0).| INT| Yes| 0 to 18446744073709551615  
   
-**Note:** The sampling parameters above only exist when `sampling_mode` is `"on"`. With `"off"` the node generates text without random sampling and the parameters are hidden. **Note:** When the model’s output opens a reasoning block with `<think>`, the node splits it: `generated_text` carries the answer and `thinking` carries the reasoning with the opening tag removed. Otherwise `generated_text` carries everything the model produced and `thinking` is empty. Reasoning that was cut off by `max_length` stays in `generated_text`.
+**Note:** Connect a `model_state` returned by an earlier turn, or by Save Model State, to continue a conversation: the turn is appended to that state and a copy is returned, so the same state can be reused. When the state already holds a conversation, `system_prompt` is not sent again. **Note:** The sampling parameters above only exist when `sampling_mode` is `"on"`. With `"off"` the node generates text without random sampling and the parameters are hidden. **Note:** When the model’s output opens a reasoning block with `<think>`, the node splits it: `generated_text` carries the answer and `thinking` carries the reasoning with the opening tag removed. Otherwise `generated_text` carries everything the model produced and `thinking` is empty. Reasoning that was cut off by `max_length` stays in `generated_text`.
 
-## 
-
-​
-
-Outputs
+## Outputs
 
 Output Name| Description| Data Type  
 ---|---|---  
 `generated_text`| The text the model generated, with any reasoning block separated out into the `thinking` output.| STRING  
 `thinking`| The reasoning block the model produced, with the opening `<think>` tag removed. Empty when the model produced no reasoning block.| STRING  
+`model_state`| A copy of the input state extended by this turn; the input is left as it was.| MODEL_STATE  
   
 > This documentation was AI-generated. If you find any errors or have suggestions for improvement, please feel free to contribute! [Edit on GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TextGenerateV2/en.md)
 
 * * *
 
-**Source fingerprint (SHA-256):** `b61210726faa495a342a5eaaebe64f800ec1d2af4e2fc1321d8c3d7c594bd9ca`
+**Source fingerprint (SHA-256):** `ce78d42f206895853e4687514e80bef6d6f8fa4d69c574a4b5110565ddb88e83`
 
 Was this page helpful?
 
@@ -92,4 +82,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/built-in-nodes/TextGenerateV2.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/built-in-nodes/TextGenerateV2)
 
-[Truncate Text](https://docs.comfy.org/built-in-nodes/TruncateText)[AutogrowNamesTestNode](https://docs.comfy.org/built-in-nodes/AutogrowNamesTestNode)
+[Truncate Text](https://docs.comfy.org/built-in-nodes/TruncateText)[AutogrowNamesTest](https://docs.comfy.org/built-in-nodes/AutogrowNamesTestNode)

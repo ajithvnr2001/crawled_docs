@@ -1,31 +1,27 @@
 ---
 url: https://docs.comfy.org/built-in-nodes/Flux3ImageNode/
-title: Flux3ImageNode - ComfyUI Built-in Node Documentation - ComfyUI
+title: FLUX 3 Image - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-17T10:47:56.236520+00:00
+fetched_at: 2026-12-08T19:24:10.988247+00:00
 ---
 
-# Flux3ImageNode - ComfyUI Built-in Node Documentation - ComfyUI
+# FLUX 3 Image - ComfyUI Built-in Node Documentation - ComfyUI
 
 > Source: https://docs.comfy.org/built-in-nodes/Flux3ImageNode/
 
 BFL
 
-# Flux3ImageNode - ComfyUI Built-in Node Documentation
+# FLUX 3 Image - ComfyUI Built-in Node Documentation
 
 Copy pageCopy page
 
-Flux 3 Image generates an image with FLUX 3 from a prompt, or edits and combines reference images.
+Flux 3 Image generates an image with FLUX 3 Image from a prompt, or edits and combines reference images.
 
 Copy pageCopy page
 
-Flux 3 Image generates an image with FLUX 3 from a prompt, or edits and combines reference images. Write what you want as an instruction, then connect up to 10 reference images and refer to them in the prompt as image 1, image 2, and so on. The prompt is interpreted and expanded before generation, and the result is rendered at the aspect ratio and resolution you choose.
+Flux 3 Image generates an image with FLUX 3 Image from a prompt, or edits and combines reference images. Write what you want as an instruction, then connect up to 10 reference images and refer to them in the prompt as image 1, image 2, and so on. The prompt is interpreted and expanded before generation, and the result is rendered at the aspect ratio and resolution you choose.
 
-## 
-
-​
-
-Inputs
+## Inputs
 
 Parameter| Description| Data Type| Required| Range  
 ---|---|---|---|---  
@@ -58,23 +54,19 @@ False
 `safety_tolerance`| Moderation tolerance, 0 is the strictest. (default: 4)| INT| Yes| 0 to 4  
 `seed`| Seed to determine if node should re-run; FLUX 3 picks its own seed, so actual results are nondeterministic regardless of this value. (default: 42)| INT| Yes| 0 to 4294967295  
   
-`safety_tolerance` is an advanced input, and `seed` includes Control After Generate controls in the UI. Reference images are uploaded before the request is sent. A single slot can carry a batch, and every frame of every batch counts towards the limit of 10 images. `bounding_boxes` rows are appended to the prompt, so the prompt and the box descriptions must be 15000 characters or fewer together. The displayed price depends on `resolution`: 0.05863at0.75K,0.05863 at 0.75K, 0.05863at0.75K,0.06864 at 1K, 0.1001at1.5K,0.1001 at 1.5K, 0.1001at1.5K,0.143 at 2K and $0.86801 at 4K.
+`safety_tolerance` is an advanced input, and `seed` includes Control After Generate controls in the UI. Reference images are uploaded before the request is sent. A single slot can carry a batch, and every frame of every batch counts towards the limit of 10 images. `bounding_boxes` rows are appended to the prompt, so the prompt and the box descriptions must be 15000 characters or fewer together. The displayed price depends on `resolution`: $0.05863 at 0.75K, $0.06864 at 1K, $0.1001 at 1.5K, $0.143 at 2K and $0.86801 at 4K.
 
-## 
-
-​
-
-Outputs
+## Outputs
 
 Output Name| Description| Data Type  
 ---|---|---  
-`IMAGE`| The generated image, downloaded from the FLUX 3 result.| IMAGE  
+`IMAGE`| The generated image, downloaded from the FLUX 3 Image result.| IMAGE  
   
 > This documentation was AI-generated. If you find any errors or have suggestions for improvement, please feel free to contribute! [Edit on GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Flux3ImageNode/en.md)
 
 * * *
 
-**Source fingerprint (SHA-256):** `f32a90887227f9ce9e6ed04a76cde452a70f36fb97d8c36d7c55140855c1f593`
+**Source fingerprint (SHA-256):** `2f08ea56a339cce34c634f4a9bc074b39170bf5b0690c29675d1eb5ccf84caad`
 
 Was this page helpful?
 
@@ -82,26 +74,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/built-in-nodes/Flux3ImageNode.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/built-in-nodes/Flux3ImageNode)
 
-[Flux2ImageNode - ComfyUI Built-in Node DocumentationPrevious](https://docs.comfy.org/built-in-nodes/Flux2ImageNode)[FluxEraseNode - ComfyUI Built-in Node DocumentationNext](https://docs.comfy.org/built-in-nodes/FluxEraseNode)
-
-⌘I
-
-[ComfyUI home page![light logo](https://mintcdn.com/dripart/WCFdTagRdhtvk9-o/logo/light.svg?fit=max&auto=format&n=WCFdTagRdhtvk9-o&q=85&s=ec112de87239058f5a931a7e4b594965)![dark logo](https://mintcdn.com/dripart/QzWbjSCBG7w61rR3/logo/dark.svg?fit=max&auto=format&n=QzWbjSCBG7w61rR3&q=85&s=62b4d879fb3aadbd7a468d1539032d6f)](https://docs.comfy.org/)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-Resources
-
-[installation](https://docs.comfy.org/installation/system_requirements)[Tutorials](https://docs.comfy.org/tutorials/basic/text-to-image)[Development](https://docs.comfy.org/development/overview)
-
-Products
-
-[Features](https://www.comfy.org/?utm_source=docs)[Gallery](https://www.comfy.org/gallery?utm_source=docs)[Download](https://www.comfy.org/download?utm_source=docs)
-
-Company
-
-[About](https://www.comfy.org/about?utm_source=docs)[Careers](https://www.comfy.org/careers?utm_source=docs)[Terms of Service](https://www.comfy.org/terms-of-service?utm_source=docs)[Privacy Policy](https://www.comfy.org/privacy-policy?utm_source=docs)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-[Powered byThis documentation is built and hosted on Mintlify, a developer documentation platform](https://www.mintlify.com?utm_campaign=poweredBy&utm_medium=referral&utm_source=dripart)
+[Flux.2 Image](https://docs.comfy.org/built-in-nodes/Flux2ImageNode)[Flux Erase Image](https://docs.comfy.org/built-in-nodes/FluxEraseNode)

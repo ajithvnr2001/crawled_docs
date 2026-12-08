@@ -1,17 +1,17 @@
 ---
 url: https://docs.comfy.org/de/built-in-nodes/VeedFabricH3Node/
-title: VeedFabricH3Node - ComfyUI Built-in Node Documentation - ComfyUI
+title: VEED Fabric H3 - ComfyUI Built-in Node Documentation - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T20:38:25.846558+00:00
+fetched_at: 2026-12-08T19:24:08.592986+00:00
 ---
 
-# VeedFabricH3Node - ComfyUI Built-in Node Documentation - ComfyUI
+# VEED Fabric H3 - ComfyUI Built-in Node Documentation - ComfyUI
 
 > Source: https://docs.comfy.org/de/built-in-nodes/VeedFabricH3Node/
 
 Video
 
-# VeedFabricH3Node - ComfyUI Built-in Node Documentation
+# VEED Fabric H3 - ComfyUI Built-in Node Documentation
 
 Seite kopierenSeite kopieren
 
