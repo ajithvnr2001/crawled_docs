@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/platform/deploy-buttons/
 title: Deploy to Cloudflare buttons \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:27.493466+00:00
+fetched_at: 2026-12-08T12:57:48.971176+00:00
 ---
 
 # Deploy to Cloudflare buttons · Cloudflare Workers docs
@@ -18,9 +18,9 @@ fetched_at: 2026-10-13T08:48:27.493466+00:00
 
 # Deploy to Cloudflare buttons
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewWhat are Deploy to Cloudflare buttons?How to Set Up Deploy to Cloudflare buttonsAutomatic resource provisioning Worker environment variables and secretsBest practicesLimitations
+OverviewWhat are Deploy to Cloudflare buttons?How to Set Up Deploy to Cloudflare buttonsAutomatic resource provisioning Worker environment variables and secretsRepositories that use cfBest practicesLimitations
 
 If you're building a Workers application and would like to share it with other developers, you can embed a Deploy to Cloudflare button in your README, blog post, or documentation to enable others to quickly deploy your application on their own Cloudflare account. Deploy to Cloudflare buttons eliminate the need for complex setup, allowing developers to get started with your public GitHub or GitLab repository in just a few clicks.
 
@@ -66,9 +66,35 @@ If your Worker application requires Cloudflare resources, they will be automatic
 
 Cloudflare will read the Wrangler configuration file of your source repo to determine resource requirements for your application. During deployment, Cloudflare will provision any necessary resources and update the Wrangler configuration where applicable for newly created resources (e.g. database IDs and namespace IDs). To ensure successful deployment, please make sure your source repository includes default values for resource names, resource IDs and any other properties for each binding.
 
+Repositories that use `cf` instead of Wrangler work differently. Refer to Repositories that use cf.
+
 ### Worker environment variables and secrets
 
-[Worker environment variables](https://developers.cloudflare.com/workers/configuration/environment-variables/) can be defined in your Wrangler configuration file as normal:
+[Worker environment variables](https://developers.cloudflare.com/workers/configuration/environment-variables/) can be defined in your Wrangler configuration file (`vars`) or in `cloudflare.config.ts` (`bindings.text()` or `bindings.json()`):
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    worker: {
+    	name: "my-worker",
+    	entrypoint,
+    	// Set this to today's date
+    	compatibilityDate: "2026-12-08",
+    	env: {
+    		API_HOST: bindings.text("https://example.com"),
+    	},
+    },
+    });
+
+Wrangler
     
     
     {
@@ -76,7 +102,7 @@ Cloudflare will read the Wrangler configuration file of your source repo to dete
       "main": "./src/index.ts",
       "upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-10-13",
+    	"compatibility_date": "2026-12-08",
       "vars": {
         "API_HOST": "https://example.com",
       },
@@ -87,19 +113,23 @@ Cloudflare will read the Wrangler configuration file of your source repo to dete
     main = "./src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-10-13"
+    compatibility_date = "2026-12-08"
     
     [vars]
     API_HOST = "https://example.com"
 
-[Worker secrets](https://developers.cloudflare.com/workers/configuration/secrets/) can be defined in a `.dev.vars.example` or `.env.example` file with a [dotenv ↗︎](https://www.npmjs.com/package/dotenv) format:
+For `cf` repositories, Cloudflare does not read `cloudflare.config.ts` during setup, so `bindings.text()` and `bindings.json()` values are deployed as configured rather than prompted on the setup page.
+
+For Wrangler repositories, [Worker secrets](https://developers.cloudflare.com/workers/configuration/secrets/) can be defined in a `.dev.vars.example` or `.env.example` file with a [dotenv ↗︎](https://www.npmjs.com/package/dotenv) format:
 
 .dev.vars.exampleini
     
     
     COOKIE_SIGNING_KEY=my-secret # comment
 
-[Secrets Store](https://developers.cloudflare.com/secrets-store/) secrets can be configured in the Wrangler configuration file as normal:
+For `cf` repositories, Cloudflare skips setup-page binding prompts. Files such as `.dev.vars.example` and `.env.example` do not prompt users for secrets during setup, though they remain useful as templates for local development with `cf dev`. Declare required secrets with `bindings.secret()` in `cloudflare.config.ts` and document any secrets users need to add after deployment (in the Cloudflare dashboard or with `cf workers secrets update`).
+
+For Wrangler repositories, [Secrets Store](https://developers.cloudflare.com/secrets-store/) secrets can be configured in the Wrangler configuration file as normal:
     
     
     {
@@ -107,7 +137,7 @@ Cloudflare will read the Wrangler configuration file of your source repo to dete
       "main": "./src/index.ts",
       "upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-10-13",
+    	"compatibility_date": "2026-12-08",
     	"secrets_store_secrets": [
     		{
     			"binding": "API_KEY",
@@ -122,20 +152,48 @@ Cloudflare will read the Wrangler configuration file of your source repo to dete
     main = "./src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-10-13"
+    compatibility_date = "2026-12-08"
     
     [[secrets_store_secrets]]
     binding = "API_KEY"
     store_id = "demo"
     secret_name = "api-key"
 
+Repositories that use `cf` do not support setup-page Secrets Store prompts because `bindings.secretsStoreSecret()` requires an account-specific `storeId`, and Cloudflare does not read or rewrite `cloudflare.config.ts` during setup.
+
+## Repositories that use cf
+
+If your repository uses the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/), Cloudflare sets up the build with `cf` commands instead of Wrangler. Cloudflare treats a repository as a `cf` project when all of the following are true:
+
+  * The repository root contains `cloudflare.config.ts`.
+  * `package.json` lists `cf` in `dependencies` or `devDependencies`.
+  * The repository has no Wrangler configuration file. If a repository has both, Cloudflare uses the Wrangler configuration file.
+
+
+
+For these repositories, the setup page fills in the following commands. Users can change them before they deploy.
+
+Setting | Command  
+---|---  
+Build command | `npx cf build`  
+Deploy command | `npx cf deploy --prebuilt`  
+Preview command | `npx cf previews deploy`  
+  
+Cloudflare uses these commands even if `package.json` defines `build` or `deploy` scripts. Because `cf` is a dependency of the project, `npx cf` runs the version that your project pins. For details, refer to [Pin the cf version](https://developers.cloudflare.com/cf/ci/#pin-the-cf-version).
+
+Cloudflare does not read bindings from `cloudflare.config.ts` during setup, so the setup page does not ask users to name or create resources. Instead, `cf deploy` creates a resource during the first build for each binding that has no resource identifier. Later builds reuse those resources. For details, refer to [Deploy](https://developers.cloudflare.com/cf/projects/#deploy).
+
+Leave resource identifiers out of the bindings in your repository. A resource identifier from your account does not exist in your users' accounts, so their deployment fails.
+
+Workers Builds deploys to the Worker that users name on the setup page, even if `worker.name` in `cloudflare.config.ts` is different.
+
 ## Best practices
 
 **Configuring Build/Deploy commands** : If you are using custom `build` and `deploy` scripts in your `package.json` (for example, if using a full stack framework or running D1 migrations), Cloudflare will automatically detect and pre-populate the build and deploy fields. Users can choose to modify or accept the custom commands during deployment configuration.
 
-If no `deploy` script is specified, Cloudflare will preconfigure `npx wrangler deploy` by default. If no `build` script is specified, Cloudflare will leave this field blank.
+If no `deploy` script is specified, Cloudflare will preconfigure `npx wrangler deploy` by default. If no `build` script is specified, Cloudflare will leave this field blank. Repositories that use `cf` get `cf` commands instead.
 
-**Running D1 Migrations** : If you would like to run migrations as part of your setup, you can specify this in your `package.json` by running your migrations as part of your `deploy` script. The migration command should reference the binding name rather than the database name to ensure migrations are successful when users specify a database name that is different from that of your source repository. The following is an example of how you can set up the scripts section of your `package.json`:
+**Running D1 Migrations** (Wrangler repositories): If you would like to run migrations as part of your setup, you can specify this in your `package.json` by running your migrations as part of your `deploy` script. The migration command should reference the binding name rather than the database name to ensure migrations are successful when users specify a database name that is different from that of your source repository. The following is an example of how you can set up the scripts section of your `package.json`:
     
     
     {
@@ -146,7 +204,9 @@ If no `deploy` script is specified, Cloudflare will preconfigure `npx wrangler d
     	}
     }
 
-**Provide a description for bindings** : If you wish to provide additional information about bindings, such as why they are required in this template, or suggestions for how to configure a value, you can provide a description in your `package.json`. This can be particularly useful for environment variables and secrets where users might need to find a value outside of Cloudflare.
+This applies to Wrangler repositories only. Repositories that use `cf` run `npx cf build` and `npx cf deploy --prebuilt` directly instead of `package.json` `deploy` scripts. Refer to Repositories that use cf.
+
+**Provide a description for bindings** (Wrangler repositories): If you wish to provide additional information about bindings, such as why they are required in this template, or suggestions for how to configure a value, you can provide a description in your `package.json`. This can be particularly useful for environment variables and secrets where users might need to find a value outside of Cloudflare. This applies to Wrangler repositories only, because Cloudflare skips setup-page binding prompts for `cf` repositories.
 
 Inline markdown ``code``, `**bold**`, `__italics__` and `[links](https://example.com)` are supported.
 

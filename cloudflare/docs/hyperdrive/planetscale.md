@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/hyperdrive/planetscale/
 title: PlanetScale Postgres & MySQL \u00b7 Cloudflare Hyperdrive docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-21T09:24:36.800823+00:00
+fetched_at: 2026-12-08T12:57:46.666995+00:00
 ---
 
 # PlanetScale Postgres & MySQL · Cloudflare Hyperdrive docs
@@ -17,7 +17,7 @@ fetched_at: 2026-11-21T09:24:36.800823+00:00
 
 # PlanetScale Postgres & MySQL
 
-Last updated Nov 20, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCreate a database from the command lineWorkers + PlanetScaleHow you benefit?PlanetScale developer experience Postgres or MySQL Performance and reliability Modern development workflow Cloudflare billingStartup ProgramFAQ
 
@@ -31,13 +31,22 @@ Get the best of both products, build for Workers global distribution and optimiz
 
 ## Create a database from the command line
 
+You can also create a Cloudflare-billed PlanetScale database from the command line with the [PlanetScale CLI ↗︎](https://planetscale.com/docs/reference/planetscale-cli) (`pscale`), using the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/) or [Wrangler](https://developers.cloudflare.com/workers/wrangler/) to authorize the Cloudflare billing side of the request. This requires `pscale` v0.313.0 or newer.
+
+Generate the billing authorization:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf hyperdrive integration planetscale signature
+
+Wrangler
+
 Note
 
 The `wrangler hyperdrive planetscale signature` command is experimental, and its interface may change.
-
-You can also create a Cloudflare-billed PlanetScale database from the command line with the [PlanetScale CLI ↗︎](https://planetscale.com/docs/reference/planetscale-cli) (`pscale`), using [Wrangler](https://developers.cloudflare.com/workers/wrangler/) to authorize the Cloudflare billing side of the request. This requires `pscale` v0.313.0 or newer.
-
-Generate the billing authorization:
     
     
     npx wrangler hyperdrive planetscale signature
@@ -52,6 +61,20 @@ This prints a JSON payload:
     }
 
 `pscale database create` accepts this payload through its `--cloudflare-billing` flag. Passing `@-` makes the PlanetScale CLI read it from standard input, which we recommend over passing the signature as a command line argument:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf hyperdrive integration planetscale signature | \
+      pscale database create <DATABASE_NAME> \
+        --org <PLANETSCALE_ORG> \
+        --engine postgresql \
+        --cloudflare-billing @- \
+        --format json
+
+Wrangler
     
     
     npx wrangler hyperdrive planetscale signature | \
@@ -63,7 +86,7 @@ This prints a JSON payload:
 
 `pscale database create` defaults to Vitess, so pass `--engine postgresql` for a Postgres database, and `--format json` is recommended when the output is consumed by an agent.
 
-Your PlanetScale credentials stay between you and `pscale`. Wrangler authorizes the Cloudflare billing side only.
+Your PlanetScale credentials stay between you and `pscale`. Cloudflare's CLI authorizes the Cloudflare billing side only.
 
 The signature is a cryptographically signed token that authorizes creating a database billed to your Cloudflare account. Treat it as a credential and do not share it.
 

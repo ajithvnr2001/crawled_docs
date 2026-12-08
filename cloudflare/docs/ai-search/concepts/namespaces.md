@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-search/concepts/namespaces/
 title: Namespaces \u00b7 Cloudflare AI Search docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-14T08:45:58.353692+00:00
+fetched_at: 2026-12-08T12:58:00.246290+00:00
 ---
 
 # Namespaces · Cloudflare AI Search docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-14T08:45:58.353692+00:00
 
 # Namespaces
 
-Last updated Nov 13, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWhy use namespacesRequirementsHow namespaces workDefault namespaceMultiple namespacesManage namespaces with TerraformNamespace public endpointsNamespaces and instance uniqueness
 
@@ -42,11 +42,21 @@ Common reasons to use namespaces include:
 
 
 
-For a step-by-step guide to isolating search per tenant, see [Multitenancy](https://developers.cloudflare.com/ai-search/how-to/per-tenant-search/).
+For a step-by-step guide to isolating search per tenant, refer to [Multitenancy](https://developers.cloudflare.com/ai-search/how-to/per-tenant-search/).
 
 ## Requirements
 
-The namespace binding requires the following minimum package versions for TypeScript types and local development support.
+The namespace binding requires a compatibility date of `2026-03-27` or later.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Run `cf workers types` to generate TypeScript types for your bindings. If you install `@cloudflare/workers-types` directly, use version `4.20260304.0` or later.
+
+Wrangler
+
+It also requires the following minimum package versions for TypeScript types and local development support:
 
 Package | Minimum version  
 ---|---  
@@ -55,7 +65,33 @@ Package | Minimum version
   
 ## How namespaces work
 
-When you add an `ai_search_namespaces` binding to your Wrangler configuration, you specify which namespace the binding has access to. The binding grants full access to all instances within that namespace. You can get, list, create, and delete instances at runtime.
+When you add a namespace binding to your Worker configuration ([`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/) or your [Wrangler configuration](https://developers.cloudflare.com/workers/wrangler/configuration/)), you specify which namespace the binding can access. The binding grants full access to all instances within that namespace. You can get, list, create, and delete instances at runtime.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    worker: {
+    	name: "my-worker",
+    	entrypoint,
+    	// Set this to today's date
+    	compatibilityDate: "2026-12-08",
+    	env: {
+    		AI_SEARCH: bindings.aiSearchNamespace({
+    			namespace: "my-namespace",
+    		}),
+    	},
+    },
+    });
+
+Wrangler
     
     
     {
@@ -89,7 +125,32 @@ The binding manages instances inside its namespace. To create, update, or delete
 
 A `default` namespace is automatically created for every account. If you do not need multiple namespaces, use `default` for all your instances.
 
-You can also bind directly to specific instances in the default namespace using the `ai_search` binding. This binds each entry to a single pre-existing instance without needing to call `get()`.
+You can also bind directly to specific instances in the default namespace using an instance binding (`bindings.aiSearch()` in `cloudflare.config.ts` or `ai_search` in Wrangler). This binds each entry to a single pre-existing instance without needing to call `get()`.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    worker: {
+    	name: "my-worker",
+    	entrypoint,
+    	// Set this to today's date
+    	compatibilityDate: "2026-12-08",
+    	env: {
+    		PROD_SEARCH: bindings.aiSearch({ name: "production" }),
+    		STAGING_SEARCH: bindings.aiSearch({ name: "staging" }),
+    	},
+    },
+    });
+
+Wrangler
     
     
     {
@@ -115,11 +176,36 @@ You can also bind directly to specific instances in the default namespace using 
     binding = "STAGING_SEARCH"
     instance_name = "staging"
 
-The `ai_search` binding provides the same instance methods (`search()`, `chatCompletions()`, `info()`, `stats()`, `items`) but does not support namespace-level operations like `list()`, `create()`, or `delete()`.
+The instance binding provides the same instance methods (`search()`, `chatCompletions()`, `info()`, `stats()`, `items`) but does not support namespace-level operations like `list()`, `create()`, or `delete()`.
 
 ## Multiple namespaces
 
 You can declare multiple namespace bindings in the same Worker. Each binding maps to a different namespace and provides isolated access to its instances.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    worker: {
+    	name: "my-worker",
+    	entrypoint,
+    	// Set this to today's date
+    	compatibilityDate: "2026-12-08",
+    	env: {
+    		BLOG_SEARCH: bindings.aiSearchNamespace({ namespace: "blog" }),
+    		SUPPORT_SEARCH: bindings.aiSearchNamespace({ namespace: "support" }),
+    	},
+    },
+    });
+
+Wrangler
     
     
     {

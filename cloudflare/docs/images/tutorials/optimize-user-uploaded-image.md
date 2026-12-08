@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/images/tutorials/optimize-user-uploaded-image/
 title: Transform user-uploaded images before uploading to R2 \u00b7 Cloudflare Images docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:11:38.353616+00:00
+fetched_at: 2026-12-08T12:57:45.289651+00:00
 ---
 
 # Transform user-uploaded images before uploading to R2 · Cloudflare Images docs
@@ -18,9 +18,9 @@ fetched_at: 2026-10-08T07:11:38.353616+00:00
 
 # Transform user-uploaded images before uploading to R2
 
-Last updated Jun 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/images/tutorials/optimize-user-uploaded-image/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewPrerequisites1: Set up your Worker project Add the bindings to your Wrangler configuration Set up your assets directory2: Build your frontend3: Read the uploaded image4: Transform the image Set up the overlay image Watermark and transcode the image5: Upload to R2Next steps
+OverviewPrerequisites1: Set up your Worker project Add the bindings to your configuration Set up your assets directory2: Build your frontend3: Read the uploaded image4: Transform the image Set up the overlay image Watermark and transcode the image5: Upload to R2Next steps
 
 In this guide, you will build an app that accepts image uploads, overlays the image with a visual watermark, then stores the transformed image in your R2 bucket.
 
@@ -54,9 +54,43 @@ To start, you will need to set up your project to use the following resources on
 
 
 
-### Add the bindings to your Wrangler configuration
+### Add the bindings to your configuration
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Configure [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/) to add the Images, R2, and Assets bindings:
+
+Wrangler
 
 Configure your Wrangler configuration file to add the Images, R2, and Assets bindings:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    worker: {
+    	name: "my-worker",
+    	// Set this to today's date
+    	compatibilityDate: "2026-12-08",
+    	entrypoint,
+    	env: {
+    		IMAGES: bindings.images(),
+    		R2: bindings.r2(),
+    		ASSETS: bindings.assets(),
+    	},
+    },
+    });
+
+Wrangler
     
     
     {
@@ -87,9 +121,17 @@ Configure your Wrangler configuration file to add the Images, R2, and Assets bin
     directory = "./<DIRECTORY>"
     binding = "ASSETS"
 
-Replace `<BUCKET>` with the name of the R2 bucket where you will upload the images after they are transformed. In your Worker code, you will be able to refer to this bucket using `env.R2.`
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
 
-Replace `./<DIRECTORY>` with the name of the project's directory where the overlay image will be stored. In your Worker code, you will be able to refer to these assets using `env.ASSETS`.
+Cloudflare CLI
+
+`cf deploy` automatically provisions an R2 bucket for `bindings.r2()`. In your Worker code, you can refer to this bucket using `env.R2` and to static assets using `env.ASSETS`.
+
+Wrangler
+
+Replace `<BUCKET>` with the name of the R2 bucket where you will upload the images after they are transformed. In your Worker code, you can refer to this bucket using `env.R2`.
+
+Replace `./<DIRECTORY>` with the name of the project's directory where the overlay image will be stored. In your Worker code, you can refer to these assets using `env.ASSETS`.
 
 ### Set up your assets directory
 
@@ -97,7 +139,15 @@ Because we want to apply a visual watermark to every uploaded image, you need a 
 
 The assets directory of your project lets you upload static assets as part of your Worker. When you deploy your project, these uploaded files, along with your Worker code, are deployed to Cloudflare's infrastructure in a single operation.
 
-After you configure your Wrangler file, upload the overlay image to the specified directory. In our example app, the directory `./assets` contains the overlay image.
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+In a `cf init` Vite project, static assets are served from the `public/` directory by default (configurable with `publicDir` in `vite.config.ts`). Place the overlay image (`watermark.png`) in `public/`.
+
+Wrangler
+
+After you configure your Wrangler file, place the overlay image (`watermark.png`) in the specified directory. In our example app, the directory `./assets` contains the overlay image.
 
 ## 2: Build your frontend
 
@@ -190,7 +240,7 @@ To do this, parse the uploaded file from the `form` and get its stream:
     				// Parse form data
     				const formData = await request.formData();
     				const file = formData.get("image");
-    				if (!file || typeof file.stream !== "function") {
+    				if (!(file instanceof File)) {
     					return new Response("No image file provided", { status: 400 });
     				}
     
@@ -214,7 +264,7 @@ To do this, parse the uploaded file from the `form` and get its stream:
     				// Parse form data
     				const formData = await request.formData();
     				const file = formData.get("image");
-    				if (!file || typeof file.stream !== "function") {
+    				if (!(file instanceof File)) {
     					return new Response("No image file provided", { status: 400 });
     				}
     
@@ -264,7 +314,7 @@ To fetch the overlay image from the assets directory, create a function `assetUr
     				// Parse form data
     				const formData = await request.formData();
     				const file = formData.get("image");
-    				if (!file || typeof file.stream !== "function") {
+    				if (!(file instanceof File)) {
     					return new Response("No image file provided", { status: 400 });
     				}
     
@@ -300,7 +350,7 @@ To fetch the overlay image from the assets directory, create a function `assetUr
     				// Parse form data
     				const formData = await request.formData();
     				const file = formData.get("image");
-    				if (!file || typeof file.stream !== "function") {
+    				if (!(file instanceof File)) {
     					return new Response("No image file provided", { status: 400 });
     				}
     
@@ -342,7 +392,7 @@ This is where you will put all of the optimization operations you want to perfor
     				// Parse form data
     				const formData = await request.formData();
     				const file = formData.get("image");
-    				if (!file || typeof file.stream !== "function") {
+    				if (!(file instanceof File)) {
     					return new Response("No image file provided", { status: 400 });
     				}
     
@@ -396,7 +446,7 @@ This is where you will put all of the optimization operations you want to perfor
     				// Parse form data
     				const formData = await request.formData();
     				const file = formData.get("image");
-    				if (!file || typeof file.stream !== "function") {
+    				if (!(file instanceof File)) {
     					return new Response("No image file provided", { status: 400 });
     				}
     
@@ -475,7 +525,7 @@ Here is the full code for the example:
     				// Parse form data
     				const formData = await request.formData();
     				const file = formData.get("image");
-    				if (!file || typeof file.stream !== "function") {
+    				if (!(file instanceof File)) {
     					return new Response("No image file provided", { status: 400 });
     				}
     
@@ -564,7 +614,7 @@ Here is the full code for the example:
     				// Parse form data
     				const formData = await request.formData();
     				const file = formData.get("image");
-    				if (!file || typeof file.stream !== "function") {
+    				if (!(file instanceof File)) {
     					return new Response("No image file provided", { status: 400 });
     				}
     
@@ -612,6 +662,8 @@ Here is the full code for the example:
     		return new Response("Method not allowed", { status: 405 });
     	},
     } satisfies ExportedHandler<Env>;
+
+To test the full AVIF-to-R2 upload, deploy the Worker or [use a remote Images binding](https://developers.cloudflare.com/images/optimization/binding/#interact-with-your-images-binding-locally). The offline Images simulation can return a stream without the length R2 needs for this upload.
 
 ## Next steps
 

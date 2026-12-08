@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/learning-paths/secure-internet-traffic/build-http-policies/recommended-http-policies/
 title: Recommended HTTP policies \u00b7 Cloudflare Learning Paths
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:11.962950+00:00
+fetched_at: 2026-12-08T12:58:05.900256+00:00
 ---
 
 # Recommended HTTP policies · Cloudflare Learning Paths
@@ -22,13 +22,15 @@ Secure Internet Traffic
 
 # Recommended HTTP policies
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAll-HTTP-Application-InspectBypassAndroid-HTTP-Application-InspectionBypassAll-HTTP-Domain-Inspection-BypassAll-HTTP-SecurityRisks-BlocklistAll-HTTP-ContentCategories-BlocklistAll-HTTP-DomainHost-BlocklistAll-HTTP-Application-BlocklistPrivilegedUsers-HTTP-Any-IsolateQuarantined-Users-HTTP-Restricted-AccessAll-HTTP-Domain-Isolate
 
 We recommend you add the following HTTP policies to build an Internet and SaaS app security strategy for your organization.
 
 For additional commonly used HTTP policy examples, refer to [Common HTTP policies](https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/common-policies/). For more information on building HTTP policies, refer to [HTTP policies](https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/).
+
+Some policies on this page include a **Cloudflare CLI (cf)** tab. To use it, install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
 
 ## All-HTTP-Application-InspectBypass
 
@@ -38,6 +40,12 @@ Selector | Operator | Value | Action
 ---|---|---|---  
 Application | in | _Do Not Inspect_ | Do Not Inspect  
   
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -77,6 +85,12 @@ Selector | Operator | Value | Logic | Action
 Application | in | _Google Drive_ | And | Do Not Inspect  
 Passed Device Posture Checks | in | _OS Version Android (OS version)_ |  |   
   
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -118,6 +132,12 @@ Selector | Operator | Value | Logic | Action
 Domain | in list | _DomainInspectionBypass_ | Or | Do Not Inspect  
 Domain | in list | _Known Domains_ |  |   
   
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -156,6 +176,12 @@ Selector | Operator | Value | Action
 ---|---|---|---  
 Security Categories | in | _All security risks_ | Block  
   
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -196,6 +222,24 @@ Selector | Operator | Value | Action
 ---|---|---|---  
 Content Categories | in | _Questionable Content_ , _Security Risks_ , _Miscellaneous_ , _Adult Themes_ , _Gambling_ | Block  
   
+Create the policy with [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create):
+    
+    
+    cf zero-trust gateway rules create \
+      --name "All-HTTP-ContentCategories-Blocklist" \
+      --description "Block access to questionable content and potential security risks" \
+      --precedence 40 \
+      --enabled true \
+      --action block \
+      --filters http \
+      --traffic 'any(http.request.uri.content_category[*] in {17 85 87 102 157 135 138 180 162 32 169 177 128 15 115 119 124 141 161 2 67 125 133 99})'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -240,6 +284,12 @@ Domain | in list | _Domain Blocklist_ | Or | Block
 Host | in list | _Host Blocklist_ | Or |   
 Host | matches regex | `.*example\.com` |  |   
   
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -278,6 +328,24 @@ Selector | Operator | Value | Action
 ---|---|---|---  
 Application | in | _Artificial Intelligence_ | Block  
   
+Create the policy with [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create):
+    
+    
+    cf zero-trust gateway rules create \
+      --name "All-HTTP-Application-Blocklist" \
+      --description "Limit access to shadow IT by blocking web-based tools and applications" \
+      --precedence 60 \
+      --enabled true \
+      --action block \
+      --filters http \
+      --traffic 'any(app.type.ids[*] in {25})'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -322,6 +390,12 @@ Selector | Operator | Value | Action
 ---|---|---|---  
 User Group Names | in | _Privileged Users_ | Isolate  
   
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -361,6 +435,12 @@ Selector | Operator | Value | Logic | Action
 Destination IP | not in list | _Quarantined-Users-IPAllowlist_ | And | Block  
 User Group Names | in | _Quarantined Users_ |  |   
   
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -402,6 +482,12 @@ Selector | Operator | Value | Logic | Action
 Content Categories | in | _New Domains_ , _Newly Seen Domains_ | Or | Isolate  
 Domain | in list | _Domain Isolation_ |  |   
   
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     

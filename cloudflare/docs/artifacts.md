@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/artifacts/
 title: Artifacts \u00b7 Cloudflare Artifacts docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-23T16:39:51.247631+00:00
+fetched_at: 2026-12-08T12:58:01.811949+00:00
 ---
 
 # Artifacts · Cloudflare Artifacts docs
@@ -16,7 +16,7 @@ fetched_at: 2026-10-23T16:39:51.247631+00:00
 
 # Artifacts
 
-Last updated Oct 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/artifacts/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSet up with your coding agent
 
@@ -62,7 +62,7 @@ Learn how Artifacts works and how to structure repository workflows.
 
 ### [API](https://developers.cloudflare.com/artifacts/api/)
 
-Review the Workers binding, REST API, and Git protocol.
+Review the Workers binding, CLI commands, REST API, and Git protocol.
 
 ### [Observability](https://developers.cloudflare.com/artifacts/observability/)
 

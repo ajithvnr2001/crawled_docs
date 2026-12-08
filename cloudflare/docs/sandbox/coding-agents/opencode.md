@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/coding-agents/opencode/
 title: Run OpenCode in a sandbox \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-23T16:40:04.355501+00:00
+fetched_at: 2026-12-08T12:57:55.403436+00:00
 ---
 
 # Run OpenCode in a sandbox · Cloudflare Sandboxes docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-23T16:40:04.355501+00:00
 
 # Run OpenCode in a sandbox
 
-Last updated Oct 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/sandbox/coding-agents/opencode/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesSwitch the Worker to OpenCodeRun a taskRelated resources
 
@@ -55,7 +55,54 @@ The image installs the baseline x64 OpenCode binary directly. The baseline binar
 
 OpenCode searches files with `rg` from the image. Without `ripgrep`, it tries to download `rg` from GitHub. The image pins the OpenCode version, because the model list and event format of OpenCode can change between releases.
 
-  2. In `wrangler.jsonc`, set `MODEL` to an OpenCode model ID for AI Gateway:
+  2. In your Worker configuration, set `MODEL` to an OpenCode model ID for AI Gateway:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+         
+         import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+         import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+         
+         const agentSandbox = defineContainer({
+         	name: "sandbox-coding-agent-agentsandbox",
+         	schedulingPolicy: "durable-object",
+         	images: {
+         		agent: {
+         			dockerfile: "./Dockerfile",
+         		},
+         	},
+         });
+         
+         export default defineConfig({
+         	worker: {
+         		name: "sandbox-coding-agent",
+         		entrypoint,
+         		// Set this to today's date
+         		compatibilityDate: "2026-12-08",
+         		compatibilityFlags: ["nodejs_compat"],
+         		observability: {
+         			enabled: true,
+         		},
+         		env: {
+         			AI_GATEWAY_ACCOUNT_ID: bindings.text("<ACCOUNT_ID>"),
+         			AI_GATEWAY_ID: bindings.text("default"),
+         			MODEL: bindings.text("cloudflare-ai-gateway/anthropic/claude-sonnet-5"),
+         			AI_GATEWAY_TOKEN: bindings.secret(),
+         		},
+         		exports: {
+         			AgentSandbox: exports.durableObject({
+         				storage: "sqlite",
+         				container: agentSandbox,
+         			}),
+         		},
+         	},
+         	containers: [agentSandbox],
+         });
+
+Wrangler
          
          {
          	"vars": {
@@ -176,6 +223,14 @@ src/sandbox.tsts
 OpenCode exits with a nonzero code on any model or session error, so the exit code decides the outcome. A successful task returns the last `text` event. A failed task returns the message from the last `error` event, such as the message from the gateway for a rejected token or missing Unified Billing credits.
 
   6. Deploy your Worker:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf deploy
+
+Wrangler
 
 npmyarnpnpm
          

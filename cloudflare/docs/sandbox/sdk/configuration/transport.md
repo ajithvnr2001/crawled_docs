@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/sdk/configuration/transport/
 title: Transport modes (Sandbox SDK 0.x) \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:30.673583+00:00
+fetched_at: 2026-12-08T12:57:51.978057+00:00
 ---
 
 # Transport modes (Sandbox SDK 0.x) · Cloudflare Sandboxes docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-13T08:48:30.673583+00:00
 
 # Transport modes
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewOverviewWhen to use RPC transport Subrequest limits How RPC transport helpsConfiguration HTTP transport (default) RPC transportTransport behavior Connection lifecycle Streaming support Error handlingChoosing a transportMigration guide Switch from HTTP to RPC Switch from RPC to HTTP Switch from deprecated WebSocket to RPCRelated resources
 
@@ -94,7 +94,49 @@ HTTP transport is the default and requires no additional configuration.
 
 ### RPC transport
 
-Enable RPC transport by adding `SANDBOX_TRANSPORT` to your Worker's `vars`:
+Enable RPC transport by adding `SANDBOX_TRANSPORT` to your Worker's environment variables:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    const sandbox = defineContainer({
+      name: "my-sandbox-worker-sandbox",
+      image: {
+      	dockerfile: "./Dockerfile",
+      },
+    });
+    
+    export default defineConfig({
+      worker: {
+      	name: "my-sandbox-worker",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	env: {
+      		SANDBOX_TRANSPORT: bindings.text("rpc"),
+      		Sandbox: bindings.durableObject({
+      			worker: "my-sandbox-worker",
+      			exportName: "Sandbox",
+      		}),
+      	},
+      	exports: {
+      		Sandbox: exports.durableObject({
+      			storage: "sqlite",
+      			container: sandbox,
+      		}),
+      	},
+      },
+      containers: [sandbox],
+    });
+
+Wrangler
     
     
     {
@@ -102,7 +144,7 @@ Enable RPC transport by adding `SANDBOX_TRANSPORT` to your Worker's `vars`:
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-10-13",
+    	"compatibility_date": "2026-12-08",
     	"vars": {
     		"SANDBOX_TRANSPORT": "rpc"
     	},
@@ -127,7 +169,7 @@ Enable RPC transport by adding `SANDBOX_TRANSPORT` to your Worker's `vars`:
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-10-13"
+    compatibility_date = "2026-12-08"
     
     [vars]
     SANDBOX_TRANSPORT = "rpc"
@@ -200,7 +242,31 @@ Requires staged deployment
 
 Using the `rpc` transport requires version 0.9.1 or newer. If you are using an older version of the Sandbox SDK upgrade and deploy your application with the newer `@cloudflare/sandbox` and image first. Otherwise there will be issues with newer SDK clients attempting to connect to older sandboxes that do not support the new transport.
 
-Add `SANDBOX_TRANSPORT` to your `wrangler.jsonc`:
+Add `SANDBOX_TRANSPORT` to your Worker configuration:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "my-sandbox-worker",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	env: {
+      		SANDBOX_TRANSPORT: bindings.text("rpc"),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
@@ -214,13 +280,55 @@ Add `SANDBOX_TRANSPORT` to your `wrangler.jsonc`:
     SANDBOX_TRANSPORT = "rpc"
 
 Then deploy:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf deploy
+
+Wrangler
+
+npmyarnpnpm
     
     
     npx wrangler deploy
+    
+    
+    yarn wrangler deploy
+    
+    
+    pnpm wrangler deploy
 
 ### Switch from RPC to HTTP
 
 Remove the `SANDBOX_TRANSPORT` variable (or set it to `"http"`):
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "my-sandbox-worker",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	env: {
+      		// Remove SANDBOX_TRANSPORT or set to "http"
+      		SANDBOX_TRANSPORT: bindings.text("http"),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
@@ -239,6 +347,30 @@ Requires staged deployment
 Using the `rpc` transport requires version 0.9.1 or newer. If you are using an older version of the Sandbox SDK upgrade and deploy your application with the newer `@cloudflare/sandbox` and image first. Otherwise there will be issues with newer SDK clients attempting to connect to older sandboxes that do not support the new transport.
 
 Set the `SANDBOX_TRANSPORT` variable to `"rpc"`:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "my-sandbox-worker",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	env: {
+      		SANDBOX_TRANSPORT: bindings.text("rpc"),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {

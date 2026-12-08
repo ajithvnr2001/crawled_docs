@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-search/configuration/indexing/service-api-token/
 title: Service API token \u00b7 Cloudflare AI Search docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T09:17:09.720314+00:00
+fetched_at: 2026-12-08T12:58:00.026263+00:00
 ---
 
 # Service API token · Cloudflare AI Search docs
@@ -22,9 +22,9 @@ fetched_at: 2026-11-13T09:17:09.720314+00:00
 
 # Service API token
 
-Last updated Nov 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewWhen you need a service API tokenCreate via the dashboard or WranglerCreate via the API 1\. Create an API token with token creation permissions 2\. Create the service token 3\. Register the token with AI Search 4\. Use the token when creating an instanceManage your token Rotate your token View registered tokens
+OverviewWhen you need a service API tokenAutomatic creationCreate via the API 1\. Create an API token with token creation permissions 2\. Create the service token 3\. Register the token with AI Search 4\. Use the token when creating an instanceManage your token Rotate your token View registered tokens
 
 A service API token grants AI Search permission to access [R2](https://developers.cloudflare.com/r2/) buckets and [D1](https://developers.cloudflare.com/d1/) databases in your account. This token is only required if you connect an R2 bucket or a D1 database as a data source. If you use a website or upload files directly through the [Items API](https://developers.cloudflare.com/ai-search/api/items/workers-binding/), you do not need a service API token.
 
@@ -32,9 +32,9 @@ A service API token grants AI Search permission to access [R2](https://developer
 
 You need a service API token when you create an AI Search instance with `type: "r2"` or `type: "d1"`. The token authorizes AI Search to read your R2 bucket or D1 database for indexing. Its AI Search Index Engine permission includes R2 read access and the D1 Read permission, so one token works for both. D1-backed instances always require `token_id`.
 
-## Create via the dashboard or Wrangler
+## Automatic creation
 
-The simplest way to get a service API token is to create an R2-backed AI Search instance through the [dashboard](https://developers.cloudflare.com/ai-search/get-started/dashboard/) or [Wrangler CLI](https://developers.cloudflare.com/ai-search/get-started/wrangler/) at least once. Cloudflare creates and registers a service token for you automatically during the setup flow.
+The [dashboard](https://developers.cloudflare.com/ai-search/get-started/dashboard/) and Wrangler create and register a service API token automatically the first time you create an R2-backed AI Search instance. When using the Cloudflare CLI (`cf`), register a token with `cf ai-search tokens create` and pass `--token-id` when creating your first R2-backed instance. For CLI examples, refer to [Get started with the CLI](https://developers.cloudflare.com/ai-search/get-started/cli/).
 
 Once created, the token is saved to your account and reused across all AI Search instances. You do not need to create a new token for each instance.
 
@@ -114,6 +114,13 @@ Use the [AI Search tokens API](https://developers.cloudflare.com/api/resources/a
         "name": "AI Search Service Token"
       }'
 
+You can also register the token using the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/ai-search/cli-commands/):
+    
+    
+    cf ai-search tokens create "AI Search Service Token" \
+      --api-token-id "<CF_API_ID>" \
+      --api-token "<CF_API_KEY>"
+
 Save the `id` from the response. This is your `token_id` to pass when creating R2-backed or D1-backed instances:
     
     
@@ -178,6 +185,11 @@ List the service API tokens registered with AI Search in your account:
     
     curl https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/ai-search/tokens \
       -H "Authorization: Bearer <API_TOKEN>"
+
+With the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/ai-search/cli-commands/):
+    
+    
+    cf ai-search tokens list
 
 [PreviousMetadata attributes](https://developers.cloudflare.com/ai-search/configuration/indexing/metadata/)[NextReranking](https://developers.cloudflare.com/ai-search/configuration/retrieval/reranking/)
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/flagship/sdk/
 title: OpenFeature SDK \u00b7 Cloudflare Flagship docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-07T08:31:57.460672+00:00
+fetched_at: 2026-12-08T12:57:44.190428+00:00
 ---
 
 # OpenFeature SDK · Cloudflare Flagship docs
@@ -17,7 +17,7 @@ fetched_at: 2026-11-07T08:31:57.460672+00:00
 
 # OpenFeature SDK
 
-Last updated Nov 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSDKsContext supportInstallationNext steps
 
@@ -62,6 +62,7 @@ TypeScript client provider | Recursive JSON values and `Date`
 Python provider | Recursive JSON values and `datetime`  
 Go provider | Recursive JSON values and `time.Time`  
 Rust provider | Recursive JSON values and OpenFeature date-time values  
+Cloudflare CLI (`cf`) | Recursive JSON with `flags evaluate --context` (`POST`); `evaluate get` (`GET`) accepts only `--targeting-key` as context.  
 Wrangler | String values from each `--context` argument  
 Evaluation API `POST` | Recursive JSON values  
   

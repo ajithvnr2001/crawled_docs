@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/observability/metrics-analytics/
 title: Metrics and analytics \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:55.692085+00:00
+fetched_at: 2026-12-08T12:58:27.521698+00:00
 ---
 
 # Metrics and analytics · Cloudflare Email Service docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-01T18:53:55.692085+00:00
 
 # Metrics and analytics
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewMetricsView metrics in the dashboardQuery via the GraphQL API Email Sending dimensions Email Routing dimensions Email complaints dimensions ExamplesNext steps
 
@@ -156,13 +156,27 @@ The following are common GraphQL queries that you can use to retrieve informatio
 
 The account-wide sending operations example uses the variable `$accountTag` instead, which should be set to your Cloudflare account ID.
 
-Set `$start` and `$end` to dates in `YYYY-MM-DD` format. Both dates must fall within the past 31 days, the period for which metrics are retained.
+The format required for `$start` and `$end` depends on the variable type declared by each query. Both values must fall within the past 31 days, the retention window enforced across all Email Service datasets:
+
+  * **Queries declaring`$start: Date!, $end: Date!`**: Pass dates in `YYYY-MM-DD` format (for example, `2026-03-01`). Timestamps are rejected for `Date` variables.
+  * **Queries declaring`$start: Time!, $end: Time!`**: Pass ISO 8601 / RFC 3339 timestamps in `YYYY-MM-DDTHH:MM:SSZ` format (for example, `2026-03-01T00:00:00Z`). Bare dates without a time component are rejected for `Time` variables.
+
+Variables (Date)json
     
     
     {
     	"zoneTag": "<YOUR_ZONE_ID>",
     	"start": "<START_DATE>",
     	"end": "<END_DATE>"
+    }
+
+Variables (Time)json
+    
+    
+    {
+    	"zoneTag": "<YOUR_ZONE_ID>",
+    	"start": "<START_DATETIME>",
+    	"end": "<END_DATETIME>"
     }
 
 #### Email sending operations
@@ -212,6 +226,15 @@ To query the count of emails sent from all zones in an account, grouped by `date
     	}
     }
 
+Variablesjson
+    
+    
+    {
+    	"accountTag": "<YOUR_ACCOUNT_ID>",
+    	"start": "<START_DATE>",
+    	"end": "<END_DATE>"
+    }
+
 #### Delivery failure analysis
 
 To investigate delivery failure causes for a specific date range, grouped by `errorCause` and `sendingDomain`:
@@ -238,7 +261,7 @@ To investigate delivery failure causes for a specific date range, grouped by `er
 
 #### Hourly volume
 
-To query email sending volume grouped by hour, useful for identifying traffic patterns:
+To query email sending volume grouped by hour, useful for identifying traffic patterns, filter by `datetimeHour` (`Time!` timestamps in `YYYY-MM-DDTHH:MM:SSZ` format):
     
     
     query EmailSendingHourlyVolume($zoneTag: string!, $start: Time!, $end: Time!) {
@@ -259,9 +282,18 @@ To query email sending volume grouped by hour, useful for identifying traffic pa
     	}
     }
 
+Variablesjson
+    
+    
+    {
+    	"zoneTag": "<YOUR_ZONE_ID>",
+    	"start": "<START_DATETIME>",
+    	"end": "<END_DATETIME>"
+    }
+
 #### Individual email events
 
-To query individual email events for troubleshooting specific delivery issues. This uses the `emailSendingAdaptive` dataset and filters by `datetime` (Time type):
+To query individual email events for troubleshooting specific delivery issues, use the `emailSendingAdaptive` dataset and filter by `datetime` (`Time!` timestamps in `YYYY-MM-DDTHH:MM:SSZ` format):
     
     
     query RecentEmailEvents($zoneTag: string!, $start: Time!, $end: Time!) {
@@ -289,6 +321,15 @@ To query individual email events for troubleshooting specific delivery issues. T
     			}
     		}
     	}
+    }
+
+Variablesjson
+    
+    
+    {
+    	"zoneTag": "<YOUR_ZONE_ID>",
+    	"start": "<START_DATETIME>",
+    	"end": "<END_DATETIME>"
     }
 
 #### Spam complaints
@@ -364,7 +405,7 @@ To see which routing rules are matching emails, grouped by `ruleMatched` and `ac
 
 #### Individual routing events
 
-To query individual routing events for troubleshooting:
+To query individual routing events for troubleshooting, use the `emailRoutingAdaptive` dataset and filter by `datetime` (`Time!` timestamps in `YYYY-MM-DDTHH:MM:SSZ` format):
     
     
     query RecentRoutingEvents($zoneTag: string!, $start: Time!, $end: Time!) {
@@ -393,9 +434,18 @@ To query individual routing events for troubleshooting:
     	}
     }
 
+Variablesjson
+    
+    
+    {
+    	"zoneTag": "<YOUR_ZONE_ID>",
+    	"start": "<START_DATETIME>",
+    	"end": "<END_DATETIME>"
+    }
+
 Note
 
-The `*AdaptiveGroups` datasets use `Date` type filters (`date_geq`, `date_leq`) for day-level filtering, or `Time` type filters (`datetimeHour_geq`, etc.) for finer granularity. The `*Adaptive` (events) datasets use `Time` type filters (`datetime_geq`, `datetime_leq`), for example `"2024-07-15T00:00:00Z"`.
+The `*AdaptiveGroups` datasets support `Date` type filters (`date_geq`, `date_leq`, in `YYYY-MM-DD` format such as `2026-03-01`) for day-level filtering, and `Time` type filters (`datetimeHour_geq`, `datetime_geq`, and similar, in ISO 8601 / RFC 3339 format such as `2026-03-01T00:00:00Z`) for finer granularity. The `*Adaptive` (events) datasets use `Time` type filters (`datetime_geq`, `datetime_leq`). All five datasets retain metrics for 31 days.
 
 ## Next steps
 

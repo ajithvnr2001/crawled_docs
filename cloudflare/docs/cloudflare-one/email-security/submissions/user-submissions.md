@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/email-security/submissions/user-submissions/
 title: User submissions \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:38.464049+00:00
+fetched_at: 2026-12-08T12:58:10.570266+00:00
 ---
 
 # User submissions · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-13T08:48:38.464049+00:00
 
 # User submissions
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewView user submissionsFilter user submissionsView submission detailsEscalate a submission
 
@@ -43,6 +43,24 @@ To view user submissions:
   3. Select **User submissions**.
 
 
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Cloud Email Security: Read** permission.
+
+To list user submissions, run [`cf email-security submissions list`](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/#cf-email-security-submissions-list) with `--type USER`:
+    
+    
+    cf email-security submissions list --type USER --start 2026-01-01T00:00:00Z
+
+To filter the list, add any of the following options:
+
+  * `--start` and `--end`: **Date Range** , as ISO 8601 timestamps in UTC. Defaults to the last 30 days.
+  * `--original-disposition`: **Original disposition**.
+  * `--requested-disposition`: **Submitted as**.
+  * `--escalated-from-user true`: Submissions that users escalated for review.
+
+
+
+Dispositions use the values `MALICIOUS`, `SUSPICIOUS`, `SPOOF`, `SPAM`, `BULK`, and `NONE` (clean).
 
 ## Filter user submissions
 

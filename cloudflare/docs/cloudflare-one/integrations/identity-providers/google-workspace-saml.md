@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/google-workspace-saml/
 title: Google Workspace (SAML/SCIM) \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-31T08:10:17.748264+00:00
+fetched_at: 2026-12-08T12:58:17.756392+00:00
 ---
 
 # Google Workspace (SAML/SCIM) · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # Google Workspace (SAML/SCIM)
 
-Last updated Oct 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesSet up SAML authentication 1\. Create a custom SAML app in Google Workspace 2\. Add the SAML identity provider to Cloudflare One 3\. Test the connectionConfigure SCIM user provisioning (beta) 1\. Enable SCIM in Cloudflare One 2\. Configure autoprovisioning in Google Workspace 3\. Verify SCIM provisioning
 
@@ -38,7 +38,7 @@ This setup uses the **SAML** identity provider in Cloudflare One. The dedicated 
 
 
 
-You can find your team name in the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com) under **Settings** > **Team name and domain** > **Team name**.
+You can find your team name in the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com) under **Zero Trust** > **Settings** > **Team name and domain** > **Team name**.
 
 ## Set up SAML authentication
 
@@ -72,6 +72,40 @@ Group membership is sent in the SAML assertion when a user authenticates. This m
 
 
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Write** permission.
+
+  1. Create a JSON file with the values that you obtained from Google Workspace:
+
+google-saml-idp.jsonjson
+         
+         {
+         	"name": "Google Workspace SAML",
+         	"type": "saml",
+         	"config": {
+         		"sso_target_url": "https://accounts.google.com/o/saml2/idp?idpid=<GOOGLE_IDP_ID>",
+         		"issuer_url": "https://accounts.google.com/o/saml2?idpid=<GOOGLE_IDP_ID>",
+         		"idp_public_certs": [
+         			"-----BEGIN CERTIFICATE-----\n<CERTIFICATE>\n-----END CERTIFICATE-----"
+         		],
+         		"email_attribute_name": "email",
+         		"attributes": ["groups"]
+         	}
+         }
+
+     * `sso_target_url`: Google's **SSO URL**.
+     * `issuer_url`: Google's **Entity ID**.
+     * `idp_public_certs`: The signing certificate from Google, in PEM format with line breaks escaped as `\n`.
+     * `email_attribute_name`: Set to `email`.
+     * `attributes`: If you configured group membership mapping, add `groups`.
+  2. Add the identity provider with [`cf zero-trust identity-providers create`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-create):
+         
+         cf zero-trust identity-providers create --body @google-saml-idp.json
+
+  3. Note the `id` in the output.
+
+
+
+
 Caution
 
 Set a reminder for the signing certificate's expiry date. Before it expires, generate a new signing certificate in Google Workspace and update your Cloudflare configuration.
@@ -100,19 +134,51 @@ Enable SCIM on the **SAML** identity provider you created in Cloudflare One, not
 
   4. (Optional) Configure the following settings:
 
-
-
-  * **Enable user deprovisioning** : [Revoke a user's active session](https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/session-management/#per-user) when they are removed from the SCIM application in Google Workspace SAML. This will invalidate all active Access sessions and prompt for reauthentication for any [Cloudflare One Client session policies](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/client-sessions/).
-  * **Remove user seat on deprovision** : [Remove a user's seat](https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/seat-management/) from your Cloudflare One account when they are removed from the SCIM application in Google Workspace SAML.
-  * **SCIM identity update behavior** : Choose what happens in Cloudflare One when the user's identity updates in Google Workspace SAML. 
-    * _Automatic identity updates_ : Automatically update the [User Registry identity](https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/users/) when Google Workspace SAML sends an updated identity or group membership through SCIM. This identity is used for Gateway policies and Cloudflare One Client [device profiles](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/device-profiles/); Access will read the user's updated identity when they reauthenticate.
-    * _Group membership change reauthentication_ : [Revoke a user's active session](https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/session-management/#per-user) when their group membership changes in Google Workspace SAML. This will invalidate all active Access sessions and prompt for reauthentication for any [Cloudflare One Client session policies](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/client-sessions/). Access will read the user's updated group membership when they reauthenticate.
-    * _No action_ : Update the user's identity the next time they reauthenticate to Access or the Cloudflare One Client.
-
-
+     * **Enable user deprovisioning** : [Revoke a user's active session](https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/session-management/#per-user) when they are removed from the SCIM application in Google Workspace SAML. This will invalidate all active Access sessions and prompt for reauthentication for any [Cloudflare One Client session policies](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/client-sessions/).
+     * **Remove user seat on deprovision** : [Remove a user's seat](https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/seat-management/) from your Cloudflare One account when they are removed from the SCIM application in Google Workspace SAML.
+     * **SCIM identity update behavior** : Choose what happens in Cloudflare One when the user's identity updates in Google Workspace SAML. 
+       * _Automatic identity updates_ : Automatically update the [User Registry identity](https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/users/) when Google Workspace SAML sends an updated identity or group membership through SCIM. This identity is used for Gateway policies and Cloudflare One Client [device profiles](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/device-profiles/); Access will read the user's updated identity when they reauthenticate.
+       * _Group membership change reauthentication_ : [Revoke a user's active session](https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/session-management/#per-user) when their group membership changes in Google Workspace SAML. This will invalidate all active Access sessions and prompt for reauthentication for any [Cloudflare One Client session policies](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/client-sessions/). Access will read the user's updated group membership when they reauthenticate.
+       * _No action_ : Update the user's identity the next time they reauthenticate to Access or the Cloudflare One Client.
   5. Select **Regenerate Secret**. Copy the **SCIM Endpoint** and **SCIM Secret**. You will need to enter these values into Google Workspace SAML.
 
   6. Select **Save**.
+
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Write** permission.
+
+  1. Find the ID of the Google Workspace SAML integration:
+         
+         cf zero-trust identity-providers list
+
+  2. Save the current configuration of the identity provider to a file:
+         
+         cf zero-trust identity-providers get <IDP_ID> > idp.json
+
+  3. In `idp.json`, set the `scim_config` object. For example:
+
+idp.jsonjson
+         
+         "scim_config": {
+         	"enabled": true,
+         	"user_deprovision": true,
+         	"seat_deprovision": true,
+         	"identity_update_behavior": "automatic"
+         }
+
+     * `user_deprovision`: Corresponds to **Enable user deprovisioning**.
+     * `seat_deprovision`: Corresponds to **Remove user seat on deprovision**.
+     * `identity_update_behavior`: Corresponds to **SCIM identity update behavior**. Use `automatic` (_Automatic identity updates_), `reauth` (_Group membership change reauthentication_), or `no_action` (_No action_).
+
+Keep all other fields from the `get` output. You do not need to add the `client_secret`.
+
+  4. Update the identity provider with [`cf zero-trust identity-providers update`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-update):
+         
+         cf zero-trust identity-providers update <IDP_ID> --body @idp.json
+
+  5. In the output, copy the `scim_base_url` (**SCIM Endpoint**) and `secret` (**SCIM Secret**) values from `scim_config`. You will need to enter these values into Google Workspace SAML. The secret is only shown when SCIM is first turned on. To regenerate the secret later, use the dashboard.
 
 
 

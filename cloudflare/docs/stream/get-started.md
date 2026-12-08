@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/stream/get-started/
 title: Get started \u00b7 Cloudflare Stream docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-15T14:53:07.282717+00:00
+fetched_at: 2026-12-08T12:57:44.778783+00:00
 ---
 
 # Get started · Cloudflare Stream docs
@@ -17,7 +17,7 @@ fetched_at: 2026-10-15T14:53:07.282717+00:00
 
 # Get started
 
-Last updated Oct 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewUpload your first video Step 1: Upload an example video from a public URL Step 2: Wait until the video is ready to stream Step 3: Play the video in your website or app Next stepsStart your first live stream Step 1: Create a live input Step 2: Copy the RTMPS URL and key, and use them with your live streaming application. Step 3: Play the live stream in your website or app Next stepsAccessibility considerations
 
@@ -64,32 +64,59 @@ To use the API, replace the `API_TOKEN` and `ACCOUNT_ID` values with your creden
 See the full Stream [REST API and SDK reference](https://developers.cloudflare.com/api/resources/stream/) for details on using REST API from external applications, with pre-generated SDK's for external TypeScript, Python, or Go applications.
     
     
+    cf stream videos copy \
+    	--url "https://storage.googleapis.com/stream-example-bucket/video.mp4" \
+    	--meta '{"name":"My First Stream Video"}'
+
+src/index.tsts
+    
+    
     export default {
     	async fetch(request, env, ctx): Promise<Response> {
     		const videoDetails = await env.STREAM.upload(
     			"https://storage.googleapis.com/stream-example-bucket/video.mp4",
-    			{ meta: { name: "My First Stream Video" } }
+    			{ meta: { name: "My First Stream Video" } },
     		);
     		return new Response(JSON.stringify(videoDetails));
     	},
     } satisfies ExportedHandler<{ STREAM: StreamBinding }>;
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "my-worker",
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	entrypoint,
+      	env: {
+      		STREAM: bindings.stream(),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
-    	"$schema": "node_modules/wrangler/config-schema.json",
-    	"name": "<ENTER_WORKER_NAME>",
-    	"main": "src/index.ts",
-    	"upload_source_maps": true,
-    	"compatibility_date": "$today",
-    	"observability": {
-    		"enabled": true
-    	},
     	"stream": {
-    		"binding": "STREAM"
-    	}
+    		"binding": "STREAM",
+    	},
     }
+    
+    
+    [stream]
+    binding = "STREAM"
 
-See the full [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/).
+For more information, refer to the [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/).
 
 ### Step 2: Wait until the video is ready to stream
 
@@ -103,6 +130,9 @@ Requestbash
     curl \
     -H "Authorization: Bearer <API_TOKEN>" \
     https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/stream/<VIDEO_UID>
+    
+    
+    cf stream videos get <VIDEO_UID>
 
 Responsejson
     
@@ -207,6 +237,11 @@ Responsejson
     }
 
 See the full Stream [REST API and SDK reference](https://developers.cloudflare.com/api/resources/stream/) for details on using REST API from external applications, with pre-generated SDK's for external TypeScript, Python, or Go applications.
+    
+    
+    cf stream live-inputs create \
+    	--meta '{"name":"test stream"}' \
+    	--recording-mode automatic
 
 ### Step 2: Copy the RTMPS URL and key, and use them with your live streaming application.
 

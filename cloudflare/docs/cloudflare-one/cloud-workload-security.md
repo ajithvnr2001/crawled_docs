@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/
 title: Cloud Workload Security \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T02:58:56.376506+00:00
+fetched_at: 2026-12-08T12:58:25.693777+00:00
 ---
 
 # Cloud Workload Security · Cloudflare One docs
@@ -17,7 +17,7 @@ fetched_at: 2026-12-04T02:58:56.376506+00:00
 
 # Cloud Workload Security
 
-Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow it worksCWS entities Workloads Policies Policy sets Deployments Proxies Domain ACLs Basic Auth credentials Credential secrets Rego modules Rego metadata Tenant structuresTarget security profiles with workloadsNext steps
 
@@ -112,6 +112,7 @@ Include the matching workload in each policy set. Attach both policy sets to the
   * [Manage policy reference resources](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/guides/policy-reference/) to reuse Rego code, metadata, and cloud hierarchies.
   * [Proxy configuration](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/configuration/) to choose authentication, connection, and caching settings.
   * [Troubleshooting](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/troubleshooting/) to diagnose proxy, client, and policy issues.
+  * [Cloud workload security CLI commands](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/cli-commands/) to manage CWS resources from a terminal, a script, or a coding agent with the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/).
 
 
 

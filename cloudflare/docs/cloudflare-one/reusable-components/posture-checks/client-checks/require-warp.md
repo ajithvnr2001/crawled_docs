@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/require-warp/
 title: Require WARP \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:40.526154+00:00
+fetched_at: 2026-12-08T12:58:04.955204+00:00
 ---
 
 # Require WARP · Cloudflare One docs
@@ -22,7 +22,7 @@ Reusable components[Posture checks](https://developers.cloudflare.com/cloudflare
 
 # Require WARP
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCheck result per client modePrerequisites1\. Enable the WARP check2\. Add the check to an Access policy
 
@@ -54,10 +54,27 @@ Posture only mode | ❌ Fail | The client is enrolled and collects posture data,
 ## 1\. Enable the WARP check
 
   1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Traffic settings**.
-  2. Ensure that _Allow Secure Web Gateway to proxy traffic_ * is enabled.
+  2. Ensure that **Allow Secure Web Gateway to proxy traffic** is enabled.
   3. Go to **Reusable components** > **Posture checks**.
   4. In **Cloudflare One Client checks** , select **Add a check**.
   5. Select **WARP** , then select **Save**.
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+  1. Check that `gateway_proxy_enabled` is `true` in your global device client settings:
+         
+         cf zero-trust devices settings get
+
+If it is `false`, turn on **Allow Secure Web Gateway to proxy traffic** in the dashboard or with `cf zero-trust devices settings update --gateway-proxy-enabled true`. This setting applies to all devices in your organization.
+
+  2. Create the WARP check with [`cf zero-trust devices posture rules create`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cli-commands/#cf-zero-trust-devices-posture-rules-create):
+         
+         cf zero-trust devices posture rules create \
+           --name "WARP" \
+           --type warp
+
 
 
 

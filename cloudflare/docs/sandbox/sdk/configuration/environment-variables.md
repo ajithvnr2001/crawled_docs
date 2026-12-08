@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/sdk/configuration/environment-variables/
 title: Environment variables (Sandbox SDK 0.x) \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:15:23.472964+00:00
+fetched_at: 2026-12-08T12:57:52.462368+00:00
 ---
 
 # Environment variables (Sandbox SDK 0.x) · Cloudflare Sandboxes docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:15:23.472964+00:00
 
 # Environment variables
 
-Last updated Sep 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/sandbox/sdk/configuration/environment-variables/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSDK configuration variables SANDBOX_TRANSPORT COMMAND_TIMEOUT_MSThree ways to set environment variables 1\. Sandbox-level with setEnvVars() 2\. Per-command with exec() options 3\. Session-level with createSession()Unsetting environment variables Use cases for unsettingCommon patterns Pass Worker secrets to sandbox Combine default and specific variables Multiple isolated sessions Configure transport mode Bucket mounting credentialsEnvironment variable precedenceRelated resources
 
@@ -34,7 +34,7 @@ Pass configuration, secrets, and runtime settings to your sandboxes using enviro
 
 ## SDK configuration variables
 
-These environment variables configure how the Sandbox SDK behaves. Set these as Worker `vars` in your `wrangler.jsonc` file. The SDK reads them from the Worker's environment bindings.
+These environment variables configure how the Sandbox SDK behaves. Set these as Worker variables in your Worker configuration. The SDK reads them from the Worker's environment bindings.
 
 ### SANDBOX_TRANSPORT
 
@@ -43,6 +43,30 @@ These environment variables configure how the Sandbox SDK behaves. Set these as 
 **Default** | `"http"`  
   
 Controls the transport protocol for SDK-to-container communication. RPC transport multiplexes all operations over a single persistent connection, avoiding [subrequest limits](https://developers.cloudflare.com/workers/platform/limits/#subrequests) when performing many SDK operations per request.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "my-sandbox-worker",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	env: {
+      		SANDBOX_TRANSPORT: bindings.text("rpc"),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
@@ -66,6 +90,30 @@ For a complete guide including valid transport modes, performance considerations
 Sets a global default timeout for every `exec()` call. When set, any command that exceeds this duration raises an error on the caller side and closes the connection.
 
 Per-command `timeout` on `exec()` and session-level `commandTimeoutMs` on [`createSession()`](https://developers.cloudflare.com/sandbox/sdk/api/sessions/#createsession) both override this value. For more details on timeout precedence, refer to [Execute commands - Timeouts](https://developers.cloudflare.com/sandbox/sdk/guides/execute-commands/#timeouts).
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "my-sandbox-worker",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	env: {
+      		COMMAND_TIMEOUT_MS: bindings.text("30000"),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
@@ -212,11 +260,40 @@ The Sandbox SDK supports unsetting environment variables by passing `undefined` 
 
 ### Pass Worker secrets to sandbox
 
-Securely pass secrets from your Worker to the sandbox. First, set secrets using Wrangler:
+Securely pass secrets from your Worker to the sandbox. First, configure the secrets:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Declare `OPENAI_API_KEY: bindings.secret()` and `DATABASE_URL: bindings.secret()` under `worker.env` in `cloudflare.config.ts`, put both values in an uncommitted JSON or `.env` file, and upload them when deploying with [`cf deploy --secrets-file`](https://developers.cloudflare.com/cf/projects/#deploy):
     
     
-    wrangler secret put OPENAI_API_KEY
-    wrangler secret put DATABASE_URL
+    cf deploy --secrets-file <SECRETS_FILE>
+
+Wrangler
+
+npmyarnpnpm
+    
+    
+    npx wrangler secret put OPENAI_API_KEY
+    
+    
+    yarn wrangler secret put OPENAI_API_KEY
+    
+    
+    pnpm wrangler secret put OPENAI_API_KEY
+
+npmyarnpnpm
+    
+    
+    npx wrangler secret put DATABASE_URL
+    
+    
+    yarn wrangler secret put DATABASE_URL
+    
+    
+    pnpm wrangler secret put DATABASE_URL
 
 Then pass them to your sandbox:
     
@@ -300,13 +377,39 @@ When mounting S3-compatible object storage, the SDK uses **s3fs-fuse** under the
 
 
 **Set credentials as Worker secrets:**
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Declare `AWS_ACCESS_KEY_ID: bindings.secret()` and `AWS_SECRET_ACCESS_KEY: bindings.secret()` under `worker.env` in `cloudflare.config.ts`, put your R2 API token credentials in an uncommitted JSON or `.env` file, and upload them when deploying with [`cf deploy --secrets-file`](https://developers.cloudflare.com/cf/projects/#deploy):
     
     
-    wrangler secret put AWS_ACCESS_KEY_ID
-    # Paste your R2 Access Key ID
+    cf deploy --secrets-file <SECRETS_FILE>
+
+Wrangler
+
+npmyarnpnpm
     
-    wrangler secret put AWS_SECRET_ACCESS_KEY
-    # Paste your R2 Secret Access Key
+    
+    npx wrangler secret put AWS_ACCESS_KEY_ID
+    
+    
+    yarn wrangler secret put AWS_ACCESS_KEY_ID
+    
+    
+    pnpm wrangler secret put AWS_ACCESS_KEY_ID
+
+npmyarnpnpm
+    
+    
+    npx wrangler secret put AWS_SECRET_ACCESS_KEY
+    
+    
+    yarn wrangler secret put AWS_SECRET_ACCESS_KEY
+    
+    
+    pnpm wrangler secret put AWS_SECRET_ACCESS_KEY
 
 **Mount buckets with automatic credential detection:**
     

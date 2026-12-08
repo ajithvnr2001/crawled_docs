@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/sdk/configuration/sandbox-options/
 title: Sandbox options (Sandbox SDK 0.x) \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:15:23.642742+00:00
+fetched_at: 2026-12-08T12:57:52.168807+00:00
 ---
 
 # Sandbox options (Sandbox SDK 0.x) · Cloudflare Sandboxes docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:15:23.642742+00:00
 
 # Sandbox options
 
-Last updated Sep 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/sandbox/sdk/configuration/sandbox-options/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAvailable options enableDefaultSession sleepAfter Logging normalizeId
 
@@ -225,7 +225,7 @@ Precedence: `options` > `env vars` > SDK defaults
 
 **Type** : Environment variables
 
-Control SDK logging for debugging and monitoring. Set these in your Worker's `wrangler.jsonc` file.
+Control SDK logging for debugging and monitoring. Set these in your Worker configuration.
 
 **Available options** :
 
@@ -233,6 +233,31 @@ Control SDK logging for debugging and monitoring. Set these in your Worker's `wr
   * `SANDBOX_LOG_FORMAT` \- Output format: `json`, `pretty`. **Default** : `json`
 
 
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "my-sandbox-worker",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	env: {
+      		SANDBOX_LOG_LEVEL: bindings.text("debug"),
+      		SANDBOX_LOG_FORMAT: bindings.text("pretty"),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {

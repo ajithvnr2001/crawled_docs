@@ -3,8 +3,5 @@
   "file": "cloudflare-one/integrations/service-providers/taniums2s.md",
   "title": "Tanium - Posture checks \u00b7 Cloudflare One docs",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-08T07:09:07.465763+00:00",
-  "html_len": 299428,
-  "md_len": 5206,
-  "depth": 0
+  "fetched_at": "2026-12-08T12:58:14.736769+00:00"
 }

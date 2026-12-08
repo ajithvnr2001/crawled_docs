@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cf/agents/
 title: Use cf with coding agents \u00b7 Cloudflare CLI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:41.747141+00:00
+fetched_at: 2026-12-08T12:57:48.875045+00:00
 ---
 
 # Use cf with coding agents · Cloudflare CLI docs
@@ -17,7 +17,7 @@ fetched_at: 2026-12-05T10:23:41.747141+00:00
 
 # Use cf with coding agents
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSet up cf for your agentHelp your agent find commandsFind Cloudflare documentationSend agent feedbackRead command output Paginate list resultsRun commands safelyControl usage costsWork in Wrangler projectsAuthenticate unattended agentsInspect local resourcesRelated resources
 
@@ -224,7 +224,7 @@ Each limit applies to the product across your account, not to an individual agen
 
 Caution
 
-Do not let an agent run `cf dev`, `cf build`, or `cf deploy` in a project that has a Wrangler configuration file but no `cloudflare.config.ts`. These commands can generate a new configuration that ignores `wrangler.jsonc`, or fail. Migrate the project first.
+In a project that has a Wrangler configuration file but no `cloudflare.config.ts`, `cf init .`, `cf dev`, `cf build`, and `cf deploy` stop without changing files in non-interactive sessions. Run `cf migrate` first.
 
 To migrate a project with an agent, ask it to:
 

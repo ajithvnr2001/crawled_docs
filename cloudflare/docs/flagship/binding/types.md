@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/flagship/binding/types/
 title: Types \u00b7 Cloudflare Flagship docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-20T06:57:50.058474+00:00
+fetched_at: 2026-12-08T12:57:44.061287+00:00
 ---
 
 # Types · Cloudflare Flagship docs
@@ -18,15 +18,15 @@ fetched_at: 2026-10-20T06:57:50.058474+00:00
 
 # Types
 
-Last updated Oct 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewFlagshipFlagshipEvaluationContextFlagshipEvaluationDetails
 
-The Flagship binding uses the following TypeScript types. Generate binding types with `wrangler types` or use the `@cloudflare/workers-types` package.
+The Flagship binding uses the following TypeScript types. Generate binding types with `cf workers types` or `wrangler types`, or use the `@cloudflare/workers-types` package.
 
 ## `Flagship`
 
-The binding type. Each Flagship binding in your Wrangler configuration is typed as `Flagship` on the `Env` interface.
+The binding type. Each Flagship binding in your Worker configuration is typed as `Flagship` on the `Env` interface.
     
     
     interface Env {

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/secrets-store/integrations/workers/
 title: Workers integration \u00b7 Cloudflare Secrets Store docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:30.464399+00:00
+fetched_at: 2026-12-08T12:57:46.194714+00:00
 ---
 
 # Workers integration · Cloudflare Secrets Store docs
@@ -18,9 +18,9 @@ fetched_at: 2026-10-13T08:48:30.464399+00:00
 
 # Workers integration
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewBefore you begin1\. Set up account secrets in Secrets Store2\. Bind an account secret to your Worker Via Wrangler Via Dashboard3\. Access the secret on the env object Call get() on the binding variable
+OverviewBefore you begin1\. Set up account secrets in Secrets Store2\. Bind an account secret to your Worker Via CLI Via Dashboard3\. Access the secret on the env object Call get() on the binding variable
 
 [Cloudflare Secrets Store](https://developers.cloudflare.com/secrets-store/) is a secure, centralized location in which account-level secrets are stored and managed. The secrets are securely encrypted and stored across all Cloudflare data centers.
 
@@ -36,13 +36,22 @@ This is different from Workers [Variables and Secrets](https://developers.cloudf
 
   * You should also have a store created under the **Secrets Store** tab on the Dashboard. The first store in your account is created automatically when a user with [Super Administrator or Secrets Store Admin role](https://developers.cloudflare.com/secrets-store/access-control/) interacts with it.
 
-    * If no store exists in your account yet and you have the necessary permissions, you can use the [Wrangler command](https://developers.cloudflare.com/workers/wrangler/commands/secrets-store/#secrets-store-store) `secrets-store store create <name> --remote` to create your first store.
 
 
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Sign in with `cf auth login` and run `cf secrets-store stores list` to check whether a store exists and get your `<STORE_ID>`. `cf` does not yet include a command to create a store. Open the [Secrets Store page ↗︎](https://dash.cloudflare.com/?to=/:account/secrets-store) in the dashboard to create your account's default store automatically, or create one with the [Secrets Store REST API](https://developers.cloudflare.com/api/resources/secrets_store/) or Wrangler.
+
+Wrangler
+
+If no store exists in your account yet and you have the necessary permissions, you can use the [Wrangler command](https://developers.cloudflare.com/secrets-store/cli-commands/#secrets-store-store) `secrets-store store create <name> --remote` to create your first store.
 
 Local development mode
 
-This guide assumes you are working in production. To use Secrets Store locally, you must use `secrets-store secret` [Wrangler commands](https://developers.cloudflare.com/workers/wrangler/commands/) without the `--remote` flag.
+This guide assumes you are working in production. You cannot access production secrets (created on the dashboard, via API, or remotely via CLI) from local development. To use Secrets Store locally, use `secrets-store secret` [Wrangler commands](https://developers.cloudflare.com/secrets-store/cli-commands/#secrets-store-secret) without the `--remote` flag (`cf secrets-store` does not yet support `--local`).
 
 ## 1\. Set up account secrets in Secrets Store
 
@@ -52,14 +61,37 @@ Note
 
 You may also add account secrets directly from the Workers settings on the dashboard. You can skip to step 2 to do that.
 
-Use the [Wrangler command](https://developers.cloudflare.com/workers/wrangler/commands/secrets-store/#secrets-store-secret) `secrets-store secret create`.
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Use the [`cf secrets-store secrets create`](https://developers.cloudflare.com/secrets-store/cli-commands/#cf-secrets-store-secrets-create) command.
+
+Find your store ID from the [Secrets Store tab ↗︎](https://dash.cloudflare.com/?to=/:account/secrets-store/) on the dashboard or run `cf secrets-store stores list`. A secret name cannot contain spaces.
+
+Pass a JSON array containing your secret's `name`, `value`, and `"scopes": ["workers"]` via `--body` using a temporary file so the value does not appear in shell history (refer to [CLI commands](https://developers.cloudflare.com/secrets-store/cli-commands/#cf-secrets-store-secrets-create) for the full `secrets.json` format and cleanup steps):
+    
+    
+    cf secrets-store secrets create <STORE_ID> --body @secrets.json
+
+Wrangler
+
+Use the [Wrangler command](https://developers.cloudflare.com/secrets-store/cli-commands/#secrets-store-secret) `secrets-store secret create`.
 
 To use the following example, replace the store ID and secret name by your actual data. You can find and copy the store ID from the [Secrets Store tab ↗︎](https://dash.cloudflare.com/?to=/:account/secrets-store/) on the dashboard or use `wrangler secrets-store store list`.
 
 Note that a secret name cannot contain spaces.
+
+npmyarnpnpm
     
     
     npx wrangler secrets-store secret create <STORE_ID> --name MY_SECRET_NAME --scopes workers --remote
+    
+    
+    yarn wrangler secrets-store secret create <STORE_ID> --name MY_SECRET_NAME --scopes workers --remote
+    
+    
+    pnpm wrangler secrets-store secret create <STORE_ID> --name MY_SECRET_NAME --scopes workers --remote
     
     
     ✓ Enter a secret value: › ***
@@ -82,7 +114,7 @@ Note that a secret name cannot contain spaces.
 
 
 
-You can find and copy the store ID from the [Secrets Store tab ↗︎](https://dash.cloudflare.com/?to=/:account/secrets-store/) on the dashboard or use the [Wrangler command](https://developers.cloudflare.com/workers/wrangler/commands/secrets-store/#secrets-store-store). Also, make sure your secret `name` does not contain spaces.
+You can find and copy the store ID from the [Secrets Store tab ↗︎](https://dash.cloudflare.com/?to=/:account/secrets-store/) on the dashboard or use the [CLI commands](https://developers.cloudflare.com/secrets-store/cli-commands/). Also, make sure your secret `name` does not contain spaces.
 
 Refer to [Secrets Store API](https://developers.cloudflare.com/api/resources/secrets_store/) for the full API documentation.
 
@@ -131,22 +163,67 @@ To bind an account secret to your Worker, you must have one of the following [ro
 
 
 
-### Via Wrangler
+### Via CLI
 
-  1. Add a Secrets Store binding to your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/): 
-     * `binding`: a descriptive name for your binding. This will be used in the Workers application when [accessing your secret on the `env` object](https://developers.cloudflare.com/secrets-store/integrations/workers/#3-access-the-secret-on-the-env-object).
-     * `store_id`: the corresponding Secrets Store ID where your account secret was created.
-     * `secret_name`: the unique secret name, defined when your account secret was created.
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Add a `bindings.secretsStoreSecret()` binding under `worker.env` in [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/):
+
+  * The key under `worker.env` (for example, `MY_SECRET`) sets the property name on the `env` object in your Worker (used in step 3).
+  * `storeId`: Secrets Store ID where your account secret was created.
+  * `secretName`: Name of the secret defined when your account secret was created.
 
 
+
+Wrangler
+
+Add a Secrets Store binding to your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/):
+
+  * `binding`: a descriptive name for your binding. This will be used in the Workers application when [accessing your secret on the `env` object](https://developers.cloudflare.com/secrets-store/integrations/workers/#3-access-the-secret-on-the-env-object).
+  * `store_id`: the corresponding Secrets Store ID where your account secret was created.
+  * `secret_name`: the unique secret name, defined when your account secret was created.
+
+
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "my-worker",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	env: {
+      		MY_SECRET: bindings.secretsStoreSecret({
+      			storeId: "<STORE_ID>",
+      			secretName: "<MY_SECRET_NAME>",
+      		}),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
-    	"main": "./src/index.js",
+    	"name": "my-worker",
+    	"main": "./src/index.ts",
+    	// Set this to today's date
+    	"compatibility_date": "2026-12-08",
     	"upload_source_maps": true,
     	"secrets_store_secrets": [
     		{
-    			"binding": "<BINDING_VARIABLE>",
+    			"binding": "MY_SECRET",
     			"store_id": "<STORE_ID>",
     			"secret_name": "<MY_SECRET_NAME>"
     		}
@@ -154,11 +231,14 @@ To bind an account secret to your Worker, you must have one of the following [ro
     }
     
     
-    main = "./src/index.js"
+    name = "my-worker"
+    main = "./src/index.ts"
+    # Set this to today's date
+    compatibility_date = "2026-12-08"
     upload_source_maps = true
     
     [[secrets_store_secrets]]
-    binding = "<BINDING_VARIABLE>"
+    binding = "MY_SECRET"
     store_id = "<STORE_ID>"
     secret_name = "<MY_SECRET_NAME>"
 
@@ -191,30 +271,79 @@ To bind an account secret to your Worker, you must have one of the following [ro
 
 ### Call `get()` on the binding variable
 
-Local development mode
-
-You cannot access production secrets (created on the dashboard, via API, or with the `--remote` flag) from your local development setup. To use Secrets Store locally, you must use `secrets-store secret` [Wrangler commands](https://developers.cloudflare.com/workers/wrangler/commands/) without the `--remote` flag.
+src/index.jsjs
     
     
     export default {
-      async fetch(request, env) {
-        // Example of using the secret safely in an API request
-    		const APIkey = await env.<BINDING_VARIABLE>.get()
+    	async fetch(request, env) {
+    		const apiKey = await env.MY_SECRET.get();
     
-        const response = await fetch("https://api.example.com/data", {
-          headers: { "Authorization": `Bearer ${APIKey}` },
-        });
+    		const response = await fetch("https://api.example.com/data", {
+    			headers: { Authorization: `Bearer ${apiKey}` },
+    		});
     
-        if (!response.ok) {
-          return new Response("Failed to fetch data", { status: response.status });
-        }
+    		if (!response.ok) {
+    			return new Response("Failed to fetch data", {
+    				status: response.status,
+    			});
+    		}
     
-        const data = await response.json();
-        return new Response(JSON.stringify(data), {
-          headers: { "Content-Type": "application/json" },
-        });
-      },
+    		const data = await response.json();
+    		return new Response(JSON.stringify(data), {
+    			headers: { "Content-Type": "application/json" },
+    		});
+    	},
     };
+
+src/index.tsts
+    
+    
+    interface Env {
+    	MY_SECRET: SecretsStoreSecret;
+    }
+    
+    export default {
+    	async fetch(request, env): Promise<Response> {
+    		const apiKey = await env.MY_SECRET.get();
+    
+    		const response = await fetch("https://api.example.com/data", {
+    			headers: { Authorization: `Bearer ${apiKey}` },
+    		});
+    
+    		if (!response.ok) {
+    			return new Response("Failed to fetch data", {
+    				status: response.status,
+    			});
+    		}
+    
+    		const data = await response.json();
+    		return new Response(JSON.stringify(data), {
+    			headers: { "Content-Type": "application/json" },
+    		});
+    	},
+    } satisfies ExportedHandler<Env>;
+
+Deploy your Worker to use the production secret:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf deploy
+
+Wrangler
+
+npmyarnpnpm
+    
+    
+    npx wrangler deploy
+    
+    
+    yarn wrangler deploy
+    
+    
+    pnpm wrangler deploy
 
 [PreviousHow to](https://developers.cloudflare.com/secrets-store/manage-secrets/how-to/)[NextAI Gateway ↗︎](https://developers.cloudflare.com/ai-gateway/configuration/bring-your-own-keys/)
 

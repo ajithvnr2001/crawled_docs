@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/commands/run-python-code/
 title: Run Python code \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-23T16:39:58.276701+00:00
+fetched_at: 2026-12-08T12:57:54.855742+00:00
 ---
 
 # Run Python code · Cloudflare Sandboxes docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-23T16:39:58.276701+00:00
 
 # Run Python code
 
-Last updated Oct 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/sandbox/commands/run-python-code/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesRun Python codeReturn a chartRun another languageRelated resources
 
@@ -30,7 +30,7 @@ Run Python code in a sandbox and return its output. The image sets the Python ve
 
 
 
-You must have Docker running locally when you run `wrangler deploy`. For most people, the best way to install Docker is to follow the [docs for installing Docker Desktop ↗︎](https://docs.docker.com/desktop/). Other tools like [Colima ↗︎](https://github.com/abiosoft/colima) may also work.
+You must have Docker running locally when you run `cf deploy` or `wrangler deploy`. For most people, the best way to install Docker is to follow the [docs for installing Docker Desktop ↗︎](https://docs.docker.com/desktop/). Other tools like [Colima ↗︎](https://github.com/abiosoft/colima) may also work.
 
 You can check that Docker is running properly by running the `docker info` command in your terminal. If Docker is running, the command will succeed. If Docker is not running, the `docker info` command will hang or return an error including the message "Cannot connect to the Docker daemon".
 
@@ -59,7 +59,47 @@ Dockerfiledockerfile
 
 Installing packages in the image makes them available as soon as the sandbox starts, without Internet access in the sandbox.
 
-  3. In `wrangler.jsonc`, build the `Dockerfile` as a named image in your `containers` entry, then generate types:
+  3. In your Worker configuration, build the `Dockerfile` as a named image for your container, then generate types:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+         
+         import { defineConfig, defineContainer, exports } from "cf/config";
+         import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+         
+         const myContainer = defineContainer({
+         	name: "sandbox-linux-mycontainer",
+         	schedulingPolicy: "durable-object",
+         	images: {
+         		python: {
+         			dockerfile: "./Dockerfile",
+         		},
+         	},
+         });
+         
+         export default defineConfig({
+         	worker: {
+         		name: "sandbox-linux",
+         		entrypoint,
+         		// Set this to today's date
+         		compatibilityDate: "2026-12-08",
+         		observability: {
+         			enabled: true,
+         		},
+         		exports: {
+         			MyContainer: exports.durableObject({
+         				storage: "sqlite",
+         				container: myContainer,
+         			}),
+         		},
+         	},
+         	containers: [myContainer],
+         });
+
+Wrangler
          
          {
          	"containers": [
@@ -81,6 +121,14 @@ Installing packages in the image makes them available as soon as the sandbox sta
          
          [containers.images.python]
          dockerfile = "./Dockerfile"
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf workers types
+
+Wrangler
 
 npmyarnpnpm
          
@@ -167,7 +215,7 @@ For how `timeout` stops the processes that the code starts, refer to [Stop the p
 src/index.jsjs
          
          export default {
-         	async fetch(request, env) {
+         	async fetch(request, _env, ctx) {
          		const url = new URL(request.url);
          		const match =
          			/^\/sandboxes\/([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)\/python$/.exec(
@@ -178,7 +226,7 @@ src/index.jsjs
          			return new Response("Not found", { status: 404 });
          		}
          
-         		const sandbox = env.MY_CONTAINER.getByName(match[1]);
+         		const sandbox = ctx.exports.MyContainer.getByName(match[1]);
          		return Response.json(await sandbox.runPython(await request.text()));
          	},
          };
@@ -186,7 +234,11 @@ src/index.jsjs
 src/index.tsts
          
          export default {
-         	async fetch(request: Request, env: Env): Promise<Response> {
+         	async fetch(
+         		request: Request,
+         		_env: Env,
+         		ctx: ExecutionContext,
+         	): Promise<Response> {
          		const url = new URL(request.url);
          		const match = /^\/sandboxes\/([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)\/python$/.exec(url.pathname);
          
@@ -194,7 +246,7 @@ src/index.tsts
          			return new Response("Not found", { status: 404 });
          		}
          
-         		const sandbox = env.MY_CONTAINER.getByName(match[1]);
+         		const sandbox = ctx.exports.MyContainer.getByName(match[1]);
          		return Response.json(await sandbox.runPython(await request.text()));
          	},
          } satisfies ExportedHandler<Env>;
@@ -202,6 +254,14 @@ src/index.tsts
 The code can read every file in its sandbox, so give each user their own sandbox name, and authenticate callers first. For more information, refer to [Sandbox security](https://developers.cloudflare.com/sandbox/concepts/security/#the-sandbox-name-decides-what-a-request-reaches).
 
   6. Deploy your Worker:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf deploy
+
+Wrangler
 
 npmyarnpnpm
          
@@ -211,7 +271,7 @@ npmyarnpnpm
          
          pnpm wrangler deploy
 
-  7. Run `sales.py` in a sandbox named `ada`. Replace the example hostname with the `workers.dev` URL that Wrangler prints:
+  7. Run `sales.py` in a sandbox named `ada`. Replace the example hostname with the `workers.dev` URL printed by the deploy command:
          
          curl https://<YOUR_WORKER>.<YOUR_SUBDOMAIN>.workers.dev/sandboxes/ada/python --data-binary @sales.py
          
@@ -258,7 +318,7 @@ src/index.tsts
          const chart = /^\/sandboxes\/([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)\/chart\.png$/.exec(url.pathname);
          
          if (chart) {
-         	const png = await env.MY_CONTAINER.getByName(chart[1]).readFile("chart.png");
+         	const png = await ctx.exports.MyContainer.getByName(chart[1]).readFile("chart.png");
          	return png
          		? new Response(png, { headers: { "Content-Type": "image/png" } })
          		: new Response("Not found", { status: 404 });

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/reference/worker-isolation/
 title: Worker Isolation \u00b7 Cloudflare for Platforms docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:08:08.420382+00:00
+fetched_at: 2026-12-08T12:57:43.767031+00:00
 ---
 
 # Worker Isolation · Cloudflare for Platforms docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:08:08.420382+00:00
 
 # Worker Isolation
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/reference/worker-isolation/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview Untrusted Mode (Default) Trusted Mode Maintaining cache isolation in trusted modeRelated Resources
 
@@ -55,7 +55,14 @@ Note
 
 In trusted mode, Workers can potentially access cached responses from other Workers in the namespace. Only enable this if you control all Worker code or have appropriate cache key isolation strategies.
 
-To convert a namespace from untrusted to trusted:
+To create a new dispatch namespace in trusted mode with the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/):
+    
+    
+    cf workers-for-platforms dispatch-namespaces create \
+      --name <NAMESPACE_NAME> \
+      --trusted-workers
+
+To convert an existing namespace from untrusted to trusted:
     
     
     curl -X PUT "https://api.cloudflare.com/client/v4/accounts/{account_id}/workers/dispatch/namespaces/{namespace_name}" \

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/get-started/dynamic-workers/
 title: Run JavaScript \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:15:19.527513+00:00
+fetched_at: 2026-12-08T12:57:53.439973+00:00
 ---
 
 # Run JavaScript · Cloudflare Sandboxes docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:15:19.527513+00:00
 
 # Run JavaScript
 
-Last updated Sep 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/sandbox/get-started/dynamic-workers/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesRun JavaScriptNext steps
 
@@ -33,11 +33,21 @@ You will POST JavaScript to a Worker and read `{"result":["Ada"]}`.
 
 Node.js version manager
 
-Use a Node version manager like [Volta ↗︎](https://volta.sh/) or [nvm ↗︎](https://github.com/nvm-sh/nvm) to avoid permission issues and change Node.js versions. [Wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/), discussed later in this guide, requires a Node version of `16.17.0` or later.
+Use [Vite+ (`vp env`) ↗︎](https://viteplus.dev/guide/env) to install and manage Node.js versions.
+
+For supported Node.js versions, refer to the [Wrangler system requirements](https://developers.cloudflare.com/workers/wrangler/install-and-update/#install-wrangler).
 
 ## Run JavaScript
 
   1. Create a Worker project:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf init sandbox-dynamic-worker
+
+Wrangler
 
 npmyarnpnpm
          
@@ -51,14 +61,40 @@ npmyarnpnpm
          
          cd sandbox-dynamic-worker
 
-  3. Replace `wrangler.jsonc` to add a Worker Loader binding:
+  3. Replace your Worker configuration to add a Worker Loader binding:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+         
+         import { bindings, defineConfig } from "cf/config";
+         import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+         
+         export default defineConfig({
+         	worker: {
+         		name: "sandbox-dynamic-worker",
+         		entrypoint,
+         		// Set this to today's date
+         		compatibilityDate: "2026-12-08",
+         		observability: {
+         			enabled: true,
+         		},
+         		env: {
+         			LOADER: bindings.workerLoader(),
+         		},
+         	},
+         });
+
+Wrangler
          
          {
          	"$schema": "node_modules/wrangler/config-schema.json",
          	"name": "sandbox-dynamic-worker",
          	"main": "src/index.ts",
          	// Set this to today's date
-         	"compatibility_date": "2026-10-08",
+         	"compatibility_date": "2026-12-08",
          	"observability": {
          		"enabled": true,
          	},
@@ -74,7 +110,7 @@ npmyarnpnpm
          name = "sandbox-dynamic-worker"
          main = "src/index.ts"
          # Set this to today's date
-         compatibility_date = "2026-10-08"
+         compatibility_date = "2026-12-08"
          upload_source_maps = true
          
          [observability]
@@ -84,6 +120,14 @@ npmyarnpnpm
          binding = "LOADER"
 
   4. Generate types for the binding:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf workers types
+
+Wrangler
 
 npmyarnpnpm
          
@@ -102,7 +146,7 @@ src/index.jsjs
          		const { code } = await request.json();
          
          		const sandbox = env.LOADER.load({
-         			compatibilityDate: "2026-10-08",
+         			compatibilityDate: "2026-12-08",
          			mainModule: "code.js",
          			modules: {
          				"code.js": `
@@ -139,7 +183,7 @@ src/index.tsts
          		const { code } = (await request.json()) as { code: string };
          
          		const sandbox = env.LOADER.load({
-         			compatibilityDate: "2026-10-08",
+         			compatibilityDate: "2026-12-08",
          			mainModule: "code.js",
          			modules: {
          				"code.js": `
@@ -167,7 +211,15 @@ src/index.tsts
 
 `code` is the body of `evaluate()`, so it needs a `return` statement. Code that waits without using CPU can still hold the request open, so add a timeout before you run code from other people. For an example, refer to [Build an AI code interpreter](https://developers.cloudflare.com/sandbox/get-started/build-an-ai-code-interpreter/).
 
-  6. Run `wrangler dev`:
+  6. Start a local development server:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf dev
+
+Wrangler
 
 npmyarnpnpm
          
@@ -177,7 +229,19 @@ npmyarnpnpm
          
          pnpm wrangler dev
 
-  7. POST JavaScript to the URL Wrangler prints. The default is `http://localhost:8787`:
+  7. The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+POST JavaScript to the URL `cf dev` prints. The default is `http://localhost:5173`:
+         
+         curl http://localhost:5173 --request POST --json '{
+           "code": "const users = [{ name: \"Ada\", role: \"admin\" }, { name: \"Grace\", role: \"user\" }]; return users.filter((u) => u.role === \"admin\").map((u) => u.name);"
+         }'
+
+Wrangler
+
+POST JavaScript to the URL Wrangler prints. The default is `http://localhost:8787`:
          
          curl http://localhost:8787 --request POST --json '{
            "code": "const users = [{ name: \"Ada\", role: \"admin\" }, { name: \"Grace\", role: \"user\" }]; return users.filter((u) => u.role === \"admin\").map((u) => u.name);"

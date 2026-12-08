@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/r2/buckets/storage-classes/
 title: Storage classes \u00b7 Cloudflare R2 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:44.468951+00:00
+fetched_at: 2026-12-08T12:58:04.043892+00:00
 ---
 
 # Storage classes · Cloudflare R2 docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:12:44.468951+00:00
 
 # Storage classes
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/r2/buckets/storage-classes/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAvailable storage classes Standard storage Infrequent Access storageSet default storage class for bucketsSet storage class for objects Specify storage class during object upload Use object lifecycle rules to transition objects to Infrequent Access storageChange storage class for objects
 
@@ -73,7 +73,10 @@ For objects stored in Infrequent Access storage, you will be charged for the obj
 
 ## Set default storage class for buckets
 
-By setting the default storage class for a bucket, all objects uploaded into the bucket will automatically be assigned the selected storage class unless otherwise specified. Default storage class can be changed after bucket creation in the Dashboard.
+By setting the default storage class for a bucket, all objects uploaded into the bucket will automatically be assigned the selected storage class unless otherwise specified. You can change the default storage class after bucket creation in the dashboard or with the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/r2/reference/cli-commands/#cf-r2-buckets-edit):
+    
+    
+    cf r2 buckets edit <BUCKET_NAME> --cf-r2-storage-class InfrequentAccess
 
 To learn more about creating R2 buckets, refer to [Create new buckets](https://developers.cloudflare.com/r2/buckets/create-buckets/).
 

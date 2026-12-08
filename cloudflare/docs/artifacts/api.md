@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/artifacts/api/
 title: API \u00b7 Cloudflare Artifacts docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:19.870277+00:00
+fetched_at: 2026-12-08T12:58:02.148385+00:00
 ---
 
 # API · Cloudflare Artifacts docs
@@ -11,20 +11,21 @@ fetched_at: 2026-10-08T07:05:19.870277+00:00
 
   1. [Home](https://developers.cloudflare.com/)
   2. /[Artifacts](https://developers.cloudflare.com/artifacts/)
-  3. /Api
+  3. /[Artifacts](https://developers.cloudflare.com/artifacts/)
+  4. /API
 
 
 
 # API
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/artifacts/api/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-Use the Artifacts API reference to understand the interfaces exposed across Workers, HTTP, and Git-compatible workflows.
+Use the Artifacts API reference to understand the interfaces exposed across Workers, CLI commands, HTTP, and Git-compatible workflows.
 
   * [Workers binding](https://developers.cloudflare.com/artifacts/api/workers-binding/)
   * [REST API](https://developers.cloudflare.com/artifacts/api/rest-api/)
+  * [CLI commands](https://developers.cloudflare.com/artifacts/api/cli-commands/)
   * [Git protocol](https://developers.cloudflare.com/artifacts/api/git-protocol/)
-  * [Wrangler commands](https://developers.cloudflare.com/artifacts/api/wrangler/)
   * [Errors](https://developers.cloudflare.com/artifacts/api/errors/)
 
 

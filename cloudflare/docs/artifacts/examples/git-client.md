@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/artifacts/examples/git-client/
 title: Git client \u00b7 Cloudflare Artifacts docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:20.913863+00:00
+fetched_at: 2026-12-08T12:58:01.624137+00:00
 ---
 
 # Git client · Cloudflare Artifacts docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:05:20.913863+00:00
 
 # Git client
 
-Last updated May 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/artifacts/examples/git-client/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewFetch the remote and clone the repo Authentication
 
@@ -26,20 +26,37 @@ You can use a standard Git client to interact with Artifacts repos. This example
 
 To do this, you need to:
 
-  * Fetch the repo's remote URL from the REST API
+  * Fetch the repo's remote URL from the [CLI](https://developers.cloudflare.com/artifacts/api/cli-commands/) or [REST API](https://developers.cloudflare.com/artifacts/api/rest-api/)
   * Mint a short-lived token scoped to that repo
 
 
 
 Once you have the remote URL and token, you can use them to run Git commands against the repo.
 
-This example assumes the repo already exists and that you have a [Cloudflare API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) with **Artifacts** > **Edit**.
-
 ## Fetch the remote and clone the repo
 
-Replace the placeholder values with your account ID, API token, and repo name. The script fetches the repo's remote URL from the API, mints a read-only token that expires in one hour, and clones the repo to a local directory.
+The following example uses `jq` to extract fields from the JSON responses, fetches the repo's remote URL, mints a read-only token that expires in one hour, and clones the repo to a local directory.
 
-The example below uses `jq` to extract fields from the JSON responses.
+Sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` with **Artifacts** > **Edit** permission. This example assumes the repo already exists.
+    
+    
+    export ARTIFACTS_NAMESPACE="default"
+    export ARTIFACTS_REPO="starter-repo"
+    
+    # Fetch the repo's remote URL
+    ARTIFACTS_REMOTE=$(cf artifacts namespaces repos get "$ARTIFACTS_REPO" \
+      --namespace "$ARTIFACTS_NAMESPACE" | jq -r '.remote')
+    
+    # Mint a short-lived read token
+    ARTIFACTS_TOKEN=$(cf artifacts namespaces tokens create "$ARTIFACTS_NAMESPACE" \
+      --repo "$ARTIFACTS_REPO" \
+      --scope read \
+      --ttl 3600 | jq -r '.plaintext')
+    
+    # Clone the repo
+    git -c http.extraHeader="Authorization: Bearer $ARTIFACTS_TOKEN" clone "$ARTIFACTS_REMOTE" artifacts-clone
+
+This example assumes the repo already exists and that you have a [Cloudflare API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) with **Artifacts** > **Edit**. Replace the placeholder values with your account ID, API token, and repo name.
     
     
     # Set your account details

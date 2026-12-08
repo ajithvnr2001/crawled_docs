@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/resolver-endpoints/
 title: Resolver endpoints \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-17T10:23:34.637500+00:00
+fetched_at: 2026-12-08T12:58:07.294138+00:00
 ---
 
 # Resolver endpoints · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-17T10:23:34.637500+00:00
 
 # Resolver endpoints
 
-Last updated Nov 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAdd a DNS locationDNS endpoints IPv4 and IPv6 DNS DNS over TLS (DoT) DNS over HTTPS (DoH)DNS64Secure DNS locationsLimitations Captive portals Third-party filtering
 
@@ -44,10 +44,39 @@ To add a DNS location to Gateway:
      * **DoH endpoint filtering & authentication** lets you restrict DNS resolution to only valid identities or user tokens in addition to IPv4/IPv6 addresses.
   8. Select **Continue**.
   9. Review the settings for your DNS location, then choose **Done**.
-
-
   10. Change the DNS resolvers on your router, browser, or OS by following the setup instructions in the UI.
   11. Select **Go to DNS Location**. Your location will appear in your list of locations.
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+  1. Create the DNS location with [`cf zero-trust gateway locations create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-locations-create):
+         
+         cf zero-trust gateway locations create \
+           --name "Office network" \
+           --endpoints-ipv4-enabled true \
+           --networks '[{"network": "<PUBLIC_IPV4_ADDRESS>/32"}]' \
+           --endpoints-ipv6-enabled true \
+           --endpoints-doh-enabled true \
+           --endpoints-dot-enabled true \
+           --ecs-support true
+
+     * `--endpoints-ipv4-enabled`, `--endpoints-ipv6-enabled`, `--endpoints-doh-enabled`, and `--endpoints-dot-enabled`: The [DNS endpoints](https://developers.cloudflare.com/cloudflare-one/traffic-controls/resolver-endpoints/#dns-endpoints) that resolve your organization's DNS queries.
+     * `--networks`: The source IPv4 addresses of the network. Required for the IPv4 endpoint unless you use a [dedicated DNS resolver IP](https://developers.cloudflare.com/cloudflare-one/traffic-controls/resolver-endpoints/dns-resolver-ips/#dns-resolver-ip).
+     * `--endpoints-doh-networks`, `--endpoints-dot-networks`, and `--endpoints-ipv6-networks`: (Optional) Source IP filtering for each endpoint, as a JSON array, for example `'[{"network": "2001:db8::/32"}]'`.
+     * `--endpoints-doh-require-token`: (Optional) Requires a valid user identity or token for DNS over HTTPS queries.
+     * `--ecs-support`: The **Enable EDNS client subnet** setting.
+     * `--client-default`: The **Set as Default DNS Location** setting.
+     * `--dns64-enabled`: The **Enable DNS64** setting.
+  2. Change the DNS resolvers on your router, browser, or OS. The output of the previous command includes the values to use:
+
+     * `ipv4_destination` and `ipv4_destination_backup`: The IPv4 DNS resolver addresses.
+     * `ip`: The IPv6 DNS resolver address.
+     * `doh_subdomain`: The unique subdomain of your DNS over HTTPS and DNS over TLS hostnames, `<DOH_SUBDOMAIN>.cloudflare-gateway.com`.
+
+To get these values later, run `cf zero-trust gateway locations list`.
+
 
 
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/d1/tutorials/build-a-comments-api/
 title: Build a Comments API \u00b7 Cloudflare D1 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-23T10:29:12.465974+00:00
+fetched_at: 2026-12-08T12:57:58.204331+00:00
 ---
 
 # Build a Comments API · Cloudflare D1 docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-23T10:29:12.465974+00:00
 
 # Build a Comments API
 
-Last updated Nov 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Create a new Worker project2\. Install Hono3\. Create a database4\. Create a schema and seed the database5\. Initialize the Hono application6\. Query comments7\. Insert comments8\. (Optional) Add CORS support9\. Deploy your applicationFull exampleNext steps
 
@@ -38,6 +38,23 @@ Use [Vite+ (`vp env`) ↗︎](https://viteplus.dev/guide/env) to install and man
 For supported Node.js versions, refer to the [Wrangler system requirements](https://developers.cloudflare.com/workers/wrangler/install-and-update/#install-wrangler).
 
 ## 1\. Create a new Worker project
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+  1. Create a new project named `d1-comments-api` by running:
+         
+         cf init d1-comments-api
+
+  2. Move into the project directory:
+         
+         cd d1-comments-api
+
+
+
+
+Wrangler
 
   1. Create a new project named `d1-comments-api` by running:
 
@@ -84,6 +101,44 @@ npmyarnpnpmbun
 
 ## 3\. Create a database
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+  1. Create a new D1 database with `cf`:
+         
+         cf d1 create --name d1-comments-api
+
+Copy the `uuid` returned in the JSON output.
+
+  2. Add the `DB` binding to `cloudflare.config.ts` using `bindings.d1()`:
+
+cloudflare.config.tsts
+         
+         import { bindings, defineConfig } from "cf/config";
+         import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+         
+         export default defineConfig({
+         	worker: {
+         		name: "d1-comments-api",
+         		entrypoint,
+         		compatibilityDate: "<COMPATIBILITY_DATE>",
+         		env: {
+         			DB: bindings.d1({
+         				id: "<YOUR_DATABASE_ID>",
+         				name: "d1-comments-api",
+         			}),
+         		},
+         	},
+         });
+
+Replace `<YOUR_DATABASE_ID>` with the `uuid` returned by `cf d1 create`.
+
+
+
+
+Wrangler
+
   1. Create a new D1 database with Wrangler:
          
          npx wrangler@latest d1 create d1-comments-api
@@ -98,7 +153,7 @@ Confirm that your Wrangler configuration file contains the `d1_databases` bindin
            "main": "src/index.ts",
            "upload_source_maps": true,
            // Set this to today's date
-           "compatibility_date": "2026-11-22",
+           "compatibility_date": "2026-12-08",
            "d1_databases": [
              {
                "binding": "DB",
@@ -112,7 +167,7 @@ Confirm that your Wrangler configuration file contains the `d1_databases` bindin
          main = "src/index.ts"
          upload_source_maps = true
          # Set this to today's date
-         compatibility_date = "2026-11-22"
+         compatibility_date = "2026-12-08"
          
          [[d1_databases]]
          binding = "DB" # available in your Worker on env.DB
@@ -128,25 +183,49 @@ Replace `<YOUR_DATABASE_ID>` with the ID output by the `wrangler d1 create` comm
 
 ## 4\. Create a schema and seed the database
 
-  1. Create a `schemas/schema.sql` file with the following contents:
-         
-         DROP TABLE IF EXISTS comments;
-         CREATE TABLE IF NOT EXISTS comments (
-           id INTEGER PRIMARY KEY AUTOINCREMENT,
-           author TEXT NOT NULL,
-           body TEXT NOT NULL,
-           post_slug TEXT NOT NULL
-         );
-         CREATE INDEX idx_comments_post_slug ON comments (post_slug);
-         
-         -- Optionally, uncomment the below query to insert seed data
-         -- INSERT INTO comments (author, body, post_slug) VALUES ('Kristian', 'Great post!', 'hello-world');
+Create a `schemas/schema.sql` file with the following contents:
 
-  2. Run the schema against your local database first:
+schemas/schema.sqlsql
+    
+    
+    DROP TABLE IF EXISTS comments;
+    CREATE TABLE IF NOT EXISTS comments (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      author TEXT NOT NULL,
+      body TEXT NOT NULL,
+      post_slug TEXT NOT NULL
+    );
+    CREATE INDEX idx_comments_post_slug ON comments (post_slug);
+    
+    -- Optionally, uncomment the below query to insert seed data
+    -- INSERT INTO comments (author, body, post_slug) VALUES ('Kristian', 'Great post!', 'hello-world');
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+  1. Run the schema against your local database first (`cf d1` targets remote by default, so pass `--local` with `cf d1 raw`):
+         
+         cf d1 raw <YOUR_DATABASE_ID> --sql @schemas/schema.sql --local
+
+  2. Verify the table was created locally:
+         
+         cf d1 raw <YOUR_DATABASE_ID> --sql "SELECT name FROM sqlite_schema WHERE type = 'table'" --local
+
+  3. Once you are satisfied with the schema, apply it to your remote (production) database:
+         
+         cf d1 query <YOUR_DATABASE_ID> --sql @schemas/schema.sql
+
+
+
+
+Wrangler
+
+  1. Run the schema against your local database first:
          
          npx wrangler d1 execute d1-comments-api --local --file schemas/schema.sql
 
-  3. Verify the table was created locally:
+  2. Verify the table was created locally:
          
          npx wrangler d1 execute d1-comments-api --local --command "SELECT name FROM sqlite_schema WHERE type = 'table'"
          
@@ -156,7 +235,7 @@ Replace `<YOUR_DATABASE_ID>` with the ID output by the `wrangler d1 create` comm
          │ comments │
          └──────────┘
 
-  4. Once you are satisfied with the schema, apply it to your remote (production) database:
+  3. Once you are satisfied with the schema, apply it to your remote (production) database:
          
          npx wrangler d1 execute d1-comments-api --remote --file schemas/schema.sql
 
@@ -312,6 +391,23 @@ When you make requests to `/api/*`, Hono will automatically generate and add COR
 
 ## 9\. Deploy your application
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+  1. Verify you are signed in to your Cloudflare account (or run `cf auth login` if you have not signed in yet):
+         
+         cf auth whoami
+
+  2. Deploy your Worker:
+         
+         cf deploy
+
+
+
+
+Wrangler
+
   1. Log in to your Cloudflare account (if you have not already):
          
          npx wrangler whoami
@@ -322,28 +418,32 @@ If you are not logged in, Wrangler will prompt you to log in.
          
          npx wrangler deploy
 
-  3. Test the API by inserting and then retrieving a comment:
-         
-         # Replace <YOUR_SUBDOMAIN> with your workers.dev subdomain
-         curl -X POST https://d1-comments-api.<YOUR_SUBDOMAIN>.workers.dev/api/posts/hello-world/comments \
-           -H "Content-Type: application/json" \
-           -d '{"author": "Kristian", "body": "Great post!"}'
-         
-         Created
-         
-         curl https://d1-comments-api.<YOUR_SUBDOMAIN>.workers.dev/api/posts/hello-world/comments
-         
-         [
-           {
-             "id": 1,
-             "author": "Kristian",
-             "body": "Great post!",
-             "post_slug": "hello-world"
-           }
-         ]
 
 
 
+Test the deployed API by inserting and then retrieving a comment:
+    
+    
+    # Replace <YOUR_SUBDOMAIN> with your workers.dev subdomain
+    curl -X POST https://d1-comments-api.<YOUR_SUBDOMAIN>.workers.dev/api/posts/hello-world/comments \
+      -H "Content-Type: application/json" \
+      -d '{"author": "Kristian", "body": "Great post!"}'
+    
+    
+    Created
+    
+    
+    curl https://d1-comments-api.<YOUR_SUBDOMAIN>.workers.dev/api/posts/hello-world/comments
+    
+    
+    [
+      {
+        "id": 1,
+        "author": "Kristian",
+        "body": "Great post!",
+        "post_slug": "hello-world"
+      }
+    ]
 
 ## Full example
 

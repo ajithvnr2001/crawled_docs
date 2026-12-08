@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/settings/
 title: Device client settings \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:29.119871+00:00
+fetched_at: 2026-12-08T12:58:21.220552+00:00
 ---
 
 # Device client settings · Cloudflare One docs
@@ -22,7 +22,7 @@ Team and resources[Devices](https://developers.cloudflare.com/cloudflare-one/tea
 
 # Device client settings
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewGlobal device client settings Allow admin override codes Install CA to system certificate store Assign a unique IP address to each device Allow all Cloudflare One traffic to reach enrolled devicesGlobal disconnection settings Disconnect the Cloudflare One Client on all devices Manage device connection using an external signal Manage device connection using a local fileDevice profile settings Captive portal detection Mode switch Device tunnel protocol Lock device client switch Allow device to leave organization Device Management Protection  Allow updates Auto connect Support URL Service mode Local Domain Fallback Split Tunnels Directly route Microsoft 365 traffic Allow users to enable local network exclusion Client interface IP DNS registration SCCM VPN boundary support NetBIOS over TCPIP VNET availability  DNS search suffixes 
 
@@ -79,6 +79,23 @@ To retrieve the one-time code for a user:
   4. Scroll down to **User details** and select the user's name.
   5. Copy the 7-digit **Override code** shown in the side panel.
   6. Share this code with the user for them to enter on their device.
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Read** permission.
+
+  1. In the dashboard, enable **Allow admin override codes**.
+
+  2. Find the device registration for the user and device:
+         
+         cf zero-trust devices registrations list --search user@example.com
+
+  3. Get the override code for the registration with [`cf zero-trust devices registrations override-codes get`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cli-commands/#cf-zero-trust-devices-registrations-override-codes-get):
+         
+         cf zero-trust devices registrations override-codes get <REGISTRATION_ID>
+
+  4. Copy the 7-digit override code from the output and share it with the user for them to enter on their device.
+
 
 
 
@@ -188,6 +205,8 @@ Requires the [Super Administrator](https://developers.cloudflare.com/cloudflare-
 **Disconnect the Cloudflare One Client on all devices** allows administrators to fail open the Cloudflare One Client in case of an incident occurring in your environment, independent from incidents or outages affecting Cloudflare's services. When you turn on **Disconnect the Cloudflare One Client on all devices** , Cloudflare will disconnect all Windows, macOS, and Linux Cloudflare One Clients that are connected to your Zero Trust organization. This includes end user devices and [Cloudflare Mesh](https://developers.cloudflare.com/mesh/) nodes. End users will receive a notification on their device and the Cloudflare One Client will display [`Admin directed disconnect`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/troubleshooting/client-errors/#admin-directed-disconnect).
 
 To resume normal operations, turn off **Disconnect the Cloudflare One Client on all devices**. The Cloudflare One Client will automatically reconnect.
+
+You can also turn this setting on or off with the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/). Run [`cf zero-trust devices emergency-disconnect set`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cli-commands/#cf-zero-trust-devices-emergency-disconnect-set) with `--disconnect true` to disconnect all devices or `--disconnect false` to resume normal operations, and describe the reason in `--justification`. The justification appears in your audit logs. To check the current state, run `cf zero-trust devices emergency-disconnect get`.
 
 For more information on how **Disconnect the Cloudflare One Client on all devices** works with other device client settings, refer to [Device client settings precedence](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/settings/emergency-disconnect/#device-client-settings-precedence).
 

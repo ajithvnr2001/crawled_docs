@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-ai/configuration/pi-ai/
 title: Pi AI \u00b7 Cloudflare Workers AI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-27T10:39:58.665501+00:00
+fetched_at: 2026-12-08T12:57:57.111313+00:00
 ---
 
 # Pi AI · Cloudflare Workers AI docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-27T10:39:58.665501+00:00
 
 # Pi AI
 
-Last updated Nov 26, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSetupGenerate textStream textSet model detailsGenerate imagesUse AI GatewayRelated resources
 
@@ -42,7 +42,31 @@ npmyarnpnpmbun
     
     bun add agents @earendil-works/pi-ai
 
-Add the `AI` binding to your Wrangler configuration:
+Add the `AI` binding to your Worker configuration file:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    worker: {
+    	name: "my-worker",
+    	entrypoint,
+    	// Set this to today's date
+    	compatibilityDate: "2026-12-08",
+    	env: {
+    		AI: bindings.ai({ dev: { remote: true } }),
+    	},
+    },
+    });
+
+Wrangler
     
     
     {

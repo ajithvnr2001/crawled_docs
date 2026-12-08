@@ -1,7 +1,7 @@
 {
   "url": "https://developers.cloudflare.com/d1/best-practices/import-export-data/",
   "file": "d1/best-practices/import-export-data.md",
-  "title": "Import and export data \u00b7 Cloudflare D1 docs",
+  "title": "Import and export data (CLI and REST API) \u00b7 Cloudflare D1 docs",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-11-21T09:24:35.865040+00:00"
+  "fetched_at": "2026-12-08T12:57:58.764546+00:00"
 }

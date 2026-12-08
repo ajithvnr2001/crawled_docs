@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/signed_authn/
 title: Signed AuthN requests (SAML) \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-11T09:00:59.301217+00:00
+fetched_at: 2026-12-08T12:58:15.475165+00:00
 ---
 
 # Signed AuthN requests (SAML) · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # Signed AuthN requests (SAML)
 
-Last updated Nov 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSet up Signed AuthN requests
 
@@ -37,14 +37,45 @@ Cloudflare Access supports this requirement in the form of Signed AuthN requests
 To set up Signed AuthN requests:
 
   1. In Cloudflare One, go to **Integrations** > **Identity providers**.
-
   2. Under **Your identity providers** , select **Add new identity provider**.
-
   3. Choose **SAML** on the next page.
-
   4. Complete the fields in the dialog, turn on **Sign SAML authentication request** , and save the identity provider.
 
-  5. Go to this URL to find the certificate:
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Write** permission.
+
+  1. Create a JSON file with the values that you obtained from your identity provider:
+
+saml-idp.jsonjson
+         
+         {
+         	"name": "Signed SAML example",
+         	"type": "saml",
+         	"config": {
+         		"sso_target_url": "https://idp.example.com/sso/saml",
+         		"issuer_url": "https://idp.example.com",
+         		"idp_public_certs": [
+         			"-----BEGIN CERTIFICATE-----\n<CERTIFICATE>\n-----END CERTIFICATE-----"
+         		],
+         		"sign_request": true
+         	}
+         }
+
+     * `sign_request`: Set to `true` to turn on **Sign SAML authentication request**.
+     * For the other fields, refer to [Generic SAML 2.0](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/generic-saml/).
+  2. Add the identity provider with [`cf zero-trust identity-providers create`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-create):
+         
+         cf zero-trust identity-providers create --body @saml-idp.json
+
+  3. Note the `id` in the output. To turn on signing for an existing SAML identity provider, save the output of `cf zero-trust identity-providers get <IDP_ID>` to a file, set `config.sign_request` to `true`, and pass the file to `cf zero-trust identity-providers update <IDP_ID> --body @<FILE>`.
+
+
+
+
+Then configure your IdP to verify the signed requests:
+
+  1. Go to this URL to find the certificate:
          
          https://<your-team-name>.cloudflareaccess.com/cdn-cgi/access/public-cert
 
@@ -60,7 +91,7 @@ Most IdP configurations require 3 components to enforce AuthN signature verifica
      * **Certificate issuer[distinguished name (DN) ↗︎](https://knowledge.digicert.com/generalinformation/INFO1745.html)**
      * **Certificate subject distinguished name**
      * **Public certificate**
-  6. Configure your IdP to verify SAML authentication request signatures using the public certificate from the previous step. The exact configuration depends on your IdP.
+  2. Configure your IdP to verify SAML authentication request signatures using the public certificate from the previous step. The exact configuration depends on your IdP.
 
 
 

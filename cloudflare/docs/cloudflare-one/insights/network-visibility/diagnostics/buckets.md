@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/insights/network-visibility/diagnostics/buckets/
 title: Buckets \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:08:53.310040+00:00
+fetched_at: 2026-12-08T12:58:23.501616+00:00
 ---
 
 # Buckets · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:08:53.310040+00:00
 
 # Buckets
 
-Last updated Apr 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/insights/network-visibility/diagnostics/buckets/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSet up a bucketValidate a bucketList configured bucketsR2 Create bucket and API token Create initial request Validate bucket ownership
 
@@ -61,6 +61,25 @@ After the initial bucket setup, you need to confirm you have access to the bucke
 
 
 The **Buckets** tab displays a list of the buckets associated with your account. Refer to the **Status** column to see the status of your bucket configuration.
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Magic Firewall Packet Captures - Write PCAPs API** permission.
+
+  1. Request an ownership challenge for the bucket. For Amazon S3, the bucket URI is in the form `s3://<bucket-name>/<directory>?region=<bucket-region>`, and for Google Cloud Storage the form is `gs://<bucket-name>/<directory>`.
+         
+         cf magic-transit pcaps ownership create --destination-conf "s3://<BUCKET_NAME>/<DIRECTORY>?region=<BUCKET_REGION>"
+
+The `filename` field in the output is the name of the ownership challenge file that Cloudflare placed in your bucket.
+
+  2. Copy the contents of the challenge file and validate the bucket:
+         
+         cf magic-transit pcaps ownership validate \
+           --destination-conf "s3://<BUCKET_NAME>/<DIRECTORY>?region=<BUCKET_REGION>" \
+           --ownership-challenge "<OWNERSHIP_CHALLENGE_TEXT>"
+
+If the `status` in the output is `success`, the bucket is configured and ready to use.
+
+
+
 
 The `bucket` field should be the URI of the bucket. For Amazon S3, the `bucket` field is in the form `s3://<bucket-name>/<directory>?region=<bucket-region>`, and for Google Cloud Storage the form is `gs://<bucket-name>/<directory>`.
 
@@ -145,6 +164,9 @@ View a list of all buckets configured on your account.
 
 
 The list of buckets associated with your account displays.
+    
+    
+    cf magic-transit pcaps ownership get
 
 Bucket list request examplebash
     

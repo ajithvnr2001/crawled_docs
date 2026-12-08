@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/hyperdrive/examples/connect-to-postgres/
 title: Connect to PostgreSQL \u00b7 Cloudflare Hyperdrive docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-24T07:00:53.924159+00:00
+fetched_at: 2026-12-08T12:57:47.418875+00:00
 ---
 
 # Connect to PostgreSQL · Cloudflare Hyperdrive docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-24T07:00:53.924159+00:00
 
 # Connect to PostgreSQL
 
-Last updated Oct 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCreate a HyperdriveSupported drivers Database drivers and Node.js compatibilityDriver examples node-postgres / pg Postgres.jsIdentify connections from HyperdriveNext steps
 
@@ -30,15 +30,59 @@ Note
 
 New to Hyperdrive? Refer to the [Get started guide](https://developers.cloudflare.com/hyperdrive/get-started/) to learn how to set up your first Hyperdrive.
 
-To create a Hyperdrive that connects to an existing PostgreSQL database, use the [wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/) CLI or the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/?to=/:account/workers/hyperdrive).
+To create a Hyperdrive that connects to an existing PostgreSQL database, use the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/), [Wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/), or the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/?to=/:account/workers/hyperdrive).
 
-When using wrangler, replace the placeholder value provided to `--connection-string` with the connection string for your database:
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Run `cf hyperdrive create` with your database connection details:
     
     
-    # wrangler v3.11 and above required
+    cf hyperdrive create \
+      --name my-first-hyperdrive \
+      --origin-scheme postgres \
+      --origin-host database.host.example.com \
+      --origin-port 5432 \
+      --origin-database databasenamehere \
+      --origin-user user \
+      --origin-password password
+
+Wrangler
+
+Replace the placeholder value provided to `--connection-string` with the connection string for your database:
+    
+    
     npx wrangler hyperdrive create my-first-hyperdrive --connection-string="postgres://user:password@database.host.example.com:5432/databasenamehere"
 
-The command above will output the ID of your Hyperdrive, which you will need to set in the [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/) for your Workers project:
+The command outputs the `id` of your Hyperdrive configuration. Add it to your Worker configuration file:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    worker: {
+    	name: "hyperdrive-example",
+    	entrypoint,
+    	// Dates on or after 2026-08-04 enable nodejs_compat by default
+    	// Set this to today's date
+    	compatibilityDate: "2026-12-08",
+    	env: {
+    		HYPERDRIVE: bindings.hyperdrive({
+    			id: "<YOUR_HYPERDRIVE_ID>",
+    		}),
+    	},
+    },
+    });
+
+Wrangler
     
     
     {
@@ -47,11 +91,11 @@ The command above will output the ID of your Hyperdrive, which you will need to 
     		"nodejs_compat"
     	],
     	// Set this to today's date
-    	"compatibility_date": "2026-10-24",
+    	"compatibility_date": "2026-12-08",
     	"hyperdrive": [
     		{
     			"binding": "HYPERDRIVE",
-    			"id": "<your-hyperdrive-id-here>"
+    			"id": "<YOUR_HYPERDRIVE_ID>"
     		}
     	]
     }
@@ -59,11 +103,11 @@ The command above will output the ID of your Hyperdrive, which you will need to 
     
     compatibility_flags = [ "nodejs_compat" ]
     # Set this to today's date
-    compatibility_date = "2026-10-24"
+    compatibility_date = "2026-12-08"
     
     [[hyperdrive]]
     binding = "HYPERDRIVE"
-    id = "<your-hyperdrive-id-here>"
+    id = "<YOUR_HYPERDRIVE_ID>"
 
 This will allow Hyperdrive to generate a dynamic connection string within your Worker that you can pass to your existing database driver. Refer to Driver examples to learn how to set up a database driver with Hyperdrive.
 
@@ -75,7 +119,7 @@ Hyperdrive uses Workers [TCP socket support](https://developers.cloudflare.com/w
 
 Driver | Documentation | Minimum Version Required | Notes  
 ---|---|---|---  
-node-postgres - `pg` (recommended) | [node-postgres - `pg` documentation ↗︎](https://node-postgres.com/) | `pg@8.16.3` | `8.11.4` introduced a bug with URL parsing and will not work. `8.11.5` fixes this. Requires `compatibility_flags = ["nodejs_compat"]` and `compatibility_date = "2024-09-23"` \- refer to [Node.js compatibility](https://developers.cloudflare.com/workers/runtime-apis/nodejs). Requires wrangler `3.78.7` or later.  
+node-postgres - `pg` (recommended) | [node-postgres - `pg` documentation ↗︎](https://node-postgres.com/) | `pg@8.16.3` | `8.11.4` introduced a bug with URL parsing and will not work. `8.11.5` fixes this. Requires `nodejs_compat` and a compatibility date of `2024-09-23` or later — refer to [Node.js compatibility](https://developers.cloudflare.com/workers/runtime-apis/nodejs/).  
 Postgres.js | [Postgres.js documentation ↗︎](https://github.com/porsager/postgres) | `postgres@3.4.5` | Supported in both Workers & Pages.  
 Drizzle | [Drizzle documentation ↗︎](https://orm.drizzle.team/) | `0.26.2`^ |   
 Kysely | [Kysely documentation ↗︎](https://kysely.dev/) | `0.26.3`^ |   
@@ -96,6 +140,14 @@ Do not use `prepare: false` with Postgres.js
 ### Database drivers and Node.js compatibility
 
 [Node.js compatibility](https://developers.cloudflare.com/workers/runtime-apis/nodejs/) is required for database drivers, including Postgres.js, and needs to be configured for your Workers project.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Projects with a `compatibilityDate` of `2026-08-04` or later (including new projects created with `cf init`) enable `nodejs_compat` and `nodejs_compat_v2` by default. For earlier compatibility dates, add `compatibilityFlags: ["nodejs_compat"]` to `worker` in [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/).
+
+Wrangler
 
 For compatibility dates of `2026-08-04` or later, Workers and Pages projects enable both `nodejs_compat` and `nodejs_compat_v2` by default. Built-in runtime APIs and polyfills are available without additional configuration. These flags are not used for these compatibility dates. Existing projects do not need to remove them when updating their compatibility date.
 
@@ -161,7 +213,34 @@ npmyarnpnpmbun
     
     bun add -d @types/pg
 
-Add the required Node.js compatibility flags and Hyperdrive binding to your `wrangler.jsonc` file:
+Add the required Node.js compatibility flag and Hyperdrive binding to your Worker configuration file:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    worker: {
+    	name: "hyperdrive-example",
+    	entrypoint,
+    	// Dates on or after 2026-08-04 enable nodejs_compat by default
+    	// Set this to today's date
+    	compatibilityDate: "2026-12-08",
+    	env: {
+    		HYPERDRIVE: bindings.hyperdrive({
+    			id: "<YOUR_HYPERDRIVE_ID>",
+    		}),
+    	},
+    },
+    });
+
+Wrangler
     
     
     {
@@ -170,11 +249,11 @@ Add the required Node.js compatibility flags and Hyperdrive binding to your `wra
     		"nodejs_compat"
     	],
     	// Set this to today's date
-    	"compatibility_date": "2026-10-24",
+    	"compatibility_date": "2026-12-08",
     	"hyperdrive": [
     		{
     			"binding": "HYPERDRIVE",
-    			"id": "<your-hyperdrive-id-here>"
+    			"id": "<YOUR_HYPERDRIVE_ID>"
     		}
     	]
     }
@@ -182,11 +261,11 @@ Add the required Node.js compatibility flags and Hyperdrive binding to your `wra
     
     compatibility_flags = [ "nodejs_compat" ]
     # Set this to today's date
-    compatibility_date = "2026-10-24"
+    compatibility_date = "2026-12-08"
     
     [[hyperdrive]]
     binding = "HYPERDRIVE"
-    id = "<your-hyperdrive-id-here>"
+    id = "<YOUR_HYPERDRIVE_ID>"
 
 Create a new `Client` instance and pass the Hyperdrive `connectionString`:
     
@@ -247,7 +326,34 @@ Note
 
 The minimum version of `postgres-js` required for Hyperdrive is `3.4.5`.
 
-Add the required Node.js compatibility flags and Hyperdrive binding to your `wrangler.jsonc` file:
+Add the required Node.js compatibility flag and Hyperdrive binding to your Worker configuration file:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    worker: {
+    	name: "hyperdrive-example",
+    	entrypoint,
+    	// Dates on or after 2026-08-04 enable nodejs_compat by default
+    	// Set this to today's date
+    	compatibilityDate: "2026-12-08",
+    	env: {
+    		HYPERDRIVE: bindings.hyperdrive({
+    			id: "<YOUR_HYPERDRIVE_ID>",
+    		}),
+    	},
+    },
+    });
+
+Wrangler
     
     
     {
@@ -256,11 +362,11 @@ Add the required Node.js compatibility flags and Hyperdrive binding to your `wra
     		"nodejs_compat"
     	],
     	// Set this to today's date
-    	"compatibility_date": "2026-10-24",
+    	"compatibility_date": "2026-12-08",
     	"hyperdrive": [
     		{
     			"binding": "HYPERDRIVE",
-    			"id": "<your-hyperdrive-id-here>"
+    			"id": "<YOUR_HYPERDRIVE_ID>"
     		}
     	]
     }
@@ -268,11 +374,11 @@ Add the required Node.js compatibility flags and Hyperdrive binding to your `wra
     
     compatibility_flags = [ "nodejs_compat" ]
     # Set this to today's date
-    compatibility_date = "2026-10-24"
+    compatibility_date = "2026-12-08"
     
     [[hyperdrive]]
     binding = "HYPERDRIVE"
-    id = "<your-hyperdrive-id-here>"
+    id = "<YOUR_HYPERDRIVE_ID>"
 
 Create a Worker that connects to your PostgreSQL database via Hyperdrive:
     

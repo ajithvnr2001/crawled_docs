@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/commands/stream-command-output/
 title: Stream command output \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-23T16:39:57.748343+00:00
+fetched_at: 2026-12-08T12:57:54.560083+00:00
 ---
 
 # Stream command output · Cloudflare Sandboxes docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-23T16:39:57.748343+00:00
 
 # Stream command output
 
-Last updated Oct 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/sandbox/commands/stream-command-output/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesStream a commandRead the stream in a browserStop a command after a time limitRelated resources
 
@@ -136,7 +136,7 @@ src/index.jsjs
          ];
          
          export default {
-         	async fetch(request, env) {
+         	async fetch(request, _env, ctx) {
          		const url = new URL(request.url);
          		const match =
          			/^\/sandboxes\/([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)\/build$/.exec(
@@ -147,7 +147,7 @@ src/index.jsjs
          			return new Response("Not found", { status: 404 });
          		}
          
-         		const sandbox = env.MY_CONTAINER.getByName(match[1]);
+         		const sandbox = ctx.exports.MyContainer.getByName(match[1]);
          		return sandbox.stream(build);
          	},
          };
@@ -161,7 +161,11 @@ src/index.tsts
          ];
          
          export default {
-         	async fetch(request: Request, env: Env): Promise<Response> {
+         	async fetch(
+         		request: Request,
+         		_env: Env,
+         		ctx: ExecutionContext,
+         	): Promise<Response> {
          		const url = new URL(request.url);
          		const match = /^\/sandboxes\/([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)\/build$/.exec(url.pathname);
          
@@ -169,7 +173,7 @@ src/index.tsts
          			return new Response("Not found", { status: 404 });
          		}
          
-         		const sandbox = env.MY_CONTAINER.getByName(match[1]);
+         		const sandbox = ctx.exports.MyContainer.getByName(match[1]);
          		return sandbox.stream(build);
          	},
          } satisfies ExportedHandler<Env>;
@@ -177,6 +181,14 @@ src/index.tsts
 The example command writes a line each second, writes a warning to standard error, and exits with code `3`. Replace it with your build or test command. The Worker chooses the command instead of reading one from the request. For more information, refer to [Sandbox security](https://developers.cloudflare.com/sandbox/concepts/security/).
 
   3. Deploy your Worker:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf deploy
+
+Wrangler
 
 npmyarnpnpm
          
@@ -186,7 +198,7 @@ npmyarnpnpm
          
          pnpm wrangler deploy
 
-  4. Stream the command in the sandbox named `ada`. Replace the example hostname with the `workers.dev` URL that Wrangler prints:
+  4. Stream the command in the sandbox named `ada`. Replace the example hostname with the `workers.dev` URL printed by the deploy command:
          
          curl https://<YOUR_WORKER>.<YOUR_SUBDOMAIN>.workers.dev/sandboxes/ada/build --no-buffer
 

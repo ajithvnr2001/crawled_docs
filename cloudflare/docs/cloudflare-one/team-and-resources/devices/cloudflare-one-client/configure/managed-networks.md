@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/managed-networks/
 title: Managed networks \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:09:55.215822+00:00
+fetched_at: 2026-12-08T12:58:21.084816+00:00
 ---
 
 # Managed networks · Cloudflare One docs
@@ -22,7 +22,7 @@ Team and resources[Devices](https://developers.cloudflare.com/cloudflare-one/tea
 
 # Managed networks
 
-Last updated May 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/managed-networks/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewRequirementsManaged network detection logic1\. Choose a TLS endpoint Create a new TLS endpoint Supported cipher suites2\. Extract the SHA-256 fingerprint3\. Add managed network to Cloudflare One4\. Configure device profile5\. Verify managed networkRelated resources
 
@@ -234,6 +234,24 @@ We recommend using the private IP of your managed network endpoint and not a hos
 
 
 
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+Add the managed network with [`cf zero-trust devices networks create`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cli-commands/#cf-zero-trust-devices-networks-create):
+    
+    
+    cf zero-trust devices networks create \
+      --name "Office managed network" \
+      --type tls \
+      --network-config-tls-sockaddr 192.168.185.198:3333 \
+      --network-config-sha256 <SHA_256_FINGERPRINT>
+
+  * `--network-config-tls-sockaddr`: The private IP address and port of your TLS endpoint, in `host:port` format.
+  * `--network-config-sha256`: (Optional) The SHA-256 fingerprint of the TLS certificate. Only needed for self-signed certificates.
+
+
+
+Note the `name` of the network to use in a device profile. `cf zero-trust devices networks update` replaces the whole managed network, so pass `--name`, `--type`, and all `--network-config-*` values when you make changes. If you omit `--network-config-sha256`, the fingerprint is removed.
 
   1. Add the following permission to your [`cloudflare_api_token` ↗︎](https://registry.terraform.io/providers/cloudflare/cloudflare/latest/docs/resources/api_token):
 

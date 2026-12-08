@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/http3/
 title: HTTP/3 inspection \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:38.391110+00:00
+fetched_at: 2026-12-08T12:58:07.899473+00:00
 ---
 
 # HTTP/3 inspection · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-05T10:23:38.391110+00:00
 
 # HTTP/3 inspection
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewTurn on HTTP/3 inspection Application limitationsExempt HTTP/3 traffic from inspectionForce HTTP/2 traffic
 
@@ -40,6 +40,21 @@ To turn on the Gateway proxy for UDP and TLS decryption:
   2. In **Proxy and inspection** , turn on **Allow Secure Web Gateway to proxy traffic**.
   3. Select **TCP** and **UDP**.
   4. Turn on **TLS decryption**.
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+  1. Turn on the Gateway proxy for TCP and UDP with [`cf zero-trust devices settings update`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cli-commands/#cf-zero-trust-devices-settings-update):
+         
+         cf zero-trust devices settings update \
+           --gateway-proxy-enabled true \
+           --gateway-udp-proxy-enabled true
+
+  2. Turn on TLS decryption with [`cf zero-trust gateway configurations edit`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-configurations-edit):
+         
+         cf zero-trust gateway configurations edit --settings-tls-decrypt-enabled true
+
 
 
 

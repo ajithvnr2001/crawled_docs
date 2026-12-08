@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/idp-federation/
 title: IdP federation \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:09:04.152375+00:00
+fetched_at: 2026-12-08T12:58:17.002042+00:00
 ---
 
 # IdP federation · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # IdP federation
 
-Last updated Jul 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/idp-federation/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow it worksPrerequisitesShare an IdPStop Sharing an IdPLimitations
 
@@ -62,6 +62,32 @@ The dashboard combines grant creation and sharing into a single flow. If a feder
 
 
 The IdP is shared to the selected accounts automatically. Each recipient account receives a read-only IdP connection that points to the bridge in the source account.
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Write** permission. Sharing the grant also requires permission to create resource shares in your Cloudflare Organization.
+
+  1. Find the ID of the IdP you want to share:
+         
+         cf zero-trust identity-providers list
+
+  2. Create a federation grant with [`cf zero-trust identity-providers federation-grants create`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-federation-grants-create):
+         
+         cf zero-trust identity-providers federation-grants create --idp-id <IDP_ID>
+
+Note the grant `id` in the output. To list the federation grants in your account, run `cf zero-trust identity-providers federation-grants list`.
+
+  3. Share the grant with `cf resource-sharing create`. To share the grant with one or more specific accounts, add one `recipient_account_id` entry per account to `--recipients`:
+         
+         cf resource-sharing create \
+           --name "Identity provider: OpenID Connect" \
+           --recipients '[{"recipient_account_id": "<RECIPIENT_ACCOUNT_ID>"}]' \
+           --resources '[{"resource_account_id": "<SOURCE_ACCOUNT_ID>", "resource_id": "<GRANT_ID>", "resource_type": "idp-federation-grant", "meta": {}}]'
+
+To share the grant with every account in your Organization, pass `--recipients '[{"organization_id": "<ORGANIZATION_ID>"}]'` instead.
+
+
+
+
+Each recipient account is automatically provisioned with a read-only IdP connection that points to the bridge.
 
 Sharing an IdP via the API is a two-step process: create a federation grant, then share it with specific accounts or your entire organization.
 
@@ -158,6 +184,22 @@ The dashboard handles both grant and share deletion in a single flow.
 
 
 
+  1. Delete the federation grant with [`cf zero-trust identity-providers federation-grants delete`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-federation-grants-delete). Deleting the grant stops the sharing and removes the read-only IdP from recipient accounts.
+         
+         cf zero-trust identity-providers federation-grants delete <GRANT_ID>
+
+To find the grant ID, run `cf zero-trust identity-providers federation-grants list`.
+
+  2. (Optional) Find and delete the share record:
+         
+         cf resource-sharing list --kind sent --resource-types idp-federation-grant
+         cf resource-sharing delete <SHARE_ID>
+
+
+
+
+Both `delete` commands ask you to confirm. Add `-f` to skip the prompt.
+
 Unfederating an IdP via the API is a two-step process. Deleting the grant stops the sharing and removes the read-only IdP from recipient accounts. You can optionally clean up the share record afterward.
 
 #### 1\. Delete the federation grant
@@ -181,7 +223,7 @@ Unfederating an IdP via the API is a two-step process. Deleting the grant stops 
 
 
 
-[PreviousGeneric SAML 2.0](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/generic-saml/)[NextActive Directory (SAML)](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/adfs/)
+[PreviousGeneric SAML 2.0](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/generic-saml/)[NextIdentity provider CLI commands](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/)
 
 Was this helpful?
 

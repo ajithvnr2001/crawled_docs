@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/d1/tutorials/using-read-replication-for-e-com/
 title: Using D1 Read Replication for your e-commerce website \u00b7 Cloudflare D1 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:10:41.307902+00:00
+fetched_at: 2026-12-08T12:57:57.741205+00:00
 ---
 
 # Using D1 Read Replication for your e-commerce website · Cloudflare D1 docs
@@ -12,13 +12,13 @@ fetched_at: 2026-10-08T07:10:41.307902+00:00
   1. [Home](https://developers.cloudflare.com/)
   2. /[D1](https://developers.cloudflare.com/d1/)
   3. /[Tutorials](https://developers.cloudflare.com/d1/tutorials/)
-  4. /Using Read Replication For E Com
+  4. /Using D1 Read Replication for your e-commerce website
 
 
 
 # Using D1 Read Replication for your e-commerce website
 
-Last updated Aug 25, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/d1/tutorials/using-read-replication-for-e-com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewQuick startPrerequisitesStep 1: Create a Workers projectStep 2: Update the frontendStep 3: Create a D1 database and enable read replicationStep 4: Create the API routesStep 5: Create local D1 database schemaStep 6: Add retry logicStep 7: Update the API routes 1\. POST /api/product 2\. GET /api/products 3\. GET /api/products/:idStep 8: Test the applicationStep 9: Deploy the applicationConclusion
 
@@ -45,9 +45,24 @@ You can then visit the deployed application.
 
 Node.js version manager
 
-Use a Node version manager like [Volta ↗︎](https://volta.sh/) or [nvm ↗︎](https://github.com/nvm-sh/nvm) to avoid permission issues and change Node.js versions. [Wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/), discussed later in this guide, requires a Node version of `16.17.0` or later.
+Use [Vite+ (`vp env`) ↗︎](https://viteplus.dev/guide/env) to install and manage Node.js versions.
+
+For supported Node.js versions, refer to the [Wrangler system requirements](https://developers.cloudflare.com/workers/wrangler/install-and-update/#install-wrangler).
 
 ## Step 1: Create a Workers project
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Create a new Workers project:
+    
+    
+    cf init fast-commerce
+
+Vite serves static files placed in the `public/` directory automatically.
+
+Wrangler
 
 Create a new Workers project by running the following command:
 
@@ -68,11 +83,15 @@ For setup, select the following options:
   * For _Which template would you like to use?_ , choose `SSR / full-stack app`.
   * For _Which language do you want to use?_ , choose `TypeScript`.
   * For _Do you want to use git for version control?_ , choose `Yes`.
+  * For _Do you want to add an AGENTS.md file to help AI coding tools understand Cloudflare APIs?_ , choose `Yes`.
   * For _Do you want to deploy your application?_ , choose `No` (we will be making some changes before deploying).
 
 
 
-For creating the API routes, you will use [Hono ↗︎](https://hono.dev/). You need to install Hono by running the following command:
+Navigate to the newly created Worker project folder and install [Hono ↗︎](https://hono.dev/) for creating the API routes:
+    
+    
+    cd fast-commerce
 
 npmyarnpnpmbun
     
@@ -90,14 +109,7 @@ npmyarnpnpmbun
 
 ## Step 2: Update the frontend
 
-The above step creates a new Workers project with a default frontend and installs Hono. You will update the frontend to list the products. You will also add a new page to the frontend to display a single product.
-
-Navigate to the newly created Worker project folder.
-    
-    
-    cd fast-commerce
-
-Update the `public/index.html` file to list the products. Use the below code as a reference.
+Create or update the `public/index.html` file to list the products. Use the below code as a reference.
 
 public/index.html
     
@@ -501,12 +513,50 @@ You now have a frontend that lists products and displays a single product. Howev
 
 ## Step 3: Create a D1 database and enable read replication
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Create a new D1 database with read replication enabled:
+    
+    
+    cf d1 create --name fast-commerce --read-replication-mode auto
+
+Copy the `uuid` returned in the JSON output and add the `DB` binding in `cloudflare.config.ts`:
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    	worker: {
+    		name: "fast-commerce",
+    		entrypoint,
+    		compatibilityDate: "<COMPATIBILITY_DATE>",
+    		env: {
+    			DB: bindings.d1({
+    				id: "<YOUR_DATABASE_ID>",
+    				name: "fast-commerce",
+    			}),
+    		},
+    	},
+    });
+
+Regenerate TypeScript binding types (`.cloudflare/types/index.d.ts`):
+    
+    
+    cf workers types
+
+Wrangler
+
 Create a new D1 database by running the following command:
     
     
     npx wrangler d1 create fast-commerce
 
-Add the D1 bindings returned in the terminal to the `wrangler` file:
+Add the D1 bindings returned in the terminal to the Wrangler configuration file:
     
     
     {
@@ -525,12 +575,12 @@ Add the D1 bindings returned in the terminal to the `wrangler` file:
     database_name = "fast-commerce"
     database_id = "YOUR_DATABASE_ID"
 
-Run the following command to update the `Env` interface in the `worker-configuration.d.ts` file.
+Run the following command to update the `Env` interface in the `worker-configuration.d.ts` file:
     
     
     npm run cf-typegen
 
-Next, enable read replication for the D1 database. Navigate to [**Workers & Pages** > **D1** ↗︎](https://dash.cloudflare.com/?to=/:account/workers/d1), then select an existing database > **Settings** > **Enable Read Replication**.
+Next, enable read replication for the D1 database. Navigate to [**Workers & Pages** > **D1** ↗︎](https://dash.cloudflare.com/?to=/:account/workers/d1), then select your database > **Settings** > **Enable Read Replication**.
 
 ## Step 4: Create the API routes
 
@@ -572,7 +622,24 @@ However, the API routes are not connected to the D1 database yet. In the next st
 
 ## Step 5: Create local D1 database schema
 
-Create a products table in the D1 database by running the following command:
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Create the `products` table, index, and seed rows in your local D1 database using `cf d1 raw` with `--local`:
+    
+    
+    cf d1 raw <YOUR_DATABASE_ID> --sql "CREATE TABLE IF NOT EXISTS products (id INTEGER PRIMARY KEY, name TEXT NOT NULL, description TEXT, price DECIMAL(10, 2) NOT NULL, inventory INTEGER NOT NULL DEFAULT 0, category TEXT NOT NULL, created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, last_updated TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP)" --local
+    
+    
+    cf d1 raw <YOUR_DATABASE_ID> --sql "CREATE INDEX IF NOT EXISTS idx_products_id ON products (id)" --local
+    
+    
+    cf d1 raw <YOUR_DATABASE_ID> --sql "INSERT INTO products (id, name, description, price, inventory, category) VALUES (1, 'Fast Ergonomic Chair', 'A comfortable chair for your home or office', 100.00, 10, 'Furniture'), (2, 'Fast Organic Cotton T-shirt', 'A comfortable t-shirt for your home or office', 20.00, 100, 'Clothing'), (3, 'Fast Wooden Desk', 'A wooden desk for your home or office', 150.00, 5, 'Furniture'), (4, 'Fast Leather Sofa', 'A leather sofa for your home or office', 300.00, 3, 'Furniture'), (5, 'Fast Organic Cotton T-shirt', 'A comfortable t-shirt for your home or office', 20.00, 100, 'Clothing')" --local
+
+Wrangler
+
+Create a products table in the local D1 database by running the following command:
     
     
     npx wrangler d1 execute fast-commerce --command "CREATE TABLE IF NOT EXISTS products (id INTEGER PRIMARY KEY, name TEXT NOT NULL, description TEXT, price DECIMAL(10, 2) NOT NULL, inventory INTEGER NOT NULL DEFAULT 0, category TEXT NOT NULL, created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, last_updated TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP)"
@@ -857,23 +924,56 @@ In the above code:
 
 ## Step 8: Test the application
 
-You have now updated the API routes to connect to the D1 database. You can now test the application by starting the development server and navigating to the frontend.
+You have now updated the API routes to connect to the D1 database. Start the local development server and navigate to the frontend:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf dev
+
+Navigate to the local URL printed in your terminal (by default `http://localhost:5173`). You should see the products listed. Select a product to view its details.
+
+Wrangler
     
     
     npm run dev
 
-Navigate to `<http://localhost:8787>[ ↗︎](http://localhost:8787). You should see the products listed. Click on a product to view the product details.
+Navigate to `http://localhost:8787`. You should see the products listed. Select a product to view the product details.
 
-To insert a new product, use the following command (while the development server is running):
+To insert a new product, run the following command while the development server is running:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    curl -X POST http://localhost:5173/api/product \
+         -H "Content-Type: application/json" \
+         -d '{"id": 6, "name": "Fast Computer", "description": "A computer for your home or office", "price": 1000.00, "inventory": 10, "category": "Electronics"}'
+
+Wrangler
     
     
     curl -X POST http://localhost:8787/api/product \
          -H "Content-Type: application/json" \
          -d '{"id": 6, "name": "Fast Computer", "description": "A computer for your home or office", "price": 1000.00, "inventory": 10, "category": "Electronics"}'
 
-Navigate to `http://localhost:8787/product-details?id=6`. You should see the new product.
+Navigate to `/product-details?id=6` on your local server. You should see the new product.
 
-Update the product using the following command, and navigate to `http://localhost:8787/product-details?id=6` again. You will see the updated product.
+Update the product using the following command, and navigate to `/product-details?id=6` again. You will see the updated product.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    curl -X POST http://localhost:5173/api/product \
+         -H "Content-Type: application/json" \
+         -d '{"id": 6, "name": "Fast Computer", "description": "A computer for your home or office", "price": 1050.00, "inventory": 10, "category": "Electronics"}'
+
+Wrangler
     
     
     curl -X POST http://localhost:8787/api/product \
@@ -884,11 +984,35 @@ Note
 
 Read replication is only used when the application has been [deployed](https://developers.cloudflare.com/d1/tutorials/using-read-replication-for-e-com/#step-9-deploy-the-application). D1 does not create read replicas when you develop locally.
 
-To test it locally, you can set `"remote" : true` in the D1 binding configuration. Refer to the [remote bindings documentation](https://developers.cloudflare.com/workers/local-development/#remote-bindings) for more information.
+To test against your remote database locally, enable remote bindings on your D1 binding (`dev: { remote: true }` in `cloudflare.config.ts` or `"remote": true` in your Wrangler configuration file). For more information, refer to [Remote bindings](https://developers.cloudflare.com/workers/local-development/#remote-bindings).
 
 ## Step 9: Deploy the application
 
-Since the database you used in the previous steps is local, you need to create the products table in the remote database. Execute the following D1 commands to create the products table in the remote database.
+Since the database you used in the previous steps is local, create the `products` table in your remote database and deploy your Worker:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Without `--local`, `cf d1 query` targets your remote D1 database by default:
+    
+    
+    cf d1 query <YOUR_DATABASE_ID> --sql "CREATE TABLE IF NOT EXISTS products (id INTEGER PRIMARY KEY, name TEXT NOT NULL, description TEXT, price DECIMAL(10, 2) NOT NULL, inventory INTEGER NOT NULL DEFAULT 0, category TEXT NOT NULL, created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, last_updated TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP)"
+    
+    
+    cf d1 query <YOUR_DATABASE_ID> --sql "CREATE INDEX IF NOT EXISTS idx_products_id ON products (id)"
+
+Optionally, insert the sample products into your remote database:
+    
+    
+    cf d1 query <YOUR_DATABASE_ID> --sql "INSERT INTO products (id, name, description, price, inventory, category) VALUES (1, 'Fast Ergonomic Chair', 'A comfortable chair for your home or office', 100.00, 10, 'Furniture'), (2, 'Fast Organic Cotton T-shirt', 'A comfortable t-shirt for your home or office', 20.00, 100, 'Clothing'), (3, 'Fast Wooden Desk', 'A wooden desk for your home or office', 150.00, 5, 'Furniture'), (4, 'Fast Leather Sofa', 'A leather sofa for your home or office', 300.00, 3, 'Furniture'), (5, 'Fast Organic Cotton T-shirt', 'A comfortable t-shirt for your home or office', 20.00, 100, 'Clothing')"
+
+Now deploy the application:
+    
+    
+    cf deploy
+
+Wrangler
     
     
     npx wrangler d1 execute fast-commerce --remote --command "CREATE TABLE IF NOT EXISTS products (id INTEGER PRIMARY KEY, name TEXT NOT NULL, description TEXT, price DECIMAL(10, 2) NOT NULL, inventory INTEGER NOT NULL DEFAULT 0, category TEXT NOT NULL, created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, last_updated TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP)"
@@ -903,7 +1027,7 @@ Optionally, you can insert the products into the remote database by running the 
     
     npx wrangler d1 execute fast-commerce --remote --command "INSERT INTO products (id, name, description, price, inventory, category) VALUES (1, 'Fast Ergonomic Chair', 'A comfortable chair for your home or office', 100.00, 10, 'Furniture'), (2, 'Fast Organic Cotton T-shirt', 'A comfortable t-shirt for your home or office', 20.00, 100, 'Clothing'), (3, 'Fast Wooden Desk', 'A wooden desk for your home or office', 150.00, 5, 'Furniture'), (4, 'Fast Leather Sofa', 'A leather sofa for your home or office', 300.00, 3, 'Furniture'), (5, 'Fast Organic Cotton T-shirt', 'A comfortable t-shirt for your home or office', 20.00, 100, 'Clothing')"
 
-Now, you can deploy the application with the following command:
+Now deploy the application:
     
     
     npm run deploy

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/images/optimization/hosted-images/serve-private-images/
 title: Serve private images \u00b7 Cloudflare Images docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:11:35.298197+00:00
+fetched_at: 2026-12-08T12:57:45.733932+00:00
 ---
 
 # Serve private images · Cloudflare Images docs
@@ -22,7 +22,7 @@ Optimization
 
 # Serve private images
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/images/optimization/hosted-images/serve-private-images/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewGenerate signed URLs from your backend
 
@@ -38,6 +38,8 @@ You can serve private images by using signed URL tokens. When an image requires 
 
 
 
+You can also list signing keys with `cf images keys list` or create one with `cf images keys create docskey` using the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/). Use a name of at most 20 characters.
+
 Note
 
 Private images do not currently support custom paths.
@@ -50,7 +52,19 @@ The Worker accepts a regular Images URL and returns a signed URL that expires af
 
 Note
 
-Never hardcode your signing key in source code. Store it as a secret using [`npx wrangler secret put`](https://developers.cloudflare.com/workers/wrangler/commands/general/#secret) and access it via the `env` parameter. For more information, refer to [Secrets](https://developers.cloudflare.com/workers/configuration/secrets/).
+Never hardcode your signing key in source code.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Declare `IMAGES_SIGNING_KEY: bindings.secret()` in [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/), upload it from an uncommitted `.env` or JSON file with `cf deploy --secrets-file <PATH>`, and access it via the `env` parameter.
+
+Wrangler
+
+Store it as a secret using [`npx wrangler secret put`](https://developers.cloudflare.com/workers/wrangler/commands/general/#secret) and access it via the `env` parameter.
+
+For more information, refer to [Secrets](https://developers.cloudflare.com/workers/configuration/secrets/).
     
     
     const EXPIRATION = 60 * 60 * 24; // 1 day
@@ -76,7 +90,7 @@ Never hardcode your signing key in source code. Store it as a secret using [`npx
     
     	// Attach the expiration value to the URL
     	const expiry = Math.floor(Date.now() / 1000) + EXPIRATION;
-    	url.searchParams.set("exp", expiry);
+    	url.searchParams.set("exp", String(expiry));
     	// `url` now looks like
     	// https://imagedelivery.net/cheeW4oKsx5ljh8e8BoL2A/bc27a117-9509-446b-8c69-c81bfeac0a01/mobile?exp=1631289275
     
@@ -94,7 +108,7 @@ Never hardcode your signing key in source code. Store it as a secret using [`npx
     	// Attach the signature to the URL
     	url.searchParams.set("sig", sig);
     
-    	return new Response(url);
+    	return new Response(url.toString());
     }
     
     export default {
@@ -105,11 +119,15 @@ Never hardcode your signing key in source code. Store it as a secret using [`npx
     				.slice(1)
     				.replace("https:/imagedelivery.net", "https://imagedelivery.net"),
     		);
-    		// IMAGES_SIGNING_KEY is set via `npx wrangler secret put IMAGES_SIGNING_KEY`
+    		// IMAGES_SIGNING_KEY is stored as a Worker secret
     		return generateSignedUrl(imageDeliveryURL, env.IMAGES_SIGNING_KEY);
     	},
     };
     
+    
+    interface Env {
+    	IMAGES_SIGNING_KEY: string;
+    }
     
     const EXPIRATION = 60 * 60 * 24; // 1 day
     
@@ -137,7 +155,7 @@ Never hardcode your signing key in source code. Store it as a secret using [`npx
     
     	// Attach the expiration value to the URL
     	const expiry = Math.floor(Date.now() / 1000) + EXPIRATION;
-    	url.searchParams.set("exp", expiry);
+    	url.searchParams.set("exp", String(expiry));
     	// `url` now looks like
     	// https://imagedelivery.net/cheeW4oKsx5ljh8e8BoL2A/bc27a117-9509-446b-8c69-c81bfeac0a01/mobile?exp=1631289275
     
@@ -155,7 +173,7 @@ Never hardcode your signing key in source code. Store it as a secret using [`npx
     	// Attach the signature to the URL
     	url.searchParams.set("sig", sig);
     
-    	return new Response(url);
+    	return new Response(url.toString());
     }
     
     export default {
@@ -166,7 +184,7 @@ Never hardcode your signing key in source code. Store it as a secret using [`npx
     				.slice(1)
     				.replace("https:/imagedelivery.net", "https://imagedelivery.net"),
     		);
-    		// IMAGES_SIGNING_KEY is set via `npx wrangler secret put IMAGES_SIGNING_KEY`
+    		// IMAGES_SIGNING_KEY is stored as a Worker secret
     		return generateSignedUrl(imageDeliveryURL, env.IMAGES_SIGNING_KEY);
     	},
     } satisfies ExportedHandler<Env>;

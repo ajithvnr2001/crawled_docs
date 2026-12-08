@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/one-time-pin/
 title: One-time PIN login \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:09:04.977796+00:00
+fetched_at: 2026-12-08T12:58:16.413300+00:00
 ---
 
 # One-time PIN login · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # One-time PIN login
 
-Last updated Aug 31, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/one-time-pin/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSet up OTPAllow OTP emails through your email gatewayLog in with OTPOTP behavior and limits
 
@@ -44,12 +44,25 @@ Access and the Cloudflare One Client will evaluate identity based on a user's la
 
 
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Write** permission.
+
+Add the one-time PIN login method with [`cf zero-trust identity-providers create`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-create):
+    
+    
+    cf zero-trust identity-providers create \
+      --body '{"name": "One-time PIN login", "type": "onetimepin", "config": {}}'
+
+To check whether OTP is already configured, run `cf zero-trust identity-providers list` and look for an entry with `"type": "onetimepin"`.
+
 Make a `POST` request to the [Identity Providers](https://developers.cloudflare.com/api/resources/zero_trust/subresources/identity_providers/methods/create/) endpoint:
 
 Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
 
+  * `Individual Access Identity Provider Admin`
+  * `Access: Identity Providers Write`
+  * `Zero Trust Write`
   * `Access: Organizations, Identity Providers, and Groups Write`
 
 Add an Access identity providerbash

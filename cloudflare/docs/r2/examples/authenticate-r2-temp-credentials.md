@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/r2/examples/authenticate-r2-temp-credentials/
 title: Authenticate against R2 with temporary credentials \u00b7 Cloudflare R2 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-17T06:28:14.169468+00:00
+fetched_at: 2026-12-08T12:58:03.546185+00:00
 ---
 
 # Authenticate against R2 with temporary credentials · Cloudflare R2 docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-17T06:28:14.169468+00:00
 
 # Authenticate against R2 with temporary credentials
 
-Last updated Oct 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesGenerate via the Temporary Credentials APIGenerate locally (client-side signing)Use the credentialsRelated resources
 
@@ -34,7 +34,24 @@ The following examples show how to generate R2 [temporary credentials](https://d
 
 ## Generate via the Temporary Credentials API
 
-Call the [Temporary Credentials API](https://developers.cloudflare.com/api/resources/r2/subresources/temporary_credentials/methods/create/) from a trusted server, then use the returned credentials with any S3 client.
+Call the [Temporary Credentials API](https://developers.cloudflare.com/api/resources/r2/subresources/temporary_credentials/methods/create/) from a trusted server or using the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/r2/reference/cli-commands/#cf-r2-temporary-credentials-create), then use the returned credentials with any S3 client.
+    
+    
+    cf r2 temporary-credentials create \
+      --bucket my-bucket \
+      --parent-access-key-id <PARENT_ACCESS_KEY_ID> \
+      --permission object-read-only \
+      --ttl-seconds 900 \
+      --objects reports/2026-q1.pdf
+
+The command returns the credentials as JSON:
+    
+    
+    {
+      "accessKeyId": "<accessKeyId>",
+      "secretAccessKey": "<secretAccessKey>",
+      "sessionToken": "<sessionToken>"
+    }
     
     
     curl https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/r2/temp-access-credentials \

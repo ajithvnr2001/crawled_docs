@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/require-gateway/
 title: Require Gateway \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-29T08:14:02.344559+00:00
+fetched_at: 2026-12-08T12:58:21.739772+00:00
 ---
 
 # Require Gateway · Cloudflare One docs
@@ -22,7 +22,7 @@ Reusable components[Posture checks](https://developers.cloudflare.com/cloudflare
 
 # Require Gateway
 
-Last updated Oct 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCheck result per client modePrerequisites1\. Enable the Gateway check2\. Add the check to an Access application
 
@@ -57,6 +57,15 @@ Posture only mode | ❌ Fail | The client is enrolled and collects posture data,
 
 
 
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+Create the Gateway check with [`cf zero-trust devices posture rules create`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cli-commands/#cf-zero-trust-devices-posture-rules-create):
+    
+    
+    cf zero-trust devices posture rules create \
+      --name "Gateway" \
+      --type gateway
 
 ## 2\. Add the check to an Access application
 

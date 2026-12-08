@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/sdk/migrate/replace-the-sandbox-class/
 title: Replace the Sandbox class \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-24T12:11:02.163870+00:00
+fetched_at: 2026-12-08T12:57:50.379988+00:00
 ---
 
 # Replace the Sandbox class · Cloudflare Sandboxes docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-24T12:11:02.163870+00:00
 
 # Replace the Sandbox class
 
-Last updated Nov 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you startReplace the classCheck the classNext steps
 
@@ -32,9 +32,9 @@ Replace the 0.12 `Sandbox` class with a Durable Object class that you write. In 
 
 Your application runs `@cloudflare/sandbox` 0.12.14. This page replaces the `Sandbox` class, whether you export it from the package or extend it. It also replaces `getSandbox()` and its options, class fields such as `sleepAfter` and `envVars`, and the hooks `onStart()`, `onStop()`, `onError()`, and `onActivityExpired()`.
 
-The page ends with the Worker running under `wrangler dev`. You cannot undo the deploy that switches your sandboxes to 1.0. Before you deploy, follow [Plan the move to Sandbox SDK 1.0](https://developers.cloudflare.com/sandbox/sdk/migrate/plan-the-move/).
+The page ends with the Worker running locally (`cf dev` or `wrangler dev`). You cannot undo the deploy that switches your sandboxes to 1.0. Before you deploy, follow [Plan the move to Sandbox SDK 1.0](https://developers.cloudflare.com/sandbox/sdk/migrate/plan-the-move/).
 
-The steps keep your class name, which moves every sandbox in place. To move sandboxes side by side, write the class under a new name, such as `SandboxV1`, and add its Wrangler configuration as [Move sandboxes side by side](https://developers.cloudflare.com/sandbox/sdk/migrate/move-side-by-side/) describes.
+The steps keep your class name, which moves every sandbox in place. To move sandboxes side by side, write the class under a new name, such as `SandboxV1`, and add its configuration as [Move sandboxes side by side](https://developers.cloudflare.com/sandbox/sdk/migrate/move-side-by-side/) describes.
 
 ## Replace the class
 
@@ -68,7 +68,45 @@ Dockerfiledockerfile
 
 The 0.12 image included Python, Node.js, and Git. Keep the ones your commands use. `Files`, `S3Mount`, and `DirectoryBackup` need `sandbox-shim`. Match its tag to the `@cloudflare/sandbox` version that you installed. Remove `EXPOSE` lines, which 1.0 does not use. Commands that `exec()` runs do not see `ENV` lines, so pass those values in the `env` option instead.
 
-  3. Change the `containers` entry for your class in the Wrangler configuration. Keep your class name and its binding, so each name reaches the Durable Object and storage it reached in 0.12. Replace `my-worker-mysandbox-v2` with a name that your account does not use yet:
+  3. Update the container configuration for your class. Keep your class name so each sandbox name reaches the Durable Object and storage it reached in 0.12. Replace `my-worker-mysandbox-v2` with a name that your account does not use yet:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+         
+         import { defineConfig, defineContainer, exports } from "cf/config";
+         import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+         
+         const mySandbox = defineContainer({
+         	name: "my-worker-mysandbox-v2",
+         	schedulingPolicy: "durable-object",
+         	images: {
+         		sandbox: {
+         			dockerfile: "./Dockerfile",
+         		},
+         	},
+         });
+         
+         export default defineConfig({
+         	worker: {
+         		name: "my-worker",
+         		entrypoint,
+         		// Set this to today's date
+         		compatibilityDate: "2026-12-08",
+         		compatibilityFlags: ["nodejs_compat"],
+         		exports: {
+         			MySandbox: exports.durableObject({
+         				storage: "sqlite",
+         				container: mySandbox,
+         			}),
+         		},
+         	},
+         	containers: [mySandbox],
+         });
+
+Wrangler
          
          {
          	"containers": [
@@ -95,11 +133,11 @@ The 0.12 image included Python, Node.js, and Git. Keep the ones your commands us
 
 The new entry makes these changes:
 
-     * `scheduling_policy: "durable_object"` lets each Durable Object start its own container. This policy does not accept `image`, `instance_type`, or `max_instances`, so remove them. The `Dockerfile` moves to `images`, and the instance type moves to `start()`.
-     * The container application gets a new `name`. Without one, the new application takes the name that Wrangler generated for the old application, and the deploy fails after the new Worker version is already live.
-     * Leave `durable_objects` and your `migrations` or `exports` as they are. The class keeps its name, so it needs no class migration.
+     * The Durable Object scheduling policy (`schedulingPolicy: "durable-object"` or `scheduling_policy: "durable_object"`) lets each Durable Object start its own container. This policy does not accept `image`, `instanceType` / `instance_type`, or `maxInstances` / `max_instances`, so remove them. The `Dockerfile` moves to `images`, and the instance type moves to `start()`.
+     * The container application gets a new `name`. Without one, the new application collides with the name of the old application, and the deploy fails after the new Worker version is already live.
+     * Keep the Durable Object class name the same so it needs no class migration.
 
-Also remove `SANDBOX_TRANSPORT`, `SANDBOX_INSTANCE_TIMEOUT_MS`, `SANDBOX_PORT_TIMEOUT_MS`, and `SANDBOX_POLL_INTERVAL_MS` from `vars`, and keep `nodejs_compat`, which 1.0 requires.
+Also remove `SANDBOX_TRANSPORT`, `SANDBOX_INSTANCE_TIMEOUT_MS`, `SANDBOX_PORT_TIMEOUT_MS`, and `SANDBOX_POLL_INTERVAL_MS` from your Worker variables, and keep `nodejs_compat`, which 1.0 requires.
 
   4. Check your compatibility date.
 
@@ -108,6 +146,14 @@ Note
 `this.ctx.exports` is `undefined` before compatibility date `2025-11-17`, unless you add the `enable_ctx_exports` compatibility flag. The migration pages for outbound rules and bucket mounts use it. Several 0.12 templates set `2025-05-06`.
 
   5. Generate types for the new configuration:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf workers types
+
+Wrangler
 
 npmyarnpnpm
          
@@ -300,10 +346,14 @@ src/index.ts (1.0)ts
 src/index.ts (1.0)ts
          
          export default {
-         	async fetch(request: Request, env: Env): Promise<Response> {
+         	async fetch(
+         		request: Request,
+         		_env: Env,
+         		ctx: ExecutionContext,
+         	): Promise<Response> {
          		const id = new URL(request.url).pathname.slice(1);
          		// Replaces normalizeId: true.
-         		const sandbox = env.MY_SANDBOX.getByName(id.toLowerCase());
+         		const sandbox = ctx.exports.MySandbox.getByName(id.toLowerCase());
          
          		return Response.json(await sandbox.test());
          	},
@@ -318,6 +368,15 @@ Move the methods that your 0.12 subclass defines into the 1.0 class. Your Worker
 
 Start your Worker locally:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf dev
+
+Wrangler
+
 npmyarnpnpm
     
     
@@ -329,7 +388,7 @@ npmyarnpnpm
     
     pnpm wrangler dev
 
-Wrangler builds the image when it starts. Send a request to each route that uses a sandbox. The first request for each name starts a container and waits for it. Each route returns what it returned on 0.12.
+The dev server builds the image when it starts. Send a request to each route that uses a sandbox. The first request for each name starts a container and waits for it. Each route returns what it returned on 0.12.
 
 ## Next steps
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/email-security/policies/inbound/blocked-senders/
 title: Blocked senders \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-11T09:01:01.433844+00:00
+fetched_at: 2026-12-08T12:58:12.354920+00:00
 ---
 
 # Blocked senders · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-11T09:01:01.433844+00:00
 
 # Blocked senders
 
-Last updated Nov 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow blocked senders workConfigure blocked senders CSV uploadsExport blocked sendersEdit a blocked senderDelete a blocked sender
 
@@ -59,6 +59,35 @@ To configure blocked senders:
 
 
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Cloud Email Security: Write** permission.
+
+  1. Add the blocked sender with [`cf email-security block-senders create`](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/#cf-email-security-block-senders-create):
+         
+         cf email-security block-senders create \
+           --pattern "attacker@example.com" \
+           --pattern-type EMAIL \
+           --is-regex false \
+           --expires-at 2027-12-31T23:59:59Z \
+           --comments "Repeated phishing sender"
+
+     * `--pattern-type`: The **Sender type**. Use `EMAIL`, `DOMAIN`, or `IP`.
+     * `--is-regex`: Set to `true` if `--pattern` is a regular expression. Required.
+     * `--expires-at`: (Optional) **Expires at** , as an RFC 3339 timestamp in the future.
+     * `--comments`: (Optional) **Notes**.
+  2. Note the `id` in the output. You need it to edit or delete the blocked sender.
+
+
+
+
+To add many blocked senders at once, as you would with a CSV upload, use [`cf email-security block-senders bulk-apply`](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/#cf-email-security-block-senders-bulk-apply). `--posts` takes a JSON array of blocked senders with the same fields as `create`, in `snake_case`. `bulk-apply` also requires `--patches`, `--puts`, and `--deletes`, so pass an empty array for each one you do not use:
+    
+    
+    cf email-security block-senders bulk-apply \
+      --posts @blocked-senders.json \
+      --patches '[]' \
+      --puts '[]' \
+      --deletes '[]'
+
 ### CSV uploads
 
 You can upload a file no larger than 150 KB. The file can only contain `Blocked Sender`, `Blocked Sender Type`, `Is Regex`, `Expires at` and `Notes` fields. The first row must be a header row.
@@ -88,6 +117,13 @@ To export specific blocked senders:
 
 
 
+To list your blocked senders, run [`cf email-security block-senders list`](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/#cf-email-security-block-senders-list):
+    
+    
+    cf email-security block-senders list --per-page 1000
+
+To filter the list, add options such as `--pattern-type DOMAIN` or `--search "<TERM>"`. `cf` returns blocked senders as JSON. It does not export them to CSV.
+
 ## Edit a blocked sender
 
 To edit a blocked sender:
@@ -96,6 +132,19 @@ To edit a blocked sender:
   2. Select the three dots > **Edit**.
   3. Edit the blocked sender.
   4. Select **Save**.
+
+
+
+  1. Find the ID of the blocked sender:
+         
+         cf email-security block-senders list --search "<PATTERN>"
+
+  2. Update the blocked sender with [`cf email-security block-senders edit`](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/#cf-email-security-block-senders-edit). Pass only the options you want to change:
+         
+         cf email-security block-senders edit <PATTERN_ID> \
+           --expires-at 2028-06-30T23:59:59Z \
+           --comments "Updated notes"
+
 
 
 
@@ -116,6 +165,20 @@ To delete multiple blocked senders at once:
   3. Select **Delete**.
 
 
+
+To delete a blocked sender, run [`cf email-security block-senders delete`](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/#cf-email-security-block-senders-delete):
+    
+    
+    cf email-security block-senders delete <PATTERN_ID>
+
+To delete multiple blocked senders at once, list their IDs in `--deletes`:
+    
+    
+    cf email-security block-senders bulk-apply \
+      --deletes '[{"id":"<PATTERN_ID_1>"},{"id":"<PATTERN_ID_2>"}]' \
+      --posts '[]' \
+      --patches '[]' \
+      --puts '[]'
 
 [PreviousTrusted domains](https://developers.cloudflare.com/cloudflare-one/email-security/policies/inbound/trusted-domains/)[NextBlocked content](https://developers.cloudflare.com/cloudflare-one/email-security/policies/inbound/blocked-content/)
 

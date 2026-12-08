@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/okta-saml/
 title: Okta (SAML) \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:21.427808+00:00
+fetched_at: 2026-12-08T12:58:16.493070+00:00
 ---
 
 # Okta (SAML) · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # Okta (SAML)
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSet up Okta as a SAML providerExample API configuration
 
@@ -45,7 +45,7 @@ To set up SAML with Okta as your identity provider:
          
          https://<your-team-name>.cloudflareaccess.com/cdn-cgi/access/callback
 
-You can find your team name in the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com) under **Settings** > **Team name and domain** > **Team name**.
+You can find your team name in the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com) under **Zero Trust** > **Settings** > **Team name and domain** > **Team name**.
 
   6. In the **Attribute Statements** section, enter the following information:
 
@@ -92,10 +92,43 @@ You can find your team name in the [Cloudflare dashboard ↗︎](https://dash.cl
 
   17. (Recommended) Under **SAML attributes** , add the `email` and `groups` attributes. The `groups` attribute is required if you want to create policies based on [Okta groups](https://developers.cloudflare.com/cloudflare-one/traffic-controls/identity-selectors/#okta-saml).
 
-
 ![Adding optional SAML attributes in Cloudflare One](https://developers.cloudflare.com/cdn-cgi/image/onerror=redirect,width=1098,height=756,format=webp/_astro/okta-saml-6.4pq9o6NF.png)
-
   18. Select **Save**.
+
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Write** permission.
+
+  1. Create a JSON file with the values that you obtained from Okta:
+
+okta-saml-idp.jsonjson
+         
+         {
+         	"name": "Okta SAML",
+         	"type": "saml",
+         	"config": {
+         		"sso_target_url": "https://<OKTA_DOMAIN>/app/<APP_NAME>/<OKTA_ENTITY_ID>/sso/saml",
+         		"issuer_url": "http://www.okta.com/<OKTA_ENTITY_ID>",
+         		"idp_public_certs": [
+         			"-----BEGIN CERTIFICATE-----\n<CERTIFICATE>\n-----END CERTIFICATE-----"
+         		],
+         		"sign_request": true,
+         		"attributes": ["email", "groups"]
+         	}
+         }
+
+     * `sso_target_url`: The Identity Provider Single-Sign-On URL from Okta.
+     * `issuer_url`: The Identity Provider Issuer from Okta.
+     * `idp_public_certs`: The X.509 Certificate from Okta, in PEM format with line breaks escaped as `\n`.
+     * `sign_request`: (Recommended) Set to `true` to [sign SAML authentication requests](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/generic-saml/#sign-saml-authentication-request).
+     * `attributes`: (Recommended) The SAML attributes to add to users' identity. The `groups` attribute is required if you want to create policies based on [Okta groups](https://developers.cloudflare.com/cloudflare-one/traffic-controls/identity-selectors/#okta-saml).
+  2. Add the identity provider with [`cf zero-trust identity-providers create`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-create):
+         
+         cf zero-trust identity-providers create --body @okta-saml-idp.json
+
+  3. Note the `id` in the output.
+
 
 
 

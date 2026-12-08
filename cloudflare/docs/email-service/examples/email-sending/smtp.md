@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/examples/email-sending/smtp/
 title: Send email over SMTP \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:54.048942+00:00
+fetched_at: 2026-12-08T12:58:27.299900+00:00
 ---
 
 # Send email over SMTP · Cloudflare Email Service docs
@@ -24,7 +24,7 @@ Examples
 
 Send transactional emails over Cloudflare Email Service SMTP using curl, Nodemailer, Python smtplib, or PHPMailer.
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites Send an email Send an email Send with an attachment Error handling Send an email Send to multiple recipients Send with an attachment Error handling Send an emailNext steps
 
@@ -142,17 +142,24 @@ Uses the standard-library [`smtplib` ↗︎](https://docs.python.org/3/library/s
 `smtplib.SMTP_SSL` opens an implicit-TLS connection on port `465`, which is what Cloudflare's SMTP endpoint requires. Do not use `smtplib.SMTP` with `starttls()`; `STARTTLS` is not supported.
 
 ### Send to multiple recipients
-    
-    
-    msg["To"] = ", ".join([
-        "user1@example.com",
-        "user2@example.com",
-        "user3@example.com",
-    ])
 
-A single SMTP session can deliver to up to 50 `RCPT TO` addresses. See [Limits](https://developers.cloudflare.com/email-service/platform/limits/).
+Update the `To` header on `msg` before calling `s.send_message(msg)`. Use `replace_header()` when `To` is already set, because assigning `msg["To"]` a second time raises a `ValueError`:
+    
+    
+    msg.replace_header(
+        "To",
+        ", ".join([
+            "user1@example.com",
+            "user2@example.com",
+            "user3@example.com",
+        ]),
+    )
+
+A single SMTP session can deliver to up to 50 `RCPT TO` addresses. Refer to [Limits](https://developers.cloudflare.com/email-service/platform/limits/).
 
 ### Send with an attachment
+
+Attach a file to `msg` before calling `s.send_message(msg)`:
     
     
     from pathlib import Path

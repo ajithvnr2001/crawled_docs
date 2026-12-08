@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-search/how-to/per-tenant-search/
 title: Multitenancy \u00b7 Cloudflare AI Search docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-14T08:45:57.430610+00:00
+fetched_at: 2026-12-08T12:57:59.328039+00:00
 ---
 
 # Multitenancy · Cloudflare AI Search docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-14T08:45:57.430610+00:00
 
 # Multitenancy
 
-Last updated Nov 13, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewChoose an approachPrerequisitesCreate a Worker projectOption 1: One instance per tenant Built-in storage R2Option 2: Shared instance with metadata filtering on retrievalDeployNext steps
 
@@ -47,6 +47,17 @@ Use [Vite+ (`vp env`) ↗︎](https://viteplus.dev/guide/env) to install and man
 For supported Node.js versions, refer to the [Wrangler system requirements](https://developers.cloudflare.com/workers/wrangler/install-and-update/#install-wrangler).
 
 ## Create a Worker project
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Create a new Worker project named `tenant-search` using the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/first-worker/):
+    
+    
+    cf init tenant-search
+
+Wrangler
 
 Create a new Worker project using the `create-cloudflare` CLI (C3). [C3 ↗︎](https://github.com/cloudflare/workers-sdk/tree/main/packages/create-cloudflare) is a command-line tool designed to help you set up and deploy new applications to Cloudflare.
 
@@ -97,7 +108,34 @@ Note
 
 AI Search limits the number of [instances per account](https://developers.cloudflare.com/ai-search/platform/limits-pricing/#limits). If you have more tenants than that limit, or run into any other AI Search limit, reach out through the [Limit Increase Request Form ↗︎](https://forms.gle/wnizxrEUW33Y15CT8) and we can help.
 
-Add the namespace binding to your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/):
+Add the namespace binding to your Worker configuration file ([`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/) or your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/)):
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "tenant-search",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	env: {
+      		TENANTS: bindings.aiSearchNamespace({
+      			namespace: "default",
+      			dev: { remote: true },
+      		}),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
@@ -117,7 +155,7 @@ Add the namespace binding to your [Wrangler configuration file](https://develope
     namespace = "default"
     remote = true
 
-The `remote` option lets `wrangler dev` proxy requests to your deployed instances, since AI Search does not run locally.
+Enabling the remote option lets your local development server proxy requests to your deployed instances, since AI Search does not run locally.
 
 ### Built-in storage
 
@@ -238,11 +276,47 @@ src/index.tsts
     } satisfies ExportedHandler<Env>;
 
 Start a local development server:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf dev
+
+Wrangler
+
+npmyarnpnpm
     
     
     npx wrangler dev
+    
+    
+    yarn wrangler dev
+    
+    
+    pnpm wrangler dev
 
 Then onboard a tenant, upload a document to their instance, search it, and offboard. The `x-tenant-id` header scopes every request to that tenant's instance:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    # Create an isolated instance for tenant "acme"
+    curl -X POST http://localhost:5173/onboard -H "x-tenant-id: acme"
+    
+    # Upload a document to acme's instance
+    curl -X POST http://localhost:5173/upload -H "x-tenant-id: acme" -F "file=@./handbook.pdf"
+    
+    # Search acme's instance
+    curl "http://localhost:5173/search?q=vacation+policy" -H "x-tenant-id: acme"
+    
+    # Delete acme's instance and all of its data
+    curl -X DELETE http://localhost:5173/offboard -H "x-tenant-id: acme"
+
+Wrangler
     
     
     # Create an isolated instance for tenant "acme"
@@ -265,7 +339,7 @@ If your tenants' data already lives in [R2](https://developers.cloudflare.com/ai
 
 Note
 
-Creating an `r2`-backed instance from a binding requires a [service API token](https://developers.cloudflare.com/ai-search/configuration/indexing/service-api-token/). Cloudflare registers one for your account automatically the first time you create an R2-backed instance through the [dashboard](https://developers.cloudflare.com/ai-search/get-started/dashboard/) or [Wrangler](https://developers.cloudflare.com/ai-search/get-started/wrangler/), and reuses it afterward.
+Creating an `r2`-backed instance from a binding requires a [service API token](https://developers.cloudflare.com/ai-search/configuration/indexing/service-api-token/). The [dashboard](https://developers.cloudflare.com/ai-search/get-started/dashboard/) and Wrangler register one automatically the first time you create an R2-backed instance. If you use the Cloudflare CLI (`cf`), register one with `cf ai-search tokens create`. Refer to [Get started with the CLI](https://developers.cloudflare.com/ai-search/get-started/cli/#connect-a-data-source-optional). Once a token is registered, AI Search uses the most recently registered token automatically.
 
 **A bucket per tenant:** if each tenant's data is already in its own bucket, point the instance at that whole bucket:
     
@@ -299,7 +373,7 @@ Scope each instance to that tenant's folder with [path filtering](https://develo
 
 With either layout, AI Search indexes each tenant's objects on the next [sync](https://developers.cloudflare.com/ai-search/configuration/indexing/syncing/). Add documents by writing them to R2 rather than uploading through the Worker, and keep the search and offboard routes from the built-in storage example: each instance only ever returns its own tenant's results, and deleting an instance removes its search index while leaving the R2 objects untouched.
 
-To try it, run `npx wrangler dev` and use the same `onboard`, `search`, and `offboard` requests as built-in storage. Skip the upload step, since AI Search indexes each tenant's objects directly from R2.
+To try it, run `cf dev` (or `npx wrangler dev`) and use the same `onboard`, `search`, and `offboard` requests as built-in storage. Skip the upload step, since AI Search indexes each tenant's objects directly from R2.
 
 ## Option 2: Shared instance with metadata filtering on retrieval
 
@@ -307,7 +381,34 @@ Use a single AI Search instance and organize content by tenant using folder path
 
 This option searches an existing instance, so create one named `shared-instance` and add your content first. Refer to [Get started](https://developers.cloudflare.com/ai-search/get-started/).
 
-Add the instance binding to your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/):
+Add the instance binding to your Worker configuration file ([`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/) or your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/)):
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "tenant-search",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	env: {
+      		SHARED_INSTANCE: bindings.aiSearch({
+      			name: "shared-instance",
+      			dev: { remote: true },
+      		}),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
@@ -400,11 +501,38 @@ src/index.tsts
 This example uses a ["starts with" filter](https://developers.cloudflare.com/ai-search/configuration/retrieval/filtering/#starts-with-filter-for-folders) to match all files under the tenant's folder, including subfolders.
 
 Start a local development server:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf dev
+
+Wrangler
+
+npmyarnpnpm
     
     
     npx wrangler dev
+    
+    
+    yarn wrangler dev
+    
+    
+    pnpm wrangler dev
 
 Send a request as each tenant. The Worker scopes the search to that tenant's folder, so the results never overlap:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    curl http://localhost:5173/ -H "x-tenant-id: customer-a"
+    curl http://localhost:5173/ -H "x-tenant-id: customer-b"
+
+Wrangler
     
     
     curl http://localhost:8787/ -H "x-tenant-id: customer-a"
@@ -412,11 +540,49 @@ Send a request as each tenant. The Worker scopes the search to that tenant's fol
 
 ## Deploy
 
-Log in with your Cloudflare account, then deploy your Worker to make it accessible on the Internet:
+Log in with your Cloudflare account:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf auth login
+
+Wrangler
+
+npmyarnpnpm
     
     
     npx wrangler login
+    
+    
+    yarn wrangler login
+    
+    
+    pnpm wrangler login
+
+Deploy your Worker to make it accessible on the Internet:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf deploy
+
+Wrangler
+
+npmyarnpnpm
+    
+    
     npx wrangler deploy
+    
+    
+    yarn wrangler deploy
+    
+    
+    pnpm wrangler deploy
 
 ## Next steps
 

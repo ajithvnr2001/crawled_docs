@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/policies/
 title: Remediation Policies \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:08:29.074353+00:00
+fetched_at: 2026-12-08T12:58:24.704334+00:00
 ---
 
 # Remediation Policies · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:08:29.074353+00:00
 
 # Remediation Policies
 
-Last updated Oct 5, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/policies/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesHow policies workFind the IDs for a policyCreate a policy Run remediations Send webhooksEdit, turn off, or delete a policyManage existing policies with Terraform Import a policy Look up policiesLogsLimitationsTroubleshooting
 
@@ -71,12 +71,41 @@ When you create a policy with the API or Terraform, you reference other objects 
 
 
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **CASB Write** permission.
+
+  1. Find the IDs for the policy:
+         
+         cf zero-trust casb finding-types list --search "<FINDING_TYPE_NAME>"
+         cf zero-trust casb finding-types remediation-types list --finding-type-id <FINDING_TYPE_ID>
+         cf zero-trust casb webhooks list
+
+  2. Create the policy with [`cf zero-trust casb policies create`](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/cli-commands/#cf-zero-trust-casb-policies-create):
+         
+         cf zero-trust casb policies create \
+           --display-name "Auto-remediate public files" \
+           --description "Remove public access and notify the SIEM" \
+           --enabled true \
+           --applies-to-all-integrations true \
+           --finding-type-id <FINDING_TYPE_ID> \
+           --actions-remediation-types '[{"remediation_type_id":"<REMEDIATION_TYPE_ID>"}]' \
+           --actions-webhook-configs '[{"webhook_config_id":"<WEBHOOK_ID>"}]'
+
+     * `--applies-to-all-integrations`: Set to `false` and add `--integration-ids <INTEGRATION_ID_1> <INTEGRATION_ID_2>` to limit the policy to specific integrations. Required.
+     * `--actions-remediation-types`: **Run Remediation**. A policy can include at most one remediation.
+     * `--actions-webhook-configs`: **Send webhooks**.
+
+A policy must include at least one action. To create the policy turned off, set `--enabled false`.
+
+
+
+
 Make a `POST` request to the [Create a policy](https://developers.cloudflare.com/api/resources/zero_trust/subresources/casb/subresources/posture/subresources/policies/methods/create/) endpoint. A policy must include at least one action, and can include at most one remediation:
 
 Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
 
+  * `CASB Write`
   * `Zero Trust Write`
 
 Create a new policy configurationbash
@@ -205,12 +234,39 @@ To turn a policy on or off, use the **Enable policy** toggle under **Status**. E
 
 To delete a policy, open the policy and select **Delete**.
 
+[`cf zero-trust casb policies update`](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/cli-commands/#cf-zero-trust-casb-policies-update) replaces the whole policy, so you must pass the policy's current settings along with your changes.
+
+  1. Get the current settings of the policy:
+         
+         cf zero-trust casb policies get <POLICY_ID>
+
+  2. Update the policy with the same `display_name`, `description`, `applies_to_all_integrations`, and actions. For example, to turn the policy off:
+         
+         cf zero-trust casb policies update <POLICY_ID> \
+           --display-name "Auto-remediate public files" \
+           --description "Remove public access and notify the SIEM" \
+           --enabled false \
+           --applies-to-all-integrations true \
+           --actions-remediation-types '[{"remediation_type_id":"<REMEDIATION_TYPE_ID>"}]' \
+           --actions-webhook-configs '[{"webhook_config_id":"<WEBHOOK_ID>"}]'
+
+If you omit `--description` or an action, it is removed from the policy. If the policy applies to specific integrations, also pass `--applies-to-all-integrations false` and the current `--integration-ids`. You cannot change a policy's finding type.
+
+
+
+
+To delete a policy, run [`cf zero-trust casb policies delete`](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/cli-commands/#cf-zero-trust-casb-policies-delete):
+    
+    
+    cf zero-trust casb policies delete <POLICY_ID>
+
 To update a policy, make a `PUT` request to the [Update a policy](https://developers.cloudflare.com/api/resources/zero_trust/subresources/casb/subresources/posture/subresources/policies/methods/update/) endpoint. Include `display_name`, `enabled`, `applies_to_all_integrations`, and `actions`. The request replaces the existing policy, so include every action you want to keep. To turn the policy off, set `enabled` to `false`:
 
 Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
 
+  * `CASB Write`
   * `Zero Trust Write`
 
 Update a policy configurationbash
@@ -240,6 +296,7 @@ Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
 
+  * `CASB Write`
   * `Zero Trust Write`
 
 Delete a policy configurationbash

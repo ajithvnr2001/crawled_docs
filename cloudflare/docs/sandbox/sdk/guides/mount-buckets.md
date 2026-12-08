@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/sdk/guides/mount-buckets/
 title: Mount buckets (Sandbox SDK 0.x) \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:15:25.654971+00:00
+fetched_at: 2026-12-08T12:57:51.699705+00:00
 ---
 
 # Mount buckets (Sandbox SDK 0.x) · Cloudflare Sandboxes docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:15:25.654971+00:00
 
 # Mount buckets
 
-Last updated Sep 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/sandbox/sdk/guides/mount-buckets/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewProduction prerequisites for R2 binding mountsCredentials Automatic detection Explicit credentials Credential proxyMount bucket subdirectoriesLocal developmentOther providers Amazon S3 Google Cloud Storage Other S3-compatible providersTroubleshooting R2 binding not found error Credential-less R2 mount fails immediately Missing credentials error Mount failed error Path already mounted errorBest practicesRelated resources
 
@@ -43,6 +43,30 @@ The SDK works with any S3-compatible object storage provider. Examples include C
 ## Production prerequisites for R2 binding mounts
 
 To mount an R2 bucket in production without passing credentials into the container, add an R2 binding and export `ContainerProxy` from your Worker entrypoint.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "my-sandbox-worker",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	env: {
+      		MY_BUCKET: bindings.r2({ name: "my-r2-bucket" }),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
@@ -128,7 +152,7 @@ Mount S3-compatible buckets when you need:
     df.describe().to_csv('/data/summary.csv')
     `] });
 
-In this example, `MY_BUCKET` is the binding name from `wrangler.toml`. It does not have to match the bucket's dashboard name, although many projects use matching names.
+In this example, `MY_BUCKET` is the R2 binding name from your Worker configuration. It does not have to match the bucket's dashboard name, although many projects use matching names.
 
 Mounting affects entire sandbox
 
@@ -141,10 +165,39 @@ R2 binding mounts do not require credentials. Remote endpoint mounts remain supp
 ### Automatic detection
 
 When you include an `endpoint`, set credentials as Worker secrets and the SDK automatically detects them:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Declare `R2_ACCESS_KEY_ID: bindings.secret()` and `R2_SECRET_ACCESS_KEY: bindings.secret()` under `worker.env` in `cloudflare.config.ts`, put both values in an uncommitted JSON or `.env` file, and upload them when deploying with [`cf deploy --secrets-file`](https://developers.cloudflare.com/cf/projects/#deploy):
+    
+    
+    cf deploy --secrets-file <SECRETS_FILE>
+
+Wrangler
+
+npmyarnpnpm
     
     
     npx wrangler secret put R2_ACCESS_KEY_ID
+    
+    
+    yarn wrangler secret put R2_ACCESS_KEY_ID
+    
+    
+    pnpm wrangler secret put R2_ACCESS_KEY_ID
+
+npmyarnpnpm
+    
+    
     npx wrangler secret put R2_SECRET_ACCESS_KEY
+    
+    
+    yarn wrangler secret put R2_SECRET_ACCESS_KEY
+    
+    
+    pnpm wrangler secret put R2_SECRET_ACCESS_KEY
 
 R2 credentials
 
@@ -307,7 +360,7 @@ Protect data by mounting buckets in read-only mode:
 
 ## Local development
 
-You can also mount R2 buckets during local development with `wrangler dev` by passing the `localBucket` option. Production R2 binding mounts and local `localBucket` mounts both avoid explicit credentials, but they are different execution paths. Production uses credential-less egress interception and overlays the target path. Local development uses periodic synchronization with the R2 binding.
+You can also mount R2 buckets during local development (`cf dev` or `wrangler dev`) by passing the `localBucket` option. Production R2 binding mounts and local `localBucket` mounts both avoid explicit credentials, but they are different execution paths. Production uses credential-less egress interception and overlays the target path. Local development uses periodic synchronization with the R2 binding.
     
     
     await sandbox.mountBucket("MY_BUCKET", "/data", {
@@ -329,14 +382,14 @@ You can also mount R2 buckets during local development with `wrangler dev` by pa
 
 Note
 
-You can use an environment variable to toggle `localBucket` between local development and production. Set an environment variable such as `LOCAL_DEV` in your Wrangler configuration using `vars` for local development, then reference it in your code:
+You can use an environment variable to toggle `localBucket` between local development and production. Set an environment variable such as `LOCAL_DEV` in your Worker configuration for local development, then reference it in your code:
     
     
     const mountOptions = env.LOCAL_DEV ? { localBucket: true } : {};
     
     await sandbox.mountBucket('MY_BUCKET', '/data', mountOptions);
 
-When `localBucket` is `true`, the SDK uses local R2 binding synchronization. When `localBucket` is `false` or omitted and `endpoint` is also omitted, the SDK uses the production R2 binding mount path. For more information on setting environment variables, refer to [Environment variables in Wrangler configuration](https://developers.cloudflare.com/workers/configuration/environment-variables/).
+When `localBucket` is `true`, the SDK uses local R2 binding synchronization. When `localBucket` is `false` or omitted and `endpoint` is also omitted, the SDK uses the production R2 binding mount path. For more information on setting environment variables, refer to [Environment variables](https://developers.cloudflare.com/workers/configuration/environment-variables/).
 
 The `readOnly` and `prefix` options work the same way in local mode:
     
@@ -378,7 +431,7 @@ During local development, files are synchronized between R2 and the container us
 
 Note
 
-These considerations apply to local development with `wrangler dev` only. In production, bucket mounts use a direct filesystem mount with no synchronization delay. Local sync-style behavior may not fully reflect how a production mount overlays the target path.
+These considerations apply to local development (`cf dev` or `wrangler dev`) only. In production, bucket mounts use a direct filesystem mount with no synchronization delay. Local sync-style behavior may not fully reflect how a production mount overlays the target path.
 
 ## Unmount buckets
     
@@ -484,7 +537,31 @@ For provider-specific configuration, see the [s3fs-fuse wiki ↗︎](https://git
 
 **Error** : `R2 binding "MY_BUCKET" not found in Worker env`
 
-**Solution** : Ensure your Worker has an `r2_buckets` binding and that `mountBucket()` uses the binding name, not the bucket's dashboard name:
+**Solution** : Ensure your Worker has an R2 binding and that `mountBucket()` uses the binding name, not the bucket's dashboard name:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "my-sandbox-worker",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	env: {
+      		MY_BUCKET: bindings.r2({ name: "my-r2-bucket" }),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
@@ -511,16 +588,60 @@ For provider-specific configuration, see the [s3fs-fuse wiki ↗︎](https://git
 **Error** : `MissingCredentialsError: No credentials found`
 
 **Solution** : This error only applies when you mount a remote S3-compatible endpoint by setting `endpoint`. Set credentials as Worker secrets:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Declare `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` (or `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`) with `bindings.secret()` in `cloudflare.config.ts`, then deploy with [`cf deploy --secrets-file <SECRETS_FILE>`](https://developers.cloudflare.com/cf/projects/#deploy).
+
+Wrangler
+
+npmyarnpnpm
     
     
     npx wrangler secret put R2_ACCESS_KEY_ID
+    
+    
+    yarn wrangler secret put R2_ACCESS_KEY_ID
+    
+    
+    pnpm wrangler secret put R2_ACCESS_KEY_ID
+
+npmyarnpnpm
+    
+    
     npx wrangler secret put R2_SECRET_ACCESS_KEY
+    
+    
+    yarn wrangler secret put R2_SECRET_ACCESS_KEY
+    
+    
+    pnpm wrangler secret put R2_SECRET_ACCESS_KEY
 
 or
+
+npmyarnpnpm
     
     
     npx wrangler secret put AWS_ACCESS_KEY_ID
+    
+    
+    yarn wrangler secret put AWS_ACCESS_KEY_ID
+    
+    
+    pnpm wrangler secret put AWS_ACCESS_KEY_ID
+
+npmyarnpnpm
+    
+    
     npx wrangler secret put AWS_SECRET_ACCESS_KEY
+    
+    
+    yarn wrangler secret put AWS_SECRET_ACCESS_KEY
+    
+    
+    pnpm wrangler secret put AWS_SECRET_ACCESS_KEY
 
 ### Mount failed error
 

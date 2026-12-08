@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/protocol-detection/
 title: Protocol detection \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:37.584551+00:00
+fetched_at: 2026-12-08T12:58:08.200735+00:00
 ---
 
 # Protocol detection · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-05T10:23:37.584551+00:00
 
 # Protocol detection
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewTurn on protocol detection Inspect on all portsSupported protocolsExample network policy
 
@@ -38,6 +38,13 @@ To turn on protocol detection:
   2. Turn on **Allow protocol detection**.
 
 
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+Turn on protocol detection with [`cf zero-trust gateway configurations edit`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-configurations-edit):
+    
+    
+    cf zero-trust gateway configurations edit --settings-protocol-detection-enabled true
 
 You can now use _Detected Protocol_ as a selector in a [Network policy](https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/#detected-protocol).
 

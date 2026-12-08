@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/email-security/setup/manage-domains/
 title: Manage domains \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:08:38.929002+00:00
+fetched_at: 2026-12-08T12:58:11.655553+00:00
 ---
 
 # Manage domains · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:08:38.929002+00:00
 
 # Manage domains
 
-Last updated Apr 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/email-security/setup/manage-domains/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAdd domainsFilter domainsEdit domainsPrevent Cloudflare from scanning a domain
 
@@ -49,6 +49,24 @@ To filter your domains:
 
 
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Cloud Email Security: Read** permission.
+
+To list your domains by configured method, run [`cf email-security domains list`](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/#cf-email-security-domains-list) with `--allowed-delivery-mode`:
+    
+    
+    cf email-security domains list --allowed-delivery-mode API
+
+`--allowed-delivery-mode` takes one of the following values:
+
+  * `API`: Domains connected via MS Graph API.
+  * `BCC` or `JOURNAL`: Domains connected via BCC or journaling.
+  * `DIRECT`: Domains connected via MX/Inline.
+  * `RETRO_SCAN`: Domains scanned by Retro Scan.
+
+
+
+To filter by the delivery mode that is currently active, use `--active-delivery-mode` instead.
+
 ## Edit domains
 
 To edit your domains:
@@ -60,6 +78,23 @@ To edit your domains:
   5. Select **Save**.
 
 
+
+This requires an API token with **Cloud Email Security: Write** permission.
+
+  1. Find the ID of the domain:
+         
+         cf email-security domains list --domain example.com
+
+  2. Update the number of hops with [`cf email-security domains edit`](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/#cf-email-security-domains-edit):
+         
+         cf email-security domains edit <DOMAIN_ID> --lookback-hops 3
+
+`--lookback-hops` sets **Hops** , a value from `1` to `20`. `edit` updates only the options you pass.
+
+
+
+
+`cf` does not change the name of a domain. To rename a manually added domain, use the dashboard.
 
 ## Prevent Cloudflare from scanning a domain
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/reference/postmaster/
 title: Postmaster \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:53.249507+00:00
+fetched_at: 2026-12-08T12:58:27.368028+00:00
 ---
 
 # Postmaster · Cloudflare Email Service docs
@@ -18,9 +18,9 @@ fetched_at: 2026-12-01T18:53:53.249507+00:00
 
 # Postmaster
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewPostmaster Contact information Authenticated Received Chain (ARC) DKIM signature DMARC enforcing Mail authentication requirement IPv6 support MX and SPF records Outbound prefixes Outbound hostnames Sender rewriting SMTP errors Realtime Block Lists SPF record breakdownRelated configurationKnown limitations Email address internationalization (EAI) Non-delivery reports (NDRs) Restrictive DMARC policies can make forwarded emails fail Sending or replying to an email from your Cloudflare domain "." is treated as a normal character in email patterns
+OverviewPostmaster Contact information Authenticated Received Chain (ARC) DKIM signature DMARC enforcing Mail authentication requirement IPv6 support MX and SPF records Outbound prefixes Outbound hostnames Sender rewriting SMTP errors Realtime Block Lists SPF record breakdownRelated configurationKnown limitations Email address internationalization (EAI) Non-delivery reports (NDRs) Restrictive DMARC policies can make forwarded emails fail Replies from forwarded destination mailboxes "." is treated as a normal character in email patterns
 
 This page provides technical information about Email Service to professionals who administer email systems, and other email providers.
 
@@ -172,7 +172,7 @@ Email Service publishes its SPF data under `_spf.mx.cloudflare.net`. You can res
 The record uses the format defined in [RFC 7208 ↗︎](https://datatracker.ietf.org/doc/html/rfc7208):
     
     
-    "v=spf1 ip4:104.30.0.0/20 ~all"
+    "v=spf1 ip4:104.30.0.0/19 ip6:2405:8100:c000::/38 ~all"
 
 The `~all` mechanism is a SoftFail. Receiving servers should treat mail from IPs not listed in the record as suspicious but should not reject it outright on SPF alone.
 
@@ -208,15 +208,19 @@ This means that you can have email addresses with an internationalized domain, b
 
 ### Non-delivery reports (NDRs)
 
-Email Routing does not forward non-delivery reports to the original sender. This means the sender will not receive a notification indicating that the email did not reach the intended destination.
+Email Routing drops asynchronous non-delivery reports (NDRs) sent back to SRS envelope addresses after a forwarded message has already been accepted, so those bounce notifications are not forwarded to the original sender.
+
+When a destination mail server rejects a forwarded message during the SMTP transaction, Cloudflare returns an in-session SMTP rejection (such as `521 5.3.0`) synchronously to the sending mail server. The sending mail server is then responsible for generating a bounce notification to the original sender. Refer to SMTP errors for details.
 
 ### Restrictive DMARC policies can make forwarded emails fail
 
 Due to the nature of email forwarding, restrictive DMARC policies might make forwarded emails fail to be delivered. Refer to [dmarc.org ↗︎](https://dmarc.org/) for more information.
 
-### Sending or replying to an email from your Cloudflare domain
+### Replies from forwarded destination mailboxes
 
-Email Routing does not support sending or replying from your Cloudflare domain. When you reply to emails forwarded by Email Routing, the reply will be sent from your destination address (like `my-name@gmail.com`), not from the email pattern of the routing rule that delivered the message (like `info@yourdomain.com`).
+When you reply directly from a forwarded destination mailbox (such as Gmail or Outlook), the reply is sent from that mailbox's provider address (such as `my-name@gmail.com`), rather than from the Cloudflare domain address that received the message (such as `info@yourdomain.com`).
+
+To reply programmatically from your Cloudflare domain, use [`message.reply()`](https://developers.cloudflare.com/email-service/api/route-emails/email-handler/#reply-to-emails) in an Email Worker. To send outbound emails from your domain, use [Email Sending](https://developers.cloudflare.com/email-service/get-started/send-emails/).
 
 ### "." is treated as a normal character in email patterns
 

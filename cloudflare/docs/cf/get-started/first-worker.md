@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cf/get-started/first-worker/
 title: Deploy your first Worker \u00b7 Cloudflare CLI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T09:55:28.603543+00:00
+fetched_at: 2026-12-08T12:57:48.831516+00:00
 ---
 
 # Deploy your first Worker · Cloudflare CLI docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-18T09:55:28.603543+00:00
 
 # Deploy your first Worker
 
-Last updated Nov 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you begin1\. Create a project3\. DeployCreate a project without promptsStart from an existing projectNext steps
 
@@ -169,7 +169,7 @@ WORLD: bindings.text("World"), (text reference)
 
 `text`BuilderLink to text
 
-`text<T$1 extends string>(value: T$1): TextBinding<T$1>;`
+`text<T extends string>(value: T): TextBinding<T>;`
 
 Inline string value made available to the Worker on `env` under the binding name. For reference, see [https://developers.cloudflare.com/workers/wrangler/configuration/#environment-variables](https://developers.cloudflare.com/workers/wrangler/configuration/#environment-variables)
 
@@ -233,6 +233,7 @@ To skip the installation, add `--no-install`. Then run your package manager's in
 `cf` detects the framework and shows the settings it found, including the Worker name, framework, build command, and output directory. After you confirm, `cf` changes the project. For a Vite app, it:
 
   * Installs `cf` and `@cloudflare/vite-plugin` as development dependencies.
+  * Creates a missing `package.json` or `tsconfig.json` and installs required tooling, preserving existing scripts and compiler settings.
   * Adds the Cloudflare plugin to `vite.config.ts`, or creates the file.
   * Creates `cloudflare.config.ts`, with observability turned on.
   * Adds a `deploy` script that runs `cf deploy`.
@@ -253,7 +254,7 @@ Plain Vite apps work with this flow. `cf` also detects other frameworks, such as
 
 Wrangler projects
 
-Do not run `cf init .`, `cf dev`, `cf build`, or `cf deploy` in a project that has a `wrangler.jsonc`, `wrangler.json`, or `wrangler.toml` file. The automatic setup ignores the Wrangler configuration and can produce a Worker that does not match it. To convert a Wrangler project, use `cf migrate` instead. Refer to [Migrate a Wrangler project](https://developers.cloudflare.com/cf/wrangler/migrate/).
+In a project that has a `wrangler.jsonc`, `wrangler.json`, or `wrangler.toml` file without `cloudflare.config.ts`, `cf init .`, `cf dev`, `cf build`, and `cf deploy` detect the Wrangler file and offer to run `cf migrate` in a terminal, or stop without changing files when declined, when multiple Wrangler configs exist, or in CI. To convert a Wrangler project directly, run `cf migrate`. Refer to [Migrate a Wrangler project](https://developers.cloudflare.com/cf/wrangler/migrate/).
 
 ## Next steps
 

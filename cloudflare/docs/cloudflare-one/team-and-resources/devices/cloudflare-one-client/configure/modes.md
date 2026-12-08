@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/modes/
 title: Client modes \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-10T09:28:46.337871+00:00
+fetched_at: 2026-12-08T12:58:05.398745+00:00
 ---
 
 # Client modes · Cloudflare One docs
@@ -22,7 +22,7 @@ Team and resources[Devices](https://developers.cloudflare.com/cloudflare-one/tea
 
 # Client modes
 
-Last updated Nov 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewTraffic and DNS mode (default)DNS only modeTraffic only modeLocal proxy mode Set up Local proxy mode LimitationsPosture only modeModes comparisonRelated resources
 
@@ -84,7 +84,7 @@ The default profile is used for all devices that are not assigned to a specific 
 
 To set up Local proxy mode:
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Teams & Resources** > **Device profiles**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Team & Resources** > **Device profiles**.
   2. Decide whether you would like to edit the default profile or create a new device profile.
   3. Select the device profile you want to configure > **Edit** (If you only see **View** , you lack the permissions required to modify profiles).
   4. Ensure the **Device tunnel protocol** is set to `MASQUE`.

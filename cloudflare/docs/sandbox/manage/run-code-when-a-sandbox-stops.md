@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/manage/run-code-when-a-sandbox-stops/
 title: Run code when a sandbox stops \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-23T16:39:56.096103+00:00
+fetched_at: 2026-12-08T12:57:53.580303+00:00
 ---
 
 # Run code when a sandbox stops · Cloudflare Sandboxes docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-23T16:39:56.096103+00:00
 
 # Run code when a sandbox stops
 
-Last updated Oct 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/sandbox/manage/run-code-when-a-sandbox-stops/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesRecord each stopReasons in the recordRelated resources
 
@@ -214,11 +214,35 @@ A Durable Object has one alarm. If your class already has an `alarm()` handler, 
 
   6. Add routes to your Worker. `GET` returns the record, `DELETE` stops the sandbox, and `POST` runs a command:
 
+src/index.jsjs
+         
+         export default {
+         	async fetch(request, _env, ctx) {
+         		const sandbox = ctx.exports.MyContainer.getByName("sandbox");
+         
+         		if (request.method === "GET") {
+         			return Response.json(await sandbox.status());
+         		}
+         
+         		if (request.method === "DELETE") {
+         			await sandbox.stop();
+         			return new Response(null, { status: 204 });
+         		}
+         
+         		const { argv } = await request.json();
+         		return Response.json(await sandbox.exec(argv));
+         	},
+         };
+
 src/index.tsts
          
          export default {
-         	async fetch(request: Request, env: Env): Promise<Response> {
-         		const sandbox = env.MY_CONTAINER.getByName("sandbox");
+         	async fetch(
+         		request: Request,
+         		_env: Env,
+         		ctx: ExecutionContext,
+         	): Promise<Response> {
+         		const sandbox = ctx.exports.MyContainer.getByName("sandbox");
          
          		if (request.method === "GET") {
          			return Response.json(await sandbox.status());
@@ -238,6 +262,14 @@ Authenticate callers first, so other people cannot use or stop the sandbox. For 
 
   7. Deploy your Worker:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf deploy
+
+Wrangler
+
 npmyarnpnpm
          
          npx wrangler deploy
@@ -246,7 +278,7 @@ npmyarnpnpm
          
          pnpm wrangler deploy
 
-  8. Run a command, stop the sandbox, and read the record, on the `workers.dev` URL that Wrangler prints:
+  8. Run a command, stop the sandbox, and read the record, on the `workers.dev` URL printed by the deploy command:
          
          curl https://<YOUR_WORKER>.<YOUR_SUBDOMAIN>.workers.dev --request POST --json '{"argv":["uname","-s"]}'
          curl https://<YOUR_WORKER>.<YOUR_SUBDOMAIN>.workers.dev --request DELETE

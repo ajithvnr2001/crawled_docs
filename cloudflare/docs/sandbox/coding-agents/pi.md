@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/coding-agents/pi/
 title: Run Pi in a sandbox \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-14T06:59:27.148046+00:00
+fetched_at: 2026-12-08T12:57:55.281026+00:00
 ---
 
 # Run Pi in a sandbox · Cloudflare Sandboxes docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-14T06:59:27.148046+00:00
 
 # Run Pi in a sandbox
 
-Last updated Oct 13, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesSwitch the Worker to PiRun a taskRelated resources
 
@@ -52,7 +52,54 @@ Dockerfiledockerfile
 
 The image pins the version, because the flags and event format of Pi can change between releases.
 
-  2. In `wrangler.jsonc`, set `MODEL` to a model ID from the `cloudflare-ai-gateway` provider in Pi:
+  2. In your Worker configuration, set `MODEL` to a model ID from the `cloudflare-ai-gateway` provider in Pi:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+         
+         import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+         import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+         
+         const agentSandbox = defineContainer({
+         	name: "sandbox-coding-agent-agentsandbox",
+         	schedulingPolicy: "durable-object",
+         	images: {
+         		agent: {
+         			dockerfile: "./Dockerfile",
+         		},
+         	},
+         });
+         
+         export default defineConfig({
+         	worker: {
+         		name: "sandbox-coding-agent",
+         		entrypoint,
+         		// Set this to today's date
+         		compatibilityDate: "2026-12-08",
+         		compatibilityFlags: ["nodejs_compat"],
+         		observability: {
+         			enabled: true,
+         		},
+         		env: {
+         			AI_GATEWAY_ACCOUNT_ID: bindings.text("<ACCOUNT_ID>"),
+         			AI_GATEWAY_ID: bindings.text("default"),
+         			MODEL: bindings.text("claude-sonnet-5"),
+         			AI_GATEWAY_TOKEN: bindings.secret(),
+         		},
+         		exports: {
+         			AgentSandbox: exports.durableObject({
+         				storage: "sqlite",
+         				container: agentSandbox,
+         			}),
+         		},
+         	},
+         	containers: [agentSandbox],
+         });
+
+Wrangler
          
          {
          	"vars": {
@@ -193,6 +240,14 @@ src/sandbox.tsts
 Pi exits successfully even when a model request fails, so the outcome comes from its events. The task succeeds when Pi sends an `agent_settled` event and its last assistant message has a `stopReason` other than `error` or `aborted`. Otherwise, the task fails with the error message from Pi.
 
   6. Deploy your Worker:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf deploy
+
+Wrangler
 
 npmyarnpnpm
          

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/onelogin-oidc/
 title: OneLogin \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:09:06.172475+00:00
+fetched_at: 2026-12-08T12:58:16.066420+00:00
 ---
 
 # OneLogin · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # OneLogin
 
-Last updated Apr 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/onelogin-oidc/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSet up OneLogin as an OIDC provider 1\. Create an application in OneLogin 2\. Add OneLogin to Cloudflare OneExample API Config
 
@@ -44,7 +44,7 @@ OneLogin provides SSO identity management. Cloudflare Access supports OneLogin a
          
          https://<your-team-name>.cloudflareaccess.com/cdn-cgi/access/callback
 
-You can find your team name in the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com) under **Settings** > **Team name and domain** > **Team name**.
+You can find your team name in the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com) under **Zero Trust** > **Settings** > **Team name and domain** > **Team name**.
 
   6. Select **Save**.
 
@@ -76,6 +76,35 @@ You can find your team name in the [Cloudflare dashboard ↗︎](https://dash.cl
   6. (Optional) Under **Optional configurations** , enter [custom OIDC claims](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/generic-oidc/#custom-oidc-claims) that you wish to add to your user's identity.
 
   7. Select **Save**.
+
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Write** permission.
+
+  1. Create a JSON file with the values that you obtained from OneLogin:
+
+onelogin-idp.jsonjson
+         
+         {
+         	"name": "OneLogin",
+         	"type": "onelogin",
+         	"config": {
+         		"client_id": "<CLIENT_ID>",
+         		"client_secret": "<CLIENT_SECRET>",
+         		"onelogin_account": "https://<YOUR_DOMAIN>.onelogin.com"
+         	}
+         }
+
+     * `client_id` and `client_secret`: Your OneLogin client ID and client secret.
+     * `onelogin_account`: Your OneLogin domain, for example `https://<your-domain>.onelogin.com`.
+     * `claims`: (Optional) [Custom OIDC claims](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/generic-oidc/#custom-oidc-claims) that you wish to add to your users' identity.
+  2. Add the identity provider with [`cf zero-trust identity-providers create`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-create):
+         
+         cf zero-trust identity-providers create --body @onelogin-idp.json
+         rm onelogin-idp.json
+
+  3. Note the `id` in the output. To enable SCIM, refer to [Synchronize users and groups](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/generic-oidc/#synchronize-users-and-groups).
 
 
 

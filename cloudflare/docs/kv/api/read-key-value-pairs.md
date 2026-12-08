@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/kv/api/read-key-value-pairs/
 title: Read key-value pairs \u00b7 Cloudflare Workers KV docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:39.098510+00:00
+fetched_at: 2026-12-08T12:58:05.202445+00:00
 ---
 
 # Read key-value pairs · Cloudflare Workers KV docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-01T18:53:39.098510+00:00
 
 # Read key-value pairs
 
-Last updated Dec 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewReference get() method getWithMetadata() methodGuidance Type parameter CacheTtl parameter Requesting more keys per Worker invocation with bulk requests Reducing cardinality by coalescing keysOther methods to access KV
 
@@ -101,7 +101,7 @@ You can also request an array of keys. The return value with be a `Map` of the k
 
 Note
 
-`get()` and `getWithMetadata()` methods may return stale values. If a given key has recently been read in a given location, writes or updates to the key made in other locations may take up to 60 seconds (or the duration of the `cacheTtl`) to display.
+`get()` and `getWithMetadata()` methods may return stale values. If a given key has recently been read in a given location, writes or updates to the key made in other locations may take up to 60 seconds by default (or the `cacheTtl` you set) to display.
 
 ## Reference
 
@@ -142,7 +142,7 @@ To get the value for a single key, call the `get()` method on any KV namespace y
   * `type`: `"text" | "json" | "arrayBuffer" | "stream"`
     * Optional. The type of the value to be returned. `text` is the default.
   * `options`: `{ cacheTtl?: number, type?: "text" | "json" | "arrayBuffer" | "stream" }`
-    * Optional. Object containing the optional `cacheTtl` and `type` properties. The `cacheTtl` property defines the length of time in seconds that a KV result is cached in the global network location it is accessed from (minimum: 30). The `type` property defines the type of the value to be returned.
+    * Optional. Object containing the optional `cacheTtl` and `type` properties. The `cacheTtl` property defines the length of time in seconds that a KV result is cached in the global network location it is accessed from (default: 60, minimum: 30). The `type` property defines the type of the value to be returned.
 
 
 
@@ -178,7 +178,7 @@ To get the values for multiple keys, call the `get()` method on any KV namespace
   * `type`: `"text" | "json"`
     * Optional. The type of the value to be returned. `text` is the default.
   * `options`: `{ cacheTtl?: number, type?: "text" | "json" }`
-    * Optional. Object containing the optional `cacheTtl` and `type` properties. The `cacheTtl` property defines the length of time in seconds that a KV result is cached in the global network location it is accessed from (minimum: 30). The `type` property defines the type of the value to be returned.
+    * Optional. Object containing the optional `cacheTtl` and `type` properties. The `cacheTtl` property defines the length of time in seconds that a KV result is cached in the global network location it is accessed from (default: 60, minimum: 30). The `type` property defines the type of the value to be returned.
 
 
 
@@ -229,7 +229,7 @@ Metadata is a serializable value you append to each KV entry.
   * `type`: `"text" | "json" | "arrayBuffer" | "stream"`
     * Optional. The type of the value to be returned. `text` is the default.
   * `options`: `{ cacheTtl?: number, type?: "text" | "json" | "arrayBuffer" | "stream" }`
-    * Optional. Object containing the optional `cacheTtl` and `type` properties. The `cacheTtl` property defines the length of time in seconds that a KV result is cached in the global network location it is accessed from (minimum: 30). The `type` property defines the type of the value to be returned.
+    * Optional. Object containing the optional `cacheTtl` and `type` properties. The `cacheTtl` property defines the length of time in seconds that a KV result is cached in the global network location it is accessed from (default: 60, minimum: 30). The `type` property defines the type of the value to be returned.
 
 
 
@@ -268,7 +268,7 @@ To get the values for a given set of keys along with their metadata, call the `g
   * `type`: `"text" | "json"`
     * Optional. The type of the value to be returned. `text` is the default.
   * `options`: `{ cacheTtl?: number, type?: "text" | "json" }`
-    * Optional. Object containing the optional `cacheTtl` and `type` properties. The `cacheTtl` property defines the length of time in seconds that a KV result is cached in the global network location it is accessed from (minimum: 30). The `type` property defines the type of the value to be returned.
+    * Optional. Object containing the optional `cacheTtl` and `type` properties. The `cacheTtl` property defines the length of time in seconds that a KV result is cached in the global network location it is accessed from (default: 60, minimum: 30). The `type` property defines the type of the value to be returned.
 
 
 
@@ -301,15 +301,15 @@ For large values, the choice of `type` can have a noticeable effect on latency a
 
 ### CacheTtl parameter
 
-`cacheTtl` is a parameter that defines the length of time in seconds that a KV result is cached in the global network location it is accessed from.
+Every KV read result is cached in the global network location it is accessed from, including results for keys that do not exist (negative lookups). `cacheTtl` defines how long, in seconds, that result stays cached. If you omit `cacheTtl`, results are cached for 60 seconds. Caching cannot be turned off.
 
-Defining the length of time in seconds is useful for reducing cold read latency on keys that are read relatively infrequently. `cacheTtl` is useful if your data is write-once or write-rarely.
+Increase `cacheTtl` if your data is write-once or write-rarely, to reduce cold read latency on keys that are read relatively infrequently. Decrease it to the minimum of `30` if you need updates to become visible sooner in other global network locations, at the cost of more cold reads.
 
 Hot and cold read
 
 A hot read means that the data is cached on Cloudflare's edge network using the [CDN ↗︎](https://developers.cloudflare.com/cache/), whether it is in a local cache or a regional cache. A cold read means that the data is not cached, so the data must be fetched from the central stores. Both existing key-value pairs and non-existent key-value pairs (also known as negative lookups) are cached at the edge.
 
-`cacheTtl` is not recommended if your data is updated often and you need to see updates shortly after they are written, because writes that happen from other global network locations will not be visible until the cached value expires.
+A long `cacheTtl` is not recommended if your data is updated often and you need to see updates shortly after they are written, because writes that happen from other global network locations will not be visible until the cached value expires. If you need reads to always reflect the latest write, consider using [Durable Objects](https://developers.cloudflare.com/durable-objects/) instead.
 
 The `cacheTtl` parameter must be an integer greater than or equal to `30`. `60` is the default. The maximum value for `cacheTtl` is [`Number.MAX_SAFE_INTEGER` ↗︎](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/MAX_SAFE_INTEGER).
 

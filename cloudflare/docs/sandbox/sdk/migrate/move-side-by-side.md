@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/sdk/migrate/move-side-by-side/
 title: Move sandboxes side by side \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T11:11:06.803038+00:00
+fetched_at: 2026-12-08T12:57:50.612333+00:00
 ---
 
 # Move sandboxes side by side · Cloudflare Sandboxes docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-07T11:11:06.803038+00:00
 
 # Move sandboxes side by side
 
-Last updated Dec 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you startAdd the 1.0 classCheck the moveDelete the 0.12 classRelated resources
 
@@ -32,7 +32,7 @@ Run a Sandbox SDK 1.0 class next to your 0.12 class in the same Worker, and move
 
   * Your application runs `@cloudflare/sandbox` 0.12.14, with a class and binding named `Sandbox`.
   * Your 1.0 class is written under a new name, such as `SandboxV1`. Choose a name you want to keep, because renaming a class later is another class migration. For the class, refer to [Replace the Sandbox class](https://developers.cloudflare.com/sandbox/sdk/migrate/replace-the-sandbox-class/).
-  * You have a staging copy of the Worker with its own Wrangler configuration file, a different Worker `name`, and a different `name` for each container.
+  * You have a staging copy of the Worker with its own configuration file, a different Worker `name`, and a different `name` for each container.
 
 
 
@@ -96,7 +96,57 @@ Dockerfile.v1dockerfile
 
 The copy step needs `tar`, `gzip`, and `base64`, which this image includes. Add the tools your commands use. When another migration page adds a line to your `Dockerfile`, such as the `cloudflared` copy on Move tunnels, add it to `Dockerfile.v1`.
 
-  4. Add the 1.0 class to the Wrangler configuration, with its own container, binding, and migration. Leave the `Sandbox` entries as they are. Replace `my-worker-sandbox-v1` with a name that your account does not use yet:
+  4. Add the 1.0 class to your Worker configuration, with its own container and Durable Object declaration. Leave the `Sandbox` entries as they are. Replace `my-worker-sandbox-v1` with a name that your account does not use yet:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+         
+         import { defineConfig, defineContainer, exports } from "cf/config";
+         import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+         
+         const sandbox = defineContainer({
+         	name: "my-worker-sandbox",
+         	image: {
+         		dockerfile: "./Dockerfile",
+         	},
+         	// Your other 0.12 settings, unchanged.
+         });
+         
+         const sandboxV1 = defineContainer({
+         	name: "my-worker-sandbox-v1",
+         	schedulingPolicy: "durable-object",
+         	images: {
+         		sandbox: {
+         			dockerfile: "./Dockerfile.v1",
+         		},
+         	},
+         });
+         
+         export default defineConfig({
+         	worker: {
+         		name: "my-worker",
+         		entrypoint,
+         		// Set this to today's date
+         		compatibilityDate: "2026-12-08",
+         		compatibilityFlags: ["nodejs_compat"],
+         		exports: {
+         			Sandbox: exports.durableObject({
+         				storage: "sqlite",
+         				container: sandbox,
+         			}),
+         			SandboxV1: exports.durableObject({
+         				storage: "sqlite",
+         				container: sandboxV1,
+         			}),
+         		},
+         	},
+         	containers: [sandbox, sandboxV1],
+         });
+
+Wrangler
          
          {
          	"containers": [
@@ -156,7 +206,17 @@ The copy step needs `tar`, `gzip`, and `base64`, which this image includes. Add 
          new_sqlite_classes = [ "SandboxV1" ]
          tag = "v2"
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+With `cloudflare.config.ts`, keep both classes in `worker.exports`. The following steps access these namespaces through `ctx.exports` without adding `worker.env` bindings.
+
+Wrangler
+
 If your Worker declares its classes with `exports` in the Wrangler configuration, add an entry there instead of a migration:
+
+wrangler.jsoncjsonc
          
          {
          	"exports": {
@@ -164,16 +224,10 @@ If your Worker declares its classes with `exports` in the Wrangler configuration
          		"SandboxV1": { "type": "durable-object", "storage": "sqlite" },
          	},
          }
-         
-         [exports.Sandbox]
-         type = "durable-object"
-         storage = "sqlite"
-         
-         [exports.SandboxV1]
-         type = "durable-object"
-         storage = "sqlite"
 
   5. Add methods to the 1.0 class that move one sandbox. The copy runs once for each name, and stores `moved` so that later requests skip it:
+
+The example uses `this.env.Sandbox` for Wrangler. With `cf`, change the `namespace` assignment to `const namespace = this.ctx.exports.Sandbox;`.
 
 src/index.tsts
          
@@ -195,12 +249,13 @@ src/index.tsts
          			return;
          		}
          
-         		const stub0x = this.env.Sandbox.getByName(name);
+         		const namespace = this.env.Sandbox;
+         		const stub0x = namespace.getByName(name);
          		const stored = await stub0x.exportStorage();
          		await this.ctx.storage.put(Object.fromEntries(stored));
          
          		if (await stub0x.isRunning()) {
-         			const legacy = getSandbox(this.env.Sandbox, name);
+         			const legacy = getSandbox(namespace, name);
          			// Stop the background processes, so no file changes during the copy.
          			await legacy.killAllProcesses();
          
@@ -243,21 +298,43 @@ The copy holds the files as they are when `tar` runs. `killAllProcesses()` stops
 
 0.12 `stop()` keeps the storage of the 0.12 class, and the tunnels and DNS records in your account. 0.12 `destroy()` deletes the preview tokens, the tunnel entries, and each named tunnel with its DNS record. Processes end with the 0.12 container, so start the ones your application needs in the 1.0 container, as [Move background processes](https://developers.cloudflare.com/sandbox/sdk/migrate/background-processes/#start-processes-again-after-the-switch) describes. To start the same commands, read them from `legacy.listProcesses()` before `killAllProcesses()`.
 
-  6. Send every request through the move. Add this function to your Worker, and replace each `getSandbox(env.Sandbox, name)` call with `await sandboxFor(env, name)`:
+  6. Send every request through the move. Add this function to your Worker:
 
 src/index.tsts
          
-         async function sandboxFor(env: Env, name: string) {
-         	const sandbox = env.SandboxV1.getByName(name);
+         async function sandboxFor(namespace: DurableObjectNamespace<SandboxV1>, name: string) {
+         	const sandbox = namespace.getByName(name);
          	await sandbox.moveFrom0x(name);
          	return sandbox;
          }
+
+Replace each call to `getSandbox()` for the 0.12 namespace with the call for your configuration:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Use `ctx`, the third argument of your Worker's `fetch()` handler:
+         
+         const sandbox = await sandboxFor(ctx.exports.SandboxV1, name);
+
+Wrangler
+         
+         const sandbox = await sandboxFor(env.SandboxV1, name);
 
 New sandboxes start on the 1.0 class, because no 0.12 container runs for their names.
 
 Pass the name that 0.12 used. If your Worker passed `normalizeId: true` to `getSandbox()`, lowercase the name before you call `sandboxFor()`, so that both classes use the 0.12 Durable Object of the sandbox.
 
   7. Generate types, and deploy:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf workers types
+
+Wrangler
 
 npmyarnpnpm
          
@@ -266,6 +343,14 @@ npmyarnpnpm
          yarn wrangler types
          
          pnpm wrangler types
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf deploy
+
+Wrangler
 
 npmyarnpnpm
          
@@ -288,13 +373,52 @@ Send a request for a sandbox whose 0.12 container runs and has files in `/worksp
 
   1. Move the remaining sandboxes. Your Worker cannot list Durable Objects, so use the records of your application to send one request for each sandbox that has not moved.
 
-  2. Remove the 0.12 code. Delete the 0.12 class, `STORAGE_0X`, the `sandbox-0x` import, and the `moving` field, `moveFrom0x()`, and `copyFrom0x()` from the 1.0 class. Call `env.SandboxV1.getByName(name)` where your code called `sandboxFor()`. Also remove the 0.12 exports, variables, and secrets that you kept, such as `ContainerProxy`, `SANDBOX_TRANSPORT`, and `R2_ACCESS_KEY_ID`.
+  2. Remove the 0.12 code. Delete the 0.12 class, `STORAGE_0X`, the `sandbox-0x` import, and the `moving` field, `moveFrom0x()`, and `copyFrom0x()` from the 1.0 class. Replace `sandboxFor()` with `env.SandboxV1.getByName(name)` for Wrangler or `ctx.exports.SandboxV1.getByName(name)` for `cf`. Also remove the 0.12 exports, variables, and secrets that you kept, such as `ContainerProxy`, `SANDBOX_TRANSPORT`, and `R2_ACCESS_KEY_ID`.
 
-  3. Remove the `Sandbox` container and binding from the Wrangler configuration, and add a migration that deletes the class:
+  3. Remove the `Sandbox` container (and its binding, if using Wrangler) from your Worker configuration, and mark the `Sandbox` class as deleted:
 
 Caution
 
 Deleting the class deletes its Durable Objects and their storage, including any 0.12 backup handles. You cannot undo it. With `migrations`, Wrangler refuses a rollback past this deploy. With `exports`, a rollback deploys, and every call to the old class fails with `Durable Object Namespace was deleted`.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+         
+         import { defineConfig, defineContainer, exports } from "cf/config";
+         import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+         
+         const sandboxV1 = defineContainer({
+         	name: "my-worker-sandbox-v1",
+         	schedulingPolicy: "durable-object",
+         	images: {
+         		sandbox: {
+         			dockerfile: "./Dockerfile.v1",
+         		},
+         	},
+         });
+         
+         export default defineConfig({
+         	worker: {
+         		name: "my-worker",
+         		entrypoint,
+         		// Set this to today's date
+         		compatibilityDate: "2026-12-08",
+         		compatibilityFlags: ["nodejs_compat"],
+         		exports: {
+         			Sandbox: exports.durableObject({ state: "deleted" }),
+         			SandboxV1: exports.durableObject({
+         				storage: "sqlite",
+         				container: sandboxV1,
+         			}),
+         		},
+         	},
+         	containers: [sandboxV1],
+         });
+
+Wrangler
          
          {
          	"migrations": [
@@ -316,7 +440,17 @@ Deleting the class deletes its Durable Objects and their storage, including any 
          deleted_classes = [ "Sandbox" ]
          tag = "v3"
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+`exports.durableObject({ state: "deleted" })` records the deletion tombstone in `cloudflare.config.ts`.
+
+Wrangler
+
 If your Worker uses `exports` in the Wrangler configuration, mark the class as deleted instead:
+
+wrangler.jsoncjsonc
          
          {
          	"exports": {
@@ -324,14 +458,6 @@ If your Worker uses `exports` in the Wrangler configuration, mark the class as d
          		"SandboxV1": { "type": "durable-object", "storage": "sqlite" },
          	},
          }
-         
-         [exports.Sandbox]
-         type = "durable-object"
-         state = "deleted"
-         
-         [exports.SandboxV1]
-         type = "durable-object"
-         storage = "sqlite"
 
   4. Remove the alias, generate types, and deploy:
 
@@ -345,6 +471,14 @@ npmyarnpnpmbun
          
          bun remove sandbox-0x
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf workers types
+
+Wrangler
+
 npmyarnpnpm
          
          npx wrangler types
@@ -352,6 +486,14 @@ npmyarnpnpm
          yarn wrangler types
          
          pnpm wrangler types
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf deploy
+
+Wrangler
 
 npmyarnpnpm
          
@@ -361,7 +503,15 @@ npmyarnpnpm
          
          pnpm wrangler deploy
 
-  5. Deleting the class does not delete its container application. Wrangler named that application from your Worker and class names, such as `my-worker-sandbox`. List the applications to find it:
+  5. Deleting the class does not delete its container application. List the applications to find it (for example, `my-worker-sandbox`):
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf containers applications list
+
+Wrangler
 
 npmyarnpnpm
          
@@ -372,6 +522,14 @@ npmyarnpnpm
          pnpm wrangler containers list
 
   6. Delete the old application. Replace `<OLD_APPLICATION_ID>` with its ID from the list:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf containers applications delete <OLD_APPLICATION_ID>
+
+Wrangler
 
 npmyarnpnpm
          

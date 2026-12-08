@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/egress-policies/host-selectors/
 title: Host selectors \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:39.465107+00:00
+fetched_at: 2026-12-08T12:58:09.331986+00:00
 ---
 
 # Host selectors · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-05T10:23:39.465107+00:00
 
 # Host selectors
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewTurn on Host selectorsPrerequisites Configuration changesKnown issues DNS resolution location Google Chrome restricts local network access DNS Override policies bypass host selectors HTTPS DNS records not supported
 
@@ -77,6 +77,13 @@ To turn on the selectors for your account:
   2. In **Policy settings** , turn on **Allow egress policy host selectors**.
 
 
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+Turn on host selectors with [`cf zero-trust gateway configurations edit`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-configurations-edit):
+    
+    
+    cf zero-trust gateway configurations edit --settings-host-selector-enabled true
 
 Use the [Patch Zero Trust account configuration](https://developers.cloudflare.com/api/resources/zero_trust/subresources/gateway/subresources/configurations/methods/edit/) endpoint to update your Zero Trust configuration. For example:
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/stream/viewing-videos/download-videos/
 title: Download video or audio \u00b7 Cloudflare Stream docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-11T09:01:03.157111+00:00
+fetched_at: 2026-12-08T12:57:44.507023+00:00
 ---
 
 # Download video or audio · Cloudflare Stream docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-11T09:01:03.157111+00:00
 
 # Download video or audio
 
-Last updated Nov 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewGenerate downloadable MP4 filesGenerate downloadable M4A filesGet download linksCustomize download file nameRetrieve downloadsDelete downloadsSecure video downloadsBilling for MP4 downloads
 
@@ -79,6 +79,11 @@ The response includes the download type, URL, and processing status:
 See the full Stream [REST API and SDK reference](https://developers.cloudflare.com/api/resources/stream/) for details on using REST API from external applications, with pre-generated SDK's for external TypeScript, Python, or Go applications.
     
     
+    cf stream videos downloads create default --identifier <VIDEO_UID>
+
+src/index.tsts
+    
+    
     export default {
     	async fetch(request, env) {
     		const videoHandle = env.STREAM.video("VIDEO_ID");
@@ -86,23 +91,8 @@ See the full Stream [REST API and SDK reference](https://developers.cloudflare.c
     		return Response.json(downloads);
     	},
     };
-    
-    
-    {
-    	"$schema": "node_modules/wrangler/config-schema.json",
-    	"name": "<ENTER_WORKER_NAME>",
-    	"main": "src/index.ts",
-    	"upload_source_maps": true,
-    	"compatibility_date": "$today",
-    	"observability": {
-    		"enabled": true
-    	},
-    	"stream": {
-    		"binding": "STREAM"
-    	}
-    }
 
-See the full [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/).
+Configure the `STREAM` binding as shown in the [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/#setup).
 
 ## Generate downloadable M4A files
 
@@ -143,6 +133,11 @@ The response includes the download type, URL, and processing status:
 See the full Stream [REST API and SDK reference](https://developers.cloudflare.com/api/resources/stream/) for details on using REST API from external applications, with pre-generated SDK's for external TypeScript, Python, or Go applications.
     
     
+    cf stream videos downloads create audio --identifier <VIDEO_UID>
+
+src/index.tsts
+    
+    
     export default {
     	async fetch(request, env) {
     		const videoHandle = env.STREAM.video("VIDEO_ID");
@@ -150,23 +145,8 @@ See the full Stream [REST API and SDK reference](https://developers.cloudflare.c
     		return Response.json(downloads);
     	},
     };
-    
-    
-    {
-    	"$schema": "node_modules/wrangler/config-schema.json",
-    	"name": "<ENTER_WORKER_NAME>",
-    	"main": "src/index.ts",
-    	"upload_source_maps": true,
-    	"compatibility_date": "$today",
-    	"observability": {
-    		"enabled": true
-    	},
-    	"stream": {
-    		"binding": "STREAM"
-    	}
-    }
 
-See the full [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/).
+Configure the `STREAM` binding as shown in the [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/#setup).
 
 ## Get download links
 
@@ -210,6 +190,8 @@ Responsejson
     }
 
 See the full Stream [REST API and SDK reference](https://developers.cloudflare.com/api/resources/stream/) for details on using REST API from external applications, with pre-generated SDK's for external TypeScript, Python, or Go applications.
+
+src/index.tsts
     
     
     export default {
@@ -219,23 +201,8 @@ See the full Stream [REST API and SDK reference](https://developers.cloudflare.c
     		return Response.json(downloads);
     	},
     };
-    
-    
-    {
-    	"$schema": "node_modules/wrangler/config-schema.json",
-    	"name": "<ENTER_WORKER_NAME>",
-    	"main": "src/index.ts",
-    	"upload_source_maps": true,
-    	"compatibility_date": "$today",
-    	"observability": {
-    		"enabled": true
-    	},
-    	"stream": {
-    		"binding": "STREAM"
-    	}
-    }
 
-See the full [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/).
+Configure the `STREAM` binding as shown in the [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/#setup).
 
 ## Customize download file name
 
@@ -277,6 +244,11 @@ You can delete a download for a video. Available types are `default` and `audio`
 See the full Stream [REST API and SDK reference](https://developers.cloudflare.com/api/resources/stream/) for details on using REST API from external applications, with pre-generated SDK's for external TypeScript, Python, or Go applications.
     
     
+    cf stream videos downloads delete default --identifier <VIDEO_UID>
+
+src/index.tsts
+    
+    
     export default {
     	async fetch(request, env) {
     		const videoHandle = env.STREAM.video("VIDEO_ID");
@@ -284,23 +256,8 @@ See the full Stream [REST API and SDK reference](https://developers.cloudflare.c
     		return new Response("Download deleted", { status: 200 });
     	},
     };
-    
-    
-    {
-    	"$schema": "node_modules/wrangler/config-schema.json",
-    	"name": "<ENTER_WORKER_NAME>",
-    	"main": "src/index.ts",
-    	"upload_source_maps": true,
-    	"compatibility_date": "$today",
-    	"observability": {
-    		"enabled": true
-    	},
-    	"stream": {
-    		"binding": "STREAM"
-    	}
-    }
 
-See the full [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/).
+Configure the `STREAM` binding as shown in the [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/#setup).
 
 ## Secure video downloads
 
@@ -311,10 +268,26 @@ You can generate a signed token using the Stream binding:
     
     export default {
     	async fetch(request, env) {
-    		const token = await env.STREAM.video("VIDEO_ID").generateToken();
+    		const token = await env.STREAM.video("VIDEO_ID").generateToken({
+    			downloadable: true,
+    		});
     		return Response.json({ token });
     	},
     };
+    
+    
+    interface Env {
+    	STREAM: StreamBinding;
+    }
+    
+    export default {
+    	async fetch(request, env) {
+    		const token = await env.STREAM.video("VIDEO_ID").generateToken({
+    			downloadable: true,
+    		});
+    		return Response.json({ token });
+    	},
+    } satisfies ExportedHandler<Env>;
 
 Download links will not work for videos which already require signed URLs if the `downloadable` flag is not present in the token.
 

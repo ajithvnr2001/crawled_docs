@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/vectorize/best-practices/insert-vectors/
 title: Insert vectors \u00b7 Cloudflare Vectorize docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:16:13.346636+00:00
+fetched_at: 2026-12-08T12:57:46.734102+00:00
 ---
 
 # Insert vectors · Cloudflare Vectorize docs
@@ -18,9 +18,9 @@ fetched_at: 2026-10-08T07:16:13.346636+00:00
 
 # Insert vectors
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/vectorize/best-practices/insert-vectors/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewSupported vector formatsMetadata Performance Tips When Filtering by MetadataNamespacesImprove Write ThroughputExamples Workers API wrangler CLI HTTP API
+OverviewSupported vector formatsMetadata Performance Tips When Filtering by MetadataNamespacesImprove Write ThroughputExamples Workers API CLI HTTP API
 
 Vectorize indexes allow you to insert vectors at any point: Vectorize will optimize the index behind the scenes to ensure that vector search remains efficient, even as new vectors are added or existing vectors updated.
 
@@ -167,7 +167,7 @@ Use the `insert()` and `upsert()` methods available on an index from within a Cl
 
 Refer to [Vectorize API](https://developers.cloudflare.com/vectorize/reference/client-api/) for additional examples.
 
-### wrangler CLI
+### CLI
 
 Cloudflare API rate limit
 
@@ -187,12 +187,21 @@ An example NDJSON formatted file:
     { "id": "5555", "values": [158.8, 116.7, 311.4], "metadata": {"url": "/products/sku/183183183"}}
     { "id": "6666", "values": [113.2, 67.5, 11.2], "metadata": {"url": "/products/sku/717313811"}}
 
-Wrangler version 3.71.0 required
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
 
-Vectorize V2 requires [wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/) version `3.71.0` or later. Ensure you have the latest version of `wrangler` installed, or use `npx wrangler@latest vectorize` to always use the latest version.
+Cloudflare CLI
     
     
-    wrangler vectorize insert <your-index-name> --file=embeddings.ndjson
+    cf vectorize vectors insert <YOUR_INDEX_NAME> --file embeddings.ndjson
+
+To overwrite existing vectors with matching IDs, use `cf vectorize vectors upsert <YOUR_INDEX_NAME> --file embeddings.ndjson`.
+
+Wrangler
+    
+    
+    npx wrangler vectorize insert <YOUR_INDEX_NAME> --file=embeddings.ndjson
+
+To overwrite existing vectors with matching IDs, use `npx wrangler vectorize upsert <YOUR_INDEX_NAME> --file=embeddings.ndjson`.
 
 ### HTTP API
 

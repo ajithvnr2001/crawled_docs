@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/client-certificate/
 title: Client certificate \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-14T06:59:25.554976+00:00
+fetched_at: 2026-12-08T12:58:22.793650+00:00
 ---
 
 # Client certificate · Cloudflare One docs
@@ -22,7 +22,7 @@ Reusable components[Posture checks](https://developers.cloudflare.com/cloudflare
 
 # Client certificate
 
-Last updated Oct 13, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesConfigure the client certificate checkTroubleshooting
 
@@ -138,6 +138,43 @@ Linux
      8. **Subject Alternative Name** : (Optional) To check for a Subject Alternative Name (SAN) on the client certificate, enter a string with optional `${serial_number}` and `${hostname}` variables (for example, `${serial_number}_mycompany`). The Cloudflare One Client matches supported SAN types exactly, ignoring case. The client certificate posture check does not match `otherName` SAN entries. You can add multiple SAN values to the posture check. One value with a supported SAN type must match.
 
   6. Select **Save**.
+
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** and **SSL and Certificates Write** permissions.
+
+  1. Upload the signing certificate in PEM format with `cf ssl mtls-certificates create`:
+         
+         cf ssl mtls-certificates create \
+           --name "Device signing CA" \
+           --ca true \
+           --certificates @signing-ca.pem
+
+Pass the file with the `@` prefix. If you only use this certificate for posture checks, you do not need to upload its private key. Note the `id` in the output.
+
+  2. Create the client certificate check with [`cf zero-trust devices posture rules create`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cli-commands/#cf-zero-trust-devices-posture-rules-create). For example, to check the Windows trust stores:
+         
+         cf zero-trust devices posture rules create \
+           --name "Corporate client certificate" \
+           --type client_certificate_v2 \
+           --match '[{"platform":"windows"}]' \
+           --input-operating-system windows \
+           --input-certificate-id <CERTIFICATE_ID> \
+           --input-locations-trust-stores system user \
+           --input-cn '${serial_number}_mycompany' \
+           --input-check-private-key true \
+           --input-extended-key-usage clientAuth
+
+     * `--match` and `--input-operating-system`: The operating system to run the check on (`windows`, `mac`, or `linux`). Set both to the same value.
+     * `--input-certificate-id`: The `id` of the signing certificate that you uploaded.
+     * `--input-locations-trust-stores`: The **OS locations** to search, as a space-separated list. Use `system` for the Windows local machine trust store or the macOS System keychain, and `user` for the Windows user trust store.
+     * `--input-locations-paths`: (Linux only) Absolute paths to search instead of NSSDB, for example `--input-locations-paths /usr/local/mycompany/certs/client.pem /usr/local/mycompany/certs/client_key.pem`.
+     * `--input-cn`: (Optional) The **Common name** to match. Wrap values that contain `${serial_number}` or `${hostname}` in single quotes so that your shell does not expand them.
+     * `--input-extended-key-usage`: (Optional) `clientAuth`, `emailProtection`, or both, separated by a space.
+     * `--input-check-private-key`: Set to `true` (recommended) to check that the device has the private key for the client certificate. `cf` requires this option when you pass `--input-locations-*` or `--input-extended-key-usage`.
+     * `--input-subject-alternative-names`: (Optional) One or more **Subject Alternative Name** values to match.
+  3. Note the `id` in the output to use the check in a [device posture policy](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/#3-build-a-device-posture-policy).
 
 
 

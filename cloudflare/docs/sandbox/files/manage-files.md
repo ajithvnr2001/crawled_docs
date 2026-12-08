@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/files/manage-files/
 title: Move files in and out of a sandbox \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-23T16:39:56.832869+00:00
+fetched_at: 2026-12-08T12:57:54.631103+00:00
 ---
 
 # Move files in and out of a sandbox · Cloudflare Sandboxes docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-23T16:39:56.832869+00:00
 
 # Move files in and out of a sandbox
 
-Last updated Oct 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/sandbox/files/manage-files/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesRun a command on an uploaded fileList, rename, and remove filesAccept paths from callersRelated resources
 
@@ -32,7 +32,7 @@ The `Files` class from `@cloudflare/sandbox` reads and writes files in a running
 
 
 
-You must have Docker running locally when you run `wrangler deploy`. For most people, the best way to install Docker is to follow the [docs for installing Docker Desktop ↗︎](https://docs.docker.com/desktop/). Other tools like [Colima ↗︎](https://github.com/abiosoft/colima) may also work.
+You must have Docker running locally when you run `cf deploy` or `wrangler deploy`. For most people, the best way to install Docker is to follow the [docs for installing Docker Desktop ↗︎](https://docs.docker.com/desktop/). Other tools like [Colima ↗︎](https://github.com/abiosoft/colima) may also work.
 
 You can check that Docker is running properly by running the `docker info` command in your terminal. If Docker is running, the command will succeed. If Docker is not running, the `docker info` command will hang or return an error including the message "Cannot connect to the Docker daemon".
 
@@ -63,7 +63,48 @@ Dockerfiledockerfile
 
 The `cloudflare/sandbox` tag must match the installed package version. A mismatch causes `SandboxProtocolError`. Replace the `FROM` line with the base image your commands need.
 
-  3. To build the image, add the `nodejs_compat` flag to `wrangler.jsonc` and replace the `containers` entry:
+  3. To build the image, add the `nodejs_compat` flag to your Worker configuration and configure the container image:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+         
+         import { defineConfig, defineContainer, exports } from "cf/config";
+         import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+         
+         const myContainer = defineContainer({
+         	name: "sandbox-linux-mycontainer",
+         	schedulingPolicy: "durable-object",
+         	images: {
+         		workspace: {
+         			dockerfile: "./Dockerfile",
+         		},
+         	},
+         });
+         
+         export default defineConfig({
+         	worker: {
+         		name: "sandbox-linux",
+         		entrypoint,
+         		// Set this to today's date
+         		compatibilityDate: "2026-12-08",
+         		compatibilityFlags: ["nodejs_compat"],
+         		observability: {
+         			enabled: true,
+         		},
+         		exports: {
+         			MyContainer: exports.durableObject({
+         				storage: "sqlite",
+         				container: myContainer,
+         			}),
+         		},
+         	},
+         	containers: [myContainer],
+         });
+
+Wrangler
          
          {
          	"compatibility_flags": ["nodejs_compat"],
@@ -216,7 +257,7 @@ A Linux failure, such as a full disk, throws `SandboxFileError`. Its `code` hold
 src/index.jsjs
          
          export default {
-         	async fetch(request, env) {
+         	async fetch(request, _env, ctx) {
          		const url = new URL(request.url);
          		const match =
          			/^\/sandboxes\/([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)\/compress$/.exec(
@@ -227,7 +268,7 @@ src/index.jsjs
          			return new Response("Not found", { status: 404 });
          		}
          
-         		const sandbox = env.MY_CONTAINER.getByName(match[1]);
+         		const sandbox = ctx.exports.MyContainer.getByName(match[1]);
          		return sandbox.compress(request.body);
          	},
          };
@@ -235,7 +276,11 @@ src/index.jsjs
 src/index.tsts
          
          export default {
-         	async fetch(request: Request, env: Env): Promise<Response> {
+         	async fetch(
+         		request: Request,
+         		_env: Env,
+         		ctx: ExecutionContext,
+         	): Promise<Response> {
          		const url = new URL(request.url);
          		const match = /^\/sandboxes\/([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)\/compress$/.exec(url.pathname);
          
@@ -243,7 +288,7 @@ src/index.tsts
          			return new Response("Not found", { status: 404 });
          		}
          
-         		const sandbox = env.MY_CONTAINER.getByName(match[1]);
+         		const sandbox = ctx.exports.MyContainer.getByName(match[1]);
          		return sandbox.compress(request.body);
          	},
          } satisfies ExportedHandler<Env>;
@@ -254,6 +299,14 @@ This route reads the sandbox name from the URL, so any caller can reach any sand
 
   7. Deploy your Worker:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf deploy
+
+Wrangler
+
 npmyarnpnpm
          
          npx wrangler deploy
@@ -262,7 +315,7 @@ npmyarnpnpm
          
          pnpm wrangler deploy
 
-  8. To test the Worker, upload a file to the sandbox named `ada` and save the response. Replace the hostname with the `workers.dev` URL that Wrangler prints:
+  8. To test the Worker, upload a file to the sandbox named `ada` and save the response. Replace the hostname with the `workers.dev` URL printed by the deploy command:
          
          printf 'Ada Lovelace\nGrace Hopper\n' | curl \
            https://<YOUR_WORKER>.<YOUR_SUBDOMAIN>.workers.dev/sandboxes/ada/compress \

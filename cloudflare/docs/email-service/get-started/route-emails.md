@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/get-started/route-emails/
 title: Route emails \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T00:04:57.505145+00:00
+fetched_at: 2026-12-08T12:58:26.793700+00:00
 ---
 
 # Route emails · Cloudflare Email Service docs
@@ -20,7 +20,7 @@ fetched_at: 2026-12-03T00:04:57.505145+00:00
 
 Set up email routing to forward incoming emails to existing mailboxes or process them with Workers.
 
-Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSet up your domainRoute your first email Add a destination address Create a routing rule Test your routing rule Prerequisites Create an email processing Worker Configure routing to Worker Test your email routingNext steps
 
@@ -33,6 +33,10 @@ You must be using Cloudflare DNS to use Email Service.
 ## Set up your domain
 
 Before using Email Routing, configure your domain.
+
+Note
+
+If your domain already has `MX` records from another email provider, onboarding fails with error `2008` ("Non-Cloudflare MX records exist"). Follow [Move to Email Routing from another provider](https://developers.cloudflare.com/email-service/configuration/domains/#move-to-email-routing-from-another-provider) instead of onboarding directly.
 
   1. In the Cloudflare dashboard, go to **Compute** > **Email Service** > **Email Routing**.
 
@@ -162,39 +166,39 @@ When prompted, select **"Hello World" Worker** as the template. Then navigate to
          
          		// Route based on recipient
          		if (recipient.includes("support@")) {
-         			// Send auto-reply
-         			const msg = createMimeMessage();
+         			// Send auto-reply when the incoming email has a Message-ID
          			const messageId = message.headers.get("Message-ID");
          			if (messageId) {
+         				const msg = createMimeMessage();
          				// Email Service populates References automatically to preserve the full thread chain
          				msg.setHeader("In-Reply-To", messageId);
+         				msg.setSender({
+         					name: "Support Team",
+         					addr: `support@${YOUR_DOMAIN}`,
+         				});
+         				msg.setRecipient(message.from);
+         				msg.setSubject(`Re: ${subject}`);
+         
+         				// Add plain text version
+         				msg.addMessage({
+         					contentType: "text/plain",
+         					data: "Thank you for contacting support. Your ticket number is 123.\n\nA member of our support team will get back to you shortly.",
+         				});
+         
+         				// Add HTML version
+         				msg.addMessage({
+         					contentType: "text/html",
+         					data: "<p>Thank you for contacting support. Your ticket number is <strong>123</strong>.</p><p>A member of our support team will get back to you shortly.</p>",
+         				});
+         
+         				const replyMessage = new EmailMessage(
+         					`support@${YOUR_DOMAIN}`,
+         					message.from,
+         					msg.asRaw(),
+         				);
+         
+         				await message.reply(replyMessage);
          			}
-         			msg.setSender({
-         				name: "Support Team",
-         				addr: `support@${YOUR_DOMAIN}`,
-         			});
-         			msg.setRecipient(message.from);
-         			msg.setSubject(`Re: ${subject}`);
-         
-         			// Add plain text version
-         			msg.addMessage({
-         				contentType: "text/plain",
-         				data: "Thank you for contacting support. Your ticket number is 123.\n\nA member of our support team will get back to you shortly.",
-         			});
-         
-         			// Add HTML version
-         			msg.addMessage({
-         				contentType: "text/html",
-         				data: "<p>Thank you for contacting support. Your ticket number is <strong>123</strong>.</p><p>A member of our support team will get back to you shortly.</p>",
-         			});
-         
-         			const replyMessage = new EmailMessage(
-         				`support@${YOUR_DOMAIN}`,
-         				message.from,
-         				msg.asRaw(),
-         			);
-         
-         			await message.reply(replyMessage);
          
          			// Forward to support team
          			await message.forward(FORWARD_TO_EMAIL);

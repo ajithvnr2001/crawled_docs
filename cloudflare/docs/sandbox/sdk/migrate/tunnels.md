@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/sdk/migrate/tunnels/
 title: Move tunnels \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-23T16:39:49.951725+00:00
+fetched_at: 2026-12-08T12:57:49.428270+00:00
 ---
 
 # Move tunnels · Cloudflare Sandboxes docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-23T16:39:49.951725+00:00
 
 # Move tunnels
 
-Last updated Oct 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/sandbox/sdk/migrate/tunnels/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you startRun cloudflared from your Durable ObjectKeep named tunnels that 0.12 createdFind tunnels that 0.12 left behindServe new named hostnamesCheck the tunnelsRelated resources
 
@@ -189,7 +189,7 @@ src/index.tsts
 
 0.12 recorded each named tunnel in Durable Object storage, under the `tunnels` and `tunnels:meta` keys. The keys hold the tunnel ID, its hostname, your account and zone, and its DNS record. They stay when you deploy the switch in place, so 1.0 can run the same tunnel again. If you [move sandboxes side by side](https://developers.cloudflare.com/sandbox/sdk/migrate/move-side-by-side/), `copyFrom0x()` copies the keys into the 1.0 class.
 
-  1. Keep the `CLOUDFLARE_API_TOKEN` secret that 0.12 used, with the Cloudflare Tunnel Edit and DNS Edit permissions. The code uses it to fetch the run token of each tunnel, and to delete tunnels and DNS records. For `wrangler types` to add the secret to `Env`, also set it in `.dev.vars`.
+  1. Keep the `CLOUDFLARE_API_TOKEN` secret that 0.12 used, with the Cloudflare Tunnel Edit and DNS Edit permissions. The code uses it to fetch the run token of each tunnel, and to delete tunnels and DNS records. To add the secret to generated `Env` types, declare `CLOUDFLARE_API_TOKEN: bindings.secret()` in `cloudflare.config.ts` (for `cf workers types`) or set it in `.dev.vars` (for `wrangler types`).
 
 The code reads the account and zone that 0.12 stored, and does not need `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_TUNNEL_ACCOUNT_ID`, or `CLOUDFLARE_ZONE_ID`.
 

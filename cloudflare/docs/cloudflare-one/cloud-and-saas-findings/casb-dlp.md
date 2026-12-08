@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/casb-dlp/
 title: Scan for sensitive data \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:08:28.431426+00:00
+fetched_at: 2026-12-08T12:58:24.782583+00:00
 ---
 
 # Scan for sensitive data · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:08:28.431426+00:00
 
 # Scan for sensitive data
 
-Last updated Oct 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/casb-dlp/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSupported integrationsConfigure a DLP profile Configure a predefined profile Build a custom profileEnable DLP scans in CASB Add a new integration Modify an existing integrationLimitations
 
@@ -128,6 +128,22 @@ CASB will scan every publicly accessible file in the integration for text that m
   2. Choose a supported integration and select **Configure**.
   3. Under **DLP profiles** , select the profiles that you want the integration to scan for.
   4. Select **Save integration**.
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **CASB Write** permission.
+
+  1. Find the ID of the integration:
+         
+         cf zero-trust casb integrations list
+
+  2. Set the DLP profiles to scan for with [`cf zero-trust casb integrations update`](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/cli-commands/#cf-zero-trust-casb-integrations-update):
+         
+         cf zero-trust casb integrations update <INTEGRATION_ID> \
+           --dlp-profiles <DLP_PROFILE_ID_1> <DLP_PROFILE_ID_2>
+
+Pass the ID of every DLP profile that you want the integration to scan for. To find profile IDs, run `cf zero-trust dlp profiles list`.
+
 
 
 

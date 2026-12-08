@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/api-terraform/
 title: API and Terraform \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:08:24.645954+00:00
+fetched_at: 2026-12-08T12:58:23.670414+00:00
 ---
 
 # API and Terraform · Cloudflare One docs
@@ -17,7 +17,7 @@ fetched_at: 2026-10-08T07:08:24.645954+00:00
 
 # API and Terraform
 
-Last updated Apr 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/api-terraform/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSet dashboard to read-onlyScoped API tokens
 
@@ -31,6 +31,8 @@ You can manage your Cloudflare Zero Trust configuration using the API or Terrafo
 
 Detailed API and Terraform examples for Cloudflare Zero Trust are available in our [implementation guides](https://developers.cloudflare.com/cloudflare-one/implementation-guides/) and throughout the Cloudflare Zero Trust documentation.
 
+You can also manage many Cloudflare Zero Trust resources from a terminal, a script, or a coding agent with the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/). `cf` commands call the Cloudflare API, so they use the same API tokens and permissions.
+
 ## Set dashboard to read-only
 
 Super Administrators can lock all settings as read-only in the Cloudflare One dashboard. Read-only mode ensures that all updates for the account are made through the API or Terraform.
@@ -41,6 +43,17 @@ To enable read-only mode:
   2. Enable **Set dashboard to read-only**.
 
 
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Write** permission.
+
+Turn on read-only mode with `cf zero-trust organization edit`:
+    
+    
+    cf zero-trust organization edit \
+      --is-ui-read-only true \
+      --ui-read-only-toggle-reason "Configuration is managed with Terraform"
+
+`--ui-read-only-toggle-reason` describes why you changed the setting. To turn off read-only mode, run the same command with `--is-ui-read-only false`.
 
 All users, regardless of [user permissions](https://developers.cloudflare.com/cloudflare-one/roles-permissions/), will be prevented from making configuration changes through the UI.
 

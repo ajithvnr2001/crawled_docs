@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/os-version/
 title: OS version \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:09:50.043127+00:00
+fetched_at: 2026-12-08T12:58:21.607995+00:00
 ---
 
 # OS version · Cloudflare One docs
@@ -22,7 +22,7 @@ Reusable components[Posture checks](https://developers.cloudflare.com/cloudflare
 
 # OS version
 
-Last updated May 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/os-version/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesEnable the OS version checkDetermine the OS version macOS Windows Linux ChromeOS
 
@@ -51,22 +51,41 @@ The OS version must be specified as a valid [Semver ↗︎](https://semver.org/)
 
   5. (Optional) Configure additional OS-specific fields:
 
-To check that Windows devices have required security patches and features installed, include an Update Build Revision (UBR) number in the OS version check.
-
-     * **Update Build Revision** : Enter the Windows UBR you want devices to match (for example, `3803`). The UBR is the fourth part of the full Windows version number (for example, in `10.0.19045.3803`, the UBR is `3803`).
-
-     * **Rapid Security Response Version** : Enter the macOS [Rapid Security Response (RSR) ↗︎](https://support.apple.com/guide/deployment/rapid-security-responses-dep93ff7ea78/web) version you want devices to match (for example, `(a)`). Be sure to include the parenthesis around the letter.
-
-     * **Distro name** and **Distro revision** : Enter the Linux distribution you want devices to match (for example, `ubuntu 22.04`). The distro version always matches with an equal-to operator (==) regardless of the **Operator** setting.
-
-     * **Patch Version** : Enter the patch version of the kernel. For example, if the kernel is `6.50.0-1007-oem`, enter `1007`.
-
-     * **Rapid Security Response Version** : Enter the iOS [Rapid Security Response (RSR) ↗︎](https://support.apple.com/guide/deployment/rapid-security-responses-dep93ff7ea78/web) version you want devices to match (for example, `(a)`). Be sure to include the parenthesis around the letter.
-
+     * **Windows** : To check that Windows devices have required security patches and features installed, include an Update Build Revision (UBR) number in the OS version check. 
+       * **Update Build Revision** : Enter the Windows UBR you want devices to match (for example, `3803`). The UBR is the fourth part of the full Windows version number (for example, in `10.0.19045.3803`, the UBR is `3803`).
+     * **macOS** : 
+       * **Rapid Security Response Version** : Enter the macOS [Rapid Security Response (RSR) ↗︎](https://support.apple.com/guide/deployment/rapid-security-responses-dep93ff7ea78/web) version you want devices to match (for example, `(a)`). Be sure to include the parenthesis around the letter.
+     * **Linux** : 
+       * **Distro name** and **Distro revision** : Enter the Linux distribution you want devices to match (for example, `ubuntu 22.04`). The distro version always matches with an equal-to operator (==) regardless of the **Operator** setting.
+       * **Patch Version** : Enter the patch version of the kernel. For example, if the kernel is `6.50.0-1007-oem`, enter `1007`.
+     * **iOS** : 
+       * **Rapid Security Response Version** : Enter the iOS [Rapid Security Response (RSR) ↗︎](https://support.apple.com/guide/deployment/rapid-security-responses-dep93ff7ea78/web) version you want devices to match (for example, `(a)`). Be sure to include the parenthesis around the letter.
   6. Select **Save**.
 
 
 
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+Create the OS version check with [`cf zero-trust devices posture rules create`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cli-commands/#cf-zero-trust-devices-posture-rules-create):
+    
+    
+    cf zero-trust devices posture rules create \
+      --name "macOS 15 or later" \
+      --type os_version \
+      --match '[{"platform":"mac"}]' \
+      --input-operating-system mac \
+      --input-operator ">=" \
+      --input-version 15.0.0
+
+  * `--match` and `--input-operating-system`: The operating system to run the check on. Set both to the same value.
+  * `--input-operator` and `--input-version`: How to compare the device's OS version (`<`, `<=`, `>`, `>=`, or `==`) and the version in SemVer format.
+  * `--input-os-version-extra`: (Optional) The Windows Update Build Revision (for example, `3803`) or the macOS or iOS Rapid Security Response version (for example, `(a)`).
+  * `--input-os-distro-name` and `--input-os-distro-revision`: (Optional, Linux only) The Linux distribution to match, for example `ubuntu` and `22.04`.
+
+
+
+Note the `id` in the output to use the check in a [device posture policy](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/#3-build-a-device-posture-policy).
 
 Next, go to **Insights** > **Logs** > **Posture logs** and verify that the OS version check is returning the expected results.
 

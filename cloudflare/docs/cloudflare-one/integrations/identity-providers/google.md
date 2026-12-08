@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/google/
 title: Google \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-11T09:00:59.927255+00:00
+fetched_at: 2026-12-08T12:58:16.672330+00:00
 ---
 
 # Google · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # Google
 
-Last updated Nov 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSet up Google as an identity providerTest your connectionExample API ConfigTroubleshooting Error 401: deleted_client
 
@@ -64,15 +64,41 @@ You can find your team name in the [Cloudflare dashboard ↗︎](https://dash.cl
 
   9. After creating the OAuth client, select the OAuth client that you just created. Google will present the **OAuth Client ID** value and **Client secret** value. The client secret field functions like a password and should not be shared. Copy both the **OAuth Client ID** value and **Client secret** value.
 
+
+
+
   10. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Integrations** > **Identity providers**.
-
   11. Under **Your identity providers** , select **Add new identity provider**. Choose **Google** on the next page.
-
   12. Input the Client ID (**App ID** in the Cloudflare dashboard) and Client Secret fields generated previously.
-
   13. (Optional) Enable [Proof Key for Code Exchange (PKCE) ↗︎](https://www.oauth.com/oauth2-servers/pkce/). PKCE will be performed on all login attempts.
-
   14. Select **Save**.
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Write** permission.
+
+  1. Create a JSON file with the values that you obtained from Google:
+
+google-idp.jsonjson
+         
+         {
+         	"name": "Google",
+         	"type": "google",
+         	"config": {
+         		"client_id": "<CLIENT_ID>",
+         		"client_secret": "<CLIENT_SECRET>",
+         		"pkce_enabled": false
+         	}
+         }
+
+     * `client_id` and `client_secret`: The Client ID and Client Secret generated previously.
+     * `pkce_enabled`: (Optional) Set to `true` to perform [Proof Key for Code Exchange (PKCE) ↗︎](https://www.oauth.com/oauth2-servers/pkce/) on all login attempts.
+  2. Add the identity provider with [`cf zero-trust identity-providers create`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-create):
+         
+         cf zero-trust identity-providers create --body @google-idp.json
+         rm google-idp.json
+
+  3. Note the `id` in the output.
 
 
 

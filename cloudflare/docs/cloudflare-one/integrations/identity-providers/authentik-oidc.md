@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/authentik-oidc/
 title: authentik (OIDC) \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-28T08:03:53.347864+00:00
+fetched_at: 2026-12-08T12:58:19.409867+00:00
 ---
 
 # authentik (OIDC) · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # authentik (OIDC)
 
-Last updated Oct 27, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Create an application in authentik2\. Add authentik to Cloudflare Access3\. Test the integration
 
@@ -40,7 +40,7 @@ Connect authentik to Cloudflare Access with OpenID Connect (OIDC). OIDC is the r
 
 Your Cloudflare Access team name is part of the redirect URI. Locate your team name before you configure authentik.
 
-You can find your team name in the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com) under **Settings** > **Team name and domain** > **Team name**.
+You can find your team name in the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com) under **Zero Trust** > **Settings** > **Team name and domain** > **Team name**.
 
   1. Log in to authentik as an administrator and open the Admin interface.
   2. Go to **Applications** > **Applications** and select **New Application**.
@@ -85,6 +85,36 @@ Token URL | `https://<AUTHENTIK_DOMAIN>/application/o/token/`
 Certificate URL | `https://<AUTHENTIK_DOMAIN>/application/o/<APPLICATION_SLUG>/jwks/`  
   
   4. Select **Save**.
+
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Write** permission.
+
+  1. Create a JSON file with the values that you obtained from authentik:
+
+authentik-idp.jsonjson
+         
+         {
+         	"name": "authentik",
+         	"type": "oidc",
+         	"config": {
+         		"client_id": "<CLIENT_ID>",
+         		"client_secret": "<CLIENT_SECRET>",
+         		"auth_url": "https://<AUTHENTIK_DOMAIN>/application/o/authorize/",
+         		"token_url": "https://<AUTHENTIK_DOMAIN>/application/o/token/",
+         		"certs_url": "https://<AUTHENTIK_DOMAIN>/application/o/<APPLICATION_SLUG>/jwks/"
+         	}
+         }
+
+     * `client_id` and `client_secret`: The authentik **Client ID** and **Client Secret**.
+     * Replace `<AUTHENTIK_DOMAIN>` with your authentik hostname and `<APPLICATION_SLUG>` with the application slug from authentik.
+  2. Add the identity provider with [`cf zero-trust identity-providers create`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-create):
+         
+         cf zero-trust identity-providers create --body @authentik-idp.json
+         rm authentik-idp.json
+
+  3. Note the `id` in the output.
 
 
 

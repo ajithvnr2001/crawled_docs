@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/common-policies/
 title: Common network policies \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:46:35.012981+00:00
+fetched_at: 2026-12-08T12:58:08.408884+00:00
 ---
 
 # Common network policies · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-13T08:46:35.012981+00:00
 
 # Common policies
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBlock unauthorized applicationsCheck user identityEnforce device postureEnforce session durationAllow only approved traffic 1\. Allow HTTP and HTTPS traffic 2\. Block all other trafficFilter HTTPS traffic when inspecting on all portsRestrict private network access to proxy endpoint users Source IP proxy endpoints Authorization proxy endpointsRestrict access to private networks 1\. Allow company employees 2\. Block everyone elseOverride IP address
 
@@ -44,7 +44,26 @@ Selector | Operator | Value | Action
 ---|---|---|---  
 Application | in | _Artificial Intelligence_ | Block  
   
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+Create the policy with [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create). `cf` creates policies turned off unless you pass `--enabled true`:
+    
+    
+    cf zero-trust gateway rules create \
+      --name "Block unauthorized applications" \
+      --description "Block access to unauthorized AI applications" \
+      --enabled true \
+      --action block \
+      --filters l4 \
+      --traffic 'any(app.type.ids[*] in {25})'
+
 In the following API examples, `filters: ["l4"]` indicates that this is a network (Layer 4) policy.
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
 
 Create a Zero Trust Gateway rulebash
     
@@ -73,7 +92,23 @@ Selector | Operator | Value | Logic | Action
 ---|---|---|---|---  
 Application | in | _Salesforce_ | And | Block  
 User Group Names | in | _Contractors_ |  |   
-  
+      
+    
+    cf zero-trust gateway rules create \
+      --name "Check user identity" \
+      --description "Block access to Salesforce by temporary employees and contractors" \
+      --enabled true \
+      --action block \
+      --filters l4 \
+      --traffic 'any(app.ids[*] in {606})' \
+      --identity 'any(identity.groups.name[*] in {"Contractors"})'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -104,6 +139,24 @@ Selector | Operator | Value | Logic | Action
 SNI Domain | is | `internalapp.com` | And | Block  
 Passed Device Posture Checks | not in | _Device serial numbers_ |  |   
   
+Create the policy with [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create):
+    
+    
+    cf zero-trust gateway rules create \
+      --name "All-NET-ApplicationAccess-Allow" \
+      --description "Ensure access to the application comes from authorized WARP clients" \
+      --precedence 70 \
+      --action block \
+      --filters l4 \
+      --traffic 'any(net.sni.domains[*] == "internalapp.com")' \
+      --device-posture 'not(any(device_posture.checks.passed[*] in {"<DEVICE_SERIAL_NUMBERS_LIST_UUID>"}))'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -152,7 +205,22 @@ Selector | Operator | Value | Logic | Action
 ---|---|---|---|---  
 Detected Protocol | is | _TLS_ | And | Allow  
 Destination Port | in | `80`, `443` |  |   
-  
+      
+    
+    cf zero-trust gateway rules create \
+      --name "Allow HTTP and HTTPS traffic" \
+      --description "Restrict traffic to HTTP and HTTPS traffic" \
+      --enabled true \
+      --action allow \
+      --filters l4 \
+      --traffic 'net.detected_protocol == "tls" and net.dst.port in {80 443}'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -177,7 +245,22 @@ Create a Zero Trust Gateway rulebash
 Selector | Operator | Value | Action  
 ---|---|---|---  
 Protocol | in | _TCP_ , _UDP_ | Block  
-  
+      
+    
+    cf zero-trust gateway rules create \
+      --name "Block all other traffic" \
+      --description "Block all other traffic that is not HTTP or HTTPS" \
+      --enabled true \
+      --action block \
+      --filters l4 \
+      --traffic 'net.protocol in {"tcp" "udp"}'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -205,7 +288,22 @@ Selector | Operator | Value | Logic | Action
 ---|---|---|---|---  
 Detected Protocol | is | _TLS_ | Or | Allow  
 Detected Protocol | is | _HTTP_ |  |   
-  
+      
+    
+    cf zero-trust gateway rules create \
+      --name "Allow on inspect all ports" \
+      --description "Filter HTTPS traffic when using inspect all ports" \
+      --enabled true \
+      --action allow \
+      --filters l4 \
+      --traffic 'net.detected_protocol == "tls" or net.detected_protocol == "http"'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -240,7 +338,22 @@ Selector | Operator | Value | Logic | Action
 Proxy Endpoint | in | _Proxy Endpoint_ | And | Allow  
 Source IP | in | `203.0.113.0/24` | And |   
 Destination IP | in | `10.0.0.0/8` |  |   
-  
+      
+    
+    cf zero-trust gateway rules create \
+      --name "Allow proxy endpoint traffic from specific source IPs" \
+      --description "Allow traffic from proxy endpoint users with specific source IPs to reach private network" \
+      --enabled true \
+      --action allow \
+      --filters l4 \
+      --traffic 'proxy.endpoint in {"<SUBDOMAIN>.proxy.cloudflare-gateway.com"} and net.src.ip in {203.0.113.0/24} and net.dst.ip in {10.0.0.0/8}'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -255,12 +368,12 @@ Create a Zero Trust Gateway rulebash
     		"filters": [
     				"l4"
     		],
-    		"traffic": "net.proxy_endpoint.ids[*] in {\"<PROXY_ENDPOINT_ID>\"} and net.src.ip in {203.0.113.0/24} and net.dst.ip in {10.0.0.0/8}",
+    		"traffic": "proxy.endpoint in {\"<SUBDOMAIN>.proxy.cloudflare-gateway.com\"} and net.src.ip in {203.0.113.0/24} and net.dst.ip in {10.0.0.0/8}",
     		"identity": "",
     		"device_posture": ""
     	}'
 
-Replace `<PROXY_ENDPOINT_ID>` with your proxy endpoint ID.
+Replace `<SUBDOMAIN>` with the subdomain of your proxy endpoint.
 
 #### 2\. Block all other proxy endpoint traffic to private network
 
@@ -268,7 +381,22 @@ Selector | Operator | Value | Logic | Action
 ---|---|---|---|---  
 Proxy Endpoint | in | _Proxy Endpoint_ | And | Block  
 Destination IP | in | `10.0.0.0/8` |  |   
-  
+      
+    
+    cf zero-trust gateway rules create \
+      --name "Block all other proxy endpoint traffic" \
+      --description "Block any other proxy endpoint traffic from accessing the private network" \
+      --enabled true \
+      --action block \
+      --filters l4 \
+      --traffic 'proxy.endpoint in {"<SUBDOMAIN>.proxy.cloudflare-gateway.com"} and net.dst.ip in {10.0.0.0/8}'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -283,12 +411,12 @@ Create a Zero Trust Gateway rulebash
     		"filters": [
     				"l4"
     		],
-    		"traffic": "net.proxy_endpoint.ids[*] in {\"<PROXY_ENDPOINT_ID>\"} and net.dst.ip in {10.0.0.0/8}",
+    		"traffic": "proxy.endpoint in {\"<SUBDOMAIN>.proxy.cloudflare-gateway.com\"} and net.dst.ip in {10.0.0.0/8}",
     		"identity": "",
     		"device_posture": ""
     	}'
 
-Replace `<PROXY_ENDPOINT_ID>` with your proxy endpoint ID.
+Replace `<SUBDOMAIN>` with the subdomain of your proxy endpoint.
 
 ### Authorization proxy endpoints
 
@@ -301,7 +429,22 @@ Selector | Operator | Value | Logic | Action
 Proxy Endpoint | in | _Proxy Endpoint_ | And | Allow  
 Source IP | in | `203.0.113.0/24` | And |   
 Destination IP | in | `10.0.0.0/8` |  |   
-  
+      
+    
+    cf zero-trust gateway rules create \
+      --name "Allow authorized proxy endpoint traffic from specific source IPs" \
+      --description "Allow traffic from authorization proxy endpoint users with specific source IPs to reach private network" \
+      --enabled true \
+      --action allow \
+      --filters l4 \
+      --traffic 'proxy.endpoint in {"<SUBDOMAIN>.proxy.cloudflare-gateway.com"} and net.src.ip in {203.0.113.0/24} and net.dst.ip in {10.0.0.0/8}'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -316,12 +459,12 @@ Create a Zero Trust Gateway rulebash
     		"filters": [
     				"l4"
     		],
-    		"traffic": "net.proxy_endpoint.ids[*] in {\"<PROXY_ENDPOINT_ID>\"} and net.src.ip in {203.0.113.0/24} and net.dst.ip in {10.0.0.0/8}",
+    		"traffic": "proxy.endpoint in {\"<SUBDOMAIN>.proxy.cloudflare-gateway.com\"} and net.src.ip in {203.0.113.0/24} and net.dst.ip in {10.0.0.0/8}",
     		"identity": "",
     		"device_posture": ""
     	}'
 
-Replace `<PROXY_ENDPOINT_ID>` with your proxy endpoint ID.
+Replace `<SUBDOMAIN>` with the subdomain of your proxy endpoint.
 
 #### 2\. Block all other proxy endpoint traffic to private network
 
@@ -329,7 +472,22 @@ Selector | Operator | Value | Logic | Action
 ---|---|---|---|---  
 Proxy Endpoint | in | _Proxy Endpoint_ | And | Block  
 Destination IP | in | `10.0.0.0/8` |  |   
-  
+      
+    
+    cf zero-trust gateway rules create \
+      --name "Block all other authorized proxy endpoint traffic" \
+      --description "Block any other authorization proxy endpoint traffic from accessing the private network" \
+      --enabled true \
+      --action block \
+      --filters l4 \
+      --traffic 'proxy.endpoint in {"<SUBDOMAIN>.proxy.cloudflare-gateway.com"} and net.dst.ip in {10.0.0.0/8}'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -344,12 +502,12 @@ Create a Zero Trust Gateway rulebash
     		"filters": [
     				"l4"
     		],
-    		"traffic": "net.proxy_endpoint.ids[*] in {\"<PROXY_ENDPOINT_ID>\"} and net.dst.ip in {10.0.0.0/8}",
+    		"traffic": "proxy.endpoint in {\"<SUBDOMAIN>.proxy.cloudflare-gateway.com\"} and net.dst.ip in {10.0.0.0/8}",
     		"identity": "",
     		"device_posture": ""
     	}'
 
-Replace `<PROXY_ENDPOINT_ID>` with your proxy endpoint ID.
+Replace `<SUBDOMAIN>` with the subdomain of your proxy endpoint.
 
 ## Restrict access to private networks
 
@@ -363,7 +521,23 @@ Selector | Operator | Value | Logic | Action
 ---|---|---|---|---  
 Destination IP | in | `10.0.0.0/8` | And | Allow  
 User Email | matches regex | `.*@example.com` |  |   
-  
+      
+    
+    cf zero-trust gateway rules create \
+      --name "Allow company employees" \
+      --description "Allow any users with an organization email to reach the application" \
+      --enabled true \
+      --action allow \
+      --filters l4 \
+      --traffic 'net.dst.ip in {10.0.0.0/8}' \
+      --identity 'identity.email matches ".*@example.com"'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -388,7 +562,22 @@ Create a Zero Trust Gateway rulebash
 Selector | Operator | Value | Action  
 ---|---|---|---  
 Destination IP | in | `10.0.0.0/8` | Block  
-  
+      
+    
+    cf zero-trust gateway rules create \
+      --name "Block everyone else" \
+      --description "Block any other users from accessing the application" \
+      --enabled true \
+      --action block \
+      --filters l4 \
+      --traffic 'net.dst.ip in {10.0.0.0/8}'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -420,7 +609,26 @@ Destination Port | is | `80` |  |
 Override IP | Override Port  
 ---|---  
 `1.1.1.1` | `80`  
-  
+      
+    
+    cf zero-trust gateway rules create \
+      --name "Override example.com with 1.1.1.1" \
+      --description "Override a site's IP address with another IP" \
+      --enabled true \
+      --action l4_override \
+      --filters l4 \
+      --traffic 'net.dst.ip in {203.0.113.17} and net.dst.port == 80' \
+      --rule-settings-l4override-ip 1.1.1.1 \
+      --rule-settings-l4override-port 80
+
+`--rule-settings-l4override-ip` and `--rule-settings-l4override-port` set the **Override IP** and **Override Port**.
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     

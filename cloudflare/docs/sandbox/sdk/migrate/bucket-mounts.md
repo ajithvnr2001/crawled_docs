@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/sdk/migrate/bucket-mounts/
 title: Move bucket mounts \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:15:26.476555+00:00
+fetched_at: 2026-12-08T12:57:50.669100+00:00
 ---
 
 # Move bucket mounts · Cloudflare Sandboxes docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:15:26.476555+00:00
 
 # Move bucket mounts
 
-Last updated Sep 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/sandbox/sdk/migrate/bucket-mounts/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you startMount the bucketIf you moved outbound rulesReplace localBucketMounts at the switchCheck the mountRelated resources
 
@@ -229,7 +229,7 @@ Each mount uses one of the [64 intercept targets](https://developers.cloudflare.
 
 ## Replace localBucket
 
-0.12 mounted with `localBucket: true` under `wrangler dev` by copying files between the container and an R2 binding. `S3Mount` works under `wrangler dev` with an S3-compatible server on your machine instead. Refer to [Develop locally](https://developers.cloudflare.com/sandbox/files/mount-an-r2-bucket/#develop-locally).
+0.12 mounted with `localBucket: true` during local development (`cf dev` or `wrangler dev`) by copying files between the container and an R2 binding. `S3Mount` works locally with an S3-compatible server on your machine instead. Refer to [Develop locally](https://developers.cloudflare.com/sandbox/files/mount-an-r2-bucket/#develop-locally).
 
 ## Mounts at the switch
 

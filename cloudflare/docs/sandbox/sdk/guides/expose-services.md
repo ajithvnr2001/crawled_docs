@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/sdk/guides/expose-services/
 title: Expose services (Sandbox SDK 0.x) \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-23T16:39:50.591789+00:00
+fetched_at: 2026-12-08T12:57:51.472076+00:00
 ---
 
 # Expose services (Sandbox SDK 0.x) · Cloudflare Sandboxes docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-23T16:39:50.591789+00:00
 
 # Expose services
 
-Last updated Oct 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/sandbox/sdk/guides/expose-services/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWhen to expose portsBasic port exposureStable URLs with custom tokensTroubleshooting Port 3000 is reserved
 
@@ -83,7 +83,7 @@ The typical workflow is: start service → wait for ready → expose port → ha
     		// 4. Preview URL is now available (public by default)
     		console.log("Server accessible at:", exposed.url);
     		// Production: https://8000-abc123.yourdomain.com
-    		// Local dev: http://localhost:8787/...
+    		// Local dev: http://localhost:5173/... (cf dev) or http://localhost:8787/... (wrangler dev)
     
     		return Response.json({ url: exposed.url });
     	},
@@ -116,7 +116,7 @@ The typical workflow is: start service → wait for ready → expose port → ha
         // 4. Preview URL is now available (public by default)
         console.log('Server accessible at:', exposed.url);
         // Production: https://8000-abc123.yourdomain.com
-        // Local dev: http://localhost:8787/...
+        // Local dev: http://localhost:5173/... (cf dev) or http://localhost:8787/... (wrangler dev)
     
         return Response.json({ url: exposed.url });
       }
@@ -128,7 +128,7 @@ Caution
 
 Local development requirement
 
-When using `wrangler dev`, you must add `EXPOSE` directives to your Dockerfile for each port you plan to expose. Without this, you'll see "Connection refused: container port not found". See Local development section below for setup details.
+When developing locally (`cf dev` or `wrangler dev`), you must add `EXPOSE` directives to your Dockerfile for each port you plan to expose. Without this, you'll see "Connection refused: container port not found". Refer to Local development for setup details.
 
 Uppercase sandbox IDs don't work with preview URLs
 
@@ -449,7 +449,7 @@ Expose multiple ports for full-stack applications:
 
 ## Local development
 
-When developing locally with `wrangler dev`, you must expose ports in your Dockerfile:
+When developing locally (`cf dev` or `wrangler dev`), you must expose ports in your Dockerfile:
 
 Dockerfiledockerfile
     
@@ -461,19 +461,64 @@ Dockerfiledockerfile
     EXPOSE 8080
     EXPOSE 5173
 
-Update `wrangler.jsonc` to use your Dockerfile:
+Update your Worker configuration to use your Dockerfile:
 
-wrangler.jsoncjsonc
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    const sandbox = defineContainer({
+      name: "my-sandbox-worker-sandbox",
+      image: {
+      	dockerfile: "./Dockerfile",
+      },
+    });
+    
+    export default defineConfig({
+      worker: {
+      	name: "my-sandbox-worker",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	compatibilityFlags: ["nodejs_compat"],
+      	env: {
+      		Sandbox: bindings.durableObject({
+      			worker: "my-sandbox-worker",
+      			exportName: "Sandbox",
+      		}),
+      	},
+      	exports: {
+      		Sandbox: exports.durableObject({
+      			storage: "sqlite",
+      			container: sandbox,
+      		}),
+      	},
+      },
+      containers: [sandbox],
+    });
+
+Wrangler
     
     
     {
-      "containers": [
-        {
-          "class_name": "Sandbox",
-          "image": "./Dockerfile"
-        }
-      ]
+    	"containers": [
+    		{
+    			"class_name": "Sandbox",
+    			"image": "./Dockerfile"
+    		}
+    	]
     }
+    
+    
+    [[containers]]
+    class_name = "Sandbox"
+    image = "./Dockerfile"
 
 In production, all ports are available and controlled programmatically via `exposePort()` / `unexposePort()`.
 
@@ -578,7 +623,7 @@ See [Sandbox options - normalizeId](https://developers.cloudflare.com/sandbox/sd
 
 
 
-**Local development** : `http://localhost:8787/...`
+**Local development** : `http://localhost:5173/...` (`cf dev`) or `http://localhost:8787/...` (`wrangler dev`)
 
 **Note** : Port 3000 is reserved for the internal Bun server and cannot be exposed.
 

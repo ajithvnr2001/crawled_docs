@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/sdk/guides/backup-restore/
 title: Backup and restore (Sandbox SDK 0.x) \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:30.630842+00:00
+fetched_at: 2026-12-08T12:57:51.924202+00:00
 ---
 
 # Backup and restore (Sandbox SDK 0.x) · Cloudflare Sandboxes docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-13T08:48:30.630842+00:00
 
 # Backup and restore
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesCreate a backupRestore a backupExclude generated cachesExclude gitignored filesCheckpoint and roll backStore backup handlesSet a name and TTLClean up backup objects Replace the latest backup Delete a backup by ID Delete backups by ageUse backup and restore in local developmentFix path permissionsHandle errorsRelated resources
 
@@ -39,17 +39,77 @@ For why production restore uses an overlay, refer to [Directory backups](https:/
 ## Prerequisites
 
   1. Create an R2 bucket:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf r2 buckets create --name my-backup-bucket
+
+Wrangler
+
+npmyarnpnpm
          
          npx wrangler r2 bucket create my-backup-bucket
+         
+         yarn wrangler r2 bucket create my-backup-bucket
+         
+         pnpm wrangler r2 bucket create my-backup-bucket
 
-  2. Add the `BACKUP_BUCKET` R2 binding and presigned URL settings to your Wrangler configuration:
+  2. Add the `BACKUP_BUCKET` R2 binding and presigned URL settings to your Worker configuration:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+         
+         import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+         import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+         
+         const sandbox = defineContainer({
+         	name: "my-sandbox-worker-sandbox",
+         	image: {
+         		dockerfile: "./Dockerfile",
+         	},
+         });
+         
+         export default defineConfig({
+         	worker: {
+         		name: "my-sandbox-worker",
+         		entrypoint,
+         		// Set this to today's date
+         		compatibilityDate: "2026-12-08",
+         		compatibilityFlags: ["nodejs_compat"],
+         		env: {
+         			Sandbox: bindings.durableObject({
+         				worker: "my-sandbox-worker",
+         				exportName: "Sandbox",
+         			}),
+         			BACKUP_BUCKET_NAME: bindings.text("my-backup-bucket"),
+         			CLOUDFLARE_ACCOUNT_ID: bindings.text("<YOUR_ACCOUNT_ID>"),
+         			BACKUP_BUCKET: bindings.r2({ name: "my-backup-bucket" }),
+         			R2_ACCESS_KEY_ID: bindings.secret(),
+         			R2_SECRET_ACCESS_KEY: bindings.secret(),
+         		},
+         		exports: {
+         			Sandbox: exports.durableObject({
+         				storage: "sqlite",
+         				container: sandbox,
+         			}),
+         		},
+         	},
+         	containers: [sandbox],
+         });
+
+Wrangler
          
          {
          	"name": "my-sandbox-worker",
          	"main": "src/index.ts",
-             "upload_source_maps": true,
+         	"upload_source_maps": true,
          	// Set this to today's date
-         	"compatibility_date": "2026-10-13",
+         	"compatibility_date": "2026-12-08",
          	"compatibility_flags": ["nodejs_compat"],
          	"containers": [
          		{
@@ -87,7 +147,7 @@ For why production restore uses an overlay, refer to [Directory backups](https:/
          main = "src/index.ts"
          upload_source_maps = true
          # Set this to today's date
-         compatibility_date = "2026-10-13"
+         compatibility_date = "2026-12-08"
          compatibility_flags = [ "nodejs_compat" ]
          
          [[containers]]
@@ -110,12 +170,35 @@ For why production restore uses an overlay, refer to [Directory backups](https:/
          binding = "BACKUP_BUCKET"
          bucket_name = "my-backup-bucket"
 
-If the bucket uses a jurisdiction-specific endpoint, add `BACKUP_BUCKET_ENDPOINT` to `vars`. For an EU bucket, use `https://<ACCOUNT_ID>.eu.r2.cloudflarestorage.com`.
+If the bucket uses a jurisdiction-specific endpoint, add `BACKUP_BUCKET_ENDPOINT` to your environment variables. For an EU bucket, use `https://<ACCOUNT_ID>.eu.r2.cloudflarestorage.com`.
 
   3. Store R2 API credentials as secrets:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Put `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` in an uncommitted JSON or `.env` file and upload them when deploying with [`cf deploy --secrets-file`](https://developers.cloudflare.com/cf/projects/#deploy):
+         
+         cf deploy --secrets-file <SECRETS_FILE>
+
+Wrangler
+
+npmyarnpnpm
          
          npx wrangler secret put R2_ACCESS_KEY_ID
+         
+         yarn wrangler secret put R2_ACCESS_KEY_ID
+         
+         pnpm wrangler secret put R2_ACCESS_KEY_ID
+
+npmyarnpnpm
+         
          npx wrangler secret put R2_SECRET_ACCESS_KEY
+         
+         yarn wrangler secret put R2_SECRET_ACCESS_KEY
+         
+         pnpm wrangler secret put R2_SECRET_ACCESS_KEY
 
 Create the token in the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/) under **R2** > **Overview** > **Manage R2 API Tokens**. Grant **Object Read & Write** on the backup bucket.
 
@@ -124,7 +207,7 @@ Create the token in the [Cloudflare dashboard ↗︎](https://dash.cloudflare.co
 
 Note
 
-The `vars` and API secrets in steps 2 and 3 are required for production. For `wrangler dev`, only the `BACKUP_BUCKET` binding is required. Refer to Use backup and restore in local development.
+The environment variables and API secrets in steps 2 and 3 are required for production. For local development (`cf dev` or `wrangler dev`), only the `BACKUP_BUCKET` binding is required. Refer to Use backup and restore in local development.
 
 ## Create a backup
     
@@ -192,7 +275,7 @@ After a production restore, renaming a directory inside the restored tree can fa
     await sandbox.restoreBackup(backup);
     await sandbox.exec("rm -rf /workspace/app/node_modules/.vite");
 
-This failure does not occur in `wrangler dev`, which extracts the archive. For overlay restore, refer to [Directory backups](https://developers.cloudflare.com/sandbox/sdk/concepts/backup-restore/).
+This failure does not occur during local development (`cf dev` or `wrangler dev`), which extracts the archive. For overlay restore, refer to [Directory backups](https://developers.cloudflare.com/sandbox/sdk/concepts/backup-restore/).
 
 ## Exclude gitignored files
 
@@ -378,7 +461,7 @@ List objects under `backups/` and delete by upload time:
 
 ## Use backup and restore in local development
 
-Pass `localBucket: true` so `wrangler dev` uses the `BACKUP_BUCKET` binding. Presigned URL credentials are not required.
+Pass `localBucket: true` so local development (`cf dev` or `wrangler dev`) uses the `BACKUP_BUCKET` binding. Presigned URL credentials are not required.
     
     
     const backup = await sandbox.createBackup({

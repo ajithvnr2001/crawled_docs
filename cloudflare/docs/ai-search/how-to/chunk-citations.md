@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-search/how-to/chunk-citations/
 title: Show source citations in responses \u00b7 Cloudflare AI Search docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:35.019280+00:00
+fetched_at: 2026-12-08T12:57:59.902801+00:00
 ---
 
 # Show source citations in responses · Cloudflare AI Search docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-13T08:48:35.019280+00:00
 
 # Show source citations in responses
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWhat you will buildHow citations work1\. Create a Worker2\. Configure the binding3\. Display citations from chat completions4\. Deduplicate citations by source5\. Parse citations from a streaming response6\. Use scoring details to rank citationsUse citation fields
 
@@ -53,6 +53,17 @@ The `score` field indicates how relevant the chunk was to the query. The `chunks
 
 ## 1\. Create a Worker
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Create a Worker project for the citation examples using the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/first-worker/):
+    
+    
+    cf init ai-search-citations
+
+Wrangler
+
 Create a Worker project for the citation examples:
 
 npmyarnpnpm
@@ -75,7 +86,33 @@ Move into the project directory:
 
 ## 2\. Configure the binding
 
-Add an AI Search namespace binding to your Wrangler configuration:
+Add an AI Search namespace binding to your Worker configuration ([`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/) or your [Wrangler configuration](https://developers.cloudflare.com/workers/wrangler/configuration/)):
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    worker: {
+    	name: "ai-search-citations",
+    	entrypoint,
+    	// Set this to today's date
+    	compatibilityDate: "2026-12-08",
+    	env: {
+    		AI_SEARCH: bindings.aiSearchNamespace({
+    			namespace: "default",
+    		}),
+    	},
+    },
+    });
+
+Wrangler
     
     
     {
@@ -84,7 +121,7 @@ Add an AI Search namespace binding to your Wrangler configuration:
       "main": "src/index.ts",
       "upload_source_maps": true,
       // Set this to today's date
-      "compatibility_date": "2026-10-13",
+      "compatibility_date": "2026-12-08",
       "ai_search_namespaces": [
         {
           "binding": "AI_SEARCH",
@@ -98,7 +135,7 @@ Add an AI Search namespace binding to your Wrangler configuration:
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-10-13"
+    compatibility_date = "2026-12-08"
     
     [[ai_search_namespaces]]
     binding = "AI_SEARCH"
@@ -106,7 +143,7 @@ Add an AI Search namespace binding to your Wrangler configuration:
 
 This binding lets your Worker access AI Search instances in the `default` namespace. The examples use an instance named `my-instance`.
 
-If you do not have an instance yet, create one and add content before you run the Worker. To create an instance with Wrangler, refer to [Wrangler commands](https://developers.cloudflare.com/ai-search/get-started/wrangler/).
+If you do not have an instance yet, create one and add content before you run the Worker. To create an instance from the command line, refer to [Get started with the CLI](https://developers.cloudflare.com/ai-search/get-started/cli/).
 
 ## 3\. Display citations from chat completions
 

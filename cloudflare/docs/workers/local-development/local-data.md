@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/local-development/local-data/
 title: Adding local data \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T09:57:29.199021+00:00
+fetched_at: 2026-12-08T12:57:44.155270+00:00
 ---
 
 # Adding local data · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-28T09:57:29.199021+00:00
 
 # Adding local data
 
-Last updated Nov 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview How it worksPopulating local resources with data KV namespaces R2 buckets D1 databases Flagship apps Durable ObjectsWhere local data gets stored Clearing local storage Changing the local data directory
 
@@ -124,7 +124,7 @@ npmyarnpnpm
     
     pnpm wrangler flagship flags pull <APP_ID>
 
-#### [Create a flag in the local store](https://developers.cloudflare.com/flagship/reference/wrangler-commands/#local-flag-store)
+#### [Create a flag in the local store](https://developers.cloudflare.com/flagship/reference/cli-commands/#local-flag-store)
 
 npmyarnpnpm
     
@@ -137,7 +137,7 @@ npmyarnpnpm
     
     pnpm wrangler flagship flags create <APP_ID> new-checkout --local
 
-To manage the local store with the `cf` CLI instead, refer to [Flagship local development](https://developers.cloudflare.com/flagship/configuration/#use-the-cf-cli).
+To manage the local store with the `cf` CLI instead, refer to [Flagship local development](https://developers.cloudflare.com/flagship/configuration/#manage-the-local-store).
 
 ### Durable Objects
 

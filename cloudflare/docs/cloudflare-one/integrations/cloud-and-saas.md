@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/cloud-and-saas/
 title: Cloud and SaaS integrations \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-29T08:14:03.492943+00:00
+fetched_at: 2026-12-08T12:58:24.610734+00:00
 ---
 
 # Cloud and SaaS integrations · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-29T08:14:03.492943+00:00
 
 # Cloud and SaaS integrations
 
-Last updated Oct 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCreate an integration
 
@@ -86,6 +86,52 @@ The workflow pages for managing findings and webhooks appear first, followed by 
 
   5. To run your first scan, select **Save integration**.
 
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **CASB Write** permission.
+
+`cf` supports integrations that do not require you to sign in to the third-party application, such as integrations that use a service account or API key. For integrations that use OAuth, use the dashboard.
+
+  1. List the authentication methods for the application, and review the `payload_schema` of the method you want to use. The schema describes the credentials that the integration requires:
+         
+         cf zero-trust casb applications auth-methods list --application-id google_cloud_platform
+
+To list every application that CASB supports, run `cf zero-trust casb applications list`. If `human_interaction_required` is `true` for a method, use the dashboard.
+
+  2. Create a JSON file with the credentials. For example, a Google Cloud Platform integration takes the contents of a service account JSON key:
+
+credentials.jsonjson
+         
+         {
+         	"service_account_credentials": {
+         		"type": "service_account",
+         		"project_id": "<PROJECT_ID>",
+         		"private_key_id": "<PRIVATE_KEY_ID>",
+         		"private_key": "<PRIVATE_KEY>",
+         		"client_email": "<CLIENT_EMAIL>",
+         		"client_id": "<CLIENT_ID>",
+         		"auth_uri": "https://accounts.google.com/o/oauth2/auth",
+         		"token_uri": "https://oauth2.googleapis.com/token",
+         		"auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+         		"client_x509_cert_url": "<CLIENT_X509_CERT_URL>"
+         	}
+         }
+
+  3. Create the integration with [`cf zero-trust casb integrations create`](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/cli-commands/#cf-zero-trust-casb-integrations-create):
+         
+         cf zero-trust casb integrations create \
+           --name "Google Cloud Platform" \
+           --application GOOGLE_CLOUD_PLATFORM \
+           --auth-method google_cloud_platform_service_account \
+           --use-cases casb \
+           --credentials @credentials.json
+         rm credentials.json
+
+     * `--application`: The application, in uppercase, for example `GOOGLE_CLOUD_PLATFORM`.
+     * `--auth-method`: The `id` of the authentication method from step 1.
+     * `--use-cases`: Set to `casb`. To also allow CASB to remediate findings, add `auto_remediation`.
+     * `--dlp-profiles`: (Optional) The IDs of [DLP profiles](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-profiles/) to scan for.
 
 
 

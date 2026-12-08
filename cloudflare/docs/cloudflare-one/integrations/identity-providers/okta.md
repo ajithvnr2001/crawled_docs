@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/okta/
 title: Okta \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:09:05.120046+00:00
+fetched_at: 2026-12-08T12:58:16.588448+00:00
 ---
 
 # Okta · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # Okta
 
-Last updated Sep 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/okta/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesSupported featuresSet up Okta as an OIDC provider (Okta App Catalog)Set up Okta as an OIDC provider (Custom App Integration)Synchronize users and groups 1\. Enable SCIM in Cloudflare One 2\. Configure SCIM in OktaExample API ConfigurationTroubleshooting Failed to fetch user/group information from the identity Okta Groups selector is empty or missing groups in the policy builder
 
@@ -68,7 +68,7 @@ To set up the Okta integration using the Okta Integration Network (OIN) App Cata
          
          <your-team-name>
 
-You can find your team name in the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com) under **Settings** > **Team name and domain** > **Team name**.
+You can find your team name in the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com) under **Zero Trust** > **Settings** > **Team name and domain** > **Team name**.
 
   8. In the **Sign On** tab, copy the **Client ID** and **Client secret** and paste these into `App ID` and `Client secret`.
 
@@ -92,7 +92,7 @@ You can find your team name in the [Cloudflare dashboard ↗︎](https://dash.cl
          
          https://<your-team-name>.cloudflareaccess.com/cdn-cgi/access/callback
 
-You can find your team name in the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com) under **Settings** > **Team name and domain** > **Team name**.
+You can find your team name in the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com) under **Zero Trust** > **Settings** > **Team name and domain** > **Team name**.
 
   6. Choose the desired **Assignment** option and select **Save**.
 
@@ -118,12 +118,10 @@ Token claim expressions
 ![Finding your Client credentials in Okta](https://developers.cloudflare.com/cdn-cgi/image/onerror=redirect,width=763,height=672,format=webp/_astro/okta-3.BzGr0OXt.png)
 
 
+
   11. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Integrations** > **Identity providers**.
-
   12. Under **Your identity providers** , select **Add new identity provider**. Select **Okta** as your identity provider.
-
-  13. Fill in the following information:
-
+  13. Fill in the following information: 
      * **Name** : Name your identity provider.
      * **App ID** : Enter your Okta client ID.
      * **Client secret** : Enter your Okta client secret.
@@ -132,24 +130,55 @@ Token claim expressions
 
 
 
-
 Note
 
 The API token field appears blank after you save the identity provider configuration. This is expected. Secret values are omitted from API responses, but the token is stored.
 
-  15. (Optional) To configure [custom OIDC claims](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/generic-oidc/#custom-oidc-claims):
-
+  15. (Optional) To configure [custom OIDC claims](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/generic-oidc/#custom-oidc-claims): 
      1. In Okta, create a [custom authorization server ↗︎](https://developer.okta.com/docs/guides/customize-authz-server/main/) and ensure that the `groups` scope is enabled.
      2. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), enter the **Authorization Server ID** obtained from Okta.
      3. Under **Optional configurations** , enter the claims that you wish to add to your users' identity.
-  16. (Optional) Enable [Proof of Key Exchange (PKCE) ↗︎](https://www.oauth.com/oauth2-servers/pkce/). PKCE will be performed on all login attempts.
-
+  16. (Optional) Enable [Proof Key for Code Exchange (PKCE) ↗︎](https://www.oauth.com/oauth2-servers/pkce/). PKCE will be performed on all login attempts.
   17. Select **Save**.
 
 
 
-
 To [test](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/#test-idps-in-cloudflare-one) that your connection is working, select **Test**.
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Write** permission.
+
+  1. Create a JSON file with the values that you copied from Okta:
+
+okta-idp.jsonjson
+         
+         {
+         	"name": "Okta",
+         	"type": "okta",
+         	"config": {
+         		"client_id": "<CLIENT_ID>",
+         		"client_secret": "<CLIENT_SECRET>",
+         		"okta_account": "https://my-company.okta.com"
+         	}
+         }
+
+     * `client_id` and `client_secret`: Your Okta client ID and client secret.
+     * `okta_account`: Your [Okta domain ↗︎](https://developer.okta.com/docs/guides/find-your-domain/main/), for example `https://my-company.okta.com`.
+     * `authorization_server_id`: (Optional) The ID of your Okta [custom authorization server ↗︎](https://developer.okta.com/docs/guides/customize-authz-server/main/). Required to use [custom OIDC claims](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/generic-oidc/#custom-oidc-claims).
+     * `claims`: (Optional) A list of custom OIDC claims to add to your users' identity.
+     * `pkce_enabled`: (Optional) Set to `true` to perform [Proof Key for Code Exchange (PKCE) ↗︎](https://www.oauth.com/oauth2-servers/pkce/) on all login attempts.
+  2. Add the identity provider with [`cf zero-trust identity-providers create`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-create):
+         
+         cf zero-trust identity-providers create --body @okta-idp.json
+         rm okta-idp.json
+
+  3. Note the `id` in the output. To [test](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/#test-idps-in-cloudflare-one) that your connection is working, select **Test** next to the identity provider in the dashboard.
+
+
+
+
+Note
+
+`cf` does not yet support adding the optional Okta API token for tenants with more than 100 groups. Add the API token in the dashboard.
 
 ## Synchronize users and groups
 
@@ -180,19 +209,51 @@ If you would like to only maintain one Okta app instance, Okta does support SAML
 
   4. (Optional) Configure the following settings:
 
-
-
-  * **Enable user deprovisioning** : [Revoke a user's active session](https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/session-management/#per-user) when they are removed from the SCIM application in Okta. This will invalidate all active Access sessions and prompt for reauthentication for any [Cloudflare One Client session policies](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/client-sessions/).
-  * **Remove user seat on deprovision** : [Remove a user's seat](https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/seat-management/) from your Cloudflare One account when they are removed from the SCIM application in Okta.
-  * **SCIM identity update behavior** : Choose what happens in Cloudflare One when the user's identity updates in Okta. 
-    * _Automatic identity updates_ : Automatically update the [User Registry identity](https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/users/) when Okta sends an updated identity or group membership through SCIM. This identity is used for Gateway policies and Cloudflare One Client [device profiles](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/device-profiles/); Access will read the user's updated identity when they reauthenticate.
-    * _Group membership change reauthentication_ : [Revoke a user's active session](https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/session-management/#per-user) when their group membership changes in Okta. This will invalidate all active Access sessions and prompt for reauthentication for any [Cloudflare One Client session policies](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/client-sessions/). Access will read the user's updated group membership when they reauthenticate.
-    * _No action_ : Update the user's identity the next time they reauthenticate to Access or the Cloudflare One Client.
-
-
+     * **Enable user deprovisioning** : [Revoke a user's active session](https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/session-management/#per-user) when they are removed from the SCIM application in Okta. This will invalidate all active Access sessions and prompt for reauthentication for any [Cloudflare One Client session policies](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/client-sessions/).
+     * **Remove user seat on deprovision** : [Remove a user's seat](https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/seat-management/) from your Cloudflare One account when they are removed from the SCIM application in Okta.
+     * **SCIM identity update behavior** : Choose what happens in Cloudflare One when the user's identity updates in Okta. 
+       * _Automatic identity updates_ : Automatically update the [User Registry identity](https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/users/) when Okta sends an updated identity or group membership through SCIM. This identity is used for Gateway policies and Cloudflare One Client [device profiles](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/device-profiles/); Access will read the user's updated identity when they reauthenticate.
+       * _Group membership change reauthentication_ : [Revoke a user's active session](https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/session-management/#per-user) when their group membership changes in Okta. This will invalidate all active Access sessions and prompt for reauthentication for any [Cloudflare One Client session policies](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/client-sessions/). Access will read the user's updated group membership when they reauthenticate.
+       * _No action_ : Update the user's identity the next time they reauthenticate to Access or the Cloudflare One Client.
   5. Select **Regenerate Secret**. Copy the **SCIM Endpoint** and **SCIM Secret**. You will need to enter these values into Okta.
 
   6. Select **Save**.
+
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Write** permission.
+
+  1. Find the ID of the Okta integration:
+         
+         cf zero-trust identity-providers list
+
+  2. Save the current configuration of the identity provider to a file:
+         
+         cf zero-trust identity-providers get <IDP_ID> > idp.json
+
+  3. In `idp.json`, set the `scim_config` object. For example:
+
+idp.jsonjson
+         
+         "scim_config": {
+         	"enabled": true,
+         	"user_deprovision": true,
+         	"seat_deprovision": true,
+         	"identity_update_behavior": "automatic"
+         }
+
+     * `user_deprovision`: Corresponds to **Enable user deprovisioning**.
+     * `seat_deprovision`: Corresponds to **Remove user seat on deprovision**.
+     * `identity_update_behavior`: Corresponds to **SCIM identity update behavior**. Use `automatic` (_Automatic identity updates_), `reauth` (_Group membership change reauthentication_), or `no_action` (_No action_).
+
+Keep all other fields from the `get` output. You do not need to add the `client_secret`.
+
+  4. Update the identity provider with [`cf zero-trust identity-providers update`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-update):
+         
+         cf zero-trust identity-providers update <IDP_ID> --body @idp.json
+
+  5. In the output, copy the `scim_base_url` (**SCIM Endpoint**) and `secret` (**SCIM Secret**) values from `scim_config`. You will need to enter these values into Okta. The secret is only shown when SCIM is first turned on. To regenerate the secret later, use the dashboard.
 
 
 

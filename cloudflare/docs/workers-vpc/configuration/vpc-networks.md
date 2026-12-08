@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-vpc/configuration/vpc-networks/
 title: VPC Networks \u00b7 Cloudflare Workers VPC
 method: scrapling+scrapegraph
-fetched_at: 2026-11-20T09:50:42.103291+00:00
+fetched_at: 2026-12-08T12:58:02.414571+00:00
 ---
 
 # VPC Networks · Cloudflare Workers VPC
@@ -18,9 +18,9 @@ fetched_at: 2026-11-20T09:50:42.103291+00:00
 
 # VPC Networks
 
-Last updated Nov 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewBind to a Cloudflare TunnelBind to Cloudflare MeshEgress to the public Internet Use dedicated egress IPsSelect a virtual network TCP via connect()LogsVPC Networks vs VPC ServicesNext steps
+OverviewBind to a Cloudflare TunnelBind to Cloudflare MeshEgress to the public Internet Use dedicated egress IPsSelect a virtual network TCP via connect()
 
 VPC Networks allow your Workers to access any service in your private network without pre-registering individual hosts or ports. You can bind to a specific [Cloudflare Tunnel](https://developers.cloudflare.com/workers-vpc/configuration/tunnel/) to reach any service behind that tunnel, or bind to [Cloudflare Mesh](https://developers.cloudflare.com/mesh/) to reach any Mesh node, client device, subnet route or hostname route announced through Cloudflare Tunnel or Mesh, or destination reachable through a [Cloudflare WAN](https://developers.cloudflare.com/cloudflare-wan/) on-ramp (GRE, IPsec, or CNI).
 
@@ -37,6 +37,33 @@ Note
 Binding directly to a Cloudflare Tunnel through a VPC Network binding requires the **Connectivity Directory Admin** role.
 
 Reference a specific Cloudflare Tunnel directly by its UUID:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "my-worker",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	env: {
+      		MY_VPC: bindings.vpcNetwork({
+      			tunnelId: "550e8400-e29b-41d4-a716-446655440000",
+      			dev: { remote: true },
+      		}),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
@@ -55,11 +82,11 @@ Reference a specific Cloudflare Tunnel directly by its UUID:
     tunnel_id = "550e8400-e29b-41d4-a716-446655440000"
     remote = true
 
-The `remote` flag must be set to `true` to enable remote bindings during local development.
+Set `dev: { remote: true }` in `cloudflare.config.ts` (or `remote: true` in Wrangler configuration) to enable remote bindings during local development.
 
 ## Bind to Cloudflare Mesh
 
-[Cloudflare Mesh](https://developers.cloudflare.com/mesh/) (formerly WARP Connector) connects your services, devices, and Workers through Cloudflare's global network. When you bind a Worker using `network_id: "cf1:network"`, the binding uses your account's default virtual network. Your Worker can reach:
+[Cloudflare Mesh](https://developers.cloudflare.com/mesh/) (formerly WARP Connector) connects your services, devices, and Workers through Cloudflare's global network. When you bind a Worker using `cf1:network` (`networkId` in `cloudflare.config.ts` or `network_id` in Wrangler configuration), the binding uses your account's default virtual network. Your Worker can reach:
 
   * Any Mesh node or client device in your account
   * Subnet routes and hostname routes announced through Cloudflare Tunnel or Cloudflare Mesh
@@ -87,7 +114,34 @@ To reach **private** destinations, your account must have at least one active [C
 
 For destinations behind Cloudflare WAN on-ramps (GRE, IPsec, or CNI), your network must also route the [Cloudflare source IP range](https://developers.cloudflare.com/cloudflare-wan/configuration/how-to/configure-cloudflare-source-ips/) (`100.64.0.0/12` by default) back through the on-ramp so reply traffic returns to Cloudflare. This is part of standard Cloudflare WAN onboarding. If you have already configured this for Gateway, Load Balancing, or other Cloudflare services that reach your private network through Cloudflare WAN, no additional setup is required.
 
-Bind to Cloudflare Mesh using `network_id: "cf1:network"`:
+Bind to Cloudflare Mesh using `cf1:network`:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "my-worker",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	env: {
+      		MY_VPC: bindings.vpcNetwork({
+      			networkId: "cf1:network",
+      			dev: { remote: true },
+      		}),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
@@ -108,9 +162,36 @@ Bind to Cloudflare Mesh using `network_id: "cf1:network"`:
 
 ## Egress to the public Internet
 
-A binding with `network_id: "cf1:network"` sends your Worker's traffic to public Internet destinations through [Cloudflare Gateway](https://developers.cloudflare.com/cloudflare-one/traffic-controls/). Gateway enforces your [DNS](https://developers.cloudflare.com/cloudflare-one/traffic-controls/dns-policies/), [HTTP](https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/), and [Network](https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/) policies and logs the traffic.
+A VPC Network binding configured with `cf1:network` sends your Worker's traffic to public Internet destinations through [Cloudflare Gateway](https://developers.cloudflare.com/cloudflare-one/traffic-controls/). Gateway enforces your [DNS](https://developers.cloudflare.com/cloudflare-one/traffic-controls/dns-policies/), [HTTP](https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/), and [Network](https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/) policies and logs the traffic.
 
 You do not need a Cloudflare Tunnel, Cloudflare Mesh node, or Cloudflare WAN on-ramp to egress to public destinations. The only dependency is Cloudflare Gateway: your account needs a Zero Trust organization with Gateway set up, and you must [turn on the Gateway proxy](https://developers.cloudflare.com/cloudflare-one/traffic-controls/proxy/#turn-on-the-gateway-proxy) for Network and HTTP policies to apply.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "my-worker",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	env: {
+      		EGRESS: bindings.vpcNetwork({
+      			networkId: "cf1:network",
+      			dev: { remote: true },
+      		}),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
@@ -168,9 +249,40 @@ Configure a fallback egress IP in every egress policy. Without one, traffic that
 
 ## Select a virtual network
 
-Set `network_id` to `cf1:vnet:<VNET_UUID>` to access services through a specific configured [virtual network](https://developers.cloudflare.com/cloudflare-one/networks/virtual-networks/). Separate bindings can select different virtual networks, including when those networks use overlapping IP ranges.
+Set `networkId` (or `network_id` in Wrangler configuration) to `cf1:vnet:<VNET_UUID>` to access services through a specific configured [virtual network](https://developers.cloudflare.com/cloudflare-one/networks/virtual-networks/). Separate bindings can select different virtual networks, including when those networks use overlapping IP ranges.
 
 For example, the following bindings select production and staging virtual networks:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "my-worker",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	env: {
+      		PRODUCTION: bindings.vpcNetwork({
+      			networkId: "cf1:vnet:<PRODUCTION_VNET_UUID>",
+      			dev: { remote: true },
+      		}),
+      		STAGING: bindings.vpcNetwork({
+      			networkId: "cf1:vnet:<STAGING_VNET_UUID>",
+      			dev: { remote: true },
+      		}),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
@@ -238,10 +350,12 @@ src/index.tsts
 ### HTTP via `fetch()`
 
 Access any HTTP service in your network at runtime using `fetch()`:
+
+src/index.jsjs
     
     
     export default {
-    	async fetch(request: Request, env: Env) {
+    	async fetch(_request, env) {
     		// Access a service by private IP
     		const response = await env.MY_VPC.fetch("http://10.0.1.50/data");
     
@@ -252,15 +366,32 @@ Access any HTTP service in your network at runtime using `fetch()`:
     	},
     };
 
+src/index.tsts
+    
+    
+    export default {
+    	async fetch(_request: Request, env: Env): Promise<Response> {
+    		// Access a service by private IP
+    		const response = await env.MY_VPC.fetch("http://10.0.1.50/data");
+    
+    		// Access another service on a different port
+    		const dbResponse = await env.MY_VPC.fetch("http://10.0.5.42:5432");
+    
+    		return response;
+    	},
+    } satisfies ExportedHandler<Env>;
+
 When a VPC Network cannot establish a connection to your target service, `fetch()` throws an exception.
 
 ### TCP via `connect()`
 
 Open raw TCP connections to any private destination using [`connect()`](https://developers.cloudflare.com/workers/runtime-apis/tcp-sockets/). This is useful for non-HTTP protocols like Redis, Memcached, MQTT, or custom binary protocols:
+
+src/index.jsjs
     
     
     export default {
-    	async fetch(request: Request, env: Env) {
+    	async fetch(_request, env) {
     		// Open a TCP connection to a private Redis instance
     		const socket = await env.MY_VPC.connect("10.0.1.50:6379");
     
@@ -272,6 +403,23 @@ Open raw TCP connections to any private destination using [`connect()`](https://
     		return new Response(socket.readable);
     	},
     };
+
+src/index.tsts
+    
+    
+    export default {
+    	async fetch(_request: Request, env: Env): Promise<Response> {
+    		// Open a TCP connection to a private Redis instance
+    		const socket = await env.MY_VPC.connect("10.0.1.50:6379");
+    
+    		// Write a Redis PING command
+    		const writer = socket.writable.getWriter();
+    		await writer.write(new TextEncoder().encode("PING\r\n"));
+    		await writer.close();
+    
+    		return new Response(socket.readable);
+    	},
+    } satisfies ExportedHandler<Env>;
 
 When a VPC Network cannot establish a TCP connection, `connect()` throws an exception.
 
@@ -303,7 +451,7 @@ The following table summarizes the differences:
 Feature | VPC Networks | VPC Services  
 ---|---|---  
 Scope | Cloudflare Tunnel or routes in a virtual network | Specific host + port  
-Configuration | `tunnel_id`, `cf1:network`, or `cf1:vnet:<UUID>` | `service_id`  
+Configuration | `tunnelId` / `tunnel_id`, `cf1:network`, or `cf1:vnet:<UUID>` | `id` / `service_id`  
 Protocols | HTTP (`fetch()`) and TCP (`connect()`) | HTTP (`fetch()`) or TCP (via [Hyperdrive](https://developers.cloudflare.com/hyperdrive/))  
 Service registration | Not required | Required for each target  
 Use when | Dynamic discovery or access to routes in a virtual network | Fixed, cataloged services  

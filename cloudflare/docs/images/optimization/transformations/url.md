@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/images/optimization/transformations/url/
 title: Transform via URL \u00b7 Cloudflare Images docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T10:37:14.021188+00:00
+fetched_at: 2026-12-08T12:57:45.403851+00:00
 ---
 
 # Transform via URL · Cloudflare Images docs
@@ -22,7 +22,7 @@ Optimization
 
 # Transform via URL
 
-Last updated Nov 25, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewConfigure the URL interface for a zone Cloudflare CLI Dashboard REST APIConfigure the URL interface for a Worker Wrangler or Cloudflare CLI Local development REST APIHow Cloudflare processes transformationsNext steps
 
@@ -111,7 +111,7 @@ cloudflare.config.tsts
     worker: {
       name: "image-app",
       // Set this to today's date
-      compatibilityDate: "2026-11-26",
+      compatibilityDate: "2026-12-08",
       images: {
         urlTransformations: {
           enabled: true,
@@ -151,7 +151,7 @@ cloudflare.config.tsts
     worker: {
       name: "image-app",
       // Set this to today's date
-      compatibilityDate: "2026-11-26",
+      compatibilityDate: "2026-12-08",
       images: {
         urlTransformations: {
           enabled: true,
@@ -188,13 +188,33 @@ Wrangler
       "image-app.<YOUR_SUBDOMAIN>.workers.dev",
     ]
 
-Run `wrangler deploy` or `cf deploy` to apply them to the deployed Worker. For local development, run `wrangler dev` or `cf dev`.
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Run `cf deploy` to apply them to the deployed Worker. For local development, run `cf dev`.
+
+[Version URLs](https://developers.cloudflare.com/workers/versions-and-deployments/version-urls/) support the URL interface using the Worker's deployed settings, rather than version-specific settings. Uploading a version with `cf workers versions create` does not update `worker.images.urlTransformations`.
+
+Wrangler
+
+Run `wrangler deploy` to apply them to the deployed Worker. For local development, run `wrangler dev`.
 
 Named Wrangler environments do not inherit `images.url_transformations`.
 
 [Version URLs](https://developers.cloudflare.com/workers/versions-and-deployments/version-urls/) support the URL interface using the Worker's deployed settings, rather than version-specific settings. `wrangler versions upload` does not update `images.url_transformations`.
 
 ### Local development
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+You can use the URL interface in local development through the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/). Usage in local development does not incur billable usage.
+
+Set `worker.images.urlTransformations.enabled` to `true` in `cloudflare.config.ts` to enable URLs locally.
+
+Wrangler
 
 You can use the URL interface in local development through [Wrangler](https://developers.cloudflare.com/workers/wrangler/), the command-line interface for Workers. Usage in local development does not incur billable usage.
 

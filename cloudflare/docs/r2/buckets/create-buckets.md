@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/r2/buckets/create-buckets/
 title: Create new buckets \u00b7 Cloudflare R2 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:44.200944+00:00
+fetched_at: 2026-12-08T12:58:04.075342+00:00
 ---
 
 # Create new buckets · Cloudflare R2 docs
@@ -18,19 +18,28 @@ fetched_at: 2026-10-08T07:12:44.200944+00:00
 
 # Create new buckets
 
-Last updated Apr 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/r2/buckets/create-buckets/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewBucket-Level OperationsNotes
+OverviewBucket-level operationsNotes
 
-You can create a bucket from the Cloudflare dashboard or using Wrangler.
+You can create a bucket from the Cloudflare dashboard, the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/), or Wrangler.
 
 Note
 
-Wrangler is [a command-line tool](https://developers.cloudflare.com/workers/wrangler/install-and-update/) for building with Cloudflare's developer products, including R2.
+The [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and [Wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/) manage R2 buckets and perform basic object operations. For bulk uploads, directory syncing, or mirroring files from other object storage providers, use [rclone](https://developers.cloudflare.com/r2/examples/rclone/) or another [S3-compatible](https://developers.cloudflare.com/r2/api/s3/) tool.
 
-The R2 support in Wrangler allows you to manage buckets and perform basic operations against objects in your buckets. For more advanced use-cases, including bulk uploads or mirroring files from legacy object storage providers, we recommend [rclone](https://developers.cloudflare.com/r2/examples/rclone/) or an [S3-compatible](https://developers.cloudflare.com/r2/api/s3/) tool of your choice.
+## Bucket-level operations
 
-## Bucket-Level Operations
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Create a bucket with the [`cf r2 buckets create`](https://developers.cloudflare.com/r2/reference/cli-commands/#cf-r2-buckets-create) command:
+    
+    
+    cf r2 buckets create --name your-bucket-name
+
+Wrangler
 
 Create a bucket with the [`r2 bucket create`](https://developers.cloudflare.com/workers/wrangler/commands/r2/#r2-bucket-create) command:
     
@@ -46,6 +55,17 @@ Note
 
 
 The placeholder text is only for the example.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+List buckets in the current account with the [`cf r2 buckets list`](https://developers.cloudflare.com/r2/reference/cli-commands/#cf-r2-buckets-list) command:
+    
+    
+    cf r2 buckets list
+
+Wrangler
 
 List buckets in the current account with the [`r2 bucket list`](https://developers.cloudflare.com/workers/wrangler/commands/r2/#r2-bucket-list) command:
     

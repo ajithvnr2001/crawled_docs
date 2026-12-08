@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/user-side-certificates/custom-certificate/
 title: Deploy custom certificate \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:39.927014+00:00
+fetched_at: 2026-12-08T12:58:20.426997+00:00
 ---
 
 # Deploy custom certificate · Cloudflare One docs
@@ -22,7 +22,7 @@ Team and resources[Devices](https://developers.cloudflare.com/cloudflare-one/tea
 
 # Deploy custom certificate
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewGenerate a custom root CADeploy a custom root certificateUse a custom root certificateTroubleshooting Error 526: Invalid SSL certificate Python 3.13+ SSL errors with the Cloudflare One Client
 
@@ -126,6 +126,35 @@ You can upload a single root certificate or a full certificate chain. When uploa
   4. Select **Upload custom certificate**.
 
 You can now use the generated custom root certificate for inspection.
+
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** and **SSL and Certificates Write** permissions.
+
+  1. Upload the certificate and private key with `cf ssl mtls-certificates create`:
+         
+         cf ssl mtls-certificates create \
+           --name "Custom Gateway root CA" \
+           --ca true \
+           --certificates @<CUSTOM-ROOT-CERT>.pem \
+           --private-key @<CUSTOM-ROOT-PRIVATE-KEY>.pem
+
+Pass the PEM files with the `@` prefix. If uploading a certificate chain, the certificate file must contain the root certificate first, followed by any intermediate certificates. Note the `id` in the output.
+
+  2. Deploy the certificate across the Cloudflare global network with [`cf zero-trust gateway certificates activate`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-certificates-activate):
+         
+         cf zero-trust gateway certificates activate <CERTIFICATE_ID>
+
+  3. Check that the certificate's `binding_status` is `available`:
+         
+         cf zero-trust gateway certificates get <CERTIFICATE_ID>
+
+  4. (Optional) Verify the certificate is installed on your user's devices either [with the Cloudflare One Client](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/user-side-certificates/automated-deployment/) or [manually](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/user-side-certificates/manual-deployment/).
+
+  5. Turn on the certificate for use in inspection with [`cf zero-trust gateway configurations edit`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-configurations-edit):
+         
+         cf zero-trust gateway configurations edit --settings-certificate-id <CERTIFICATE_ID>
 
 
 

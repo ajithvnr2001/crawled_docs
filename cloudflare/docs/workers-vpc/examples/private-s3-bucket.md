@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-vpc/examples/private-s3-bucket/
 title: Access a private S3 bucket \u00b7 Cloudflare Workers VPC
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T02:58:52.018953+00:00
+fetched_at: 2026-12-08T12:58:02.246518+00:00
 ---
 
 # Access a private S3 bucket · Cloudflare Workers VPC
@@ -18,7 +18,7 @@ fetched_at: 2026-12-04T02:58:52.018953+00:00
 
 # Access a private S3 bucket
 
-Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Set up Cloudflare Tunnel2\. Create the Workers VPC Service3\. Configure S3 bucket policy Testing S3 access directly4\. Configure your Worker5\. Implement the Worker6\. Deploy and testNext steps
 
@@ -153,7 +153,33 @@ You can test S3 access directly from the VM where your Cloudflare Tunnel is runn
 
 ## 4\. Configure your Worker
 
-Update your Wrangler configuration file:
+Update your Worker configuration file:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.js" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "private-s3-gateway",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	env: {
+      		S3_STORAGE: bindings.vpcService({
+      			id: "<YOUR_SERVICE_ID>",
+      		}),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
@@ -162,7 +188,7 @@ Update your Wrangler configuration file:
     	"main": "src/index.js",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-12-04",
+    	"compatibility_date": "2026-12-08",
     	"vpc_services": [
     		{
     			"binding": "S3_STORAGE",
@@ -177,7 +203,7 @@ Update your Wrangler configuration file:
     main = "src/index.js"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-12-04"
+    compatibility_date = "2026-12-08"
     
     [[vpc_services]]
     binding = "S3_STORAGE"
@@ -209,9 +235,26 @@ This guide demonstrates how you could access private object storage from your Wo
 ## 6\. Deploy and test
 
 Now, you can deploy and test your Worker that you have created:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf deploy
+
+Wrangler
+
+npmyarnpnpm
     
     
     npx wrangler deploy
+    
+    
+    yarn wrangler deploy
+    
+    
+    pnpm wrangler deploy
     
     
     # Test GET request

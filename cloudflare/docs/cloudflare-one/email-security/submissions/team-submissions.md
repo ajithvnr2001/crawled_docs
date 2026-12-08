@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/email-security/submissions/team-submissions/
 title: Team submissions \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:08:44.501641+00:00
+fetched_at: 2026-12-08T12:58:11.763320+00:00
 ---
 
 # Team submissions · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:08:44.501641+00:00
 
 # Team submissions
 
-Last updated Apr 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/email-security/submissions/team-submissions/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewView team submissionsFilter team submissionsView submission details
 
@@ -37,6 +37,25 @@ To view team submissions:
   3. Select **Team submissions**.
 
 
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Cloud Email Security: Read** permission.
+
+To list team submissions, run [`cf email-security submissions list`](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/#cf-email-security-submissions-list) with `--type TEAM`:
+    
+    
+    cf email-security submissions list --type TEAM --start 2026-01-01T00:00:00Z
+
+To filter the list, add any of the following options:
+
+  * `--start` and `--end`: **Date Range** , as ISO 8601 timestamps in UTC. Defaults to the last 30 days.
+  * `--original-disposition`: **Original disposition**.
+  * `--requested-disposition`: **Submitted as**.
+  * `--outcome-disposition`: **Final disposition**.
+  * `--status escalated`: Submissions that have been escalated.
+
+
+
+Dispositions use the values `MALICIOUS`, `SUSPICIOUS`, `SPOOF`, `SPAM`, `BULK`, and `NONE` (clean).
 
 ## Filter team submissions
 

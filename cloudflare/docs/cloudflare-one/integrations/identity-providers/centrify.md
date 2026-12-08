@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/centrify/
 title: Centrify \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-11T09:00:59.701598+00:00
+fetched_at: 2026-12-08T12:58:19.219080+00:00
 ---
 
 # Centrify · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # Centrify
 
-Last updated Nov 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSet up Centrify as an OIDC provider 1\. Create an application in Centrify 2\. Add Centrify to Cloudflare OneExample API Config
 
@@ -87,6 +87,36 @@ You can find your team name in the [Cloudflare dashboard ↗︎](https://dash.cl
   4. (Optional) To enable SCIM, refer to [Synchronize users and groups](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/generic-oidc/#synchronize-users-and-groups).
   5. (Optional) Under **Optional configurations** , enter [custom OIDC claims](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/generic-oidc/#custom-oidc-claims) that you wish to add to your users' identity.
   6. Select **Save**.
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Write** permission.
+
+  1. Create a JSON file with the values that you obtained from Centrify:
+
+centrify-idp.jsonjson
+         
+         {
+         	"name": "Centrify",
+         	"type": "centrify",
+         	"config": {
+         		"client_id": "<CLIENT_ID>",
+         		"client_secret": "<CLIENT_SECRET>",
+         		"centrify_account": "https://<TENANT_ID>.my.centrify.com/",
+         		"centrify_app_id": "<APPLICATION_ID>"
+         	}
+         }
+
+     * `centrify_account`: Your **Centrify account URL**.
+     * `centrify_app_id`: The **Application ID** of the Centrify application.
+     * `claims`: (Optional) [Custom OIDC claims](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/generic-oidc/#custom-oidc-claims) that you wish to add to your users' identity.
+  2. Add the identity provider with [`cf zero-trust identity-providers create`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-create):
+         
+         cf zero-trust identity-providers create --body @centrify-idp.json
+         rm centrify-idp.json
+
+  3. Note the `id` in the output. To enable SCIM, refer to [Synchronize users and groups](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/generic-oidc/#synchronize-users-and-groups).
+
 
 
 

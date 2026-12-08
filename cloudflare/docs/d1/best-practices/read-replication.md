@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/d1/best-practices/read-replication/
 title: Global read replication \u00b7 Cloudflare D1 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:10:36.959268+00:00
+fetched_at: 2026-12-08T12:57:59.093662+00:00
 ---
 
 # Global read replication · Cloudflare D1 docs
@@ -18,9 +18,9 @@ fetched_at: 2026-10-08T07:10:36.959268+00:00
 
 # Global read replication
 
-Last updated Aug 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/d1/best-practices/read-replication/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewPrimary database instance vs read replicasBenefits of read replicationUse Sessions API Enable read replication Start a session without constraints Enable read replication via REST API Disable read replication via REST API
+OverviewPrimary database instance vs read replicasBenefits of read replicationUse Sessions API Enable read replication Start a session without constraints Enable read replication via CLI or REST API Disable read replication via CLI or REST API
 
 D1 read replication can lower latency for read queries and scale read throughput by adding read-only database copies, called read replicas, across regions globally closer to clients.
 
@@ -230,15 +230,25 @@ To see how D1 requests are processed by the addition of read replicas, `served_b
       servedByPrimary: result.meta.served_by_primary ?? "",
     });
 
-  * `served_by_region` and `served_by_primary` fields are present for all D1 remote requests, regardless of whether read replication is enabled or if the Sessions API is used. On local development, `npx wrangler dev`, these fields are `undefined`.
+  * `served_by_region` and `served_by_primary` fields are present for all D1 remote requests, regardless of whether read replication is enabled or if the Sessions API is used. During local development (`cf dev` or `npx wrangler dev`), these fields are `undefined`.
 
 
 
-### Enable read replication via REST API
+### Enable read replication via CLI or REST API
 
-With the REST API, set `read_replication.mode: auto` to enable read replication on a D1 database.
+You can enable read replication using the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/) or the REST API by setting read replication mode to `auto`.
 
-For this REST endpoint, you need to have an API token with `D1:Edit` permission. If you do not have an API token, follow the guide: [Create API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/).
+When using the REST API directly, you need an API token with `D1:Edit` permission. For more information, refer to [Create API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/).
+
+To enable read replication on an existing database:
+    
+    
+    cf d1 edit <DATABASE_ID> --read-replication-mode auto
+
+You can also enable read replication when creating a new database:
+    
+    
+    cf d1 create --name <DATABASE_NAME> --read-replication-mode auto
     
     
     curl -X PUT "https://api.cloudflare.com/client/v4/accounts/{account_id}/d1/database/{database_id}" \
@@ -260,15 +270,18 @@ For this REST endpoint, you need to have an API token with `D1:Edit` permission.
      }
     )
 
-### Disable read replication via REST API
+### Disable read replication via CLI or REST API
 
-With the REST API, set `read_replication.mode: disabled` to disable read replication on a D1 database.
+You can disable read replication using the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/) or the REST API by setting read replication mode to `disabled`.
 
-For this REST endpoint, you need to have an API token with `D1:Edit` permission. If you do not have an API token, follow the guide: [Create API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/).
+When using the REST API directly, you need an API token with `D1:Edit` permission. For more information, refer to [Create API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/).
 
 Note
 
 Disabling read replication takes up to 24 hours for replicas to stop processing requests. Sessions API works with databases that do not have read replication enabled, so it is safe to run code with Sessions API even after disabling read replication.
+    
+    
+    cf d1 edit <DATABASE_ID> --read-replication-mode disabled
     
     
     curl -X PUT "https://api.cloudflare.com/client/v4/accounts/{account_id}/d1/database/{database_id}" \
@@ -294,9 +307,10 @@ Disabling read replication takes up to 24 hours for replicas to stop processing 
 
 On the Cloudflare dashboard, check **Settings** for your D1 database to view if read replication is enabled.
 
-Alternatively, `GET` D1 database REST endpoint returns if read replication is enabled or disabled.
-
-For this REST endpoint, you need to have an API token with `D1:Read` permission. If you do not have an API token, follow the guide: [Create API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/).
+Alternatively, check the database configuration with `cf d1 get` or the `GET` D1 database REST endpoint. When using the REST API directly, you need an API token with `D1:Read` permission. For more information, refer to [Create API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/).
+    
+    
+    cf d1 get <DATABASE_ID> --fields read_replication
     
     
     curl -X GET "https://api.cloudflare.com/client/v4/accounts/{account_id}/d1/database/{database_id}" \

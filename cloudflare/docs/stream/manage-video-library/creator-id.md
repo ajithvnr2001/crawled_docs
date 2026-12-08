@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/stream/manage-video-library/creator-id/
 title: Manage creators \u00b7 Cloudflare Stream docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:30.179682+00:00
+fetched_at: 2026-12-08T12:57:45.011325+00:00
 ---
 
 # Manage creators · Cloudflare Stream docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-13T08:48:30.179682+00:00
 
 # Manage creators
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewUpload from URLSet default creators for videosUpdate creator in existing videosDirect creator uploadGet videos by Creator IDtusQuery by Creator ID with GraphQL
 
@@ -108,6 +108,17 @@ For basic uploads, you will need to add the Creator ID after you upload the vide
 See the full Stream [REST API and SDK reference](https://developers.cloudflare.com/api/resources/stream/) for details on using REST API from external applications, with pre-generated SDK's for external TypeScript, Python, or Go applications.
     
     
+    cf stream videos copy \
+    	--url "https://example.com/myvideo.mp4" \
+    	--creator "<CREATOR_ID>" \
+    	--thumbnail-timestamp-pct 0.529241 \
+    	--allowed-origins "example.com" \
+    	--require-signed-urls \
+    	--watermark-uid "ea95132c15732412d22c1476fa83f27a"
+
+src/index.tsts
+    
+    
     export default {
     	async fetch(request, env) {
     		const video = await env.STREAM.upload("https://example.com/myvideo.mp4", {
@@ -120,23 +131,8 @@ See the full Stream [REST API and SDK reference](https://developers.cloudflare.c
     		return Response.json(video);
     	},
     };
-    
-    
-    {
-    	"$schema": "node_modules/wrangler/config-schema.json",
-    	"name": "<ENTER_WORKER_NAME>",
-    	"main": "src/index.ts",
-    	"upload_source_maps": true,
-    	"compatibility_date": "$today",
-    	"observability": {
-    		"enabled": true
-    	},
-    	"stream": {
-    		"binding": "STREAM"
-    	}
-    }
 
-See the full [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/).
+Configure the `STREAM` binding as shown in the [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/#setup).
 
 ## Set default creators for videos
 
@@ -160,14 +156,17 @@ You can associate videos with a single creator by setting a default creator ID v
     });
 
 See the full Stream [REST API and SDK reference](https://developers.cloudflare.com/api/resources/stream/) for details on using REST API from external applications, with pre-generated SDK's for external TypeScript, Python, or Go applications.
+    
+    
+    cf stream live-inputs create --default-creator "1234"
 
 If you have multiple creators who start live streams, [create a live input](https://developers.cloudflare.com/stream/get-started/#step-1-create-a-live-input) for each creator who will live stream and then set a `DefaultCreator` value per input. Setting the default creator ID for each input ensures that any recorded videos streamed from the creator's input will inherit the `DefaultCreator` value.
 
-At this time, you can only manage the default creator ID values via the API.
+At this time, you can manage the default creator ID values via the API or the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/).
 
 Note
 
-Setting default creator IDs for live inputs is only available via the API. The Stream binding does not currently support live input operations.
+Setting default creator IDs for live inputs is only available via the API or Cloudflare CLI (`cf`). The Stream binding does not currently support live input operations.
 
 ## Update creator in existing videos
 
@@ -194,6 +193,11 @@ To update the creator property in existing videos, make a `POST` request to the 
 See the full Stream [REST API and SDK reference](https://developers.cloudflare.com/api/resources/stream/) for details on using REST API from external applications, with pre-generated SDK's for external TypeScript, Python, or Go applications.
     
     
+    cf stream videos edit <VIDEO_UID> --body '{"creator":"test123"}'
+
+src/index.tsts
+    
+    
     export default {
     	async fetch(request, env) {
     		const video = await env.STREAM.video("<VIDEO_UID>").update({
@@ -202,31 +206,18 @@ See the full Stream [REST API and SDK reference](https://developers.cloudflare.c
     		return Response.json(video);
     	},
     };
-    
-    
-    {
-    	"$schema": "node_modules/wrangler/config-schema.json",
-    	"name": "<ENTER_WORKER_NAME>",
-    	"main": "src/index.ts",
-    	"upload_source_maps": true,
-    	"compatibility_date": "$today",
-    	"observability": {
-    		"enabled": true
-    	},
-    	"stream": {
-    		"binding": "STREAM"
-    	}
-    }
 
-See the full [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/).
+Configure the `STREAM` binding as shown in the [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/#setup).
 
 ## Direct creator upload
+
+If you set an expiry for the upload URL, use a timestamp more than two minutes in the future.
     
     
     curl "https://api.cloudflare.com/client/v4/accounts/{account_id}/stream/direct_upload" \
     --header "Authorization: Bearer <AUTH_TOKEN>" \
     --header "Content-Type: application/json" \
-    --data '{"maxDurationSeconds":300,"expiry":"2021-01-02T02:20:00Z","creator": "<CREATOR_ID>", "thumbnailTimestampPct":0.529241,"allowedOrigins":["example.com"],"requireSignedURLs":true,"watermark":{"uid":"ea95132c15732412d22c1476fa83f27a"}}'
+    --data '{"maxDurationSeconds":300,"creator": "<CREATOR_ID>", "thumbnailTimestampPct":0.529241,"allowedOrigins":["example.com"],"requireSignedURLs":true,"watermark":{"uid":"ea95132c15732412d22c1476fa83f27a"}}'
     
     
     const client = new Cloudflare({
@@ -237,7 +228,6 @@ See the full [Workers Stream binding API reference](https://developers.cloudflar
     const directUpload = await client.stream.directUpload.create({
     	account_id: '<ACCOUNT_ID>',
     	maxDurationSeconds: 300,
-    	expiry: '2021-01-02T02:20:00Z',
     	creator: '<CREATOR_ID>',
     	thumbnailTimestampPct: 0.529241,
     	allowedOrigins: ['example.com'],
@@ -275,11 +265,21 @@ See the full [Workers Stream binding API reference](https://developers.cloudflar
 See the full Stream [REST API and SDK reference](https://developers.cloudflare.com/api/resources/stream/) for details on using REST API from external applications, with pre-generated SDK's for external TypeScript, Python, or Go applications.
     
     
+    cf stream videos direct-upload create \
+    	--max-duration-seconds 300 \
+    	--creator "<CREATOR_ID>" \
+    	--thumbnail-timestamp-pct 0.529241 \
+    	--allowed-origins "example.com" \
+    	--require-signed-urls \
+    	--watermark-uid "ea95132c15732412d22c1476fa83f27a"
+
+src/index.tsts
+    
+    
     export default {
     	async fetch(request, env) {
     		const directUpload = await env.STREAM.createDirectUpload({
     			maxDurationSeconds: 300,
-    			expiry: "2021-01-02T02:20:00Z",
     			creator: "<CREATOR_ID>",
     			thumbnailTimestampPct: 0.529241,
     			allowedOrigins: ["example.com"],
@@ -291,23 +291,8 @@ See the full Stream [REST API and SDK reference](https://developers.cloudflare.c
     		return Response.json(directUpload);
     	},
     };
-    
-    
-    {
-    	"$schema": "node_modules/wrangler/config-schema.json",
-    	"name": "<ENTER_WORKER_NAME>",
-    	"main": "src/index.ts",
-    	"upload_source_maps": true,
-    	"compatibility_date": "$today",
-    	"observability": {
-    		"enabled": true
-    	},
-    	"stream": {
-    		"binding": "STREAM"
-    	}
-    }
 
-See the full [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/).
+Configure the `STREAM` binding as shown in the [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/#setup).
 
 ## Get videos by Creator ID
     
@@ -386,10 +371,13 @@ See the full [Workers Stream binding API reference](https://developers.cloudflar
     }
 
 See the full Stream [REST API and SDK reference](https://developers.cloudflare.com/api/resources/stream/) for details on using REST API from external applications, with pre-generated SDK's for external TypeScript, Python, or Go applications.
+    
+    
+    cf stream videos list --creator "<CREATOR_ID>"
 
 Note
 
-Filtering videos by creator ID is only available via the API. The Stream binding's `videos.list()` method does not currently support filtering by creator.
+Filtering videos by creator ID is only available via the API or Cloudflare CLI (`cf`). The Stream binding's `videos.list()` method does not currently support filtering by creator.
 
 ## tus
 

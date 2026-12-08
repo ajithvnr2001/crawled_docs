@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cf/ci/
 title: Use cf in CI \u00b7 Cloudflare CLI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T11:11:07.471006+00:00
+fetched_at: 2026-12-08T12:57:48.730741+00:00
 ---
 
 # Use cf in CI · Cloudflare CLI docs
@@ -17,7 +17,7 @@ fetched_at: 2026-12-07T11:11:07.471006+00:00
 
 # Use cf in CI
 
-Last updated Dec 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewDeploy from GitHub ActionsProvide credentials Use a .env file for local automationPin the cf versionUnderstand non-interactive behavior Commit the project configurationBuild once, then deploy the buildCheck pull requests with a dry runDeploy previews from CITurn off telemetryRelated resources
 
@@ -92,7 +92,7 @@ The workflow assumes a project created with `cf init`, with `package-lock.json` 
 Variable | Purpose  
 ---|---  
 `CLOUDFLARE_API_TOKEN` | Authenticates API requests. Takes priority over any stored login.  
-`CLOUDFLARE_ACCOUNT_ID` | Selects the account. Without it, `cf` uses `accountId` from `cloudflare.config.ts`, then prompts you to choose if the token can access more than one account.  
+`CLOUDFLARE_ACCOUNT_ID` | Selects the account. Without it, `cf` uses `accountId` from `cloudflare.config.ts`, then prompts you to choose if the token can access more than one account. For Build Output deploys, a value that differs from the recorded `accountId` fails.  
 `CLOUDFLARE_ZONE_ID` | Selects a zone for zone-level commands when you do not pass `--zone`.  
   
 If the token can access more than one account and no account is set, the command fails instead of prompting:
@@ -107,7 +107,7 @@ In CI, `cf` replaces account names with `(redacted)`. To fix the error, set `CLO
 
 ### Use a `.env` file for local automation
 
-For scripts on your own machine, `cf` commands that call the Cloudflare API can also read these variables from `.env` and `.env.local` files in the current directory, and from `.env.<MODE>` and `.env.<MODE>.local` when you pass `--mode`. Variables already set in the environment take priority. For details, refer to [Load credentials from a .env file](https://developers.cloudflare.com/cf/get-started/#load-credentials-from-a-env-file).
+For scripts on your own machine, `cf` commands that call the Cloudflare API can also read these variables from `.env` and `.env.local` files in the current directory, and from `.env.<MODE>` and `.env.<MODE>.local` when you pass `--mode`. Build Output deploys (`cf deploy`, `cf previews deploy`, `cf workers versions create`, and `cf workers triggers deploy`) also load `.env.<MODE>` and `.env.<MODE>.local` for the mode recorded in Build Output when you omit `--mode`. Variables already set in the environment take priority. For details, refer to [Load credentials from a .env file](https://developers.cloudflare.com/cf/get-started/#load-credentials-from-a-env-file).
 
 Caution
 
@@ -129,7 +129,7 @@ Use the latest version of a Node.js LTS release or the latest active release of 
 
 
 
-Before you pass `--force` in a job, read the command's `--help` output. For example, `cf deploy --force` lets a deployment proceed even when the remote Worker has conflicting changes.
+Before you pass `--force` in a job, read the command's `--help` output. For example, `cf deploy --force` replaces an active Worker traffic split without prompting and lets a deployment proceed even when the remote Worker has conflicting changes.
 
 ### Commit the project configuration
 
@@ -139,7 +139,7 @@ To avoid unreviewed changes, run `cf init .` on your own machine. Review the res
 
 Caution
 
-Automatic configuration does not read Wrangler configuration files. In a Wrangler project, run `cf migrate` before you use `cf` in CI. Refer to [Migrate a Wrangler project](https://developers.cloudflare.com/cf/wrangler/migrate/).
+In a Wrangler project without `cloudflare.config.ts`, `cf` stops in CI instead of running automatic configuration. Run `cf migrate` locally and commit the result before you use `cf` in CI. Refer to [Migrate a Wrangler project](https://developers.cloudflare.com/cf/wrangler/migrate/).
 
 ## Build once, then deploy the build
 

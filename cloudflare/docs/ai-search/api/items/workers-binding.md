@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-search/api/items/workers-binding/
 title: Workers binding \u00b7 Cloudflare AI Search docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:04:37.279495+00:00
+fetched_at: 2026-12-08T12:58:00.661109+00:00
 ---
 
 # Workers binding · Cloudflare AI Search docs
@@ -22,7 +22,7 @@ API
 
 # Workers binding
 
-Last updated Oct 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ai-search/api/items/workers-binding/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewConfigure the binding Namespace binding Instance bindingMethods items.upload() items.uploadAndPoll() items.list() items.delete() items.get()
 
@@ -34,21 +34,52 @@ The Items API uploads files to an instance's built-in storage. For more details,
 
 ## Configure the binding
 
-To use AI Search with Workers, you must create an AI Search binding. You create bindings by updating your [Wrangler configuration](https://developers.cloudflare.com/workers/wrangler/configuration/). AI Search provides two types of bindings:
+To use AI Search with Workers, add an AI Search binding to your Worker configuration ([`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/) or your [Wrangler configuration](https://developers.cloudflare.com/workers/wrangler/configuration/)). AI Search provides two types of bindings:
 
-  * Namespace binding: `ai_search_namespaces`
-  * Instance binding: `ai_search`
+  * Namespace binding (`bindings.aiSearchNamespace()` in `cloudflare.config.ts`, `ai_search_namespaces` in Wrangler)
+  * Instance binding (`bindings.aiSearch()` in `cloudflare.config.ts`, `ai_search` in Wrangler)
 
 
+
+Note
+
+AI Search bindings require a compatibility date of `2026-03-27` or later.
 
 ### Namespace binding
 
 Access all instances within a [namespace](https://developers.cloudflare.com/ai-search/concepts/namespaces/). You can get, create, list, and delete instances at runtime.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "my-worker",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	env: {
+      		AI_SEARCH: bindings.aiSearchNamespace({
+      			namespace: "my-namespace",
+      		}),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
       "$schema": "./node_modules/wrangler/config-schema.json",
-      "compatibility_date": "2026-03-27",
+      // Set this to today's date
+      "compatibility_date": "2026-12-08",
       "ai_search_namespaces": [
         {
           "binding": "AI_SEARCH",
@@ -58,11 +89,23 @@ Access all instances within a [namespace](https://developers.cloudflare.com/ai-s
     }
     
     
-    compatibility_date = "2026-03-27"
+    # Set this to today's date
+    compatibility_date = "2026-12-08"
     
     [[ai_search_namespaces]]
     binding = "AI_SEARCH"
     namespace = "my-namespace"
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Option | Type | Required | Description  
+---|---|---|---  
+`namespace` | string | Yes | The [namespace](https://developers.cloudflare.com/ai-search/concepts/namespaces/) to bind to. A `default` namespace exists for every account. The namespace must exist at deploy time.  
+`dev.remote` | boolean | No | Set to `true` (`dev: { remote: true }`) to proxy requests to your remote AI Search namespace during local development with `cf dev`.  
+  
+Wrangler
 
 Field | Type | Required | Description  
 ---|---|---|---  
@@ -73,11 +116,38 @@ Field | Type | Required | Description
 ### Instance binding
 
 Bind directly to a single instance in the `default` namespace. Use this when you know which instance you need at deploy time.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "my-worker",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	env: {
+      		MY_SEARCH: bindings.aiSearch({
+      			name: "my-instance",
+      		}),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
       "$schema": "./node_modules/wrangler/config-schema.json",
-      "compatibility_date": "2026-03-27",
+      // Set this to today's date
+      "compatibility_date": "2026-12-08",
       "ai_search": [
         {
           "binding": "MY_SEARCH",
@@ -87,11 +157,23 @@ Bind directly to a single instance in the `default` namespace. Use this when you
     }
     
     
-    compatibility_date = "2026-03-27"
+    # Set this to today's date
+    compatibility_date = "2026-12-08"
     
     [[ai_search]]
     binding = "MY_SEARCH"
     instance_name = "my-instance"
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Option | Type | Required | Description  
+---|---|---|---  
+`name` | string | Yes | The name of the AI Search instance. Must exist in the `default` namespace at deploy time.  
+`dev.remote` | boolean | No | Set to `true` (`dev: { remote: true }`) to proxy requests to your remote AI Search instance during local development with `cf dev`.  
+  
+Wrangler
 
 Field | Type | Required | Description  
 ---|---|---|---  
@@ -101,7 +183,7 @@ Field | Type | Required | Description
   
 ## Methods
 
-The Items API methods are available on both the `ai_search_namespaces` and `ai_search` bindings. With the namespace binding, call methods on the handle returned by `get()`. With the instance binding, call methods directly on the binding (for example, `env.MY_SEARCH.items.upload()`).
+The Items API methods are available on both namespace and instance bindings. With the namespace binding, call methods on the handle returned by `get()`. With the instance binding, call methods directly on the binding (for example, `env.MY_SEARCH.items.upload()`).
 
 The examples below use the namespace binding.
     

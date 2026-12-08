@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/insights/logs/dashboard-logs/gateway-logs/manage-pii/
 title: Manage PII \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:41.491859+00:00
+fetched_at: 2026-12-08T12:58:23.762239+00:00
 ---
 
 # Manage PII · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-05T10:23:41.491859+00:00
 
 # Manage PII
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewTypes of PIIExclude PII
 
@@ -63,6 +63,26 @@ To turn on the setting to exclude PII:
 
   1. In [Cloudflare One ↗︎](https://one.dash.cloudflare.com/), go to **Traffic controls** > **Traffic settings**.
   2. In **Traffic logging** , turn on **Exclude personally identifiable information (PII) from logs**.
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+  1. Get your current logging settings:
+         
+         cf zero-trust gateway logging get
+
+  2. Turn on the setting with [`cf zero-trust gateway logging update`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-logging-update). The **Exclude personally identifiable information (PII) from logs** setting corresponds to `--redact-pii`. `logging update` replaces all logging settings, so pass your current `settings_by_rule_type` values from step 1 along with `--redact-pii true`:
+         
+         cf zero-trust gateway logging update \
+           --redact-pii true \
+           --settings-by-rule-type-dns-log-all <CURRENT_DNS_LOG_ALL> \
+           --settings-by-rule-type-dns-log-blocks <CURRENT_DNS_LOG_BLOCKS> \
+           --settings-by-rule-type-l4-log-all <CURRENT_L4_LOG_ALL> \
+           --settings-by-rule-type-l4-log-blocks <CURRENT_L4_LOG_BLOCKS> \
+           --settings-by-rule-type-http-log-all <CURRENT_HTTP_LOG_ALL> \
+           --settings-by-rule-type-http-log-blocks <CURRENT_HTTP_LOG_BLOCKS>
+
 
 
 

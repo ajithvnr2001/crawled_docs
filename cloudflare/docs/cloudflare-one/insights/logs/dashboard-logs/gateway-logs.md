@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/insights/logs/dashboard-logs/gateway-logs/
 title: Gateway activity logs \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:41.181980+00:00
+fetched_at: 2026-12-08T12:58:24.065998+00:00
 ---
 
 # Gateway activity logs · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-05T10:23:41.181980+00:00
 
 # Gateway activity logs
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewView Gateway activity logsSelective loggingDNS logs Explanation of the fields Resolver decisionsNetwork logs Explanation of the fieldsHTTP logs Explanation of the fields Enhanced file detection Isolate requestsLimitations
 
@@ -74,6 +74,28 @@ To customize what Gateway logs:
   1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Traffic settings**.
 
   2. Under **Traffic logging** > **Log traffic activity** , choose your preference for DNS, Network, and HTTP logs.
+
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+  1. Get your current logging settings:
+         
+         cf zero-trust gateway logging get
+
+  2. Update the settings with [`cf zero-trust gateway logging update`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-logging-update). `logging update` replaces all logging settings, so pass the current `redact_pii` value from step 1 and the settings for every log type. For example, to only log blocked DNS queries and log all Network and HTTP traffic:
+         
+         cf zero-trust gateway logging update \
+           --redact-pii <CURRENT_REDACT_PII> \
+           --settings-by-rule-type-dns-log-all false \
+           --settings-by-rule-type-dns-log-blocks true \
+           --settings-by-rule-type-l4-log-all true \
+           --settings-by-rule-type-l4-log-blocks false \
+           --settings-by-rule-type-http-log-all true \
+           --settings-by-rule-type-http-log-blocks false
+
+For each log type (`dns`, `l4` for Network, and `http`), set `log-all` to `true` to log all requests, or set `log-all` to `false` and `log-blocks` to `true` to only log blocked requests. To turn off logging, set both to `false`.
 
 
 

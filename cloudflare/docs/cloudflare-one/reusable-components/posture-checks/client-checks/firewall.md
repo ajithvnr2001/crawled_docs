@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/firewall/
 title: Firewall \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:09:49.921241+00:00
+fetched_at: 2026-12-08T12:58:21.528784+00:00
 ---
 
 # Firewall · Cloudflare One docs
@@ -22,7 +22,7 @@ Reusable components[Posture checks](https://developers.cloudflare.com/cloudflare
 
 # Firewall
 
-Last updated May 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/firewall/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesEnable the firewall checkValidate firewall status On macOS On Windows
 
@@ -60,6 +60,25 @@ The **Enable firewall check** toggle does not turn the posture check on or off; 
 
 
 
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+Create the firewall check with [`cf zero-trust devices posture rules create`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cli-commands/#cf-zero-trust-devices-posture-rules-create):
+    
+    
+    cf zero-trust devices posture rules create \
+      --name "Firewall enabled on macOS" \
+      --type firewall \
+      --match '[{"platform":"mac"}]' \
+      --input-operating-system mac \
+      --input-enabled true
+
+  * `--match` and `--input-operating-system`: The operating system to run the check on (`windows` or `mac`). Set both to the same value.
+  * `--input-enabled`: Set to `true` (recommended) to pass the check only if the firewall is running, or `false` to pass the check only if the firewall is turned off. This corresponds to **Enable firewall check** in the dashboard.
+
+
+
+Note the `id` in the output to use the check in a [device posture policy](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/#3-build-a-device-posture-policy).
 
 Next, go to **Insights** > **Logs** > **Posture logs** and verify that the firewall check is returning the expected results.
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/r2/api/workers/workers-multipart-usage/
 title: Use the R2 multipart API from Workers \u00b7 Cloudflare R2 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:47.838293+00:00
+fetched_at: 2026-12-08T12:58:04.154550+00:00
 ---
 
 # Use the R2 multipart API from Workers · Cloudflare R2 docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-01T18:53:47.838293+00:00
 
 # Use the R2 multipart API from Workers
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAn example Worker using the multipart APIPerform a multipart upload with your Worker (optional)State management
 
@@ -291,7 +291,27 @@ Add the following code to your project's `index.ts` file and replace `MY_BUCKET`
                     headers={"Allow": "PUT, POST, GET, DELETE"},
                 )
 
-After you have updated your Worker with the above code, run `npx wrangler deploy`.
+After you have updated your Worker with the example code, deploy it:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf deploy
+
+Wrangler
+
+npmyarnpnpm
+    
+    
+    npx wrangler deploy
+    
+    
+    yarn wrangler deploy
+    
+    
+    pnpm wrangler deploy
 
 You can now use this Worker to perform multipart uploads. You can either send requests from your existing application to this Worker to perform uploads or use a script to upload files through this Worker.
 

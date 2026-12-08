@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/secrets-store/access-control/
 title: Secrets Store access control \u00b7 Cloudflare Secrets Store docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:15:29.009822+00:00
+fetched_at: 2026-12-08T12:57:46.093594+00:00
 ---
 
 # Secrets Store access control · Cloudflare Secrets Store docs
@@ -17,7 +17,7 @@ fetched_at: 2026-10-08T07:15:29.009822+00:00
 
 # Secrets Store access control
 
-Last updated Jun 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/secrets-store/access-control/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewRelevant rolesAPI token permissionsSecret scopes
 
@@ -80,7 +80,7 @@ Refer to the list below for default role definitions.
 
 Deploying Workers from CI/CD
 
-If you use Wrangler in a CI/CD pipeline (for example, [`wrangler-action` ↗︎](https://github.com/cloudflare/wrangler-action) in GitHub Actions) to deploy a Worker that has a [Secrets Store binding](https://developers.cloudflare.com/secrets-store/integrations/workers/), the API token used by the pipeline must have **Account Secrets Store Edit** permission. A token with only **Read** will fail at deploy time with an authorization error such as `failed to fetch secrets store binding due to authorization error - check deploy permissions and secret scopes`.
+If you deploy a Worker that has a [Secrets Store binding](https://developers.cloudflare.com/secrets-store/integrations/workers/) from a CI/CD pipeline (for example, using [`cf` in CI](https://developers.cloudflare.com/cf/ci/) or [`wrangler-action` ↗︎](https://github.com/cloudflare/wrangler-action) in GitHub Actions), the API token used by the pipeline must have **Account Secrets Store Edit** permission. A token with only **Read** will fail at deploy time with an authorization error such as `failed to fetch secrets store binding due to authorization error - check deploy permissions and secret scopes`.
 
 ## Secret scopes
 
@@ -89,7 +89,7 @@ Each secret has a list of **scopes** that determine which Cloudflare services ar
 The currently supported scopes are:
 
   * `workers` — allows the secret to be [bound to a Worker](https://developers.cloudflare.com/secrets-store/integrations/workers/).
-  * `ai-gateway` — allows the secret to be [associated with an AI Gateway](https://developers.cloudflare.com/ai-gateway/configuration/bring-your-own-keys/).
+  * `ai_gateway` — allows the secret to be [associated with an AI Gateway](https://developers.cloudflare.com/ai-gateway/configuration/bring-your-own-keys/).
 
 
 
@@ -100,7 +100,7 @@ A request to bind or associate a secret with a service will be rejected if that 
 
 
 
-You can set scopes when [creating a secret](https://developers.cloudflare.com/secrets-store/manage-secrets/) using the dashboard, the API (`scopes` field), or Wrangler (`--scopes` flag).
+You can set scopes when [creating a secret](https://developers.cloudflare.com/secrets-store/manage-secrets/how-to/#create-a-secret) using the dashboard, the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/secrets-store/cli-commands/#cf-secrets-store-secrets-create) (`scopes` field in `--body`), the API (`scopes` field), or Wrangler (`--scopes` flag).
 
 [PreviousOverview](https://developers.cloudflare.com/secrets-store/)[NextOverview](https://developers.cloudflare.com/secrets-store/manage-secrets/)
 

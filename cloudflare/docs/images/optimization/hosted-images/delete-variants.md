@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/images/optimization/hosted-images/delete-variants/
 title: Delete variants \u00b7 Cloudflare Images docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:11:34.953332+00:00
+fetched_at: 2026-12-08T12:57:45.435470+00:00
 ---
 
 # Delete variants · Cloudflare Images docs
@@ -22,11 +22,11 @@ Optimization
 
 # Delete variants
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/images/optimization/hosted-images/delete-variants/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewDelete variants via the Cloudflare dashboardDelete variants via the API
+OverviewDelete variants via the Cloudflare dashboardDelete variants via the Cloudflare CLI (cf)Delete variants via the API
 
-You can delete variants via the Images dashboard or API. The only variant you cannot delete is public.
+You can delete variants via the Images dashboard, the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/), or the API. The only variant you cannot delete is public.
 
 Caution
 
@@ -44,6 +44,13 @@ Deleting a variant is a global action that will affect other images that contain
 
 
 
+## Delete variants via the Cloudflare CLI (`cf`)
+
+Run `cf images variants delete` with the variant name:
+    
+    
+    cf images variants delete <VARIANT_NAME>
+
 ## Delete variants via the API
 
 Make a `DELETE` request to the delete variant endpoint.
@@ -54,7 +61,7 @@ Make a `DELETE` request to the delete variant endpoint.
 
 After the variant has been deleted, the response returns `"success": true.`
 
-[PreviousApply blur](https://developers.cloudflare.com/images/optimization/hosted-images/blur-variants/)[NextPreserve Content Credentials](https://developers.cloudflare.com/images/optimization/hosted-images/preserve-content-credentials/)
+[PreviousApply blur](https://developers.cloudflare.com/images/optimization/hosted-images/blur-variants/)[NextBrowser TTL](https://developers.cloudflare.com/images/optimization/hosted-images/browser-ttl/)
 
 Was this helpful?
 

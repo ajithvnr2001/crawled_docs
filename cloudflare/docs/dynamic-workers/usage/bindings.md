@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/dynamic-workers/usage/bindings/
 title: Bindings \u00b7 Cloudflare Dynamic Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-01T08:55:29.971486+00:00
+fetched_at: 2026-12-08T12:57:48.202958+00:00
 ---
 
 # Bindings · Cloudflare Dynamic Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-01T08:55:29.971486+00:00
 
 # Bindings
 
-Last updated Oct 31, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCustom bindings with Dynamic Workers How it works Example: Chat room agentPassing normal Workers bindings Example: Scoping a KV namespace per customerCapability-based sandboxing
 
@@ -172,7 +172,66 @@ To pass resources like a [KV](https://developers.cloudflare.com/kv/) namespace o
 
 ### Example: Scoping a KV namespace per customer
 
-First, bind the KV namespace to your loader Worker. Then in your loader Worker, export a class that uses the KV binding and defines the methods Dynamic Workers can call:
+First, bind the Worker Loader and KV namespace to your loader Worker:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "my-loader",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	env: {
+      		LOADER: bindings.workerLoader(),
+      		MY_KV: bindings.kv(),
+      	},
+      },
+    });
+
+Wrangler
+    
+    
+    {
+    	"name": "my-loader",
+    	"main": "src/index.ts",
+    	// Set this to today's date
+    	"compatibility_date": "2026-12-08",
+    	"worker_loaders": [
+    		{
+    			"binding": "LOADER",
+    		},
+    	],
+    	"kv_namespaces": [
+    		{
+    			"binding": "MY_KV",
+    			"id": "<KV_NAMESPACE_ID>",
+    		},
+    	],
+    }
+    
+    
+    name = "my-loader"
+    main = "src/index.ts"
+    # Set this to today's date
+    compatibility_date = "2026-12-08"
+    
+    [[worker_loaders]]
+    binding = "LOADER"
+    
+    [[kv_namespaces]]
+    binding = "MY_KV"
+    id = "<KV_NAMESPACE_ID>"
+
+Then in your loader Worker, export a class that uses the KV binding and defines the methods Dynamic Workers can call:
     
     
     import { WorkerEntrypoint } from "cloudflare:workers";

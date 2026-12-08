@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/vectorize/platform/pricing/
 title: Pricing \u00b7 Cloudflare Vectorize docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-31T08:10:20.033742+00:00
+fetched_at: 2026-12-08T12:57:46.377046+00:00
 ---
 
 # Pricing · Cloudflare Vectorize docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-31T08:10:20.033742+00:00
 
 # Pricing
 
-Last updated Oct 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBilling metrics Calculating vector dimensions Usage examplesFrequently Asked Questions
 
@@ -91,7 +91,7 @@ You will be billed for the additional reads, writes and storage according to Vec
 
 No.
 
-  * Do queries I issue from the HTTP API or the Wrangler command-line count as billable usage?
+  * Do queries I issue from the HTTP API or the CLI count as billable usage?
 
 
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/sentinel-one/
 title: SentinelOne - Cloudflare One Client checks \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:09:50.305479+00:00
+fetched_at: 2026-12-08T12:58:21.808334+00:00
 ---
 
 # SentinelOne - Cloudflare One Client checks · Cloudflare One docs
@@ -22,7 +22,7 @@ Reusable components[Posture checks](https://developers.cloudflare.com/cloudflare
 
 # SentinelOne
 
-Last updated May 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/sentinel-one/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesConfigure the SentinelOne check
 
@@ -62,6 +62,28 @@ The path of the SentinelOne process may change between updates. Make sure to edi
 
 
 
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+Create one SentinelOne check per operating system with [`cf zero-trust devices posture rules create`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cli-commands/#cf-zero-trust-devices-posture-rules-create):
+    
+    
+    cf zero-trust devices posture rules create \
+      --name "SentinelOne on Windows" \
+      --type sentinelone \
+      --match '[{"platform":"windows"}]' \
+      --input-operating-system windows \
+      --input-path 'C:\Program Files\SentinelOne\Sentinel Agent <VERSION>\SentinelAgent.exe' \
+      --input-thumbprint <THUMBPRINT>
+
+  * `--match` and `--input-operating-system`: The operating system to run the check on. Set both to the same value.
+  * `--input-path`: The full path to the SentinelOne process. Wrap paths that contain spaces or backslashes in single quotes.
+  * `--input-thumbprint`: (Recommended) The signing certificate thumbprint of the binary.
+  * `--input-sha256`: (Optional) The SHA-256 value of the binary. Only set this value if you strictly control SentinelOne updates.
+
+
+
+Note the `id` in the output to use the check in a [device posture policy](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/#3-build-a-device-posture-policy).
 
 Next, go to **Insights** > **Logs** > **Posture logs** and verify that the SentinelOne check is returning the expected results.
 

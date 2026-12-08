@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/resolver-policies/
 title: Resolver policies \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:37.706320+00:00
+fetched_at: 2026-12-08T12:58:07.109563+00:00
 ---
 
 # Resolver policies · Cloudflare One docs
@@ -18,9 +18,9 @@ fetched_at: 2026-12-05T10:23:37.706320+00:00
 
 # Resolver policies
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewUse cases Internal DNS Local Domain FallbackResolver connections Cloudflare Tunnel Cloudflare WAN Available DNS endpointsCreate a resolver policySend DNS queries sourced from dedicated egress IPs  Prerequisites Enable dedicated egress on a resolver policy API configurationSelectors Content Categories DNS Resolver IP DoH Subdomain Domain Host Location Query Record Type Security Categories Source Continent Source Country Source IP UsersComparison operatorsValue Regular expressionsLogical operators
+OverviewUse cases Internal DNS Local Domain FallbackResolver connections Cloudflare Tunnel Cloudflare WAN Available DNS endpointsCreate a resolver policySend DNS queries sourced from dedicated egress IPs  Prerequisites Enable dedicated egress on a resolver policy Cloudflare CLI (cf) configuration API configurationSelectors Content Categories DNS Resolver IP DoH Subdomain Domain Host Location Query Record Type Security Categories Source Continent Source Country Source IP UsersComparison operatorsValue Regular expressionsLogical operators
 
 Note
 
@@ -134,6 +134,25 @@ Make sure your destination is not subject to [Local Domain Fallback](https://dev
 
 Custom resolvers are saved to your account for future use. You can add up to 10 IPv4 and 10 IPv6 addresses to a policy.
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+Make sure your destination is not subject to [Local Domain Fallback](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/route-traffic/local-domains/#manage-local-domains). Then, create the resolver policy with [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create):
+    
+    
+    cf zero-trust gateway rules create \
+      --name "Example resolver policy" \
+      --enabled true \
+      --action resolve \
+      --filters dns_resolver \
+      --traffic 'dns.fqdn in {"internal.example.com"}' \
+      --rule-settings-dns-resolvers-ipv4 '[{"ip": "192.0.2.24", "port": 53, "route_through_private_network": true, "vnet_id": "<VIRTUAL_NETWORK_ID>"}]'
+
+  * `--filters dns_resolver` and `--action resolve`: Creates a resolver policy.
+  * `--rule-settings-dns-resolvers-ipv4` and `--rule-settings-dns-resolvers-ipv6`: The custom DNS resolvers, as a JSON array or `@path/to/file.json`. For each resolver, set `ip`, an optional `port`, `route_through_private_network` (`true` to route queries privately, `false` to route them publicly), and, for private resolvers, the `vnet_id` of the [virtual network](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/private-net/cloudflared/tunnel-virtual-networks/).
+  * `--enabled true`: Turns on the policy. `cf` creates policies turned off unless you pass this flag.
+
+
+
   1. Add the following permission to your [`cloudflare_api_token` ↗︎](https://registry.terraform.io/providers/cloudflare/cloudflare/latest/docs/resources/api_token):
 
      * `Zero Trust Write`
@@ -212,6 +231,22 @@ By default, DNS requests that Gateway sends to your custom resolvers use shared 
   5. Save the policy.
 
 
+
+### Cloudflare CLI (cf) configuration
+
+To configure dedicated egress on a resolver policy with the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/), add the `--rule-settings-egress-*` flags to [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create) or `rules update`:
+    
+    
+    cf zero-trust gateway rules create \
+      --name "Resolve example.com with dedicated egress" \
+      --enabled true \
+      --action resolve \
+      --filters dns_resolver \
+      --traffic 'any(dns.domains[*] in {"example.com"})' \
+      --rule-settings-dns-resolvers-ipv4 '[{"ip": "198.51.100.1"}]' \
+      --rule-settings-egress-ipv4 <PRIMARY_IPV4> \
+      --rule-settings-egress-ipv6 <IPV6_RANGE> \
+      --rule-settings-egress-ipv4-fallback <SECONDARY_IPV4>
 
 ### API configuration
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/features/policies/
 title: Policies \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:28.167170+00:00
+fetched_at: 2026-12-08T12:58:26.026828+00:00
 ---
 
 # Policies · Cloudflare AI Gateway docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-05T10:23:28.167170+00:00
 
 # Policies
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow it worksPolicy components Who Resources Action Conditions IdP groupsHow policies are evaluatedCreate a policyTest policiesSend identity with requests With Cloudflare Access With custom metadataResponses when a policy rejects a requestManage policies with the API Policy object Resource object Action object List policies Create a policy Get a policy Update a policy Delete a policy Get policy usage ErrorsExamples Company budget and team budget Individual caps inside a team budget Higher cap for one user Allow only specific modelsMigrate from spend limitsLimitations
 
@@ -158,7 +158,7 @@ The following are examples of valid conditions:
     metadata.environment == "production"
     true
 
-`cf.user.*` fields are only available when the request is authenticated with [Cloudflare Access](https://developers.cloudflare.com/ai-gateway/configuration/cloudflare-access/). If you do not use Access, pass identity values in `cf-aig-metadata` and reference them with `metadata.<key>`. The `cf-aig-metadata` header must be a flat JSON object with up to five keys. AI Gateway ignores the header if it contains nested objects or arrays.
+`cf.user.*` fields are only available when the request is authenticated with [Cloudflare Access](https://developers.cloudflare.com/ai-gateway/configuration/cloudflare-access/). If you do not use Access, pass identity values in `cf-aig-metadata` and reference them with `metadata.<key>`. The `cf-aig-metadata` header must be a flat JSON object with up to 10 keys. AI Gateway ignores the header if it contains nested objects or arrays.
 
 ### IdP groups
 

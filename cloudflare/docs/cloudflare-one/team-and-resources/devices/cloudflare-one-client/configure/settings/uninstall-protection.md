@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/settings/uninstall-protection/
 title: Uninstall protection \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-24T12:11:02.479080+00:00
+fetched_at: 2026-12-08T12:58:20.527588+00:00
 ---
 
 # Uninstall protection · Cloudflare One docs
@@ -22,7 +22,7 @@ Team and resources[Devices](https://developers.cloudflare.com/cloudflare-one/tea
 
 # Uninstall protection
 
-Last updated Nov 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewProtected actionsUninstall codesTurn on uninstall protectionGenerate an uninstall code Device-specific uninstall code Account-wide uninstall tokenUninstall a protected client Uninstall manually Uninstall with MDM or a scriptUpgrade or downgrade a protected client Silent downgrade to an earlier versionUnlock the client with warp-cliLog out of a protected deviceTurn off uninstall protectionView uninstall code attemptsTroubleshooting Code is not accepted Review logs
 
@@ -147,6 +147,27 @@ The device must receive the updated profile before uninstall protection takes ef
 
 
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with at least **Zero Trust Read** permission.
+
+  1. Find the device ID:
+         
+         cf zero-trust devices list --search "<DEVICE_NAME>"
+
+  2. Generate the code with [`cf zero-trust devices override-codes create`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cli-commands/#cf-zero-trust-devices-override-codes-create):
+         
+         cf zero-trust devices override-codes create \
+           --type uninstall_protection \
+           --scope device \
+           --device-id <DEVICE_ID> \
+           --duration-hours 4
+
+Set `--duration-hours` to a value from `1` to `24`.
+
+  3. Copy the 7-digit `code` from the output and share it with the user.
+
+
+
+
 Send a `POST` request to the [Devices API](https://developers.cloudflare.com/api/resources/zero_trust/subresources/devices/subresources/override_codes/methods/create/). Set `scope` to `device` and set `device_id` to the device ID. Set `duration_hours` to a value from `1` to `24`. The [API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) needs at least `Zero Trust Read` permissions:
 
 Generate an uninstall protection override codebash
@@ -187,6 +208,16 @@ A device-specific uninstall code only works on the device it was generated for.
   5. Copy the token.
 
 
+
+Generate the token with `cf zero-trust devices override-codes create`. Set `--scope` to `account` and do not pass `--device-id`:
+    
+    
+    cf zero-trust devices override-codes create \
+      --type uninstall_protection \
+      --scope account \
+      --duration-hours 4
+
+Set `--duration-hours` to a value from `1` to `24`. The `code` field in the output contains the account-wide uninstall token.
 
 Send a `POST` request to the [Devices API](https://developers.cloudflare.com/api/resources/zero_trust/subresources/devices/subresources/override_codes/methods/create/). Set `scope` to `account` and do not include `device_id`. Set `duration_hours` to a value from `1` to `24`. The [API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) needs at least `Zero Trust Read` permissions:
 

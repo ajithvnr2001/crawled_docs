@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/turnstile/community-resources/
 title: Community resources \u00b7 Cloudflare Turnstile docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-06T09:03:45.342863+00:00
+fetched_at: 2026-12-08T12:58:25.870031+00:00
 ---
 
 # Community resources · Cloudflare Turnstile docs
@@ -17,7 +17,7 @@ fetched_at: 2026-11-06T09:03:45.342863+00:00
 
 # Community resources
 
-Last updated Nov 5, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewClient-side rendering librariesServer-side validation librariesFull-stack librariesIntegrationsOther TypeScript definitions Widget management Additional support
 
@@ -82,6 +82,7 @@ Libraries that both support the both client-side rendering and server-side valid
 Turnstile integrations for popular content management systems:
 
   * [Craft CMS ↗︎](https://plugins.craftcms.com/turnstile)
+  * [DokuWiki ↗︎](https://www.dokuwiki.org/plugin:turnstile)
   * [Google Forms ↗︎](https://github.com/ModMalwareInvestigation/turnstile-for-forms)
   * [SilverStripe ↗︎](https://github.com/webbuilders-group/silverstripe-turnstile)
   * [Statamic ↗︎](https://statamic.com/addons/aryeh-raber/captcha)

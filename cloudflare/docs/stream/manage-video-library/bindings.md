@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/stream/manage-video-library/bindings/
 title: Bind to Workers API \u00b7 Cloudflare Stream docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T11:11:06.094945+00:00
+fetched_at: 2026-12-08T12:57:45.151778+00:00
 ---
 
 # Bind to Workers API · Cloudflare Stream docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-07T11:11:06.094945+00:00
 
 # Bind to Workers API
 
-Last updated Dec 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSetupMethods Binding-level methods Video-scoped methods Watermark methodsExamples Upload a video from a URL Create a direct upload List videos Get video details Update video metadata Delete a video Generate a signed URL token Generate a restricted signed URL token Clip a video Upload captions Generate AI captions List and delete captions Serve a caption file Generate and list downloads Create a watermark profile List and delete watermark profilesType definitions StreamVideo StreamVideoStatus StreamVideoInput StreamPublicDetails StreamDirectUpload StreamCaption StreamClipParams StreamSignedTokenOptions StreamSigningKey StreamSignedTokenFlags StreamAccessRule StreamDownloadGetResponse StreamDownload StreamWatermark StreamWatermarkPosition StreamDownloadStatus StreamDownloadType StreamUrlUploadParams StreamDirectUploadCreateParams StreamDirectUploadWatermark StreamUpdateVideoParams StreamVideosListParams StreamPaginationComparison StreamWatermarkCreateParamsLocal developmentError handling
 
@@ -38,7 +38,39 @@ For example, when you use Stream within Workers, you can:
 
 The Stream binding is enabled on a per-Worker basis.
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+To bind Stream to your Worker, add `bindings.stream()` to `worker.env` in [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/):
+
+Wrangler
+
 To bind Stream to your Worker, add the following to the end of your Wrangler configuration file:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    worker: {
+    	name: "my-worker",
+    	// Set this to today's date
+    	compatibilityDate: "2026-12-08",
+    	entrypoint,
+    	env: {
+    		STREAM: bindings.stream(), // available in your Worker on env.STREAM
+    	},
+    },
+    });
+
+Wrangler
     
     
     {
@@ -50,6 +82,14 @@ To bind Stream to your Worker, add the following to the end of your Wrangler con
     
     [stream]
     binding = "STREAM"
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+For more information on configuring your Worker, refer to the [`cloudflare.config.ts` documentation](https://developers.cloudflare.com/cf/projects/cloudflare-config/).
+
+Wrangler
 
 For more detailed information on configuring your Worker, refer to the [Wrangler Configuration documentation](https://developers.cloudflare.com/workers/wrangler/configuration/).
 

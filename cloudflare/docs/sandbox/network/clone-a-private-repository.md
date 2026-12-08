@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/network/clone-a-private-repository/
 title: Clone a private repository \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-23T16:39:55.863222+00:00
+fetched_at: 2026-12-08T12:57:53.817066+00:00
 ---
 
 # Clone a private repository · Cloudflare Sandboxes docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-23T16:39:55.863222+00:00
 
 # Clone a private repository
 
-Last updated Oct 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/sandbox/network/clone-a-private-repository/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesClone the repositoryRelated resources
 
@@ -31,7 +31,7 @@ Clone a private repository into a sandbox while the access token stays in your W
 
 
 
-You must have Docker running locally when you run `wrangler deploy`. For most people, the best way to install Docker is to follow the [docs for installing Docker Desktop ↗︎](https://docs.docker.com/desktop/). Other tools like [Colima ↗︎](https://github.com/abiosoft/colima) may also work.
+You must have Docker running locally when you run `cf deploy` or `wrangler deploy`. For most people, the best way to install Docker is to follow the [docs for installing Docker Desktop ↗︎](https://docs.docker.com/desktop/). Other tools like [Colima ↗︎](https://github.com/abiosoft/colima) may also work.
 
 You can check that Docker is running properly by running the `docker info` command in your terminal. If Docker is running, the command will succeed. If Docker is not running, the `docker info` command will hang or return an error including the message "Cannot connect to the Docker daemon".
 
@@ -49,7 +49,51 @@ Dockerfiledockerfile
          
          CMD ["sleep", "infinity"]
 
-  2. In `wrangler.jsonc`, name the repository, declare the token as a secret, and build the `Dockerfile` as a named image. Replace `<OWNER>/<REPOSITORY>` with your repository:
+  2. In your Worker configuration, name the repository, declare the token as a secret, and build the `Dockerfile` as a named image. Replace `<OWNER>/<REPOSITORY>` with your repository:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+         
+         import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+         import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+         
+         const myContainer = defineContainer({
+         	name: "sandbox-linux-mycontainer",
+         	schedulingPolicy: "durable-object",
+         	images: {
+         		git: {
+         			dockerfile: "./Dockerfile",
+         		},
+         	},
+         });
+         
+         export default defineConfig({
+         	worker: {
+         		name: "sandbox-linux",
+         		entrypoint,
+         		// Set this to today's date
+         		compatibilityDate: "2026-12-08",
+         		observability: {
+         			enabled: true,
+         		},
+         		env: {
+         			REPOSITORY: bindings.text("<OWNER>/<REPOSITORY>"),
+         			GITHUB_TOKEN: bindings.secret(),
+         		},
+         		exports: {
+         			MyContainer: exports.durableObject({
+         				storage: "sqlite",
+         				container: myContainer,
+         			}),
+         		},
+         	},
+         	containers: [myContainer],
+         });
+
+Wrangler
          
          {
          	"vars": {
@@ -84,6 +128,14 @@ Dockerfiledockerfile
          [containers.images.git]
          dockerfile = "./Dockerfile"
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf workers types
+
+Wrangler
+
 npmyarnpnpm
          
          npx wrangler types
@@ -92,7 +144,15 @@ npmyarnpnpm
          
          pnpm wrangler types
 
-  3. Store the token when Wrangler prompts for it:
+  3. The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Put `GITHUB_TOKEN` in an uncommitted JSON or `.env` file so you can upload it with [`cf deploy --secrets-file`](https://developers.cloudflare.com/cf/projects/#deploy) in Step 7.
+
+Wrangler
+
+Store the token when Wrangler prompts for it:
 
 npmyarnpnpm
          
@@ -220,7 +280,7 @@ src/index.tsts
 src/index.tsts
          
          if (url.pathname === "/clone" && request.method === "POST") {
-         	const sandbox = env.MY_CONTAINER.getByName("repo");
+         	const sandbox = ctx.exports.MyContainer.getByName("repo");
          	const { exitCode, stderr } = await sandbox.clone();
          	return new Response(stderr, { status: exitCode === 0 ? 200 : 500 });
          }
@@ -233,6 +293,14 @@ Authenticate callers first, so other people cannot read the repository through t
 
   7. Deploy your Worker:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf deploy --secrets-file <SECRETS_FILE>
+
+Wrangler
+
 npmyarnpnpm
          
          npx wrangler deploy
@@ -241,7 +309,7 @@ npmyarnpnpm
          
          pnpm wrangler deploy
 
-  8. Send a `POST` request to `/clone` on the `workers.dev` URL that Wrangler prints:
+  8. Send a `POST` request to `/clone` on the `workers.dev` URL printed by the deploy command:
          
          curl https://<YOUR_WORKER>.<YOUR_SUBDOMAIN>.workers.dev/clone --request POST
          

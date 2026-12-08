@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/dns-policies/timed-policies/
 title: Timed DNS policies \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:39.565726+00:00
+fetched_at: 2026-12-08T12:58:09.769818+00:00
 ---
 
 # Timed DNS policies · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-05T10:23:39.565726+00:00
 
 # Timed DNS policies
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPolicy duration Reset a policy's durationPolicy schedule How Gateway determines time zone
 
@@ -51,6 +51,27 @@ To set a duration for a DNS policy:
 
 
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+Create a DNS policy with an expiration using [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create):
+    
+    
+    cf zero-trust gateway rules create \
+      --name "Allow gambling sites during event" \
+      --enabled true \
+      --action allow \
+      --filters dns \
+      --traffic 'any(dns.content_category[*] in {99})' \
+      --expiration-expires-at "<END_TIME>" \
+      --expiration-duration 360
+
+  * `--expiration-expires-at`: The **Exact end date** , as an ISO 8601 timestamp in UTC (for example, `2027-06-30T17:00:00Z`). `cf` requires this flag whenever you set an expiration.
+  * `--expiration-duration`: (Optional) The **Duration** in minutes. Gateway uses this value when you reset the policy's duration.
+
+
+
+To add an expiration to an existing policy, use `cf zero-trust gateway rules update` with the same flags. `rules update` replaces the whole policy, so also pass the policy's current settings.
+
 When a policy turns off, it will remain off until you turn it back on.
 
 Caution
@@ -62,6 +83,11 @@ For example, you can create a policy at 12:00 PM and set it to turn off after si
 ### Reset a policy's duration
 
 When a policy's time duration expires, you can turn the policy back on for the duration you originally configured. To reset a policy's duration, select the policy and choose **Reset policy duration**.
+
+With `cf`, run [`cf zero-trust gateway rules reset-expiration`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-reset-expiration). The policy must have an `--expiration-duration`:
+    
+    
+    cf zero-trust gateway rules reset-expiration <RULE_ID>
 
 For policies with an exact end time, you can change the time before the policy turns off. Once the policy reaches its exact end time, you will need to edit the policy and set a new end time. To set a new exact end time:
 
@@ -85,6 +111,26 @@ You can use Gateway to create a new DNS policy with a schedule or add a schedule
   6. Select **Save policy**.
 
 
+
+Create a DNS policy with a schedule using [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create):
+    
+    
+    cf zero-trust gateway rules create \
+      --name "Block gambling sites on weekends" \
+      --enabled true \
+      --action block \
+      --filters dns \
+      --traffic 'any(dns.content_category[*] in {99})' \
+      --schedule-sat "08:00-17:00" \
+      --schedule-sun "08:00-17:00" \
+      --schedule-time-zone "Europe/Paris"
+
+  * `--schedule-mon` through `--schedule-sun`: The time ranges when the policy is active on each day, for example `"08:00-12:30,13:30-17:00"`. The policy is inactive on days that you omit.
+  * `--schedule-time-zone`: (Optional) The **Time Zone**. If you omit it, Gateway uses the user's time zone.
+
+
+
+To find the IDs of other content categories, run [`cf zero-trust gateway categories list`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-categories-list).
 
 To schedule a policy with the API, use the [Create a Zero Trust Gateway rule endpoint](https://developers.cloudflare.com/api/resources/zero_trust/subresources/gateway/subresources/rules/methods/create/) with the `schedule` parameter set to your desired days of the week, times of day, and an optional time zone. For example:
 

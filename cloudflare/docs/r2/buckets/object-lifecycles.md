@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/r2/buckets/object-lifecycles/
 title: Object lifecycles \u00b7 Cloudflare R2 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-27T07:31:31.618784+00:00
+fetched_at: 2026-12-08T12:58:03.978300+00:00
 ---
 
 # Object lifecycles · Cloudflare R2 docs
@@ -18,9 +18,9 @@ fetched_at: 2026-10-27T07:31:31.618784+00:00
 
 # Object lifecycles
 
-Last updated Oct 26, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewBehaviorConfigure lifecycle rules for your bucket Dashboard Wrangler S3 APIGet lifecycle rules for your bucket Wrangler S3 APIDelete lifecycle rules from your bucket Dashboard Wrangler S3 API
+OverviewBehaviorConfigure lifecycle rules for your bucket Dashboard CLI S3 APIGet lifecycle rules for your bucket CLI S3 APIDelete lifecycle rules from your bucket Dashboard CLI S3 API
 
 Object lifecycles determine the retention period of objects uploaded to your bucket and allow you to specify when objects should transition from Standard storage to Infrequent Access storage.
 
@@ -66,24 +66,46 @@ When you create an object lifecycle rule, you can specify which prefix you would
 
 
 
-### Wrangler
+### CLI
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+  1. [Install the Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/).
+
+  2. Log in to your Cloudflare account:
+         
+         cf auth login
+
+  3. Apply a lifecycle configuration from a JSON file using [`cf r2 buckets lifecycle replace`](https://developers.cloudflare.com/r2/reference/cli-commands/#cf-r2-buckets-lifecycle-replace):
+         
+         cf r2 buckets lifecycle replace <BUCKET_NAME> --body @<FILE_PATH>
+
+
+
+
+Wrangler
 
   1. Install [`npm` ↗︎](https://docs.npmjs.com/getting-started).
+
   2. Install [Wrangler, the Developer Platform CLI](https://developers.cloudflare.com/workers/wrangler/install-and-update/).
+
   3. Log in to Wrangler with the [`wrangler login` command](https://developers.cloudflare.com/workers/wrangler/commands/general/#login).
-  4. Add a lifecycle rule to your bucket by running the [`r2 bucket lifecycle add` command](https://developers.cloudflare.com/workers/wrangler/commands/r2/#r2-bucket-lifecycle-add).
+
+  4. Add a lifecycle rule to your bucket by running the [`r2 bucket lifecycle add` command](https://developers.cloudflare.com/workers/wrangler/commands/r2/#r2-bucket-lifecycle-add):
+         
+         npx wrangler r2 bucket lifecycle add <BUCKET_NAME> [OPTIONS]
 
 
-    
-    
-    npx wrangler r2 bucket lifecycle add <BUCKET_NAME> [OPTIONS]
 
-Alternatively you can set the entire lifecycle configuration for a bucket from a JSON file using the [`r2 bucket lifecycle set` command](https://developers.cloudflare.com/workers/wrangler/commands/r2/#r2-bucket-lifecycle-set).
+
+Alternatively you can set the entire lifecycle configuration for a bucket from a JSON file using the [`r2 bucket lifecycle set` command](https://developers.cloudflare.com/workers/wrangler/commands/r2/#r2-bucket-lifecycle-set):
     
     
     npx wrangler r2 bucket lifecycle set <BUCKET_NAME> --file <FILE_PATH>
 
-The JSON file should be in the format of the request body of the [put object lifecycle configuration API](https://developers.cloudflare.com/api/resources/r2/subresources/buckets/subresources/lifecycle/methods/update/).
+The JSON file should be in the format of the request body of the [put object lifecycle configuration API](https://developers.cloudflare.com/api/resources/r2/subresources/buckets/subresources/lifecycle/methods/update/). Applying a configuration from a JSON file (`cf r2 buckets lifecycle replace` or `wrangler r2 bucket lifecycle set --file`) replaces the bucket's full lifecycle configuration, so include any existing rules you want to keep.
 
 ### S3 API
 
@@ -178,12 +200,29 @@ Set the lifecycle configuration for a bucketjavascript
 
 ## Get lifecycle rules for your bucket
 
-### Wrangler
+### CLI
 
-To get the list of lifecycle rules associated with your bucket, run the [`r2 bucket lifecycle list` command](https://developers.cloudflare.com/workers/wrangler/commands/r2/#r2-bucket-lifecycle-list).
+To get the list of lifecycle rules associated with your bucket:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf r2 buckets lifecycle get <BUCKET_NAME>
+
+Wrangler
+
+npmyarnpnpm
     
     
     npx wrangler r2 bucket lifecycle list <BUCKET_NAME>
+    
+    
+    yarn wrangler r2 bucket lifecycle list <BUCKET_NAME>
+    
+    
+    pnpm wrangler r2 bucket lifecycle list <BUCKET_NAME>
 
 ### S3 API
     
@@ -230,9 +269,25 @@ To get the list of lifecycle rules associated with your bucket, run the [`r2 buc
 
 
 
-### Wrangler
+### CLI
 
-To remove a specific lifecycle rule from your bucket, run the [`r2 bucket lifecycle remove` command](https://developers.cloudflare.com/workers/wrangler/commands/r2/#r2-bucket-lifecycle-remove).
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+To remove a specific lifecycle rule, omit it from your updated lifecycle JSON file and apply the remaining rules with [`cf r2 buckets lifecycle replace`](https://developers.cloudflare.com/r2/reference/cli-commands/#cf-r2-buckets-lifecycle-replace):
+    
+    
+    cf r2 buckets lifecycle replace <BUCKET_NAME> --body @<FILE_PATH>
+
+To remove all lifecycle rules from your bucket, pass an empty rules array:
+    
+    
+    cf r2 buckets lifecycle replace <BUCKET_NAME> --rules '[]'
+
+Wrangler
+
+To remove a specific lifecycle rule from your bucket, run the [`r2 bucket lifecycle remove` command](https://developers.cloudflare.com/workers/wrangler/commands/r2/#r2-bucket-lifecycle-remove):
     
     
     npx wrangler r2 bucket lifecycle remove <BUCKET_NAME> --id <RULE_ID>

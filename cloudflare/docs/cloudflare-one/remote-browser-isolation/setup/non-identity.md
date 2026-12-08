@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/remote-browser-isolation/setup/non-identity/
 title: Non-identity on-ramps \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:18.071532+00:00
+fetched_at: 2026-12-08T12:58:11.084070+00:00
 ---
 
 # Non-identity on-ramps · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-13T08:48:18.071532+00:00
 
 # Non-identity on-ramps
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSet up non-identity browser isolation
 
@@ -35,13 +35,34 @@ If you want to apply Isolate policies based on user identity, you will need to e
 ## Set up non-identity browser isolation
 
   1. [Install a Cloudflare certificate](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/user-side-certificates/) on your devices.
-  2. Connect your infrastructure to Gateway using one of the following on-ramps: 
+
+  2. Connect your infrastructure to Gateway using one of the following on-ramps:
+
      * Configure your browser to forward traffic to a Gateway proxy endpoint with [PAC files](https://developers.cloudflare.com/cloudflare-one/traffic-controls/proxy-endpoints/) (Proxy Auto-Configuration files that tell the browser which traffic to route through the proxy).
      * Connect your enterprise site router to Gateway with the [anycast GRE or IPsec tunnel on-ramp to Cloudflare WAN](https://developers.cloudflare.com/cloudflare-wan/zero-trust/cloudflare-gateway/) (site-to-site encrypted tunnels between your network and Cloudflare).
-  3. Enable non-identity browser isolation: 
+  3. Enable non-identity browser isolation:
+
      1. In [Cloudflare One ↗︎](https://one.dash.cloudflare.com/), go to **Browser isolation** > **Browser isolation settings**.
      2. Turn on **Allow isolated HTTP traffic when user identity is unknown**.
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+     1. Get your current Browser Isolation settings:
+            
+            cf zero-trust gateway configurations get
+
+Note the value of `settings.browser_isolation.url_browser_isolation_enabled`.
+
+     2. Turn on non-identity browser isolation with [`cf zero-trust gateway configurations edit`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-configurations-edit):
+            
+            cf zero-trust gateway configurations edit \
+              --settings-browser-isolation-non-identity-enabled true \
+              --settings-browser-isolation-url-browser-isolation-enabled <CURRENT_VALUE>
+
+`configurations edit` replaces the whole `browser_isolation` settings group, so pass the current value of `--settings-browser-isolation-url-browser-isolation-enabled` (**Allow users to open a remote browser without the device client**) to keep it.
+
   4. Build a non-identity [HTTP policy](https://developers.cloudflare.com/cloudflare-one/remote-browser-isolation/isolation-policies/) to isolate websites in a remote browser.
+
 
 
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/sdk/bridge/http-api/
 title: HTTP API reference (Sandbox SDK 0.x) \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:15:22.612310+00:00
+fetched_at: 2026-12-08T12:57:52.594984+00:00
 ---
 
 # HTTP API reference (Sandbox SDK 0.x) · Cloudflare Sandboxes docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:15:22.612310+00:00
 
 # HTTP API reference
 
-Last updated Sep 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/sandbox/sdk/bridge/http-api/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAuthenticationOpenAPI schemaSandbox lifecycleCommand execution Argv escaping SSE response formatFile operationsWorkspace persistenceBucket mounts R2 binding mountsSessionsTerminal (PTY)Warm poolHealth checkRelated resources
 
@@ -199,7 +199,32 @@ Method | Route | Description
 `POST` | `/v1/pool/prime` | Start the warm pool alarm loop.  
 `POST` | `/v1/pool/shutdown-prewarmed` | Stop all idle warm containers.  
   
-The warm pool pre-starts sandbox containers so new sessions boot instantly. Configure it with environment variables in `wrangler.jsonc`:
+The warm pool pre-starts sandbox containers so new sessions boot instantly. Configure it with environment variables in your Worker configuration:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    worker: {
+    	name: "cloudflare-sandbox-bridge",
+    	entrypoint,
+    	// Set this to today's date
+    	compatibilityDate: "2026-12-08",
+    	env: {
+    		WARM_POOL_TARGET: bindings.text("3"),
+    		WARM_POOL_REFRESH_INTERVAL: bindings.text("10000"),
+    	},
+    },
+    });
+
+Wrangler
     
     
     {

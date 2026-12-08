@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/files/back-up-a-directory-to-r2/
 title: Back up a directory to R2 \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-23T16:39:57.101265+00:00
+fetched_at: 2026-12-08T12:57:54.712425+00:00
 ---
 
 # Back up a directory to R2 · Cloudflare Sandboxes docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-23T16:39:57.101265+00:00
 
 # Back up a directory to R2
 
-Last updated Oct 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/sandbox/files/back-up-a-directory-to-r2/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesBack up and restore a directoryLeave out filesDelete a backupRelated resources
 
@@ -30,7 +30,7 @@ The `DirectoryBackup` class from `@cloudflare/sandbox` saves one directory as on
 
 
 
-You must have Docker running locally when you run `wrangler deploy`. For most people, the best way to install Docker is to follow the [docs for installing Docker Desktop ↗︎](https://docs.docker.com/desktop/). Other tools like [Colima ↗︎](https://github.com/abiosoft/colima) may also work.
+You must have Docker running locally when you run `cf deploy` or `wrangler deploy`. For most people, the best way to install Docker is to follow the [docs for installing Docker Desktop ↗︎](https://docs.docker.com/desktop/). Other tools like [Colima ↗︎](https://github.com/abiosoft/colima) may also work.
 
 You can check that Docker is running properly by running the `docker info` command in your terminal. If Docker is running, the command will succeed. If Docker is not running, the `docker info` command will hang or return an error including the message "Cannot connect to the Docker daemon".
 
@@ -63,6 +63,14 @@ Use the `cloudflare/sandbox` tag that matches the installed package version. Rep
 
   3. Create a bucket for the backups:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf r2 buckets create --name sandbox-backups
+
+Wrangler
+
 npmyarnpnpm
          
          npx wrangler r2 bucket create sandbox-backups
@@ -73,7 +81,51 @@ npmyarnpnpm
 
 If Wrangler offers to add the bucket to your configuration, answer no. The next step adds the binding.
 
-  4. In `wrangler.jsonc`, add the `nodejs_compat` flag, build the `Dockerfile` as a named image in your `containers` entry, and bind the bucket:
+  4. In your Worker configuration, add the `nodejs_compat` flag, build the `Dockerfile` as a named image for your container, and bind the bucket:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+         
+         import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+         import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+         
+         const myContainer = defineContainer({
+         	name: "sandbox-linux-mycontainer",
+         	schedulingPolicy: "durable-object",
+         	images: {
+         		workspace: {
+         			dockerfile: "./Dockerfile",
+         		},
+         	},
+         });
+         
+         export default defineConfig({
+         	worker: {
+         		name: "sandbox-linux",
+         		entrypoint,
+         		// Set this to today's date
+         		compatibilityDate: "2026-12-08",
+         		compatibilityFlags: ["nodejs_compat"],
+         		observability: {
+         			enabled: true,
+         		},
+         		env: {
+         			BACKUPS: bindings.r2({ name: "sandbox-backups" }),
+         		},
+         		exports: {
+         			MyContainer: exports.durableObject({
+         				storage: "sqlite",
+         				container: myContainer,
+         			}),
+         		},
+         	},
+         	containers: [myContainer],
+         });
+
+Wrangler
          
          {
          	"compatibility_flags": ["nodejs_compat"],
@@ -110,6 +162,14 @@ If Wrangler offers to add the bucket to your configuration, answer no. The next 
          bucket_name = "sandbox-backups"
 
 Then generate types:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf workers types
+
+Wrangler
 
 npmyarnpnpm
          
@@ -292,7 +352,7 @@ src/index.tsts
 src/index.jsjs
          
          export default {
-         	async fetch(request, env) {
+         	async fetch(request, _env, ctx) {
          		const url = new URL(request.url);
          		const match =
          			/^\/sandboxes\/([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)\/(notes|backups)(?:\/([0-9a-f-]{36})\/restore)?$/.exec(
@@ -304,7 +364,7 @@ src/index.jsjs
          		}
          
          		const [, name, resource, id] = match;
-         		const sandbox = env.MY_CONTAINER.getByName(name);
+         		const sandbox = ctx.exports.MyContainer.getByName(name);
          
          		if (resource === "notes" && !id) {
          			const line = request.method === "POST" ? await request.text() : undefined;
@@ -328,7 +388,11 @@ src/index.jsjs
 src/index.tsts
          
          export default {
-         	async fetch(request: Request, env: Env): Promise<Response> {
+         	async fetch(
+         		request: Request,
+         		_env: Env,
+         		ctx: ExecutionContext,
+         	): Promise<Response> {
          		const url = new URL(request.url);
          		const match =
          			/^\/sandboxes\/([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)\/(notes|backups)(?:\/([0-9a-f-]{36})\/restore)?$/.exec(
@@ -340,7 +404,7 @@ src/index.tsts
          		}
          
          		const [, name, resource, id] = match;
-         		const sandbox = env.MY_CONTAINER.getByName(name);
+         		const sandbox = ctx.exports.MyContainer.getByName(name);
          
          		if (resource === "notes" && !id) {
          			const line = request.method === "POST" ? await request.text() : undefined;
@@ -365,6 +429,14 @@ A backup holds every file in the directory, including credentials written in the
 
   10. Deploy your Worker:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf deploy
+
+Wrangler
+
 npmyarnpnpm
          
          npx wrangler deploy
@@ -373,7 +445,7 @@ npmyarnpnpm
          
          pnpm wrangler deploy
 
-  11. In the sandbox named `ada`, write a note and back up the project. Replace the example hostname with the `workers.dev` URL that Wrangler prints:
+  11. In the sandbox named `ada`, write a note and back up the project. Replace the example hostname with the `workers.dev` URL printed by the deploy command:
          
          curl https://<YOUR_WORKER>.<YOUR_SUBDOMAIN>.workers.dev/sandboxes/ada/notes --data "Keep this line."
          curl https://<YOUR_WORKER>.<YOUR_SUBDOMAIN>.workers.dev/sandboxes/ada/backups --request POST

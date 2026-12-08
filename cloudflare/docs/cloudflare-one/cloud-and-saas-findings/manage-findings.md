@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/manage-findings/
 title: Manage security findings \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:08:29.481552+00:00
+fetched_at: 2026-12-08T12:58:25.120451+00:00
 ---
 
 # Manage security findings · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:08:29.481552+00:00
 
 # Manage findings
 
-Last updated Oct 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/manage-findings/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesPosture findings Severity levelsContent findingsView shared filesHide findings Ignore a finding Hide an instance of a findingSend webhookRemediate findings Configure remediation permissions Remediate a finding Remediate inherited file permissions Manage remediated findings
 
@@ -40,6 +40,27 @@ To view details about the posture findings that CASB found:
   1. In [Cloudflare One ↗︎](https://one.dash.cloudflare.com), go to **Cloud & SaaS findings** > **Posture Findings**.
   2. Choose **SaaS** or **Cloud**.
   3. To view details about a finding, select the finding name.
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **CASB Read** permission.
+
+  1. List your posture findings with [`cf zero-trust casb findings list`](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/cli-commands/#cf-zero-trust-casb-findings-list):
+         
+         cf zero-trust casb findings list --type Posture --product Saas
+
+Use `--product Cloud` for cloud findings. To filter the list, add options such as `--severity High`, `--vendor GOOGLE_WORKSPACE`, `--integration-id <INTEGRATION_ID>`, or `--ignored true`. Note the `id` of the finding.
+
+  2. Get the details of the finding:
+         
+         cf zero-trust casb findings get <FINDING_ID>
+
+  3. List the instances of the finding, one for each affected asset:
+         
+         cf zero-trust casb findings instances list --finding-id <FINDING_ID>
+
+To list hidden instances, add `--archived true`.
+
 
 
 
@@ -84,6 +105,15 @@ To view details about the content findings that CASB found:
 
 
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **CASB Read** permission.
+
+List your content findings with [`cf zero-trust casb content list`](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/cli-commands/#cf-zero-trust-casb-content-list):
+    
+    
+    cf zero-trust casb content list
+
+To filter the list, add options such as `--vendor MICROSOFT`, `--integration-id <INTEGRATION_ID>`, `--dlp-profile-id <DLP_PROFILE_ID>`, or `--search "<FILE_NAME>"`.
+
 Cloud & SaaS findings will display details about your content finding, including the file name, a link to the file, matching DLP profiles, associated integration, and date detected.
 
 AWS users can configure a [compute account](https://developers.cloudflare.com/cloudflare-one/integrations/cloud-and-saas/aws-s3/#compute-account) to scan for data security resources within their S3 resources.
@@ -126,6 +156,21 @@ After reviewing your findings, you may decide that certain posture findings are 
 
 The finding's status will change from **Active** to **Ignored**. CASB will continue to scan for these findings and report detections. You can change ignored findings back to **Active** with the same process at any time.
 
+This requires an API token with **CASB Write** permission.
+
+  1. Find the `id` of the finding with `cf zero-trust casb findings list --ignored false`.
+
+  2. Ignore the finding with [`cf zero-trust casb findings ignore`](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/cli-commands/#cf-zero-trust-casb-findings-ignore):
+         
+         cf zero-trust casb findings ignore --checks <FINDING_ID>
+
+To ignore several findings, list each ID after `--checks`.
+
+
+
+
+To move ignored findings back to **Active** , run `cf zero-trust casb findings unignore --checks <FINDING_ID>`.
+
 ### Hide an instance of a finding
 
   1. In [Cloudflare One ↗︎](https://one.dash.cloudflare.com), go to **Cloud & SaaS findings** > **Posture Findings**.
@@ -136,6 +181,21 @@ The finding's status will change from **Active** to **Ignored**. CASB will conti
 
 
 The instance will be moved from **Active** to **Hidden** within the finding. If CASB detects the same issue for that asset again, it appears in the **Hidden** tab. You can move hidden instances back to the **Active** tab at any time.
+
+This requires an API token with **CASB Write** permission.
+
+  1. Find the `id` of the instance:
+         
+         cf zero-trust casb findings instances list --finding-id <FINDING_ID>
+
+  2. Hide the instance with [`cf zero-trust casb findings instances archive`](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/cli-commands/#cf-zero-trust-casb-findings-instances-archive):
+         
+         cf zero-trust casb findings instances archive <FINDING_ID> --check-instances <INSTANCE_ID>
+
+
+
+
+To move hidden instances back to **Active** , run `cf zero-trust casb findings instances unarchive <FINDING_ID> --check-instances <INSTANCE_ID>`.
 
 ## Send webhook
 
@@ -150,6 +210,21 @@ CASB webhooks currently support posture finding instances only.
   5. In the instance details panel, select **Send webhook**.
   6. Choose the webhook destination or destinations you want to use.
   7. Select **Send webhooks**.
+
+
+
+This requires an API token with **CASB Write** permission.
+
+  1. Find the `id` of the instance with `cf zero-trust casb findings instances list --finding-id <FINDING_ID>`, and the `id` of each webhook with `cf zero-trust casb webhooks list`.
+
+  2. Send the instance with [`cf zero-trust casb webhooks jobs create`](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/cli-commands/#cf-zero-trust-casb-webhooks-jobs-create):
+         
+         cf zero-trust casb webhooks jobs create \
+           --webhook-ids <WEBHOOK_ID> \
+           --finding-instance-ids <INSTANCE_ID>
+
+CASB creates one job for each combination of webhook and instance, up to 100 jobs per request.
+
 
 
 
@@ -185,6 +260,27 @@ To remediate a finding instance:
   4. In **Remediation details** , choose a remediation action to take.
 
 
+
+This requires an API token with **CASB Write** permission.
+
+  1. Find the `id` of the instance with `cf zero-trust casb findings instances list --finding-id <FINDING_ID>`.
+
+  2. List the remediation actions available for the finding type, and note the `id` of the action to take:
+         
+         cf zero-trust casb finding-types remediation-types list --finding-type-id <FINDING_TYPE_ID>
+
+An empty list means that the finding type does not support remediation.
+
+  3. Remediate the instance with [`cf zero-trust casb remediations jobs create`](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/cli-commands/#cf-zero-trust-casb-remediations-jobs-create):
+         
+         cf zero-trust casb remediations jobs create \
+           --remediation-type-id <REMEDIATION_TYPE_ID> \
+           --finding-instance-ids <INSTANCE_ID>
+
+
+
+
+To check the status of remediation jobs, run `cf zero-trust casb remediations jobs list`.
 
 CASB will begin remediating the instance.
 

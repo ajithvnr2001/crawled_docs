@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/configuration/bindings/
 title: Bindings \u00b7 Cloudflare for Platforms docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-01T08:55:29.634738+00:00
+fetched_at: 2026-12-08T12:57:43.807588+00:00
 ---
 
 # Bindings · Cloudflare for Platforms docs
@@ -22,9 +22,9 @@ fetched_at: 2026-11-01T08:55:29.634738+00:00
 
 # Bindings
 
-Last updated Oct 31, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewAdding a KV Namespace to a User Worker 1\. Create a KV namespace 2\. Attach the KV namespace to the User Worker
+OverviewAdding a KV Namespace to a User Worker 1\. Create a KV namespace 2\. Attach the KV namespace to the User WorkerInspect bindings with the Cloudflare CLI (cf)
 
 When you deploy User Workers through Workers for Platforms, you can attach [bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/) to give them access to resources like [KV namespaces](https://developers.cloudflare.com/kv/), [D1 databases](https://developers.cloudflare.com/d1/), [R2 buckets](https://developers.cloudflare.com/r2/), and more. This enables your end customers to build more powerful applications without you having to build the infrastructure components yourself.
 
@@ -54,7 +54,29 @@ This example walks through how to create a [KV namespace](https://developers.clo
 
 ### 1\. Create a KV namespace
 
-Create a KV namespace using the [Cloudflare API](https://developers.cloudflare.com/api/resources/kv/subresources/namespaces/methods/bulk_update/).
+Create a KV namespace using the CLI or the [Cloudflare API](https://developers.cloudflare.com/api/resources/kv/subresources/namespaces/methods/create/):
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf kv namespaces create --title "<NAMESPACE_TITLE>"
+
+Wrangler
+
+npmyarnpnpm
+    
+    
+    npx wrangler kv namespace create <NAMESPACE_NAME>
+    
+    
+    yarn wrangler kv namespace create <NAMESPACE_NAME>
+    
+    
+    pnpm wrangler kv namespace create <NAMESPACE_NAME>
+
+Copy the returned `id` value to use as `namespace_id` in the upload metadata.
 
 ### 2\. Attach the KV namespace to the User Worker
 
@@ -62,7 +84,7 @@ Use the [Upload User Worker API](https://developers.cloudflare.com/api/resources
 
 Note
 
-When using the API to upload scripts, bindings must be specified in the `metadata` object of your multipart upload request. You cannot upload the Wrangler configuration file as a module to configure the bindings. For more details about multipart uploads, see [Multipart upload metadata](https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/).
+When using the API to upload scripts, bindings must be specified in the `metadata` object of your multipart upload request. You cannot upload `cloudflare.config.ts` or the Wrangler configuration file as a module to configure the bindings. For more details about multipart uploads, see [Multipart upload metadata](https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/).
 
 ##### Example API request
     
@@ -102,6 +124,14 @@ Note: If you plan to add new bindings to the Worker, use the `keep_bindings` par
         ],
         "keep_bindings": ["kv_namespace"]
       }'
+
+## Inspect bindings with the Cloudflare CLI (cf)
+
+To list the bindings currently attached to a User Worker in a dispatch namespace, run:
+    
+    
+    cf workers-for-platforms dispatch-namespaces scripts bindings get <SCRIPT_NAME> \
+      --dispatch-namespace <NAMESPACE_NAME>
 
 [PreviousAuthentication and authorization](https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/configuration/authentication/)[NextCustom limits](https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/configuration/custom-limits/)
 

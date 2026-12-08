@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/secrets-store/manage-secrets/
 title: Manage account secrets \u00b7 Cloudflare Secrets Store docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-23T16:40:03.224272+00:00
+fetched_at: 2026-12-08T12:57:46.070958+00:00
 ---
 
 # Manage account secrets · Cloudflare Secrets Store docs
@@ -17,7 +17,7 @@ fetched_at: 2026-10-23T16:40:03.224272+00:00
 
 # Manage account secrets
 
-Last updated Oct 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/secrets-store/manage-secrets/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewLimitsResources
 
@@ -31,15 +31,15 @@ Customers who create a secrets store in the open beta can have up to 100 secrets
 
 Production secrets
 
-If you use [Wrangler](https://developers.cloudflare.com/secrets-store/manage-secrets/how-to/#manage-via-wrangler), there is a difference between production secrets and secrets that are only created locally (without the `--remote` flag). The limit of 100 secrets per account only considers production secrets.
+The limit of 100 secrets per account only considers production secrets, not secrets created locally with Wrangler (without the `--remote` flag). [`cf secrets-store`](https://developers.cloudflare.com/secrets-store/cli-commands/) commands operate on your remote Cloudflare account by default, so secrets created with `cf` count toward this limit; run `cf secrets-store quota get` to check your current usage.
 
 Local secrets are not encrypted
 
-Secrets that you create locally (without the `--remote` flag) are stored unencrypted in your project's [local data directory](https://developers.cloudflare.com/workers/local-development/local-data/#where-local-data-gets-stored), which is `.wrangler/state` by default. Use test values for local development, and do not commit the local data directory to version control.
+Secrets that you create locally with Wrangler (without the `--remote` flag) are stored unencrypted in your project's [local data directory](https://developers.cloudflare.com/workers/local-development/local-data/#where-local-data-gets-stored), which is `.wrangler/state` by default. Use test values for local development, and do not commit the local data directory to version control.
 
 ## Resources
 
-  * [Manage via Wrangler](https://developers.cloudflare.com/workers/wrangler/commands/secrets-store/#secrets-store-secret)
+  * [CLI commands](https://developers.cloudflare.com/secrets-store/cli-commands/)
   * [Create a secret](https://developers.cloudflare.com/secrets-store/manage-secrets/how-to/#create-a-secret)
   * [Duplicate a secret](https://developers.cloudflare.com/secrets-store/manage-secrets/how-to/#duplicate-a-secret)
   * [Edit a secret](https://developers.cloudflare.com/secrets-store/manage-secrets/how-to/#edit-a-secret)

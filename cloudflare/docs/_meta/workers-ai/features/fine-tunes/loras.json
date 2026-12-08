@@ -3,8 +3,5 @@
   "file": "workers-ai/features/fine-tunes/loras.md",
   "title": "Fine-tuned inference with LoRA adapters \u00b7 Cloudflare Workers AI docs",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-08T07:16:57.369992+00:00",
-  "html_len": 139216,
-  "md_len": 8170,
-  "depth": 0
+  "fetched_at": "2026-12-08T12:57:56.812995+00:00"
 }

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-search/api/migration/workers-binding/
 title: Workers binding migration \u00b7 Cloudflare AI Search docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-14T08:45:57.808863+00:00
+fetched_at: 2026-12-08T12:58:00.807826+00:00
 ---
 
 # Workers binding migration · Cloudflare AI Search docs
@@ -22,9 +22,9 @@ API
 
 # Workers binding migration
 
-Last updated Nov 13, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewWhat changedAI Search bindingsRequirementsStep 1: Update Wrangler configurationStep 2: Update the type definitionStep 3: Update search callsStep 4: Update response handling Field mappingStreaming behavior changesFilter format changes ExamplesBackwards compatibility
+OverviewWhat changedAI Search bindingsRequirementsStep 1: Update Worker configurationStep 2: Update the type definitionStep 3: Update search callsStep 4: Update response handling Field mappingStreaming behavior changesFilter format changes ExamplesBackwards compatibility
 
 The [`env.AI.autorag()` binding](https://developers.cloudflare.com/ai-search/api/migration/workers-binding-legacy/) is the legacy API for AI Search. It will continue to work, but all new features and improvements are only available through the new AI Search bindings.
 
@@ -34,7 +34,7 @@ Here is a summary of the key differences between the legacy and new bindings:
 
 | Legacy | New  
 ---|---|---  
-**Wrangler config** | `ai` binding | `ai_search` or `ai_search_namespaces` binding  
+**Worker config** | `ai` binding | `ai_search` / `ai_search_namespaces` (`bindings.aiSearch()` / `bindings.aiSearchNamespace()`)  
 **Access pattern** | `env.AI.autorag("name")` | `env.MY_INSTANCE` or `env.AI_SEARCH.get("name")`  
 **Search format** | `query` string | `messages` array or `query` string  
 **Response format** | `data` array | `chunks` array  
@@ -43,48 +43,144 @@ Here is a summary of the key differences between the legacy and new bindings:
 
 AI Search provides two new bindings:
 
-**Instance binding (`ai_search`)** binds directly to a single instance. This is the simplest migration path from `env.AI.autorag()`.
-    
-    
-    // wrangler.jsonc
-    {
-    	"ai_search": [
-    		{
-    			"binding": "MY_SEARCH",
-    			"instance_name": "my-instance",
-    		},
-    	],
-    }
+**Instance binding** (`bindings.aiSearch()` in `cloudflare.config.ts`, `ai_search` in Wrangler) binds directly to a single instance. This is the simplest migration path from `env.AI.autorag()`.
 
-**Namespace binding (`ai_search_namespaces`)** gives you access to all instances within a namespace. Use this if you need dynamic instance management, cross-instance search, or the Items API.
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
     
     
-    // wrangler.jsonc
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    worker: {
+    	name: "my-worker",
+    	entrypoint,
+    	// Set this to today's date
+    	compatibilityDate: "2026-12-08",
+    	env: {
+    		MY_SEARCH: bindings.aiSearch({
+    			name: "my-instance",
+    		}),
+    	},
+    },
+    });
+
+Wrangler
+    
+    
     {
-    	"ai_search_namespaces": [
-    		{
-    			"binding": "AI_SEARCH",
-    			"namespace": "default",
-    		},
-    	],
+      "$schema": "./node_modules/wrangler/config-schema.json",
+      "ai_search": [
+        {
+          "binding": "MY_SEARCH",
+          "instance_name": "my-instance"
+        }
+      ]
     }
+    
+    
+    [[ai_search]]
+    binding = "MY_SEARCH"
+    instance_name = "my-instance"
+
+**Namespace binding** (`bindings.aiSearchNamespace()` in `cloudflare.config.ts`, `ai_search_namespaces` in Wrangler) gives you access to all instances within a namespace. Use this if you need dynamic instance management, cross-instance search, or the Items API.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    worker: {
+    	name: "my-worker",
+    	entrypoint,
+    	// Set this to today's date
+    	compatibilityDate: "2026-12-08",
+    	env: {
+    		AI_SEARCH: bindings.aiSearchNamespace({
+    			namespace: "default",
+    		}),
+    	},
+    },
+    });
+
+Wrangler
+    
+    
+    {
+      "$schema": "./node_modules/wrangler/config-schema.json",
+      "ai_search_namespaces": [
+        {
+          "binding": "AI_SEARCH",
+          "namespace": "default"
+        }
+      ]
+    }
+    
+    
+    [[ai_search_namespaces]]
+    binding = "AI_SEARCH"
+    namespace = "default"
 
 For more details on the difference, refer to [Namespaces](https://developers.cloudflare.com/ai-search/concepts/namespaces/).
 
 ## Requirements
 
-The new bindings require the following minimum package versions for TypeScript types and local development support.
+AI Search bindings require a compatibility date of `2026-03-27` or later.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Run `cf workers types` to generate TypeScript types for your bindings. If you install `@cloudflare/workers-types` directly, use version `4.20260304.0` or later.
+
+Wrangler
+
+The new bindings also require the following minimum package versions for TypeScript types and local development support:
 
 Package | Minimum version  
 ---|---  
 `@cloudflare/workers-types` | `4.20260304.0`  
 `wrangler` | `4.68.1`  
   
-## Step 1: Update Wrangler configuration
+## Step 1: Update Worker configuration
 
 Existing instances are in the default namespace. For a simple upgrade path, use the instance binding. For the namespace binding, refer to AI Search bindings.
 
 **Before:**
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    worker: {
+    	name: "my-worker",
+    	entrypoint,
+    	// Set this to today's date
+    	compatibilityDate: "2026-12-08",
+    	env: {
+    		AI: bindings.ai(),
+    	},
+    },
+    });
+
+Wrangler
     
     
     {
@@ -99,11 +195,38 @@ Existing instances are in the default namespace. For a simple upgrade path, use 
     binding = "AI"
 
 **After:**
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    worker: {
+    	name: "my-worker",
+    	entrypoint,
+    	// Set this to today's date
+    	compatibilityDate: "2026-12-08",
+    	env: {
+    		MY_INSTANCE: bindings.aiSearch({
+    			name: "my-instance",
+    		}),
+    	},
+    },
+    });
+
+Wrangler
     
     
     {
       "$schema": "./node_modules/wrangler/config-schema.json",
-      "compatibility_date": "2026-03-27",
+      // Set this to today's date
+      "compatibility_date": "2026-12-08",
       "ai_search": [
         {
           "binding": "MY_INSTANCE",
@@ -113,7 +236,8 @@ Existing instances are in the default namespace. For a simple upgrade path, use 
     }
     
     
-    compatibility_date = "2026-03-27"
+    # Set this to today's date
+    compatibility_date = "2026-12-08"
     
     [[ai_search]]
     binding = "MY_INSTANCE"

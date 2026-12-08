@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-search/how-to/bring-your-own-generation-model/
 title: Bring your own generation model \u00b7 Cloudflare AI Search docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:04:41.567370+00:00
+fetched_at: 2026-12-08T12:57:59.808755+00:00
 ---
 
 # Bring your own generation model · Cloudflare AI Search docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:04:41.567370+00:00
 
 # Bring your own generation model
 
-Last updated Aug 25, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ai-search/how-to/bring-your-own-generation-model/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Create a Worker project2\. Install the AI SDK and OpenAI provider3\. Bind your Worker and set your API key4\. Add the code5\. Run and deployNext steps
 
@@ -37,7 +37,9 @@ AI Search supports [bringing your own models natively](https://developers.cloudf
 
 Node.js version manager
 
-Use a Node version manager like [Volta ↗︎](https://volta.sh/) or [nvm ↗︎](https://github.com/nvm-sh/nvm) to avoid permission issues and change Node.js versions. [Wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/), discussed later in this guide, requires a Node version of `16.17.0` or later.
+Use [Vite+ (`vp env`) ↗︎](https://viteplus.dev/guide/env) to install and manage Node.js versions.
+
+For supported Node.js versions, refer to the [Wrangler system requirements](https://developers.cloudflare.com/workers/wrangler/install-and-update/#install-wrangler).
 
 You also need:
 
@@ -47,6 +49,17 @@ You also need:
 
 
 ## 1\. Create a Worker project
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Create a new Worker project named `byo-model` using the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/first-worker/):
+    
+    
+    cf init byo-model
+
+Wrangler
 
 Create a new Worker project using the `create-cloudflare` CLI (C3). [C3 ↗︎](https://github.com/cloudflare/workers-sdk/tree/main/packages/create-cloudflare) is a command-line tool designed to help you set up and deploy new applications to Cloudflare.
 
@@ -69,6 +82,7 @@ For setup, select the following options:
   * For _Which template would you like to use?_ , choose `Worker only`.
   * For _Which language do you want to use?_ , choose `TypeScript`.
   * For _Do you want to use git for version control?_ , choose `Yes`.
+  * For _Do you want to add an AGENTS.md file to help AI coding tools understand Cloudflare APIs?_ , choose `Yes`.
   * For _Do you want to deploy your application?_ , choose `No` (we will be making some changes before deploying).
 
 
@@ -98,7 +112,35 @@ npmyarnpnpmbun
 
 ## 3\. Bind your Worker and set your API key
 
-Add the AI Search binding to your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/):
+Add the AI Search binding to your Worker configuration file ([`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/) or your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/)):
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "byo-model",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	env: {
+      		AI_SEARCH: bindings.aiSearchNamespace({
+      			namespace: "default",
+      			dev: { remote: true },
+      		}),
+      		OPENAI_API_KEY: bindings.secret(),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
@@ -117,6 +159,21 @@ Add the AI Search binding to your [Wrangler configuration file](https://develope
     binding = "AI_SEARCH"
     namespace = "default"
     remote = true
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+In `cloudflare.config.ts`, declaring `OPENAI_API_KEY: bindings.secret()` exposes the secret to both `cf dev` and `cf deploy`. Add your key to an uncommitted `.dev.vars` file in your project root for local development:
+
+.dev.varstxt
+    
+    
+    OPENAI_API_KEY="<YOUR_OPENAI_API_KEY>"
+
+You will upload this file when deploying with `cf deploy --secrets-file .dev.vars`.
+
+Wrangler
 
 Store your OpenAI API key as a [secret](https://developers.cloudflare.com/workers/configuration/secrets/):
     
@@ -229,7 +286,24 @@ src/index.tsts
 
 ## 5\. Run and deploy
 
-Start a local development server, then query it at `/?query=your+search+terms`:
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Start a local development server, then query it at `http://localhost:5173/?query=your+search+terms`:
+    
+    
+    cf dev
+
+Authenticate with your Cloudflare account, then deploy your Worker with your secrets file:
+    
+    
+    cf auth login
+    cf deploy --secrets-file .dev.vars
+
+Wrangler
+
+Start a local development server, then query it at `http://localhost:8787/?query=your+search+terms`:
     
     
     npx wrangler dev

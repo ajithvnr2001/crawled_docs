@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/get-started/
 title: Run a Linux command \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-23T16:39:56.668403+00:00
+fetched_at: 2026-12-08T12:57:54.035234+00:00
 ---
 
 # Run a Linux command · Cloudflare Sandboxes docs
@@ -17,7 +17,7 @@ fetched_at: 2026-10-23T16:39:56.668403+00:00
 
 # Run a Linux command
 
-Last updated Oct 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/sandbox/get-started/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesRun a command in LinuxNext steps
 
@@ -40,6 +40,14 @@ For supported Node.js versions, refer to the [Wrangler system requirements](http
 
   1. Create a Worker project:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf init sandbox-linux
+
+Wrangler
+
 npmyarnpnpm
          
          npm create cloudflare@latest -- sandbox-linux --category=hello-world --type=hello-world --lang=ts --no-deploy --no-git --no-agents
@@ -52,14 +60,49 @@ npmyarnpnpm
          
          cd sandbox-linux
 
-  3. Replace `wrangler.jsonc` so a Durable Object can start a container:
+  3. Replace your Worker configuration so a Durable Object can start a container:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+         
+         import { defineConfig, defineContainer, exports } from "cf/config";
+         import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+         
+         const myContainer = defineContainer({
+         	name: "sandbox-linux-mycontainer",
+         	schedulingPolicy: "durable-object",
+         });
+         
+         export default defineConfig({
+         	worker: {
+         		name: "sandbox-linux",
+         		entrypoint,
+         		// Set this to today's date
+         		compatibilityDate: "2026-12-08",
+         		observability: {
+         			enabled: true,
+         		},
+         		exports: {
+         			MyContainer: exports.durableObject({
+         				storage: "sqlite",
+         				container: myContainer,
+         			}),
+         		},
+         	},
+         	containers: [myContainer],
+         });
+
+Wrangler
          
          {
          	"$schema": "node_modules/wrangler/config-schema.json",
          	"name": "sandbox-linux",
          	"main": "src/index.ts",
          	// Set this to today's date
-         	"compatibility_date": "2026-10-23",
+         	"compatibility_date": "2026-12-08",
          	"observability": {
          		"enabled": true,
          	},
@@ -90,7 +133,7 @@ npmyarnpnpm
          name = "sandbox-linux"
          main = "src/index.ts"
          # Set this to today's date
-         compatibility_date = "2026-10-23"
+         compatibility_date = "2026-12-08"
          upload_source_maps = true
          
          [observability]
@@ -142,9 +185,9 @@ src/index.jsjs
          }
          
          export default {
-         	async fetch(request, env) {
+         	async fetch(request, _env, ctx) {
          		const { argv } = await request.json();
-         		const sandbox = env.MY_CONTAINER.getByName("sandbox");
+         		const sandbox = ctx.exports.MyContainer.getByName("sandbox");
          		return Response.json(await sandbox.exec(argv));
          	},
          };
@@ -181,14 +224,26 @@ src/index.tsts
          }
          
          export default {
-         	async fetch(request: Request, env: Env): Promise<Response> {
+         	async fetch(
+         		request: Request,
+         		_env: Env,
+         		ctx: ExecutionContext,
+         	): Promise<Response> {
          		const { argv } = (await request.json()) as { argv: string[] };
-         		const sandbox = env.MY_CONTAINER.getByName("sandbox");
+         		const sandbox = ctx.exports.MyContainer.getByName("sandbox");
          		return Response.json(await sandbox.exec(argv));
          	},
          };
 
-  5. Generate types for the binding. Wrangler reads the `MyContainer` class from `src/index.ts` to type `env.MY_CONTAINER`:
+  5. Generate types for your Worker and its `MyContainer` export:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf workers types
+
+Wrangler
 
 npmyarnpnpm
          
@@ -198,7 +253,19 @@ npmyarnpnpm
          
          pnpm wrangler types
 
-  6. Run `wrangler dev`:
+  6. The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Run `cf dev`:
+         
+         cf dev
+
+`cf dev` runs the instance in [Docker ↗︎](https://www.docker.com/) on your machine, so Docker must be running.
+
+Wrangler
+
+Run `wrangler dev`:
 
 npmyarnpnpm
          
@@ -210,7 +277,17 @@ npmyarnpnpm
 
 `wrangler dev` runs the instance in [Docker ↗︎](https://www.docker.com/) on your machine, so Docker must be running. Running `cloudflare/debian-trixie` locally needs Wrangler 4.141.0 or later.
 
-  7. POST a command to the URL Wrangler prints. The default is `http://localhost:8787`:
+  7. The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+POST a command to the URL `cf dev` prints. The default is `http://localhost:5173`:
+         
+         curl http://localhost:5173 --request POST --json '{"argv":["uname","-a"]}'
+
+Wrangler
+
+POST a command to the URL Wrangler prints. The default is `http://localhost:8787`:
          
          curl http://localhost:8787 --request POST --json '{"argv":["uname","-a"]}'
 

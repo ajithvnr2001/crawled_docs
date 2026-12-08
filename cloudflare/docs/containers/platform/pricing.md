@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/containers/platform/pricing/
 title: Pricing \u00b7 Cloudflare Containers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-14T08:45:55.887919+00:00
+fetched_at: 2026-12-08T12:58:04.858632+00:00
 ---
 
 # Pricing · Cloudflare Containers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-14T08:45:55.887919+00:00
 
 # Pricing
 
-Last updated Nov 13, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewvCPU, Memory and DiskNetwork EgressWorkers and Durable Objects PricingLogs and Observability
 
@@ -67,6 +67,8 @@ North America & Europe | $0.025 | 1 TB
 Oceania, Korea, Taiwan | $0.05 | 500 GB  
 Everywhere Else | $0.04 | 500 GB  
   
+Any egress to an R2 bucket is billed and priced at the above rates.
+
 ## Workers and Durable Objects Pricing
 
 When you use Containers, incoming requests to your containers are handled by your [Worker](https://developers.cloudflare.com/workers/platform/pricing/), and each container has its own [Durable Object](https://developers.cloudflare.com/durable-objects/platform/pricing/). You are billed for your usage of both Workers and Durable Objects.

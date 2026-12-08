@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/r2/buckets/local-uploads/
 title: Local uploads \u00b7 Cloudflare R2 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:44.295849+00:00
+fetched_at: 2026-12-08T12:58:04.013869+00:00
 ---
 
 # Local uploads · Cloudflare R2 docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:12:44.295849+00:00
 
 # Local uploads
 
-Last updated Sep 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/r2/buckets/local-uploads/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow it works Without Local Uploads With Local UploadsWhen to use local uploads Read latency considerations Jurisdiction restrictionEnable local uploadsDisable local uploadsPricing
 
@@ -116,9 +116,26 @@ When you enable Local Uploads, existing uploads will complete as expected with n
 
 
 Run the following command:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf r2 buckets local-uploads replace <BUCKET_NAME> --enabled true
+
+Wrangler
+
+npmyarnpnpm
     
     
     npx wrangler r2 bucket local-uploads enable <BUCKET_NAME>
+    
+    
+    yarn wrangler r2 bucket local-uploads enable <BUCKET_NAME>
+    
+    
+    pnpm wrangler r2 bucket local-uploads enable <BUCKET_NAME>
 
 ## Disable local uploads
 
@@ -137,9 +154,26 @@ You can disable local uploads at any time. Existing requests made with local upl
 
 
 Run the following command:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf r2 buckets local-uploads replace <BUCKET_NAME> --enabled false
+
+Wrangler
+
+npmyarnpnpm
     
     
     npx wrangler r2 bucket local-uploads disable <BUCKET_NAME>
+    
+    
+    yarn wrangler r2 bucket local-uploads disable <BUCKET_NAME>
+    
+    
+    pnpm wrangler r2 bucket local-uploads disable <BUCKET_NAME>
 
 ## Pricing
 

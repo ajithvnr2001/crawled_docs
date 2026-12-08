@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/onelogin-saml/
 title: OneLogin (SAML) \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:09:05.340928+00:00
+fetched_at: 2026-12-08T12:58:15.830840+00:00
 ---
 
 # OneLogin (SAML) · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # OneLogin (SAML)
 
-Last updated Apr 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/onelogin-saml/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSet up OneLogin as a SAML provider1\. Create an application in OneLogin 2\. Add OneLogin to Cloudflare OneDownload SP metadata (optional)Example API configuration
 
@@ -48,7 +48,7 @@ OneLogin provides SSO identity management. Cloudflare Access supports OneLogin a
          
          https://<your-team-name>.cloudflareaccess.com
 
-You can find your team name in the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com) under **Settings** > **Team name and domain** > **Team name**.
+You can find your team name in the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com) under **Zero Trust** > **Settings** > **Team name and domain** > **Team name**.
 
   8. Select the **Parameters** tab, select **Add Parameter** and enter your values for **Cloudflare Access Field**.
 
@@ -88,6 +88,37 @@ You can find your team name in the [Cloudflare dashboard ↗︎](https://dash.cl
 
 
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Write** permission.
+
+  1. Create a JSON file with the values that you obtained from OneLogin:
+
+onelogin-saml-idp.jsonjson
+         
+         {
+         	"name": "OneLogin SAML",
+         	"type": "saml",
+         	"config": {
+         		"sso_target_url": "https://<YOUR_DOMAIN>.onelogin.com/trust/saml2/http-post/sso/<APP_ID>",
+         		"issuer_url": "https://app.onelogin.com/saml/metadata/<APP_ID>",
+         		"idp_public_certs": [
+         			"-----BEGIN CERTIFICATE-----\n<CERTIFICATE>\n-----END CERTIFICATE-----"
+         		]
+         	}
+         }
+
+     * `sso_target_url`: The **SAML 2.0 Endpoint (HTTP)** from OneLogin.
+     * `issuer_url`: The **Issuer URL** from OneLogin.
+     * `idp_public_certs`: The X.509 certificate from OneLogin, in PEM format with line breaks escaped as `\n`.
+     * (Optional) To configure [additional SAML options](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/generic-saml/#optional-configurations), add fields such as `sign_request`, `email_attribute_name`, `attributes`, and `header_attributes` to `config`. If you added other SAML headers and attribute names to OneLogin, be sure to add them to Cloudflare.
+  2. Add the identity provider with [`cf zero-trust identity-providers create`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-create):
+         
+         cf zero-trust identity-providers create --body @onelogin-saml-idp.json
+
+  3. Note the `id` in the output. To enable SCIM, refer to [Synchronize users and groups](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/generic-saml/#synchronize-users-and-groups).
+
+
+
+
 To test that your connection is working, go to **Integrations** > **Identity providers** and select **Test** next to the login method you want to test.
 
 ## Download SP metadata (optional)
@@ -123,7 +154,7 @@ To add a metadata file to your OneLogin SAML configuration:
     	"name": "onelogin saml example"
     }
 
-[PreviousOneLogin](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/onelogin-oidc/)[NextPingFederate](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/pingfederate-saml/)
+[PreviousOneLogin](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/onelogin-oidc/)[NextPasskeys](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/passkeys/)
 
 Was this helpful?
 

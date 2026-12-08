@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/email-security/
 title: Email security \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:39.573580+00:00
+fetched_at: 2026-12-08T12:58:14.050882+00:00
 ---
 
 # Email security · Cloudflare One docs
@@ -17,7 +17,7 @@ fetched_at: 2026-10-13T08:48:39.573580+00:00
 
 # Email security
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewTroubleshooting
 
@@ -57,13 +57,15 @@ To access the Email security overview:
 
 
 
+You can also manage policies and settings, investigate messages, and submit messages for reclassification with the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/). To manage Email security from a terminal, a script, or a coding agent, refer to [Email security CLI commands](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/).
+
 * * *
 
 ## Troubleshooting
 
 For help resolving common issues with Email Security, refer to [Troubleshoot Email Security](https://developers.cloudflare.com/cloudflare-one/email-security/troubleshooting/).
 
-[PreviousTroubleshoot CASB](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/troubleshoot-casb/)[NextRetro Scan](https://developers.cloudflare.com/cloudflare-one/email-security/retro-scan/)
+[PreviousCASB CLI commands](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/cli-commands/)[NextRetro Scan](https://developers.cloudflare.com/cloudflare-one/email-security/retro-scan/)
 
 Was this helpful?
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/stream/transform-videos/bindings/
 title: Bind to Workers API \u00b7 Cloudflare Stream docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:43.338870+00:00
+fetched_at: 2026-12-08T12:57:44.632256+00:00
 ---
 
 # Bind to Workers API · Cloudflare Stream docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-01T18:53:43.338870+00:00
 
 # Bind to Workers API
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSetupMethods .input() .transform() (optional) .output() Result methodsExamples Generate an optimized video clip Extract a still frame Extract audio Store transformed output in R2Error handlingCachingBillingLocal development
 
@@ -48,9 +48,41 @@ The binding for Media Transformations is currently in public open beta. During t
 
 The Media binding is enabled on a per-Worker basis.
 
-[Bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/) can be configured in the Cloudflare dashboard for your Worker or in the Wrangler configuration file in your project directory.
+[Bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/) can be configured in the Cloudflare dashboard for your Worker, in your Wrangler configuration file, or in [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/).
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+To bind Media Transformations to your Worker, add `bindings.media()` to `worker.env` in `cloudflare.config.ts`:
+
+Wrangler
 
 To bind Media Transformations to your Worker, add the following to the end of your Wrangler configuration file:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "my-worker",
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	entrypoint,
+      	env: {
+      		MEDIA: bindings.media(), // available in your Worker on env.MEDIA
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
@@ -330,9 +362,41 @@ Refer to Stream's [Pricing](https://developers.cloudflare.com/stream/pricing/) i
 
 ## Local development
 
-The Media Transformations API is available _in remote mode_ for local development through [Wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/), the command-line interface for Workers. Transformations operations will be performed using a remote resource and are subject to usage charges beyond the included free tier.
+The Media Transformations API is available _in remote mode_ for local development through [Wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/) or the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/). Transformations operations will be performed using a remote resource and are subject to usage charges beyond the included free tier.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+To make remote usage explicit, set `dev: { remote: true }` on the binding in `cloudflare.config.ts`:
+
+Wrangler
 
 To make remote usage explicit and suppress the Wrangler warning, set `remote: true` on the binding:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "my-worker",
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	entrypoint,
+      	env: {
+      		MEDIA: bindings.media({ dev: { remote: true } }), // available in your Worker on env.MEDIA
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
@@ -349,11 +413,36 @@ To make remote usage explicit and suppress the Wrangler warning, set `remote: tr
     remote = true
 
 Then run:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf dev
+
+Wrangler
+
+npmyarnpnpm
     
     
     npx wrangler dev
+    
+    
+    yarn wrangler dev
+    
+    
+    pnpm wrangler dev
 
 Note
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+The Media Transformations binding uses a remote resource even if you omit `dev: { remote: true }` because the binding has no local simulation.
+
+Wrangler
 
 The Media Transformations binding uses a remote resource even if you omit `remote`. Wrangler rejects `remote: false` because the binding has no local simulation.
 

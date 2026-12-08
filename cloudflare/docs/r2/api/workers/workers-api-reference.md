@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/r2/api/workers/workers-api-reference/
 title: Workers API reference \u00b7 Cloudflare R2 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:48.025619+00:00
+fetched_at: 2026-12-08T12:58:04.602804+00:00
 ---
 
 # Workers API reference · Cloudflare R2 docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-01T18:53:48.025619+00:00
 
 # Workers API reference
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewConceptsCreate a bindingBucket method definitionsR2Object definitionR2ObjectBody definitionR2MultipartUpload definitionMethod-specific types R2GetOptions R2PutOptions R2MultipartOptions R2ListOptions R2Objects Conditional operations HTTP Metadata Checksums R2UploadedPart Storage Class
 
@@ -38,11 +38,33 @@ R2 organizes the data you store, called objects, into containers, called buckets
 
 Bindings
 
-A binding is how your Worker interacts with external resources such as [KV Namespaces](https://developers.cloudflare.com/kv/concepts/kv-namespaces/), [Durable Objects](https://developers.cloudflare.com/durable-objects/), or [R2 Buckets](https://developers.cloudflare.com/r2/buckets/). A binding is a runtime variable that the Workers runtime provides to your code. You can declare a variable name in your Wrangler file that will be bound to these resources at runtime, and interact with them through this variable. Every binding's variable name and behavior is determined by you when deploying the Worker. Refer to [Environment Variables](https://developers.cloudflare.com/workers/configuration/environment-variables/) for more information.
+A binding is how your Worker interacts with external resources such as [KV Namespaces](https://developers.cloudflare.com/kv/concepts/kv-namespaces/), [Durable Objects](https://developers.cloudflare.com/durable-objects/), or [R2 Buckets](https://developers.cloudflare.com/r2/buckets/). A binding is a runtime variable that the Workers runtime provides to your code. You can declare a variable name in your Worker configuration (`cloudflare.config.ts` or your Wrangler configuration file) that will be bound to these resources at runtime, and interact with them through this variable. Every binding's variable name and behavior is determined by you when deploying the Worker. Refer to [Environment Variables](https://developers.cloudflare.com/workers/configuration/environment-variables/) for more information.
 
-A binding is defined in the Wrangler file of your Worker project's directory.
+To bind your R2 bucket to your Worker, add the following to your Worker configuration:
 
-To bind your R2 bucket to your Worker, add the following to your Wrangler file. Update the `binding` property to a valid JavaScript variable identifier and `bucket_name` to the name of your R2 bucket:
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "my-worker",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	env: {
+      		MY_BUCKET: bindings.r2(),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
@@ -58,6 +80,8 @@ To bind your R2 bucket to your Worker, add the following to your Wrangler file. 
     [[r2_buckets]]
     binding = "MY_BUCKET"
     bucket_name = "<YOUR_BUCKET_NAME>"
+
+In `cloudflare.config.ts`, omitting `name` lets `cf deploy` automatically provision a bucket on first deploy. Pass `{ name: "<YOUR_BUCKET_NAME>" }` to bind an existing bucket. In a Wrangler configuration file, update `binding` to a valid JavaScript variable identifier and `bucket_name` to the name of your R2 bucket.
 
 Within your Worker, your bucket binding is now available under the `MY_BUCKET` variable and you can begin interacting with it using the bucket methods described below.
 
@@ -388,7 +412,7 @@ Only a single hashing algorithm can be specified at once.
 
     * Note that there is a limit on the total amount of data that a single `list` operation can return. If you request data, you may receive fewer than `limit` results in your response to accommodate metadata.
 
-    * The [compatibility date](https://developers.cloudflare.com/workers/configuration/compatibility-dates/) must be set to `2022-08-04` or later in your Wrangler file. If not, then the `r2_list_honor_include` compatibility flag must be set. Otherwise it is treated as `include: ['httpMetadata', 'customMetadata']` regardless of what the `include` option provided actually is.
+    * The [compatibility date](https://developers.cloudflare.com/workers/configuration/compatibility-dates/) must be set to `2022-08-04` or later in your Worker configuration (`cloudflare.config.ts` or Wrangler configuration file). If not, then the `r2_list_honor_include` compatibility flag must be set. Otherwise it is treated as `include: ['httpMetadata', 'customMetadata']` regardless of what the `include` option provided actually is.
 
 This means applications must be careful to avoid comparing the amount of returned objects against your `limit`. Instead, use the `truncated` property to determine if the `list` request has more data to be returned.
 

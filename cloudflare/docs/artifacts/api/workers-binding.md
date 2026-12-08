@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/artifacts/api/workers-binding/
 title: Workers binding \u00b7 Artifacts \u00b7 Cloudflare Artifacts docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-17T10:23:34.240978+00:00
+fetched_at: 2026-12-08T12:58:01.783146+00:00
 ---
 
 # Workers binding · Artifacts · Cloudflare Artifacts docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-17T10:23:34.240978+00:00
 
 # Workers binding
 
-Last updated Nov 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewConfigure the bindingNamespace methods create(name, opts?) get(name) list(opts?) import(params) delete(name)Repository capability methods info() createToken(scope?, ttl?) listTokens() revokeToken(tokenOrId) fork(name, opts?) log(opts?) readCommit(hash) readTree(hash) readBlob(hash) readFile(args)Worker exampleGenerated typesNext steps
 
@@ -28,7 +28,34 @@ Review [Namespaces](https://developers.cloudflare.com/artifacts/concepts/namespa
 
 ## Configure the binding
 
-Add the Artifacts binding to your Wrangler config file:
+Add the Artifacts binding to your Worker configuration:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "artifacts-worker",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	env: {
+      		ARTIFACTS: bindings.artifacts({
+      			namespace: "default", // replace with your Artifacts namespace
+      			// Set dev: { remote: true } to use deployed Artifacts during local development.
+      		}),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
@@ -47,6 +74,28 @@ Add the Artifacts binding to your Wrangler config file:
     namespace = "default" # replace with your Artifacts namespace
     # Set remote = true to use deployed Artifacts during local development.
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+After you run `cf workers types` (or start `cf dev` in a Vite project), `.cloudflare/types/index.d.ts` infers the binding on the global `Env` interface from `cloudflare.config.ts`:
+    
+    
+    interface Env {
+    	ARTIFACTS: Artifacts;
+    }
+
+`cf` generates the `Artifacts` type and binds it in your Worker environment.
+
+When types are missing
+
+Make sure `.cloudflare/types` is listed in the `include` array of your `tsconfig.json`, update `cf` to the latest version, and regenerate types:
+    
+    
+    cf workers types
+
+Wrangler
+
 After you run `npx wrangler types`, your Worker environment looks like this:
     
     
@@ -54,15 +103,17 @@ After you run `npx wrangler types`, your Worker environment looks like this:
     	ARTIFACTS: Artifacts;
     }
 
-Wrangler generates the `Artifacts` type for consumers and binds it directly in your environment. In local development, omitting `remote` or setting `remote = false` uses the local simulator. Set `remote = true` to reach the deployed service. For the local Git prerequisite, storage boundaries, and setup instructions, refer to [Local development](https://developers.cloudflare.com/artifacts/guides/local-development/).
+Wrangler generates the `Artifacts` type for consumers and binds it directly in your environment.
 
-Note
+When types are missing
 
 Make sure to update to Wrangler 4.145.0 or later before generating Artifacts binding types or using Blob-returning methods with a remote binding in local development.
     
     
     npm install --save-dev wrangler@latest
     npx wrangler types
+
+In local development, omitting `remote` or setting it to `false` uses the local simulator, and setting it to `true` reaches the deployed service (`dev: { remote }` in `cloudflare.config.ts`). For the local Git prerequisite, storage boundaries, and setup instructions, refer to [Local development](https://developers.cloudflare.com/artifacts/guides/local-development/).
 
 ## Namespace methods
 
@@ -622,6 +673,14 @@ Protect token routes
 This example omits authentication so it can focus on the binding surface. In production, authorize the caller before creating repos or returning tokens.
 
 ## Generated types
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Run `cf workers types` in your project and treat the generated `.cloudflare/types/index.d.ts` file as the source of truth for the Artifacts binding types in that environment. Projects using the Cloudflare Vite plugin also update this file during `cf dev` and `cf build`.
+
+Wrangler
 
 Run `npx wrangler types` in your own project and treat the generated `worker-configuration.d.ts` file as the source of truth for the Artifacts binding types in that environment.
 

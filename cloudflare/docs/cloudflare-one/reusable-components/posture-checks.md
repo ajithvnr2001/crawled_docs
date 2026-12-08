@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/
 title: Posture checks \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:17.795235+00:00
+fetched_at: 2026-12-08T12:58:23.253196+00:00
 ---
 
 # Posture checks · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-13T08:48:17.795235+00:00
 
 # Posture checks
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview1\. Enable device posture checks2\. Verify device posture checks3\. Build a device posture policy4\. Ensure traffic is going through the Cloudflare One ClientPolicy enforcement rate Expiration Polling frequency
 
@@ -85,19 +85,19 @@ For example, if you establish an SSH session based on a successful posture check
 
 ### Expiration
 
-By default, the posture result on Cloudflare remains valid until it is overwritten by new data. You can specify an `expiration` time using our [API](https://developers.cloudflare.com/api/resources/zero_trust/subresources/devices/subresources/posture/methods/update/). Cloudflare recommends setting the expiration to be at least double the polling frequency. For example, if the posture check polling frequency is set to one hour, its expiration time should be set to two hours or greater.
+By default, the posture result on Cloudflare remains valid until it is overwritten by new data. You can specify an `expiration` time using our [API](https://developers.cloudflare.com/api/resources/zero_trust/subresources/devices/subresources/posture/methods/update/). Cloudflare recommends setting the expiration to be at least double the polling frequency. For example, if the posture check polling frequency is set to one hour, its expiration time should be set to two hours or greater. With the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/), pass `--expiration` (for example, `--expiration 2h`) to [`cf zero-trust devices posture rules create`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cli-commands/#cf-zero-trust-devices-posture-rules-create) or `update`. `update` replaces the whole posture check, so also pass its current `--name`, `--type`, `--match`, and `--input-*` values.
 
 ### Polling frequency
 
 #### Cloudflare One Client checks
 
-By default, the Cloudflare One Client polls the device for status changes every five minutes. To modify the polling frequency, use the API to update the [`schedule`](https://developers.cloudflare.com/api/resources/zero_trust/subresources/devices/subresources/posture/methods/update/) parameter.
+By default, the Cloudflare One Client polls the device for status changes every five minutes. To modify the polling frequency, use the API to update the [`schedule`](https://developers.cloudflare.com/api/resources/zero_trust/subresources/devices/subresources/posture/methods/update/) parameter. With `cf`, pass `--schedule` (for example, `--schedule 1h`) to `cf zero-trust devices posture rules create` or `update`. As with `--expiration`, `update` replaces the whole posture check.
 
 #### Service provider checks
 
-When setting up a [service-to-service integration](https://developers.cloudflare.com/cloudflare-one/integrations/service-providers/), you will choose a polling frequency to determine how often Cloudflare will query the third-party API. To set the polling frequency via the API, use the [`interval`](https://developers.cloudflare.com/api/resources/zero_trust/subresources/devices/subresources/posture/subresources/integrations/methods/edit/) parameter.
+When setting up a [service-to-service integration](https://developers.cloudflare.com/cloudflare-one/integrations/service-providers/), you will choose a polling frequency to determine how often Cloudflare will query the third-party API. To set the polling frequency via the API, use the [`interval`](https://developers.cloudflare.com/api/resources/zero_trust/subresources/devices/subresources/posture/subresources/integrations/methods/edit/) parameter. With `cf`, pass `--interval` to [`cf zero-trust devices posture integrations create`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cli-commands/#cf-zero-trust-devices-posture-integrations-create) or `update`.
 
-[PreviousAccess custom block pages](https://developers.cloudflare.com/cloudflare-one/reusable-components/custom-pages/access-block-page/)[NextOverview](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/)
+[PreviousAccess custom pages](https://developers.cloudflare.com/cloudflare-one/reusable-components/custom-pages/access-custom-pages/)[NextOverview](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/)
 
 Was this helpful?
 

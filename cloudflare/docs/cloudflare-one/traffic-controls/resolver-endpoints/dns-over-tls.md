@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/resolver-endpoints/dns-over-tls/
 title: DNS over TLS (DoT) \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:46:36.881099+00:00
+fetched_at: 2026-12-08T12:58:07.623754+00:00
 ---
 
 # DNS over TLS (DoT) · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-13T08:46:36.881099+00:00
 
 # DNS over TLS (DoT)
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewConfigure DoT queries 1\. Obtain your DoT hostname 2\. Configure your DoT client
 
@@ -41,6 +41,15 @@ Each Gateway DNS location has a unique DoT hostname. DNS locations and correspon
   3. Under **DoT endpoint** , copy the value in **DoT addresses**.
 
 
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Read** permission.
+
+List your DNS locations with [`cf zero-trust gateway locations list`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-locations-list) and find the `doh_subdomain` of the location:
+    
+    
+    cf zero-trust gateway locations list
+
+The DoT hostname is `<DOH_SUBDOMAIN>.cloudflare-gateway.com`. To use DoT, the location must have `endpoints.dot.enabled` set to `true`.
 
 The DoT hostname contains your unique location name. For example, if the DoT hostname is `9y65g5srsm.cloudflare-gateway.com`, the location name is `9y65g5srsm`.
 

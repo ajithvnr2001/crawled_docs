@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/dynamic-workers/usage/durable-object-facets/
 title: Durable Object Facets \u00b7 Cloudflare Dynamic Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:24.586621+00:00
+fetched_at: 2026-12-08T12:57:48.155710+00:00
 ---
 
 # Durable Object Facets · Cloudflare Dynamic Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-13T08:48:24.586621+00:00
 
 # Durable Object Facets
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewUnderstand the modelConfigure your WorkerLoad and run a dynamic classthis.ctx.facets reference get abort delete FacetStartupOptionsIsolate storage
 
@@ -43,12 +43,39 @@ The supervisor's database and the facet's database are stored together as part o
 ## Configure your Worker
 
 Your Worker needs two things: a Durable Object class with a SQLite storage backend, and a Worker Loader binding.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig, exports } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    worker: {
+    	name: "facet-supervisor",
+    	entrypoint,
+    	// Set this to today's date
+    	compatibilityDate: "2026-12-08",
+    	env: {
+    		LOADER: bindings.workerLoader(),
+    	},
+    	exports: {
+    		AppRunner: exports.durableObject({ storage: "sqlite" }),
+    	},
+    },
+    });
+
+Wrangler
     
     
     {
       "$schema": "./node_modules/wrangler/config-schema.json",
       // Set this to today's date
-      "compatibility_date": "2026-10-13",
+      "compatibility_date": "2026-12-08",
       "main": "src/index.ts",
       "upload_source_maps": true,
       "migrations": [
@@ -68,7 +95,7 @@ Your Worker needs two things: a Durable Object class with a SQLite storage backe
     
     
     # Set this to today's date
-    compatibility_date = "2026-10-13"
+    compatibility_date = "2026-12-08"
     main = "src/index.ts"
     upload_source_maps = true
     
@@ -137,7 +164,7 @@ The dynamic code is a simple counter app that tracks how many requests it has re
     
     		return this.env.LOADER.get(codeId, async () => {
     			return {
-    				compatibilityDate: "2026-10-13",
+    				compatibilityDate: "2026-12-08",
     				mainModule: "worker.js",
     				modules: { "worker.js": AGENT_CODE },
     				globalOutbound: null, // block network access

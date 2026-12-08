@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/email-security/policies/inbound/allow-policies/
 title: Allow policies \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-11T09:01:01.259821+00:00
+fetched_at: 2026-12-08T12:58:13.057897+00:00
 ---
 
 # Allow policies · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-11T09:01:01.259821+00:00
 
 # Allow policies
 
-Last updated Nov 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow allow policies work Accept senderConfigure allow policies Use case 1 Use case 2 Use case 3 CSV uploadsExport allow policiesEdit allow policyDelete allow policy
 
@@ -254,6 +254,41 @@ To configure allow policies:
 
 
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Cloud Email Security: Write** permission.
+
+  1. Create the allow policy with [`cf email-security allow-policies create`](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/#cf-email-security-allow-policies-create):
+         
+         cf email-security allow-policies create \
+           --pattern "example.com" \
+           --pattern-type DOMAIN \
+           --is-regex false \
+           --is-acceptable-sender true \
+           --is-trusted-sender false \
+           --is-exempt-recipient false \
+           --verify-sender true \
+           --expires-at 2027-12-31T23:59:59Z \
+           --comments "Marketing platform"
+
+     * `--pattern-type`: The **Rule type**. Use `EMAIL`, `DOMAIN`, or `IP`.
+     * `--is-regex`: Set to `true` if `--pattern` is a regular expression.
+     * `--is-acceptable-sender`, `--is-trusted-sender`, `--is-exempt-recipient`: The **Action**. Set one of these options to `true` for **Accept sender** , **Trust sender** , or **Exempt recipient** , and the others to `false`. All three options are required.
+     * `--verify-sender`: **Sender verification**. Required.
+     * `--expires-at`: (Optional) **Expires at** , as an RFC 3339 timestamp in the future.
+     * `--comments`: (Optional) **Notes**.
+  2. Note the `id` in the output. You need it to edit or delete the policy.
+
+
+
+
+To create many allow policies at once, as you would with a CSV upload, use [`cf email-security allow-policies bulk-apply`](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/#cf-email-security-allow-policies-bulk-apply). `--posts` takes a JSON array of policies with the same fields as `create`, in `snake_case`, for example `"pattern_type": "DOMAIN"`. `bulk-apply` also requires `--patches`, `--puts`, and `--deletes`, so pass an empty array for each one you do not use:
+    
+    
+    cf email-security allow-policies bulk-apply \
+      --posts @policies.json \
+      --patches '[]' \
+      --puts '[]' \
+      --deletes '[]'
+
 Allow policy configuration use cases
 
 The following use cases show how you could configure allow policies for accept sender.
@@ -330,6 +365,13 @@ To export specific allow policies:
 
 
 
+To list your allow policies, run [`cf email-security allow-policies list`](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/#cf-email-security-allow-policies-list):
+    
+    
+    cf email-security allow-policies list --per-page 1000
+
+To filter the list, add options such as `--pattern-type EMAIL`, `--is-trusted-sender true`, or `--search "<TERM>"`. `cf` returns allow policies as JSON. It does not export them to CSV.
+
 ## Edit allow policy
 
 To edit an allow policy:
@@ -338,6 +380,19 @@ To edit an allow policy:
   2. Select the three dots > **Edit**.
   3. Edit the allow policy.
   4. Select **Save**.
+
+
+
+  1. Find the ID of the allow policy:
+         
+         cf email-security allow-policies list --search "<PATTERN>"
+
+  2. Update the policy with [`cf email-security allow-policies edit`](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/#cf-email-security-allow-policies-edit). Pass only the options you want to change:
+         
+         cf email-security allow-policies edit <POLICY_ID> \
+           --verify-sender true \
+           --comments "Updated notes"
+
 
 
 
@@ -358,6 +413,20 @@ To delete multiple allow policies at once:
   3. Select **Delete**.
 
 
+
+To delete an allow policy, run [`cf email-security allow-policies delete`](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/#cf-email-security-allow-policies-delete):
+    
+    
+    cf email-security allow-policies delete <POLICY_ID>
+
+To delete multiple allow policies at once, list their IDs in `--deletes`:
+    
+    
+    cf email-security allow-policies bulk-apply \
+      --deletes '[{"id":"<POLICY_ID_1>"},{"id":"<POLICY_ID_2>"}]' \
+      --posts '[]' \
+      --patches '[]' \
+      --puts '[]'
 
 [PreviousSearch email](https://developers.cloudflare.com/cloudflare-one/email-security/investigation/search-email/)[NextTrusted domains](https://developers.cloudflare.com/cloudflare-one/email-security/policies/inbound/trusted-domains/)
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/tls-decryption/
 title: TLS decryption \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-06T10:03:46.432594+00:00
+fetched_at: 2026-12-08T12:58:08.287601+00:00
 ---
 
 # TLS decryption · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-06T10:03:46.432594+00:00
 
 # TLS decryption
 
-Last updated Dec 5, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewTurn on TLS decryptionInspection limitations Inspect on all ports Incompatible certificates macOS software updates Google Chrome automatic HTTPS upgrades Mutual TLS (mTLS) ESNI and ECHPost-quantum supportFIPS compliance Enable FIPS compliance LimitationsFedRAMP complianceCipher suites
 
@@ -48,6 +48,15 @@ To turn on TLS decryption:
   2. In **Proxy and inspection** , turn on **Inspect HTTPS requests with TLS decryption**.
 
 
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+Turn on TLS decryption with [`cf zero-trust gateway configurations edit`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-configurations-edit):
+    
+    
+    cf zero-trust gateway configurations edit --settings-tls-decrypt-enabled true
+
+This command changes only the TLS decryption setting. To check the current value, run `cf zero-trust gateway configurations get` and review `settings.tls_decrypt`.
 
   1. Add the following permission to your [`cloudflare_api_token` ↗︎](https://registry.terraform.io/providers/cloudflare/cloudflare/latest/docs/resources/api_token):
 
@@ -128,6 +137,16 @@ URL | in | `example.com` | Allow
 
   4. Select **Create policy**.
 
+To create the policy with the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/) instead, run [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create) with `--rule-settings-untrusted-cert-action pass_through`. With `cf`, match the domain with the _Domain_ selector:
+         
+         cf zero-trust gateway rules create \
+           --name "Pass through example.com" \
+           --enabled true \
+           --action allow \
+           --filters http \
+           --traffic 'any(http.request.domains[*] in {"example.com"})' \
+           --rule-settings-untrusted-cert-action pass_through
+
 
 
 
@@ -164,6 +183,15 @@ By default, TLS decryption can use both TLS version 1.2 and 1.3. However, some e
 
 
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+Turn on TLS decryption with [`cf zero-trust gateway configurations edit`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-configurations-edit):
+    
+    
+    cf zero-trust gateway configurations edit --settings-tls-decrypt-enabled true
+
+This command changes only the TLS decryption setting. To check the current value, run `cf zero-trust gateway configurations get` and review `settings.tls_decrypt`.
+
   1. Add the following permission to your [`cloudflare_api_token` ↗︎](https://registry.terraform.io/providers/cloudflare/cloudflare/latest/docs/resources/api_token):
 
      * `Zero Trust Write`
@@ -184,6 +212,11 @@ By default, TLS decryption can use both TLS version 1.2 and 1.3. However, some e
   3. Select **Enable only cipher suites and TLS versions compliant with FIPS 140-3**.
 
 
+
+To turn on FIPS compliance with the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/), run:
+    
+    
+    cf zero-trust gateway configurations edit --settings-fips-tls true
 
 ### Limitations
 

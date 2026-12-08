@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/citrixadc-saml/
 title: Citrix ADC (SAML) \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-11T09:00:59.456323+00:00
+fetched_at: 2026-12-08T12:58:18.243460+00:00
 ---
 
 # Citrix ADC (SAML) · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # Citrix ADC (SAML)
 
-Last updated Nov 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSet up Citrix ADC (SAML)Add a new profile
 
@@ -89,6 +89,9 @@ To configure all of the above using just the CLI, run the following:
          add authentication samlIdPPolicy samlPol_CloudflareAccess -rule true -action samlProf_CloudflareAccess
          bind authentication vserver nsidp -policy samlPol_CloudflareAccess
 
+
+
+
   3. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Integrations** > **Identity providers**.
 
   4. Under **Your identity providers** , select **Add new identity provider**.
@@ -104,6 +107,38 @@ Field | Description
 **Email attribute name** | This is listed under **Optional configurations**  
   
   6. Select **Save**.
+
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Write** permission.
+
+  1. Create a JSON file with the values that you obtained from NetScaler:
+
+citrix-adc-idp.jsonjson
+         
+         {
+         	"name": "Citrix ADC",
+         	"type": "saml",
+         	"config": {
+         		"sso_target_url": "https://idp.example.com/saml/login",
+         		"issuer_url": "https://idp.example.com/saml/login",
+         		"idp_public_certs": [
+         			"-----BEGIN CERTIFICATE-----\n<CERTIFICATE>\n-----END CERTIFICATE-----"
+         		],
+         		"email_attribute_name": "email"
+         	}
+         }
+
+     * `sso_target_url`: The FQDN of the IdP, with the path `/saml/login`.
+     * `issuer_url`: The same value as `sso_target_url`.
+     * `idp_public_certs`: The public certificate from the NetScaler, in PEM format with line breaks escaped as `\n`.
+     * `email_attribute_name`: The name of the SAML attribute that contains the user's email.
+  2. Add the identity provider with [`cf zero-trust identity-providers create`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-create):
+         
+         cf zero-trust identity-providers create --body @citrix-adc-idp.json
+
+  3. Note the `id` in the output.
 
 
 

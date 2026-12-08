@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/reference/
 title: @cloudflare/sandbox \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-23T16:39:55.257264+00:00
+fetched_at: 2026-12-08T12:57:53.159511+00:00
 ---
 
 # @cloudflare/sandbox · Cloudflare Sandboxes docs
@@ -17,7 +17,7 @@ fetched_at: 2026-10-23T16:39:55.257264+00:00
 
 # @cloudflare/sandbox
 
-Last updated Oct 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/sandbox/reference/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewInstallRequirementsExample configurationClasses
 
@@ -72,7 +72,46 @@ Dockerfiledockerfile
     RUN mkdir /workspace
     CMD ["sleep", "infinity"]
 
-The Wrangler configuration sets `nodejs_compat`, builds the `Dockerfile` as the image named `workspace`, and declares `MyContainer` as a Durable Object class:
+The Worker configuration sets `nodejs_compat`, builds the `Dockerfile` as the image named `workspace`, and declares `MyContainer` as a Durable Object class:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { defineConfig, defineContainer, exports } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    const myContainer = defineContainer({
+    name: "sandbox-files-mycontainer",
+    schedulingPolicy: "durable-object",
+    images: {
+    	workspace: {
+    		dockerfile: "./Dockerfile",
+    	},
+    },
+    });
+    
+    export default defineConfig({
+    worker: {
+    	name: "sandbox-files",
+    	entrypoint,
+    	// Set this to today's date
+    	compatibilityDate: "2026-12-08",
+    	compatibilityFlags: ["nodejs_compat"],
+    	exports: {
+    		MyContainer: exports.durableObject({
+    			storage: "sqlite",
+    			container: myContainer,
+    		}),
+    	},
+    },
+    containers: [myContainer],
+    });
+
+Wrangler
     
     
     {
@@ -81,7 +120,7 @@ The Wrangler configuration sets `nodejs_compat`, builds the `Dockerfile` as the 
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-10-23",
+    	"compatibility_date": "2026-12-08",
     	"compatibility_flags": ["nodejs_compat"],
     	"containers": [
     		{
@@ -116,7 +155,7 @@ The Wrangler configuration sets `nodejs_compat`, builds the `Dockerfile` as the 
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-10-23"
+    compatibility_date = "2026-12-08"
     compatibility_flags = [ "nodejs_compat" ]
     
     [[containers]]
@@ -238,7 +277,7 @@ For more information about building images, refer to [`images`](https://develope
 
 
 
-[PreviousOpenAI Agents API](https://developers.cloudflare.com/sandbox/coding-agents/openai-agents-api/)[NextFiles](https://developers.cloudflare.com/sandbox/reference/files/)
+[PreviousGemini API managed agents](https://developers.cloudflare.com/sandbox/coding-agents/gemini-managed-agents/)[NextFiles](https://developers.cloudflare.com/sandbox/reference/files/)
 
 Was this helpful?
 

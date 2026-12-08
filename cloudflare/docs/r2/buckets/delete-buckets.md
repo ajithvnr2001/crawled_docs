@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/r2/buckets/delete-buckets/
 title: Delete buckets \u00b7 Cloudflare R2 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:44.163867+00:00
+fetched_at: 2026-12-08T12:58:03.877184+00:00
 ---
 
 # Delete buckets · Cloudflare R2 docs
@@ -18,9 +18,9 @@ fetched_at: 2026-10-08T07:12:44.163867+00:00
 
 # Delete buckets
 
-Last updated Apr 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/r2/buckets/delete-buckets/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewEmpty a bucket Dashboard Object lifecycle rules Other approachesDelete a bucket Dashboard Wrangler APIBehaviorRelated resources
+OverviewEmpty a bucket Dashboard Object lifecycle rules Other approachesDelete a bucket Dashboard CLI APIBehaviorRelated resources
 
 To delete an R2 bucket, you must first remove all objects from it. Once the bucket is empty, you can delete it.
 
@@ -70,7 +70,39 @@ Note
 
 Objects uploaded while the lifecycle rule is active are also subject to expiration. Remove the rule as soon as the bucket is empty to avoid deleting new objects.
 
-#### Wrangler
+#### CLI
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+[`cf r2 buckets lifecycle replace`](https://developers.cloudflare.com/r2/reference/cli-commands/#cf-r2-buckets-lifecycle-replace) replaces the bucket's full lifecycle configuration. If the bucket has existing lifecycle rules you want to keep after emptying it, save them first:
+    
+    
+    cf r2 buckets lifecycle get <BUCKET_NAME> > lifecycle.json
+
+Apply a lifecycle rule that expires all objects after 1 day:
+    
+    
+    cf r2 buckets lifecycle replace <BUCKET_NAME> \
+      --rules '[{"id":"expire-all","enabled":true,"conditions":{"prefix":""},"deleteObjectsTransition":{"condition":{"type":"Age","maxAge":86400}}}]'
+
+After the bucket is empty, clear the lifecycle rules (or restore your saved rules with `cf r2 buckets lifecycle replace <BUCKET_NAME> --body @lifecycle.json`):
+    
+    
+    cf r2 buckets lifecycle replace <BUCKET_NAME> --rules '[]'
+
+Alternatively, submit a background delete job with [`cf r2 buckets jobs create`](https://developers.cloudflare.com/r2/reference/cli-commands/#cf-r2-buckets-jobs-create) and poll its status with [`cf r2 buckets jobs get`](https://developers.cloudflare.com/r2/reference/cli-commands/#cf-r2-buckets-jobs-get). Before you submit the job:
+
+  * Remove any [event notifications](https://developers.cloudflare.com/r2/buckets/event-notifications/) from the bucket. The API rejects the request with HTTP `409` while event notifications exist.
+  * Abort any active [multipart uploads](https://developers.cloudflare.com/r2/objects/upload-objects/#multipart-upload). A job that completes synchronously does not abort them.
+
+
+    
+    
+    cf r2 buckets jobs create <BUCKET_NAME> --job-type prefixDelete --prefix ""
+
+Wrangler
 
 Add a lifecycle rule that expires all objects after 1 day:
     
@@ -82,9 +114,7 @@ After the bucket is empty, remove the rule:
     
     npx wrangler r2 bucket lifecycle remove <BUCKET_NAME> --id <RULE_ID>
 
-For the full list of lifecycle commands, refer to [Wrangler R2 commands](https://developers.cloudflare.com/workers/wrangler/commands/r2/#r2-bucket-lifecycle-add).
-
-You can also configure lifecycle rules using the S3 API or the dashboard. For more information, refer to [Object lifecycles](https://developers.cloudflare.com/r2/buckets/object-lifecycles/).
+For the full list of lifecycle commands, refer to [R2 CLI commands](https://developers.cloudflare.com/r2/reference/cli-commands/). You can also configure lifecycle rules using the S3 API or the dashboard. For more information, refer to [Object lifecycles](https://developers.cloudflare.com/r2/buckets/object-lifecycles/).
 
 ### Other approaches
 
@@ -114,7 +144,18 @@ You can delete a bucket in various ways.
 
 
 
-### Wrangler
+### CLI
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Use the [`cf r2 buckets delete`](https://developers.cloudflare.com/r2/reference/cli-commands/#cf-r2-buckets-delete) command to delete an empty bucket:
+    
+    
+    cf r2 buckets delete <BUCKET_NAME>
+
+Wrangler
 
 Use the [`r2 bucket delete`](https://developers.cloudflare.com/workers/wrangler/commands/r2/#r2-bucket-delete) command to delete an empty bucket:
     

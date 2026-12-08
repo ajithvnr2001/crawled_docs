@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/hyperdrive/
 title: Overview \u00b7 Cloudflare Hyperdrive docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:50.248108+00:00
+fetched_at: 2026-12-08T12:57:47.621555+00:00
 ---
 
 # Overview · Cloudflare Hyperdrive docs
@@ -16,7 +16,7 @@ fetched_at: 2026-12-01T18:53:50.248108+00:00
 
 # Hyperdrive (Postgres & MySQL)
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewExamples PostgreSQL MySQLFeaturesRelated productsMore resources
 
@@ -33,6 +33,37 @@ Use Hyperdrive's connection details from your Cloudflare Workers application wit
 ## Examples
 
 ### PostgreSQL
+
+src/index.jsjs
+    
+    
+    import { Client } from "pg";
+    
+    export default {
+    	async fetch(request, env, ctx) {
+    		// Create a new client instance for each request. Hyperdrive maintains the
+    		// underlying database connection pool, so creating a new client is fast.
+    		const client = new Client({
+    			connectionString: env.HYPERDRIVE.connectionString,
+    		});
+    
+    		try {
+    			// Connect to the database
+    			await client.connect();
+    			// Sample SQL query
+    			const result = await client.query("SELECT * FROM pg_tables");
+    
+    			return Response.json(result.rows);
+    		} catch (e) {
+    			return Response.json(
+    				{ error: e instanceof Error ? e.message : e },
+    				{ status: 500 },
+    			);
+    		}
+    	},
+    };
+
+src/index.tsts
     
     
     import { Client } from "pg";
@@ -53,85 +84,219 @@ Use Hyperdrive's connection details from your Cloudflare Workers application wit
     
     			return Response.json(result.rows);
     		} catch (e) {
-    			return Response.json({ error: e instanceof Error ? e.message : e }, { status: 500 });
+    			return Response.json(
+    				{ error: e instanceof Error ? e.message : e },
+    				{ status: 500 },
+    			);
     		}
     	},
     } satisfies ExportedHandler<{ HYPERDRIVE: Hyperdrive }>;
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
     
     
-    	{
-    		"$schema": "node_modules/wrangler/config-schema.json",
-    		"name": "WORKER-NAME",
-    		"main": "src/index.ts",
-    		"upload_source_maps": true,
-    		"compatibility_date": "2025-02-04",
-    		"compatibility_flags": [
-    			"nodejs_compat"
-    		],
-    		"observability": {
-    			"enabled": true
-    		},
-    		"hyperdrive": [
-    			{
-    				"binding": "HYPERDRIVE",
-    				"id": "<YOUR_HYPERDRIVE_ID>",
-    				"localConnectionString": "<ENTER_LOCAL_CONNECTION_STRING_FOR_LOCAL_DEVELOPMENT_HERE>"
-    			}
-    		]
-    	}
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    worker: {
+    	name: "worker-name",
+    	entrypoint,
+    	// Set this to today's date
+    	compatibilityDate: "2026-12-08",
+    	observability: {
+    		enabled: true,
+    	},
+    	env: {
+    		HYPERDRIVE: bindings.hyperdrive({
+    			id: "<YOUR_HYPERDRIVE_ID>",
+    			dev: {
+    				connectionString: "<ENTER_LOCAL_CONNECTION_STRING_FOR_LOCAL_DEVELOPMENT_HERE>",
+    			},
+    		}),
+    	},
+    },
+    });
+
+Wrangler
+    
+    
+    {
+    	"$schema": "./node_modules/wrangler/config-schema.json",
+    	"name": "worker-name",
+    	"main": "src/index.ts",
+    	"upload_source_maps": true,
+    	// Set this to today's date
+    	"compatibility_date": "2026-12-08",
+    	"compatibility_flags": ["nodejs_compat"],
+    	"observability": {
+    		"enabled": true
+    	},
+    	"hyperdrive": [
+    		{
+    			"binding": "HYPERDRIVE",
+    			"id": "<YOUR_HYPERDRIVE_ID>",
+    			"localConnectionString": "<ENTER_LOCAL_CONNECTION_STRING_FOR_LOCAL_DEVELOPMENT_HERE>"
+    		}
+    	]
+    }
+    
+    
+    "$schema" = "./node_modules/wrangler/config-schema.json"
+    name = "worker-name"
+    main = "src/index.ts"
+    upload_source_maps = true
+    # Set this to today's date
+    compatibility_date = "2026-12-08"
+    compatibility_flags = [ "nodejs_compat" ]
+    
+    [observability]
+    enabled = true
+    
+    [[hyperdrive]]
+    binding = "HYPERDRIVE"
+    id = "<YOUR_HYPERDRIVE_ID>"
+    localConnectionString = "<ENTER_LOCAL_CONNECTION_STRING_FOR_LOCAL_DEVELOPMENT_HERE>"
 
 ### MySQL
+
+src/index.jsjs
     
     
-    import { createConnection } from 'mysql2/promise';
+    import { createConnection } from "mysql2/promise";
     
     export default {
-      async fetch(request, env, ctx): Promise<Response> {
-        // Create a new connection on each request. Hyperdrive maintains the
-        // underlying database connection pool, so creating a new client is fast.
-        const connection = await createConnection({
-    		 host: env.HYPERDRIVE.host,
-    		 user: env.HYPERDRIVE.user,
-    		 password: env.HYPERDRIVE.password,
-    		 database: env.HYPERDRIVE.database,
-    		 port: env.HYPERDRIVE.port,
+    	async fetch(request, env, ctx) {
+    		// Create a new connection on each request. Hyperdrive maintains the
+    		// underlying database connection pool, so creating a new connection is fast.
+    		const connection = await createConnection({
+    			host: env.HYPERDRIVE.host,
+    			user: env.HYPERDRIVE.user,
+    			password: env.HYPERDRIVE.password,
+    			database: env.HYPERDRIVE.database,
+    			port: env.HYPERDRIVE.port,
     
-         // This is needed to use mysql2 with Workers
-         // This configures mysql2 to use static parsing instead of eval() parsing (not available on Workers)
-         disableEval: true
-      });
+    			// Required to use mysql2 with Workers.
+    			// Configures mysql2 to use static parsing instead of eval() parsing.
+    			disableEval: true,
+    		});
     
-      const [results, fields] = await connection.query('SHOW tables;');
+    		const [results, fields] = await connection.query("SHOW tables;");
     
-      return new Response(JSON.stringify({ results, fields }), {
-        headers: {
-          'Content-Type': 'application/json',
-          'Access-Control-Allow-Origin': '\*',
-        },
-      });
-    }} satisfies ExportedHandler<{ HYPERDRIVE: Hyperdrive }>;
+    		return new Response(JSON.stringify({ results, fields }), {
+    			headers: {
+    				"Content-Type": "application/json",
+    				"Access-Control-Allow-Origin": "*",
+    			},
+    		});
+    	},
+    };
+
+src/index.tsts
     
     
-    	{
-    		"$schema": "node_modules/wrangler/config-schema.json",
-    		"name": "WORKER-NAME",
-    		"main": "src/index.ts",
-    		"upload_source_maps": true,
-    		"compatibility_date": "2025-02-04",
-    		"compatibility_flags": [
-    			"nodejs_compat"
-    		],
-    		"observability": {
-    			"enabled": true
-    		},
-    		"hyperdrive": [
-    			{
-    				"binding": "HYPERDRIVE",
-    				"id": "<YOUR_HYPERDRIVE_ID>",
-    				"localConnectionString": "<ENTER_LOCAL_CONNECTION_STRING_FOR_LOCAL_DEVELOPMENT_HERE>"
-    			}
-    		]
-    	}
+    import { createConnection } from "mysql2/promise";
+    
+    export default {
+    	async fetch(request, env, ctx): Promise<Response> {
+    		// Create a new connection on each request. Hyperdrive maintains the
+    		// underlying database connection pool, so creating a new connection is fast.
+    		const connection = await createConnection({
+    			host: env.HYPERDRIVE.host,
+    			user: env.HYPERDRIVE.user,
+    			password: env.HYPERDRIVE.password,
+    			database: env.HYPERDRIVE.database,
+    			port: env.HYPERDRIVE.port,
+    
+    			// Required to use mysql2 with Workers.
+    			// Configures mysql2 to use static parsing instead of eval() parsing.
+    			disableEval: true,
+    		});
+    
+    		const [results, fields] = await connection.query("SHOW tables;");
+    
+    		return new Response(JSON.stringify({ results, fields }), {
+    			headers: {
+    				"Content-Type": "application/json",
+    				"Access-Control-Allow-Origin": "*",
+    			},
+    		});
+    	},
+    } satisfies ExportedHandler<{ HYPERDRIVE: Hyperdrive }>;
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    worker: {
+    	name: "worker-name",
+    	entrypoint,
+    	// Set this to today's date
+    	compatibilityDate: "2026-12-08",
+    	observability: {
+    		enabled: true,
+    	},
+    	env: {
+    		HYPERDRIVE: bindings.hyperdrive({
+    			id: "<YOUR_HYPERDRIVE_ID>",
+    			dev: {
+    				connectionString: "<ENTER_LOCAL_CONNECTION_STRING_FOR_LOCAL_DEVELOPMENT_HERE>",
+    			},
+    		}),
+    	},
+    },
+    });
+
+Wrangler
+    
+    
+    {
+    	"$schema": "./node_modules/wrangler/config-schema.json",
+    	"name": "worker-name",
+    	"main": "src/index.ts",
+    	"upload_source_maps": true,
+    	// Set this to today's date
+    	"compatibility_date": "2026-12-08",
+    	"compatibility_flags": ["nodejs_compat"],
+    	"observability": {
+    		"enabled": true
+    	},
+    	"hyperdrive": [
+    		{
+    			"binding": "HYPERDRIVE",
+    			"id": "<YOUR_HYPERDRIVE_ID>",
+    			"localConnectionString": "<ENTER_LOCAL_CONNECTION_STRING_FOR_LOCAL_DEVELOPMENT_HERE>"
+    		}
+    	]
+    }
+    
+    
+    "$schema" = "./node_modules/wrangler/config-schema.json"
+    name = "worker-name"
+    main = "src/index.ts"
+    upload_source_maps = true
+    # Set this to today's date
+    compatibility_date = "2026-12-08"
+    compatibility_flags = [ "nodejs_compat" ]
+    
+    [observability]
+    enabled = true
+    
+    [[hyperdrive]]
+    binding = "HYPERDRIVE"
+    id = "<YOUR_HYPERDRIVE_ID>"
+    localConnectionString = "<ENTER_LOCAL_CONNECTION_STRING_FOR_LOCAL_DEVELOPMENT_HERE>"
 
 [Get started](https://developers.cloudflare.com/hyperdrive/get-started/)
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/
 title: Identity providers \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-11T09:01:00.148883+00:00
+fetched_at: 2026-12-08T12:58:19.301773+00:00
 ---
 
 # Identity providers · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-11T09:01:00.148883+00:00
 
 # Identity providers
 
-Last updated Nov 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSet up IdPs in Cloudflare OneTest IdPs in Cloudflare One Your provider is connected Your provider is not connectedUse The API
 
@@ -51,6 +51,35 @@ If you do not see your identity provider listed, these providers can typically s
 Each identity provider will have different required fields for you to fill in. Step-by-step instructions are shown in the dashboard side panel. Alternatively, refer to the [IdP-specific documentation](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/).
 
   5. Once you have filled in the necessary fields, select **Save**.
+
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Write** permission.
+
+  1. Create a JSON file with the identity provider's `name`, `type`, and `config`. Each identity provider type has different required `config` fields, which you obtain from your identity provider. For example, to add a Microsoft Entra ID integration:
+
+idp.jsonjson
+         
+         {
+         	"name": "Entra ID example",
+         	"type": "azureAD",
+         	"config": {
+         		"client_id": "<CLIENT_ID>",
+         		"client_secret": "<CLIENT_SECRET>",
+         		"directory_id": "<DIRECTORY_ID>",
+         		"support_groups": true
+         	}
+         }
+
+For the `type` and `config` fields of each identity provider, refer to the [IdP-specific documentation](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/).
+
+  2. Add the identity provider with [`cf zero-trust identity-providers create`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-create):
+         
+         cf zero-trust identity-providers create --body @idp.json
+         rm idp.json
+
+  3. Note the `id` in the output. You need it to update the identity provider or to allow it in an Access application.
 
 
 
@@ -103,6 +132,8 @@ If your provider is not connected, another window will open in your browser. Alo
 ## Use The API
 
 We recommend that you use our dashboard to configure your identity providers. However, if you would like to use the [Cloudflare API ↗︎](https://api.cloudflare.com/), each of the identity provider topics covered here include an example API configuration snippet as well.
+
+You can also add and configure identity providers with the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/). To manage identity providers from a terminal, a script, or a coding agent, refer to [Identity provider CLI commands](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/).
 
 [PreviousZoom](https://developers.cloudflare.com/cloudflare-one/integrations/cloud-and-saas/zoom/)[NextCloudflare as identity provider](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cloudflare/)
 

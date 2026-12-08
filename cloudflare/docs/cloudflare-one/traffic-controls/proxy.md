@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/proxy/
 title: Proxy \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:37.491507+00:00
+fetched_at: 2026-12-08T12:58:07.706547+00:00
 ---
 
 # Proxy · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-05T10:23:37.491507+00:00
 
 # Proxy
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewProxy algorithmSupported protocols TCP UDP ICMP (Internet Control Message Protocol)Turn on the Gateway proxy
 
@@ -136,6 +136,27 @@ The Gateway proxy toggle only applies to traffic from Cloudflare One Client devi
   4. (Optional) Depending on your use case, you can select **UDP** and/or **ICMP**.
 
 
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+Turn on the TCP proxy, and optionally the UDP proxy, with [`cf zero-trust devices settings update`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cli-commands/#cf-zero-trust-devices-settings-update):
+    
+    
+    cf zero-trust devices settings update \
+      --gateway-proxy-enabled true \
+      --gateway-udp-proxy-enabled true
+
+  * `--gateway-proxy-enabled`: The **TCP** option.
+  * `--gateway-udp-proxy-enabled`: The **UDP** option.
+
+
+
+To review the current values, run `cf zero-trust devices settings get`.
+
+To turn on the ICMP proxy, run:
+    
+    
+    cf zero-trust connectivity-settings edit --icmp-proxy-enabled true
 
 [PreviousOrder of enforcement](https://developers.cloudflare.com/cloudflare-one/traffic-controls/order-of-enforcement/)[NextGateway policy expressions](https://developers.cloudflare.com/cloudflare-one/traffic-controls/expression-syntax/)
 

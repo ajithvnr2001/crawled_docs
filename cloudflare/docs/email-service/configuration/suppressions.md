@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/configuration/suppressions/
 title: Manage suppressions \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T00:04:58.156618+00:00
+fetched_at: 2026-12-08T12:58:27.330494+00:00
 ---
 
 # Manage suppressions · Cloudflare Email Service docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-03T00:04:58.156618+00:00
 
 # Manage suppressions
 
-Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewView suppressionsAdd a suppressionImport suppressionsRemove a suppressionUse the API Add a suppression for one sending domain List suppressions by scope Change the scope of an entryLimits
 
@@ -73,7 +73,7 @@ Deleting an entry permits future delivery attempts. Verify that the recipient sh
 
 ## Use the API
 
-The [account Email Sending suppression management REST API](https://developers.cloudflare.com/api/resources/email_sending/subresources/suppressions/) supports listing, adding, importing, updating, and deleting entries. Requests require an [API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) with the **Email Sending: Edit** permission.
+The [account Email Sending suppression management REST API](https://developers.cloudflare.com/api/resources/email_sending/subresources/suppressions/) supports listing, adding, importing, updating, and deleting entries. Create an [API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) with **Email Sending: Read** (or **Email Sending: Edit**) for `GET` requests, and **Email Sending: Edit** for `POST`, `PATCH`, and `DELETE` requests.
 
 API clients must use `read_only` to determine whether an entry is mutable. Do not infer mutability from the `reason` value.
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/d1/tutorials/build-an-api-to-access-d1/
 title: Build an API to access D1 using a proxy Worker \u00b7 Cloudflare D1 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:40.634169+00:00
+fetched_at: 2026-12-08T12:57:57.599403+00:00
 ---
 
 # Build an API to access D1 using a proxy Worker · Cloudflare D1 docs
@@ -12,13 +12,13 @@ fetched_at: 2026-10-13T08:48:40.634169+00:00
   1. [Home](https://developers.cloudflare.com/)
   2. /[D1](https://developers.cloudflare.com/d1/)
   3. /[Tutorials](https://developers.cloudflare.com/d1/tutorials/)
-  4. /Build An Api To Access D1
+  4. /Build an API to access D1 using a proxy Worker
 
 
 
 # Build an API to access D1 using a proxy Worker
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Create a new project2\. Install Hono3\. Add an API_KEY4\. Initialize the application5\. Add API endpoints6\. Create a database7\. Add a binding8\. Create a table9\. Query the database10\. Test the API11\. Deploy the APISummaryNext steps
 
@@ -46,11 +46,28 @@ Node.js version manager
 
 Use [Vite+ (`vp env`) ↗︎](https://viteplus.dev/guide/env) to install and manage Node.js versions.
 
-For supported Node.js versions, refer to the [Wrangler system requirements](https://developers.cloudflare.com/workers/wrangler/install-and-update/#install-wrangler).
+For supported Node.js versions, refer to the [Cloudflare CLI (`cf`) requirements](https://developers.cloudflare.com/cf/get-started/#requirements) or [Wrangler system requirements](https://developers.cloudflare.com/workers/wrangler/install-and-update/#install-wrangler).
 
 ## 1\. Create a new project
 
 Create a new Worker to create and deploy your API.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+  1. Create a Worker named `d1-http` by running:
+         
+         cf init d1-http
+
+  2. Change into your new project directory to start developing:
+         
+         cd d1-http
+
+
+
+
+Wrangler
 
   1. Create a Worker named `d1-http` by running:
 
@@ -99,6 +116,45 @@ npmyarnpnpmbun
 ## 3\. Add an API_KEY
 
 You need an API key to make authenticated calls to the API. To ensure that the API key is secure, add it as a [secret](https://developers.cloudflare.com/workers/configuration/secrets).
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+  1. For local development, create a `.dev.vars` file in the root directory of `d1-http`.
+
+  2. Add your API key in the file as follows:
+
+.dev.varsbash
+         
+         API_KEY="YOUR_API_KEY"
+
+Replace `YOUR_API_KEY` with a valid string value. You can also generate this value with:
+         
+         openssl rand -base64 32
+
+  3. Declare the `API_KEY` secret in `cloudflare.config.ts` using `bindings.secret()` so `cf dev` exposes the value from `.dev.vars` on `env.API_KEY`:
+
+cloudflare.config.tsts
+         
+         import { bindings, defineConfig } from "cf/config";
+         import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+         
+         export default defineConfig({
+         	worker: {
+         		name: "d1-http",
+         		entrypoint,
+         		compatibilityDate: "<COMPATIBILITY_DATE>",
+         		env: {
+         			API_KEY: bindings.secret(),
+         		},
+         	},
+         });
+
+
+
+
+Wrangler
 
   1. For local development, create a `.dev.vars` file in the root directory of `d1-http`.
 
@@ -191,7 +247,15 @@ npmyarnpnpm
 
   3. To test the API locally, open a second terminal.
 
-  4. In the second terminal, execute the below cURL command. Replace `YOUR_API_KEY` with the value you set in the `.dev.vars` file.
+  4. In the second terminal, run the following cURL command. Replace `YOUR_API_KEY` with the value you set in the `.dev.vars` file.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         curl -H "Authorization: Bearer YOUR_API_KEY" "http://localhost:5173/api/all" --data '{}'
+
+Wrangler
          
          curl -H "Authorization: Bearer YOUR_API_KEY" "http://localhost:8787/api/all" --data '{}'
 
@@ -199,7 +263,7 @@ You should get the following output:
          
          /api/all endpoint
 
-  5. Stop the local server from running by pressing `x` in the first terminal.
+  5. Stop the local server from running in the first terminal (`Ctrl+C`, or `x` in Wrangler).
 
 
 
@@ -208,7 +272,22 @@ The Hono application is now set up. You can test the other endpoints and add mor
 
 ## 6\. Create a database
 
-If you do not have a D1 database already, you can create a new database with `wrangler d1 create`.
+If you do not have a D1 database already, create a new database from your terminal.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+  1. In your terminal, run:
+         
+         cf d1 create --name d1-http-example
+
+
+
+
+Make a note of the `uuid` returned in the JSON output. You will use it to bind and query this database in the following steps.
+
+Wrangler
 
   1. In your terminal, run:
          
@@ -231,7 +310,40 @@ Make a note of the displayed `database_name` and `database_id`. You will use thi
 
 ## 7\. Add a binding
 
-  1. From your `d1-http` folder, open the Wrangler file, Wrangler's configuration file.
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+  1. Open `cloudflare.config.ts` in your `d1-http` folder.
+
+  2. Add the `DB` binding using `bindings.d1()` alongside your `API_KEY` secret:
+
+cloudflare.config.tsts
+         
+         import { bindings, defineConfig } from "cf/config";
+         import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+         
+         export default defineConfig({
+         	worker: {
+         		name: "d1-http",
+         		entrypoint,
+         		compatibilityDate: "<COMPATIBILITY_DATE>",
+         		env: {
+         			DB: bindings.d1({
+         				id: "<DATABASE_ID>",
+         				name: "d1-http-example",
+         			}),
+         			API_KEY: bindings.secret(),
+         		},
+         	},
+         });
+
+
+
+
+Wrangler
+
+  1. From your `d1-http` folder, open the Wrangler configuration file.
 
   2. Add the following binding in the file. Make sure that the `database_name` and the `database_id` are correct.
          
@@ -250,15 +362,16 @@ Make a note of the displayed `database_name` and `database_id`. You will use thi
          database_name = "d1-http-example"
          database_id = "1234567890"
 
-  3. In your `src/index.ts` file, update the `Bindings` type by adding `DB: D1Database`.
-         
-         type Bindings = {
-         	DB: D1Database;
-         	API_KEY: string;
-         };
 
 
 
+Next, in your `src/index.ts` file, update the `Bindings` type by adding `DB: D1Database`:
+    
+    
+    type Bindings = {
+    	DB: D1Database;
+    	API_KEY: string;
+    };
 
 You can now access the database in the Hono application.
 
@@ -268,9 +381,9 @@ To create a table in your newly created database:
 
   1. Create a new folder called `schemas` inside your `d1-http` folder.
 
-  2. Create a new file called `schema.sql`, and paste the following SQL statement into the file.
+  2. Create a new file called `schema.sql`, and paste the following SQL statement into the file:
 
-schema.sqlsql
+schemas/schema.sqlsql
          
          DROP TABLE IF EXISTS posts;
          CREATE TABLE IF NOT EXISTS posts (
@@ -282,20 +395,26 @@ schema.sqlsql
          );
          INSERT INTO posts (author, title, body, post_slug) VALUES ('Harshil', 'D1 HTTP API', 'Learn to create an API to query your D1 database.','d1-http-api');
 
-The code drops any table named `posts` if it exists, then creates a new table `posts` with the field `id`, `author`, `title`, `body`, and `post_slug`. It then uses an INSERT statement to populate the table.
+The code drops any table named `posts` if it exists, then creates a new table `posts` with the fields `id`, `author`, `title`, `body`, and `post_slug`. It then uses an `INSERT` statement to populate the table.
 
-  3. In your terminal, execute the following command to create this table:
+  3. Execute the schema against your local development database:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf d1 raw <DATABASE_ID> --sql @schemas/schema.sql --local
+
+Upon successful execution, a new table is added to your local database (`cf d1` targets remote by default, so pass `--local` with `cf d1 raw` for local development state). To connect local development to your remote database instead, set `dev: { remote: true }` on `bindings.d1()`. For more information, refer to [Remote bindings](https://developers.cloudflare.com/workers/local-development/#remote-bindings).
+
+Wrangler
          
          npx wrangler d1 execute d1-http-example --file=./schemas/schema.sql
 
+Upon successful execution, a new table is added to your local database. To connect local development to your remote database instead, set `"remote": true` on the D1 binding. For more information, refer to [Remote bindings](https://developers.cloudflare.com/workers/local-development/#remote-bindings).
 
 
 
-Upon successful execution, a new table will be added to your database.
-
-Note
-
-The table will be created in the local instance of the database. If you want to add this table to your production database set `"remote" : true` in the D1 binding configuration. Refer to the [remote bindings documentation](https://developers.cloudflare.com/workers/local-development/#remote-bindings) for more information.
 
 ## 9\. Query the database
 
@@ -396,6 +515,24 @@ npmyarnpnpm
 
   2. In a new terminal window, execute the following cURL commands. Make sure to replace `YOUR_API_KEY` with the correct value.
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+/api/allsh
+         
+         curl -H "Authorization: Bearer YOUR_API_KEY" "http://localhost:5173/api/all" --data '{"query": "SELECT title FROM posts WHERE id=?", "params":1}'
+
+/api/batchsh
+         
+         curl -H "Authorization: Bearer YOUR_API_KEY" "http://localhost:5173/api/batch" --data '{"batch": [ {"query": "SELECT title FROM posts WHERE id=?", "params":1},{"query": "SELECT id FROM posts"}]}'
+
+/api/execsh
+         
+         curl -H "Authorization: Bearer YOUR_API_KEY" "http://localhost:5173/api/exec" --data '{"query": "INSERT INTO posts (author, title, body, post_slug) VALUES ('\''Harshil'\'', '\''D1 HTTP API'\'', '\''Learn to create an API to query your D1 database.'\'','\''d1-http-api'\'')" }'
+
+Wrangler
+
 /api/allsh
          
          curl -H "Authorization: Bearer YOUR_API_KEY" "http://localhost:8787/api/all" --data '{"query": "SELECT title FROM posts WHERE id=?", "params":1}'
@@ -406,7 +543,7 @@ npmyarnpnpm
 
 /api/execsh
          
-         curl -H "Authorization: Bearer YOUR_API_KEY" "localhost:8787/api/exec" --data '{"query": "INSERT INTO posts (author, title, body, post_slug) VALUES ('\''Harshil'\'', '\''D1 HTTP API'\'', '\''Learn to create an API to query your D1 database.'\'','\''d1-http-api'\'')" }'
+         curl -H "Authorization: Bearer YOUR_API_KEY" "http://localhost:8787/api/exec" --data '{"query": "INSERT INTO posts (author, title, body, post_slug) VALUES ('\''Harshil'\'', '\''D1 HTTP API'\'', '\''Learn to create an API to query your D1 database.'\'','\''d1-http-api'\'')" }'
 
 
 
@@ -415,7 +552,40 @@ If everything is implemented correctly, the above commands should result success
 
 ## 11\. Deploy the API
 
-Now that everything is working as expected, the last step is to deploy it to the Cloudflare network. You will use Wrangler to deploy the API.
+Now that everything is working as expected, deploy the API to the Cloudflare network.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+  1. Add the table to your remote (production) database (without `--local`, `cf d1 query` targets your remote database by default):
+         
+         cf d1 query <DATABASE_ID> --sql @schemas/schema.sql
+
+You should now be able to view the table in the [Cloudflare dashboard > **Storage & Databases** > **D1** ↗︎](https://dash.cloudflare.com/?to=/:account/workers/d1/).
+
+  2. Deploy your Worker to Cloudflare:
+         
+         cf deploy
+
+Make a note of the deployed Worker URL (`DEPLOYED_APP_LINK`).
+
+  3. Generate a new API key to use in production:
+         
+         openssl rand -base64 32
+
+  4. Upload the secret to your deployed Worker with `cf workers secrets update`:
+         
+         cf workers secrets update API_KEY --worker d1-http --type secret_text --text "<YOUR_API_KEY>"
+
+  5. Test the deployed API with `curl`, using your production `YOUR_API_KEY` and `DEPLOYED_APP_LINK`:
+         
+         curl -H "Authorization: Bearer YOUR_API_KEY" "https://DEPLOYED_APP_LINK/api/exec" --data '{"query": "SELECT 1"}'
+
+
+
+
+Wrangler
 
   1. To use the API in production instead of using it locally, you need to add the table to your remote (production) database. To add the table to your production database, run the following command:
          
@@ -447,7 +617,7 @@ Upon successful deployment, you will get the link of the deployed app in the ter
          
          [YOUR_API_KEY]
 
-  4. Execute the `wrangler secret put` command to add an API to the deployed project.
+  4. Execute the `wrangler secret put` command to add an API key to the deployed project.
          
          npx wrangler secret put API_KEY
          

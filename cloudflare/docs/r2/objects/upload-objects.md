@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/r2/objects/upload-objects/
 title: Upload objects \u00b7 Cloudflare R2 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:47.313863+00:00
+fetched_at: 2026-12-08T12:58:03.079318+00:00
 ---
 
 # Upload objects · Cloudflare R2 docs
@@ -18,9 +18,9 @@ fetched_at: 2026-12-01T18:53:47.313863+00:00
 
 # Upload objects
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewChoose an upload methodUpload via dashboard Create a folderUpload via Workers API Single upload Multipart upload Presigned URLs (Workers)Upload via S3 API Single upload Multipart upload Presigned URLs (S3 API)Upload via CLI Rclone WranglerMultipart upload details Part size limits Incomplete upload lifecycles ETagsRelated resources
+OverviewChoose an upload methodUpload via dashboard Create a folderUpload via Workers API Single upload Multipart upload Presigned URLs (Workers)Upload via S3 API Single upload Multipart upload Presigned URLs (S3 API)Upload via CLI Rclone CLIMultipart upload details Part size limits Incomplete upload lifecycles ETagsRelated resources
 
 There are several ways to upload objects to R2. Which approach you choose depends on the size of your objects and your performance requirements.
 
@@ -895,7 +895,24 @@ Verify the upload with `rclone ls`:
 
 For more information, refer to our [rclone example](https://developers.cloudflare.com/r2/examples/rclone/).
 
-### Wrangler
+### CLI
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Note
+
+`cf r2 objects put` uploads one object at a time through the Cloudflare REST API. For large files or bulk uploads, use [rclone](https://developers.cloudflare.com/r2/examples/rclone/) or another [S3-compatible](https://developers.cloudflare.com/r2/api/s3/) tool.
+
+Use the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) to upload objects with [`cf r2 objects put`](https://developers.cloudflare.com/r2/reference/cli-commands/#cf-r2-objects-put):
+    
+    
+    cf r2 objects put image.png --bucket-name test-bucket --file image.png --content-type image/png
+
+Set the MIME type with `--content-type` when the serving application relies on stored MIME metadata. You can also override the bucket's default storage class with `--cf-r2-storage-class`. Commands operate on your remote bucket by default. Pass `--local` to upload to local development storage instead.
+
+Wrangler
 
 Note
 
@@ -906,7 +923,7 @@ Use [Wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-up
     
     wrangler r2 object put test-bucket/image.png --file=image.png --content-type=image/png --remote
 
-Set `Content-Type` explicitly when the serving application relies on stored MIME metadata. You can also set `Content-Disposition`, `Cache-Control`, and other HTTP metadata through optional flags. When serving the object from a Worker, use [`writeHttpMetadata()`](https://developers.cloudflare.com/r2/api/workers/workers-api-reference/#r2object-definition) to copy stored HTTP metadata to the response. For directories, use the rclone bulk upload example.
+Set `Content-Type` explicitly when the serving application relies on stored MIME metadata. You can also set `Content-Disposition`, `Cache-Control`, and other HTTP metadata through optional flags. When serving the object from a Worker, use [`writeHttpMetadata()`](https://developers.cloudflare.com/r2/api/workers/workers-api-reference/#r2object-definition) to copy stored HTTP metadata to the response. For directories, use the rclone bulk upload example. Wrangler v4 operates on local development storage by default. Pass `--remote` to upload to your remote bucket.
 
 ## Multipart upload details
 

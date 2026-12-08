@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/configuration/mta-sts/
 title: Configure MTA-STS \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T00:04:58.395214+00:00
+fetched_at: 2026-12-08T12:58:27.559100+00:00
 ---
 
 # Configure MTA-STS · Cloudflare Email Service docs
@@ -18,9 +18,9 @@ fetched_at: 2026-12-03T00:04:58.395214+00:00
 
 # Configure MTA-STS
 
-Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewAdd the _mta-sts DNS recordServe the policy fileStart in testing modeNext steps
+OverviewAdd the _mta-sts DNS recordServe the policy fileStart in testing modeChange MX providers with MTA-STS enabledNext steps
 
 MTA Strict Transport Security ([MTA-STS ↗︎](https://datatracker.ietf.org/doc/html/rfc8461)) was introduced by email service providers including Microsoft, Google, and Yahoo as a solution to protect against downgrade and on-path attacks in SMTP sessions, as well as solving the lack of security-first communication standards in email.
 
@@ -28,7 +28,7 @@ Suppose that `example.com` is your domain and uses Email Service. The Cloudflare
 
 Test before enforcing
 
-A misconfigured policy in `enforce` mode causes legitimate inbound mail to be rejected. When rolling out MTA-STS on an existing domain, follow Start in testing mode and monitor [TLS-RPT ↗︎](https://datatracker.ietf.org/doc/html/rfc8460) reports before switching to `mode: enforce`.
+A misconfigured policy in `enforce` mode causes legitimate inbound mail to be rejected. When rolling out MTA-STS on an existing domain, follow Start in testing mode to configure and monitor [TLS-RPT ↗︎](https://datatracker.ietf.org/doc/html/rfc8460) reports before switching to `mode: enforce`.
 
 ## Add the `_mta-sts` DNS record
 
@@ -132,14 +132,21 @@ For an existing domain, serve your own policy file with `mode: testing` and publ
 
 Replace `20260115T000000` with your own alphanumeric timestamp.
 
-  3. Verify the policy file and DNS record:
+  3. In **DNS** > **Records** , create (or verify an existing) `TXT` record named `_smtp._tls` so sending mail servers know where to send [TLS-RPT ↗︎](https://datatracker.ietf.org/doc/html/rfc8460) reports:
+         
+         v=TLSRPTv1; rua=mailto:tlsrpt@example.com
+
+You can also specify an HTTPS collector URI (for example, `rua=https://tlsrpt.example.com/v1/report`). The `rua` destination must be able to receive JSON or gzip-compressed TLS-RPT reports. Without a published `_smtp._tls` record and a working reporting endpoint, sending mail servers will not send reports.
+
+  4. Verify the policy file and DNS records:
          
          dig TXT _mta-sts.example.com +short
+         dig TXT _smtp._tls.example.com +short
          curl https://mta-sts.example.com/.well-known/mta-sts.txt
 
-  4. Monitor [TLS-RPT ↗︎](https://datatracker.ietf.org/doc/html/rfc8460) reports for a few weeks to confirm that inbound mail delivers over TLS without errors.
+  5. Monitor TLS-RPT reports for a few weeks to confirm that inbound mail delivers over TLS without errors.
 
-  5. Transition to `mode: enforce` using one of these options:
+  6. Transition to `mode: enforce` using one of these options:
 
      * **Switch to the Cloudflare-managed policy** : Replace your testing Worker with the `mta-sts-proxy` Worker from Serve the policy file, then replace your `_mta-sts` `TXT` record with an unproxied `CNAME` pointing to `_mta-sts.mx.cloudflare.net`. Ensure the new `id` differs from your testing `id` so senders fetch the updated policy per [RFC 8461 ↗︎](https://datatracker.ietf.org/doc/html/rfc8461#section-3.1).
      * **Keep your custom Worker** : Change `mode: testing` to `mode: enforce` in your Worker, then update the `id=` value in your `_mta-sts` `TXT` record to a new value so sending servers refresh the cached policy per [RFC 8461 ↗︎](https://datatracker.ietf.org/doc/html/rfc8461#section-3.1).
@@ -147,6 +154,22 @@ Replace `20260115T000000` with your own alphanumeric timestamp.
 
 
 Email Service also supports MTA-STS upstream, which greatly improves security when forwarding your emails to service providers like Gmail, Microsoft, and others.
+
+## Change MX providers with MTA-STS enabled
+
+When a domain enforces MTA-STS (`mode: enforce`), sending mail servers defer or reject mail if the domain's `MX` records point to hostnames that do not match the cached policy's `mx:` patterns. Before migrating to or from Email Routing, transition your MTA-STS policy first:
+
+Cloudflare-managed policy
+
+If your domain uses Cloudflare's shared `mta-sts-proxy` Worker and `_mta-sts` `CNAME`, replace them with a custom policy Worker (as shown in Start in testing mode) and a `_mta-sts` `TXT` record during the transition. The shared policy only authorizes `*.mx.cloudflare.net` and always serves `mode: enforce`.
+
+  1. Update your policy file at `https://mta-sts.example.com/.well-known/mta-sts.txt` to authorize both the current and new providers' `MX` host patterns (for example, adding `mx: *.mx.cloudflare.net` alongside your existing `mx:` entries), or temporarily switch `mode: enforce` to `mode: testing`.
+  2. Update the `id=` value in your `_mta-sts` `TXT` record to a new alphanumeric timestamp so sending mail servers detect the change and fetch the updated policy.
+  3. Wait at least the previous policy's `max_age` (for example, 86400 seconds, or 24 hours) so cached copies of the old policy expire across sending mail servers.
+  4. Complete the `MX` record cutover (refer to [Domain configuration](https://developers.cloudflare.com/email-service/configuration/domains/#domain-management)).
+  5. After mail is flowing through the new provider and old `MX` records have expired from DNS caches, narrow the policy's `mx:` entries to the new provider's hosts, restore `mode: enforce` (if you switched to `mode: testing`), and update the `_mta-sts` `TXT` record's `id=` value again. If you migrated to Email Routing, you can switch back to the Cloudflare-managed `mta-sts-proxy` Worker and `_mta-sts` `CNAME`.
+
+
 
 ## Next steps
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/dynamic-workers/usage/dynamic-workflows/
 title: Dynamic Workflows \u00b7 Cloudflare Dynamic Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:31.647672+00:00
+fetched_at: 2026-12-08T12:57:48.110846+00:00
 ---
 
 # Dynamic Workflows · Cloudflare Dynamic Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-13T08:48:31.647672+00:00
 
 # Dynamic Workflows
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewUnderstand the modelInstall the libraryConfigure your Worker LoaderCreate the Worker LoaderWrite the Dynamic WorkerTrigger a dynamic workflowCheck workflow statusRelated resources
 
@@ -90,6 +90,41 @@ Your Worker Loader needs two [bindings](https://developers.cloudflare.com/worker
   * A **Workflow binding** (`WORKFLOWS`) that points to the `DynamicWorkflow` class. This is the entrypoint the Workflows engine uses to route each instance to the correct Dynamic Worker.
 
 
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig, exports } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    	worker: {
+    		name: "my-worker-loader",
+    		entrypoint,
+    		compatibilityDate: "<COMPATIBILITY_DATE>",
+    		env: {
+    			LOADER: bindings.workerLoader(),
+    			WORKFLOWS: bindings.workflow({
+    				name: "dynamic-workflow",
+    				worker: "my-worker-loader",
+    				exportName: "DynamicWorkflow",
+    			}),
+    		},
+    		exports: {
+    			DynamicWorkflow: exports.workflow({
+    				name: "dynamic-workflow",
+    			}),
+    		},
+    	},
+    });
+
+Declare `DynamicWorkflow` under `worker.exports` and keep the `WORKFLOWS` binding in `worker.env`, because `@cloudflare/dynamic-workflows` looks up `this.env.WORKFLOWS` internally.
+
+Wrangler
     
     
     {
@@ -98,7 +133,7 @@ Your Worker Loader needs two [bindings](https://developers.cloudflare.com/worker
       "main": "src/index.ts",
       "upload_source_maps": true,
       // Set this to today's date
-      "compatibility_date": "2026-10-13",
+      "compatibility_date": "2026-12-08",
       "worker_loaders": [
         {
           "binding": "LOADER"
@@ -118,7 +153,7 @@ Your Worker Loader needs two [bindings](https://developers.cloudflare.com/worker
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-10-13"
+    compatibility_date = "2026-12-08"
     
     [[worker_loaders]]
     binding = "LOADER"
@@ -142,6 +177,8 @@ The Worker Loader is where you connect Dynamic Workers to the Workflows engine. 
 Note
 
 You must re-export `DynamicWorkflowBinding` from your Worker Loader. The Cloudflare runtime needs this export to build the wrapped binding that Dynamic Workers use. If you forget this line, you will get a runtime error when a Dynamic Worker tries to create a Workflow instance.
+
+src/index.jsjs
     
     
     import {
@@ -165,7 +202,7 @@ You must re-export `DynamicWorkflowBinding` from your Worker Loader. The Cloudfl
     	}));
     }
     
-    // The entrypoint name must match `class_name` in the workflows binding of your Wrangler config file.
+    // The export name must match the Workflow export in your Worker configuration.
     export const DynamicWorkflow = createDynamicWorkflowEntrypoint(
     	async ({ env, metadata }) => {
     		const stub = loadTenant(env, metadata.tenantId);
@@ -179,6 +216,8 @@ You must re-export `DynamicWorkflowBinding` from your Worker Loader. The Cloudfl
     		return loadTenant(env, tenantId).getEntrypoint().fetch(request);
     	},
     };
+
+src/index.tsts
     
     
     import {
@@ -208,7 +247,7 @@ You must re-export `DynamicWorkflowBinding` from your Worker Loader. The Cloudfl
     	}));
     }
     
-    // The entrypoint name must match `class_name` in the workflows binding of your Wrangler config file.
+    // The export name must match the Workflow export in your Worker configuration.
     export const DynamicWorkflow = createDynamicWorkflowEntrypoint<Env>(
     	async ({ env, metadata }) => {
     		const stub = loadTenant(env, metadata.tenantId as string);
@@ -283,7 +322,7 @@ Normal Workflows behavior still applies. Workflow IDs, `.status()`, `.pause()`, 
 
 ## Trigger a dynamic workflow
 
-Send a `POST` request to the Worker Loader with a tenant ID header and a JSON payload. The Worker Loader loads the matching Dynamic Worker, which calls `env.WORKFLOWS.create()` and returns the new instance ID.
+Send a `POST` request to the Worker Loader with a tenant ID header and a JSON payload. The Worker Loader loads the matching Dynamic Worker, which calls `env.WORKFLOWS.create()` and returns the new instance ID. Replace `http://localhost:8787` with the URL printed by your local dev server if it listens on a different port.
     
     
     curl -X POST http://localhost:8787/ \

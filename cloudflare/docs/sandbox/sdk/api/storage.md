@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/sdk/api/storage/
 title: Storage (Sandbox SDK 0.x) \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:15:22.213127+00:00
+fetched_at: 2026-12-08T12:57:52.838346+00:00
 ---
 
 # Storage (Sandbox SDK 0.x) · Cloudflare Sandboxes docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:15:22.213127+00:00
 
 # Storage
 
-Last updated Sep 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/sandbox/sdk/api/storage/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewMethods mountBucket() BucketProviderRelated resources
 
@@ -72,7 +72,7 @@ Mount an S3-compatible bucket to a local path in the sandbox.
     	},
     });
     
-    // Mount an R2 bucket during local development with wrangler dev
+    // Mount an R2 bucket during local development (cf dev or wrangler dev)
     await sandbox.mountBucket("MY_BUCKET", "/local-data", {
     	localBucket: true,
     });
@@ -100,7 +100,7 @@ Mount an S3-compatible bucket to a local path in the sandbox.
       }
     });
     
-    // Mount an R2 bucket during local development with wrangler dev
+    // Mount an R2 bucket during local development (cf dev or wrangler dev)
     await sandbox.mountBucket('MY_BUCKET', '/local-data', {
       localBucket: true
     });
@@ -204,7 +204,7 @@ Mounted buckets are automatically unmounted when the container is destroyed.
 
     * Uses credential-less egress interception for R2
     * Supports `prefix`, `readOnly`, and `s3fsOptions`
-  * **Local R2 binding mount** \- Set `localBucket: true` during `wrangler dev`
+  * **Local R2 binding mount** \- Set `localBucket: true` during local development (`cf dev` or `wrangler dev`)
 
     * Uses the Worker R2 binding directly through local synchronization
     * Supports `prefix` and `readOnly`
@@ -223,7 +223,7 @@ Mounted buckets are automatically unmounted when the container is destroyed.
     * R2: `'https://YOUR_ACCOUNT_ID.r2.cloudflarestorage.com'`
     * S3: `'https://s3.amazonaws.com'`
     * GCS: `'https://storage.googleapis.com'`
-  * `localBucket` (local development mode only) - Mount an R2 bucket using the Worker's R2 binding during local development with `wrangler dev`
+  * `localBucket` (local development mode only) - Mount an R2 bucket using the Worker's R2 binding during local development (`cf dev` or `wrangler dev`)
 
     * When `true`, the SDK syncs the R2 binding directly instead of using an S3 endpoint
   * `provider` (remote endpoint mode only) - Storage provider hint

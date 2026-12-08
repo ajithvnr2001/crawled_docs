@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/hyperdrive/examples/connect-to-postgres/postgres-drivers-and-libraries/drizzle-orm/
 title: Drizzle ORM \u00b7 Cloudflare Hyperdrive docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:11:32.409190+00:00
+fetched_at: 2026-12-08T12:57:46.808602+00:00
 ---
 
 # Drizzle ORM · Cloudflare Hyperdrive docs
@@ -22,9 +22,9 @@ Examples[Connect to PostgreSQL](https://developers.cloudflare.com/hyperdrive/exa
 
 # Drizzle ORM
 
-Last updated Oct 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/hyperdrive/examples/connect-to-postgres/postgres-drivers-and-libraries/drizzle-orm/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewPrerequisites1\. Install Drizzle2\. Configure Drizzle 2.1. Define a schema 2.2. Connect Drizzle ORM to the database with Hyperdrive 2.3. Configure Drizzle-Kit for migrations (optional)3\. Deploy your WorkerNext steps
+OverviewPrerequisites1\. Install Drizzle2\. Configure Drizzle 2.1. Define a schema 2.2. Connect Drizzle ORM to the database with Hyperdrive3\. Deploy your WorkerNext steps
 
 [Drizzle ORM ↗︎](https://orm.drizzle.team/) is a lightweight TypeScript ORM with a focus on type safety. This example demonstrates how to use Drizzle ORM with PostgreSQL via Cloudflare Hyperdrive in a Workers application.
 
@@ -44,7 +44,34 @@ Install the Drizzle ORM and its dependencies such as the [node-postgres ↗︎](
     npm i drizzle-orm pg dotenv
     npm i -D drizzle-kit tsx @types/pg @types/node
 
-Add the required Node.js compatibility flags and Hyperdrive binding to your `wrangler.jsonc` file:
+Add the required Node.js compatibility flag and Hyperdrive binding to your Worker configuration file:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    worker: {
+    	name: "hyperdrive-example",
+    	entrypoint,
+    	// Dates on or after 2026-08-04 enable nodejs_compat by default
+    	// Set this to today's date
+    	compatibilityDate: "2026-12-08",
+    	env: {
+    		HYPERDRIVE: bindings.hyperdrive({
+    			id: "<YOUR_HYPERDRIVE_ID>",
+    		}),
+    	},
+    },
+    });
+
+Wrangler
     
     
     {
@@ -53,11 +80,11 @@ Add the required Node.js compatibility flags and Hyperdrive binding to your `wra
     		"nodejs_compat"
     	],
     	// Set this to today's date
-    	"compatibility_date": "2026-10-08",
+    	"compatibility_date": "2026-12-08",
     	"hyperdrive": [
     		{
     			"binding": "HYPERDRIVE",
-    			"id": "<your-hyperdrive-id-here>"
+    			"id": "<YOUR_HYPERDRIVE_ID>"
     		}
     	]
     }
@@ -65,11 +92,11 @@ Add the required Node.js compatibility flags and Hyperdrive binding to your `wra
     
     compatibility_flags = [ "nodejs_compat" ]
     # Set this to today's date
-    compatibility_date = "2026-10-08"
+    compatibility_date = "2026-12-08"
     
     [[hyperdrive]]
     binding = "HYPERDRIVE"
-    id = "<your-hyperdrive-id-here>"
+    id = "<YOUR_HYPERDRIVE_ID>"
 
 ## 2\. Configure Drizzle
 
@@ -102,12 +129,38 @@ src/db/schema.tsts
 
 Use your Hyperdrive configuration for your database when using the Drizzle ORM.
 
-Populate your `index.ts` file as shown below.
+Populate `src/index.ts` with the following code:
+
+src/index.jsjs
+    
+    
+    import { Client } from "pg";
+    import { drizzle } from "drizzle-orm/node-postgres";
+    import { users } from "./db/schema";
+    
+    export default {
+    	async fetch(request, env, ctx) {
+    		// Create a new client instance for each request.
+    		const client = new Client({
+    			connectionString: env.HYPERDRIVE.connectionString,
+    		});
+    
+    		// Connect to the database
+    		await client.connect();
+    
+    		// Create the Drizzle client with the node-postgres connection
+    		const db = drizzle(client);
+    
+    		// Sample query to get all users
+    		const allUsers = await db.select().from(users);
+    
+    		return Response.json(allUsers);
+    	},
+    };
 
 src/index.tsts
     
     
-    // src/index.ts
     import { Client } from "pg";
     import { drizzle } from "drizzle-orm/node-postgres";
     import { users } from "./db/schema";
@@ -202,10 +255,27 @@ Run the following two commands:
 
 ## 3\. Deploy your Worker
 
-Deploy your Worker.
+Deploy your Worker:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf deploy
+
+Wrangler
+
+npmyarnpnpm
     
     
     npx wrangler deploy
+    
+    
+    yarn wrangler deploy
+    
+    
+    pnpm wrangler deploy
 
 ## Next steps
 

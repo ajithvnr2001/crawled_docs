@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-vpc/examples/private-api/
 title: Access a private API or website \u00b7 Cloudflare Workers VPC
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T02:58:52.188570+00:00
+fetched_at: 2026-12-08T12:58:02.343156+00:00
 ---
 
 # Access a private API or website · Cloudflare Workers VPC
@@ -18,7 +18,7 @@ fetched_at: 2026-12-04T02:58:52.188570+00:00
 
 # Access a private API or website
 
-Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Set up Cloudflare Tunnel2\. Create the Workers VPC Service3\. Configure your Worker4\. Implement the Worker5\. Deploy and testNext steps
 
@@ -116,7 +116,34 @@ Note the service ID returned for the next step. `cf` returns the service as JSON
 
 ## 3\. Configure your Worker
 
-Update your Wrangler configuration file:
+Update your Worker configuration file:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.js" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    worker: {
+    	name: "private-api-gateway",
+    	entrypoint,
+    	// Set this to today's date
+    	compatibilityDate: "2026-12-08",
+    	env: {
+    		INTERNAL_API: bindings.vpcService({
+    			id: "<YOUR_SERVICE_ID>",
+    			dev: { remote: true },
+    		}),
+    	},
+    },
+    });
+
+Wrangler
     
     
     {
@@ -125,7 +152,7 @@ Update your Wrangler configuration file:
     	"main": "src/index.js",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-12-04",
+    	"compatibility_date": "2026-12-08",
     	"vpc_services": [
     		{
     			"binding": "INTERNAL_API",
@@ -141,7 +168,7 @@ Update your Wrangler configuration file:
     main = "src/index.js"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-12-04"
+    compatibility_date = "2026-12-08"
     
     [[vpc_services]]
     binding = "INTERNAL_API"
@@ -174,9 +201,26 @@ This guide demonstrates how you could create a simple proxy in your Workers. How
 ## 5\. Deploy and test
 
 Now, you can deploy and test your Worker that you have created:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf deploy
+
+Wrangler
+
+npmyarnpnpm
     
     
     npx wrangler deploy
+    
+    
+    yarn wrangler deploy
+    
+    
+    pnpm wrangler deploy
     
     
     # Test GET request

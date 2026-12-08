@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/granular-controls/
 title: Application Granular Controls \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:38.067760+00:00
+fetched_at: 2026-12-08T12:58:08.944597+00:00
 ---
 
 # Application Granular Controls · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-05T10:23:38.067760+00:00
 
 # Application Granular Controls
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesCreate a policy with Application Granular ControlsControl definitions Application Controls Operations DLP payloadsApplication APIsCompatible applications
 
@@ -64,6 +64,29 @@ Application | is | _ChatGPT_ | _Upload_ | Block
 
 
 
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+Create the policy with [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create). For example, you can create a policy to block file uploads to ChatGPT:
+    
+    
+    cf zero-trust gateway rules create \
+      --name "Block ChatGPT uploads" \
+      --description "Block file uploads to ChatGPT while allowing other usage" \
+      --enabled true \
+      --action block \
+      --filters http \
+      --traffic 'any(app.ids[*] == 1199) and any(app_control.controls[*] in {1653})'
+
+  * `app.ids`: The application ID. To find application IDs, run [`cf zero-trust gateway app-types list`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-app-types-list).
+  * `app_control.controls`: The IDs of the Application Controls or Operations to match.
+  * `--enabled true`: Turns on the policy. `cf` creates policies turned off unless you pass this flag.
+
+
+
+Note
+
+`cf` does not yet support listing Application Controls and Operations IDs. Use the dashboard to find them.
 
 Use the [Create a Zero Trust Gateway rule](https://developers.cloudflare.com/api/resources/zero_trust/subresources/gateway/subresources/rules/methods/create/) endpoint to create a policy. For example, you can create a policy to block file uploads to ChatGPT:
 

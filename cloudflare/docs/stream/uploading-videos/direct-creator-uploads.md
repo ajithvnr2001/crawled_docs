@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/stream/uploading-videos/direct-creator-uploads/
 title: Direct creator uploads \u00b7 Cloudflare Stream docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:30.312747+00:00
+fetched_at: 2026-12-08T12:57:44.564652+00:00
 ---
 
 # Direct creator uploads · Cloudflare Stream docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-13T08:48:30.312747+00:00
 
 # Direct creator uploads
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBasic POST request Step 1: Generate a unique, one-time upload URL Step 2: Upload the video to the one-time URLDirect creator uploads with tus protocol Step 1: Your backend provisions a one-time upload URL Step 2: Your end user's client uploads directly to StreamUpload-Metadata header syntaxTrack upload progress
 
@@ -79,10 +79,15 @@ Generate uploadsh
     }
 
 See the full Stream [REST API and SDK reference](https://developers.cloudflare.com/api/resources/stream/) for details on using REST API from external applications, with pre-generated SDK's for external TypeScript, Python, or Go applications.
+    
+    
+    cf stream videos direct-upload create --body '{"maxDurationSeconds":3600}'
 
 Note
 
-Currently, the Workers Binding API creates a basic POST direct upload URL. For TUS protocol uploads (necessary for files over 200MB), use the REST API approach shown below.
+Currently, the Workers Binding API creates a basic POST direct upload URL. For tus protocol uploads (required for files over 200 MB), refer to Direct creator uploads with tus protocol.
+
+src/index.tsts
     
     
     export default {
@@ -94,23 +99,8 @@ Currently, the Workers Binding API creates a basic POST direct upload URL. For T
     		return new Response(JSON.stringify(directUpload));
     	},
     } satisfies ExportedHandler<{ STREAM: StreamBinding }>;
-    
-    
-    {
-    	"$schema": "node_modules/wrangler/config-schema.json",
-    	"name": "<ENTER_WORKER_NAME>",
-    	"main": "src/index.ts",
-    	"upload_source_maps": true,
-    	"compatibility_date": "$today",
-    	"observability": {
-    		"enabled": true
-    	},
-    	"stream": {
-    		"binding": "STREAM"
-    	}
-    }
 
-See the full [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/).
+Configure the `STREAM` binding as shown in the [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/#setup).
 
 ### Step 2: Upload the video to the one-time URL
 

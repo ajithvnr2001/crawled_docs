@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/tutorials/entra-id-conditional-access/
 title: Use Microsoft Entra ID Conditional Access policies in Cloudflare Access \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:10:20.948765+00:00
+fetched_at: 2026-12-08T12:58:13.578308+00:00
 ---
 
 # Use Microsoft Entra ID Conditional Access policies in Cloudflare Access · Cloudflare One docs
@@ -12,13 +12,13 @@ fetched_at: 2026-10-08T07:10:20.948765+00:00
   1. [Home](https://developers.cloudflare.com/)
   2. /[Cloudflare One](https://developers.cloudflare.com/cloudflare-one/)
   3. /[Tutorials](https://developers.cloudflare.com/cloudflare-one/tutorials/)
-  4. /Entra Id Conditional Access
+  4. /Use Microsoft Entra ID Conditional Access policies in Cloudflare Access
 
 
 
 # Use Microsoft Entra ID Conditional Access policies in Cloudflare Access
 
-Last updated May 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/tutorials/entra-id-conditional-access/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you beginSet up an identity provider for your applicationAdd API permission in Entra IDConfigure Conditional Access in Entra IDSync Conditional Access with Zero TrustCreate an Access application
 
@@ -85,6 +85,27 @@ To import your Conditional Access policies into Cloudflare Access:
   4. Find your Microsoft Entra ID integration and select **Edit**.
   5. Enable **Azure AD Policy Sync**.
   6. Select **Save**.
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Write** permission.
+
+  1. Find the ID of your Microsoft Entra ID integration (`"type": "azureAD"`):
+         
+         cf zero-trust identity-providers list
+
+  2. Save the current configuration of the identity provider to a file:
+         
+         cf zero-trust identity-providers get <IDP_ID> > entra-id.json
+
+  3. In `entra-id.json`, set `config.conditional_access_enabled` to `true`. Keep all other fields from the `get` output.
+
+  4. Update the identity provider with [`cf zero-trust identity-providers update`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-update):
+         
+         cf zero-trust identity-providers update <IDP_ID> --body @entra-id.json
+
+Access validates the Conditional Access configuration with Entra ID when you save. If the update returns `conditional_access_invalid_config`, check the API permission that you added in Entra ID.
+
 
 
 

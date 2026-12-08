@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/d1/examples/d1-and-hono/
 title: Query D1 from Hono \u00b7 Cloudflare D1 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:51.058542+00:00
+fetched_at: 2026-12-08T12:57:58.530904+00:00
 ---
 
 # Query D1 from Hono · Cloudflare D1 docs
@@ -20,13 +20,13 @@ fetched_at: 2026-12-01T18:53:51.058542+00:00
 
 Query D1 from the Hono web framework
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Hono is a fast web framework for building API-first applications, and it includes first-class support for both [Workers](https://developers.cloudflare.com/workers/) and [Pages](https://developers.cloudflare.com/pages/).
 
 When using Workers:
 
-  * Ensure you have configured your [Wrangler configuration file](https://developers.cloudflare.com/d1/get-started/#3-bind-your-worker-to-your-d1-database) to bind your D1 database to your Worker.
+  * Ensure you have configured your [Worker configuration](https://developers.cloudflare.com/d1/get-started/#3-bind-your-worker-to-your-d1-database) (`cloudflare.config.ts` or your Wrangler configuration file) to bind your D1 database to your Worker.
   * You can access your D1 databases via Hono's [`Context` ↗︎](https://hono.dev/api/context) parameter: [bindings ↗︎](https://hono.dev/getting-started/cloudflare-workers#bindings) are exposed on `context.env`. If you configured a [D1 binding](https://developers.cloudflare.com/workers/wrangler/configuration/#d1-databases) named `DB`, you can access [D1 Workers Binding API](https://developers.cloudflare.com/d1/worker-api/prepared-statements/) methods via `c.env.DB`.
   * Refer to the Hono documentation for [Cloudflare Workers ↗︎](https://hono.dev/getting-started/cloudflare-workers).
 
@@ -100,7 +100,7 @@ The following examples show how to access a D1 database bound to `DB` from both 
     // Export the Hono instance as a Pages onRequest function
     export const onRequest = handle(app);
 
-[PreviousQuery D1 from Remix](https://developers.cloudflare.com/d1/examples/d1-and-remix/)[NextQuery D1 from SvelteKit](https://developers.cloudflare.com/d1/examples/d1-and-sveltekit/)
+[PreviousQuery D1 from vinext](https://developers.cloudflare.com/d1/examples/d1-and-vinext/)[NextQuery D1 from SvelteKit](https://developers.cloudflare.com/d1/examples/d1-and-sveltekit/)
 
 Was this helpful?
 

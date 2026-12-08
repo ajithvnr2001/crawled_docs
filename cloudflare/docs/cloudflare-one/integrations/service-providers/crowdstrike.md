@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/service-providers/crowdstrike/
 title: CrowdStrike \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:09:06.542186+00:00
+fetched_at: 2026-12-08T12:58:15.404034+00:00
 ---
 
 # CrowdStrike · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # CrowdStrike
 
-Last updated Apr 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/integrations/service-providers/crowdstrike/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesSet up CrowdStrike as a service provider 1\. Obtain CrowdStrike settings 2\. Add CrowdStrike as a service provider 3\. Configure the posture checkDevice posture attributes
 
@@ -83,6 +83,29 @@ Zero Trust Assessment | Read
   7. Enter your **Customer ID**.
   8. Choose a **Polling frequency** for how often Cloudflare Zero Trust should query CrowdStrike for information.
   9. Select **Test and save**.
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+  1. Save the CrowdStrike **Client Secret** to a file named `client-secret.txt` so the value does not appear in your shell history. `cf` sends the file contents exactly, so make sure the file does not end with a newline. Then add the service provider with [`cf zero-trust devices posture integrations create`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cli-commands/#cf-zero-trust-devices-posture-integrations-create):
+         
+         cf zero-trust devices posture integrations create \
+           --name "CrowdStrike" \
+           --type crowdstrike_s2s \
+           --integration-config-client-id "<CLIENT_ID>" \
+           --integration-config-client-secret @client-secret.txt \
+           --integration-config-api-url "<BASE_URL>" \
+           --integration-config-customer-id "<CUSTOMER_ID>" \
+           --interval 1h
+         rm client-secret.txt
+
+     * `--integration-config-client-id` and `--integration-config-client-secret`: The **Client ID** and **Client Secret** that you copied from CrowdStrike. Pass the secret as `@client-secret.txt`.
+     * `--integration-config-api-url`: Your CrowdStrike **Base URL** (**Rest API URL** in the dashboard).
+     * `--integration-config-customer-id`: Your CrowdStrike **Customer ID**.
+     * `--interval`: The **Polling frequency** , in minutes (`m`) or hours (`h`), for example `30m` or `1h`.
+  2. Note the `id` in the output. `create` tests the credentials before it saves the integration, and returns an error if Cloudflare cannot reach the service provider.
+
 
 
 

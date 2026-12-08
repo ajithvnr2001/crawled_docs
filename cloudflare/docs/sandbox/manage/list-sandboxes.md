@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/manage/list-sandboxes/
 title: List a user's sandboxes \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:15:19.632243+00:00
+fetched_at: 2026-12-08T12:57:53.889187+00:00
 ---
 
 # List a user's sandboxes · Cloudflare Sandboxes docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:15:19.632243+00:00
 
 # List a user's sandboxes
 
-Last updated Sep 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/sandbox/manage/list-sandboxes/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesList the sandboxesList sandboxes across the accountRelated resources
 
@@ -32,7 +32,45 @@ Each user gets a registry, a Durable Object that records the sandboxes of that u
 
 ## List the sandboxes
 
-  1. In `wrangler.jsonc`, add a binding for the registry class, and declare the class in `exports`:
+  1. Declare the registry class in your Worker configuration:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+         
+         import { defineConfig, defineContainer, exports } from "cf/config";
+         import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+         
+         const myContainer = defineContainer({
+         	name: "sandbox-linux-mycontainer",
+         	schedulingPolicy: "durable-object",
+         });
+         
+         export default defineConfig({
+         	worker: {
+         		name: "sandbox-linux",
+         		entrypoint,
+         		// Set this to today's date
+         		compatibilityDate: "2026-12-08",
+         		observability: {
+         			enabled: true,
+         		},
+         		exports: {
+         			MyContainer: exports.durableObject({
+         				storage: "sqlite",
+         				container: myContainer,
+         			}),
+         			SandboxDirectory: exports.durableObject({
+         				storage: "sqlite",
+         			}),
+         		},
+         	},
+         	containers: [myContainer],
+         });
+
+Wrangler
          
          {
          	"durable_objects": {
@@ -74,6 +112,14 @@ Each user gets a registry, a Durable Object that records the sandboxes of that u
          [exports.SandboxDirectory]
          type = "durable-object"
          storage = "sqlite"
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf workers types
+
+Wrangler
 
 If your Worker declares its classes with a `migrations` array instead, add a migration with a new `tag` and `"new_sqlite_classes": ["SandboxDirectory"]`. For more information, refer to [Durable Object class migrations (legacy)](https://developers.cloudflare.com/durable-objects/reference/durable-object-class-migrations-legacy/).
 
@@ -163,10 +209,10 @@ A listing request can wake a restarted Durable Object, which starts without the 
 
   4. Add routes to your Worker that name each sandbox `<OWNER>/<SESSION>`, record the session before running a command, list the sessions with their state, and remove a session after stopping its container:
 
-src/index.tsts
+src/index.jsjs
          
          export default {
-         	async fetch(request: Request, env: Env): Promise<Response> {
+         	async fetch(request, _env, ctx) {
          		const url = new URL(request.url);
          		const [, users, owner, sandboxes, session] = url.pathname.split("/");
          
@@ -174,7 +220,7 @@ src/index.tsts
          			return new Response("Not found", { status: 404 });
          		}
          
-         		const directory = env.SANDBOX_DIRECTORY.getByName(owner);
+         		const directory = ctx.exports.SandboxDirectory.getByName(owner);
          
          		if (request.method === "GET" && !session) {
          			const sessions = await directory.list();
@@ -182,7 +228,9 @@ src/index.tsts
          			const list = await Promise.all(
          				sessions.map(async (name) => ({
          					session: name,
-         					running: await env.MY_CONTAINER.getByName(`${owner}/${name}`).isRunning(),
+         					running: await ctx.exports.MyContainer.getByName(
+         						`${owner}/${name}`,
+         					).isRunning(),
          				})),
          			);
          			return Response.json(list);
@@ -192,7 +240,60 @@ src/index.tsts
          			return new Response("Not found", { status: 404 });
          		}
          
-         		const sandbox = env.MY_CONTAINER.getByName(`${owner}/${session}`);
+         		const sandbox = ctx.exports.MyContainer.getByName(`${owner}/${session}`);
+         
+         		if (request.method === "POST") {
+         			const { argv } = await request.json();
+         			await directory.add(session);
+         			return Response.json(await sandbox.exec(argv));
+         		}
+         
+         		if (request.method === "DELETE") {
+         			await sandbox.destroy();
+         			await directory.remove(session);
+         			return new Response(null, { status: 204 });
+         		}
+         
+         		return new Response("Not found", { status: 404 });
+         	},
+         };
+
+src/index.tsts
+         
+         export default {
+         	async fetch(
+         		request: Request,
+         		_env: Env,
+         		ctx: ExecutionContext,
+         	): Promise<Response> {
+         		const url = new URL(request.url);
+         		const [, users, owner, sandboxes, session] = url.pathname.split("/");
+         
+         		if (users !== "users" || !owner || sandboxes !== "sandboxes") {
+         			return new Response("Not found", { status: 404 });
+         		}
+         
+         		const directory = ctx.exports.SandboxDirectory.getByName(owner);
+         
+         		if (request.method === "GET" && !session) {
+         			const sessions = await directory.list();
+         			// Call the Durable Object of every session in parallel
+         			const list = await Promise.all(
+         				sessions.map(async (name) => ({
+         					session: name,
+         					running: await ctx.exports.MyContainer.getByName(
+         						`${owner}/${name}`,
+         					).isRunning(),
+         				})),
+         			);
+         			return Response.json(list);
+         		}
+         
+         		if (!session) {
+         			return new Response("Not found", { status: 404 });
+         		}
+         
+         		const sandbox = ctx.exports.MyContainer.getByName(`${owner}/${session}`);
          
          		if (request.method === "POST") {
          			const { argv } = (await request.json()) as { argv: string[] };
@@ -216,6 +317,14 @@ Authenticate callers first, and derive the owner from their identity rather than
 
   5. Deploy your Worker:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf deploy
+
+Wrangler
+
 npmyarnpnpm
          
          npx wrangler deploy
@@ -224,7 +333,7 @@ npmyarnpnpm
          
          pnpm wrangler deploy
 
-  6. Start two sandboxes for the user `ada`, on the `workers.dev` URL that Wrangler prints:
+  6. Start two sandboxes for the user `ada`, on the `workers.dev` URL printed by the deploy command:
          
          curl https://<YOUR_WORKER>.<YOUR_SUBDOMAIN>.workers.dev/users/ada/sandboxes/notes --request POST --json '{"argv":["uname","-s"]}'
          curl https://<YOUR_WORKER>.<YOUR_SUBDOMAIN>.workers.dev/users/ada/sandboxes/tests --request POST --json '{"argv":["uname","-s"]}'
@@ -250,16 +359,63 @@ npmyarnpnpm
 
 ## List sandboxes across the account
 
-The registry lists only the sandboxes that your Worker recorded. The Containers API lists every sandbox that a Container application started, including sandboxes that failed or that the registry missed. For each sandbox, the list of instances returns the name passed to `getByName()` and the state:
-    
-    
-    curl "https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/containers/applications/<APPLICATION_ID>/instances?name_prefix=ada/" \
-    	--header "Authorization: Bearer <API_TOKEN>"
+The registry lists only the sandboxes that your Worker recorded. The Containers API lists every sandbox that a Container application started, including sandboxes that failed or that the registry missed. For each sandbox, the list of instances returns the name passed to `getByName()` and the state.
 
-  * The application ID appears in `wrangler containers list`. The application is named after the Worker and the Durable Object class, such as `sandbox-linux-mycontainer`.
-  * The [API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) needs the **Containers Read** permission, which covers every Container application in the account. Use it for administration and cleanup, not in routes that users call.
-  * `name_prefix` filters by the start of the name, and `state=active` returns only sandboxes that are starting, running, or stopping. Stopped sandboxes stay in the list.
-  * A new sandbox can take a few seconds to appear, and sandboxes that run under `wrangler dev` do not appear.
+First, find the Container application ID:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf containers applications list
+
+Wrangler
+
+npmyarnpnpm
+    
+    
+    npx wrangler containers list
+    
+    
+    yarn wrangler containers list
+    
+    
+    pnpm wrangler containers list
+
+Then list its instances:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf containers applications instances list --application-id <APPLICATION_ID>
+
+Wrangler
+
+npmyarnpnpm
+    
+    
+    npx wrangler containers instances <APPLICATION_ID>
+    
+    
+    yarn wrangler containers instances <APPLICATION_ID>
+    
+    
+    pnpm wrangler containers instances <APPLICATION_ID>
+
+  * The application is named after the Worker and the Durable Object class (or the `name` you configured in `defineContainer()`), such as `sandbox-linux-mycontainer`.
+
+  * Stopped sandboxes stay in the list. With `cf`, pass `--name-prefix "ada/"` to filter by the start of the name and `--state active` to return only sandboxes that are starting, running, or stopping.
+
+  * To filter by prefix or state from a script or when using Wrangler, query the Containers REST API with an [API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) that has the **Containers Read** permission (for administration and cleanup, not in routes that users call):
+        
+        curl "https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/containers/applications/<APPLICATION_ID>/instances?name_prefix=ada/&state=active" \
+        	--header "Authorization: Bearer <API_TOKEN>"
+
+  * A new sandbox can take a few seconds to appear, and sandboxes that run locally under `wrangler dev` or `cf dev` do not appear.
+
 
 
 

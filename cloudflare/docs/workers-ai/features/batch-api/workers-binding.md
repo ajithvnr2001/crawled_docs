@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-ai/features/batch-api/workers-binding/
 title: Workers Binding \u00b7 Cloudflare Workers AI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:16:57.023303+00:00
+fetched_at: 2026-12-08T12:57:56.854444+00:00
 ---
 
 # Workers Binding · Cloudflare Workers AI docs
@@ -22,11 +22,11 @@ Features
 
 # Workers Binding
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/workers-ai/features/batch-api/workers-binding/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSend a Batch request Poll batch status
 
-You can use Workers Bindings to interact with the Batch API.
+You can use [Workers Bindings](https://developers.cloudflare.com/workers-ai/configuration/bindings/) to interact with the Batch API.
 
 ## Send a Batch request
 
@@ -35,6 +35,38 @@ Send your initial batch inference request by composing a JSON payload containing
 Note
 
 Ensure that the total payload is under 10 MB.
+
+src/index.jsjs
+    
+    
+    export default {
+    	async fetch(request, env) {
+    		const embeddings = await env.AI.run(
+    			"@cf/baai/bge-m3",
+    			{
+    				requests: [
+    					{
+    						query: "This is a story about Cloudflare",
+    						contexts: [
+    							{
+    								text: "This is a story about an orange cloud",
+    							},
+    							{
+    								text: "This is a story about a llama",
+    							},
+    							{
+    								text: "This is a story about a hugging emoji",
+    							},
+    						],
+    					},
+    				],
+    			},
+    			{ queueRequest: true },
+    		);
+    
+    		return Response.json(embeddings);
+    	},
+    };
 
 src/index.tsts
     
@@ -91,6 +123,21 @@ Of these, the `request_id` is important for when you need to poll the batch stat
 ### Poll batch status
 
 Once your batch request is queued, use the `request_id` to poll for its status. During processing, the API returns a status `queued` or `running` indicating that the request is still in the queue or being processed.
+
+src/index.jsjs
+    
+    
+    export default {
+    	async fetch(request, env) {
+    		const status = await env.AI.run("@cf/baai/bge-m3", {
+    			request_id: "000-000-000",
+    		});
+    
+    		return Response.json(status);
+    	},
+    };
+
+src/index.tsts
     
     
     export interface Env {

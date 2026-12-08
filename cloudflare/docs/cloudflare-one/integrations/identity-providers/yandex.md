@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/yandex/
 title: Yandex \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:09:06.303399+00:00
+fetched_at: 2026-12-08T12:58:14.928497+00:00
 ---
 
 # Yandex · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # Yandex
 
-Last updated Apr 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/yandex/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSet up YandexExample API Config
 
@@ -50,7 +50,7 @@ To set up Yandex for Cloudflare Access:
          
          https://<your-team-name>.cloudflareaccess.com/cdn-cgi/access/callback
 
-You can find your team name in the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com) under **Settings** > **Team name and domain** > **Team name**.
+You can find your team name in the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com) under **Zero Trust** > **Settings** > **Team name and domain** > **Team name**.
 
 ![Yandex Platform interface with Web services checked and callback URI in open form field](https://developers.cloudflare.com/cdn-cgi/image/onerror=redirect,width=1414,height=694,format=webp/_astro/yandex-3.DteBNxdB.png)
   9. Select **Add**.
@@ -61,6 +61,9 @@ You can find your team name in the [Cloudflare dashboard ↗︎](https://dash.cl
 
   11. Copy the **ID** and **Password**.
 
+
+
+
   12. In Cloudflare One, go to **Integrations** > **Identity providers**.
 
   13. Under **Your identity providers** , select **Add new identity provider**.
@@ -70,6 +73,32 @@ You can find your team name in the [Cloudflare dashboard ↗︎](https://dash.cl
   15. Paste the ID and password in the appropriate fields.
 
   16. Select **Save**.
+
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Write** permission.
+
+  1. Create a JSON file with the values that you obtained from Yandex:
+
+yandex-idp.jsonjson
+         
+         {
+         	"name": "Yandex",
+         	"type": "yandex",
+         	"config": {
+         		"client_id": "<CLIENT_ID>",
+         		"client_secret": "<CLIENT_SECRET>"
+         	}
+         }
+
+     * `client_id` and `client_secret`: The **ID** and **Password** that you copied from Yandex.
+  2. Add the identity provider with [`cf zero-trust identity-providers create`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-create):
+         
+         cf zero-trust identity-providers create --body @yandex-idp.json
+         rm yandex-idp.json
+
+  3. Note the `id` in the output.
 
 
 
@@ -86,7 +115,7 @@ You can find your team name in the [Cloudflare dashboard ↗︎](https://dash.cl
     	"name": "my example idp"
     }
 
-[PreviousSigned AuthN requests (SAML)](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/signed_authn/)[NextOverview](https://developers.cloudflare.com/cloudflare-one/integrations/service-providers/)
+[PreviousSigned AuthN requests (SAML)](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/signed_authn/)[NextCustom integration](https://developers.cloudflare.com/cloudflare-one/integrations/service-providers/custom/)
 
 Was this helpful?
 

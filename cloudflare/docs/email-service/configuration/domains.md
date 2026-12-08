@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/configuration/domains/
 title: Domain configuration \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T00:04:58.540403+00:00
+fetched_at: 2026-12-08T12:58:27.421231+00:00
 ---
 
 # Domain configuration · Cloudflare Email Service docs
@@ -20,7 +20,7 @@ fetched_at: 2026-12-03T00:04:58.540403+00:00
 
 Configure domains for Cloudflare Email Service, manage DNS records, and verify domain setup for both email sending and routing.
 
-Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAutomatic DNS configurationDNS record configuration details Sending records Routing recordsDomain verification Verify Email Sending records Verify Email Routing records If records are not configured Locked DNS records _dc-mx DNS responses Verification troubleshootingDomain management Remove a domain from Email Sending Remove a domain from Email Routing Move to Email Routing from another provider Transfer domain ownershipDrop suppressed recipientsEmail previewNext steps
 
@@ -55,6 +55,10 @@ DNS changes can take up to 24 hours to propagate globally, but usually complete 
 Once your domain is onboarded, you can start sending emails.
 
 Before using Email Routing, configure your domain.
+
+Note
+
+If your domain already has `MX` records from another email provider, onboarding fails with error `2008` ("Non-Cloudflare MX records exist"). Follow [Move to Email Routing from another provider](https://developers.cloudflare.com/email-service/configuration/domains/#move-to-email-routing-from-another-provider) instead of onboarding directly.
 
   1. In the Cloudflare dashboard, go to **Compute** > **Email Service** > **Email Routing**.
 
@@ -270,7 +274,7 @@ To unlock an Email Routing record:
 
 
 
-If you want to migrate to a different email provider without immediately interrupting service, unlock the routing records first, add the new provider's records alongside them, then remove the Email Service records once the new setup is verified.
+If you want to migrate to a different email provider without interrupting mail delivery, unlock the routing records first, add the new provider's records alongside them, and verify the new setup. Then remove Cloudflare's unlocked `MX` records and wait at least their TTL (5 minutes when left at `Auto`, or longer if customized) while Email Routing stays enabled so senders with cached records can still deliver mail. Once that TTL expires, disable Email Routing to remove the remaining managed records and stop inbound processing.
 
 ### `_dc-mx` DNS responses
 
@@ -360,6 +364,10 @@ Removing a domain from Email Sending deletes the managed `MX` and SPF records on
 
 ### Remove a domain from Email Routing
 
+MTA-STS prerequisite
+
+If your domain enforces [MTA-STS](https://developers.cloudflare.com/email-service/configuration/mta-sts/#change-mx-providers-with-mta-sts-enabled) (`mode: enforce`), update your policy to authorize both providers' `MX` hosts (or switch to `mode: testing`), update the `_mta-sts` policy `id`, and wait for cached policies (`max_age`) to refresh before changing `MX` records.
+
   1. Go to **Compute** > **Email Service** > **Email Routing**.
 
 [ Go to **Email Routing** ↗ ](https://dash.cloudflare.com/?to=/:account/email-service/routing)
@@ -370,7 +378,16 @@ Removing a domain from Email Sending deletes the managed `MX` and SPF records on
 
 
 
-Disabling Email Routing on a domain stops processing incoming emails and removes every routing-related DNS record (MX, SPF, DKIM) that Email Service added to the root domain. If you plan to switch to a different email provider, unlock the records and add the new provider's records before disabling Email Routing so that mail flow is not interrupted.
+Disabling Email Routing on a domain stops processing incoming emails and removes every routing-related DNS record (`MX`, SPF, DKIM) that Email Service added to the root domain.
+
+If you plan to switch to a different email provider without interrupting mail flow:
+
+  1. Unlock the routing records and add the new provider's DNS records alongside them.
+  2. Verify the new setup, then remove Cloudflare's unlocked `MX` records.
+  3. Wait at least the Cloudflare `MX` record TTL (5 minutes if left at `Auto`, or longer if customized) while Email Routing remains enabled so senders with cached records continue delivering mail.
+  4. In **Email Routing** > **Settings** , select **Disable Email Routing** to remove the remaining managed SPF and DKIM records and stop inbound processing.
+
+
 
 Note
 
@@ -380,10 +397,14 @@ Unlocking an Email Service-created record and editing it to point to another pro
 
 If your domain has `MX` records from another provider, Email Routing onboarding fails with error 2008, "Non-Cloudflare MX records exist". Follow these steps to switch.
 
+MTA-STS prerequisite
+
+If your domain enforces [MTA-STS](https://developers.cloudflare.com/email-service/configuration/mta-sts/#change-mx-providers-with-mta-sts-enabled) (`mode: enforce`), update your policy to authorize both providers' `MX` hosts (or switch to `mode: testing`), update the `_mta-sts` policy `id`, and wait for cached policies (`max_age`) to refresh before changing `MX` records.
+
   1. Add and verify your destination addresses. Destination addresses belong to the account and can be added before onboarding. Refer to [Route emails](https://developers.cloudflare.com/email-service/get-started/route-emails/) for details.
 
 [ Go to **Email Routing** ↗ ](https://dash.cloudflare.com/?to=/:account/email-service/routing)
-  2. In the Cloudflare dashboard, go to **DNS** > **Records** and delete your provider's `MX` records. Complete step 3 immediately after — there is a brief window where no MX records exist. Most senders retry delivery and succeed once Cloudflare's records propagate, typically within minutes. Resolvers that cached the absence of MX records may take up to 30 minutes to retry.
+  2. In the Cloudflare dashboard, go to **DNS** > **Records** and delete your provider's `MX` records. Complete step 3 immediately after — there is a brief window where no `MX` records exist. Most senders retry delivery and succeed once Cloudflare's records propagate, typically within minutes. DNS resolvers cache the absence of `MX` records for the zone's SOA negative-cache TTL (30 minutes with Cloudflare's default [SOA settings](https://developers.cloudflare.com/dns/manage-dns-records/reference/dns-record-types/#soa), or up to 60 minutes on Enterprise zones with custom SOA values); sending mail servers pick up the new `MX` records on their next delivery retry after that cache expires.
 
 If you no longer send through your current provider, you can also remove its SPF `include:` entry and DKIM records at this point. If you continue to send through it, keep its SPF `include:` and leave its DKIM records in place. DKIM selectors use different names and do not conflict.
 
@@ -394,7 +415,7 @@ If you no longer send through your current provider, you can also remove its SPF
 
 
 
-Until Email Routing is active, keep the old provider account open. Messages sent to cached old `MX` records arrive in your previous mailbox rather than being lost.
+Keep your previous email provider account open until at least the old `MX` records' TTL has elapsed after you delete them. Sending mail servers with cached `MX` records continue delivering to the previous provider until those cached records expire, so keeping the account open ensures those messages arrive in your previous mailbox instead of being lost.
 
 ### Transfer domain ownership
 

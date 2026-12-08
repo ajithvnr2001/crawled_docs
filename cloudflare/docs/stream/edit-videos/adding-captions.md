@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/stream/edit-videos/adding-captions/
 title: Add captions \u00b7 Cloudflare Stream docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T02:58:51.178623+00:00
+fetched_at: 2026-12-08T12:57:45.355818+00:00
 ---
 
 # Add captions · Cloudflare Stream docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-04T02:58:51.178623+00:00
 
 # Add captions
 
-Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAdd or modify a caption Generate a caption Upload a file Example Response to Add or Modify a CaptionList the captions associated with a video Example response to get the captions associated with a videoFetch a caption file Example response to get the caption file for a videoDelete the captions Example response to delete the captionLimitationsMost common language codes
 
@@ -92,6 +92,11 @@ The `<LANGUAGE_TAG>` must adhere to the BCP 47 format. The tag for English is `e
 See the full Stream [REST API and SDK reference](https://developers.cloudflare.com/api/resources/stream/) for details on using REST API from external applications, with pre-generated SDK's for external TypeScript, Python, or Go applications.
     
     
+    cf stream videos captions language generate <LANGUAGE_TAG> --identifier <VIDEO_UID>
+
+src/index.tsts
+    
+    
     export default {
     	async fetch(request, env, ctx): Promise<Response> {
     		const videoId = "<VIDEO_UID>";
@@ -99,23 +104,8 @@ See the full Stream [REST API and SDK reference](https://developers.cloudflare.c
     		return new Response(JSON.stringify({ caption }));
     	},
     } satisfies ExportedHandler<{ STREAM: StreamBinding }>;
-    
-    
-    {
-    	"$schema": "node_modules/wrangler/config-schema.json",
-    	"name": "<ENTER_WORKER_NAME>",
-    	"main": "src/index.ts",
-    	"upload_source_maps": true,
-    	"compatibility_date": "$today",
-    	"observability": {
-    		"enabled": true
-    	},
-    	"stream": {
-    		"binding": "STREAM"
-    	}
-    }
 
-See the full [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/).
+Configure the `STREAM` binding as shown in the [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/#setup).
 
 Example response:
     
@@ -165,33 +155,28 @@ To create or replace a caption file:
 See the full Stream [REST API and SDK reference](https://developers.cloudflare.com/api/resources/stream/) for details on using REST API from external applications, with pre-generated SDK's for external TypeScript, Python, or Go applications.
     
     
+    cf stream videos captions language upload <LANGUAGE_TAG> \
+    	--identifier <VIDEO_UID> \
+    	--file <PATH_TO_CAPTION.VTT>
+
+src/index.tsts
+    
+    
     export default {
     	async fetch(request, env, ctx): Promise<Response> {
     		const videoId = "<VIDEO_UID>";
     		const language = "en";
     		// Obtain a ReadableStream from a file upload, fetch, or other source
     		const captionStream: ReadableStream = request.body!;
-    		const caption = await env.STREAM.video(videoId).captions.upload(language, captionStream);
+    		const caption = await env.STREAM.video(videoId).captions.upload(
+    			language,
+    			captionStream,
+    		);
     		return new Response(JSON.stringify({ caption }));
     	},
     } satisfies ExportedHandler<{ STREAM: StreamBinding }>;
-    
-    
-    {
-    	"$schema": "node_modules/wrangler/config-schema.json",
-    	"name": "<ENTER_WORKER_NAME>",
-    	"main": "src/index.ts",
-    	"upload_source_maps": true,
-    	"compatibility_date": "$today",
-    	"observability": {
-    		"enabled": true
-    	},
-    	"stream": {
-    		"binding": "STREAM"
-    	}
-    }
 
-See the full [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/).
+Configure the `STREAM` binding as shown in the [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/#setup).
 
 ### Example Response to Add or Modify a Caption
     
@@ -229,6 +214,11 @@ To view captions associated with a video. Note this results list will also inclu
 See the full Stream [REST API and SDK reference](https://developers.cloudflare.com/api/resources/stream/) for details on using REST API from external applications, with pre-generated SDK's for external TypeScript, Python, or Go applications.
     
     
+    cf stream videos captions list --identifier <VIDEO_UID>
+
+src/index.tsts
+    
+    
     export default {
     	async fetch(request, env, ctx): Promise<Response> {
     		const videoId = "<VIDEO_UID>";
@@ -236,23 +226,8 @@ See the full Stream [REST API and SDK reference](https://developers.cloudflare.c
     		return new Response(JSON.stringify({ captions }));
     	},
     } satisfies ExportedHandler<{ STREAM: StreamBinding }>;
-    
-    
-    {
-    	"$schema": "node_modules/wrangler/config-schema.json",
-    	"name": "<ENTER_WORKER_NAME>",
-    	"main": "src/index.ts",
-    	"upload_source_maps": true,
-    	"compatibility_date": "$today",
-    	"observability": {
-    		"enabled": true
-    	},
-    	"stream": {
-    		"binding": "STREAM"
-    	}
-    }
 
-See the full [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/).
+Configure the `STREAM` binding as shown in the [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/#setup).
 
 ### Example response to get the captions associated with a video
     
@@ -279,12 +254,15 @@ See the full [Workers Stream binding API reference](https://developers.cloudflar
 
 ## Fetch a caption file
 
-To view the WebVTT caption file, you may make a GET request:
+To view the WebVTT caption file, make a `GET` request or use the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/):
     
     
     curl \
     -H 'Authorization: Bearer <API_TOKEN>' \
     https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/stream/<VIDEO_UID>/captions/<LANGUAGE_TAG>/vtt
+    
+    
+    cf stream videos captions language vtt get <LANGUAGE_TAG> --identifier <VIDEO_UID>
 
 With the [Workers binding](https://developers.cloudflare.com/stream/manage-video-library/bindings/), `captions.get()` returns the WebVTT file as a `ReadableStream`:
     
@@ -339,6 +317,11 @@ To remove a caption associated with your video:
 See the full Stream [REST API and SDK reference](https://developers.cloudflare.com/api/resources/stream/) for details on using REST API from external applications, with pre-generated SDK's for external TypeScript, Python, or Go applications.
     
     
+    cf stream videos captions language delete <LANGUAGE_TAG> --identifier <VIDEO_UID>
+
+src/index.tsts
+    
+    
     export default {
     	async fetch(request, env, ctx): Promise<Response> {
     		const videoId = "<VIDEO_UID>";
@@ -346,23 +329,8 @@ See the full Stream [REST API and SDK reference](https://developers.cloudflare.c
     		return new Response(JSON.stringify({ success: true }));
     	},
     } satisfies ExportedHandler<{ STREAM: StreamBinding }>;
-    
-    
-    {
-    	"$schema": "node_modules/wrangler/config-schema.json",
-    	"name": "<ENTER_WORKER_NAME>",
-    	"main": "src/index.ts",
-    	"upload_source_maps": true,
-    	"compatibility_date": "$today",
-    	"observability": {
-    		"enabled": true
-    	},
-    	"stream": {
-    		"binding": "STREAM"
-    	}
-    }
 
-See the full [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/).
+Configure the `STREAM` binding as shown in the [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/#setup).
 
 If there is an entry in `errors` response field, the caption has not been deleted.
 

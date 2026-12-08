@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/generic-saml/
 title: Generic SAML 2.0 \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-19T10:02:06.824615+00:00
+fetched_at: 2026-12-08T12:58:17.669818+00:00
 ---
 
 # Generic SAML 2.0 · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # Generic SAML 2.0
 
-Last updated Nov 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Create an application in your identity provider (Optional) Upload SAML metadata2\. Add a SAML identity provider to Cloudflare One3\. Test the connectionDiscover IdP signing certificates Metadata endpoint requirements Configure discovery through the API Rotate signing certificatesSynchronize users and groups Prerequisites 1\. Enable SCIM in Cloudflare One 2\. Configure SCIM in the IdP 3\. Verify SCIM provisioningOptional configurations Encrypt SAML assertions Sign SAML authentication request Require fresh authentication at the identity provider Email attribute name SAML headers and attributes
 
@@ -79,6 +79,40 @@ To download the SAML metadata file, copy-paste the metadata endpoint into a web 
   6. (Optional) To enable SCIM, refer to Synchronize users and groups.
   7. (Optional) Under **Optional configurations** , configure additional SAML options.
   8. Select **Save**.
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Write** permission.
+
+  1. Create a JSON file with the values that you obtained from your identity provider:
+
+saml-idp.jsonjson
+         
+         {
+         	"name": "Generic SAML example",
+         	"type": "saml",
+         	"config": {
+         		"sso_target_url": "https://idp.example.com/sso/saml",
+         		"issuer_url": "https://idp.example.com",
+         		"idp_public_certs": [
+         			"-----BEGIN CERTIFICATE-----\n<CERTIFICATE>\n-----END CERTIFICATE-----"
+         		],
+         		"sign_request": false,
+         		"email_attribute_name": "email",
+         		"attributes": ["employeeID", "groups"]
+         	}
+         }
+
+     * `sso_target_url`: The **Single Sign on URL** from your identity provider.
+     * `issuer_url`: The **IdP Entity ID or Issuer URL** from your identity provider.
+     * `idp_public_certs`: The **Signing certificate** from your identity provider, in PEM format with line breaks escaped as `\n`. To fetch certificates from IdP metadata instead, replace `idp_public_certs` with `"metadata_url": "<METADATA_URL>"`.
+     * `sign_request`, `email_attribute_name`, `attributes`: (Optional) Refer to Optional configurations.
+  2. Add the identity provider with [`cf zero-trust identity-providers create`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-create):
+         
+         cf zero-trust identity-providers create --body @saml-idp.json
+
+  3. Note the `id` in the output. To enable SCIM, refer to Synchronize users and groups.
+
 
 
 
@@ -184,19 +218,51 @@ Your identity provider must support SCIM version 2.0.
 
   4. (Optional) Configure the following settings:
 
-
-
-  * **Enable user deprovisioning** : [Revoke a user's active session](https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/session-management/#per-user) when they are removed from the SCIM application in IdP. This will invalidate all active Access sessions and prompt for reauthentication for any [Cloudflare One Client session policies](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/client-sessions/).
-  * **Remove user seat on deprovision** : [Remove a user's seat](https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/seat-management/) from your Cloudflare One account when they are removed from the SCIM application in IdP.
-  * **SCIM identity update behavior** : Choose what happens in Cloudflare One when the user's identity updates in IdP. 
-    * _Automatic identity updates_ : Automatically update the [User Registry identity](https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/users/) when IdP sends an updated identity or group membership through SCIM. This identity is used for Gateway policies and Cloudflare One Client [device profiles](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/device-profiles/); Access will read the user's updated identity when they reauthenticate.
-    * _Group membership change reauthentication_ : [Revoke a user's active session](https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/session-management/#per-user) when their group membership changes in IdP. This will invalidate all active Access sessions and prompt for reauthentication for any [Cloudflare One Client session policies](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/client-sessions/). Access will read the user's updated group membership when they reauthenticate.
-    * _No action_ : Update the user's identity the next time they reauthenticate to Access or the Cloudflare One Client.
-
-
+     * **Enable user deprovisioning** : [Revoke a user's active session](https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/session-management/#per-user) when they are removed from the SCIM application in IdP. This will invalidate all active Access sessions and prompt for reauthentication for any [Cloudflare One Client session policies](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/client-sessions/).
+     * **Remove user seat on deprovision** : [Remove a user's seat](https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/seat-management/) from your Cloudflare One account when they are removed from the SCIM application in IdP.
+     * **SCIM identity update behavior** : Choose what happens in Cloudflare One when the user's identity updates in IdP. 
+       * _Automatic identity updates_ : Automatically update the [User Registry identity](https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/users/) when IdP sends an updated identity or group membership through SCIM. This identity is used for Gateway policies and Cloudflare One Client [device profiles](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/device-profiles/); Access will read the user's updated identity when they reauthenticate.
+       * _Group membership change reauthentication_ : [Revoke a user's active session](https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/session-management/#per-user) when their group membership changes in IdP. This will invalidate all active Access sessions and prompt for reauthentication for any [Cloudflare One Client session policies](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/client-sessions/). Access will read the user's updated group membership when they reauthenticate.
+       * _No action_ : Update the user's identity the next time they reauthenticate to Access or the Cloudflare One Client.
   5. Select **Regenerate Secret**. Copy the **SCIM Endpoint** and **SCIM Secret**. You will need to enter these values into IdP.
 
   6. Select **Save**.
+
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Write** permission.
+
+  1. Find the ID of the IdP integration:
+         
+         cf zero-trust identity-providers list
+
+  2. Save the current configuration of the identity provider to a file:
+         
+         cf zero-trust identity-providers get <IDP_ID> > idp.json
+
+  3. In `idp.json`, set the `scim_config` object. For example:
+
+idp.jsonjson
+         
+         "scim_config": {
+         	"enabled": true,
+         	"user_deprovision": true,
+         	"seat_deprovision": true,
+         	"identity_update_behavior": "automatic"
+         }
+
+     * `user_deprovision`: Corresponds to **Enable user deprovisioning**.
+     * `seat_deprovision`: Corresponds to **Remove user seat on deprovision**.
+     * `identity_update_behavior`: Corresponds to **SCIM identity update behavior**. Use `automatic` (_Automatic identity updates_), `reauth` (_Group membership change reauthentication_), or `no_action` (_No action_).
+
+Keep all other fields from the `get` output. You do not need to add the `client_secret`.
+
+  4. Update the identity provider with [`cf zero-trust identity-providers update`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-update):
+         
+         cf zero-trust identity-providers update <IDP_ID> --body @idp.json
+
+  5. In the output, copy the `scim_base_url` (**SCIM Endpoint**) and `secret` (**SCIM Secret**) values from `scim_config`. You will need to enter these values into IdP. The secret is only shown when SCIM is first turned on. To regenerate the secret later, use the dashboard.
 
 
 
@@ -249,6 +315,33 @@ To turn on SAML assertion encryption:
 
 
 
+  1. Find the ID of your SAML identity provider:
+         
+         cf zero-trust identity-providers list
+
+  2. Generate the encryption certificate with [`cf zero-trust identity-providers saml-certificate create`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-saml-certificate-create):
+         
+         cf zero-trust identity-providers saml-certificate create <IDP_ID>
+
+The output includes the certificate set ID (`uid`) and the certificate in PEM format (`current_certificate.public_certificate`). If the identity provider already has an encryption certificate, the command returns the existing certificate.
+
+  3. Save the current configuration of the identity provider to a file:
+         
+         cf zero-trust identity-providers get <IDP_ID> > idp.json
+
+  4. In `idp.json`, set `config.enable_encryption` to `true` and `saml_certificate_set_id` to the `uid` from step 2.
+
+  5. Turn on encryption with [`cf zero-trust identity-providers update`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-update):
+         
+         cf zero-trust identity-providers update <IDP_ID> --body @idp.json
+
+`update` replaces the whole identity provider, so keep all other fields from the `get` output.
+
+  6. In your identity provider, upload the Cloudflare encryption certificate and turn on assertion encryption. Refer to your IdP documentation for the exact configuration steps.
+
+
+
+
 After you turn on encryption, Access will reject any unencrypted assertions from the configured IdP. If you turn off encryption, Access will reject any encrypted assertions until encryption is turned back on.
 
 #### Supported encryption algorithms
@@ -278,6 +371,23 @@ To manually rotate a certificate:
   2. Select your SAML identity provider and select **Edit**.
   3. Under **SAML encryption** , select **Rotate certificate**.
   4. Upload the new certificate to your identity provider.
+
+
+
+  1. Get the certificate set ID of your SAML identity provider from the `saml_certificate_set_id` field:
+         
+         cf zero-trust identity-providers get <IDP_ID>
+
+  2. Rotate the certificate with [`cf zero-trust access saml-encryption-certificates rotate`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-saml-encryption-certificates-rotate):
+         
+         cf zero-trust access saml-encryption-certificates rotate <CERTIFICATE_SET_ID>
+
+  3. Get the new certificate from the `current_certificate.public_certificate` field:
+         
+         cf zero-trust access saml-encryption-certificates get <CERTIFICATE_SET_ID>
+
+  4. Upload the new certificate to your identity provider.
+
 
 
 

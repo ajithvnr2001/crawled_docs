@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/remote-browser-isolation/setup/
 title: Set up Browser Isolation \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:40.409427+00:00
+fetched_at: 2026-12-08T12:58:11.015680+00:00
 ---
 
 # Set up Browser Isolation · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-05T10:23:40.409427+00:00
 
 # Set up Browser Isolation
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview1\. Connect devices to Cloudflare2\. Build an Isolation policy3\. Check if a web page is isolated Normal browsing Isolated browsing
 
@@ -49,6 +49,26 @@ To configure Browser Isolation policies:
   4. For **Action** , choose either [_Isolate_](https://developers.cloudflare.com/cloudflare-one/remote-browser-isolation/isolation-policies/#isolate) or [_Do not Isolate_](https://developers.cloudflare.com/cloudflare-one/remote-browser-isolation/isolation-policies/#do-not-isolate).
   5. (Optional) Configure [settings](https://developers.cloudflare.com/cloudflare-one/remote-browser-isolation/isolation-policies/#policy-settings) for an Isolate policy.
   6. Select **Create policy**.
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+Create an HTTP policy with the `isolate` or `noisolate` action using [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create). For example, the following policy isolates all security threats and prevents users from downloading files:
+    
+    
+    cf zero-trust gateway rules create \
+      --name "Isolate all security threats" \
+      --enabled true \
+      --action isolate \
+      --filters http \
+      --traffic 'any(http.request.uri.security_category[*] in {68 178 80 83 176 175 117 131 134 151 153})' \
+      --rule-settings-biso-admin-controls-version v2 \
+      --rule-settings-biso-admin-controls-download disabled
+
+  * `--action`: `isolate` for _Isolate_ or `noisolate` for _Do not Isolate_.
+  * `--rule-settings-biso-admin-controls-*`: (Optional) The [policy settings](https://developers.cloudflare.com/cloudflare-one/remote-browser-isolation/isolation-policies/#policy-settings) for an Isolate policy.
+  * `--enabled true`: Turns on the policy. `cf` creates policies turned off unless you pass this flag.
 
 
 

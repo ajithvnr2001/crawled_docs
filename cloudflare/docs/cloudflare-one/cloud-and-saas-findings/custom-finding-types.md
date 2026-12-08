@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/custom-finding-types/
 title: Custom finding types \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T09:17:09.097219+00:00
+fetched_at: 2026-12-08T12:58:25.316040+00:00
 ---
 
 # Custom finding types · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-13T09:17:09.097219+00:00
 
 # Custom finding types
 
-Last updated Nov 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesStandard and custom finding typesHow custom finding types work Example scenario Finding type fieldsRego detection logic Rego guidelines for custom finding type expressions Rego validation Supported Rego built-ins Rego referencesFind the values for a custom finding typeCreate a custom finding typeVerify custom finding type behaviorCustom finding types restrictions and limitsUse custom finding types in policies Example scenario Guidelines for using policies with custom finding typesManage custom finding types Duplicate a finding type Edit a custom finding type Delete a custom finding type Disable a custom finding type Manage existing custom finding types with TerraformQuarantined custom finding types Why a custom finding is quarantined Manually quarantine a custom finding type Resolve a quarantined custom findingExample expressions Iterate over an array Handle a nullable value Use an associated asset
 
@@ -222,6 +222,55 @@ When you create a custom finding type with the API or Terraform, you provide the
 
 
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **CASB Write** permission.
+
+  1. Find the asset vendor and asset class to evaluate:
+         
+         cf zero-trust casb asset-schemas list
+
+To list the fields of an asset class, run `cf zero-trust casb asset-schemas get <ASSET_CLASS>`.
+
+  2. Save the Rego expression to a file. Do not include a package declaration or import statements:
+
+disabled-user.regotxt
+         
+         default result := "pass"
+         
+         result := "fail" if {
+         	input.asset.isEnabled == false
+         }
+
+  3. Validate the finding type with [`cf zero-trust casb finding-types validate`](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/cli-commands/#cf-zero-trust-casb-finding-types-validate):
+         
+         cf zero-trust casb finding-types validate \
+           --name "Disabled Microsoft user" \
+           --description "Detects Microsoft users whose account is disabled" \
+           --severity Medium \
+           --asset-vendor MICROSOFT \
+           --asset-class MicrosoftUser \
+           --expression @disabled-user.rego \
+           --applies-to-all-integrations true
+
+The output shows `"valid": true` if the expression compiles. Otherwise, `errors` lists each problem with its line and column. Like **Validate** in the dashboard, this does not run the expression against asset data.
+
+  4. Create the finding type with [`cf zero-trust casb finding-types create`](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/cli-commands/#cf-zero-trust-casb-finding-types-create), using the same options:
+         
+         cf zero-trust casb finding-types create \
+           --name "Disabled Microsoft user" \
+           --description "Detects Microsoft users whose account is disabled" \
+           --severity Medium \
+           --asset-vendor MICROSOFT \
+           --asset-class MicrosoftUser \
+           --expression @disabled-user.rego \
+           --applies-to-all-integrations true
+
+To limit the finding type to specific integrations, set `--applies-to-all-integrations false` and add `--integration-ids <INTEGRATION_ID_1> <INTEGRATION_ID_2>`.
+
+  5. Note the `id` in the output. You need it to edit or delete the finding type, or to use it in a [CASB policy](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/policies/).
+
+
+
+
   1. (Optional) Check the finding type before you create it. Make a `POST` request to the [Validate a custom finding type](https://developers.cloudflare.com/api/resources/zero_trust/subresources/casb/subresources/posture/subresources/finding_types/methods/validate/) endpoint with the same body you will use to create it. The response lists any errors in the Rego expression or the request. Like **Validate** in the dashboard, it does not run the expression against asset data.
 
   2. Make a `POST` request to the [Create a finding type](https://developers.cloudflare.com/api/resources/zero_trust/subresources/casb/subresources/posture/subresources/finding_types/methods/create/) endpoint. Provide the Rego expression in `expression`, without a package declaration or import statements:
@@ -229,6 +278,7 @@ When you create a custom finding type with the API or Terraform, you provide the
 Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+     * `CASB Write`
      * `Zero Trust Write`
 Create a custom finding typebash
     
@@ -299,6 +349,13 @@ To confirm that a custom finding type is detecting matches, check its finding in
   4. Select **Manage** to view the matching assets.
 
 
+
+List the findings for the custom finding type, and review the instance count of each:
+    
+    
+    cf zero-trust casb findings list --finding-type-ids <FINDING_TYPE_ID>
+
+To view the matching assets, run `cf zero-trust casb findings instances list --finding-id <FINDING_ID>`.
 
 Note
 
@@ -385,6 +442,17 @@ The original "Sensitive group open to outsiders" keeps running unchanged. For th
 
 The duplicate finding type is a separate custom finding type. Changes to the duplicate do not affect the original finding type.
 
+  1. Get the finding type that you want to copy, and note its `severity`, `asset_vendor`, `asset_class`, `expression`, and integration scope:
+         
+         cf zero-trust casb finding-types get <FINDING_TYPE_ID>
+
+  2. Save the `expression` to a file, for example `copy.rego`, and change it as needed.
+
+  3. Validate and create the copy with `cf zero-trust casb finding-types validate` and `cf zero-trust casb finding-types create`, as in Create a custom finding type. Use a new `--name`.
+
+
+
+
 ### Edit a custom finding type
 
 Only the following fields can be edited after a custom finding type is created:
@@ -407,12 +475,23 @@ To change the provider, asset class, or Rego expression, duplicate the finding t
 
 
 
+Run [`cf zero-trust casb finding-types update`](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/cli-commands/#cf-zero-trust-casb-finding-types-update). `update` replaces the finding type, so pass every value you want to keep. `--applies-to-all-integrations` is required, and omitted values such as `--description` are cleared:
+    
+    
+    cf zero-trust casb finding-types update <FINDING_TYPE_ID> \
+      --name "Disabled Microsoft user" \
+      --description "Detects disabled Microsoft users in the finance tenant" \
+      --severity High \
+      --applies-to-all-integrations false \
+      --integration-ids <INTEGRATION_ID>
+
 Make a `PUT` request to the [Update a finding type](https://developers.cloudflare.com/api/resources/zero_trust/subresources/casb/subresources/posture/subresources/finding_types/methods/update/) endpoint. `applies_to_all_integrations` is required. You can also update `name`, `description`, `severity`, and `integration_ids`:
 
 Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
 
+  * `CASB Write`
   * `Zero Trust Write`
 
 Update a custom finding typebash
@@ -444,12 +523,20 @@ Changing `asset_vendor`, `asset_class`, or `expression` replaces the custom find
 
 
 
+Run [`cf zero-trust casb finding-types delete`](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/cli-commands/#cf-zero-trust-casb-finding-types-delete):
+    
+    
+    cf zero-trust casb finding-types delete <FINDING_TYPE_ID>
+
+If a CASB policy uses the finding type, the command fails with a `409 Conflict` error. [Delete the policy](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/policies/#edit-turn-off-or-delete-a-policy) first.
+
 Make a `DELETE` request to the [Delete a finding type](https://developers.cloudflare.com/api/resources/zero_trust/subresources/casb/subresources/posture/subresources/finding_types/methods/delete/) endpoint:
 
 Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
 
+  * `CASB Write`
   * `Zero Trust Write`
 
 Delete a custom finding typebash

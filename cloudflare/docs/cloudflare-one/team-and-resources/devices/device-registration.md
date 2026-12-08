@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/device-registration/
 title: Device registration \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:10:04.903582+00:00
+fetched_at: 2026-12-08T12:58:05.515176+00:00
 ---
 
 # Device registration · Cloudflare One docs
@@ -22,7 +22,7 @@ Team and resources
 
 # Device registration
 
-Last updated May 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/device-registration/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewKey conceptsReview device registration status Registration statusManage device registrations Delete a device registration Revoke a device registration Delete a deviceDevice management Remove user access Remove service token access Seat management (billing)
 
@@ -46,7 +46,7 @@ Device registration | An individual session of the Cloudflare One Client on a ph
 
 To review how many device registrations are associated with a device:
 
-  1. Log in to the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/) and go to **Zero Trust** > **Teams & Resources** > **Devices**.
+  1. Log in to the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/) and go to **Zero Trust** > **Team & Resources** > **Devices**.
   2. Select a device and select **View details**.
   3. Scroll down to **Users** and review users who enrolled on this device.
 
@@ -54,10 +54,27 @@ To review how many device registrations are associated with a device:
 
 To review a device registration's status:
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Teams & Resources** > **Devices**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Team & Resources** > **Devices**.
   2. Select the device and select **View details**.
   3. Scroll down to **Users** and find the user associated with the device.
   4. Review the status (such as `Active` or `Revoked`) of the device registration under **Status**.
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Read** permission (or **Zero Trust Write** to delete registrations and devices).
+
+  1. Find the device ID:
+         
+         cf zero-trust devices list --search "<DEVICE_NAME>" --active-registrations include
+
+The `active_registrations` field shows how many active device registrations are associated with each device. `--active-registrations include` also lists devices that have no active registrations.
+
+  2. List all device registrations for the device, including revoked registrations, with [`cf zero-trust devices registrations list`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cli-commands/#cf-zero-trust-devices-registrations-list):
+         
+         cf zero-trust devices registrations list --device-id <DEVICE_ID> --status all
+
+The `user` field shows who enrolled each registration. A `revoked_at` timestamp indicates that the registration has a revoked status. If `revoked_at` is null or not present, the registration is active.
+
 
 
 
@@ -127,10 +144,25 @@ Devices can have multiple device registrations. Deleting one registration does n
 
 To delete a device registration:
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Teams & Resources** > **Devices**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Team & Resources** > **Devices**.
   2. Select the device > **View details**.
   3. Go to **Users** and mark the checkbox next to the device registration you want to delete.
   4. Select **Action** > _Delete access_.
+
+
+
+  1. Find the ID of the device registration. `--status all` includes revoked registrations:
+         
+         cf zero-trust devices registrations list --device-id <DEVICE_ID> --status all
+
+  2. Delete the registration with [`cf zero-trust devices registrations delete`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cli-commands/#cf-zero-trust-devices-registrations-delete):
+         
+         cf zero-trust devices registrations delete <REGISTRATION_ID> --force
+
+To delete multiple registrations at once, use [`cf zero-trust devices registrations bulk-delete`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cli-commands/#cf-zero-trust-devices-registrations-bulk-delete):
+         
+         cf zero-trust devices registrations bulk-delete --id <REGISTRATION_ID_1> <REGISTRATION_ID_2> --force
+
 
 
 
@@ -170,18 +202,22 @@ Automatic unrevocation
 
 If a user re-authenticates while the device registration is revoked, a new device registration will be created for the user. For long-term, permanent denial of access, you should [remove the user from your device enrollment policies or your IdP](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/device-registration/#remove-user-access) and [remove service token access](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/device-registration/#remove-service-token-access).
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Teams & Resources** > **Devices**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Team & Resources** > **Devices**.
   2. Select the device and select **View details**.
   3. To revoke access, select **Revoke access**. This revokes access for all associated registrations on the device.
   4. To unrevoke access, scroll down to the **Users** section and select one or more users using the checkbox. Select **Actions** > **Unrevoke access**.
 
 
 
+Note
+
+`cf` does not yet support revoking or unrevoking device registrations. Use the dashboard or the API.
+
 ### Delete a device
 
 Deleting a device removes the physical device from your Cloudflare Zero Trust account. This action automatically deletes all associated device registrations.
 
-Devices that have zero active registrations (because all registrations were deleted) are hidden by default in Cloudflare One > **Teams & Resources** > **Devices** table. You may need to adjust the filter to view devices with zero device registrations.
+Devices that have zero active registrations (because all registrations were deleted) are hidden by default in Cloudflare One > **Team & Resources** > **Devices** table. You may need to adjust the filter to view devices with zero device registrations.
 
 Automatic device re-creation
 
@@ -189,11 +225,16 @@ If you delete a device record, but the Cloudflare One Client remains installed a
 
 To delete a device:
 
-  1. In Cloudflare One > **Teams & Resources** > **Devices**.
+  1. In Cloudflare One, go to **Team & Resources** > **Devices**.
   2. Select the device and select **View details**.
   3. Select **Delete**.
 
 
+
+Find the device ID with `cf zero-trust devices list --search "<DEVICE_NAME>" --active-registrations include`, then delete the device with [`cf zero-trust devices delete`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cli-commands/#cf-zero-trust-devices-delete):
+    
+    
+    cf zero-trust devices delete <DEVICE_ID> --force
 
 ## Device management
 
@@ -254,7 +295,7 @@ User record persistence
 
 You cannot delete or archive a user record. You can remove a user from a seat, but their user record will remain in your Zero Trust Organization. Inactive users do not count towards billing.
 
-[PreviousDeploy custom certificate](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/user-side-certificates/custom-certificate/)[NextOverview](https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/)
+[PreviousDeploy custom certificate](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/user-side-certificates/custom-certificate/)[NextDevice CLI commands](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cli-commands/)
 
 Was this helpful?
 

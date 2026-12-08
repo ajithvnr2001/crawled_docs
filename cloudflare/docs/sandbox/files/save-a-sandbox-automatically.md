@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/files/save-a-sandbox-automatically/
 title: Save a sandbox automatically \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-23T16:39:56.930153+00:00
+fetched_at: 2026-12-08T12:57:54.497546+00:00
 ---
 
 # Save a sandbox automatically · Cloudflare Sandboxes docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-23T16:39:56.930153+00:00
 
 # Save a sandbox automatically
 
-Last updated Oct 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/sandbox/files/save-a-sandbox-automatically/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesSave a sandbox before it stopsRelated resources
 
@@ -179,17 +179,43 @@ src/index.tsts
 
   5. Add routes to your Worker that run a command in a named sandbox and return its state:
 
+src/index.jsjs
+         
+         export default {
+         	async fetch(request, _env, ctx) {
+         		const url = new URL(request.url);
+         		const match = /^\/sandboxes\/([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)$/.exec(
+         			url.pathname,
+         		);
+         		if (!match) {
+         			return new Response("Not found", { status: 404 });
+         		}
+         
+         		const sandbox = ctx.exports.MyContainer.getByName(match[1]);
+         		if (request.method === "GET") {
+         			return Response.json(await sandbox.status());
+         		}
+         
+         		const { argv } = await request.json();
+         		return Response.json(await sandbox.exec(argv));
+         	},
+         };
+
 src/index.tsts
          
          export default {
-         	async fetch(request: Request, env: Env): Promise<Response> {
+         	async fetch(
+         		request: Request,
+         		_env: Env,
+         		ctx: ExecutionContext,
+         	): Promise<Response> {
          		const url = new URL(request.url);
          		const match = /^\/sandboxes\/([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)$/.exec(url.pathname);
          		if (!match) {
          			return new Response("Not found", { status: 404 });
          		}
          
-         		const sandbox = env.MY_CONTAINER.getByName(match[1]);
+         		const sandbox = ctx.exports.MyContainer.getByName(match[1]);
          		if (request.method === "GET") {
          			return Response.json(await sandbox.status());
          		}
@@ -203,6 +229,14 @@ Snapshots can contain credentials or other sensitive files written in the sandbo
 
   6. Deploy the Worker:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf deploy
+
+Wrangler
+
 npmyarnpnpm
          
          npx wrangler deploy
@@ -211,7 +245,7 @@ npmyarnpnpm
          
          pnpm wrangler deploy
 
-  7. Write a file in the sandbox named `ada`. Replace the example hostname with the `workers.dev` URL that Wrangler prints:
+  7. Write a file in the sandbox named `ada`. Replace the example hostname with the `workers.dev` URL printed by the deploy command:
          
          curl https://<YOUR_WORKER>.<YOUR_SUBDOMAIN>.workers.dev/sandboxes/ada --json '{"argv":["sh","-c","mkdir -p /workspace && echo hello > /workspace/notes.txt"]}'
 

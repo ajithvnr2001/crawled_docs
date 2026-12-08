@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/generic-oidc/
 title: Generic OIDC \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-11T09:00:59.823774+00:00
+fetched_at: 2026-12-08T12:58:17.852538+00:00
 ---
 
 # Generic OIDC · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # Generic OIDC
 
-Last updated Nov 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview1\. Create an application in your identity provider2\. Add an OIDC provider to Cloudflare One3\. Test the connectionSynchronize users and groups Prerequisites 1\. Enable SCIM in Cloudflare One 2\. Configure SCIM in the IdP 3\. Verify SCIM provisioningOptional configurations Custom OIDC claimsSupported algorithms for generic OIDC tokens
 
@@ -69,12 +69,52 @@ You can find your team name in the [Cloudflare dashboard ↗︎](https://dash.cl
 
 
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Write** permission.
+
+  1. Create a JSON file with the values that you obtained from your identity provider:
+
+oidc-idp.jsonjson
+         
+         {
+         	"name": "Generic OIDC example",
+         	"type": "oidc",
+         	"config": {
+         		"client_id": "<CLIENT_ID>",
+         		"client_secret": "<CLIENT_SECRET>",
+         		"auth_url": "https://idp.example.com/oauth2/authorize",
+         		"token_url": "https://idp.example.com/oauth2/token",
+         		"certs_url": "https://idp.example.com/oauth2/keys",
+         		"pkce_enabled": false,
+         		"email_claim_name": "email",
+         		"claims": ["employeeID", "groups"],
+         		"scopes": ["openid", "email", "profile"]
+         	}
+         }
+
+     * `auth_url`, `token_url`, and `certs_url`: The `authorization_endpoint`, `token_endpoint`, and `jwks_uri` URLs from your IdP's OIDC discovery endpoint.
+     * `pkce_enabled`: Set to `true` to perform [Proof Key for Code Exchange (PKCE) ↗︎](https://www.oauth.com/oauth2-servers/pkce/) on all login attempts, if your IdP supports it.
+     * `claims`: (Optional) Custom OIDC claims to add to users' identity.
+     * `email_claim_name`: (Optional) The email claim that Access uses to identify users.
+     * `scopes`: (Optional) Additional OAuth scopes to request from your IdP.
+  2. Add the identity provider with [`cf zero-trust identity-providers create`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-create):
+         
+         cf zero-trust identity-providers create --body @oidc-idp.json
+         rm oidc-idp.json
+
+  3. Note the `id` in the output. To enable SCIM, refer to Synchronize users and groups.
+
+
+
+
 Make a `POST` request to the [Identity Providers](https://developers.cloudflare.com/api/resources/zero_trust/subresources/identity_providers/methods/create/) endpoint:
 
 Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
 
+  * `Individual Access Identity Provider Admin`
+  * `Access: Identity Providers Write`
+  * `Zero Trust Write`
   * `Access: Organizations, Identity Providers, and Groups Write`
 
 Add an Access identity providerbash
@@ -159,19 +199,51 @@ Your identity provider must support SCIM version 2.0.
 
   4. (Optional) Configure the following settings:
 
-
-
-  * **Enable user deprovisioning** : [Revoke a user's active session](https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/session-management/#per-user) when they are removed from the SCIM application in IdP. This will invalidate all active Access sessions and prompt for reauthentication for any [Cloudflare One Client session policies](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/client-sessions/).
-  * **Remove user seat on deprovision** : [Remove a user's seat](https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/seat-management/) from your Cloudflare One account when they are removed from the SCIM application in IdP.
-  * **SCIM identity update behavior** : Choose what happens in Cloudflare One when the user's identity updates in IdP. 
-    * _Automatic identity updates_ : Automatically update the [User Registry identity](https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/users/) when IdP sends an updated identity or group membership through SCIM. This identity is used for Gateway policies and Cloudflare One Client [device profiles](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/device-profiles/); Access will read the user's updated identity when they reauthenticate.
-    * _Group membership change reauthentication_ : [Revoke a user's active session](https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/session-management/#per-user) when their group membership changes in IdP. This will invalidate all active Access sessions and prompt for reauthentication for any [Cloudflare One Client session policies](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/client-sessions/). Access will read the user's updated group membership when they reauthenticate.
-    * _No action_ : Update the user's identity the next time they reauthenticate to Access or the Cloudflare One Client.
-
-
+     * **Enable user deprovisioning** : [Revoke a user's active session](https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/session-management/#per-user) when they are removed from the SCIM application in IdP. This will invalidate all active Access sessions and prompt for reauthentication for any [Cloudflare One Client session policies](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/client-sessions/).
+     * **Remove user seat on deprovision** : [Remove a user's seat](https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/seat-management/) from your Cloudflare One account when they are removed from the SCIM application in IdP.
+     * **SCIM identity update behavior** : Choose what happens in Cloudflare One when the user's identity updates in IdP. 
+       * _Automatic identity updates_ : Automatically update the [User Registry identity](https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/users/) when IdP sends an updated identity or group membership through SCIM. This identity is used for Gateway policies and Cloudflare One Client [device profiles](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/device-profiles/); Access will read the user's updated identity when they reauthenticate.
+       * _Group membership change reauthentication_ : [Revoke a user's active session](https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/session-management/#per-user) when their group membership changes in IdP. This will invalidate all active Access sessions and prompt for reauthentication for any [Cloudflare One Client session policies](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/client-sessions/). Access will read the user's updated group membership when they reauthenticate.
+       * _No action_ : Update the user's identity the next time they reauthenticate to Access or the Cloudflare One Client.
   5. Select **Regenerate Secret**. Copy the **SCIM Endpoint** and **SCIM Secret**. You will need to enter these values into IdP.
 
   6. Select **Save**.
+
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Write** permission.
+
+  1. Find the ID of the IdP integration:
+         
+         cf zero-trust identity-providers list
+
+  2. Save the current configuration of the identity provider to a file:
+         
+         cf zero-trust identity-providers get <IDP_ID> > idp.json
+
+  3. In `idp.json`, set the `scim_config` object. For example:
+
+idp.jsonjson
+         
+         "scim_config": {
+         	"enabled": true,
+         	"user_deprovision": true,
+         	"seat_deprovision": true,
+         	"identity_update_behavior": "automatic"
+         }
+
+     * `user_deprovision`: Corresponds to **Enable user deprovisioning**.
+     * `seat_deprovision`: Corresponds to **Remove user seat on deprovision**.
+     * `identity_update_behavior`: Corresponds to **SCIM identity update behavior**. Use `automatic` (_Automatic identity updates_), `reauth` (_Group membership change reauthentication_), or `no_action` (_No action_).
+
+Keep all other fields from the `get` output. You do not need to add the `client_secret`.
+
+  4. Update the identity provider with [`cf zero-trust identity-providers update`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-update):
+         
+         cf zero-trust identity-providers update <IDP_ID> --body @idp.json
+
+  5. In the output, copy the `scim_base_url` (**SCIM Endpoint**) and `secret` (**SCIM Secret**) values from `scim_config`. You will need to enter these values into IdP. The secret is only shown when SCIM is first turned on. To regenerate the secret later, use the dashboard.
 
 
 
@@ -222,6 +294,27 @@ To add a custom OIDC claim to an IdP integration:
          	"oidc_fields": {
          		"oid": "54eb1ed2-7150-44e6-bbe4-ead24c132fd4"
          	},
+
+
+
+
+  1. In your identity provider, ensure that the custom claim is included in your OIDC ID token.
+
+  2. Save the current configuration of the identity provider to a file:
+         
+         cf zero-trust identity-providers get <IDP_ID> > idp.json
+
+To find the IdP ID, run `cf zero-trust identity-providers list`.
+
+  3. In `idp.json`, add the name of your custom claim to the `config.claims` array, for example `"claims": ["oid"]`.
+
+  4. Update the identity provider with [`cf zero-trust identity-providers update`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-update):
+         
+         cf zero-trust identity-providers update <IDP_ID> --body @idp.json
+
+`update` replaces the whole identity provider, so keep all other fields from the `get` output. You do not need to add the `client_secret`. Access keeps the stored value.
+
+  5. To verify that the custom claim appears in `oidc_fields`, select **Test** next to the identity provider in the dashboard. `cf` does not support testing identity providers.
 
 
 

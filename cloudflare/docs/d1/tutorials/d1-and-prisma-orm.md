@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/d1/tutorials/d1-and-prisma-orm/
 title: Query D1 using Prisma ORM \u00b7 Cloudflare D1 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:32.283637+00:00
+fetched_at: 2026-12-08T12:57:57.243563+00:00
 ---
 
 # Query D1 using Prisma ORM · Cloudflare D1 docs
@@ -12,13 +12,13 @@ fetched_at: 2026-10-13T08:48:32.283637+00:00
   1. [Home](https://developers.cloudflare.com/)
   2. /[D1](https://developers.cloudflare.com/d1/)
   3. /[Tutorials](https://developers.cloudflare.com/d1/tutorials/)
-  4. /D1 And Prisma Orm
+  4. /Query D1 using Prisma ORM
 
 
 
 # Query D1 using Prisma ORM
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWhat is Prisma ORM?Query D1 from a Cloudflare Worker using Prisma ORMQuick startPrerequisites1\. Create a Cloudflare Worker2\. Initialize Prisma ORM3\. Create your D1 database4\. Create a table in the database5\. Query your database from the Worker6\. Run the Worker locally7\. Deploy the WorkerRelated resources
 
@@ -51,12 +51,23 @@ You may wish to manually follow the steps if you are new to Cloudflare Workers.
 
 ## 1\. Create a Cloudflare Worker
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Open your terminal and create a new Cloudflare Worker project:
+    
+    
+    cf init prisma-d1-example
+
+Wrangler
+
 Open your terminal, and run the following command to create a Cloudflare Worker using Cloudflare's [`hello-world` ↗︎](https://github.com/cloudflare/workers-sdk/tree/4fdd8987772d914cf50725e9fa8cb91a82a6870d/packages/create-cloudflare/templates/hello-world) template:
     
     
     npm create cloudflare@latest prisma-d1-example -- --type hello-world
 
-In your terminal, you will be asked a series of questions related your project:
+In your terminal, you will be asked a series of questions related to your project:
 
   1. Answer `yes` to using TypeScript.
   2. Answer `no` to deploying your Worker.
@@ -77,32 +88,32 @@ To set up Prisma ORM, go into your project directory, and install the Prisma CLI
 npmyarnpnpmbun
     
     
-    npm i -D prisma
+    npm i -D prisma@7
     
     
-    yarn add -D prisma
+    yarn add -D prisma@7
     
     
-    pnpm add -D prisma
+    pnpm add -D prisma@7
     
     
-    bun add -d prisma
+    bun add -d prisma@7
 
 Next, install the Prisma Client package and the driver adapter for D1:
 
 npmyarnpnpmbun
     
     
-    npm i @prisma/client @prisma/adapter-d1
+    npm i @prisma/client@7 @prisma/adapter-d1@7
     
     
-    yarn add @prisma/client @prisma/adapter-d1
+    yarn add @prisma/client@7 @prisma/adapter-d1@7
     
     
-    pnpm add @prisma/client @prisma/adapter-d1
+    pnpm add @prisma/client@7 @prisma/adapter-d1@7
     
     
-    bun add @prisma/client @prisma/adapter-d1
+    bun add @prisma/client@7 @prisma/adapter-d1@7
 
 Finally, bootstrap the files required by Prisma ORM using the following command:
 
@@ -126,11 +137,28 @@ The command above:
 
 In this tutorial, you will not need the `.env` file since the connection between Prisma ORM and D1 will happen through a [binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/). The next steps will instruct you through setting up this binding.
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Open your `prisma/schema.prisma` file and configure the `generator` block to emit an ESM client targeting the Cloudflare Workers runtime:
+
+prisma/schema.prismaprisma
+    
+    
+    generator client {
+      provider = "prisma-client"
+      output   = "../src/generated/prisma"
+      runtime  = "cloudflare"
+    }
+
+Wrangler
+
 Since you will use the [driver adapter ↗︎](https://www.prisma.io/docs/orm/overview/databases/database-drivers#driver-adapters) feature which is currently in Preview, you need to explicitly enable it via the `previewFeatures` field on the `generator` block.
 
-Open your `schema.prisma` file and adjust the `generator` block to reflect as follows:
+Open your `prisma/schema.prisma` file and adjust the `generator` block to reflect as follows:
 
-schema.prismaprisma
+prisma/schema.prismaprisma
     
     
     generator client {
@@ -141,7 +169,48 @@ schema.prismaprisma
 
 ## 3\. Create your D1 database
 
-In this step, you will set up your D1 database. You can create a D1 database via the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com), or via `wrangler`. This tutorial will use the `wrangler` CLI.
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Create a new D1 database using `cf`:
+    
+    
+    cf d1 create --name prisma-demo-db
+
+Copy the `uuid` returned in the JSON output. If you need to look it up later, run `cf d1 list` or check the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/).
+
+Update `cloudflare.config.ts` to enable `nodejs_compat`, observability, and the `DB` binding:
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    	worker: {
+    		name: "prisma-d1-example",
+    		entrypoint,
+    		compatibilityDate: "<COMPATIBILITY_DATE>",
+    		compatibilityFlags: ["nodejs_compat"],
+    		observability: {
+    			enabled: true,
+    		},
+    		env: {
+    			DB: bindings.d1({
+    				id: "<D1_DATABASE_ID>",
+    				name: "prisma-demo-db",
+    			}),
+    		},
+    	},
+    });
+
+Replace `<D1_DATABASE_ID>` with the `uuid` returned by `cf d1 create`.
+
+Wrangler
+
+In this step, you will set up your D1 database. You can create a D1 database via the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com), or via `wrangler`. This tutorial uses the `wrangler` CLI.
 
 Open your terminal and run the following command:
     
@@ -175,7 +244,7 @@ Copy the last part of the command output and paste it into your Wrangler file. I
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-10-13",
+    	"compatibility_date": "2026-12-08",
     	"compatibility_flags": [
     		"nodejs_compat"
     	],
@@ -197,7 +266,7 @@ Copy the last part of the command output and paste it into your Wrangler file. I
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-10-13"
+    compatibility_date = "2026-12-08"
     compatibility_flags = [ "nodejs_compat" ]
     
     [observability]
@@ -220,7 +289,18 @@ Note
 
 Prisma Migrate for D1 is currently in Early Access. If you want to try it out, you can follow the instructions on the [Prisma documentation ↗︎](https://www.prisma.io/docs/orm/overview/databases/cloudflare-d1#using-prisma-migrate-via-a-driver-adapter-in-prismaconfigts-early-access).
 
-D1 uses [migrations](https://developers.cloudflare.com/d1/reference/migrations) for managing schema changes, and the Prisma CLI can help generate the necessary SQL for those updates. In the steps below, you will use both tools to create and apply a migration to your database.
+D1 uses [migrations](https://developers.cloudflare.com/d1/reference/migrations/) for managing schema changes, and the Prisma CLI can help generate the necessary SQL for those updates. In the steps below, you will use both tools to create and apply a migration to your database.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+First, create a new migration using `cf` (this creates the `migrations` directory and file locally without taking a database argument):
+    
+    
+    cf d1 migrations create create_user_table
+
+Wrangler
 
 First, create a new migration using `wrangler`:
     
@@ -275,10 +355,38 @@ This stores a SQL statement to create a new `User` table in your migration file 
 
 `UNIQUE INDEX` on `email` was created because the `User` model in your Prisma schema is using the [`@unique` ↗︎](https://www.prisma.io/docs/orm/reference/prisma-schema-reference#unique) attribute on its `email` field.
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Apply the migration to both your local and remote D1 databases using `cf d1 migrations apply`. `cf d1` commands operate on your remote database by default; pass `--local` to target your local development state (persisted in `.cloudflare/state`). For more information, refer to [Local development](https://developers.cloudflare.com/d1/best-practices/local-development/).
+    
+    
+    # For the local database
+    cf d1 migrations apply <D1_DATABASE_ID> --local
+    
+    
+    # For the remote database
+    cf d1 migrations apply <D1_DATABASE_ID>
+
+Confirm both prompts to apply the migration.
+
+Next, insert a test row into your local database (using `cf d1 raw --local`) and your remote database (using `cf d1 query`):
+    
+    
+    # For the local database
+    cf d1 raw <D1_DATABASE_ID> --sql "INSERT INTO \"User\" (\"email\", \"name\") VALUES ('jane@prisma.io', 'Jane Doe (Local)');" --local
+    
+    
+    # For the remote database
+    cf d1 query <D1_DATABASE_ID> --sql "INSERT INTO \"User\" (\"email\", \"name\") VALUES ('jane@prisma.io', 'Jane Doe (Remote)');"
+
+Wrangler
+
 You now need to use the `wrangler d1 migrations apply` command to send this SQL statement to D1. This command accepts two options:
 
-  * `--local`: Executes the statement against a _local_ version of D1. This local version of D1 is a SQLite database file that will be located in the `.wrangler/state` directory of your project. Use this approach when you want to develop and test your Worker on your local machine. Refer to [Local development](https://developers.cloudflare.com/d1/best-practices/local-development/) to learn more.
-  * `--remote`: Executes the statement against your _remote_ version of D1. This version is used by your _deployed_ Cloudflare Workers. Refer to [Remote development](https://developers.cloudflare.com/d1/best-practices/remote-development/) to learn more.
+  * `--local`: Executes the statement against a _local_ version of D1. This local version of D1 is a SQLite database file that will be located in the `.wrangler/state` directory of your project. Use this approach when you want to develop and test your Worker on your local machine. For more information, refer to [Local development](https://developers.cloudflare.com/d1/best-practices/local-development/).
+  * `--remote`: Executes the statement against your _remote_ version of D1. This version is used by your _deployed_ Cloudflare Workers. For more information, refer to [Remote development](https://developers.cloudflare.com/d1/best-practices/remote-development/).
 
 
 
@@ -331,6 +439,50 @@ To query your database from the Worker using Prisma ORM, you need to:
 
 Open `src/index.ts` and replace the entire content with the following:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+src/index.jsjs
+    
+    
+    import { PrismaD1 } from "@prisma/adapter-d1";
+    import { PrismaClient } from "./generated/prisma/client";
+    
+    export default {
+    	async fetch(_request, env) {
+    		const adapter = new PrismaD1(env.DB);
+    		const prisma = new PrismaClient({ adapter });
+    
+    		const users = await prisma.user.findMany();
+    		const result = JSON.stringify(users);
+    		return new Response(result);
+    	},
+    };
+
+src/index.tsts
+    
+    
+    import { PrismaD1 } from "@prisma/adapter-d1";
+    import { PrismaClient } from "./generated/prisma/client";
+    
+    export interface Env {
+    	DB: D1Database;
+    }
+    
+    export default {
+    	async fetch(_request, env): Promise<Response> {
+    		const adapter = new PrismaD1(env.DB);
+    		const prisma = new PrismaClient({ adapter });
+    
+    		const users = await prisma.user.findMany();
+    		const result = JSON.stringify(users);
+    		return new Response(result);
+    	},
+    } satisfies ExportedHandler<Env>;
+
+Wrangler
+
 index.jsjs
     
     
@@ -377,6 +529,17 @@ Before running the Worker, generate Prisma Client with the following command:
 ## 6\. Run the Worker locally
 
 Now that you have the database query in place and Prisma Client generated, run the Worker locally:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf dev
+
+Open the local URL printed in your terminal (by default `http://localhost:5173/`) to check the result of the database query:
+
+Wrangler
     
     
     npm run dev
@@ -388,7 +551,16 @@ Open your browser at [`http://localhost:8787` ↗︎](http://localhost:8787/) to
 
 ## 7\. Deploy the Worker
 
-To deploy the Worker, run the following command:
+To deploy the Worker, run:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf deploy
+
+Wrangler
     
     
     npm run deploy

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/files/mount-an-r2-bucket/
 title: Mount an R2 bucket \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-23T16:39:57.449178+00:00
+fetched_at: 2026-12-08T12:57:54.793156+00:00
 ---
 
 # Mount an R2 bucket · Cloudflare Sandboxes docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-23T16:39:57.449178+00:00
 
 # Mount an R2 bucket
 
-Last updated Oct 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/sandbox/files/mount-an-r2-bucket/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesMount a bucket prefixDevelop locallyRelated resources
 
@@ -31,7 +31,7 @@ The `S3Mount` class from `@cloudflare/sandbox` mounts one prefix of a bucket as 
 
 
 
-You must have Docker running locally when you run `wrangler deploy`. For most people, the best way to install Docker is to follow the [docs for installing Docker Desktop ↗︎](https://docs.docker.com/desktop/). Other tools like [Colima ↗︎](https://github.com/abiosoft/colima) may also work.
+You must have Docker running locally when you run `cf deploy` or `wrangler deploy`. For most people, the best way to install Docker is to follow the [docs for installing Docker Desktop ↗︎](https://docs.docker.com/desktop/). Other tools like [Colima ↗︎](https://github.com/abiosoft/colima) may also work.
 
 You can check that Docker is running properly by running the `docker info` command in your terminal. If Docker is running, the command will succeed. If Docker is not running, the `docker info` command will hang or return an error including the message "Cannot connect to the Docker daemon".
 
@@ -65,7 +65,54 @@ Dockerfiledockerfile
 
 Use the `cloudflare/sandbox` tag that matches the `@cloudflare/sandbox` version you installed.
 
-  3. In `wrangler.jsonc`, turn on `nodejs_compat`, add the endpoint and name of the bucket as variables, declare the credentials as secrets, and build the `Dockerfile` as a named image. Replace `<ACCOUNT_ID>` with your Cloudflare account ID:
+  3. In your Worker configuration, turn on `nodejs_compat`, add the endpoint and name of the bucket as variables, declare the credentials as secrets, and build the `Dockerfile` as a named image. Replace `<ACCOUNT_ID>` with your Cloudflare account ID:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+         
+         import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+         import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+         
+         const myContainer = defineContainer({
+         	name: "sandbox-linux-mycontainer",
+         	schedulingPolicy: "durable-object",
+         	images: {
+         		artifacts: {
+         			dockerfile: "./Dockerfile",
+         		},
+         	},
+         });
+         
+         export default defineConfig({
+         	worker: {
+         		name: "sandbox-linux",
+         		entrypoint,
+         		// Set this to today's date
+         		compatibilityDate: "2026-12-08",
+         		compatibilityFlags: ["nodejs_compat"],
+         		observability: {
+         			enabled: true,
+         		},
+         		env: {
+         			S3_ENDPOINT: bindings.text("https://<ACCOUNT_ID>.r2.cloudflarestorage.com"),
+         			S3_BUCKET: bindings.text("sandbox-artifacts"),
+         			S3_ACCESS_KEY_ID: bindings.secret(),
+         			S3_SECRET_ACCESS_KEY: bindings.secret(),
+         		},
+         		exports: {
+         			MyContainer: exports.durableObject({
+         				storage: "sqlite",
+         				container: myContainer,
+         			}),
+         		},
+         	},
+         	containers: [myContainer],
+         });
+
+Wrangler
          
          {
          	"compatibility_flags": ["nodejs_compat"],
@@ -105,9 +152,25 @@ Use the `cloudflare/sandbox` tag that matches the `@cloudflare/sandbox` version 
          [containers.images.artifacts]
          dockerfile = "./Dockerfile"
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+`bindings.secret()` adds the secrets to the generated types and makes `cf deploy` require them. To mount a bucket from another S3-compatible service, change `S3_ENDPOINT` and `S3_BUCKET`, and use the credentials for that service.
+
+Wrangler
+
 `secrets.required` adds the secrets to the generated types and makes `wrangler deploy` fail when they are missing. To mount a bucket from another S3-compatible service, change `S3_ENDPOINT` and `S3_BUCKET`, and use the credentials for that service.
 
-  4. Generate types, then add the Access Key ID and Secret Access Key from the R2 API token as secrets:
+  4. Generate types, then provide the Access Key ID and Secret Access Key from your R2 API token as secrets:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf workers types
+
+Wrangler
 
 npmyarnpnpm
          
@@ -116,6 +179,14 @@ npmyarnpnpm
          yarn wrangler types
          
          pnpm wrangler types
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Put `S3_ACCESS_KEY_ID` and `S3_SECRET_ACCESS_KEY` in an uncommitted JSON or `.env` file so you can upload them with [`cf deploy --secrets-file`](https://developers.cloudflare.com/cf/projects/#deploy) in Step 10.
+
+Wrangler
 
 npmyarnpnpm
          
@@ -267,7 +338,7 @@ Call `finish()` only after every job that writes to the mount has ended. `unmoun
 src/index.jsjs
          
          export default {
-         	async fetch(request, env) {
+         	async fetch(request, _env, ctx) {
          		const url = new URL(request.url);
          		const match =
          			/^\/jobs\/([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)(\/digest)?$/.exec(
@@ -279,7 +350,7 @@ src/index.jsjs
          		}
          
          		const [, job, digest] = match;
-         		const sandbox = env.MY_CONTAINER.getByName(job);
+         		const sandbox = ctx.exports.MyContainer.getByName(job);
          
          		if (digest && request.method === "POST") {
          			return Response.json(await sandbox.digest(job));
@@ -297,7 +368,11 @@ src/index.jsjs
 src/index.tsts
          
          export default {
-         	async fetch(request: Request, env: Env): Promise<Response> {
+         	async fetch(
+         		request: Request,
+         		_env: Env,
+         		ctx: ExecutionContext,
+         	): Promise<Response> {
          		const url = new URL(request.url);
          		const match = /^\/jobs\/([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)(\/digest)?$/.exec(url.pathname);
          
@@ -306,7 +381,7 @@ src/index.tsts
          		}
          
          		const [, job, digest] = match;
-         		const sandbox = env.MY_CONTAINER.getByName(job);
+         		const sandbox = ctx.exports.MyContainer.getByName(job);
          
          		if (digest && request.method === "POST") {
          			return Response.json(await sandbox.digest(job));
@@ -325,6 +400,14 @@ Authenticate callers first, so other people cannot run jobs or read their result
 
   10. Deploy your Worker:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf deploy --secrets-file <SECRETS_FILE>
+
+Wrangler
+
 npmyarnpnpm
          
          npx wrangler deploy
@@ -333,7 +416,18 @@ npmyarnpnpm
          
          pnpm wrangler deploy
 
-  11. Upload an input file for the job named `ada`, run the job, and read the result from R2. Replace the example hostname with the `workers.dev` URL that Wrangler prints:
+  11. Upload an input file for the job named `ada`, run the job, and read the result from R2. Replace the example hostname with the `workers.dev` URL printed by the deploy command:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         echo "artifact input" > input.txt
+         cf r2 objects put jobs/ada/input.txt --bucket-name sandbox-artifacts --file input.txt
+         curl https://<YOUR_WORKER>.<YOUR_SUBDOMAIN>.workers.dev/jobs/ada/digest --request POST
+         cf r2 objects get jobs/ada/input.sha256 --bucket-name sandbox-artifacts --text
+
+Wrangler
          
          echo "artifact input" > input.txt
          npx wrangler r2 object put sandbox-artifacts/jobs/ada/input.txt --file input.txt --remote
@@ -353,14 +447,14 @@ The job responds with `{"exitCode":0,"stderr":""}`, and R2 has the digest:
 
 ## Develop locally
 
-Under `wrangler dev`, the container runs in Docker on your machine, and `S3Gateway` runs in your local Worker. Point the mount at an S3-compatible server on your machine instead of R2. In this example, the server is [MinIO ↗︎](https://min.io/). FUSE needs Docker in a virtual machine, such as Docker Desktop, or rootless Linux Docker with `/dev/fuse`. For more information, refer to [FUSE support](https://developers.cloudflare.com/containers/guides/local-dev/#fuse-support).
+During local development (`cf dev` or `wrangler dev`), the container runs in Docker on your machine, and `S3Gateway` runs in your local Worker. Point the mount at an S3-compatible server on your machine instead of R2. In this example, the server is [MinIO ↗︎](https://min.io/). FUSE needs Docker in a virtual machine, such as Docker Desktop, or rootless Linux Docker with `/dev/fuse`. For more information, refer to [FUSE support](https://developers.cloudflare.com/containers/guides/local-dev/#fuse-support).
 
   1. Start MinIO and create a bucket:
          
          docker run --detach --name minio --publish 9000:9000 minio/minio server /data
          docker exec minio sh -c "mc alias set local http://localhost:9000 minioadmin minioadmin && mc mb local/sandbox-artifacts"
 
-  2. Create a `.dev.vars` file in your project root. Its values override the variables and secrets under `wrangler dev`:
+  2. Create a `.dev.vars` file in your project root. Its values override the declared variables and secrets during local development:
 
 .dev.varstxt
          
@@ -369,6 +463,14 @@ Under `wrangler dev`, the container runs in Docker on your machine, and `S3Gatew
          S3_SECRET_ACCESS_KEY=minioadmin
 
   3. Start the development server:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf dev
+
+Wrangler
 
 npmyarnpnpm
          
@@ -379,6 +481,16 @@ npmyarnpnpm
          pnpm wrangler dev
 
   4. Upload an input file, run the job, and read the result from MinIO:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         echo "artifact input" | docker exec --interactive minio mc pipe local/sandbox-artifacts/jobs/ada/input.txt
+         curl http://localhost:5173/jobs/ada/digest --request POST
+         docker exec minio mc cat local/sandbox-artifacts/jobs/ada/input.sha256
+
+Wrangler
          
          echo "artifact input" | docker exec --interactive minio mc pipe local/sandbox-artifacts/jobs/ada/input.txt
          curl http://localhost:8787/jobs/ada/digest --request POST

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/d1/get-started/
 title: Getting started \u00b7 Cloudflare D1 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T11:11:07.186232+00:00
+fetched_at: 2026-12-08T12:57:58.430776+00:00
 ---
 
 # Getting started · Cloudflare D1 docs
@@ -17,9 +17,9 @@ fetched_at: 2026-12-07T11:11:07.186232+00:00
 
 # Getting started
 
-Last updated Dec 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewQuick startPrerequisites1\. Create a Worker2\. Create a database3\. Bind your Worker to your D1 database4\. Run a query against your D1 database Populate your D1 database Write queries within your Worker5\. Deploy your application6\. (Optional) Develop locally with Wrangler7\. (Optional) Delete your databaseSummaryNext steps
+OverviewQuick startPrerequisites1\. Create a Worker2\. Create a database3\. Bind your Worker to your D1 database4\. Run a query against your D1 database Populate your D1 database Write queries within your Worker5\. Deploy your application6\. (Optional) Develop locally7\. (Optional) Delete your databaseSummaryNext steps
 
 This guide instructs you through:
 
@@ -29,7 +29,7 @@ This guide instructs you through:
 
 
 
-You can perform these tasks through the CLI or through the Cloudflare dashboard.
+You can perform these tasks through the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/), [Wrangler](https://developers.cloudflare.com/workers/wrangler/), or the Cloudflare dashboard.
 
 Note
 
@@ -61,6 +61,39 @@ For supported Node.js versions, refer to the [Wrangler system requirements](http
 ## 1\. Create a Worker
 
 Create a new Worker as the means to query your database.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+  1. Create a new project named `d1-tutorial` by running:
+         
+         cf init d1-tutorial
+
+`cf init` prompts for your package manager, creates the project in `d1-tutorial`, installs dependencies, and generates types for your bindings.
+
+     * d1-tutorial/ 
+       * .cloudflare/ 
+         * types/ 
+           * index.d.ts
+       * src/ 
+         * **index.ts**
+       * test/ 
+         * index.test.ts
+       * **cloudflare.config.ts**
+       * package.json
+       * tsconfig.json
+       * vite.config.ts
+       * vitest.config.ts
+
+Your new `d1-tutorial` directory includes:
+
+     * A starter [Worker](https://developers.cloudflare.com/cf/get-started/first-worker/) in `src/index.ts`.
+     * A [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/) configuration file, which declares how your `d1-tutorial` Worker accesses your D1 database.
+
+
+
+Wrangler
 
   1. Create a new project named `d1-tutorial` by running:
 
@@ -121,6 +154,29 @@ For example: `CI=true npm create cloudflare@latest d1-tutorial --type=simple --g
 A D1 database is conceptually similar to many other SQL databases: a database may contain one or more tables, the ability to query those tables, and optional indexes. D1 uses the familiar [SQL query language ↗︎](https://www.sqlite.org/lang.html) (as used by SQLite).
 
 To create your first D1 database:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+  1. Change into the directory you just created for your Workers project:
+         
+         cd d1-tutorial
+
+  2. Run `cf d1 create` and give your database a name. In this tutorial, the database is named `prod-d1-tutorial`:
+
+Note
+
+If you have not used `cf` before, [install it and sign in](https://developers.cloudflare.com/cf/get-started/) first.
+         
+         cf d1 create --name prod-d1-tutorial
+
+  3. `cf` prints the new database details as JSON. Keep its `uuid` value – you will use it to bind, query, and manage this database in the following steps.
+
+
+
+
+Wrangler
 
   1. Change into the directory you just created for your Workers project:
          
@@ -186,6 +242,45 @@ You must create a binding for your Worker to connect to your D1 database. [Bindi
 
 To bind your D1 database to your Worker:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+  1. In `cloudflare.config.ts`, add `prod_d1_tutorial` under `worker.env` using `bindings.d1()` with the database `uuid` returned in [2\. Create a database](https://developers.cloudflare.com/d1/get-started/#2-create-a-database):
+
+cloudflare.config.tsts
+         
+         import { bindings, defineConfig } from "cf/config";
+         import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+         
+         export default defineConfig({
+         	worker: {
+         		name: "d1-tutorial",
+         		entrypoint,
+         		compatibilityDate: "<COMPATIBILITY_DATE>",
+         		env: {
+         			prod_d1_tutorial: bindings.d1({
+         				id: "<DATABASE_ID>",
+         				name: "prod-d1-tutorial",
+         			}),
+         		},
+         	},
+         });
+
+Specifically:
+
+     * Each property key under `worker.env` is the **binding name** used to reference this database in your Worker. In this tutorial, name your binding `prod_d1_tutorial`.
+     * The binding name must be [a valid JavaScript variable name ↗︎](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types#variables), such as `MY_DB` or `productionDB`.
+     * Your binding is available in your Worker at `env.<BINDING_NAME>`, and the D1 [Workers Binding API](https://developers.cloudflare.com/d1/worker-api/) is exposed on this binding.
+  2. Regenerate your TypeScript binding types (this writes `.cloudflare/types/index.d.ts`, which `cf dev` and `cf build` also update automatically):
+         
+         cf workers types
+
+
+
+
+Wrangler
+
 You can automatically add the binding to your Wrangler configuration file when you run the `wrangler d1 create` command (step 3 of [2\. Create a database](https://developers.cloudflare.com/d1/get-started/#2-create-a-database)).
 
 But if you wish to add the binding manually, follow the steps below:
@@ -238,6 +333,35 @@ You create bindings by adding them to the Worker you have created.
 ## 4\. Run a query against your D1 database
 
 ### Populate your D1 database
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+After adding the D1 binding to `cloudflare.config.ts`, create a `schema.sql` file to initialize your database.
+
+  1. Copy the following SQL and save it as `schema.sql` in the `d1-tutorial` directory you created in step 1:
+         
+         DROP TABLE IF EXISTS Customers;
+         CREATE TABLE IF NOT EXISTS Customers (CustomerId INTEGER PRIMARY KEY, CompanyName TEXT, ContactName TEXT);
+         INSERT INTO Customers (CustomerID, CompanyName, ContactName) VALUES (1, 'Alfreds Futterkiste', 'Maria Anders'), (4, 'Around the Horn', 'Thomas Hardy'), (11, 'Bs Beverages', 'Victoria Ashworth'), (13, 'Bs Beverages', 'Random Name');
+
+  2. Initialize your local development database first by running `cf d1 raw` with `--local` and `@schema.sql`:
+         
+         cf d1 raw <DATABASE_ID> --sql @schema.sql --local
+
+Note
+
+`cf d1` commands target your remote Cloudflare database by default. Pass `--local` with `cf d1 raw` to execute SQL against local development state (persisted in `.cloudflare/state`).
+
+  3. Validate that your data is in the local database:
+         
+         cf d1 raw <DATABASE_ID> --sql "SELECT * FROM Customers" --local
+
+
+
+
+Wrangler
 
 After correctly preparing your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/), set up your database. Create a `schema.sql` file using the SQL syntax below to initialize your database.
 
@@ -340,7 +464,7 @@ index.jsjs
 index.tsts
          
          export interface Env {
-         	// If you set another name in the Wrangler config file for the value for 'binding',
+         	// If you set another name in your Worker configuration for the binding,
          	// replace "prod_d1_tutorial" with the binding name you defined.
          	prod_d1_tutorial: D1Database;
          }
@@ -388,7 +512,7 @@ entry.pypython
 
 In the code above, you:
 
-     1. Define a binding to your D1 database in your code. This binding matches the `binding` value you set in the [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/) under `d1_databases`.
+     1. Define a binding to your D1 database in your code. This binding matches the binding name you set in your Worker configuration (`cloudflare.config.ts` or your Wrangler configuration file).
      2. Query your database using `env.prod_d1_tutorial.prepare` to issue a [prepared query](https://developers.cloudflare.com/d1/worker-api/d1-database/#prepare) with a placeholder (the `?` in the query).
      3. Call `bind()` to safely and securely bind a value to that placeholder. In a real application, you would allow a user to pass the `CompanyName` they want to list results for. Using `bind()` prevents users from executing arbitrary SQL (known as "SQL injection") against your application and deleting or otherwise modifying your database.
      4. Execute the query by calling [`run()`](https://developers.cloudflare.com/d1/worker-api/prepared-statements/#run) to return all rows (or none, if the query returns none).
@@ -439,6 +563,31 @@ You can query your D1 database using your Worker.
 ## 5\. Deploy your application
 
 Deploy your application on Cloudflare's global network.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Before deploying your Worker to production, run `schema.sql` against your remote D1 database (without `--local`, `cf d1 query` targets your remote database by default).
+
+  1. Create tables and add entries to your remote database with `schema.sql`:
+         
+         cf d1 query <DATABASE_ID> --sql @schema.sql
+
+  2. Validate the data is in your remote database:
+         
+         cf d1 query <DATABASE_ID> --sql "SELECT * FROM Customers"
+
+  3. Deploy your Worker:
+         
+         cf deploy
+
+  4. Test your database is running successfully by appending `/api/beverages` to the deployed URL (for example, `https://d1-tutorial.<YOUR_SUBDOMAIN>.workers.dev/api/beverages`).
+
+
+
+
+Wrangler
 
 To deploy your Worker to production using Wrangler, you must first repeat the [database configuration](https://developers.cloudflare.com/d1/get-started/#populate-your-d1-database) steps after replacing the `--local` flag with the `--remote` flag to give your Worker data to read. This creates the database tables and imports the data into the production version of your database.
 
@@ -518,7 +667,30 @@ For example, if the URL of your new Worker is `d1-tutorial.<YOUR_SUBDOMAIN>.work
 
 This deploys the latest version of the Worker code to production.
 
-## 6\. (Optional) Develop locally with Wrangler
+## 6\. (Optional) Develop locally
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+If you are using D1 with `cf`, you can test your database locally. While in your project directory:
+
+  1. Run `cf dev`:
+         
+         cf dev
+
+`cf dev` starts the local development server and prints its URL (by default `http://localhost:5173`).
+
+  2. Open the printed URL in your browser.
+
+The page displays `Call /api/beverages to see everyone who works at Bs Beverages`.
+
+  3. Append `/api/beverages` to the URL (for example, `http://localhost:5173/api/beverages`) to query your local D1 database.
+
+
+
+
+Wrangler
 
 If you are using D1 with Wrangler, you can test your database locally. While in your project directory:
 
@@ -541,11 +713,22 @@ If successful, the browser displays your data.
 
 Note
 
-You can only develop locally if you are using Wrangler. You cannot develop locally through the Cloudflare dashboard.
+You can only develop locally if you are using the CLI (`cf` or Wrangler). You cannot develop locally through the Cloudflare dashboard.
 
 ## 7\. (Optional) Delete your database
 
 To delete your database:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Run:
+    
+    
+    cf d1 delete <DATABASE_ID>
+
+Wrangler
 
 Run:
     
@@ -571,6 +754,17 @@ Caution
 Note that deleting your D1 database will stop your application from functioning as before.
 
 If you want to delete your Worker:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Run:
+    
+    
+    cf workers delete d1-tutorial
+
+Wrangler
 
 Run:
     
@@ -605,8 +799,8 @@ In this tutorial, you have:
 
 If you have any feature requests or notice any bugs, share your feedback directly with the Cloudflare team by joining the [Cloudflare Developers community on Discord ↗︎](https://discord.cloudflare.com).
 
-  * See supported [Wrangler commands for D1](https://developers.cloudflare.com/workers/wrangler/commands/d1/).
-  * Learn how to use [D1 Worker Binding APIs](https://developers.cloudflare.com/d1/worker-api/) within your Worker, and test them from the [API playground](https://developers.cloudflare.com/d1/worker-api/#api-playground).
+  * Refer to supported [CLI commands for D1](https://developers.cloudflare.com/d1/cli-commands/).
+  * For more information on querying D1 from your Worker, refer to [D1 Workers Binding APIs](https://developers.cloudflare.com/d1/worker-api/) and the [API playground](https://developers.cloudflare.com/d1/worker-api/#api-playground).
 
 
 

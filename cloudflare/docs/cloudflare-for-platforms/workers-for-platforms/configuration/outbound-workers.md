@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/configuration/outbound-workers/
 title: Outbound Workers \u00b7 Cloudflare for Platforms docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T09:55:27.750650+00:00
+fetched_at: 2026-12-08T12:57:43.511440+00:00
 ---
 
 # Outbound Workers · Cloudflare for Platforms docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-18T09:55:27.750650+00:00
 
 # Outbound Workers
 
-Last updated Nov 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewGeneral Use CasesUse Outbound WorkersRequests that Outbound Workers do not intercept
 
@@ -51,11 +51,39 @@ When an Outbound Worker is enabled, your customer's Worker will no longer be abl
 To use Outbound Workers:
 
   1. Create a Worker intended to serve as your Outbound Worker.
-  2. Outbound Worker can be specified as an optional parameter in the [dispatch namespaces](https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/configuration/dynamic-dispatch/) binding in a project's [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/). Optionally, to pass data from your dynamic dispatch Worker to the Outbound Worker, the variable names can be specified under **parameters**.
+  2. Outbound Worker can be specified as an optional parameter in the [dispatch namespaces](https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/configuration/dynamic-dispatch/) binding in your configuration file ([`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/) or your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/)). Optionally, to pass data from your dynamic dispatch Worker to the Outbound Worker, the variable names can be specified under **parameters**.
 
 
 
-Make sure that you have `wrangler@3.3.0` or later [installed](https://developers.cloudflare.com/workers/wrangler/install-and-update/).
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "dispatch-worker",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	env: {
+      		dispatcher: bindings.dispatchNamespace({
+      			namespace: "<NAMESPACE_NAME>",
+      			outbound: {
+      				worker: "<WORKER_NAME>",
+      				parameters: ["params_object"],
+      			},
+      		}),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
@@ -129,9 +157,9 @@ The following is an example of an Outbound Worker that logs the fetch request fr
     export default {
     	// this event is fired when the dispatched Workers make a subrequest
     	async fetch(request, env, ctx) {
-    		// env contains the values we set in `dispatcher.get()`
-    		const customer_name = env.customer_name;
-    		const original_url = env.url;
+    		// env.params_object contains the values we set in `dispatcher.get()`
+    		const customer_name = env.params_object.customer_name;
+    		const original_url = env.params_object.url;
     
     		// log the request
     		ctx.waitUntil(

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/application-check/
 title: Application check \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:09:48.979471+00:00
+fetched_at: 2026-12-08T12:58:22.638002+00:00
 ---
 
 # Application check · Cloudflare One docs
@@ -22,7 +22,7 @@ Reusable components[Posture checks](https://developers.cloudflare.com/cloudflare
 
 # Application check
 
-Last updated May 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/application-check/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesConfigure an application checkDetermine the signing thumbprint macOS WindowsDetermine the SHA-256 value macOS WindowsHow WARP checks for an application macOS Linux Windows
 
@@ -71,6 +71,28 @@ Note
 
 
 
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+Create the application check with [`cf zero-trust devices posture rules create`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cli-commands/#cf-zero-trust-devices-posture-rules-create):
+    
+    
+    cf zero-trust devices posture rules create \
+      --name "Example application check" \
+      --type application \
+      --match '[{"platform":"mac"}]' \
+      --input-operating-system mac \
+      --input-path /Applications/Example.app/Contents/MacOS/Example \
+      --input-thumbprint <THUMBPRINT>
+
+  * `--match` and `--input-operating-system`: The operating system to run the check on (`windows`, `mac`, or `linux`). Set both to the same value.
+  * `--input-path`: The file path of the application binary.
+  * `--input-thumbprint`: (Recommended) The signing certificate thumbprint of the binary.
+  * `--input-sha256`: (Optional) The SHA-256 value of the binary.
+
+
+
+Note the `id` in the output to use the check in a [device posture policy](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/#3-build-a-device-posture-policy).
 
 Next, go to **Insights** > **Logs** > **Posture logs** and verify that the application check is returning the expected results.
 

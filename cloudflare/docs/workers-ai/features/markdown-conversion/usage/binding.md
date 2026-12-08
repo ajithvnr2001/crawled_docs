@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-ai/features/markdown-conversion/usage/binding/
 title: Workers Binding \u00b7 Cloudflare Workers AI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:50.028902+00:00
+fetched_at: 2026-12-08T12:57:56.942314+00:00
 ---
 
 # Workers Binding · Cloudflare Workers AI docs
@@ -22,13 +22,37 @@ Features[Markdown Conversion](https://developers.cloudflare.com/workers-ai/featu
 
 # Workers Binding
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewExamples Converting files Getting supported file formatsMethods async env.AI.toMarkdown() async env.AI.toMarkdown().transform() async env.AI.toMarkdown().supported()
 
-Cloudflare’s serverless platform allows you to run code at the edge to build full-stack applications with [Workers](https://developers.cloudflare.com/workers/). A [binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/) enables your Worker or Pages Function to interact with resources on the Cloudflare Developer Platform.
+Cloudflare’s serverless platform allows you to run code at the edge to build full-stack applications with [Workers](https://developers.cloudflare.com/workers/). A [binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/) enables your Worker to interact with resources on the Cloudflare Developer Platform.
 
-To use our Markdown Conversion service directly from your Workers, create an AI binding either in the Cloudflare dashboard (refer to [Workers AI bindings](https://developers.cloudflare.com/workers-ai/configuration/bindings/) for instructions), or by updating your [Wrangler file](https://developers.cloudflare.com/workers/wrangler/configuration/). Add the following to your Wrangler file:
+To use our Markdown Conversion service directly from your Workers, create an AI binding either in the Cloudflare dashboard (refer to [Workers AI bindings](https://developers.cloudflare.com/workers-ai/configuration/bindings/) for instructions), or by updating your Worker configuration file ([`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/) or your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/)). Add the `AI` binding to your configuration:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    worker: {
+    	name: "my-worker",
+    	entrypoint,
+    	// Set this to today's date
+    	compatibilityDate: "2026-12-08",
+    	env: {
+    		AI: bindings.ai({ dev: { remote: true } }), // Available in your Worker on env.AI
+    	},
+    },
+    });
+
+Wrangler
     
     
     {

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/email-security/submissions/
 title: Submissions \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:08:44.225263+00:00
+fetched_at: 2026-12-08T12:58:11.523615+00:00
 ---
 
 # Submissions · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:08:44.225263+00:00
 
 # Submissions
 
-Last updated Apr 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/email-security/submissions/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSubmit messages for reviewUpload EML filesView submissions
 
@@ -44,6 +44,34 @@ To submit a message for review:
 To submit messages in bulk, select **Select all messages** > **Action** > **Request submissions**.
 
 To release messages in bulk, select **Select all messages** > **Action** > **Release**.
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Cloud Email Security: Write** permission.
+
+  1. [Search for the message](https://developers.cloudflare.com/cloudflare-one/email-security/investigation/search-email/#screen-criteria) with `cf email-security investigate list` and note its `alert_id`.
+
+  2. Create a JSON file that lists the messages to reclassify and the new disposition for each:
+
+submissions.jsonjson
+         
+         [
+         	{
+         		"alert_id": "<ALERT_ID>",
+         		"expected_disposition": "SPAM"
+         	}
+         ]
+
+Set `expected_disposition` to the **New disposition** : `MALICIOUS`, `SUSPICIOUS`, `SPOOF`, `SPAM`, `BULK`, or `NONE` for **Clean**.
+
+  3. Submit the messages with [`cf email-security submissions create`](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/#cf-email-security-submissions-create):
+         
+         cf email-security submissions create \
+           --type reclassification \
+           --messages @submissions.json
+
+
+
+
+To release quarantined messages, run `cf email-security investigate release --ids <MESSAGE_ID_1> <MESSAGE_ID_2>`.
 
 ## Upload EML files
 
@@ -73,6 +101,13 @@ To view submissions:
      * [**Invalid submissions**](https://developers.cloudflare.com/cloudflare-one/email-security/submissions/invalid-submissions/): View submissions that could not be processed.
 
 
+
+To list your submissions, run [`cf email-security submissions list`](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/#cf-email-security-submissions-list):
+    
+    
+    cf email-security submissions list
+
+To list only team or user submissions, add `--type TEAM` or `--type USER`. `cf` does not list invalid submissions. To view invalid submissions, use the dashboard.
 
 [PreviousDownload a report](https://developers.cloudflare.com/cloudflare-one/email-security/monitoring/download-report/)[NextTeam submissions](https://developers.cloudflare.com/cloudflare-one/email-security/submissions/team-submissions/)
 

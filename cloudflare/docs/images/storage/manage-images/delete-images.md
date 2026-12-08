@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/images/storage/manage-images/delete-images/
 title: Delete images \u00b7 Cloudflare Images docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:11:37.127634+00:00
+fetched_at: 2026-12-08T12:57:45.181597+00:00
 ---
 
 # Delete images · Cloudflare Images docs
@@ -22,11 +22,11 @@ Storage
 
 # Delete images
 
-Last updated Jun 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/images/storage/manage-images/delete-images/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewDelete images via the Cloudflare dashboardDelete images via the API
+OverviewDelete images via the Cloudflare dashboardDelete images via the Cloudflare CLI (cf)Delete images via the API
 
-You can delete an image from the Cloudflare Images storage using the dashboard, the API, or from a Worker via the [Images binding](https://developers.cloudflare.com/images/storage/binding/#imageimageiddelete).
+You can delete an image from Cloudflare Images storage using the dashboard, the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/), the API, or from a Worker via the [Images binding](https://developers.cloudflare.com/images/storage/binding/#imageimageiddelete).
 
 ## Delete images via the Cloudflare dashboard
 
@@ -41,6 +41,13 @@ You can delete an image from the Cloudflare Images storage using the dashboard, 
 
 
 Your image will be deleted from your account.
+
+## Delete images via the Cloudflare CLI (`cf`)
+
+Run `cf images delete` with the image ID:
+    
+    
+    cf images delete <IMAGE_ID>
 
 ## Delete images via the API
 

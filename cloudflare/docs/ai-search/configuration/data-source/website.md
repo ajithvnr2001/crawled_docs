@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-search/configuration/data-source/website/
 title: Website \u00b7 Cloudflare AI Search docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-14T08:45:57.747224+00:00
+fetched_at: 2026-12-08T12:58:00.293786+00:00
 ---
 
 # Website · Cloudflare AI Search docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-14T08:45:57.747224+00:00
 
 # Website
 
-Last updated Nov 13, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewGet startedHow website crawling worksStorageConfiguration Path filtering Rendering modeAllow AI Search through WAFLimits
 
@@ -36,7 +36,7 @@ If you use Cloudflare products that control or restrict bot traffic such as [Bot
 
 ## Get started
 
-You can connect a website when creating a new instance through the [dashboard](https://developers.cloudflare.com/ai-search/get-started/dashboard/), the [REST API](https://developers.cloudflare.com/ai-search/get-started/api/), or [Wrangler](https://developers.cloudflare.com/ai-search/get-started/wrangler/). Website is an optional data source that you can add alongside [built-in storage](https://developers.cloudflare.com/ai-search/configuration/data-source/built-in-storage/).
+You can connect a website when creating a new instance through the [dashboard](https://developers.cloudflare.com/ai-search/get-started/dashboard/), the [REST API](https://developers.cloudflare.com/ai-search/get-started/api/), or the [CLI](https://developers.cloudflare.com/ai-search/get-started/cli/). Website is an optional data source that you can add alongside [built-in storage](https://developers.cloudflare.com/ai-search/configuration/data-source/built-in-storage/).
 
 ## How website crawling works
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/dynamic-workers/api-reference/
 title: API reference \u00b7 Cloudflare Dynamic Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:24.947234+00:00
+fetched_at: 2026-12-08T12:57:48.283532+00:00
 ---
 
 # API reference · Cloudflare Dynamic Workers docs
@@ -17,7 +17,7 @@ fetched_at: 2026-10-13T08:48:24.947234+00:00
 
 # API reference
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewloadgetWorkerCode compatibilityDate  compatibilityFlags  allowExperimental  mainModule  modules  globalOutbound  env  tails 
 
@@ -57,11 +57,11 @@ This is the structure returned by `getCodeCallback` to represent a worker.
 
 ### `compatibilityDate `string``
 
-The [compatibility date](https://developers.cloudflare.com/workers/configuration/compatibility-dates/) for the Worker. This has the same meaning as the `compatibility_date` setting in a Wrangler config file.
+The [compatibility date](https://developers.cloudflare.com/workers/configuration/compatibility-dates/) for the Worker. This has the same meaning as `compatibilityDate` in [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/) or `compatibility_date` in a Wrangler configuration file.
 
 ### `compatibilityFlags `string[]` Optional`
 
-An optional list of [compatibility flags](https://developers.cloudflare.com/workers/configuration/compatibility-flags) augmenting the compatibility date. This has the same meaning as the `compatibility_flags` setting in a Wrangler config file.
+An optional list of [compatibility flags](https://developers.cloudflare.com/workers/configuration/compatibility-flags/) augmenting the compatibility date. This has the same meaning as `compatibilityFlags` in [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/) or `compatibility_flags` in a Wrangler configuration file.
 
 ### `allowExperimental `boolean` Optional`
 

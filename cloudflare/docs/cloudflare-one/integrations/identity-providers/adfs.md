@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/adfs/
 title: Active Directory (SAML) \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-11T09:01:00.407688+00:00
+fetched_at: 2026-12-08T12:58:19.689655+00:00
 ---
 
 # Active Directory (SAML) · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # Active Directory (SAML)
 
-Last updated Nov 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you startCreate a Relying Party TrustCreate claim rulesExport the certificateConfigure AD FS to sign SAML responsesConfigure Cloudflare OneDownload SP metadata (optional)Example API Configuration
 
@@ -216,6 +216,36 @@ There can be no spaces or return characters in the text field.
 
 
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Write** permission.
+
+  1. Create a JSON file with the values that you obtained from AD FS:
+
+adfs-idp.jsonjson
+         
+         {
+         	"name": "AD FS",
+         	"type": "saml",
+         	"config": {
+         		"sso_target_url": "https://<ADFS_HOSTNAME>/adfs/ls/",
+         		"issuer_url": "<ADFS_FEDERATION_SERVICE_IDENTIFIER>",
+         		"idp_public_certs": [
+         			"-----BEGIN CERTIFICATE-----\n<CERTIFICATE>\n-----END CERTIFICATE-----"
+         		]
+         	}
+         }
+
+     * `sso_target_url`: The default AD FS sign-in endpoint, `https://<ADFS_HOSTNAME>/adfs/ls/`.
+     * `issuer_url`: Your AD FS federation service identifier, as returned by `(Get-AdfsProperties).Identifier`. Do not use the Cloudflare callback URL.
+     * `idp_public_certs`: The exported AD FS certificate, in PEM format with line breaks escaped as `\n`.
+  2. Add the identity provider with [`cf zero-trust identity-providers create`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-create):
+         
+         cf zero-trust identity-providers create --body @adfs-idp.json
+
+  3. Note the `id` in the output.
+
+
+
+
 To test that your connection is working, go to **Integrations** > **Identity providers** and select **Test** next to the identity provider you want to test.
 
 ## Download SP metadata (optional)
@@ -253,7 +283,7 @@ In Cloudflare Access, you can find a link to this URL in the **Edit a SAML ident
     	"name": "adfs saml example"
     }
 
-[PreviousIdP federation](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/idp-federation/)[NextAmazon Cognito](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/awscognito-oidc/)
+[PreviousIdentity provider CLI commands](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/)[NextAmazon Cognito](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/awscognito-oidc/)
 
 Was this helpful?
 

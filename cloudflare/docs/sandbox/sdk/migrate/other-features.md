@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/sdk/migrate/other-features/
 title: Move other 0.x features \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-24T12:11:02.050614+00:00
+fetched_at: 2026-12-08T12:57:50.527392+00:00
 ---
 
 # Move other 0.x features · Cloudflare Sandboxes docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-24T12:11:02.050614+00:00
 
 # Move other 0.x features
 
-Last updated Nov 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you startRun Docker inside the sandboxReach Workers bindings from the containerStart an OpenCode serverGive OpenAI agents a shell and an editorReplace the bridgeRemove WarmPoolRelated resources
 
@@ -571,9 +571,32 @@ Clients written for the bridge API, such as `CloudflareSandboxClient` in the Ope
 
 Start each sandbox when a request needs it, and remove `WarmPool`. The pool kept 0.x sandboxes started ahead of time, because a 0.x start took seconds. With the Durable Object scheduling policy, the median time from creating a sandbox to running a command in it was 648 milliseconds in an independent benchmark, so a pool saves little time.
 
-  1. Remove the `WarmPool` export from the main module of your Worker, and its binding from `durable_objects` in the Wrangler configuration.
+  1. Remove the `WarmPool` export from the main module of your Worker, and its binding from your Worker configuration.
 
-  2. Delete the class in the same way your Worker added it. If your Worker uses `migrations`, add a migration:
+  2. Mark the `WarmPool` class as deleted in your Worker configuration:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+         
+         import { defineConfig, exports } from "cf/config";
+         import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+         
+         export default defineConfig({
+         	worker: {
+         		name: "my-sandbox-worker",
+         		entrypoint,
+         		// Set this to today's date
+         		compatibilityDate: "2026-12-08",
+         		exports: {
+         			WarmPool: exports.durableObject({ state: "deleted" }),
+         		},
+         	},
+         });
+
+Wrangler
          
          {
          	"migrations": [
@@ -595,7 +618,17 @@ Start each sandbox when a request needs it, and remove `WarmPool`. The pool kept
          deleted_classes = [ "WarmPool" ]
          tag = "v3"
 
-If your Worker uses `exports`, mark the class as deleted instead:
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+`exports.durableObject({ state: "deleted" })` records the deletion tombstone in `cloudflare.config.ts`.
+
+Wrangler
+
+If your Worker uses `exports` in the Wrangler configuration, mark the class as deleted instead:
+
+wrangler.jsoncjsonc
          
          {
          	"exports": {
@@ -605,10 +638,6 @@ If your Worker uses `exports`, mark the class as deleted instead:
          		},
          	},
          }
-         
-         [exports.WarmPool]
-         type = "durable-object"
-         state = "deleted"
 
   3. Remove the `WARM_POOL_TARGET`, `WARM_POOL_REFRESH_INTERVAL`, `WARM_POOL_MAX_INSTANCES`, and `WARM_POOL_SCALE_BATCH_SIZE` variables. `bridge()` filled the pool from its `scheduled()` handler, so remove the cron trigger too if nothing else uses it.
 

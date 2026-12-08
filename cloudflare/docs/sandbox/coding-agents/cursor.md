@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/coding-agents/cursor/
 title: Run Cursor Cloud Agents in a sandbox \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-23T16:39:58.058102+00:00
+fetched_at: 2026-12-08T12:57:55.883935+00:00
 ---
 
 # Run Cursor Cloud Agents in a sandbox · Cloudflare Sandboxes docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-23T16:39:58.058102+00:00
 
 # Run Cursor Cloud Agents in a sandbox
 
-Last updated Oct 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/sandbox/coding-agents/cursor/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites Configure a Cursor team poolDeploy the templateRun a repository-bound agentRun an any-repository agentConfigure repository snapshotsHow the template worksSecurityMonitor the deploymentTroubleshootingRelated resources
 
@@ -60,25 +60,64 @@ The template deploys a Worker, a Durable Object namespace, a container applicati
          npm install
 
   2. Log in to your Cloudflare account:
+
+npmyarnpnpm
          
          npx wrangler login
+         
+         yarn wrangler login
+         
+         pnpm wrangler login
 
   3. Create the R2 bucket for optional repository snapshots:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf r2 buckets create --name cursor-pool-worker-snapshots
+
+Wrangler
+
+npmyarnpnpm
          
          npx wrangler r2 bucket create cursor-pool-worker-snapshots
+         
+         yarn wrangler r2 bucket create cursor-pool-worker-snapshots
+         
+         pnpm wrangler r2 bucket create cursor-pool-worker-snapshots
 
 To use another bucket name, update `bucket_name` in `wrangler.jsonc`.
 
   4. Store the required Cursor service-account key as a Worker secret:
+
+npmyarnpnpm
          
          npx wrangler secret put CURSOR_API_KEY
+         
+         yarn wrangler secret put CURSOR_API_KEY
+         
+         pnpm wrangler secret put CURSOR_API_KEY
 
 Enter a team service-account key with agent scope. Personal API keys do not work with pool workers.
 
   5. To access private repositories, store your Git credentials as Worker secrets:
+
+npmyarnpnpm
          
          npx wrangler secret put GIT_USERNAME
+         
+         yarn wrangler secret put GIT_USERNAME
+         
+         pnpm wrangler secret put GIT_USERNAME
+
+npmyarnpnpm
+         
          npx wrangler secret put GIT_TOKEN
+         
+         yarn wrangler secret put GIT_TOKEN
+         
+         pnpm wrangler secret put GIT_TOKEN
 
 For GitHub, set `GIT_USERNAME` to `x-access-token`. Set `GIT_TOKEN` to a token with access to the repositories that the agents use.
 
@@ -93,8 +132,14 @@ For GitHub, set `GIT_USERNAME` to `x-access-token`. Set `GIT_TOKEN` to a token w
   7. Set `containers[].max_instances` to the maximum number of concurrent sessions that the deployment must support.
 
   8. Deploy the Worker and container:
+
+npmyarnpnpm
          
          npx wrangler deploy
+         
+         yarn wrangler deploy
+         
+         pnpm wrangler deploy
 
 Wrangler builds the image and deploys the Worker, Durable Object, container application, and cron trigger.
 
@@ -145,8 +190,26 @@ The container creates `$HOME/workspaces/repo-0` without a Git remote. The agent 
 Repository snapshots are an optional cache for repository-bound agents. A snapshot stores the post-clone working tree in R2. An any-repository agent does not use this cache.
 
   1. Store a secret that protects the snapshot routes:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Put `{"type": "secret_text", "text": "<SNAPSHOT_AUTH_TOKEN>"}` in an uncommitted JSON file and pass it with `--body @<FILE>`:
+         
+         cf workers secrets update SNAPSHOT_AUTH_TOKEN \
+         	--worker <WORKER_NAME> \
+         	--body @<SECRET_FILE>.json
+
+Wrangler
+
+npmyarnpnpm
          
          npx wrangler secret put SNAPSHOT_AUTH_TOKEN
+         
+         yarn wrangler secret put SNAPSHOT_AUTH_TOKEN
+         
+         pnpm wrangler secret put SNAPSHOT_AUTH_TOKEN
 
   2. In `wrangler.jsonc`, set `vars.WORKER_PUBLIC_URL` to the deployed Worker URL:
          
@@ -158,8 +221,14 @@ Repository snapshots are an optional cache for repository-bound agents. A snapsh
          }
 
   3. Deploy the updated configuration:
+
+npmyarnpnpm
          
          npx wrangler deploy
+         
+         yarn wrangler deploy
+         
+         pnpm wrangler deploy
 
 
 
@@ -189,20 +258,81 @@ For more information, refer to [Sandbox security](https://developers.cloudflare.
 ## Monitor the deployment
 
 To stream controller and container logs, run:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf observability tail --worker <WORKER_NAME>
+
+Wrangler
+
+npmyarnpnpm
     
     
     npx wrangler tail
+    
+    
+    yarn wrangler tail
+    
+    
+    pnpm wrangler tail
 
 To list container instances, find the ID of the container application, then list its instances:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf containers applications list
+
+Wrangler
+
+npmyarnpnpm
     
     
     npx wrangler containers list
+    
+    
+    yarn wrangler containers list
+    
+    
+    pnpm wrangler containers list
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf containers applications instances list --application-id <APPLICATION_ID>
+
+Wrangler
+
+npmyarnpnpm
+    
+    
     npx wrangler containers instances <APPLICATION_ID>
+    
+    
+    yarn wrangler containers instances <APPLICATION_ID>
+    
+    
+    pnpm wrangler containers instances <APPLICATION_ID>
 
 To test one scheduled controller run during local development, start `wrangler` with scheduled-event testing:
+
+npmyarnpnpm
     
     
     npx wrangler dev --test-scheduled
+    
+    
+    yarn wrangler dev --test-scheduled
+    
+    
+    pnpm wrangler dev --test-scheduled
 
 In another terminal, invoke the scheduled route:
     

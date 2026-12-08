@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/d1/observability/find-expensive-queries/
 title: Find slow and expensive queries \u00b7 Cloudflare D1 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T10:37:17.652191+00:00
+fetched_at: 2026-12-08T12:57:58.490298+00:00
 ---
 
 # Find slow and expensive queries · Cloudflare D1 docs
@@ -18,13 +18,13 @@ fetched_at: 2026-11-26T10:37:17.652191+00:00
 
 # Find slow and expensive queries
 
-Last updated Nov 25, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewFind the most expensive databasesFind queries that need an indexFind queries to cacheFind queries to batch
 
 A small number of databases and queries usually cause most of the rows read and written in an account. These rows are what you pay for, and these queries make your databases slow. A query is usually slow when it reads many more rows than it returns. A read query that runs many times also puts load on a database. Many small queries that your Worker sends one after another also make a request slow, because each query is a separate round trip to D1.
 
-To find these databases and queries, use the [`cf sql query`](https://developers.cloudflare.com/analytics/sql-api/get-started/#use-the-cloudflare-cli) command of the Cloudflare CLI, or `wrangler d1 insights`. `cf sql query` sends SQL to the [SQL API](https://developers.cloudflare.com/analytics/sql-api/). You can change the SQL in the examples to get different results. `wrangler d1 insights` returns the top queries from the GraphQL Analytics API. For all its options, refer to [Query `insights`](https://developers.cloudflare.com/d1/observability/metrics-analytics/#query-insights).
+To find these databases and queries, use the [`cf sql query`](https://developers.cloudflare.com/analytics/sql-api/get-started/#use-the-cloudflare-cli) command of the Cloudflare CLI (`cf`), or `wrangler d1 insights`. `cf sql query` sends SQL to the [SQL API](https://developers.cloudflare.com/analytics/sql-api/), so you can change the SQL in the examples to get different results. For quick top-database and top-query summaries without writing SQL, you can also use `cf d1 insights databases` and `cf d1 insights queries`. `wrangler d1 insights` returns the top queries from the GraphQL Analytics API. For all options, refer to [Query `insights`](https://developers.cloudflare.com/d1/observability/metrics-analytics/#query-insights).
 
 If you use an API token, the token must have the **Account Analytics Read** permission. Both commands return JSON, so an AI agent can run them and read the results.
 
@@ -39,7 +39,7 @@ The `events.d1Queries` dataset is sampled. The SQL API applies the sample weight
 Find the databases that read the most rows in your account during the last 7 days:
     
     
-    npx cf sql query --scope-account <account_id> "
+    cf sql query --scope-account <account_id> "
       SELECT
         databaseId,
         COUNT(*) AS numberOfTimesRun,
@@ -61,7 +61,7 @@ To find the databases that write the most rows, change `ORDER BY` to `totalRowsW
 
 `wrangler d1 insights` returns queries, not databases. Each result includes the `databaseId` of the database that ran the query. Add the `totalRowsRead` of the results that have the same `databaseId` to find the most expensive databases.
 
-To get the name of a database, run `npx cf d1 get <database_id>` or `npx wrangler d1 info <database_id>`. To find out how rows read and rows written affect your bill, refer to [Pricing](https://developers.cloudflare.com/d1/platform/pricing/).
+To get the name of a database, run `cf d1 get <database_id>` or `npx wrangler d1 info <database_id>`. To find out how rows read and rows written affect your bill, refer to [Pricing](https://developers.cloudflare.com/d1/platform/pricing/).
 
 ## Find queries that need an index
 
@@ -69,7 +69,7 @@ D1 Insights can recommend indexes for you. For more information, refer to [Index
 
   1. Find the queries that read the most rows in your account during the last 7 days:
          
-         npx cf sql query --scope-account <account_id> "
+         cf sql query --scope-account <account_id> "
            SELECT
              databaseId,
              query,
@@ -150,7 +150,7 @@ Each result includes the `databaseId` of the database that ran the query. In the
 
   2. Get the top queries for the database that you want to fix. Use the `databaseId` from step 1, or from Find the most expensive databases:
          
-         npx cf sql query --scope-account <account_id> "
+         cf sql query --scope-account <account_id> "
            SELECT
              query,
              COUNT(*) AS numberOfTimesRun,
@@ -179,7 +179,7 @@ In the example output in step 1, the `JOIN` query reads 1,244,521 rows each time
 
   5. If you use [D1 migrations](https://developers.cloudflare.com/d1/reference/migrations/) to manage your database schema, add the index with a migration. First, create a migration for the index:
          
-         npx cf d1 migrations create add_orderdetail_orderid_index
+         cf d1 migrations create add_orderdetail_orderid_index
 
 The database must be in your [Wrangler configuration file](https://developers.cloudflare.com/d1/get-started/#3-bind-your-worker-to-your-d1-database).
          
@@ -198,7 +198,7 @@ migrations/0001_add_orderdetail_orderid_index.sqlsql
 
 Apply the migration to your remote database:
          
-         npx cf d1 migrations apply <database_id>
+         cf d1 migrations apply <database_id>
          
          npx wrangler d1 migrations apply <database_name> --remote
          
@@ -210,7 +210,7 @@ Apply the migration to your remote database:
 
   6. Make sure that D1 uses the new index. Put `EXPLAIN QUERY PLAN` in front of the query and run it:
          
-         npx cf d1 query <database_id> --sql "EXPLAIN QUERY PLAN <query>"
+         cf d1 query <database_id> --sql "EXPLAIN QUERY PLAN <query>"
          
          npx wrangler d1 execute <database_name> --remote --command="EXPLAIN QUERY PLAN <query>"
 
@@ -229,7 +229,7 @@ A read query that runs many times often returns the same data each time. If you 
 
   1. Find the queries that run the most in your account during the last day:
          
-         npx cf sql query --scope-account <account_id> "
+         cf sql query --scope-account <account_id> "
            SELECT
              databaseId,
              query,
@@ -322,7 +322,7 @@ Each time your Worker calls `run()`, `all()`, `first()`, or `raw()` on a stateme
 
   1. Find the write queries that write the most rows in your account during the last day:
          
-         npx cf sql query --scope-account <account_id> "
+         cf sql query --scope-account <account_id> "
            SELECT
              databaseId,
              query,

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/commands/run-tests-from-a-git-repository/
 title: Run tests from a Git repository \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-23T16:39:58.813346+00:00
+fetched_at: 2026-12-08T12:57:55.134495+00:00
 ---
 
 # Run tests from a Git repository · Cloudflare Sandboxes docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-23T16:39:58.813346+00:00
 
 # Run tests from a Git repository
 
-Last updated Oct 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/sandbox/commands/run-tests-from-a-git-repository/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesRun the test suiteRelated resources
 
@@ -30,7 +30,7 @@ Run the tests of a repository in a fresh sandbox. In this example, the Durable O
 
 
 
-You must have Docker running locally when you run `wrangler deploy`. For most people, the best way to install Docker is to follow the [docs for installing Docker Desktop ↗︎](https://docs.docker.com/desktop/). Other tools like [Colima ↗︎](https://github.com/abiosoft/colima) may also work.
+You must have Docker running locally when you run `cf deploy` or `wrangler deploy`. For most people, the best way to install Docker is to follow the [docs for installing Docker Desktop ↗︎](https://docs.docker.com/desktop/). Other tools like [Colima ↗︎](https://github.com/abiosoft/colima) may also work.
 
 You can check that Docker is running properly by running the `docker info` command in your terminal. If Docker is running, the command will succeed. If Docker is not running, the `docker info` command will hang or return an error including the message "Cannot connect to the Docker daemon".
 
@@ -50,7 +50,47 @@ Dockerfiledockerfile
 
 `sleep infinity` keeps the container running so that it can accept more `exec()` calls.
 
-  2. In `wrangler.jsonc`, build the `Dockerfile` as a named image in your `containers` entry:
+  2. In your Worker configuration, build the `Dockerfile` as a named image for your container:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+         
+         import { defineConfig, defineContainer, exports } from "cf/config";
+         import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+         
+         const myContainer = defineContainer({
+         	name: "sandbox-linux-mycontainer",
+         	schedulingPolicy: "durable-object",
+         	images: {
+         		tests: {
+         			dockerfile: "./Dockerfile",
+         		},
+         	},
+         });
+         
+         export default defineConfig({
+         	worker: {
+         		name: "sandbox-linux",
+         		entrypoint,
+         		// Set this to today's date
+         		compatibilityDate: "2026-12-08",
+         		observability: {
+         			enabled: true,
+         		},
+         		exports: {
+         			MyContainer: exports.durableObject({
+         				storage: "sqlite",
+         				container: myContainer,
+         			}),
+         		},
+         	},
+         	containers: [myContainer],
+         });
+
+Wrangler
          
          {
          	"containers": [
@@ -157,12 +197,12 @@ A step that runs longer than 10 minutes returns exit code `124`, or `137` if `ti
 src/index.jsjs
          
          export default {
-         	async fetch(request, env) {
+         	async fetch(request, _env, ctx) {
          		if (request.method !== "POST") {
          			return new Response("Not found", { status: 404 });
          		}
          
-         		const sandbox = env.MY_CONTAINER.getByName(crypto.randomUUID());
+         		const sandbox = ctx.exports.MyContainer.getByName(crypto.randomUUID());
          		const result = await sandbox.runTests(
          			"https://github.com/cloudflare/workers-oauth-provider.git",
          			"v0.0.6",
@@ -177,12 +217,16 @@ src/index.jsjs
 src/index.tsts
          
          export default {
-         	async fetch(request: Request, env: Env): Promise<Response> {
+         	async fetch(
+         		request: Request,
+         		_env: Env,
+         		ctx: ExecutionContext,
+         	): Promise<Response> {
          		if (request.method !== "POST") {
          			return new Response("Not found", { status: 404 });
          		}
          
-         		const sandbox = env.MY_CONTAINER.getByName(crypto.randomUUID());
+         		const sandbox = ctx.exports.MyContainer.getByName(crypto.randomUUID());
          		const result = await sandbox.runTests(
          			"https://github.com/cloudflare/workers-oauth-provider.git",
          			"v0.0.6",
@@ -200,6 +244,14 @@ In this example, the Worker runs the tests of version `v0.0.6` of the public [`w
 
   5. Deploy your Worker:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf deploy
+
+Wrangler
+
 npmyarnpnpm
          
          npx wrangler deploy
@@ -208,7 +260,7 @@ npmyarnpnpm
          
          pnpm wrangler deploy
 
-  6. Send a `POST` request to the `workers.dev` URL that Wrangler prints:
+  6. Send a `POST` request to the `workers.dev` URL printed by the deploy command:
          
          curl https://<YOUR_WORKER>.<YOUR_SUBDOMAIN>.workers.dev --request POST
 

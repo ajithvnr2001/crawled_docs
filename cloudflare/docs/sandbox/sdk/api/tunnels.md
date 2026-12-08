@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/sdk/api/tunnels/
 title: Tunnels (Sandbox SDK 0.x) \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:15:22.340525+00:00
+fetched_at: 2026-12-08T12:57:52.795470+00:00
 ---
 
 # Tunnels (Sandbox SDK 0.x) · Cloudflare Sandboxes docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:15:22.340525+00:00
 
 # Tunnels
 
-Last updated Sep 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/sandbox/sdk/api/tunnels/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewRequirementsMethods tunnels.get()
 
@@ -287,14 +287,59 @@ The SDK reads `CLOUDFLARE_API_TOKEN` from the Worker environment and attempts to
 
 Variable | Required? | Notes  
 ---|---|---  
-`CLOUDFLARE_API_TOKEN` | Yes | Store as a secret with `wrangler secret put`.  
+`CLOUDFLARE_API_TOKEN` | Yes | Store as a Worker secret.  
 `CLOUDFLARE_ACCOUNT_ID` | Only if the token sees multiple accounts | Inferred from the token otherwise.  
 `CLOUDFLARE_ZONE_ID` | Only if the token sees multiple zones | Inferred from the token otherwise.  
-      
+  
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Declare `CLOUDFLARE_API_TOKEN: bindings.secret()` under `worker.env` in `cloudflare.config.ts`, put `CLOUDFLARE_API_TOKEN` in an uncommitted JSON or `.env` file, and upload it when deploying with [`cf deploy --secrets-file`](https://developers.cloudflare.com/cf/projects/#deploy):
+    
+    
+    cf deploy --secrets-file <SECRETS_FILE>
+
+Wrangler
+
+npmyarnpnpm
+    
     
     npx wrangler secret put CLOUDFLARE_API_TOKEN
+    
+    
+    yarn wrangler secret put CLOUDFLARE_API_TOKEN
+    
+    
+    pnpm wrangler secret put CLOUDFLARE_API_TOKEN
 
-For local development, place the variables in `.dev.vars` (gitignored). For production, set the non-secret IDs (when needed) under `vars` in your Wrangler config:
+For local development, place the variables in `.dev.vars` (gitignored). For production, set the non-secret IDs (when needed) in your Worker configuration:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "my-sandbox-worker",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	env: {
+      		CLOUDFLARE_API_TOKEN: bindings.secret(),
+      		CLOUDFLARE_ACCOUNT_ID: bindings.text("<account-id>"),
+      		CLOUDFLARE_ZONE_ID: bindings.text("<zone-id>"),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
@@ -303,6 +348,11 @@ For local development, place the variables in `.dev.vars` (gitignored). For prod
         "CLOUDFLARE_ZONE_ID": "<zone-id>"
       }
     }
+    
+    
+    [vars]
+    CLOUDFLARE_ACCOUNT_ID = "<account-id>"
+    CLOUDFLARE_ZONE_ID = "<zone-id>"
 
 When inference fails, the SDK throws a clear error naming the variable to set.
 

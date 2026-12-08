@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/user-side-certificates/
 title: User-side certificates \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:40.311967+00:00
+fetched_at: 2026-12-08T12:58:19.933843+00:00
 ---
 
 # User-side certificates · Cloudflare One docs
@@ -22,7 +22,7 @@ Team and resources
 
 # User-side certificates
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCertificate statusGenerate a Cloudflare root certificateActivate a root certificate
 
@@ -58,6 +58,15 @@ To generate a new Cloudflare root certificate for your Zero Trust organization:
   5. Select **Generate certificate**.
 
 
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+Generate the certificate with [`cf zero-trust gateway certificates create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-certificates-create):
+    
+    
+    cf zero-trust gateway certificates create --validity-period-days 1825
+
+`--validity-period-days` sets the number of days before the certificate expires, from `1` to `10950`. It defaults to `1825` (five years). The output includes the `id` and the contents of the new certificate.
 
 Send a `POST` request to the [Create Zero Trust certificate](https://developers.cloudflare.com/api/resources/zero_trust/subresources/gateway/subresources/certificates/methods/create/) endpoint.
 
@@ -97,6 +106,13 @@ To activate your root certificate:
 
 
 
+Activate the certificate with [`cf zero-trust gateway certificates activate`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-certificates-activate):
+    
+    
+    cf zero-trust gateway certificates activate <CERTIFICATE_ID>
+
+To find the certificate ID, run `cf zero-trust gateway certificates list`.
+
 Send a `POST` request to the [Activate a Zero Trust certificate](https://developers.cloudflare.com/api/resources/zero_trust/subresources/gateway/subresources/certificates/methods/activate/) endpoint.
 
 Required API token permissions
@@ -122,6 +138,13 @@ Once you deploy and install your certificate, you can turn it on for use in insp
   4. In **Basic information** , select **Confirm and turn on certificate**.
 
 
+
+Turn on the certificate for inspection with [`cf zero-trust gateway configurations edit`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-configurations-edit):
+    
+    
+    cf zero-trust gateway configurations edit --settings-certificate-id <CERTIFICATE_ID>
+
+The certificate must have a `binding_status` of `available` before you turn it on. To check, run `cf zero-trust gateway certificates get <CERTIFICATE_ID>`.
 
 Send a `PUT` request to the [Update Zero Trust account configuration](https://developers.cloudflare.com/api/resources/zero_trust/subresources/gateway/subresources/configurations/methods/update/) endpoint. For example:
 

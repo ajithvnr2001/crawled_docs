@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/service-providers/custom/
 title: Custom device posture integration \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:09:07.084921+00:00
+fetched_at: 2026-12-08T12:58:15.053199+00:00
 ---
 
 # Custom device posture integration · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # Custom device posture integration
 
-Last updated Apr 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/integrations/service-providers/custom/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewExternal API requirements Authentication Data passed to external API Expected response from external APISet up custom device posture checks 1\. Create a service token 2\. Create an Access application 3\. Add a service provider integration 4\. Configure the posture checkDevice posture attributes
 
@@ -145,6 +145,27 @@ To create a custom service-to-service integration:
 
 
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+  1. Save the service token **Client Secret** to a file named `access-client-secret.txt` so the value does not appear in your shell history. `cf` sends the file contents exactly, so make sure the file does not end with a newline. Then add the service provider with [`cf zero-trust devices posture integrations create`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cli-commands/#cf-zero-trust-devices-posture-integrations-create):
+         
+         cf zero-trust devices posture integrations create \
+           --name "Custom posture provider" \
+           --type custom_s2s \
+           --integration-config-access-client-id "<ACCESS_CLIENT_ID>" \
+           --integration-config-access-client-secret @access-client-secret.txt \
+           --integration-config-api-url "https://api.example.com" \
+           --interval 1h
+         rm access-client-secret.txt
+
+     * `--integration-config-access-client-id` and `--integration-config-access-client-secret`: The Access service token used to authenticate to your external API.
+     * `--integration-config-api-url`: The external API endpoint that Cloudflare will query for posture information. For more information, refer to External API requirements.
+     * `--interval`: The **Polling frequency** , in minutes (`m`) or hours (`h`), for example `30m` or `1h`.
+  2. Note the `id` in the output. `create` tests the credentials before it saves the integration, and returns an error if Cloudflare cannot reach the service provider.
+
+
+
+
 Next, configure a device posture check to determine if a given posture score constitutes a pass or fail.
 
 ### 4\. Configure the posture check
@@ -167,7 +188,7 @@ Selector | Description | Value
 ---|---|---  
 Score | Posture score returned by external API | `0` to `100`  
   
-[PreviousOverview](https://developers.cloudflare.com/cloudflare-one/integrations/service-providers/)[NextCrowdStrike](https://developers.cloudflare.com/cloudflare-one/integrations/service-providers/crowdstrike/)
+[PreviousYandex](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/yandex/)[NextCrowdStrike](https://developers.cloudflare.com/cloudflare-one/integrations/service-providers/crowdstrike/)
 
 Was this helpful?
 

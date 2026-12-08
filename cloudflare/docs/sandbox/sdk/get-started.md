@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/sdk/get-started/
 title: Getting started (Sandbox SDK 0.x) \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:15:23.860696+00:00
+fetched_at: 2026-12-08T12:57:51.763376+00:00
 ---
 
 # Getting started (Sandbox SDK 0.x) · Cloudflare Sandboxes docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:15:23.860696+00:00
 
 # Getting started
 
-Last updated Sep 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/sandbox/sdk/get-started/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites Ensure Docker is running locally1\. Create a new project2\. Explore the template3\. Test locally4\. Deploy to production5\. Test your deploymentUnderstanding the configurationNext steps
 
@@ -41,13 +41,15 @@ A simple API that can safely execute Python code and perform file operations in 
 
 Node.js version manager
 
-Use a Node version manager like [Volta ↗︎](https://volta.sh/) or [nvm ↗︎](https://github.com/nvm-sh/nvm) to avoid permission issues and change Node.js versions. [Wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/), discussed later in this guide, requires a Node version of `16.17.0` or later.
+Use [Vite+ (`vp env`) ↗︎](https://viteplus.dev/guide/env) to install and manage Node.js versions.
+
+For supported Node.js versions, refer to the [Wrangler system requirements](https://developers.cloudflare.com/workers/wrangler/install-and-update/#install-wrangler).
 
 ### Ensure Docker is running locally
 
 Sandbox SDK uses [Docker ↗︎](https://www.docker.com/) to build container images alongside your Worker.
 
-You must have Docker running locally when you run `wrangler deploy`. For most people, the best way to install Docker is to follow the [docs for installing Docker Desktop ↗︎](https://docs.docker.com/desktop/). Other tools like [Colima ↗︎](https://github.com/abiosoft/colima) may also work.
+You must have Docker running locally when you run `cf deploy` or `wrangler deploy`. For most people, the best way to install Docker is to follow the [docs for installing Docker Desktop ↗︎](https://docs.docker.com/desktop/). Other tools like [Colima ↗︎](https://github.com/abiosoft/colima) may also work.
 
 You can check that Docker is running properly by running the `docker info` command in your terminal. If Docker is running, the command will succeed. If Docker is not running, the `docker info` command will hang or return an error including the message "Cannot connect to the Docker daemon".
 
@@ -76,6 +78,117 @@ This creates a `my-sandbox` directory with everything you need:
     
     
     cd my-sandbox
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+The template uses Wrangler by default. Install `cf` as a dev dependency so `cloudflare.config.ts` can import `cf/config`:
+
+npmyarnpnpmbun
+    
+    
+    npm i -D cf
+    
+    
+    yarn add -D cf
+    
+    
+    pnpm add -D cf
+    
+    
+    bun add -d cf
+
+Then replace `wrangler.jsonc` with `cloudflare.config.ts`:
+
+Wrangler
+
+The template's `wrangler.jsonc` already configures Containers and Durable Objects:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    const sandbox = defineContainer({
+      name: "my-sandbox-sandbox",
+      image: {
+      	dockerfile: "./Dockerfile",
+      },
+      instanceType: "lite",
+      maxInstances: 1,
+    });
+    
+    export default defineConfig({
+      worker: {
+      	name: "my-sandbox",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	compatibilityFlags: ["nodejs_compat"],
+      	env: {
+      		Sandbox: bindings.durableObject({
+      			worker: "my-sandbox",
+      			exportName: "Sandbox",
+      		}),
+      	},
+      	exports: {
+      		Sandbox: exports.durableObject({
+      			storage: "sqlite",
+      			container: sandbox,
+      		}),
+      	},
+      },
+      containers: [sandbox],
+    });
+
+Wrangler
+    
+    
+    {
+    	"containers": [
+    		{
+    			"class_name": "Sandbox",
+    			"image": "./Dockerfile",
+    			"instance_type": "lite",
+    			"max_instances": 1,
+    		},
+    	],
+    	"durable_objects": {
+    		"bindings": [
+    			{
+    				"class_name": "Sandbox",
+    				"name": "Sandbox",
+    			},
+    		],
+    	},
+    	"migrations": [
+    		{
+    			"new_sqlite_classes": ["Sandbox"],
+    			"tag": "v1",
+    		},
+    	],
+    }
+    
+    
+    [[containers]]
+    class_name = "Sandbox"
+    image = "./Dockerfile"
+    instance_type = "lite"
+    max_instances = 1
+    
+    [[durable_objects.bindings]]
+    class_name = "Sandbox"
+    name = "Sandbox"
+    
+    [[migrations]]
+    new_sqlite_classes = [ "Sandbox" ]
+    tag = "v1"
 
 ## 2\. Explore the template
 
@@ -132,6 +245,17 @@ The template provides a minimal Worker that demonstrates core sandbox capabiliti
 
 ## 3\. Test locally
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Start the development server:
+    
+    
+    cf dev
+
+Wrangler
+
 Start the development server:
     
     
@@ -142,7 +266,22 @@ Note
 
 First run builds the Docker container (2-3 minutes). Subsequent runs are much faster due to caching.
 
-Test the endpoints:
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Test the endpoints at the URL `cf dev` prints. The default is `http://localhost:5173`:
+    
+    
+    # Execute Python code
+    curl http://localhost:5173/run
+    
+    # File operations
+    curl http://localhost:5173/file
+
+Wrangler
+
+Test the endpoints at the URL Wrangler prints. The default is `http://localhost:8787`:
     
     
     # Execute Python code
@@ -156,9 +295,26 @@ You should see JSON responses with the command output and file contents.
 ## 4\. Deploy to production
 
 Deploy your Worker and container:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf deploy
+
+Wrangler
+
+npmyarnpnpm
     
     
     npx wrangler deploy
+    
+    
+    yarn wrangler deploy
+    
+    
+    pnpm wrangler deploy
 
 This will:
 
@@ -173,9 +329,26 @@ Wait for provisioning
 After the first deployment, wait several minutes before you expect sandbox requests to succeed. The Worker deploys immediately, but the container image still has to provision.
 
 Check deployment status:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf containers applications list
+
+Wrangler
+
+npmyarnpnpm
     
     
     npx wrangler containers list
+    
+    
+    yarn wrangler containers list
+    
+    
+    pnpm wrangler containers list
 
 ## 5\. Test your deployment
 
@@ -189,56 +362,27 @@ Your sandbox is now deployed and can execute code in isolated containers.
 
 ## Understanding the configuration
 
-Your `wrangler.jsonc` connects three pieces together:
-    
-    
-    {
-    	"containers": [
-    		{
-    			"class_name": "Sandbox",
-    			"image": "./Dockerfile",
-    			"instance_type": "lite",
-    			"max_instances": 1,
-    		},
-    	],
-    	"durable_objects": {
-    		"bindings": [
-    			{
-    				"class_name": "Sandbox",
-    				"name": "Sandbox",
-    			},
-    		],
-    	},
-    	"migrations": [
-    		{
-    			"new_sqlite_classes": ["Sandbox"],
-    			"tag": "v1",
-    		},
-    	],
-    }
-    
-    
-    [[containers]]
-    class_name = "Sandbox"
-    image = "./Dockerfile"
-    instance_type = "lite"
-    max_instances = 1
-    
-    [[durable_objects.bindings]]
-    class_name = "Sandbox"
-    name = "Sandbox"
-    
-    [[migrations]]
-    new_sqlite_classes = [ "Sandbox" ]
-    tag = "v1"
+The configuration from step 1 connects the container image, Durable Object class, and storage together:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+  * **`defineContainer()`** \- Defines the container image, instance type, and `maxInstances` limit for your sandbox environment. Increase `maxInstances` if you expect to run multiple sandbox instances.
+  * **`exports.durableObject()`** \- Registers the `Sandbox` Durable Object class with SQLite storage and attaches the container application.
+  * **`bindings.durableObject()`** \- Binds `env.Sandbox` in your Worker so `getSandbox(env.Sandbox, ...)` and `proxyToSandbox(request, env)` can access the Durable Object namespace.
+
+
+
+Wrangler
 
   * **containers** \- Defines the [container image, instance type, and resource limits](https://developers.cloudflare.com/workers/wrangler/configuration/#containers) for your sandbox environment. If you expect to have multiple sandbox instances, you can increase `max_instances`.
-  * **durable_objects** \- You need not be familiar with [Durable Objects](https://developers.cloudflare.com/durable-objects) to use Sandbox SDK, but if you'd like, you can [learn more about Cloudflare Containers and Durable Objects](https://developers.cloudflare.com/containers/get-started/#each-container-is-backed-by-its-own-durable-object). This configuration creates a [binding](https://developers.cloudflare.com/workers/runtime-apis/bindings#what-is-a-binding) that makes the `Sandbox` Durable Object accessible in your Worker code.
-  * **migrations** \- Registers the `Sandbox` class, implemented by the Sandbox SDK, with [SQLite storage backend](https://developers.cloudflare.com/durable-objects/best-practices/access-durable-objects-storage) (required once)
+  * **durable_objects** \- You need not be familiar with [Durable Objects](https://developers.cloudflare.com/durable-objects/) to use Sandbox SDK, but if you'd like, you can refer to [Cloudflare Containers and Durable Objects](https://developers.cloudflare.com/containers/get-started/#each-container-is-backed-by-its-own-durable-object). This configuration creates a [binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/#what-is-a-binding) that makes the `Sandbox` Durable Object accessible in your Worker code.
+  * **migrations** \- Registers the `Sandbox` class, implemented by the Sandbox SDK, with [SQLite storage backend](https://developers.cloudflare.com/durable-objects/best-practices/access-durable-objects-storage/) (required once)
 
 
 
-For detailed configuration options including environment variables, secrets, and custom images, see the [Wrangler configuration reference](https://developers.cloudflare.com/sandbox/sdk/configuration/wrangler/).
+For detailed configuration options including environment variables, secrets, and custom images, refer to the [Worker configuration reference](https://developers.cloudflare.com/sandbox/sdk/configuration/wrangler/).
 
 ## Next steps
 

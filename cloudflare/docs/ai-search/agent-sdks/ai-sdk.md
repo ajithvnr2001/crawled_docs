@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-search/agent-sdks/ai-sdk/
 title: AI SDK \u00b7 Cloudflare AI Search docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:04:36.620283+00:00
+fetched_at: 2026-12-08T12:58:01.366315+00:00
 ---
 
 # AI SDK · Cloudflare AI Search docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:04:36.620283+00:00
 
 # AI SDK
 
-Last updated Oct 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ai-search/agent-sdks/ai-sdk/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Create a Worker project2\. Install the AI SDK and provider3\. Bind your Worker to AI Search4\. Create an instance and index content5\. Query your instance Generate a response Stream a response Search as a tool6\. Test it locally7\. DeployConsiderationsNext steps
 
@@ -35,9 +35,22 @@ This guide builds a Worker that creates an AI Search instance, uploads and index
 
 Node.js version manager
 
-Use a Node version manager like [Volta ↗︎](https://volta.sh/) or [nvm ↗︎](https://github.com/nvm-sh/nvm) to avoid permission issues and change Node.js versions. [Wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/), discussed later in this guide, requires a Node version of `16.17.0` or later.
+Use [Vite+ (`vp env`) ↗︎](https://viteplus.dev/guide/env) to install and manage Node.js versions.
+
+For supported Node.js versions, refer to the [Wrangler system requirements](https://developers.cloudflare.com/workers/wrangler/install-and-update/#install-wrangler).
 
 ## 1\. Create a Worker project
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Create a new Worker project named `ai-search-ai-sdk` using the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/first-worker/):
+    
+    
+    cf init ai-search-ai-sdk
+
+Wrangler
 
 Create a new Worker project using the `create-cloudflare` CLI (C3). [C3 ↗︎](https://github.com/cloudflare/workers-sdk/tree/main/packages/create-cloudflare) is a command-line tool designed to help you set up and deploy new applications to Cloudflare.
 
@@ -60,6 +73,7 @@ For setup, select the following options:
   * For _Which template would you like to use?_ , choose `Worker only`.
   * For _Which language do you want to use?_ , choose `TypeScript`.
   * For _Do you want to use git for version control?_ , choose `Yes`.
+  * For _Do you want to add an AGENTS.md file to help AI coding tools understand Cloudflare APIs?_ , choose `Yes`.
   * For _Do you want to deploy your application?_ , choose `No` (we will be making some changes before deploying).
 
 
@@ -91,7 +105,34 @@ npmyarnpnpmbun
 
 Create a binding between your Worker and AI Search. [Bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/) allow your Worker to interact with resources on the Cloudflare Developer Platform.
 
-Add the following to your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/):
+Add the following to your Worker configuration file ([`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/) or your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/)):
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    worker: {
+    	name: "ai-search-ai-sdk",
+    	entrypoint,
+    	// Set this to today's date
+    	compatibilityDate: "2026-12-08",
+    	env: {
+    		AI_SEARCH: bindings.aiSearchNamespace({
+    			namespace: "default",
+    			dev: { remote: true },
+    		}),
+    	},
+    },
+    });
+
+Wrangler
     
     
     {
@@ -111,7 +152,7 @@ Add the following to your [Wrangler configuration file](https://developers.cloud
     namespace = "default"
     remote = true
 
-This binds the `default` [namespace](https://developers.cloudflare.com/ai-search/concepts/namespaces/) to `env.AI_SEARCH`. The `remote` option lets `wrangler dev` proxy requests to your deployed instance, since AI Search does not run locally. The `ai_search_namespaces` binding requires a `compatibility_date` of `2026-03-27` or later, which new C3 projects already satisfy.
+This binds the `default` [namespace](https://developers.cloudflare.com/ai-search/concepts/namespaces/) to `env.AI_SEARCH`. Enabling the remote option lets your local development server proxy requests to your deployed instance, since AI Search does not run locally. The namespace binding requires a compatibility date of `2026-03-27` or later, which new projects already satisfy.
 
 ## 4\. Create an instance and index content
 
@@ -225,7 +266,7 @@ src/index.tsts
     	},
     } satisfies ExportedHandler<Env>;
 
-`AiSearchNamespace` is an ambient type available after you run `wrangler types`.
+`AiSearchNamespace` is an ambient type available after you run `cf workers types` (or `wrangler types`).
 
 ## 5\. Query your instance
 
@@ -341,7 +382,35 @@ npmyarnpnpmbun
     
     bun add workers-ai-provider@^3 zod
 
-Add a Workers AI binding to your Wrangler configuration:
+Add a Workers AI binding to your Worker configuration:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    worker: {
+    	name: "ai-search-ai-sdk",
+    	entrypoint,
+    	// Set this to today's date
+    	compatibilityDate: "2026-12-08",
+    	env: {
+    		AI: bindings.ai({ dev: { remote: true } }),
+    		AI_SEARCH: bindings.aiSearchNamespace({
+    			namespace: "default",
+    			dev: { remote: true },
+    		}),
+    	},
+    },
+    });
+
+Wrangler
     
     
     {
@@ -421,7 +490,33 @@ Then define a search tool. The model calls it when it needs to retrieve content:
 
 ## 6\. Test it locally
 
-Before you deploy, confirm the whole flow works against your instance with `wrangler dev`, which proxies the remote AI Search binding. The output below is from the generate a response option.
+Before you deploy, confirm the flow works against your instance locally, proxying the remote AI Search binding. The following output is from the generate a response option.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Start a local development server:
+    
+    
+    cf dev
+
+First, index the sample document by visiting `/setup`:
+    
+    
+    curl http://localhost:5173/setup
+
+The first `/setup` can take a minute or two while the document indexes. When it finishes, you get back the item key and a `completed` status:
+    
+    
+    { "key": "caching.md", "status": "completed" }
+
+Then query the instance:
+    
+    
+    curl "http://localhost:5173/?q=How+does+caching+work%3F"
+
+Wrangler
 
 Start a local development server:
     
@@ -456,14 +551,48 @@ If `sources` comes back empty, the document has not finished indexing yet. Run `
 ## 7\. Deploy
 
 Log in with your Cloudflare account:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf auth login
+
+Wrangler
+
+npmyarnpnpm
     
     
     npx wrangler login
+    
+    
+    yarn wrangler login
+    
+    
+    pnpm wrangler login
 
 Deploy your Worker to make it accessible on the Internet:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf deploy
+
+Wrangler
+
+npmyarnpnpm
     
     
     npx wrangler deploy
+    
+    
+    yarn wrangler deploy
+    
+    
+    pnpm wrangler deploy
 
 ## Considerations
 

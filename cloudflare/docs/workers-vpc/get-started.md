@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-vpc/get-started/
 title: Get started \u00b7 Cloudflare Workers VPC
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T02:58:51.752311+00:00
+fetched_at: 2026-12-08T12:58:01.895948+00:00
 ---
 
 # Get started · Cloudflare Workers VPC
@@ -17,7 +17,7 @@ fetched_at: 2026-12-04T02:58:51.752311+00:00
 
 # Get started
 
-Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Create a new Worker project2\. Set up Cloudflare Tunnel Configuring your private network for Cloudflare Tunnel3\. Create a VPC Service4\. Configure your Worker5\. Write your Worker code6\. Test locally7\. Deploy your WorkerNext steps
 
@@ -53,6 +53,17 @@ Additionally, you will need:
 
 
 ## 1\. Create a new Worker project
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Create a new Worker project using [`cf`](https://developers.cloudflare.com/cf/get-started/):
+    
+    
+    cf init workers-vpc-app
+
+Wrangler
 
 Create a new Worker project using Wrangler:
 
@@ -238,7 +249,34 @@ If you encounter permission errors, refer to [Required roles](https://developers
 
 ## 4\. Configure your Worker
 
-Add the VPC Service binding to your Wrangler configuration file:
+Add the VPC Service binding to your Worker configuration file:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "workers-vpc-app",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	env: {
+      		VPC_SERVICE: bindings.vpcService({
+      			id: "<YOUR_SERVICE_ID>",
+      			dev: { remote: true },
+      		}),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
@@ -247,7 +285,7 @@ Add the VPC Service binding to your Wrangler configuration file:
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-12-04",
+    	"compatibility_date": "2026-12-08",
     	"vpc_services": [
     		{
     			"binding": "VPC_SERVICE",
@@ -263,7 +301,7 @@ Add the VPC Service binding to your Wrangler configuration file:
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-12-04"
+    compatibility_date = "2026-12-08"
     
     [[vpc_services]]
     binding = "VPC_SERVICE"
@@ -303,19 +341,57 @@ Update your Worker to use the VPC Service binding. The following example:
 
 ## 6\. Test locally
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Test your Worker locally with [remote bindings](https://developers.cloudflare.com/workers/local-development/#remote-bindings). The `dev: { remote: true }` setting in step 4 connects `VPC_SERVICE` to your configured VPC Service during local development:
+    
+    
+    cf dev
+
+Open the local URL that `cf dev` prints (by default `http://localhost:5173`) to test your Worker's connection to your private network.
+
+Wrangler
+
 Test your Worker locally with [remote bindings](https://developers.cloudflare.com/workers/local-development/#remote-bindings). The `remote: true` setting in step 4 connects `VPC_SERVICE` to your configured VPC Service during local development:
+
+npmyarnpnpm
     
     
     npx wrangler dev
+    
+    
+    yarn wrangler dev
+    
+    
+    pnpm wrangler dev
 
 Visit `http://localhost:8787` to test your Worker's connection to your private network.
 
 ## 7\. Deploy your Worker
 
 Once testing is complete, deploy your Worker:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf deploy
+
+Wrangler
+
+npmyarnpnpm
     
     
     npx wrangler deploy
+    
+    
+    yarn wrangler deploy
+    
+    
+    pnpm wrangler deploy
 
 Your Worker is now deployed and can access your private network resources securely through the Cloudflare Tunnel. If you encounter permission errors, refer to [Required roles](https://developers.cloudflare.com/workers-vpc/configuration/vpc-services/#required-roles).
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/stream/edit-videos/applying-watermarks/
 title: Apply watermarks \u00b7 Cloudflare Stream docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-10T09:28:49.828349+00:00
+fetched_at: 2026-12-08T12:57:44.733165+00:00
 ---
 
 # Apply watermarks · Cloudflare Stream docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-10T09:28:49.828349+00:00
 
 # Apply watermarks
 
-Last updated Nov 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewQuick start Step 1: Create a profile Step 2: Specify the profile UID at upload Step 3: DoneProfiles Optional parametersCreating a Watermark profile Use Case 1: Upload a local image file directly Use Case 2: Pass a URL to an imageUsing a watermark profile on a video Basic uploads Upload video with a link Upload video with tus Direct creator uploadsGet a watermark profile Example response to get a watermark profileList watermark profiles Example response to list watermark profilesDelete a watermark profileLimitations
 
@@ -52,6 +52,13 @@ Watermark profile has many customizable options. However, the default parameters
 See the full Stream [REST API and SDK reference](https://developers.cloudflare.com/api/resources/stream/) for details on using REST API from external applications, with pre-generated SDK's for external TypeScript, Python, or Go applications.
     
     
+    cf stream watermarks create \
+    	--file <PATH_TO_IMAGE> \
+    	--name "marketing videos"
+
+src/index.tsts
+    
+    
     export default {
     	async fetch(request, env, ctx): Promise<Response> {
     		const response = await fetch("https://example.com/cloudflare.png");
@@ -62,23 +69,8 @@ See the full Stream [REST API and SDK reference](https://developers.cloudflare.c
     		return new Response(JSON.stringify({ watermark }));
     	},
     } satisfies ExportedHandler<{ STREAM: StreamBinding }>;
-    
-    
-    {
-    	"$schema": "node_modules/wrangler/config-schema.json",
-    	"name": "<ENTER_WORKER_NAME>",
-    	"main": "src/index.ts",
-    	"upload_source_maps": true,
-    	"compatibility_date": "$today",
-    	"observability": {
-    		"enabled": true
-    	},
-    	"stream": {
-    		"binding": "STREAM"
-    	}
-    }
 
-See the full [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/).
+Configure the `STREAM` binding as shown in the [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/#setup).
 
 ### Step 2: Specify the profile UID at upload
     
@@ -103,6 +95,13 @@ See the full [Workers Stream binding API reference](https://developers.cloudflar
 See the full Stream [REST API and SDK reference](https://developers.cloudflare.com/api/resources/stream/) for details on using REST API from external applications, with pre-generated SDK's for external TypeScript, Python, or Go applications.
     
     
+    cf stream videos copy \
+    	--url "https://example.com/video.mp4" \
+    	--watermark-uid "<WATERMARK_UID>"
+
+src/index.tsts
+    
+    
     export default {
     	async fetch(request, env, ctx): Promise<Response> {
     		const video = await env.STREAM.upload(
@@ -112,23 +111,8 @@ See the full Stream [REST API and SDK reference](https://developers.cloudflare.c
     		return new Response(JSON.stringify({ video }));
     	},
     } satisfies ExportedHandler<{ STREAM: StreamBinding }>;
-    
-    
-    {
-    	"$schema": "node_modules/wrangler/config-schema.json",
-    	"name": "<ENTER_WORKER_NAME>",
-    	"main": "src/index.ts",
-    	"upload_source_maps": true,
-    	"compatibility_date": "$today",
-    	"observability": {
-    		"enabled": true
-    	},
-    	"stream": {
-    		"binding": "STREAM"
-    	}
-    }
 
-See the full [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/).
+Configure the `STREAM` binding as shown in the [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/#setup).
 
 ### Step 3: Done
 
@@ -204,6 +188,17 @@ To upload the image directly, please send a POST request using `multipart/form-d
 See the full Stream [REST API and SDK reference](https://developers.cloudflare.com/api/resources/stream/) for details on using REST API from external applications, with pre-generated SDK's for external TypeScript, Python, or Go applications.
     
     
+    cf stream watermarks create \
+    	--file <PATH_TO_IMAGE> \
+    	--name "marketing videos" \
+    	--opacity 1.0 \
+    	--padding 0.05 \
+    	--scale 0.15 \
+    	--position upperRight
+
+src/index.tsts
+    
+    
     export default {
     	async fetch(request, env, ctx): Promise<Response> {
     		const response = await fetch("https://example.com/cloudflare.png");
@@ -218,27 +213,14 @@ See the full Stream [REST API and SDK reference](https://developers.cloudflare.c
     		return new Response(JSON.stringify({ watermark }));
     	},
     } satisfies ExportedHandler<{ STREAM: StreamBinding }>;
-    
-    
-    {
-    	"$schema": "node_modules/wrangler/config-schema.json",
-    	"name": "<ENTER_WORKER_NAME>",
-    	"main": "src/index.ts",
-    	"upload_source_maps": true,
-    	"compatibility_date": "$today",
-    	"observability": {
-    		"enabled": true
-    	},
-    	"stream": {
-    		"binding": "STREAM"
-    	}
-    }
 
-See the full [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/).
+Configure the `STREAM` binding as shown in the [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/#setup).
 
 ### Use Case 2: Pass a URL to an image
 
-To specify a URL for upload, please send a POST request using `application/json` as the content-type and specify the file location using the `url` key. All other fields are optional.
+To specify a URL for upload, please send a POST request using `application/json` as the content-type and specify the file location using the `url` key. All other fields are optional. To create a watermark profile from a remote URL, use the Workers Binding API or REST API; `cf stream watermarks create` supports local `--file` uploads (refer to Use Case 1).
+
+src/index.tsts
     
     
     export default {
@@ -256,23 +238,8 @@ To specify a URL for upload, please send a POST request using `application/json`
     		return new Response(JSON.stringify({ watermark }));
     	},
     } satisfies ExportedHandler<{ STREAM: StreamBinding }>;
-    
-    
-    {
-    	"$schema": "node_modules/wrangler/config-schema.json",
-    	"name": "<ENTER_WORKER_NAME>",
-    	"main": "src/index.ts",
-    	"upload_source_maps": true,
-    	"compatibility_date": "$today",
-    	"observability": {
-    		"enabled": true
-    	},
-    	"stream": {
-    		"binding": "STREAM"
-    	}
-    }
 
-See the full [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/).
+Configure the `STREAM` binding as shown in the [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/#setup).
     
     
     curl -X POST -H "Authorization: Bearer <API_TOKEN>" \
@@ -340,6 +307,8 @@ Once you created a watermark profile, you can now use the profile at upload time
 Unfortunately, Stream does not currently support specifying watermark profile at upload time for Basic Uploads.
 
 ### Upload video with a link
+
+src/index.tsts
     
     
     export default {
@@ -351,23 +320,13 @@ Unfortunately, Stream does not currently support specifying watermark profile at
     		return new Response(JSON.stringify({ video }));
     	},
     } satisfies ExportedHandler<{ STREAM: StreamBinding }>;
-    
-    
-    {
-    	"$schema": "node_modules/wrangler/config-schema.json",
-    	"name": "<ENTER_WORKER_NAME>",
-    	"main": "src/index.ts",
-    	"upload_source_maps": true,
-    	"compatibility_date": "$today",
-    	"observability": {
-    		"enabled": true
-    	},
-    	"stream": {
-    		"binding": "STREAM"
-    	}
-    }
 
-See the full [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/).
+Configure the `STREAM` binding as shown in the [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/#setup).
+    
+    
+    cf stream videos copy \
+    	--url "<URL_TO_VIDEO>" \
+    	--watermark-uid "<WATERMARK_UID>"
     
     
     curl -X POST -H "Authorization: Bearer <API_TOKEN>" \
@@ -433,6 +392,8 @@ See the full Stream [REST API and SDK reference](https://developers.cloudflare.c
 ### Direct creator uploads
 
 The video uploaded with the generated unique one-time URL will be watermarked with the profile specified.
+
+src/index.tsts
     
     
     export default {
@@ -444,23 +405,12 @@ The video uploaded with the generated unique one-time URL will be watermarked wi
     		return new Response(JSON.stringify({ directUpload }));
     	},
     } satisfies ExportedHandler<{ STREAM: StreamBinding }>;
-    
-    
-    {
-    	"$schema": "node_modules/wrangler/config-schema.json",
-    	"name": "<ENTER_WORKER_NAME>",
-    	"main": "src/index.ts",
-    	"upload_source_maps": true,
-    	"compatibility_date": "$today",
-    	"observability": {
-    		"enabled": true
-    	},
-    	"stream": {
-    		"binding": "STREAM"
-    	}
-    }
 
-See the full [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/).
+Configure the `STREAM` binding as shown in the [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/#setup).
+    
+    
+    cf stream videos direct-upload create \
+    	--body '{"maxDurationSeconds":3600,"watermark":{"uid":"<WATERMARK_UID>"}}'
     
     
     curl -X POST -H "Authorization: Bearer <API_TOKEN>" \
@@ -518,6 +468,8 @@ See the full Stream [REST API and SDK reference](https://developers.cloudflare.c
 ## Get a watermark profile
 
 To view a watermark profile that you created:
+
+src/index.tsts
     
     
     export default {
@@ -526,23 +478,11 @@ To view a watermark profile that you created:
     		return new Response(JSON.stringify({ watermark }));
     	},
     } satisfies ExportedHandler<{ STREAM: StreamBinding }>;
-    
-    
-    {
-    	"$schema": "node_modules/wrangler/config-schema.json",
-    	"name": "<ENTER_WORKER_NAME>",
-    	"main": "src/index.ts",
-    	"upload_source_maps": true,
-    	"compatibility_date": "$today",
-    	"observability": {
-    		"enabled": true
-    	},
-    	"stream": {
-    		"binding": "STREAM"
-    	}
-    }
 
-See the full [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/).
+Configure the `STREAM` binding as shown in the [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/#setup).
+    
+    
+    cf stream watermarks get <WATERMARK_UID>
     
     
     curl -H "Authorization: Bearer <API_TOKEN>" \
@@ -586,6 +526,8 @@ See the full Stream [REST API and SDK reference](https://developers.cloudflare.c
 ## List watermark profiles
 
 To list watermark profiles that you created:
+
+src/index.tsts
     
     
     export default {
@@ -594,23 +536,11 @@ To list watermark profiles that you created:
     		return new Response(JSON.stringify({ watermarks }));
     	},
     } satisfies ExportedHandler<{ STREAM: StreamBinding }>;
-    
-    
-    {
-    	"$schema": "node_modules/wrangler/config-schema.json",
-    	"name": "<ENTER_WORKER_NAME>",
-    	"main": "src/index.ts",
-    	"upload_source_maps": true,
-    	"compatibility_date": "$today",
-    	"observability": {
-    		"enabled": true
-    	},
-    	"stream": {
-    		"binding": "STREAM"
-    	}
-    }
 
-See the full [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/).
+Configure the `STREAM` binding as shown in the [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/#setup).
+    
+    
+    cf stream watermarks list
     
     
     curl -H "Authorization: Bearer <API_TOKEN>" \
@@ -668,6 +598,8 @@ See the full Stream [REST API and SDK reference](https://developers.cloudflare.c
 ## Delete a watermark profile
 
 To delete a watermark profile that you created:
+
+src/index.tsts
     
     
     export default {
@@ -676,23 +608,11 @@ To delete a watermark profile that you created:
     		return new Response(JSON.stringify({ success: true }));
     	},
     } satisfies ExportedHandler<{ STREAM: StreamBinding }>;
-    
-    
-    {
-    	"$schema": "node_modules/wrangler/config-schema.json",
-    	"name": "<ENTER_WORKER_NAME>",
-    	"main": "src/index.ts",
-    	"upload_source_maps": true,
-    	"compatibility_date": "$today",
-    	"observability": {
-    		"enabled": true
-    	},
-    	"stream": {
-    		"binding": "STREAM"
-    	}
-    }
 
-See the full [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/).
+Configure the `STREAM` binding as shown in the [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/#setup).
+    
+    
+    cf stream watermarks delete <WATERMARK_UID>
     
     
     curl -X DELETE -H 'Authorization: Bearer <API_TOKEN>' \

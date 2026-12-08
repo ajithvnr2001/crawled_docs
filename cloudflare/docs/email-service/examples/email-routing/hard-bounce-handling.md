@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/examples/email-routing/hard-bounce-handling/
 title: Hard bounce handling \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-16T06:38:30.939430+00:00
+fetched_at: 2026-12-08T12:58:26.752932+00:00
 ---
 
 # Hard bounce handling · Cloudflare Email Service docs
@@ -24,7 +24,7 @@ Examples
 
 Detect and handle hard bounce emails to maintain sender reputation and manage undeliverable addresses
 
-Last updated Oct 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewIdentify hard bouncesConfigure bindingsDetect hard bouncesTest the handlerCheck the suppression listBest practicesNext steps
 
@@ -36,10 +36,11 @@ Hard bounces occur when an email cannot be delivered due to permanent reasons:
 
   * Invalid email address: The email address does not exist
   * Domain does not exist: The domain name is invalid or expired
-  * Mailbox full: The recipient's mailbox has exceeded storage limits
   * Email blocked: The recipient's server permanently rejects emails
 
 
+
+Temporary delivery failures (soft bounces) — such as a full mailbox (`452 4.2.2`), a temporarily unavailable server, or rate limiting — should be retried rather than permanently suppressed. Refer to [Email deliverability](https://developers.cloudflare.com/email-service/concepts/deliverability/#bounces) and [Suppressions](https://developers.cloudflare.com/email-service/concepts/suppressions/#soft-bounces) for details.
 
 ## Configure bindings
 
@@ -49,7 +50,7 @@ Configure your worker to handle bounce notifications:
     {
     	"name": "bounce-handler",
     	// Set this to today's date
-    	"compatibility_date": "2026-10-16",
+    	"compatibility_date": "2026-12-08",
     	"send_email": [{ "name": "EMAIL" }],
     	"kv_namespaces": [
     		{
@@ -62,7 +63,7 @@ Configure your worker to handle bounce notifications:
     
     name = "bounce-handler"
     # Set this to today's date
-    compatibility_date = "2026-10-16"
+    compatibility_date = "2026-12-08"
     
     [[send_email]]
     name = "EMAIL"

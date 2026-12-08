@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/sdk/guides/deploy/
 title: Deploy a Sandbox application (Sandbox SDK 0.x) \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:15:24.487540+00:00
+fetched_at: 2026-12-08T12:57:51.287035+00:00
 ---
 
 # Deploy a Sandbox application (Sandbox SDK 0.x) · Cloudflare Sandboxes docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:15:24.487540+00:00
 
 # Deploy a Sandbox application
 
-Last updated Sep 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/sandbox/sdk/guides/deploy/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewKeep the package and image alignedDeploy from your machineWorkers BuildsRelated
 
@@ -42,9 +42,17 @@ When you bump the npm package:
 
   1. Update the Dockerfile or image reference for the same line.
 
-  2. Run `wrangler deploy` so the new image is published.
+  2. Deploy (`cf deploy` or `wrangler deploy`) so the new image is published.
 
   3. If the Worker and image must cut over together, deploy with an immediate rollout:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf deploy --containers-rollout immediate
+
+Wrangler
 
 npmyarnpnpm
          
@@ -65,6 +73,14 @@ Use this for breaking package and image pairs. Refer to [Rollouts](https://devel
 
   2. From the project root:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf deploy
+
+Wrangler
+
 npmyarnpnpm
          
          npx wrangler deploy
@@ -82,9 +98,9 @@ The first deploy can take several minutes while the image provisions.
 
 ## Workers Builds
 
-For production, use `wrangler deploy` so the package and image can update together.
+For production, use `cf deploy` or `wrangler deploy` so the package and image can update together.
 
-Non-production Workers Builds defaults to `wrangler versions upload`, which does not publish a new image. [Version URLs](https://developers.cloudflare.com/workers/versions-and-deployments/version-urls/) are not generated for these Workers (they implement Durable Objects). Test with `wrangler dev`, or with a staging Worker or [environment](https://developers.cloudflare.com/workers/ci-cd/builds/advanced-setups/#wrangler-environments) that runs `wrangler deploy`.
+Non-production Workers Builds defaults to `wrangler versions upload`, which does not publish a new image. [Version URLs](https://developers.cloudflare.com/workers/versions-and-deployments/version-urls/) are not generated for these Workers (they implement Durable Objects). Test with `cf dev` or `wrangler dev`, or with a staging Worker or [environment](https://developers.cloudflare.com/workers/ci-cd/builds/advanced-setups/#wrangler-environments) that runs a full deploy.
 
 More detail: [Before production](https://developers.cloudflare.com/containers/guides/deploy/#before-production).
 

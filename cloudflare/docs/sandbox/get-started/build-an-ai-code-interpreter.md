@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/get-started/build-an-ai-code-interpreter/
 title: Build an AI code interpreter \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-23T16:40:08.759053+00:00
+fetched_at: 2026-12-08T12:57:54.120574+00:00
 ---
 
 # Build an AI code interpreter · Cloudflare Sandboxes docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-23T16:40:08.759053+00:00
 
 # Build an AI code interpreter
 
-Last updated Oct 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/sandbox/get-started/build-an-ai-code-interpreter/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Create the project2\. Run code in a sandbox3\. Let the model run code4\. Test locally5\. DeployNext steps
 
@@ -62,6 +62,14 @@ For supported Node.js versions, refer to the [Wrangler system requirements](http
 
   1. Create a Worker project:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf init sandbox-code-interpreter
+
+Wrangler
+
 npmyarnpnpm
          
          npm create cloudflare@latest -- sandbox-code-interpreter --category=hello-world --type=hello-world --lang=ts --no-deploy --no-git --no-agents
@@ -86,14 +94,41 @@ npmyarnpnpmbun
          
          bun add agents ai @ai-sdk/provider zod
 
-  4. Replace `wrangler.jsonc` to add a Workers AI binding and a Worker Loader binding:
+  4. Replace your Worker configuration to add a Workers AI binding and a Worker Loader binding:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+         
+         import { bindings, defineConfig } from "cf/config";
+         import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+         
+         export default defineConfig({
+         	worker: {
+         		name: "sandbox-code-interpreter",
+         		entrypoint,
+         		// Set this to today's date
+         		compatibilityDate: "2026-12-08",
+         		observability: {
+         			enabled: true,
+         		},
+         		env: {
+         			AI: bindings.ai(),
+         			LOADER: bindings.workerLoader(),
+         		},
+         	},
+         });
+
+Wrangler
          
          {
          	"$schema": "node_modules/wrangler/config-schema.json",
          	"name": "sandbox-code-interpreter",
          	"main": "src/index.ts",
          	// Set this to today's date
-         	"compatibility_date": "2026-10-23",
+         	"compatibility_date": "2026-12-08",
          	"observability": {
          		"enabled": true,
          	},
@@ -112,7 +147,7 @@ npmyarnpnpmbun
          name = "sandbox-code-interpreter"
          main = "src/index.ts"
          # Set this to today's date
-         compatibility_date = "2026-10-23"
+         compatibility_date = "2026-12-08"
          upload_source_maps = true
          
          [observability]
@@ -127,6 +162,14 @@ npmyarnpnpmbun
 `AI` calls Workers AI models. `LOADER` creates Dynamic Workers at runtime.
 
   5. Generate types for the bindings:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf workers types
+
+Wrangler
 
 npmyarnpnpm
          
@@ -150,7 +193,7 @@ src/sandbox.jsjs
     
     export async function runJavaScript(env, code) {
     	const sandbox = env.LOADER.load({
-    		compatibilityDate: "2026-10-23",
+    		compatibilityDate: "2026-12-08",
     		mainModule: "code.js",
     		modules: {
     			"code.js": `
@@ -210,7 +253,7 @@ src/sandbox.tsts
     
     export async function runJavaScript(env: Env, code: string): Promise<Output> {
     	const sandbox = env.LOADER.load({
-    		compatibilityDate: "2026-10-23",
+    		compatibilityDate: "2026-12-08",
     		mainModule: "code.js",
     		modules: {
     			"code.js": `
@@ -433,11 +476,19 @@ src/index.tsts
 
 If the code throws, exceeds the CPU time limit or the timeout, or calls `fetch()`, `execute()` returns the error message instead of failing the request. The model reads the error and can fix its code.
 
-The Worker validates the request body with Zod before it calls the model. If a Workers AI request fails, for example because of a [rate limit](https://developers.cloudflare.com/workers-ai/platform/limits/), the Worker logs the error and responds with `502` and the code that already ran. `observability` in `wrangler.jsonc` keeps those logs in [Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/).
+The Worker validates the request body with Zod before it calls the model. If a Workers AI request fails, for example because of a [rate limit](https://developers.cloudflare.com/workers-ai/platform/limits/), the Worker logs the error and responds with `502` and the code that already ran. `observability` in your Worker configuration keeps those logs in [Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/).
 
 ## 4\. Test locally
 
   1. Start a local development server:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf dev
+
+Wrangler
 
 npmyarnpnpm
          
@@ -447,9 +498,19 @@ npmyarnpnpm
          
          pnpm wrangler dev
 
-During `wrangler dev`, the Dynamic Worker runs locally. Workers AI requests always run on Cloudflare and count toward your [Workers AI usage](https://developers.cloudflare.com/workers-ai/platform/pricing/).
+During local development, the Dynamic Worker runs locally. Workers AI requests always run on Cloudflare and count toward your [Workers AI usage](https://developers.cloudflare.com/workers-ai/platform/pricing/).
 
-  2. POST a question to the URL Wrangler prints. The default is `http://localhost:8787`:
+  2. The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+POST a question to the URL `cf dev` prints. The default is `http://localhost:5173`:
+         
+         curl http://localhost:5173 --json '{"question":"How many prime numbers are there below 100,000?"}'
+
+Wrangler
+
+POST a question to the URL Wrangler prints. The default is `http://localhost:8787`:
          
          curl http://localhost:8787 --json '{"question":"How many prime numbers are there below 100,000?"}'
 
@@ -468,6 +529,14 @@ The response includes the answer and the code the model ran:
 The model writes different code and wording each time. `result` is `9592`.
 
   3. Ask a question that needs sorting:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         curl http://localhost:5173 --json '{"question":"Sort these words by length, then alphabetically: pear, fig, banana, kiwi, apple, date."}'
+
+Wrangler
          
          curl http://localhost:8787 --json '{"question":"Sort these words by length, then alphabetically: pear, fig, banana, kiwi, apple, date."}'
 
@@ -484,6 +553,14 @@ The Worker does not authenticate requests. Anyone with the URL can send question
 
   1. Deploy your Worker:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf deploy
+
+Wrangler
+
 npmyarnpnpm
          
          npx wrangler deploy
@@ -492,7 +569,7 @@ npmyarnpnpm
          
          pnpm wrangler deploy
 
-  2. POST a question to the `workers.dev` URL Wrangler prints:
+  2. POST a question to the `workers.dev` URL printed by the deploy command:
          
          curl https://sandbox-code-interpreter.<YOUR_SUBDOMAIN>.workers.dev --json '{"question":"How many prime numbers are there below 100,000?"}'
 

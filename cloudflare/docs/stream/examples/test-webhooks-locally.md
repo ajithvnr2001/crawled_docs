@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/stream/examples/test-webhooks-locally/
 title: Test webhooks locally \u00b7 Cloudflare Stream docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:15:47.184277+00:00
+fetched_at: 2026-12-08T12:57:44.850999+00:00
 ---
 
 # Test webhooks locally · Cloudflare Stream docs
@@ -12,7 +12,7 @@ fetched_at: 2026-10-08T07:15:47.184277+00:00
   1. [Home](https://developers.cloudflare.com/)
   2. /[Stream](https://developers.cloudflare.com/stream/)
   3. /[Examples](https://developers.cloudflare.com/stream/examples/)
-  4. /Test Webhooks Locally
+  4. /Test webhooks locally
 
 
 
@@ -20,7 +20,7 @@ fetched_at: 2026-10-08T07:15:47.184277+00:00
 
 Test Cloudflare Stream webhook notifications locally using a Cloudflare Worker and Cloudflare Tunnel.
 
-Last updated Sep 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/stream/examples/test-webhooks-locally/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Create a Worker project2\. Start a Cloudflare Tunnel3\. Register the tunnel URL as your webhook endpoint4\. Store the webhook secret for local development5\. Add the webhook handler6\. Start the local dev server7\. Trigger a test eventMoving to production
 
@@ -40,25 +40,84 @@ This example shows how to:
 
 ## Prerequisites
 
-  * A [Cloudflare account ↗︎](https://dash.cloudflare.com/sign-up) with Stream enabled
-  * [Node.js ↗︎](https://nodejs.org/) (v18 or later)
-  * The [Wrangler CLI](https://developers.cloudflare.com/workers/wrangler/install-and-update/) installed (`npm install -g wrangler`)
+You will need a [Cloudflare account ↗︎](https://dash.cloudflare.com/sign-up) with Stream enabled, plus:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+  * A [Node.js version supported by the Cloudflare CLI](https://developers.cloudflare.com/cf/get-started/#requirements)
+  * The [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) installed and signed in (`cf auth login`)
+
+
+
+Wrangler
+
+  * A [Node.js version supported by Wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/)
 
 
 
 ## 1\. Create a Worker project
 
 Create a new Worker project that will receive webhook requests:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
     
     
-    npm create cloudflare@latest stream-webhook-handler
+    cf init stream-webhook-handler
+
+Wrangler
+
+npmyarnpnpm
+    
+    
+    npm create cloudflare@latest -- stream-webhook-handler
+    
+    
+    yarn create cloudflare stream-webhook-handler
+    
+    
+    pnpm create cloudflare@latest stream-webhook-handler
+
+Run the remaining commands from the `stream-webhook-handler` directory.
 
 ## 2\. Start a Cloudflare Tunnel
 
-Before registering a webhook URL, you need a public URL that points to your local machine. In a terminal, start a [Quick Tunnel](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/) that forwards to the default Wrangler dev server port (`8787`):
+Before registering a webhook URL, you need a public URL that points to your local machine.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+In a terminal, start a [Quick Tunnel](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/) that forwards to the default `cf dev` port (`5173`):
+
+npmyarnpnpm
+    
+    
+    npx cloudflared tunnel --url http://localhost:5173
+    
+    
+    yarn cloudflared tunnel --url http://localhost:5173
+    
+    
+    pnpm cloudflared tunnel --url http://localhost:5173
+
+Wrangler
+
+In a terminal, start a [Quick Tunnel](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/) that forwards to the default Wrangler dev server port (`8787`):
+
+npmyarnpnpm
     
     
     npx cloudflared tunnel --url http://localhost:8787
+    
+    
+    yarn cloudflared tunnel --url http://localhost:8787
+    
+    
+    pnpm cloudflared tunnel --url http://localhost:8787
 
 `cloudflared` will output a public URL similar to:
     
@@ -69,7 +128,20 @@ Copy this URL. It changes every time you restart the tunnel.
 
 ## 3\. Register the tunnel URL as your webhook endpoint
 
-Use the Stream API to set the tunnel URL as your webhook notification URL. The API response includes a `secret` field — you will need this to verify webhook signatures.
+Caution
+
+This update replaces the account's existing on-demand Stream webhook URL and rotates its signing secret. Use a test account, or coordinate the change with anyone who relies on the existing webhook.
+
+Set the tunnel URL as your webhook notification URL. The response includes a `secret` field — you will need this to verify webhook signatures.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf stream webhooks replace --notification-url "https://example-words-here.trycloudflare.com"
+
+Wrangler
 
 Required API token permissions
 
@@ -114,7 +186,31 @@ Create a `.dev.vars` file in the root of your Worker project and add the webhook
     
     WEBHOOK_SECRET=85011ed3a913c6ad5f9cf6c5573cc0a7
 
-Replace the value with the actual secret from step 3. Wrangler automatically loads `.dev.vars` when running `wrangler dev`.
+Replace the value with the actual secret from step 3.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Declare `WEBHOOK_SECRET` with `bindings.secret()` in `cloudflare.config.ts` so `cf dev` loads it from `.dev.vars` and exposes it on `env`:
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    
+    export default defineConfig({
+    	worker: {
+    		// ...
+    		env: {
+    			WEBHOOK_SECRET: bindings.secret(),
+    		},
+    	},
+    });
+
+Wrangler
+
+Wrangler automatically loads `.dev.vars` when running `wrangler dev`.
 
 Caution
 
@@ -123,6 +219,105 @@ Do not commit `.dev.vars` to version control. Add it to your `.gitignore` file. 
 ## 5\. Add the webhook handler
 
 Replace the contents of `src/index.ts` in your Worker project with the following code. This Worker receives webhook `POST` requests, [verifies the signature](https://developers.cloudflare.com/stream/manage-video-library/using-webhooks/#verify-webhook-authenticity), and logs the payload.
+
+src/index.jsjs
+    
+    
+    async function verifyWebhookSignature(request, secret) {
+    	const signatureHeader = request.headers.get("Webhook-Signature");
+    	if (!signatureHeader) {
+    		return { valid: false, body: "" };
+    	}
+    
+    	const body = await request.text();
+    
+    	// Parse "time=<unix_ts>,sig1=<hex_signature>"
+    	const parts = Object.fromEntries(
+    		signatureHeader.split(",").map((part) => {
+    			const [key, value] = part.split("=");
+    			return [key, value];
+    		}),
+    	);
+    
+    	const time = parts["time"];
+    	const receivedSig = parts["sig1"];
+    
+    	if (!time || !receivedSig) {
+    		return { valid: false, body };
+    	}
+    
+    	// Build the source string: "<time>.<body>"
+    	const sourceString = `${time}.${body}`;
+    	const encoder = new TextEncoder();
+    
+    	const key = await crypto.subtle.importKey(
+    		"raw",
+    		encoder.encode(secret),
+    		{ name: "HMAC", hash: "SHA-256" },
+    		false,
+    		["sign"],
+    	);
+    
+    	const signature = await crypto.subtle.sign(
+    		"HMAC",
+    		key,
+    		encoder.encode(sourceString),
+    	);
+    
+    	const expectedSig = [...new Uint8Array(signature)]
+    		.map((b) => b.toString(16).padStart(2, "0"))
+    		.join("");
+    
+    	// Use a timing-safe comparison.
+    	// Do not return early when lengths differ — that leaks the expected
+    	// signature's length through timing.  Compare against self and negate instead.
+    	const expectedBytes = encoder.encode(expectedSig);
+    	const receivedBytes = encoder.encode(receivedSig);
+    
+    	const lengthsMatch = expectedBytes.byteLength === receivedBytes.byteLength;
+    	const signaturesMatch = lengthsMatch
+    		? crypto.subtle.timingSafeEqual(expectedBytes, receivedBytes)
+    		: !crypto.subtle.timingSafeEqual(expectedBytes, expectedBytes);
+    
+    	return { valid: signaturesMatch, body };
+    }
+    
+    export default {
+    	async fetch(request, env) {
+    		if (request.method !== "POST") {
+    			return new Response("Method not allowed", { status: 405 });
+    		}
+    
+    		if (!env.WEBHOOK_SECRET) {
+    			console.error("WEBHOOK_SECRET is not set");
+    			return new Response("Server misconfigured", { status: 500 });
+    		}
+    
+    		const { valid, body } = await verifyWebhookSignature(
+    			request,
+    			env.WEBHOOK_SECRET,
+    		);
+    
+    		if (!valid) {
+    			console.error("Invalid webhook signature");
+    			return new Response("Invalid signature", { status: 403 });
+    		}
+    
+    		console.log("Webhook signature verified successfully");
+    
+    		const payload = JSON.parse(body);
+    
+    		console.log("Stream webhook received:", JSON.stringify(payload, null, 2));
+    		console.log("Video UID:", payload.uid);
+    		console.log("Status:", payload.status?.state);
+    		console.log("Ready to stream:", payload.readyToStream);
+    
+    		// Add your own processing logic here — for example, update a database
+    		// or notify a downstream service.
+    
+    		return new Response("OK", { status: 200 });
+    	},
+    };
 
 src/index.tsts
     
@@ -232,23 +427,89 @@ src/index.tsts
 
 ## 6\. Start the local dev server
 
-In a separate terminal (keep the tunnel running), start the Worker locally with Wrangler:
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Vite blocks requests from non-local hostnames by default. Add your Quick Tunnel hostname to `server.allowedHosts` in `vite.config.ts` so requests from the tunnel reach `cf dev`:
+
+vite.config.tsts
+    
+    
+    import { cloudflare } from "@cloudflare/vite-plugin";
+    import { defineConfig } from "vite-plus";
+    
+    export default defineConfig({
+    	plugins: [cloudflare()],
+    	server: {
+    		allowedHosts: ["example-words-here.trycloudflare.com"],
+    	},
+    });
+
+Replace `example-words-here.trycloudflare.com` with your tunnel hostname (without `https://`). If you restart the tunnel, update this hostname.
+
+In a separate terminal (keep the tunnel running), start the Worker locally:
+    
+    
+    cf dev
+
+Wrangler
+
+In a separate terminal (keep the tunnel running), start the Worker locally:
+
+npmyarnpnpm
     
     
     npx wrangler dev
+    
+    
+    yarn wrangler dev
+    
+    
+    pnpm wrangler dev
 
-Wrangler will load the `WEBHOOK_SECRET` from your `.dev.vars` file automatically.
+The local dev server loads `WEBHOOK_SECRET` from your `.dev.vars` file automatically.
 
 ## 7\. Trigger a test event
 
-Upload a video to Stream to trigger a webhook event. Once the video finishes processing, you will see the webhook payload logged in the terminal running `wrangler dev`, along with a confirmation that the signature was verified.
+Upload a video to Stream to trigger a webhook event. Once the video finishes processing, you will see the webhook payload logged in the terminal running your local dev server, along with a confirmation that the signature was verified.
 
 ## Moving to production
 
+Caution
+
+Updating the webhook replaces the account's on-demand Stream webhook URL and rotates its signing secret. Coordinate the change with anyone who relies on the existing webhook.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+When you are done testing locally, update the webhook subscription to point to your Worker's production URL:
+    
+    
+    cf stream webhooks replace --notification-url "https://stream-webhook-handler.<YOUR_SUBDOMAIN>.workers.dev"
+
+Save the new `secret` from the response to an uncommitted secrets file (for example, `.env.production` with `WEBHOOK_SECRET=<SECRET>`) and pass it to `cf deploy`:
+    
+    
+    cf deploy --secrets-file .env.production
+
+To rotate the secret on an already-deployed Worker later, update `.env.production` and run `cf deploy --secrets-file .env.production` again.
+
+Wrangler
+
 When you are done testing locally, deploy the Worker and update the webhook URL to your production endpoint:
+
+npmyarnpnpm
     
     
     npx wrangler deploy
+    
+    
+    yarn wrangler deploy
+    
+    
+    pnpm wrangler deploy
 
 Then update the webhook subscription to point to your deployed Worker URL:
 
@@ -268,14 +529,20 @@ Create VOD webhooksbash
     		"notificationUrl": "https://your-worker.your-subdomain.workers.dev"
     	}'
 
-Caution
+Copy the new `secret` from the API response and set it as a secret on your deployed Worker:
 
-Updating the webhook URL rotates the signing secret. After you update the URL to your production endpoint, copy the new `secret` from the API response and set it as a secret on your deployed Worker:
+npmyarnpnpm
     
     
     npx wrangler secret put WEBHOOK_SECRET
+    
+    
+    yarn wrangler secret put WEBHOOK_SECRET
+    
+    
+    pnpm wrangler secret put WEBHOOK_SECRET
 
-If you restart the tunnel later for additional local testing, you will need to repeat steps 3 and 4 to register the new tunnel URL and update the secret in `.dev.vars`.
+If you restart the tunnel later for additional local testing, repeat steps 3 and 4 to register the new tunnel URL and update the secret in `.dev.vars`.
 
 Was this helpful?
 

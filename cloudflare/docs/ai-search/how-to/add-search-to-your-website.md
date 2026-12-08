@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-search/how-to/add-search-to-your-website/
 title: Add search to your website \u00b7 Cloudflare AI Search docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:04:41.632305+00:00
+fetched_at: 2026-12-08T12:58:00.194716+00:00
 ---
 
 # Add search to your website · Cloudflare AI Search docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:04:41.632305+00:00
 
 # Add search to your website
 
-Last updated Aug 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ai-search/how-to/add-search-to-your-website/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Create an AI Search instance2\. Enable the public endpoint3\. Install the snippet library4\. Add the search components Add TypeScript declarations for the custom elements5\. Allow your local origin6\. Test it7\. Go to productionNext steps
 
@@ -37,13 +37,24 @@ This tutorial creates an AI Search instance that indexes your website, then adds
 
 Node.js version manager
 
-Use a Node version manager like [Volta ↗︎](https://volta.sh/) or [nvm ↗︎](https://github.com/nvm-sh/nvm) to avoid permission issues and change Node.js versions. [Wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/), discussed later in this guide, requires a Node version of `16.17.0` or later.
+Use [Vite+ (`vp env`) ↗︎](https://viteplus.dev/guide/env) to install and manage Node.js versions.
+
+For supported Node.js versions, refer to the [Wrangler system requirements](https://developers.cloudflare.com/workers/wrangler/install-and-update/#install-wrangler).
 
 This tutorial adds search to an existing React app. If you are starting a new project, scaffold one first with the [React framework guide](https://developers.cloudflare.com/workers/framework-guides/web-apps/react/), then follow the next steps. The snippets are framework-agnostic web components, so the same approach works in other frameworks or plain HTML, as shown in [UI snippets](https://developers.cloudflare.com/ai-search/configuration/retrieval/public-endpoint/embed-search-snippets/).
 
 ## 1\. Create an AI Search instance
 
-Create an instance with the [Wrangler CLI](https://developers.cloudflare.com/ai-search/wrangler-commands/). To index a website you own, connect it as a data source so AI Search crawls and indexes it automatically:
+Create an instance from the [command line](https://developers.cloudflare.com/ai-search/cli-commands/). To index a website you own, connect it as a data source so AI Search crawls and indexes it automatically:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf ai-search create my-search --type web-crawler --source <YOUR_DOMAIN>
+
+Wrangler
 
 npmyarnpnpm
     
@@ -56,9 +67,28 @@ npmyarnpnpm
     
     pnpm wrangler ai-search create my-search --type web-crawler --source <YOUR_DOMAIN>
 
-Replace `<YOUR_DOMAIN>` with a domain [onboarded to your Cloudflare account](https://developers.cloudflare.com/ai-search/configuration/data-source/website/). To create an instance without a data source and upload files yourself instead, run `npx wrangler ai-search create my-search --type builtin` and add content from the [dashboard](https://developers.cloudflare.com/ai-search/get-started/dashboard/#upload-content).
+Replace `<YOUR_DOMAIN>` with a domain [onboarded to your Cloudflare account](https://developers.cloudflare.com/ai-search/configuration/data-source/website/).
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+To create an instance without a data source and upload files yourself instead, run `cf ai-search create my-search` and upload content with `cf ai-search items upload my-search --file <PATH>` or from the [dashboard](https://developers.cloudflare.com/ai-search/get-started/dashboard/#upload-content).
+
+Wrangler
+
+To create an instance without a data source and upload files yourself instead, run `npx wrangler ai-search create my-search --type builtin` and add content from the [dashboard](https://developers.cloudflare.com/ai-search/get-started/dashboard/#upload-content).
 
 Check indexing progress:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf ai-search stats my-search
+
+Wrangler
 
 npmyarnpnpm
     
@@ -71,7 +101,16 @@ npmyarnpnpm
     
     pnpm wrangler ai-search stats my-search
 
-Once indexing completes, you can test a query from the command line:
+Once indexing completes, test a query from the command line:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf ai-search search my-search 'What is this site about?'
+
+Wrangler
 
 npmyarnpnpm
     
@@ -226,7 +265,7 @@ The snippets work anywhere your site is served. When you deploy your site to its
 
 All snippet components, attributes, and CSS theming options.
 
-### [Wrangler commands](https://developers.cloudflare.com/ai-search/wrangler-commands/)
+### [CLI commands](https://developers.cloudflare.com/ai-search/cli-commands/)
 
 Manage AI Search instances from the command line.
 
@@ -234,7 +273,7 @@ Manage AI Search instances from the command line.
 
 Rate limiting, CORS, and tool description for the public endpoint.
 
-[PreviousSearch across multiple instances](https://developers.cloudflare.com/ai-search/how-to/search-multiple-sources/)[NextConnect your AI Search to an MCP client](https://developers.cloudflare.com/ai-search/how-to/connect-mcp-client/)
+[PreviousSearch across multiple instances](https://developers.cloudflare.com/ai-search/how-to/search-multiple-sources/)[NextSearch for Agents](https://developers.cloudflare.com/ai-search/how-to/search-for-agents/)
 
 Was this helpful?
 

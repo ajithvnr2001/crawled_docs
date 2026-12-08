@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/platform/limits/
 title: Limits \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:51.773543+00:00
+fetched_at: 2026-12-08T12:58:27.451061+00:00
 ---
 
 # Limits · Cloudflare Email Service docs
@@ -20,7 +20,7 @@ fetched_at: 2026-12-01T18:53:51.773543+00:00
 
 Email sending quotas, rate limits, and how to request higher limits for production use
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewDaily sending limitsVerified destination addressesEmail content limitsSuppression list limitsZone limitsEmail Routing limits Routing to Workers on the Workers Free plan Emails sent from WorkersCompliance
 
@@ -103,9 +103,9 @@ Workers that handle incoming emails count toward the standard Workers CPU and me
 
 Where outbound emails sent with the `send_email` binding appear in analytics depends on your domain configuration.
 
-Emails sent from an onboarded [sending domain](https://developers.cloudflare.com/email-service/configuration/domains/) — including sends to [verified destination addresses](https://developers.cloudflare.com/email-service/configuration/destination-addresses/) — appear in the Email Sending [Activity log](https://developers.cloudflare.com/email-service/observability/logs/) and [Email Sending analytics](https://developers.cloudflare.com/email-service/observability/metrics-analytics/) with a `delivered` status. They do not appear in Email Routing analytics. To isolate sends to verified destination addresses in the [GraphQL Analytics API](https://developers.cloudflare.com/analytics/graphql-api/), filter the Email Sending datasets on `isVerifiedRecipient`.
+Emails sent from an onboarded [sending domain](https://developers.cloudflare.com/email-service/configuration/domains/) — including sends to [verified destination addresses](https://developers.cloudflare.com/email-service/configuration/destination-addresses/) — appear in the Email Sending [Activity log](https://developers.cloudflare.com/email-service/observability/logs/) and [Email Sending analytics](https://developers.cloudflare.com/email-service/observability/metrics-analytics/), reporting their actual delivery outcome (for example, `delivered` when accepted by the recipient server, or the corresponding failure or rejection status if delivery fails). They do not appear in Email Routing analytics. To isolate sends to verified destination addresses in the [GraphQL Analytics API](https://developers.cloudflare.com/analytics/graphql-api/), filter the Email Sending datasets on `isVerifiedRecipient`.
 
-A domain with only Email Routing configured sends only to verified destination addresses. Those messages appear in Email Routing analytics with a `delivered` status.
+A domain with only Email Routing configured sends only to verified destination addresses. Those messages appear in Email Routing analytics and report their actual delivery outcome (for example, `delivered` when accepted by the recipient server, or the corresponding failure or rejection status if delivery fails).
 
 ## Compliance
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/passkeys/
 title: Passkeys \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-07T08:31:57.130284+00:00
+fetched_at: 2026-12-08T12:58:15.907992+00:00
 ---
 
 # Passkeys · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # Passkeys
 
-Last updated Nov 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSet up passkeys Allow passkeys for an applicationEnroll a passkeySign in with a passkeyManage passkeys Remove a user's passkeyTroubleshoot passkey sign-in
 
@@ -47,6 +47,16 @@ If **Passkeys** is already listed under **Identity providers** , select it to re
 
 
 
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Write** permission.
+
+Add passkeys as a login method with [`cf zero-trust identity-providers create`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-create):
+    
+    
+    cf zero-trust identity-providers create \
+      --body '{"name": "Passkeys", "type": "passkeys", "config": {"login_page_auto_prompt": false}}'
+
+Set `config.login_page_auto_prompt` to `true` to turn on **Automatically prompt on the login page**. To check whether passkeys are already configured, run `cf zero-trust identity-providers list` and look for an entry with `"type": "passkeys"`.
 
 Send a `POST` request to the [Identity Providers endpoint](https://developers.cloudflare.com/api/resources/zero_trust/subresources/identity_providers/methods/create/) with `type` set to `passkeys`. Use an [API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) with **Access: Organizations, Identity Providers, and Groups Write** permission.
     
@@ -133,6 +143,25 @@ Administrators can remove a passkey if a device is lost or a user needs to enrol
   3. In **Passkeys** , open the passkey's menu and select **Delete**.
 
   4. Confirm that you want to remove the passkey.
+
+
+
+
+This requires an API token with **Access: Users Write** permission.
+
+  1. Find the user's ID:
+         
+         cf zero-trust access users list --email user@example.com
+
+  2. Get the IDs of the user's registered passkeys from the `passkeys` array:
+         
+         cf zero-trust access users last-seen-identity get <USER_ID>
+
+  3. Delete the passkey with [`cf zero-trust users passkeys delete`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/cli-commands/#cf-zero-trust-users-passkeys-delete):
+         
+         cf zero-trust users passkeys delete <PASSKEY_ID> --user-id <USER_ID>
+
+Add `-f` to skip the confirmation prompt.
 
 
 

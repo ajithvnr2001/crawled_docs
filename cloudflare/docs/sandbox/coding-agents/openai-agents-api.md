@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/coding-agents/openai-agents-api/
 title: Run Codex with the OpenAI Agents API in a sandbox \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-23T16:39:58.365721+00:00
+fetched_at: 2026-12-08T12:57:55.355698+00:00
 ---
 
 # Run Codex with the OpenAI Agents API in a sandbox · Cloudflare Sandboxes docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-23T16:39:58.365721+00:00
 
 # Run Codex with the OpenAI Agents API in a sandbox
 
-Last updated Oct 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/sandbox/coding-agents/openai-agents-api/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow it worksPrerequisitesDeploy the templateBuild an application on the Agents APIClean upSession lifecycleKeep the workspace between turnsAdd tools to the containerSecurity considerationsRelated resources
 
@@ -105,9 +105,29 @@ Subscribe to these events:
      * `agent.session.idle`
      * `agent.session.failed`
 
-Copy the signing secret that OpenAI returns. In **Settings** > **Variables and Secrets** for the Worker, replace `OPENAI_WEBHOOK_SECRET` with it, then select **Deploy**. If you deployed manually, run this command in the `templates/openai-agents-api` directory instead:
+Copy the signing secret that OpenAI returns. In **Settings** > **Variables and Secrets** for the Worker, replace `OPENAI_WEBHOOK_SECRET` with it, then select **Deploy**. If you prefer to update the secret from the CLI:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Put `{"type": "secret_text", "text": "<OPENAI_WEBHOOK_SECRET>"}` in an uncommitted JSON file and pass it with `--body @<FILE>`:
+    
+    cf workers secrets update OPENAI_WEBHOOK_SECRET \
+    	--worker <WORKER_NAME> \
+    	--body @<SECRET_FILE>.json
+
+Wrangler
+
+Run this command in the `templates/openai-agents-api` directory:
+
+npmyarnpnpm
     
     npx wrangler secret put OPENAI_WEBHOOK_SECRET
+    
+    yarn wrangler secret put OPENAI_WEBHOOK_SECRET
+    
+    pnpm wrangler secret put OPENAI_WEBHOOK_SECRET
 
 Check the setup:
     
@@ -331,7 +351,7 @@ For more information about what a sandbox exposes to the code inside it, refer t
 
 
 
-[PreviousClaude Managed Agents](https://developers.cloudflare.com/sandbox/coding-agents/claude-managed-agents/)[Next@cloudflare/sandbox](https://developers.cloudflare.com/sandbox/reference/)
+[PreviousClaude Managed Agents](https://developers.cloudflare.com/sandbox/coding-agents/claude-managed-agents/)[NextGemini API managed agents](https://developers.cloudflare.com/sandbox/coding-agents/gemini-managed-agents/)
 
 Was this helpful?
 

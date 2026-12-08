@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/learning-paths/secure-internet-traffic/build-network-policies/recommended-network-policies/
 title: Recommended network policies \u00b7 Cloudflare Learning Paths
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:11.698048+00:00
+fetched_at: 2026-12-08T12:58:05.739001+00:00
 ---
 
 # Recommended network policies · Cloudflare Learning Paths
@@ -22,13 +22,15 @@ Secure Internet Traffic
 
 # Recommended network policies
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewQuarantined-Users-NET-Restricted-AccessPosture-Fail-NET-Restricted-AccessFinanceUsers-NET-HTTPS-FinanceServers (example)All-NET-Internet-BlocklistAll-NET-SSH-Internet-AllowlistAll-NET-NO-HTTP-HTTPS-Internet-DenyAll-NET-InternalNetwork-ImplicitDenyAll-NET-ApplicationAccess-Allow
 
 We recommend you add the following network policies to build an Internet and SaaS app security strategy for your organization.
 
 For additional commonly used network policy examples, refer to [Common network policies](https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/common-policies/). For more information on building network policies, refer to [Network policies](https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/).
+
+Some policies on this page include a **Cloudflare CLI (cf)** tab. To use it, install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
 
 ## Quarantined-Users-NET-Restricted-Access
 
@@ -41,6 +43,12 @@ SNI | not in list | _Quarantined-Users-HostAllowlist_ | Or |
 SNI Domain | not in list | _Quarantined-Users-DomainAllowlist_ | And |   
 User Group Names | in | _Quarantined Users_ |  |   
   
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -86,6 +94,12 @@ SNI | not in list | _Posture-Fail-HostAllowlist_ | Or |
 SNI Domain | not in list | _Posture-Fail-DomainAllowlist_ | And |   
 Passed Device Posture Checks | not in | _Windows 10 or higher (OS version)_ |  |   
   
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -129,6 +143,12 @@ Selector | Operator | Value | Logic | Action
 Destination IP | in list | _Finance Servers_ | And | Allow  
 User Group Names | in | _Finance Users_ |  |   
   
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -173,6 +193,12 @@ Destination IP | in list | _IP Blocklist_ | Or | Block
 SNI | in list | _Host Blocklist_ | Or |   
 SNI Domain | in list | _Domain Blocklist_ |  |   
   
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -220,6 +246,12 @@ SNI | in list | _SSHAllowlistFQDN_ | And |
 Detected Protocol | is | _SSH_ | And |   
 User Group Names | in | _SSH-Allowed-Users_ |  |   
   
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -261,6 +293,12 @@ Selector | Operator | Value | Logic | Action
 Destination IP | not in list | _InternalNetwork_ | And | Block  
 Detected Protocol | not in | _HTTP_ , _HTTP2_ |  |   
   
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -299,6 +337,12 @@ Selector | Operator | Value | Action
 ---|---|---|---  
 Destination IP | in list | _Internal Network IPs_ | Block  
   
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -340,6 +384,24 @@ Selector | Operator | Value | Logic | Action
 SNI Domain | is | `internalapp.com` | And | Block  
 Passed Device Posture Checks | not in | _Device serial numbers_ |  |   
   
+Create the policy with [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create):
+    
+    
+    cf zero-trust gateway rules create \
+      --name "All-NET-ApplicationAccess-Allow" \
+      --description "Ensure access to the application comes from authorized WARP clients" \
+      --precedence 70 \
+      --action block \
+      --filters l4 \
+      --traffic 'any(net.sni.domains[*] == "internalapp.com")' \
+      --device-posture 'not(any(device_posture.checks.passed[*] in {"<DEVICE_SERIAL_NUMBERS_LIST_UUID>"}))'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     

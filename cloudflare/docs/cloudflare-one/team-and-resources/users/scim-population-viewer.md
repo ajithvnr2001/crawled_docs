@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/scim-population-viewer/
 title: View SCIM users and groups \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-31T08:10:18.188576+00:00
+fetched_at: 2026-12-08T12:58:13.478096+00:00
 ---
 
 # View SCIM users and groups · Cloudflare One docs
@@ -22,7 +22,7 @@ Team and resources
 
 # View SCIM users and groups
 
-Last updated Oct 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesOpen the population viewerSearch for a resourceInspect resource detailsDelete a resourceQuery the population through the APITroubleshoot missing resources
 
@@ -46,6 +46,25 @@ Each view belongs to one identity provider. Its resource counts describe that pr
 
 
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Read** permission.
+
+  1. Find an identity provider with SCIM turned on:
+         
+         cf zero-trust identity-providers list --scim-enabled true
+
+  2. List the provider's SCIM users with [`cf zero-trust identity-providers scim users list`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-scim-users-list):
+         
+         cf zero-trust identity-providers scim users list --identity-provider-id <IDP_ID>
+
+  3. List the provider's SCIM groups with [`cf zero-trust identity-providers scim groups list`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-scim-groups-list):
+         
+         cf zero-trust identity-providers scim groups list --identity-provider-id <IDP_ID>
+
+
+
+
+Both commands return up to 100 resources per page. Use `--page` and `--per-page` to page through results.
+
 ![SCIM users table with search controls and blurred personal information](https://developers.cloudflare.com/cdn-cgi/image/onerror=redirect,width=1132,height=960,format=webp/_astro/scim-population-viewer.CFxa6Ccp.png)
 
 The **Users** table shows each user's name, username, email, and active state when those attributes are available. The active state reflects the SCIM `active` attribute. It does not indicate recent user activity or whether the latest provisioning request succeeded.
@@ -60,6 +79,20 @@ The **Groups** table shows group names and IdP resource IDs.
 
 
 
+Add a filter option to `scim users list` or `scim groups list`. For example:
+    
+    
+    cf zero-trust identity-providers scim users list \
+      --identity-provider-id <IDP_ID> \
+      --email user@example.com
+
+Resource type | Filter options  
+---|---  
+Users | `--username`, `--email`, `--name`, `--cf-resource-id`, `--idp-resource-id`  
+Groups | `--name`, `--cf-resource-id`, `--idp-resource-id`  
+  
+`cf` does not yet support the **Username contains** and **Name contains** searches. Use the dashboard.
+
 Resource type | Search fields  
 ---|---  
 Users | Username contains, Username, Email, Name, Cloudflare resource ID, IdP resource ID  
@@ -70,6 +103,12 @@ Use **Cloudflare resource ID** to match a resource with a [SCIM provisioning log
 ## Inspect resource details
 
 For a user or group, select **View details**. Switch between **Formatted** and **JSON** to inspect the stored resource.
+
+Get the stored resource by its Cloudflare resource ID:
+    
+    
+    cf zero-trust identity-providers scim users get <SCIM_USER_ID> --identity-provider-id <IDP_ID>
+    cf zero-trust identity-providers scim groups get <SCIM_GROUP_ID> --identity-provider-id <IDP_ID>
 
 Details include resource IDs, profile attributes, membership, and metadata when present. The SCIM `id` is the Cloudflare resource ID. The `externalId` is the IdP resource ID. Metadata timestamps describe when a resource was created or modified. They do not report whether the latest provisioning request succeeded.
 
@@ -86,6 +125,19 @@ Do not use population cleanup as a substitute for revoking access. To remove a u
   1. Find the user or group you want to remove.
   2. Open its context menu and select **Delete**.
   3. Check the resource name in the confirmation dialog, then select **Delete**.
+
+
+
+Deleting a resource requires an API token with **Access: Organizations, Identity Providers, and Groups Write** permission.
+
+  1. Find the Cloudflare resource ID (`id`) of the user or group with `scim users list` or `scim groups list`.
+
+  2. Delete the resource with [`cf zero-trust identity-providers scim users delete`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-scim-users-delete) or `cf zero-trust identity-providers scim groups delete`:
+         
+         cf zero-trust identity-providers scim users delete <SCIM_USER_ID> --identity-provider-id <IDP_ID>
+
+The command prompts you to confirm. Add `-f` to skip the confirmation prompt.
+
 
 
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/dns-policies/test-dns-filtering/
 title: Test DNS filtering \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:46:32.378283+00:00
+fetched_at: 2026-12-08T12:58:10.274922+00:00
 ---
 
 # Test DNS filtering · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-13T08:46:32.378283+00:00
 
 # Test DNS filtering
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesTest a DNS policy Test a security or content categoryTest EDNS configurationClear DNS cache
 
@@ -139,6 +139,11 @@ EDNS client subnet (ECS) is a DNS extension that sends a portion of the user's I
      1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Resolver endpoints**.
      2. Select the DNS location you are testing.
      3. Note the value of **DNS over HTTPS**.
+
+Alternatively, run [`cf zero-trust gateway locations list`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-locations-list) with the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and note the `doh_subdomain` value of the DNS location:
+    
+    cf zero-trust gateway locations list | jq -r '.[] | "\(.name)\t\(.doh_subdomain)"'
+
   2. Open a terminal and run the following command:
          
          curl 'https://<DOH_SUBDOMAIN>.cloudflare-gateway.com/dns-query?type=TXT&name=o-o.myaddr.google.com' -H 'Accept: application/dns-json' | json_pp

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/configuration/dynamic-dispatch/
 title: Dynamic dispatch Worker \u00b7 Cloudflare for Platforms docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-01T08:55:29.579218+00:00
+fetched_at: 2026-12-08T12:57:44.035006+00:00
 ---
 
 # Dynamic dispatch Worker · Cloudflare for Platforms docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-01T08:55:29.579218+00:00
 
 # Dynamic dispatch Worker
 
-Last updated Oct 31, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview Configure the dispatch namespace binding Pass data and capabilities per request Routing examples
 
@@ -53,7 +53,33 @@ For apps with public and private routes, refer to [Authentication and authorizat
 
 ### Configure the dispatch namespace binding
 
-To allow your dynamic dispatch Worker to dynamically route requests to Workers in a namespace, you need to configure a dispatch namespace [binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/). This binding enables your dynamic dispatch Worker to call any user Worker within that namespace using `env.dispatcher.get()`.
+To allow your dynamic dispatch Worker to dynamically route requests to Workers in a namespace, you need to configure a dispatch namespace [binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/). This binding enables your dynamic dispatch Worker to call any user Worker within that namespace using `env.DISPATCHER.get()`.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "dispatch-worker",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	env: {
+      		DISPATCHER: bindings.dispatchNamespace({
+      			namespace: "my-dispatch-namespace",
+      		}),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
@@ -278,6 +304,36 @@ An RPC stub passed through dynamic dispatch props is valid only during the reque
 #### Pass data to an Outbound Worker
 
 To send data from the dispatch Worker to an [Outbound Worker](https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/configuration/outbound-workers/), first declare the parameter name in the dispatch namespace binding:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "dispatch-worker",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	env: {
+      		DISPATCHER: bindings.dispatchNamespace({
+      			namespace: "my-dispatch-namespace",
+      			outbound: {
+      				worker: "outbound-worker",
+      				parameters: ["requestContext"],
+      			},
+      		}),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {

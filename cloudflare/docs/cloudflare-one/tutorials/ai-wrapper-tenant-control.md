@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/tutorials/ai-wrapper-tenant-control/
 title: Create and secure an AI agent wrapper using AI Gateway and Zero Trust \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:37.177541+00:00
+fetched_at: 2026-12-08T12:58:07.212886+00:00
 ---
 
 # Create and secure an AI agent wrapper using AI Gateway and Zero Trust · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-05T10:23:37.177541+00:00
 
 # Create and secure an AI agent wrapper using AI Gateway and Zero Trust
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you begin1\. Create an AI gateway2\. (Optional) Use Guardrails to block unsafe or inappropriate content3\. Build a Worker to serve the wrapper 1\. Create the Worker 2\. Build the Worker 3\. Publish the Worker4\. Secure the wrapper with Access5\. Block access to public AI agents with Gateway6\. Enforce Data Loss Prevention and Clientless Browser Isolation Apply Data Loss Prevention profiles Execute in a clientless isolated browserAdditional benefits Visibility Configurability
 
@@ -456,6 +456,20 @@ Content Categories | in | _Artificial Intelligence_ | Block
 
 
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+Create the policy with [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create). `184` is the ID of the _Artificial Intelligence_ content category:
+    
+    
+    cf zero-trust gateway rules create \
+      --name "Block public AI agents" \
+      --enabled true \
+      --action block \
+      --filters http \
+      --traffic 'any(http.request.uri.content_category[*] in {184})'
+
+`cf` creates policies turned off unless you pass `--enabled true`.
+
 This ensures that public AI agents are not accessible using a managed endpoint.
 
 Alternatively, you can prevent users from using public AI agents by displaying a [custom block message](https://developers.cloudflare.com/cloudflare-one/reusable-components/custom-pages/gateway-block-page/#customize-the-block-page), [redirect](https://developers.cloudflare.com/cloudflare-one/reusable-components/custom-pages/gateway-block-page/#redirect-to-a-block-page), or a [user notification](https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/#cloudflare-one-client-block-notifications) directing users to the AI agent wrapper.
@@ -484,6 +498,22 @@ DLP Profile | in | _AI DLP profile_ |  |
 
 
 
+  1. Get the ID of the [DLP profile](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-profiles/) that you want to enforce:
+         
+         cf zero-trust dlp profiles list
+
+  2. Add an HTTP policy to enforce the DLP profile for the hostname for your wrapper:
+         
+         cf zero-trust gateway rules create \
+           --name "Enforce DLP for AI wrapper" \
+           --enabled true \
+           --action block \
+           --filters http \
+           --traffic 'http.request.host == "ai-wrapper.example.com" and any(dlp.profiles[*] in {"<DLP_PROFILE_ID>"})'
+
+
+
+
 For more information on creating DLP policies, refer to [Scan HTTP traffic](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-policies/).
 
 ### Execute in a clientless isolated browser
@@ -491,7 +521,15 @@ For more information on creating DLP policies, refer to [Scan HTTP traffic](http
 Because you published your wrapper as a self-hosted Access application, you can execute it in an [isolated session](https://developers.cloudflare.com/cloudflare-one/remote-browser-isolation/setup/clientless-browser-isolation/) for your users by creating an [Access policy](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/) and configuring it for your application.
 
   1. In [Cloudflare One ↗︎](https://one.dash.cloudflare.com/), go to **Browser isolation** > **Browser isolation settings**.
+
   2. Turn on **Allow users to open a remote browser without the device client**.
+
+To turn on this setting with the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/), run [`cf zero-trust gateway configurations edit`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-configurations-edit). This command replaces the whole `browser_isolation` settings group, so pass the current value of `settings.browser_isolation.non_identity_enabled` from `cf zero-trust gateway configurations get` to keep it:
+         
+         cf zero-trust gateway configurations edit \
+           --settings-browser-isolation-url-browser-isolation-enabled true \
+           --settings-browser-isolation-non-identity-enabled <CURRENT_VALUE>
+
 
 
   3. Go to **Access controls** > **Policies**.

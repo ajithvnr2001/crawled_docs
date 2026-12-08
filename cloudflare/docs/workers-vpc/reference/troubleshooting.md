@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-vpc/reference/troubleshooting/
 title: Troubleshoot and debug \u00b7 Cloudflare Workers VPC
 method: scrapling+scrapegraph
-fetched_at: 2026-11-20T09:50:42.049288+00:00
+fetched_at: 2026-12-08T12:58:02.131560+00:00
 ---
 
 # Troubleshoot and debug · Cloudflare Workers VPC
@@ -18,7 +18,7 @@ fetched_at: 2026-11-20T09:50:42.049288+00:00
 
 # Troubleshoot and debug
 
-Last updated Nov 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewFind a Worker's sessions in logsConnection error codes Bad Upstream errors Client errors Internal errorsTunnel errorsPermission errors Error 10196 when deploying a Worker with a VPC binding
 
@@ -102,7 +102,7 @@ Requests not staying within VPC | Worker requests using `.fetch()` with a public
   
 ## Permission errors
 
-If you cannot view, create, or bind VPC Services and Tunnels in the dashboard or via Wrangler, ensure your user has the required roles.
+If you cannot view, create, or bind VPC Services and Tunnels in the dashboard or CLI, ensure your user has the required roles.
 
 Workers VPC uses the following account roles:
 
@@ -113,6 +113,18 @@ Workers VPC uses the following account roles:
 
 
 For role definitions, refer to [Roles](https://developers.cloudflare.com/fundamentals/manage-members/roles/#account-scoped-roles).
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+If your roles were recently updated and commands are still failing, refresh `cf` authentication:
+    
+    
+    cf auth logout
+    cf auth login
+
+Wrangler
 
 If your roles were recently updated and commands are still failing, refresh Wrangler authentication:
     
@@ -128,14 +140,14 @@ Error `10196` means the account member or API token that deploys the Worker cann
 
 To fix this error:
 
-  1. Assign the **Connectivity Directory Bind** or **Connectivity Directory Admin** role to the member. Binding directly to a Cloudflare Tunnel with `tunnel_id` requires **Connectivity Directory Admin**.
+  1. Assign the **Connectivity Directory Bind** or **Connectivity Directory Admin** role to the member. Binding directly to a Cloudflare Tunnel (`tunnelId` in `cloudflare.config.ts` or `tunnel_id` in Wrangler configuration) requires **Connectivity Directory Admin**.
   2. If you deploy with an API token, add the matching permission to the token.
 
 
 
 API tokens inherit the permissions of the member who created them. Roles that come only from a single sign-on (SSO) group mapping may not be inherited, so assign the role to the member directly.
 
-[PreviousWrangler commands](https://developers.cloudflare.com/workers-vpc/reference/wrangler-commands/)[NextWorkers Binding API](https://developers.cloudflare.com/workers-vpc/api/)
+[PreviousCLI commands](https://developers.cloudflare.com/workers-vpc/reference/cli-commands/)[NextWorkers Binding API](https://developers.cloudflare.com/workers-vpc/api/)
 
 Was this helpful?
 

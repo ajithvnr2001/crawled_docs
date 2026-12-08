@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/sdk/api/files/
 title: Files (Sandbox SDK 0.x) \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:15:21.386251+00:00
+fetched_at: 2026-12-08T12:57:52.886806+00:00
 ---
 
 # Files (Sandbox SDK 0.x) · Cloudflare Sandboxes docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:15:21.386251+00:00
 
 # Files
 
-Last updated Sep 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/sandbox/sdk/api/files/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewMethods writeFile() readFile() renameFile() moveFile() gitCheckout()
 
@@ -71,7 +71,7 @@ When using `encoding: 'base64'`, content must contain only valid base64 characte
 When using the [`rpc` transport](https://developers.cloudflare.com/sandbox/sdk/configuration/transport/) the `writeFile()` method supports passing a `ReadableStream` as the `content` parameter. This allows binary data and files greater than [32 MiB](https://developers.cloudflare.com/workers/runtime-apis/rpc/#limitations) to be written to the sandbox. It replaces the `"base64"` encoding option.
     
     
-    // Requires SANDBOX_TRANSPORT to be "rpc" in wrangler.jsonc
+    // Requires SANDBOX_TRANSPORT to be "rpc" in your Worker configuration
     const req = await fetch("https://example.com/archive.tar.gz");
     await sandbox.writeFile('/workspace/archive.tar.gz', req.body);
 

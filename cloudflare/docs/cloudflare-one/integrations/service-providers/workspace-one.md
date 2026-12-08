@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/service-providers/workspace-one/
 title: Workspace ONE \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:09:08.020790+00:00
+fetched_at: 2026-12-08T12:58:14.813581+00:00
 ---
 
 # Workspace ONE · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # Workspace ONE
 
-Last updated Apr 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/integrations/service-providers/workspace-one/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Obtain Workspace ONE Settings2\. Add Workspace ONE as a service provider3\. Configure the posture checkDevice posture attributes
 
@@ -75,6 +75,29 @@ To retrieve those values:
   6. Select a **Polling frequency** for how often Cloudflare One should query Workspace ONE for information.
   7. Enter the **Region-specific token URL** and **REST API URL** you noted down above.
   8. Select **Test and save**.
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+  1. Save the Workspace ONE **Client Secret** to a file named `client-secret.txt` so the value does not appear in your shell history. `cf` sends the file contents exactly, so make sure the file does not end with a newline. Then add the service provider with [`cf zero-trust devices posture integrations create`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cli-commands/#cf-zero-trust-devices-posture-integrations-create):
+         
+         cf zero-trust devices posture integrations create \
+           --name "Workspace ONE" \
+           --type workspace_one \
+           --integration-config-client-id "<CLIENT_ID>" \
+           --integration-config-client-secret @client-secret.txt \
+           --integration-config-auth-url "<REGION_SPECIFIC_TOKEN_URL>" \
+           --integration-config-api-url "<REST_API_URL>" \
+           --interval 1h
+         rm client-secret.txt
+
+     * `--integration-config-client-id` and `--integration-config-client-secret`: The **Client ID** and **Client Secret** that you copied from Workspace ONE. Pass the secret as `@client-secret.txt`.
+     * `--integration-config-auth-url`: The **Region-specific token URL**.
+     * `--integration-config-api-url`: The **REST API URL**.
+     * `--interval`: The **Polling frequency** , in minutes (`m`) or hours (`h`), for example `30m` or `1h`.
+  2. Note the `id` in the output. `create` tests the credentials before it saves the integration, and returns an error if Cloudflare cannot reach the service provider.
+
 
 
 

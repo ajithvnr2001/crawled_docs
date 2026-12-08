@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/expression-syntax/
 title: Gateway policy expressions \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:46:33.477428+00:00
+fetched_at: 2026-12-08T12:58:09.888742+00:00
 ---
 
 # Gateway policy expressions · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-13T08:46:33.477428+00:00
 
 # Gateway policy expressions
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewExpression syntax Operators Logical operatorsArray handlingList handlingCommon field patternsExample expressions Block a domain in a DNS policy Block multiple content categories in an HTTP policy Allow traffic from a specific user group Block traffic to a destination IP range in a Network policy Combine identity and traffic conditionsGateway versus Ruleset EngineRelated resources
 
@@ -100,7 +100,7 @@ You can reference [lists](https://developers.cloudflare.com/cloudflare-one/reusa
     
     any(http.request.domains[*] in $<LIST_UUID>)
 
-To find a list's UUID, go to **My Team** > **Lists** in Zero Trust and select the list. The UUID appears in the browser URL.
+To find a list's UUID, go to **Reusable components** > **Lists** in Zero Trust and select the list. The UUID appears in the browser URL. To find it with the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/), run [`cf zero-trust gateway lists list`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-lists-list) and use the `id` of the list.
 
 ## Common field patterns
 

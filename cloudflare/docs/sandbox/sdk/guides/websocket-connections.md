@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/sdk/guides/websocket-connections/
 title: WebSocket connections (Sandbox SDK 0.x) \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-23T16:39:50.435175+00:00
+fetched_at: 2026-12-08T12:57:51.251528+00:00
 ---
 
 # WebSocket connections (Sandbox SDK 0.x) · Cloudflare Sandboxes docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-23T16:39:50.435175+00:00
 
 # WebSocket connections
 
-Last updated Oct 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/sandbox/sdk/guides/websocket-connections/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewChoose your approachConnect to WebSocket echo serverExpose WebSocket service via preview URLConnect from Worker to get real-time data Local developmentRelated resources
 
@@ -324,7 +324,7 @@ Verify request has WebSocket headers:
 
 ### Local development
 
-Expose ports in Dockerfile for `wrangler dev`:
+Expose ports in your Dockerfile for local development (`cf dev` or `wrangler dev`):
 
 Dockerfiledockerfile
     

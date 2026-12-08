@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/common-policies/
 title: Common HTTP policies \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-16T06:38:32.468334+00:00
+fetched_at: 2026-12-08T12:58:08.858037+00:00
 ---
 
 # Common HTTP policies · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-16T06:38:32.468334+00:00
 
 # Common policies
 
-Last updated Oct 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBlock sites Block sites by hostname Block sites by URLBlock content categoriesBlock unauthorized applicationsCheck user identitySkip inspection for groups of applicationsCheck device posture Enforce a minimum OS version Check for a specific fileEnforce session durationIsolate high risk sites in remote browserBypass inspection for self-signed certificatesBlock file typesIsolate or block shadow IT applications 1\. Isolate unreviewed or in review applications 2\. Block unapproved applicationsBlock Google services Block Google Drive downloads Block Google Drive uploads Block Gmail downloads Block Google Translate proxyFilter WebSocket traffic
 
@@ -46,7 +46,26 @@ Selector | Operator | Value | Action
 ---|---|---|---  
 Host | matches regex | `.*example\.com` | Block  
   
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+Create the policy with [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create). `cf` creates policies turned off unless you pass `--enabled true`:
+    
+    
+    cf zero-trust gateway rules create \
+      --name "Block sites by hostname" \
+      --description "Block all subdomains that use a specific hostname" \
+      --enabled true \
+      --action block \
+      --filters http \
+      --traffic 'http.request.host matches ".*example.com"'
+
 In the following API examples, `filters: ["http"]` indicates that this is an HTTP (Layer 7) policy.
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
 
 Create a Zero Trust Gateway rulebash
     
@@ -74,7 +93,22 @@ Block a section of a site without blocking the entire site. For example, you can
 Selector | Operator | Value | Action  
 ---|---|---|---  
 URL | matches regex | `/r/gaming` | Block  
-  
+      
+    
+    cf zero-trust gateway rules create \
+      --name "Block sites by URL" \
+      --description "Block specific parts of a site without blocking the hostname" \
+      --enabled true \
+      --action block \
+      --filters http \
+      --traffic 'http.request.uri matches "/r/gaming"'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -102,6 +136,24 @@ Selector | Operator | Value | Action
 ---|---|---|---  
 Content Categories | in | _Questionable Content_ , _Security Risks_ , _Miscellaneous_ , _Adult Themes_ , _Gambling_ | Block  
   
+Create the policy with [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create):
+    
+    
+    cf zero-trust gateway rules create \
+      --name "All-HTTP-ContentCategories-Blocklist" \
+      --description "Block access to questionable content and potential security risks" \
+      --precedence 40 \
+      --enabled true \
+      --action block \
+      --filters http \
+      --traffic 'any(http.request.uri.content_category[*] in {17 85 87 102 157 135 138 180 162 32 169 177 128 15 115 119 124 141 161 2 67 125 133 99})'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -148,6 +200,24 @@ Selector | Operator | Value | Action
 ---|---|---|---  
 Application | in | _Artificial Intelligence_ | Block  
   
+Create the policy with [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create):
+    
+    
+    cf zero-trust gateway rules create \
+      --name "All-HTTP-Application-Blocklist" \
+      --description "Limit access to shadow IT by blocking web-based tools and applications" \
+      --precedence 60 \
+      --enabled true \
+      --action block \
+      --filters http \
+      --traffic 'any(app.type.ids[*] in {25})'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -190,7 +260,23 @@ Selector | Operator | Value | Logic | Action
 ---|---|---|---|---  
 Application | in | _Salesforce_ | And | Block  
 User Group Names | in | _Contractors_ |  |   
-  
+      
+    
+    cf zero-trust gateway rules create \
+      --name "Check user identity" \
+      --description "Block access to Salesforce by temporary employees and contractors" \
+      --enabled true \
+      --action block \
+      --filters http \
+      --traffic 'any(app.ids[*] in {606})' \
+      --identity 'any(identity.groups.name[*] in {"Contractors"})'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -205,8 +291,8 @@ Create a Zero Trust Gateway rulebash
     		"filters": [
     				"http"
     		],
-    		"traffic": "any(app.ids[] in {606})",
-    		"identity": "any(identity.groups.name[] in {\"Contractors\"})",
+    		"traffic": "any(app.ids[*] in {606})",
+    		"identity": "any(identity.groups.name[*] in {\"Contractors\"})",
     		"device_posture": ""
     	}'
 
@@ -219,7 +305,22 @@ Gateway [evaluates Do Not Inspect policies first](https://developers.cloudflare.
 Selector | Operator | Value | Action  
 ---|---|---|---  
 Application | in | _Do Not Inspect_ | Do Not Inspect  
-  
+      
+    
+    cf zero-trust gateway rules create \
+      --name "Bypass incompatible applications" \
+      --description "Skip TLS decryption for applications that are incompatible with Gateway" \
+      --enabled true \
+      --action off \
+      --filters http \
+      --traffic 'any(app.type.ids[*] in {16})'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -254,7 +355,22 @@ Perform an [OS version check](https://developers.cloudflare.com/cloudflare-one/r
 Selector | Operator | Value | Action  
 ---|---|---|---  
 Passed Device Posture Checks | in | _Minimum OS version_ | Allow  
-  
+      
+    
+    cf zero-trust gateway rules create \
+      --name "Require OS version" \
+      --description "Perform an OS version check for minimum version" \
+      --enabled true \
+      --action allow \
+      --filters http \
+      --device-posture 'any(device_posture.checks.passed[*] in {"<POSTURE_CHECK_UUID>"})'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -286,7 +402,22 @@ Selector | Operator | Value | Logic | Action
 ---|---|---|---|---  
 Passed Device Posture Checks | in | _macOS File Check_ | Or | Allow  
 Passed Device Posture Checks | in | _Linux File Check_ |  |   
-  
+      
+    
+    cf zero-trust gateway rules create \
+      --name "Check for specific file" \
+      --description "Ensure users have a specific file on their device regardless of operating system" \
+      --enabled true \
+      --action allow \
+      --filters http \
+      --device-posture 'any(device_posture.checks.passed[*] in {"<POSTURE_CHECK_1_UUID>"}) or any(device_posture.checks.passed[*] in {"<POSTURE_CHECK_2_UUID>"})'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -303,7 +434,7 @@ Create a Zero Trust Gateway rulebash
     		],
     		"traffic": "",
     		"identity": "",
-    		"device_posture": "any(device_posture.checks.passed[] in {\"<POSTURE_CHECK_1_UUID>\"}) or any(device_posture.checks.passed[] in {\"<POSTURE_CHECK_2_UUID>\"})"
+    		"device_posture": "any(device_posture.checks.passed[*] in {\"<POSTURE_CHECK_1_UUID>\"}) or any(device_posture.checks.passed[*] in {\"<POSTURE_CHECK_2_UUID>\"})"
     	}'
 
 To get the UUIDs of your device posture checks, use the [List device posture rules](https://developers.cloudflare.com/api/resources/zero_trust/subresources/devices/subresources/posture/methods/list/) endpoint.
@@ -323,7 +454,22 @@ When accessing origin servers with certificates not signed by a public certifica
 Selector | Operator | Value | Action  
 ---|---|---|---  
 Domain | in | `internal.example.com` | Do Not Inspect  
-  
+      
+    
+    cf zero-trust gateway rules create \
+      --name "Bypass internal site inspection" \
+      --description "Bypass TLS decryption for internal sites with self-signed certificates" \
+      --enabled true \
+      --action off \
+      --filters http \
+      --traffic 'any(http.conn.domains[*] in {"internal.example.com"})'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -338,7 +484,7 @@ Create a Zero Trust Gateway rulebash
     		"filters": [
     				"http"
     		],
-    		"traffic": "any(http.request.domains[*] in {\"internal.example.com\"})",
+    		"traffic": "any(http.conn.domains[*] in {\"internal.example.com\"})",
     		"identity": "",
     		"device_posture": ""
     	}'
@@ -352,6 +498,23 @@ Selector | Operator | Value | Logic | Action
 Upload File Types | in | _Microsoft Office Word Document (docx)_ | And | Block  
 Download File Types | in | _PDF (pdf)_ |  |   
   
+Create the policy with [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create):
+    
+    
+    cf zero-trust gateway rules create \
+      --name "Block file types" \
+      --description "Block the upload or download of files based on their type" \
+      --enabled true \
+      --action block \
+      --filters http \
+      --traffic 'any(http.upload.file.types[*] in {"docx"}) and any(http.download.file.types[*] in {"pdf"})'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -387,7 +550,22 @@ Selector | Operator | Value | Logic | Action
 ---|---|---|---|---  
 Application Status | is | _Unreviewed_ | Or | Isolate  
 Application Status | is | _In review_ |  |   
-  
+      
+    
+    cf zero-trust gateway rules create \
+      --name "Isolate unreviewed or in review application status" \
+      --description "Isolate Shadow IT applications that have not been reviewed or are in review in the Application Library" \
+      --enabled true \
+      --action isolate \
+      --filters http \
+      --traffic 'any(app.statuses[*] == "unreviewed") or any(app.statuses[*] == "in_review")'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -402,7 +580,7 @@ Create a Zero Trust Gateway rulebash
     		"filters": [
     				"http"
     		],
-    		"traffic": "any(app.statuses[*] == \"unreviewed\") or any(app.statuses[*] == \"in review\")",
+    		"traffic": "any(app.statuses[*] == \"unreviewed\") or any(app.statuses[*] == \"in_review\")",
     		"identity": "",
     		"device_posture": ""
     	}'
@@ -414,7 +592,22 @@ Block applications if their approval status is _Unapproved_.
 Selector | Operator | Value | Action  
 ---|---|---|---  
 Application Status | is | _Unapproved_ | Block  
-  
+      
+    
+    cf zero-trust gateway rules create \
+      --name "Block unapproved application status" \
+      --description "Block Shadow IT applications that have been marked as unapproved in the Application Library" \
+      --enabled true \
+      --action block \
+      --filters http \
+      --traffic 'any(app.statuses[*] == "unapproved")'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -446,7 +639,22 @@ Selector | Operator | Value | Logic | Action
 ---|---|---|---|---  
 Application | in | _Google Drive_ | And | Block  
 URL Path & Query | matches regex | `.*(e=download|export).*` |  |   
-  
+      
+    
+    cf zero-trust gateway rules create \
+      --name "Block Google Drive downloads" \
+      --description "Block file downloads from Google Drive" \
+      --enabled true \
+      --action block \
+      --filters http \
+      --traffic 'any(app.ids[*] in {554}) and http.request.uri.path_and_query matches ".(e=download|export).*"'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -461,7 +669,7 @@ Create a Zero Trust Gateway rulebash
     		"filters": [
     				"http"
     		],
-    		"traffic": "any(app.ids[] in {554}) and http.request.uri.path_and_query matches \".(e=download|export).*\"",
+    		"traffic": "any(app.ids[*] in {554}) and http.request.uri.path_and_query matches \".(e=download|export).*\"",
     		"identity": "",
     		"device_posture": ""
     	}'
@@ -475,7 +683,22 @@ Selector | Operator | Value | Logic | Action
 Application | in | _Google Drive_ | And | Block  
 Upload Mime Type | matches regex | `.*` | And |   
 Host | is not | `drivefrontend-pa.clients6.google.com` |  |   
-  
+      
+    
+    cf zero-trust gateway rules create \
+      --name "Block Google Drive uploads" \
+      --description "Block file uploads to Google Drive" \
+      --enabled true \
+      --action block \
+      --filters http \
+      --traffic 'any(app.ids[*] in {554}) and http.upload.mime matches "." and not(http.request.host == "drivefrontend-pa.clients6.google.com")'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -490,7 +713,7 @@ Create a Zero Trust Gateway rulebash
     		"filters": [
     				"http"
     		],
-    		"traffic": "any(app.ids[] in {554}) and http.upload.mime matches \".\" and not(http.request.host == \"drivefrontend-pa.clients6.google.com\")",
+    		"traffic": "any(app.ids[*] in {554}) and http.upload.mime matches \".\" and not(http.request.host == \"drivefrontend-pa.clients6.google.com\")",
     		"identity": "",
     		"device_posture": ""
     	}'
@@ -503,7 +726,22 @@ Selector | Operator | Value | Logic | Action
 ---|---|---|---|---  
 Host | is | `mail-attachment.googleusercontent.com` | And | Block  
 URL Path & Query | is | `/attachment/u/0` |  |   
-  
+      
+    
+    cf zero-trust gateway rules create \
+      --name "Block Gmail downloads" \
+      --description "Block file downloads from Gmail" \
+      --enabled true \
+      --action block \
+      --filters http \
+      --traffic 'http.request.host == "mail-attachment.googleusercontent.com" and http.request.uri.path_and_query matches "/attachment/u/0"'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -532,7 +770,22 @@ When translating a website, Google Translate proxies webpages with the `translat
 Selector | Operator | Value | Action  
 ---|---|---|---  
 Domain | matches regex | `^(.+\.)?translate\.goog$` | Block  
-  
+      
+    
+    cf zero-trust gateway rules create \
+      --name "Block Google Translate for websites" \
+      --description "Block use of Google Translate to translate entire webpages" \
+      --enabled true \
+      --action block \
+      --filters http \
+      --traffic 'any(http.request.domains[*] matches "^(.+\.)?translate\.goog$")'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -559,7 +812,22 @@ Gateway does not inspect or log [WebSocket ↗︎](https://datatracker.ietf.org/
 Selector | Operator | Value | Action  
 ---|---|---|---  
 HTTP Response | is | _101 SWITCHING_PROTOCOLS_ | Allow  
-  
+      
+    
+    cf zero-trust gateway rules create \
+      --name "Filter WebSocket" \
+      --description "Filter WebSocket traffic with HTTP response code 101" \
+      --enabled true \
+      --action allow \
+      --filters http \
+      --traffic 'http.response.status_code == 101'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     

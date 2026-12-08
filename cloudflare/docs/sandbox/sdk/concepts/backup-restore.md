@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/sdk/concepts/backup-restore/
 title: Directory backups (Sandbox SDK 0.x) \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:15:22.690505+00:00
+fetched_at: 2026-12-08T12:57:52.544741+00:00
 ---
 
 # Directory backups (Sandbox SDK 0.x) · Cloudflare Sandboxes docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:15:22.690505+00:00
 
 # Directory backups
 
-Last updated Sep 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/sandbox/sdk/concepts/backup-restore/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewProduction restoreLocal restoreCross-device renamesRelated resources
 
@@ -30,7 +30,7 @@ Note
 
 This page documents Sandbox SDK 0.x for existing applications. For new applications, refer to [Sandbox lifetime](https://developers.cloudflare.com/sandbox/concepts/lifetime/). To move an existing application to `@cloudflare/sandbox` 1.0, refer to [Migrate from Sandbox SDK 0.x](https://developers.cloudflare.com/sandbox/sdk/migrate/).
 
-Backup and restore snapshot a sandbox directory into an R2 archive, then bring that tree back later. The public API is the same in production and in `wrangler dev`. The restore mechanism is not.
+Backup and restore snapshot a sandbox directory into an R2 archive, then bring that tree back later. The public API is the same in production and during local development (`cf dev` or `wrangler dev`). The restore mechanism is not.
 
 Use backups when you want a project directory such as `/workspace` to return later. Use [bucket mounts](https://developers.cloudflare.com/sandbox/sdk/guides/mount-buckets/) when a separate storage path such as `/data` should persist independently of the sandbox filesystem.
 
@@ -49,7 +49,7 @@ The overlay exists only while the container is running. When the sandbox sleeps 
 
 ## Local restore
 
-With `localBucket: true`, `wrangler dev` extracts the archive with `unsquashfs`. The target directory is replaced. There is no overlay, so local restore does not reproduce production FUSE behavior.
+With `localBucket: true`, local development (`cf dev` or `wrangler dev`) extracts the archive with `unsquashfs`. The target directory is replaced. There is no overlay, so local restore does not reproduce production FUSE behavior.
 
 ## Cross-device renames
 

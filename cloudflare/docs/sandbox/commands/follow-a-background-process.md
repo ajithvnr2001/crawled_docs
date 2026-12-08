@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/commands/follow-a-background-process/
 title: Follow a background process \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-23T16:39:49.656982+00:00
+fetched_at: 2026-12-08T12:57:55.466800+00:00
 ---
 
 # Follow a background process · Cloudflare Sandboxes docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-23T16:39:49.656982+00:00
 
 # Follow a background process
 
-Last updated Oct 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/sandbox/commands/follow-a-background-process/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesFollow the outputWait for a log lineRelated resources
 
@@ -126,6 +126,14 @@ src/index.tsts
 
   3. Deploy your Worker:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf deploy
+
+Wrangler
+
 npmyarnpnpm
          
          npx wrangler deploy
@@ -134,7 +142,7 @@ npmyarnpnpm
          
          pnpm wrangler deploy
 
-  4. Start a process named `ticker`, then follow its output. Replace the example hostname with the `workers.dev` URL that Wrangler prints:
+  4. Start a process named `ticker`, then follow its output. Replace the example hostname with the `workers.dev` URL printed by the deploy command:
          
          curl https://<YOUR_WORKER>.<YOUR_SUBDOMAIN>.workers.dev/processes/ticker --request POST
          curl "https://<YOUR_WORKER>.<YOUR_SUBDOMAIN>.workers.dev/processes/ticker/logs?follow" --no-buffer

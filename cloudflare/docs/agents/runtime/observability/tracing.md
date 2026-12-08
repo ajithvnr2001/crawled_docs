@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/runtime/observability/tracing/
 title: Tracing \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-30T08:19:17.867278+00:00
+fetched_at: 2026-12-08T12:58:25.841754+00:00
 ---
 
 # Tracing · Cloudflare Agents docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-30T08:19:17.867278+00:00
 
 # Tracing
 
-Last updated Oct 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewEnable tracingView agent activityTrace structure Agent identity Payload privacyFramework setup Think Flue AI SDK Custom harnessesExporting tracesPricingLimitationsNext steps
 
@@ -40,6 +40,9 @@ Enable tracing in your Wrangler configuration:
       "observability": {
         "traces": {
           "enabled": true
+        },
+        "agents": {
+          "enabled": true
         }
       }
     }
@@ -47,6 +50,11 @@ Enable tracing in your Wrangler configuration:
     
     [observability.traces]
     enabled = true
+    
+    [observability.agents]
+    enabled = true
+
+The Agents tab and the agent traces API list a Worker's agent traces only when the Worker opts in with `observability.agents.enabled`. Wrangler may warn about the key (`Unexpected fields found in observability field: "agents"`) and still deploys it.
 
 ## View agent activity
 

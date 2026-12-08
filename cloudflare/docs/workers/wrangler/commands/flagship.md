@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/wrangler/commands/flagship/
 title: Flagship \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-30T08:19:30.871410+00:00
+fetched_at: 2026-12-08T12:57:43.956878+00:00
 ---
 
 # Flagship · Cloudflare Workers docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-30T08:19:30.871410+00:00
 
 # Flagship
 
-Last updated Oct 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAuthenticationApp IDsCommon workflowsCommands
 
@@ -120,7 +120,7 @@ Enable, disable, or delete multiple flags by passing the app ID followed by mult
 
 Delete commands require `--force` when used with `--json` so prompts cannot corrupt JSON output. `rollout` and `split` require the same when they would replace existing targeting rules that have conditions.
 
-Refer to the [Flagship Wrangler commands reference](https://developers.cloudflare.com/flagship/reference/wrangler-commands/) for a complete workflow guide covering targeting rules, rollouts, traffic splits, changelogs, and scripting with `--json`.
+Refer to the [Flagship CLI commands reference](https://developers.cloudflare.com/flagship/reference/cli-commands/) for a complete workflow guide covering targeting rules, rollouts, traffic splits, changelogs, and scripting with JSON output.
 
 ## Commands
 
@@ -316,13 +316,13 @@ Update a Flagship app
 npmyarnpnpm
     
     
-    npx wrangler flagship apps update <APP-ID>
+    npx wrangler flagship apps update <APP-ID> --name <NAME>
     
     
-    yarn wrangler flagship apps update <APP-ID>
+    yarn wrangler flagship apps update <APP-ID> --name <NAME>
     
     
-    pnpm wrangler flagship apps update <APP-ID>
+    pnpm wrangler flagship apps update <APP-ID> --name <NAME>
 
   * `<APP-ID>``string` required
 
@@ -889,13 +889,13 @@ Set the default variation served by a feature flag
 npmyarnpnpm
     
     
-    npx wrangler flagship flags set <APP-ID> <KEY>
+    npx wrangler flagship flags set <APP-ID> <KEY> --variation <VARIATION>
     
     
-    yarn wrangler flagship flags set <APP-ID> <KEY>
+    yarn wrangler flagship flags set <APP-ID> <KEY> --variation <VARIATION>
     
     
-    pnpm wrangler flagship flags set <APP-ID> <KEY>
+    pnpm wrangler flagship flags set <APP-ID> <KEY> --variation <VARIATION>
 
   * `<APP-ID>``string` required
 
@@ -1047,13 +1047,13 @@ Update one targeting rule for a feature flag
 npmyarnpnpm
     
     
-    npx wrangler flagship flags rules update <APP-ID> <KEY>
+    npx wrangler flagship flags rules update <APP-ID> <KEY> --priority <PRIORITY>
     
     
-    yarn wrangler flagship flags rules update <APP-ID> <KEY>
+    yarn wrangler flagship flags rules update <APP-ID> <KEY> --priority <PRIORITY>
     
     
-    pnpm wrangler flagship flags rules update <APP-ID> <KEY>
+    pnpm wrangler flagship flags rules update <APP-ID> <KEY> --priority <PRIORITY>
 
   * `<APP-ID>``string` required
 
@@ -1146,13 +1146,13 @@ Delete one targeting rule from a feature flag
 npmyarnpnpm
     
     
-    npx wrangler flagship flags rules delete <APP-ID> <KEY>
+    npx wrangler flagship flags rules delete <APP-ID> <KEY> --priority <PRIORITY>
     
     
-    yarn wrangler flagship flags rules delete <APP-ID> <KEY>
+    yarn wrangler flagship flags rules delete <APP-ID> <KEY> --priority <PRIORITY>
     
     
-    pnpm wrangler flagship flags rules delete <APP-ID> <KEY>
+    pnpm wrangler flagship flags rules delete <APP-ID> <KEY> --priority <PRIORITY>
 
   * `<APP-ID>``string` required
 
@@ -1225,13 +1225,13 @@ Reorder targeting rules for a feature flag
 npmyarnpnpm
     
     
-    npx wrangler flagship flags rules reorder <APP-ID> <KEY>
+    npx wrangler flagship flags rules reorder <APP-ID> <KEY> --order <ORDER>
     
     
-    yarn wrangler flagship flags rules reorder <APP-ID> <KEY>
+    yarn wrangler flagship flags rules reorder <APP-ID> <KEY> --order <ORDER>
     
     
-    pnpm wrangler flagship flags rules reorder <APP-ID> <KEY>
+    pnpm wrangler flagship flags rules reorder <APP-ID> <KEY> --order <ORDER>
 
   * `<APP-ID>``string` required
 
@@ -1395,13 +1395,13 @@ Roll out one variation to a percentage of traffic
 npmyarnpnpm
     
     
-    npx wrangler flagship flags rollout <APP-ID> <KEY>
+    npx wrangler flagship flags rollout <APP-ID> <KEY> --to <TO> --percentage <PERCENTAGE>
     
     
-    yarn wrangler flagship flags rollout <APP-ID> <KEY>
+    yarn wrangler flagship flags rollout <APP-ID> <KEY> --to <TO> --percentage <PERCENTAGE>
     
     
-    pnpm wrangler flagship flags rollout <APP-ID> <KEY>
+    pnpm wrangler flagship flags rollout <APP-ID> <KEY> --to <TO> --percentage <PERCENTAGE>
 
   * `<APP-ID>``string` required
 

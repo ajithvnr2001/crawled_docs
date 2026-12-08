@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/
 title: Gateway CLI commands \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T11:11:03.685834+00:00
+fetched_at: 2026-12-08T12:58:26.333365+00:00
 ---
 
 # Gateway CLI commands · Cloudflare One docs
@@ -973,7 +973,7 @@ Raw JSON request body (bypasses individual flags)
 
 ## `zero-trust gateway locations`
 
-Create and manage [DNS locations](https://developers.cloudflare.com/cloudflare-one/traffic-controls/resolver-endpoints/) for networks and devices that send DNS queries to Gateway. `locations update` resets `--ecs-support` and `--dns64-enabled` to `false` and `--max-ttl-mode` to `inherit` if you omit them. Endpoint settings that you omit are kept.
+Create and manage [DNS locations](https://developers.cloudflare.com/cloudflare-one/traffic-controls/resolver-endpoints/) for networks and devices that send DNS queries to Gateway. `locations update` clears `--networks`, resets `--ecs-support` and `--dns64-enabled` to `false`, and resets `--max-ttl-mode` to `inherit` if you omit them. Endpoint settings that you omit are kept.
 
 ### `zero-trust gateway locations create`
 

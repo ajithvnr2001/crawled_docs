@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/sdk/tutorials/code-review-bot/
 title: Build a code review bot (Sandbox SDK 0.x) \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:15:29.107375+00:00
+fetched_at: 2026-12-08T12:57:49.059719+00:00
 ---
 
 # Build a code review bot (Sandbox SDK 0.x) · Cloudflare Sandboxes docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:15:29.107375+00:00
 
 # Build a code review bot
 
-Last updated Sep 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/sandbox/sdk/tutorials/code-review-bot/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Create your project2\. Install dependencies3\. Build the webhook handler4\. Set up local environment variables5\. Expose local server with Cloudflare Tunnel6\. Configure GitHub webhook for local testing7\. Test locally with a pull request8\. Deploy to production9\. Update webhook for productionWhat you builtNext steps
 
@@ -43,7 +43,9 @@ Build a GitHub bot that responds to pull requests, clones the repository in a sa
 
 Node.js version manager
 
-Use a Node version manager like [Volta ↗︎](https://volta.sh/) or [nvm ↗︎](https://github.com/nvm-sh/nvm) to avoid permission issues and change Node.js versions. [Wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/), discussed later in this guide, requires a Node version of `16.17.0` or later.
+Use [Vite+ (`vp env`) ↗︎](https://viteplus.dev/guide/env) to install and manage Node.js versions.
+
+For supported Node.js versions, refer to the [Wrangler system requirements](https://developers.cloudflare.com/workers/wrangler/install-and-update/#install-wrangler).
 
 You'll also need:
 
@@ -362,21 +364,65 @@ Open the PR on GitHub. The bot should post a review comment within a few seconds
 ## 8\. Deploy to production
 
 Deploy your Worker:
+
+npmyarnpnpm
     
     
     npx wrangler deploy
+    
+    
+    yarn wrangler deploy
+    
+    
+    pnpm wrangler deploy
 
-Then set your production secrets:
+Then set your production secrets (`GITHUB_TOKEN` with `repo` permissions, `ANTHROPIC_API_KEY`, and the same `WEBHOOK_SECRET` from `.dev.vars`):
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Put `GITHUB_TOKEN`, `ANTHROPIC_API_KEY`, and `WEBHOOK_SECRET` in an uncommitted JSON file mapping each secret name to `{"type": "secret_text", "text": "<VALUE>"}`, then upload them in a single version with `--secrets @<FILE>`:
     
     
-    # GitHub token (needs repo permissions)
+    cf workers secrets bulk-edit \
+    	--worker code-review-bot \
+    	--secrets @<SECRETS_FILE>.json
+
+Wrangler
+
+npmyarnpnpm
+    
+    
     npx wrangler secret put GITHUB_TOKEN
     
-    # Anthropic API key
+    
+    yarn wrangler secret put GITHUB_TOKEN
+    
+    
+    pnpm wrangler secret put GITHUB_TOKEN
+
+npmyarnpnpm
+    
+    
     npx wrangler secret put ANTHROPIC_API_KEY
     
-    # Webhook secret (use the same value from .dev.vars)
+    
+    yarn wrangler secret put ANTHROPIC_API_KEY
+    
+    
+    pnpm wrangler secret put ANTHROPIC_API_KEY
+
+npmyarnpnpm
+    
+    
     npx wrangler secret put WEBHOOK_SECRET
+    
+    
+    yarn wrangler secret put WEBHOOK_SECRET
+    
+    
+    pnpm wrangler secret put WEBHOOK_SECRET
 
 ## 9\. Update webhook for production
 

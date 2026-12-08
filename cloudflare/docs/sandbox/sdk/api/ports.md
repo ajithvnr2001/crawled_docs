@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/sdk/api/ports/
 title: Ports (Sandbox SDK 0.x) \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:15:21.815931+00:00
+fetched_at: 2026-12-08T12:57:52.701845+00:00
 ---
 
 # Ports (Sandbox SDK 0.x) · Cloudflare Sandboxes docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:15:21.815931+00:00
 
 # Ports
 
-Last updated Sep 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/sandbox/sdk/api/ports/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewModule functions proxyToSandbox() validatePortToken() getExposedPorts()
 
@@ -199,7 +199,7 @@ Expose a port and get a preview URL for accessing services running in the sandbo
 
 Local development
 
-When using `wrangler dev`, you must add `EXPOSE` directives to your Dockerfile for each port. See [Expose Services guide](https://developers.cloudflare.com/sandbox/sdk/guides/expose-services/#local-development) for details.
+When developing locally (`cf dev` or `wrangler dev`), you must add `EXPOSE` directives to your Dockerfile for each port. Refer to the [Expose Services guide](https://developers.cloudflare.com/sandbox/sdk/guides/expose-services/#local-development) for details.
 
 ## Custom Tokens for Stable URLs
 

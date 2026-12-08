@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/api/send-emails/smtp/
 title: SMTP \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:53.991898+00:00
+fetched_at: 2026-12-08T12:58:27.255698+00:00
 ---
 
 # SMTP · Cloudflare Email Service docs
@@ -22,7 +22,7 @@ API
 
 # SMTP
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewEndpointPrerequisitesQuickstartAuthentication Construct an AUTH PLAIN payload Raw SMTP transcriptExamplesLimitsResponse codesSuppressed recipientsTroubleshooting 535 5.7.8 Authentication failed 550 5.7.1 Sender denied 550 5.7.1 at RCPT TO 552 5.3.4 Message too big TLS handshake failuresRelated resources
 
@@ -173,7 +173,7 @@ Code | Meaning
 `552 5.3.4` | Message exceeds the 25 MiB `SIZE` limit.  
 `554` | Transaction failed — content rejected by policy, or `DATA` sent after a refused recipient.  
   
-Only a `250 2.0.0 Ok` reply after `DATA` confirms that Cloudflare accepted and queued the message. Any `4xx` reply leaves delivery responsibility with the sending client.
+Only a `250 2.0.0 Ok` reply with a Message-ID after `DATA` confirms that Cloudflare accepted and queued the message. When **Drop suppressed recipients** is on and all recipients are suppressed, SMTP may return `250 2.0.0 Ok` without a Message-ID and deliver nothing. Refer to Suppressed recipients for details. Any `4xx` reply leaves delivery responsibility with the sending client.
 
 ## Suppressed recipients
 

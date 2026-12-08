@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/corp-device/
 title: Device serial numbers \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:17.690638+00:00
+fetched_at: 2026-12-08T12:58:23.070319+00:00
 ---
 
 # Device serial numbers · Cloudflare One docs
@@ -22,7 +22,7 @@ Reusable components[Posture checks](https://developers.cloudflare.com/cloudflare
 
 # Device serial numbers
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesCreate a list of serial numbersValidate the serial number macOS Windows Linux iOS, Android and ChromeOS
 
@@ -53,6 +53,18 @@ To create rules based on device serial numbers, you first need to create a [Gate
 
 
 
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+Create a list of type `SERIAL` with [`cf zero-trust gateway lists create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-lists-create):
+    
+    
+    cf zero-trust gateway lists create \
+      --name "Corporate devices" \
+      --type SERIAL \
+      --items '[{"value":"<SERIAL_NUMBER_1>"},{"value":"<SERIAL_NUMBER_2>"}]'
+
+For larger teams, put the items in a JSON file and pass it with `--items @serial-numbers.json`.
 
 You can now create an [Access policy](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/) or a Gateway [network policy](https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/common-policies/#enforce-device-posture) that checks if the device presents a serial number on your list. In Access, the serial number check will appear as a _Device Posture - Serial Number List_ selector. In Gateway, your serial number list will appear in the **Value** dropdown when you choose the [Passed Device Posture Check](https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/#device-posture) selector.
 

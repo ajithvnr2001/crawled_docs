@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/device-uuid/
 title: Device UUID \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:09:49.138968+00:00
+fetched_at: 2026-12-08T12:58:22.459235+00:00
 ---
 
 # Device UUID · Cloudflare One docs
@@ -22,7 +22,7 @@ Reusable components[Posture checks](https://developers.cloudflare.com/cloudflare
 
 # Device UUID
 
-Last updated May 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/device-uuid/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Assign UUIDs to devices2\. Create a list of UUIDs3\. Enable the posture check
 
@@ -64,6 +64,18 @@ To create rules based on device UUIDs, you first need to create a [Gateway List]
 
 
 
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+Create a list of type `DEVICE` with [`cf zero-trust gateway lists create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-lists-create):
+    
+    
+    cf zero-trust gateway lists create \
+      --name "Corporate device UUIDs" \
+      --type DEVICE \
+      --items '[{"value":"<UUID_1>"},{"value":"<UUID_2>"}]'
+
+For larger teams, put the items in a JSON file and pass it with `--items @device-uuids.json`.
 
 Note
 

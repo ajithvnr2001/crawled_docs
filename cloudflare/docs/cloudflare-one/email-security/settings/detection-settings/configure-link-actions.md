@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/email-security/settings/detection-settings/configure-link-actions/
 title: Configure link actions \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:08:36.785369+00:00
+fetched_at: 2026-12-08T12:58:12.228571+00:00
 ---
 
 # Configure link actions · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:08:36.785369+00:00
 
 # Configure link actions
 
-Last updated Sep 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/email-security/settings/detection-settings/configure-link-actions/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewLink actions settingsAdd patterns for URLs
 
@@ -76,6 +76,33 @@ You can add patterns for URLs that should be rewritten.
 To edit a pattern, go to the pattern you want to edit, select the three dots, then **Edit**. Once you have finished modifying the URL pattern, select **Save**.
 
 To delete a pattern, go to the pattern you want to delete, select the three dots, then **Delete**.
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Cloud Email Security: Write** permission.
+
+  1. Add the pattern with [`cf email-security url-ignore-patterns create`](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/#cf-email-security-url-ignore-patterns-create):
+         
+         cf email-security url-ignore-patterns create \
+           --pattern '.*\.example\.com' \
+           --comments "Internal links"
+
+     * `--pattern`: A valid IP, URL, or regular expression, up to 512 characters.
+     * `--comments`: (Optional) A note that describes why the pattern is ignored.
+  2. Note the `id` in the output. You need it to edit or delete the pattern.
+
+
+
+
+To edit a pattern, run [`cf email-security url-ignore-patterns edit`](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/#cf-email-security-url-ignore-patterns-edit) with the options you want to change:
+    
+    
+    cf email-security url-ignore-patterns edit <PATTERN_ID> --pattern '.*\.example\.net'
+
+To delete a pattern, run [`cf email-security url-ignore-patterns delete`](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/#cf-email-security-url-ignore-patterns-delete):
+    
+    
+    cf email-security url-ignore-patterns delete <PATTERN_ID>
+
+To find a pattern ID, run `cf email-security url-ignore-patterns list`.
 
 [PreviousAuto-move events](https://developers.cloudflare.com/cloudflare-one/email-security/settings/detection-settings/auto-moves/)[NextConfigure text add-ons](https://developers.cloudflare.com/cloudflare-one/email-security/settings/detection-settings/configure-text-add-ons/)
 

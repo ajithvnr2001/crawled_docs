@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-ai/features/fine-tunes/public-loras/
 title: Public LoRA adapters \u00b7 Cloudflare Workers AI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-20T09:50:38.697359+00:00
+fetched_at: 2026-12-08T12:57:56.759993+00:00
 ---
 
 # Public LoRA adapters · Cloudflare Workers AI docs
@@ -22,9 +22,9 @@ Features
 
 # Public LoRA adapters
 
-Last updated Nov 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewRunning inference with public LoRAs cURL JavaScript
+OverviewRunning inference with public LoRAs Cloudflare CLI (cf) cURL JavaScript
 
 Cloudflare offers a few public LoRA adapters that can immediately be used for fine-tuned inference. You can try them out immediately via our [playground ↗︎](https://playground.ai.cloudflare.com).
 
@@ -43,12 +43,18 @@ Name | Description | Compatible with
 [cf-public-cnn-summarization ↗︎](https://huggingface.co/predibase/cnn) | Article summarization | `@cf/mistral/mistral-7b-instruct-v0.1`   
 `@hf/mistral/mistral-7b-instruct-v0.2`  
   
-You can also list these public LoRAs with an API call:
+You can also list these public LoRAs using the Cloudflare CLI (`cf`) or the REST API:
+    
+    
+    cf ai finetunes public list
 
 Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
 
+  * `Workers AI Metadata Read`
+  * `AI Search Index Engine`
+  * `Auto Rag Write Run Engine`
   * `Workers AI Write`
   * `Workers AI Read`
 
@@ -64,6 +70,20 @@ List Public Finetunesbash
 To run inference with public LoRAs, you just need to define the LoRA name in the request.
 
 We recommend that you use the prompt template that the LoRA was trained on. You can find this in the HuggingFace repos linked above for each adapter.
+
+### Cloudflare CLI (`cf`)
+    
+    
+    cf ai run @cf/mistral/mistral-7b-instruct-v0.1 \
+      --body '{
+        "messages": [
+          {
+            "role": "user",
+            "content": "Write a python program to check if a number is even or odd."
+          }
+        ],
+        "lora": "cf-public-magicoder"
+      }'
 
 ### cURL
     

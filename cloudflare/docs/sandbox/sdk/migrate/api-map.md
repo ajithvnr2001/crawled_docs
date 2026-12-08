@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/sdk/migrate/api-map/
 title: Sandbox SDK 0.x API map \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-24T12:11:03.060893+00:00
+fetched_at: 2026-12-08T12:57:50.834656+00:00
 ---
 
 # Sandbox SDK 0.x API map · Cloudflare Sandboxes docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-24T12:11:03.060893+00:00
 
 # Sandbox SDK 0.x API map
 
-Last updated Nov 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewClass, identity, and lifetimeCommandsProcessesSessionsFilesPorts, preview URLs, and tunnelsTerminalsOutbound network and GitBucket mountsBackupsCode interpreter and subpath packagesImagesErrors and clientsTypes
 
@@ -184,7 +184,7 @@ For the steps, refer to [Move bucket mounts](https://developers.cloudflare.com/s
 `prefix`, `readOnly`, `s3fsOptions` | Package | `keyPrefix`, `access`, `s3fsOptions` | `keyPrefix` has no leading `/`, `access` is required, and `s3fsOptions` is an object.  
 `credentials`, `R2_*` and `AWS_*` variables | Package | `source.credentials` | Not read from the environment.  
 `credentialProxy`, `provider` | Removed | Not needed | `S3Gateway` signs every request. `S3Mount` always sets `nomixupload`, which 0.12 added only for R2.  
-`localBucket` | Package | `S3Mount` under `wrangler dev` with a local S3-compatible server | Needs Wrangler 4.137.0 or later. Refer to [Replace localBucket](https://developers.cloudflare.com/sandbox/sdk/migrate/bucket-mounts/#replace-localbucket).  
+`localBucket` | Package | `S3Mount` under `cf dev` or `wrangler dev` with a local S3-compatible server | Wrangler requires 4.137.0 or later. Refer to [Replace localBucket](https://developers.cloudflare.com/sandbox/sdk/migrate/bucket-mounts/#replace-localbucket).  
 `unmountBucket()` | Package | `S3Mount.unmount()` | Throws `S3_MOUNT_BUSY` while a process uses the path.  
 `BucketMountError`, `BucketUnmountError`, `InvalidMountConfigError`, `MissingCredentialsError`, `S3FSMountError` | Package | [`SandboxS3MountError`](https://developers.cloudflare.com/sandbox/reference/s3-mounts/#sandboxs3mounterror) | An invalid request throws `TypeError`.  
 Mounts next to outbound rules | Pattern | Mount before `interceptAllOutboundHttp()` | A mount registered after the catch-all intercept fails. Refer to [If you moved outbound rules](https://developers.cloudflare.com/sandbox/sdk/migrate/bucket-mounts/#if-you-moved-outbound-rules).  

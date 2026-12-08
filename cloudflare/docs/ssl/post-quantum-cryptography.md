@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/
 title: Post-quantum cryptography (PQC) \u00b7 Cloudflare SSL/TLS docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:15:44.529275+00:00
+fetched_at: 2026-12-08T12:58:26.549483+00:00
 ---
 
 # Post-quantum cryptography (PQC) · Cloudflare SSL/TLS docs
@@ -17,11 +17,11 @@ fetched_at: 2026-10-08T07:15:44.529275+00:00
 
 # Post-quantum cryptography (PQC)
 
-Last updated Jul 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ssl/post-quantum-cryptography/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewThree building blocks of TLS Hybrid key agreement Post-quantum signaturesThree connections in the life of a request 1\. Visitor to Cloudflare 2\. Internal connections 3\. Cloudflare to your originProtect corporate network traffic
 
-Post-quantum cryptography (PQC) refers to cryptographic algorithms that have been designed to resist attacks from [quantum computers ↗︎](https://www.cloudflare.com/learning/ssl/quantum/what-is-quantum-computing/). Cloudflare has been researching and [writing about post-quantum ↗︎](https://blog.cloudflare.com/tag/post-quantum/) since 2017, and is targeting 2029 to be fully post-quantum secure across its entire product suite — refer to [Cloudflare targets 2029 for full post-quantum security ↗︎](https://blog.cloudflare.com/post-quantum-roadmap/) for the full roadmap.
+Post-quantum cryptography (PQC) refers to cryptographic algorithms that have been designed to resist attacks from [quantum computers ↗︎](https://www.cloudflare.com/learning/ssl/quantum/what-is-quantum-computing/). Cloudflare has been researching and [writing about post-quantum ↗︎](https://blog.cloudflare.com/tag/post-quantum/) since 2017, and is targeting 2027 to be fully post-quantum secure across its entire product suite — refer to [Cloudflare will be fully post-quantum in 2027 ↗︎](https://blog.cloudflare.com/project-quantum-leap/) for the full roadmap.
 
 To protect you against the risk of [harvest-now, decrypt-later attacks ↗︎](https://en.wikipedia.org/wiki/Harvest_now,_decrypt_later), and considering all the connections that take place when your website or application is on Cloudflare, we have deployed and are actively expanding the use of post-quantum hybrid key agreement. In parallel, Cloudflare is beginning to deploy post-quantum signatures to protect authentication against future quantum attacks.
 
@@ -64,7 +64,7 @@ A hybrid key agreement lays the groundwork as more and more clients adopt post-q
 
 ### Post-quantum signatures
 
-Recent advances in quantum hardware and algorithms have accelerated the timeline on which a cryptographically relevant quantum computer might exist, which in turn elevates the priority of migrating authentication (signatures) to post-quantum algorithms. Refer to [Cloudflare targets 2029 for full post-quantum security ↗︎](https://blog.cloudflare.com/post-quantum-roadmap/) for context.
+Recent advances in quantum hardware and algorithms have accelerated the timeline on which a cryptographically relevant quantum computer might exist, which in turn elevates the priority of migrating authentication (signatures) to post-quantum algorithms. Refer to [Cloudflare will be fully post-quantum in 2027 ↗︎](https://blog.cloudflare.com/project-quantum-leap/) for context.
 
 Cloudflare has deployed support for [ML-DSA ↗︎](https://csrc.nist.gov/pubs/fips/204/final), the post-quantum digital signature algorithm selected by NIST (FIPS 204). Today this support covers authentication on the connection between Cloudflare and your origin server (see [PQC to your origin](https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-to-origin/#post-quantum-signatures)). Post-quantum authentication on the connection from the visitor to Cloudflare's edge and for internal Cloudflare connections is still under development. Refer to [PQC in Cloudflare products](https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/) for the products that support ML-DSA today.
 

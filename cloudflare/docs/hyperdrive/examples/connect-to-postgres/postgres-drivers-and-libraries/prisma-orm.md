@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/hyperdrive/examples/connect-to-postgres/postgres-drivers-and-libraries/prisma-orm/
 title: Prisma ORM \u00b7 Cloudflare Hyperdrive docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-11T09:01:02.956346+00:00
+fetched_at: 2026-12-08T12:57:46.872803+00:00
 ---
 
 # Prisma ORM · Cloudflare Hyperdrive docs
@@ -22,9 +22,9 @@ Examples[Connect to PostgreSQL](https://developers.cloudflare.com/hyperdrive/exa
 
 # Prisma ORM
 
-Last updated Nov 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewPrerequisites1\. Install Prisma ORM2\. Configure Prisma ORM 2.1. Define a data model 2.2. Set up environment variables 2.3. Emit the contract and create the tables3\. Connect Prisma ORM to Hyperdrive4\. Deploy your WorkerNext steps
+OverviewPrerequisites1\. Install Prisma ORM2\. Configure Prisma ORM 2.1. Define a data model 2.2. Set up environment variables 2.3. Emit the contract and create the tables3\. Connect Prisma ORM to HyperdriveNext steps
 
 [Prisma ORM ↗︎](https://www.prisma.io/docs/orm) is a Node.js and TypeScript ORM with a focus on type safety and developer experience. This example demonstrates how to use Prisma ORM with PostgreSQL via Cloudflare Hyperdrive in a Workers application.
 
@@ -54,7 +54,34 @@ npmyarnpnpm
 
 The command installs `@prisma/orm-postgres`, which includes the `pg` driver, and the Prisma CLI. It also creates `src/prisma/contract.prisma` for your data model, `prisma.config.ts`, which reads `DATABASE_URL` from `.env`, and a `.env` file with a placeholder `DATABASE_URL`.
 
-Add the required Node.js compatibility flags and Hyperdrive binding to your Wrangler configuration file:
+Add the required Node.js compatibility flag and Hyperdrive binding to your Worker configuration file:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    worker: {
+    	name: "hyperdrive-example",
+    	entrypoint,
+    	// Dates on or after 2026-08-04 enable nodejs_compat by default
+    	// Set this to today's date
+    	compatibilityDate: "2026-12-08",
+    	env: {
+    		HYPERDRIVE: bindings.hyperdrive({
+    			id: "<YOUR_HYPERDRIVE_ID>",
+    		}),
+    	},
+    },
+    });
+
+Wrangler
     
     
     {
@@ -63,11 +90,11 @@ Add the required Node.js compatibility flags and Hyperdrive binding to your Wran
     		"nodejs_compat"
     	],
     	// Set this to today's date
-    	"compatibility_date": "2026-11-10",
+    	"compatibility_date": "2026-12-08",
     	"hyperdrive": [
     		{
     			"binding": "HYPERDRIVE",
-    			"id": "<your-hyperdrive-id-here>"
+    			"id": "<YOUR_HYPERDRIVE_ID>"
     		}
     	]
     }
@@ -75,11 +102,11 @@ Add the required Node.js compatibility flags and Hyperdrive binding to your Wran
     
     compatibility_flags = [ "nodejs_compat" ]
     # Set this to today's date
-    compatibility_date = "2026-11-10"
+    compatibility_date = "2026-12-08"
     
     [[hyperdrive]]
     binding = "HYPERDRIVE"
-    id = "<your-hyperdrive-id-here>"
+    id = "<YOUR_HYPERDRIVE_ID>"
 
 ## 2\. Configure Prisma ORM
 
@@ -122,6 +149,41 @@ Emit the contract files that the Worker imports, then create the tables in your 
 
 Use your Hyperdrive configuration when using Prisma ORM. Update your `src/index.ts` file:
 
+src/index.jsjs
+    
+    
+    import postgres from "@prisma/orm-postgres/runtime";
+    import { contractFromJson } from "@prisma/orm-postgres/static";
+    
+    import contractJson from "./prisma/contract.json" with { type: "json" };
+    
+    const contract = contractFromJson(contractJson);
+    
+    export default {
+    	async fetch(request, env, ctx) {
+    		// Create a Prisma ORM client with the Hyperdrive connection string
+    		const db = postgres({ contract, url: env.HYPERDRIVE.connectionString });
+    
+    		try {
+    			// Sample query to create and fetch users
+    			const user = await db.orm.public.User.create({
+    				name: "John Doe",
+    				email: `john.doe.${Date.now()}@example.com`,
+    			});
+    
+    			const allUsers = await db.orm.public.User.all();
+    
+    			return Response.json({
+    				newUser: user,
+    				allUsers: allUsers,
+    			});
+    		} finally {
+    			// Close the connection after the response is sent
+    			ctx.waitUntil(db.close());
+    		}
+    	},
+    };
+
 src/index.tsts
     
     
@@ -157,20 +219,57 @@ src/index.tsts
     	},
     } satisfies ExportedHandler<Env>;
 
-Run `npx wrangler types` so that the generated `Env` type includes the `HYPERDRIVE` binding.
+Generate types so that `Env` includes the `HYPERDRIVE` binding:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf workers types
+
+Wrangler
+
+npmyarnpnpm
+    
+    
+    npx wrangler types
+    
+    
+    yarn wrangler types
+    
+    
+    pnpm wrangler types
 
 Note
 
 The client is created inside `fetch` with the Hyperdrive connection string and closed after the response with `ctx.waitUntil(db.close())`. Workers do not allow a socket opened during one request to be reused by another, so do not share a module-level client across requests. Hyperdrive pools the connections at the network level, so no Prisma-specific pooling is needed.
 
-To run the Worker locally with `wrangler dev`, set a [`localConnectionString`](https://developers.cloudflare.com/hyperdrive/configuration/local-development/) for the binding so that the Worker connects directly to your database.
+To run the Worker locally, configure a [local connection string](https://developers.cloudflare.com/hyperdrive/configuration/local-development/) (`dev.connectionString` in `cloudflare.config.ts` or `localConnectionString` in your Wrangler configuration file) so that the Worker connects directly to your database.
 
 ## 4\. Deploy your Worker
 
 Deploy your Worker:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf deploy
+
+Wrangler
+
+npmyarnpnpm
     
     
     npx wrangler deploy
+    
+    
+    yarn wrangler deploy
+    
+    
+    pnpm wrangler deploy
 
 ## Next steps
 

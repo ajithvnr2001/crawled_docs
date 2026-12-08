@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-vpc/examples/route-across-private-services/
 title: Route to private services from Workers \u00b7 Cloudflare Workers VPC
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T02:58:52.073772+00:00
+fetched_at: 2026-12-08T12:58:02.190202+00:00
 ---
 
 # Route to private services from Workers · Cloudflare Workers VPC
@@ -18,7 +18,7 @@ fetched_at: 2026-12-04T02:58:52.073772+00:00
 
 # Route to private services from Workers
 
-Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Create the VPC Services2\. Configure your Worker3\. Implement the Worker4\. Deploy and testNext steps
 
@@ -74,7 +74,36 @@ Note the service IDs returned for the next step.
 
 ## 2\. Configure your Worker
 
-Update your Wrangler configuration file:
+Update your Worker configuration file:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.js" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    worker: {
+    	name: "api-gateway",
+    	entrypoint,
+    	// Set this to today's date
+    	compatibilityDate: "2026-12-08",
+    	env: {
+    		USER_SERVICE: bindings.vpcService({
+    			id: "<YOUR_USER_SERVICE_ID>",
+    		}),
+    		ORDER_SERVICE: bindings.vpcService({
+    			id: "<YOUR_ORDER_SERVICE_ID>",
+    		}),
+    	},
+    },
+    });
+
+Wrangler
     
     
     {
@@ -83,7 +112,7 @@ Update your Wrangler configuration file:
     	"main": "src/index.js",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-12-04",
+    	"compatibility_date": "2026-12-08",
     	"vpc_services": [
     		{
     			"binding": "USER_SERVICE",
@@ -102,7 +131,7 @@ Update your Wrangler configuration file:
     main = "src/index.js"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-12-04"
+    compatibility_date = "2026-12-08"
     
     [[vpc_services]]
     binding = "USER_SERVICE"
@@ -139,9 +168,26 @@ index.jsjs
 ## 4\. Deploy and test
 
 Now, you can deploy and test your Worker:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf deploy
+
+Wrangler
+
+npmyarnpnpm
     
     
     npx wrangler deploy
+    
+    
+    yarn wrangler deploy
+    
+    
+    pnpm wrangler deploy
     
     
     # Test user service requests

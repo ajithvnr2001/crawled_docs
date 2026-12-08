@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/vectorize/reference/metadata-filtering/
 title: Metadata filtering \u00b7 Cloudflare Vectorize docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:16:14.013882+00:00
+fetched_at: 2026-12-08T12:57:46.142954+00:00
 ---
 
 # Metadata filtering · Cloudflare Vectorize docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:16:14.013882+00:00
 
 # Metadata filtering
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/vectorize/reference/metadata-filtering/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewMetadata indexesSupported operations Namespace versus metadata filtering Valid filter examplesExamples Add metadata Query examplesLimitations
 
@@ -128,13 +128,24 @@ For example, the following filter matches all values starting with "net":
 
 ### Add metadata
 
-Using legacy Vectorize (V1) indexes?
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
 
-Please use the `wrangler vectorize --deprecated-v1` flag to create, get, list, delete and insert vectors into legacy Vectorize V1 indexes.
+Cloudflare CLI
 
-Please note that by December 2024, you will not be able to create legacy Vectorize indexes. Other operations will remain functional.
+With the following index definition:
+    
+    
+    cf vectorize create --name tutorial-index --index-config-dimensions 32 --index-config-metric cosine
 
-Refer to the [legacy transition](https://developers.cloudflare.com/vectorize/reference/transition-vectorize-legacy) page for more details on transitioning away from legacy indexes.
+Create metadata indexes:
+    
+    
+    cf vectorize metadata-indexes create tutorial-index --property-name url --index-type string
+    
+    
+    cf vectorize metadata-indexes create tutorial-index --property-name streaming_platform --index-type string
+
+Wrangler
 
 With the following index definition:
     

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/previews/serve-previews-on-their-own-hostnames/
 title: Serve previews on their own hostnames \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:41.287558+00:00
+fetched_at: 2026-12-08T12:57:53.385639+00:00
 ---
 
 # Serve previews on their own hostnames · Cloudflare Sandboxes docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-13T08:48:41.287558+00:00
 
 # Serve previews on their own hostnames
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesRoute preview hostnames to your WorkerServe previews under a subdomainSet cookies on preview hostnamesTroubleshootingRelated resources
 
@@ -46,7 +46,52 @@ adahttps://ada.example-previews.com/app/
 
 The record lets Cloudflare receive requests for every preview hostname. The Worker route handles those requests, so Cloudflare never contacts the address in the record.
 
-  2. In `wrangler.jsonc`, add the preview domain as a variable and route its subdomains to your Worker. Replace `example-previews.com` with your preview domain:
+  2. In your Worker configuration, add the preview domain as a variable and route its subdomains to your Worker. Replace `example-previews.com` with your preview domain:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+         
+         import { bindings, defineConfig, defineContainer, exports, triggers } from "cf/config";
+         import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+         
+         const myContainer = defineContainer({
+         	name: "sandbox-linux-mycontainer",
+         	schedulingPolicy: "durable-object",
+         });
+         
+         export default defineConfig({
+         	worker: {
+         		name: "sandbox-linux",
+         		entrypoint,
+         		// Set this to today's date
+         		compatibilityDate: "2026-12-08",
+         		observability: {
+         			enabled: true,
+         		},
+         		workersDev: true,
+         		triggers: [
+         			triggers.fetch({
+         				pattern: "*.example-previews.com/*",
+         				zone: "example-previews.com",
+         			}),
+         		],
+         		env: {
+         			PREVIEW_DOMAIN: bindings.text("example-previews.com"),
+         		},
+         		exports: {
+         			MyContainer: exports.durableObject({
+         				storage: "sqlite",
+         				container: myContainer,
+         			}),
+         		},
+         	},
+         	containers: [myContainer],
+         });
+
+Wrangler
          
          {
          	"vars": {
@@ -70,9 +115,25 @@ The record lets Cloudflare receive requests for every preview hostname. The Work
          pattern = "*.example-previews.com/*"
          zone_name = "example-previews.com"
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Deploying a Worker with fetch triggers turns off the `workers.dev` URL by default. `workersDev: true` keeps it for requests that manage previews.
+
+Wrangler
+
 Wrangler turns off the `workers.dev` URL when `routes` is set. `workers_dev: true` keeps it for requests that manage previews.
 
   3. Generate types for the new variable:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf workers types
+
+Wrangler
 
 npmyarnpnpm
          
@@ -87,7 +148,7 @@ npmyarnpnpm
 src/index.jsjs
          
          export default {
-         	async fetch(request, env) {
+         	async fetch(request, env, ctx) {
          		const url = new URL(request.url);
          		const suffix = `.${env.PREVIEW_DOMAIN}`;
          
@@ -103,7 +164,9 @@ src/index.jsjs
          			// Forward with the `http:` scheme, because `getTcpPort().fetch()`
          			// does not accept `https:` URLs
          			url.protocol = "http:";
-         			return env.MY_CONTAINER.getByName(name).fetch(new Request(url, request));
+         			return ctx.exports.MyContainer.getByName(name).fetch(
+         				new Request(url, request),
+         			);
          		}
          
          		// Other hostnames manage previews.
@@ -114,7 +177,11 @@ src/index.jsjs
 src/index.tsts
          
          export default {
-         	async fetch(request: Request, env: Env): Promise<Response> {
+         	async fetch(
+         		request: Request,
+         		env: Env,
+         		ctx: ExecutionContext,
+         	): Promise<Response> {
          		const url = new URL(request.url);
          		const suffix = `.${env.PREVIEW_DOMAIN}`;
          
@@ -130,7 +197,9 @@ src/index.tsts
          			// Forward with the `http:` scheme, because `getTcpPort().fetch()`
          			// does not accept `https:` URLs
          			url.protocol = "http:";
-         			return env.MY_CONTAINER.getByName(name).fetch(new Request(url, request));
+         			return ctx.exports.MyContainer.getByName(name).fetch(
+         				new Request(url, request),
+         			);
          		}
          
          		// Other hostnames manage previews.
@@ -143,6 +212,14 @@ The server receives the full path and the preview hostname in the `Host` header.
 Every request to a preview hostname goes to the preview. Keep routes that manage previews, such as stopping one, on other hostnames, so code in a preview cannot call them from its own origin. Authenticate preview visitors on the preview hostname, and do not send your application session cookie there.
 
   5. Deploy your Worker:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf deploy
+
+Wrangler
 
 npmyarnpnpm
          
@@ -175,7 +252,52 @@ To serve previews under a subdomain of a domain you already use, such as `previe
 
   1. In the DNS settings of `example.com`, add a proxied `AAAA` record with the name `*.previews` and the content `100::`. A [wildcard record](https://developers.cloudflare.com/dns/manage-dns-records/reference/wildcard-dns-records/#wildcards-are-multi-level-by-default) named `*` does not apply below `previews.example.com` if that hostname has its own record, and it also matches every other unused subdomain of `example.com`. A record named `*.previews` matches only preview hostnames.
 
-  2. In `wrangler.jsonc`, set `PREVIEW_DOMAIN` to the subdomain and route its subdomains to your Worker:
+  2. In your Worker configuration, set `PREVIEW_DOMAIN` to the subdomain and route its subdomains to your Worker:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+         
+         import { bindings, defineConfig, defineContainer, exports, triggers } from "cf/config";
+         import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+         
+         const myContainer = defineContainer({
+         	name: "sandbox-linux-mycontainer",
+         	schedulingPolicy: "durable-object",
+         });
+         
+         export default defineConfig({
+         	worker: {
+         		name: "sandbox-linux",
+         		entrypoint,
+         		// Set this to today's date
+         		compatibilityDate: "2026-12-08",
+         		observability: {
+         			enabled: true,
+         		},
+         		workersDev: true,
+         		triggers: [
+         			triggers.fetch({
+         				pattern: "*.previews.example.com/*",
+         				zone: "example.com",
+         			}),
+         		],
+         		env: {
+         			PREVIEW_DOMAIN: bindings.text("previews.example.com"),
+         		},
+         		exports: {
+         			MyContainer: exports.durableObject({
+         				storage: "sqlite",
+         				container: myContainer,
+         			}),
+         		},
+         	},
+         	containers: [myContainer],
+         });
+
+Wrangler
          
          {
          	"vars": {

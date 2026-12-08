@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-vpc/examples/private-database/
 title: Connect to a private database \u00b7 Cloudflare Workers VPC
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T02:58:52.602884+00:00
+fetched_at: 2026-12-08T12:58:02.304247+00:00
 ---
 
 # Connect to a private database · Cloudflare Workers VPC
@@ -18,7 +18,7 @@ fetched_at: 2026-12-04T02:58:52.602884+00:00
 
 # Connect to a private database
 
-Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Set up a Cloudflare Tunnel2\. Create a TCP VPC Service3\. Create a Hyperdrive configuration4\. Bind Hyperdrive to a Worker5\. Query the database6\. Deploy and testNext steps
 
@@ -88,7 +88,22 @@ If your database uses a certificate signed by a private certificate authority (C
 
 ## 3\. Create a Hyperdrive configuration
 
-Use the `--service-id` flag to point Hyperdrive at the VPC Service you created:
+Point Hyperdrive at the VPC Service you created:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf hyperdrive create \
+      --name my-vpc-database \
+      --origin-service-id <YOUR_VPC_SERVICE_ID> \
+      --origin-database <DATABASE_NAME> \
+      --origin-user <DATABASE_USER> \
+      --origin-password <DATABASE_PASSWORD> \
+      --origin-scheme postgresql
+
+Wrangler
     
     
     npx wrangler hyperdrive create my-vpc-database \
@@ -104,16 +119,42 @@ The command outputs a Hyperdrive configuration ID. Copy this for the next step.
 
 ## 4\. Bind Hyperdrive to a Worker
 
-You must create a binding in your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/) for your Worker to connect to your Hyperdrive configuration. [Bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/) allow your Workers to access resources, like Hyperdrive, on the Cloudflare developer platform.
+You must create a binding in your Worker configuration file ([`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/) or your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/)) for your Worker to connect to your Hyperdrive configuration. [Bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/) allow your Workers to access resources, such as Hyperdrive, on the Cloudflare Developer Platform.
 
-To bind your Hyperdrive configuration to your Worker, add the following to the end of your Wrangler file:
+To bind your Hyperdrive configuration to your Worker, add the Hyperdrive binding to your Worker configuration file:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "hyperdrive-example",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	env: {
+      		HYPERDRIVE: bindings.hyperdrive({
+      			id: "<YOUR_HYPERDRIVE_ID>", // the ID associated with the Hyperdrive you just created
+      		}),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
     	"hyperdrive": [
     		{
     			"binding": "HYPERDRIVE",
-    			"id": "<YOUR_DATABASE_ID>" // the ID associated with the Hyperdrive you just created
+    			"id": "<YOUR_HYPERDRIVE_ID>" // the ID associated with the Hyperdrive you just created
     		}
     	]
     }
@@ -121,24 +162,53 @@ To bind your Hyperdrive configuration to your Worker, add the following to the e
     
     [[hyperdrive]]
     binding = "HYPERDRIVE"
-    id = "<YOUR_DATABASE_ID>"
+    id = "<YOUR_HYPERDRIVE_ID>"
 
 Specifically:
 
-  * The value (string) you set for the `binding` (binding name) will be used to reference this database in your Worker. In this tutorial, name your binding `HYPERDRIVE`.
-  * The binding must be [a valid JavaScript variable name ↗︎](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types#variables). For example, `binding = "hyperdrive"` or `binding = "productionDB"` would both be valid names for the binding.
+  * The binding name you set will be used to reference this database in your Worker. In this guide, name your binding `HYPERDRIVE`.
+  * The binding must be [a valid JavaScript variable name ↗︎](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types#variables). For example, `hyperdrive` or `productionDB` are both valid names.
   * Your binding is available in your Worker at `env.<BINDING_NAME>`.
 
 
 
-If you wish to use a local database during development, you can add a `localConnectionString` to your Hyperdrive configuration with the connection string of your database:
+To use a local database during development, add a local connection string (`dev.connectionString` in `cloudflare.config.ts` or `localConnectionString` in your Wrangler configuration file):
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "hyperdrive-example",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	env: {
+      		HYPERDRIVE: bindings.hyperdrive({
+      			id: "<YOUR_HYPERDRIVE_ID>", // the ID associated with the Hyperdrive you just created
+      			dev: {
+      				connectionString: "<LOCAL_DATABASE_CONNECTION_URI>",
+      			},
+      		}),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
     	"hyperdrive": [
     		{
     			"binding": "HYPERDRIVE",
-    			"id": "<YOUR_DATABASE_ID>", // the ID associated with the Hyperdrive you just created
+    			"id": "<YOUR_HYPERDRIVE_ID>", // the ID associated with the Hyperdrive you just created
     			"localConnectionString": "<LOCAL_DATABASE_CONNECTION_URI>"
     		}
     	]
@@ -147,12 +217,12 @@ If you wish to use a local database during development, you can add a `localConn
     
     [[hyperdrive]]
     binding = "HYPERDRIVE"
-    id = "<YOUR_DATABASE_ID>"
+    id = "<YOUR_HYPERDRIVE_ID>"
     localConnectionString = "<LOCAL_DATABASE_CONNECTION_URI>"
 
 Note
 
-Learn more about setting up [Hyperdrive for local development](https://developers.cloudflare.com/hyperdrive/configuration/local-development/).
+For more information, refer to [Local development](https://developers.cloudflare.com/hyperdrive/configuration/local-development/).
 
 ## 5\. Query the database
 
@@ -192,7 +262,34 @@ npmyarnpnpmbun
     
     bun add -d @types/pg
 
-Add the required Node.js compatibility flags and Hyperdrive binding to your `wrangler.jsonc` file:
+Add the required Node.js compatibility flag and Hyperdrive binding to your Worker configuration file:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    worker: {
+    	name: "hyperdrive-example",
+    	entrypoint,
+    	// Dates on or after 2026-08-04 enable nodejs_compat by default
+    	// Set this to today's date
+    	compatibilityDate: "2026-12-08",
+    	env: {
+    		HYPERDRIVE: bindings.hyperdrive({
+    			id: "<YOUR_HYPERDRIVE_ID>",
+    		}),
+    	},
+    },
+    });
+
+Wrangler
     
     
     {
@@ -201,11 +298,11 @@ Add the required Node.js compatibility flags and Hyperdrive binding to your `wra
     		"nodejs_compat"
     	],
     	// Set this to today's date
-    	"compatibility_date": "2026-12-04",
+    	"compatibility_date": "2026-12-08",
     	"hyperdrive": [
     		{
     			"binding": "HYPERDRIVE",
-    			"id": "<your-hyperdrive-id-here>"
+    			"id": "<YOUR_HYPERDRIVE_ID>"
     		}
     	]
     }
@@ -213,11 +310,11 @@ Add the required Node.js compatibility flags and Hyperdrive binding to your `wra
     
     compatibility_flags = [ "nodejs_compat" ]
     # Set this to today's date
-    compatibility_date = "2026-12-04"
+    compatibility_date = "2026-12-08"
     
     [[hyperdrive]]
     binding = "HYPERDRIVE"
-    id = "<your-hyperdrive-id-here>"
+    id = "<YOUR_HYPERDRIVE_ID>"
 
 Create a new `Client` instance and pass the Hyperdrive `connectionString`:
     
@@ -259,9 +356,26 @@ Create a new `Client` instance and pass the Hyperdrive `connectionString`:
 ## 6\. Deploy and test
 
 Deploy your Worker:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf deploy
+
+Wrangler
+
+npmyarnpnpm
     
     
     npx wrangler deploy
+    
+    
+    yarn wrangler deploy
+    
+    
+    pnpm wrangler deploy
 
 Send a request to verify the connection:
     

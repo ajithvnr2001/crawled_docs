@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/network/call-an-authenticated-api/
 title: Call an authenticated API from a sandbox \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-23T16:39:55.973197+00:00
+fetched_at: 2026-12-08T12:57:53.522446+00:00
 ---
 
 # Call an authenticated API from a sandbox · Cloudflare Sandboxes docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-23T16:39:55.973197+00:00
 
 # Call an authenticated API from a sandbox
 
-Last updated Oct 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/sandbox/network/call-an-authenticated-api/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesStore the tokenCall the API from a ContainerCall the API from a Dynamic WorkerRelated resources
 
@@ -33,7 +33,31 @@ Let code in a sandbox call an API that needs a token, while the token stays in y
 
 ## Store the token
 
-  1. In `wrangler.jsonc`, declare the token as a secret, then generate types:
+  1. In your Worker configuration, declare the token as a secret, then generate types:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+         
+         import { bindings, defineConfig } from "cf/config";
+         import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+         
+         export default defineConfig({
+         	worker: {
+         		name: "sandbox-linux",
+         		entrypoint,
+         		// Set this to today's date
+         		compatibilityDate: "2026-12-08",
+         		env: {
+         			// Add to your existing env bindings
+         			GITHUB_TOKEN: bindings.secret(),
+         		},
+         	},
+         });
+
+Wrangler
          
          {
          	"secrets": {
@@ -44,6 +68,14 @@ Let code in a sandbox call an API that needs a token, while the token stays in y
          [secrets]
          required = [ "GITHUB_TOKEN" ]
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf workers types
+
+Wrangler
+
 npmyarnpnpm
          
          npx wrangler types
@@ -52,7 +84,15 @@ npmyarnpnpm
          
          pnpm wrangler types
 
-  2. Store the token when Wrangler prompts for it:
+  2. The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Put `GITHUB_TOKEN` in an uncommitted JSON or `.env` file so you can upload it with [`cf deploy --secrets-file`](https://developers.cloudflare.com/cf/projects/#deploy) when deploying.
+
+Wrangler
+
+Store the token when Wrangler prompts for it:
 
 npmyarnpnpm
          
@@ -189,13 +229,21 @@ src/index.tsts
 src/index.tsts
          
          if (url.pathname === "/username") {
-         	const sandbox = env.MY_CONTAINER.getByName("github");
+         	const sandbox = ctx.exports.MyContainer.getByName("github");
          	return Response.json({ username: await sandbox.getUsername() });
          }
 
 The route uses a sandbox name of its own. An instance that is already running keeps the Internet access it started with, so `enableInternet: false` applies only to an instance that this method starts.
 
-  4. Deploy your Worker, then send a request to `/username` on the `workers.dev` URL that Wrangler prints:
+  4. Deploy your Worker, then send a request to `/username` on the `workers.dev` URL printed by the deploy command:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf deploy --secrets-file <SECRETS_FILE>
+
+Wrangler
 
 npmyarnpnpm
          
@@ -299,7 +347,15 @@ src/index.tsts
 
 The code calls `this.env.GITHUB.getUsername()`, and the method reads the token in your Worker.
 
-  3. Deploy your Worker, then send a request to the `workers.dev` URL that Wrangler prints:
+  3. Deploy your Worker, then send a request to the `workers.dev` URL printed by the deploy command:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf deploy --secrets-file <SECRETS_FILE>
+
+Wrangler
 
 npmyarnpnpm
          

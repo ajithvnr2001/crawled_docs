@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/dynamic-workers/usage/observability/
 title: Observability \u00b7 Cloudflare Dynamic Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:24.491491+00:00
+fetched_at: 2026-12-08T12:57:48.057430+00:00
 ---
 
 # Observability · Cloudflare Dynamic Workers docs
@@ -18,9 +18,9 @@ fetched_at: 2026-10-13T08:48:24.491491+00:00
 
 # Observability
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewCapture logs with Tail Workers Enable Workers Logs on the loader Worker Define the Tail Worker Attach the Tail Worker to the Dynamic WorkerReturn logs in real time
+OverviewCapture logs with Tail Workers Enable Workers Logs on the loader Worker Define the Tail Worker Attach the Tail Worker to the Dynamic Worker Stream live logsReturn logs in real time
 
 Dynamic Workers capture logs from `console.log()` calls, exceptions, and request metadata during execution. To access these logs, attach a [Tail Worker](https://developers.cloudflare.com/workers/observability/logs/tail-workers/), a callback that runs after the Dynamic Worker finishes and passes along all the logs, exceptions, and metadata it collected.
 
@@ -47,7 +47,35 @@ Tail Workers run asynchronously after the Dynamic Worker has already sent its re
 
 ### Enable Workers Logs on the loader Worker
 
-Turn on [Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/) by adding the `observability` setting to the loader Worker's Wrangler configuration. Workers Logs only captures log output from the loader Worker itself. Dynamic Workers are separate, so their `console.log()` calls are not included automatically. To get Dynamic Worker logs into Workers Logs, define a Tail Worker that receives logs from the Dynamic Worker and writes them into the loader Worker's Workers Logs.
+Turn on [Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/) by adding the `observability` setting to your loader Worker configuration ([`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/) or your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/)). Workers Logs only captures log output from the loader Worker itself. Dynamic Workers are separate, so their `console.log()` calls are not included automatically. To get Dynamic Worker logs into Workers Logs, define a Tail Worker that receives logs from the Dynamic Worker and writes them into the loader Worker's Workers Logs.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "my-loader",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	env: {
+      		LOADER: bindings.workerLoader(),
+      	},
+      	observability: {
+      		enabled: true,
+      		headSamplingRate: 1,
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
@@ -115,6 +143,30 @@ You also need to tell the Tail Worker which Dynamic Worker it is logging for. Si
     }));
     
     return worker.getEntrypoint().fetch(request);
+
+### Stream live logs
+
+After deploying the loader Worker with Workers Logs turned on (`observability.enabled`), stream live logs from the loader Worker and its `DynamicWorkerTail` handler in your terminal:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf observability tail --worker my-loader
+
+Wrangler
+
+npmyarnpnpm
+    
+    
+    npx wrangler tail my-loader
+    
+    
+    yarn wrangler tail my-loader
+    
+    
+    pnpm wrangler tail my-loader
 
 ## Return logs in real time
 

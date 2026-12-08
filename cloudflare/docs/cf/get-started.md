@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cf/get-started/
 title: Get started \u00b7 Cloudflare CLI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T09:55:28.534794+00:00
+fetched_at: 2026-12-08T12:57:48.792093+00:00
 ---
 
 # Get started · Cloudflare CLI docs
@@ -17,7 +17,7 @@ fetched_at: 2026-11-18T09:55:28.534794+00:00
 
 # Get started
 
-Last updated Nov 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewRequirementsInstall cfSign inRun your first command Find commandsSet up shell completionCredential orderSelect an accountSelect a zoneUse named profilesAuthenticate automationLoad credentials from a .env fileNext steps
 
@@ -117,12 +117,12 @@ For a walkthrough that finds, creates, and deletes a resource, refer to [Manage 
 
 ## Set up shell completion
 
-Add completion to your shell profile, then restart your shell:
+Write the completion script to `cf`'s configuration directory, then follow the printed instruction to load it from your shell profile and restart your shell:
     
     
-    cf complete zsh >> ~/.zshrc
+    cf complete zsh --install
 
-`cf complete` also supports `bash`, `fish`, and `powershell`. Run `cf complete --help` for the bash and fish equivalents.
+`--install` writes a static script file that your shell sources on startup without running `cf` each time. `cf complete` supports `bash`, `zsh`, `fish`, and `powershell`. Run `cf complete --help` for examples.
 
 ## Credential order
 
@@ -147,6 +147,8 @@ When a command needs an account, `cf` selects one in this order:
   3. The only account your credentials can access. If there are several, `cf` asks you to choose one.
 
 
+
+For commands that deploy Build Output (`cf deploy`, `cf previews deploy`, `cf workers versions create`, and `cf workers triggers deploy`), `cf` uses the `accountId` recorded in Build Output. Setting `CLOUDFLARE_ACCOUNT_ID` to a different account from the recorded `accountId` fails with an error before any API requests are sent.
 
 When your credentials can access several accounts and neither the environment nor `cloudflare.config.ts` sets one, `cf` asks each time it runs.
 
@@ -215,7 +217,7 @@ For example:
 
 `cf` reads `.env`, then `.env.local`. When you pass `--mode`, it also reads `.env.<MODE>` and then `.env.<MODE>.local`. A value in a later file overrides the same variable in an earlier one. Variables already set in your environment override every file.
 
-Commands run with `--local` do not read the file. `cf deploy`, `cf previews deploy`, `cf workers versions create`, and `cf workers triggers deploy` read it only after the build finishes.
+Commands run with `--local` do not read `.env` files. `cf deploy`, `cf previews deploy`, `cf workers versions create`, and `cf workers triggers deploy` read them after the build finishes, and also load `.env.<MODE>` and `.env.<MODE>.local` for the mode recorded in Build Output when you omit `--mode` (for example, `.env.production` for a default Vite build, or `.env.staging` for a `--prebuilt` staging build).
 
 Caution
 

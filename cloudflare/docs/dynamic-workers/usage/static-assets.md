@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/dynamic-workers/usage/static-assets/
 title: Static assets \u00b7 Cloudflare Dynamic Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:11:11.881982+00:00
+fetched_at: 2026-12-08T12:57:47.724462+00:00
 ---
 
 # Static assets · Cloudflare Dynamic Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:11:11.881982+00:00
 
 # Static assets
 
-Last updated May 5, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/dynamic-workers/usage/static-assets/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow it worksStore the static assetsAdd bindings to the loader WorkerDefine the asset binding Use @cloudflare/worker-bundler to handle static asset servingPass the asset binding to the Dynamic WorkerUse the asset binding in the Dynamic Worker
 
@@ -91,6 +91,31 @@ The examples on this page use KV for asset storage, but you can also use [R2](ht
 ## Add bindings to the loader Worker
 
 Grant the loader Worker access to the KV namespace where you stored the assets:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "my-loader",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	env: {
+      		LOADER: bindings.workerLoader(),
+      		KV_ASSETS: bindings.kv(),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
@@ -98,7 +123,7 @@ Grant the loader Worker access to the KV namespace where you stored the assets:
     	"kv_namespaces": [
     		{
     			"binding": "KV_ASSETS",
-    			"id": "<your-kv-namespace-id>",
+    			"id": "<KV_NAMESPACE_ID>",
     		},
     	],
     }
@@ -109,7 +134,7 @@ Grant the loader Worker access to the KV namespace where you stored the assets:
     
     [[kv_namespaces]]
     binding = "KV_ASSETS"
-    id = "<your-kv-namespace-id>"
+    id = "<KV_NAMESPACE_ID>"
 
 ## Define the asset binding
 
@@ -226,7 +251,7 @@ When you call `get()` to create the Dynamic Worker, include the `AssetBinding` i
     				modules: {
     					"index.js": { js: serverCode },
     				},
-    				compatibilityDate: "2026-10-08",
+    				compatibilityDate: "2026-12-08",
     				env: {
     					ASSETS: ctx.exports.AssetBinding({
     						props: { projectId },
@@ -305,7 +330,7 @@ From the Dynamic Worker's perspective, `env.ASSETS` works like any other binding
 
 When the Dynamic Worker calls `env.ASSETS.fetch(request)`, the call goes through RPC to the loader Worker's `AssetBinding`, which looks up the file in the manifest and reads it from KV. The Dynamic Worker does not need to handle any of this — it calls `env.ASSETS.fetch(request)` and gets back the file with the correct headers, ready to return to the client.
 
-[PreviousBindings](https://developers.cloudflare.com/dynamic-workers/usage/bindings/)[NextEgress control](https://developers.cloudflare.com/dynamic-workers/usage/egress-control/)
+[PreviousAuthentication and authorization](https://developers.cloudflare.com/dynamic-workers/usage/authentication/)[NextEgress control](https://developers.cloudflare.com/dynamic-workers/usage/egress-control/)
 
 Was this helpful?
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/resolver-endpoints/dns-resolver-ips/
 title: DNS resolver IPs and hostnames \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:46:36.562897+00:00
+fetched_at: 2026-12-08T12:58:06.997130+00:00
 ---
 
 # DNS resolver IPs and hostnames · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-13T08:46:36.562897+00:00
 
 # DNS resolver IPs and hostnames
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewDNS query location matchingIPv4/IPv6 address Source IP DNS resolver IPDNS over TLS (DoT)DNS over HTTPS (DoH) DoH subdomainSend specific queries to Gateway
 
@@ -33,6 +33,21 @@ To view the resolver endpoint IP addresses and hostnames for a DNS location:
   1. In [Cloudflare One ↗︎](https://one.dash.cloudflare.com/), go to **Traffic controls** > **Resolver endpoints**.
   2. Select the DNS location, then select **Edit**.
   3. Go to **Setup instructions**. The addresses and hostnames will appear in **Your configuration**.
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Read** permission.
+
+Get the DNS location with [`cf zero-trust gateway locations get`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-locations-get). To find the location ID, run `cf zero-trust gateway locations list`.
+    
+    
+    cf zero-trust gateway locations get <LOCATION_ID>
+
+The output includes the following values:
+
+  * `ipv4_destination` and `ipv4_destination_backup`: The IPv4 DNS resolver addresses.
+  * `ip`: The IPv6 DNS resolver address.
+  * `doh_subdomain`: The unique subdomain of the location. The DoT hostname is `<DOH_SUBDOMAIN>.cloudflare-gateway.com`, and the DoH URL is `https://<DOH_SUBDOMAIN>.cloudflare-gateway.com/dns-query`.
 
 
 

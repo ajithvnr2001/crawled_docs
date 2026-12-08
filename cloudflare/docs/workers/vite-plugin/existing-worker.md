@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/vite-plugin/existing-worker/
 title: Add a Vite frontend to an existing Worker \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:37.272245+00:00
+fetched_at: 2026-12-08T12:57:48.649386+00:00
 ---
 
 # Add a Vite frontend to an existing Worker · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-01T18:53:37.272245+00:00
 
 # Add a Vite frontend to an existing Worker
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Vite plugin v2 beta
 
@@ -72,7 +72,7 @@ frontend/vite.config.tsts
 Vite plugin v2 does not read Wrangler configuration. If your Worker uses `wrangler.jsonc`, migrate it from `frontend`:
     
     
-    npx cf migrate ../worker/wrangler.jsonc --bundler vite --no-install --force
+    npx cf migrate --wrangler-config ../worker/wrangler.jsonc --force
 
 `--force` lets migration run with the uncommitted setup changes. It does not overwrite an existing `cloudflare.config.ts`.
 

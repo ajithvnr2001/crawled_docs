@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/sdk/tutorials/workers-ai-code-interpreter/
 title: Code interpreter with Workers AI (Sandbox SDK 0.x) \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:30.432195+00:00
+fetched_at: 2026-12-08T12:57:49.117432+00:00
 ---
 
 # Code interpreter with Workers AI (Sandbox SDK 0.x) · Cloudflare Sandboxes docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-13T08:48:30.432195+00:00
 
 # Code interpreter with Workers AI
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWhat you'll buildPrerequisites1\. Create your project2\. Review the implementation3\. Check your configuration4\. Test locally5\. Deploy6\. Test your deploymentHow it worksWhat you builtNext stepsRelated resources
 
@@ -59,18 +59,18 @@ You'll also need:
 
 ## 1\. Create your project
 
-Create a new Sandbox SDK project:
+Create a project from the Wrangler-based Sandbox SDK 0.12 template:
 
 npmyarnpnpm
     
     
-    npm create cloudflare@latest -- workers-ai-interpreter --template=cloudflare/sandbox-sdk/examples/code-interpreter#v0
+    npm create cloudflare@latest -- workers-ai-interpreter --template=cloudflare/sandbox-sdk/examples/code-interpreter#v0 --no-deploy
     
     
-    yarn create cloudflare workers-ai-interpreter --template=cloudflare/sandbox-sdk/examples/code-interpreter#v0
+    yarn create cloudflare workers-ai-interpreter --template=cloudflare/sandbox-sdk/examples/code-interpreter#v0 --no-deploy
     
     
-    pnpm create cloudflare@latest workers-ai-interpreter --template=cloudflare/sandbox-sdk/examples/code-interpreter#v0
+    pnpm create cloudflare@latest workers-ai-interpreter --template=cloudflare/sandbox-sdk/examples/code-interpreter#v0 --no-deploy
     
     
     cd workers-ai-interpreter
@@ -122,7 +122,75 @@ The template includes a complete implementation using the latest best practices.
 
 ## 3\. Check your configuration
 
-The template includes the proper Wrangler configuration:
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+The template uses Wrangler by default. Install `cf` as a dev dependency so `cloudflare.config.ts` can import `cf/config`:
+
+npmyarnpnpmbun
+    
+    
+    npm i -D cf
+    
+    
+    yarn add -D cf
+    
+    
+    pnpm add -D cf
+    
+    
+    bun add -d cf
+
+Then replace `wrangler.jsonc` with `cloudflare.config.ts`:
+
+Wrangler
+
+The template's `wrangler.jsonc` already configures Workers AI, Containers, and Durable Objects:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    const sandbox = defineContainer({
+      name: "sandbox",
+      image: { dockerfile: "./Dockerfile" },
+      instanceType: "basic",
+      maxInstances: 1,
+    });
+    
+    export default defineConfig({
+      worker: {
+      	name: "sandbox-code-interpreter-example",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	compatibilityFlags: ["nodejs_compat"],
+      	observability: { enabled: true },
+      	exports: {
+      		Sandbox: exports.durableObject({
+      			storage: "sqlite",
+      			container: sandbox,
+      		}),
+      	},
+      	env: {
+      		AI: bindings.ai(),
+      		Sandbox: bindings.durableObject({
+      			worker: "sandbox-code-interpreter-example",
+      			exportName: "Sandbox",
+      		}),
+      	},
+      },
+      containers: [sandbox],
+    });
+
+Wrangler
     
     
     {
@@ -130,7 +198,7 @@ The template includes the proper Wrangler configuration:
       "main": "src/index.ts",
       "upload_source_maps": true,
       // Set this to today's date
-      "compatibility_date": "2026-10-13",
+      "compatibility_date": "2026-12-08",
       "ai": {
         "binding": "AI"
       },
@@ -158,7 +226,7 @@ The template includes the proper Wrangler configuration:
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-10-13"
+    compatibility_date = "2026-12-08"
     
     [ai]
     binding = "AI"
@@ -184,10 +252,27 @@ The template includes the proper Wrangler configuration:
 
 ## 4\. Test locally
 
-Start the development server:
+The Workers AI binding connects to Cloudflare even when the Worker runs locally. Sign in to [Wrangler](https://developers.cloudflare.com/workers/wrangler/commands/general/#login) or [`cf`](https://developers.cloudflare.com/cf/get-started/#sign-in), then start the development server:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
     
     
-    npm run dev
+    cf dev
+
+Wrangler
+
+npmyarnpnpm
+    
+    
+    npx wrangler dev
+    
+    
+    yarn wrangler dev
+    
+    
+    pnpm wrangler dev
 
 Note
 
@@ -214,9 +299,26 @@ Test with curl:
 ## 5\. Deploy
 
 Deploy your Worker:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf deploy
+
+Wrangler
+
+npmyarnpnpm
     
     
     npx wrangler deploy
+    
+    
+    yarn wrangler deploy
+    
+    
+    pnpm wrangler deploy
 
 Caution
 
@@ -224,21 +326,21 @@ After first deployment, wait 2-3 minutes for container provisioning before makin
 
 ## 6\. Test your deployment
 
-Try more complex queries:
+Try more complex queries. Replace `YOUR_WORKER_URL` with your Worker's hostname:
     
     
     # Data visualization preparation
-    curl -X POST https://workers-ai-interpreter.YOUR_SUBDOMAIN.workers.dev/run \
+    curl -X POST https://YOUR_WORKER_URL/run \
       -H "Content-Type: application/json" \
       -d '{"input": "Generate sample sales data for 12 months and calculate quarterly totals"}'
     
     # Algorithm implementation
-    curl -X POST https://workers-ai-interpreter.YOUR_SUBDOMAIN.workers.dev/run \
+    curl -X POST https://YOUR_WORKER_URL/run \
       -H "Content-Type: application/json" \
       -d '{"input": "Implement a binary search function and test it with a sorted array"}'
     
     # Mathematical computation
-    curl -X POST https://workers-ai-interpreter.YOUR_SUBDOMAIN.workers.dev/run \
+    curl -X POST https://YOUR_WORKER_URL/run \
       -H "Content-Type: application/json" \
       -d '{"input": "Calculate the standard deviation of [2, 4, 4, 4, 5, 5, 7, 9]"}'
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/hyperdrive/examples/connect-to-postgres/postgres-database-providers/clickhouse-managed-postgres/
 title: ClickHouse Managed Postgres \u00b7 Cloudflare Hyperdrive docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-29T08:13:59.849976+00:00
+fetched_at: 2026-12-08T12:57:47.272277+00:00
 ---
 
 # ClickHouse Managed Postgres · Cloudflare Hyperdrive docs
@@ -24,7 +24,7 @@ Examples[Connect to PostgreSQL](https://developers.cloudflare.com/hyperdrive/exa
 
 Connect Hyperdrive to ClickHouse Managed Postgres.
 
-Last updated Oct 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Get your connection details2\. Create a database configuration3\. Use Hyperdrive from your WorkerNext steps
 
@@ -40,7 +40,7 @@ Before you begin, you need:
 
   * An existing ClickHouse Managed Postgres instance.
   * A Workers project. Refer to [Get started](https://developers.cloudflare.com/workers/get-started/guide/) to create one.
-  * [Wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/) version `4.9.0` or later, authenticated with your Cloudflare account.
+  * The [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) or [Wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/) version `4.9.0` or later, authenticated with your Cloudflare account.
 
 
 
@@ -60,6 +60,43 @@ Your database must accept connections from Hyperdrive. If you restrict inbound c
 ## 2\. Create a database configuration
 
 Use the instance CA to verify the database server with Transport Layer Security (TLS). The CA certificate is specific to your Postgres instance.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+  1. Upload the CA certificate to your Cloudflare account. Prefix the file path with `@` so `cf` reads the PEM file contents:
+         
+         cf ssl mtls-certificates create \
+           --ca \
+           --certificates @postgres-ca.pem \
+           --name clickhouse-postgres-ca
+
+  2. Copy the certificate `id` from the JSON response. Create a Hyperdrive configuration using that ID and your database connection details:
+         
+         cf hyperdrive create \
+           --name clickhouse-postgres \
+           --origin-scheme postgres \
+           --origin-host '<HOSTNAME>' \
+           --origin-port <PORT> \
+           --origin-database '<DATABASE_NAME>' \
+           --origin-user '<USERNAME>' \
+           --origin-password '<PASSWORD>' \
+           --mtls-ca-certificate-id '<CA_CERTIFICATE_ID>' \
+           --mtls-sslmode verify-full
+
+Replace each placeholder with your values. Use the direct endpoint port, which defaults to `5432`. Keep the password and command output private.
+
+  3. Copy the Hyperdrive configuration `id` from the output, and turn off query caching on the new configuration:
+         
+         cf hyperdrive edit <HYPERDRIVE_ID> --caching-disabled
+
+Use this Hyperdrive configuration ID for the Worker binding in the next section.
+
+
+
+
+Wrangler
 
   1. Upload the CA certificate to your Cloudflare account:
 
@@ -130,7 +167,34 @@ npmyarnpnpmbun
     
     bun add -d @types/pg
 
-Add the required Node.js compatibility flags and Hyperdrive binding to your `wrangler.jsonc` file:
+Add the required Node.js compatibility flag and Hyperdrive binding to your Worker configuration file:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    worker: {
+    	name: "hyperdrive-example",
+    	entrypoint,
+    	// Dates on or after 2026-08-04 enable nodejs_compat by default
+    	// Set this to today's date
+    	compatibilityDate: "2026-12-08",
+    	env: {
+    		HYPERDRIVE: bindings.hyperdrive({
+    			id: "<YOUR_HYPERDRIVE_ID>",
+    		}),
+    	},
+    },
+    });
+
+Wrangler
     
     
     {
@@ -139,11 +203,11 @@ Add the required Node.js compatibility flags and Hyperdrive binding to your `wra
     		"nodejs_compat"
     	],
     	// Set this to today's date
-    	"compatibility_date": "2026-10-29",
+    	"compatibility_date": "2026-12-08",
     	"hyperdrive": [
     		{
     			"binding": "HYPERDRIVE",
-    			"id": "<your-hyperdrive-id-here>"
+    			"id": "<YOUR_HYPERDRIVE_ID>"
     		}
     	]
     }
@@ -151,11 +215,11 @@ Add the required Node.js compatibility flags and Hyperdrive binding to your `wra
     
     compatibility_flags = [ "nodejs_compat" ]
     # Set this to today's date
-    compatibility_date = "2026-10-29"
+    compatibility_date = "2026-12-08"
     
     [[hyperdrive]]
     binding = "HYPERDRIVE"
-    id = "<your-hyperdrive-id-here>"
+    id = "<YOUR_HYPERDRIVE_ID>"
 
 Create a new `Client` instance and pass the Hyperdrive `connectionString`:
     

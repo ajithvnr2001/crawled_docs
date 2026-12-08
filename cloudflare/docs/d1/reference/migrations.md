@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/d1/reference/migrations/
 title: Migrations \u00b7 Cloudflare D1 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:10:39.346199+00:00
+fetched_at: 2026-12-08T12:57:57.955817+00:00
 ---
 
 # Migrations · Cloudflare D1 docs
@@ -18,35 +18,71 @@ fetched_at: 2026-10-08T07:10:39.346199+00:00
 
 # Migrations
 
-Last updated Jun 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/d1/reference/migrations/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewFeaturesWrangler customizationsNested migration layoutsForeign key constraints
+OverviewFeaturesCustomize migration directory and tableNested migration layoutsForeign key constraints
 
 Database migrations are a way of versioning your database. Each migration is stored as an `.sql` file in your `migrations` folder. The `migrations` folder is created in your project directory when you create your first migration. This enables you to store and track changes throughout database development.
 
 ## Features
 
-Currently, the migrations system aims to be simple yet effective. With the current implementation, you can:
+With D1 migrations, you can:
 
-  * [Create](https://developers.cloudflare.com/workers/wrangler/commands/d1/#d1-migrations-create) an empty migration file.
-  * [List](https://developers.cloudflare.com/workers/wrangler/commands/d1/#d1-migrations-list) unapplied migrations.
-  * [Apply](https://developers.cloudflare.com/workers/wrangler/commands/d1/#d1-migrations-apply) remaining migrations.
+  * Create an empty migration file (`cf d1 migrations create` or `wrangler d1 migrations create`).
+  * List unapplied migrations (`cf d1 migrations list` or `wrangler d1 migrations list`).
+  * Apply remaining migrations (`cf d1 migrations apply` or `wrangler d1 migrations apply`).
 
 
 
-Every migration file in the `migrations` folder has a specified version number in the filename. Files are listed in sequential order. Every migration file is an SQL file where you can specify queries to be run.
+Every migration file in the `migrations` folder has a specified version number in the filename. Files are listed in sequential order. Every migration file is an SQL file where you can specify queries to be run. For full command options, refer to [D1 CLI commands](https://developers.cloudflare.com/d1/cli-commands/).
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+`cf d1 migrations create <MESSAGE>` is entirely local and does not take a database argument. `cf d1 migrations list <DATABASE_ID>` and `cf d1 migrations apply <DATABASE_ID>` require the database UUID (returned by `cf d1 list` or `cf d1 create`) — database names and binding names are not accepted.
+
+`cf d1 migrations list` and `cf d1 migrations apply` target your remote Cloudflare database by default. Pass `--local` to target local development state instead:
+    
+    
+    # Create a new migration file locally
+    cf d1 migrations create create_users_table
+    
+    # Apply migrations to your local database
+    cf d1 migrations apply <DATABASE_ID> --local
+    
+    # Apply migrations to your remote database
+    cf d1 migrations apply <DATABASE_ID>
+
+`cf d1 migrations` is wire-compatible with `wrangler d1 migrations`: both use the same `d1_migrations` bookkeeping table schema, relative migration names, and numeric ordering.
+
+Wrangler
 
 Binding name vs Database name
 
-When running a migration script, you can use either the binding name or the database name.
+When running a migration script with Wrangler, you can use either the binding name or the database name.
 
 However, the binding name can change, whereas the database name cannot. Therefore, to avoid accidentally running migrations on the wrong binding, you may wish to use the database name for D1 migrations.
 
-## Wrangler customizations
+## Customize migration directory and table
 
-By default, migrations are created in the `migrations/` folder in your Worker project directory. Creating migrations will keep a record of applied migrations in the `d1_migrations` table found in your database.
+By default, migrations are created in the `migrations/` folder in your Worker project directory, and applied migrations are recorded in the `d1_migrations` table in your database.
 
-This location and table name can be customized in your Wrangler file, inside the D1 binding.
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+With `cf`, customize the migrations directory, bookkeeping table, and discovery glob using command-line flags rather than `cloudflare.config.ts`:
+
+  * `--dir <PATH>`: Directory containing migration files (default: `./migrations`).
+  * `--table <NAME>`: Table recording applied migrations (default: `d1_migrations`). Must use D1's bookkeeping schema.
+  * `--pattern <GLOB>`: Glob for discovering migration files under `--dir` (default: `<dir>/*.sql`). When `--pattern` is set, `--dir` must also be set and `--pattern` must start with the `--dir` prefix (for example, `--dir ./migrations --pattern "migrations/*/migration.sql"`).
+
+
+
+Wrangler
+
+This location, table name, and discovery pattern can be customized in your Wrangler configuration file, inside the D1 binding:
     
     
     {
@@ -75,7 +111,24 @@ This location and table name can be customized in your Wrangler file, inside the
 
 ## Nested migration layouts
 
-By default, `wrangler d1 migrations apply` looks for top-level `.sql` files inside `migrations_dir`. If you use an ORM such as [Drizzle ↗︎](https://orm.drizzle.team/) that writes each migration as its own subdirectory (for example, `migrations/0001_init/migration.sql`), set `migrations_pattern` to the glob that matches your layout:
+By default, D1 looks for top-level `.sql` files inside your migrations directory. If you use an ORM such as [Drizzle ↗︎](https://orm.drizzle.team/) that writes each migration into its own subdirectory (for example, `migrations/0001_init/migration.sql`), configure a glob pattern that matches your layout.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Pass `--pattern` when listing or applying migrations:
+    
+    
+    cf d1 migrations apply <DATABASE_ID> --dir ./migrations --pattern "migrations/*/migration.sql"
+
+Each migration's name is recorded in the migrations table as the path relative to `--dir` (for example, `0001_init/migration.sql`). `*` matches one path segment and `**` matches any number of segments.
+
+`cf d1 migrations create` writes top-level `.sql` files inside `--dir`. If your ORM expects nested directories (such as Drizzle), generate new migration files with your ORM's generator (for example, `drizzle-kit generate`) instead.
+
+Wrangler
+
+Set `migrations_pattern` in your Wrangler configuration file:
     
     
     {
@@ -114,7 +167,7 @@ The pattern is a standard glob — `*` matches one path segment, `**` matches an
 
 When applying a migration, you may need to temporarily disable [foreign key constraints](https://developers.cloudflare.com/d1/sql-api/foreign-keys/). To do so, call `PRAGMA defer_foreign_keys = true` before making changes that would violate foreign keys.
 
-Refer to the [foreign key documentation](https://developers.cloudflare.com/d1/sql-api/foreign-keys/) to learn more about how to work with foreign keys and D1.
+For more information on working with foreign keys in D1, refer to [Foreign keys](https://developers.cloudflare.com/d1/sql-api/foreign-keys/).
 
 [PreviousRelease notes](https://developers.cloudflare.com/d1/platform/release-notes/)[NextTime Travel and backups](https://developers.cloudflare.com/d1/reference/time-travel/)
 

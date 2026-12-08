@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/coding-agents/claude-code/
 title: Run Claude Code in a sandbox \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-23T16:40:04.071018+00:00
+fetched_at: 2026-12-08T12:57:55.625462+00:00
 ---
 
 # Run Claude Code in a sandbox · Cloudflare Sandboxes docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-23T16:40:04.071018+00:00
 
 # Run Claude Code in a sandbox
 
-Last updated Oct 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/sandbox/coding-agents/claude-code/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesSwitch the Worker to Claude CodeRun a taskRelated resources
 
@@ -52,7 +52,54 @@ Dockerfiledockerfile
 
 The install script from the Claude Code package puts its native binary in place. The image pins the version, because the flags and event format of Claude Code can change between releases.
 
-  2. In `wrangler.jsonc`, set `MODEL` to an Anthropic model ID that your gateway can serve:
+  2. In your Worker configuration, set `MODEL` to an Anthropic model ID that your gateway can serve:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+         
+         import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+         import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+         
+         const agentSandbox = defineContainer({
+         	name: "sandbox-coding-agent-agentsandbox",
+         	schedulingPolicy: "durable-object",
+         	images: {
+         		agent: {
+         			dockerfile: "./Dockerfile",
+         		},
+         	},
+         });
+         
+         export default defineConfig({
+         	worker: {
+         		name: "sandbox-coding-agent",
+         		entrypoint,
+         		// Set this to today's date
+         		compatibilityDate: "2026-12-08",
+         		compatibilityFlags: ["nodejs_compat"],
+         		observability: {
+         			enabled: true,
+         		},
+         		env: {
+         			AI_GATEWAY_ACCOUNT_ID: bindings.text("<ACCOUNT_ID>"),
+         			AI_GATEWAY_ID: bindings.text("default"),
+         			MODEL: bindings.text("claude-sonnet-5"),
+         			AI_GATEWAY_TOKEN: bindings.secret(),
+         		},
+         		exports: {
+         			AgentSandbox: exports.durableObject({
+         				storage: "sqlite",
+         				container: agentSandbox,
+         			}),
+         		},
+         	},
+         	containers: [agentSandbox],
+         });
+
+Wrangler
          
          {
          	"vars": {
@@ -164,6 +211,14 @@ src/sandbox.tsts
 Claude Code exits successfully even when a model request fails, so the outcome comes from the `is_error` field of the final `result` event instead of the exit code. Claude Code retries a failing model request 10 times. A rejected gateway token fails the task after about three minutes with `Failed to authenticate. API Error: 401 Unauthorized`.
 
   7. Deploy your Worker:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf deploy
+
+Wrangler
 
 npmyarnpnpm
          

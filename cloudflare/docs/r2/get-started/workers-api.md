@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/r2/get-started/workers-api/
 title: Workers API \u00b7 Cloudflare R2 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T09:17:07.798939+00:00
+fetched_at: 2026-12-08T12:58:03.377897+00:00
 ---
 
 # Workers API · Cloudflare R2 docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-13T09:17:07.798939+00:00
 
 # Workers API
 
-Last updated Nov 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview1\. Create a bucket2\. Create a Worker with an R2 binding3\. Read and write objects4\. Test and deployNext steps
 
@@ -27,6 +27,27 @@ Overview1\. Create a bucket2\. Create a Worker with an R2 binding3\. Read and wr
 ## 1\. Create a bucket
 
 A bucket stores your objects in R2. To create a new R2 bucket:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+  1. Log in to your Cloudflare account:
+         
+         cf auth login
+
+  2. Create a bucket named `my-bucket`:
+         
+         cf r2 buckets create --name my-bucket
+
+  3. Verify the bucket was created:
+         
+         cf r2 buckets list
+
+
+
+
+Wrangler
 
   1. Log in to your Cloudflare account:
          
@@ -45,14 +66,14 @@ If prompted, select the account you want to create the bucket in.
 
 
 
-  1. In the Cloudflare Dashboard, go to **R2 object storage**.
+  1. In the Cloudflare dashboard, go to **R2 object storage**.
 
 [ Go to **Overview** ↗ ](https://dash.cloudflare.com/?to=/:account/r2/overview)
   2. Select **Create bucket**.
 
   3. Enter a name for your bucket.
 
-  4. Select a [location](https://developers.cloudflare.com/r2/reference/data-location) for your bucket and a [default storage class](https://developers.cloudflare.com/r2/buckets/storage-classes/).
+  4. Select a [location](https://developers.cloudflare.com/r2/reference/data-location/) for your bucket and a [default storage class](https://developers.cloudflare.com/r2/buckets/storage-classes/).
 
   5. Select **Create bucket**.
 
@@ -62,6 +83,14 @@ If prompted, select the account you want to create the bucket in.
 ## 2\. Create a Worker with an R2 binding
 
   1. Create a new Worker project:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf init r2-worker
+
+Wrangler
 
 npmyarnpnpm
          
@@ -77,7 +106,30 @@ When prompted, select **Hello World example** and **JavaScript** (or TypeScript)
          
          cd r2-worker
 
-  3. Add an R2 binding to your Wrangler configuration file. Replace `my-bucket` with your bucket name:
+  3. Add an R2 binding to your Worker configuration. Replace `my-bucket` with your bucket name:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+         
+         import { bindings, defineConfig } from "cf/config";
+         import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+         
+         export default defineConfig({
+         	worker: {
+         		name: "r2-worker",
+         		entrypoint,
+         		// Set this to today's date
+         		compatibilityDate: "2026-12-08",
+         		env: {
+         			MY_BUCKET: bindings.r2({ name: "my-bucket" }),
+         		},
+         	},
+         });
+
+Wrangler
          
          {
            "r2_buckets": [
@@ -93,8 +145,22 @@ When prompted, select **Hello World example** and **JavaScript** (or TypeScript)
          bucket_name = "my-bucket"
 
   4. (Optional) If you are using TypeScript, regenerate types:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf workers types
+
+Wrangler
+
+npmyarnpnpm
          
          npx wrangler types
+         
+         yarn wrangler types
+         
+         pnpm wrangler types
 
 
 
@@ -109,7 +175,7 @@ src/index.jsjs
     export default {
     	async fetch(request, env) {
     		// Get the object key from the URL path
-    		// For example: /images/cat.png → images/cat.png
+    		// For example: /images/cat.png -> images/cat.png
     		const url = new URL(request.url);
     		const key = url.pathname.slice(1);
     
@@ -134,7 +200,7 @@ src/index.tsts
     export default {
     	async fetch(request, env): Promise<Response> {
     		// Get the object key from the URL path
-    		// For example: /images/cat.png → images/cat.png
+    		// For example: /images/cat.png -> images/cat.png
     		const url = new URL(request.url);
     		const key = url.pathname.slice(1);
     
@@ -156,16 +222,42 @@ src/index.tsts
 ## 4\. Test and deploy
 
   1. Test your Worker locally:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf dev
+
+Wrangler
+
+npmyarnpnpm
          
          npx wrangler dev
+         
+         yarn wrangler dev
+         
+         pnpm wrangler dev
 
 Local development
 
-By default, `wrangler dev` uses a local R2 simulation. Objects you store during development exist only on your machine in the `.wrangler/state` folder and do not affect your production bucket.
+By default, `cf dev` and `wrangler dev` use a local R2 simulation. Objects you store during development exist only on your machine (in `.cloudflare/state` for `cf dev`, or `.wrangler/state` for `wrangler dev`) and do not affect your production bucket.
 
-To connect to your real R2 bucket during development, add `"remote": true` to your R2 binding in your Wrangler configuration file. Refer to [R2 local development](https://developers.cloudflare.com/r2/local-development/) for local data, HTTP endpoints, and remote binding setup.
+To connect to your real R2 bucket during development, add `dev: { remote: true }` to `bindings.r2()` in `cloudflare.config.ts`, or `"remote": true` to your R2 binding in your Wrangler configuration file. Refer to [R2 local development](https://developers.cloudflare.com/r2/local-development/) for local data, HTTP endpoints, and remote binding setup.
 
   2. Once the dev server is running, test storing and retrieving objects:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         # Store an object
+         curl -X PUT http://localhost:5173/my-file.txt -d 'Hello, R2!'
+         
+         # Retrieve the object
+         curl http://localhost:5173/my-file.txt
+
+Wrangler
          
          # Store an object
          curl -X PUT http://localhost:8787/my-file.txt -d 'Hello, R2!'
@@ -174,10 +266,24 @@ To connect to your real R2 bucket during development, add `"remote": true` to yo
          curl http://localhost:8787/my-file.txt
 
   3. Deploy to production:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf deploy
+
+Wrangler
+
+npmyarnpnpm
          
          npx wrangler deploy
+         
+         yarn wrangler deploy
+         
+         pnpm wrangler deploy
 
-  4. After deploying, Wrangler outputs your Worker's URL (for example, `https://r2-worker.<YOUR_SUBDOMAIN>.workers.dev`). Test storing and retrieving objects:
+  4. After deploying, the CLI outputs your Worker's URL (for example, `https://r2-worker.<YOUR_SUBDOMAIN>.workers.dev`). Test storing and retrieving objects:
          
          # Store an object
          curl -X PUT https://r2-worker.<YOUR_SUBDOMAIN>.workers.dev/my-file.txt -d 'Hello, R2!'

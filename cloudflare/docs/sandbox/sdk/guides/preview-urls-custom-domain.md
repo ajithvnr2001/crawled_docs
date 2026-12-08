@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/sdk/guides/preview-urls-custom-domain/
 title: Configure preview URLs on a custom domain (Sandbox SDK 0.x) \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:30.344879+00:00
+fetched_at: 2026-12-08T12:57:51.196137+00:00
 ---
 
 # Configure preview URLs on a custom domain (Sandbox SDK 0.x) · Cloudflare Sandboxes docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-13T08:48:30.344879+00:00
 
 # Configure preview URLs on a custom domain
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesSetup Create a wildcard DNS record Configure Worker routes Apply the routeVerifyTroubleshootingRelated
 
@@ -58,7 +58,7 @@ You have three options:
 
   * Active Cloudflare zone with a domain
   * Worker that uses `exposePort()`
-  * [Wrangler CLI](https://developers.cloudflare.com/workers/wrangler/install-and-update/) installed
+  * [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/) or [Wrangler CLI](https://developers.cloudflare.com/workers/wrangler/install-and-update/) installed
   * Sandbox app already [deployable](https://developers.cloudflare.com/sandbox/sdk/guides/deploy/) (Worker + image)
 
 
@@ -80,7 +80,34 @@ This routes all subdomains through Cloudflare's proxy. The IP address `192.0.2.0
 
 ### Configure Worker routes
 
-Add a wildcard route to your Wrangler configuration:
+Add a wildcard route to your Worker configuration:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { defineConfig, triggers } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "my-sandbox-app",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	triggers: [
+      		triggers.fetch({
+      			pattern: "*.yourdomain.com/*",
+      			zone: "yourdomain.com",
+      		}),
+      	],
+      },
+    });
+
+Wrangler
     
     
     {
@@ -89,7 +116,7 @@ Add a wildcard route to your Wrangler configuration:
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-10-13",
+    	"compatibility_date": "2026-12-08",
     	"routes": [
     		{
     			"pattern": "*.yourdomain.com/*",
@@ -104,7 +131,7 @@ Add a wildcard route to your Wrangler configuration:
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-10-13"
+    compatibility_date = "2026-12-08"
     
     [[routes]]
     pattern = "*.yourdomain.com/*"
@@ -115,9 +142,26 @@ Replace `yourdomain.com` with your actual domain. This routes all subdomain requ
 ### Apply the route
 
 Redeploy the Worker so the route configuration takes effect:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf deploy
+
+Wrangler
+
+npmyarnpnpm
     
     
     npx wrangler deploy
+    
+    
+    yarn wrangler deploy
+    
+    
+    pnpm wrangler deploy
 
 If this deploy also changes your sandbox image or package, follow [Deploy a Sandbox application](https://developers.cloudflare.com/sandbox/sdk/guides/deploy/) for rollout and package/image pairing. For route-only changes you can still use a normal deploy. Use `--containers-rollout=none` only when you intentionally skip container image and instance updates.
 

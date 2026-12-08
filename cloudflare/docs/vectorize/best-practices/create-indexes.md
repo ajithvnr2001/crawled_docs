@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/vectorize/best-practices/create-indexes/
 title: Create indexes \u00b7 Cloudflare Vectorize docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:16:13.443451+00:00
+fetched_at: 2026-12-08T12:57:46.623105+00:00
 ---
 
 # Create indexes · Cloudflare Vectorize docs
@@ -18,9 +18,9 @@ fetched_at: 2026-10-08T07:16:13.443451+00:00
 
 # Create indexes
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/vectorize/best-practices/create-indexes/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewCreate an index wrangler CLI HTTP APIDimensionsDistance metrics
+OverviewCreate an index CLI HTTP APIDimensionsDistance metrics
 
 Indexes are the "atom" of Vectorize. Vectors are inserted into an index and enable you to query the index for similar vectors for a given input vector.
 
@@ -38,26 +38,30 @@ The configuration of an index cannot be changed after creation.
 
 ## Create an index
 
-### wrangler CLI
+### CLI
 
-Wrangler version 3.71.0 required
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
 
-Vectorize V2 requires [wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/) version `3.71.0` or later. Ensure you have the latest version of `wrangler` installed, or use `npx wrangler@latest vectorize` to always use the latest version.
+Cloudflare CLI
 
-Using legacy Vectorize (V1) indexes?
+To create an index with `cf`:
+    
+    
+    cf vectorize create --name <YOUR_INDEX_NAME> --index-config-dimensions <NUM_DIMENSIONS> --index-config-metric <SELECTED_METRIC>
 
-Please use the `wrangler vectorize --deprecated-v1` flag to create, get, list, delete and insert vectors into legacy Vectorize V1 indexes.
+To create an index that accepts vector embeddings from Workers AI's [`@cf/baai/bge-base-en-v1.5`](https://developers.cloudflare.com/workers-ai/models/?tasks=Text+Embeddings) embedding model, which outputs vectors with 768 dimensions, run:
+    
+    
+    cf vectorize create --name <YOUR_INDEX_NAME> --index-config-dimensions 768 --index-config-metric cosine
 
-Please note that by December 2024, you will not be able to create legacy Vectorize indexes. Other operations will remain functional.
-
-Refer to the [legacy transition](https://developers.cloudflare.com/vectorize/reference/transition-vectorize-legacy) page for more details on transitioning away from legacy indexes.
+Wrangler
 
 To create an index with `wrangler`:
     
     
     npx wrangler vectorize create your-index-name --dimensions=NUM_DIMENSIONS --metric=SELECTED_METRIC
 
-To create an index that can accept vector embeddings from Worker's AI's [`@cf/baai/bge-base-en-v1.5`](https://developers.cloudflare.com/workers-ai/models/?tasks=Text+Embeddings) embedding model, which outputs vectors with 768 dimensions, use the following command:
+To create an index that accepts vector embeddings from Workers AI's [`@cf/baai/bge-base-en-v1.5`](https://developers.cloudflare.com/workers-ai/models/?tasks=Text+Embeddings) embedding model, which outputs vectors with 768 dimensions, run:
     
     
     npx wrangler vectorize create your-index-name --dimensions=768 --metric=cosine

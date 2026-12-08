@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-ai/guides/tutorials/fine-tune-models-with-autotrain/
 title: Fine Tune Models With AutoTrain from HuggingFace \u00b7 Cloudflare Workers AI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-20T09:50:38.439033+00:00
+fetched_at: 2026-12-08T12:57:56.013219+00:00
 ---
 
 # Fine Tune Models With AutoTrain from HuggingFace · Cloudflare Workers AI docs
@@ -22,7 +22,7 @@ Guides
 
 # Fine Tune Models With AutoTrain from HuggingFace
 
-Last updated Nov 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview1\. Create a CSV file with your training data2\. Configure the HuggingFace Autotrain Advanced Notebook Project Config Optional Section: Push to Hub Section: Hyperparameters3\. Upload your CSV file to the Notebook4\. Execute the Notebook5\. Download The LoRA Optional: HuggingFace Notebook6\. Update Adapter Config7\. Upload the Fine Tune to your Cloudflare Account8\. Use your Fine Tune in your Generations
 
@@ -151,7 +151,7 @@ Where `model_type` is the architecture. Current valid values are `mistral`, `gem
 
 Now that you have your files, you can add them to your account.
 
-You can either use the [REST API or Wrangler](https://developers.cloudflare.com/workers-ai/features/fine-tunes/loras/).
+You can use the [CLI or REST API](https://developers.cloudflare.com/workers-ai/features/fine-tunes/loras/).
 
 ## 8\. Use your Fine Tune in your Generations
 

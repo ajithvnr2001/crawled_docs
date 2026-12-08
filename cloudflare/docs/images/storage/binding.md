@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/images/storage/binding/
 title: Manage hosted images with Workers \u00b7 Cloudflare Images docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:11:37.011598+00:00
+fetched_at: 2026-12-08T12:57:45.532441+00:00
 ---
 
 # Manage hosted images with Workers · Cloudflare Images docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:11:37.011598+00:00
 
 # Manage hosted images with Workers
 
-Last updated Sep 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/images/storage/binding/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSetupMethods .upload(image, options) .createDirectUpload(options) .list(options) .image(imageId) .image(imageId).details() .image(imageId).bytes() .image(imageId).update(options) .image(imageId).delete() .image(imageId).signedUrl(options)Examples Upload an image from a request body Upload a base64-encoded image List images with pagination Get the details for a single image Stream the original bytes for an image Update image metadata Delete an image Generate a signed URL for a private image Create a Direct Creator Upload URL Ingest a remote image into Images storageType definitions ImageMetadata ImageList DirectUploadResultError handlingLocal developmentRelated resources
 
@@ -26,7 +26,7 @@ A [binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/) co
 
 When managing hosted images, the Images binding lets your Worker upload, list, retrieve, update, and delete hosted images without calling the REST API directly. The `hosted` namespace exposes storage and management operations. This binding can also be used to [optimize hosted images](https://developers.cloudflare.com/images/optimization/binding/).
 
-Bindings can be configured in the Cloudflare dashboard for your Worker or in the Wrangler configuration file in your project's directory.
+Bindings can be configured in the Cloudflare dashboard for your Worker, in your Wrangler configuration file, or in [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/).
 
 Billing
 
@@ -34,7 +34,39 @@ Hosted image operations require a [paid Images plan with storage](https://develo
 
 ## Setup
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+To bind Images to your Worker, add `bindings.images()` to `worker.env` in `cloudflare.config.ts`:
+
+Wrangler
+
 To bind Images to your Worker, add the following to your Wrangler configuration file:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "my-worker",
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	entrypoint,
+      	env: {
+      		IMAGES: bindings.images(), // available in your Worker on env.IMAGES
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
@@ -569,9 +601,78 @@ You may want to wrap operations that can throw in a `try...catch` block.
 
 ## Local development
 
-When you run `wrangler dev`, operations for managing hosted images are served by a local mock that stores images in an embedded KV namespace. The mock supports every method documented on this page, so you can develop and test your Worker offline.
+When you run `wrangler dev` or `cf dev`, operations for managing hosted images are served by a local mock that stores images in an embedded KV namespace. The mock supports every method documented on this page, so you can develop and test your Worker offline.
 
-The mock is only suitable for local development. To exercise the real Images service from your local environment, run `wrangler dev --remote`.
+The mock is only suitable for local development.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+To exercise the real Images service from your local environment, set `dev: { remote: true }` on `bindings.images()` in `cloudflare.config.ts`:
+
+Wrangler
+
+To exercise the real Images service from your local environment, set `remote: true` on the Images binding in your Wrangler configuration file (or run `wrangler dev --remote`):
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "my-worker",
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	entrypoint,
+      	env: {
+      		IMAGES: bindings.images({ dev: { remote: true } }),
+      	},
+      },
+    });
+
+Wrangler
+    
+    
+    {
+    	"images": {
+    		"binding": "IMAGES",
+    		"remote": true,
+    	},
+    }
+    
+    
+    [images]
+    binding = "IMAGES"
+    remote = true
+
+Then start the local development server:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf dev
+
+Wrangler
+
+npmyarnpnpm
+    
+    
+    npx wrangler dev
+    
+    
+    yarn wrangler dev
+    
+    
+    pnpm wrangler dev
 
 ## Related resources
 

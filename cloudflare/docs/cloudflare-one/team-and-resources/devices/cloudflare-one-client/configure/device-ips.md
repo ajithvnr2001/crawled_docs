@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/device-ips/
 title: Device IPs \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:16.562737+00:00
+fetched_at: 2026-12-08T12:58:05.316752+00:00
 ---
 
 # Device IPs · Cloudflare One docs
@@ -22,7 +22,7 @@ Team and resources[Devices](https://developers.cloudflare.com/cloudflare-one/tea
 
 # Device IPs
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewDefault device IPsCreate an IP subnetAssign device IPs Prerequisites Create an IP profile Selectors Comparison operators Value Regular expressions Logical operators Order of precedenceVerify device IPs Via the dashboard Via the CLIView subnet usageEdit an IP subnet
 
@@ -96,6 +96,21 @@ Ensure that the chosen CIDR block does not overlap with existing internal routes
 
 
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+Create the subnet with [`cf network subnets warp create`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cli-commands/#cf-network-subnets-warp-create):
+    
+    
+    cf network subnets warp create \
+      --name "IT department subnet" \
+      --network 10.100.0.0/24
+
+  * `--network`: An IPv4 CIDR block of size `/24` or larger within `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, or `100.64.0.0/10`. Ensure that the CIDR block does not overlap with existing internal routes.
+
+
+
+Note the `id` in the output to assign this subnet.
+
 Next, assign this subnet to a group of devices.
 
 ## Assign device IPs
@@ -121,6 +136,23 @@ To assign IP subnets to your devices:
   7. (Optional) In the **Device IP profiles** table, change the order of precedence of IP profiles.
 
 
+
+Create the IP profile with [`cf zero-trust devices ip-profiles create`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cli-commands/#cf-zero-trust-devices-ip-profiles-create):
+    
+    
+    cf zero-trust devices ip-profiles create \
+      --name "IT department" \
+      --match 'any(identity.groups.name[*] in {"IT"})' \
+      --subnet-id <SUBNET_ID> \
+      --precedence 10
+
+  * `--match`: The rules that define which users receive these IPs, as a [wirefilter expression](https://developers.cloudflare.com/cloudflare-one/traffic-controls/expression-syntax/). For example, `identity.email == "user@example.com"` matches a single user. Available fields are `identity.email`, `identity.name`, `identity.groups.id`, `identity.groups.name`, `identity.groups.email`, and `identity.saml_attributes`.
+  * `--subnet-id`: The `id` of the IPv4 subnet. To list your subnets, run `cf network subnets list`.
+  * `--precedence`: The order of precedence. Profiles with lower values are evaluated first.
+
+
+
+To change the precedence or rules of an existing IP profile, run `cf zero-trust devices ip-profiles update <IP_PROFILE_ID>` with only the options that you want to change.
 
 Devices that match your rules are assigned a random IP from this address space upon registration. Only newly registered devices will receive a new IP; existing devices will not see any impact to connectivity. To assign a new IP to an existing device, you must [delete its registration](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/device-registration/#delete-a-device-registration) and then [re-enroll the device](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/manual-deployment/) in your Zero Trust organization.
 
@@ -195,6 +227,8 @@ In the **Value** field, you can input a single value when using an equality comp
 
 Regular expressions are evaluated using Rust. The Rust implementation is slightly different than regex libraries used elsewhere. For more information, refer to our guide for [Wildcards](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/app-paths/#wildcards). To evaluate if your regex matches, you can use [Rustexp ↗︎](https://rustexp.lpil.uk/).
 
+Gateway evaluates regular expressions with Unicode support turned off, so a pattern with non-ASCII characters, such as Cyrillic letters, returns an error. To turn Unicode on, add the `u` flag: `(?u)` at the start applies it to the whole expression, and `(?u:...)` applies it to part of it. Domain names with non-ASCII characters reach Gateway in their punycode form, which starts with `xn--`. To match such a domain, write the regular expression against its punycode form.
+
 If you want to match multiple values, you can use the pipe symbol (`|`) as an OR operator. You do not need to use an escape character (`\`) before the pipe symbol. For example, the following expression evaluates to true when the user's email domain matches either `@acme.com` or `@widgets.com`:
 
 Selector | Operator | Value  
@@ -230,6 +264,19 @@ Device filters
 The Cloudflare One dashboard defaults to showing devices that were last seen within the past year. You can select **Show filters** to change the date range or filter by the last active user.
 
   3. Scroll down to **Users**. You will see the registrations associated with this device along with their assigned IPv4 and IPv6 addresses.
+
+
+
+  1. Find the device ID:
+         
+         cf zero-trust devices list --search "<DEVICE_NAME>"
+
+  2. List the device's registrations with [`cf zero-trust devices registrations list`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cli-commands/#cf-zero-trust-devices-registrations-list) and review the `virtual_ipv4` and `virtual_ipv6` fields:
+         
+         cf zero-trust devices registrations list --device-id <DEVICE_ID> --status all
+
+These fields are returned when you sign in with `cf auth login`. API token authentication does not currently return device IPs.
+
 
 
 
@@ -296,13 +343,20 @@ In the example above, the device IPv4 address is `172.16.0.2`.
 
 Monitor the consumption of your IPv4 subnets to ensure you have enough addresses for new device registrations. Devices will be unable to register if they match a subnet with no available IPs.
 
-Use the Cloudflare One dashboard to view a high-level overview of assigned and available IPs:
+To view a high-level overview of assigned and available IPs:
 
   1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Team & Resources** > **Devices** > **Device profiles**.
   2. Locate the **Device IP subnets** table.
   3. The **IPs assigned** column displays the total number of IPs currently assigned to active device registrations versus the total capacity of the CIDR block.
 
 
+
+Get the subnet and review the `capacity` field in the output:
+    
+    
+    cf network subnets warp get <SUBNET_ID>
+
+`capacity.used` is the number of IPs assigned to device registrations, and `capacity.total` is the number of IPs in the CIDR block.
 
 If your subnet is approaching capacity, you can expand your subnet to increase the number of available IPs. Alternatively, you can free up IPs by [deleting existing device registrations](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/device-registration/#delete-a-device-registration), particularly revoked registrations that may be consuming IP space despite the device no longer being in use.
 
@@ -430,6 +484,23 @@ Cloudflare does not support editing an existing IPv4 subnet definition. To assig
   2. Under **Device IP profiles** , find the device group associated with the old subnet and select **Edit**.
   3. Select **Create new subnet IP range** to define a new subnet.
   4. Select **Save**.
+
+
+
+  1. Create the new subnet:
+         
+         cf network subnets warp create \
+           --name "IT department subnet v2" \
+           --network 10.101.0.0/23
+
+  2. Update the IP profile to use the new subnet:
+         
+         cf zero-trust devices ip-profiles update <IP_PROFILE_ID> --subnet-id <NEW_SUBNET_ID>
+
+  3. (Optional) Delete the old subnet. You cannot delete a subnet while an IP profile uses it.
+         
+         cf network subnets warp delete <OLD_SUBNET_ID> --force
+
 
 
 

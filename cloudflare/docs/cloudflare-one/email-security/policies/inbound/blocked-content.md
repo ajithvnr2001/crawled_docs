@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/email-security/policies/inbound/blocked-content/
 title: Blocked content \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-11T09:01:01.324855+00:00
+fetched_at: 2026-12-08T12:58:12.788767+00:00
 ---
 
 # Blocked content · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-11T09:01:01.324855+00:00
 
 # Blocked content
 
-Last updated Nov 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow blocked content worksCreate a blocked content policy Allowed regex modifiersEdit a blocked content policyDelete a blocked content policy
 
@@ -62,6 +62,29 @@ To create a blocked content policy:
 
 
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Cloud Email Security: Write** permission.
+
+  1. Create the policy with [`cf email-security content-policies create`](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/#cf-email-security-content-policies-create):
+         
+         cf email-security content-policies create \
+           --name "Gift card scams" \
+           --pattern 'gift\s+cards?' \
+           --targets SUBJECT BODY \
+           --enabled true \
+           --notes "Block gift card requests"
+
+     * `--targets`: The **Scope**. Use `SUBJECT`, `BODY`, or both.
+     * `--pattern`: The regular expression that defines the content to block.
+     * `--enabled`: **Activate policy**. Required.
+     * `--expires-at`: (Optional) The expiration date, as an RFC 3339 timestamp in the future.
+     * `--notes`: (Optional) **Note**.
+  2. Note the `id` in the output. You need it to edit or delete the policy.
+
+
+
+
+`cf` does not test a pattern against sample content. To review potential matches before you save the policy, use the dashboard.
+
 ### Allowed regex modifiers
 
 When building your pattern, you can use the following regex modifiers:
@@ -95,6 +118,17 @@ To edit a blocked content policy:
 
 
 
+  1. Find the ID of the policy:
+         
+         cf email-security content-policies list
+
+  2. Update the policy with [`cf email-security content-policies edit`](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/#cf-email-security-content-policies-edit). Pass only the options you want to change. For example, to turn off the policy:
+         
+         cf email-security content-policies edit <POLICY_ID> --enabled false
+
+
+
+
 ## Delete a blocked content policy
 
 To delete a blocked content policy:
@@ -112,6 +146,20 @@ To delete multiple blocked content policies at once:
   3. Select **Delete**.
 
 
+
+To delete a blocked content policy, run [`cf email-security content-policies delete`](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/#cf-email-security-content-policies-delete):
+    
+    
+    cf email-security content-policies delete <POLICY_ID>
+
+To delete multiple policies at once, list their IDs in `--deletes`:
+    
+    
+    cf email-security content-policies bulk-apply \
+      --deletes '[{"id":"<POLICY_ID_1>"},{"id":"<POLICY_ID_2>"}]' \
+      --posts '[]' \
+      --patches '[]' \
+      --puts '[]'
 
 [PreviousBlocked senders](https://developers.cloudflare.com/cloudflare-one/email-security/policies/inbound/blocked-senders/)[NextPartner domain TLS](https://developers.cloudflare.com/cloudflare-one/email-security/policies/inbound/partner-domain-tls/)
 

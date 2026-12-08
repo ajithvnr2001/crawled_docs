@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/insights/network-visibility/diagnostics/packet-captures/
 title: Packet captures \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:08:53.571281+00:00
+fetched_at: 2026-12-08T12:58:23.595752+00:00
 ---
 
 # Packet captures · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:08:53.571281+00:00
 
 # Packet captures
 
-Last updated Apr 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/insights/network-visibility/diagnostics/packet-captures/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSend a packet capture request Packet capture limitsCheck packet capture statusDownload packet capturesList packet captures
 
@@ -77,6 +77,36 @@ For help determining which data center to select for a packet capture, go to <ht
 
 
 The **Network packet captures** page displays a list of captures.
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Magic Firewall Packet Captures - Write PCAPs API** permission.
+
+  1. Create a JSON file with the capture request. The following example requests a sample capture. Use `"type": "simple"` for sample captures.
+
+pcap.jsonjson
+         
+         {
+         	"type": "simple",
+         	"system": "magic-transit",
+         	"time_limit": 300,
+         	"packet_limit": 10000,
+         	"filter_v1": {
+         		"source_address": "192.0.2.1",
+         		"destination_address": "198.51.100.1",
+         		"destination_port": 80,
+         		"protocol": 6
+         	}
+         }
+
+For a full capture, set `type` to `full` and add `byte_limit`, `colo`, and `destination_conf` with the URI of a [validated bucket](https://developers.cloudflare.com/cloudflare-one/insights/network-visibility/diagnostics/buckets/). Leave `filter_v1` empty (`{}`) to collect all packets without any filtering.
+
+  2. Start the capture with `cf magic-transit pcaps create`:
+         
+         cf magic-transit pcaps create --body @pcap.json
+
+Note the `id` in the output. While the capture is in progress, its `status` is `pending`.
+
+
+
 
 The PCAPs API needs both `system` and `type` to be specified to start a capture. A PCAP's `system` is the product or logical subsystem where packets are captured, and a PCAP's `type` is how the captured packets are built into a PCAP file.
 
@@ -198,6 +228,11 @@ Sample PCAP example responsejson
 
 
 
+Get the capture by its ID and review the `status` field:
+    
+    
+    cf magic-transit pcaps get <PCAP_ID>
+
 To check the status of a running job, send a request to the endpoint and specify the PCAP identifier. The PCAP identifier is received in the response of a collect request as shown in the previous step.
     
     
@@ -252,6 +287,13 @@ After your request finishes processing, you can download your packet captures.
 
 Packet captures are available to download when the **Status** displays **Success**.
 
+Download a sample capture after its `status` is `success`:
+    
+    
+    cf magic-transit pcaps download get <PCAP_ID> > download.pcap
+
+For full captures, download the files from the bucket specified in `destination_conf`.
+
 Full captures can produce multiple PCAP files per capture because the capture can run across multiple machines at the data center. To merge these into a single file for analysis, refer to [Wireshark's mergecap documentation ↗︎](https://www.wireshark.org/docs/man-pages/mergecap.html).
 
 **Full PCAPs**
@@ -279,6 +321,11 @@ Once the sample PCAP collection is complete, you can download the PCAP by specif
 
 
 The list of packet captures associated with your account displays under **Network packet captures**.
+
+List up to 50 completed and ongoing capture requests:
+    
+    
+    cf magic-transit pcaps list
 
 To view a list of sent requests, use the following command:
 

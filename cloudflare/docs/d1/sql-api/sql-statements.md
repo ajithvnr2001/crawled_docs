@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/d1/sql-api/sql-statements/
 title: SQL statements \u00b7 Cloudflare D1 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:46.136645+00:00
+fetched_at: 2026-12-08T12:57:57.921281+00:00
 ---
 
 # SQL statements · Cloudflare D1 docs
@@ -18,13 +18,13 @@ fetched_at: 2026-12-01T18:53:46.136645+00:00
 
 # SQL statements
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewTransactionsSupported SQLite extensionsCompatible PRAGMA statements PRAGMA table_list PRAGMA table_info("TABLE_NAME") PRAGMA table_xinfo("TABLE_NAME") PRAGMA index_list("TABLE_NAME") PRAGMA index_info(INDEX_NAME) PRAGMA index_xinfo("INDEX_NAME") PRAGMA quick_check PRAGMA foreign_key_check PRAGMA foreign_key_list("TABLE_NAME") PRAGMA case_sensitive_like = (on|off) PRAGMA ignore_check_constraints = (on|off) PRAGMA legacy_alter_table = (on|off) PRAGMA recursive_triggers = (on|off) PRAGMA reverse_unordered_selects = (on|off) PRAGMA foreign_keys = (on|off) PRAGMA defer_foreign_keys = (on|off) PRAGMA optimizeQuery sqlite_masterSearch with LIKERelated resources
 
 D1 is compatible with most SQLite's SQL convention since it leverages SQLite's query engine. D1 supports a number of database-level statements that allow you to list tables, indexes, and inspect the schema for a given table or index.
 
-You can execute any of these statements via the D1 console in the Cloudflare dashboard, [`wrangler d1 execute`](https://developers.cloudflare.com/workers/wrangler/commands/d1/#d1-execute), or with the [D1 Worker Bindings API](https://developers.cloudflare.com/d1/worker-api/d1-database).
+You can execute any of these statements via the D1 console in the Cloudflare dashboard, [D1 CLI commands](https://developers.cloudflare.com/d1/cli-commands/) (`cf d1 query` or `wrangler d1 execute`), or with the [D1 Workers Binding API](https://developers.cloudflare.com/d1/worker-api/d1-database/).
 
 ## Transactions
 
@@ -111,6 +111,15 @@ One row per each table. Each row contains:
 
 
 Example of `PRAGMA table_list`
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf d1 query <DATABASE_ID> --sql 'PRAGMA table_list'
+
+Wrangler
     
     
     npx wrangler d1 execute [DATABASE_NAME] --command='PRAGMA table_list'
@@ -175,6 +184,15 @@ One row for each column in the specified table. Each row contains:
 
 
 Example of `PRAGMA table_info`
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf d1 query <DATABASE_ID> --sql 'PRAGMA table_info("Order")'
+
+Wrangler
     
     
     npx wrangler d1 execute [DATABASE_NAME] --command='PRAGMA table_info("Order")'
@@ -220,6 +238,15 @@ Example of `PRAGMA table_info`
 Similar to `PRAGMA table_info(TABLE_NAME)` but also includes [generated columns](https://developers.cloudflare.com/d1/reference/generated-columns/).
 
 Example of `PRAGMA table_xinfo`
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf d1 query <DATABASE_ID> --sql 'PRAGMA table_xinfo("Order")'
+
+Wrangler
     
     
     npx wrangler d1 execute [DATABASE_NAME] --command='PRAGMA table_xinfo("Order")'
@@ -277,6 +304,15 @@ One row for each index associated with the specified table. Each row contains:
 
 
 Example of `PRAGMA index_list`
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf d1 query <DATABASE_ID> --sql 'PRAGMA index_list("Territory")'
+
+Wrangler
     
     
     npx wrangler d1 execute [DATABASE_NAME] --command='PRAGMA index_list("Territory")'
@@ -306,6 +342,15 @@ One row for each key column in the specified index. Each row contains:
 
 
 Example of `PRAGMA index_info`
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf d1 query <DATABASE_ID> --sql 'PRAGMA index_info("sqlite_autoindex_Territory_1")'
+
+Wrangler
     
     
     npx wrangler d1 execute [DATABASE_NAME] --command='PRAGMA index_info("sqlite_autoindex_Territory_1")'
@@ -325,6 +370,15 @@ Example of `PRAGMA index_info`
 Similar to `PRAGMA index_info("TABLE_NAME")` but also includes hidden columns.
 
 Example of `PRAGMA index_xinfo`
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf d1 query <DATABASE_ID> --sql 'PRAGMA index_xinfo("sqlite_autoindex_Territory_1")'
+
+Wrangler
     
     
     npx wrangler d1 execute [DATABASE_NAME] --command='PRAGMA index_xinfo("sqlite_autoindex_Territory_1")'
@@ -359,6 +413,15 @@ Checks the formatting and consistency of the table, including:
 
 
 Example of `PRAGMA quick_check`
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf d1 query <DATABASE_ID> --sql 'PRAGMA quick_check'
+
+Wrangler
     
     
     npx wrangler d1 execute [DATABASE_NAME] --command='PRAGMA quick_check'
@@ -518,11 +581,11 @@ You can perform a search using SQL's `LIKE` operator:
 
   * Learn [how to create indexes](https://developers.cloudflare.com/d1/best-practices/use-indexes/#list-indexes) in D1.
   * Use D1's [JSON functions](https://developers.cloudflare.com/d1/sql-api/query-json/) to query JSON data.
-  * Use [`wrangler dev`](https://developers.cloudflare.com/workers/wrangler/commands/general/#dev) to run your Worker and D1 locally and debug issues before deploying.
+  * Use [`cf dev`](https://developers.cloudflare.com/cf/projects/#start-development) or [`wrangler dev`](https://developers.cloudflare.com/workers/wrangler/commands/general/#dev) to run your Worker and D1 locally and debug issues before deploying.
 
 
 
-[PreviousReturn objects](https://developers.cloudflare.com/d1/worker-api/return-object/)[NextDefine foreign keys](https://developers.cloudflare.com/d1/sql-api/foreign-keys/)
+[PreviousCLI commands](https://developers.cloudflare.com/d1/cli-commands/)[NextDefine foreign keys](https://developers.cloudflare.com/d1/sql-api/foreign-keys/)
 
 Was this helpful?
 

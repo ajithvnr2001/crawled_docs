@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-ai/features/markdown-conversion/usage/rest-api/
 title: REST API \u00b7 Cloudflare Workers AI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:16:58.690086+00:00
+fetched_at: 2026-12-08T12:57:56.308993+00:00
 ---
 
 # REST API · Cloudflare Workers AI docs
@@ -22,19 +22,19 @@ Features[Markdown Conversion](https://developers.cloudflare.com/workers-ai/featu
 
 # REST API
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/workers-ai/features/markdown-conversion/usage/rest-api/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisite: Get Workers AI API tokenTransform Parameters ResponseSupported Response
 
-You can also use the Markdown Conversion REST API to convert your documents into Markdown.
+You can also use the Markdown Conversion REST API or the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) to convert your documents into Markdown.
 
 ## Prerequisite: Get Workers AI API token
 
-To use the Markdown Conversion service via the REST API, you need an API token with permissions for the [Workers AI](https://developers.cloudflare.com/workers-ai/) REST API. Refer to [Get started with the Workers AI REST API](https://developers.cloudflare.com/workers-ai/get-started/rest-api/) for instructions on obtaining an API token with the correct permissions.
+To use the Markdown Conversion service via the REST API, you need an API token with permissions for the [Workers AI](https://developers.cloudflare.com/workers-ai/) REST API. Refer to [Get started with the Workers AI REST API](https://developers.cloudflare.com/workers-ai/get-started/rest-api/) for instructions on obtaining an API token with the correct permissions. If you use `cf`, sign in with `cf auth login` instead.
 
 ## Transform
 
-This endpoint lets you convert any file given to us into markdown.
+This endpoint lets you convert any file given to us into Markdown.
     
     
     curl https://api.cloudflare.com/client/v4/accounts/{ACCOUNT_ID}/ai/tomarkdown \
@@ -47,6 +47,13 @@ This endpoint lets you convert any file given to us into markdown.
 Note
 
 You can get your `ACCOUNT_ID` by going to [Workers & Pages on the dashboard](https://developers.cloudflare.com/fundamentals/account/find-account-and-zone-ids/#find-account-id-workers-and-pages).
+
+Repeat `--files` with an `@` prefix for each local file you want to convert:
+    
+    
+    cf ai to-markdown --files @cat.jpeg --files @somatosensory.pdf
+
+To pass custom `conversionOptions`, use the REST API or the [Workers binding](https://developers.cloudflare.com/workers-ai/features/markdown-conversion/usage/binding/).
 
 ### Parameters
 
@@ -93,6 +100,9 @@ This endpoint lets you programmatically retrieve the full set of rich formats th
 Note
 
 You can get your `ACCOUNT_ID` by going to [Workers & Pages on the dashboard](https://developers.cloudflare.com/fundamentals/account/find-account-and-zone-ids/#find-account-id-workers-and-pages).
+    
+    
+    cf ai list-markdown-supported-formats
 
 ### Response
     

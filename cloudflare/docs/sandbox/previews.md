@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/previews/
 title: Preview a web application \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-24T12:11:02.926326+00:00
+fetched_at: 2026-12-08T12:57:53.326215+00:00
 ---
 
 # Preview a web application · Cloudflare Sandboxes docs
@@ -17,7 +17,7 @@ fetched_at: 2026-11-24T12:11:02.926326+00:00
 
 # Preview a web application
 
-Last updated Nov 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesForward requests to the serverKeep WebSocket connections openUse hot reloading with a development serverShare a preview with a linkStop a previewRelated resources
 
@@ -179,7 +179,7 @@ src/index.jsjs
          }
          
          export default {
-         	async fetch(request, env) {
+         	async fetch(request, _env, ctx) {
          		const url = new URL(request.url);
          		const preview =
          			/^\/previews\/([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)(\/.*)?$/.exec(
@@ -190,7 +190,7 @@ src/index.jsjs
          			return new Response("Not found", { status: 404 });
          		}
          
-         		const sandbox = env.MY_CONTAINER.getByName(preview[1]);
+         		const sandbox = ctx.exports.MyContainer.getByName(preview[1]);
          		return forward(sandbox, request, preview[2]);
          	},
          };
@@ -215,7 +215,11 @@ src/index.tsts
          }
          
          export default {
-         	async fetch(request: Request, env: Env): Promise<Response> {
+         	async fetch(
+         		request: Request,
+         		_env: Env,
+         		ctx: ExecutionContext,
+         	): Promise<Response> {
          		const url = new URL(request.url);
          		const preview = /^\/previews\/([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)(\/.*)?$/.exec(url.pathname);
          
@@ -223,7 +227,7 @@ src/index.tsts
          			return new Response("Not found", { status: 404 });
          		}
          
-         		const sandbox = env.MY_CONTAINER.getByName(preview[1]);
+         		const sandbox = ctx.exports.MyContainer.getByName(preview[1]);
          		return forward(sandbox, request, preview[2]);
          	},
          } satisfies ExportedHandler<Env>;
@@ -236,6 +240,14 @@ Authenticate callers before they reach a preview. Serve previews from a hostname
 
   5. Deploy your Worker:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf deploy
+
+Wrangler
+
 npmyarnpnpm
          
          npx wrangler deploy
@@ -244,7 +256,7 @@ npmyarnpnpm
          
          pnpm wrangler deploy
 
-  6. Request a page from the preview named `ada`. Replace the example hostname with the `workers.dev` URL that Wrangler prints:
+  6. Request a page from the preview named `ada`. Replace the example hostname with the `workers.dev` URL printed by the deploy command:
          
          curl https://<YOUR_WORKER>.<YOUR_SUBDOMAIN>.workers.dev/previews/ada/hello
          
@@ -430,7 +442,7 @@ src/index.tsts
          const share = /^\/shares\/([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)$/.exec(url.pathname);
          
          if (share && request.method === "POST") {
-         	const sandbox = env.MY_CONTAINER.getByName(share[1]);
+         	const sandbox = ctx.exports.MyContainer.getByName(share[1]);
          	const token = await sandbox.share(60 * 60 * 1000);
          	return Response.json({ url: `${url.origin}/shared/${share[1]}/${token}/` });
          }
@@ -438,7 +450,7 @@ src/index.tsts
          const shared = /^\/shared\/([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)\/([^/]+)(\/.*)?$/.exec(url.pathname);
          
          if (shared) {
-         	const sandbox = env.MY_CONTAINER.getByName(shared[1]);
+         	const sandbox = ctx.exports.MyContainer.getByName(shared[1]);
          
          	if (!(await sandbox.isShared(shared[2]))) {
          		return new Response("Not found", { status: 404 });

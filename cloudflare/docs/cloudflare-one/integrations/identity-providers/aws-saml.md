@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/aws-saml/
 title: AWS IAM (SAML) \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-11T09:01:00.642859+00:00
+fetched_at: 2026-12-08T12:58:18.785808+00:00
 ---
 
 # AWS IAM (SAML) · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # AWS IAM (SAML)
 
-Last updated Nov 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesSet up AWS IAM as a SAML providerExample API configuration
 
@@ -73,6 +73,9 @@ User attribute | String value
 
   15. Select **Save changes**.
   16. Under **Assign users and groups** , add individuals and/or groups that should be allowed to login to Cloudflare One.
+
+
+
   17. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Integrations** > **Identity providers**.
   18. Under **Your identity providers** , select **Add new identity provider**.
   19. Select **SAML**.
@@ -80,6 +83,38 @@ User attribute | String value
   21. Upload the **IAM Identity Center SAML metadata file** that you downloaded in Step 8.
   22. (Recommended) Enable [**Sign SAML authentication request**](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/generic-saml/#sign-saml-authentication-request).
   23. Select **Save**.
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Write** permission.
+
+  1. Create a JSON file with the values that you obtained from the IAM Identity Center SAML metadata file that you downloaded in Step 8:
+
+aws-idp.jsonjson
+         
+         {
+         	"name": "AWS",
+         	"type": "saml",
+         	"config": {
+         		"sso_target_url": "<IAM_IDENTITY_CENTER_SIGN_IN_URL>",
+         		"issuer_url": "<IAM_IDENTITY_CENTER_ISSUER_URL>",
+         		"idp_public_certs": [
+         			"-----BEGIN CERTIFICATE-----\n<CERTIFICATE>\n-----END CERTIFICATE-----"
+         		],
+         		"sign_request": true
+         	}
+         }
+
+     * `sso_target_url`: The single sign-on URL (`SingleSignOnService` location) from the metadata file.
+     * `issuer_url`: The `entityID` from the metadata file.
+     * `idp_public_certs`: The signing certificate (`X509Certificate`) from the metadata file, in PEM format with line breaks escaped as `\n`.
+     * `sign_request`: (Recommended) Set to `true` to [sign SAML authentication requests](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/generic-saml/#sign-saml-authentication-request).
+  2. Add the identity provider with [`cf zero-trust identity-providers create`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-create):
+         
+         cf zero-trust identity-providers create --body @aws-idp.json
+
+  3. Note the `id` in the output.
+
 
 
 

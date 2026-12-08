@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/reference/platform-examples/
 title: API examples \u00b7 Cloudflare for Platforms docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:08:05.631868+00:00
+fetched_at: 2026-12-08T12:57:43.711551+00:00
 ---
 
 # API examples · Cloudflare for Platforms docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:08:05.631868+00:00
 
 # API examples
 
-Last updated May 5, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/reference/platform-examples/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview Prerequisites Deploy a user Worker Deploy with bindings and tags Deploy a Worker with static assets List Workers in a namespace Delete Workers by tag Delete a single Worker
 
@@ -33,7 +33,7 @@ The following examples show how to use Cloudflare's REST API and TypeScript SDK 
 Before using these examples, you need:
 
   * Your **Account ID** \- Found in the Cloudflare dashboard URL or API settings
-  * A **dispatch namespace** \- Created via the [dashboard](https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/get-started/)
+  * A **dispatch namespace** \- Created via the [dashboard](https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/get-started/) or the [CLI](https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/reference/cli-commands/)
   * An **API token** with Workers permissions - Create one at [API Tokens ↗︎](https://dash.cloudflare.com/profile/api-tokens)
 
 
@@ -476,7 +476,7 @@ Delete a specific Worker by name.
     // Usage
     await deleteWorker("your-account-id", "production", "customer-123");
 
-[PreviousPricing](https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/reference/pricing/)[NextUser Worker metadata ↗︎](https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/)
+[PreviousCLI commands](https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/reference/cli-commands/)[NextUser Worker metadata ↗︎](https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/)
 
 Was this helpful?
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/tutorials/mysql-network-policy/
 title: Access and secure a MySQL database using Cloudflare Tunnel and network policies \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:36.360788+00:00
+fetched_at: 2026-12-08T12:58:06.921005+00:00
 ---
 
 # Access and secure a MySQL database using Cloudflare Tunnel and network policies · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-05T10:23:36.360788+00:00
 
 # Access and secure a MySQL database using Cloudflare Tunnel and network policies
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you beginCreate a Cloudflare TunnelAdd private network routesCreate a Gateway network policy(Optional) Create a Gateway resolver policy
 
@@ -71,7 +71,7 @@ The application and (optional) DNS server are now connected to Cloudflare.
 
 ## Create a Gateway network policy
 
-  1. Go to **Traffic controls** > **Network policies**.
+  1. Go to **Traffic controls** > **Firewall policies** > **Network**.
   2. Add a [network policy](https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/) that targets the private IP address and the port of the MySQL database (port 3306 by default). The following example allows access to the database to the users that enrolled into the Cloudflare One Client using an `@example.com` email address. The network policies can also take into consideration [device posture checks](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/).
 
 
@@ -82,6 +82,21 @@ Destination IP | in | `10.128.0.175` | And | Allow
 Destination Port | in | `3306` | And |   
 User Email | matches regex | `.*example.com` |  |   
   
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+Add a [network policy](https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/) that targets the private IP address and the port of the MySQL database with [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create). The following example allows access to the database to the users that enrolled into the Cloudflare One Client using an `@example.com` email address:
+    
+    
+    cf zero-trust gateway rules create \
+      --name "Allow MySQL for example.com users" \
+      --enabled true \
+      --action allow \
+      --filters l4 \
+      --traffic 'net.dst.ip in {10.128.0.175} and net.dst.port in {3306}' \
+      --identity 'identity.email matches ".*example.com"'
+
+`cf` creates policies turned off unless you pass `--enabled true`. To add [device posture checks](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/), pass a `--device-posture` expression.
+
 In addition to the Allow rule above, Cloudflare recommends adding a [catch-all block policy](https://developers.cloudflare.com/learning-paths/replace-vpn/build-policies/) to the bottom of your network policy list to enforce a default-deny model.
 
 Allowed Cloudflare One Client users can now connect to the MySQL server at `10.128.0.175` using the MySQL client of their choice.
@@ -112,6 +127,19 @@ Domain | in | `internalrecord.com`
 
 
 
+
+Create a resolver policy that sends queries for the private domain to your DNS server:
+    
+    
+    cf zero-trust gateway rules create \
+      --name "Resolve internalrecord.com" \
+      --enabled true \
+      --action resolve \
+      --filters dns_resolver \
+      --traffic 'any(dns.domains[*] in {"internalrecord.com"})' \
+      --rule-settings-dns-resolvers-ipv4 '[{"ip": "<DNS_SERVER_PRIVATE_IP>", "route_through_private_network": true}]'
+
+`"route_through_private_network": true` is the _`<IP-address> - Private`_ option. To use a custom port, add `"port": <PORT>` to the resolver.
 
 If your internal DNS server has an `A` record for the MySQL database, users can connect to the server using this record. For example, assuming a BIND server that includes the entry:
 

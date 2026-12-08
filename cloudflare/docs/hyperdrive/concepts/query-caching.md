@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/hyperdrive/concepts/query-caching/
 title: Query caching \u00b7 Cloudflare Hyperdrive docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:11:29.308671+00:00
+fetched_at: 2026-12-08T12:57:47.676190+00:00
 ---
 
 # Query caching · Cloudflare Hyperdrive docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:11:29.308671+00:00
 
 # Query caching
 
-Last updated Jul 5, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/hyperdrive/concepts/query-caching/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWhat does Hyperdrive cache?Default cache settingsRead-after-write behaviorDisable cachingNext steps
 
@@ -122,7 +122,7 @@ This means you should choose a caching strategy based on how fresh each read mus
 
   * **Use query caching for reads that can tolerate brief staleness.** Good examples include public content, dashboards, search results, product catalogs, and other high-volume reads where a short delay after writes is acceptable.
   * **Lower`max_age` and `stale_while_revalidate` when a short stale window works.** This keeps query caching enabled while reducing how long Hyperdrive can serve an older result.
-  * **Use a cache-disabled Hyperdrive configuration for reads that must be fresh.** Create a second Hyperdrive configuration with `--caching-disabled`, bind it alongside your cached configuration, and route those reads through the cache-disabled binding. Good examples include authentication, sessions, permissions, billing state, admin settings, and reads immediately after a write. Refer to Disable caching for an example.
+  * **Use a cache-disabled Hyperdrive configuration for reads that must be fresh.** Create a second Hyperdrive configuration with caching disabled, bind it alongside your cached configuration, and route those reads through the cache-disabled binding. Good examples include authentication, sessions, permissions, billing state, admin settings, and reads immediately after a write. Refer to Disable caching for an example.
   * **Disable query caching everywhere only when most reads must be fresh.** You still get Hyperdrive's connection pooling and fast connection setup when caching is disabled.
 
 
@@ -131,9 +131,34 @@ If an object-relational mapping (ORM) library or authentication library owns the
 
 ## Disable caching
 
-Disable caching on a per-Hyperdrive configuration basis by using the [Wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/) CLI to set the `--caching-disabled` option.
+Disable caching on a per-Hyperdrive configuration basis using the CLI.
 
-To create a separate cache-disabled Hyperdrive configuration against the same database:
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+To create a separate cache-disabled Hyperdrive configuration against the same database with [`cf`](https://developers.cloudflare.com/cf/), create the configuration and disable caching on the returned ID:
+    
+    
+    cf hyperdrive create \
+      --name my-database-fresh \
+      --origin-scheme postgres \
+      --origin-host <HOSTNAME_OR_IP_ADDRESS> \
+      --origin-port 5432 \
+      --origin-database <DATABASE_NAME> \
+      --origin-user <USERNAME> \
+      --origin-password <PASSWORD>
+    
+    cf hyperdrive edit <HYPERDRIVE_CONFIG_ID> --caching-disabled
+
+To turn off caching on an existing Hyperdrive configuration:
+    
+    
+    cf hyperdrive edit <HYPERDRIVE_CONFIG_ID> --caching-disabled
+
+Wrangler
+
+To create a separate cache-disabled Hyperdrive configuration against the same database with [Wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/):
     
     
     npx wrangler hyperdrive create my-database-fresh --connection-string="<DATABASE_CONNECTION_STRING>" --caching-disabled
@@ -187,7 +212,36 @@ index.tsts
     	},
     } satisfies ExportedHandler<Env>;
 
-The Wrangler configuration remains the same both for PostgreSQL and MySQL.
+The Worker configuration remains the same for both PostgreSQL and MySQL.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "my-worker",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	env: {
+      		HYPERDRIVE: bindings.hyperdrive({
+      			id: "<YOUR_HYPERDRIVE_CACHE_ENABLED_CONFIGURATION_ID>",
+      		}),
+      		HYPERDRIVE_CACHE_DISABLED: bindings.hyperdrive({
+      			id: "<YOUR_HYPERDRIVE_CACHE_DISABLED_CONFIGURATION_ID>",
+      		}),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {

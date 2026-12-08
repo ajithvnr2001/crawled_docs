@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/coding-agents/gemini-managed-agents/
 title: Run Gemini API managed agents in a sandbox \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T09:57:27.548450+00:00
+fetched_at: 2026-12-08T12:57:55.979832+00:00
 ---
 
 # Run Gemini API managed agents in a sandbox · Cloudflare Sandboxes docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-28T09:57:27.548450+00:00
 
 # Run Gemini API managed agents in a sandbox
 
-Last updated Nov 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow it worksPrerequisitesCreate a Gemini environmentDeploy and connect the runtime Deploy through the dashboard Deploy manually Connect the runtimeRun an agentSandbox lifetimeCredentials and network access Add or update secrets Network accessTroubleshootingClean upRelated resources
 
@@ -202,6 +202,21 @@ For more information, refer to [Sandbox lifetime](https://developers.cloudflare.
 The runtime receives `GEMINI_ENVIRONMENT_KEY` inside the container. Treat it as accessible to code that runs there. The project API key and dispatch secret do not need to enter the container.
 
 ### Add or update secrets
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+After deployment, use `cf workers secrets bulk-edit` to add or replace secrets on the deployed Worker in a single version. Put `GEMINI_ENVIRONMENT_KEY` and `CLOUDFLARE_DISPATCH_SECRET` in an uncommitted JSON file mapping each secret name to `{"type": "secret_text", "text": "<VALUE>"}`, and pass it with `--secrets @<FILE>`:
+    
+    
+    cf workers secrets bulk-edit \
+    	--worker gemini-api-self-hosted-cloudflare \
+    	--secrets @<SECRETS_FILE>.json
+
+This creates a new Worker version and deploys it immediately. Replace `gemini-api-self-hosted-cloudflare` if your deployed Worker uses a different name. Keep the dispatch secret in your calling application in sync with the Worker secret. For more information, refer to [Secrets](https://developers.cloudflare.com/workers/configuration/secrets/).
+
+Wrangler
 
 After deployment, use `wrangler secret put` to add a secret or replace its value. Run these commands from the project directory containing your deployed Worker's Wrangler configuration:
 

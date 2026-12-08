@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/commands/run-a-server-in-the-background/
 title: Run a server in the background \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-23T16:39:54.262888+00:00
+fetched_at: 2026-12-08T12:57:55.082657+00:00
 ---
 
 # Run a server in the background · Cloudflare Sandboxes docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-23T16:39:54.262888+00:00
 
 # Run a server in the background
 
-Last updated Oct 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/sandbox/commands/run-a-server-in-the-background/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesRun a serverRelated resources
 
@@ -318,14 +318,14 @@ A running server does not keep the container running. Requests that reach the se
 src/index.jsjs
          
          export default {
-         	async fetch(request, env) {
+         	async fetch(request, _env, ctx) {
          		const url = new URL(request.url);
          
          		if (url.pathname !== "/server") {
          			return new Response("Not found", { status: 404 });
          		}
          
-         		const sandbox = env.MY_CONTAINER.getByName("sandbox");
+         		const sandbox = ctx.exports.MyContainer.getByName("sandbox");
          
          		if (request.method === "DELETE") {
          			await sandbox.stopWeb();
@@ -341,14 +341,18 @@ src/index.jsjs
 src/index.tsts
          
          export default {
-         	async fetch(request: Request, env: Env): Promise<Response> {
+         	async fetch(
+         		request: Request,
+         		_env: Env,
+         		ctx: ExecutionContext,
+         	): Promise<Response> {
          		const url = new URL(request.url);
          
          		if (url.pathname !== "/server") {
          			return new Response("Not found", { status: 404 });
          		}
          
-         		const sandbox = env.MY_CONTAINER.getByName("sandbox");
+         		const sandbox = ctx.exports.MyContainer.getByName("sandbox");
          
          		if (request.method === "DELETE") {
          			await sandbox.stopWeb();
@@ -363,6 +367,14 @@ src/index.tsts
 
   4. Deploy your Worker:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf deploy
+
+Wrangler
+
 npmyarnpnpm
          
          npx wrangler deploy
@@ -371,7 +383,7 @@ npmyarnpnpm
          
          pnpm wrangler deploy
 
-  5. Send a request to the server. Replace the example hostname with the `workers.dev` URL that Wrangler prints:
+  5. Send a request to the server. Replace the example hostname with the `workers.dev` URL printed by the deploy command:
          
          curl https://<YOUR_WORKER>.<YOUR_SUBDOMAIN>.workers.dev/server
 

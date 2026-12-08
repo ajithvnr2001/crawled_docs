@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/seat-management/
 title: Seat management \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:10:06.378863+00:00
+fetched_at: 2026-12-08T12:58:13.750478+00:00
 ---
 
 # Seat management · Cloudflare One docs
@@ -22,7 +22,7 @@ Team and resources
 
 # Seat management
 
-Last updated May 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/seat-management/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAuthentication eventsSeat management and device registrationsManage users Check number of seats used Revoke a user Remove a user Enable seat expiration
 
@@ -65,6 +65,22 @@ To revoke a user from your Zero Trust Organization:
 
 
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Write** permission.
+
+Revoke the user's sessions with [`cf zero-trust access users revoke`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-users-revoke):
+    
+    
+    cf zero-trust access users revoke --email user@example.com
+
+  * `--email`: The email of the user to revoke.
+  * `--user-uid`: (Optional) The user's ID. To find it, run `cf zero-trust access users list --email user@example.com`.
+  * `--devices`: (Optional) Set to `true` to also revoke all devices associated with the user.
+  * `--warp-session-reauth`: (Optional) Set to `true` to require the user to re-authenticate to the Cloudflare One Client for Gateway policies that enforce a client session duration.
+
+
+
+Add `-f` to skip the confirmation prompt.
+
 Revoked users can still log in if your policies allow them. To prevent a user from authenticating, you must remove them from your [device enrollment policies](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/device-enrollment/) or from your Identity Provider (IdP).
 
 ### Remove a user
@@ -100,6 +116,13 @@ To enable user seat expiration:
   4. Select **Save**.
 
 
+
+Set the inactivity time with [`cf zero-trust organization edit`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-organization-edit). This requires an API token with **Access: Organizations, Identity Providers, and Groups Write** permission.
+    
+    
+    cf zero-trust organization edit --user-seat-expiration-inactive-time 730h
+
+`--user-seat-expiration-inactive-time` takes a duration in hours, between `730h` (one month) and `8760h` (one year). `organization edit` only changes the settings that you pass. To check the current value, run `cf zero-trust organization get` and review `user_seat_expiration_inactive_time`.
 
 If a user is removed but authenticates later, they will consume a seat again.
 

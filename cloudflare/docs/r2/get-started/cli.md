@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/r2/get-started/cli/
 title: CLI \u00b7 Cloudflare R2 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:46.870075+00:00
+fetched_at: 2026-12-08T12:58:03.486600+00:00
 ---
 
 # CLI · Cloudflare R2 docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:12:46.870075+00:00
 
 # CLI
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/r2/get-started/cli/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview1\. Create a bucket2\. Generate API credentials3\. Set up a CLI tool4\. Upload and download objectsNext steps
 
@@ -26,13 +26,35 @@ Manage R2 buckets and objects directly from your terminal. Use CLI tools to auto
 
 Tool | Best for  
 ---|---  
-[Wrangler](https://developers.cloudflare.com/workers/wrangler/) | Single object operations and managing bucket settings with minimal setup  
+[Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/) | Single object operations, bucket management, and R2 automation with minimal setup  
+[Wrangler](https://developers.cloudflare.com/workers/wrangler/) | Single object operations and managing bucket settings in existing Wrangler projects  
 [rclone](https://developers.cloudflare.com/r2/examples/rclone/) | Bulk object operations, migrations, and syncing directories  
 [AWS CLI](https://developers.cloudflare.com/r2/examples/aws/aws-cli/) | Existing AWS workflows or familiarity with AWS CLI  
   
 ## 1\. Create a bucket
 
 A bucket stores your objects in R2. To create a new R2 bucket:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+  1. Log in to your Cloudflare account:
+         
+         cf auth login
+
+  2. Create a bucket named `my-bucket`:
+         
+         cf r2 buckets create --name my-bucket
+
+  3. Verify the bucket was created:
+         
+         cf r2 buckets list
+
+
+
+
+Wrangler
 
   1. Log in to your Cloudflare account:
          
@@ -51,14 +73,14 @@ If prompted, select the account you want to create the bucket in.
 
 
 
-  1. In the Cloudflare Dashboard, go to **R2 object storage**.
+  1. In the Cloudflare dashboard, go to **R2 object storage**.
 
 [ Go to **Overview** ↗ ](https://dash.cloudflare.com/?to=/:account/r2/overview)
   2. Select **Create bucket**.
 
   3. Enter a name for your bucket.
 
-  4. Select a [location](https://developers.cloudflare.com/r2/reference/data-location) for your bucket and a [default storage class](https://developers.cloudflare.com/r2/buckets/storage-classes/).
+  4. Select a [location](https://developers.cloudflare.com/r2/reference/data-location/) for your bucket and a [default storage class](https://developers.cloudflare.com/r2/buckets/storage-classes/).
 
   5. Select **Create bucket**.
 
@@ -67,7 +89,7 @@ If prompted, select the account you want to create the bucket in.
 
 ## 2\. Generate API credentials
 
-CLI tools that use the S3 API ([AWS CLI](https://developers.cloudflare.com/r2/examples/aws/aws-cli/), [rclone](https://developers.cloudflare.com/r2/examples/rclone/)) require an Access Key ID and Secret Access Key. If you are using [Wrangler](https://developers.cloudflare.com/workers/wrangler/), you can skip this step.
+CLI tools that use the S3 API ([AWS CLI](https://developers.cloudflare.com/r2/examples/aws/aws-cli/), [rclone](https://developers.cloudflare.com/r2/examples/rclone/)) require an Access Key ID and Secret Access Key. If you are using the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/) or [Wrangler](https://developers.cloudflare.com/workers/wrangler/), you can skip this step.
 
   1. In the Cloudflare dashboard, go to **R2**.
   2. Select **Manage R2 API tokens**.
@@ -80,7 +102,18 @@ CLI tools that use the S3 API ([AWS CLI](https://developers.cloudflare.com/r2/ex
 
 ## 3\. Set up a CLI tool
 
-[Wrangler](https://developers.cloudflare.com/r2/reference/wrangler-commands/) is the Cloudflare Workers CLI. It authenticates with your Cloudflare account directly, so no API credentials needed.
+The [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/r2/reference/cli-commands/) authenticates with your Cloudflare account directly, so no S3 API credentials are needed.
+
+  1. [Install the Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/).
+
+  2. Log in to your Cloudflare account:
+         
+         cf auth login
+
+
+
+
+[Wrangler](https://developers.cloudflare.com/r2/reference/cli-commands/) is the Cloudflare Workers CLI. It authenticates with your Cloudflare account directly, so no API credentials are needed.
 
   1. Install Wrangler:
 
@@ -154,12 +187,24 @@ The [AWS CLI](https://developers.cloudflare.com/r2/examples/aws/aws-cli/) works 
     
     
     # Upload myfile.txt to my-bucket
+    cf r2 objects put myfile.txt --bucket-name my-bucket --file ./myfile.txt
+    
+    # Download myfile.txt and save it as downloaded.txt
+    cf r2 objects get myfile.txt --bucket-name my-bucket > downloaded.txt
+    
+    # List all objects in my-bucket
+    cf r2 objects list --bucket-name my-bucket
+
+Refer to the [R2 CLI commands](https://developers.cloudflare.com/r2/reference/cli-commands/) for all available operations.
+    
+    
+    # Upload myfile.txt to my-bucket
     wrangler r2 object put my-bucket/myfile.txt --file ./myfile.txt
     
     # Download myfile.txt and save it as downloaded.txt
     wrangler r2 object get my-bucket/myfile.txt --file ./downloaded.txt
 
-Refer to the [Wrangler R2 commands](https://developers.cloudflare.com/r2/reference/wrangler-commands/) for all available operations.
+Refer to the [R2 CLI commands](https://developers.cloudflare.com/r2/reference/cli-commands/) for all available operations.
     
     
     # Upload myfile.txt to my-bucket

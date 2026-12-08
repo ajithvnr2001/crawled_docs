@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/antivirus-scanning/
 title: AV scanning \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:38.497233+00:00
+fetched_at: 2026-12-08T12:58:09.175755+00:00
 ---
 
 # AV scanning · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-05T10:23:38.497233+00:00
 
 # AV scanning
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewGet started Cloudflare One Client block notificationsFile scan criteriaOpt content out from scanningCompatibility Supported compressed file types Non-scannable files
 
@@ -40,6 +40,25 @@ To turn on AV scanning:
   4. (Optional) Turn on **Display AV block notification for Cloudflare One Client** to send block notifications to users connected to Gateway with the Cloudflare One Client when AV inspection blocks a file.
 
 
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+Turn on AV scanning with [`cf zero-trust gateway configurations edit`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-configurations-edit):
+    
+    
+    cf zero-trust gateway configurations edit \
+      --settings-antivirus-enabled-download-phase true \
+      --settings-antivirus-enabled-upload-phase true \
+      --settings-antivirus-fail-closed false \
+      --settings-antivirus-notification-settings-enabled true
+
+  * `--settings-antivirus-enabled-download-phase` and `--settings-antivirus-enabled-upload-phase`: Scan files during downloads and uploads.
+  * `--settings-antivirus-fail-closed`: Block requests containing non-scannable files.
+  * `--settings-antivirus-notification-settings-enabled`: (Optional) The **Display AV block notification for Cloudflare One Client** setting. To customize the notification, use `--settings-antivirus-notification-settings-msg` and `--settings-antivirus-notification-settings-support-url`.
+
+
+
+`configurations edit` replaces the whole `antivirus` settings group, so include every AV setting that you want to keep. To review the current values, run `cf zero-trust gateway configurations get`.
 
 When a request is blocked due to the presence of malware, Gateway will log the match as a Block decision in your [HTTP logs](https://developers.cloudflare.com/cloudflare-one/insights/logs/dashboard-logs/gateway-logs/#http-logs).
 

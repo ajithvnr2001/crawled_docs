@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/jumpcloud-saml/
 title: JumpCloud (SAML) \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:09:04.285087+00:00
+fetched_at: 2026-12-08T12:58:17.092934+00:00
 ---
 
 # JumpCloud (SAML) · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # JumpCloud (SAML)
 
-Last updated Aug 26, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/jumpcloud-saml/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSet up Jumpcloud as a SAML provider 1\. Create an SSO application in JumpCloud 2\. Add JumpCloud to Cloudflare OneSynchronize users and groups 1\. Enable SCIM in Cloudflare One 2\. Configure SCIM in JumpCloud Provisioning attributesExample API configuration
 
@@ -54,7 +54,7 @@ The following steps are specific to setting up JumpCloud with Cloudflare Access.
             
             https://<your-team-name>.cloudflareaccess.com/
 
-You can find your team name in the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com) under **Settings** > **Team name and domain** > **Team name**.
+You can find your team name in the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com) under **Zero Trust** > **Settings** > **Team name and domain** > **Team name**.
 
      2. Set both **SP Entity ID** and **ACS URL** to the following callback URL:
             
@@ -90,6 +90,37 @@ You can find your team name in the [Cloudflare dashboard ↗︎](https://dash.cl
 
 
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Write** permission.
+
+  1. Create a JSON file with the values that you obtained from your JumpCloud XML metadata file:
+
+jumpcloud-idp.jsonjson
+         
+         {
+         	"name": "JumpCloud",
+         	"type": "saml",
+         	"config": {
+         		"sso_target_url": "https://sso.jumpcloud.com/saml2/<SSO_URL_SUFFIX>",
+         		"issuer_url": "<IDP_ENTITY_ID>",
+         		"idp_public_certs": [
+         			"-----BEGIN CERTIFICATE-----\n<CERTIFICATE>\n-----END CERTIFICATE-----"
+         		]
+         	}
+         }
+
+     * `sso_target_url`: The single sign-on URL (`SingleSignOnService` location) from the metadata file.
+     * `issuer_url`: The `entityID` from the metadata file.
+     * `idp_public_certs`: The signing certificate (`X509Certificate`) from the metadata file, in PEM format with line breaks escaped as `\n`.
+     * (Optional) To configure [additional SAML options](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/generic-saml/#optional-configurations), add fields such as `sign_request`, `email_attribute_name`, `attributes`, and `header_attributes` to `config`.
+  2. Add the identity provider with [`cf zero-trust identity-providers create`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-create):
+         
+         cf zero-trust identity-providers create --body @jumpcloud-idp.json
+
+  3. Note the `id` in the output. To enable SCIM, refer to Synchronize users and groups.
+
+
+
+
 You can now [test your connection](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/#test-idps-in-cloudflare-one) and create [Access policies](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/) based on the configured login method and SAML attributes.
 
 ## Synchronize users and groups
@@ -112,19 +143,51 @@ Gateway evaluates identity-based policies against the [User Registry identity](h
 
   4. (Optional) Configure the following settings:
 
-
-
-  * **Enable user deprovisioning** : [Revoke a user's active session](https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/session-management/#per-user) when they are removed from the SCIM application in JumpCloud. This will invalidate all active Access sessions and prompt for reauthentication for any [Cloudflare One Client session policies](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/client-sessions/).
-  * **Remove user seat on deprovision** : [Remove a user's seat](https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/seat-management/) from your Cloudflare One account when they are removed from the SCIM application in JumpCloud.
-  * **SCIM identity update behavior** : Choose what happens in Cloudflare One when the user's identity updates in JumpCloud. 
-    * _Automatic identity updates_ : Automatically update the [User Registry identity](https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/users/) when JumpCloud sends an updated identity or group membership through SCIM. This identity is used for Gateway policies and Cloudflare One Client [device profiles](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/device-profiles/); Access will read the user's updated identity when they reauthenticate.
-    * _Group membership change reauthentication_ : [Revoke a user's active session](https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/session-management/#per-user) when their group membership changes in JumpCloud. This will invalidate all active Access sessions and prompt for reauthentication for any [Cloudflare One Client session policies](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/client-sessions/). Access will read the user's updated group membership when they reauthenticate.
-    * _No action_ : Update the user's identity the next time they reauthenticate to Access or the Cloudflare One Client.
-
-
+     * **Enable user deprovisioning** : [Revoke a user's active session](https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/session-management/#per-user) when they are removed from the SCIM application in JumpCloud. This will invalidate all active Access sessions and prompt for reauthentication for any [Cloudflare One Client session policies](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/client-sessions/).
+     * **Remove user seat on deprovision** : [Remove a user's seat](https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/seat-management/) from your Cloudflare One account when they are removed from the SCIM application in JumpCloud.
+     * **SCIM identity update behavior** : Choose what happens in Cloudflare One when the user's identity updates in JumpCloud. 
+       * _Automatic identity updates_ : Automatically update the [User Registry identity](https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/users/) when JumpCloud sends an updated identity or group membership through SCIM. This identity is used for Gateway policies and Cloudflare One Client [device profiles](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/device-profiles/); Access will read the user's updated identity when they reauthenticate.
+       * _Group membership change reauthentication_ : [Revoke a user's active session](https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/session-management/#per-user) when their group membership changes in JumpCloud. This will invalidate all active Access sessions and prompt for reauthentication for any [Cloudflare One Client session policies](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/client-sessions/). Access will read the user's updated group membership when they reauthenticate.
+       * _No action_ : Update the user's identity the next time they reauthenticate to Access or the Cloudflare One Client.
   5. Select **Regenerate Secret**. Copy the **SCIM Endpoint** and **SCIM Secret**. You will need to enter these values into JumpCloud.
 
   6. Select **Save**.
+
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Write** permission.
+
+  1. Find the ID of the JumpCloud integration:
+         
+         cf zero-trust identity-providers list
+
+  2. Save the current configuration of the identity provider to a file:
+         
+         cf zero-trust identity-providers get <IDP_ID> > idp.json
+
+  3. In `idp.json`, set the `scim_config` object. For example:
+
+idp.jsonjson
+         
+         "scim_config": {
+         	"enabled": true,
+         	"user_deprovision": true,
+         	"seat_deprovision": true,
+         	"identity_update_behavior": "automatic"
+         }
+
+     * `user_deprovision`: Corresponds to **Enable user deprovisioning**.
+     * `seat_deprovision`: Corresponds to **Remove user seat on deprovision**.
+     * `identity_update_behavior`: Corresponds to **SCIM identity update behavior**. Use `automatic` (_Automatic identity updates_), `reauth` (_Group membership change reauthentication_), or `no_action` (_No action_).
+
+Keep all other fields from the `get` output. You do not need to add the `client_secret`.
+
+  4. Update the identity provider with [`cf zero-trust identity-providers update`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-update):
+         
+         cf zero-trust identity-providers update <IDP_ID> --body @idp.json
+
+  5. In the output, copy the `scim_base_url` (**SCIM Endpoint**) and `secret` (**SCIM Secret**) values from `scim_config`. You will need to enter these values into JumpCloud. The secret is only shown when SCIM is first turned on. To regenerate the secret later, use the dashboard.
 
 
 
@@ -183,7 +246,7 @@ JumpCloud group attribute | Cloudflare Access attribute
     	"name": "jumpcloud saml example"
     }
 
-[PreviousGoogle Workspace](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/google-workspace/)[NextKeycloak (SAML)](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/keycloak/)
+[PreviousGoogle Workspace (SAML/SCIM)](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/google-workspace-saml/)[NextKeycloak (SAML)](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/keycloak/)
 
 Was this helpful?
 

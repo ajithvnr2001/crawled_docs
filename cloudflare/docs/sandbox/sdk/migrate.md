@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/sdk/migrate/
 title: Migrate from Sandbox SDK 0.x \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-23T16:39:50.316680+00:00
+fetched_at: 2026-12-08T12:57:51.101325+00:00
 ---
 
 # Migrate from Sandbox SDK 0.x · Cloudflare Sandboxes docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-23T16:39:50.316680+00:00
 
 # Migrate from Sandbox SDK 0.x
 
-Last updated Oct 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/sandbox/sdk/migrate/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSupport for Sandbox SDK 0.xPlan for a one-way switchFind the pages your application needsStay on 0.x until you moveRelated resources
 
@@ -36,7 +36,7 @@ The migration pages compare 1.0 with 0.12, the last 0.x release. If your applica
 
 Caution
 
-You cannot undo the deploy that moves your class to `scheduling_policy: "durable_object"`. After that deploy, 0.x code cannot start containers for the class, even after `wrangler rollback`.
+You cannot undo the deploy that moves your class to the Durable Object scheduling policy (`schedulingPolicy: "durable-object"` or `scheduling_policy: "durable_object"`). After that deploy, 0.x code cannot start containers for the class, even after rolling back to an earlier Worker version.
 
 You can move every sandbox in one deploy, or run a 1.0 class next to the 0.x class and move sandboxes one at a time. Rehearse either way on a staging Worker first. To choose a way and prepare for the deploy, refer to [Plan the move to Sandbox SDK 1.0](https://developers.cloudflare.com/sandbox/sdk/migrate/plan-the-move/).
 

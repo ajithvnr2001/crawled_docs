@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/flagship/get-started/
 title: Get started \u00b7 Cloudflare Flagship docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-30T08:19:31.716871+00:00
+fetched_at: 2026-12-08T12:57:44.405588+00:00
 ---
 
 # Get started · Cloudflare Flagship docs
@@ -17,7 +17,7 @@ fetched_at: 2026-10-30T08:19:31.716871+00:00
 
 # Get started
 
-Last updated Oct 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCreate an app and a flagAdd the Flagship binding to your WorkerEvaluate the flag in your WorkerTest locallyDeploy and test(Optional) Use the OpenFeature SDKNext steps
 
@@ -38,7 +38,33 @@ In this example, you will create a boolean flag called `new-checkout` that contr
 
 ## Add the Flagship binding to your Worker
 
-Add the Flagship binding in your Wrangler configuration file so your Worker can evaluate flags through a binding.
+Add the Flagship binding in your Worker configuration file so your Worker can evaluate flags through a binding.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    worker: {
+    	name: "my-worker",
+    	// Set this to today's date
+    	compatibilityDate: "2026-12-08",
+    	entrypoint,
+    	env: {
+    		FLAGS: bindings.flagship({
+    			id: "<APP_ID>",
+    		}),
+    	},
+    },
+    });
+
+Wrangler
     
     
     {
@@ -55,13 +81,45 @@ Add the Flagship binding in your Wrangler configuration file so your Worker can 
     binding = "FLAGS"
     app_id = "<APP_ID>"
 
-Replace `<APP_ID>` with the app ID shown in the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/?to=/:account/flagship). The `binding` field sets the name you use to access Flagship in your Worker code. In this example, the binding is available as `env.FLAGS`.
+Replace `<APP_ID>` with the app ID shown in the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/?to=/:account/flagship). In this example, the binding is available as `env.FLAGS` in your Worker code.
 
-After updating the Wrangler configuration, run `npx wrangler types` to generate TypeScript types for the binding.
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+The key under `worker.env` sets the variable name used on `env`. If you have not created an app yet, you can omit `id` to let `cf deploy` automatically provision a new Flagship app on deployment.
+
+Wrangler
+
+The `binding` field sets the variable name used on `env`.
+
+After updating your configuration, generate TypeScript types for the binding:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf workers types
+
+Wrangler
+
+npmyarnpnpm
+    
+    
+    npx wrangler types
+    
+    
+    yarn wrangler types
+    
+    
+    pnpm wrangler types
 
 ## Evaluate the flag in your Worker
 
 Use the `env.FLAGS` binding to evaluate the flag. The binding provides type-safe methods that return the flag value and fall back to the default you provide if evaluation fails.
+
+src/index.jsjs
     
     
     export default {
@@ -82,6 +140,8 @@ Use the `env.FLAGS` binding to evaluate the flag. The binding provides type-safe
     		return new Response("Standard checkout.");
     	},
     };
+
+src/index.tsts
     
     
     export default {
@@ -107,22 +167,66 @@ The third argument to `getBooleanValue` is the [evaluation context](https://deve
 
 ## Test locally
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+`cf dev` evaluates Flagship bindings against a local flag store in `.cloudflare/state`. The store starts empty, so evaluations return the default value you pass in code until you add flags locally.
+
+Create the flag in the local store, then start a local development session:
+    
+    
+    cf flagship apps flags create <APP_ID> \
+    	--key new-checkout \
+    	--variations '{"on":true,"off":false}' \
+    	--default-variation on \
+    	--enabled true \
+    	--rules '[]' \
+    	--local
+    
+    cf dev
+
+`cf dev` starts a local server and prints the local URL in your terminal.
+
+To copy existing flags from your remote app into `.cloudflare/state` instead, run `npx wrangler flagship flags pull <APP_ID> --persist-to .cloudflare/state` before starting `cf dev` (`cf` does not currently have a `pull` command).
+
+Wrangler
+
 Copy the flag into the local store, then start a local session:
     
     
     npx wrangler flagship flags pull <APP_ID>
     npx wrangler dev
 
-To use the [Cloudflare Vite plugin](https://developers.cloudflare.com/workers/vite-plugin/) instead, start your Vite dev server. In a [`cf`](https://developers.cloudflare.com/cf/) project, run `cf dev`, and add `--persist-to .cloudflare/state` to the `pull` command. Either way, run the Wrangler `pull` command first, because `cf` cannot pull flags.
+To use the [Cloudflare Vite plugin](https://developers.cloudflare.com/workers/vite-plugin/) instead, start your Vite dev server. If your dev server stores local state in `.cloudflare/state`, add `--persist-to .cloudflare/state` to the `pull` command.
 
-Without `pull`, the local store is empty, so evaluations return the default value you pass in code. For other ways to manage local flags, and to use your remote app instead, refer to [Local development](https://developers.cloudflare.com/flagship/configuration/#local-development).
+Without `pull`, the local store is empty, so evaluations return the default value you pass in code.
+
+For other ways to manage local flags, or to evaluate against your remote app instead, refer to [Local development](https://developers.cloudflare.com/flagship/configuration/#local-development).
 
 ## Deploy and test
 
 Deploy your Worker:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf deploy
+
+Wrangler
+
+npmyarnpnpm
     
     
     npx wrangler deploy
+    
+    
+    yarn wrangler deploy
+    
+    
+    pnpm wrangler deploy
 
 Test flag evaluation by sending a request:
     
@@ -245,7 +349,7 @@ Refer to the [SDK documentation](https://developers.cloudflare.com/flagship/sdk/
 
 ## Next steps
 
-  * Manage flags from the command line with the [`wrangler flagship` commands](https://developers.cloudflare.com/flagship/reference/wrangler-commands/).
+  * Manage flags from the command line with the [CLI commands reference](https://developers.cloudflare.com/flagship/reference/cli-commands/).
   * Test against a [local flag store](https://developers.cloudflare.com/flagship/configuration/#local-development) with Wrangler, the Vite plugin, or `cf dev`.
   * Learn about [targeting rules](https://developers.cloudflare.com/flagship/targeting/) to serve different values based on user attributes.
   * Explore the full [binding API reference](https://developers.cloudflare.com/flagship/binding/) for all evaluation methods.

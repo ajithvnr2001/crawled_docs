@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-vpc/examples/connect-to-cloudflare-mesh/
 title: Connect Workers to Cloudflare Mesh \u00b7 Cloudflare Workers VPC
 method: scrapling+scrapegraph
-fetched_at: 2026-10-30T08:19:28.532337+00:00
+fetched_at: 2026-12-08T12:58:02.465111+00:00
 ---
 
 # Connect Workers to Cloudflare Mesh · Cloudflare Workers VPC
@@ -18,7 +18,7 @@ fetched_at: 2026-10-30T08:19:28.532337+00:00
 
 # Connect Workers to Cloudflare Mesh
 
-Last updated Oct 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Configure your Worker2\. Implement the Worker TCP connections3\. Deploy and testNext steps
 
@@ -35,7 +35,34 @@ The `cf1:network` selector uses your account's default virtual network. Your Wor
 
 ## 1\. Configure your Worker
 
-Bind your Worker to Cloudflare Mesh using `network_id: "cf1:network"` in your Wrangler configuration:
+Bind your Worker to Cloudflare Mesh using `cf1:network` in your Worker configuration file:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.js" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    worker: {
+    	name: "mesh-gateway",
+    	entrypoint,
+    	// Set this to today's date
+    	compatibilityDate: "2026-12-08",
+    	env: {
+    		MESH: bindings.vpcNetwork({
+    			networkId: "cf1:network",
+    			dev: { remote: true },
+    		}),
+    	},
+    },
+    });
+
+Wrangler
     
     
     {
@@ -44,7 +71,7 @@ Bind your Worker to Cloudflare Mesh using `network_id: "cf1:network"` in your Wr
     	"main": "src/index.js",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-10-30",
+    	"compatibility_date": "2026-12-08",
     	"vpc_networks": [
     		{
     			"binding": "MESH",
@@ -60,7 +87,7 @@ Bind your Worker to Cloudflare Mesh using `network_id: "cf1:network"` in your Wr
     main = "src/index.js"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-10-30"
+    compatibility_date = "2026-12-08"
     
     [[vpc_networks]]
     binding = "MESH"
@@ -129,9 +156,26 @@ index.jsjs
 ## 3\. Deploy and test
 
 Deploy your Worker and verify it can reach your private services:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf deploy
+
+Wrangler
+
+npmyarnpnpm
     
     
     npx wrangler deploy
+    
+    
+    yarn wrangler deploy
+    
+    
+    pnpm wrangler deploy
     
     
     # Test accessing the internal user API

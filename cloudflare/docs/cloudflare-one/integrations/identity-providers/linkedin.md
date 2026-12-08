@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/linkedin/
 title: LinkedIn \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:09:04.516749+00:00
+fetched_at: 2026-12-08T12:58:16.338320+00:00
 ---
 
 # LinkedIn · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # LinkedIn
 
-Last updated Apr 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/linkedin/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesSet up LinkedIn as an IdPExample API configuration
 
@@ -55,6 +55,9 @@ To configure LinkedIn as an IdP:
   9. In the **Auth** tab of your LinkedIn application, find the **Client ID** and **Client Secret**.
 
 ![LinkedIn account settings where you will copy the Client ID and Client Secret](https://developers.cloudflare.com/cdn-cgi/image/onerror=redirect,width=1796,height=1068,format=webp/_astro/lin5.ovn9KSN7.png)
+
+
+
   10. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Integrations** > **Identity providers**.
 
   11. Under **Your identity providers** , select **Add new identity provider**.
@@ -65,13 +68,42 @@ To configure LinkedIn as an IdP:
 
   14. Select **Save**.
 
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Write** permission.
+
+  1. Create a JSON file with the values that you obtained from LinkedIn:
+
+linkedin-idp.jsonjson
+         
+         {
+         	"name": "LinkedIn",
+         	"type": "linkedin",
+         	"config": {
+         		"client_id": "<CLIENT_ID>",
+         		"client_secret": "<CLIENT_SECRET>"
+         	}
+         }
+
+     * `client_id` and `client_secret`: The **Client ID** and **Client secret** from step 9.
+  2. Add the identity provider with [`cf zero-trust identity-providers create`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-create):
+         
+         cf zero-trust identity-providers create --body @linkedin-idp.json
+         rm linkedin-idp.json
+
+  3. Note the `id` in the output. Then continue with the next step in LinkedIn.
+
+
+
+
   15. In the **Auth** tab of your LinkedIn application, go to **OAuth 2.0 settings** and select the pencil icon next to **Authorized redirect URLs for your app**.
 
   16. Enter the following URL:
          
          https://<your-team-name>.cloudflareaccess.com/cdn-cgi/access/callback
 
-You can find your team name in the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com) under **Settings** > **Team name and domain** > **Team name**.
+You can find your team name in the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com) under **Zero Trust** > **Settings** > **Team name and domain** > **Team name**.
 
 
 

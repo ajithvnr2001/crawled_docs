@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cf/wrangler/migrate/
 title: Migrate a Wrangler project \u00b7 Cloudflare CLI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-22T09:30:51.543385+00:00
+fetched_at: 2026-12-08T12:57:48.441929+00:00
 ---
 
 # Migrate a Wrangler project · Cloudflare CLI docs
@@ -18,9 +18,9 @@ fetched_at: 2026-11-22T09:30:51.543385+00:00
 
 # Migrate a Wrangler project
 
-Last updated Nov 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewBefore you beginPreview the migrationChoose a bundlerRun the migrationReview what changedRead the outputResolve follow-up items Durable Objects Environments Build settings Source maps D1 migrations Other required items Workflows and Containers SecretsFinish the projectValidate the projectDeployRemove the Wrangler configurationTroubleshooting No Wrangler configuration found Git worktree is not clean cloudflare.config.ts already exists Wrangler is missing or too old Migration incomplete cloudflare.config.ts is required Wrangler is not installed Unknown command: migrate
+OverviewBefore you beginPreview the migrationChoose a bundlerRun the migrationReview what changedRead the outputResolve follow-up items Durable Objects Environments Build settings Source maps D1 migrations Other required items Workflows and Containers SecretsFinish the projectValidate the projectDeployRemove the Wrangler configurationTroubleshooting No Wrangler configuration found Git worktree is not clean cloudflare.config.ts already exists Wrangler is missing or too old Migration incomplete Wrangler migration did not run Wrangler is not installed Unknown command: migrate
 
 `cf migrate` converts a Wrangler configuration file to `cloudflare.config.ts` and adds `cf` to your project. It handles most of the conversion, then lists the items that you finish by hand. This page covers the whole migration: preview, run, resolve follow-up items, finish the project, validate, and deploy.
 
@@ -106,7 +106,7 @@ The examples on this page migrate `orders-api`, a Worker with a D1 database, a q
   * [Install `cf`](https://developers.cloudflare.com/cf/get-started/) and meet its [requirements](https://developers.cloudflare.com/cf/get-started/#requirements). You do not need to sign in until you deploy.
   * Commit or stash every change, including untracked files. `cf migrate` does not write files when `git status` reports changes anywhere in the repository. Files that `.gitignore` excludes do not count.
   * Install the project's dependencies. With the Wrangler bundler, the Worker's package needs the latest release of Wrangler installed. `cf migrate` uses it to write `wrangler.config.ts`, and `cf dev`, `cf build`, and `cf deploy` run it.
-  * Do not run `cf dev`, `cf build`, or `cf deploy` in the project first. In an unmigrated project they [write their own configuration or fail](https://developers.cloudflare.com/cf/wrangler/#unmigrated-projects).
+  * Run `cf migrate --dry-run` before `cf dev`, `cf build`, or `cf deploy` if you want to preview changes first. In an unmigrated Wrangler project, those commands [offer to migrate or stop without changing files](https://developers.cloudflare.com/cf/wrangler/#unmigrated-projects).
 
 
 
@@ -117,17 +117,17 @@ In the directory that contains the Wrangler configuration file, run:
     
     cf migrate --dry-run
 
-Without a path, `cf migrate` looks for exactly one `wrangler.json`, `wrangler.jsonc`, or `wrangler.toml` file in the current directory. For a configuration file elsewhere, such as a package in a monorepo, pass its path:
+Without `--wrangler-config`, `cf migrate` looks for exactly one `wrangler.json`, `wrangler.jsonc`, or `wrangler.toml` file in the current directory. For a configuration file elsewhere, such as a package in a monorepo, pass its path with `--wrangler-config`:
     
     
-    cf migrate packages/api/wrangler.jsonc --dry-run
+    cf migrate --wrangler-config packages/api/wrangler.jsonc --dry-run
 
 `cf migrate` writes its files next to the configuration file.
 
 The dry run lists the files it would change and the follow-up items. It does not show file contents. For `orders-api`, it prints:
     
     
-    Using the Wrangler bundler because @cloudflare/vite-plugin is not declared. Pass --bundler vite to override.
+    Using the Wrangler bundler because @cloudflare/vite-plugin is not declared.
     Would update 4 file(s):
     ├─ cloudflare.config.ts
     ├─ wrangler.config.ts
@@ -146,16 +146,16 @@ Like a real run, the dry run exits with status `1` while `[required]` items rema
 
 ## Choose a bundler
 
-`cf migrate` chooses a bundler for the migrated project from the `package.json` file beside the Wrangler configuration file:
+When `cf migrate` detects a framework, it runs project setup automatically and uses the bundler that setup selects, installing required dependencies and updating or creating configuration files such as `vite.config.ts`. Otherwise, it chooses a bundler from the `package.json` file beside the Wrangler configuration file:
 
 Bundler | Chosen when | Builds with | Build settings live in  
 ---|---|---|---  
 Vite | `@cloudflare/vite-plugin` is declared | Vite and the Cloudflare Vite plugin | `vite.config.ts`  
 Wrangler | `@cloudflare/vite-plugin` is not declared | Wrangler, installed in the project | `wrangler.config.ts`, which `cf migrate` writes  
   
-When you do not pass `--bundler`, the first line of output explains the choice, as in the `orders-api` preview. To override the choice, pass `--bundler vite` or `--bundler wrangler`.
+When framework setup does not choose a bundler, the output notes which bundler was detected, as in the `orders-api` preview.
 
-`cf migrate` does not install Vite or create `vite.config.ts`. To move a project that does not use Vite yet to the Vite bundler, pass `--bundler vite`, then install Vite and the Cloudflare Vite plugin 2.0 that `cf` uses:
+To adopt the Vite bundler in a plain Worker project that does not use a framework or Vite yet, install Vite and the Cloudflare Vite plugin 2.0 before migrating (or migrate first and switch afterwards):
 
 npmyarnpnpmbun
     
@@ -192,15 +192,13 @@ Run `cf migrate` with the same arguments as the dry run, without `--dry-run`:
     
     cf migrate
 
-`cf migrate` accepts these arguments:
+`cf migrate` accepts these options:
 
-Argument | Description  
+Option | Description  
 ---|---  
-`[path]` | Path to the Wrangler configuration file. Defaults to the only `wrangler.json`, `wrangler.jsonc`, or `wrangler.toml` in the current directory.  
-`--bundler` | `vite` or `wrangler`. Chosen from `package.json` when omitted.  
+`--wrangler-config` | Path to the Wrangler configuration file. Defaults to the only `wrangler.json`, `wrangler.jsonc`, or `wrangler.toml` in the current directory.  
 `--dry-run` | Lists the files that would change without writing them.  
 `--force` | Runs even if the Git worktree is not clean. It does not bypass any other check.  
-`--no-install` | Skips adding `cf` to the project.  
   
 ## Review what changed
 
@@ -210,9 +208,10 @@ File | Change
 ---|---  
 `cloudflare.config.ts` | Created next to the Wrangler configuration file  
 `wrangler.config.ts` | Created with the Wrangler bundler only. It holds Wrangler build settings.  
-`package.json` and the lockfile | Updated to add `cf` as a development dependency  
+`package.json` and the lockfile | Updated to add `cf` (and any packages required by project setup) as development dependencies  
+Framework configuration files | Updated or created (such as `vite.config.ts` and `.gitignore`) when framework setup runs  
 The Wrangler configuration file | Unchanged  
-Package scripts, `vite.config.ts`, `.gitignore`, `tsconfig.json`, and source | Unchanged  
+Worker source files | Unchanged  
   
 The project needs its own `cf` dependency because `cloudflare.config.ts` imports from `cf/config`. `cf migrate` installs it with the package manager that the project uses, based on the `packageManager` field or the lockfile. With npm, the install also rewrites `package.json` with two-space indentation.
 
@@ -458,7 +457,7 @@ Workers Sites (`site`) | Not supported. Move the site to [Workers Static Assets]
 `previews` | Converted to a branch on `ctx.isPreview`. Review the branch. For more information, refer to [Deploy a preview](https://developers.cloudflare.com/cf/projects/#deploy-a-preview).  
 A missing `name` or `compatibility_date` | Replaced with the placeholders `"TODO"` and `"YYYY-MM-DD"`. Set real values.  
 Unsupported or unknown fields, such as `keep_vars` | Remove them, or find an equivalent in the [configuration reference](https://developers.cloudflare.com/cf/projects/cloudflare-config/).  
-Installing `cf` | Appears with `--no-install`, after a failed install, or when no `package.json` is beside the configuration file. Install `cf` in the Worker's package.  
+Installing `cf` | Appears after a failed install or when no `package.json` is beside the configuration file. Install `cf` in the Worker's package.  
   
 To install `cf` as a development dependency, run:
 
@@ -585,9 +584,9 @@ Wrangler does not read `cloudflare.config.ts`. If you still run Wrangler command
 ### No Wrangler configuration found
     
     
-    No Wrangler config found in <DIRECTORY>. Pass its path to cf migrate.
+    No Wrangler config found in <DIRECTORY>. Pass its path with cf migrate --wrangler-config <file>.
 
-Run `cf migrate` in the directory that contains the Wrangler configuration file, or pass the file path. If the directory contains more than one Wrangler configuration file, `cf migrate` reports `Multiple Wrangler configs found in <DIRECTORY>`. Pass the exact path.
+Run `cf migrate` in the directory that contains the Wrangler configuration file, or pass `--wrangler-config <PATH>`. If the directory contains more than one Wrangler configuration file, `cf migrate` reports `Multiple Wrangler configs found in <DIRECTORY>. Choose one with cf migrate --wrangler-config <file>.`
 
 ### Git worktree is not clean
     
@@ -601,7 +600,7 @@ Commit or stash every change, including untracked files, then run the migration 
     
     Cannot migrate because <PATH>/cloudflare.config.ts already exists. Inspect and finish the existing migration; it will not be overwritten. Automated agents should read its TODOs and ask the user about unresolved choices.
 
-If an earlier `cf migrate` run created the file, finish that migration. If `cf dev`, `cf build`, or `cf deploy` created it, undo their changes as described in [Run project commands only after you migrate](https://developers.cloudflare.com/cf/wrangler/#unmigrated-projects), then run `cf migrate`.
+If an earlier `cf migrate` run created the file, finish that migration. If another tool created an empty or default `cloudflare.config.ts`, remove it before running `cf migrate`.
 
 ### Wrangler is missing or too old
 
@@ -624,12 +623,12 @@ Install the project's dependencies or update Wrangler, then run the command agai
 
 Resolve the follow-up items, then delete the `throw` statement at the top of `cloudflare.config.ts`.
 
-### `cloudflare.config.ts` is required
+### Wrangler migration did not run
     
     
-    Error: cloudflare.config.ts is required when --experimental-new-config is enabled.
+    cf can't run this project until its Wrangler config is migrated. Run this command again and accept the migration, or run cf migrate first. If migrating the config doesn't work, please open an issue at https://github.com/cloudflare/cf.
 
-`cf dev`, `cf build`, or `cf deploy` ran in a Wrangler project that you have not migrated. Run `cf migrate`.
+`cf init .`, `cf dev`, `cf build`, or `cf deploy` ran in a Wrangler project without `cloudflare.config.ts`, and migration was declined or could not prompt (for example, in CI). Run `cf migrate` to convert the project, or continue using Wrangler.
 
 ### Wrangler is not installed
     

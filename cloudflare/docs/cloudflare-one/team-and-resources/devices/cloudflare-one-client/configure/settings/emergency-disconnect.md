@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/settings/emergency-disconnect/
 title: Emergency Disconnect \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:09:57.217680+00:00
+fetched_at: 2026-12-08T12:58:20.990970+00:00
 ---
 
 # Emergency Disconnect · Cloudflare One docs
@@ -22,7 +22,7 @@ Team and resources[Devices](https://developers.cloudflare.com/cloudflare-one/tea
 
 # Emergency Disconnect
 
-Last updated Jun 5, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/settings/emergency-disconnect/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewUse casesSignal formatSet up External Emergency Disconnect External endpoint requirements 1\. Create an external disconnect endpoint 2\. Extract the SHA-256 fingerprint 3\. Turn on External Emergency Disconnect 4\. Test External Emergency DisconnectSet up Local Emergency Disconnect Signal file path 1\. Turn on Local Emergency Disconnect 2\. Test Local Emergency DisconnectLogsClear emergency disconnect state Clear External Emergency Disconnect Clear Local Emergency Disconnect Local client resetDevice client settings precedence Global disconnection settings Auto connect Lock device client switch Admin override
 
@@ -204,6 +204,25 @@ To configure External Emergency Disconnect using the dashboard:
 
 All Cloudflare One Clients in your organization will now start polling the external endpoint and connect or disconnect based on the response payload.
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+Configure and turn on External Emergency Disconnect with [`cf zero-trust devices settings update`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cli-commands/#cf-zero-trust-devices-settings-update):
+    
+    
+    cf zero-trust devices settings update \
+      --external-emergency-signal-enabled true \
+      --external-emergency-signal-url "https://192.0.2.1:3333/status/disconnect" \
+      --external-emergency-signal-fingerprint DD4F4806C57A5BBAF1AA5B080F0541DA75DB468D0A1FE731310149500CCD8662 \
+      --external-emergency-signal-interval 1m
+
+  * `--external-emergency-signal-url`: The HTTPS URL from which to fetch the external disconnect signal. The URL must use an IPv4 or IPv6 address as the host.
+  * `--external-emergency-signal-fingerprint`: The SHA-256 fingerprint of the HTTPS server certificate.
+  * `--external-emergency-signal-interval`: How often the Cloudflare One Client fetches the signal, as a duration such as `1m` or `2m30s`. The minimum is 30 seconds.
+
+
+
+This command only changes the settings that you pass. To review the current values, run `cf zero-trust devices settings get`.
+
 To configure External Emergency Disconnect using the API, send a `PATCH` request to the `/devices/settings` endpoint:
 
 Required API token permissions
@@ -360,6 +379,16 @@ If the external endpoint becomes unavailable or serves an invalid configuration,
 
 Cloudflare will propagate the new setting to clients, instructing them to stop polling and discard the cached emergency state.
 
+Turn off External Emergency Disconnect and remove the endpoint URL and fingerprint:
+    
+    
+    cf zero-trust devices settings update \
+      --external-emergency-signal-enabled false \
+      --external-emergency-signal-url "" \
+      --external-emergency-signal-fingerprint ""
+
+Cloudflare will propagate the new settings to clients, instructing them to stop polling and discard the cached emergency state.
+
 Send a `PATCH` request with the endpoint URL and fingerprint set to empty strings:
 
 Required API token permissions
@@ -438,7 +467,7 @@ Off | `false` | `false`/absent | Normal operation
 
 A global disconnect will clear any existing [admin override codes](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/settings/#allow-admin-override-codes). The only way for users to reconnect during a global disconnect is by using a new [admin override code](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/settings/#allow-admin-override-codes). For example, you may want to provide IT staff with a code so that they can test resolution of the incident that led to the global disconnect. The override code will exempt a specific user and device from the global disconnect until the override timeout expires.
 
-[PreviousCaptive portal detection](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/settings/captive-portals/)[NextDevice profiles](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/device-profiles/)
+[PreviousCaptive portal detection](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/settings/captive-portals/)[NextUninstall protection](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/settings/uninstall-protection/)
 
 Was this helpful?
 

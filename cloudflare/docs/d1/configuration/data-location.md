@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/d1/configuration/data-location/
 title: Data location \u00b7 Cloudflare D1 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:10:37.145337+00:00
+fetched_at: 2026-12-08T12:57:58.564374+00:00
 ---
 
 # Data location · Cloudflare D1 docs
@@ -18,9 +18,9 @@ fetched_at: 2026-10-08T07:10:37.145337+00:00
 
 # Data location
 
-Last updated Oct 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/d1/configuration/data-location/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewAutomatic (recommended)Restrict database to a jurisdiction Supported jurisdictions Use the dashboard Use wrangler Use REST APIProvide a location hint Use wrangler Use the dashboard Available location hintsRead replica locations
+OverviewAutomatic (recommended)Restrict database to a jurisdiction Supported jurisdictions Use the dashboard Use the CLI Use REST APIProvide a location hint Use the CLI Use the dashboard Available location hintsRead replica locations
 
 Learn how the location of data stored in D1 is determined, including where the database runs and how you optimize that location based on your needs.
 
@@ -60,7 +60,16 @@ us | The United States
 
 
 
-### Use wrangler
+### Use the CLI
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf d1 create --name db-with-jurisdiction --jurisdiction eu
+
+Wrangler
     
     
     npx wrangler@latest d1 create db-with-jurisdiction --jurisdiction=eu
@@ -87,7 +96,7 @@ You may want to explicitly provide a location hint in cases where the majority o
 
 Provide a location hint when creating a D1 database when:
 
-  * Using [`wrangler d1`](https://developers.cloudflare.com/workers/wrangler/commands/d1/) to create a database.
+  * Using [D1 CLI commands](https://developers.cloudflare.com/d1/cli-commands/) to create a database.
   * Creating a database [via the Cloudflare dashboard ↗︎](https://dash.cloudflare.com/?to=/:account/workers/d1).
 
 
@@ -96,11 +105,26 @@ Caution
 
 Providing a location hint does not guarantee that D1 runs in your preferred location. Instead, it will run in the nearest possible location (by latency) to your preference.
 
-### Use wrangler
+### Use the CLI
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
 
 Note
 
-To install wrangler, the command-line interface for D1 and Workers, refer to [Install and Update Wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/).
+To install `cf`, refer to [Get started with the Cloudflare CLI](https://developers.cloudflare.com/cf/get-started/).
+
+To provide a location hint when creating a new database, pass the `--primary-location-hint` flag with a valid location hint:
+    
+    
+    cf d1 create --name new-database --primary-location-hint weur
+
+Wrangler
+
+Note
+
+To install Wrangler, the command-line interface for D1 and Workers, refer to [Install and Update Wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/).
 
 To provide a location hint when creating a new database, pass the `--location` flag with a valid location hint:
     
@@ -150,7 +174,7 @@ If a jurisdiction is configured, read replicas are only created within the juris
 
 Refer to [D1 read replication](https://developers.cloudflare.com/d1/best-practices/read-replication/) for more information.
 
-[PreviousWrangler commands](https://developers.cloudflare.com/d1/wrangler-commands/)[NextEnvironments](https://developers.cloudflare.com/d1/configuration/environments/)
+[PreviousQuery JSON](https://developers.cloudflare.com/d1/sql-api/query-json/)[NextEnvironments](https://developers.cloudflare.com/d1/configuration/environments/)
 
 Was this helpful?
 

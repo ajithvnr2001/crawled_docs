@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/
 title: Cloud and SaaS findings \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:08:28.294859+00:00
+fetched_at: 2026-12-08T12:58:24.870023+00:00
 ---
 
 # Cloud and SaaS findings · Cloudflare One docs
@@ -17,9 +17,9 @@ fetched_at: 2026-10-08T07:08:28.294859+00:00
 
 # Cloud and SaaS findings
 
-Last updated Oct 5, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewFinding terminologyManage CASB integrations Prerequisites Add an integration Pause an integration Delete an integration
+OverviewFinding terminologyManage CASB integrations Prerequisites Add an integration Pause an integration Delete an integration Manage integrations with the CLI
 
 Availability
 
@@ -94,7 +94,18 @@ When you delete an integration, all keys and OAuth data will be deleted. This me
 
 To resume scanning the integration for findings, you will need to add the integration again.
 
-[PreviousTroubleshooting](https://developers.cloudflare.com/cloudflare-one/traffic-policies/troubleshooting/)[NextManage findings](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/manage-findings/)
+### Manage integrations with the CLI
+
+You can also manage integrations, findings, custom finding types, policies, and webhooks with the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/). For all commands, refer to [CASB CLI commands](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/cli-commands/).
+
+To find the ID of an integration, run [`cf zero-trust casb integrations list`](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/cli-commands/#cf-zero-trust-casb-integrations-list). Then:
+
+  * To pause an integration, run `cf zero-trust casb integrations pause <INTEGRATION_ID>`. To resume scanning, run `cf zero-trust casb integrations resume <INTEGRATION_ID>`.
+  * To delete an integration, run `cf zero-trust casb integrations delete <INTEGRATION_ID>`. Deleting an integration removes all keys and OAuth data, and you cannot restore it.
+
+
+
+[PreviousGateway CLI commands](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/)[NextManage findings](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/manage-findings/)
 
 Was this helpful?
 

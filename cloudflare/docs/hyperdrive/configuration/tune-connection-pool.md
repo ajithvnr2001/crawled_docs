@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/hyperdrive/configuration/tune-connection-pool/
 title: Tune connection pooling \u00b7 Cloudflare Hyperdrive docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-27T10:39:58.625485+00:00
+fetched_at: 2026-12-08T12:57:47.300458+00:00
 ---
 
 # Tune connection pooling · Cloudflare Hyperdrive docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-27T10:39:58.625485+00:00
 
 # Tune connection pooling
 
-Last updated Nov 27, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewConfigure connection pool sizeBest practicesRelated resources
 
@@ -32,7 +32,7 @@ Hyperdrive does have a limit of _origin_ connections that can be made from Hyper
 
 ## Configure connection pool size
 
-You can configure the connection pool size using the Cloudflare dashboard, the Wrangler CLI, or the Cloudflare API.
+You can configure the connection pool size using the Cloudflare dashboard, the CLI, or the Cloudflare API.
 
 To configure connection pool size via the dashboard:
 
@@ -52,7 +52,18 @@ To configure connection pool size via the dashboard:
 
 
 
-Use the [`wrangler hyperdrive update`](https://developers.cloudflare.com/hyperdrive/reference/wrangler-commands/#hyperdrive-update) command with the `--origin-connection-limit` flag:
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Use the [`cf hyperdrive edit`](https://developers.cloudflare.com/hyperdrive/reference/cli-commands/#cf-hyperdrive-edit) command with the `--origin-connection-limit` flag. `cf hyperdrive edit` sends a partial `PATCH` update and preserves your existing origin credentials and caching settings:
+    
+    
+    cf hyperdrive edit <HYPERDRIVE_ID> --origin-connection-limit <MAX_CONNECTIONS>
+
+Wrangler
+
+Use the [`wrangler hyperdrive update`](https://developers.cloudflare.com/hyperdrive/reference/cli-commands/#hyperdrive-update) command with the `--origin-connection-limit` flag:
     
     
     npx wrangler hyperdrive update <HYPERDRIVE_ID> --origin-connection-limit=<MAX_CONNECTIONS>

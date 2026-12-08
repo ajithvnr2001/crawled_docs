@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-vpc/configuration/vpc-services/
 title: VPC Services \u00b7 Cloudflare Workers VPC
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T02:58:52.361842+00:00
+fetched_at: 2026-12-08T12:58:02.581564+00:00
 ---
 
 # VPC Services · Cloudflare Workers VPC
@@ -18,7 +18,7 @@ fetched_at: 2026-12-04T02:58:52.361842+00:00
 
 # VPC Services
 
-Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewVPC Service configuration HTTP services TCP services Supported TLS certificates TLS certificate verification modeCustom CA and client certificates Upload certificates Attach certificates to a VPC Service Rotate or remove certificatesConfiguration examples HTTP service with IP addresses HTTP service with hostname TCP service (for example, PostgreSQL) Service with TLS certificate verification Service with a custom CA and client certificateManage VPC Services with the Cloudflare CLIWorkers binding configurationRequired rolesNext steps
 
@@ -90,7 +90,7 @@ If your origin service presents a certificate that is not issued by one of these
 
 ### TLS certificate verification mode
 
-You can configure how the connection to your origin service verifies TLS certificates by setting the `--cert-verification-mode` option when creating or updating a VPC Service, or by choosing a **TLS certificate verification** option in the dashboard. This applies to both HTTP and TCP service types.
+You can configure how the connection to your origin service verifies TLS certificates by setting `--tls-settings-cert-verification-mode` (`cf`) or `--cert-verification-mode` (Wrangler) when creating or updating a VPC Service, or by choosing a **TLS certificate verification** option in the dashboard. This applies to both HTTP and TCP service types.
 
 Mode | Description  
 ---|---  
@@ -292,6 +292,8 @@ The following rules apply:
 
 To rotate a certificate, upload the new certificate, then update the VPC Service to reference the new certificate ID. Changes can take a few seconds to apply.
 
+When updating a VPC Service with the Cloudflare CLI, Wrangler, or the [API](https://developers.cloudflare.com/api/resources/connectivity/subresources/directory/subresources/services/), the request replaces the service's complete configuration, including TLS settings. Include every setting the service should keep — certificate references and the verification mode that you omit are cleared, and an update without TLS settings returns the service to the default verification (`verify_full` with publicly trusted CAs and Cloudflare Origin CA).
+
   1. In the Cloudflare dashboard, go to the **Workers VPC** page.
 
 [ Go to **VPC** ↗ ](https://dash.cloudflare.com/?to=/:account/workers/vpc)
@@ -310,7 +312,7 @@ To rotate a certificate, upload the new certificate, then update the VPC Service
 
 The dashboard keeps the settings you do not change. For example, replacing the client certificate keeps the custom CA and the verification mode. Editing the name, host, or ports of a VPC Service also keeps its TLS settings.
 
-Updating a VPC Service replaces its complete configuration, including TLS settings. Include every TLS setting the service should keep. Certificate references and the verification mode that you omit are cleared, and an update without TLS settings returns the service to the default verification (`verify_full` with publicly trusted CAs and Cloudflare Origin CA).
+To check the current configuration before you update it, run `cf workers-vpc services get <SERVICE_ID>`.
 
 For example, to rotate the client certificate while keeping the custom CA:
     
@@ -325,9 +327,7 @@ For example, to rotate the client certificate while keeping the custom CA:
       --tls-settings-client-certificate <NEW_CLIENT_CERTIFICATE_ID> \
       --tls-settings-cert-verification-mode verify_full
 
-To check the current configuration before you update it, run `cf workers-vpc services get <SERVICE_ID>`.
-
-Updating a VPC Service replaces its complete configuration, including TLS settings. Include every TLS setting the service should keep. Certificate references and the verification mode that you omit are cleared, and an update without TLS settings returns the service to the default verification (`verify_full` with publicly trusted CAs and Cloudflare Origin CA).
+To check the current configuration before you update it, run `npx wrangler vpc service get <SERVICE_ID>`.
 
 For example, to rotate the client certificate while keeping the custom CA:
     
@@ -342,7 +342,7 @@ For example, to rotate the client certificate while keeping the custom CA:
       --client-certificate <NEW_CLIENT_CERTIFICATE_ID> \
       --cert-verification-mode verify_full
 
-Updating a VPC Service with the [API](https://developers.cloudflare.com/api/resources/connectivity/subresources/directory/subresources/services/) replaces its complete configuration, including TLS settings. Send the complete `tls_settings` object, including the certificate IDs and verification mode the service should keep. Certificate references and the verification mode that you omit are cleared, and an update without `tls_settings` returns the service to the default verification (`verify_full` with publicly trusted CAs and Cloudflare Origin CA).
+Send the complete `tls_settings` object to the [API](https://developers.cloudflare.com/api/resources/connectivity/subresources/directory/subresources/services/), including the certificate IDs and verification mode the service should keep.
 
 Removing a certificate reference from a VPC Service, or deleting the VPC Service, does not delete the uploaded certificate. To delete it, use `cf ssl mtls-certificates delete <CERTIFICATE_ID>`, `wrangler cert delete`, or the [Delete mTLS certificate endpoint](https://developers.cloudflare.com/api/resources/mtls_certificates/methods/delete/).
 
@@ -495,19 +495,48 @@ To set the whole configuration from a JSON file, pass `--body @service.json`. Th
 
 ## Workers binding configuration
 
-Once you have created a VPC Service, you can bind it to your Worker:
+Once you have created a VPC Service, you can bind it to your Worker. To connect to the VPC Service during local development with [remote bindings](https://developers.cloudflare.com/workers/local-development/#remote-bindings), set `dev: { remote: true }` in `cloudflare.config.ts` or `remote: true` in your Wrangler configuration:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "my-worker",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	env: {
+      		PRIVATE_API: bindings.vpcService({
+      			id: "e6a0817c-79c5-40ca-9776-a1c019defe70",
+      			dev: { remote: true },
+      		}),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
     	"$schema": "./node_modules/wrangler/config-schema.json",
     	"name": "my-worker",
-    	"main": "src/index.js",
+    	"main": "src/index.ts",
     	"upload_source_maps": true,
+    	// Set this to today's date
+    	"compatibility_date": "2026-12-08",
     	"vpc_services": [
     		{
     			"binding": "PRIVATE_API",
     			"service_id": "e6a0817c-79c5-40ca-9776-a1c019defe70",
-    			"remote": true // When true, utilizes [remote bindings](/workers/local-development/#remote-bindings) to allow access to the VPC Service during local development.
+    			"remote": true
     		}
     	]
     }
@@ -515,15 +544,52 @@ Once you have created a VPC Service, you can bind it to your Worker:
     
     "$schema" = "./node_modules/wrangler/config-schema.json"
     name = "my-worker"
-    main = "src/index.js"
+    main = "src/index.ts"
     upload_source_maps = true
+    # Set this to today's date
+    compatibility_date = "2026-12-08"
     
     [[vpc_services]]
     binding = "PRIVATE_API"
     service_id = "e6a0817c-79c5-40ca-9776-a1c019defe70"
     remote = true
 
-You can have multiple VPC service bindings:
+You can configure multiple VPC Service bindings on the same Worker:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "my-worker",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	env: {
+      		PRIVATE_API: bindings.vpcService({
+      			id: "daf43e8c-a81a-4242-9912-4a2ebe4fdd79",
+      			dev: { remote: true },
+      		}),
+      		PRIVATE_DATABASE: bindings.vpcService({
+      			id: "453b6067-1327-420d-89b3-2b6ad16e6551",
+      			dev: { remote: true },
+      		}),
+      		INTERNAL_CACHE: bindings.vpcService({
+      			id: "6c39b574-237e-49f4-852a-cea5a93ed8f9",
+      			dev: { remote: true },
+      		}),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
@@ -573,6 +639,18 @@ Workers VPC uses the following account roles:
 
 
 For role definitions, refer to [Roles](https://developers.cloudflare.com/fundamentals/manage-members/roles/#account-scoped-roles).
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+If your roles were recently updated and commands are still failing, refresh `cf` authentication:
+    
+    
+    cf auth logout
+    cf auth login
+
+Wrangler
 
 If your roles were recently updated and commands are still failing, refresh Wrangler authentication:
     

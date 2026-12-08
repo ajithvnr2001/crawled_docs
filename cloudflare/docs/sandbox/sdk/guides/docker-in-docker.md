@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/sdk/guides/docker-in-docker/
 title: Run Docker-in-Docker (Sandbox SDK 0.x) \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-23T16:39:50.968038+00:00
+fetched_at: 2026-12-08T12:57:51.330360+00:00
 ---
 
 # Run Docker-in-Docker (Sandbox SDK 0.x) · Cloudflare Sandboxes docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-23T16:39:50.968038+00:00
 
 # Run Docker-in-Docker
 
-Last updated Oct 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/sandbox/sdk/guides/docker-in-docker/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWhen to use Docker-in-DockerCreate a Docker-enabled imageUse Docker in your sandboxLimitationsRelated resources
 
@@ -87,7 +87,7 @@ The script does not appear in `listProcesses()`, because the sandbox starts it o
 
 Working with disabled iptables
 
-Cloudflare Containers do not support iptables manipulation. The `--iptables=false` and `--ip6tables=false` flags prevent Docker from attempting to configure network rules, which would otherwise fail.
+Containers that use the [`default` scheduling policy](https://developers.cloudflare.com/containers/configuration/scheduling-policy/#use-the-default-scheduling-policy) do not support iptables manipulation. The `--iptables=false` and `--ip6tables=false` flags prevent Docker from attempting to configure network rules, which would otherwise fail.
 
 To send or receive traffic from a container running within Docker-in-Docker, use the `--network=host` flag with `docker run`. A `docker build` step that uses the network, such as a package install, also needs `docker build --network=host`.
 
@@ -95,7 +95,7 @@ This allows you to connect to the container, but it means each inner container h
 
 Deployed sandboxes only
 
-Docker-in-Docker does not work under `wrangler dev`. Docker needs a privileged container, and local development cannot start one.
+Docker-in-Docker does not work during local development (`cf dev` or `wrangler dev`). Docker needs a privileged container, and local development cannot start one.
 
 ## Use Docker in your sandbox
 
@@ -175,7 +175,7 @@ Docker-in-Docker in Cloudflare Containers has the following limitations:
 
   * **No iptables** \- Network isolation features that rely on iptables are not available
   * **Ephemeral storage** \- Built images and containers are lost when the sandbox sleeps. You must persist them manually.
-  * **No local development** \- Docker cannot start under `wrangler dev`
+  * **No local development** \- Docker cannot start during local development (`cf dev` or `wrangler dev`)
 
 
 

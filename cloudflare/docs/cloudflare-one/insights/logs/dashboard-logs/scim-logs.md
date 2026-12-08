@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/insights/logs/dashboard-logs/scim-logs/
 title: SCIM provisioning logs \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:08:51.934742+00:00
+fetched_at: 2026-12-08T12:58:23.149493+00:00
 ---
 
 # SCIM provisioning logs · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:08:51.934742+00:00
 
 # SCIM provisioning logs
 
-Last updated May 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/insights/logs/dashboard-logs/scim-logs/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewView SCIM logsLog fields
 
@@ -31,6 +31,16 @@ SCIM (System for Cross-domain Identity Management) activity logs allow administr
 ## View SCIM logs
 
 For an overview of SCIM events across all users, log in to the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/) and go to **Zero Trust** > **Insights** > **Logs** > **SCIM provisioning logs**. This page lists the inbound SCIM requests that your identity providers have sent to Cloudflare. You can select an individual request to view more details about the SCIM operation.
+
+To list SCIM requests with the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/), run `cf zero-trust access logs scim updates list` with the ID of the SCIM-enabled identity provider:
+    
+    
+    cf zero-trust access logs scim updates list \
+      --idp-id <IDP_ID> \
+      --since 2026-01-01T00:00:00Z \
+      --limit 25
+
+To filter the requests, add options such as `--status FAILURE`, `--resource-type USER`, `--request-method PATCH`, or `--resource-user-email user@example.com`. To find the identity provider ID, run `cf zero-trust identity-providers list`.
 
 To investigate how SCIM events impacted a specific user, go to their [User Registry identity](https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/users/). View their last seen identity and group memberships, and track how their identity has changed over time.
 

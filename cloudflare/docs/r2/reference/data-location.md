@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/r2/reference/data-location/
 title: Data location \u00b7 Cloudflare R2 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:48.503534+00:00
+fetched_at: 2026-12-08T12:58:02.688765+00:00
 ---
 
 # Data location · Cloudflare R2 docs
@@ -18,9 +18,9 @@ fetched_at: 2026-10-08T07:12:48.503534+00:00
 
 # Data location
 
-Last updated Aug 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/r2/reference/data-location/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewAutomatic (recommended)Location Hints Set hints via the Cloudflare dashboard Set hints via the S3 API Available hints Additional considerationsJurisdictional Restrictions Set jurisdiction via the Cloudflare dashboard Using jurisdictions from Workers Using jurisdictions with the S3 API Available jurisdictions Limitations Additional considerations
+OverviewAutomatic (recommended)Location Hints Set hints via the Cloudflare dashboard Set hints via CLI Set hints via the S3 API Available hints Additional considerationsJurisdictional Restrictions Set jurisdiction via the Cloudflare dashboard Set jurisdiction via CLI Use jurisdictions from Workers Using jurisdictions with the S3 API Available jurisdictions Limitations Additional considerations
 
 Learn how the location of data stored in R2 is determined and about the different available inputs that control the physical location where objects in your buckets are stored.
 
@@ -51,6 +51,24 @@ You can choose to automatically create your bucket in the closest available regi
 
 
 
+
+### Set hints via CLI
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Pass `--location-hint` to [`cf r2 buckets create`](https://developers.cloudflare.com/r2/reference/cli-commands/#cf-r2-buckets-create):
+    
+    
+    cf r2 buckets create --name <YOUR_BUCKET_NAME> --location-hint wnam
+
+Wrangler
+
+Pass `--location` to [`wrangler r2 bucket create`](https://developers.cloudflare.com/workers/wrangler/commands/r2/#r2-bucket-create):
+    
+    
+    npx wrangler r2 bucket create <YOUR_BUCKET_NAME> --location wnam
 
 ### Set hints via the S3 API
 
@@ -107,9 +125,54 @@ Use Jurisdictional Restrictions when you need to ensure data is stored and proce
 
 
 
-### Using jurisdictions from Workers
+### Set jurisdiction via CLI
 
-To access R2 buckets that belong to a jurisdiction from [Workers](https://developers.cloudflare.com/workers/), you will need to specify the jurisdiction as well as the bucket name as part of your [bindings](https://developers.cloudflare.com/r2/api/workers/workers-api-usage/#3-bind-your-bucket-to-a-worker) in your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/):
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Pass `--cf-r2-jurisdiction` to [`cf r2 buckets create`](https://developers.cloudflare.com/r2/reference/cli-commands/#cf-r2-buckets-create):
+    
+    
+    cf r2 buckets create --name <YOUR_BUCKET_NAME> --cf-r2-jurisdiction eu
+
+Wrangler
+
+Pass `--jurisdiction` to [`wrangler r2 bucket create`](https://developers.cloudflare.com/workers/wrangler/commands/r2/#r2-bucket-create):
+    
+    
+    npx wrangler r2 bucket create <YOUR_BUCKET_NAME> --jurisdiction eu
+
+### Use jurisdictions from Workers
+
+To access R2 buckets that belong to a jurisdiction from [Workers](https://developers.cloudflare.com/workers/), specify the jurisdiction as well as the bucket name in your [binding](https://developers.cloudflare.com/r2/api/workers/workers-api-usage/#3-bind-your-bucket-to-a-worker) configuration:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "my-worker",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	env: {
+      		MY_BUCKET: bindings.r2({
+      			name: "<YOUR_BUCKET_NAME>",
+      			jurisdiction: "<JURISDICTION>",
+      		}),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {

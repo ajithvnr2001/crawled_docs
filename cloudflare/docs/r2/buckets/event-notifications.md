@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/r2/buckets/event-notifications/
 title: Event notifications \u00b7 Cloudflare R2 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:44.343021+00:00
+fetched_at: 2026-12-08T12:58:03.918859+00:00
 ---
 
 # Event notifications · Cloudflare R2 docs
@@ -18,9 +18,9 @@ fetched_at: 2026-10-08T07:12:44.343021+00:00
 
 # Event notifications
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/r2/buckets/event-notifications/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewGet started with event notifications Prerequisites Enable event notifications via Dashboard Enable event notifications via WranglerEvent notification rulesEvent typesMessage format PropertiesNotes
+OverviewGet started with event notifications Prerequisites Enable event notifications via Dashboard Enable event notifications via CLIEvent notification rulesEvent typesMessage format PropertiesNotes
 
 Event notifications send messages to your [queue](https://developers.cloudflare.com/queues/) when data in your R2 bucket changes. You can consume these messages with a [consumer Worker](https://developers.cloudflare.com/queues/reference/how-queues-works/#create-a-consumer-worker) or [pull over HTTP](https://developers.cloudflare.com/queues/configuration/pull-consumers/) from outside of Cloudflare Workers.
 
@@ -52,30 +52,67 @@ Before getting started, you will need:
 
 
 
-### Enable event notifications via Wrangler
+### Enable event notifications via CLI
 
-#### Set up Wrangler
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
 
-To begin, install [`npm` ↗︎](https://docs.npmjs.com/getting-started). Then [install Wrangler, the Developer Platform CLI](https://developers.cloudflare.com/workers/wrangler/install-and-update/).
+Cloudflare CLI
 
-#### Enable event notifications on your R2 bucket
+  1. [Install the Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and log in to your Cloudflare account:
+         
+         cf auth login
 
-Log in to Wrangler with the [`wrangler login` command](https://developers.cloudflare.com/workers/wrangler/commands/general/#login). Then add an [event notification rule](https://developers.cloudflare.com/r2/buckets/event-notifications/#event-notification-rules) to your bucket by running the [`r2 bucket notification create` command](https://developers.cloudflare.com/workers/wrangler/commands/r2/#r2-bucket-notification-create).
-    
-    
-    npx wrangler r2 bucket notification create <BUCKET_NAME> --event-type <EVENT_TYPE> --queue <QUEUE_NAME>
+  2. Find your queue ID with `cf queues list`, then add [event notification rules](https://developers.cloudflare.com/r2/buckets/event-notifications/#event-notification-rules) with [`cf r2 buckets event-notifications create`](https://developers.cloudflare.com/r2/reference/cli-commands/#cf-r2-buckets-event-notifications-create). Specify trigger actions (such as `PutObject`, `CopyObject`, `CompleteMultipartUpload`, `DeleteObject`, or `LifecycleDeletion`) in `--rules`:
+         
+         cf r2 buckets event-notifications create <QUEUE_ID> \
+           --bucket-name <BUCKET_NAME> \
+           --rules '[{"actions":["PutObject","CopyObject","CompleteMultipartUpload"]}]'
 
-To add filtering based on `prefix` or `suffix` use the `--prefix` or `--suffix` flag, respectively.
+
+
+
+To filter by `prefix` or `suffix`, include those fields in each rule object (or pass a JSON file with `--rules @rules.json`):
     
     
     # Filter using prefix
-    $ npx wrangler r2 bucket notification create <BUCKET_NAME> --event-type <EVENT_TYPE> --queue <QUEUE_NAME> --prefix "<PREFIX_VALUE>"
+    cf r2 buckets event-notifications create <QUEUE_ID> \
+      --bucket-name <BUCKET_NAME> \
+      --rules '[{"actions":["PutObject","CopyObject","CompleteMultipartUpload"],"prefix":"<PREFIX_VALUE>"}]'
     
     # Filter using suffix
-    $ npx wrangler r2 bucket notification create <BUCKET_NAME> --event-type <EVENT_TYPE> --queue <QUEUE_NAME> --suffix "<SUFFIX_VALUE>"
+    cf r2 buckets event-notifications create <QUEUE_ID> \
+      --bucket-name <BUCKET_NAME> \
+      --rules '[{"actions":["PutObject","CopyObject","CompleteMultipartUpload"],"suffix":"<SUFFIX_VALUE>"}]'
     
-    # Filter using prefix and suffix. Both the conditions will be used for filtering
-    $ npx wrangler r2 bucket notification create <BUCKET_NAME> --event-type <EVENT_TYPE> --queue <QUEUE_NAME> --prefix "<PREFIX_VALUE>" --suffix "<SUFFIX_VALUE>"
+    # Filter using both prefix and suffix
+    cf r2 buckets event-notifications create <QUEUE_ID> \
+      --bucket-name <BUCKET_NAME> \
+      --rules '[{"actions":["PutObject","CopyObject","CompleteMultipartUpload"],"prefix":"<PREFIX_VALUE>","suffix":"<SUFFIX_VALUE>"}]'
+
+Wrangler
+
+  1. Install [`npm` ↗︎](https://docs.npmjs.com/getting-started) and [Wrangler, the Developer Platform CLI](https://developers.cloudflare.com/workers/wrangler/install-and-update/).
+
+  2. Log in to Wrangler with the [`wrangler login` command](https://developers.cloudflare.com/workers/wrangler/commands/general/#login).
+
+  3. Add an [event notification rule](https://developers.cloudflare.com/r2/buckets/event-notifications/#event-notification-rules) to your bucket by running the [`r2 bucket notification create` command](https://developers.cloudflare.com/workers/wrangler/commands/r2/#r2-bucket-notification-create):
+         
+         npx wrangler r2 bucket notification create <BUCKET_NAME> --event-type <EVENT_TYPE> --queue <QUEUE_NAME>
+
+
+
+
+To add filtering based on `prefix` or `suffix`, use the `--prefix` or `--suffix` flag, respectively:
+    
+    
+    # Filter using prefix
+    npx wrangler r2 bucket notification create <BUCKET_NAME> --event-type <EVENT_TYPE> --queue <QUEUE_NAME> --prefix "<PREFIX_VALUE>"
+    
+    # Filter using suffix
+    npx wrangler r2 bucket notification create <BUCKET_NAME> --event-type <EVENT_TYPE> --queue <QUEUE_NAME> --suffix "<SUFFIX_VALUE>"
+    
+    # Filter using prefix and suffix. Both conditions will be used for filtering
+    npx wrangler r2 bucket notification create <BUCKET_NAME> --event-type <EVENT_TYPE> --queue <QUEUE_NAME> --prefix "<PREFIX_VALUE>" --suffix "<SUFFIX_VALUE>"
 
 For a more complete step-by-step example, refer to the [Log and store upload events in R2 with event notifications](https://developers.cloudflare.com/r2/tutorials/upload-logs-event-notifications/) example.
 

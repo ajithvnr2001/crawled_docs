@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cf/projects/
 title: Develop, build, and deploy \u00b7 Cloudflare CLI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T11:11:07.528355+00:00
+fetched_at: 2026-12-08T12:57:48.515890+00:00
 ---
 
 # Develop, build, and deploy · Cloudflare CLI docs
@@ -17,7 +17,7 @@ fetched_at: 2026-12-07T11:11:07.528355+00:00
 
 # Develop, build, and deploy
 
-Last updated Dec 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow cf runs your projectAutomatic configurationStart development Local variables and secretsBuildDeploy Deploy a static assets directoryModesDeploy a prebuilt buildUpload a versionDeploy triggersDeploy a previewProfile Worker startupGenerate typesLocal resource dataWhich configuration each command readsTroubleshooting No dev server is installed Dependencies are not installed Arguments are rejected A framework rejects --mode A prebuilt deploy rejects the mode Build Output is missing Preview output reaches a production deploy The preview name cannot be determined A local command has no local equivalent
 
@@ -81,9 +81,7 @@ In a terminal, `cf` shows the planned changes and asks before it applies them. W
 
 Wrangler projects
 
-Automatic configuration does not read Wrangler configuration files. In a project that has `wrangler.jsonc`, `wrangler.json`, or `wrangler.toml` but no `cloudflare.config.ts`, do not run `cf init .`, `cf dev`, `cf build`, `cf deploy`, or another command that builds.
-
-In a framework or static-assets project, `cf` writes a new `cloudflare.config.ts` that ignores the Wrangler configuration, including its entrypoint and bindings. In a Worker project without a detected framework, the command fails with an error such as `cloudflare.config.ts is required when --experimental-new-config is enabled.` Convert the project with `cf migrate` first. Refer to [Migrate a Wrangler project](https://developers.cloudflare.com/cf/wrangler/migrate/).
+In a project that has `wrangler.jsonc`, `wrangler.json`, or `wrangler.toml` without `cloudflare.config.ts`, `cf init .`, `cf dev`, `cf build`, `cf deploy`, and the other build commands do not fall back to framework setup. In a terminal with a single Wrangler configuration file, `cf` asks whether to run `cf migrate` first. If you decline, if multiple Wrangler configuration files exist, or in CI and other non-interactive runs, `cf` stops without modifying any files. Refer to [Migrate a Wrangler project](https://developers.cloudflare.com/cf/wrangler/migrate/).
 
 ## Start development
 
@@ -142,8 +140,10 @@ Option | Purpose
 `--worker <NAME>` | Selects a Worker from Build Output instead of the default Worker  
 `--prebuilt` | Deploys existing Build Output without building  
 `--no-provision` | Fails on bindings without resource identifiers instead of creating resources  
-`--force` | Uploads in CI even when the remote Worker has changes that conflict with the local Build Output  
+`--force` | Replaces an active Worker traffic split without prompting and allows upload in CI despite conflicting remote Worker changes  
   
+When the Worker has an active traffic split, `cf deploy` asks for confirmation before replacing the split with a 100% rollout. Pass `--force` to skip the prompt; declining keeps the existing split and exits with a non-zero status.
+
 `--dry-run` sends no API requests and needs no credentials, so you can validate a project before you sign in. In a project without `cloudflare.config.ts`, it still runs automatic configuration first, which can install packages and change files.
     
     
@@ -158,6 +158,8 @@ To deploy a directory of files that another tool already built, such as a static
     cf deploy ./dist
 
 `cf` skips the build and deploys the files as an assets-only Worker. When the project has a `cloudflare.config.ts`, `cf` uses its Worker settings, such as the name. Otherwise, it names the Worker after the `name` in `package.json`, or after the project directory. `cf previews deploy` and `cf workers versions create` accept a directory in the same way.
+
+When the directory has no `.assetsignore` file, `cf` applies default ignore rules to skip project files such as `/functions`, `/_worker.js`, `/_routes.json`, `/package.json`, and `/tsconfig.json`, and prints the rules and count of skipped paths. Add your own `.assetsignore` (even an empty file) to replace the defaults, or set `DEBUG=1` to see individual skipped paths.
 
 Use this form only for projects without server-side code. When `cloudflare.config.ts` configures a Worker entrypoint or Containers, the command fails. Run it without the directory so that `cf` builds the project. You cannot combine a directory with `--prebuilt` or `--worker`.
 
@@ -396,7 +398,7 @@ Add `--local` to a supported command to run it against a local simulation instea
   * `cf kv keys bulk-get`, `cf kv keys bulk-put`, and `cf kv keys bulk-delete`
   * `cf d1 raw`
   * `cf d1 migrations list` and `cf d1 migrations apply`
-  * `cf r2 objects get`, `cf r2 objects put`, `cf r2 objects list`, and `cf r2 objects bulk-delete`
+  * `cf r2 objects get`, `cf r2 objects put`, `cf r2 objects list`, `cf r2 objects delete`, and `cf r2 objects bulk-delete`
   * `cf flagship apps flags list`, `get`, `create`, `update`, `patch`, `delete`, and `evaluate`
   * `cf flagship apps evaluate get`
   * `cf d1 list`, `cf kv namespaces list`, `cf flagship apps list`, and `cf r2 buckets list`

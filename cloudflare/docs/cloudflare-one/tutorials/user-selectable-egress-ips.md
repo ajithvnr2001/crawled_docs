@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/tutorials/user-selectable-egress-ips/
 title: Use virtual networks to change user egress IPs \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:36.014760+00:00
+fetched_at: 2026-12-08T12:58:06.534489+00:00
 ---
 
 # Use virtual networks to change user egress IPs · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-05T10:23:36.014760+00:00
 
 # Use virtual networks to change user egress IPs
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you beginCreate a virtual network for each egress routeAssign each virtual network to each tunnelCreate virtual network egress policiesTest virtual network egress
 
@@ -185,6 +185,30 @@ Virtual Network | is | _vnet-AMER_
 
 
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+  1. Add a Gateway egress policy that matches the corresponding virtual network with [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create). For example:
+         
+         cf zero-trust gateway rules create \
+           --name "Egress AMER vnet" \
+           --description "Egress via North America by connecting to vnet-AMER" \
+           --precedence 0 \
+           --enabled true \
+           --action egress \
+           --filters egress \
+           --traffic 'net.vnet_id == "<VNET_AMER_UUID>"' \
+           --rule-settings-egress-ipv4 <DEDICATED_IPV4_ADDRESS> \
+           --rule-settings-egress-ipv4-fallback <SECONDARY_DEDICATED_IPV4_ADDRESS> \
+           --rule-settings-egress-ipv6 <DEDICATED_IPV6_ADDRESS>
+
+     * `--traffic`: The _Virtual Network_ selector. Enclose the virtual network ID in double quotes.
+     * `--rule-settings-egress-ipv4-fallback`: Required when you set an IPv4 address. Use `0.0.0.0` to fall back to Cloudflare's shared egress IPs.
+     * `--enabled true`: Turns on the policy. `cf` creates policies turned off unless you pass this flag.
+  2. Repeat step 1 to create an egress policy for each virtual network you created.
+
+
+
+
   1. Add a Gateway egress policy that matches the corresponding virtual network. For example:
 
 Required API token permissions
@@ -205,7 +229,7 @@ Create a Zero Trust Gateway rulebash
     		],
     		"name": "Egress AMER vnet",
     		"precedence": 0,
-    		"traffic": "net.vnet_id == <VNET_AMER_UUID>",
+    		"traffic": "net.vnet_id == \"<VNET_AMER_UUID>\"",
     		"rule_settings": {
     				"egress": {
     						"ipv4": "<DEDICATED_IPV4_ADDRESS>",

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/client-version-assignments/
 title: Client version assignments \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:09:58.263455+00:00
+fetched_at: 2026-12-08T12:58:20.332539+00:00
 ---
 
 # Client version assignments · Cloudflare One docs
@@ -22,7 +22,7 @@ Team and resources[Devices](https://developers.cloudflare.com/cloudflare-one/tea
 
 # Client version assignments
 
-Last updated Sep 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/client-version-assignments/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow it worksSet up a deployment groupWhen a device evaluates an assignmentVerify a device received the assignmentOverride an assignment with MDMLimitationsAntivirus and endpoint security configurationTroubleshoot a failed update
 
@@ -79,6 +79,31 @@ When a device is targeted by a deployment group, the client suppresses the local
   8. Select **Save**.
 
 
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+  1. List the client versions available for each operating system with [`cf zero-trust devices client-versions list`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cli-commands/#cf-zero-trust-devices-client-versions-list):
+         
+         cf zero-trust devices client-versions list --target-environment windows --release-track ga
+         cf zero-trust devices client-versions list --target-environment macos --release-track ga
+
+Set `--release-track` to `ga` or `beta`. Note the `version` that you want to deploy on each platform.
+
+  2. Find the IDs of the device profiles whose devices should receive this assignment. `cf` does not yet support listing device profiles. You can find the profile ID of enrolled devices in the `policy` field of `cf zero-trust devices registrations list --include policy`.
+
+  3. Create the deployment group with [`cf zero-trust devices deployment-groups create`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cli-commands/#cf-zero-trust-devices-deployment-groups-create):
+         
+         cf zero-trust devices deployment-groups create \
+           --name "Engineering Ring 0" \
+           --version-config '[{"target_environment":"windows","version":"<WINDOWS_VERSION>"},{"target_environment":"macos","version":"<MACOS_VERSION>"}]' \
+           --policy-ids <POLICY_UUID_1> <POLICY_UUID_2>
+
+     * `--version-config`: One entry per platform, with a `target_environment` (`windows` or `macos`) and a `version` from step 1. Version numbers can differ between platforms.
+     * `--policy-ids`: A space-separated list of device profile IDs. Each device profile can belong to only one deployment group at a time.
+
+
+
+To change the target versions or device profiles later, run `cf zero-trust devices deployment-groups update <GROUP_ID>`. `--version-config` and `--policy-ids` replace the whole list, so include the entries that you want to keep.
 
 Send a `POST` request to the [Deployment Groups API](https://developers.cloudflare.com/api/resources/zero_trust/subresources/devices/subresources/deployment_groups/methods/create/):
 

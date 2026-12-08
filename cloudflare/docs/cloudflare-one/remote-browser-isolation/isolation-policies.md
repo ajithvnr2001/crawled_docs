@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/remote-browser-isolation/isolation-policies/
 title: Isolation policies \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-05T09:11:11.908251+00:00
+fetched_at: 2026-12-08T12:58:11.181117+00:00
 ---
 
 # Isolation policies · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-05T09:11:11.908251+00:00
 
 # Isolation policies
 
-Last updated Nov 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewIsolateDo Not IsolatePolicy settings Copy (from remote to client) Paste (from client to remote) File downloads File uploads Keyboard PrintingCustom block dialog Common policies Isolate all security threats Isolate high risk content Isolate news and media Isolate uncategorized content Isolate ChatGPT
 
@@ -62,6 +62,17 @@ Host | In | `example.com` | Do Not Isolate
 
 When you isolate a website, you can also restrict what users do on that site. The following optional settings appear in the Gateway HTTP policy builder when you select the _Isolate_ action. Configure these settings to [prevent data loss ↗︎](https://blog.cloudflare.com/data-protection-browser/) when users interact with untrusted websites in the remote browser — for example, to stop a user from copying confidential data out of an isolated internal application.
 
+To configure these settings with the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/), pass `--rule-settings-biso-admin-controls-version v2` and the following flags to [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create) or `rules update`. If you omit a flag, the setting uses its default.
+
+Setting | Flag | Values  
+---|---|---  
+Copy | `--rule-settings-biso-admin-controls-copy` | `enabled` (_Allow_), `remote_only` (_Allow only within isolated browser_), `disabled` (_Do not allow_)  
+Paste | `--rule-settings-biso-admin-controls-paste` | `enabled`, `remote_only`, `disabled`  
+File downloads | `--rule-settings-biso-admin-controls-download` | `enabled`, `remote_only` (_View in remote browser_), `disabled`  
+File uploads | `--rule-settings-biso-admin-controls-upload` | `enabled`, `disabled`  
+Keyboard | `--rule-settings-biso-admin-controls-keyboard` | `enabled`, `enable_read_only_actions` (_Allow read-only actions_), `disabled`  
+Printing | `--rule-settings-biso-admin-controls-printing` | `enabled`, `disabled`  
+  
 ### Copy (from remote to client)
     
     
@@ -187,6 +198,25 @@ Selector | Operator | Value | Action
 ---|---|---|---  
 Security Categories | in | _All security risks_ | Isolate  
   
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+Create the policy with [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create). `cf` creates policies turned off unless you pass `--enabled true`:
+    
+    
+    cf zero-trust gateway rules create \
+      --name "Isolate all security threats" \
+      --description "Isolate security threats such as malware and phishing" \
+      --enabled true \
+      --action isolate \
+      --filters http \
+      --traffic 'any(http.request.uri.security_category[*] in {68 178 80 83 176 175 117 131 134 151 153})'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -213,7 +243,22 @@ Isolate high risk content categories such as newly registered domains.
 Selector | Operator | Value | Action  
 ---|---|---|---  
 Content Categories | in | _Security Risks_ | Isolate  
-  
+      
+    
+    cf zero-trust gateway rules create \
+      --name "Isolate high risk content" \
+      --description "Isolate high risk content categories such as newly registered domains" \
+      --enabled true \
+      --action isolate \
+      --filters http \
+      --traffic 'any(http.request.uri.content_category[*] in {32 169 177 128})'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -240,7 +285,22 @@ Isolate news and media sites, which are targets for malvertising attacks.
 Selector | Operator | Value | Action  
 ---|---|---|---  
 Content Categories | in | _News and Media_ | Isolate  
-  
+      
+    
+    cf zero-trust gateway rules create \
+      --name "Isolate news and media" \
+      --description "Isolate news and media sites, which are targets for malvertising attacks" \
+      --enabled true \
+      --action isolate \
+      --filters http \
+      --traffic 'any(http.request.uri.content_category[*] in {122})'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -267,7 +327,22 @@ Isolate content that has not been categorized by [Cloudflare Radar](https://deve
 Selector | Operator | Value | Action  
 ---|---|---|---  
 Content Categories | not in | _All content categories_ | Isolate  
-  
+      
+    
+    cf zero-trust gateway rules create \
+      --name "Isolate uncategorized content" \
+      --description "Isolate content not categorized by Cloudflare Radar" \
+      --enabled true \
+      --action isolate \
+      --filters http \
+      --traffic 'not(any(http.request.uri.content_category[*] in {2 67 125 133 3 75 183 89 182 6 90 91 144 150 7 70 74 76 79 92 96 100 106 107 116 120 121 122 127 139 156 164 99 9 101 137 10 103 146 11 12 77 98 108 110 111 118 126 129 172 168 113 33 179 166 15 115 119 124 141 161 17 85 87 102 157 135 138 180 162 140 142 32 169 177 128 22 73 82 88 148 23 24 181 71 72 173 78 84 86 94 97 104 105 114 174 93 130 132 136 147 149 154 158 152 26 69 184 81 95 109 123 145 155 159 160 163 165 167}))'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -296,6 +371,27 @@ Selector | Operator | Value | Action
 Application | in | _ChatGPT_ | Isolate  
   
 In **Configure policy settings** , you can customize restrictions for ChatGPT. For example, to prevent your users from inputting sensitive information, you can select **Disable copy / paste** and **Disable file uploads**.
+    
+    
+    cf zero-trust gateway rules create \
+      --name "Isolate ChatGPT" \
+      --description "Isolate the use of ChatGPT" \
+      --enabled true \
+      --action isolate \
+      --filters http \
+      --traffic 'any(app.ids[*] in {1199})' \
+      --rule-settings-biso-admin-controls-version v2 \
+      --rule-settings-biso-admin-controls-copy disabled \
+      --rule-settings-biso-admin-controls-paste disabled \
+      --rule-settings-biso-admin-controls-upload disabled
+
+The `--rule-settings-biso-admin-controls-*` flags set the policy settings. This example prevents users from copying, pasting, and uploading files.
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
 
 Create a Zero Trust Gateway rulebash
     

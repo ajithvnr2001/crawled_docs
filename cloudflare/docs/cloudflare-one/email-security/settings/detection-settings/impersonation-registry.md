@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/email-security/settings/detection-settings/impersonation-registry/
 title: Impersonation registry \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:08:37.371152+00:00
+fetched_at: 2026-12-08T12:58:12.122891+00:00
 ---
 
 # Impersonation registry · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:08:37.371152+00:00
 
 # Impersonation registry
 
-Last updated Sep 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/email-security/settings/detection-settings/impersonation-registry/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview CSV uploadsEdit usersRemove users
 
@@ -53,6 +53,27 @@ To add a user to the impersonation registry:
   6. Select **Save**.
 
 
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Cloud Email Security: Write** permission.
+
+  1. Add the user with [`cf email-security impersonation-registry create`](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/#cf-email-security-impersonation-registry-create):
+         
+         cf email-security impersonation-registry create \
+           --name "Jane Doe" \
+           --email "jane.doe@example.com" \
+           --is-email-regex false \
+           --comments "CFO"
+
+     * `--name`: The user's **Display name**.
+     * `--email`: The user's email address, or a regular expression if `--is-email-regex` is `true`.
+     * `--is-email-regex`: Set to `true` if `--email` is a Java regular expression. Required.
+     * `--comments`: (Optional) A note about the entry.
+  2. Note the `id` in the output. You need it to edit or remove the user.
+
+
+
+
+`cf` adds users manually, like **Manual input** in the dashboard. To register users or groups from an integrated directory, use the dashboard.
 
 ### CSV uploads
 
@@ -89,6 +110,21 @@ To edit users from other integrations:
 
 
 
+  1. Find the ID of the user:
+         
+         cf email-security impersonation-registry list --search "<NAME_OR_EMAIL>"
+
+  2. Update the user with [`cf email-security impersonation-registry edit`](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/#cf-email-security-impersonation-registry-edit). Pass only the options you want to change:
+         
+         cf email-security impersonation-registry edit <ENTRY_ID> \
+           --name "Jane Q. Doe" \
+           --email "jane.q.doe@example.com"
+
+
+
+
+You can only edit users that belong to the Email security directory. `cf` does not support secondary email addresses. To add a secondary email, use the dashboard.
+
 ## Remove users
 
 Note
@@ -120,6 +156,13 @@ To remove multiple users at once from the impersonation registry:
   3. Read the pop-up message, then select **Remove users**.
 
 
+
+To remove a user, run [`cf email-security impersonation-registry delete`](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/#cf-email-security-impersonation-registry-delete):
+    
+    
+    cf email-security impersonation-registry delete <ENTRY_ID>
+
+You can only remove users that belong to the Email security directory. To find an entry ID, run `cf email-security impersonation-registry list --search "<NAME_OR_EMAIL>"`.
 
 [PreviousManage Email security directories](https://developers.cloudflare.com/cloudflare-one/email-security/settings/domains-and-directories/directories/manage-es-directories/)[NextAuto-move events](https://developers.cloudflare.com/cloudflare-one/email-security/settings/detection-settings/auto-moves/)
 

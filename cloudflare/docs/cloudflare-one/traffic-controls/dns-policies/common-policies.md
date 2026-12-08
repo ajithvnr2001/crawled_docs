@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/dns-policies/common-policies/
 title: Common DNS policies \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:46:32.252648+00:00
+fetched_at: 2026-12-08T12:58:10.496632+00:00
 ---
 
 # Common DNS policies · Cloudflare One docs
@@ -22,11 +22,11 @@ fetched_at: 2026-10-13T08:46:32.252648+00:00
 
 # Common policies
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAllow corporate domainsBlock security threatsBlock content categoriesBlock a dynamic list of categoriesBlock unauthorized applicationsBlock banned countriesBlock top-level domainsBlock phishing attacksBlock online trackingBlock malicious IPsTurn on CIPA filterHide explicit search resultsCheck user identityRestrict access to specific groups 1\. Allow a group 2\. Block all other usersControl IP version Force IPv4 Force IPv6
 
-The following Cloudflare Gateway DNS policies are commonly used to secure DNS traffic. Each example includes both dashboard and API instructions that you can adapt for your organization.
+The following Cloudflare Gateway DNS policies are commonly used to secure DNS traffic. Each example includes dashboard, Cloudflare CLI (`cf`), and API instructions that you can adapt for your organization.
 
 For a baseline set of recommended policies, refer to [Secure your Internet traffic and SaaS apps](https://developers.cloudflare.com/learning-paths/secure-internet-traffic/build-dns-policies/recommended-dns-policies/).
 
@@ -40,6 +40,28 @@ Selector | Operator | Value | Action | Precedence
 ---|---|---|---|---  
 Domain | in list | _Allowed domains_ | Allow | 1  
   
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+Create the policy with [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create). `cf` creates policies turned off unless you pass `--enabled true`:
+    
+    
+    cf zero-trust gateway rules create \
+      --name "Allow corporate domains" \
+      --description "Allow any internal corporate domains added to a list" \
+      --precedence 0 \
+      --enabled true \
+      --action allow \
+      --filters dns \
+      --traffic 'any(dns.domains[*] in $<LIST_UUID>)'
+
+To get the IDs of your lists, run `cf zero-trust gateway lists list`.
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -69,6 +91,24 @@ Selector | Operator | Value | Action
 ---|---|---|---  
 Security Categories | in | _All security risks_ | Block  
   
+Create the policy with [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create):
+    
+    
+    cf zero-trust gateway rules create \
+      --name "All-DNS-SecurityCategories-Blocklist" \
+      --description "Block security categories based on Cloudflare's threat intelligence" \
+      --precedence 20 \
+      --enabled true \
+      --action block \
+      --filters dns \
+      --traffic 'any(dns.security_category[*] in {68 178 80 83 176 175 117 131 134 151 153})'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -108,6 +148,24 @@ Selector | Operator | Value | Action
 ---|---|---|---  
 Content Categories | in | _Questionable Content_ , _Security Risks_ , _Miscellaneous_ | Block  
   
+Create the policy with [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create):
+    
+    
+    cf zero-trust gateway rules create \
+      --name "All-DNS-ContentCategories-Blocklist" \
+      --description "Block common content categories that may pose a risk" \
+      --precedence 30 \
+      --enabled true \
+      --action block \
+      --filters dns \
+      --traffic 'any(dns.content_category[*] in {17 85 87 102 157 135 138 180 162 32 169 177 128 15 115 119 124 141 161})'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -153,7 +211,22 @@ With the [Request Context Categories](https://developers.cloudflare.com/cloudfla
 Selector | Operator | Value | Action  
 ---|---|---|---  
 Request Context Category | is | _Present_ | Block  
-  
+      
+    
+    cf zero-trust gateway rules create \
+      --name "All-DNS-Bock-Category-Matches-In-Request" \
+      --description "Block all category matches in the request EDNS context" \
+      --enabled true \
+      --action block \
+      --filters dns \
+      --traffic 'dns.categories_in_request_context_matches'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -196,6 +269,24 @@ Selector | Operator | Value | Action
 ---|---|---|---  
 Application | in | _Artificial Intelligence_ | Block  
   
+Create the policy with [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create):
+    
+    
+    cf zero-trust gateway rules create \
+      --name "All-DNS-Application-Blocklist" \
+      --description "Block access to unauthorized AI applications" \
+      --precedence 40 \
+      --enabled true \
+      --action block \
+      --filters dns \
+      --traffic 'any(app.type.ids[*] in {25})'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -234,7 +325,22 @@ You can implement policies to block websites hosted in countries categorized as 
 Selector | Operator | Value | Action  
 ---|---|---|---  
 Resolved Country IP Geolocation | in | _Afghanistan_ , _Belarus_ , _Congo (Kinshasa)_ , _Cuba_ , _Iran_ , _Iraq_ , _Korea, North_ , _Myanmar_ , _Russian Federation_ , _Sudan_ , _Syria_ , _Ukraine_ , _Zimbabwe_ | Block  
-  
+      
+    
+    cf zero-trust gateway rules create \
+      --name "Block banned countries" \
+      --description "Block access to banned countries" \
+      --enabled true \
+      --action block \
+      --filters dns \
+      --traffic 'any(dns.dst.geo.country[*] in {"AF" "BY" "CD" "CU" "IR" "IQ" "KP" "MM" "RU" "SD" "SY" "UA" "ZW"})'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -262,7 +368,22 @@ Selector | Operator | Value | Logic | Action
 Domain | matches regex | `[.](cn|ru)$` | Or | Block  
 Domain | matches regex | `[.](rest|hair|top|live|cfd|boats|beauty|mom|skin|okinawa)$` | Or |   
 Domain | matches regex | `[.](zip|mobi)$` |  |   
-  
+      
+    
+    cf zero-trust gateway rules create \
+      --name "Block top-level domains" \
+      --description "Block top-level domains that are frequently used for malicious practices" \
+      --enabled true \
+      --action block \
+      --filters dns \
+      --traffic 'any(dns.domains[*] matches "[.](cn|ru)$") or any(dns.domains[*] matches "[.](rest|hair|top|live|cfd|boats|beauty|mom|skin|okinawa)$") or any(dns.domains[*] matches "[.](zip|mobi)$")'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -288,8 +409,25 @@ To protect against [sophisticated phishing attacks ↗︎](https://blog.cloudfla
 Selector | Operator | Value | Logic | Action  
 ---|---|---|---|---  
 Domain | not in list | _Corporate Domains_ | And | Block  
-Domain | matches regex | `.*okta.*|.*cloudflare.*|.*mfa.*|.sso.*` |  |   
-  
+Domain | matches regex | `.*okta.*|.*cloudflare.*|.*mfa.*|.*sso.*` |  |   
+      
+    
+    cf zero-trust gateway rules create \
+      --name "Block phishing attacks" \
+      --description "Block attempts to phish specific domains targeting your organization" \
+      --enabled true \
+      --action block \
+      --filters dns \
+      --traffic 'not(any(dns.domains[*] in $<LIST_UUID>)) and any(dns.domains[*] matches ".*okta.*|.*cloudflare.*|.*mfa.*|.*sso.*")'
+
+To get the IDs of your lists, run `cf zero-trust gateway lists list`.
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -304,7 +442,7 @@ Create a Zero Trust Gateway rulebash
     		"filters": [
     				"dns"
     		],
-    		"traffic": "not(any(dns.domains[*] in $<LIST_UUID>)) and any(dns.domains[*] matches \".*okta.*\\|.*cloudflare.*\\|.*mfa.*\\|.sso.*\")",
+    		"traffic": "not(any(dns.domains[*] in $<LIST_UUID>)) and any(dns.domains[*] matches \".*okta.*|.*cloudflare.*|.*mfa.*|.*sso.*\")",
     		"identity": ""
     	}'
 
@@ -317,7 +455,24 @@ To safeguard user privacy, some organizations will block tracking domains such a
 Selector | Operator | Value | Action  
 ---|---|---|---  
 Domain | in list | _Top tracking domains_ | Block  
-  
+      
+    
+    cf zero-trust gateway rules create \
+      --name "Block online tracking" \
+      --description "Block domains used for tracking at an OS level" \
+      --enabled true \
+      --action block \
+      --filters dns \
+      --traffic 'any(dns.domains[*] in $<LIST_UUID>)'
+
+To get the IDs of your lists, run `cf zero-trust gateway lists list`.
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -345,7 +500,24 @@ Block specific IP addresses that are known to be malicious or pose a threat to y
 Selector | Operator | Value | Action  
 ---|---|---|---  
 Resolved IP | in list | _DShield_ | Block  
-  
+      
+    
+    cf zero-trust gateway rules create \
+      --name "Block malicious IPs" \
+      --description "Block specific IP addresses that are known to be malicious or pose a threat to your organization" \
+      --enabled true \
+      --action block \
+      --filters dns \
+      --traffic 'any(dns.resolved_ips[*] in $<LIST_UUID>)'
+
+To get the IDs of your lists, run `cf zero-trust gateway lists list`.
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -373,7 +545,22 @@ The CIPA (Children's Internet Protection Act) Filter is a collection of subcateg
 Selector | Operator | Value | Action  
 ---|---|---|---  
 Content Categories | in | _CIPA Filter_ | Block  
-  
+      
+    
+    cf zero-trust gateway rules create \
+      --name "Turn on CIPA filter" \
+      --description "Block access to unwanted or harmful online content for children" \
+      --enabled true \
+      --action block \
+      --filters dns \
+      --traffic 'any(dns.content_category[*] in {182})'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -399,7 +586,22 @@ SafeSearch is a feature of search engines that helps you filter explicit or offe
 Selector | Operator | Value | Action  
 ---|---|---|---  
 Content Categories | in | _Search Engines_ | Safe Search  
-  
+      
+    
+    cf zero-trust gateway rules create \
+      --name "Hide explicit search results" \
+      --description "Force SafeSearch on search engines to filter explicit or offensive content" \
+      --enabled true \
+      --action safesearch \
+      --filters dns \
+      --traffic 'any(dns.content_category[*] in {145})'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -426,7 +628,23 @@ Selector | Operator | Value | Logic | Action
 ---|---|---|---|---  
 Application | in | _Salesforce_ | And | Block  
 User Group Names | in | `Contractors` |  |   
-  
+      
+    
+    cf zero-trust gateway rules create \
+      --name "Check user identity" \
+      --description "Filter traffic based on a user identity group name" \
+      --enabled true \
+      --action block \
+      --filters dns \
+      --traffic 'any(app.ids[*] in {606})' \
+      --identity 'any(identity.groups.name[*] in {"Contractors"})'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -457,7 +675,24 @@ Selector | Operator | Value | Logic | Action
 ---|---|---|---|---  
 Content Categories | in | _Social Networks_ | And | Allow  
 User Group Names | in | `Marketing` |  |   
-  
+      
+    
+    cf zero-trust gateway rules create \
+      --name "Allow social media for Marketing" \
+      --description "Allow access to social media sites for users in the Marketing group" \
+      --precedence 1 \
+      --enabled true \
+      --action allow \
+      --filters dns \
+      --traffic 'any(dns.content_category[*] in {149})' \
+      --identity 'any(identity.groups.name[*] in {"Marketing"})'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -482,7 +717,23 @@ Create a Zero Trust Gateway rulebash
 Selector | Operator | Value | Action  
 ---|---|---|---  
 Content Categories | in | _Social Networks_ | Block  
-  
+      
+    
+    cf zero-trust gateway rules create \
+      --name "Block social media" \
+      --description "Block social media for all other users" \
+      --precedence 2 \
+      --enabled true \
+      --action block \
+      --filters dns \
+      --traffic 'any(dns.content_category[*] in {149})'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -519,7 +770,22 @@ Force users to connect with IPv4 by blocking `AAAA` (IPv6) record resolution.
 Selector | Operator | Value | Action  
 ---|---|---|---  
 Query Record Type | is | _AAAA_ | Block  
-  
+      
+    
+    cf zero-trust gateway rules create \
+      --name "Force IPv4" \
+      --description "Force users to connect with IPv4 by blocking IPv6 resolution" \
+      --enabled true \
+      --action block \
+      --filters dns \
+      --traffic 'dns.query_rtype == "AAAA"'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     
@@ -545,7 +811,22 @@ Force users to connect with IPv6 by blocking `A` (IPv4) record resolution.
 Selector | Operator | Value | Action  
 ---|---|---|---  
 Query Record Type | is | _A_ | Block  
-  
+      
+    
+    cf zero-trust gateway rules create \
+      --name "Force IPv6" \
+      --description "Force users to connect with IPv6 by blocking IPv4 resolution" \
+      --enabled true \
+      --action block \
+      --filters dns \
+      --traffic 'dns.query_rtype == "A"'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     

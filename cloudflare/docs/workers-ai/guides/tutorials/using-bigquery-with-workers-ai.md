@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-ai/guides/tutorials/using-bigquery-with-workers-ai/
 title: Using BigQuery with Workers AI \u00b7 Cloudflare Workers AI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-20T09:50:38.409515+00:00
+fetched_at: 2026-12-08T12:57:56.272720+00:00
 ---
 
 # Using BigQuery with Workers AI · Cloudflare Workers AI docs
@@ -22,7 +22,7 @@ Guides
 
 # Using BigQuery with Workers AI
 
-Last updated Nov 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Set up your Cloudflare Worker2\. Import GCP Service key into the Worker as Secrets3\. Install library to handle JWT operations4\. Generate JSON web token5\. Make authenticated requests to Google BigQuery6\. Format results from the query7\. Feed data into Workers AIFinal resultConclusionNext Steps
 
@@ -54,6 +54,19 @@ After following the steps to create a Worker, you should have the following code
     		return new Response("Hello World!");
     	},
     };
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+If the Worker project has been created with `cf init`, run `cf dev` to start the local development server:
+    
+    
+    cf dev
+
+Open a browser tab at `http://localhost:5173/` to see your Worker running.
+
+Wrangler
 
 If the Worker project has successfully been created, you should also be able to run `npx wrangler dev` in a console to run the Worker locally:
     
@@ -94,6 +107,31 @@ For this tutorial, you will only need the values of the following fields: `clien
 
 Instead of storing this information in plain text in the Worker, you will use [Secrets](https://developers.cloudflare.com/workers/configuration/secrets/) to make sure its unencrypted content is only accessible via the Worker itself.
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Declare the four secrets in `worker.env` in `cloudflare.config.ts` so `cf dev` exposes them on `env`:
+
+cloudflare.config.tsts
+    
+    
+    export default defineConfig({
+    	worker: {
+    		// ... existing worker configuration
+    		env: {
+    			BQ_CLIENT_EMAIL: bindings.secret(),
+    			BQ_PRIVATE_KEY: bindings.secret(),
+    			BQ_PRIVATE_KEY_ID: bindings.secret(),
+    			BQ_PROJECT_ID: bindings.secret(),
+    		},
+    	},
+    });
+
+Create a `.dev.vars` file in the project root with the four values from your GCP JSON key file. `cf dev` loads `.dev.vars` automatically during local development, and you can pass the same file to `cf deploy --secrets-file .dev.vars` when deploying.
+
+Wrangler
+
 Import those three values from the JSON file into Secrets, starting with the field from the JSON key file called `client_email`, which we will now call `BQ_CLIENT_EMAIL` (you can use another variable name):
     
     
@@ -125,11 +163,13 @@ At this point, you have successfully imported three fields from the JSON key fil
 
 [Secrets](https://developers.cloudflare.com/workers/configuration/secrets/) are only made available to Workers once they are deployed. To make them available during development, [create a `.dev.vars`](https://developers.cloudflare.com/workers/configuration/secrets/#local-development-with-secrets) file to locally store these credentials and reference them as environment variables.
 
-Your `dev.vars` file should look like the following:
+Your `.dev.vars` file should look like the following:
+
+.dev.varstxt
     
     
     BQ_CLIENT_EMAIL="<your_service_account_id>@<your_project_id>.iam.gserviceaccount.com"
-    BQ_CLIENT_KEY="-----BEGIN PRIVATE KEY-----<content_of_your_private_key>-----END PRIVATE KEY-----\n"
+    BQ_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----<content_of_your_private_key>-----END PRIVATE KEY-----\n"
     BQ_PRIVATE_KEY_ID="<your_private_key_id>"
     BQ_PROJECT_ID="<your_project_id>"
 
@@ -147,6 +187,14 @@ Check the secrets are loaded correctly in `src/index.js` by logging their values
     		return new Response("Hello World!");
     	},
     };
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Restart the local server with `cf dev` and open `http://localhost:5173/` in your browser. The secret values print in your terminal while the browser displays `Hello World!`.
+
+Wrangler
 
 Restart the Worker and run `npx wrangler dev`. You should see that the server now mentions the newly added variables:
     
@@ -169,19 +217,20 @@ You now have access to the GCP credentials from a Worker. Next, you will install
 To interact with BigQuery's REST API, you will need to generate a [JSON Web Token ↗︎](https://jwt.io/introduction) to authenticate your requests using the credentials that you have loaded into Worker secrets in the previous step.
 
 For this tutorial, you will be using the [jose ↗︎](https://www.npmjs.com/package/jose?activeTab=readme) library for JWT-related operations. Install it by running the following command in a console:
+
+npmyarnpnpmbun
     
     
     npm i jose
-
-To verify that the installation succeeded, you can run `npm list`, which lists all the installed packages, to check if the `jose` dependency has been added:
     
     
-    <project_name>@0.0.0
-    /<path_to_your_project>/<project_name>
-    ├── @cloudflare/vitest-pool-workers@0.4.29
-    ├── jose@5.9.2
-    ├── vitest@1.5.0
-    └── wrangler@3.75.0
+    yarn add jose
+    
+    
+    pnpm add jose
+    
+    
+    bun add jose
 
 ## 4\. Generate JSON web token
 
@@ -433,7 +482,35 @@ Now that you have converted the response from the BigQuery API into an array of 
         	}
     };
 
-Uncomment the following lines from the Wrangler file in your project:
+Add the `AI` binding to your Worker configuration file:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.js" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "bigquery-workers-ai",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	env: {
+      		AI: bindings.ai({ dev: { remote: true } }),
+      		BQ_CLIENT_EMAIL: bindings.secret(),
+      		BQ_PRIVATE_KEY: bindings.secret(),
+      		BQ_PRIVATE_KEY_ID: bindings.secret(),
+      		BQ_PROJECT_ID: bindings.secret(),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
@@ -446,6 +523,17 @@ Uncomment the following lines from the Wrangler file in your project:
     [ai]
     binding = "AI"
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Because Workers AI runs inference on Cloudflare's network even during local development, sign in with `cf auth login` if you have not already. Restart `cf dev`, and then call your application endpoint:
+    
+    
+    curl http://localhost:5173
+
+Wrangler
+
 Restart the Worker that is running locally, and after doing so, go to your application endpoint:
     
     
@@ -453,7 +541,7 @@ Restart the Worker that is running locally, and after doing so, go to your appli
 
 It is likely that you will be asked to log in to your Cloudflare account and grant temporary access to Wrangler (the Cloudflare CLI) to use your account when using Workers AI.
 
-Once you access `http://localhost:8787` you should see an output similar to the following:
+Once you access your local endpoint, you should see an output similar to the following:
     
     
     {
@@ -647,6 +735,17 @@ All the code shown in the different steps is combined into the following code in
     		});
     	},
     };
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+To deploy this Worker and upload the four declared BigQuery secrets from `.dev.vars`, run:
+    
+    
+    cf deploy --secrets-file .dev.vars
+
+Wrangler
 
 If you wish to deploy this Worker, you can do so by running `npx wrangler deploy`:
     

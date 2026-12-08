@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-search/configuration/data-source/website/authentication-headers/
 title: Authentication headers \u00b7 Cloudflare AI Search docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:04:38.971767+00:00
+fetched_at: 2026-12-08T12:58:00.512170+00:00
 ---
 
 # Authentication headers · Cloudflare AI Search docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:04:38.971767+00:00
 
 # Authentication headers
 
-Last updated Aug 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ai-search/configuration/data-source/website/authentication-headers/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewConfigure in the dashboardIndexing your site protected by Cloudflare Access
 
@@ -30,7 +30,7 @@ You can only crawl domains that you have onboarded onto the same Cloudflare acco
 
 If your website has pages behind authentication or pages that are only visible to logged-in users, you can configure custom HTTP headers to allow the AI Search crawler to access this protected content. You can add up to five custom HTTP headers to the requests AI Search sends when crawling your site.
 
-This setting is labeled **Extra headers** in the dashboard, under **Parser options**. In the [REST API](https://developers.cloudflare.com/ai-search/api/instances/rest-api/) and in Wrangler, it is the `source_params.web_crawler.parse_options.include_headers` field.
+This setting is labeled **Extra headers** in the dashboard, under **Parser options**. In the [REST API](https://developers.cloudflare.com/ai-search/api/instances/rest-api/) and in Wrangler, it is the `source_params.web_crawler.parse_options.include_headers` field. In the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/ai-search/cli-commands/), pass `--source-params-web-crawler-parse-options-include-headers`.
 
 ## Configure in the dashboard
 

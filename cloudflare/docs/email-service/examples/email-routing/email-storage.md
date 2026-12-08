@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/examples/email-routing/email-storage/
 title: Email storage and processing \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T00:04:58.104630+00:00
+fetched_at: 2026-12-08T12:58:26.680533+00:00
 ---
 
 # Email storage and processing · Cloudflare Email Service docs
@@ -24,7 +24,7 @@ Examples
 
 Store and process incoming emails using KV storage and queue systems for support tickets and workflow automation
 
-Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewStore emails in KVQueue-based processingNext steps
 
@@ -37,10 +37,16 @@ These examples generate a new ID each time the `email()` handler runs. If the se
 ## Store emails in KV
 
 Store emails in a KV namespace for later processing. This example uses [`mimetext` ↗︎](https://www.npmjs.com/package/mimetext) to build replies, which requires the [`nodejs_compat`](https://developers.cloudflare.com/workers/runtime-apis/nodejs/) compatibility flag.
+
+Storage limits and consistency
+
+Both inbound emails and [Workers KV values](https://developers.cloudflare.com/kv/platform/limits/) have a 25 MiB limit. Decoding `message.raw` as UTF-8 and serializing it as JSON can expand the payload past 25 MiB, so these examples check the serialized byte length before writing to KV and fall back to metadata only when a message exceeds the limit. For production storage of raw email bodies and attachments, prefer [R2](https://developers.cloudflare.com/r2/): R2 stores binary streams without JSON encoding overhead, supports objects larger than 25 MiB, and provides strong consistency.
     
     
     import { EmailMessage } from "cloudflare:email";
     import { createMimeMessage } from "mimetext";
+    
+    const MAX_KV_VALUE_BYTES = 25 * 1024 * 1024;
     
     interface Env {
     	EMAIL: SendEmail;
@@ -64,11 +70,27 @@ Store emails in a KV namespace for later processing. This example uses [`mimetex
     			subject: message.headers.get("subject"),
     			timestamp: new Date().toISOString(),
     			size: message.rawSize,
-    			rawContent: rawContent,
+    			rawContent,
     			processed: false,
     		};
     
-    		await env.EMAILS.put(emailId, JSON.stringify(emailData));
+    		const serialized = JSON.stringify(emailData);
+    		const byteLength = new TextEncoder().encode(serialized).byteLength;
+    
+    		if (byteLength <= MAX_KV_VALUE_BYTES) {
+    			await env.EMAILS.put(emailId, serialized);
+    		} else {
+    			// Serialized JSON exceeds the 25 MiB KV value limit; store metadata only.
+    			// Use R2 to store raw email bodies and attachments without JSON encoding overhead.
+    			await env.EMAILS.put(
+    				emailId,
+    				JSON.stringify({
+    					...emailData,
+    					rawContent: null,
+    					rawContentOmitted: true,
+    				}),
+    			);
+    		}
     
     		// Process based on recipient
     		if (message.to.includes("support@")) {
@@ -77,9 +99,13 @@ Store emails in a KV namespace for later processing. This example uses [`mimetex
     			await message.forward("general@example.com");
     		}
     	},
-    };
+    } satisfies ExportedHandler<Env>;
     
-    async function handleSupportEmail(message, env, emailId) {
+    async function handleSupportEmail(
+    	message: ForwardableEmailMessage,
+    	env: Env,
+    	emailId: string,
+    ) {
     	const ticketId = `TICKET-${Date.now()}`;
     
     	// Create support ticket
@@ -96,30 +122,30 @@ Store emails in a KV namespace for later processing. This example uses [`mimetex
     
     	await env.SUPPORT_TICKETS.put(ticketId, JSON.stringify(ticketData));
     
-    	// Send threaded auto-reply with ticket number
+    	// Send threaded auto-reply with ticket number when the incoming email has a Message-ID
     	const messageId = message.headers.get("Message-ID");
-    	const reply = createMimeMessage();
     	if (messageId) {
+    		const reply = createMimeMessage();
     		// Email Service populates References automatically to preserve the full thread chain
     		reply.setHeader("In-Reply-To", messageId);
-    	}
-    	reply.setSender(message.to);
-    	reply.setRecipient(message.from);
-    	reply.setSubject(`Support Ticket Created: ${ticketId}`);
-    	reply.addMessage({
-    		contentType: "text/html",
-    		data: `
+    		reply.setSender(message.to);
+    		reply.setRecipient(message.from);
+    		reply.setSubject(`Support Ticket Created: ${ticketId}`);
+    		reply.addMessage({
+    			contentType: "text/html",
+    			data: `
                 <h1>Support Ticket Created</h1>
                 <p>Your support request has been received and assigned ticket number: <strong>${ticketId}</strong></p>
                 <p>We will respond within 2-4 hours during business hours.</p>
                 <hr>
                 <p><em>Original subject: ${message.headers.get("subject")}</em></p>
             `,
-    	});
+    		});
     
-    	await message.reply(
-    		new EmailMessage(message.to, message.from, reply.asRaw()),
-    	);
+    		await message.reply(
+    			new EmailMessage(message.to, message.from, reply.asRaw()),
+    		);
+    	}
     
     	// Forward to support team
     	await message.forward("support-team@example.com");
@@ -133,11 +159,13 @@ Process emails asynchronously using Cloudflare Queues. The `email()` handler sen
     import { EmailMessage } from "cloudflare:email";
     import { createMimeMessage } from "mimetext";
     
+    const MAX_KV_VALUE_BYTES = 25 * 1024 * 1024;
+    
     interface Env {
     	EMAIL: SendEmail;
-    	EMAIL_QUEUE: Queue;
+    	EMAIL_QUEUE: Queue<EmailQueueMessage>;
     	EMAIL_STORAGE: KVNamespace;
-    	EMAIL_ANALYTICS: AnalyticsEngine;
+    	EMAIL_ANALYTICS: AnalyticsEngineDataset;
     	SUPPORT_TICKETS?: KVNamespace;
     	SALES_LEADS?: KVNamespace;
     }
@@ -152,6 +180,46 @@ Process emails asynchronously using Cloudflare Queues. The `email()` handler sen
     	category: string;
     }
     
+    interface StoredEmail {
+    	id: string;
+    	from: string;
+    	to: string;
+    	subject: string | null;
+    	timestamp: string;
+    	size: number;
+    	rawContent: string | null;
+    	rawContentOmitted?: boolean;
+    	processed: boolean;
+    	status: string;
+    	processedAt?: string;
+    	processingResult?: Record<string, unknown>;
+    }
+    
+    async function putEmailRecord(
+    	kv: KVNamespace,
+    	emailId: string,
+    	emailData: StoredEmail,
+    ): Promise<void> {
+    	const serialized = JSON.stringify(emailData);
+    	const byteLength = new TextEncoder().encode(serialized).byteLength;
+    
+    	if (byteLength <= MAX_KV_VALUE_BYTES) {
+    		await kv.put(emailId, serialized);
+    		return;
+    	}
+    
+    	// Serialized JSON exceeds the 25 MiB KV value limit; store metadata only.
+    	// Use R2 to store raw email bodies and attachments without JSON encoding overhead.
+    	await kv.put(
+    		emailId,
+    		JSON.stringify({
+    			...emailData,
+    			rawContent: null,
+    			rawContentOmitted: true,
+    		}),
+    	);
+    }
+    
     export default {
     	// Handle incoming emails
     	async email(message, env, ctx): Promise<void> {
@@ -162,19 +230,19 @@ Process emails asynchronously using Cloudflare Queues. The `email()` handler sen
     		const rawContent = new TextDecoder().decode(rawBuffer);
     
     		// Store email with metadata
-    		const emailData = {
+    		const emailData: StoredEmail = {
     			id: emailId,
     			from: message.from,
     			to: message.to,
     			subject: message.headers.get("subject"),
     			timestamp: new Date().toISOString(),
     			size: message.rawSize,
-    			rawContent: rawContent,
+    			rawContent,
     			processed: false,
     			status: "queued",
     		};
     
-    		await env.EMAIL_STORAGE.put(emailId, JSON.stringify(emailData));
+    		await putEmailRecord(env.EMAIL_STORAGE, emailId, emailData);
     
     		// Determine priority and category
     		const priority = determinePriority(message);
@@ -195,24 +263,24 @@ Process emails asynchronously using Cloudflare Queues. The `email()` handler sen
     			delaySeconds: priority === "urgent" ? 0 : priority === "high" ? 5 : 30,
     		});
     
-    		// Send threaded immediate auto-reply
+    		// Send threaded immediate auto-reply when the incoming email has a Message-ID
     		const messageId = message.headers.get("Message-ID");
-    		const reply = createMimeMessage();
     		if (messageId) {
+    			const reply = createMimeMessage();
     			// Email Service populates References automatically to preserve the full thread chain
     			reply.setHeader("In-Reply-To", messageId);
-    		}
-    		reply.setSender(message.to);
-    		reply.setRecipient(message.from);
-    		reply.setSubject(`Re: ${message.headers.get("subject")}`);
-    		reply.addMessage({
-    			contentType: "text/plain",
-    			data: "Thank you for your message. It has been queued for processing.",
-    		});
+    			reply.setSender(message.to);
+    			reply.setRecipient(message.from);
+    			reply.setSubject(`Re: ${message.headers.get("subject")}`);
+    			reply.addMessage({
+    				contentType: "text/plain",
+    				data: "Thank you for your message. It has been queued for processing.",
+    			});
     
-    		await message.reply(
-    			new EmailMessage(message.to, message.from, reply.asRaw()),
-    		);
+    			await message.reply(
+    				new EmailMessage(message.to, message.from, reply.asRaw()),
+    			);
+    		}
     	},
     
     	// Process queued emails
@@ -221,7 +289,7 @@ Process emails asynchronously using Cloudflare Queues. The `email()` handler sen
     
     		for (const message of batch.messages) {
     			try {
-    				const emailData = message.body as EmailQueueMessage;
+    				const emailData = message.body;
     
     				console.log(
     					`Processing ${emailData.category} email from ${emailData.from}`,
@@ -230,12 +298,18 @@ Process emails asynchronously using Cloudflare Queues. The `email()` handler sen
     				// Get stored email content
     				const storedEmailData = await env.EMAIL_STORAGE.get(emailData.emailId);
     				if (!storedEmailData) {
-    					console.error(`Email data not found: ${emailData.emailId}`);
-    					message.ack();
+    					// KV is eventually consistent and caches negative lookups for 60 seconds by default.
+    					// Retry after the cache window expires so Queues can redeliver or route to a
+    					// dead-letter queue if retries are exhausted. Store raw bodies in R2 to avoid
+    					// eventual-consistency delays.
+    					console.warn(
+    						`Email data not yet available in KV: ${emailData.emailId}`,
+    					);
+    					message.retry({ delaySeconds: 60 });
     					continue;
     				}
     
-    				const emailContent = JSON.parse(storedEmailData);
+    				const emailContent: StoredEmail = JSON.parse(storedEmailData);
     
     				// Process based on category
     				let processResult;
@@ -259,26 +333,29 @@ Process emails asynchronously using Cloudflare Queues. The `email()` handler sen
     				emailContent.processedAt = new Date().toISOString();
     				emailContent.processingResult = processResult;
     
-    				await env.EMAIL_STORAGE.put(
+    				await putEmailRecord(
+    					env.EMAIL_STORAGE,
     					emailData.emailId,
-    					JSON.stringify(emailContent),
+    					emailContent,
     				);
     
-    				// Track processing metrics
-    				env.EMAIL_ANALYTICS?.writeDataPoint({
-    					blobs: [
-    						"email_processed",
-    						emailData.from,
-    						emailData.to,
-    						emailData.category,
-    						emailData.priority,
-    					],
-    					doubles: [1, emailContent.size],
-    					indexes: [
-    						`category:${emailData.category}`,
-    						`priority:${emailData.priority}`,
-    					],
-    				});
+    				// Track processing metrics (Analytics Engine supports at most one index per data point).
+    				// Isolate best-effort telemetry so errors do not trigger retries after emails are sent.
+    				try {
+    					env.EMAIL_ANALYTICS?.writeDataPoint({
+    						blobs: [
+    							"email_processed",
+    							emailData.from,
+    							emailData.to,
+    							emailData.category,
+    							emailData.priority,
+    						],
+    						doubles: [1, emailContent.size],
+    						indexes: [emailData.category],
+    					});
+    				} catch (analyticsError) {
+    					console.warn("Failed to write email analytics:", analyticsError);
+    				}
     
     				message.ack();
     			} catch (error) {
@@ -287,9 +364,11 @@ Process emails asynchronously using Cloudflare Queues. The `email()` handler sen
     			}
     		}
     	},
-    };
+    } satisfies ExportedHandler<Env, EmailQueueMessage>;
     
-    function determinePriority(message): "low" | "normal" | "high" | "urgent" {
+    function determinePriority(
+    	message: ForwardableEmailMessage,
+    ): "low" | "normal" | "high" | "urgent" {
     	const subject = (message.headers.get("subject") || "").toLowerCase();
     	const to = message.to.toLowerCase();
     
@@ -311,7 +390,7 @@ Process emails asynchronously using Cloudflare Queues. The `email()` handler sen
     	return "normal";
     }
     
-    function determineCategory(message): string {
+    function determineCategory(message: ForwardableEmailMessage): string {
     	const to = message.to.toLowerCase();
     	const subject = (message.headers.get("subject") || "").toLowerCase();
     
@@ -344,7 +423,7 @@ Process emails asynchronously using Cloudflare Queues. The `email()` handler sen
     
     async function processSupport(
     	emailData: EmailQueueMessage,
-    	emailContent: any,
+    	emailContent: StoredEmail,
     	env: Env,
     ) {
     	const ticketId = `TICKET-${Date.now()}`;
@@ -360,7 +439,7 @@ Process emails asynchronously using Cloudflare Queues. The `email()` handler sen
     		category: "support",
     		createdAt: new Date().toISOString(),
     		updatedAt: new Date().toISOString(),
-    		content: emailContent.rawContent.substring(0, 5000), // Limit stored content
+    		content: (emailContent.rawContent ?? "").substring(0, 5000), // Limit stored content
     	};
     
     	await env.SUPPORT_TICKETS?.put(ticketId, JSON.stringify(ticketData));
@@ -390,7 +469,7 @@ Process emails asynchronously using Cloudflare Queues. The `email()` handler sen
     
     async function processSales(
     	emailData: EmailQueueMessage,
-    	emailContent: any,
+    	emailContent: StoredEmail,
     	env: Env,
     ) {
     	// Create sales lead
@@ -427,7 +506,7 @@ Process emails asynchronously using Cloudflare Queues. The `email()` handler sen
     
     async function processBilling(
     	emailData: EmailQueueMessage,
-    	emailContent: any,
+    	emailContent: StoredEmail,
     	env: Env,
     ) {
     	// Handle billing inquiries
@@ -448,7 +527,7 @@ Process emails asynchronously using Cloudflare Queues. The `email()` handler sen
     
     async function processGeneral(
     	emailData: EmailQueueMessage,
-    	emailContent: any,
+    	emailContent: StoredEmail,
     	env: Env,
     ) {
     	// Handle general inquiries

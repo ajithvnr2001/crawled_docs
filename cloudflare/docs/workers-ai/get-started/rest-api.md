@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-ai/get-started/rest-api/
 title: Get started - REST API \u00b7 Cloudflare Workers AI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T00:04:57.215259+00:00
+fetched_at: 2026-12-08T12:57:56.409256+00:00
 ---
 
 # Get started - REST API · Cloudflare Workers AI docs
@@ -18,9 +18,9 @@ fetched_at: 2026-12-03T00:04:57.215259+00:00
 
 # REST API
 
-Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewPrerequisites1\. Get API token and Account ID2\. Run a model via APIRelated resources
+OverviewPrerequisites1\. Get API token and Account ID2\. Run a model via API Run a model with the Cloudflare CLI (cf)Related resources
 
 This guide will instruct you through setting up and deploying your first Workers AI project. You will use the Workers AI REST API to experiment with a large language model (LLM).
 
@@ -84,10 +84,19 @@ This example execution uses the `@cf/meta/llama-3.1-8b-instruct` model, but you 
 
 By completing this guide, you have created a Cloudflare account (if you did not have one already) and an API token with `Workers AI - Read` and `Workers AI - Edit` permissions for your account. You executed the [`@cf/meta/llama-3.1-8b-instruct`](https://developers.cloudflare.com/workers-ai/models/llama-3.1-8b-instruct/) model using a cURL command from the terminal and received an answer to your prompt in a JSON response.
 
+### Run a model with the Cloudflare CLI (`cf`)
+
+You can also run a model directly from your terminal with the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) after signing in with `cf auth login`:
+    
+    
+    cf ai run @cf/meta/llama-3.3-70b-instruct-fp8-fast --body '{ "prompt": "Where did the phrase Hello World come from" }'
+
+Run `cf ai models list` to browse available models, or `cf ai run <MODEL> --help` to inspect a model's input flags.
+
 ## Related resources
 
   * [Models](https://developers.cloudflare.com/workers-ai/models/) \- Browse the Workers AI models catalog.
-  * [AI SDK](https://developers.cloudflare.com/workers-ai/configuration/ai-sdk) \- Learn how to integrate with an AI model.
+  * [AI SDK](https://developers.cloudflare.com/workers-ai/configuration/ai-sdk/) \- Learn how to integrate with an AI model.
 
 
 

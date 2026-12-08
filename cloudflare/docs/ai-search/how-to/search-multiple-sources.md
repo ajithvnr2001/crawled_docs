@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-search/how-to/search-multiple-sources/
 title: Search across multiple instances \u00b7 Cloudflare AI Search docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-14T08:45:57.333767+00:00
+fetched_at: 2026-12-08T12:57:59.397357+00:00
 ---
 
 # Search across multiple instances · Cloudflare AI Search docs
@@ -18,9 +18,9 @@ fetched_at: 2026-11-14T08:45:57.333767+00:00
 
 # Search across multiple instances
 
-Last updated Nov 13, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewPrerequisites1\. Create a Worker project2\. Configure Wrangler3\. Add the Worker code4\. Run it5\. Generate an answer over both instances6\. DeployNext steps
+OverviewPrerequisites1\. Create a Worker project2\. Configure bindings3\. Add the Worker code4\. Run it5\. Generate an answer over both instances6\. DeployNext steps
 
 AI Search can query several instances in one request, merge the results, and tag each result with the instance it came from. This guide uses that to search two knowledge bases together: a shared **general** knowledge base that every user can search, plus a **tenant-specific** knowledge base that holds one customer's private content. A single query returns relevant content from both.
 
@@ -44,6 +44,17 @@ For supported Node.js versions, refer to the [Wrangler system requirements](http
 The instances you search across must belong to the same [namespace](https://developers.cloudflare.com/ai-search/concepts/namespaces/). This guide creates them for you.
 
 ## 1\. Create a Worker project
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Create a new Worker project named `multi-source-search` using the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/first-worker/):
+    
+    
+    cf init multi-source-search
+
+Wrangler
 
 Create a new Worker project using the `create-cloudflare` CLI (C3). [C3 ↗︎](https://github.com/cloudflare/workers-sdk/tree/main/packages/create-cloudflare) is a command-line tool designed to help you set up and deploy new applications to Cloudflare.
 
@@ -76,9 +87,36 @@ Go to your application directory:
     
     cd multi-source-search
 
-## 2\. Configure Wrangler
+## 2\. Configure bindings
 
-Add an [AI Search namespace binding](https://developers.cloudflare.com/ai-search/concepts/namespaces/) to your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/). Searching across instances is a method on the namespace binding, so a single binding can reach every instance in the namespace.
+Add an [AI Search namespace binding](https://developers.cloudflare.com/ai-search/concepts/namespaces/) to your Worker configuration file ([`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/) or your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/)). Searching across instances is a method on the namespace binding, so a single binding can reach every instance in the namespace.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    worker: {
+    	name: "multi-source-search",
+    	entrypoint,
+    	// Set this to today's date
+    	compatibilityDate: "2026-12-08",
+    	env: {
+    		AI_SEARCH: bindings.aiSearchNamespace({
+    			namespace: "default",
+    			dev: { remote: true },
+    		}),
+    	},
+    },
+    });
+
+Wrangler
     
     
     {
@@ -87,7 +125,7 @@ Add an [AI Search namespace binding](https://developers.cloudflare.com/ai-search
       "main": "src/index.ts",
       "upload_source_maps": true,
       // Set this to today's date
-      "compatibility_date": "2026-11-14",
+      "compatibility_date": "2026-12-08",
       "ai_search_namespaces": [
         {
           "binding": "AI_SEARCH",
@@ -102,14 +140,14 @@ Add an [AI Search namespace binding](https://developers.cloudflare.com/ai-search
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-11-14"
+    compatibility_date = "2026-12-08"
     
     [[ai_search_namespaces]]
     binding = "AI_SEARCH"
     namespace = "default"
     remote = true
 
-The `remote` option lets `wrangler dev` proxy requests to your deployed instances, since AI Search does not run locally.
+Enabling the remote option lets your local development server proxy requests to your deployed instances, since AI Search does not run locally.
 
 ## 3\. Add the Worker code
 
@@ -299,11 +337,37 @@ If one instance fails, for example because the ID does not exist, the others sti
 ## 4\. Run it
 
 Start a local development server:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf dev
+
+Wrangler
+
+npmyarnpnpm
     
     
     npx wrangler dev
+    
+    
+    yarn wrangler dev
+    
+    
+    pnpm wrangler dev
 
 Send a request with a tenant header and a query. The first request takes a moment because it creates and seeds the instances:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    curl "http://localhost:5173/?q=support+hours+and+my+plan" -H "x-tenant-id: acme"
+
+Wrangler
     
     
     curl "http://localhost:8787/?q=support+hours+and+my+plan" -H "x-tenant-id: acme"
@@ -348,11 +412,49 @@ The response also includes the retrieved `chunks` (each tagged with its `instanc
 
 ## 6\. Deploy
 
-Log in with your Cloudflare account, then deploy your Worker:
+Log in with your Cloudflare account:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf auth login
+
+Wrangler
+
+npmyarnpnpm
     
     
     npx wrangler login
+    
+    
+    yarn wrangler login
+    
+    
+    pnpm wrangler login
+
+Deploy your Worker:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf deploy
+
+Wrangler
+
+npmyarnpnpm
+    
+    
     npx wrangler deploy
+    
+    
+    yarn wrangler deploy
+    
+    
+    pnpm wrangler deploy
 
 ## Next steps
 

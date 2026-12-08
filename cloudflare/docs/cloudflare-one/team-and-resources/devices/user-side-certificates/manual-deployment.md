@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/user-side-certificates/manual-deployment/
 title: Install certificate manually \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:40.116590+00:00
+fetched_at: 2026-12-08T12:58:19.848763+00:00
 ---
 
 # Install certificate manually · Cloudflare One docs
@@ -22,7 +22,7 @@ Team and resources[Devices](https://developers.cloudflare.com/cloudflare-one/tea
 
 # Install certificate manually
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview1\. Download a Cloudflare root certificate2\. Verify the downloaded certificate SHA1 SHA2563\. (Optional) Convert the certificate4\. Add the certificate to operating systems macOS Windows Linux iOS Android ChromeOS5\. Add the certificate to applications Browsers Mobile device management (MDM) software Programming languages and runtimes Development tools and package managers Command-line tools IDEs and development environments Cloud and infrastructure tools Enterprise applications
 
@@ -46,7 +46,7 @@ To install a certificate manually, you must:
 
 Download limitation
 
-You can only download Cloudflare-generated certificates from the Cloudflare One dashboard or with the Cloudflare One Client.
+You can only download Cloudflare-generated certificates from the Cloudflare One dashboard, with the Cloudflare One Client, or with the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/).
 
 First, [generate](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/user-side-certificates/#generate-a-cloudflare-root-certificate) and download a Cloudflare certificate. The certificate is available in both `.pem` and `.crt` file format. Certain applications require the certificate to be in a specific file type, so ensure you download the most appropriate file for your use case.
 
@@ -55,6 +55,23 @@ First, [generate](https://developers.cloudflare.com/cloudflare-one/team-and-reso
   3. Select the certificate you want to download.
   4. Select **More actions**.
   5. Depending on which format you want, choose **Download .pem** and/or **Download .crt**.
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Read** permission.
+
+  1. Find the ID of the certificate that you want to download:
+         
+         cf zero-trust gateway certificates list
+
+  2. Save the certificate in PEM format with [`cf zero-trust gateway certificates get`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-certificates-get). This example uses [`jq` ↗︎](https://jqlang.org/) to extract the `certificate` field:
+         
+         cf zero-trust gateway certificates get <CERTIFICATE_ID> | jq -r .certificate > certificate.pem
+
+  3. (Optional) To create a `.crt` file in DER format, convert the PEM file:
+         
+         openssl x509 -in certificate.pem -outform der -out certificate.crt
+
 
 
 

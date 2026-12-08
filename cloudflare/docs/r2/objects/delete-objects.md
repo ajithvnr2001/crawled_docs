@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/r2/objects/delete-objects/
 title: Delete objects \u00b7 Cloudflare R2 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:47.548693+00:00
+fetched_at: 2026-12-08T12:58:03.216553+00:00
 ---
 
 # Delete objects · Cloudflare R2 docs
@@ -18,9 +18,9 @@ fetched_at: 2026-10-08T07:12:47.548693+00:00
 
 # Delete objects
 
-Last updated Apr 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/r2/objects/delete-objects/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewDelete via dashboardDelete via Workers APIDelete via S3 APIDelete via WranglerRelated resources
+OverviewDelete via dashboardDelete via Workers APIDelete via S3 APIDelete via CLIRelated resources
 
 You can delete objects from R2 using the dashboard, Workers API, S3 API, or command-line tools. To empty or delete an entire bucket, refer to [Delete buckets](https://developers.cloudflare.com/r2/buckets/delete-buckets/).
 
@@ -100,16 +100,31 @@ Use S3-compatible SDKs to delete objects. You'll need your [account ID](https://
 
 For complete S3 API documentation, refer to [S3 API](https://developers.cloudflare.com/r2/api/s3/api/).
 
-## Delete via Wrangler
+## Delete via CLI
 
 Caution
 
 Deleting objects from a bucket is irreversible.
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Use the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) to delete objects with [`cf r2 objects delete`](https://developers.cloudflare.com/r2/reference/cli-commands/#cf-r2-objects-delete):
+    
+    
+    cf r2 objects delete image.png --bucket-name test-bucket
+
+Commands operate on your remote bucket by default. Pass `--local` to delete from local development storage instead, or `--force` to skip the confirmation prompt in scripts or CI.
+
+Wrangler
+
 Use [Wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/) to delete objects. Run the [`r2 object delete` command](https://developers.cloudflare.com/workers/wrangler/commands/r2/#r2-object-delete):
     
     
     wrangler r2 object delete test-bucket/image.png
+
+Wrangler v4 operates on local development storage by default. Pass `--remote` to delete from your remote bucket.
 
 ## Related resources
 

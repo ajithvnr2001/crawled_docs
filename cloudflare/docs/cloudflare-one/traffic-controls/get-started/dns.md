@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/get-started/dns/
 title: Set up DNS filtering \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:38.740318+00:00
+fetched_at: 2026-12-08T12:58:09.682770+00:00
 ---
 
 # Set up DNS filtering · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-05T10:23:38.740318+00:00
 
 # DNS filtering
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview1\. Connect to Gateway Connect devices Connect DNS locations2\. Verify device connectivity3\. Create your first DNS policy4\. Add optional policies
 
@@ -91,6 +91,30 @@ Selector | Operator | Value | Action
 Security Categories | in | _All security risks_ | Block  
   
   6. Select **Create policy**.
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+  1. (Optional) Look up the IDs of the security and content categories that you want to match:
+         
+         cf zero-trust gateway categories list
+
+  2. Create the policy with [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create). For example, the following command creates a policy that blocks all default [security categories](https://developers.cloudflare.com/cloudflare-one/traffic-controls/domain-categories/#security-categories):
+         
+         cf zero-trust gateway rules create \
+           --name "Block security threats" \
+           --description "Block all default Cloudflare DNS security categories" \
+           --precedence 0 \
+           --enabled true \
+           --action block \
+           --filters dns \
+           --traffic 'any(dns.security_category[*] in {68 178 80 83 176 175 117 131 134 151 153})'
+
+     * `--filters dns`: Creates a DNS policy.
+     * `--traffic`: The **Traffic** condition, written as a [wirefilter expression](https://developers.cloudflare.com/cloudflare-one/traffic-controls/expression-syntax/).
+     * `--precedence`: The evaluation order when multiple policies match. `0` means this policy is evaluated first.
+     * `--enabled true`: Turns on the policy. `cf` creates policies turned off unless you pass this flag.
 
 
 

@@ -3,8 +3,5 @@
   "file": "artifacts/guides/import-repositories.md",
   "title": "Import repositories \u00b7 Cloudflare Artifacts docs",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-08T07:05:21.608362+00:00",
-  "html_len": 102467,
-  "md_len": 4293,
-  "depth": 0
+  "fetched_at": "2026-12-08T12:58:01.399169+00:00"
 }

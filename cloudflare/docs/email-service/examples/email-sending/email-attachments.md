@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/examples/email-sending/email-attachments/
 title: Email attachments \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:53.141938+00:00
+fetched_at: 2026-12-08T12:58:27.198210+00:00
 ---
 
 # Email attachments · Cloudflare Email Service docs
@@ -24,7 +24,7 @@ Examples
 
 Send emails with various types of attachments including PDFs, images, and file uploads with proper validation.
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPDF attachmentsInline imagesFile uploadsNext steps
 
@@ -78,11 +78,24 @@ Configure the email binding in your Wrangler configuration file:
 Generate and send PDF documents as email attachments:
     
     
+    interface InvoiceData {
+    	number: string;
+    	customerName: string;
+    	date: string;
+    	dueDate: string;
+    	total: number;
+    }
+    
+    interface InvoiceRequest {
+    	customerEmail: string;
+    	invoiceData: InvoiceData;
+    }
+    
     async function sendInvoiceWithPDF(
     	request: Request,
     	env: Env,
     ): Promise<Response> {
-    	const { customerEmail, invoiceData } = await request.json();
+    	const { customerEmail, invoiceData } = await request.json<InvoiceRequest>();
     
     	// Generate PDF content
     	const pdfContent = generateInvoicePDF(invoiceData);
@@ -132,7 +145,7 @@ Generate and send PDF documents as email attachments:
     		.replace(/\n/g, "\\n");
     }
     
-    function generateInvoicePDF(invoiceData: any): ArrayBuffer {
+    function generateInvoicePDF(invoiceData: InvoiceData): Uint8Array {
     	// Minimal PDF 1.4 generator (in practice, use a proper PDF library)
     	const encoder = new TextEncoder();
     	const stream = [
@@ -193,7 +206,7 @@ Generate and send PDF documents as email attachments:
     		position += chunk.byteLength;
     	}
     
-    	return pdf.buffer;
+    	return pdf;
     }
 
 ## Inline images
@@ -201,11 +214,28 @@ Generate and send PDF documents as email attachments:
 Embed images directly in email content using Content-ID references:
     
     
+    interface ReportMetrics {
+    	revenue: number;
+    	users: number;
+    	growth: number;
+    }
+    
+    interface ReportData {
+    	title: string;
+    	period: string;
+    	metrics: ReportMetrics;
+    }
+    
+    interface ReportRequest {
+    	recipientEmail: string;
+    	reportData: ReportData;
+    }
+    
     async function sendReportWithImages(
     	request: Request,
     	env: Env,
     ): Promise<Response> {
-    	const { recipientEmail, reportData } = await request.json();
+    	const { recipientEmail, reportData } = await request.json<ReportRequest>();
     
     	// Generate chart and logo images as SVG
     	const chartImage = generateChartImage(reportData);
@@ -265,7 +295,7 @@ Embed images directly in email content using Content-ID references:
     	);
     }
     
-    function generateChartImage(reportData: any): ArrayBuffer {
+    function generateChartImage(reportData: ReportData): Uint8Array {
     	// Generate simple SVG chart (in practice, use a chart library)
     	const chartSVG = `
         <svg width="400" height="200" xmlns="http://www.w3.org/2000/svg">
@@ -278,10 +308,10 @@ Embed images directly in email content using Content-ID references:
         </svg>
       `;
     
-    	return new TextEncoder().encode(chartSVG).buffer;
+    	return new TextEncoder().encode(chartSVG);
     }
     
-    function getCompanyLogo(): ArrayBuffer {
+    function getCompanyLogo(): Uint8Array {
     	// Simple SVG logo
     	const logoSVG = `
         <svg width="200" height="60" xmlns="http://www.w3.org/2000/svg">
@@ -291,7 +321,7 @@ Embed images directly in email content using Content-ID references:
         </svg>
       `;
     
-    	return new TextEncoder().encode(logoSVG).buffer;
+    	return new TextEncoder().encode(logoSVG);
     }
 
 ## File uploads
@@ -304,12 +334,16 @@ Handle file uploads and send them as email attachments with validation:
     	env: Env,
     ): Promise<Response> {
     	const formData = await request.formData();
-    	const file = formData.get("file") as File;
-    	const recipientEmail = formData.get("email") as string;
-    	const message = formData.get("message") as string;
-    	const senderName = (formData.get("senderName") as string) || "Someone";
+    	const file = formData.get("file");
+    	const recipientEmail = formData.get("email");
+    	const messageEntry = formData.get("message");
+    	const senderNameEntry = formData.get("senderName");
     
-    	if (!file || !recipientEmail) {
+    	if (
+    		!(file instanceof File) ||
+    		typeof recipientEmail !== "string" ||
+    		!recipientEmail
+    	) {
     		return new Response(
     			JSON.stringify({
     				error: "Missing required fields: file and email",
@@ -317,6 +351,12 @@ Handle file uploads and send them as email attachments with validation:
     			{ status: 400 },
     		);
     	}
+    
+    	const message = typeof messageEntry === "string" ? messageEntry : "";
+    	const senderName =
+    		typeof senderNameEntry === "string" && senderNameEntry
+    			? senderNameEntry
+    			: "Someone";
     
     	// Validate file
     	const validation = validateFile(file);

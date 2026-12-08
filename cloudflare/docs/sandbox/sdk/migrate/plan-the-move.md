@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/sdk/migrate/plan-the-move/
 title: Plan the move to Sandbox SDK 1.0 \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-23T16:39:50.099126+00:00
+fetched_at: 2026-12-08T12:57:50.429751+00:00
 ---
 
 # Plan the move to Sandbox SDK 1.0 · Cloudflare Sandboxes docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-23T16:39:50.099126+00:00
 
 # Plan the move to Sandbox SDK 1.0
 
-Last updated Oct 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/sandbox/sdk/migrate/plan-the-move/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you startChoose a pathWhat the switch does to live sandboxesMove every sandbox in one deployCheck the moveClean upRelated resources
 
@@ -32,7 +32,7 @@ This page compares the two ways to move sandboxes from Sandbox SDK 0.12 to 1.0, 
 
   * Your application runs `@cloudflare/sandbox` 0.12.14.
   * Your 1.0 class is written. For the class, refer to [Replace the Sandbox class](https://developers.cloudflare.com/sandbox/sdk/migrate/replace-the-sandbox-class/).
-  * You have a staging copy of the Worker with its own Wrangler configuration file. Set a different Worker `name` and a different `name` for each container in that file, because the `--name` option of `wrangler deploy` does not rename container applications.
+  * You have a staging copy of the Worker with its own configuration file. Set a different Worker `name` and a different `name` for each container in that file (with Wrangler, the `--name` option of `wrangler deploy` does not rename container applications).
 
 
 
@@ -45,7 +45,7 @@ Path | What happens | Suits
 In place | One deploy moves every sandbox to 1.0. Commands that run in 0.12 containers end, and files in those containers do not carry over. | Sandboxes that are short-lived or cheap to create again  
 [Side by side](https://developers.cloudflare.com/sandbox/sdk/migrate/move-side-by-side/) | A 1.0 class runs next to the 0.12 class in the same Worker. Your code moves each sandbox, and you delete the 0.12 class when none remain. | Long-lived sandboxes that users return to  
   
-Neither path can split traffic with a gradual deployment. Wrangler rejects a deployment that mixes the two versions with this error:
+Neither path can split traffic with a gradual deployment. Cloudflare rejects a deployment that mixes the two versions with this error:
     
     
     All Worker Versions in a multi-version deployment must declare identical Durable Object-managed Container applications.
@@ -95,9 +95,35 @@ If your class has no `alarm()` handler, each pending alarm fails once with an in
 
   4. Save the files that users need. Once a 0.12 container stops, its files are gone, and the short time after the deploy when 1.0 code still reaches it is no way to copy them. Before you deploy, save the files with 0.12 `createBackup()`. After the switch, restore them as [Move backups](https://developers.cloudflare.com/sandbox/sdk/migrate/backups/#convert-backups-that-012-created) describes.
 
-  5. Rehearse on the staging Worker first. With sandboxes running there and a client connected, upload and deploy the 1.0 version to the staging Worker as steps 6 and 7 describe. Check that requests from your application work after the switch.
+  5. Rehearse on the staging Worker first. With sandboxes running there and a client connected, follow step 6 using your staging configuration. Check that requests from your application work after the switch.
 
-  6. Upload the 1.0 version:
+  6. Deploy when no long-running commands are active.
+
+Caution
+
+You cannot undo this deploy. After it, rolling back to a 0.12 version either fails or deploys 0.12 code that cannot start containers. If something breaks, fix it and deploy again.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Deploy the Worker and create the new container application:
+         
+         cf deploy
+
+Wrangler
+
+If your Wrangler configuration declares the sandbox class in `exports`, deploy directly:
+
+npmyarnpnpm
+         
+         npx wrangler deploy
+         
+         yarn wrangler deploy
+         
+         pnpm wrangler deploy
+
+Otherwise, upload the 1.0 version first so Wrangler builds the 1.0 image and creates the new container application without changing traffic, then deploy that version at 100% (replacing `<VERSION_ID>` with the ID printed by the upload):
 
 npmyarnpnpm
          
@@ -106,16 +132,6 @@ npmyarnpnpm
          yarn wrangler versions upload
          
          pnpm wrangler versions upload
-
-The upload builds the 1.0 image and creates the new container application. The version that serves traffic does not change. Note the version ID that Wrangler prints.
-
-  7. Deploy the version when no long commands run.
-
-Caution
-
-You cannot undo this deploy. After it, a `wrangler rollback` to a 0.12 version either fails or deploys 0.12 code that cannot start containers. If something breaks, fix it and deploy again.
-
-Replace `<VERSION_ID>` with the ID from the upload:
 
 npmyarnpnpm
          
@@ -132,6 +148,15 @@ npmyarnpnpm
 
 Send requests from your application to a sandbox, such as a command and a file read. Each Durable Object starts a 1.0 container on its first request once `running` is `false`. For a short time after the deploy, a request can still reach the 0.12 container, where a command runs in the 0.12 image. Wait a few minutes after the deploy before you check. List the container applications in your account:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf containers applications list
+
+Wrangler
+
 npmyarnpnpm
     
     
@@ -143,11 +168,20 @@ npmyarnpnpm
     
     pnpm wrangler containers list
 
-The list shows the new application with the `name` you set. The old application is still there. Wrangler named it from your Worker and class names, such as `my-worker-sandbox`.
+The list shows the new application with the `name` you set. The old application is still there (for example, `my-worker-sandbox`).
 
 ## Clean up
 
 Delete the old container application. Replace `<OLD_APPLICATION_ID>` with its ID from the list:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf containers applications delete <OLD_APPLICATION_ID>
+
+Wrangler
 
 npmyarnpnpm
     

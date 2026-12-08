@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/dynamic-workers/examples/codemode/
 title: Code Mode Example \u00b7 Cloudflare Dynamic Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:11:10.889797+00:00
+fetched_at: 2026-12-08T12:57:48.357933+00:00
 ---
 
 # Code Mode Example · Cloudflare Dynamic Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:11:10.889797+00:00
 
 # Code Mode Example
 
-Last updated May 5, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/dynamic-workers/examples/codemode/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow it works DynamicWorkerExecutor createCodeTool
 
@@ -71,7 +71,7 @@ The flow:
     import { DynamicWorkerExecutor } from "@cloudflare/codemode";
     
     const executor = new DynamicWorkerExecutor({
-    	loader: env.LOADER, // WorkerLoader binding from wrangler.jsonc
+    	loader: env.LOADER, // WorkerLoader binding from your Worker configuration
     	timeout: 30000, // default: 30s
     	globalOutbound: null, // null = fetch blocked
     });
@@ -80,7 +80,7 @@ The flow:
     import { DynamicWorkerExecutor } from "@cloudflare/codemode";
     
     const executor = new DynamicWorkerExecutor({
-    	loader: env.LOADER, // WorkerLoader binding from wrangler.jsonc
+    	loader: env.LOADER, // WorkerLoader binding from your Worker configuration
     	timeout: 30000, // default: 30s
     	globalOutbound: null, // null = fetch blocked
     });

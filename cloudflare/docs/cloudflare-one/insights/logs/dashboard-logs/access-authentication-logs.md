@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/insights/logs/dashboard-logs/access-authentication-logs/
 title: Access authentication logs \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T02:58:49.972468+00:00
+fetched_at: 2026-12-08T12:58:24.148659+00:00
 ---
 
 # Access authentication logs · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-04T02:58:49.972468+00:00
 
 # Access authentication logs
 
-Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAuthentication logs Identity-based authentication Non-identity authenticationPer-request logs Using Cloudflare Logs Using the cf-access-user field
 
@@ -71,6 +71,19 @@ Querying for fewer fields improves log loading performance.
 
 
 
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Audit Logs Read** permission.
+
+List authentication events with `cf zero-trust access logs access-requests list`:
+    
+    
+    cf zero-trust access logs access-requests list \
+      --since 2026-01-01T00:00:00Z \
+      --until 2026-01-02T00:00:00Z \
+      --direction desc \
+      --limit 25
+
+To filter the events by user, add `--email` with a full or partial email address, for example `--email @example.com`. To return only some fields, add `--fields` with a comma-separated list, for example `--fields user_email,app_domain,allowed,created_at`.
 
 The [Access authentication logs](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/logs/subresources/access_requests/methods/list/) API endpoint returns authentication events for your account.
 

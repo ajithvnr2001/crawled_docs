@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-vpc/configuration/vpc-services/terraform/
 title: Configure with Terraform \u00b7 Cloudflare Workers VPC
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T09:55:26.281503+00:00
+fetched_at: 2026-12-08T12:58:02.629222+00:00
 ---
 
 # Configure with Terraform · Cloudflare Workers VPC
@@ -22,13 +22,13 @@ Configuration
 
 # Configure with Terraform
 
-Last updated Nov 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewVPC Service resource Hostname-based configuration IP-based configuration TCP service configuration TLS certificate verification Custom CA and client certificates Port configurationWorkers binding configurationData sources Look up a single VPC Service List VPC ServicesResource schema reference
 
 VPC Services can be managed as infrastructure using the [`cloudflare_connectivity_directory_service` ↗︎](https://registry.terraform.io/providers/cloudflare/cloudflare/latest/docs/resources/connectivity_directory_service) resource in the [Cloudflare Terraform provider](https://developers.cloudflare.com/terraform/).
 
-This maps directly to the [connectivity directory](https://developers.cloudflare.com/api/resources/connectivity/subresources/directory/subresources/services/) — the underlying API that the dashboard and Wrangler CLI also use to create and manage VPC Services. The same [VPC Service configuration fields](https://developers.cloudflare.com/workers-vpc/configuration/vpc-services/#vpc-service-configuration) (type, host, ports, tunnel ID) apply regardless of how the service is created.
+This maps directly to the [connectivity directory](https://developers.cloudflare.com/api/resources/connectivity/subresources/directory/subresources/services/) — the underlying API that the dashboard, Cloudflare CLI (`cf`), and Wrangler also use to create and manage VPC Services. The same [VPC Service configuration fields](https://developers.cloudflare.com/workers-vpc/configuration/vpc-services/#vpc-service-configuration) (type, host, ports, tunnel ID) apply regardless of how the service is created.
 
 Note
 
@@ -201,7 +201,7 @@ For TCP services, `tcp_port` is required.
 
 ## Workers binding configuration
 
-Once a VPC Service exists, bind it to a Worker using the `vpc_service` binding type in the `bindings` array of a `cloudflare_worker_version` resource. This is equivalent to the [`vpc_services` array in Wrangler configuration](https://developers.cloudflare.com/workers-vpc/configuration/vpc-services/#workers-binding-configuration).
+Once a VPC Service exists, bind it to a Worker using the `vpc_service` binding type in the `bindings` array of a `cloudflare_worker_version` resource. This is equivalent to the [Workers binding configuration](https://developers.cloudflare.com/workers-vpc/configuration/vpc-services/#workers-binding-configuration) in `cloudflare.config.ts` or your Wrangler configuration file.
     
     
     resource "cloudflare_worker_version" "my_worker_version" {
@@ -255,7 +255,7 @@ The Terraform provider includes data sources for reading existing VPC Services w
       service_id = "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"
     }
 
-This is useful for binding to a VPC Service that is managed outside of your Terraform configuration (for example, created through the dashboard or Wrangler CLI).
+This is useful for binding to a VPC Service that is managed outside of your Terraform configuration (for example, created through the dashboard, `cf`, or Wrangler).
 
 ### List VPC Services
     

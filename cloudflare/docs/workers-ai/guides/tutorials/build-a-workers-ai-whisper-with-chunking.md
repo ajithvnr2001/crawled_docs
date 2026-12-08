@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-ai/guides/tutorials/build-a-workers-ai-whisper-with-chunking/
 title: Whisper-large-v3-turbo with Cloudflare Workers AI \u00b7 Cloudflare Workers AI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:17:00.212617+00:00
+fetched_at: 2026-12-08T12:57:56.129435+00:00
 ---
 
 # Whisper-large-v3-turbo with Cloudflare Workers AI · Cloudflare Workers AI docs
@@ -10,21 +10,21 @@ fetched_at: 2026-10-08T07:17:00.212617+00:00
 > Source: https://developers.cloudflare.com/workers-ai/guides/tutorials/build-a-workers-ai-whisper-with-chunking/
 
   1. [Home](https://developers.cloudflare.com/)
-  2. /[Workers Ai](https://developers.cloudflare.com/workers-ai/)
+  2. /[Workers AI](https://developers.cloudflare.com/workers-ai/)
   3. /…
 
-[Guides](https://developers.cloudflare.com/workers-ai/guides/)
+Guides
 
   4. /[Tutorials](https://developers.cloudflare.com/workers-ai/guides/tutorials/)
-  5. /Build A Workers Ai Whisper With Chunking
+  5. /Whisper-large-v3-turbo with Cloudflare Workers AI
 
 
 
 # Whisper-large-v3-turbo with Cloudflare Workers AI
 
-Last updated Aug 25, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/workers-ai/guides/tutorials/build-a-workers-ai-whisper-with-chunking/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-Overview1: Create a new Cloudflare Worker project2\. Connect your Worker to Workers AI3\. Configure Wrangler4\. Handle large audio files with chunking5\. Deploy your Worker
+Overview1\. Create a new Cloudflare Worker project2\. Connect your Worker to Workers AI3\. Enable Node.js compatibility4\. Handle large audio files with chunking5\. Deploy your Worker
 
 In this tutorial you will learn how to:
 
@@ -34,7 +34,7 @@ In this tutorial you will learn how to:
 
 
 
-## 1: Create a new Cloudflare Worker project
+## 1\. Create a new Cloudflare Worker project
 
   1. Sign up for a [Cloudflare account ↗︎](https://dash.cloudflare.com/sign-up/workers-and-pages).
   2. Install [`Node.js` ↗︎](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm).
@@ -43,7 +43,29 @@ In this tutorial you will learn how to:
 
 Node.js version manager
 
-Use a Node version manager like [Volta ↗︎](https://volta.sh/) or [nvm ↗︎](https://github.com/nvm-sh/nvm) to avoid permission issues and change Node.js versions. [Wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/), discussed later in this guide, requires a Node version of `16.17.0` or later.
+Use [Vite+ (`vp env`) ↗︎](https://viteplus.dev/guide/env) to install and manage Node.js versions.
+
+For supported Node.js versions, refer to the [Wrangler system requirements](https://developers.cloudflare.com/workers/wrangler/install-and-update/#install-wrangler).
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+If you have not installed the Cloudflare CLI yet, follow [Install `cf`](https://developers.cloudflare.com/cf/get-started/).
+
+Create a new project named `whisper-tutorial` by running:
+    
+    
+    cf init whisper-tutorial
+
+`cf init` prompts for your package manager, creates the project in `whisper-tutorial`, installs dependencies, and generates types for your bindings. Your new `whisper-tutorial` directory includes:
+
+  * A starter [Worker](https://developers.cloudflare.com/cf/get-started/first-worker/) at `src/index.ts`.
+  * A [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/) configuration file.
+
+
+
+Wrangler
 
 You will create a new Worker project using the `create-cloudflare` CLI (C3). [C3 ↗︎](https://github.com/cloudflare/workers-sdk/tree/main/packages/create-cloudflare) is a command-line tool designed to help you set up and deploy new applications to Cloudflare.
 
@@ -68,6 +90,7 @@ For setup, select the following options:
   * For _Which template would you like to use?_ , choose `Worker only`.
   * For _Which language do you want to use?_ , choose `TypeScript`.
   * For _Do you want to use git for version control?_ , choose `Yes`.
+  * For _Do you want to add an AGENTS.md file to help AI coding tools understand Cloudflare APIs?_ , choose `Yes`.
   * For _Do you want to deploy your application?_ , choose `No` (we will be making some changes before deploying).
 
 
@@ -88,7 +111,31 @@ Go to your application directory:
 
 You must create an AI binding for your Worker to connect to Workers AI. [Bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/) allow your Workers to interact with resources, like Workers AI, on the Cloudflare Developer Platform.
 
-To bind Workers AI to your Worker, add the following to the end of your Wrangler configuration file:
+To bind Workers AI to your Worker, add the `AI` binding to your Worker configuration file:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    worker: {
+    	name: "whisper-tutorial",
+    	entrypoint,
+    	// Set this to today's date
+    	compatibilityDate: "2026-12-08",
+    	env: {
+    		AI: bindings.ai({ dev: { remote: true } }),
+    	},
+    },
+    });
+
+Wrangler
     
     
     {
@@ -103,9 +150,34 @@ To bind Workers AI to your Worker, add the following to the end of your Wrangler
 
 Your binding is [available in your Worker code](https://developers.cloudflare.com/workers/reference/migrate-to-module-workers/#bindings-in-es-modules-format) on [`env.AI`](https://developers.cloudflare.com/workers/runtime-apis/handlers/fetch/).
 
-## 3\. Configure Wrangler
+## 3\. Enable Node.js compatibility
 
-In your wrangler file, add or update the following settings to enable Node.js APIs and polyfills (with a compatibility date of 2024‑09‑23 or later):
+In your Worker configuration file, enable Node.js APIs and polyfills (with a compatibility date of `2024-09-23` or later):
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    worker: {
+    	name: "whisper-tutorial",
+    	entrypoint,
+    	// Set this to today's date
+    	compatibilityDate: "2026-12-08",
+    	compatibilityFlags: ["nodejs_compat"],
+    	env: {
+    		AI: bindings.ai({ dev: { remote: true } }),
+    	},
+    },
+    });
+
+Wrangler
     
     
     {
@@ -113,31 +185,132 @@ In your wrangler file, add or update the following settings to enable Node.js AP
     		"nodejs_compat"
     	],
     	// Set this to today's date
-    	"compatibility_date": "2026-10-08"
+    	"compatibility_date": "2026-12-08"
     }
     
     
     compatibility_flags = [ "nodejs_compat" ]
     # Set this to today's date
-    compatibility_date = "2026-10-08"
+    compatibility_date = "2026-12-08"
+
+If you use TypeScript with `node:buffer`, install `@types/node` as a dev dependency and add `"node"` to `compilerOptions.types` in `tsconfig.json` so type checking resolves Node.js built-in modules:
+
+npmyarnpnpmbun
+    
+    
+    npm i -D @types/node
+    
+    
+    yarn add -D @types/node
+    
+    
+    pnpm add -D @types/node
+    
+    
+    bun add -d @types/node
 
 ## 4\. Handle large audio files with chunking
 
 Replace the contents of your `src/index.ts` file with the following integrated code. This sample demonstrates how to:
 
-(1) Extract an audio file URL from the query parameters.
+  1. Extract an audio file URL from the query parameters.
+  2. Fetch the audio file while explicitly following redirects.
+  3. Split the audio file into smaller chunks (such as 1 MB chunks).
+  4. Transcribe each chunk using the Whisper-large-v3-turbo model via the Cloudflare AI binding.
+  5. Return the aggregated transcription as plain text.
 
-(2) Fetch the audio file while explicitly following redirects.
 
-(3) Split the audio file into smaller chunks (such as, 1 MB chunks).
 
-(4) Transcribe each chunk using the Whisper-large-v3-turbo model via the Cloudflare AI binding.
-
-(5) Return the aggregated transcription as plain text.
+src/index.jsjs
     
     
     import { Buffer } from "node:buffer";
-    import type { Ai } from "workers-ai";
+    
+    /**
+     * Fetches the audio file from the provided URL and splits it into chunks.
+     * This function explicitly follows redirects.
+     *
+     * @param audioUrl - The URL of the audio file.
+     * @returns An array of ArrayBuffers, each representing a chunk of the audio.
+     */
+    async function getAudioChunks(audioUrl) {
+    	const response = await fetch(audioUrl, { redirect: "follow" });
+    	if (!response.ok) {
+    		throw new Error(`Failed to fetch audio: ${response.status}`);
+    	}
+    	const arrayBuffer = await response.arrayBuffer();
+    
+    	// Example: Split the audio into 1MB chunks.
+    	const chunkSize = 1024 * 1024; // 1MB
+    	const chunks = [];
+    	for (let i = 0; i < arrayBuffer.byteLength; i += chunkSize) {
+    		const chunk = arrayBuffer.slice(i, i + chunkSize);
+    		chunks.push(chunk);
+    	}
+    	return chunks;
+    }
+    
+    /**
+     * Transcribes a single audio chunk using the Whisper‑large‑v3‑turbo model.
+     * The function converts the audio chunk to a Base64-encoded string and
+     * sends it to the model via the AI binding.
+     *
+     * @param chunkBuffer - The audio chunk as an ArrayBuffer.
+     * @param env - The Cloudflare Worker environment, including the AI binding.
+     * @returns The transcription text from the model.
+     */
+    async function transcribeChunk(chunkBuffer, env) {
+    	const base64 = Buffer.from(chunkBuffer).toString("base64");
+    	const res = await env.AI.run("@cf/openai/whisper-large-v3-turbo", {
+    		audio: base64,
+    		// Optional parameters (uncomment and set if needed):
+    		// task: "transcribe",   // or "translate"
+    		// language: "en",
+    		// vad_filter: "false",
+    		// initial_prompt: "Provide context if needed.",
+    		// prefix: "Transcription:",
+    	});
+    	return res.text; // Assumes the transcription result includes a "text" property.
+    }
+    
+    /**
+     * The main fetch handler. It extracts the 'url' query parameter, fetches the audio,
+     * processes it in chunks, and returns the full transcription.
+     */
+    export default {
+    	async fetch(request, env, ctx) {
+    		// Extract the audio URL from the query parameters.
+    		const { searchParams } = new URL(request.url);
+    		const audioUrl = searchParams.get("url");
+    
+    		if (!audioUrl) {
+    			return new Response("Missing 'url' query parameter", { status: 400 });
+    		}
+    
+    		// Get the audio chunks.
+    		const audioChunks = await getAudioChunks(audioUrl);
+    		let fullTranscript = "";
+    
+    		// Process each chunk and build the full transcript.
+    		for (const chunk of audioChunks) {
+    			try {
+    				const transcript = await transcribeChunk(chunk, env);
+    				fullTranscript += transcript + "\n";
+    			} catch (error) {
+    				fullTranscript += "[Error transcribing chunk]\n";
+    			}
+    		}
+    
+    		return new Response(fullTranscript, {
+    			headers: { "Content-Type": "text/plain" },
+    		});
+    	},
+    };
+
+src/index.tsts
+    
+    
+    import { Buffer } from "node:buffer";
     
     export interface Env {
     	AI: Ai;
@@ -182,7 +355,7 @@ Replace the contents of your `src/index.ts` file with the following integrated c
     	chunkBuffer: ArrayBuffer,
     	env: Env,
     ): Promise<string> {
-    	const base64 = Buffer.from(chunkBuffer, "binary").toString("base64");
+    	const base64 = Buffer.from(chunkBuffer).toString("base64");
     	const res = await env.AI.run("@cf/openai/whisper-large-v3-turbo", {
     		audio: base64,
     		// Optional parameters (uncomment and set if needed):
@@ -237,47 +410,66 @@ Replace the contents of your `src/index.ts` file with the following integrated c
 
   1. **Run the Worker locally:**
 
-Use wrangler's development mode to test your Worker locally:
+Workers AI runs inference on Cloudflare's network even during local development, so you must be signed in to your Cloudflare account before testing locally.
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
 
+Cloudflare CLI
 
-    
-    
-    npx wrangler dev
+Sign in with `cf auth login` if you have not already, then start the local development server:
+         
+         cf dev
 
-Open your browser and go to <http://localhost:8787>[ ↗︎](http://localhost:8787), or use curl:
-    
-    
-    curl "http://localhost:8787?url=https://raw.githubusercontent.com/your-username/your-repo/main/your-audio-file.mp3"
+Open your browser and go to `http://localhost:5173`, or use `curl`:
+         
+         curl "http://localhost:5173?url=https://raw.githubusercontent.com/your-username/your-repo/main/your-audio-file.mp3"
 
-Replace the URL query parameter with the direct link to your audio file. (For GitHub-hosted files, ensure you use the raw file URL.)
+Wrangler
+
+Start the local development server (Wrangler prompts you to log in if you are not already signed in):
+         
+         npx wrangler dev
+
+Open your browser and go to `http://localhost:8787`, or use `curl`:
+         
+         curl "http://localhost:8787?url=https://raw.githubusercontent.com/your-username/your-repo/main/your-audio-file.mp3"
+
+Replace the `url` query parameter with the direct link to your audio file. (For GitHub-hosted files, ensure you use the raw file URL.)
 
   2. **Deploy the Worker:**
 
-Once testing is complete, deploy your Worker with:
+Once testing is complete, deploy your Worker:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
 
+Cloudflare CLI
+         
+         cf deploy
 
-    
-    
-    npx wrangler deploy
+Wrangler
+
+npmyarnpnpm
+         
+         npx wrangler deploy
+         
+         yarn wrangler deploy
+         
+         pnpm wrangler deploy
 
   3. **Test the deployed Worker:**
 
 After deployment, test your Worker by passing the audio URL as a query parameter:
-
-
-
-    
-    
-    curl "https://<your-worker-subdomain>.workers.dev?url=https://raw.githubusercontent.com/your-username/your-repo/main/your-audio-file.mp3"
+         
+         curl "https://<your-worker-subdomain>.workers.dev?url=https://raw.githubusercontent.com/your-username/your-repo/main/your-audio-file.mp3"
 
 Make sure to replace `<your-worker-subdomain>`, `your-username`, `your-repo`, and `your-audio-file.mp3` with your actual details.
 
-If successful, the Worker will return a transcript of the audio file:
-    
-    
-    This is the transcript of the audio...
+If successful, the Worker returns a transcript of the audio file:
+         
+         This is the transcript of the audio...
+
+
+
 
 Was this helpful?
 

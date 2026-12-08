@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-search/configuration/indexing/syncing/
 title: Syncing \u00b7 Cloudflare AI Search docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-19T10:02:08.076620+00:00
+fetched_at: 2026-12-08T12:58:00.071717+00:00
 ---
 
 # Syncing · Cloudflare AI Search docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-19T10:02:08.076620+00:00
 
 # Syncing
 
-Last updated Nov 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewExternal data sources Sync interval Trigger syncs from automated pipelinesBuilt-in storageControlsPerformanceAutomatic pausing for inactive instancesBest practices
 
@@ -44,10 +44,27 @@ The interval can be 15 minutes, 30 minutes, 1 hour, 2 hours, 4 hours, 6 hours, 1
 
 Sync jobs normally run on a schedule, but you can also start one programmatically whenever your source content changes. This is useful for connecting AI Search to a CMS or a content pipeline: when a publish event or a build step completes, have it trigger a sync so the index reflects the change without waiting for the next scheduled run.
 
-Trigger a sync job with the Wrangler CLI, for example from a CI/CD step or deploy hook:
+Trigger a sync job from the command line, for example from a CI/CD step or deploy hook:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf ai-search jobs create <INSTANCE_ID>
+
+Wrangler
+
+npmyarnpnpm
     
     
     npx wrangler ai-search jobs create <INSTANCE_NAME>
+    
+    
+    yarn wrangler ai-search jobs create <INSTANCE_NAME>
+    
+    
+    pnpm wrangler ai-search jobs create <INSTANCE_NAME>
 
 Or call the [Create job REST API](https://developers.cloudflare.com/ai-search/api/instances/rest-api/#jobs) from a CMS webhook or a Worker. Sync jobs can be triggered at most once every 30 seconds.
 

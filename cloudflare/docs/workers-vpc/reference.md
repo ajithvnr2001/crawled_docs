@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-vpc/reference/
 title: Reference \u00b7 Cloudflare Workers VPC
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:17:08.173267+00:00
+fetched_at: 2026-12-08T12:58:01.827995+00:00
 ---
 
 # Reference · Cloudflare Workers VPC
@@ -10,16 +10,17 @@ fetched_at: 2026-10-08T07:17:08.173267+00:00
 > Source: https://developers.cloudflare.com/workers-vpc/reference/
 
   1. [Home](https://developers.cloudflare.com/)
-  2. /[Workers Vpc](https://developers.cloudflare.com/workers-vpc/)
-  3. /Reference
+  2. /[Workers VPC](https://developers.cloudflare.com/workers-vpc/)
+  3. /[Workers VPC](https://developers.cloudflare.com/workers-vpc/)
+  4. /Reference
 
 
 
 # Reference
 
-Last updated Sep 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/workers-vpc/reference/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-  * [Wrangler commands](https://developers.cloudflare.com/workers-vpc/reference/wrangler-commands/)
+  * [CLI commands](https://developers.cloudflare.com/workers-vpc/reference/cli-commands/)
   * [Troubleshoot and debug](https://developers.cloudflare.com/workers-vpc/reference/troubleshooting/)
 
 

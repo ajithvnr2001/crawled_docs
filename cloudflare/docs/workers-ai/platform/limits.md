@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-ai/platform/limits/
 title: Limits \u00b7 Cloudflare Workers AI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:17:07.429716+00:00
+fetched_at: 2026-12-08T12:57:56.038880+00:00
 ---
 
 # Limits · Cloudflare Workers AI docs
@@ -18,13 +18,13 @@ fetched_at: 2026-10-08T07:17:07.429716+00:00
 
 # Limits
 
-Last updated Sep 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/workers-ai/platform/limits/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewRate limits by task type Automatic Speech Recognition Image Classification Image-to-Text Object Detection Summarization Text Classification Text Embeddings Text Generation Text-to-Image Translation
 
 Workers AI is now Generally Available. We've updated our rate limits to reflect this.
 
-Note that model inferences in local mode using Wrangler will also count towards these limits. Beta models may have lower rate limits while we work on performance and scale.
+Model inferences during local development (`cf dev` or `wrangler dev`) also count toward these limits. Beta models may have lower rate limits while we work on performance and scale.
 
 Custom requirements
 

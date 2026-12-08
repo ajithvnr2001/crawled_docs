@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/dynamic-workers/getting-started/
 title: Getting started \u00b7 Cloudflare Dynamic Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:24.640228+00:00
+fetched_at: 2026-12-08T12:57:48.332235+00:00
 ---
 
 # Getting started · Cloudflare Dynamic Workers docs
@@ -17,9 +17,9 @@ fetched_at: 2026-10-13T08:48:24.640228+00:00
 
 # Getting started
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewTry it out Dynamic Workers Starter Dynamic Workers PlaygroundConfigure Worker LoaderRun a Dynamic Worker Reusing a Dynamic Worker across requestsSupported languages Python Workers Using TypeScript and npm dependencies
+OverviewTry it out Dynamic Workers Starter Dynamic Workers PlaygroundConfigure Worker LoaderRun a Dynamic Worker Reusing a Dynamic Worker across requestsDevelop and deploySupported languages Python Workers Using TypeScript and npm dependencies
 
 You can create a Worker that spins up other Workers, called Dynamic Workers, at runtime to execute code on-demand in a secure, sandboxed environment. You provide the code, choose which bindings the Dynamic Worker can access, and control whether the Dynamic Worker can reach the network.
 
@@ -50,7 +50,31 @@ You can also deploy the [Dynamic Workers Playground ↗︎](https://github.com/c
 
 For a Worker to create Dynamic Workers, it needs a Worker Loader binding. Unlike most Workers bindings, this binding does not point at any external resource. It provides access to the Worker Loader API.
 
-Add the following to your Worker's Wrangler configuration:
+Add a Worker Loader binding to your Worker configuration ([`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/) or your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/)):
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    worker: {
+    	name: "my-loader",
+    	entrypoint,
+    	// Set this to today's date
+    	compatibilityDate: "2026-12-08",
+    	env: {
+    		LOADER: bindings.workerLoader(),
+    	},
+    },
+    });
+
+Wrangler
     
     
     {
@@ -76,7 +100,7 @@ Use `env.LOADER.load()` to create a Dynamic Worker and run it:
     	async fetch(request, env) {
     		// Load a worker.
     		const worker = env.LOADER.load({
-    			compatibilityDate: "2026-10-13",
+    			compatibilityDate: "2026-12-08",
     
     			mainModule: "src/index.js",
     			modules: {
@@ -153,7 +177,7 @@ The callback you provide only runs if the Worker is not already loaded. This let
     
     	// Return the same format as `env.LOADER.load()` accepts.
     	return {
-    		compatibilityDate: "2026-10-13",
+    		compatibilityDate: "2026-12-08",
     		mainModule: "index.js",
     		modules: { "index.js": code },
     		globalOutbound: null,
@@ -177,6 +201,54 @@ The callback you provide only runs if the Worker is not already loaded. This let
     	};
     });
 
+## Develop and deploy
+
+Test your loader Worker locally and deploy it to Cloudflare.
+
+Start a local development server:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf dev
+
+Wrangler
+
+npmyarnpnpm
+    
+    
+    npx wrangler dev
+    
+    
+    yarn wrangler dev
+    
+    
+    pnpm wrangler dev
+
+Deploy your Worker to Cloudflare:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf deploy
+
+Wrangler
+
+npmyarnpnpm
+    
+    
+    npx wrangler deploy
+    
+    
+    yarn wrangler deploy
+    
+    
+    pnpm wrangler deploy
+
 ## Supported languages
 
 Dynamic Workers support JavaScript (ES modules and CommonJS), Python, and WebAssembly (Wasm) modules. Pass JavaScript and Python code as strings in the `modules` object. Pass compiled Wasm binaries as `{ wasm: ArrayBuffer }` module objects.
@@ -191,7 +263,7 @@ To run Python code in a Dynamic Worker, you must include the `python_workers` co
     
     
     const worker = env.LOADER.load({
-    	compatibilityDate: "2026-10-13",
+    	compatibilityDate: "2026-12-08",
     	compatibilityFlags: ["python_workers"],
     	mainModule: "worker.py",
     	modules: {
@@ -245,7 +317,7 @@ If your Dynamic Worker needs TypeScript compilation or npm dependencies, the cod
     		},
     	});
     
-    	return { mainModule, modules, compatibilityDate: "2026-10-13" };
+    	return { mainModule, modules, compatibilityDate: "2026-12-08" };
     });
     
     

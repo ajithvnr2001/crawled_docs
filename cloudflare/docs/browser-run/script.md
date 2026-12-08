@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/browser-run/script/
 title: Custom scripts \u00b7 Cloudflare Browser Run docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-21T09:24:30.412561+00:00
+fetched_at: 2026-12-08T12:58:25.945484+00:00
 ---
 
 # Custom scripts · Cloudflare Browser Run docs
@@ -17,7 +17,7 @@ fetched_at: 2026-11-21T09:24:30.412561+00:00
 
 # Custom scripts
 
-Last updated Nov 20, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewChoose an endpointEndpointCommon use casesRun a script in a new session Query parameters Basic usage Run a script on KitesurfRun a script in an existing session Basic usage Continue a session with the SDKsUse the browser bindingTry scripts in the dashboardRunner arguments Playwright Puppeteer CDP Page selectionReturn valuesErrors and timeouts Library timeoutsClose the sessionRun scripts concurrently in one sessionLimitsTroubleshooting
 
@@ -44,6 +44,8 @@ You can call both script endpoints in two ways:
 Note
 
 The response of both `/script` and `/script/<sessionId>` includes the `X-Browser-Ms-Used` header, which reports the cumulative browser time since the session began. Refer to [Pricing](https://developers.cloudflare.com/browser-run/pricing/).
+
+It also includes the `cf-browser-script-library` header, which names the runner library and the version the script ran with, such as `@cloudflare/playwright@1.4.0` or `@cloudflare/puppeteer@2.0.0`, or `cdp` when you omit `library`. Browser Run sets it on the responses of a run, including `408` and `422`, and discards any value your script returns for it.
 
 ## Endpoint
     
@@ -229,7 +231,7 @@ From a [Worker](https://developers.cloudflare.com/workers/), configure a [browse
       "name": "browser-script-example",
       "main": "src/index.ts",
       // Set this to today's date
-      "compatibility_date": "2026-11-21",
+      "compatibility_date": "2026-12-08",
       "browser": {
         "binding": "BROWSER"
       }
@@ -239,7 +241,7 @@ From a [Worker](https://developers.cloudflare.com/workers/), configure a [browse
     name = "browser-script-example"
     main = "src/index.ts"
     # Set this to today's date
-    compatibility_date = "2026-11-21"
+    compatibility_date = "2026-12-08"
     
     [browser]
     binding = "BROWSER"
@@ -407,7 +409,7 @@ Script return value | Response
 ---|---  
 JSON-serializable value | `200` with `{ "success": true, "result": <value> }`  
 `null` or `undefined` | `200` with `{ "success": true, "result": null }`  
-A `Response` with a JSON body | `200` with `{ "success": true, "result": <body> }`. Browser Run replaces the status your script set with `200` but keeps its headers.  
+A `Response` with a JSON body | `200` with `{ "success": true, "result": <body> }`. Browser Run replaces the status your script set with `200` but keeps its headers, except the ones Browser Run sets itself.  
 `ArrayBuffer`, typed array, or a non-JSON `Response` | Returned as is, with its own content type (`application/octet-stream` for binary values) and status.  
   
 A non-2xx response is treated as an error and rewritten to the error format. To report an application-level failure from your script, return a JSON value that describes it.
@@ -445,18 +447,17 @@ Errors use the standard error format:
 
 Status | Endpoint | Meaning  
 ---|---|---  
-`400` | Both | Invalid JSON or request parameters, such as an unsupported `library`, an out-of-range `timeout` or `keep_alive`, an unknown body field, or an invalid `targetId`. With `browser=kitesurf`, also an unsupported option.  
+`400` | Both | Invalid JSON or request parameters, such as an unsupported `library`, an out-of-range `timeout` or `keep_alive`, an unknown body field, or an invalid `targetId`. With `browser=kitesurf`, also an unsupported option, or Kitesurf not being available in the environment.  
 `401` | Both | Authentication or account identification is missing.  
 `404` | `/script/<sessionId>` | The session does not exist or `targetId` is not an open page in the session.  
 `404` | `/script` | The new browser has no page to run in.  
 `408` | Both | The script exceeded its `timeout`.  
 `410` | `/script/<sessionId>` | The session has already been closed.  
 `413` | Both | The request body exceeds 10 MiB.  
-`422` | Both | The submitted function failed to compile, threw while running, or awaited a promise that can never resolve (for example, an event that was never emitted). Bound such waits with a timeout.  
+`422` | Both | The submitted function failed to compile, threw while running, or awaited a promise that can never resolve (for example, an event that was never emitted). Bound such waits with a timeout. Also returned when the script returns a `Response` with a JSON content type whose body is not valid JSON, and for the same failures on `/script?browser=kitesurf`.  
 `429` | `/script` | The account reached a Browser Run session rate, browser-time, or concurrency limit. Use the `Retry-After` header, if present, before retrying.  
-`500` | Both | An unexpected execution or service failure.  
-`502` | `/script?browser=kitesurf` | The Kitesurf script execution failed.  
-`503` | `/script` | No browser was available to acquire, or Kitesurf is not available.  
+`500` | Both | An unexpected execution or service failure, including a Kitesurf runner that could not be loaded.  
+`503` | `/script` | No browser was available to acquire.  
   
 The `timeout` field caps the whole script run, not counting browser acquisition time. CDP commands also have an internal upper bound, so a command that never receives a reply fails instead of hanging indefinitely.
 

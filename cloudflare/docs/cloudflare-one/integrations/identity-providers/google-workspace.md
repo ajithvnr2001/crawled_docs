@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/google-workspace/
 title: Google Workspace \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-11T09:00:59.520709+00:00
+fetched_at: 2026-12-08T12:58:17.564176+00:00
 ---
 
 # Google Workspace · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # Google Workspace
 
-Last updated Nov 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSet up Google Workspace as an identity provider 1\. Configure Google Workspace 2\. Add Google Workspace to Cloudflare OneAuthentication options API configurationTroubleshooting Error 401: deleted_client Redirect loop when protecting Google apps with Access Group membership not reflected in Access policies Use multiple Google Workspace domains in Access policies
 
@@ -104,6 +104,37 @@ You can find your team name in the [Cloudflare dashboard ↗︎](https://dash.cl
   6. (Optional) Under **Authentication options** , choose a **Google prompt** and turn on **Use previous email as a login hint**.
   7. Select **Save**. To complete setup, you must visit the generated link. If you are not the Google Workspace administrator, share the link with the administrator.
   8. The generated link will prompt you to log in to your Google admin account and to authorize Cloudflare Access to view group information. After allowing permissions, you will see a success page from Cloudflare Access.
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Write** permission.
+
+  1. Create a JSON file with the values that you obtained from Google Workspace:
+
+google-workspace-idp.jsonjson
+         
+         {
+         	"name": "Google Workspace",
+         	"type": "google-apps",
+         	"config": {
+         		"client_id": "<CLIENT_ID>",
+         		"client_secret": "<CLIENT_SECRET>",
+         		"apps_domain": "example.com",
+         		"pkce_enabled": false
+         	}
+         }
+
+     * `apps_domain`: The domain of your Google Workspace account.
+     * `pkce_enabled`: (Optional) Set to `true` to perform [Proof Key for Code Exchange (PKCE) ↗︎](https://www.oauth.com/oauth2-servers/pkce/) on all login attempts.
+     * `claims`: (Optional) [Custom OIDC claims](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/generic-oidc/#custom-oidc-claims) that you wish to add to your user's identity.
+     * `prompt` and `use_login_hint`: (Optional) Refer to Authentication options.
+  2. Add the identity provider with [`cf zero-trust identity-providers create`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-create):
+         
+         cf zero-trust identity-providers create --body @google-workspace-idp.json
+         rm google-workspace-idp.json
+
+  3. Note the `id` in the output. To complete setup, open the identity provider in the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/) and visit the generated link. The link prompts you to log in to your Google admin account and to authorize Cloudflare Access to view group information. If you are not the Google Workspace administrator, share the link with the administrator.
+
 
 
 

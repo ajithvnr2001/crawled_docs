@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/r2/how-r2-works/
 title: How R2 works \u00b7 Cloudflare R2 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-20T06:57:48.123155+00:00
+fetched_at: 2026-12-08T12:58:03.438732+00:00
 ---
 
 # How R2 works · Cloudflare R2 docs
@@ -17,7 +17,7 @@ fetched_at: 2026-10-20T06:57:48.123155+00:00
 
 # How R2 works
 
-Last updated Oct 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewArchitectureWrite data to R2Read data from R2PerformanceLearn more
 
@@ -40,7 +40,7 @@ R2's architecture is composed of multiple components:
 
 ![R2 Architecture](https://developers.cloudflare.com/cdn-cgi/image/onerror=redirect,width=2622,height=1116,format=webp/_astro/r2-architecture.Dy9p3k5k.png)
 
-R2 supports multiple client interfaces including [Cloudflare Workers Binding](https://developers.cloudflare.com/r2/api/workers/workers-api-usage/), [S3-compatible API](https://developers.cloudflare.com/r2/api/s3/api/), and a [REST API](https://developers.cloudflare.com/api/resources/r2/) that powers the Cloudflare Dashboard and Wrangler CLI. All requests are routed through the R2 Gateway, which coordinates with the Metadata Service and Distributed Storage Infrastructure to retrieve the object data.
+R2 supports multiple client interfaces including [Cloudflare Workers Binding](https://developers.cloudflare.com/r2/api/workers/workers-api-usage/), [S3-compatible API](https://developers.cloudflare.com/r2/api/s3/api/), and a [REST API](https://developers.cloudflare.com/api/resources/r2/) that powers the Cloudflare dashboard, [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/), and Wrangler. All requests are routed through the R2 Gateway, which coordinates with the Metadata Service and Distributed Storage Infrastructure to retrieve the object data.
 
 ## Write data to R2
 

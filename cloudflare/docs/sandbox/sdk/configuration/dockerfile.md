@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/sdk/configuration/dockerfile/
 title: Dockerfile reference (Sandbox SDK 0.x) \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-23T16:39:50.900314+00:00
+fetched_at: 2026-12-08T12:57:52.105466+00:00
 ---
 
 # Dockerfile reference (Sandbox SDK 0.x) · Cloudflare Sandboxes docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-23T16:39:50.900314+00:00
 
 # Dockerfile reference
 
-Last updated Oct 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/sandbox/sdk/configuration/dockerfile/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBase images Default image Python image OpenCode image musl imageCreating a custom imageUsing arbitrary base imagesCustom startup scriptsRelated resources
 
@@ -128,9 +128,49 @@ Dockerfiledockerfile
         redis-tools \
         && rm -rf /var/lib/apt/lists/*
 
-Update `wrangler.jsonc` to reference your Dockerfile:
+Update your Worker configuration to reference your Dockerfile:
 
-wrangler.jsoncjsonc
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    const sandbox = defineContainer({
+      name: "my-sandbox-worker-sandbox",
+      image: {
+      	dockerfile: "./Dockerfile",
+      },
+    });
+    
+    export default defineConfig({
+      worker: {
+      	name: "my-sandbox-worker",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	compatibilityFlags: ["nodejs_compat"],
+      	env: {
+      		Sandbox: bindings.durableObject({
+      			worker: "my-sandbox-worker",
+      			exportName: "Sandbox",
+      		}),
+      	},
+      	exports: {
+      		Sandbox: exports.durableObject({
+      			storage: "sqlite",
+      			container: sandbox,
+      		}),
+      	},
+      },
+      containers: [sandbox],
+    });
+
+Wrangler
     
     
     {
@@ -141,8 +181,13 @@ wrangler.jsoncjsonc
     		},
     	],
     }
+    
+    
+    [[containers]]
+    class_name = "Sandbox"
+    image = "./Dockerfile"
 
-When you run `wrangler dev` or `wrangler deploy`, Wrangler automatically builds your Docker image and pushes it to Cloudflare's container registry. You don't need to manually build or publish images.
+When you run `cf dev` or `cf deploy` (or `wrangler dev` / `wrangler deploy`), the CLI builds your Docker image and pushes it to Cloudflare's container registry. You do not need to manually build or publish images.
 
 ## Using arbitrary base images
 

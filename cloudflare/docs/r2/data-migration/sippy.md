@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/r2/data-migration/sippy/
 title: Sippy \u00b7 Cloudflare R2 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:44.849299+00:00
+fetched_at: 2026-12-08T12:58:03.832765+00:00
 ---
 
 # Sippy · Cloudflare R2 docs
@@ -18,9 +18,9 @@ fetched_at: 2026-10-08T07:12:44.849299+00:00
 
 # Sippy
 
-Last updated Sep 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/r2/data-migration/sippy/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewHow it worksWhen is Sippy useful?Get started with Sippy Enable Sippy via the Dashboard Enable Sippy via Wrangler Enable Sippy via API View migration metricsDisable Sippy on your R2 bucket Dashboard Wrangler APISupported cloud storage providersR2 API interactionsCreate credentials for storage providers Amazon S3 Google Cloud Storage Azure Blob Storage S3-compatible storageCaveats ETags
+OverviewHow it worksWhen is Sippy useful?Get started with Sippy Enable Sippy via the Dashboard Enable Sippy via CLI Enable Sippy via API View migration metricsDisable Sippy on your R2 bucket Dashboard CLI APISupported cloud storage providersR2 API interactionsCreate credentials for storage providers Amazon S3 Google Cloud Storage Azure Blob Storage S3-compatible storageCaveats ETags
 
 Sippy is a data migration service that allows you to copy data from other cloud providers to R2 as the data is requested, without paying unnecessary cloud egress fees typically associated with moving large amounts of data.
 
@@ -54,7 +54,7 @@ Before getting started, you will need:
 
   * An existing R2 bucket. If you don't already have one, refer to [Create buckets](https://developers.cloudflare.com/r2/buckets/create-buckets/).
   * [API credentials](https://developers.cloudflare.com/r2/data-migration/sippy/#create-credentials-for-storage-providers) for your source object storage bucket.
-  * (Wrangler only) Cloudflare R2 Access Key ID and Secret Access Key with read and write permissions. For more information, refer to [Authentication](https://developers.cloudflare.com/r2/api/tokens/).
+  * (CLI only) Cloudflare R2 Access Key ID and Secret Access Key with read and write permissions. For more information, refer to [Authentication](https://developers.cloudflare.com/r2/api/tokens/).
 
 
 
@@ -74,18 +74,45 @@ Before getting started, you will need:
 
 
 
-### Enable Sippy via Wrangler
+### Enable Sippy via CLI
 
-#### Set up Wrangler
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
 
-To begin, install [`npm` ↗︎](https://docs.npmjs.com/getting-started). Then [install Wrangler, the Developer Platform CLI](https://developers.cloudflare.com/workers/wrangler/install-and-update/).
+Cloudflare CLI
 
-#### Enable Sippy on your R2 bucket
+  1. [Install the Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and log in to your Cloudflare account:
+         
+         cf auth login
 
-Log in to Wrangler with the [`wrangler login` command](https://developers.cloudflare.com/workers/wrangler/commands/general/#login). Then run the [`r2 bucket sippy enable` command](https://developers.cloudflare.com/workers/wrangler/commands/r2/#r2-bucket-sippy-enable):
-    
-    
-    npx wrangler r2 bucket sippy enable "<BUCKET_NAME>"
+  2. Run [`cf r2 buckets sippy enable`](https://developers.cloudflare.com/r2/reference/cli-commands/#cf-r2-buckets-sippy-enable) with your source provider and R2 destination credentials. For example, to enable Sippy from Amazon S3:
+         
+         cf r2 buckets sippy enable "<BUCKET_NAME>" \
+           --source-provider aws \
+           --source-bucket "<SOURCE_BUCKET>" \
+           --source-region "<AWS_REGION>" \
+           --source-access-key-id "<AWS_ACCESS_KEY_ID>" \
+           --source-secret-access-key "<AWS_SECRET_ACCESS_KEY>" \
+           --destination-provider r2 \
+           --destination-access-key-id "<R2_ACCESS_KEY_ID>" \
+           --destination-secret-access-key "<R2_SECRET_ACCESS_KEY>"
+
+
+
+
+For Google Cloud Storage (`gcs`), Azure Blob Storage (`azure`), or S3-compatible providers (`s3`), pass the provider-specific flags listed in [`cf r2 buckets sippy enable`](https://developers.cloudflare.com/r2/reference/cli-commands/#cf-r2-buckets-sippy-enable).
+
+Wrangler
+
+  1. Install [`npm` ↗︎](https://docs.npmjs.com/getting-started) and [Wrangler, the Developer Platform CLI](https://developers.cloudflare.com/workers/wrangler/install-and-update/).
+
+  2. Log in to Wrangler with the [`wrangler login` command](https://developers.cloudflare.com/workers/wrangler/commands/general/#login).
+
+  3. Run the [`r2 bucket sippy enable` command](https://developers.cloudflare.com/workers/wrangler/commands/r2/#r2-bucket-sippy-enable):
+         
+         npx wrangler r2 bucket sippy enable "<BUCKET_NAME>"
+
+
+
 
 This will prompt you to select between supported object storage providers and lead you through setup.
 
@@ -136,12 +163,29 @@ You can optionally select a time window to query. This defaults to the last 24 h
 
 
 
-### Wrangler
+### CLI
 
-To disable Sippy, run the [`r2 bucket sippy disable` command](https://developers.cloudflare.com/workers/wrangler/commands/r2/#r2-bucket-sippy-disable):
+To disable Sippy, run:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf r2 buckets sippy disable "<BUCKET_NAME>"
+
+Wrangler
+
+npmyarnpnpm
     
     
     npx wrangler r2 bucket sippy disable "<BUCKET_NAME>"
+    
+    
+    yarn wrangler r2 bucket sippy disable "<BUCKET_NAME>"
+    
+    
+    pnpm wrangler r2 bucket sippy disable "<BUCKET_NAME>"
 
 ### API
 
@@ -231,7 +275,7 @@ To create credentials with the correct permissions:
 
 
 
-You can now use this JSON key file when enabling Sippy via Wrangler or API.
+You can now use this JSON key file when enabling Sippy via the CLI or API.
 
 ### Azure Blob Storage
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/tutorials/s3-buckets/
 title: Protect access to Amazon S3 buckets with Cloudflare Zero Trust \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:35.706498+00:00
+fetched_at: 2026-12-08T12:58:06.445286+00:00
 ---
 
 # Protect access to Amazon S3 buckets with Cloudflare Zero Trust · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-05T10:23:35.706498+00:00
 
 # Protect access to Amazon S3 buckets with Cloudflare Zero Trust
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewMethod 1: Via Cloudflare Access and VPC endpoints Prerequisites 1\. Create a VPC endpoint in AWS 2\. Set up a bucket policy for VPC access 3\. Enable static website hosting for the S3 bucket 4\. Add a published application to the Cloudflare Tunnel 5\. Restrict S3 access with an Access policyMethod 2: Via Cloudflare Gateway egress policies Prerequisites 1\. Set up a bucket policy to restrict access to a specific IP address 2\. Enable static website hosting for the S3 bucket 3\. Setup a dedicated egress IP policy
 
@@ -226,6 +226,22 @@ A bucket website endpoint will be available at `http://<your-S3-bucket02>.s3-web
   4. Select **Create policy**.
 
 
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+Create an egress policy with [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create). Use `--traffic`, `--identity`, or `--device-posture` to specify which proxied traffic Gateway should assign the [dedicated egress IP](https://developers.cloudflare.com/cloudflare-one/traffic-controls/egress-policies/dedicated-egress-ips/) to, and set the dedicated egress IP defined in your bucket policy. For example:
+    
+    
+    cf zero-trust gateway rules create \
+      --name "Egress to S3 bucket" \
+      --enabled true \
+      --action egress \
+      --filters egress \
+      --identity 'any(identity.groups.name[*] in {"<GROUP_NAME>"})' \
+      --rule-settings-egress-ipv4 <DEDICATED_IPV4_ADDRESS> \
+      --rule-settings-egress-ipv4-fallback 0.0.0.0
+
+`--rule-settings-egress-ipv4-fallback` is required when you set an IPv4 address. Use another dedicated IPv4 address, or `0.0.0.0` to fall back to Cloudflare's shared egress IPs. `cf` creates policies turned off unless you pass `--enabled true`.
 
 Traffic proxied by Gateway and assigned your specified egress IP can access your S3 bucket at `http://<your-S3-bucket02>.s3-website.<aws-region>.amazonaws.com`.
 

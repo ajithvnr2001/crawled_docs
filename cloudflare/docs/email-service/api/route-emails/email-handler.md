@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/api/route-emails/email-handler/
 title: Workers API \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T00:04:57.983814+00:00
+fetched_at: 2026-12-08T12:58:27.107729+00:00
 ---
 
 # Workers API · Cloudflare Email Service docs
@@ -24,7 +24,7 @@ API
 
 Process incoming emails with the email() handler in Cloudflare Workers. Forward, reply, reject, or process emails programmatically.
 
-Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewEmail handler syntax ParametersForwardableEmailMessage interface PropertiesAuthentication results Verify Authentication-Results headersEmail actions Forward emails Forward with custom headers Reply to emails Reject emailsError handling SMTP replies and retries Handle redeliveryNext steps
 
@@ -240,6 +240,7 @@ In both forms, Email Service sets the `In-Reply-To` and `References` headers fro
 
 Replies through the Workers API must satisfy the following requirements, otherwise `reply()` throws an exception:
 
+  * The incoming email must include a `Message-ID` header.
   * The incoming email must have a valid DMARC result.
   * An email can only be replied to once per `EmailMessage` event. A failed `reply()` call also counts as the one reply.
   * With a raw `EmailMessage`, the recipient in the reply must match the sender of the incoming email.
@@ -252,13 +253,16 @@ Replies through the Workers API must satisfy the following requirements, otherwi
     export default {
     	async email(message, env, ctx): Promise<void> {
     		const subject = message.headers.get("subject") || "";
+    		const messageId = message.headers.get("Message-ID");
     
-    		await message.reply({
-    			from: message.to,
-    			subject: `Re: ${subject}`,
-    			text: "Thank you for your message. We have received your email and will respond shortly.",
-    			html: "<h1>Thank you for your message</h1><p>We have received your email and will respond shortly.</p>",
-    		});
+    		if (messageId) {
+    			await message.reply({
+    				from: message.to,
+    				subject: `Re: ${subject}`,
+    				text: "Thank you for your message. We have received your email and will respond shortly.",
+    				html: "<h1>Thank you for your message</h1><p>We have received your email and will respond shortly.</p>",
+    			});
+    		}
     
     		// Also forward to human team
     		await message.forward("team@example.com");
@@ -304,12 +308,15 @@ Replies through the Workers API must satisfy the following requirements, otherwi
                 `;
     		}
     
-    		await message.reply({
-    			from: recipient,
-    			subject: `Re: ${subject}`,
-    			text: html.replace(/<[^>]*>/g, ""),
-    			html,
-    		});
+    		const messageId = message.headers.get("Message-ID");
+    		if (messageId) {
+    			await message.reply({
+    				from: recipient,
+    				subject: `Re: ${subject}`,
+    				text: html.replace(/<[^>]*>/g, ""),
+    				html,
+    			});
+    		}
     
     		// Forward to appropriate team
     		await message.forward("team@example.com");
@@ -329,22 +336,22 @@ Pass an `EmailMessage` to `reply()` to send a MIME message that you build yourse
     		const subject = message.headers.get("subject") || "";
     		const messageId = message.headers.get("Message-ID");
     
-    		const reply = createMimeMessage();
     		if (messageId) {
+    			const reply = createMimeMessage();
     			// Email Service populates References automatically to preserve the full thread chain
     			reply.setHeader("In-Reply-To", messageId);
-    		}
-    		reply.setSender(message.to);
-    		reply.setRecipient(message.from);
-    		reply.setSubject(`Re: ${subject}`);
-    		reply.addMessage({
-    			contentType: "text/plain",
-    			data: "Thank you for your message. We have received your email and will respond shortly.",
-    		});
+    			reply.setSender(message.to);
+    			reply.setRecipient(message.from);
+    			reply.setSubject(`Re: ${subject}`);
+    			reply.addMessage({
+    				contentType: "text/plain",
+    				data: "Thank you for your message. We have received your email and will respond shortly.",
+    			});
     
-    		await message.reply(
-    			new EmailMessage(message.to, message.from, reply.asRaw()),
-    		);
+    			await message.reply(
+    				new EmailMessage(message.to, message.from, reply.asRaw()),
+    			);
+    		}
     	},
     };
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/file-sandboxing/
 title: File sandboxing \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:38.167027+00:00
+fetched_at: 2026-12-08T12:58:09.248872+00:00
 ---
 
 # File sandboxing · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-05T10:23:38.167027+00:00
 
 # File sandboxing
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewGet startedCreate test policySandbox environmentCompatibility Supported file types Non-scannable files
 
@@ -74,6 +74,17 @@ To begin quarantining downloaded files, turn on file sandboxing:
 
 
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+Turn on file sandboxing with [`cf zero-trust gateway configurations edit`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-configurations-edit):
+    
+    
+    cf zero-trust gateway configurations edit \
+      --settings-sandbox-enabled true \
+      --settings-sandbox-fallback-action block
+
+`--settings-sandbox-fallback-action`: `block` to block requests containing non-scannable files, or `allow` to allow them.
+
 You can now create [Quarantine HTTP policies](https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/#quarantine) to determine what files to scan in the sandbox.
 
 ## Create test policy
@@ -95,6 +106,25 @@ Host | is | `sandbox.cloudflaredemos.com` | Quarantine
   5. From a device [connected to your Zero Trust organization](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/), open a browser and go to the [Cloudflare Sandbox Test ↗︎](https://sandbox.cloudflaredemos.com/).
 
   6. Select **Download Test File**.
+
+
+
+
+  1. Create the Quarantine policy with [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create):
+         
+         cf zero-trust gateway rules create \
+           --name "Sandbox test" \
+           --enabled true \
+           --action quarantine \
+           --filters http \
+           --traffic 'http.request.host == "sandbox.cloudflaredemos.com"' \
+           --rule-settings-quarantine-file-types zip
+
+`--rule-settings-quarantine-file-types` sets the **Sandbox file types**. To sandbox more than one file type, separate the values with spaces.
+
+  2. From a device [connected to your Zero Trust organization](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/), open a browser and go to the [Cloudflare Sandbox Test ↗︎](https://sandbox.cloudflaredemos.com/).
+
+  3. Select **Download Test File**.
 
 
 

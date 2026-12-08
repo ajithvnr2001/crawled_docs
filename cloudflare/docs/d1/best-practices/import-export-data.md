@@ -1,11 +1,11 @@
 ---
 url: https://developers.cloudflare.com/d1/best-practices/import-export-data/
-title: Import and export data \u00b7 Cloudflare D1 docs
+title: Import and export data (CLI and REST API) \u00b7 Cloudflare D1 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-21T09:24:35.864589+00:00
+fetched_at: 2026-12-08T12:57:58.764032+00:00
 ---
 
-# Import and export data · Cloudflare D1 docs
+# Import and export data (CLI and REST API) · Cloudflare D1 docs
 
 > Source: https://developers.cloudflare.com/d1/best-practices/import-export-data/
 
@@ -16,21 +16,27 @@ fetched_at: 2026-11-21T09:24:35.864589+00:00
 
 
 
-# Import and export data
+# Import and export data (CLI and REST API)
 
-Last updated Nov 20, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewImport an existing database Convert SQLite database filesExport an existing D1 database Known limitationsTroubleshooting Resolve Statement too long errorForeign key constraintsNext Steps
+OverviewImport an existing database Import using the REST API Convert SQLite database filesExport an existing D1 database Known limitationsTroubleshooting Resolve Statement too long errorForeign key constraintsNext Steps
 
-D1 allows you to import existing SQLite tables and their data directly, enabling you to migrate existing data into D1 quickly and easily. This can be useful when migrating applications to use Workers and D1, or when you want to prototype a schema locally before importing it to your D1 database(s).
+D1 lets you import existing SQLite tables and data into a database, and export a D1 database to SQL for [local development](https://developers.cloudflare.com/d1/best-practices/local-development/), migrations, or testing.
 
-D1 also allows you to export a database. This can be useful for [local development](https://developers.cloudflare.com/d1/best-practices/local-development/) or testing.
+Choose the method that matches your file size and workflow:
 
+Method | Import | Export | Best for  
+---|---|---|---  
+**Cloudflare CLI (`cf`)** | `cf d1 query --sql @<file>` (uses `/query`, for small `.sql` files) | Not yet available | Importing small `.sql` schema or seed files locally or in CI.  
+**Wrangler** | `wrangler d1 execute --remote --file` (up to 5 GiB via `/import`) | `wrangler d1 export --remote` | Bulk imports up to 5 GiB and full or partial SQL exports.  
+**REST API** | [`POST /import`](https://developers.cloudflare.com/api/resources/d1/subresources/database/methods/import/) (up to 5 GiB) | [`POST /export`](https://developers.cloudflare.com/api/resources/d1/subresources/database/methods/export/) | Programmatic bulk imports (up to 5 GiB) and exports in non-CLI environments or scripts without Wrangler.  
+  
 ## Import an existing database
 
 To import an existing SQLite database into D1, you must have:
 
-  1. The Cloudflare [Wrangler CLI installed](https://developers.cloudflare.com/workers/wrangler/install-and-update/).
+  1. The [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/), [Wrangler CLI](https://developers.cloudflare.com/workers/wrangler/install-and-update/), or a Cloudflare API token for the REST API.
   2. A database to use as the target.
   3. An existing SQLite (version 3.0+) database file to import.
 
@@ -40,7 +46,9 @@ Note
 
 You cannot import a raw SQLite database (`.sqlite3` files) directly. Refer to how to convert an existing SQLite file first.
 
-For example, consider the following `users_export.sql` schema & values, which includes a `CREATE TABLE IF NOT EXISTS` statement:
+For example, consider the following `users_export.sql` schema and values, which includes a `CREATE TABLE IF NOT EXISTS` statement:
+
+users_export.sqlsql
     
     
     CREATE TABLE IF NOT EXISTS users (
@@ -54,7 +62,27 @@ For example, consider the following `users_export.sql` schema & values, which in
     INSERT INTO users (id, full_name, created_on) VALUES ('01GREFXCNDGQNBQAJG1AP0TYXZ', 'Vlad Koche', '2022-11-29 17:40:57');
     INSERT INTO users (id, full_name, created_on) VALUES ('01GREFXCNF67KV7FPPSEJVJMEW', 'Riane Zamora', '2022-12-24 06:49:04');
 
-With your `users_export.sql` file in the current working directory, you can pass the `--file=users_export.sql` flag to `d1 execute` to execute (import) our table schema and values:
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+For a small `.sql` schema or seed file in the current working directory, pass `--sql @users_export.sql` to `cf d1 query` (which targets your remote D1 database by default):
+    
+    
+    cf d1 query <DATABASE_ID> --sql @users_export.sql
+
+Note
+
+`cf d1 query --sql @<file>` sends SQL through the `/query` endpoint rather than R2-staged bulk ingestion. For large SQL files (up to 5 GiB), use `npx wrangler d1 execute --remote --file` or Import using the REST API.
+
+To confirm your table was imported correctly and is queryable, execute a `SELECT` statement to fetch all the tables from your D1 database:
+    
+    
+    cf d1 query <DATABASE_ID> --sql "SELECT name FROM sqlite_schema WHERE type='table' ORDER BY name;"
+
+Wrangler
+
+With your `users_export.sql` file in the current working directory, pass the `--file=users_export.sql` flag to `d1 execute` to import your table schema and values (up to 5 GiB):
     
     
     npx wrangler d1 execute example-db --remote --file=users_export.sql
@@ -80,11 +108,183 @@ Note
 
 The `_cf_KV` table is a reserved table used by D1's underlying storage system. It cannot be queried and does not incur read/write operations charges against your account.
 
-From here, you can now query our new table from our Worker [using the D1 Workers Binding API](https://developers.cloudflare.com/d1/worker-api/).
+From here, you can query your new table from a Worker using the [D1 Workers Binding API](https://developers.cloudflare.com/d1/worker-api/).
 
 Known limitations
 
-For imports, `wrangler d1 execute --file` is limited to 5GiB files, the same as the [R2 upload limit](https://developers.cloudflare.com/r2/platform/limits/). For imports larger than 5GiB, we recommend splitting the data into multiple files.
+Bulk imports via `wrangler d1 execute --file` or the REST API `/import` endpoint are limited to 5 GiB files, matching the [R2 upload limit](https://developers.cloudflare.com/r2/platform/limits/). For imports larger than 5 GiB, split the data into multiple files.
+
+### Import using the REST API
+
+Use the [D1 `/import` REST API](https://developers.cloudflare.com/api/resources/d1/subresources/database/methods/import/) when automating bulk imports up to 5 GiB from non-CLI environments or scripts without Wrangler. The import runs in four steps:
+
+  1. **Init upload** : Send the MD5 hash of your `.sql` file to the `/import` endpoint to receive a temporary R2 upload URL and filename.
+  2. **Upload to R2** : `PUT` the `.sql` file to the returned upload URL and verify that the response `ETag` matches your MD5 hash.
+  3. **Start ingestion** : Send an `ingest` request with the hash and filename to start importing into D1.
+  4. **Poll until complete** : Poll the `/import` endpoint with the returned bookmark until ingestion finishes.
+
+
+
+#### 1\. Create a D1 API token
+
+Generate an API token with **Account** > **D1** > **Edit** permissions:
+
+  1. Look up the **D1 Write** permission group ID for your account:
+         
+         cf accounts tokens permission-groups list --name "D1"
+
+  2. Create an Account Owned API token scoped to your account (replace `<ACCOUNT_ID>` and `<D1_WRITE_PERMISSION_GROUP_ID>`):
+         
+         cf accounts tokens create \
+           --name "D1 Import API Token" \
+           --policies '[{"effect":"allow","permission_groups":[{"id":"<D1_WRITE_PERMISSION_GROUP_ID>"}],"resources":{"com.cloudflare.api.account.<ACCOUNT_ID>":"*"}}]'
+
+  3. Copy the `value` field from the JSON output and store it securely.
+
+
+
+
+  1. In the Cloudflare dashboard, go to the **API Tokens** page.
+
+[ Go to **Account API tokens** ↗ ](https://dash.cloudflare.com/?to=/:account/api-tokens)
+  2. Under **API Tokens** , select **Create Token**.
+
+  3. Scroll to **Custom token** > **Create custom token** , then select **Get started**.
+
+  4. Under **Token name** , enter a descriptive token name. For example, `Name-D1-Import-API-Token`.
+
+  5. Under **Permissions** :
+
+     * Select **Account**.
+     * Select **D1**.
+     * Select **Edit**.
+  6. Select **Continue to summary**.
+
+  7. Select **Create token**.
+
+  8. Copy the API token and save it in a secure file.
+
+
+
+
+  * Refer to [Create API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) for more information on creating API tokens through the Cloudflare dashboard.
+  * Refer to [Create tokens via API](https://developers.cloudflare.com/fundamentals/api/how-to/create-via-api/) for more information on creating API tokens through API.
+
+
+
+#### 2\. Upload and ingest a `.sql` file
+
+Save the following Node.js script as `import-rest.mjs`. It reads a `.sql` file (such as `users_export.sql`), performs all four `/import` steps, and polls until D1 completes ingestion:
+
+import-rest.mjsjs
+    
+    
+    import crypto from "node:crypto";
+    import { readFileSync } from "node:fs";
+    
+    const ACCOUNT_ID = process.env.CLOUDFLARE_ACCOUNT_ID;
+    const DATABASE_ID = process.env.D1_DATABASE_ID;
+    const API_TOKEN = process.env.CLOUDFLARE_API_TOKEN;
+    const SQL_FILE = process.argv[2] ?? "users_export.sql";
+    
+    const D1_IMPORT_URL = `https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/d1/database/${DATABASE_ID}/import`;
+    const headers = {
+    	"Content-Type": "application/json",
+    	Authorization: `Bearer ${API_TOKEN}`,
+    };
+    
+    async function pollImport(initialBookmark) {
+    	let bookmark = initialBookmark;
+    
+    	while (true) {
+    		const res = await fetch(D1_IMPORT_URL, {
+    			method: "POST",
+    			headers,
+    			body: JSON.stringify({
+    				action: "poll",
+    				current_bookmark: bookmark,
+    			}),
+    		});
+    		const data = await res.json();
+    		if (!res.ok || !data.success) {
+    			throw new Error(`Poll failed: ${JSON.stringify(data.errors)}`);
+    		}
+    
+    		const { result } = data;
+    		console.log("Poll status:", result.status, result.messages ?? "");
+    
+    		if (
+    			result.status === "complete" ||
+    			result.error === "Not currently importing anything."
+    		) {
+    			return result;
+    		}
+    		if (!result.success || result.status === "error") {
+    			throw new Error(result.error ?? "D1 import failed");
+    		}
+    
+    		bookmark = result.at_bookmark ?? bookmark;
+    		await new Promise((resolve) => setTimeout(resolve, 1000));
+    	}
+    }
+    
+    async function importSqlFile() {
+    	// For multi-gigabyte dumps, stream the file to hash and upload rather than buffering in memory.
+    	const sql = readFileSync(SQL_FILE);
+    	const etag = crypto.createHash("md5").update(sql).digest("hex");
+    
+    	// 1. Init upload
+    	const initRes = await fetch(D1_IMPORT_URL, {
+    		method: "POST",
+    		headers,
+    		body: JSON.stringify({ action: "init", etag }),
+    	});
+    	const initData = await initRes.json();
+    	if (!initRes.ok || !initData.success) {
+    		throw new Error(`Init failed: ${JSON.stringify(initData.errors)}`);
+    	}
+    	const { upload_url: uploadUrl, filename } = initData.result;
+    
+    	// 2. Upload to R2
+    	const r2Res = await fetch(uploadUrl, {
+    		method: "PUT",
+    		body: sql,
+    	});
+    	if (!r2Res.ok) {
+    		throw new Error(`R2 upload failed with HTTP ${r2Res.status}`);
+    	}
+    	const r2Etag = r2Res.headers.get("ETag")?.replace(/"/g, "");
+    	if (r2Etag !== etag) {
+    		throw new Error(`ETag mismatch: expected ${etag}, got ${r2Etag}`);
+    	}
+    
+    	// 3. Start ingestion
+    	const ingestRes = await fetch(D1_IMPORT_URL, {
+    		method: "POST",
+    		headers,
+    		body: JSON.stringify({ action: "ingest", etag, filename }),
+    	});
+    	const ingestData = await ingestRes.json();
+    	if (!ingestRes.ok || !ingestData.success) {
+    		throw new Error(`Ingest failed: ${JSON.stringify(ingestData.errors)}`);
+    	}
+    
+    	// 4. Poll until complete
+    	if (ingestData.result.status !== "complete") {
+    		await pollImport(ingestData.result.at_bookmark);
+    	}
+    	console.log("Import completed successfully.");
+    }
+    
+    await importSqlFile();
+
+Run the script with your account ID, database UUID, and API token set as environment variables:
+    
+    
+    CLOUDFLARE_ACCOUNT_ID="<ACCOUNT_ID>" \
+    D1_DATABASE_ID="<DATABASE_ID>" \
+    CLOUDFLARE_API_TOKEN="<API_TOKEN>" \
+    node import-rest.mjs users_export.sql
 
 ### Convert SQLite database files
 
@@ -112,11 +312,15 @@ Once you have run the above command, you will need to edit the output SQL file t
 
 
 
-You can then follow the steps to import an existing database into D1 by using the `.sql` file you generated from the database dump as the input to `wrangler d1 execute`.
+You can then follow the steps to import an existing database into D1 by using the `.sql` file you generated from the database dump as input.
 
 ## Export an existing D1 database
 
-In addition to importing existing SQLite databases, you might want to export a D1 database for local development or testing. You can export a D1 database to a `.sql` file using [wrangler d1 export](https://developers.cloudflare.com/workers/wrangler/commands/d1/#d1-export) and then execute (import) with `d1 execute --file`.
+Note
+
+`cf d1` does not yet provide an `export` command. Use Wrangler or the [D1 `/export` REST API](https://developers.cloudflare.com/api/resources/d1/subresources/database/methods/export/) to export a database.
+
+In addition to importing existing SQLite databases, you might want to export a D1 database for local development or testing. You can export a D1 database to a `.sql` file using [`wrangler d1 export`](https://developers.cloudflare.com/workers/wrangler/commands/d1/#d1-export) and then import it with `wrangler d1 execute --file` or the REST API.
 
 To export full D1 database schema and data:
     
@@ -147,6 +351,8 @@ To export only D1 table data:
     
     
     npx wrangler d1 export <database_name> --remote --table=<table_name> --output=./data.sql --no-schema
+
+To automate exports without Wrangler, call the [D1 `/export` REST API](https://developers.cloudflare.com/api/resources/d1/subresources/database/methods/export/) with an API token that has **Account** > **D1** > **Edit** permissions (which you can create using `cf accounts tokens create` as shown in Create a D1 API token). The endpoint returns a polling bookmark and, once complete, a `signed_url` to download the `.sql` dump.
 
 ### Known limitations
 
@@ -196,7 +402,7 @@ After:
     VALUES
       ('901', 'Roran Eroi', '2022-08-20 05:39:52'),
       ...
-      ('1000', 'Boris Pewter', '2022-12-15 22:16:15');
+      ('1000', 'Boris Pewter', '2022-12-24 07:59:54');
 
 If one large value makes an `INSERT` exceed the [100,000-byte SQL statement limit](https://developers.cloudflare.com/d1/platform/limits/), splitting rows cannot help. This can also affect D1 exports. In a restore script, bind the values instead of including them as SQL literals:
     
@@ -209,10 +415,10 @@ If one large value makes an `INSERT` exceed the [100,000-byte SQL statement limi
     
     
     await env.DB.prepare(
-      "INSERT INTO users (id, full_name, created_on) VALUES (?, ?, ?)",
+    	"INSERT INTO users (id, full_name, created_on) VALUES (?, ?, ?)",
     )
-      .bind(id, fullName, createdOn)
-      .run();
+    	.bind(id, fullName, createdOn)
+    	.run();
 
 The value and row size limits still apply. Verify restored data in a separate database.
 
@@ -220,12 +426,12 @@ The value and row size limits still apply. Verify restored data in a separate da
 
 When importing data, you may need to temporarily disable [foreign key constraints](https://developers.cloudflare.com/d1/sql-api/foreign-keys/). To do so, call `PRAGMA defer_foreign_keys = true` before making changes that would violate foreign keys.
 
-Refer to the [foreign key documentation](https://developers.cloudflare.com/d1/sql-api/foreign-keys/) to learn more about how to work with foreign keys and D1.
+Refer to the [foreign key documentation](https://developers.cloudflare.com/d1/sql-api/foreign-keys/) for details on working with foreign keys and D1.
 
 ## Next Steps
 
   * Read the SQLite [`CREATE TABLE` ↗︎](https://www.sqlite.org/lang_createtable.html) documentation.
-  * Learn how to [use the D1 Workers Binding API](https://developers.cloudflare.com/d1/worker-api/) from within a Worker.
+  * Use the [D1 Workers Binding API](https://developers.cloudflare.com/d1/worker-api/) to query your database from a Worker.
   * Understand how [database migrations work](https://developers.cloudflare.com/d1/reference/migrations/) with D1.
 
 

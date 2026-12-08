@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/r2/examples/aws/aws-sdk-js-v3/
 title: aws-sdk-js-v3 \u00b7 Cloudflare R2 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T11:11:05.969848+00:00
+fetched_at: 2026-12-08T12:58:03.786848+00:00
 ---
 
 # aws-sdk-js-v3 · Cloudflare R2 docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-07T11:11:05.969848+00:00
 
 # aws-sdk-js-v3
 
-Last updated Dec 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewGenerate presigned URLsRestrict uploads with CORS and Content-Type
 
@@ -35,13 +35,53 @@ JavaScript or TypeScript users may continue to use the [`@aws-sdk/client-s3` ↗
 
 Using the SDK in a Worker
 
-The AWS SDK for JavaScript v3 works in [Workers](https://developers.cloudflare.com/workers/) with the [`nodejs_compat`](https://developers.cloudflare.com/workers/runtime-apis/nodejs/) compatibility flag enabled. Operations that parse an XML response, such as `ListObjectsV2`, `CopyObject`, `DeleteObjects`, and multipart uploads, can fail with `ReferenceError: DOMParser is not defined` when Wrangler bundles the SDK. This happens because the `browser` field of `@aws-sdk/xml-builder` swaps in a parser that depends on `DOMParser`, which the Workers runtime does not provide. To work around this, install `@aws-sdk/xml-builder` as a direct dependency (for example, `npm i @aws-sdk/xml-builder`) so that it resolves from your project root, then alias the package to its CommonJS build in your Wrangler configuration file:
+The AWS SDK for JavaScript v3 works in [Workers](https://developers.cloudflare.com/workers/) with the [`nodejs_compat`](https://developers.cloudflare.com/workers/runtime-apis/nodejs/) compatibility flag enabled. Operations that parse an XML response, such as `ListObjectsV2`, `CopyObject`, `DeleteObjects`, and multipart uploads, can fail with `ReferenceError: DOMParser is not defined` when bundled for Workers. This happens because the `browser` field of `@aws-sdk/xml-builder` swaps in a parser that depends on `DOMParser`, which the Workers runtime does not provide. To work around this, install `@aws-sdk/xml-builder` as a direct dependency (for example, `npm i @aws-sdk/xml-builder`) so that it resolves from your project root, then alias the package to its CommonJS build:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+In `cloudflare.config.ts`, enable `nodejs_compat`:
+
+cloudflare.config.tsts
+    
+    
+    import { defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    	worker: {
+    		name: "my-worker",
+    		entrypoint,
+    		compatibilityDate: "<COMPATIBILITY_DATE>",
+    		compatibilityFlags: ["nodejs_compat"],
+    	},
+    });
+
+In `vite.config.ts`, alias `@aws-sdk/xml-builder` to its CommonJS build:
+
+vite.config.tsts
+    
+    
+    import { defineConfig } from "vite";
+    import { cloudflare } from "@cloudflare/vite-plugin";
+    
+    export default defineConfig({
+    	plugins: [cloudflare()],
+    	resolve: {
+    		alias: {
+    			"@aws-sdk/xml-builder": "@aws-sdk/xml-builder/dist-cjs/index.js",
+    		},
+    	},
+    });
+
+Wrangler
     
     
     {
       "$schema": "./node_modules/wrangler/config-schema.json",
       // Set this to today's date
-      "compatibility_date": "2026-12-07",
+      "compatibility_date": "2026-12-08",
       "compatibility_flags": [
         "nodejs_compat"
       ],
@@ -52,13 +92,17 @@ The AWS SDK for JavaScript v3 works in [Workers](https://developers.cloudflare.c
     
     
     # Set this to today's date
-    compatibility_date = "2026-12-07"
+    compatibility_date = "2026-12-08"
     compatibility_flags = ["nodejs_compat"]
     
     [alias]
     "@aws-sdk/xml-builder" = "@aws-sdk/xml-builder/dist-cjs/index.js"
 
 If you only need object reads and writes from a Worker, the [R2 Workers API binding](https://developers.cloudflare.com/r2/api/workers/workers-api-reference/) does not require the SDK. [aws4fetch](https://developers.cloudflare.com/r2/examples/aws/aws4fetch/) is a lighter alternative for S3-compatible requests and presigned URLs.
+
+Note
+
+To test S3 clients against a local bucket during `cf dev` or `wrangler dev`, configure the experimental [local S3-compatible endpoint](https://developers.cloudflare.com/r2/local-development/#serve-buckets-over-the-s3-api).
     
     
     import {

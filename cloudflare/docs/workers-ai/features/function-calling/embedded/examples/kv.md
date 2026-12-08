@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-ai/features/function-calling/embedded/examples/kv/
 title: Use KV API \u00b7 Cloudflare Workers AI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-20T09:50:38.755338+00:00
+fetched_at: 2026-12-08T12:57:56.895228+00:00
 ---
 
 # Use KV API · Cloudflare Workers AI docs
@@ -22,7 +22,7 @@ Features[Function calling](https://developers.cloudflare.com/workers-ai/features
 
 # Use KV API
 
-Last updated Nov 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesWorker codeVerify results
 
@@ -34,11 +34,106 @@ In this example we show how embedded function calling can interact with other re
 
 For this example to work, you need to provision a [KV](https://developers.cloudflare.com/kv/) namespace first. To do so, follow the [KV - Get started](https://developers.cloudflare.com/kv/get-started/) guide.
 
-Importantly, your Wrangler file must be updated to include the `KV` binding definition to your respective namespace.
+Update your Worker configuration file to include both the `AI` and `KV` bindings:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    worker: {
+    	name: "my-worker",
+    	entrypoint,
+    	// Set this to today's date
+    	compatibilityDate: "2026-12-08",
+    	env: {
+    		AI: bindings.ai({ dev: { remote: true } }),
+    		KV: bindings.kv(),
+    	},
+    },
+    });
+
+Wrangler
+    
+    
+    {
+    	"ai": {
+    		"binding": "AI"
+    	},
+    	"kv_namespaces": [
+    		{
+    			"binding": "KV",
+    			"id": "<NAMESPACE_ID>"
+    		}
+    	]
+    }
+    
+    
+    [ai]
+    binding = "AI"
+    
+    [[kv_namespaces]]
+    binding = "KV"
+    id = "<NAMESPACE_ID>"
 
 ## Worker code
 
-Embedded function calling example with KV APIts
+src/index.jsjs
+    
+    
+    import { runWithTools } from "@cloudflare/ai-utils";
+    
+    export default {
+    	async fetch(request, env, ctx) {
+    		// Define function
+    		const updateKvValue = async ({ key, value }) => {
+    			const response = await env.KV.put(key, value);
+    			return `Successfully updated key-value pair in database: ${response}`;
+    		};
+    
+    		// Run AI inference with function calling
+    		const response = await runWithTools(
+    			env.AI,
+    			"@hf/nousresearch/hermes-2-pro-mistral-7b",
+    			{
+    				messages: [
+    					{ role: "system", content: "Put user given values in KV" },
+    					{ role: "user", content: "Set the value of banana to yellow." },
+    				],
+    				tools: [
+    					{
+    						name: "KV update",
+    						description: "Update a key-value pair in the database",
+    						parameters: {
+    							type: "object",
+    							properties: {
+    								key: {
+    									type: "string",
+    									description: "The key to update",
+    								},
+    								value: {
+    									type: "string",
+    									description: "The value to update",
+    								},
+    							},
+    							required: ["key", "value"],
+    						},
+    						function: updateKvValue,
+    					},
+    				],
+    			},
+    		);
+    		return new Response(JSON.stringify(response));
+    	},
+    };
+
+src/index.tsts
     
     
     import { runWithTools } from "@cloudflare/ai-utils";
@@ -100,7 +195,21 @@ Embedded function calling example with KV APIts
 
 ## Verify results
 
-To verify the results, run the following command
+To verify the results locally, run the following command:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+List your local namespaces to find the namespace ID, then read the key from local development state:
+    
+    
+    cf kv namespaces list --local
+    cf kv keys get banana --namespace-id <NAMESPACE_ID> --text --local
+
+`cf` operates on remote Cloudflare resources by default, so pass `--local` to read from your local development state and `--text` to decode the value as UTF-8 text.
+
+Wrangler
     
     
     npx wrangler kv key get banana --binding KV --local

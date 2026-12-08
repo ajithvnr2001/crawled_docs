@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/insights/logs/dashboard-logs/admin-activity-logs/
 title: Admin activity logs \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:08:51.069810+00:00
+fetched_at: 2026-12-08T12:58:24.217393+00:00
 ---
 
 # Admin activity logs · Cloudflare One docs
@@ -22,13 +22,24 @@ fetched_at: 2026-10-08T07:08:51.069810+00:00
 
 # Admin activity logs
 
-Last updated May 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/insights/logs/dashboard-logs/admin-activity-logs/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewExplanation of the fieldsExport admin activity logs
 
 Admin activity logs record configuration changes made by members of your Cloudflare account. These logs are useful for auditing who changed a policy or setting and investigating unexpected configuration changes. Use these logs to monitor when a member creates, updates, or deletes configurations in your [Zero Trust organization](https://developers.cloudflare.com/cloudflare-one/setup/#create-a-zero-trust-organization).
 
 To view admin activity logs, log in to the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/) and go to **Zero Trust** > **Insights** > **Logs** > **Admin activity logs**.
+
+To list admin activity logs with the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/), run `cf accounts logs audit list` and filter by the Zero Trust product category. The API token needs **Account Settings Read** permission.
+    
+    
+    cf accounts logs audit list \
+      --product-category zerotrust \
+      --since 2026-01-01T00:00:00Z \
+      --before 2026-01-02T00:00:00Z \
+      --limit 25
+
+`--since` and `--before` are required. To filter by product, use `--resource-product` (for example, `access`, `gateway`, or `devices`). To list all valid values, run `cf accounts logs audit product-categories`. To filter by the member who made the change, use `--actor-email user@example.com`.
 
 ## Explanation of the fields
 

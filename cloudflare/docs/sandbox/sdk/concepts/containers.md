@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/sdk/concepts/containers/
 title: Container runtime (Sandbox SDK 0.x) \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:15:22.898764+00:00
+fetched_at: 2026-12-08T12:57:52.502633+00:00
 ---
 
 # Container runtime (Sandbox SDK 0.x) · Cloudflare Sandboxes docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:15:22.898764+00:00
 
 # Container runtime
 
-Last updated Sep 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/sandbox/sdk/concepts/containers/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewRuntime software installationFilesystemProcess managementNetwork capabilitiesSecurityLimitationsRelated resources
 
@@ -101,7 +101,7 @@ Processes run as you'd expect in a regular Linux environment.
 
 Local development
 
-When using `wrangler dev`, you must add `EXPOSE` directives to your Dockerfile for each port. See [Local development with ports](https://developers.cloudflare.com/sandbox/sdk/guides/expose-services/#local-development).
+When developing locally (`cf dev` or `wrangler dev`), you must add `EXPOSE` directives to your Dockerfile for each port. Refer to [Local development with ports](https://developers.cloudflare.com/sandbox/sdk/guides/expose-services/#local-development).
 
 **Localhost** works within sandbox:
     

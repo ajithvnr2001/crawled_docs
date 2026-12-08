@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/file-check/
 title: File check \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:09:49.509730+00:00
+fetched_at: 2026-12-08T12:58:22.100305+00:00
 ---
 
 # File check · Cloudflare One docs
@@ -22,7 +22,7 @@ Reusable components[Posture checks](https://developers.cloudflare.com/cloudflare
 
 # File check
 
-Last updated May 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/file-check/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesConfigure a file check
 
@@ -65,6 +65,31 @@ File paths can include environment variables to account for differences across d
 
 
 
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+Create the file check with [`cf zero-trust devices posture rules create`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cli-commands/#cf-zero-trust-devices-posture-rules-create):
+    
+    
+    cf zero-trust devices posture rules create \
+      --name "Example file check" \
+      --type file \
+      --match '[{"platform":"windows"}]' \
+      --input-operating-system windows \
+      --input-path 'C:\Program Files\Example\example.exe' \
+      --input-exists true \
+      --input-thumbprint <THUMBPRINT> \
+      --input-sha256 <SHA_256>
+
+  * `--match` and `--input-operating-system`: The operating system to run the check on (`windows`, `mac`, or `linux`). Set both to the same value.
+  * `--input-path`: The file path. Wrap paths that contain spaces or backslashes in single quotes.
+  * `--input-exists`: Set to `true` to pass the check when the file is present.
+  * `--input-thumbprint`: (Recommended) The signing certificate thumbprint.
+  * `--input-sha256`: (Optional) The SHA-256 value of the file.
+
+
+
+Note the `id` in the output to use the check in a [device posture policy](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/#3-build-a-device-posture-policy).
 
 Next, go to **Insights** > **Logs** > **Posture logs** and verify that the file check is returning the expected results.
 

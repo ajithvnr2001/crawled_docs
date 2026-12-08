@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-vpc/
 title: Overview \u00b7 Cloudflare Workers VPC
 method: scrapling+scrapegraph
-fetched_at: 2026-11-20T09:50:42.010259+00:00
+fetched_at: 2026-12-08T12:58:02.503136+00:00
 ---
 
 # Overview · Cloudflare Workers VPC
@@ -16,7 +16,7 @@ fetched_at: 2026-11-20T09:50:42.010259+00:00
 
 # Cloudflare Workers VPC
 
-Last updated Nov 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewUse cases Access private APIs from Workers applications API gateway Internal tooling, agents, dashboards Apply Zero Trust controls to Worker egressGet startedRelated products
 
@@ -67,6 +67,8 @@ Workers VPC is currently in beta. Features and APIs may change before general av
 Public Internet egress does not need an on-ramp
 
 A Cloudflare Tunnel, Cloudflare Mesh node, or Cloudflare WAN on-ramp is only required to reach **private** destinations. To send a Worker's traffic to public Internet destinations through Cloudflare Gateway, bind to `cf1:network` and call the binding's `fetch()`. You do not need to deploy a Tunnel, Mesh node, or WAN on-ramp first. Refer to [Egress to the public Internet](https://developers.cloudflare.com/workers-vpc/configuration/vpc-networks/#egress-to-the-public-internet).
+
+src/index.jsjs
     
     
     export default {
@@ -76,31 +78,90 @@ A Cloudflare Tunnel, Cloudflare Mesh node, or Cloudflare WAN on-ramp is only req
     			"http://internal-api.company.local/data",
     		);
     
-        	// Process the response from your private network
-        	const data = await response.json();
+    		// Process the response from your private network
+    		const data = await response.json();
     
-        	return new Response(JSON.stringify(data), {
-        		headers: { "content-type": "application/json" },
-        	});
-        },
-    
+    		return new Response(JSON.stringify(data), {
+    			headers: { "content-type": "application/json" },
+    		});
+    	},
     };
+
+src/index.tsts
     
     
-    	{
-    		"$schema": "node_modules/wrangler/config-schema.json",
-    		"name": "WORKER-NAME",
-    		"main": "src/index.ts",
-    		"upload_source_maps": true,
-    		"compatibility_date": "2025-02-04",
-    		"vpc_services": [
-    			{
-    				"binding": "PRIVATE_API",
-    				"service_id": "ENTER_SERVICE_ID",
-    				"remote": true
-    			}
-    		]
-    	}
+    export default {
+    	async fetch(request, env, ctx): Promise<Response> {
+    		// Access your private API through the service binding
+    		const response = await env.PRIVATE_API.fetch(
+    			"http://internal-api.company.local/data",
+    		);
+    
+    		// Process the response from your private network
+    		const data = await response.json();
+    
+    		return new Response(JSON.stringify(data), {
+    			headers: { "content-type": "application/json" },
+    		});
+    	},
+    } satisfies ExportedHandler<Env>;
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "my-worker",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	env: {
+      		PRIVATE_API: bindings.vpcService({
+      			id: "<YOUR_SERVICE_ID>",
+      			dev: { remote: true },
+      		}),
+      	},
+      },
+    });
+
+Wrangler
+    
+    
+    {
+    	"$schema": "./node_modules/wrangler/config-schema.json",
+    	"name": "my-worker",
+    	"main": "src/index.ts",
+    	"upload_source_maps": true,
+    	// Set this to today's date
+    	"compatibility_date": "2026-12-08",
+    	"vpc_services": [
+    		{
+    			"binding": "PRIVATE_API",
+    			"service_id": "<YOUR_SERVICE_ID>",
+    			"remote": true
+    		}
+    	]
+    }
+    
+    
+    "$schema" = "./node_modules/wrangler/config-schema.json"
+    name = "my-worker"
+    main = "src/index.ts"
+    upload_source_maps = true
+    # Set this to today's date
+    compatibility_date = "2026-12-08"
+    
+    [[vpc_services]]
+    binding = "PRIVATE_API"
+    service_id = "<YOUR_SERVICE_ID>"
+    remote = true
 
 Choosing a connector
 

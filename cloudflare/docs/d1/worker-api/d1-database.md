@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/d1/worker-api/d1-database/
 title: D1 Database \u00b7 Cloudflare D1 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:43.860259+00:00
+fetched_at: 2026-12-08T12:57:57.513117+00:00
 ---
 
 # D1 Database · Cloudflare D1 docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-01T18:53:43.860259+00:00
 
 # D1 Database
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewMethods prepare() batch() exec() dump withSession()D1DatabaseSession methods getBookmark prepare() batch()
 
@@ -26,7 +26,7 @@ To interact with your D1 database from your Worker, you need to access it throug
     
     
     async fetch(request, env) {
-    	// D1 database is 'env.DB', where "DB" is the binding name from the Wrangler configuration file.
+    	// D1 database is 'env.DB', where "DB" is the binding name from your Worker configuration.
     }
     
     
@@ -372,7 +372,7 @@ Example of return values
 
 Caution
 
-This API only works on databases created during D1's alpha period. Check which version your database uses with `wrangler d1 info <DATABASE_NAME>`.
+This API only works on databases created during D1's alpha period. Check which version your database uses with `cf d1 get <DATABASE_ID> --fields version` or `wrangler d1 info <DATABASE_NAME>`.
 
 Dumps the entire D1 database to an SQLite compatible file inside an ArrayBuffer.
     

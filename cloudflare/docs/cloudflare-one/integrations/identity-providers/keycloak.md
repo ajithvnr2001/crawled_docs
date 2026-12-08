@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/keycloak/
 title: Keycloak (SAML) \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:09:04.403543+00:00
+fetched_at: 2026-12-08T12:58:17.167610+00:00
 ---
 
 # Keycloak (SAML) · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # Keycloak (SAML)
 
-Last updated Aug 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/keycloak/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSet up Keycloak (SAML)
 
@@ -42,7 +42,7 @@ To set up Keycloak (SAML) as your identity provider:
          
          https://<your-team-name>.cloudflareaccess.com/cdn-cgi/access/callback
 
-You can find your team name in the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com) under **Settings** > **Team name and domain** > **Team name**.
+You can find your team name in the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com) under **Zero Trust** > **Settings** > **Team name and domain** > **Team name**.
 
   5. Select **Next**.
 
@@ -74,6 +74,9 @@ Keycloak v17 and later use `/realms/<realm_name>/protocol/saml` by default. Keyc
 
 Next, you will need to integrate with Cloudflare Access.
 
+
+
+
   11. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Integrations** > **Identity providers**.
 
   12. Under **Your identity providers** , select **Add new identity provider**.
@@ -89,6 +92,36 @@ IdP Entity ID or Issuer URL | `https://<unique_id>.cloudflareaccess.com/cdn-cgi/
 Signing certificate | Use the X509 certificate from the Keycloak realm keys  
   
   14. Select **Save**.
+
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Write** permission.
+
+  1. Create a JSON file with the values that you obtained from Keycloak:
+
+keycloak-idp.jsonjson
+         
+         {
+         	"name": "Keycloak",
+         	"type": "saml",
+         	"config": {
+         		"sso_target_url": "https://<KEYCLOAK_DOMAIN>/realms/<REALM_NAME>/protocol/saml",
+         		"issuer_url": "https://<TEAM_NAME>.cloudflareaccess.com/cdn-cgi/access/callback",
+         		"idp_public_certs": [
+         			"-----BEGIN CERTIFICATE-----\n<CERTIFICATE>\n-----END CERTIFICATE-----"
+         		]
+         	}
+         }
+
+     * `sso_target_url`: The **Single Sign-On URL** of your Keycloak realm.
+     * `issuer_url`: The **IdP Entity ID or Issuer URL**.
+     * `idp_public_certs`: The X509 certificate from the Keycloak realm keys, in PEM format with line breaks escaped as `\n`.
+  2. Add the identity provider with [`cf zero-trust identity-providers create`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-create):
+         
+         cf zero-trust identity-providers create --body @keycloak-idp.json
+
+  3. Note the `id` in the output.
 
 
 

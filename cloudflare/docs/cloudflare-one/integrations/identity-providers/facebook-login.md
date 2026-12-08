@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/facebook-login/
 title: Facebook \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-11T09:00:59.757035+00:00
+fetched_at: 2026-12-08T12:58:18.315579+00:00
 ---
 
 # Facebook · Cloudflare One docs
@@ -22,35 +22,57 @@ Integrations
 
 # Facebook
 
-Last updated Nov 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewExample API Configuration
 
 Use these steps to set up Facebook as your identity provider.
 
   1. Go to [developers.facebook.com ↗︎](https://developers.facebook.com/). Create a Developer account if you do not have one.
-
   2. Select **Create App** at the top-right. The **Create an app** card displays.
-
   3. Enter the **App name** and **App contact email**. Then, select **Next**.
-
   4. In the **Add use cases** page, select **Authenticate and request data from users with Facebook Login**. Select **Next**.
-
   5. Fill in the necessary information and select **Next** until you reach **Overview**. Then, select **Create app**.
-
   6. In the **My Apps** page, go to **App settings** > **Basic**.
-
   7. Copy the **App ID** and **App Secret**.
 
+
+
   8. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com), go to **Zero Trust** > **Integrations** > **Identity providers**.
-
   9. Under **Your identity providers** , select **Add an identity provider**.
-
   10. Fill in the **App ID** and **App Secret** obtained from Facebook.
-
   11. (Optional) Enable [Proof Key for Code Exchange (PKCE) ↗︎](https://www.oauth.com/oauth2-servers/pkce/). PKCE will be performed on all login attempts.
-
   12. Select **Save**.
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Write** permission.
+
+  1. Create a JSON file with the values that you obtained from Facebook:
+
+facebook-idp.jsonjson
+         
+         {
+         	"name": "Facebook",
+         	"type": "facebook",
+         	"config": {
+         		"client_id": "<CLIENT_ID>",
+         		"client_secret": "<CLIENT_SECRET>",
+         		"pkce_enabled": false
+         	}
+         }
+
+     * `client_id` and `client_secret`: The **App ID** and **App Secret** obtained from Facebook.
+     * `pkce_enabled`: (Optional) Set to `true` to perform [Proof Key for Code Exchange (PKCE) ↗︎](https://www.oauth.com/oauth2-servers/pkce/) on all login attempts.
+  2. Add the identity provider with [`cf zero-trust identity-providers create`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-create):
+         
+         cf zero-trust identity-providers create --body @facebook-idp.json
+         rm facebook-idp.json
+
+  3. Note the `id` in the output. Then continue with the next step in Facebook.
+
+
+
 
   13. Go back to **My Apps** in [developers.facebook.com ↗︎](https://developers.facebook.com/), and select your app.
 

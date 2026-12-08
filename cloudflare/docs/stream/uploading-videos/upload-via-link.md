@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/stream/uploading-videos/upload-via-link/
 title: Upload with a link \u00b7 Cloudflare Stream docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:29.747748+00:00
+fetched_at: 2026-12-08T12:57:44.445238+00:00
 ---
 
 # Upload with a link · Cloudflare Stream docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-13T08:48:29.747748+00:00
 
 # Upload with a link
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCheck video status
 
@@ -50,39 +50,63 @@ Make a `POST` request to the Stream API using the link to your video.
 See the full Stream [REST API and SDK reference](https://developers.cloudflare.com/api/resources/stream/) for details on using REST API from external applications, with pre-generated SDK's for external TypeScript, Python, or Go applications.
     
     
+    cf stream videos copy \
+    	--url "https://pub-2da57dbfcf5f4369863991d59747d686.r2.dev/acadia.mp4" \
+    	--meta '{"name":"My First Stream Video"}'
+
+src/index.tsts
+    
+    
     export default {
     	async fetch(request, env, ctx): Promise<Response> {
     		// upload a video with a link
     		const videoDetails = await env.STREAM.upload(
     			"https://pub-2da57dbfcf5f4369863991d59747d686.r2.dev/acadia.mp4",
     			// (optional) attach metadata
-    			{ meta: { name: "My First Stream Video" } }
+    			{ meta: { name: "My First Stream Video" } },
     		);
     
     		// return a Workers response
-    		return new Response(
-    			JSON.stringify(videoDetails),
-    		);
+    		return new Response(JSON.stringify(videoDetails));
     	},
-    
     } satisfies ExportedHandler<{ STREAM: StreamBinding }>;
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "my-worker",
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	entrypoint,
+      	env: {
+      		STREAM: bindings.stream(),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
-    	"$schema": "node_modules/wrangler/config-schema.json",
-    	"name": "<ENTER_WORKER_NAME>",
-    	"main": "src/index.ts",
-    	"upload_source_maps": true,
-    	"compatibility_date": "2026-04-14",
-    	"observability": {
-    		"enabled": true
-    	},
     	"stream": {
-    		"binding": "STREAM"
-    	}
+    		"binding": "STREAM",
+    	},
     }
+    
+    
+    [stream]
+    binding = "STREAM"
 
-See the full [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/).
+For more information, refer to the [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/).
 
 If you have videos stored in a cloud storage bucket, you can pass a HTTP link for the file, and Stream will fetch the file on your behalf.
 

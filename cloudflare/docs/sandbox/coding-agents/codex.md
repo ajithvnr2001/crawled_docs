@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/coding-agents/codex/
 title: Run Codex in a sandbox \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-14T06:59:27.964486+00:00
+fetched_at: 2026-12-08T12:57:55.933841+00:00
 ---
 
 # Run Codex in a sandbox · Cloudflare Sandboxes docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-14T06:59:27.964486+00:00
 
 # Run Codex in a sandbox
 
-Last updated Oct 13, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesSwitch the Worker to CodexRun a taskRelated resources
 
@@ -52,7 +52,54 @@ Dockerfiledockerfile
 
 The Codex npm package ships its native binaries as dependencies, so it installs without running install scripts. The image pins the version, because the flags and event format of Codex can change between releases.
 
-  2. In `wrangler.jsonc`, set `MODEL` to an OpenAI model ID that your gateway can serve:
+  2. In your Worker configuration, set `MODEL` to an OpenAI model ID that your gateway can serve:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+         
+         import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+         import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+         
+         const agentSandbox = defineContainer({
+         	name: "sandbox-coding-agent-agentsandbox",
+         	schedulingPolicy: "durable-object",
+         	images: {
+         		agent: {
+         			dockerfile: "./Dockerfile",
+         		},
+         	},
+         });
+         
+         export default defineConfig({
+         	worker: {
+         		name: "sandbox-coding-agent",
+         		entrypoint,
+         		// Set this to today's date
+         		compatibilityDate: "2026-12-08",
+         		compatibilityFlags: ["nodejs_compat"],
+         		observability: {
+         			enabled: true,
+         		},
+         		env: {
+         			AI_GATEWAY_ACCOUNT_ID: bindings.text("<ACCOUNT_ID>"),
+         			AI_GATEWAY_ID: bindings.text("default"),
+         			MODEL: bindings.text("gpt-6-sol"),
+         			AI_GATEWAY_TOKEN: bindings.secret(),
+         		},
+         		exports: {
+         			AgentSandbox: exports.durableObject({
+         				storage: "sqlite",
+         				container: agentSandbox,
+         			}),
+         		},
+         	},
+         	containers: [agentSandbox],
+         });
+
+Wrangler
          
          {
          	"vars": {
@@ -181,6 +228,14 @@ src/sandbox.tsts
 Codex exits with a nonzero code when its turn fails, so the exit code decides the outcome. A failed task returns the message from the last `turn.failed` or `error` event. Codex retries a failing model request five times, and the task fails after about 20 seconds.
 
   6. Deploy your Worker:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf deploy
+
+Wrangler
 
 npmyarnpnpm
          

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/vectorize/best-practices/list-vectors/
 title: List vectors \u00b7 Cloudflare Vectorize docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:16:13.372068+00:00
+fetched_at: 2026-12-08T12:57:46.695369+00:00
 ---
 
 # List vectors · Cloudflare Vectorize docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:16:13.372068+00:00
 
 # List vectors
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/vectorize/best-practices/list-vectors/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWhen to use list-vectorsPagination behavior Snapshot consistency Starting a new iteration Response structure Cursor expirationPerformance considerationsExample workflow
 
@@ -26,7 +26,7 @@ The list-vectors operation allows you to enumerate all vector identifiers in a V
 
 Python SDK availability
 
-The `client.vectorize.indexes.list_vectors()` method is not yet available in the current release of the [Cloudflare Python SDK ↗︎](https://pypi.org/project/cloudflare/). While the method appears in the [API reference](https://developers.cloudflare.com/api/python/resources/vectorize/subresources/indexes/methods/list_vectors/), it has not been included in a published SDK version as of v4.3.1. In the meantime, you can use the [REST API](https://developers.cloudflare.com/api/resources/vectorize/subresources/indexes/methods/list_vectors/) or the Wrangler CLI to list vectors.
+The `client.vectorize.indexes.list_vectors()` method is not yet available in the current release of the [Cloudflare Python SDK ↗︎](https://pypi.org/project/cloudflare/). While the method appears in the [API reference](https://developers.cloudflare.com/api/python/resources/vectorize/subresources/indexes/methods/list_vectors/), it has not been included in a published SDK version as of v4.3.1. In the meantime, you can use the [REST API](https://developers.cloudflare.com/api/resources/vectorize/subresources/indexes/methods/list_vectors/), the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/vectorize/reference/cli-commands/#cf-vectorize-vectors-list), or Wrangler to list vectors.
 
 ## When to use list-vectors
 
@@ -80,13 +80,28 @@ Take care to have sufficient gap between consecutive requests to avoid hitting r
 ## Example workflow
 
 Here's a typical pattern for processing all vectors in an index:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
     
     
     # Start iteration
-    wrangler vectorize list-vectors my-index --count=1000
+    cf vectorize vectors list --index-name my-index --result-count 1000
     
     # Continue with cursor from response
-    wrangler vectorize list-vectors my-index --count=1000 --cursor="<cursor-from-response>"
+    cf vectorize vectors list --index-name my-index --result-count 1000 --cursor "<CURSOR_FROM_RESPONSE>"
+    
+    # Repeat until no more results
+
+Wrangler
+    
+    
+    # Start iteration
+    npx wrangler vectorize list-vectors my-index --count=1000
+    
+    # Continue with cursor from response
+    npx wrangler vectorize list-vectors my-index --count=1000 --cursor="<CURSOR_FROM_RESPONSE>"
     
     # Repeat until no more results
 

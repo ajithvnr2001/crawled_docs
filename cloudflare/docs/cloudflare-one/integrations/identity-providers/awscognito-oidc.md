@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/awscognito-oidc/
 title: Amazon Cognito \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-11T09:01:00.053364+00:00
+fetched_at: 2026-12-08T12:58:18.677479+00:00
 ---
 
 # Amazon Cognito · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # Amazon Cognito
 
-Last updated Nov 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesSet up Amazon Cognito (OIDC) 1\. Obtain Amazon Cognito settings 2\. Add Amazon Cognito as an identity providerExample API Configuration
 
@@ -103,6 +103,39 @@ You can find your team name in the [Cloudflare dashboard ↗︎](https://dash.cl
   5. (Optional) Enable [Proof Key for Code Exchange (PKCE) ↗︎](https://www.oauth.com/oauth2-servers/pkce/) if the protocol is supported by your IdP. PKCE will be performed on all login attempts.
   6. (Optional) Under **Optional configurations** , enter [custom OIDC claims](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/generic-oidc/#custom-oidc-claims) that you wish to add to users' identity.
   7. Select **Save**.
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Write** permission.
+
+  1. Create a JSON file with the values that you obtained from Amazon Cognito:
+
+cognito-idp.jsonjson
+         
+         {
+         	"name": "Amazon Cognito",
+         	"type": "oidc",
+         	"config": {
+         		"client_id": "<CLIENT_ID>",
+         		"client_secret": "<CLIENT_SECRET>",
+         		"auth_url": "https://<USER_POOL_DOMAIN>/oauth2/authorize",
+         		"token_url": "https://<USER_POOL_DOMAIN>/oauth2/token",
+         		"certs_url": "https://cognito-idp.<REGION>.amazonaws.com/<USER_POOL_ID>/.well-known/jwks.json",
+         		"scopes": ["openid", "email", "profile"],
+         		"claims": ["sub", "cognito:username", "name", "cognito:groups"],
+         		"pkce_enabled": false
+         	}
+         }
+
+     * `pkce_enabled`: (Optional) Set to `true` to perform [Proof Key for Code Exchange (PKCE) ↗︎](https://www.oauth.com/oauth2-servers/pkce/) on all login attempts.
+     * `claims`: (Optional) [Custom OIDC claims](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/generic-oidc/#custom-oidc-claims) that you wish to add to your users' identity.
+  2. Add the identity provider with [`cf zero-trust identity-providers create`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-create):
+         
+         cf zero-trust identity-providers create --body @cognito-idp.json
+         rm cognito-idp.json
+
+  3. Note the `id` in the output. To [test](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/#test-idps-in-cloudflare-one) that your connection is working, select **Test** next to the identity provider in the dashboard.
+
 
 
 

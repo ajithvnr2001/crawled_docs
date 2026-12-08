@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/email-security/phishguard/
 title: PhishGuard \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:39.349112+00:00
+fetched_at: 2026-12-08T12:58:12.916858+00:00
 ---
 
 # PhishGuard · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-13T08:48:39.349112+00:00
 
 # PhishGuard
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewROI CalculatorInsider threat defenseEmail threat huntingActionsAPI StatusManaged email security operationsReports
 
@@ -49,6 +49,17 @@ To use PhishGuard:
   3. Select **PhishGuard**.
 
 
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Cloud Email Security: Read** permission.
+
+To list the reports that the PhishGuard team has created, run [`cf email-security phishguard reports list`](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/#cf-email-security-phishguard-reports-list):
+    
+    
+    cf email-security phishguard reports list \
+      --start 2026-01-01T00:00:00Z \
+      --end 2026-01-31T23:59:59Z
+
+`cf` does not display the other PhishGuard metrics. To view them, use the dashboard.
 
 The dashboard will display the following metrics:
 
@@ -127,7 +138,7 @@ If you select the three dots, you can:
 
 
 
-[PreviousSubmission addresses](https://developers.cloudflare.com/cloudflare-one/email-security/settings/submission-settings/submission-addresses/)[NextHow Email security detects phish](https://developers.cloudflare.com/cloudflare-one/email-security/reference/how-es-detects-phish/)
+[PreviousSubmission addresses](https://developers.cloudflare.com/cloudflare-one/email-security/settings/submission-settings/submission-addresses/)[NextEmail security CLI commands](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/)
 
 Was this helpful?
 

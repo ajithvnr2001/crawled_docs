@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/artifacts/guides/import-repositories/
 title: Import repositories \u00b7 Cloudflare Artifacts docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:21.608156+00:00
+fetched_at: 2026-12-08T12:58:01.398746+00:00
 ---
 
 # Import repositories · Cloudflare Artifacts docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:05:21.608156+00:00
 
 # Import repositories
 
-Last updated Apr 25, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/artifacts/guides/import-repositories/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewImport a public HTTPS repoUse the imported repo
 
@@ -32,7 +32,7 @@ This works well for:
 
 
 
-Artifacts imports public HTTPS remotes through the [REST API](https://developers.cloudflare.com/artifacts/api/rest-api/#import-a-public-https-remote) or the [Workers binding](https://developers.cloudflare.com/artifacts/api/workers-binding/#importparams). After import, the repo has a normal Artifacts remote URL and can be cloned, forked, or issued repo-scoped tokens like any other repo.
+Artifacts imports public HTTPS remotes through the [CLI](https://developers.cloudflare.com/artifacts/api/cli-commands/), the [REST API](https://developers.cloudflare.com/artifacts/api/rest-api/#import-a-public-https-remote), or the [Workers binding](https://developers.cloudflare.com/artifacts/api/workers-binding/#importparams). After import, the repo has a normal Artifacts remote URL and can be cloned, forked, or issued repo-scoped tokens like any other repo.
 
 Review [Namespaces](https://developers.cloudflare.com/artifacts/concepts/namespaces/) first, then use one namespace name consistently across your import workflow.
 
@@ -40,9 +40,23 @@ Review [Namespaces](https://developers.cloudflare.com/artifacts/concepts/namespa
 
 This example imports a public GitHub repo into the `default` namespace. You can use the same flow with other public HTTPS Git remotes.
 
-Use a [Cloudflare API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) with **Artifacts** > **Edit**.
-
 This example uses `jq` to extract the returned fields.
+
+Sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` with **Artifacts** > **Edit** permission.
+    
+    
+    IMPORT_RESPONSE=$(cf artifacts namespaces repos import workers-sdk-baseline \
+      --namespace default \
+      --url https://github.com/cloudflare/workers-sdk \
+      --branch main \
+      --depth 100)
+    
+    export ARTIFACTS_REMOTE=$(printf '%s' "$IMPORT_RESPONSE" | jq -r '.remote')
+    export ARTIFACTS_TOKEN=$(printf '%s' "$IMPORT_RESPONSE" | jq -r '.token')
+
+`cf` unwraps the API envelope and returns the new Artifacts repo metadata directly, including `remote` and `token`.
+
+Use a [Cloudflare API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) with **Artifacts** > **Edit**.
     
     
     export ACCOUNT_ID="<YOUR_ACCOUNT_ID>"
@@ -75,9 +89,9 @@ If the request fails, this check prints the API response and exits before it exp
 
 The token encodes its expiry directly in the `?expires=` suffix.
 
-Treat `result.token` as a secret. Do not log it or store it in a long-lived remote URL unless your workflow requires it.
+Treat the returned token as a secret. Do not log it or store it in a long-lived remote URL unless your workflow requires it.
 
-An import can still be in progress after this request returns. If follow-up REST calls return `409 Conflict`, retry after a short delay.
+An import can still be in progress after this request returns. If follow-up requests return `409 Conflict`, retry after a short delay.
 
 ## Use the imported repo
 
@@ -89,9 +103,9 @@ After the import finishes, use the repo like any other Artifacts repo.
 
 
 
-For the endpoint details, refer to [REST API](https://developers.cloudflare.com/artifacts/api/rest-api/#import-a-public-https-remote). For auth details, refer to [Authentication](https://developers.cloudflare.com/artifacts/guides/authentication/).
+For command and endpoint details, refer to [CLI commands](https://developers.cloudflare.com/artifacts/api/cli-commands/) and [REST API](https://developers.cloudflare.com/artifacts/api/rest-api/#import-a-public-https-remote). For auth details, refer to [Authentication](https://developers.cloudflare.com/artifacts/guides/authentication/).
 
-[PreviousAuthentication](https://developers.cloudflare.com/artifacts/guides/authentication/)[NextArtifactFS](https://developers.cloudflare.com/artifacts/guides/artifact-fs/)
+[PreviousLocal development](https://developers.cloudflare.com/artifacts/guides/local-development/)[NextArtifactFS](https://developers.cloudflare.com/artifacts/guides/artifact-fs/)
 
 Was this helpful?
 

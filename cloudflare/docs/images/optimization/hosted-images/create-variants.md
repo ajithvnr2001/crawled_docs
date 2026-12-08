@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/images/optimization/hosted-images/create-variants/
 title: Create predefined variants \u00b7 Cloudflare Images docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:11:34.992563+00:00
+fetched_at: 2026-12-08T12:57:45.557569+00:00
 ---
 
 # Create predefined variants · Cloudflare Images docs
@@ -22,9 +22,9 @@ Optimization
 
 # Create predefined variants
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/images/optimization/hosted-images/create-variants/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewResize via the APIFit optionsMetadata optionsPublic access
+OverviewCreate a variant via the Cloudflare CLI (cf)Resize via the APIFit optionsMetadata optionsPublic access
 
 Variants let you specify how images should be resized for different use cases. By default, images are served with a `public` variant, but you can create up to 100 variants to fit your needs. Follow these steps to create a variant.
 
@@ -45,6 +45,19 @@ Cloudflare Images can deliver SVG files but will not resize them because it is a
 
 
 
+
+## Create a variant via the Cloudflare CLI (`cf`)
+
+Run `cf images variants create` with the variant ID and sizing options. This example creates a variant named `thumbnail`:
+    
+    
+    cf images variants create \
+    	--id thumbnail \
+    	--options-fit scale-down \
+    	--options-metadata none \
+    	--options-width 1366 \
+    	--options-height 768 \
+    	--never-require-signed-urls
 
 ## Resize via the API
 

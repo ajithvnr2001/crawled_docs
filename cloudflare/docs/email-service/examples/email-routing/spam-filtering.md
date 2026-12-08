@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/examples/email-routing/spam-filtering/
 title: Spam filtering \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-16T06:38:31.122341+00:00
+fetched_at: 2026-12-08T12:58:26.591862+00:00
 ---
 
 # Spam filtering · Cloudflare Email Service docs
@@ -24,7 +24,7 @@ Examples
 
 Filter email with subject keywords and trusted-domain heuristics
 
-Last updated Oct 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBasic spam filterOptional Workers AI integrationNext steps
 
@@ -37,7 +37,7 @@ Simple spam detection with keyword matching and domain validation:
     
     interface Env {
     	EMAIL: SendEmail;
-    	EMAIL_ANALYTICS: AnalyticsEngine;
+    	EMAIL_ANALYTICS: AnalyticsEngineDataset;
     }
     
     interface SpamFilter {
@@ -127,23 +127,21 @@ Simple spam detection with keyword matching and domain validation:
     		// Check for spam
     		const spamCheck = await spamFilter.checkSpam(message);
     
-    		// Track spam check metrics
+    		// Track spam check metrics (Analytics Engine supports at most one index per data point)
     		env.EMAIL_ANALYTICS?.writeDataPoint({
     			blobs: [
     				"spam_check_completed",
     				message.from,
     				message.to,
     				spamCheck.isSpam ? "spam" : "legitimate",
+    				getScoreRange(spamCheck.score),
     			],
     			doubles: [
     				1, // Count
     				spamCheck.score,
     				Date.now() - startTime,
     			],
-    			indexes: [
-    				`spam_detected:${spamCheck.isSpam}`,
-    				`score_range:${getScoreRange(spamCheck.score)}`,
-    			],
+    			indexes: [`spam_detected:${spamCheck.isSpam}`],
     		});
     
     		if (spamCheck.isSpam) {

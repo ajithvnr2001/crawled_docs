@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/artifacts/guides/data-localization/
 title: Data localization \u00b7 Cloudflare Artifacts docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:21.563074+00:00
+fetched_at: 2026-12-08T12:58:01.419294+00:00
 ---
 
 # Data localization · Cloudflare Artifacts docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:05:21.563074+00:00
 
 # Data localization
 
-Last updated Aug 13, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/artifacts/guides/data-localization/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSupported jurisdictionsCreate a namespace with a jurisdiction
 
@@ -35,7 +35,10 @@ Jurisdiction | Location
   
 ## Create a namespace with a jurisdiction
 
-To restrict a namespace to the European Union, set `jurisdiction` to `eu` when you create the namespace:
+To restrict a namespace to the European Union, set the jurisdiction to `eu` when you create the namespace:
+    
+    
+    cf artifacts namespaces create --namespace my-eu-namespace --jurisdiction eu
     
     
     curl --request POST \
@@ -49,7 +52,7 @@ To restrict a namespace to the European Union, set `jurisdiction` to `eu` when y
 
 The selected jurisdiction applies to every repo in the namespace. You cannot change the jurisdiction after creating the namespace. The `jurisdiction` parameter is optional. If you omit it, the namespace remains unrestricted.
 
-For endpoint details, refer to the [Artifacts REST API reference](https://developers.cloudflare.com/artifacts/api/rest-api/#create-a-namespace).
+For command and endpoint details, refer to [CLI commands](https://developers.cloudflare.com/artifacts/api/cli-commands/) and [REST API](https://developers.cloudflare.com/artifacts/api/rest-api/#create-a-namespace).
 
 [PreviousBuild and deploy Artifacts repos](https://developers.cloudflare.com/artifacts/guides/build-and-deploy-on-push/)[NextHow Artifacts works](https://developers.cloudflare.com/artifacts/concepts/how-artifacts-works/)
 

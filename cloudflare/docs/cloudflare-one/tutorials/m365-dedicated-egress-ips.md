@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/tutorials/m365-dedicated-egress-ips/
 title: Protect access to Microsoft 365 with dedicated egress IPs \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:36.267865+00:00
+fetched_at: 2026-12-08T12:58:06.632546+00:00
 ---
 
 # Protect access to Microsoft 365 with dedicated egress IPs · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-05T10:23:36.267865+00:00
 
 # Protect access to Microsoft 365 with dedicated egress IPs
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you beginCreate an egress policy in Cloudflare GatewayCreate a named IP range location in Microsoft Entra IDCreate a conditional access policy in Microsoft Entra IDTest your policies
 
@@ -64,6 +64,29 @@ Primary IPv4 address | IPv6 address
 ---|---  
 `203.0.113.0` | `2001:db8::/32`  
   
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+Create the egress policy with [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create):
+    
+    
+    cf zero-trust gateway rules create \
+      --name "Microsoft 365 egress" \
+      --enabled true \
+      --action egress \
+      --filters egress \
+      --identity 'any(identity.groups.name[*] in {"Sales and Marketing" "Retail" "U.S. Sales"})' \
+      --device-posture 'any(device_posture.checks.passed[*] in {"<POSTURE_CHECK_1_ID>"}) and any(device_posture.checks.passed[*] in {"<POSTURE_CHECK_2_ID>"})' \
+      --rule-settings-egress-ipv4 203.0.113.0 \
+      --rule-settings-egress-ipv4-fallback 0.0.0.0 \
+      --rule-settings-egress-ipv6 2001:db8::/32
+
+  * `--identity` and `--device-posture`: The identity and device posture conditions.
+  * `--rule-settings-egress-ipv4` and `--rule-settings-egress-ipv6`: The dedicated egress IPv4 address and IPv6 range.
+  * `--rule-settings-egress-ipv4-fallback`: Required. The IPv4 address to use if the primary IPv4 address fails. Use another dedicated IPv4 address, or `0.0.0.0` to use Cloudflare's shared egress IPs.
+  * `--enabled true`: Turns on the policy. `cf` creates policies turned off unless you pass this flag.
 
 
 

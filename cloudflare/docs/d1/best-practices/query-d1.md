@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/d1/best-practices/query-d1/
 title: Query a database \u00b7 Cloudflare D1 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:46.424119+00:00
+fetched_at: 2026-12-08T12:57:58.683800+00:00
 ---
 
 # Query a database · Cloudflare D1 docs
@@ -18,9 +18,9 @@ fetched_at: 2026-12-01T18:53:46.424119+00:00
 
 # Query a database
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewUse SQL to query D1 Use foreign key relationships Query JSONQuery D1 with Workers Binding APIQuery D1 with REST APIQuery D1 with Wrangler commandsConditional atomic updates (UPDATE ... WHERE ... RETURNING)
+OverviewUse SQL to query D1 Use foreign key relationships Query JSONQuery D1 with Workers Binding APIQuery D1 with REST APIQuery D1 with CLI commandsConditional atomic updates (UPDATE ... WHERE ... RETURNING)
 
 D1 is compatible with most SQLite's SQL convention since it leverages SQLite's query engine. You can use SQL commands to query D1.
 
@@ -28,13 +28,13 @@ There are a number of ways you can interact with a D1 database:
 
   1. Using [D1 Workers Binding API](https://developers.cloudflare.com/d1/worker-api/) in your code.
   2. Using [D1 REST API](https://developers.cloudflare.com/api/resources/d1/subresources/database/methods/create/).
-  3. Using [D1 Wrangler commands](https://developers.cloudflare.com/d1/wrangler-commands/).
+  3. Using [D1 CLI commands](https://developers.cloudflare.com/d1/cli-commands/) (`cf` or Wrangler).
 
 
 
 ## Use SQL to query D1
 
-D1 understands SQLite semantics, which allows you to query a database using SQL statements via Workers BindingAPI or REST API (including Wrangler commands). Refer to [D1 SQL API](https://developers.cloudflare.com/d1/sql-api/sql-statements/) to learn more about supported SQL statements.
+D1 understands SQLite semantics, which allows you to query a database using SQL statements via the Workers Binding API, REST API, or CLI commands (`cf` or Wrangler). For more information on supported SQL statements, refer to [D1 SQL API](https://developers.cloudflare.com/d1/sql-api/sql-statements/).
 
 ### Use foreign key relationships
 
@@ -122,9 +122,25 @@ REST API primarily interacts with the control plane, and allows you to create/ma
 
 Refer to [D1 REST API](https://developers.cloudflare.com/api/resources/d1/subresources/database/methods/create/) for D1 REST API documentation.
 
-## Query D1 with Wrangler commands
+## Query D1 with CLI commands
 
-You can use Wrangler commands to query a D1 database. Note that Wrangler commands use REST APIs to perform its operations.
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+You can use the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/) to query a D1 database by its UUID (returned by `cf d1 list`):
+    
+    
+    cf d1 query <DATABASE_ID> --sql "SELECT * FROM Customers"
+
+`cf d1 query` targets your remote Cloudflare database by default. To query a local development database instead, use `cf d1 raw` with `--local`:
+    
+    
+    cf d1 raw <DATABASE_ID> --sql "SELECT * FROM Customers" --local
+
+Wrangler
+
+You can use Wrangler commands to query a D1 database. Note that Wrangler commands use REST APIs to perform their operations.
     
     
     npx wrangler d1 execute prod-d1-tutorial --command="SELECT * FROM Customers"

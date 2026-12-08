@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-search/how-to/fetch-and-index-web-pages/
 title: Fetch and index single web pages \u00b7 Cloudflare AI Search docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:34.427206+00:00
+fetched_at: 2026-12-08T12:57:59.983340+00:00
 ---
 
 # Fetch and index single web pages · Cloudflare AI Search docs
@@ -18,9 +18,9 @@ fetched_at: 2026-10-13T08:48:34.427206+00:00
 
 # Fetch and index single web pages
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewWhen to use this patternPrerequisites1\. Create a Worker project2\. Configure Wrangler3\. Add the Worker code4\. Attach metadata for filtering5\. Run and deployNext steps
+OverviewWhen to use this patternPrerequisites1\. Create a Worker project2\. Configure bindings3\. Add the Worker code4\. Attach metadata for filtering5\. Run and deployNext steps
 
 This guide builds a Worker that fetches a single web page's rendered HTML with the [Browser Run](https://developers.cloudflare.com/browser-run/) [`/content` endpoint](https://developers.cloudflare.com/browser-run/quick-actions/content-endpoint/) and uploads it to an [AI Search](https://developers.cloudflare.com/ai-search/) instance's [built-in storage](https://developers.cloudflare.com/ai-search/configuration/data-source/built-in-storage/) using the [Items API](https://developers.cloudflare.com/ai-search/api/items/workers-binding/). AI Search then indexes the page so it is searchable, the same as any other uploaded document. The Worker also exposes a `/search` endpoint that queries the indexed pages, so one service both indexes and searches.
 
@@ -46,6 +46,17 @@ For supported Node.js versions, refer to the [Wrangler system requirements](http
 You also need an AI Search instance to upload to. To create one, refer to [Get started](https://developers.cloudflare.com/ai-search/get-started/). This guide uploads to the instance's built-in storage, so the instance does not need an external data source.
 
 ## 1\. Create a Worker project
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Create a new Worker project named `fetch-and-index` using the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/first-worker/):
+    
+    
+    cf init fetch-and-index
+
+Wrangler
 
 Create a new Worker project using the `create-cloudflare` CLI (C3). [C3 ↗︎](https://github.com/cloudflare/workers-sdk/tree/main/packages/create-cloudflare) is a command-line tool designed to help you set up and deploy new applications to Cloudflare.
 
@@ -78,9 +89,37 @@ Go to your application directory:
     
     cd fetch-and-index
 
-## 2\. Configure Wrangler
+## 2\. Configure bindings
 
-Add both bindings to your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/): a [browser binding](https://developers.cloudflare.com/browser-run/reference/wrangler/#bindings) for Browser Run and an [AI Search namespace binding](https://developers.cloudflare.com/ai-search/api/items/workers-binding/) for uploads. The `/content` endpoint runs through the browser binding, so you do not need to install Puppeteer or any other package.
+Add both bindings to your Worker configuration file ([`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/) or your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/)): a [browser binding](https://developers.cloudflare.com/browser-run/reference/wrangler/#bindings) for Browser Run and an [AI Search namespace binding](https://developers.cloudflare.com/ai-search/api/items/workers-binding/) for uploads. The `/content` endpoint runs through the browser binding, so you do not need to install Puppeteer or any other package.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "fetch-and-index",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-08",
+      	env: {
+      		BROWSER: bindings.browser({ dev: { remote: true } }),
+      		AI_SEARCH: bindings.aiSearchNamespace({
+      			namespace: "default",
+      			dev: { remote: true },
+      		}),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
@@ -89,7 +128,7 @@ Add both bindings to your [Wrangler configuration file](https://developers.cloud
       "main": "src/index.ts",
       "upload_source_maps": true,
       // Set this to today's date
-      "compatibility_date": "2026-10-13",
+      "compatibility_date": "2026-12-08",
       "browser": {
         "binding": "BROWSER",
         "remote": true
@@ -108,7 +147,7 @@ Add both bindings to your [Wrangler configuration file](https://developers.cloud
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-10-13"
+    compatibility_date = "2026-12-08"
     
     [browser]
     binding = "BROWSER"
@@ -119,7 +158,7 @@ Add both bindings to your [Wrangler configuration file](https://developers.cloud
     namespace = "default"
     remote = true
 
-The browser binding's `quickAction` method requires a compatibility date of `2026-03-24` or later, and is not supported in local development without remote mode. Setting `remote = true` on the browser binding enables remote mode for `wrangler dev`. The `remote` option on the AI Search binding proxies uploads to your deployed instance, since AI Search does not run locally.
+The browser binding's `quickAction` method requires a compatibility date of `2026-03-24` or later, and is not supported in local development without remote mode. Enabling remote mode (`dev: { remote: true }` in `cloudflare.config.ts`, or `remote = true` in Wrangler) on both bindings proxies Browser Run and AI Search requests to Cloudflare during local development.
 
 ## 3\. Add the Worker code
 
@@ -326,6 +365,15 @@ Fetch only URLs you trust. A Worker that fetches arbitrary user-supplied URLs ca
 This step is optional. Because this Worker controls the upload, you can enrich each page with structured [metadata](https://developers.cloudflare.com/ai-search/configuration/indexing/metadata/), such as its title and section, and then [filter searches](https://developers.cloudflare.com/ai-search/configuration/retrieval/filtering/) by those fields. This is something the built-in crawler cannot do on its own.
 
 First, define the custom metadata fields on your instance. If you are creating the instance now, pass them to `create`:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf ai-search create my-instance --custom-metadata '[{"field_name":"title","data_type":"text"},{"field_name":"section","data_type":"text"}]'
+
+Wrangler
     
     
     npx wrangler ai-search create my-instance --type builtin --custom-metadata title:text --custom-metadata section:text
@@ -381,12 +429,38 @@ Once indexed, you can restrict queries to pages in a given section, for example.
 
 ## 5\. Run and deploy
 
-Start a local development server. Because `remote = true` is set on the browser binding, `wrangler dev` runs the `/content` endpoint in remote mode:
+Start a local development server. With remote mode enabled on both bindings, the `/content` endpoint and AI Search run against Cloudflare during local development:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf dev
+
+Wrangler
+
+npmyarnpnpm
     
     
     npx wrangler dev
+    
+    
+    yarn wrangler dev
+    
+    
+    pnpm wrangler dev
 
 Index a page by passing its URL:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    curl "http://localhost:5173/?url=https://example.com/"
+
+Wrangler
     
     
     curl "http://localhost:8787/?url=https://example.com/"
@@ -397,6 +471,15 @@ The response contains the item key and its status (`completed` once indexed):
     { "key": "example-com.html", "status": "completed" }
 
 Then query the indexed content through the same Worker's `/search` endpoint:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    curl "http://localhost:5173/search?q=what+is+this+domain+for"
+
+Wrangler
     
     
     curl "http://localhost:8787/search?q=what+is+this+domain+for"
@@ -413,11 +496,49 @@ Then query the indexed content through the same Worker's `/search` endpoint:
     	]
     }
 
-Log in with your Cloudflare account, then deploy your Worker to make it accessible on the Internet:
+Log in with your Cloudflare account:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf auth login
+
+Wrangler
+
+npmyarnpnpm
     
     
     npx wrangler login
+    
+    
+    yarn wrangler login
+    
+    
+    pnpm wrangler login
+
+Deploy your Worker to make it accessible on the Internet:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf deploy
+
+Wrangler
+
+npmyarnpnpm
+    
+    
     npx wrangler deploy
+    
+    
+    yarn wrangler deploy
+    
+    
+    pnpm wrangler deploy
 
 ## Next steps
 

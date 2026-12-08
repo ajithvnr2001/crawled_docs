@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/d1/best-practices/remote-development/
 title: Remote development \u00b7 Cloudflare D1 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:10:37.107953+00:00
+fetched_at: 2026-12-08T12:57:58.601132+00:00
 ---
 
 # Remote development · Cloudflare D1 docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:10:37.107953+00:00
 
 # Remote development
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/d1/best-practices/remote-development/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview1\. Bind a D1 database to a Worker2\. Start a remote development sessionRelated resources
 
@@ -30,7 +30,7 @@ Note
 
 This guide assumes you have previously created a Worker, and a D1 database.
 
-Users new to D1 and/or Cloudflare Workers should read the [D1 tutorial](https://developers.cloudflare.com/d1/get-started/) to install `wrangler` and deploy their first database.
+Users new to D1 or Cloudflare Workers should refer to the [D1 Getting started guide](https://developers.cloudflare.com/d1/get-started/) to create and deploy their first database.
 
   1. In the Cloudflare dashboard, go to the **Workers & Pages** page.
 

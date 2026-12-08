@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/r2/buckets/cors/
 title: Configure CORS \u00b7 Cloudflare R2 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:43.959881+00:00
+fetched_at: 2026-12-08T12:58:04.255740+00:00
 ---
 
 # Configure CORS · Cloudflare R2 docs
@@ -18,9 +18,9 @@ fetched_at: 2026-10-08T07:12:43.959881+00:00
 
 # Configure CORS
 
-Last updated Sep 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/r2/buckets/cors/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewPrerequisitesUse CORS with a public bucketUse CORS with a presigned URLUse CORS with a custom domainAdd CORS policies from the dashboardAdd CORS policies via Wrangler CLIResponse headersExampleCommon Issues
+OverviewPrerequisitesUse CORS with a public bucketUse CORS with a presigned URLUse CORS with a custom domainAdd CORS policies from the dashboardAdd CORS policies via CLIResponse headersExampleCommon Issues
 
 [Cross-Origin Resource Sharing (CORS) ↗︎](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) is a standardized method that prevents domain X from accessing the resources of domain Y. It does so by using special headers in HTTP responses from domain Y, that allow your browser to verify that domain Y permits domain X to access these resources.
 
@@ -114,39 +114,63 @@ If you set a CORS policy on a bucket that is already serving traffic using a cus
 
 Your policy displays on the **Settings** page for your bucket.
 
-## Add CORS policies via Wrangler CLI
+## Add CORS policies via CLI
 
-You can configure CORS rules using the [Wrangler CLI](https://developers.cloudflare.com/r2/reference/wrangler-commands/).
+You can configure CORS rules using the [Cloudflare CLI (`cf`) or Wrangler](https://developers.cloudflare.com/r2/reference/cli-commands/).
 
   1. Create a JSON file with your CORS configuration:
 
 cors.jsonjson
-    
-    
-    {
-      "rules": [
-        {
-          "allowed": {
-            "origins": ["https://example.com"],
-            "methods": ["GET"]
-          }
-        }
-      ]
-    }
+         
+         {
+           "rules": [
+             {
+               "allowed": {
+                 "origins": ["https://example.com"],
+                 "methods": ["GET"]
+               }
+             }
+           ]
+         }
 
   2. Apply the CORS policy to your bucket:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
 
-    
-    
-    npx wrangler r2 bucket cors set <BUCKET_NAME> --file cors.json
+Cloudflare CLI
+         
+         cf r2 buckets cors replace <BUCKET_NAME> --body @cors.json
+
+Wrangler
+
+npmyarnpnpm
+         
+         npx wrangler r2 bucket cors set <BUCKET_NAME> --file cors.json
+         
+         yarn wrangler r2 bucket cors set <BUCKET_NAME> --file cors.json
+         
+         pnpm wrangler r2 bucket cors set <BUCKET_NAME> --file cors.json
 
   3. Verify the CORS policy was applied:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
 
-    
-    
-    npx wrangler r2 bucket cors list <BUCKET_NAME>
+Cloudflare CLI
+         
+         cf r2 buckets cors get <BUCKET_NAME>
+
+Wrangler
+
+npmyarnpnpm
+         
+         npx wrangler r2 bucket cors list <BUCKET_NAME>
+         
+         yarn wrangler r2 bucket cors list <BUCKET_NAME>
+         
+         pnpm wrangler r2 bucket cors list <BUCKET_NAME>
+
+
+
 
 ## Response headers
 

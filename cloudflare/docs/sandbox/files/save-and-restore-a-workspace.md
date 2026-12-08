@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/files/save-and-restore-a-workspace/
 title: Save and restore a sandbox with snapshots \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-23T16:39:57.254984+00:00
+fetched_at: 2026-12-08T12:57:53.963537+00:00
 ---
 
 # Save and restore a sandbox with snapshots · Cloudflare Sandboxes docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-23T16:39:57.254984+00:00
 
 # Save and restore a sandbox with snapshots
 
-Last updated Oct 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/sandbox/files/save-and-restore-a-workspace/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesSave and restore a sandboxCopy a sandboxStart a sandbox overRelated resources
 
@@ -146,7 +146,7 @@ src/index.tsts
 src/index.jsjs
          
          export default {
-         	async fetch(request, env) {
+         	async fetch(request, _env, ctx) {
          		const url = new URL(request.url);
          		const match =
          			/^\/sandboxes\/([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)\/(notes|snapshot)$/.exec(
@@ -158,7 +158,7 @@ src/index.jsjs
          		}
          
          		const [, name, action] = match;
-         		const sandbox = env.MY_CONTAINER.getByName(name);
+         		const sandbox = ctx.exports.MyContainer.getByName(name);
          
          		if (action === "snapshot" && request.method === "POST") {
          			return Response.json(await sandbox.save());
@@ -179,7 +179,11 @@ src/index.jsjs
 src/index.tsts
          
          export default {
-         	async fetch(request: Request, env: Env): Promise<Response> {
+         	async fetch(
+         		request: Request,
+         		_env: Env,
+         		ctx: ExecutionContext,
+         	): Promise<Response> {
          		const url = new URL(request.url);
          		const match = /^\/sandboxes\/([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)\/(notes|snapshot)$/.exec(
          			url.pathname,
@@ -190,7 +194,7 @@ src/index.tsts
          		}
          
          		const [, name, action] = match;
-         		const sandbox = env.MY_CONTAINER.getByName(name);
+         		const sandbox = ctx.exports.MyContainer.getByName(name);
          
          		if (action === "snapshot" && request.method === "POST") {
          			return Response.json(await sandbox.save());
@@ -212,6 +216,14 @@ Snapshots can contain credentials or other sensitive files written in the sandbo
 
   5. Deploy your Worker:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf deploy
+
+Wrangler
+
 npmyarnpnpm
          
          npx wrangler deploy
@@ -220,7 +232,7 @@ npmyarnpnpm
          
          pnpm wrangler deploy
 
-  6. Write a note in the sandbox named `ada`, save the sandbox, then read the notes. Replace the example hostname with the `workers.dev` URL that Wrangler prints:
+  6. Write a note in the sandbox named `ada`, save the sandbox, then read the notes. Replace the example hostname with the `workers.dev` URL printed by the deploy command:
          
          curl https://<YOUR_WORKER>.<YOUR_SUBDOMAIN>.workers.dev/sandboxes/ada/notes --data "Continue from this checkpoint."
          curl https://<YOUR_WORKER>.<YOUR_SUBDOMAIN>.workers.dev/sandboxes/ada/snapshot --request POST
@@ -267,7 +279,7 @@ src/index.tsts
          
          if (action === "copy" && request.method === "POST") {
          	const from = url.searchParams.get("from") ?? "";
-         	const snapshotId = await env.MY_CONTAINER.getByName(from).snapshotId();
+         	const snapshotId = await ctx.exports.MyContainer.getByName(from).snapshotId();
          
          	if (!snapshotId || !(await sandbox.useSnapshot(snapshotId))) {
          		return new Response("Cannot copy", { status: 409 });

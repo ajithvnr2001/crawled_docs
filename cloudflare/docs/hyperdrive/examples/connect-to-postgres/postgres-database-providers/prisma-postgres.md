@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/hyperdrive/examples/connect-to-postgres/postgres-database-providers/prisma-postgres/
 title: Prisma Postgres \u00b7 Cloudflare Hyperdrive docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:11:32.057762+00:00
+fetched_at: 2026-12-08T12:57:47.353590+00:00
 ---
 
 # Prisma Postgres · Cloudflare Hyperdrive docs
@@ -24,7 +24,7 @@ Examples[Connect to PostgreSQL](https://developers.cloudflare.com/hyperdrive/exa
 
 Connect Hyperdrive to a Prisma Postgres database.
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/hyperdrive/examples/connect-to-postgres/postgres-database-providers/prisma-postgres/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview1\. Allow Hyperdrive access Prisma Data Platform2\. Create a database configuration3\. Use Hyperdrive from your Worker4\. Configure Hyperdrive maximum connectionsNext steps
 
@@ -70,12 +70,12 @@ To configure Hyperdrive, you will need:
 
 
 
-Hyperdrive accepts the combination of these parameters in the common connection string format used by database drivers:
+The Cloudflare dashboard and Wrangler accept the combination of these parameters in the common connection string format used by database drivers, while `cf` accepts them as individual flags:
     
     
     postgres://USERNAME:PASSWORD@HOSTNAME_OR_IP_ADDRESS:PORT/database_name
 
-Most database providers will provide a connection string you can directly copy-and-paste directly into Hyperdrive.
+Most database providers will provide a connection string you can copy-and-paste directly into Hyperdrive.
 
 To create a Hyperdrive configuration with the Cloudflare dashboard:
 
@@ -91,20 +91,65 @@ To create a Hyperdrive configuration with the Cloudflare dashboard:
 
 
 
-To create a Hyperdrive configuration with the [Wrangler CLI](https://developers.cloudflare.com/workers/wrangler/install-and-update/):
+To create a Hyperdrive configuration with the CLI:
 
-  1. Open your terminal and run the following command. Replace `<NAME_OF_HYPERDRIVE_CONFIG>` with a name for your Hyperdrive configuration and paste the connection string provided from your database host, or replace `user`, `password`, `HOSTNAME_OR_IP_ADDRESS`, `port`, and `database_name` placeholders with those specific to your database:
+  1. Open your terminal and create a Hyperdrive configuration:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+With the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/), run `cf hyperdrive create`, replacing the placeholders with your database connection details:
+         
+         cf hyperdrive create \
+           --name <NAME_OF_HYPERDRIVE_CONFIG> \
+           --origin-scheme postgres \
+           --origin-host <HOSTNAME_OR_IP_ADDRESS> \
+           --origin-port 5432 \
+           --origin-database <DATABASE_NAME> \
+           --origin-user <USERNAME> \
+           --origin-password <PASSWORD>
+
+Wrangler
+
+With the [Wrangler CLI](https://developers.cloudflare.com/workers/wrangler/install-and-update/), replace `<NAME_OF_HYPERDRIVE_CONFIG>` with a name for your Hyperdrive configuration and paste the connection string provided from your database host, or replace `user`, `password`, `HOSTNAME_OR_IP_ADDRESS`, `port`, and `database_name` placeholders with those specific to your database:
          
          npx wrangler hyperdrive create <NAME_OF_HYPERDRIVE_CONFIG> --connection-string="postgres://user:password@HOSTNAME_OR_IP_ADDRESS:PORT/database_name"
 
-  2. This command outputs a binding for the [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/):
+  2. Add the returned Hyperdrive ID to your Worker configuration file:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+         
+         import { bindings, defineConfig } from "cf/config";
+         import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+         
+         export default defineConfig({
+         	worker: {
+         		name: "hyperdrive-example",
+         		entrypoint,
+         		// Set this to today's date
+         		compatibilityDate: "2026-12-08",
+         		env: {
+         			HYPERDRIVE: bindings.hyperdrive({
+         				id: "<ID OF THE CREATED HYPERDRIVE CONFIGURATION>",
+         			}),
+         		},
+         	},
+         });
+
+Wrangler
          
          {
          	"$schema": "./node_modules/wrangler/config-schema.json",
          	"name": "hyperdrive-example",
          	"main": "src/index.ts",
+         	"upload_source_maps": true,
          	// Set this to today's date
-         	"compatibility_date": "2026-10-08",
+         	"compatibility_date": "2026-12-08",
          	"compatibility_flags": [
          		"nodejs_compat"
          	],
@@ -120,8 +165,9 @@ To create a Hyperdrive configuration with the [Wrangler CLI](https://developers.
          "$schema" = "./node_modules/wrangler/config-schema.json"
          name = "hyperdrive-example"
          main = "src/index.ts"
+         upload_source_maps = true
          # Set this to today's date
-         compatibility_date = "2026-10-08"
+         compatibility_date = "2026-12-08"
          compatibility_flags = [ "nodejs_compat" ]
          
          [[hyperdrive]]
@@ -173,7 +219,34 @@ npmyarnpnpmbun
     
     bun add -d @types/pg
 
-Add the required Node.js compatibility flags and Hyperdrive binding to your `wrangler.jsonc` file:
+Add the required Node.js compatibility flag and Hyperdrive binding to your Worker configuration file:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    worker: {
+    	name: "hyperdrive-example",
+    	entrypoint,
+    	// Dates on or after 2026-08-04 enable nodejs_compat by default
+    	// Set this to today's date
+    	compatibilityDate: "2026-12-08",
+    	env: {
+    		HYPERDRIVE: bindings.hyperdrive({
+    			id: "<YOUR_HYPERDRIVE_ID>",
+    		}),
+    	},
+    },
+    });
+
+Wrangler
     
     
     {
@@ -182,11 +255,11 @@ Add the required Node.js compatibility flags and Hyperdrive binding to your `wra
     		"nodejs_compat"
     	],
     	// Set this to today's date
-    	"compatibility_date": "2026-10-08",
+    	"compatibility_date": "2026-12-08",
     	"hyperdrive": [
     		{
     			"binding": "HYPERDRIVE",
-    			"id": "<your-hyperdrive-id-here>"
+    			"id": "<YOUR_HYPERDRIVE_ID>"
     		}
     	]
     }
@@ -194,11 +267,11 @@ Add the required Node.js compatibility flags and Hyperdrive binding to your `wra
     
     compatibility_flags = [ "nodejs_compat" ]
     # Set this to today's date
-    compatibility_date = "2026-10-08"
+    compatibility_date = "2026-12-08"
     
     [[hyperdrive]]
     binding = "HYPERDRIVE"
-    id = "<your-hyperdrive-id-here>"
+    id = "<YOUR_HYPERDRIVE_ID>"
 
 Create a new `Client` instance and pass the Hyperdrive `connectionString`:
     
@@ -257,6 +330,25 @@ Hyperdrive's origin connection limit should be lower than the Prisma Postgres co
   3. In **Origin connection limit** , select **Edit Settings** , and set your maximum connections to a number that is lower than your Prisma connection limit.
 
 
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+  1. Update your existing Hyperdrive configuration with `--origin-connection-limit`:
+         
+         cf hyperdrive edit <HYPERDRIVE_ID> --origin-connection-limit 10
+
+Replace `<HYPERDRIVE_ID>` with your Hyperdrive configuration ID and set the connection limit to a number that is less than your Prisma connection limit.
+
+  2. Verify the configuration change:
+         
+         cf hyperdrive get <HYPERDRIVE_ID>
+
+
+
+
+Wrangler
 
   1. Edit your existing Hyperdrive configuration with the `--origin-connection-limit` parameter:
          

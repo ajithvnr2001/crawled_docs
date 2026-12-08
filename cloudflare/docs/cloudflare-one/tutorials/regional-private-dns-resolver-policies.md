@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/tutorials/regional-private-dns-resolver-policies/
 title: Implement regional private DNS servers with Gateway resolver policies \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:36.536411+00:00
+fetched_at: 2026-12-08T12:58:06.361294+00:00
 ---
 
 # Implement regional private DNS servers with Gateway resolver policies · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-05T10:23:36.536411+00:00
 
 # Implement regional private DNS servers with Gateway resolver policies
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Connect private DNS servers with Cloudflare Tunnel2\. Create Gateway resolver policies for each region Create resolver policies for each region Create a fallback resolver policy3\. Configure policy order4\. Test your configuration Test from different regions Verify in Gateway logsBest practicesRelated resources
 
@@ -90,6 +90,34 @@ Selector | Operator | Value | Logic
 Domain | in | `internal.example.com` | And  
 Source Country IP Geolocation | in | _Austria_ , _Belgium_ , _France_ , _Germany_ , _Netherlands_ |   
   
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+  1. Create a resolver policy for the first region with [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create). For example, to match users in the United States and send their queries to a primary and a backup DNS server:
+         
+         cf zero-trust gateway rules create \
+           --name "US Internal DNS" \
+           --enabled true \
+           --action resolve \
+           --filters dns_resolver \
+           --traffic 'any(dns.domains[*] in {"internal.example.com"}) and dns.src.geo.country in {"US"}' \
+           --rule-settings-dns-resolvers-ipv4 '[{"ip": "10.0.1.53", "route_through_private_network": true}, {"ip": "10.0.1.54", "route_through_private_network": true}]'
+
+     * `--traffic`: The **Domain** and **Source Country IP Geolocation** conditions. Countries use two-letter ISO country codes.
+     * `--rule-settings-dns-resolvers-ipv4`: The custom DNS resolvers. `"route_through_private_network": true` is the _`<IP-address> - Private`_ option.
+     * `--enabled true`: Turns on the policy. `cf` creates policies turned off unless you pass this flag.
+  2. Repeat step 1 for each region where you have a private DNS server. For example, to create a policy to match users in the EU region:
+         
+         cf zero-trust gateway rules create \
+           --name "EU Internal DNS" \
+           --enabled true \
+           --action resolve \
+           --filters dns_resolver \
+           --traffic 'any(dns.domains[*] in {"internal.example.com"}) and dns.src.geo.country in {"AT" "BE" "FR" "DE" "NL"}' \
+           --rule-settings-dns-resolvers-ipv4 '[{"ip": "10.1.1.53", "route_through_private_network": true}]'
+
+
+
+
 ### Create a fallback resolver policy
 
 Create a catch-all policy for users in regions without a dedicated DNS server, or if no policies match your traffic:
@@ -114,6 +142,15 @@ Domain | in | `internal.example.com`
 
 
 
+    
+    
+    cf zero-trust gateway rules create \
+      --name "Internal DNS Fallback" \
+      --enabled true \
+      --action resolve \
+      --filters dns_resolver \
+      --traffic 'any(dns.domains[*] in {"internal.example.com"})' \
+      --rule-settings-dns-resolvers-ipv4 '[{"ip": "<PRIMARY_DNS_SERVER_IP>", "route_through_private_network": true}]'
 
 ## 3\. Configure policy order
 
@@ -125,6 +162,23 @@ Gateway will apply resolver policies based on [order of precedence](https://deve
      * Your fallback resolver policy last
 
 
+
+Lower `precedence` values are evaluated first. To review the current order, list your resolver policies sorted by precedence:
+    
+    
+    cf zero-trust gateway rules list --filter filters:dns_resolver --order-by precedence
+
+To move a policy, update it with a new `--precedence` value, for example a higher value than your regional policies for the fallback policy. [`cf zero-trust gateway rules update`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-update) replaces the whole policy, so pass the policy's current settings along with `--precedence`:
+    
+    
+    cf zero-trust gateway rules update <RULE_ID> \
+      --name "Internal DNS Fallback" \
+      --enabled true \
+      --action resolve \
+      --filters dns_resolver \
+      --traffic 'any(dns.domains[*] in {"internal.example.com"})' \
+      --rule-settings-dns-resolvers-ipv4 '[{"ip": "<PRIMARY_DNS_SERVER_IP>", "route_through_private_network": true}]' \
+      --precedence <PRECEDENCE>
 
 Gateway will apply the first matching policy. If no policies match your traffic, Gateway will apply the fallback resolver policy. The order between resolver policies with regional coverage does not matter.
 

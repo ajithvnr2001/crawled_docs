@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/service-providers/taniums2s/
 title: Tanium - Posture checks \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:09:07.465573+00:00
+fetched_at: 2026-12-08T12:58:14.631417+00:00
 ---
 
 # Tanium - Posture checks · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # Tanium
 
-Last updated Apr 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/integrations/service-providers/taniums2s/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesSet up Tanium as a service provider 1\. Get Tanium settings 2\. Add Tanium as a service provider 3\. Configure the posture checkDevice posture attributes
 
@@ -78,6 +78,26 @@ To retrieve the API URL, determine your Tanium Gateway root endpoint:
   5. Enter the **Client Secret** and **REST API URL** you noted down above.
   6. Choose a **Polling frequency** for how often Cloudflare One should query Tanium for information.
   7. Select **Test and save**.
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+  1. Save the Tanium **Client Secret** to a file named `client-secret.txt` so the value does not appear in your shell history. `cf` sends the file contents exactly, so make sure the file does not end with a newline. Then add the service provider with [`cf zero-trust devices posture integrations create`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cli-commands/#cf-zero-trust-devices-posture-integrations-create):
+         
+         cf zero-trust devices posture integrations create \
+           --name "Tanium" \
+           --type tanium_s2s \
+           --integration-config-client-secret @client-secret.txt \
+           --integration-config-api-url "<REST_API_URL>" \
+           --interval 1h
+         rm client-secret.txt
+
+     * `--integration-config-client-secret`: The Tanium API token **Client Secret** , read from `client-secret.txt`.
+     * `--integration-config-api-url`: Your Tanium Gateway root endpoint (**REST API URL**).
+     * `--interval`: The **Polling frequency** , in minutes (`m`) or hours (`h`), for example `30m` or `1h`.
+  2. Note the `id` in the output. `create` tests the credentials before it saves the integration, and returns an error if Cloudflare cannot reach the service provider.
+
 
 
 

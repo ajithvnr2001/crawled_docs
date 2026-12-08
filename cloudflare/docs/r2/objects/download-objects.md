@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/r2/objects/download-objects/
 title: Download objects \u00b7 Cloudflare R2 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:47.814508+00:00
+fetched_at: 2026-12-08T12:58:03.409783+00:00
 ---
 
 # Download objects · Cloudflare R2 docs
@@ -18,9 +18,9 @@ fetched_at: 2026-10-08T07:12:47.814508+00:00
 
 # Download objects
 
-Last updated Aug 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/r2/objects/download-objects/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewDownload via dashboardDownload via Workers APIDownload via S3 API Presigned URLsDownload via Wrangler
+OverviewDownload via dashboardDownload via Workers APIDownload via S3 API Presigned URLsDownload via CLI
 
 You can download objects from R2 using the dashboard, Workers API, S3 API, or command-line tools.
 
@@ -110,14 +110,27 @@ For client-side downloads where users download directly from R2, use presigned U
 
 For details on generating and using presigned URLs, refer to [Presigned URLs](https://developers.cloudflare.com/r2/api/s3/presigned-urls/).
 
-## Download via Wrangler
+## Download via CLI
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Use the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) to download objects with [`cf r2 objects get`](https://developers.cloudflare.com/r2/reference/cli-commands/#cf-r2-objects-get):
+    
+    
+    cf r2 objects get image.png --bucket-name test-bucket > image.png
+
+`cf r2 objects get` writes raw object bytes to standard output (stdout), so redirect the output to save the object to a file, or pass `--text` to decode a UTF-8 text object in your terminal. Commands operate on your remote bucket by default. Pass `--local` to read from local development storage instead.
+
+Wrangler
 
 Use [Wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/) to download objects. Run the [`r2 object get` command](https://developers.cloudflare.com/workers/wrangler/commands/r2/#r2-object-get):
     
     
     wrangler r2 object get test-bucket/image.png
 
-The file will be downloaded into the current working directory. You can also use the `--file` flag to set a new name for the object as it is downloaded, and the `--pipe` flag to pipe the download to standard output (stdout).
+The file will be downloaded into the current working directory. You can also use the `--file` flag to set a new name for the object as it is downloaded, and the `--pipe` flag to pipe the download to standard output (stdout). Wrangler v4 operates on local development storage by default. Pass `--remote` to download from your remote bucket.
 
 [PreviousUpload objects](https://developers.cloudflare.com/r2/objects/upload-objects/)[NextDelete objects](https://developers.cloudflare.com/r2/objects/delete-objects/)
 

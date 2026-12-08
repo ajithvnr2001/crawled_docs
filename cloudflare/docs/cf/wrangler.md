@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cf/wrangler/
 title: cf for Wrangler users \u00b7 Cloudflare CLI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T09:55:27.855746+00:00
+fetched_at: 2026-12-08T12:57:48.674194+00:00
 ---
 
 # cf for Wrangler users · Cloudflare CLI docs
@@ -17,7 +17,7 @@ fetched_at: 2026-11-18T09:55:27.855746+00:00
 
 # cf for Wrangler users
 
-Last updated Nov 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWhat stays the sameWhat changesUse cf alongside a Wrangler projectRun project commands only after you migrateWhen to migrateHow migration works
 
@@ -61,28 +61,15 @@ Until you migrate the project, keep using Wrangler for development and deploymen
 
 ## Run project commands only after you migrate
 
-`cf dev`, `cf build`, and `cf deploy` read `cloudflare.config.ts`. They do not read `wrangler.jsonc` or `wrangler.toml`. In a Wrangler project that you have not migrated, the result depends on the project:
+`cf dev`, `cf build`, and `cf deploy` read `cloudflare.config.ts`. They do not read `wrangler.jsonc` or `wrangler.toml` directly. In a Wrangler project that does not yet have `cloudflare.config.ts`, these commands, along with `cf init .`, check for a Wrangler configuration file before running automatic configuration:
 
-Project | Result  
----|---  
-A Worker without a framework or static assets | The command fails with `cloudflare.config.ts is required when --experimental-new-config is enabled.` and a stack trace.  
-A Worker that uses the Cloudflare Vite plugin | Automatic configuration writes a new `cloudflare.config.ts` for a single-page application, without your entrypoint or bindings. In a project without `index.html`, `cf build` fails with `Cannot resolve entry module index.html`, and `cf dev` returns `404` responses.  
-A Worker with a static assets directory that contains `index.html` | Automatic configuration treats the project as a static site and writes `cloudflare.config.ts` and `wrangler.config.ts`. `cf build` succeeds, but the result is a static assets Worker named after `package.json`, without your Worker code or bindings.  
-  
-When automatic configuration runs, it also changes `package.json`, including the `deploy` script. It can also change the lockfile, `.gitignore`, and `vite.config.ts`. Without a terminal, such as in CI, it makes these changes without asking for confirmation.
-
-Caution
-
-Do not run `cf dev`, `cf build`, or `cf deploy` in a Wrangler project, including from CI, until you have run `cf migrate`.
-
-If one of these commands already ran in the project, undo its changes before you migrate:
-
-  1. Run `git status` to list the changed and new files.
-  2. Restore each changed file, for example with `git restore package.json`.
-  3. Delete each new file that `git status` lists, such as `cloudflare.config.ts`, `wrangler.config.ts`, and the `.cloudflare/` directory.
-  4. Run `cf migrate`. It does not run while `cloudflare.config.ts` exists.
+  * **In a terminal with one Wrangler configuration file** : `cf` asks whether to run `cf migrate` before continuing.
+  * **If you decline, or in CI and other non-interactive runs** : `cf` stops without changing any files and instructs you to run `cf migrate` first.
+  * **If multiple Wrangler configuration files exist** : `cf` stops without changing any files and asks you to choose one with `cf migrate --wrangler-config <file>`.
 
 
+
+To preview changes before converting a project, run `cf migrate --dry-run` first. Refer to [Migrate a Wrangler project](https://developers.cloudflare.com/cf/wrangler/migrate/).
 
 ## When to migrate
 
@@ -96,7 +83,7 @@ Migrate a project when you want to:
 
 ## How migration works
 
-`cf migrate` reads the Wrangler configuration file and writes `cloudflare.config.ts` beside it. It converts bindings, routes, triggers, and environments, and adds `cf` to the project as a development dependency. It keeps Wrangler's bundler unless the project already uses the Cloudflare Vite plugin, so you do not need to adopt Vite to migrate.
+`cf migrate` reads the Wrangler configuration file and writes `cloudflare.config.ts` beside it. It converts bindings, routes, triggers, and environments, adds `cf` to the project as a development dependency, and runs project setup when it detects a framework. For plain Worker projects without a detected framework, it keeps Wrangler's bundler unless the project already uses the Cloudflare Vite plugin, so you do not need to adopt Vite to migrate.
 
 Preview the changes, then run the migration:
     

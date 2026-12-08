@@ -3,8 +3,5 @@
   "file": "cloudflare-one/integrations/identity-providers/pingone-saml.md",
   "title": "PingOne (SAML) \u00b7 Cloudflare One docs",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-08T07:09:05.822563+00:00",
-  "html_len": 281789,
-  "md_len": 3758,
-  "depth": 0
+  "fetched_at": "2026-12-08T12:58:15.326477+00:00"
 }

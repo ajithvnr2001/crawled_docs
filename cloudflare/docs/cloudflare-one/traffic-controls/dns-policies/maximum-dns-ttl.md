@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/dns-policies/maximum-dns-ttl/
 title: Maximum DNS TTL \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:39.253556+00:00
+fetched_at: 2026-12-08T12:58:10.352088+00:00
 ---
 
 # Maximum DNS TTL · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-05T10:23:39.253556+00:00
 
 # Maximum DNS TTL
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow it worksConfigure the account-level maximum TTLConfigure a per-location maximum TTLDNS log fields
 
@@ -52,6 +52,15 @@ The account-level setting applies to all DNS locations that do not have a per-lo
   4. Select **Save**.
 
 
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+Set the account-level maximum TTL, in seconds, with [`cf zero-trust gateway configurations edit`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-configurations-edit):
+    
+    
+    cf zero-trust gateway configurations edit --settings-max-ttl-secs 3600
+
+To check the current value, run `cf zero-trust gateway configurations get` and review `settings.max_ttl_secs`.
     
     
     curl --request PUT \
@@ -84,6 +93,31 @@ Mode | Behavior
      * **Do not set max value** \- disables the TTL cap for this location.
      * **Custom** \- enter a TTL value in seconds.
   5. Select **Save**.
+
+
+
+  1. Get the current settings of the location:
+         
+         cf zero-trust gateway locations get <LOCATION_ID>
+
+To find the location ID, run `cf zero-trust gateway locations list`.
+
+  2. Set the maximum TTL mode with [`cf zero-trust gateway locations update`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-locations-update). For example, to override the account-level value:
+         
+         cf zero-trust gateway locations update <LOCATION_ID> \
+           --name "<LOCATION_NAME>" \
+           --networks '[{"network":"<SOURCE_NETWORK>"}]' \
+           --ecs-support <ECS_SUPPORT> \
+           --dns64-enabled <DNS64_ENABLED> \
+           --max-ttl-mode override \
+           --max-ttl-ttl-secs 3600
+
+     * `--networks`, `--ecs-support`, and `--dns64-enabled`: The location's current `networks`, `ecs_support`, and `dns64_enabled` values from step 1 (`true` or `false` for the last two).
+     * `--max-ttl-mode`: `inherit`, `disabled`, or `override`.
+     * `--max-ttl-ttl-secs`: The custom TTL value in seconds. Required for `override`, and must be omitted for `inherit` and `disabled`.
+
+`locations update` requires `--name`. It also clears `--networks` and resets `--ecs-support` and `--dns64-enabled` to `false` if you omit them, so pass their current values from step 1. Endpoint settings that you omit are kept.
+
 
 
     

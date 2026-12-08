@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/
 title: Traffic controls \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-16T06:38:32.298843+00:00
+fetched_at: 2026-12-08T12:58:09.973265+00:00
 ---
 
 # Traffic controls · Cloudflare One docs
@@ -17,7 +17,7 @@ fetched_at: 2026-10-16T06:38:32.298843+00:00
 
 # Traffic controls
 
-Last updated Oct 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewThe need for an SWGTraffic policy types How Gateway relates to traditional firewalls Identity and device contextSet up Cloudflare Gateway traffic policies How to choose a Cloudflare Gateway policy type Choose a connection methodHow Gateway processes trafficTroubleshoot Cloudflare Gateway policies
 
@@ -141,6 +141,8 @@ For example, if your goal is to prevent employees from accessing known malware d
 
 For step-by-step setup guides, refer to [DNS](https://developers.cloudflare.com/cloudflare-one/traffic-controls/get-started/dns/), [Network](https://developers.cloudflare.com/cloudflare-one/traffic-controls/get-started/network/), and [HTTP](https://developers.cloudflare.com/cloudflare-one/traffic-controls/get-started/http/) policies.
 
+You can also create policies and lists, configure DNS locations and proxy endpoints, and review Gateway settings with the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/). To manage Gateway from a terminal, a script, or a coding agent, refer to [Gateway CLI commands](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/).
+
 ### How to choose a Cloudflare Gateway policy type
 
 The following table maps common traffic-filtering goals to the best Cloudflare Gateway policy type:
@@ -211,7 +213,7 @@ For details on how Gateway proxies traffic and establishes connections, refer to
 
 For help resolving common issues with Cloudflare Gateway policies, refer to [Troubleshooting](https://developers.cloudflare.com/cloudflare-one/traffic-controls/troubleshooting/).
 
-[PreviousTroubleshoot Access](https://developers.cloudflare.com/cloudflare-one/access-controls/troubleshooting/)[NextDNS filtering](https://developers.cloudflare.com/cloudflare-one/traffic-controls/get-started/dns/)
+[PreviousAccess CLI commands](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/)[NextDNS filtering](https://developers.cloudflare.com/cloudflare-one/traffic-controls/get-started/dns/)
 
 Was this helpful?
 

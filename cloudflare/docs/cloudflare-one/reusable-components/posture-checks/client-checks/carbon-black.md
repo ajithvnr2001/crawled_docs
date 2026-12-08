@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/carbon-black/
 title: Carbon Black \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:09:48.683008+00:00
+fetched_at: 2026-12-08T12:58:22.708450+00:00
 ---
 
 # Carbon Black · Cloudflare One docs
@@ -22,7 +22,7 @@ Reusable components[Posture checks](https://developers.cloudflare.com/cloudflare
 
 # Carbon Black
 
-Last updated May 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/carbon-black/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesConfigure the Carbon Black check
 
@@ -53,6 +53,28 @@ Cloudflare One can check if [Carbon Black ↗︎](https://www.carbonblack.com/) 
      5. **SHA-256 (optional)** : Enter a SHA-256 value. This is used to validate the SHA256 signature of the binary and ensures the integrity of the binary file on the device. Note: do not fill out this field unless you strictly control updates to Carbon Black, as this will change between versions.
 
 
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+Create one Carbon Black check per operating system with [`cf zero-trust devices posture rules create`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cli-commands/#cf-zero-trust-devices-posture-rules-create):
+    
+    
+    cf zero-trust devices posture rules create \
+      --name "Carbon Black on Windows" \
+      --type carbonblack \
+      --match '[{"platform":"windows"}]' \
+      --input-operating-system windows \
+      --input-path 'C:\Program Files\CarbonBlack\CarbonBlack.exe' \
+      --input-thumbprint <THUMBPRINT>
+
+  * `--match` and `--input-operating-system`: The operating system to run the check on. Set both to the same value.
+  * `--input-path`: The full path to the Carbon Black process. Wrap paths that contain spaces or backslashes in single quotes.
+  * `--input-thumbprint`: (Recommended) The signing certificate thumbprint of the binary.
+  * `--input-sha256`: (Optional) The SHA-256 value of the binary. Only set this value if you strictly control Carbon Black updates.
+
+
+
+Note the `id` in the output to use the check in a [device posture policy](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/#3-build-a-device-posture-policy).
 
 Next, go to **Insights** > **Logs** > **Posture logs** and verify that the Carbon Black check is returning the expected results.
 

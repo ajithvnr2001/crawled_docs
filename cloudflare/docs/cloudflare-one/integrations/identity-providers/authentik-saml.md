@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/authentik-saml/
 title: authentik (SAML) \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-28T08:03:53.220791+00:00
+fetched_at: 2026-12-08T12:58:18.860816+00:00
 ---
 
 # authentik (SAML) · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # authentik (SAML)
 
-Last updated Oct 27, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Create an application in authentik2\. Get the authentik provider details3\. Add authentik to Cloudflare Access4\. Test the integration
 
@@ -40,7 +40,7 @@ Connect authentik to Cloudflare Access with Security Assertion Markup Language (
 
 Your Cloudflare Access team name is part of the Assertion Consumer Service (ACS) URL. Locate your team name before you configure authentik.
 
-You can find your team name in the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com) under **Settings** > **Team name and domain** > **Team name**.
+You can find your team name in the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com) under **Zero Trust** > **Settings** > **Team name and domain** > **Team name**.
 
   1. Log in to authentik as an administrator and open the Admin interface.
   2. Go to **Applications** > **Applications** and select **New Application**.
@@ -101,6 +101,35 @@ The metadata tab also contains the SAML endpoint, entity ID, and signing certifi
   5. For **Signing certificate** , paste the certificate downloaded from authentik.
 
   6. Select **Save**.
+
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Write** permission.
+
+  1. Create a JSON file with the values that you obtained from authentik:
+
+authentik-idp.jsonjson
+         
+         {
+         	"name": "authentik",
+         	"type": "saml",
+         	"config": {
+         		"sso_target_url": "https://<AUTHENTIK_DOMAIN>/application/saml/<APPLICATION_SLUG>/",
+         		"issuer_url": "https://<AUTHENTIK_DOMAIN>/application/saml/<APPLICATION_SLUG>/metadata/",
+         		"idp_public_certs": [
+         			"-----BEGIN CERTIFICATE-----\n<CERTIFICATE>\n-----END CERTIFICATE-----"
+         		]
+         	}
+         }
+
+     * `sso_target_url` and `issuer_url`: The **Single Sign-On URL** and **IdP Entity ID or Issuer URL** from authentik.
+     * `idp_public_certs`: The signing certificate downloaded from authentik, in PEM format with line breaks escaped as `\n`.
+  2. Add the identity provider with [`cf zero-trust identity-providers create`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-create):
+         
+         cf zero-trust identity-providers create --body @authentik-idp.json
+
+  3. Note the `id` in the output.
 
 
 
