@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/monitor/conversation-history/
 title: Voice Agent Conversation History - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T20:26:04.164567+00:00
+fetched_at: 2026-12-08T19:40:03.916277+00:00
 ---
 
 # Voice Agent Conversation History - Fish Audio
@@ -262,6 +262,7 @@ API (curl)
         "criteria_results": [],
         "error": null,
         "transcript_incomplete": false,
+        "output_limit_reached": false,
         "finished_at": "2026-07-22T09:16:31.250000Z"
       }
     }

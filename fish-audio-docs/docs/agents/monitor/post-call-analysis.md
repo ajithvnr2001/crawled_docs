@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/monitor/post-call-analysis/
 title: Voice Agent Post-call Analysis - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-02T04:48:04.891306+00:00
+fetched_at: 2026-12-08T19:40:04.196128+00:00
 ---
 
 # Voice Agent Post-call Analysis - Fish Audio
@@ -59,11 +59,11 @@ A concise recap of the conversation, enabled by default.
 
 
 
-Summaries and rationales are always written in the configured language, even when the conversation happened in another one, so downstream systems see consistent output.
+Summaries and model-written rationales are always written in the configured language, even when the conversation happened in another one, so downstream systems see consistent output. When output reaches its length limit, unreached items use an English fallback rationale. Check `output_limit_reached` instead of matching rationale text.
 
 ### Data fields
 
-Structured values extracted from the transcript, up to **20 fields** per agent. Each field is:
+Structured values extracted from the transcript, up to **50 fields** per agent. Each field is:
 
 Property| Description  
 ---|---  
@@ -72,7 +72,13 @@ Property| Description
 `description`| Instruction telling the model what to extract (up to 500 characters)  
 `enum_options`| For `enum` fields only: 2–20 allowed values  
   
-When the conversation doesn’t contain the information, the field’s value is `null` with a rationale explaining why.
+When the conversation doesn’t contain the information, the field’s value is `null` with a rationale explaining why. Analysis output has a length limit, so ask for short values.
+
+  * A name, a number, or a sentence or two per field works well.
+  * If many fields each ask for a long paragraph, the output can reach the limit before every item is written.
+  * Items it did not reach come back with a `null` value (data fields) or an `unknown` verdict (criteria). `output_limit_reached` is set to `true` on the analysis object in both the session detail response and `call.analyzed`. Their rationale also notes that the length limit was reached.
+
+
 
 ### Success criteria
 
@@ -175,6 +181,7 @@ In the Builder, analysis appears in the call panel after a preview call ends. Pr
         ],
         "error": null,
         "transcript_incomplete": false,
+        "output_limit_reached": false,
         "finished_at": "2026-07-22T09:16:31.250000Z"
       }
     }
@@ -186,6 +193,7 @@ Field| What it is
 ---|---  
 `error`| Why the analysis failed. It is set when `status` is `error` and `null` for every other status  
 `transcript_incomplete`| `true` when the transcript still looked cut short after the analysis waited for it, so the summary, data and criteria may rest on an incomplete conversation. It can be `true` for `completed` and `skipped`  
+`output_limit_reached`| `true` when the analysis output reached its length limit before writing every configured item. Completed entries are kept. Unreached data fields return `null`, and unreached criteria return `unknown`  
 `finished_at`| When the analysis finished, as an RFC 3339 timestamp in UTC, for example `2026-07-20T06:05:07.250000Z`. `null` while it has not finished  
   
 To push results into your CRM or data warehouse as soon as they’re ready, configure a [post-call webhook](https://docs.fish.audio/agents/monitor/webhooks). `call.analyzed` fires as soon as the run settles, whatever the outcome, with `analysis.status` telling you which of the terminal statuses above it reached.

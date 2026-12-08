@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/concepts/
 title: Voice Agents Core Concepts - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-02T04:48:04.989024+00:00
+fetched_at: 2026-12-08T19:40:05.124919+00:00
 ---
 
 # Voice Agents Core Concepts - Fish Audio
@@ -41,7 +41,7 @@ Four nouns cover the whole platform. A **workspace** holds everything your team 
 
 ## Workspaces
 
-A workspace is the isolation boundary for everything you create. Agents, tools, knowledge sources, and tests all belong to a workspace, and nothing in it is visible from any other workspace. Tools, knowledge sources, and tests are **workspace-level resources** , not per-agent ones: create a webhook tool once and attach it to as many agents as you like. Access controls in the console decide which agents can use each shared resource. Your API key belongs to your team: requests under `/v1/agent/*` can read and write agent resources across all of your team’s workspaces, and each resource carries its `workspace_id`. Resources created through the API land in the key owner’s default workspace:
+A workspace is the isolation boundary for everything you create. Agents, tools, knowledge sources, and tests all belong to a workspace, and nothing in it is visible from any other workspace. Tools and tests are **workspace-level resources** , not per-agent ones: create a webhook tool once and attach it to as many agents as you like. Access controls in the console decide which agents can use each shared resource. Knowledge sources come in two kinds. A **shared** source is workspace-level like a tool: attach it to as many agents as you like. A **private** source belongs to one agent and can’t be attached to others. It lives in that agent’s workspace, which isn’t always your API key’s default workspace. See [Workspace and private sources](https://docs.fish.audio/agents/build/knowledge-base#workspace-and-private-sources). Your API key belongs to your team: requests under `/v1/agent/*` can read and write agent resources across all of your team’s workspaces, and each resource carries its `workspace_id`. Resources created through the API land in the key owner’s default workspace, except a private knowledge source created with `agent_id`, which lands in the agent’s workspace:
 
 List your team's agents
     

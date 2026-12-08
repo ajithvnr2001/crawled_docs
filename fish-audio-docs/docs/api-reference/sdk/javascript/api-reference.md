@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/javascript/api-reference/
 title: JavaScript SDK Reference - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T20:56:44.073464+00:00
+fetched_at: 2026-12-08T19:40:05.560395+00:00
 ---
 
 # JavaScript SDK Reference - Fish Audio
@@ -515,7 +515,7 @@ The TTS model, sent as the `model` header.
     type Backends = "s1" | "s2-pro" | "s2.1-pro" | "s2.1-pro-free" | "drama-3" | "s3-pro" | "s3-pro-free" | (string & {});
     
 
-The default is `s3-pro`. `s3-pro-free` is its free tier; `s2.1-pro-free` is the earlier name of `s3-pro-free` and is served by it. Any other string is accepted, so a model released after this SDK version works without an update. `s1` is deprecated and retires on December 31, 2026; see [Migrate from S1](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-s1).
+The default is `s3-pro`. `s3-pro-free` is its free tier and replaces `s2.1-pro-free`, so send `s3-pro-free` instead of `s2.1-pro-free`. Any other string is accepted, so a model released after this SDK version works without an update. `s1` is deprecated and retires on December 31, 2026; see [Migrate from S1](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-s1).
 
 ## Response Classes
 

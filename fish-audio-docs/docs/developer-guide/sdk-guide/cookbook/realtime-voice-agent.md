@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/realtime-voice-agent/
 title: Build a realtime voice agent: streaming speech in, reply, speech out - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T16:09:56.129883+00:00
+fetched_at: 2026-12-08T19:40:04.468080+00:00
 ---
 
 # Build a realtime voice agent: streaming speech in, reply, speech out - Fish Audio
@@ -74,21 +74,21 @@ Read [Transcribe a live audio stream](https://docs.fish.audio/developer-guide/sd
 
 ## How a conversation flows
 
-A voice agent has to answer three questions while audio streams in: has the user finished, is a sound the user talking to the agent at all, and is the user interrupting or just saying “mm-hm”? In the default `auto` mode, the server answers them with events. This is what the recipe below receives for a 15-second clip in which the user asks a question, says “uh-huh” while the agent answers, and then interrupts:
+A voice agent has to answer three questions while audio streams in: has the user finished, is a sound the user talking to the agent at all, and is the user interrupting or just saying “mm-hm”? In the default `auto` mode, the server answers them with events. This is what the recipe below receives for a 17-second clip in which the user asks a question, says “uh-huh” while the agent answers, and then interrupts:
 
 Elapsed| Server event| What the agent does  
 ---|---|---  
-3.8 s| `speech_start` #0| Nothing yet: a turn opened on voice activity.  
-4.5 s| `user_turn_taken` #0| The user is speaking to the agent.  
-8.2 s| `eager_end_of_turn` #0 “Can you tell me what time the pharmacy on Main Street closes tonight?”| Starts the LLM on this text.  
-8.7 s| `committed` #0, `user_turn: true`, same text| Reuses the reply it started, sends `agent_speaking: true` and the reply as context, and speaks.  
-10.9 s| `speech_start` #1| The agent is speaking: lowers its volume (ducks), in case this is an interruption.  
-11.9 s| `user_backchannel` #1| ”Uh-huh” is only an acknowledgement: restores the volume and keeps talking.  
-13.8 s| `committed` #1, `user_turn: false`, `turn_kind: "backchannel"`| Nothing to answer.  
-14.2 s| `speech_start` #2| Ducks again.  
-14.7 s| `user_turn_taken` #2| The user is interrupting: stops speaking and sends `agent_speaking: false`.  
+4.5 s| `speech_start` #0| Nothing yet: a turn opened on voice activity.  
+4.8 s| `user_turn_taken` #0| The user is speaking to the agent.  
+8.5 s| `eager_end_of_turn` #0 “Can you tell me what time the pharmacy on Main Street closes tonight?”| Starts the LLM on this text.  
+8.9 s| `committed` #0, `user_turn: true`, same text| Reuses the reply it started, sends `agent_speaking: true` and the reply as context, and speaks.  
+11.0 s| `speech_start` #1| The agent is speaking: lowers its volume (ducks), in case this is an interruption.  
+11.7 s| `user_backchannel` #1| ”Uh-huh” is only an acknowledgement: restores the volume and keeps talking.  
+13.7 s| `committed` #1, `user_turn: false`, `turn_kind: "backchannel"`| Nothing to answer.  
+14.8 s| `speech_start` #2| Ducks again.  
+15.1 s| `user_turn_taken` #2| The user is interrupting: stops speaking and sends `agent_speaking: false`.  
   
-Elapsed times are measured from the start of the script, which connects about 0.6 seconds before the audio starts.
+Elapsed times are measured from the start of the script, which connects about 1.2 seconds before the audio starts.
 
 ## Recipe
 
@@ -242,7 +242,10 @@ voice_agent.py
     async def main(path):
         wav = wave.open(path, "rb")
         rate = wav.getframerate()
-        headers = {"Authorization": f"Bearer {os.environ['FISH_API_KEY']}"}
+        headers = {
+            "Authorization": f"Bearer {os.environ['FISH_API_KEY']}",
+            "model": "transcribe-stream-2",  # written exactly; without it the session runs transcribe-stream-1
+        }
         async with websockets.connect(URL, additional_headers=headers) as ws:
             agent = Agent(ws)
             await agent.send({
@@ -277,7 +280,7 @@ Run it with your API key in `FISH_API_KEY`:
     python voice_agent.py speech.wav
     
 
-The recipe keeps a reply’s full text in its history even when the user interrupts it. In production, keep only the part the user heard.
+To make test audio with text to speech, give every line the user says the same voice, with a fixed `reference_id`. The server tells the caller’s voice from other voices, so an interruption in a voice other than the caller’s can get no `user_turn_taken` and be committed with `user_turn: false` and `turn_kind: "other"`. The recipe keeps a reply’s full text in its history even when the user interrupts it. In production, keep only the part the user heard.
 
 ## Decide when to answer
 

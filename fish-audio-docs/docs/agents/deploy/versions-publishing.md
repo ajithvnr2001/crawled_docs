@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/deploy/versions-publishing/
 title: Voice Agent Versions & Publishing - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-02T04:48:05.116154+00:00
+fetched_at: 2026-12-08T19:40:05.028152+00:00
 ---
 
 # Voice Agent Versions & Publishing - Fish Audio
@@ -238,12 +238,12 @@ Read the live version from the version list and pass its number as `expected_liv
 
 ### When the target version needs something that is gone
 
-A version is a frozen snapshot, so a rollback runs it exactly as it was published. If that snapshot points at a resource that no longer exists, the call fails with `409` and `reason: "missing_references"`, and the live version stays as it is. `missing` lists what could not be found:
+A version is a frozen snapshot, so a rollback runs it exactly as it was published. If that snapshot points at a resource it can no longer use, the call fails with `409` and `reason: "missing_references"`, and the live version stays as it is. `missing` lists what could not be found:
 
 `type`| What is missing  
 ---|---  
 `integration_connection`| An integration connection that was deleted  
-`knowledge_source`| A knowledge source that was deleted or archived  
+`knowledge_source`| A knowledge source that can no longer be found at all  
 `knowledge_source_revision`| The pinned revision of a knowledge source that still exists  
   
 409 missing_references
@@ -257,7 +257,7 @@ A version is a frozen snapshot, so a rollback runs it exactly as it was publishe
     }
     
 
-Restore the resource, or choose another version. Tools do not block a rollback. A version freezes its webhook tools as they were when it was published, so a tool you deleted from the tool library afterwards still runs in that version exactly as published. Only the resources in the table above, the ones the version can no longer use at runtime, make a rollback return `409`. Rolling back from the console’s version history works the same way: it moves the live version without creating a version or changing the draft.
+Restore the resource, or choose another version. Tools do not block a rollback. A version freezes its webhook tools as they were when it was published, so a tool you deleted from the tool library afterwards still runs in that version exactly as published. Only the resources in the table above, the ones the version can no longer use at runtime, make a rollback return `409`. Deleting a knowledge source does not block a rollback either. [Deleting it](https://docs.fish.audio/agents/build/knowledge-base#delete-a-source) only archives it, and a version that pinned it keeps searching the revision it pinned. Only a pinned revision that is gone blocks the rollback. Rolling back from the console’s version history works the same way: it moves the live version without creating a version or changing the draft.
 
 ### Publishing after a rollback
 

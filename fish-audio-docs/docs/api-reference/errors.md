@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/errors/
 title: Errors - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T16:09:56.047805+00:00
+fetched_at: 2026-12-08T19:40:04.117306+00:00
 ---
 
 # Errors - Fish Audio
@@ -54,7 +54,7 @@ Status| Meaning| What to do
   
 ## Retries
 
-Retry `429` and `5xx` with exponential backoff. Don’t retry other `4xx` codes; they won’t succeed without a change to the request. The JavaScript SDK retries by itself: `429` and `5xx` responses, and also `408`, twice by default (see [Request options](https://docs.fish.audio/api-reference/sdk/javascript/api-reference#request-options)). The Python SDK does not retry, so add a loop like this one: Install the Python SDK first: `pip install fish-audio-sdk`.
+Retry `429` and `5xx` with exponential backoff. Don’t retry other `4xx` codes; they won’t succeed without a change to the request. The JavaScript SDK retries by itself: `429` and `5xx` responses, and also `408`, twice by default (see [Request options](https://docs.fish.audio/api-reference/sdk/javascript/api-reference#request-options)). The Python and Go SDKs do not retry; in Python, add a loop like this one: Install the Python SDK first: `pip install fish-audio-sdk`.
     
     
     import time
@@ -78,7 +78,63 @@ Retry `429` and `5xx` with exponential backoff. Don’t retry other `4xx` codes;
 
 ## Handling errors in the SDKs
 
-The Python SDK raises a typed exception for `401`, `403`, `404`, `429`, and `5xx`, and `APIError` for every other HTTP error. The JavaScript SDK throws `UnprocessableEntityError` for `422` and a plain `FishAudioError` for every other HTTP error, so branch on `err.statusCode`. Both carry the status and the response body: in Python, `e.body` is the raw text; in JavaScript, `err.body` is the parsed JSON when the response is JSON; for any other response it may not be an object, so check it before you read fields.
+Each SDK gives an HTTP error a class for its status. This is what `fish-audio-sdk` 1.12.0 (Python), `fish-audio` 0.9.0 (JavaScript) and `fish-audio-go` v1.6.0 (Go) return:
+
+  * Python
+
+  * JavaScript
+
+  * Go
+
+
+
+
+Status| Class  
+---|---  
+`400`| `BadRequestError`  
+`401`| `AuthenticationError`  
+`402`| `PaymentRequiredError`  
+`403`| `PermissionError`  
+`404`| `NotFoundError`  
+`422`| `UnprocessableEntityError`  
+`429`| `RateLimitError`  
+`5xx`| `ServerError`  
+Any other status| `APIError`  
+Base of the classes above| `APIError`, a `FishAudioError`  
+Network failure| `APIConnectionError`  
+Timeout| `APITimeoutError`, an `APIConnectionError`  
+  
+Status| Class  
+---|---  
+`400`| `BadRequestError`  
+`401`| `UnauthorizedError`  
+`402`| `PaymentRequiredError`  
+`403`| `ForbiddenError`  
+`404`| `NotFoundError`  
+`422`| `UnprocessableEntityError`  
+`429`| `TooManyRequestsError`  
+`5xx`| `ServerError`  
+Any other status| `FishAudioError` (`425`: `TooEarlyError`)  
+Base of the classes above| `FishAudioError`  
+Network failure| `FishAudioError` with no `statusCode`  
+Timeout| `FishAudioTimeoutError`, a `FishAudioError` with no `statusCode`  
+  
+Status| Type  
+---|---  
+`400`| `*APIError`  
+`401`| `*AuthenticationError`  
+`402`| `*APIError`  
+`403`| `*PermissionError`  
+`404`| `*NotFoundError`  
+`422`| `*ValidationError`  
+`429`| `*RateLimitError`  
+`5xx`| `*ServerError`  
+Any other status| `*APIError`  
+Base of the types above| `*APIError`, found with `errors.As`  
+Network failure| the `net/http` error, wrapped; not an `*APIError`  
+Timeout| a wrapped `net.Error`: `errors.As(err, &netErr)` and `netErr.Timeout()` are true (`errors.Is(err, context.DeadlineExceeded)` for a deadline on `ctx`)  
+  
+The classes for `400`, `402` and `422` and the connection errors are in Python since `fish-audio-sdk` 1.10.0; before, those statuses raised `APIError` and a connection failure raised httpx’s own error. JavaScript has a class per status since `fish-audio` 0.6.0. The base class carries the status and the response body: in Python, `e.status` and `e.body`, the raw text; in Go, `StatusCode` and `Body`, the raw text; in JavaScript, `err.statusCode` and `err.body`, the parsed JSON when the response is JSON; for any other response it may not be an object, so check it before you read fields.
 
 Python
 
@@ -107,8 +163,8 @@ JavaScript
     
     
     import {
-      FishAudioError,            // errors from the API and the network; has .statusCode and .body
-      FishAudioTimeoutError,     // a timeout, with some fetch implementations; not a FishAudioError
+      FishAudioError,            // base of the classes in the table; has .statusCode and .body
+      FishAudioTimeoutError,     // a timeout, a FishAudioError
       UnprocessableEntityError,  // 422, a FishAudioError
     } from "fish-audio";
     
@@ -118,9 +174,11 @@ JavaScript
       if (err instanceof UnprocessableEntityError) {
         // errors, when present: [{ field, in, code, message }], e.g. GET /model?page_size=0
         console.error(err.body?.errors || err.body?.message || err.body || err.message);
+      } else if (err instanceof FishAudioTimeoutError) {
+        // no response within timeoutInSeconds (240 s by default)
       } else if (err instanceof FishAudioError) {
         if (err.statusCode === undefined) {
-          // no status: usually a timeout or a network error; see err.message
+          // no status: a network error or your abortSignal; see err.message
         } else if (err.statusCode === 401) {
           // invalid or missing key
         } else if (err.statusCode === 429) {
@@ -128,8 +186,6 @@ JavaScript
         } else {
           console.error(err.statusCode, err.body);
         }
-      } else if (err instanceof FishAudioTimeoutError) {
-        // a timeout, when fetch reports it as an AbortError
       } else {
         throw err;
       }
