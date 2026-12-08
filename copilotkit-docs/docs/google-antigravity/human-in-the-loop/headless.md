@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/google-antigravity/human-in-the-loop/headless/
 title: Headless Interrupts
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T13:19:36.260993+00:00
+fetched_at: 2026-12-08T14:12:17.536994+00:00
 ---
 
 # Headless Interrupts
@@ -19,7 +19,7 @@ Copy MarkdownOpen
 
 Not available for Google Antigravity yet
 
-The code on this page comes from the showcase's `interrupt-headless` demo, and Google Antigravity doesn't have it yet. See this page for [CopilotKit's Built-in Agent](https://docs.copilotkit.ai/human-in-the-loop/headless), [LangGraph (Python)](https://docs.copilotkit.ai/langgraph-python/human-in-the-loop/headless), [LangGraph (TypeScript)](https://docs.copilotkit.ai/langgraph-typescript/human-in-the-loop/headless).
+The code on this page comes from the showcase's `interrupt-headless` demo, and Google Antigravity doesn't have it yet. See this page for [CopilotKit's Built-in Agent](https://docs.copilotkit.ai/human-in-the-loop/headless), [LangChain (Python)](https://docs.copilotkit.ai/langgraph-python/human-in-the-loop/headless), [LangChain (JavaScript)](https://docs.copilotkit.ai/langgraph-typescript/human-in-the-loop/headless).
 
 ## What is this?Copy Anchor Link
 

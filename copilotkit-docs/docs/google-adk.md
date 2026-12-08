@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/google-adk/
 title: ADK
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T13:19:38.150989+00:00
+fetched_at: 2026-12-08T14:12:19.341698+00:00
 ---
 
 # ADK

@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/pydantic-ai/human-in-the-loop/
 title: HITL Overview
 method: scrapling+scrapegraph
-fetched_at: 2026-11-29T11:45:56.488866+00:00
+fetched_at: 2026-12-08T14:11:46.449217+00:00
 ---
 
 # HITL Overview

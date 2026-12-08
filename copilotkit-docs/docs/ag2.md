@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/ag2/
 title: Introduction
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T13:19:55.232334+00:00
+fetched_at: 2026-12-08T14:12:38.151848+00:00
 ---
 
 # Introduction

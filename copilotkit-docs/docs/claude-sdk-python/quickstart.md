@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/claude-sdk-python/quickstart/
 title: Quickstart
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T13:19:51.202620+00:00
+fetched_at: 2026-12-08T14:11:40.382358+00:00
 ---
 
 # Quickstart

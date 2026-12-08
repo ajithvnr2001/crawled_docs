@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/google-antigravity/human-in-the-loop/useInterrupt/
 title: Pausing the Agent for Input
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T13:19:36.375102+00:00
+fetched_at: 2026-12-08T14:12:16.974491+00:00
 ---
 
 # Pausing the Agent for Input
@@ -19,7 +19,7 @@ Copy MarkdownOpen
 
 Not available for Google Antigravity yet
 
-The code on this page comes from the showcase's `gen-ui-interrupt` demo, and Google Antigravity doesn't have it yet. See this page for [CopilotKit's Built-in Agent](https://docs.copilotkit.ai/human-in-the-loop/useInterrupt), [LangGraph (Python)](https://docs.copilotkit.ai/langgraph-python/human-in-the-loop/useInterrupt), [LangGraph (TypeScript)](https://docs.copilotkit.ai/langgraph-typescript/human-in-the-loop/useInterrupt).
+The code on this page comes from the showcase's `gen-ui-interrupt` demo, and Google Antigravity doesn't have it yet. See this page for [CopilotKit's Built-in Agent](https://docs.copilotkit.ai/human-in-the-loop/useInterrupt), [LangChain (Python)](https://docs.copilotkit.ai/langgraph-python/human-in-the-loop/useInterrupt), [LangChain (JavaScript)](https://docs.copilotkit.ai/langgraph-typescript/human-in-the-loop/useInterrupt).
 
 ## What is this?Copy Anchor Link
 

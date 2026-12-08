@@ -1,19 +1,19 @@
 ---
 url: https://docs.copilotkit.ai/google-adk/deploy-langsmith/
-title: LangSmith Platform
+title: LangSmith Deployment
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T13:19:37.950586+00:00
+fetched_at: 2026-12-08T14:12:19.715072+00:00
 ---
 
-# LangSmith Platform
+# LangSmith Deployment
 
 > Source: https://docs.copilotkit.ai/google-adk/deploy-langsmith/
 
 Agent Development Kit (ADK)
 
-# LangSmith Platform
+# LangSmith Deployment
 
-Deploy your Google ADK agent to the LangSmith Platform and connect it to CopilotKit.
+Deploy your Google ADK agent to LangSmith Deployment and connect it to CopilotKit.
 
 Copy MarkdownOpen
 

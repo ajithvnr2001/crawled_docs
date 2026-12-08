@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/google-adk/threads-import/
 title: Add AG-UI Streams to ADK Sessions
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T13:19:36.558393+00:00
+fetched_at: 2026-12-08T14:12:17.626203+00:00
 ---
 
 # Add AG-UI Streams to ADK Sessions
@@ -209,4 +209,4 @@ How is this guide?
 
 GoodBad
 
-[Previous PageLangSmith Platform](https://docs.copilotkit.ai/google-adk/deploy-langsmith)[Next PageSub-agents](https://docs.copilotkit.ai/google-adk/multi-agent/subagents)
+[Previous PageLangSmith Deployment](https://docs.copilotkit.ai/google-adk/deploy-langsmith)[Next PageSub-agents](https://docs.copilotkit.ai/google-adk/multi-agent/subagents)

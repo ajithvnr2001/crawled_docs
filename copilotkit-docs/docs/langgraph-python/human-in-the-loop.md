@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/langgraph-python/human-in-the-loop/
 title: HITL Overview
 method: scrapling+scrapegraph
-fetched_at: 2026-11-29T11:46:17.186732+00:00
+fetched_at: 2026-12-08T14:12:17.474354+00:00
 ---
 
 # HITL Overview

@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/ms-agent-harness-dotnet/human-in-the-loop/useInterrupt/
 title: Pausing the Agent for Input
 method: scrapling+scrapegraph
-fetched_at: 2026-11-29T11:46:05.680175+00:00
+fetched_at: 2026-12-08T14:11:56.829878+00:00
 ---
 
 # Pausing the Agent for Input

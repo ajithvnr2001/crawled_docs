@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/deepagents/quickstart/
 title: Quickstart
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T13:19:38.235662+00:00
+fetched_at: 2026-12-08T14:11:39.785243+00:00
 ---
 
 # Quickstart
@@ -30,7 +30,7 @@ Before you begin, you'll need the following:
   * An OpenAI API key
   * Node.js 20+
   * Your favorite package manager
-  * A LangSmith API key, only if you deploy the agent to LangGraph Platform
+  * A LangSmith API key, only if you deploy the agent to LangSmith Deployment (formerly LangGraph Platform)
 
 
 

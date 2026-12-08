@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/claude-sdk-python/human-in-the-loop/headless/
 title: Headless Interrupts
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T13:19:53.131618+00:00
+fetched_at: 2026-12-08T14:12:33.134603+00:00
 ---
 
 # Headless Interrupts

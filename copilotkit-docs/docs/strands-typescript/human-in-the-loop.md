@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/strands-typescript/human-in-the-loop/
 title: HITL Overview
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T11:35:21.171107+00:00
+fetched_at: 2026-12-08T14:11:46.346700+00:00
 ---
 
 # HITL Overview

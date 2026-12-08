@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/crewai-crews/multi-agent-flows/
 title: Multi-Agent Flows
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T13:19:39.570059+00:00
+fetched_at: 2026-12-08T14:11:39.350795+00:00
 ---
 
 # Multi-Agent Flows

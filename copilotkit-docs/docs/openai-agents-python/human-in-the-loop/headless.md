@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/openai-agents-python/human-in-the-loop/headless/
 title: Headless Interrupts
 method: scrapling+scrapegraph
-fetched_at: 2026-11-29T11:45:56.718828+00:00
+fetched_at: 2026-12-08T14:11:46.830475+00:00
 ---
 
 # Headless Interrupts

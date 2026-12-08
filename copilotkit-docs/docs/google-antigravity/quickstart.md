@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/google-antigravity/quickstart/
 title: Quickstart
 method: scrapling+scrapegraph
-fetched_at: 2026-11-29T11:46:19.866733+00:00
+fetched_at: 2026-12-08T14:11:39.571062+00:00
 ---
 
 # Quickstart

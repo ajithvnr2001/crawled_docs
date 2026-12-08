@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/agent-spec/wayflow/
 title: Agent Spec WayFlow Integration with AG-UI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T13:19:54.263896+00:00
+fetched_at: 2026-12-08T14:12:37.147121+00:00
 ---
 
 # Agent Spec WayFlow Integration with AG-UI

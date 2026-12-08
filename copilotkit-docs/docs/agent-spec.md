@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/agent-spec/
 title: Open Agent Spec
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T13:19:54.200958+00:00
+fetched_at: 2026-12-08T14:12:37.722592+00:00
 ---
 
 # Open Agent Spec

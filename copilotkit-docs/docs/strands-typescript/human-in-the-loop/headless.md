@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/strands-typescript/human-in-the-loop/headless/
 title: Headless Interrupts
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T11:35:20.769458+00:00
+fetched_at: 2026-12-08T14:11:45.947053+00:00
 ---
 
 # Headless Interrupts

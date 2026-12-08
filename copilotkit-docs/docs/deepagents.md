@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/deepagents/
 title: Introduction
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T13:19:38.779069+00:00
+fetched_at: 2026-12-08T14:11:39.295392+00:00
 ---
 
 # Introduction
@@ -62,7 +62,7 @@ Copy Text
 
 ## Connect your agent
 
-Your agent stays where it runs today, on LangGraph Platform or your own service. CopilotKit reaches it over AG-UI, so nothing inside the agent changes.
+Your agent stays where it runs today, on LangSmith Deployment (formerly LangGraph Platform) or your own service. CopilotKit reaches it over AG-UI, so nothing inside the agent changes.
 
 app/api/copilotkit/[[...slug]]/route.ts
 

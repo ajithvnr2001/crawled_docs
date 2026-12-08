@@ -1203,7 +1203,7 @@
 {"url": "https://docs.copilotkit.ai/google-adk/custom-look-and-feel/slots/", "file": "google-adk/custom-look-and-feel/slots.md", "title": "Slots (Subcomponents)", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/google-adk/deepagents/", "file": "google-adk/deepagents.md", "title": "Deep Agents", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/google-adk/deploy/agentcore/", "file": "google-adk/deploy/agentcore.md", "title": "AWS AgentCore", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.copilotkit.ai/google-adk/deploy-langsmith/", "file": "google-adk/deploy-langsmith.md", "title": "LangSmith Platform", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/google-adk/deploy-langsmith/", "file": "google-adk/deploy-langsmith.md", "title": "LangSmith Deployment", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/google-adk/generative-ui/", "file": "google-adk/generative-ui.md", "title": "Generative UI", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/google-adk/examples/", "file": "google-adk/examples.md", "title": "CopilotKit in Action", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/google-adk/faq/", "file": "google-adk/faq.md", "title": "Common Questions", "method": "scrapling+scrapegraph"}

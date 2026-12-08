@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/crewai-crews/
 title: Introduction
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T13:19:40.010500+00:00
+fetched_at: 2026-12-08T14:11:40.503172+00:00
 ---
 
 # Introduction

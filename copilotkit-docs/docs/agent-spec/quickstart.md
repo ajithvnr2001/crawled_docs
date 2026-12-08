@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/agent-spec/quickstart/
 title: Quickstart
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T13:19:54.327911+00:00
+fetched_at: 2026-12-08T14:12:37.442099+00:00
 ---
 
 # Quickstart

@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/google-adk/human-in-the-loop/useInterrupt/
 title: Pausing the Agent for Input
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T13:19:37.803225+00:00
+fetched_at: 2026-12-08T14:12:19.499011+00:00
 ---
 
 # Pausing the Agent for Input

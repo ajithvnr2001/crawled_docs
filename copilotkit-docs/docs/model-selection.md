@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/model-selection/
 title: Model Selection
 method: scrapling+scrapegraph
-fetched_at: 2026-11-29T11:46:06.373249+00:00
+fetched_at: 2026-12-08T14:11:39.671409+00:00
 ---
 
 # Model Selection

@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/crewai-crews/human-in-the-loop/headless/
 title: Headless Interrupts
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T13:19:39.527713+00:00
+fetched_at: 2026-12-08T14:12:33.052681+00:00
 ---
 
 # Headless Interrupts

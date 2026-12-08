@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/google-adk/agent-app-context/
 title: Agent App Context
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T13:19:37.867659+00:00
+fetched_at: 2026-12-08T14:12:19.277770+00:00
 ---
 
 # Agent App Context
@@ -163,4 +163,4 @@ How is this guide?
 
 GoodBad
 
-[Previous PageWebMCP](https://docs.copilotkit.ai/google-adk/webmcp)[Next PageLangSmith Platform](https://docs.copilotkit.ai/google-adk/deploy-langsmith)
+[Previous PageWebMCP](https://docs.copilotkit.ai/google-adk/webmcp)[Next PageLangSmith Deployment](https://docs.copilotkit.ai/google-adk/deploy-langsmith)

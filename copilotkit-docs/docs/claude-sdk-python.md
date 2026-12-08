@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/claude-sdk-python/
 title: Claude Agent SDK (Python)
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T13:19:53.003354+00:00
+fetched_at: 2026-12-08T14:11:40.442989+00:00
 ---
 
 # Claude Agent SDK (Python)

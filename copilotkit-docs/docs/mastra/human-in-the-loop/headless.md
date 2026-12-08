@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/mastra/human-in-the-loop/headless/
 title: Headless Interrupts
 method: scrapling+scrapegraph
-fetched_at: 2026-11-29T11:46:09.277957+00:00
+fetched_at: 2026-12-08T14:12:10.635887+00:00
 ---
 
 # Headless Interrupts

@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/deepagents/human-in-the-loop/useInterrupt/
 title: Pausing the Agent for Input
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T13:19:38.320735+00:00
+fetched_at: 2026-12-08T14:12:19.611328+00:00
 ---
 
 # Pausing the Agent for Input
@@ -19,7 +19,7 @@ Copy MarkdownOpen
 
 Not available for Langchain DeepAgents yet
 
-The code on this page comes from the showcase's `gen-ui-interrupt` demo, and Langchain DeepAgents doesn't have it yet. See this page for [CopilotKit's Built-in Agent](https://docs.copilotkit.ai/human-in-the-loop/useInterrupt), [LangGraph (Python)](https://docs.copilotkit.ai/langgraph-python/human-in-the-loop/useInterrupt), [LangGraph (TypeScript)](https://docs.copilotkit.ai/langgraph-typescript/human-in-the-loop/useInterrupt).
+The code on this page comes from the showcase's `gen-ui-interrupt` demo, and Langchain DeepAgents doesn't have it yet. See this page for [CopilotKit's Built-in Agent](https://docs.copilotkit.ai/human-in-the-loop/useInterrupt), [LangChain (Python)](https://docs.copilotkit.ai/langgraph-python/human-in-the-loop/useInterrupt), [LangChain (JavaScript)](https://docs.copilotkit.ai/langgraph-typescript/human-in-the-loop/useInterrupt).
 
 ## What is this?Copy Anchor Link
 

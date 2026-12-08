@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/claude-sdk-typescript/human-in-the-loop/
 title: HITL Overview
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T13:19:51.284187+00:00
+fetched_at: 2026-12-08T14:12:33.913884+00:00
 ---
 
 # HITL Overview
