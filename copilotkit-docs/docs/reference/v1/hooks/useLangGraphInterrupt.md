@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/v1/hooks/useLangGraphInterrupt/
 title: useLangGraphInterrupt
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T04:05:57.401949+00:00
+fetched_at: 2026-12-09T16:20:08.146680+00:00
 ---
 
 # useLangGraphInterrupt

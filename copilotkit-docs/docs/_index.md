@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/
 title: CopilotKit: bring your agent into any app
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T04:05:52.789640+00:00
+fetched_at: 2026-12-09T16:20:05.077520+00:00
 ---
 
 # CopilotKit: bring your agent into any app
@@ -57,7 +57,17 @@ LangChain's agent framework, built on the LangGraph runtime.
 
 PythonJavaScriptFastAPI
 
-[![](https://docs.copilotkit.ai/logos/frameworks/crewai-crews.png)CrewAI FlowsStructured, event-driven workflows that chain together Crews and tasks.](https://docs.copilotkit.ai/crewai-crews/quickstart)[![](https://docs.copilotkit.ai/logos/frameworks/pydantic-ai.svg)Pydantic AIA type-safe Python framework for building agents and LLM applications.](https://docs.copilotkit.ai/pydantic-ai/quickstart)[![](https://docs.copilotkit.ai/logos/frameworks/google-adk.png)Agent Development Kit (ADK)Google's open-source framework to build, debug, and deploy AI agents.](https://docs.copilotkit.ai/google-adk/quickstart)[![](https://docs.copilotkit.ai/logos/frameworks/llamaindex.png)LlamaIndexA Python toolkit for building LLM-powered agents over your data.](https://docs.copilotkit.ai/llamaindex/quickstart)[![](https://docs.copilotkit.ai/logos/frameworks/agno.png)AgnoThe self-improving agent platform.](https://docs.copilotkit.ai/agno/quickstart)[![](https://docs.copilotkit.ai/logos/frameworks/ag2-light.svg)![](https://docs.copilotkit.ai/logos/frameworks/ag2-dark.svg)AG2An open-source multi-agent framework, formerly AutoGen.](https://docs.copilotkit.ai/ag2/quickstart)
+[![](https://docs.copilotkit.ai/logos/frameworks/crewai-crews.png)CrewAI FlowsStructured, event-driven workflows that chain together Crews and tasks.](https://docs.copilotkit.ai/crewai-crews/quickstart)[![](https://docs.copilotkit.ai/logos/frameworks/pydantic-ai.svg)Pydantic AIA type-safe Python framework for building agents and LLM applications.](https://docs.copilotkit.ai/pydantic-ai/quickstart)
+
+![](https://docs.copilotkit.ai/logos/frameworks/google-adk.png)
+
+Agent Development Kit (ADK)
+
+Google's open-source framework to build, debug, and deploy AI agents.
+
+PythonTypeScript
+
+[![](https://docs.copilotkit.ai/logos/frameworks/llamaindex.png)LlamaIndexA Python toolkit for building LLM-powered agents over your data.](https://docs.copilotkit.ai/llamaindex/quickstart)[![](https://docs.copilotkit.ai/logos/frameworks/agno.png)AgnoThe self-improving agent platform.](https://docs.copilotkit.ai/agno/quickstart)[![](https://docs.copilotkit.ai/logos/frameworks/ag2-light.svg)![](https://docs.copilotkit.ai/logos/frameworks/ag2-dark.svg)AG2An open-source multi-agent framework, formerly AutoGen.](https://docs.copilotkit.ai/ag2/quickstart)
 
 ![](https://docs.copilotkit.ai/logos/frameworks/ms-agent-python.svg)
 

@@ -5448,3 +5448,19 @@
 {"url": "https://docs.copilotkit.ai/sms/", "file": "sms.md", "title": "Bring your AI agent to SMS (early access) | CopilotKit", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/whatsapp/", "file": "whatsapp.md", "title": "Bring your AI agent to WhatsApp | CopilotKit", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.copilotkit.ai/imessage/", "file": "imessage.md", "title": "Bring your AI agent to iMessage (early access) | CopilotKit", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/google-adk-js/frontend-tools/", "file": "google-adk-js/frontend-tools.md", "title": "Frontend Tools", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/google-adk-js/", "file": "google-adk-js.md", "title": "ADK JS", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/google-adk-js/generative-ui/display/", "file": "google-adk-js/generative-ui/display.md", "title": "Display components", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/google-adk-js/generative-ui/tool-based/", "file": "google-adk-js/generative-ui/tool-based.md", "title": "Components as Tools", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/google-adk-js/generative-ui/interactive/", "file": "google-adk-js/generative-ui/interactive.md", "title": "Interactive components", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/google-adk-js/generative-ui/state-rendering/", "file": "google-adk-js/generative-ui/state-rendering.md", "title": "State Rendering", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/google-adk-js/agent-config/", "file": "google-adk-js/agent-config.md", "title": "Agent Config", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/google-adk-js/generative-ui/tool-rendering/", "file": "google-adk-js/generative-ui/tool-rendering.md", "title": "Tool Call Rendering", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/google-adk-js/human-in-the-loop/headless/", "file": "google-adk-js/human-in-the-loop/headless.md", "title": "Headless Interrupts", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/google-adk-js/human-in-the-loop/", "file": "google-adk-js/human-in-the-loop.md", "title": "HITL Overview", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/google-adk-js/multi-agent/subagents/", "file": "google-adk-js/multi-agent/subagents.md", "title": "Sub-Agents", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/google-adk-js/human-in-the-loop/useInterrupt/", "file": "google-adk-js/human-in-the-loop/useInterrupt.md", "title": "Pausing the Agent for Input", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/google-adk-js/shared-state/agent-readonly/", "file": "google-adk-js/shared-state/agent-readonly.md", "title": "Agent Read-Only Context", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/google-adk-js/programmatic-control/", "file": "google-adk-js/programmatic-control.md", "title": "Programmatic Control", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/google-adk-js/shared-state/", "file": "google-adk-js/shared-state.md", "title": "Shared State", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.copilotkit.ai/google-adk-js/quickstart/", "file": "google-adk-js/quickstart.md", "title": "Quickstart", "method": "scrapling+scrapegraph"}

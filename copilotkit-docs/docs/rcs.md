@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/rcs/
 title: Bring your AI agent to RCS (early access) | CopilotKit
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T04:05:53.038159+00:00
+fetched_at: 2026-12-09T16:20:04.957505+00:00
 ---
 
 # Bring your AI agent to RCS (early access) | CopilotKit
@@ -160,7 +160,7 @@ Keep the agent you already built. CopilotKit connects to it over [AG-UI](https:/
   * [![](https://docs.copilotkit.ai/logos/frameworks/langgraph.png)LangChain](https://docs.copilotkit.ai/langgraph-python)
   * [![](https://docs.copilotkit.ai/logos/frameworks/crewai-crews.png)CrewAI](https://docs.copilotkit.ai/crewai-crews)
   * [![](https://docs.copilotkit.ai/logos/frameworks/pydantic-ai.svg)Pydantic AI](https://docs.copilotkit.ai/pydantic-ai)
-  * [![](https://docs.copilotkit.ai/logos/frameworks/google-adk.png)ADK](https://docs.copilotkit.ai/google-adk)
+  * [![](https://docs.copilotkit.ai/logos/frameworks/google-adk.png)Agent Development Kit (ADK)](https://docs.copilotkit.ai/google-adk)
   * [![](https://docs.copilotkit.ai/logos/frameworks/llamaindex.png)LlamaIndex](https://docs.copilotkit.ai/llamaindex)
   * [![](https://docs.copilotkit.ai/logos/frameworks/agno.png)Agno](https://docs.copilotkit.ai/agno)
   * [![](https://docs.copilotkit.ai/logos/frameworks/ag2-light.svg)![](https://docs.copilotkit.ai/logos/frameworks/ag2-dark.svg)AG2](https://docs.copilotkit.ai/ag2)

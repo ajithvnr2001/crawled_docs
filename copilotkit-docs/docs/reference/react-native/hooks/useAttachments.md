@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/react-native/hooks/useAttachments/
 title: useAttachments
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T04:06:01.732316+00:00
+fetched_at: 2026-12-09T16:20:12.845981+00:00
 ---
 
 # useAttachments

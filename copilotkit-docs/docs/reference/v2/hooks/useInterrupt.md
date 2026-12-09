@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/v2/hooks/useInterrupt/
 title: useInterrupt
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T04:06:03.685943+00:00
+fetched_at: 2026-12-09T16:20:14.868624+00:00
 ---
 
 # useInterrupt

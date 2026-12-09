@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/react-native/components/AssistantMessage/
 title: AssistantMessage
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T04:06:03.177171+00:00
+fetched_at: 2026-12-09T16:20:13.888160+00:00
 ---
 
 # AssistantMessage

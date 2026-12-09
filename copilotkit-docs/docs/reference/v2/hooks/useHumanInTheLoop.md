@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/v2/hooks/useHumanInTheLoop/
 title: useHumanInTheLoop
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T04:06:03.877478+00:00
+fetched_at: 2026-12-09T16:20:14.993336+00:00
 ---
 
 # useHumanInTheLoop

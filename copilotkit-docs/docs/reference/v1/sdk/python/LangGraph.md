@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/v1/sdk/python/LangGraph/
 title: LangGraph SDK
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T04:05:56.410796+00:00
+fetched_at: 2026-12-09T16:20:07.904003+00:00
 ---
 
 # LangGraph SDK

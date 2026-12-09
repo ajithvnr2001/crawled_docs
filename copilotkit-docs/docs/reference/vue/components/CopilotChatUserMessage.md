@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/vue/components/CopilotChatUserMessage/
 title: CopilotChatUserMessage
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T04:05:55.907243+00:00
+fetched_at: 2026-12-09T16:20:07.359988+00:00
 ---
 
 # CopilotChatUserMessage

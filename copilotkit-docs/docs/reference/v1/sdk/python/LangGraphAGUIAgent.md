@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/v1/sdk/python/LangGraphAGUIAgent/
 title: LangGraphAGUIAgent
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T04:05:56.201029+00:00
+fetched_at: 2026-12-09T16:20:07.960232+00:00
 ---
 
 # LangGraphAGUIAgent

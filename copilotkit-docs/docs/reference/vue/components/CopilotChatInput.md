@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/vue/components/CopilotChatInput/
 title: CopilotChatInput
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T04:05:55.834932+00:00
+fetched_at: 2026-12-09T16:20:07.499327+00:00
 ---
 
 # CopilotChatInput

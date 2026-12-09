@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/react-native/hooks/useAgent/
 title: useAgent
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T04:06:01.943916+00:00
+fetched_at: 2026-12-09T16:20:12.917492+00:00
 ---
 
 # useAgent

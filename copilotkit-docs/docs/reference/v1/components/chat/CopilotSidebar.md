@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/v1/components/chat/CopilotSidebar/
 title: CopilotSidebar
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T04:05:58.298433+00:00
+fetched_at: 2026-12-09T16:20:10.301230+00:00
 ---
 
 # CopilotSidebar
