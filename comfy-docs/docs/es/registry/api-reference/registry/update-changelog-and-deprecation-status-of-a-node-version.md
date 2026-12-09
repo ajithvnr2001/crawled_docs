@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/registry/api-reference/registry/update-changelog-and-deprecation-status-of-a-node-version/
 title: Update changelog and deprecation status of a node version - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T20:38:48.397211+00:00
+fetched_at: 2026-12-09T22:12:08.637179+00:00
 ---
 
 # Update changelog and deprecation status of a node version - ComfyUI

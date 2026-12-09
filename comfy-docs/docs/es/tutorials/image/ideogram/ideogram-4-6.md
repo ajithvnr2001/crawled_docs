@@ -1,0 +1,152 @@
+---
+url: https://docs.comfy.org/es/tutorials/image/ideogram/ideogram-4-6/
+title: Ideogram 4.6 open weights en ComfyUI: texto a imagen y edici\u00f3n de imagen - ComfyUI
+method: scrapling+scrapegraph
+fetched_at: 2026-12-09T22:11:59.375726+00:00
+---
+
+# Ideogram 4.6 open weights en ComfyUI: texto a imagen y edición de imagen - ComfyUI
+
+> Source: https://docs.comfy.org/es/tutorials/image/ideogram/ideogram-4-6/
+
+## En esta página
+
+Volver arriba
+
+  * Aspectos destacados del modelo
+  * Ideogram 4.6 texto a imagen
+  * Editar imagen con Ideogram 4.6
+  * Descargas del modelo Ideogram 4.6
+  * Empezar
+
+
+
+Ideogram
+
+# Ideogram 4.6 open weights en ComfyUI: texto a imagen y edición de imagen
+
+Copiar páginaCopiar página
+
+Ejecuta Ideogram 4.6 open weights en ComfyUI: texto a imagen con el reescritor de prompt magic y tipografía que escribe correctamente, y edición de imagen con un paso snapback que conserva los píxeles intactos.
+
+Copiar páginaCopiar página
+
+Ideogram 4.6 es el modelo de imagen de Ideogram, publicado como pesos abiertos que puedes ejecutar en tu propia GPU. Está pensado para dos tareas: generar imágenes con mucho texto, donde el texto tiene que estar escrito correctamente, y editar una sola cosa en una imagen existente mientras todo lo demás permanece exactamente igual.
+
+## Aspectos destacados del modelo
+
+  * **Tipografía que se sostiene** : los pósteres, portadas, empaques y gráficos basados en maquetación vuelven con el texto escrito correctamente, incluso a tamaños grandes
+  * **Control de la maquetación** : indica dónde se sitúan las palabras y usa códigos hex en lugar de nombres de colores
+  * **Ediciones que dejan el resto intacto** : una pasada de comparación coteja el resultado con la fuente y restaura cada píxel que no pediste cambiar, así la piel, el cabello y el fondo sobreviven
+  * **Reescritor de prompts** : un modelo Qwen3-VL-8B con el adaptador de prompt mágico convierte un brief corto en el caption con el que se entrenó 4.6. Desactívalo cuando tu propio texto deba muestrearse de forma literal
+  * **Tamaños de lienzo útiles** : 2 megapíxeles por defecto, y 4 megapíxeles aún mantiene la tipografía nítida
+  * **Dos builds** : los pesos int8 de archivo único caben en una tarjeta de 24 GB, bf16 va bien en una tarjeta de 80 GB
+
+**Licencia** : los pesos se publican bajo la licencia no comercial de Ideogram 4.6. El repositorio tiene acceso restringido, así que acepta los términos en su página antes de descargar. **De dónde vienen los pesos** : el lanzamiento oficial es [ideogram-ai/Ideogram-4.6-dev](https://huggingface.co/ideogram-ai/Ideogram-4.6-dev), con estructura de Diffusers, con repositorios separados de fp8, nf4 y prompt-enhancer. ComfyUI carga las builds de archivo único desde [ideogram-ai/Ideogram-4.6-dev-Comfy](https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy). Un reescritor y un backbone de difusión hacen el trabajo juntos. El reescritor expande tu texto hasta el caption que el modelo espera, y el backbone muestrea a partir de ese caption con el perfil 4.6: 12 pasos, `euler`, mu 1.25, std 2.25, alfa 0.25. El reescritor también es la razón por la que la misma semilla no reproduce la misma imagen.
+
+  * Usuarios locales
+
+  * Usuarios de Cloud
+
+
+
+
+Asegúrate de que tu ComfyUI esté actualizado.
+
+  * [Descargar ComfyUI](https://www.comfy.org/download)
+  * [Guía de actualización](https://docs.comfy.org/es/installation/update_comfyui)
+
+Los flujos de trabajo de esta guía se encuentran en las [Plantillas de flujos de trabajo](https://docs.comfy.org/es/interface/features/template). Si no los encuentras en las plantillas, es posible que tu ComfyUI esté desactualizado.Si faltan nodos al cargar un flujo de trabajo, estas son las posibles razones:
+
+  1. No estás usando la última versión de ComfyUI (versión nocturna)
+  2. Algunos nodos fallaron al importarse durante el inicio
+
+
+
+  * [Cloud](https://cloud.comfy.org) se actualizará después del lanzamiento estable de ComfyUI.
+
+Por lo tanto, si notas que falta algún nodo central en este documento, puede deberse a que los nuevos nodos centrales aún no se han publicado en la última versión estable. Espera al próximo lanzamiento estable.
+
+## Ideogram 4.6 texto a imagen
+
+Genera una imagen a partir de un prompt. El rewriter amplía tu texto y el render mantiene legibles los pósteres, las portadas y los gráficos basados en maquetación. ![Vista previa del flujo de trabajo Ideogram 4.6 texto a imagen](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/image_ideogram_4_6_text_to_image-1.webp) ![Ejemplo de salida del flujo de trabajo Ideogram 4.6 texto a imagen](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/image_ideogram_4_6_text_to_image.png)
+
+## Descargar flujo de trabajo
+
+Descarga el JSON o busca “Ideogram 4.6: Text to Image” en la Biblioteca de plantillas
+
+**Lienzo** : un solo nodo `Resolution Selector` define la relación de aspecto, la cantidad de megapíxeles y el tamaño del latente para todo el gráfico. La plantilla viene en 2:3 y 2 MP. Cuatro megapíxeles aún mantiene la tipografía nítida, aunque muestrear cuesta más. **Redacción del prompt**
+
+  * Pon entre comillas las palabras que quieres que aparezcan impresas e indica dónde se ubican en el lienzo.
+  * Usa códigos hex en lugar de nombres de colores.
+  * Dos a cuatro palabras enormes sobre una entradilla breve es donde este modelo rinde más.
+
+
+
+## Editar imagen con Ideogram 4.6
+
+Describe el cambio y conserva el resto. La fuente recorre el gráfico tres veces: una para codificarla como latente de referencia, otra para que el reescritor sepa qué estás editando y otra por la pasada de snapback que restaura los píxeles por debajo del umbral de cambio. ![Vista previa del flujo de trabajo para editar imagen con Ideogram 4.6](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/image_ideogram_4_6_image_edit-1.webp) ![Ejemplo de resultado de la edición de imagen con Ideogram 4.6](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/image_ideogram_4_6_image_edit.png)
+
+## Descargar flujo de trabajo
+
+Descarga el JSON o busca “Ideogram 4.6: Image Edit” en la Biblioteca de plantillas
+
+## Imagen de entrada: studio_portrait_young.png
+
+La imagen que vas a editar, o usa la tuya. Al abrir la plantilla desde la Biblioteca de plantillas se carga automáticamente; si importas el JSON descargado, descarga el archivo y selecciónalo en el nodo Load Image.
+
+**Snapback** : `change_threshold` en 15, `blur` en 8, `feather` en 60 y la coincidencia de tono activada. Cualquier píxel cuya media RGB desenfocada se mueva menos de 15 niveles se queda como estaba, así que la piel, el cabello y el fondo sobreviven a la pasada. **Varias imágenes de referencia** : conecta cada imagen a las dos entradas de imagen, en el mismo orden. El prompt mágico las lee y escribe una descripción que ya las tiene en cuenta, y el latente de referencia es lo que realmente dirige el renderizado.
+
+Entrada del nodo| Qué se coloca  
+---|---  
+`images` de Magic Prompt| Primero la imagen que se edita, después las referencias  
+`images` de Set Reference Multi Latent| La misma lista, en el mismo orden  
+`reference` de Snapback| Solo la imagen que se edita  
+  
+El latente de referencia necesita su VAE conectada. Sin ella, las referencias se ignoran sin avisar y la imagen se genera igual. Primero, redimensiona cada imagen a la cuadrícula de 32 píxeles. **Cómo escribir el prompt**
+
+  * Describe el cambio, no toda la imagen: “un abrigo de lana verde bosque, una bufanda color crema”.
+  * Indica qué no debe moverse.
+  * Un cambio por ejecución es mejor que tres.
+
+
+
+## Descargas del modelo Ideogram 4.6
+
+Necesitas los cuatro archivos y ambas plantillas cargan el mismo conjunto. Los dos archivos de la versión 4.6 están en el repositorio con acceso restringido [ideogram-ai/Ideogram-4.6-dev-Comfy](https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy): ábrelo una vez, acepta los términos y luego descarga desde las carpetas indicadas abajo. El codificador de texto y el VAE provienen de los repositorios de Comfy-Org.
+
+## Diffusion: ideogram_4.6_int8_convrot.safetensors
+
+Backbone de difusión en Int8, 8.9 GB, en `diffusion_models/`. Colócalo en `ComfyUI/models/diffusion_models/`
+
+## Codificador de texto: qwen3vl_8b_int8_convrot.safetensors
+
+Qwen3-VL-8B en Int8, 8.7 GB. Colócalo en `ComfyUI/models/text_encoders/`
+
+## LoRA: qwen3vl_8b_ideogram_4.6_magic_prompt_lora_bf16.safetensors
+
+Adaptador de reescritura de prompt mágico, 0.8 GB, en `loras/`. Colócalo en `ComfyUI/models/loras/`
+
+## VAE: flux2-vae.safetensors
+
+0.3 GB. Colócalo en `ComfyUI/models/vae/`
+
+El par int8 de arriba es el predeterminado y cabe en una tarjeta de 24 GB. El mismo repositorio también incluye `ideogram_4.6_bf16.safetensors` y `qwen3vl_8b_bf16.safetensors` para una tarjeta de 80 GB; cambia ambos a la vez.
+
+## Empezar
+
+  1. Actualiza ComfyUI a la versión 0.48.0 o posterior, o usa la última versión de [Comfy Desktop](https://www.comfy.org/download)
+  2. En Template Library, busca `Ideogram 4.6`
+  3. Carga el flujo de trabajo de texto a imagen o el de edición de imagen
+  4. Descarga los cuatro archivos de modelo y la imagen de entrada de ejemplo
+  5. Ejecuta el flujo de trabajo y luego edita el prompt en el nodo de texto multilínea
+
+
+
+¿Esta página le ayudó?
+
+SíNo
+
+[Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/tutorials/image/ideogram/ideogram-4-6.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/tutorials/image/ideogram/ideogram-4-6)
+
+[Krea 2](https://docs.comfy.org/es/tutorials/image/krea/krea-2)[Ideogram 4.0](https://docs.comfy.org/es/tutorials/image/ideogram/ideogram-v4)

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/registry/api-reference/registry/retrieve-permissions-the-user-has-for-a-given-publisher/
 title: Retrieve permissions the user has for a given publisher - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T20:38:41.069639+00:00
+fetched_at: 2026-12-09T22:12:03.018588+00:00
 ---
 
 # Retrieve permissions the user has for a given publisher - ComfyUI

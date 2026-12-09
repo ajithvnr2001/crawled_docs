@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/
 title: Comfy Router models - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T19:24:13.712612+00:00
+fetched_at: 2026-12-09T22:12:00.557558+00:00
 ---
 
 # Comfy Router models - ComfyUI
@@ -29,7 +29,6 @@ Back to top
   * HeyGen
   * Higgsfield
   * Ideogram
-  * Kelly
   * Kling
   * Krea
   * LTX
@@ -74,7 +73,7 @@ Every model below is served by the same route, `POST /v2/models/{provider}/{mode
 
 ## Find by output
 
-Video (107)
+Video (103)
 
   * [SwitchX](https://docs.comfy.org/development/comfy-router/models/beeble/switchx/code): `beeble/switchx`
   * [FLUX 3 Video](https://docs.comfy.org/development/comfy-router/models/black-forest-labs/flux-3-video/code): `bfl/flux-3-video`
@@ -103,10 +102,6 @@ Video (107)
   * [Higgsfield Genjutsu Motion Transfer V1.0](https://docs.comfy.org/development/comfy-router/models/higgsfield/higgsfield-genjutsu-motion-transfer-v1-0/code): `higgsfield/higgsfield-genjutsu-motion-transfer-v1.0`
   * [Higgsfield Kling 3.4k](https://docs.comfy.org/development/comfy-router/models/higgsfield/higgsfield-kling-3-4k/code): `higgsfield/higgsfield-kling-3-4k`
   * [Higgsfield Kling 3 Pro](https://docs.comfy.org/development/comfy-router/models/higgsfield/higgsfield-kling-3-pro/code): `higgsfield/higgsfield-kling-3-pro`
-  * [Kelly Kling 4.0](https://docs.comfy.org/development/comfy-router/models/kelly/kelly-kling-4-0/code): `kelly/kelly-kling-4.0`
-  * [Kelly Seedance 2.0 Fast](https://docs.comfy.org/development/comfy-router/models/kelly/kelly-seedance-2-0-fast/code): `kelly/kelly-seedance-2.0-fast`
-  * [Kelly Seedance 2.0](https://docs.comfy.org/development/comfy-router/models/kelly/kelly-seedance-2-0/code): `kelly/kelly-seedance-2.0`
-  * [Kelly Seedance 2.5](https://docs.comfy.org/development/comfy-router/models/kelly/kelly-seedance-2-5/code): `kelly/kelly-seedance-2.5`
   * [Kling 3.0 Turbo](https://docs.comfy.org/development/comfy-router/models/kling/kling-3-0-turbo/code): `kling/kling-3.0-turbo`
   * [Kling 4.0 Flash](https://docs.comfy.org/development/comfy-router/models/kling/kling-4-0-flash/code): `kling/kling-4.0-flash`
   * [Kling 4.0](https://docs.comfy.org/development/comfy-router/models/kling/kling-4-0/code): `kling/kling-4.0`
@@ -325,9 +320,10 @@ Image (134)
 
 
 
-Audio (69)
+Audio (67)
 
   * [FLUX 3 Video](https://docs.comfy.org/development/comfy-router/models/black-forest-labs/flux-3-video/code): `bfl/flux-3-video`
+  * [Dola Seed TTS 3.0](https://docs.comfy.org/development/comfy-router/models/byteplus/dola-seed-tts-3-0/code): `byteplus/dola-seed-tts-3.0`
   * [Dreamina Seedance 2.0 260128](https://docs.comfy.org/development/comfy-router/models/byteplus/dreamina-seedance-2-0-260128/code): `byteplus/dreamina-seedance-2-0-260128`
   * [Dreamina Seedance 2.0 Fast 260128](https://docs.comfy.org/development/comfy-router/models/byteplus/dreamina-seedance-2-0-fast-260128/code): `byteplus/dreamina-seedance-2-0-fast-260128`
   * [Dreamina Seedance 2.0 Mini](https://docs.comfy.org/development/comfy-router/models/byteplus/dreamina-seedance-2-0-mini/code): `byteplus/dreamina-seedance-2-0-mini`
@@ -356,9 +352,6 @@ Audio (69)
   * [Starfish](https://docs.comfy.org/development/comfy-router/models/heygen/starfish/code): `heygen/starfish`
   * [Higgsfield Kling 3.4k](https://docs.comfy.org/development/comfy-router/models/higgsfield/higgsfield-kling-3-4k/code): `higgsfield/higgsfield-kling-3-4k`
   * [Higgsfield Kling 3 Pro](https://docs.comfy.org/development/comfy-router/models/higgsfield/higgsfield-kling-3-pro/code): `higgsfield/higgsfield-kling-3-pro`
-  * [Kelly Seedance 2.0 Fast](https://docs.comfy.org/development/comfy-router/models/kelly/kelly-seedance-2-0-fast/code): `kelly/kelly-seedance-2.0-fast`
-  * [Kelly Seedance 2.0](https://docs.comfy.org/development/comfy-router/models/kelly/kelly-seedance-2-0/code): `kelly/kelly-seedance-2.0`
-  * [Kelly Seedance 2.5](https://docs.comfy.org/development/comfy-router/models/kelly/kelly-seedance-2-5/code): `kelly/kelly-seedance-2.5`
   * [LTX 2.5 Fast](https://docs.comfy.org/development/comfy-router/models/ltx/ltx-2-5-fast/code): `ltx/ltx-2-5-fast`
   * [LTX 2.5 Pro](https://docs.comfy.org/development/comfy-router/models/ltx/ltx-2-5-pro/code): `ltx/ltx-2-5-pro`
   * [LTX Video Compositing](https://docs.comfy.org/development/comfy-router/models/ltx/ltx-video-compositing/code): `ltx/ltx-video-compositing`
@@ -399,7 +392,7 @@ Audio (69)
 
 
 
-3D (33)
+3D (34)
 
   * [Swing Choreo](https://docs.comfy.org/development/comfy-router/models/cartwheel/swing-choreo/code): `cartwheel/swing-choreo`
   * [Swing Sketch](https://docs.comfy.org/development/comfy-router/models/cartwheel/swing-sketch/code): `cartwheel/swing-sketch`
@@ -409,6 +402,7 @@ Audio (69)
   * [Meshy 7.5](https://docs.comfy.org/development/comfy-router/models/meshy/meshy-7-5/code): `meshy/meshy-7.5`
   * [Meshy 7](https://docs.comfy.org/development/comfy-router/models/meshy/meshy-7/code): `meshy/meshy-7`
   * [Meshy N1](https://docs.comfy.org/development/comfy-router/models/meshy/meshy-n1/code): `meshy/meshy-n1`
+  * [Model Edit](https://docs.comfy.org/development/comfy-router/models/meshy/model-edit/code): `meshy/model-edit`
   * [Relief](https://docs.comfy.org/development/comfy-router/models/meshy/relief/code): `meshy/relief`
   * [Remesh](https://docs.comfy.org/development/comfy-router/models/meshy/remesh/code): `meshy/remesh`
   * [Rigging](https://docs.comfy.org/development/comfy-router/models/meshy/rigging/code): `meshy/rigging`
@@ -437,7 +431,7 @@ Audio (69)
 
 
 
-Text (55)
+Text (56)
 
   * [Claude Fable 5.1](https://docs.comfy.org/development/comfy-router/models/anthropic/claude-fable-5-1/code): `anthropic/claude-fable-5-1`
   * [Claude Fable 5.2](https://docs.comfy.org/development/comfy-router/models/anthropic/claude-fable-5-2/code): `anthropic/claude-fable-5-2`
@@ -472,6 +466,7 @@ Text (55)
   * [Nano Banana 2 Lite](https://docs.comfy.org/development/comfy-router/models/google/nano-banana-2-lite/code): `vertexai/gemini-3.1-flash-lite-image`
   * [Nano Banana 2](https://docs.comfy.org/development/comfy-router/models/google/nano-banana-2/code): `vertexai/gemini-3.1-flash-image`
   * [Nano Banana Pro](https://docs.comfy.org/development/comfy-router/models/google/nano-banana-pro/code): `vertexai/gemini-3-pro-image`
+  * [Rigging Check](https://docs.comfy.org/development/comfy-router/models/meshy/rigging-check/code): `meshy/rigging-check`
   * [GPT 4.1 Mini](https://docs.comfy.org/development/comfy-router/models/openai/gpt-4-1-mini/code): `openai/gpt-4.1-mini`
   * [GPT 4.1](https://docs.comfy.org/development/comfy-router/models/openai/gpt-4-1/code): `openai/gpt-4.1`
   * [GPT 4o](https://docs.comfy.org/development/comfy-router/models/openai/gpt-4o/code): `openai/gpt-4o`
@@ -570,6 +565,7 @@ Model| ID| Input| Output
 
 Model| ID| Input| Output  
 ---|---|---|---  
+[Dola Seed TTS 3.0](https://docs.comfy.org/development/comfy-router/models/byteplus/dola-seed-tts-3-0/code)| `byteplus/dola-seed-tts-3.0`| Text| Audio  
 [Dreamina Seedance 2.0 260128](https://docs.comfy.org/development/comfy-router/models/byteplus/dreamina-seedance-2-0-260128/code)| `byteplus/dreamina-seedance-2-0-260128`| Text, Image, Video, Audio| Video + Audio  
 [Dreamina Seedance 2.0 Fast 260128](https://docs.comfy.org/development/comfy-router/models/byteplus/dreamina-seedance-2-0-fast-260128/code)| `byteplus/dreamina-seedance-2-0-fast-260128`| Text, Image, Video, Audio| Video + Audio  
 [Dreamina Seedance 2.0 Mini](https://docs.comfy.org/development/comfy-router/models/byteplus/dreamina-seedance-2-0-mini/code)| `byteplus/dreamina-seedance-2-0-mini`| Text, Image, Video, Audio| Video + Audio  
@@ -692,15 +688,6 @@ Model| ID| Input| Output
 [Ideogram 4.0](https://docs.comfy.org/development/comfy-router/models/ideogram/ideogram-v4/code)| `ideogram/ideogram-v4`| Text| Image  
 [P Image Ideogram](https://docs.comfy.org/development/comfy-router/models/ideogram/p-image-ideogram/code)| `ideogram/p-image-ideogram`| Text| Image  
   
-## Kelly
-
-Model| ID| Input| Output  
----|---|---|---  
-[Kelly Kling 4.0](https://docs.comfy.org/development/comfy-router/models/kelly/kelly-kling-4-0/code)| `kelly/kelly-kling-4.0`| Text, Image, Video| Video  
-[Kelly Seedance 2.0 Fast](https://docs.comfy.org/development/comfy-router/models/kelly/kelly-seedance-2-0-fast/code)| `kelly/kelly-seedance-2.0-fast`| Text, Image, Video, Audio| Video + Audio  
-[Kelly Seedance 2.0](https://docs.comfy.org/development/comfy-router/models/kelly/kelly-seedance-2-0/code)| `kelly/kelly-seedance-2.0`| Text, Image, Video, Audio| Video + Audio  
-[Kelly Seedance 2.5](https://docs.comfy.org/development/comfy-router/models/kelly/kelly-seedance-2-5/code)| `kelly/kelly-seedance-2.5`| Text, Image, Video, Audio| Video + Audio  
-  
 ## Kling
 
 Model| ID| Input| Output  
@@ -760,8 +747,10 @@ Model| ID| Input| Output
 [Meshy 7.5](https://docs.comfy.org/development/comfy-router/models/meshy/meshy-7-5/code)| `meshy/meshy-7.5`| Text| 3D  
 [Meshy 7](https://docs.comfy.org/development/comfy-router/models/meshy/meshy-7/code)| `meshy/meshy-7`| Text| 3D  
 [Meshy N1](https://docs.comfy.org/development/comfy-router/models/meshy/meshy-n1/code)| `meshy/meshy-n1`| Image, 3D| 3D  
+[Model Edit](https://docs.comfy.org/development/comfy-router/models/meshy/model-edit/code)| `meshy/model-edit`| Text, Image, 3D| 3D  
 [Relief](https://docs.comfy.org/development/comfy-router/models/meshy/relief/code)| `meshy/relief`| Image| Image + 3D  
 [Remesh](https://docs.comfy.org/development/comfy-router/models/meshy/remesh/code)| `meshy/remesh`| 3D| 3D  
+[Rigging Check](https://docs.comfy.org/development/comfy-router/models/meshy/rigging-check/code)| `meshy/rigging-check`| 3D| Text  
 [Rigging](https://docs.comfy.org/development/comfy-router/models/meshy/rigging/code)| `meshy/rigging`| 3D| 3D  
   
 ## MiniMax

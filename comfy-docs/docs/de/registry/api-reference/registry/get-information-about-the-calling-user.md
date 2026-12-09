@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/registry/api-reference/registry/get-information-about-the-calling-user/
 title: Get information about the calling user. - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T20:38:46.256451+00:00
+fetched_at: 2026-12-09T22:12:06.713062+00:00
 ---
 
 # Get information about the calling user. - ComfyUI
