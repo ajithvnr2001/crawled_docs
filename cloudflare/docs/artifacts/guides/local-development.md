@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/artifacts/guides/local-development/
 title: Local development \u00b7 Cloudflare Artifacts docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:01.006078+00:00
+fetched_at: 2026-12-09T14:29:17.807264+00:00
 ---
 
 # Local development · Cloudflare Artifacts docs
@@ -75,7 +75,7 @@ cloudflare.config.tsts
          		name: "artifacts-worker",
          		entrypoint,
          		// Set this to today's date
-         		compatibilityDate: "2026-12-08",
+         		compatibilityDate: "2026-12-09",
          		env: {
          			ARTIFACTS: bindings.artifacts({ namespace: "default" }),
          		},
@@ -89,7 +89,7 @@ Wrangler
            "name": "artifacts-worker",
            "main": "src/index.ts",
            // Set this to today's date
-           "compatibility_date": "2026-12-08",
+           "compatibility_date": "2026-12-09",
            "artifacts": [
              {
                "binding": "ARTIFACTS",
@@ -101,7 +101,7 @@ Wrangler
          name = "artifacts-worker"
          main = "src/index.ts"
          # Set this to today's date
-         compatibility_date = "2026-12-08"
+         compatibility_date = "2026-12-09"
          
          [[artifacts]]
          binding = "ARTIFACTS"
@@ -169,7 +169,7 @@ Use the same `triggers.events` configuration that you deploy. Each target must b
 
 `exports.workflow({ events })` requires `cf` 1.0.0-rc.0 or later. With earlier versions, TypeScript reports that `events` does not exist in `WorkflowExportOptions`. To use the `cloudflare.config.ts` example, install `cf` as a development dependency:
 
-npmyarnpnpmbun
+npmyarnpnpm
     
     
     npm i -D cf
@@ -179,9 +179,6 @@ npmyarnpnpmbun
     
     
     pnpm add -D cf
-    
-    
-    bun add -d cf
 
 To have Workers Vitest read `cloudflare.config.ts`, pass `config: true` to `cloudflareTest()`, or pass a path to the file. You cannot combine `config` with the `wrangler` option. For details, refer to [`CloudflareTestOptions`](https://developers.cloudflare.com/workers/testing/vitest-integration/configuration/#cloudflaretestoptions).
 
@@ -200,7 +197,7 @@ cloudflare.config.tsts
       	name: "artifacts-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-08",
+      	compatibilityDate: "2026-12-09",
       	env: {
       		ARTIFACTS: bindings.artifacts({ namespace: "default" }),
       	},
@@ -225,7 +222,7 @@ Wrangler
     	"name": "artifacts-worker",
     	"main": "src/index.ts",
     	// Set this to today's date
-    	"compatibility_date": "2026-12-08",
+    	"compatibility_date": "2026-12-09",
     	"artifacts": [{ "binding": "ARTIFACTS", "namespace": "default" }],
     	"workflows": [
     		{
@@ -249,7 +246,7 @@ Wrangler
     name = "artifacts-worker"
     main = "src/index.ts"
     # Set this to today's date
-    compatibility_date = "2026-12-08"
+    compatibility_date = "2026-12-09"
     
     [[artifacts]]
     binding = "ARTIFACTS"

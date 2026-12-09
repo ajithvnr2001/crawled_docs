@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/guides/manage-traffic-scope/
 title: Manage traffic scope \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:25.398270+00:00
+fetched_at: 2026-12-09T14:29:30.601287+00:00
 ---
 
 # Manage traffic scope · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-08T12:58:25.398270+00:00
 
 # Manage traffic scope
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCreate a domain ACLAttach a domain ACLCreate a Basic Auth credentialRotate a secret
 
@@ -135,7 +135,7 @@ Use printable characters without spaces or colons. Note the `id` in the output.
   2. Save the password to a file named `password.txt` so the value does not appear in your shell history. `cf` sends the file contents exactly, so make sure the file does not end with a newline. Then add the initial secret with [`cf zero-trust cws basic-auth-credentials secrets create`](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/cli-commands/#cf-zero-trust-cws-basic-auth-credentials-secrets-create):
          
          cf zero-trust cws basic-auth-credentials secrets create <CREDENTIAL_ID> \
-           --password @password.txt \
+           --password="$(cat password.txt)" \
            --expires-at 2027-01-01T00:00:00Z
          rm password.txt
 
@@ -164,7 +164,7 @@ Use this procedure for a credential your clients already use.
   1. Save the new password to `password.txt`, then add a new secret to the credential:
          
          cf zero-trust cws basic-auth-credentials secrets create <CREDENTIAL_ID> \
-           --password @password.txt
+           --password="$(cat password.txt)"
          rm password.txt
 
   2. Allow the deployment configuration to refresh before updating clients to use the new password. Verify requests from those clients before deleting the old secret.

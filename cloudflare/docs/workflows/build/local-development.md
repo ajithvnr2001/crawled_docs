@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workflows/build/local-development/
 title: Local Development \u00b7 Cloudflare Workflows docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-11T09:01:02.650320+00:00
+fetched_at: 2026-12-09T14:29:44.452838+00:00
 ---
 
 # Local Development · Cloudflare Workflows docs
@@ -18,13 +18,34 @@ fetched_at: 2026-11-11T09:01:02.650320+00:00
 
 # Local Development
 
-Last updated Nov 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesStart a local development sessionManage Workflows locallyLocal ExplorerKnown Issues
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Workflows support local development using the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/). Local development runs an emulated version of Workflows compared to the one that Cloudflare runs globally.
+
+Wrangler
 
 Workflows support local development using [Wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/), the command-line interface for Workers. Wrangler runs an emulated version of Workflows compared to the one that Cloudflare runs globally.
 
 ## Prerequisites
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+To develop locally with Workflows using `cf`, you need:
+
+  * [Install `cf`](https://developers.cloudflare.com/cf/get-started/) and meet its [requirements](https://developers.cloudflare.com/cf/get-started/#requirements).
+  * If you are new to Workflows or Cloudflare Workers, refer to the [Workflows Guide](https://developers.cloudflare.com/workflows/get-started/guide/) to create and deploy your first Workflow.
+
+
+
+Wrangler
 
 To develop locally with Workflows, you will need:
 
@@ -41,16 +62,22 @@ Use [Vite+ (`vp env`) ↗︎](https://viteplus.dev/guide/env) to install and man
 
 ## Start a local development session
 
-Open your terminal and run the following commands to start a local development session:
-    
-    
-    # Confirm we are using wrangler v3.89.0+
-    npx wrangler --version
-    
-    
-    ⛅️ wrangler 3.89.0
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
 
-Start a local dev session
+Cloudflare CLI
+
+Open your terminal and run `cf dev` in your project directory to start a local development session:
+    
+    
+    cf dev
+
+`cf dev` starts your project's local development server (Vite with the Cloudflare Vite plugin, or Wrangler) and prints its local URL (by default `http://localhost:5173/` in Vite projects, or `http://127.0.0.1:8787/` when using the Wrangler bundler).
+
+For more information on how `cf dev` runs your project, refer to [Start development](https://developers.cloudflare.com/cf/projects/#start-development).
+
+Wrangler
+
+Open your terminal and run the following command to start a local development session:
     
     
     # Start a local dev session:
@@ -64,11 +91,21 @@ Start a local dev session
     ⎔ Starting local server...
     [wrangler:inf] Ready on http://127.0.0.1:8787/
 
-Local development sessions create a standalone, local-only environment that mirrors the production environment Workflows runs in so you can test your Workflows _before_ you deploy to production.
-
 Refer to the [`wrangler dev` documentation](https://developers.cloudflare.com/workers/wrangler/commands/general/#dev) to learn more about how to configure a local development session.
 
+Local development sessions create a standalone, local-only environment that mirrors the production environment Workflows runs in so you can test your Workflows _before_ you deploy to production.
+
 ## Manage Workflows locally
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+[`cf workflows` commands](https://developers.cloudflare.com/workflows/reference/cli-commands/) operate on deployed Workflows via the Cloudflare API (`--local` is not currently supported for Workflows in `cf`).
+
+While a `cf dev` session is running, use Local Explorer (`/cdn-cgi/local/explorer`) to list Workflows, trigger instances, inspect step history, send events, and pause, terminate, restart, or delete local instances. You can also trigger and query instances through your Worker's `fetch` handler.
+
+Wrangler
 
 Note
 
@@ -99,6 +136,14 @@ All commands accept `--port` to target a specific `wrangler dev` session (defaul
 
 [Local Explorer](https://developers.cloudflare.com/workers/local-development/local-explorer/) is a browser-based interface for viewing and managing your local Workflow instances during development. Instead of running CLI commands, you can open Local Explorer in your browser and interact with your Workflows directly.
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+While a `cf dev` session is running, append `/cdn-cgi/local/explorer` to the local URL that `cf dev` prints (for example, `http://localhost:5173/cdn-cgi/local/explorer` in a Vite project).
+
+Wrangler
+
 While a `wrangler dev` session is running, press `e` in your terminal to open Local Explorer, or go to `http://localhost:8787/cdn-cgi/local/explorer` in your browser.
 
 With Local Explorer you can:
@@ -116,6 +161,14 @@ Local Explorer requires Wrangler version `4.82.1` or later, or [Cloudflare Vite 
 Local Explorer also lists Workflows declared only in `exports`, with Wrangler version `4.142.0` or later, or Cloudflare Vite plugin version `1.61.0` or later.
 
 ## Known Issues
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Workflows are not supported as [remote bindings](https://developers.cloudflare.com/workers/local-development/#remote-bindings) (`dev: { remote: true }` in `cloudflare.config.ts`).
+
+Wrangler
 
 Workflows are not supported as [remote bindings](https://developers.cloudflare.com/workers/local-development/#remote-bindings) or when using `npx wrangler dev --remote`.
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/generic-oidc/
 title: Generic OIDC \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:17.852538+00:00
+fetched_at: 2026-12-09T14:29:26.192578+00:00
 ---
 
 # Generic OIDC · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # Generic OIDC
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview1\. Create an application in your identity provider2\. Add an OIDC provider to Cloudflare One3\. Test the connectionSynchronize users and groups Prerequisites 1\. Enable SCIM in Cloudflare One 2\. Configure SCIM in the IdP 3\. Verify SCIM provisioningOptional configurations Custom OIDC claimsSupported algorithms for generic OIDC tokens
 
@@ -98,7 +98,7 @@ oidc-idp.jsonjson
      * `scopes`: (Optional) Additional OAuth scopes to request from your IdP.
   2. Add the identity provider with [`cf zero-trust identity-providers create`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-create):
          
-         cf zero-trust identity-providers create --body @oidc-idp.json
+         cf zero-trust identity-providers create --body "$(cat oidc-idp.json)"
          rm oidc-idp.json
 
   3. Note the `id` in the output. To enable SCIM, refer to Synchronize users and groups.
@@ -112,7 +112,6 @@ Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
 
-  * `Individual Access Identity Provider Admin`
   * `Access: Identity Providers Write`
   * `Zero Trust Write`
   * `Access: Organizations, Identity Providers, and Groups Write`
@@ -241,7 +240,7 @@ Keep all other fields from the `get` output. You do not need to add the `client_
 
   4. Update the identity provider with [`cf zero-trust identity-providers update`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-update):
          
-         cf zero-trust identity-providers update <IDP_ID> --body @idp.json
+         cf zero-trust identity-providers update <IDP_ID> --body "$(cat idp.json)"
 
   5. In the output, copy the `scim_base_url` (**SCIM Endpoint**) and `secret` (**SCIM Secret**) values from `scim_config`. You will need to enter these values into IdP. The secret is only shown when SCIM is first turned on. To regenerate the secret later, use the dashboard.
 
@@ -310,7 +309,7 @@ To find the IdP ID, run `cf zero-trust identity-providers list`.
 
   4. Update the identity provider with [`cf zero-trust identity-providers update`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-update):
          
-         cf zero-trust identity-providers update <IDP_ID> --body @idp.json
+         cf zero-trust identity-providers update <IDP_ID> --body "$(cat idp.json)"
 
 `update` replaces the whole identity provider, so keep all other fields from the `get` output. You do not need to add the `client_secret`. Access keeps the stored value.
 

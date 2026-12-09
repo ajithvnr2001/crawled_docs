@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cf/get-started/resources/
 title: Manage resources from the command line \u00b7 Cloudflare CLI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:41.678309+00:00
+fetched_at: 2026-12-09T14:29:33.199360+00:00
 ---
 
 # Manage resources from the command line · Cloudflare CLI docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-05T10:23:41.678309+00:00
 
 # Manage resources from the command line
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you begin1\. Find a zone2\. List DNS records Paginate results3\. Preview a change4\. Create the record5\. Filter the output6\. Delete the record7\. Find other commandsNext steps
 
@@ -79,7 +79,7 @@ Not every Cloudflare API endpoint includes `total_pages` in `result_info`. Some 
 
 ## 3\. Preview a change
 
-Add `--dry-run` to see the request a command would send. A dry run prints the method, URL, and body as JSON, and exits without sending anything. It does not need credentials.
+Add `--dry-run` to see the request a command would send. A dry run prints the method, URL, and body as JSON, and exits without sending anything. It does not need credentials. When combined with `--local` on a [command that supports local resource data](https://developers.cloudflare.com/cf/projects/#local-resource-data), `--dry-run` previews the local explorer path and state directory instead of a remote API URL.
     
     
     cf dns records create --zone <ZONE_ID> --body '{"type":"A","name":"test","content":"192.0.2.1","proxied":true}' --dry-run

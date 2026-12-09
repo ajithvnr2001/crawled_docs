@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/browser-run/kitesurf/
 title: Kitesurf \u00b7 Cloudflare Browser Run docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-14T08:45:55.803685+00:00
+fetched_at: 2026-12-09T14:29:46.061849+00:00
 ---
 
 # Kitesurf · Cloudflare Browser Run docs
@@ -17,7 +17,7 @@ fetched_at: 2026-11-14T08:45:55.803685+00:00
 
 # Kitesurf
 
-Last updated Nov 13, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWhen to use Kitesurf What Kitesurf cannot do yetHow to use Kitesurf Use Kitesurf with Quick Actions Use Kitesurf with the browser binding Use Kitesurf with the CDP endpoint Use Kitesurf from an MCP client Try the Kitesurf playgroundStandards complianceHow Kitesurf compares to Chromium
 
@@ -102,7 +102,7 @@ From a Worker, pass `browser: "kitesurf"` in the options of the [browser binding
 
 The binding validates the value, so any engine name other than `kitesurf` fails with `Invalid input: expected "kitesurf"`. Leave out `browser` to use the default Chromium browser.
 
-Under `wrangler dev`, a `.quickAction()` call with `browser: "kitesurf"` throws an error, because Kitesurf is not available locally. To use Kitesurf during local development, set `"remote": true` in your browser binding configuration.
+During local development (`cf dev` or `wrangler dev`), a `.quickAction()` call with `browser: "kitesurf"` throws an error, because Kitesurf is not available locally. To use Kitesurf during local development, enable remote mode on your browser binding (`dev: { remote: true }` in `cloudflare.config.ts`, or `"remote": true` in Wrangler configuration).
 
 ### Use Kitesurf with the CDP endpoint
 
@@ -178,7 +178,7 @@ Wall time: HTML extraction | 820 ms | 472 ms | 1.7× slower than Chromium
   
 Kitesurf wins on the memory and CPU that drive your bill (by 3–7×), while Chromium wins wall time because a warm just-in-time compiler beats a cold software renderer.
 
-[PreviousStagehand](https://developers.cloudflare.com/browser-run/stagehand/)[NextLive View](https://developers.cloudflare.com/browser-run/features/live-view/)
+[PreviousStagehand](https://developers.cloudflare.com/browser-run/stagehand/)[NextCustom scripts](https://developers.cloudflare.com/browser-run/script/)
 
 Was this helpful?
 

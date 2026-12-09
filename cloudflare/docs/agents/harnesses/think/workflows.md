@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/harnesses/think/workflows/
 title: Workflows \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-21T09:24:33.328757+00:00
+fetched_at: 2026-12-09T14:29:37.371274+00:00
 ---
 
 # Workflows · Cloudflare Agents docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-21T09:24:33.328757+00:00
 
 # Workflows
 
-Last updated Nov 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAPI Behavior notesHow it runsIdempotencyTimeoutsBoundary with other primitives
 
@@ -156,11 +156,13 @@ The call reads like a blocking step, but it does not hold a long-lived Durable O
   1. `step.do("<name>:submit", ...)` creates or finds an idempotent Think submission.
   2. Think runs the submitted turn through the normal submission queue.
   3. When the submission reaches `completed`, `error`, `aborted`, or `skipped`, Think records a pending workflow notification.
-  4. Think drains the notification outbox with `sendWorkflowEvent()` and Durable Object alarms until delivery succeeds.
+  4. Think sends the notification with `sendWorkflowEvent()` at once. A failed send is retried from Durable Object alarms with backoff until it succeeds, for up to twelve hours.
   5. `step.waitForEvent("<name>:wait", ...)` resumes the Workflow.
   6. `step.prompt()` validates the structured output or throws a typed error.
 
 
+
+If a deploy or eviction interrupts the turn mid-stream, chat recovery retries or continues it with the structured output tool still available. The recovered turn produces the output, and `step.prompt()` resolves as it would have without the interruption.
 
 The machine-readable output is carried in the pending notification and Workflow event payload. Think does not store a separate `output_json` column on the submission ledger, and clears the notification payload after delivery. After delivery, the Workflow owns the durable result.
 
@@ -193,7 +195,8 @@ Set `cancelOnTimeout: false` when you intentionally want the Think submission to
 Use [`getScheduledTasks()`](https://developers.cloudflare.com/agents/harnesses/think/scheduled-tasks/) for recurring prompt submissions or deterministic scheduled handlers:
     
     
-    getScheduledTasks() {
+    // import type { ThinkScheduledTasks } from "@cloudflare/think";
+    getScheduledTasks(): ThinkScheduledTasks {
     	return {
     		dailySummary: {
     			schedule: "every day at 09:00",

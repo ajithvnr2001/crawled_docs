@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/runtime/capabilities/
 title: Capabilities \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-30T08:19:16.670589+00:00
+fetched_at: 2026-12-09T14:29:14.317516+00:00
 ---
 
 # Capabilities · Cloudflare Agents docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-30T08:19:16.670589+00:00
 
 # Capabilities
 
-Last updated Oct 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWhy capabilitiesChoose capabilitiesCompose capabilitiesAvailable capabilitiesHow capabilities runOn the Agent class
 
@@ -184,7 +184,7 @@ To write a capability of your own, refer to [Build a capability](https://develop
 
   * **Install before startup.** Call `use()` in a field initializer or in the constructor. The Lifecycle starts on the first request, alarm, or WebSocket message, and `use()` throws after that.
   * **Declare fields before the Lifecycle.** Class fields initialize in order. Declare each capability field before the `lifecycle` field that installs it.
-  * **Install each capability once.** Each capability has a stable ID, such as `"scheduler"` or `"mcp"`. The ID namespaces its jobs and events, and `use()` throws on a duplicate.
+  * **Install each capability once.** Each capability has a stable ID, such as `"scheduler"` or `"mcp"`. The ID namespaces its jobs and events, and `use()` throws on a duplicate. [`Sessions`](https://developers.cloudflare.com/agents/runtime/capabilities/sessions/), [`Streams`](https://developers.cloudflare.com/agents/runtime/capabilities/streams/), and Tasks take an optional, experimental `name` for a second instance, which gets its own ID.
   * **Startup order.** At startup, the Lifecycle runs each capability's `onStart()` in install order, with a catch-all capability last. Then it runs your own `onStart()`.
   * **Request order.** The Lifecycle offers each request to the capabilities in install order before your `onRequest()`. `WebSockets` accepts every WebSocket upgrade, so it always runs after the others. For more information, refer to [Request dispatch](https://developers.cloudflare.com/agents/runtime/lifecycle/#request-dispatch).
   * **Shared alarm.** Capabilities that run work later, such as `Scheduler`, store it as Lifecycle [jobs](https://developers.cloudflare.com/agents/runtime/lifecycle/job-queue/), so they never overwrite each other's alarm.

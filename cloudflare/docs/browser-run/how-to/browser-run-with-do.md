@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/browser-run/how-to/browser-run-with-do/
 title: Deploy a Browser Run Worker with Durable Objects \u00b7 Cloudflare Browser Run docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-12T09:30:28.504879+00:00
+fetched_at: 2026-12-09T14:29:46.730939+00:00
 ---
 
 # Deploy a Browser Run Worker with Durable Objects · Cloudflare Browser Run docs
@@ -18,9 +18,9 @@ fetched_at: 2026-11-12T09:30:28.504879+00:00
 
 # Deploy a Browser Run Worker with Durable Objects
 
-Last updated Nov 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-Overview1\. Create a Worker project2\. Install Puppeteer3\. Create a R2 bucket4\. Configure your Wrangler configuration file5\. Code6\. Test7\. DeployRelated resources
+Overview1\. Create a Worker project2\. Install Puppeteer3\. Create a R2 bucket4\. Configure your Worker5\. Code6\. Test7\. DeployRelated resources
 
 By following this guide, you will create a Worker that uses the Browser Run API along with [Durable Objects](https://developers.cloudflare.com/durable-objects/) to take screenshots from web pages and store them in [R2](https://developers.cloudflare.com/r2/).
 
@@ -41,7 +41,16 @@ For supported Node.js versions, refer to the [Wrangler system requirements](http
 
 [Cloudflare Workers](https://developers.cloudflare.com/workers/) provides a serverless execution environment that allows you to create new applications or augment existing ones without configuring or maintaining infrastructure. Your Worker application is a container to interact with a headless browser to do actions, such as taking screenshots.
 
-Create a new Worker project named `browser-worker` by running:
+Create a new Worker project named `browser-worker`:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf init browser-worker
+
+Wrangler
 
 npmyarnpnpm
     
@@ -53,6 +62,11 @@ npmyarnpnpm
     
     
     pnpm create cloudflare@latest browser-worker
+
+Change into the project directory:
+    
+    
+    cd browser-worker
 
 ## 2\. Install Puppeteer
 
@@ -74,30 +88,82 @@ npmyarnpnpmbun
 
 ## 3\. Create a R2 bucket
 
-Create two R2 buckets, one for production, and one for development.
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
 
-Note that bucket names must be lowercase and can only contain dashes.
+Cloudflare CLI
+
+With `cf`, you do not need to create an R2 bucket manually. Declare `bindings.r2()` without a `name` in the next step, and `cf deploy` provisions the bucket automatically (while `cf dev` uses local R2 storage).
+
+Wrangler
+
+Create an R2 bucket. Note that bucket names must be lowercase and can contain only letters, numbers, and dashes.
+
+npmyarnpnpm
     
     
-    wrangler r2 bucket create screenshots
-    wrangler r2 bucket create screenshots-test
-
-To check that your buckets were created, run:
+    npx wrangler r2 bucket create screenshots
     
     
-    wrangler r2 bucket list
+    yarn wrangler r2 bucket create screenshots
+    
+    
+    pnpm wrangler r2 bucket create screenshots
 
-After running the `list` command, you will see all bucket names, including the ones you have just created.
+To check that your bucket was created, run:
 
-## 4\. Configure your Wrangler configuration file
+npmyarnpnpm
+    
+    
+    npx wrangler r2 bucket list
+    
+    
+    yarn wrangler r2 bucket list
+    
+    
+    pnpm wrangler r2 bucket list
 
-Configure your `browser-worker` project's [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/) by adding a browser [binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/) and a [Node.js compatibility flag](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#nodejs-compatibility-flag). Browser bindings allow for communication between a Worker and a headless browser which allows you to do actions such as taking a screenshot, generating a PDF and more.
+After running the `list` command, you will see all bucket names, including the one you have just created.
 
-Update your Wrangler configuration file with the Browser Run API binding, the R2 bucket you created and a Durable Object:
+## 4\. Configure your Worker
+
+Configure your `browser-worker` project by adding a [browser binding](https://developers.cloudflare.com/browser-run/reference/configuration/#bindings), the R2 bucket binding, a Durable Object, and the [Node.js compatibility flag](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#nodejs-compatibility-flag).
 
 Note
 
-Your Worker configuration must include the `nodejs_compat` compatibility flag and a `compatibility_date` of 2025-09-15 or later.
+Your Worker configuration must include the `nodejs_compat` compatibility flag and a compatibility date of `2025-09-15` or later.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig, exports } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "rendering-api-demo",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-09",
+      	compatibilityFlags: ["nodejs_compat"],
+      	exports: {
+      		Browser: exports.durableObject({ storage: "sqlite" }),
+      	},
+      	env: {
+      		MYBROWSER: bindings.browser(),
+      		BUCKET: bindings.r2(),
+      		BROWSER: bindings.durableObject({
+      			worker: "rendering-api-demo",
+      			exportName: "Browser",
+      		}),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
@@ -106,7 +172,7 @@ Your Worker configuration must include the `nodejs_compat` compatibility flag an
     	"main": "src/index.js",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-11-12",
+    	"compatibility_date": "2026-12-09",
     	"compatibility_flags": ["nodejs_compat"],
     	"account_id": "<ACCOUNT_ID>",
     	// Browser Run API binding
@@ -118,7 +184,6 @@ Your Worker configuration must include the `nodejs_compat` compatibility flag an
     		{
     			"binding": "BUCKET",
     			"bucket_name": "screenshots",
-    			"preview_bucket_name": "screenshots-test",
     		},
     	],
     	// Binding to a Durable Object
@@ -147,7 +212,7 @@ Your Worker configuration must include the `nodejs_compat` compatibility flag an
     main = "src/index.js"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-11-12"
+    compatibility_date = "2026-12-09"
     compatibility_flags = [ "nodejs_compat" ]
     account_id = "<ACCOUNT_ID>"
     
@@ -157,7 +222,6 @@ Your Worker configuration must include the `nodejs_compat` compatibility flag an
     [[r2_buckets]]
     binding = "BUCKET"
     bucket_name = "screenshots"
-    preview_bucket_name = "screenshots-test"
     
     [[durable_objects.bindings]]
     name = "BROWSER"
@@ -285,7 +349,7 @@ The Durable Object keeps a browser session open for 60 seconds after last use. I
     	}
     }
 
-[ Run Worker in Playground ](https://workers.cloudflare.com/playground#LYVwNgLglgDghgJwgegGYHsHALQBM4RwDcABAEbogB2+CAngLzbPYZb6HbW5QDGU2AAwAOAJwB2ACwBWAExTZwyQC4WLNsA5wuNPgJESZ8yYskBYAFABhdFQgBTO9gAiUAM4x0bqNFvKSGngExCRUcMD2DABEUDT2AB4AdABWblGkqFBgjuGRMXFJqVGWNnaOENgAKnQw9v5wMDBgfARQtsjJcABucG68CLAQANTA6Ljg9paWUMCeSCQA3iTOIAhwZNkA8mTJ9rwQJAC+AQjowCRRvGCUuKhgiHUA7pgA1vYIaUQWM3MHAFQkXokGAgRr2BzvE5nC4AASuNzuD2QILBEIQ6QsFgSvxIuHsqDg4AOCwsAEhenQqLwAuDeAALAAUCHsAEcQPY3BAADQkRxdACUizJpN4tk5JHQOxIDF5VC6iQAQgAlTYAdQAygBRJWJADm4IVdAAcrkGVEyKdHm53lF+V9hchkCR1Y5cICSMy2RyDhB0CQIHT7MtVutsiRtrt9jyA45AY84D4SD43B6OZ4qNbhaKMwdmR5pXGEwdJclEqhaYzPezOXbMaTScyIKsqKmPF9SYcuRZDvbs+KANKazUABQA+sq1VqlaOAIIAGQAkgA1TWjhdG0daqybI3OdUFgBsgnt2MwByuvRTCst1oQvPiDhoKZWaw29gje2JZIt6Ct73bbwwBAM7NF09gLlQLrZrgKYyseZKcpgcD6vaIpihACAgPsmAMpyBD2DyfKCiS9ZuKC7y4YQDiEXKtb1gG7iJIhaz6gWeEOExvosfY7aHHWFJUjSED0kyrLVhAxEOk66r9PYsZ5ugYAgL4Gb+n6DjipQEBZuhJCPFAuABgWADaACMoiyIIPKmQAzAeB7WdIdk8nZVkkJIpmSAAuu2aE5iQgZQLqdIHDKZkiG54gHsIPLCAekg8vFbliAePl1qSjokAAqta-qBiQvCrMydi4vhgI0P6MxBr6BXMmVcABIpeJ3pymH7KsQZsCQSqyDp-lUL+zhlTKVD2I8yz4QydF+eKor4qgBamYIy0kACR6rSQ0i+X2uaUHEuBDQ4BajeNh32AywqkgAsgQdKJKc3AMgNjxnXq4KVFVU0kE6c2oKggoAr9qBdvW-KJL66oYbEupTdtukYGAzUFg9+2vR4zQQGaJAAOJXZUtrGYIaVSSQC4LTGzJJimDU-n+LUct4tgSrUVA8syXC5T4wpQAtDIAIQMW4iS07eJAAD5iyQAt0oxIvvIk2ajfs9i4JJ9YzYp9iJNcMMAAbXr+ovOJs-iQ4g0BULqoRjUmOZwFS9i69NpIYXQQrqy7MtC3Ld4ynA8aJiitRotrhJUoyguJHyiRXQAmhOGras7xy8AQ9IkAy9hq+rfaa9r6Aw5d9b6zekLG-4NjgG6A0HHh8w+7beEO4kJCaggpwIP4AAkCz2Icusg+ryfCnxJNKhy4IkIBwGgUGcCoA4d72HA6ep2AYBqXlQbG8KkfTyBUBgRBUG2DBBbwSTViBrwLxJgtDcJO4EApmQ+KYEG6As9DwLIfY3O89LWWpcED8kuo2Zs1txrjw8GKc6UQDZ0xIPcag6cCRZBVlEHkSx2IgDcP4aQK1Di1j6uKeArE-YBx9F7YWwDEgnWHL-WG6VMqVDgG8EgfRmSODcHSdAz8JQLWXunThckWzeAAF5-3rF1Bk2QDhQHPqQBRAAePSBkAza0cLqAMSihhDGzuSShP99RMXBEuKAY1fgMiWPpQydJ-C2IDMZKAXkeSBWChAfw7iQrOK8kcZ2-sizGK1rqPh6AzQhQgDAPBjpngIDeB8BW1wQC3HuMyBWZxkC2l8jNA4mRsgmgiAWXWIjuG8IgKOHuji6S+MOPEHu3iIC1N1jknaHDqQUKCWQrWpSMzlKYZdQJiZI7RwVFlKwg5KiJBBJjXWPcEbNUOMgeZ6DCl9xSDAXUA92nTVHvWTKVhri5UIGQPSgYWwUyDO4UIfpRiUzibfGqr9cS2A-hc-K3ThRDION0pJXhzrEP2U6aBk996z0BAvSEtQEAaG-oQNwLwUw1RjMsTYu9qFgsPuBSCexT6wRIBfIFzpJ4osyB8A4cA0nnBqm8ewMBUWAlniQ88RVyggUQOcTpwzqHMV-m9GeHKmH1h5hnQq7c2VUulCNcAYADG52yPnPWCCjYmw4eCC2VtKUcqdq03SlRNQbi3DuPci1BAbSWstHJ3y8qMV5SY60AqsAMles9L6QwSD6sNZqbcu51S7PSuAhALYTrdTTLAs0ZFeC8AZtkskeyBLUi1U67Oe86UzyxcfXFT4SBDBlEtVCGUnSagfK6cgwCGXNHLP-DOqagIHyPji6CKZVGDhHOOFUidpzzmXKudcm5vXGr9e7es8qtY6wuh7Euhsy6qrpECV+sZp6MqxY1O8Pda3pobSfJ8xxrRNpbsWx8PBLZIJ5mme2iQB6XQCUYyOdqengnZU6l1v43UkCWua5aghnaZVjpQAq9tZRkUpiiq0BVbBKxUlTKeabl1gXIG7Ks3pv5uDOOCGWltLqZUwCQZIuCDhyKTOeI5c9lJnFaGvMAbtHjnK3pTa5A09KvE3s83ArysNOi6gkcITQCIkF1tayOPtEhgQ+G0KgU1dYj15GAXKJER1ijzuOouU7EHl3vNGlWKtT3lgESQHuraxwJynLORcK41xep9XuQ4Qsr1DxySKhkQngEGI1gq8dutDleG-sJnVRdBPUOE-Ca0Qr6x8TC3G7sFhLBqGYBoLQOgeD8CEGIKQcgFBKBKLYR8FRXAwO8CpfwgQtCkDCBEaIERCBaHSAEdBZW8gbElMUaw2XyhVBqHUQEjRmipxUh0VDVApgWAWFEYACYqCjlGOMbIURlD5DxIUNIhwYuxfi8ERLegUuGHSyYJQzBLBAA)
+[ Run Worker in Playground ](https://workers.cloudflare.com/playground#LYVwNgLglgDghgJwgegGYHsHALQBM4RwDcABAEbogB2+CAngLzbPYZb6HbW5QDGU2AAzCA7IJEBOAIxSALBIBsALhYs2wDnC40+A4ePHS5igLAAoAMLoqEAKY3sAESgBnGOhdRo1pSXV4CYhIqOGBbBgAiKBpbAA8AOgArFwjSVCgwe1DwqJiE5IjzKxt7CGwAFToYW184GBgwPgIoa2REuAA3OBdeBFgIAGpgdFxwW3NzKGB3JBIAbxJHEAQ4MkyAeTJE214IEgBfPwR0YBII3jBKXFQwRBqAd0wAa1sEFKIzKZm9gCoSbpIMBA9VsdleRxOZwAAhcrjc7sggSCwQhUmYzHFviRcLZUHBwHs5mYAJDdOhUXh+UG8AAWAAoELYAI4gWwuCAAGhI9g6AEp5iTibxrOySOgtiQGNyqB14gAhABK6wA6gBlACiCviAHNQXK6AA5bJ0iJkY73FyvCK8j6C5DIEiq+y4f4kRkstl7CDoEgQGm2RbLVaZEibba7Ll++z-e5wLwkLwuN1s9xUS2C4VpvaMtySmNxvbixLxVDU+nu1nsm3o4nExkQZZUZNuD7E-Ycsz7W2Z0UAaXV6oACgB9RUqjUK4cAQQAMgBJABq6uHc4Nw41FnWBscqrzCkEtsxmD2F26Sbl5stCG5sTsNCTSxWa1sYZ2hJJZvQFterZeMAgU6NB0thzlQTqZrgSZSgeJLspgcC6raQoihACAgLsmB0uyBC2FyPL8kStYuMCrxYYQdh4TK1a1n6rjxHBKy6nm2F2PR3qMbYrb7DWZIUlSEC0gyzKVhABF2g6qq9LY0Y5ugYAgN4aa+j6diipQEAZihJD3FAuB+nmADaUgSAATIIXJSAAzAoCgWQArNZXLWeZJCyHIAC6rbIVmJD+lA2o0nsUpGYIAAcLkiAooVcqFCiyFycUuaFiieTWxL2iQACqlq+v6JC8MsjI2NiOH-DQvpTAG3r5YypVwH4ck4te7JobsywBmwJAKiZmk+VQX6OKVUpULY9yLDhdLUd5orCriqB5lI+gkH8+7LSQdleT22aUDEuCDXYeYjWN+22HSgrEgAsgQNLxMc3B0v19wnTqoLlJVk0kA6s2oKg-J-N9qAdrWvLxN6qqodE2qTZtWkYGATV5ndu3PW4jQQCaJAAOIXeU1oGYIqXiSQc7zVGjIJkm9Wft+zVsp41hitUVBcoyXA5V4gpQPNdIAIS0S48TU1eJAAD4iyQfM0nRQuvPEmYjbsti4GJtbTXJtjxJcUMAAYXl+wuOOsvjg4g0BUNqwSjQmWZwBStja1NxKoXQAqq07UsCzL15SnAsbxki1Qopr+IUvS-PxDy8QXQAmmOaqao7hy8AQtIkHStgq6rPbq5r6BQ+dta65e4KG74VjgC6-V7Nhsxe9b2F2-EJDqggxwIL4AAkcy2Ps2tA6rieCtxRMKmyoIkH+AFAQGcCoHY162HAqfJ2AYDKblAaG4K4eT4BUDAaB4HWJBeYwUTFj+rwTwJvNddxK4EBJmQuKYAG6BM5DgIIbYnPc5L0vFwQLyc69ZGyWzGqPNwIpToRD1jTEgtxqCpzxBkJWEQuQLBYiAFwvg7LCAONWXqop4BMR9n7L0HtBaAPiEdQc39oZpQyuUOALwSA9EZPYFwNJ0CPzFPNReqd2HSSbJ4AAXj-WsnU6SZD2FAU+pA5EAB5tK6T9Jrew2o-QKIGAMTOpJyFf11PRUEC4oCjW+HSBYOk9I0l8NYv0BkoDuS5H5AKEBfCuMCo49yBCvL6ILIYjW2oeHoBNIFCAMAcH2keAgF4bw5aXBANcW4jI5YnGQNaPxW0-CoKNGEPM2shGcO4RAYcXd7E0m8fsWIXdPEQCqdrLJWkeh5l9gEkhGsilphKQw86bT4zh0jnKTKFh+zlHiECdG2su5wyavsZAMzcnZH2EkGA2o+5sN4FNYetYMoWEuDlQgZBtL+ibGTAMrhgg+mGOTGJ19qrP2xNYN+Zy8odMFP0vYHSEkeFOoQ3ZDpIHj13tPf4c9wTVAQOoT+hAXBPCTNVKMix1jb0oSC-eIEwI7GPlBEgZ8AWOnHki9Ibw9hwBSacaqLxbAwGRf8aeRCTyFVKIBRApwyEBPDgxb+L0p5soYbWLmacCqtxZRSyUw1wBgD0dnTIucdZwINkbNhoIzYW3JWyh2TSfLlHVGuDcW4dwLUEGtRawg-GfNynRblRjLR8qwHSZ6j0PoDBILq-V6pNzblVNstKoCEBNiOl1FM0CTTEV4LwOmmSSQ7N4pSDVDrM47xpVPDFh9sX3hIAMKUi0kLpQdOqW8zpyCALpY0Usv807Jv-HvA+WKIJJmUf2Ico4lTx0nLORcy5Vzrk9Yan1rtayyo1lrM6bsi76xLsqmkAJn7RknvSjFDVrxd2ramutR97yHEtA2puha7w8HNggrmKZbbxD7udR2lquXsR5Xa1lDqnVfhdSQRapr9COwytHSg+VbbSmIuTJFFp8rWAVopCmE8U2LuAuQF2FZPSfxcCcUEUtzbnQypgEgiRsF7BkQmE8ByZ4KROM0FeYAXb3FORvcmlz+raWeOvR5uBnnoYdJ1OIoQGi4RINra9lCvbxGAm8FoVBJrayHtyMAOVCJDpFDnUdBcJ3wNLjeSNSslbHtLHwkgXdm0jjjhOac84lwrg9V6nc+wBYXoHn4oVdJw5ez0WrOVo7tb7I8J-ATWqC58YAZOhAPzLQCtrNxELMbOxmHMKoZg6hNDaB4PwIQohDAyHkAoIo1g7xlGcFAzwilfD+E0KQEIYRIhhEIJoVIOTMglZyGscUhRLCZdKBUKoNR-j1EaMnRSbQkNUAmGYOYERgBxioMOYYoxMgRCULkHE+QUj7Ci9F2LgR4u6CSwYSQqXFDMHMEAA)
     
     
     import { DurableObject } from "cloudflare:workers";
@@ -407,15 +471,55 @@ The Durable Object keeps a browser session open for 60 seconds after last use. I
 
 ## 6\. Test
 
-Run `npx wrangler dev` to test your Worker locally.
+Test your Worker locally:
 
-Use real headless browser during local development
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
 
-To interact with a real headless browser during local development, set `"remote" : true` in the Browser binding configuration. Learn more in our [remote bindings documentation](https://developers.cloudflare.com/workers/local-development/#remote-bindings).
+Cloudflare CLI
+    
+    
+    cf dev
+
+Wrangler
+
+npmyarnpnpm
+    
+    
+    npx wrangler dev
+    
+    
+    yarn wrangler dev
+    
+    
+    pnpm wrangler dev
+
+Connect to remote Browser Run during local development
+
+By default, local development runs Puppeteer, Playwright, CDP, and `.quickAction()` against local Chrome. To connect to Cloudflare's managed Browser Run service instead, set `dev: { remote: true }` on `bindings.browser()` in `cloudflare.config.ts` (or `"remote": true` on the browser binding in Wrangler configuration). For more information, refer to [remote bindings](https://developers.cloudflare.com/workers/local-development/#remote-bindings).
 
 ## 7\. Deploy
 
-Run [`npx wrangler deploy`](https://developers.cloudflare.com/workers/wrangler/commands/workers/#deploy) to deploy your Worker to the Cloudflare global network.
+Deploy your Worker to the Cloudflare global network:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf deploy
+
+Wrangler
+
+npmyarnpnpm
+    
+    
+    npx wrangler deploy
+    
+    
+    yarn wrangler deploy
+    
+    
+    pnpm wrangler deploy
 
 ## Related resources
 

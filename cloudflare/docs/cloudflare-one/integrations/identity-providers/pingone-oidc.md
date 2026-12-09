@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/pingone-oidc/
 title: PingOne \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:15.982044+00:00
+fetched_at: 2026-12-09T14:29:25.107368+00:00
 ---
 
 # PingOne · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # PingOne
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSet up PingOne as an OIDC provider 1\. Create an application in PingOne 2\. Add PingOne to Cloudflare OneExample API configuration
 
@@ -94,7 +94,7 @@ pingone-idp.jsonjson
      * `claims`: (Optional) [Custom OIDC claims](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/generic-oidc/#custom-oidc-claims) that you wish to add to your users' identity.
   2. Add the identity provider with [`cf zero-trust identity-providers create`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-create):
          
-         cf zero-trust identity-providers create --body @pingone-idp.json
+         cf zero-trust identity-providers create --body "$(cat pingone-idp.json)"
          rm pingone-idp.json
 
   3. Note the `id` in the output. To enable SCIM, refer to [Synchronize users and groups](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/generic-oidc/#synchronize-users-and-groups).

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/browser-run/features/outbound-workers/
 title: Outbound Workers \u00b7 Cloudflare Browser Run docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-11T09:01:01.590320+00:00
+fetched_at: 2026-12-09T14:29:46.793885+00:00
 ---
 
 # Outbound Workers · Cloudflare Browser Run docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-11T09:01:01.590320+00:00
 
 # Outbound Workers
 
-Last updated Nov 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewConfigure the bindingsRoute requests by hostnameConstraintsNext steps
 
@@ -29,6 +29,32 @@ This feature is useful when the browser should request a hostname that has no pu
 ## Configure the bindings
 
 Declare a Browser Run binding and a service binding for the outbound Worker:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    worker: {
+    	name: "browser-runner",
+    	entrypoint,
+    	// Set this to today's date
+    	compatibilityDate: "2026-12-09",
+    	compatibilityFlags: ["nodejs_compat"],
+    	env: {
+    		BROWSER: bindings.browser(),
+    		OUTBOUND: bindings.worker({ worker: "outbound-worker" }),
+    	},
+    },
+    });
+
+Wrangler
     
     
     {
@@ -37,7 +63,7 @@ Declare a Browser Run binding and a service binding for the outbound Worker:
       "main": "src/index.ts",
       "upload_source_maps": true,
       // Set this to today's date
-      "compatibility_date": "2026-11-10",
+      "compatibility_date": "2026-12-09",
       "compatibility_flags": [
         "nodejs_compat"
       ],
@@ -57,7 +83,7 @@ Declare a Browser Run binding and a service binding for the outbound Worker:
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-11-10"
+    compatibility_date = "2026-12-09"
     compatibility_flags = ["nodejs_compat"]
     
     [browser]
@@ -100,7 +126,7 @@ src/index.jsjs
     		};
     
     		const onMessage = (event) => {
-    			const message = JSON.parse(event.data);
+    			const message = JSON.parse(String(event.data));
     			if (message.id !== id) return;
     
     			cleanup();
@@ -156,7 +182,7 @@ src/index.tsts
     
     
     interface Env {
-    	BROWSER: Fetcher;
+    	BROWSER: BrowserRun;
     	OUTBOUND: Fetcher;
     }
     
@@ -191,8 +217,8 @@ src/index.tsts
     			reject(new Error("CDP connection closed before the command completed"));
     		};
     
-    		const onMessage = (event: MessageEvent<string>) => {
-    			const message = JSON.parse(event.data) as CdpResponse;
+    		const onMessage = (event: MessageEvent) => {
+    			const message = JSON.parse(String(event.data)) as CdpResponse;
     			if (message.id !== id) return;
     
     			cleanup();

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/harnesses/think/configuration/
 title: Configuration \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-24T12:11:01.702810+00:00
+fetched_at: 2026-12-09T14:29:38.212381+00:00
 ---
 
 # Configuration · Cloudflare Agents docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-24T12:11:01.702810+00:00
 
 # Configuration
 
-Last updated Nov 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewConfiguration overridesDynamic configurationMemory and contextPackage exportsDependencies
 
@@ -32,7 +32,9 @@ Think is configured by overriding methods and properties on your `Think` subclas
 
 Method / Property | Default | Description  
 ---|---|---  
-`getModel()` | throws | Return the `LanguageModel` to use  
+`getModel()` | throws | Return a model id string or a `LanguageModel`. A Workers AI id such as `@cf/...` runs on Workers AI. A `"provider/model"` slug routes through AI Gateway. Both resolve through the bundled `workers-ai-provider` and the binding from `getAIBinding()`  
+`getGateway(model)` | `undefined` | AI Gateway options (`id`, `metadata`, cache settings) for a string model. Called each time Think resolves a string model. Must return synchronously  
+`getAIBinding()` | `this.env.AI` | Workers AI binding used to resolve string models from `getModel()`  
 `getSystemPrompt()` | `"You are a helpful assistant."` | Instructions at the top of the system prompt, above context blocks. The default is used only with no context blocks  
 `getTools()` | `{}` | AI SDK `ToolSet` for the agentic loop  
 `getScheduledTasks()` | `{}` | Code-declared recurring prompts or handlers — refer to [Scheduled tasks](https://developers.cloudflare.com/agents/harnesses/think/scheduled-tasks/)  
@@ -41,6 +43,7 @@ Method / Property | Default | Description
 `getMessengers()` | `{}` | Messenger ingress and delivery declarations — refer to [Messengers](https://developers.cloudflare.com/agents/harnesses/think/messengers/)  
 `getActions()` | `{}` | Server actions with idempotency, approvals, and authorization — refer to [Actions](https://developers.cloudflare.com/agents/harnesses/think/actions/)  
 `configureChannels()` | `{}` | Per-channel policy beyond the implicit `web` channel — refer to [Channels](https://developers.cloudflare.com/agents/harnesses/think/channels/)  
+`messengerConcurrency` | Burst, 600 ms | Chat SDK concurrency strategy for every messenger on the agent. Set it as a class field. Refer to [Messengers](https://developers.cloudflare.com/agents/harnesses/think/messengers/#change-the-concurrency-strategy)  
 `maxSteps` | `10` | Max tool-call rounds per turn  
 `sendReasoning` | `true` | Send reasoning chunks to chat clients  
 `configureSession()` | identity | Configure compaction and search on the conversation — refer to [Sessions](https://developers.cloudflare.com/agents/harnesses/think/sessions/)  
@@ -56,7 +59,7 @@ Method / Property | Default | Description
 `waitForMcpConnections` | `false` | Wait for MCP servers before inference  
 `chatRecovery` | Always on | Durable recovery configuration. Refer to [Durable recovery](https://developers.cloudflare.com/agents/harnesses/think/recovery/) for all options and defaults  
 `chatStreamStallTimeoutMs` | `0` (off) | Opt-in inactivity watchdog: abort a turn whose model stream produces no chunk for this long (measures the gap between chunks, including tool execution). A stall routes into bounded recovery  
-`contextOverflow` | `undefined` | Opt-in mid-turn context-overflow handling with `reactive`, `maxRetries`, and `proactive` options. Requires `classifyChatError` plus a session compaction function — refer to [Context-window overflow recovery](https://developers.cloudflare.com/agents/harnesses/think/recovery/#context-window-overflow-recovery)  
+`contextOverflow` | `undefined` | Opt-in mid-turn context-overflow handling with `reactive`, `maxRetries`, and `proactive` options. Needs a session compaction function set in `configureSession()` — refer to [Context-window overflow recovery](https://developers.cloudflare.com/agents/harnesses/think/recovery/#context-window-overflow-recovery)  
   
 For `chatRecovery` and `chatStreamStallTimeoutMs` behavior, refer to [Durable recovery](https://developers.cloudflare.com/agents/harnesses/think/recovery/).
 

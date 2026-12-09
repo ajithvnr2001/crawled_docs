@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/cloud-and-saas/
 title: Cloud and SaaS integrations \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:24.610734+00:00
+fetched_at: 2026-12-09T14:29:29.392103+00:00
 ---
 
 # Cloud and SaaS integrations · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-08T12:58:24.610734+00:00
 
 # Cloud and SaaS integrations
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCreate an integration
 
@@ -125,7 +125,7 @@ credentials.jsonjson
            --application GOOGLE_CLOUD_PLATFORM \
            --auth-method google_cloud_platform_service_account \
            --use-cases casb \
-           --credentials @credentials.json
+           --credentials "$(cat credentials.json)"
          rm credentials.json
 
      * `--application`: The application, in uppercase, for example `GOOGLE_CLOUD_PLATFORM`.

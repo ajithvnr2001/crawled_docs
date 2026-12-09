@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/harnesses/think/programmatic-submissions/
 title: Programmatic submissions \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:04:13.340414+00:00
+fetched_at: 2026-12-09T14:29:37.911880+00:00
 ---
 
 # Programmatic submissions · Cloudflare Agents docs
@@ -22,9 +22,9 @@ fetched_at: 2026-10-08T07:04:13.340414+00:00
 
 # Programmatic submissions
 
-Last updated Jun 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/agents/harnesses/think/programmatic-submissions/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewsubmitMessagesSubmission statusesIdempotent retriesInspect, list, cancel, and deleteSession behaviorCompared with Workflows
+OverviewsubmitMessagesSubmission statusesIdempotent retriesInspect, list, cancel, and deleteWait for a submissionSession behaviorCompared with Workflows
 
 Durably accept a Think turn and return before inference runs. Use `submitMessages()` for webhook handlers, RPC callers, and parent Workers that need a fast acknowledgement, safe retry, and later status inspection.
 
@@ -88,7 +88,7 @@ Status | Meaning
 `running` | Claimed by the agent and executing  
 `completed` | The Think turn completed successfully  
 `aborted` | The submission was cancelled  
-`skipped` | Turn state was reset before the submission ran  
+`skipped` | Turn state was reset before it finished  
 `error` | Execution failed or recovery was unsafe  
   
 ## Idempotent retries
@@ -153,7 +153,57 @@ Use the submission APIs to inspect active work, cancel a durable submission, and
     	completedBefore: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000),
     });
 
+Once the turn persists its assistant message, the inspection carries that message's ID as `messageId`, so a caller that admitted the turn by submission ID can find the exact message it wrote, even if later turns have added messages since.
+
 Use `cancelSubmission(submissionId)` for durable cancellation across Worker and Durable Object RPC boundaries. Use `AbortSignal` with `saveMessages()` or `continueLastTurn()` only when the caller creates the signal inside the Durable Object that runs the turn.
+
+`cancelSubmission()` reports what it did, so a caller does not need a separate inspection to find out:
+
+`outcome` | Meaning  
+---|---  
+`cancelled` | The submission is now `aborted`. `previousStatus` is `pending` when it was removed before its turn started, or `running` when its turn had been claimed and was signaled to abort. `messagesApplied` says whether any of its messages reached the conversation. `submission` holds the new state.  
+`already_terminal` | The submission had already finished. `submission` holds its final state, unchanged.  
+`not_found` | No submission has this ID.  
+  
+A `running` cancellation stops the turn, but work a tool had already started, such as an external request, may still finish.
+
+## Wait for a submission
+
+`waitForSubmission(submissionId)` resolves once the submission reaches `completed`, `aborted`, `skipped`, or `error`, after `onSubmissionStatus` has run for it. It returns immediately for a submission that has already finished and returns `null` for an unknown ID. An `error` status resolves rather than rejects, so read `status` and `error` from the result.
+
+From a method on the agent:
+    
+    
+    const { submissionId } = await this.submitMessages([message], {
+    	idempotencyKey: `report:${reportId}`,
+    });
+    const settled = await this.waitForSubmission(submissionId, {
+    	timeoutMs: 60_000,
+    });
+    if (!settled) {
+    	throw new Error("Submission not found");
+    }
+    if (settled.status === "pending" || settled.status === "running") {
+    	throw new Error("Submission still running");
+    }
+    
+    
+    const { submissionId } = await this.submitMessages([message], {
+    	idempotencyKey: `report:${reportId}`,
+    });
+    const settled = await this.waitForSubmission(submissionId, {
+    	timeoutMs: 60_000,
+    });
+    if (!settled) {
+    	throw new Error("Submission not found");
+    }
+    if (settled.status === "pending" || settled.status === "running") {
+    	throw new Error("Submission still running");
+    }
+
+With `timeoutMs`, the call returns the submission as it is when the time runs out, still `pending` or `running`, or `null` if it was deleted. The wait is held in the agent's memory, so it rejects if the agent restarts. The submission itself is durable, so call `waitForSubmission()` again to keep waiting.
+
+Do not call `waitForSubmission()` from `onSubmissionStatus`. The submission settles only after that hook returns, so the call throws. It also throws when called from inside one of this agent's running turns, such as a tool's `execute`, for a submission that has not finished, because that submission runs only after the turn ends.
 
 ## Session behavior
 
@@ -161,7 +211,11 @@ Think stores accepted submissions in a submission ledger first. It appends submi
 
 If you cancel a submission before its messages have been applied, including one that has been claimed but is still waiting for its turn, those messages are not persisted to the conversation.
 
-If the chat is cleared or turn state is reset before a pending submission runs, the submission is marked `skipped`.
+If the chat is cleared or turn state is reset, every submission that has not finished is marked `skipped`.
+
+If the isolate resets while one submission runs and others are pending, the running one's turn is recovered first. The pending submissions run after that recovery settles, in order, each with its own reply, and a submission accepted after the reset runs after them.
+
+A restart that cuts off `onSubmissionStatus` for a finished submission runs it again for that status, so write the hook so that a repeat is harmless. The workflow event of a workflow submission is sent once either way.
 
 ## Compared with Workflows
 

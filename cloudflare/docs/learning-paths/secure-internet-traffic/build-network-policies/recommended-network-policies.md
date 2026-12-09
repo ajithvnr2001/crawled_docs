@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/learning-paths/secure-internet-traffic/build-network-policies/recommended-network-policies/
 title: Recommended network policies \u00b7 Cloudflare Learning Paths
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:05.739001+00:00
+fetched_at: 2026-12-09T14:29:33.730576+00:00
 ---
 
 # Recommended network policies · Cloudflare Learning Paths
@@ -22,7 +22,7 @@ Secure Internet Traffic
 
 # Recommended network policies
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewQuarantined-Users-NET-Restricted-AccessPosture-Fail-NET-Restricted-AccessFinanceUsers-NET-HTTPS-FinanceServers (example)All-NET-Internet-BlocklistAll-NET-SSH-Internet-AllowlistAll-NET-NO-HTTP-HTTPS-Internet-DenyAll-NET-InternalNetwork-ImplicitDenyAll-NET-ApplicationAccess-Allow
 
@@ -92,7 +92,7 @@ Selector | Operator | Value | Logic | Action
 Destination IP | not in list | _Posture-Fail-IPAllowlist_ | Or | Block  
 SNI | not in list | _Posture-Fail-HostAllowlist_ | Or |   
 SNI Domain | not in list | _Posture-Fail-DomainAllowlist_ | And |   
-Passed Device Posture Checks | not in | _Windows 10 or higher (OS version)_ |  |   
+Passed Device Posture Checks | not in | _Disk encryption_ |  |   
   
 Required API token permissions
 
@@ -132,7 +132,7 @@ Create a Zero Trust Gateway rulebash
       device_posture = "not(any(device_posture.checks.passed[*] in {\"${cloudflare_device_posture_rule.baseline_check.id}\"}))"
     }
 
-You can add a number of Cloudflare One Client device posture checks as needed, such as [Disk encryption](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/disk-encryption/) and [Domain joined](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/domain-joined/). For more information on device posture checks, refer to [Enforce device posture](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/).
+To match an OS or OS version directly, use [device attribute selectors](https://developers.cloudflare.com/cloudflare-one/traffic-controls/device-attributes/). You can add Cloudflare One Client device posture checks for health requirements, such as [Disk encryption](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/disk-encryption/) and [Domain joined](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/domain-joined/). For more information on device posture checks, refer to [Enforce device posture](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/).
 
 ## FinanceUsers-NET-HTTPS-FinanceServers (example)
 
@@ -377,12 +377,12 @@ Create a Zero Trust Gateway rulebash
 
 Only allow network traffic from known and approved devices.
 
-In the following example, you can use a list of [device serial numbers](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/corp-device/) to ensure users can only access an application if they connect with the Cloudflare One Client from a company device:
+Use the [Device Serial Number selector](https://developers.cloudflare.com/cloudflare-one/traffic-controls/device-attributes/) with a reusable serial number list. This example blocks access to an application when the serial number is outside the list, including when no serial number is available:
 
 Selector | Operator | Value | Logic | Action  
 ---|---|---|---|---  
 SNI Domain | is | `internalapp.com` | And | Block  
-Passed Device Posture Checks | not in | _Device serial numbers_ |  |   
+Device Serial Number | not in list | _Device serial numbers_ |  |   
   
 Create the policy with [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create):
     
@@ -394,7 +394,7 @@ Create the policy with [`cf zero-trust gateway rules create`](https://developers
       --action block \
       --filters l4 \
       --traffic 'any(net.sni.domains[*] == "internalapp.com")' \
-      --device-posture 'not(any(device_posture.checks.passed[*] in {"<DEVICE_SERIAL_NUMBERS_LIST_UUID>"}))'
+      --identity 'not(device.serial_number in $<DEVICE_SERIAL_NUMBERS_LIST_UUID>)'
 
 Required API token permissions
 
@@ -418,10 +418,10 @@ Create a Zero Trust Gateway rulebash
     				"l4"
     		],
     		"traffic": "any(net.sni.domains[*] == \"internalapp.com\")",
-    		"device_posture": "not(any(device_posture.checks.passed[*] in {\"<DEVICE_SERIAL_NUMBERS_LIST_UUID>\"}))"
+    		"identity": "not(device.serial_number in $<DEVICE_SERIAL_NUMBERS_LIST_UUID>)"
     	}'
 
-To get the UUIDs of your device posture checks, use the [List device posture rules](https://developers.cloudflare.com/api/resources/zero_trust/subresources/devices/subresources/posture/methods/list/) endpoint.
+To get the list UUID, use the [List Gateway lists](https://developers.cloudflare.com/api/resources/zero_trust/subresources/gateway/subresources/lists/methods/list/) endpoint.
     
     
     resource "cloudflare_zero_trust_gateway_policy" "all_net_applicationaccess_allow" {
@@ -433,7 +433,7 @@ To get the UUIDs of your device posture checks, use the [List device posture rul
       action      = "block"
       filters     = ["l4"]
       traffic     = "any(net.sni.domains[*] == \"internalapp.com\")"
-    	posture			=	"not(any(device_posture.checks.passed[*] in {\"${"$"}${cloudflare_zero_trust_list.allowed_devices_sn_list.id}\"}))"
+      identity    = format("not(device.serial_number in $%s)", cloudflare_zero_trust_list.allowed_devices_sn_list.id)
     }
 
 [PreviousCreate your first network policy](https://developers.cloudflare.com/learning-paths/secure-internet-traffic/build-network-policies/create-policy/)[NextOverview](https://developers.cloudflare.com/learning-paths/secure-internet-traffic/build-http-policies/)

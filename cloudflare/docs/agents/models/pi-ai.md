@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/models/pi-ai/
 title: Pi AI \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-27T10:39:58.942379+00:00
+fetched_at: 2026-12-09T14:29:38.416138+00:00
 ---
 
 # Pi AI · Cloudflare Agents docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-27T10:39:58.942379+00:00
 
 # Pi AI
 
-Last updated Nov 26, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewInstallCall a modelName a modelUse it with the Pi harnessCache, tag, and time out requestsFall back to another modelRead gateway metadataResume a dropped streamHow requests are routedGenerate imagesRelated resources
 
@@ -26,7 +26,7 @@ OverviewInstallCall a modelName a modelUse it with the Pi harnessCache, tag, and
 
 ## Install
 
-The provider needs `@earendil-works/pi-ai@~1.6.1`, an optional peer dependency of `agents`:
+The provider needs `@earendil-works/pi-ai@~1.8.0`, an optional peer dependency of `agents`:
 
 npmyarnpnpmbun
     
@@ -247,7 +247,7 @@ Every assistant message has a `cloudflare` diagnostic with the gateway details f
     // { model, gateway, provider?, specifier?, logId?, eventId?, cacheStatus?,
     //   step?, traceId?, runId? }
 
-A failed request ends the stream with an `error` event. Its message has a `cloudflare-error` diagnostic with `status`, `code`, and `logId`. `onResponse` receives the status and headers of every response, including a vendor's error response and the gateway's own failure, so you can read headers such as `retry-after` from a failed request.
+A failed request ends the stream with an `error` event. Its message has a `cloudflare-error` diagnostic with `status`, `code`, and `logId`. `onResponse` receives the status and headers of every response, including a vendor's error response and the gateway's own failure, so you can read headers such as `retry-after` from a failed request. It reports each request the provider sends once. The reconnects of a resumed stream continue that request and are not reported again.
 
 The gateway's own failures, such as a missing gateway or an unpaid account, become a `CloudflareAIError`. Errors from the vendor come back as the vendor sent them.
 
@@ -296,7 +296,9 @@ Image generation uses Workers AI models:
 
 The FLUX.2 models, `@cf/black-forest-labs/flux-2-klein-9b`, `flux-2-klein-4b`, and `flux-2-dev`, take `width`, `height`, `seed`, and `guidance`, and `steps` on `flux-2-dev` only. They also take up to four image input parts as reference images. They take multipart form data, which goes straight to Workers AI, so the gateway options do not apply to them.
 
-Other image models in the catalog take all of the options.
+Workers AI image models are sized in pixels, with `width` and `height`. Pi AI's own `aspectRatio` and `size` options (such as `"16:9"` and `"2K"`) have no Workers AI equivalent, so they are dropped and listed in the same `cloudflare-compat` diagnostic.
+
+Other image models in the catalog take all of those Workers AI options (`width`, `height`, `seed`, `guidance`, `negativePrompt`, and `steps`).
 
 ## Related resources
 

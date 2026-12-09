@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/harnesses/think/recovery/
 title: Durable recovery \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-24T12:11:01.562644+00:00
+fetched_at: 2026-12-09T14:29:37.633492+00:00
 ---
 
 # Durable recovery · Cloudflare Agents docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-24T12:11:01.562644+00:00
 
 # Durable recovery
 
-Last updated Nov 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBounded recoveryonChatRecovery ChatRecoveryContext ChatRecoveryOptions Recovery budgets and limitsRepairing interrupted tool callsContext-window overflow recoveryStability detection hasPendingInteraction waitUntilStable
 
@@ -141,7 +141,7 @@ With `persist: true`, the partial message is saved. With `continue: true`, Think
 For pre-stream interruptions, where `ctx.streamId === ""` and `ctx.partialText === ""` but the latest persisted message is still the unanswered user message, Think retries that turn automatically unless `continue` is `false`.
     
     
-    onChatRecovery(ctx: ChatRecoveryContext): ChatRecoveryOptions {
+    async onChatRecovery(ctx: ChatRecoveryContext): Promise<ChatRecoveryOptions> {
     	if (!ctx.streamId && !ctx.partialText) {
     		console.log("Recovering a pre-stream interruption");
     	}

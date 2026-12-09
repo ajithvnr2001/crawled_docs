@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/os-version/
 title: OS version \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:21.607995+00:00
+fetched_at: 2026-12-09T14:29:35.664294+00:00
 ---
 
 # OS version · Cloudflare One docs
@@ -22,11 +22,13 @@ Reusable components[Posture checks](https://developers.cloudflare.com/cloudflare
 
 # OS version
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesEnable the OS version checkDetermine the OS version macOS Windows Linux ChromeOS
 
 The OS Version device posture attribute checks whether the version of a device's operating system matches, is greater than or lesser than the configured value.
+
+For Gateway policies, use [Device OS with nested version conditions](https://developers.cloudflare.com/cloudflare-one/traffic-controls/device-attributes/#operating-systems-and-versions) to match the OS and version directly. A posture check remains useful for Access policies or additional OS-specific checks, such as Linux distribution and Windows Update Build Revision.
 
 ## Prerequisites
 

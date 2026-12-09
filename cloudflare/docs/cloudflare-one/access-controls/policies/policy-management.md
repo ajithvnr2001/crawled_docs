@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/access-controls/policies/policy-management/
 title: Manage Access policies \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T11:11:04.352543+00:00
+fetched_at: 2026-12-09T14:29:31.666270+00:00
 ---
 
 # Manage Access policies · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-07T11:11:04.352543+00:00
 
 # Manage Access policies
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCreate a policyEdit a policyDelete a policyTest your policies Test a single policy Test all policies in an applicationLegacy policies Migrate to reusable policies Convert a legacy policy
 
@@ -59,7 +59,7 @@ Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-sta
            --require '[{"geo":{"country_code":"US"}}]'
 
      * `--decision`: The [action](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/#actions) for the policy: `allow`, `deny` (**Block**), `bypass`, or `non_identity` (**Service Auth**).
-     * `--include`, `--exclude`, `--require`: The policy [rules](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/#rule-types), each as a JSON array of [selectors](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/#selectors). To read rules from a file, pass `@path/to/rules.json`. To find the JSON for a selector, build a rule in the dashboard and run `cf zero-trust access policies get <POLICY_ID>`.
+     * `--include`, `--exclude`, `--require`: The policy [rules](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/#rule-types), each as a JSON array of [selectors](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/#selectors). If your rules are in `rules.json`, pass `"$(cat rules.json)"` as the flag value. To find the JSON for a selector, build a rule in the dashboard and run `cf zero-trust access policies get <POLICY_ID>`.
      * `--session-duration`: The [policy session duration](https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/session-management/#policy-session-duration), for example `30m` or `24h`.
      * (Optional) Additional settings: `--isolation-required` ([Isolate application](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/isolate-application/)), `--purpose-justification-required` and `--purpose-justification-prompt` ([Purpose justification](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/require-purpose-justification/)), `--approval-required` and `--approval-groups` ([Temporary authentication](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/temporary-auth/)), and the `--mfa-config-*` options ([Independent MFA](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/mfa-requirements/#independent-mfa)).
   2. Note the `id` in the output. To add the policy to an application, include the ID in the application's `policies` array, for example `"policies": [{ "id": "<POLICY_ID>", "precedence": 1 }]`, and run `cf zero-trust access applications update`.
@@ -240,7 +240,6 @@ Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
 
-  * `Individual Access Policy Admin`
   * `Access: Policies Write`
   * `Zero Trust Write`
   * `Access: Apps and Policies Write`

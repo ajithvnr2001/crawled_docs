@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/speed/observatory/rum-beacon/
 title: RUM beacon for Web Analytics \u00b7 Cloudflare Speed docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-20T09:50:42.332753+00:00
+fetched_at: 2026-12-09T14:29:12.974776+00:00
 ---
 
 # RUM beacon for Web Analytics · Cloudflare Speed docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-20T09:50:42.332753+00:00
 
 # RUM beacon for Web Analytics
 
-Last updated Nov 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewData collectionData processingPrivacy informationRUM excluding EEA/GB/CH
 
@@ -32,6 +32,8 @@ The RUM beacon script can be enabled into a webpage in two ways:
 
 
 
+
+You can use [Zaraz](https://developers.cloudflare.com/zaraz/) to load the beacon by adding RUM from the tool catalog. To wait for visitor consent before loading the beacon, configure Zaraz consent management. Refer to [Set up RUM with Zaraz](https://developers.cloudflare.com/web-analytics/get-started/#set-up-rum-with-zaraz).
 
 ## Data collection
 

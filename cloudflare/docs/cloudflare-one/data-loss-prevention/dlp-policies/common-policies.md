@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-policies/common-policies/
 title: Common DLP policies \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:30.735567+00:00
+fetched_at: 2026-12-09T14:29:36.094738+00:00
 ---
 
 # Common DLP policies · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-05T10:23:30.735567+00:00
 
 # Common policies
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewLog uploads/downloadsBlock file typesBlock uploads/downloads for specific usersExclude Android applicationsExclude specific sites
 
@@ -52,6 +52,17 @@ Selector | Operator | Value | Logic | Action
 Upload File Types | in | _Microsoft Office Word Document (docx)_ | And | Block  
 Download File Types | in | _PDF (pdf)_ |  |   
   
+Create the policy with [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create):
+    
+    
+    cf zero-trust gateway rules create \
+      --name "Block file types" \
+      --description "Block the upload or download of files based on their type" \
+      --enabled true \
+      --action block \
+      --filters http \
+      --traffic 'any(http.upload.file.types[*] in {"docx"}) and any(http.download.file.types[*] in {"pdf"})'
+
 Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
@@ -99,19 +110,14 @@ Use `cf zero-trust gateway rules create` to create a Gateway rule. Verify the DL
 
 Many Android applications (such as Google Drive) use [certificate pinning](https://developers.cloudflare.com/ssl/reference/certificate-pinning/), which is incompatible with Gateway TLS decryption. These applications verify they are connecting directly to their own servers and will reject Gateway's inspection certificate. If needed, you can create a [Do Not Inspect policy](https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/#do-not-inspect) so that the app can continue to function on Android:
 
-  1. Set up an [OS version device posture check](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/os-version/) that checks for the Android operating system.
-
-  2. Create the following HTTP policy in Gateway:
+Create the following HTTP policy using [Device OS](https://developers.cloudflare.com/cloudflare-one/traffic-controls/device-attributes/) directly. No OS posture check is required:
 
 Selector | Operator | Value | Logic | Action  
 ---|---|---|---|---  
 Application | in | _Google Drive_ | And | Do Not Inspect  
-Passed Device Posture Checks | in | _OS Version Android_ |  |   
+Device OS | is | _Android_ |  |   
   
-
-
-
-Use `cf zero-trust gateway rules create` to manage Gateway rules. The DLP CLI command reference does not verify the expression syntax for this Do Not Inspect policy; confirm the posture-check and application selector expressions in a test account before applying the rule.
+Use `cf zero-trust gateway rules create` to manage Gateway rules. The DLP CLI command reference does not verify the expression syntax for this Do Not Inspect policy; use `device.os.type == "android"` in `identity` and confirm the application selector expression before applying the rule.
 
 Android users can now use the app, but the app traffic will bypass Gateway inspection entirely — including DLP scanning, HTTP logging, and antivirus scanning.
 

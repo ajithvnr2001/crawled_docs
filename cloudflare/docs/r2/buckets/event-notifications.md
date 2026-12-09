@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/r2/buckets/event-notifications/
 title: Event notifications \u00b7 Cloudflare R2 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:03.918859+00:00
+fetched_at: 2026-12-09T14:29:20.200985+00:00
 ---
 
 # Event notifications · Cloudflare R2 docs
@@ -71,7 +71,7 @@ Cloudflare CLI
 
 
 
-To filter by `prefix` or `suffix`, include those fields in each rule object (or pass a JSON file with `--rules @rules.json`):
+To filter by `prefix` or `suffix`, include those fields in each rule object (or pass the contents of a JSON file with `--rules "$(cat rules.json)"`):
     
     
     # Filter using prefix

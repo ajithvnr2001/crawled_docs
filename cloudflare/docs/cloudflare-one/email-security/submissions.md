@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/email-security/submissions/
 title: Submissions \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:11.523615+00:00
+fetched_at: 2026-12-09T14:29:29.707212+00:00
 ---
 
 # Submissions · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-08T12:58:11.523615+00:00
 
 # Submissions
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSubmit messages for reviewUpload EML filesView submissions
 
@@ -66,7 +66,7 @@ Set `expected_disposition` to the **New disposition** : `MALICIOUS`, `SUSPICIOUS
          
          cf email-security submissions create \
            --type reclassification \
-           --messages @submissions.json
+           --messages "$(cat submissions.json)"
 
 
 

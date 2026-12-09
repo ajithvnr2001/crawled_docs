@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/images/pricing/
 title: Pricing \u00b7 Cloudflare Images docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-20T06:57:47.881551+00:00
+fetched_at: 2026-12-09T14:29:44.766248+00:00
 ---
 
 # Pricing · Cloudflare Images docs
@@ -17,7 +17,7 @@ fetched_at: 2026-10-20T06:57:47.881551+00:00
 
 # Pricing
 
-Last updated Oct 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewImages FreeImages PaidMetrics Images Transformed Images Stored Images Delivered
 
@@ -88,15 +88,17 @@ Transformations | 10,000 unique transformations 1 | 5,000 | 5,000 | $2.50 2
 
 If you use [R2](https://developers.cloudflare.com/r2/) for storage then your estimated monthly costs will be the sum of your monthly Images costs and monthly [R2 costs](https://developers.cloudflare.com/r2/pricing/#storage-usage).
 
+[R2 Standard storage pricing is increasing](https://developers.cloudflare.com/changelog/post/2026-12-08-r2-pricing-update/) to $0.0185 / GB-month on January 1, 2027, and this example uses the new rate. Existing pay-as-you-go subscriptions move to the new rate on March 15, 2027.
+
 For example, if you upload 5,000 images to R2 with an average size of 5 MB, and serve 2,000 of those images in five different sizes, then your estimated cost for the month would be:
 
 | Usage | Included | Billable quantity | Price  
 ---|---|---|---|---  
-Storage | 25 GB 3 | 10 GB | 15 GB | $0.22 4  
+Storage | 25 GB 3 | 10 GB | 15 GB | $0.28 4  
 Class A operations | 5,000 writes 5 | 1 million | 0 | $0.00 6  
 Class B operations | 10,000 reads 7 | 10 million | 0 | $0.00 8  
 Transformations | 10,000 unique transformations 9 | 5,000 | 5,000 | $2.50 10  
-**Total** |  |  |  | **$2.72**  
+**Total** |  |  |  | **$2.78**  
   
 ### Images Stored
 
@@ -124,7 +126,7 @@ A retail website has a product page that uses Images to serve 10 images. If the 
 
   3. 5,000 objects × 5 MB per object ↩
 
-  4. 15 GB × $0.015 / GB-month ↩
+  4. 15 GB × $0.0185 / GB-month ↩
 
   5. 5,000 objects × 1 write per object ↩
 

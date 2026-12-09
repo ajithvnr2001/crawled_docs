@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/sdk/tutorials/persistent-storage/
 title: Data persistence with R2 (Sandbox SDK 0.x) \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:49.187284+00:00
+fetched_at: 2026-12-09T14:29:17.312148+00:00
 ---
 
 # Data persistence with R2 (Sandbox SDK 0.x) · Cloudflare Sandboxes docs
@@ -94,7 +94,7 @@ Cloudflare CLI
 
 The template uses Wrangler by default. Install `cf` as a dev dependency so `cloudflare.config.ts` can import `cf/config`:
 
-npmyarnpnpmbun
+npmyarnpnpm
     
     
     npm i -D cf
@@ -104,9 +104,6 @@ npmyarnpnpmbun
     
     
     pnpm add -D cf
-    
-    
-    bun add -d cf
 
 Then replace `wrangler.jsonc` with `cloudflare.config.ts`:
 
@@ -136,7 +133,7 @@ cloudflare.config.tsts
       	name: "data-pipeline",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-08",
+      	compatibilityDate: "2026-12-09",
       	compatibilityFlags: ["nodejs_compat"],
       	observability: { enabled: true },
       	exports: {
@@ -164,7 +161,7 @@ Wrangler
     {
     	"name": "data-pipeline",
     	// Set this to today's date
-    	"compatibility_date": "2026-12-08",
+    	"compatibility_date": "2026-12-09",
     	"durable_objects": {
     		"bindings": [{ "name": "Sandbox", "class_name": "Sandbox" }],
     	},
@@ -179,7 +176,7 @@ Wrangler
     
     name = "data-pipeline"
     # Set this to today's date
-    compatibility_date = "2026-12-08"
+    compatibility_date = "2026-12-09"
     
     [[durable_objects.bindings]]
     name = "Sandbox"

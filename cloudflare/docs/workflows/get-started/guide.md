@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workflows/get-started/guide/
 title: Build your first Workflow \u00b7 Cloudflare Workflows docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:25.086057+00:00
+fetched_at: 2026-12-09T14:29:43.682116+00:00
 ---
 
 # Build your first Workflow · Cloudflare Workflows docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-13T08:48:25.086057+00:00
 
 # Build your first Workflow
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewQuick startPrerequisites1\. Create a new Worker project2\. Write your Workflow3\. Configure your Workflow4\. Write your API5\. Develop locally6\. Deploy your WorkflowLearn more
 
@@ -59,6 +59,35 @@ Use [Vite+ (`vp env`) ↗︎](https://viteplus.dev/guide/env) to install and man
 For supported Node.js versions, refer to the [Wrangler system requirements](https://developers.cloudflare.com/workers/wrangler/install-and-update/#install-wrangler).
 
 ## 1\. Create a new Worker project
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+If you have not used `cf` before, [install it](https://developers.cloudflare.com/cf/get-started/) first.
+
+  1. Open a terminal and run `cf init` to create your Worker project:
+         
+         cf init my-workflow
+
+  2. Move into your new project directory:
+         
+         cd my-workflow
+
+What files did cf init create?
+
+In your project directory, `cf init` creates the following:
+
+     * `cloudflare.config.ts`: Your [typed Cloudflare configuration file](https://developers.cloudflare.com/cf/projects/cloudflare-config/).
+     * `src/index.ts`: A minimal Worker written in TypeScript.
+     * `vite.config.ts` and `vitest.config.ts`: Configuration for the Cloudflare Vite plugin and testing.
+     * `package.json`: Project dependencies and `cf` scripts.
+     * `tsconfig.json`: TypeScript configuration.
+     * `.cloudflare/types/index.d.ts`: Generated binding and runtime types.
+
+
+
+Wrangler
 
   1. Open a terminal and run the `create cloudflare` (C3) CLI tool to create your Worker project:
 
@@ -151,15 +180,43 @@ For more guidance on how to define your Workflow logic, refer to [Rules of Workf
 
 ## 3\. Configure your Workflow
 
-  1. Open `wrangler.jsonc`, which is your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/) for your Workers project and your Workflow, and add the `workflows` configuration:
+  1. Open your configuration file (`wrangler.jsonc` or `cloudflare.config.ts`) and add the Workflow configuration:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+         
+         import { defineConfig, exports } from "cf/config";
+         import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+         
+         export default defineConfig({
+         	worker: {
+         		name: "my-workflow",
+         		entrypoint,
+         		// Set this to today's date
+         		compatibilityDate: "2026-12-09",
+         		observability: {
+         			enabled: true,
+         		},
+         		exports: {
+         			MyWorkflow: exports.workflow({
+         				name: "my-workflow",
+         			}),
+         		},
+         	},
+         });
+
+Wrangler
          
          {
          	"$schema": "node_modules/wrangler/config-schema.json",
          	"name": "my-workflow",
          	"main": "src/index.ts",
-             "upload_source_maps": true,
+         	"upload_source_maps": true,
          	// Set this to today's date
-         	"compatibility_date": "2026-10-13",
+         	"compatibility_date": "2026-12-09",
          	"observability": {
          		"enabled": true
          	},
@@ -177,7 +234,7 @@ For more guidance on how to define your Workflow logic, refer to [Rules of Workf
          main = "src/index.ts"
          upload_source_maps = true
          # Set this to today's date
-         compatibility_date = "2026-10-13"
+         compatibility_date = "2026-12-09"
          
          [observability]
          enabled = true
@@ -187,25 +244,59 @@ For more guidance on how to define your Workflow logic, refer to [Rules of Workf
          binding = "MY_WORKFLOW"
          class_name = "MyWorkflow"
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+The key under `worker.exports` (`MyWorkflow`) must match your exported class name. Because the Workflow is declared in `worker.exports`, your Worker accesses it directly through `ctx.exports.MyWorkflow` without a separate `env` binding.
+
+Wrangler
+
 The `class_name` must match your exported class, and `binding` is the variable name you use to access the Workflow in your code (like `env.MY_WORKFLOW`).
 
 If you want the same Workflow to run automatically on a recurring interval, add `schedules` to the Workflow definition:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+         
+         import { defineConfig, exports } from "cf/config";
+         import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+         
+         export default defineConfig({
+         	worker: {
+         		name: "my-workflow",
+         		entrypoint,
+         		// Set this to today's date
+         		compatibilityDate: "2026-12-09",
+         		exports: {
+         			MyWorkflow: exports.workflow({
+         				name: "my-workflow",
+         				schedules: ["0 * * * *"],
+         			}),
+         		},
+         	},
+         });
+
+Wrangler
          
          {
-           "$schema": "node_modules/wrangler/config-schema.json",
-           "name": "my-workflow",
-           "main": "src/index.ts",
-           "upload_source_maps": true,
-           // Set this to today's date
-           "compatibility_date": "2026-10-13",
-           "workflows": [
-             {
-               "name": "my-workflow",
-               "binding": "MY_WORKFLOW",
-               "class_name": "MyWorkflow",
-               "schedules": ["0 * * * *"]
-             }
-           ]
+         	"$schema": "node_modules/wrangler/config-schema.json",
+         	"name": "my-workflow",
+         	"main": "src/index.ts",
+         	"upload_source_maps": true,
+         	// Set this to today's date
+         	"compatibility_date": "2026-12-09",
+         	"workflows": [
+         		{
+         			"name": "my-workflow",
+         			"binding": "MY_WORKFLOW",
+         			"class_name": "MyWorkflow",
+         			"schedules": ["0 * * * *"]
+         		}
+         	]
          }
          
          "$schema" = "node_modules/wrangler/config-schema.json"
@@ -213,7 +304,7 @@ If you want the same Workflow to run automatically on a recurring interval, add 
          main = "src/index.ts"
          upload_source_maps = true
          # Set this to today's date
-         compatibility_date = "2026-10-13"
+         compatibility_date = "2026-12-09"
          
          [[workflows]]
          name = "my-workflow"
@@ -221,17 +312,47 @@ If you want the same Workflow to run automatically on a recurring interval, add 
          class_name = "MyWorkflow"
          schedules = [ "0 * * * *" ]
 
-Each matching cron expression creates a new Workflow instance automatically, so you do not need top-level `triggers.crons` and a separate `scheduled` handler for Workflow-specific recurring runs.
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
 
-Scheduled instances include the matching cron expression and scheduled trigger time on `event.schedule`.
+Cloudflare CLI
+
+Each matching cron expression creates a new Workflow instance automatically, so you do not need `triggers.scheduled()` and a separate `scheduled` handler for Workflow-specific recurring runs.
+
+Wrangler
+
+Each matching cron expression creates a new Workflow instance automatically, so you do not need top-level `triggers.crons` and a separate `scheduled` handler for Workflow-specific recurring runs.
 
 Use the latest Wrangler release when configuring Workflow schedules. If your local Wrangler schema does not recognize `schedules` yet, update Wrangler before deploying.
 
+Scheduled instances include the matching cron expression and scheduled trigger time on `event.schedule`.
+
 You can also access [bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/) (such as [KV](https://developers.cloudflare.com/kv/), [R2](https://developers.cloudflare.com/r2/), or [D1](https://developers.cloudflare.com/d1/)) via `this.env` within your Workflow. For more information on bindings within Workers, refer to [Bindings (env)](https://developers.cloudflare.com/workers/runtime-apis/bindings/).
 
-  2. Now, generate types for your bindings:
+  2. Now, generate types for your bindings and exports:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf workers types
+
+Wrangler
+
+npmyarnpnpm
          
          npx wrangler types
+         
+         yarn wrangler types
+         
+         pnpm wrangler types
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+This updates `.cloudflare/types/index.d.ts` with types for `ctx.exports.MyWorkflow`, `env`, and the Workers runtime.
+
+Wrangler
 
 This creates a `worker-configuration.d.ts` file with the `Env` type that includes your `MY_WORKFLOW` binding.
 
@@ -243,6 +364,73 @@ This creates a `worker-configuration.d.ts` file with the `Env` type that include
 Now, you'll need a place to call your Workflow.
 
   1. Replace `src/index.ts` with a [fetch handler](https://developers.cloudflare.com/workers/runtime-apis/handlers/fetch/) to start and check Workflow instances:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+src/index.jsjs
+         
+         export { MyWorkflow } from "./workflow";
+         
+         export default {
+         	async fetch(request, env, ctx) {
+         		const url = new URL(request.url);
+         		const instanceId = url.searchParams.get("instanceId");
+         
+         		if (instanceId) {
+         			const instance = await ctx.exports.MyWorkflow.get(instanceId);
+         			return Response.json(await instance.status());
+         		}
+         
+         		const instance = await ctx.exports.MyWorkflow.create();
+         		return Response.json({ instanceId: instance.id });
+         	},
+         };
+
+src/index.tsts
+         
+         export { MyWorkflow } from "./workflow";
+         
+         export default {
+         	async fetch(
+         		request: Request,
+         		env: Env,
+         		ctx: ExecutionContext,
+         	): Promise<Response> {
+         		const url = new URL(request.url);
+         		const instanceId = url.searchParams.get("instanceId");
+         
+         		if (instanceId) {
+         			const instance = await ctx.exports.MyWorkflow.get(instanceId);
+         			return Response.json(await instance.status());
+         		}
+         
+         		const instance = await ctx.exports.MyWorkflow.create();
+         		return Response.json({ instanceId: instance.id });
+         	},
+         } satisfies ExportedHandler<Env>;
+
+Wrangler
+
+src/index.jsjs
+         
+         export { MyWorkflow } from "./workflow";
+         
+         export default {
+         	async fetch(request, env) {
+         		const url = new URL(request.url);
+         		const instanceId = url.searchParams.get("instanceId");
+         
+         		if (instanceId) {
+         			const instance = await env.MY_WORKFLOW.get(instanceId);
+         			return Response.json(await instance.status());
+         		}
+         
+         		const instance = await env.MY_WORKFLOW.create();
+         		return Response.json({ instanceId: instance.id });
+         	},
+         };
 
 src/index.tsts
          
@@ -268,6 +456,33 @@ src/index.tsts
 
 ## 5\. Develop locally
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+  1. Start a local development server:
+         
+         cf dev
+
+  2. To start a Workflow instance, open a new terminal window and send a request to the local URL printed by `cf dev` (by default `http://localhost:5173` in Vite projects):
+         
+         curl http://localhost:5173
+
+An `instanceId` will be automatically generated:
+         
+         { "instanceId": "abc-123-def" }
+
+  3. Check the status using the returned `instanceId`:
+         
+         curl "http://localhost:5173?instanceId=abc-123-def"
+
+The Workflow will progress through its steps. After about 20 seconds (the sleep duration), it will complete.
+
+
+
+
+Wrangler
+
   1. Start a local development server:
          
          npx wrangler dev
@@ -291,17 +506,41 @@ The Workflow will progress through its steps. After about 20 seconds (the sleep 
 
 ## 6\. Deploy your Workflow
 
-  1. Deploy your Workflow:
+  1. Deploy your Workflow (if using `cf`, sign in first with `cf auth login`):
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf deploy
+
+Wrangler
+
+npmyarnpnpm
          
          npx wrangler deploy
+         
+         yarn wrangler deploy
+         
+         pnpm wrangler deploy
 
-Test in production using the same curl commands against your deployed URL. You can also [trigger a workflow instance](https://developers.cloudflare.com/workflows/build/trigger-workflows/) in production via Workers, Wrangler, or the Cloudflare dashboard.
+Test in production using the same curl commands against your deployed URL. You can also [trigger a workflow instance](https://developers.cloudflare.com/workflows/build/trigger-workflows/) in production via Workers, Wrangler, the Cloudflare CLI (`cf`), or the Cloudflare dashboard.
 
 Once deployed, you can also inspect Workflow instances with the CLI:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Pass the `instanceId` returned when you triggered the Workflow (or list instances with `cf workflows instances list --workflow-name my-workflow`):
+         
+         cf workflows instances get <INSTANCE_ID> --workflow-name my-workflow
+
+Wrangler
          
          npx wrangler workflows instances describe my-workflow latest
 
-The output of `instances describe` shows:
+The output shows:
 
      * The status (success, failure, running) of each step
      * Any state emitted by the step. For streamed output, the CLI shows a preview or summary instead of the full contents.

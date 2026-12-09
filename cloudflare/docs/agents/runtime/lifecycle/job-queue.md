@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/runtime/lifecycle/job-queue/
 title: Jobs and alarms \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-30T08:19:17.759461+00:00
+fetched_at: 2026-12-09T14:29:14.571702+00:00
 ---
 
 # Jobs and alarms · Cloudflare Agents docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-30T08:19:17.759461+00:00
 
 # Jobs and alarms
 
-Last updated Oct 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPush a job from the hostPush optionsManage jobs The LifecycleJob shapeControl what happens after a job runsRetries and failuresHow the alarm runsRun long workMemory-limit protectionEventsOn the Agent class
 
@@ -156,7 +156,7 @@ Field | Type | Description
 `recoveryLoop` | `boolean` | Whether the memory-limit breaker governs the job.  
 `createdAt` | `number` | Creation time in Unix seconds.  
   
-`context.attempt` is the attempt number within the current alarm, starting at `1`.
+`context.attempt` counts from `1` and includes earlier attempts that ended with the isolate, across alarms. For more information, refer to Retries and failures.
 
 ## Control what happens after a job runs
 
@@ -189,9 +189,13 @@ After the last attempt fails:
 
 
 
-Platform failures do not use up attempts. When a deploy replaces the isolate or the object hits its memory limit, the Lifecycle keeps the job and lets a fresh invocation run it.
+**Reset or memory-limit errors.** When the isolate is replaced (for example, by a deploy) or the object hits its memory limit and the error reaches the Lifecycle, the job is kept for a fresh invocation.
 
-A job whose owner is no longer installed, or whose owner has no `onJob()` hook, is logged and deleted.
+**Transient failures.** Another platform failure, such as a dropped connection to a stub the job called, keeps the job. It holds back that owner's due jobs, in order, for 30 seconds, while other owners' jobs still run. If the job keeps failing that way for 15 minutes, the owner's `onJobError()` receives the error as a terminal failure. An owner without `onJobError()`, the host included, stays held for as long as the failure lasts, because its job may be its only wake.
+
+**Attempts that end with the isolate.** An attempt that takes the isolate down, such as one that hits the CPU or wall-time limit or is ended by a reset that reports no error, reports no error to the Lifecycle. So the Lifecycle counts each attempt in the job's row before `onJob()` runs, and takes the count off again when the attempt ends with an error it sees. After `maxAttempts` such attempts (and at least three), `onJobError()` receives an error named `JobAttemptsExhaustedError` instead of the job running again. Recognize it by `error.name`. It is not an exported class. An owner without `onJobError()` keeps the job, and each further attempt starts 30 seconds after the last, doubling up to one hour. A push, `{ rescheduleAt }`, or `"yield"` starts the count again.
+
+**Owners that are not installed.** A job whose owner is not installed, or is installed without an `onJob()` hook, is kept as it is and looked at again later, from one minute up to one hour apart (longer the older the job). It runs once its owner is back. A capability you remove for good should delete its jobs when it goes, or each one keeps waking the object.
 
 ## How the alarm runs
 
@@ -367,6 +371,9 @@ Event | When
 ---|---  
 `job:backlog_warning` | One owner has 10 or more due jobs in a single alarm  
 `job:slow_dispatch` | One `onJob()` call runs longer than the job's `hungTimeoutSeconds`  
+`job:exhausted` | A job's attempts that ended with the isolate reached the limit  
+`job:hold_limit` | A job kept failing with transient platform errors for 15 minutes and goes to `onJobError()`  
+`job:owner_missing` | A due job's owner is not installed (reported once per owner in an isolate)  
 `alarm:memory_limit_reset` | An alarm ends in a memory-limit reset  
   
 ## On the `Agent` class

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/observability/logs/workers-logs/
 title: Workers Logs \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T02:58:54.354141+00:00
+fetched_at: 2026-12-09T14:29:46.947697+00:00
 ---
 
 # Workers Logs · Cloudflare Workers docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-04T02:58:54.354141+00:00
 
 # Workers Logs
 
-Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewEnable Workers Logs Enabling with environmentsView logs from the dashboardStream logs using cf observability tailAlert on application events Notify on failures with Issues Alert on warning queries with MonitorsBest Practices Logging structured JSON objectsFeatures Invocation Logs Custom logs Head-based samplingLimitsData locationPricing Examples
 
@@ -215,6 +215,58 @@ Invocation Handler | Invocation Message
 [RPC](https://developers.cloudflare.com/workers/runtime-apis/rpc/) | <RPC method>  
 [WebSocket](https://developers.cloudflare.com/workers/examples/websockets/) | <WebSocket Event Type>  
   
+#### Invocation log fields
+
+Fields under `$workers` describe the invocation. Fields under `$metadata` describe the log event. You can use these fields in the [Query Builder](https://developers.cloudflare.com/workers/observability/query-builder/).
+
+Field | Type | Description  
+---|---|---  
+`$workers.scriptName` | string | Name of the Worker.  
+`$workers.scriptVersion.id` | string | ID of the Worker version that handled the invocation, when available.  
+`$workers.eventType` | string | Handler type, such as `fetch`, `scheduled`, `queue`, or `alarm`.  
+`$workers.entrypoint` | string | Name of the entrypoint that handled the invocation, when available.  
+`$workers.executionModel` | string | `stateless` for a Worker, or `durableObject` for a Durable Object.  
+`$workers.outcome` | string | Result of the invocation, such as `ok`, `exception`, `exceededCpu`, or `canceled`.  
+`$workers.cpuTimeMs` | number | CPU time the invocation used, in milliseconds.  
+`$workers.wallTimeMs` | number | Elapsed time from the start to the end of the invocation, in milliseconds.  
+`$workers.event` | object | Details of the event that triggered the invocation. The contents depend on the handler type.  
+`$metadata.requestId` | string | ID shared by the invocation log and the console logs and exceptions from the same invocation.  
+`$metadata.traceId` | string | Trace ID associated with the invocation.  
+`$metadata.rayId` | string | For `fetch` invocations, the [Ray ID](https://developers.cloudflare.com/fundamentals/reference/cloudflare-ray-id/) of the request, when available.  
+`$metadata.id` | string | ID of the log event.  
+  
+Workers Logs rounds both durations down to whole milliseconds. If an invocation uses less than 1 ms of CPU time, `$workers.cpuTimeMs` is `0`. CPU time does not include time spent waiting on I/O, such as a `fetch()` subrequest. For more information, refer to [CPU time](https://developers.cloudflare.com/workers/platform/limits/#cpu-time).
+
+To find the stored logs from one invocation, filter on `$metadata.requestId`. To look up a `fetch` invocation in other Cloudflare logs, use `$metadata.rayId` when it is present.
+
+#### Fetch request data
+
+For `fetch` invocations, `$workers.event` contains:
+
+  * `request.url`: the request URL, including any query string, after redaction
+  * `request.method`: the HTTP method
+  * `request.headers`: the request headers
+  * `request.cf`: selected [`cf` properties](https://developers.cloudflare.com/workers/runtime-apis/request/#incomingrequestcfproperties) of the request
+  * `path` and `search`: the URL path and the parsed query parameters, after redaction
+  * `response.status`: the HTTP status code of the response, when available
+
+
+
+Invocation logs do not include request bodies, response headers, or response bodies.
+
+Workers Logs replaces sensitive values with a placeholder, such as `REDACTED`:
+
+  * Header values, when the header name is `cookie` or `set-cookie`, or contains `auth`, `jwt`, `key`, `secret`, or `token`
+  * Parts of the URL that look like IDs or payment card numbers, using the same patterns as [Tail Workers](https://developers.cloudflare.com/workers/runtime-apis/handlers/tail/#tailrequest)
+  * Query parameter values, when the parameter name contains `auth`, `jwt`, `key`, `pass`, `pwd`, `secret`, or `token`
+  * Usernames and passwords in the URL
+
+
+
+Caution
+
+Redaction uses heuristic rules. Logs can retain client IP addresses in headers such as `cf-connecting-ip`, and query parameter values that the rules do not match. Do not put secrets in URLs.
+
 ### Custom logs
 
 By default a Worker will emit [invocation logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/#invocation-logs) containing details about the request, response and related metadata.

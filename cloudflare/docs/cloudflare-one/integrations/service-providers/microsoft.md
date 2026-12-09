@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/service-providers/microsoft/
 title: Microsoft Endpoint Manager \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:14.220996+00:00
+fetched_at: 2026-12-09T14:29:23.930413+00:00
 ---
 
 # Microsoft Endpoint Manager · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # Microsoft Endpoint Manager
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Obtain Microsoft Graph settings2\. Add Intune as a service provider3\. Configure the posture checkDevice posture attributes
 
@@ -94,7 +94,7 @@ Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-sta
            --name "Microsoft Intune" \
            --type intune \
            --integration-config-client-id "<CLIENT_ID>" \
-           --integration-config-client-secret @client-secret.txt \
+           --integration-config-client-secret="$(cat client-secret.txt)" \
            --integration-config-customer-id "<CUSTOMER_ID>" \
            --interval 1h
          rm client-secret.txt

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workflows/reference/pricing/
 title: Pricing \u00b7 Cloudflare Workflows docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-05T09:11:10.001742+00:00
+fetched_at: 2026-12-09T14:29:40.524803+00:00
 ---
 
 # Pricing · Cloudflare Workflows docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-05T09:11:10.001742+00:00
 
 # Pricing
 
-Last updated Nov 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview Workflows pricing Storage UsageFrequently Asked Questions Are there additional costs for Workflows? Are Workflows available on the Workers Free plan? What is a Workflow invocation? How do Workflows show up on my bill? Are there any limits to Workflows?
 
@@ -54,7 +54,7 @@ Cloudflare will not bill step and storage usage before the start date announced 
 
 CPU limits
 
-You can increase the CPU limit available to your Workflow instances up to 5 minutes per Workflow by [setting the `limits.cpu_ms` property](https://developers.cloudflare.com/workers/wrangler/configuration/#limits) in your Wrangler configuration.
+You can increase the CPU limit available to your Workflow instances up to 5 minutes per Workflow by [setting `limits.cpu_ms`](https://developers.cloudflare.com/workers/wrangler/configuration/#limits) in your Wrangler configuration, or `worker.limits.cpuMs` in [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/#configure-the-worker).
 
 ### Storage Usage
 
@@ -62,8 +62,8 @@ Storage is billed using gigabyte-month (GB-month) as the billing metric, identic
 
   * Storage is calculated across all instances, and includes running, errored, sleeping, and completed instances.
   * By default, instance state is retained for [3 days on the Free plan](https://developers.cloudflare.com/workflows/reference/limits/) and [7 days on the Paid plan](https://developers.cloudflare.com/workflows/reference/limits/). Workflows on the Paid plan created before the [default changed](https://developers.cloudflare.com/changelog/post/2026-09-10-paid-retention-default/) retain instance state for 30 days by default. You can configure retention up to 30 days on the Paid plan.
-  * If you do not need to retain state for errored or completed Workflows, you can set a shorter retention period for every instance of a Workflow with [`default_retention`](https://developers.cloudflare.com/workflows/build/workers-api/#default-instance-retention) in your Wrangler configuration, or per instance with the [`retention` option in `WorkflowInstanceCreateOptions`](https://developers.cloudflare.com/workflows/build/workers-api/#workflowinstancecreateoptions).
-  * Deleting instances via the [Workers API](https://developers.cloudflare.com/workflows/build/workers-api/), [Wrangler CLI](https://developers.cloudflare.com/workers/wrangler/commands/workflows/#workflows), REST API, or dashboard will free up storage. It may take a few minutes for storage limits to update.
+  * If you do not need to retain state for errored or completed Workflows, you can set a shorter retention period for every instance of a Workflow with [`default_retention`](https://developers.cloudflare.com/workflows/build/workers-api/#default-instance-retention) (`defaultRetention` in `cloudflare.config.ts`), or per instance with the [`retention` option in `WorkflowInstanceCreateOptions`](https://developers.cloudflare.com/workflows/build/workers-api/#workflowinstancecreateoptions).
+  * Deleting instances via the [Workers API](https://developers.cloudflare.com/workflows/build/workers-api/), [Wrangler or Cloudflare CLI (`cf`)](https://developers.cloudflare.com/workflows/reference/cli-commands/), REST API, or dashboard will free up storage. It may take a few minutes for storage limits to update.
 
 
 
@@ -83,7 +83,7 @@ Yes.
 
 ### What is a Workflow invocation?
 
-A Workflow invocation is when you trigger a new Workflow instance: for example, via the [Workers API](https://developers.cloudflare.com/workflows/build/workers-api/), wrangler CLI, or REST API. Steps within a Workflow are not invocations.
+A Workflow invocation is when you trigger a new Workflow instance: for example, via the [Workers API](https://developers.cloudflare.com/workflows/build/workers-api/), Wrangler, the Cloudflare CLI (`cf`), or the REST API. Steps within a Workflow are not invocations.
 
 ### How do Workflows show up on my bill?
 

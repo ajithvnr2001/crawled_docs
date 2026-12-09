@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/saas-apps/generic-oidc-saas/
 title: Generic OIDC application \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T11:11:05.044190+00:00
+fetched_at: 2026-12-09T14:29:32.990937+00:00
 ---
 
 # Generic OIDC application · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-07T11:11:05.044190+00:00
 
 # Generic OIDC application
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Get SaaS application URL2\. Add your application to Access3\. Configure SSO in your SaaS application4\. Test the integrationOIDC claims Filter groups Add claimsAdvanced settings Access token lifetime OIDC flows
 
@@ -129,7 +129,7 @@ oidc-app.jsonjson
      * `allowed_idps`: (Optional) The identity providers that users can log in with. To find their IDs, run `cf zero-trust identity-providers list`.
   2. Create the application with [`cf zero-trust access applications create`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-applications-create):
          
-         cf zero-trust access applications create --body @oidc-app.json
+         cf zero-trust access applications create --body "$(cat oidc-app.json)"
 
   3. Copy the `client_id` and `client_secret` from the `saas_app` object in the output. The client secret is only shown when you create the application. Build the other values that your SaaS application needs from your team name and the client ID, as listed in the **Dashboard** tab. For example, the issuer is `https://<your-team-name>.cloudflareaccess.com/cdn-cgi/access/sso/oidc/<client-id>`.
 

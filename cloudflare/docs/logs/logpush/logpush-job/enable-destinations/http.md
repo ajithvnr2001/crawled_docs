@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/logs/logpush/logpush-job/enable-destinations/http/
 title: Enable HTTP destination \u00b7 Cloudflare Logs docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:15.285855+00:00
+fetched_at: 2026-12-09T14:29:13.400080+00:00
 ---
 
 # Enable HTTP destination · Cloudflare Logs docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:12:15.285855+00:00
 
 # Enable HTTP destination
 
-Last updated Apr 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/logs/logpush/logpush-job/enable-destinations/http/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewManage via the Cloudflare dashboardManage via API
 
@@ -94,7 +94,7 @@ The supported parameters are as follows:
 
 Note
 
-The `ownership_challenge` parameter is not required to create a Logpush job to an HTTP endpoint. You need to make sure that the file upload to validate the destination accepts a gzipped `test.txt.gz` with content as `{"content":"tests"}` compressed, otherwise it will return an error, like `error validating destination: error writing object: error uploading`.
+The `ownership_challenge` parameter is not required to create a Logpush job to an HTTP endpoint. You need to make sure that the file upload to validate the destination accepts a gzipped `test.txt.gz` with content as `{"content":"test"}` compressed (sent with the `Content-Encoding: gzip` header), otherwise it will return an error, like `error validating destination: error writing object: error uploading`.
 
 Example request using cURL:
 

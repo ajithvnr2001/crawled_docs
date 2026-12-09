@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/github/
 title: GitHub \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:17.250641+00:00
+fetched_at: 2026-12-09T14:29:26.579453+00:00
 ---
 
 # GitHub · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # GitHub
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSet up GitHub AccessExample API Configuration
 
@@ -91,7 +91,7 @@ github-idp.jsonjson
      * `client_secret`: The **Client secret** obtained from GitHub (refer to step 9).
   2. Add the identity provider with [`cf zero-trust identity-providers create`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-create):
          
-         cf zero-trust identity-providers create --body @github-idp.json
+         cf zero-trust identity-providers create --body "$(cat github-idp.json)"
          rm github-idp.json
 
   3. Note the `id` in the output. To authorize the GitHub permissions, open the identity provider in the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/) and continue with the next step.

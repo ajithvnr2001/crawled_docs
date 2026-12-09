@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/awscognito-oidc/
 title: Amazon Cognito \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:18.677479+00:00
+fetched_at: 2026-12-09T14:29:28.788097+00:00
 ---
 
 # Amazon Cognito · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # Amazon Cognito
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesSet up Amazon Cognito (OIDC) 1\. Obtain Amazon Cognito settings 2\. Add Amazon Cognito as an identity providerExample API Configuration
 
@@ -131,7 +131,7 @@ cognito-idp.jsonjson
      * `claims`: (Optional) [Custom OIDC claims](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/generic-oidc/#custom-oidc-claims) that you wish to add to your users' identity.
   2. Add the identity provider with [`cf zero-trust identity-providers create`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-create):
          
-         cf zero-trust identity-providers create --body @cognito-idp.json
+         cf zero-trust identity-providers create --body "$(cat cognito-idp.json)"
          rm cognito-idp.json
 
   3. Note the `id` in the output. To [test](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/#test-idps-in-cloudflare-one) that your connection is working, select **Test** next to the identity provider in the dashboard.

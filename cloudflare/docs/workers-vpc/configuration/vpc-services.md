@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-vpc/configuration/vpc-services/
 title: VPC Services \u00b7 Cloudflare Workers VPC
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:02.581564+00:00
+fetched_at: 2026-12-09T14:29:18.371199+00:00
 ---
 
 # VPC Services · Cloudflare Workers VPC
@@ -137,8 +137,8 @@ If you do not have permission to upload certificates, the dashboard shows a link
 Upload the CA certificate with `--ca true`, and the client certificate and its private key with `--ca false`:
     
     
-    cf ssl mtls-certificates create --name private-ca --ca true --certificates @./ca.pem
-    cf ssl mtls-certificates create --name private-client --ca false --certificates @./client.pem --private-key @./client-key.pem
+    cf ssl mtls-certificates create --name private-ca --ca true --certificates="$(cat ./ca.pem)"
+    cf ssl mtls-certificates create --name private-client --ca false --certificates="$(cat ./client.pem)" --private-key="$(cat ./client-key.pem)"
 
 Each command returns the uploaded certificate as JSON. Use its `id` as the certificate ID.
     
@@ -491,7 +491,7 @@ Option | Description
 `--tls-settings-cert-verification-mode` | `verify_full`, `verify_ca`, or `disabled`. Refer to TLS certificate verification mode.  
 `--tls-settings-certificate-authority`, `--tls-settings-client-certificate` | Certificate IDs for a custom CA and client certificate.  
   
-To set the whole configuration from a JSON file, pass `--body @service.json`. The file uses the same format as the configuration examples. To preview a request without sending it, add `--dry-run`.
+To set the whole configuration from a JSON file, pass `--body "$(cat service.json)"`. The file uses the same format as the configuration examples. To preview a request without sending it, add `--dry-run`.
 
 ## Workers binding configuration
 
@@ -512,7 +512,7 @@ cloudflare.config.tsts
       	name: "my-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-08",
+      	compatibilityDate: "2026-12-09",
       	env: {
       		PRIVATE_API: bindings.vpcService({
       			id: "e6a0817c-79c5-40ca-9776-a1c019defe70",
@@ -531,7 +531,7 @@ Wrangler
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-12-08",
+    	"compatibility_date": "2026-12-09",
     	"vpc_services": [
     		{
     			"binding": "PRIVATE_API",
@@ -547,7 +547,7 @@ Wrangler
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-12-08"
+    compatibility_date = "2026-12-09"
     
     [[vpc_services]]
     binding = "PRIVATE_API"
@@ -571,7 +571,7 @@ cloudflare.config.tsts
       	name: "my-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-08",
+      	compatibilityDate: "2026-12-09",
       	env: {
       		PRIVATE_API: bindings.vpcService({
       			id: "daf43e8c-a81a-4242-9912-4a2ebe4fdd79",

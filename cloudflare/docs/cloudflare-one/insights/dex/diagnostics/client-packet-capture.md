@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/insights/dex/diagnostics/client-packet-capture/
 title: Client packet capture \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:32.228509+00:00
+fetched_at: 2026-12-09T14:29:29.615429+00:00
 ---
 
 # Client packet capture · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-05T10:23:32.228509+00:00
 
 # Client packet capture
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewStart a remote captureCheck remote capture statusDownload remote captures Device PCAP contents Diagnostic log filesDiagnostics analyzer (beta)Limitations
 
@@ -109,7 +109,7 @@ For capture limits, refer to Limitations.
 
   3. Start the captures with [`cf zero-trust dex commands create`](https://developers.cloudflare.com/cloudflare-one/insights/dex/cli-commands/#cf-zero-trust-dex-commands-create):
          
-         cf zero-trust dex commands create --commands @commands.json
+         cf zero-trust dex commands create --commands "$(cat commands.json)"
 
 The output lists one command `id` per capture, each with a `status` of `PENDING_EXEC`.
 

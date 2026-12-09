@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/runtime/routing/custom-routing/
 title: Custom routing \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-30T08:19:18.204116+00:00
+fetched_at: 2026-12-09T14:29:40.934591+00:00
 ---
 
 # Custom routing · Cloudflare Agents docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-30T08:19:18.204116+00:00
 
 # Custom routing
 
-Last updated Oct 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewForward a request to a named objectChoose the object on the serverCall an object over RPC
 
@@ -93,11 +93,10 @@ When the object depends on who is calling, choose its name from the session. The
 src/index.jsjs
     
     
-    import { routeAgentRequest } from "agents/routing";
-    
     async function getUserId(request) {
-    	// Read the user from your session cookie or token.
-    	return request.headers.get("x-user-id");
+    	// Verify a session cookie or token here.
+    	const token = request.headers.get("Authorization");
+    	return token ? "user-123" : null;
     }
     
     export default {
@@ -110,21 +109,17 @@ src/index.jsjs
     			return env.UserAgent.getByName(userId).fetch(request);
     		}
     
-    		return (
-    			(await routeAgentRequest(request, env)) ??
-    			new Response("Not found", { status: 404 })
-    		);
+    		return new Response("Not found", { status: 404 });
     	},
     };
 
 src/index.tsts
     
     
-    import { routeAgentRequest } from "agents/routing";
-    
     async function getUserId(request: Request): Promise<string | null> {
-    	// Read the user from your session cookie or token.
-    	return request.headers.get("x-user-id");
+    	// Verify a session cookie or token here.
+    	const token = request.headers.get("Authorization");
+    	return token ? "user-123" : null;
     }
     
     export default {
@@ -137,12 +132,11 @@ src/index.tsts
     			return env.UserAgent.getByName(userId).fetch(request);
     		}
     
-    		return (
-    			(await routeAgentRequest(request, env)) ??
-    			new Response("Not found", { status: 404 })
-    		);
+    		return new Response("Not found", { status: 404 });
     	},
     } satisfies ExportedHandler<Env>;
+
+This Worker does not call `routeAgentRequest()`. If your Worker does, for example to serve other agents, use its hooks to reject requests for `UserAgent`. Otherwise, a client can skip `/me` and reach any user's object by name at `/agents/user-agent/{name}`. For more information, refer to [Authentication](https://developers.cloudflare.com/agents/runtime/routing/authentication/).
 
 Connect the client to that path with `basePath`. The `agent` option is still required, but it is not used to build the URL:
     

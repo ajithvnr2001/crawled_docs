@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/dns/proxy-status/use-cases/
 title: Use cases \u00b7 Cloudflare DNS docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:11:01.407415+00:00
+fetched_at: 2026-12-09T14:29:37.201939+00:00
 ---
 
 # Use cases · Cloudflare DNS docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:11:01.407415+00:00
 
 # Use cases
 
-Last updated Apr 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/dns/proxy-status/use-cases/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewProxied records Source IP changes Client certificate (mTLS) validation Header modificationsDNS only Email Domain verification SaaS-hosted websites Non-HTTP services Other CDN or proxy providers API and webhook origin validation
 
@@ -40,9 +40,11 @@ When traffic is proxied through Cloudflare, the following behaviors apply. You m
 
 ### Source IP changes
 
-Your origin server sees Cloudflare IP addresses as the source of all requests instead of the end-user's IP address. Applications that rely on the source IP for authentication, rate limiting, or geolocation will not function as expected without additional configuration.
+Your origin server sees Cloudflare IP addresses as the source of all requests instead of the end-user's IP address. Applications that use source IPs for access restrictions, rate limiting, or geolocation need additional configuration.
 
 Cloudflare includes the original visitor IP address in the [`CF-Connecting-IP`](https://developers.cloudflare.com/fundamentals/reference/http-headers/) and `X-Forwarded-For` request headers. Configure your origin server to read the visitor IP from these headers. For more information, refer to [Restoring original visitor IPs](https://developers.cloudflare.com/support/troubleshooting/restoring-visitor-ips/restoring-original-visitor-ips/).
+
+Do not use these headers as proof of a user's or client's identity. Before using their values for IP-based access restrictions or rate limiting, [authenticate traffic reaching your origin](https://developers.cloudflare.com/fundamentals/reference/http-headers/#trust-visitor-ip-headers). Allowlisting Cloudflare IP ranges alone does not identify your zone. [Worker subrequests](https://developers.cloudflare.com/fundamentals/reference/http-headers/#cf-connecting-ip-in-worker-subrequests) can also change visitor IP header values, depending on their destination.
 
 ### Client certificate (mTLS) validation
 

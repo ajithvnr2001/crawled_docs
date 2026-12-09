@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/google-workspace-saml/
 title: Google Workspace (SAML/SCIM) \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:17.756392+00:00
+fetched_at: 2026-12-09T14:29:26.721190+00:00
 ---
 
 # Google Workspace (SAML/SCIM) · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # Google Workspace (SAML/SCIM)
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesSet up SAML authentication 1\. Create a custom SAML app in Google Workspace 2\. Add the SAML identity provider to Cloudflare One 3\. Test the connectionConfigure SCIM user provisioning (beta) 1\. Enable SCIM in Cloudflare One 2\. Configure autoprovisioning in Google Workspace 3\. Verify SCIM provisioning
 
@@ -99,7 +99,7 @@ google-saml-idp.jsonjson
      * `attributes`: If you configured group membership mapping, add `groups`.
   2. Add the identity provider with [`cf zero-trust identity-providers create`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-create):
          
-         cf zero-trust identity-providers create --body @google-saml-idp.json
+         cf zero-trust identity-providers create --body "$(cat google-saml-idp.json)"
 
   3. Note the `id` in the output.
 
@@ -176,7 +176,7 @@ Keep all other fields from the `get` output. You do not need to add the `client_
 
   4. Update the identity provider with [`cf zero-trust identity-providers update`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-update):
          
-         cf zero-trust identity-providers update <IDP_ID> --body @idp.json
+         cf zero-trust identity-providers update <IDP_ID> --body "$(cat idp.json)"
 
   5. In the output, copy the `scim_base_url` (**SCIM Endpoint**) and `secret` (**SCIM Secret**) values from `scim_config`. You will need to enter these values into Google Workspace SAML. The secret is only shown when SCIM is first turned on. To regenerate the secret later, use the dashboard.
 

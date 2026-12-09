@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/sdk/tutorials/workers-ai-code-interpreter/
 title: Code interpreter with Workers AI (Sandbox SDK 0.x) \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:49.117432+00:00
+fetched_at: 2026-12-09T14:29:16.880803+00:00
 ---
 
 # Code interpreter with Workers AI (Sandbox SDK 0.x) · Cloudflare Sandboxes docs
@@ -128,7 +128,7 @@ Cloudflare CLI
 
 The template uses Wrangler by default. Install `cf` as a dev dependency so `cloudflare.config.ts` can import `cf/config`:
 
-npmyarnpnpmbun
+npmyarnpnpm
     
     
     npm i -D cf
@@ -138,9 +138,6 @@ npmyarnpnpmbun
     
     
     pnpm add -D cf
-    
-    
-    bun add -d cf
 
 Then replace `wrangler.jsonc` with `cloudflare.config.ts`:
 
@@ -170,7 +167,7 @@ cloudflare.config.tsts
       	name: "sandbox-code-interpreter-example",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-08",
+      	compatibilityDate: "2026-12-09",
       	compatibilityFlags: ["nodejs_compat"],
       	observability: { enabled: true },
       	exports: {
@@ -198,7 +195,7 @@ Wrangler
       "main": "src/index.ts",
       "upload_source_maps": true,
       // Set this to today's date
-      "compatibility_date": "2026-12-08",
+      "compatibility_date": "2026-12-09",
       "ai": {
         "binding": "AI"
       },
@@ -226,7 +223,7 @@ Wrangler
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-12-08"
+    compatibility_date = "2026-12-09"
     
     [ai]
     binding = "AI"

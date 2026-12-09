@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/hyperdrive/configuration/connect-to-private-database-vpc/
 title: Connect to a private database using Workers VPC (Recommended) \u00b7 Cloudflare Hyperdrive docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:47.813801+00:00
+fetched_at: 2026-12-09T14:29:20.487200+00:00
 ---
 
 # Connect to a private database using Workers VPC (Recommended) · Cloudflare Hyperdrive docs
@@ -211,8 +211,8 @@ The following content appears twice: first for the Cloudflare CLI (`cf`), then f
 Cloudflare CLI
     
     
-    cf ssl mtls-certificates create --ca --certificates @./db-ca.pem --name db-ca
-    cf ssl mtls-certificates create --ca=false --certificates @./client.pem --private-key @./client-key.pem --name db-client
+    cf ssl mtls-certificates create --ca --certificates="$(cat ./db-ca.pem)" --name db-ca
+    cf ssl mtls-certificates create --ca=false --certificates="$(cat ./client.pem)" --private-key="$(cat ./client-key.pem)" --name db-client
     
     cf workers-vpc services create \
       --name my-postgres-db \
@@ -328,7 +328,7 @@ cloudflare.config.tsts
       	name: "hyperdrive-example",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-08",
+      	compatibilityDate: "2026-12-09",
       	env: {
       		HYPERDRIVE: bindings.hyperdrive({
       			id: "<YOUR_HYPERDRIVE_ID>", // the ID associated with the Hyperdrive you just created
@@ -379,7 +379,7 @@ cloudflare.config.tsts
       	name: "hyperdrive-example",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-08",
+      	compatibilityDate: "2026-12-09",
       	env: {
       		HYPERDRIVE: bindings.hyperdrive({
       			id: "<YOUR_HYPERDRIVE_ID>", // the ID associated with the Hyperdrive you just created
@@ -472,7 +472,7 @@ cloudflare.config.tsts
     	entrypoint,
     	// Dates on or after 2026-08-04 enable nodejs_compat by default
     	// Set this to today's date
-    	compatibilityDate: "2026-12-08",
+    	compatibilityDate: "2026-12-09",
     	env: {
     		HYPERDRIVE: bindings.hyperdrive({
     			id: "<YOUR_HYPERDRIVE_ID>",
@@ -490,7 +490,7 @@ Wrangler
     		"nodejs_compat"
     	],
     	// Set this to today's date
-    	"compatibility_date": "2026-12-08",
+    	"compatibility_date": "2026-12-09",
     	"hyperdrive": [
     		{
     			"binding": "HYPERDRIVE",
@@ -502,7 +502,7 @@ Wrangler
     
     compatibility_flags = [ "nodejs_compat" ]
     # Set this to today's date
-    compatibility_date = "2026-12-08"
+    compatibility_date = "2026-12-09"
     
     [[hyperdrive]]
     binding = "HYPERDRIVE"
@@ -609,7 +609,7 @@ cloudflare.config.tsts
     	entrypoint,
     	// Dates on or after 2026-08-04 enable nodejs_compat by default
     	// Set this to today's date
-    	compatibilityDate: "2026-12-08",
+    	compatibilityDate: "2026-12-09",
     	env: {
     		HYPERDRIVE: bindings.hyperdrive({
     			id: "<YOUR_HYPERDRIVE_ID>",
@@ -627,7 +627,7 @@ Wrangler
     		"nodejs_compat"
     	],
     	// Set this to today's date
-    	"compatibility_date": "2026-12-08",
+    	"compatibility_date": "2026-12-09",
     	"hyperdrive": [
     		{
     			"binding": "HYPERDRIVE",
@@ -639,7 +639,7 @@ Wrangler
     
     compatibility_flags = [ "nodejs_compat" ]
     # Set this to today's date
-    compatibility_date = "2026-12-08"
+    compatibility_date = "2026-12-09"
     
     [[hyperdrive]]
     binding = "HYPERDRIVE"

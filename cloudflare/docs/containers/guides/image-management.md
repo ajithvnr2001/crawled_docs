@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/containers/guides/image-management/
 title: Image Management \u00b7 Cloudflare Containers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T02:58:46.913405+00:00
+fetched_at: 2026-12-09T14:29:21.968235+00:00
 ---
 
 # Image Management · Cloudflare Containers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-04T02:58:46.913405+00:00
 
 # Image Management
 
-Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewUse images with the durable_object scheduling policy Use the Cloudflare-managed image Configure named images Roll out a named image update Use an external imageUse images with the default scheduling policy Push images during deploy Use pre-built container imagesPush images to the Cloudflare Registry Use images from other registries Get the digest of a pushed image Push images with CIRegistry limits
 
@@ -88,7 +88,7 @@ cloudflare.config.tsts
       	name: "agent-computer",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-04",
+      	compatibilityDate: "2026-12-09",
       	exports: {
       		AgentComputer: exports.durableObject({
       			storage: "sqlite",
@@ -380,7 +380,7 @@ cloudflare.config.tsts
       	name: "my-container-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-04",
+      	compatibilityDate: "2026-12-09",
       	exports: {
       		MyContainer: exports.durableObject({
       			storage: "sqlite",
@@ -454,7 +454,7 @@ cloudflare.config.tsts
       	name: "my-container-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-04",
+      	compatibilityDate: "2026-12-09",
       	exports: {
       		MyContainer: exports.durableObject({
       			storage: "sqlite",
@@ -499,7 +499,7 @@ Cloudflare CLI
 To use a private image from Docker Hub, Amazon ECR, or Google Artifact Registry with `cf`:
 
   1. Find your [Secrets Store](https://developers.cloudflare.com/secrets-store/) store ID with `cf secrets-store stores list`. If your account does not have a store yet, create one in the [Secrets Store dashboard ↗︎](https://dash.cloudflare.com/?to=/:account/secrets-store/).
-  2. Store the private registry credential as a secret with the `containers` scope using `cf secrets-store secrets create <STORE_ID> --body @<SECRET_FILE>.json`.
+  2. Store the private registry credential as a secret with the `containers` scope using `cf secrets-store secrets create <STORE_ID> --body "$(cat '<SECRET_FILE>.json')"`.
   3. Register the registry with [`cf containers registries create`](https://developers.cloudflare.com/workers/wrangler/commands/containers/#cf-containers-registries-create), passing the store ID, secret name, registry domain, provider `--kind` (`DockerHub`, `ECR`, or `GAR`), and public credential.
 
 
@@ -531,7 +531,7 @@ Store the personal access token in Secrets Store with the `containers` scope, th
     
     
     node --input-type=module -e 'import fs from "node:fs"; fs.writeFileSync("dockerhub-secret.json", JSON.stringify([{ name: "<SECRET_NAME>", value: process.env.DOCKERHUB_PAT, scopes: ["containers"] }]), { mode: 0o600 });'
-    cf secrets-store secrets create <STORE_ID> --body @dockerhub-secret.json
+    cf secrets-store secrets create <STORE_ID> --body "$(cat dockerhub-secret.json)"
     rm dockerhub-secret.json
     
     cf containers registries create \
@@ -608,7 +608,7 @@ Store the AWS secret access key in Secrets Store with the `containers` scope, th
     
     
     node --input-type=module -e 'import fs from "node:fs"; fs.writeFileSync("ecr-secret.json", JSON.stringify([{ name: "<SECRET_NAME>", value: process.env.AWS_SECRET_ACCESS_KEY, scopes: ["containers"] }]), { mode: 0o600 });'
-    cf secrets-store secrets create <STORE_ID> --body @ecr-secret.json
+    cf secrets-store secrets create <STORE_ID> --body "$(cat ecr-secret.json)"
     rm ecr-secret.json
     
     cf containers registries create \
@@ -673,7 +673,7 @@ cloudflare.config.tsts
       	name: "my-container-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-04",
+      	compatibilityDate: "2026-12-09",
       	exports: {
       		MyContainer: exports.durableObject({
       			storage: "sqlite",
@@ -723,7 +723,7 @@ Base64-encode the service account JSON key file and store it in Secrets Store wi
     
     
     node --input-type=module -e 'import fs from "node:fs"; const value = fs.readFileSync("<PATH_TO_KEY>").toString("base64"); fs.writeFileSync("gar-secret.json", JSON.stringify([{ name: "<SECRET_NAME>", value, scopes: ["containers"] }]), { mode: 0o600 });'
-    cf secrets-store secrets create <STORE_ID> --body @gar-secret.json
+    cf secrets-store secrets create <STORE_ID> --body "$(cat gar-secret.json)"
     rm gar-secret.json
     
     cf containers registries create \
@@ -794,7 +794,7 @@ cloudflare.config.tsts
       	name: "my-container-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-04",
+      	compatibilityDate: "2026-12-09",
       	exports: {
       		MyContainer: exports.durableObject({
       			storage: "sqlite",
@@ -911,7 +911,7 @@ cloudflare.config.tsts
       	name: "my-container-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-04",
+      	compatibilityDate: "2026-12-09",
       	exports: {
       		MyContainer: exports.durableObject({
       			storage: "sqlite",
@@ -974,7 +974,7 @@ cloudflare.config.tsts
       	name: "agent-computer",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-04",
+      	compatibilityDate: "2026-12-09",
       	exports: {
       		AgentComputer: exports.durableObject({
       			storage: "sqlite",

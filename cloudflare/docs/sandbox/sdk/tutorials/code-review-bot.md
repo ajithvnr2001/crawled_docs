@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/sdk/tutorials/code-review-bot/
 title: Build a code review bot (Sandbox SDK 0.x) \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:49.059719+00:00
+fetched_at: 2026-12-09T14:29:18.869123+00:00
 ---
 
 # Build a code review bot (Sandbox SDK 0.x) · Cloudflare Sandboxes docs
@@ -382,12 +382,12 @@ The following content appears twice: first for the Cloudflare CLI (`cf`), then f
 
 Cloudflare CLI
 
-Put `GITHUB_TOKEN`, `ANTHROPIC_API_KEY`, and `WEBHOOK_SECRET` in an uncommitted JSON file mapping each secret name to `{"type": "secret_text", "text": "<VALUE>"}`, then upload them in a single version with `--secrets @<FILE>`:
+Put `GITHUB_TOKEN`, `ANTHROPIC_API_KEY`, and `WEBHOOK_SECRET` in an uncommitted JSON file under a top-level `secrets` object. Map each secret name to `{"name": "<SECRET_NAME>", "type": "secret_text", "text": "<VALUE>"}` and pass the file to `--file`:
     
     
     cf workers secrets bulk-edit \
     	--worker code-review-bot \
-    	--secrets @<SECRETS_FILE>.json
+    	--file "<SECRETS_FILE>.json"
 
 Wrangler
 

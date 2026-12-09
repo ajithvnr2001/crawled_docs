@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/browser-run/script/
 title: Custom scripts \u00b7 Cloudflare Browser Run docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:25.945484+00:00
+fetched_at: 2026-12-09T14:29:45.158248+00:00
 ---
 
 # Custom scripts · Cloudflare Browser Run docs
@@ -17,7 +17,7 @@ fetched_at: 2026-12-08T12:58:25.945484+00:00
 
 # Custom scripts
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewChoose an endpointEndpointCommon use casesRun a script in a new session Query parameters Basic usage Run a script on KitesurfRun a script in an existing session Basic usage Continue a session with the SDKsUse the browser bindingTry scripts in the dashboardRunner arguments Playwright Puppeteer CDP Page selectionReturn valuesErrors and timeouts Library timeoutsClose the sessionRun scripts concurrently in one sessionLimitsTroubleshooting
 
@@ -34,10 +34,11 @@ Endpoint | Use it when | Session
   
 To compare custom scripts with Quick Actions and other Browser Sessions methods, such as CDP, refer to [Get started](https://developers.cloudflare.com/browser-run/get-started/).
 
-You can call both script endpoints in two ways:
+You can call both script endpoints in three ways:
 
   * **REST API** : [create a custom API Token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) with `Browser Run - Edit` permission.
   * **Workers binding** : call `env.BROWSER.script()` from a [Cloudflare Worker](https://developers.cloudflare.com/workers/). No API token is needed. Refer to Use the browser binding.
+  * **Cloudflare CLI (`cf`)**: run custom scripts from your terminal with [`cf browser-run script`](https://developers.cloudflare.com/browser-run/reference/cli-commands/#browser-run-script).
 
 
 
@@ -223,7 +224,31 @@ In the Python SDK, the body `timeout` field is named `api_timeout`.
 
 ## Use the browser binding
 
-From a [Worker](https://developers.cloudflare.com/workers/), configure a [browser binding](https://developers.cloudflare.com/browser-run/reference/wrangler/#bindings) and call `script()` directly. No API token is needed when using the binding.
+From a [Worker](https://developers.cloudflare.com/workers/), configure a [browser binding](https://developers.cloudflare.com/browser-run/reference/configuration/#bindings) and call `script()` directly. No API token is needed when using the binding.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "browser-script-example",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-09",
+      	env: {
+      		BROWSER: bindings.browser(),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
@@ -231,7 +256,7 @@ From a [Worker](https://developers.cloudflare.com/workers/), configure a [browse
       "name": "browser-script-example",
       "main": "src/index.ts",
       // Set this to today's date
-      "compatibility_date": "2026-12-08",
+      "compatibility_date": "2026-12-09",
       "browser": {
         "binding": "BROWSER"
       }
@@ -241,7 +266,7 @@ From a [Worker](https://developers.cloudflare.com/workers/), configure a [browse
     name = "browser-script-example"
     main = "src/index.ts"
     # Set this to today's date
-    compatibility_date = "2026-12-08"
+    compatibility_date = "2026-12-09"
     
     [browser]
     binding = "BROWSER"
@@ -323,7 +348,7 @@ To run a script on [Kitesurf](https://developers.cloudflare.com/browser-run/kite
 
 Caution
 
-`script()` is not supported in local development mode. When developing locally with `wrangler dev`, use `npx wrangler dev --remote` or set `"remote": true` in your browser binding configuration.
+`script()` is not supported in local development mode. When developing locally with `cf dev`, set `dev: { remote: true }` on `bindings.browser()` in `cloudflare.config.ts`. When developing with `wrangler dev`, run `npx wrangler dev --remote` or set `"remote": true` in your browser binding configuration.
 
 ## Try scripts in the dashboard
 

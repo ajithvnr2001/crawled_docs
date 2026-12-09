@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/service-providers/crowdstrike/
 title: CrowdStrike \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:15.404034+00:00
+fetched_at: 2026-12-09T14:29:24.339125+00:00
 ---
 
 # CrowdStrike · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # CrowdStrike
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesSet up CrowdStrike as a service provider 1\. Obtain CrowdStrike settings 2\. Add CrowdStrike as a service provider 3\. Configure the posture checkDevice posture attributes
 
@@ -94,13 +94,13 @@ Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-sta
            --name "CrowdStrike" \
            --type crowdstrike_s2s \
            --integration-config-client-id "<CLIENT_ID>" \
-           --integration-config-client-secret @client-secret.txt \
+           --integration-config-client-secret="$(cat client-secret.txt)" \
            --integration-config-api-url "<BASE_URL>" \
            --integration-config-customer-id "<CUSTOMER_ID>" \
            --interval 1h
          rm client-secret.txt
 
-     * `--integration-config-client-id` and `--integration-config-client-secret`: The **Client ID** and **Client Secret** that you copied from CrowdStrike. Pass the secret as `@client-secret.txt`.
+     * `--integration-config-client-id` and `--integration-config-client-secret`: The **Client ID** and **Client Secret** that you copied from CrowdStrike. The example reads the secret from `client-secret.txt`.
      * `--integration-config-api-url`: Your CrowdStrike **Base URL** (**Rest API URL** in the dashboard).
      * `--integration-config-customer-id`: Your CrowdStrike **Customer ID**.
      * `--interval`: The **Polling frequency** , in minutes (`m`) or hours (`h`), for example `30m` or `1h`.

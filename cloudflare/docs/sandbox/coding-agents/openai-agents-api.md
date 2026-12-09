@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/coding-agents/openai-agents-api/
 title: Run Codex with the OpenAI Agents API in a sandbox \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:55.355698+00:00
+fetched_at: 2026-12-09T14:29:19.178441+00:00
 ---
 
 # Run Codex with the OpenAI Agents API in a sandbox · Cloudflare Sandboxes docs
@@ -111,11 +111,11 @@ The following content appears twice: first for the Cloudflare CLI (`cf`), then f
 
 Cloudflare CLI
 
-Put `{"type": "secret_text", "text": "<OPENAI_WEBHOOK_SECRET>"}` in an uncommitted JSON file and pass it with `--body @<FILE>`:
+Put `{"type": "secret_text", "text": "<OPENAI_WEBHOOK_SECRET>"}` in an uncommitted JSON file and pass its contents to `--body`:
     
     cf workers secrets update OPENAI_WEBHOOK_SECRET \
     	--worker <WORKER_NAME> \
-    	--body @<SECRET_FILE>.json
+      --body "$(cat '<SECRET_FILE>.json')"
 
 Wrangler
 

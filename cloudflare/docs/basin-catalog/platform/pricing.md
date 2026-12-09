@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/basin-catalog/platform/pricing/
 title: Pricing \u00b7 Cloudflare Basin Catalog docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:24.451387+00:00
+fetched_at: 2026-12-09T14:29:44.803140+00:00
 ---
 
 # Pricing · Cloudflare Basin Catalog docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:05:24.451387+00:00
 
 # Pricing
 
-Last updated Oct 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/basin-catalog/platform/pricing/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBasin Catalog pricing Catalog operations Compaction Snapshot ExpirationBilling examples Example 1: Low-volume analytics table Example 2: Streaming ingest at 20 MB/sCloudflare billing policy
 
@@ -74,6 +74,8 @@ When you turn on [automatic snapshot expiration](https://developers.cloudflare.c
 
 ## Billing examples
 
+[R2 Standard storage pricing is increasing](https://developers.cloudflare.com/changelog/post/2026-12-08-r2-pricing-update/) to $0.0185 / GB-month on January 1, 2027, and these examples use the new rate. Existing pay-as-you-go subscriptions move to the new rate on March 15, 2027.
+
 ### Example 1: Low-volume analytics table
 
 A user maintains a single Iceberg table with 50 GB of data. They make 500,000 catalog operations per month and have compaction turned on, which processes 20 GB across 200,000 files.
@@ -85,7 +87,7 @@ Compaction (data processed) | 20 GB | 10 GB | 10 GB | $0.05
 Compaction (objects) | 200,000 | 1,000,000 | 0 | $0.00  
 **Total (Data Catalog)** |  |  |  | **$0.05**  
   
-Standard R2 storage charges ($0.015 / GB-month) apply separately for the 50 GB of data stored.
+Standard R2 storage charges ($0.0185 / GB-month) apply separately for the 50 GB of data stored.
 
 ### Example 2: Streaming ingest at 20 MB/s
 
@@ -93,11 +95,11 @@ A user streams data into an Iceberg table at 20 MB/s using [Basin Pipelines](htt
 
 Dimension | Usage | Included | Billable | Cost  
 ---|---|---|---|---  
-R2 storage | 50,625 GB-month | 10 GB-month | 50,615 GB-month | $759.23  
+R2 storage | 50,625 GB-month | 10 GB-month | 50,615 GB-month | $936.38  
 Catalog operations | 347,000 | 1,000,000 | 0 | $0.00  
 Compaction (data processed) | 50,625 GB | 10 GB | 50,615 GB | $253.08  
 Compaction (objects) | 43,200 | 1,000,000 | 0 | $0.00  
-**Total** |  |  |  | **$1,012.31**  
+**Total** |  |  |  | **$1,189.46**  
   
 For large-scale use cases, storage costs are typically the largest component of the bill.
 
@@ -112,7 +114,7 @@ To learn more about how usage is billed, refer to [Cloudflare Billing Policy](ht
 
 
 
-[PreviousMetrics and analytics](https://developers.cloudflare.com/basin-catalog/observability/metrics/)
+[PreviousMetrics and analytics](https://developers.cloudflare.com/basin-catalog/observability/metrics/)[NextRole-based access control](https://developers.cloudflare.com/basin-catalog/platform/role-based-access-control/)
 
 Was this helpful?
 

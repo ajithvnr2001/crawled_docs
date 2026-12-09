@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/sdk/tutorials/automated-testing-pipeline/
 title: Automated testing pipeline (Sandbox SDK 0.x) \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:49.366020+00:00
+fetched_at: 2026-12-09T14:29:18.771814+00:00
 ---
 
 # Automated testing pipeline (Sandbox SDK 0.x) · Cloudflare Sandboxes docs
@@ -256,12 +256,12 @@ The following content appears twice: first for the Cloudflare CLI (`cf`), then f
 
 Cloudflare CLI
 
-Put `{"type": "secret_text", "text": "<GITHUB_TOKEN>"}` in an uncommitted JSON file and upload it with `--body @<FILE>`:
+Put `{"type": "secret_text", "text": "<GITHUB_TOKEN>"}` in an uncommitted JSON file and pass its contents to `--body`:
     
     
     cf workers secrets update GITHUB_TOKEN \
     	--worker test-pipeline \
-    	--body @<SECRET_FILE>.json
+    	--body "$(cat '<SECRET_FILE>.json')"
 
 Wrangler
 

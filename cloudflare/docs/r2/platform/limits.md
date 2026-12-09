@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/r2/platform/limits/
 title: Limits \u00b7 Cloudflare R2 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T00:05:07.655771+00:00
+fetched_at: 2026-12-09T14:29:44.714960+00:00
 ---
 
 # Limits · Cloudflare R2 docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-03T00:05:07.655771+00:00
 
 # Limits
 
-Last updated Dec 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewRate limiting on managed public buckets through r2.devCloudflare REST APIBandwidth
 
@@ -80,7 +80,7 @@ You can break down bandwidth usage by:
 
 
 
-If your workload requires more upload or download bandwidth than your current limit, complete the [Limit Increase Request Form ↗︎](https://forms.gle/eX6pXvit1wBv77Yw5) to request a higher limit.
+If your workload requires more upload or download bandwidth than your current limit, contact the [Cloudflare Sales team ↗︎](https://www.cloudflare.com/plans/enterprise/contact/) or your account team. High-bandwidth options include reserved bandwidth through dedicated network links and a higher R2 bandwidth limit. For more information, refer to [R2 pricing](https://developers.cloudflare.com/r2/pricing/#bandwidth).
 
 ## Footnotes
 

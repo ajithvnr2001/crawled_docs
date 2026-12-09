@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/browser-run/stagehand/
 title: Stagehand \u00b7 Cloudflare Browser Run docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-12T09:30:27.851499+00:00
+fetched_at: 2026-12-09T14:29:45.251408+00:00
 ---
 
 # Stagehand · Cloudflare Browser Run docs
@@ -17,7 +17,7 @@ fetched_at: 2026-11-12T09:30:27.851499+00:00
 
 # Stagehand
 
-Last updated Nov 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewUse Stagehand in a Worker with Workers AI 1\. Set up your project 2\. Configure your Worker 3\. Write the Worker code 4\. Build the project 5\. Deploy to Cloudflare WorkersUse Cloudflare AI Gateway with Workers AIUse a third-party modelUse Cloudflare AI Gateway with a third-party modelStagehand API
 
@@ -59,11 +59,40 @@ Install the necessary dependencies:
 
 ### 2\. Configure your Worker
 
-Update your Wrangler configuration file to include the bindings for Browser Run and [Workers AI](https://developers.cloudflare.com/workers-ai/):
+Update your Worker configuration file to include the bindings for Browser Run and [Workers AI](https://developers.cloudflare.com/workers-ai/):
 
 Note
 
-Your Worker configuration must include the `nodejs_compat` compatibility flag and a `compatibility_date` of 2025-09-15 or later.
+Your Worker configuration must include the `nodejs_compat` compatibility flag and a compatibility date of `2025-09-15` or later.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "stagehand-example",
+      	entrypoint,
+      	compatibilityFlags: ["nodejs_compat"],
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-09",
+      	observability: {
+      		enabled: true,
+      	},
+      	env: {
+      		BROWSER: bindings.browser(),
+      		AI: bindings.ai({ dev: { remote: true } }),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
@@ -72,7 +101,7 @@ Your Worker configuration must include the `nodejs_compat` compatibility flag an
     	"upload_source_maps": true,
     	"compatibility_flags": ["nodejs_compat"],
     	// Set this to today's date
-    	"compatibility_date": "2026-11-12",
+    	"compatibility_date": "2026-12-09",
     	"observability": {
     		"enabled": true
     	},
@@ -90,7 +119,7 @@ Your Worker configuration must include the `nodejs_compat` compatibility flag an
     upload_source_maps = true
     compatibility_flags = [ "nodejs_compat" ]
     # Set this to today's date
-    compatibility_date = "2026-11-12"
+    compatibility_date = "2026-12-09"
     
     [observability]
     enabled = true
@@ -101,7 +130,13 @@ Your Worker configuration must include the `nodejs_compat` compatibility flag an
     [ai]
     binding = "AI"
 
-If you are using the [Cloudflare Vite plugin ↗︎](https://developers.cloudflare.com/workers/vite-plugin/), you need to include the following [alias ↗︎](https://vite.dev/config/shared-options.html#resolve-alias) in `vite.config.ts`:
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Add the [resolve alias ↗︎](https://vite.dev/config/shared-options.html#resolve-alias) to `vite.config.ts` so Vite resolves `playwright` to `@cloudflare/playwright`:
+
+vite.config.tsts
     
     
     export default defineConfig({
@@ -113,14 +148,30 @@ If you are using the [Cloudflare Vite plugin ↗︎](https://developers.cloudfla
     	},
     });
 
-If you are not using the Cloudflare Vite plugin, you need to include the following [module alias ↗︎](https://developers.cloudflare.com/workers/wrangler/configuration/#module-aliasing) to the wrangler configuration:
+Wrangler
+
+If you are using the [Cloudflare Vite plugin](https://developers.cloudflare.com/workers/vite-plugin/), include the following [alias ↗︎](https://vite.dev/config/shared-options.html#resolve-alias) in `vite.config.ts`:
+
+vite.config.tsts
+    
+    
+    export default defineConfig({
+    	// ...
+    	resolve: {
+    		alias: {
+    			playwright: "@cloudflare/playwright",
+    		},
+    	},
+    });
+
+If you are not using the Cloudflare Vite plugin, add the [module alias](https://developers.cloudflare.com/workers/wrangler/configuration/#module-aliasing) to your Wrangler configuration:
     
     
     {
     	// ...
     	"alias": {
-    		"playwright": "@cloudflare/playwright",
-    	},
+    		"playwright": "@cloudflare/playwright"
+    	}
     }
 
 ### 3\. Write the Worker code
@@ -128,6 +179,57 @@ If you are not using the Cloudflare Vite plugin, you need to include the followi
 Copy [workersAIClient.ts ↗︎](https://github.com/cloudflare/browser-run/blob/main/packages/playwright-cloudflare/examples/stagehand/src/worker/workersAIClient.ts) to your project.
 
 Then, in your Worker code, import the `workersAIClient.ts` file and use it to configure a new `Stagehand` instance:
+
+src/index.jsjs
+    
+    
+    import { Stagehand } from "@browserbasehq/stagehand";
+    import { z } from "zod";
+    import { endpointURLString } from "@cloudflare/playwright";
+    import { WorkersAIClient } from "./workersAIClient";
+    
+    export default {
+    	async fetch(request, env) {
+    		if (new URL(request.url).pathname !== "/")
+    			return new Response("Not found", { status: 404 });
+    
+    		const stagehand = new Stagehand({
+    			env: "LOCAL",
+    			localBrowserLaunchOptions: { cdpUrl: endpointURLString(env.BROWSER) },
+    			llmClient: new WorkersAIClient(env.AI),
+    			verbose: 1,
+    		});
+    
+    		await stagehand.init();
+    		const page = stagehand.page;
+    
+    		await page.goto("https://demo.playwright.dev/movies");
+    
+    		// if search is a multi-step action, stagehand will return an array of actions it needs to act on
+    		const actions = await page.observe('Search for "Furiosa"');
+    		for (const action of actions) await page.act(action);
+    
+    		await page.act("Click the search result");
+    
+    		// normal playwright functions work as expected
+    		await page.waitForSelector(".info-wrapper .cast");
+    
+    		let movieInfo = await page.extract({
+    			instruction: "Extract movie information",
+    			schema: z.object({
+    				title: z.string(),
+    				year: z.number(),
+    				rating: z.number(),
+    				genres: z.array(z.string()),
+    				duration: z.number().describe("Duration in minutes"),
+    			}),
+    		});
+    
+    		await stagehand.close();
+    
+    		return Response.json(movieInfo);
+    	},
+    };
 
 src/index.tsts
     
@@ -239,9 +341,28 @@ In this example, we've named the gateway `stagehand-example-gateway`.
 If you want to use a model outside of Workers AI, you can configure Stagehand to use models from supported [third-party providers ↗︎](https://docs.stagehand.dev/configuration/models#supported-providers), including OpenAI and Anthropic, by providing your own credentials.
 
 In this example, you will configure Stagehand to use [OpenAI ↗︎](https://openai.com/). You will need an OpenAI API key. Cloudflare recommends storing your API key as a [secret](https://developers.cloudflare.com/workers/configuration/secrets/).
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Declare `OPENAI_API_KEY: bindings.secret()` under `worker.env` in `cloudflare.config.ts`, add `OPENAI_API_KEY=<YOUR_API_KEY>` to an uncommitted `.env` file, and upload it during deployment with [`cf deploy --secrets-file`](https://developers.cloudflare.com/cf/projects/#deploy):
+    
+    
+    cf deploy --secrets-file .env
+
+Wrangler
+
+npmyarnpnpm
     
     
     npx wrangler secret put OPENAI_API_KEY
+    
+    
+    yarn wrangler secret put OPENAI_API_KEY
+    
+    
+    pnpm wrangler secret put OPENAI_API_KEY
 
 Then, configure Stagehand with your provider, model, and API key.
     

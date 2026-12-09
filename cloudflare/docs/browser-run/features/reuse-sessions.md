@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/browser-run/features/reuse-sessions/
 title: Reuse sessions \u00b7 Cloudflare Browser Run docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:33.749811+00:00
+fetched_at: 2026-12-09T14:29:46.394836+00:00
 ---
 
 # Reuse sessions · Cloudflare Browser Run docs
@@ -18,9 +18,9 @@ fetched_at: 2026-10-13T08:48:33.749811+00:00
 
 # Reuse sessions
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-Overview1\. Create a Worker project2\. Install Puppeteer3\. Configure the Wrangler configuration file4\. Code5\. Test6\. Deploy
+Overview1\. Create a Worker project2\. Install Puppeteer3\. Configure your Worker4\. Code5\. Test6\. Deploy
 
 By default, each Browser Sessions request launches a new browser instance. Reusing sessions eliminates cold-start time and improves performance by reconnecting to an existing browser instead of launching a new one.
 
@@ -37,7 +37,21 @@ There are two approaches to reusing sessions:
 
 [Cloudflare Workers](https://developers.cloudflare.com/workers/) provides a serverless execution environment that allows you to create new applications or augment existing ones without configuring or maintaining infrastructure. Your Worker application is a container to interact with a headless browser to do actions, such as taking screenshots.
 
-Create a new Worker project named `browser-worker` by running:
+Create a new Worker project named `browser-worker`:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf init browser-worker
+
+Change into the project directory:
+    
+    
+    cd browser-worker
+
+Wrangler
 
 npmyarnpnpm
     
@@ -83,11 +97,36 @@ Note
 
 Concurrent connections require `@cloudflare/puppeteer` version 1.1.0 or later. For Playwright, they require `@cloudflare/playwright` version 1.3.0 or later. Older versions use the legacy single-connection workflow.
 
-## 3\. Configure the [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/)
+## 3\. Configure your Worker
 
 Note
 
-Your Worker configuration must include the `nodejs_compat` compatibility flag and a `compatibility_date` of 2025-09-15 or later.
+Your Worker configuration must include the `nodejs_compat` compatibility flag and a compatibility date of `2025-09-15` or later.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "browser-worker",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-09",
+      	compatibilityFlags: ["nodejs_compat"],
+      	env: {
+      		MYBROWSER: bindings.browser(),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
@@ -96,7 +135,7 @@ Your Worker configuration must include the `nodejs_compat` compatibility flag an
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-10-13",
+    	"compatibility_date": "2026-12-09",
     	"compatibility_flags": ["nodejs_compat"],
     	"browser": {
     		"binding": "MYBROWSER",
@@ -109,7 +148,7 @@ Your Worker configuration must include the `nodejs_compat` compatibility flag an
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-10-13"
+    compatibility_date = "2026-12-09"
     compatibility_flags = [ "nodejs_compat" ]
     
     [browser]
@@ -317,23 +356,56 @@ Besides `puppeteer.sessions()`, Puppeteer provides other [session management met
 
 ## 5\. Test
 
-Run `npx wrangler dev` to test your Worker locally.
+Test your Worker locally:
 
-Use real headless browser during local development
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
 
-To interact with a real headless browser during local development, set `"remote" : true` in the Browser binding configuration. Learn more in our [remote bindings documentation](https://developers.cloudflare.com/workers/local-development/#remote-bindings).
-
-To test go to the following URL:
+Cloudflare CLI
     
     
-    <LOCAL_HOST_URL>/?url=https://example.com
+    cf dev
+
+To test, open `http://localhost:5173/?url=https://example.com`.
+
+Wrangler
+    
+    
+    npx wrangler dev
+
+To test, open `http://localhost:8787/?url=https://example.com`.
+
+Connect to remote Browser Run during local development
+
+By default, local development runs Puppeteer, Playwright, CDP, and `.quickAction()` against local Chrome. To connect to Cloudflare's managed Browser Run service instead, set `dev: { remote: true }` on `bindings.browser()` in `cloudflare.config.ts` (or `"remote": true` on the browser binding in Wrangler configuration). For more information, refer to [remote bindings](https://developers.cloudflare.com/workers/local-development/#remote-bindings).
 
 ## 6\. Deploy
 
-Run `npx wrangler deploy` to deploy your Worker to the Cloudflare global network and then to go to the following URL:
+Deploy your Worker to the Cloudflare global network:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
     
     
-    <YOUR_WORKER>.<YOUR_SUBDOMAIN>.workers.dev/?url=https://example.com
+    cf deploy
+
+Wrangler
+
+npmyarnpnpm
+    
+    
+    npx wrangler deploy
+    
+    
+    yarn wrangler deploy
+    
+    
+    pnpm wrangler deploy
+
+Then open:
+    
+    
+    https://<YOUR_WORKER>.<YOUR_SUBDOMAIN>.workers.dev/?url=https://example.com
 
 [PreviousCustom fonts](https://developers.cloudflare.com/browser-run/features/custom-fonts/)[NextGuardrails](https://developers.cloudflare.com/browser-run/features/guardrails/)
 

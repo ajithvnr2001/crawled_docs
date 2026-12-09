@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/agent-class/sub-agents/
 title: Sub-agents \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-28T08:03:51.180888+00:00
+fetched_at: 2026-12-09T14:29:15.329831+00:00
 ---
 
 # Sub-agents · Cloudflare Agents docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-28T08:03:51.180888+00:00
 
 # Sub-agents
 
-Last updated Oct 27, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewQuick startsubAgent SubAgentStub Requirements Notes for testingabortSubAgentdeleteSubAgentIntrospection and access control hasSubAgent listSubAgents onBeforeSubAgentParent and child identityClient routing useAgent({ sub }) Direct HTTP and WebSocket URLs Custom HTTP routing External typed RPCStorage isolationNaming and identityPatterns Parallel sub-agents Nested sub-agents Callback streamingScheduling and durable work Workflows from sub-agentsExampleRelated
 
@@ -72,7 +72,7 @@ Both classes must be exported from the worker entry point. No separate Durable O
     {
       "$schema": "./node_modules/wrangler/config-schema.json",
       // Set this to today's date
-      "compatibility_date": "2026-10-27",
+      "compatibility_date": "2026-12-09",
       "compatibility_flags": [
         "nodejs_compat"
       ],
@@ -96,7 +96,7 @@ Both classes must be exported from the worker entry point. No separate Durable O
     
     
     # Set this to today's date
-    compatibility_date = "2026-10-27"
+    compatibility_date = "2026-12-09"
     compatibility_flags = ["nodejs_compat"]
     
     [[durable_objects.bindings]]
@@ -711,17 +711,18 @@ Method | Behavior in sub-agent
 `schedule()` / `scheduleEvery()` | Work normally and run callbacks inside the sub-agent  
 `cancelSchedule()` | Works for schedules owned by the calling sub-agent  
 `getScheduleById()` / `listSchedules()` | Work and return schedules scoped to the calling sub-agent  
-`keepAlive()` / `keepAliveWhile()` | Work by delegating the heartbeat to the top-level parent  
+`keepAlive()` / `keepAliveWhile()` | Work. The heartbeat is stored in the sub-agent, and the top-level parent's alarm wakes it, which keeps the whole tree awake  
 `runFiber()` | Works, with fiber rows and snapshots stored in the child's SQLite database  
+`queue()` | Works, with queued items stored and run in the child  
 `setState()` | Works normally and writes to the child's own storage  
 `this.sql` | Works normally and points at the child's own SQLite database  
 `subAgent()` | Works, so sub-agents can spawn their own children  
   
-The top-level parent still owns the physical Durable Object alarm because facets do not have independent alarm slots. The Agents SDK records which child owns each scheduled callback or recovery check, wakes the parent, and routes the work back into the child. The callback still runs with the sub-agent as `this`, so it uses the child's state, SQLite storage, and `getCurrentAgent()` context.
+Each child keeps its schedules, queued items, fibers, and keep-alive heartbeat in its own SQLite storage. The top-level parent still owns the physical Durable Object alarm because facets do not have independent alarm slots. It keeps one wake per child that has work due, and when the alarm fires it calls into that child, which runs its due work. The callback still runs with the sub-agent as `this`, so it uses the child's state, SQLite storage, and `getCurrentAgent()` context.
 
-The older synchronous `getSchedule()` and `getSchedules()` APIs throw inside sub-agents because scheduled rows are stored on the top-level parent. Use `getScheduleById()` and `listSchedules()` instead.
+The older synchronous `getSchedule()` and `getSchedules()` APIs also work inside sub-agents. They are deprecated. Prefer `getScheduleById()` and `listSchedules()`.
 
-Calling `this.destroy()` inside a sub-agent delegates cleanup to the parent. The parent cancels that sub-agent's schedules, removes recovery metadata for the sub-agent and its descendants, removes the registry entry, and asks the runtime to wipe the child storage. Treat `this.destroy()` as fire-and-forget because deleting the sub-agent can abort its isolate before the method returns cleanly.
+Calling `this.destroy()` inside a sub-agent delegates cleanup to the parent. The parent drops its wakes for the sub-agent and its descendants, removes the registry entry, and asks the runtime to wipe the child's storage, which holds the child's schedules. Treat `this.destroy()` as fire-and-forget because deleting the sub-agent can abort its isolate before the method returns cleanly.
 
 ### Workflows from sub-agents
 

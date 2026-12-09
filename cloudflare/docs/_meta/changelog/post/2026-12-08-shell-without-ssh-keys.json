@@ -1,0 +1,7 @@
+{
+  "url": "https://developers.cloudflare.com/changelog/post/2026-12-08-shell-without-ssh-keys/",
+  "file": "changelog/post/2026-12-08-shell-without-ssh-keys.md",
+  "title": "Open a shell in a container from the Cloudflare CLI or Wrangler without SSH keys \u00b7 Changelog",
+  "method": "scrapling+scrapegraph",
+  "fetched_at": "2026-12-09T14:29:12.142376+00:00"
+}

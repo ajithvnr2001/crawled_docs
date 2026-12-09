@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/browser-run/features/webmcp/
 title: WebMCP \u00b7 Cloudflare Browser Run docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-24T12:11:04.835656+00:00
+fetched_at: 2026-12-09T14:29:46.313684+00:00
 ---
 
 # WebMCP · Cloudflare Browser Run docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-24T12:11:04.835656+00:00
 
 # WebMCP
 
-Last updated Nov 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewGet started Manual testing with DevTools Using an AI AgentUse WebMCP with KitesurfLimitationsMore resourcesTroubleshooting
 
@@ -26,7 +26,7 @@ OverviewGet started Manual testing with DevTools Using an AI AgentUse WebMCP wit
 
 Browser Run supports WebMCP through two browser backends:
 
-  * **Chrome Lab** : Start a session with `lab=true`, `wrangler browser create --lab`, or `lab: true` in the `launch()` options of `@cloudflare/puppeteer` or `@cloudflare/playwright`.
+  * **Chrome Lab** : Start a session with `lab=true`, `cf browser-run devtools browser create --lab`, `wrangler browser create --lab`, or `lab: true` in the `launch()` options of `@cloudflare/puppeteer` or `@cloudflare/playwright`.
   * **[Kitesurf](https://developers.cloudflare.com/browser-run/kitesurf/)** : Add `browser=kitesurf` to the CDP WebSocket URL.
 
 
@@ -43,11 +43,21 @@ WebMCP is an experimental Chrome feature, so it requires a lab session. Browser 
 
 Lab sessions are experimental and should not be used for production workloads.
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Use `cf browser-run devtools browser create` to acquire a lab browser session with a 5-minute keep-alive (`--keep-alive` is in milliseconds):
+    
+    
+    cf browser-run devtools browser create --lab --keep-alive 300000 --targets
+
+Copy `targets[0].devtoolsFrontendUrl` from the JSON response and open it in your browser to view the session.
+
+Wrangler
+
 Use the new `wrangler browser` command to acquire a lab browser session:
     
-    
-    # make sure you have the latest version of wrangler
-    npm i -g wrangler@latest
     
     # create a lab browser session with 5 minute keep-alive
     wrangler browser create --lab --keep-alive 300
@@ -137,6 +147,24 @@ _Agent clicks the hotel, executes`start_booking`, then `complete_booking` with t
 
 Some WebMCP tools require human confirmation before completing sensitive actions. For example, `complete_booking` waits for you to select **Confirm Reservation** before finalizing a reservation. To interact with these human-in-the-loop (HITL) prompts, you need to open the browser's live view.
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Once the agent has started a session, list active sessions to get the session ID:
+    
+    
+    cf browser-run devtools session list
+
+Then, generate a Live View URL for that session:
+    
+    
+    cf browser-run devtools browser live-view create <SESSION_ID> --view-mode devtools
+
+Copy `devtoolsFrontendUrl` from the JSON response and open it in your browser.
+
+Wrangler
+
 Once the agent has started a session, list active sessions to get the session ID:
     
     
@@ -163,7 +191,7 @@ Kitesurf also supports declarative form tools, which use the `toolname` and `too
   * Lab sessions use experimental Chrome features, which may have stability issues.
   * Kitesurf does not implement the WebMCP `tools` permissions policy or origin-based tool filtering.
   * Kitesurf does not expose tools registered in iframe or popup pages through CDP.
-  * Kitesurf sessions do not appear in `wrangler browser list` and have no live view. When an agent uses Chrome DevTools MCP with Kitesurf, you cannot confirm tools that wait for user interaction, such as `complete_booking`. To confirm these tools, run them manually from the DevTools **WebMCP** panel in the [Kitesurf playground ↗︎](https://kitesurf.dev/).
+  * Kitesurf sessions do not appear in `cf browser-run devtools session list` or `wrangler browser list` and have no live view. When an agent uses Chrome DevTools MCP with Kitesurf, you cannot confirm tools that wait for user interaction, such as `complete_booking`. To confirm these tools, run them manually from the DevTools **WebMCP** panel in the [Kitesurf playground ↗︎](https://kitesurf.dev/).
   * Lab sessions count against your regular [rate limits](https://developers.cloudflare.com/browser-run/limits/) and [pricing](https://developers.cloudflare.com/browser-run/pricing/).
 
 

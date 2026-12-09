@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/guides/configure-policies/
 title: Configure policies \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:25.782047+00:00
+fetched_at: 2026-12-09T14:29:30.950075+00:00
 ---
 
 # Configure policies · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-08T12:58:25.782047+00:00
 
 # Configure policies
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCreate a workloadCreate a policyCreate a policy setAttach the set to a deployment Default mode and enforcement
 
@@ -118,11 +118,11 @@ r2-read-only.regotxt
          cf zero-trust cws policies create \
            --name "r2-read-only" \
            --filter 'application.name == "Cloudflare" and application.service == "r2"' \
-           --rego-source @r2-read-only.rego \
+           --rego-source="$(cat r2-read-only.rego)" \
            --entrypoint valid
 
      * `--filter`: The Wirefilter expression that selects the requests that run the Rego check.
-     * `--rego-source`: The Rego source, or `@` followed by the path to a file.
+     * `--rego-source`: The Rego source text.
      * `--entrypoint`: The rule that determines whether a request passes. Use `valid`. Required.
   3. Note the `id` in the output. You need it to add the policy to a policy set.
 
@@ -166,7 +166,7 @@ policies.jsonjson
          
          cf zero-trust cws policy-sets create \
            --name "r2-guardrails" \
-           --policies @policies.json \
+           --policies "$(cat policies.json)" \
            --include-workload-ids <WORKLOAD_ID>
 
      * `--include-workload-ids`: (Optional) The workloads to include. If you omit this option, the set has no inclusion restriction.

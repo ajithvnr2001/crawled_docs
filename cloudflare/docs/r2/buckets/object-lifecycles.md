@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/r2/buckets/object-lifecycles/
 title: Object lifecycles \u00b7 Cloudflare R2 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:03.978300+00:00
+fetched_at: 2026-12-09T14:29:19.974086+00:00
 ---
 
 # Object lifecycles · Cloudflare R2 docs
@@ -80,7 +80,7 @@ Cloudflare CLI
 
   3. Apply a lifecycle configuration from a JSON file using [`cf r2 buckets lifecycle replace`](https://developers.cloudflare.com/r2/reference/cli-commands/#cf-r2-buckets-lifecycle-replace):
          
-         cf r2 buckets lifecycle replace <BUCKET_NAME> --body @<FILE_PATH>
+         cf r2 buckets lifecycle replace <BUCKET_NAME> --body "$(cat '<FILE_PATH>')"
 
 
 
@@ -278,7 +278,7 @@ Cloudflare CLI
 To remove a specific lifecycle rule, omit it from your updated lifecycle JSON file and apply the remaining rules with [`cf r2 buckets lifecycle replace`](https://developers.cloudflare.com/r2/reference/cli-commands/#cf-r2-buckets-lifecycle-replace):
     
     
-    cf r2 buckets lifecycle replace <BUCKET_NAME> --body @<FILE_PATH>
+    cf r2 buckets lifecycle replace <BUCKET_NAME> --body "$(cat '<FILE_PATH>')"
 
 To remove all lifecycle rules from your bucket, pass an empty rules array:
     

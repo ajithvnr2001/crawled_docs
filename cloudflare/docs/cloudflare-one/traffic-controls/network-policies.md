@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/
 title: Network policies \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:38.302103+00:00
+fetched_at: 2026-12-09T14:29:34.137732+00:00
 ---
 
 # Network policies · Cloudflare One docs
@@ -18,9 +18,9 @@ fetched_at: 2026-12-05T10:23:38.302103+00:00
 
 # Network policies
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewActions Allow Block Network OverrideSelectors Access Infrastructure Target Access Private App Application Browser Isolation  Content Categories Destination Continent Destination Country Destination IP Destination Port Detected Protocol Device Posture Protocol Proxy Endpoint Security Categories SNI SNI Domain Source Continent Source Country Source Internal IP Source IP Source Port Traffic Destination  Traffic Source  Users Virtual NetworkComparison operatorsValue Regular expressionsLogical operators
+OverviewActions Allow Block Network OverrideSelectors Access Infrastructure Target Access Private App Application Browser Isolation  Content Categories Destination Continent Destination Country Destination IP Destination Port Detected Protocol Device attributes Device Posture Protocol Proxy Endpoint Security Categories SNI SNI Domain Source Continent Source Country Source Internal IP Source IP Source Port Traffic Destination  Traffic Source  Users Virtual NetworkComparison operatorsValue Regular expressionsLogical operators
 
 Note
 
@@ -103,6 +103,19 @@ Available selectors
 
 
 
+**Device attributes**
+
+  * Device OS
+  * Device Name
+  * Device Serial Number
+  * Device ID
+  * Device Manufacturer
+  * Device Model
+  * Device Client Version
+  * Device Tag
+
+
+
 Policies with Allow actions allow network traffic to reach certain IPs or ports. In a default-block configuration, Allow policies define the exceptions — traffic that does not match an Allow policy will be blocked by a lower-priority catch-all Block policy. For example, the following configuration allows specific users to reach a given IP address:
 
 Selector | Operator | Value | Logic | Action  
@@ -158,6 +171,19 @@ Available selectors
 **Device Posture**
 
   * Passed Device Posture Checks
+
+
+
+**Device attributes**
+
+  * Device OS
+  * Device Name
+  * Device Serial Number
+  * Device ID
+  * Device Manufacturer
+  * Device Model
+  * Device Client Version
+  * Device Tag
 
 
 
@@ -255,6 +281,19 @@ Available selectors
 
 
 
+**Device attributes**
+
+  * Device OS
+  * Device Name
+  * Device Serial Number
+  * Device ID
+  * Device Manufacturer
+  * Device Model
+  * Device Client Version
+  * Device Tag
+
+
+
 Policies with Network Override actions override traffic directed to or coming from certain IPv4/IPv6 addresses or ports. Destination IPs can be public IPs or private IPs connected to your Zero Trust network. For example, the following configuration overrides traffic sent to a public IP with a private IP based on a user's identity:
 
 Selector | Operator | Value | Logic | Action  
@@ -270,6 +309,8 @@ If the override destination IP is unreachable, Gateway still rewrites the destin
 Gateway will only log successful override connections in your [network logs](https://developers.cloudflare.com/cloudflare-one/insights/logs/dashboard-logs/gateway-logs/#network-logs).
 
 ## Selectors
+
+Use the [shared selector names](https://developers.cloudflare.com/cloudflare-one/traffic-controls/expression-syntax/#selector-names) when creating or updating expressions. Existing expressions using legacy names remain supported.
 
 Gateway matches network traffic against the following selectors, or criteria.
 
@@ -305,7 +346,7 @@ Whether the current session is running inside [Remote Browser Isolation](https:/
 
 UI name | API example  
 ---|---  
-Browser Isolation | `net.is_isolated == true`  
+Browser Isolation | `is_isolated == true`  
   
 ### Content Categories
 
@@ -313,7 +354,7 @@ Applications within a specific [security category](https://developers.cloudflare
 
 UI name | API example  
 ---|---  
-Content Categories | `any(net.fqdn.content_category[*] in {1})`  
+Content Categories | `any(content_categories[*] in {1})`  
   
 ### Destination Continent
 
@@ -331,7 +372,7 @@ South America | `SA`
   
 UI name | API example  
 ---|---  
-Destination Continent IP Geolocation | `net.dst.geo.continent == "EU"`  
+Destination Continent IP Geolocation | `ip.dst.continent == "EU"`  
   
 ### Destination Country
 
@@ -339,7 +380,7 @@ The country that the request is destined for. Geolocation is determined from the
 
 UI name | API example  
 ---|---  
-Destination Country IP Geolocation | `net.dst.geo.country == "RU"`  
+Destination Country IP Geolocation | `ip.dst.country == "RU"`  
   
 ### Destination IP
 
@@ -347,7 +388,7 @@ The IP address of the request's target.
 
 UI name | API example  
 ---|---  
-Destination IP | `any(net.dst.ip[*] in {10.0.0.0/8})`  
+Destination IP | `ip.dst in {198.51.100.0/24}`  
   
 ### Destination Port
 
@@ -365,9 +406,34 @@ UI name | API example
 ---|---  
 Detected Protocol | `net.protocol.detection == "ssh"`  
   
+### Device attributes
+
+Use device attributes to target devices directly, without creating a posture check. These selectors match information about enrolled Cloudflare One Clients, including administrator-assigned tags.
+
+The **Device attributes** group includes the following selectors:
+
+UI name | API example  
+---|---  
+Device OS | `device.os.type == "windows"`  
+Device Name | `device.name == "kiosk-01"`  
+Device Serial Number | `device.serial_number in {"ABC123" "DEF456"}`  
+Device ID | `device.id == "6d48997c-a1ec-4b16-b42e-d43ab4d071d1"`  
+Device Manufacturer | `device.manufacturer == "Acme"`  
+Device Model | `device.model == "Model One"`  
+Device Client Version | `device.client_version >= "2026.1.0"`  
+Device Tag | `device.tags["device-type"] == "kiosk"`  
+  
+You can [tag devices](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/#tag-devices) with key-value pairs and use **Device Tag** to apply policies to those groups.
+
+To match an OS version, select one **Device OS** and select **Add version**. For supported operators, OS-specific version fields, and matching behavior, refer to [Device attributes](https://developers.cloudflare.com/cloudflare-one/traffic-controls/device-attributes/).
+
+When using the API or Terraform, put device attribute expressions in `identity`.
+
 ### Device Posture
 
 With the Device Posture selector, admins can use signals from end-user devices to secure access to their internal and external resources. For example, a security admin can choose to limit all access to internal applications based on whether specific software is installed on a device and/or if the device or software are configured in a particular way.
+
+To match OS, hostname, serial number, physical-device ID, hardware, or client version without a posture check, use [device attribute selectors](https://developers.cloudflare.com/cloudflare-one/traffic-controls/device-attributes/). Continue to use posture checks for device health requirements.
 
 For more information on device posture checks, refer to [Device posture](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/).
 
@@ -401,7 +467,7 @@ Applications within a specific [security category](https://developers.cloudflare
 
 UI name | API example  
 ---|---  
-Security Categories | `any(net.fqdn.security_category[*] in {1})`  
+Security Categories | `any(security_categories[*] in {1})`  
   
 ### SNI
 
@@ -441,7 +507,7 @@ South America | `SA`
   
 UI name | API example  
 ---|---  
-Source Continent IP Geolocation | `net.src.geo.continent == "North America"`  
+Source Continent IP Geolocation | `ip.src.continent == "North America"`  
   
 ### Source Country
 
@@ -451,7 +517,7 @@ Geolocation is determined from the device's public IP address (typically assigne
 
 UI name | API example  
 ---|---  
-Source Country IP Geolocation | `net.src.geo.country == "RU"`  
+Source Country IP Geolocation | `ip.src.country == "RU"`  
   
 ### Source Internal IP
 
@@ -459,7 +525,7 @@ Use this selector to apply network policies to a private IP address, assigned by
 
 UI name | API example  
 ---|---  
-Source Internal IP | `net.src.internal_src_ip == "192.168.86.0/27"`  
+Source Internal IP | `ip.src_internal == "192.168.86.0/27"`  
   
 ### Source IP
 
@@ -467,7 +533,7 @@ The originating IP address or addresses of a device proxied by Gateway.
 
 UI name | API example  
 ---|---  
-Source IP | `net.src.ip[*] in {10.0.0.0/8}`  
+Source IP | `ip.src[*] in {10.0.0.0/8}`  
   
 ### Source Port
 
@@ -483,7 +549,7 @@ The method used to off-ramp traffic from Cloudflare. Use this selector to apply 
 
 UI name | API example  
 ---|---  
-Traffic Destination | `net.offramp.type == "internet"`  
+Traffic Destination | `offramp.type == "internet"`  
   
 Available values: `internet` (Internet), `cloudflare_wan` (Cloudflare WAN), `cloudflare_tunnel` (Cloudflare Tunnel), `device_client` (Cloudflare One Client), `mesh` (Mesh).
 
@@ -493,7 +559,7 @@ The method used to on-ramp traffic to Cloudflare. Use this selector to apply pol
 
 UI name | API example  
 ---|---  
-Traffic Source | `net.onramp.type == "device_client"`  
+Traffic Source | `onramp.type == "device_client"`  
   
 Available values: `device_client` (Device client), `mesh` (Mesh), `cloudflare_wan` (Cloudflare WAN), `clientless_rdp` (Clientless RDP), `proxy_endpoint` (Proxy endpoint), `agentless_biso` (Clientless Browser Isolation), `mcp_portal` (MCP portal).
 
@@ -516,7 +582,7 @@ Use this selector to match all traffic routed through a specific [Virtual Networ
 
 UI name | API example  
 ---|---  
-Virtual Network | `net.vnet_id == "957fc748-591a-e96s-a15d-1j90204a7923"`  
+Virtual Network | `vnet.id == "957fc748-591a-e96s-a15d-1j90204a7923"`  
   
 ## Comparison operators
 

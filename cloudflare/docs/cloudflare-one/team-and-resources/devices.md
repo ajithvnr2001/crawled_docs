@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/
 title: Devices \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:21.671777+00:00
+fetched_at: 2026-12-09T14:29:35.535741+00:00
 ---
 
 # Devices · Cloudflare One docs
@@ -18,7 +18,9 @@ fetched_at: 2026-12-08T12:58:21.671777+00:00
 
 # Devices
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+
+OverviewTag devices
 
 Configure devices to send DNS queries to Cloudflare, or proxy all traffic leaving the device through Cloudflare's network.
 
@@ -30,6 +32,12 @@ You can also manage devices, device registrations, posture checks, and managed n
   * [Device CLI commands](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cli-commands/)
 
 
+
+## Tag devices
+
+You can assign key-value tags to devices, such as `device-type=kiosk` or `location=warehouse`. Manage tags in the **Tags** column of the device list or on the device details page. The dashboard does not allow editing tags on multi-user devices or Mesh nodes.
+
+Use the [Device Tag selector](https://developers.cloudflare.com/cloudflare-one/traffic-controls/device-attributes/#device-tags) in Gateway policies to target devices by tag without creating a posture check.
 
 [PreviousCustom applications](https://developers.cloudflare.com/cloudflare-one/team-and-resources/app-library/custom-applications/)[NextOverview](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/)
 

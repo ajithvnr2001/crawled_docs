@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/linkedin/
 title: LinkedIn \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:16.338320+00:00
+fetched_at: 2026-12-09T14:29:25.956723+00:00
 ---
 
 # LinkedIn · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # LinkedIn
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesSet up LinkedIn as an IdPExample API configuration
 
@@ -89,7 +89,7 @@ linkedin-idp.jsonjson
      * `client_id` and `client_secret`: The **Client ID** and **Client secret** from step 9.
   2. Add the identity provider with [`cf zero-trust identity-providers create`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-create):
          
-         cf zero-trust identity-providers create --body @linkedin-idp.json
+         cf zero-trust identity-providers create --body "$(cat linkedin-idp.json)"
          rm linkedin-idp.json
 
   3. Note the `id` in the output. Then continue with the next step in LinkedIn.

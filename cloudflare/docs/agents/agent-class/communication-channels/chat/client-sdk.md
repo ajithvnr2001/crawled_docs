@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/agent-class/communication-channels/chat/client-sdk/
 title: Client SDK \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-30T08:19:25.403471+00:00
+fetched_at: 2026-12-09T14:29:16.144349+00:00
 ---
 
 # Client SDK · Cloudflare Agents docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-30T08:19:25.403471+00:00
 
 # Client SDK
 
-Last updated Oct 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewOverviewQuick start React Vanilla JavaScriptConnecting to agents Agent naming Instance names Connection options Async query parametersState synchronization Reading current state Receiving state updates Pushing state updates State flowCalling agent methods (RPC) Using call() Using the stub proxy TypeScript integration Streaming responsesHTTP requests with agentFetchMCP server integrationError handling Connection errors RPC errors Streaming errorsBest practices 1\. Use typed stubs 2\. Reconnection is automatic 3\. Optimize query caching 4\. Clean up connectionsReact hook reference UseAgentOptions Return valueVanilla JS reference AgentClientOptions AgentClient methods Chat from a non-React clientAgent-tool eventsNext steps
 
@@ -43,7 +43,7 @@ All clients provide:
   * **Bidirectional state sync** \- Push and receive state updates in real-time
   * **RPC calls** \- Call agent methods with typed arguments and return values
   * **Streaming** \- Handle chunked responses for AI completions
-  * **Auto-reconnection** \- Automatic reconnection with exponential backoff
+  * **Auto-reconnection** \- Automatic reconnection, with a per-client first delay and exponential backoff
 
 
 
@@ -663,6 +663,8 @@ If your agent uses MCP (Model Context Protocol) servers, you can receive updates
 ### 2\. Reconnection is automatic
 
 The client auto-reconnects and the agent automatically sends the current state on each connection. Your `onStateUpdate` callback will fire with the latest state — no manual re-sync is needed. If you use an async `query` function for authentication, the cache is automatically invalidated on disconnect, ensuring fresh tokens are fetched on reconnect.
+
+For both `useAgent` and `AgentClient`, the connection opens once the Agent has started and its `onConnect()` has returned, and the client waits up to 15 seconds for that (`connectionTimeout`, compared to PartySocket's 4-second default). The first retry after a dropped connection waits a delay picked per client between 1 and 5 seconds (`minReconnectionDelay`), so the clients of an Agent that restarted do not all reconnect at the same moment. With an async `query`, the hook waits that delay before it opens the socket with the refreshed parameters. Both are PartySocket options, and a value you pass wins.
 
 ### 3\. Optimize query caching
     

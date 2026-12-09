@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/
 title: Identity provider CLI commands \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T11:11:02.820166+00:00
+fetched_at: 2026-12-09T14:29:27.762128+00:00
 ---
 
 # Identity provider CLI commands · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # Identity provider CLI commands
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overviewzero-trust identity-providerszero-trust identity-providers scimzero-trust identity-providers federation-grantszero-trust identity-providers saml-certificate
 
@@ -32,7 +32,7 @@ Note
 
 `cf zero-trust identity-providers` commands operate on remote Cloudflare resources only (`--local` is not supported).
 
-  * `create` and `update` only accept `--body`. Pass the identity provider as JSON, either inline or from a file with `--body @idp.json`. The JSON uses the same `name`, `type`, `config`, and `scim_config` fields as the [Identity Providers API](https://developers.cloudflare.com/api/resources/zero_trust/subresources/identity_providers/methods/create/). `config` fields depend on `type`. For the fields of each IdP, refer to the IdP-specific pages, for example [Generic OIDC](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/generic-oidc/) or [Okta](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/okta/).
+  * `create` and `update` only accept `--body`. Pass the identity provider as inline JSON. If it is stored in `idp.json`, use `--body "$(cat idp.json)"`. The JSON uses the same `name`, `type`, `config`, and `scim_config` fields as the [Identity Providers API](https://developers.cloudflare.com/api/resources/zero_trust/subresources/identity_providers/methods/create/). `config` fields depend on `type`. For the fields of each IdP, refer to the IdP-specific pages, for example [Generic OIDC](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/generic-oidc/) or [Okta](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/okta/).
   * `update` replaces the whole identity provider. If you omit a `config` field, it is removed. To change a setting, save the output of `get` to a file, edit it, and pass the file to `update`. `get` does not return secrets such as `client_secret`. Access keeps the stored secret if you omit it. If you change where Access sends the secret, for example the `token_url` of an OIDC IdP, you must pass the secret again.
   * When you turn on SCIM with `update`, the output includes the SCIM `secret`. Copy it immediately. `get` does not return it again.
   * `create` and `update` do not test the connection to your IdP. To test an IdP, use the dashboard.

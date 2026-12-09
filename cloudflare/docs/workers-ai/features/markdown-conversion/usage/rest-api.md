@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-ai/features/markdown-conversion/usage/rest-api/
 title: REST API \u00b7 Cloudflare Workers AI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:56.308993+00:00
+fetched_at: 2026-12-09T14:29:18.105973+00:00
 ---
 
 # REST API · Cloudflare Workers AI docs
@@ -48,10 +48,10 @@ Note
 
 You can get your `ACCOUNT_ID` by going to [Workers & Pages on the dashboard](https://developers.cloudflare.com/fundamentals/account/find-account-and-zone-ids/#find-account-id-workers-and-pages).
 
-Repeat `--files` with an `@` prefix for each local file you want to convert:
+Pass the paths of the local files you want to convert to `--files`:
     
     
-    cf ai to-markdown --files @cat.jpeg --files @somatosensory.pdf
+    cf ai to-markdown --files cat.jpeg somatosensory.pdf
 
 To pass custom `conversionOptions`, use the REST API or the [Workers binding](https://developers.cloudflare.com/workers-ai/features/markdown-conversion/usage/binding/).
 

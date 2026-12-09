@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/concepts/agentic-patterns/human-in-the-loop/
 title: Human-in-the-loop patterns \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-28T08:04:03.786063+00:00
+fetched_at: 2026-12-09T14:29:15.984342+00:00
 ---
 
 # Human-in-the-loop patterns · Cloudflare Agents docs
@@ -22,7 +22,7 @@ Concepts
 
 # Human-in-the-loop patterns
 
-Last updated Oct 27, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWhy human-in-the-loop? Common use casesChoosing a patternWorkflow-based approval Basic pattern Agent methods for approval Timeout handling Escalation with scheduling Audit trail with SQL ConfigurationMCP elicitationDurable Code Mode approvalsBuild Workflow approval UIs Pending approvals listAdd multiple Workflow approversBest practicesNext steps
 
@@ -53,7 +53,7 @@ Pattern | Approval layer | Initiated by | Typical wait | Key API
   
 ## Workflow-based approval
 
-Use [Cloudflare Workflows](https://developers.cloudflare.com/workflows/) when your application needs to hold a task or tool operation for as long as approval requires. `waitForApproval()` creates a durable gate backed by Cloudflare Workflows, so the wait can continue for months or longer without keeping an Agent running.
+Use [Cloudflare Workflows](https://developers.cloudflare.com/workflows/) when your application needs to hold a task or tool operation for as long as approval requires. `waitForApproval()` creates a durable gate backed by Cloudflare Workflows, so the wait can last up to 365 days without keeping an Agent running.
 
 ### Basic pattern
     
@@ -291,28 +291,86 @@ The agent provides methods to approve or reject waiting workflows:
 
 ### Timeout handling
 
-Set timeouts to prevent workflows from waiting indefinitely:
+Every approval wait has a timeout. `waitForApproval()` passes `timeout` to `step.waitForEvent()`, which defaults to 24 hours and accepts up to 365 days:
     
     
     const approval = await this.waitForApproval(step, {
-    	timeout: "7 days", // Also supports: "1 hour", "30 minutes", etc.
+    	timeout: "7 days", // Defaults to "24 hours". Accepts up to "365 days".
     });
-    
-    if (!approval) {
-    	// Timeout expired - escalate or auto-reject
-    	await step.reportError("Approval timeout - escalating to manager");
-    	throw new Error("Approval timeout");
-    }
     
     
     const approval = await this.waitForApproval<{ approvedBy: string }>(step, {
-    	timeout: "7 days", // Also supports: "1 hour", "30 minutes", etc.
+    	timeout: "7 days", // Defaults to "24 hours". Accepts up to "365 days".
     });
+
+When the timeout expires, `waitForApproval()` throws instead of returning. The error comes from the underlying `step.waitForEvent()` call. An approval sent without metadata resolves to `undefined`, so do not use the return value to detect a timeout.
+
+If you do not catch the error, the workflow fails. The Agent receives the error message through `onWorkflowError()` on a best-effort basis. If that notification fails, the workflow still fails, but the Agent is not notified.
+
+To continue without approval, catch the error around the `waitForApproval()` call only. Then report the result with `step.reportComplete()`. Returning from `run()` does not notify the Agent. Without `reportComplete()`, `onWorkflowComplete()` never runs, and the Agent's tracked status never becomes `complete` (it stays `queued`, or `running` if the workflow reported progress) until you call `getWorkflowStatus()`.
     
-    if (!approval) {
-    	// Timeout expired - escalate or auto-reject
-    	await step.reportError("Approval timeout - escalating to manager");
-    	throw new Error("Approval timeout");
+    
+    import { AgentWorkflow, WorkflowRejectedError } from "agents/workflows";
+    
+    export class ExpenseWorkflow extends AgentWorkflow {
+    	async run(event, step) {
+    		let approval;
+    		try {
+    			approval = await this.waitForApproval(step, {
+    				timeout: "24 hours",
+    			});
+    		} catch (error) {
+    			if (error instanceof WorkflowRejectedError) {
+    				// Explicitly rejected. waitForApproval() already reported it.
+    				throw error;
+    			}
+    			// The wait timed out. This branch also catches wait failures that are
+    			// not timeouts. The platform does not document a timeout error class,
+    			// so the two cannot be told apart reliably.
+    			const expired = { status: "expired" };
+    			await step.reportComplete(expired); // onWorkflowComplete() can escalate
+    			return expired;
+    		}
+    
+    		// Approved. `approval` is undefined if approveWorkflow() had no metadata.
+    		const result = { status: "approved", approvedBy: approval?.approvedBy };
+    		await step.reportComplete(result);
+    		return result;
+    	}
+    }
+    
+    
+    import { AgentWorkflow, WorkflowRejectedError } from "agents/workflows";
+    import type { AgentWorkflowEvent, AgentWorkflowStep } from "agents/workflows";
+    
+    export class ExpenseWorkflow extends AgentWorkflow<
+    	ExpenseAgent,
+    	ExpenseParams
+    > {
+    	async run(event: AgentWorkflowEvent<ExpenseParams>, step: AgentWorkflowStep) {
+    		let approval: { approvedBy: string } | undefined;
+    		try {
+    			approval = await this.waitForApproval<{ approvedBy: string }>(step, {
+    				timeout: "24 hours",
+    			});
+    		} catch (error) {
+    			if (error instanceof WorkflowRejectedError) {
+    				// Explicitly rejected. waitForApproval() already reported it.
+    				throw error;
+    			}
+    			// The wait timed out. This branch also catches wait failures that are
+    			// not timeouts. The platform does not document a timeout error class,
+    			// so the two cannot be told apart reliably.
+    			const expired = { status: "expired" };
+    			await step.reportComplete(expired); // onWorkflowComplete() can escalate
+    			return expired;
+    		}
+    
+    		// Approved. `approval` is undefined if approveWorkflow() had no metadata.
+    		const result = { status: "approved", approvedBy: approval?.approvedBy };
+    		await step.reportComplete(result);
+    		return result;
+    	}
     }
 
 ### Escalation with scheduling
@@ -481,7 +539,7 @@ Use `this.sql` to maintain an immutable audit trail:
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-10-27",
+    	"compatibility_date": "2026-12-09",
     	"compatibility_flags": ["nodejs_compat"],
     	"durable_objects": {
     		"bindings": [{ "name": "EXPENSE_AGENT", "class_name": "ExpenseAgent" }],
@@ -501,7 +559,7 @@ Use `this.sql` to maintain an immutable audit trail:
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-10-27"
+    compatibility_date = "2026-12-09"
     compatibility_flags = [ "nodejs_compat" ]
     
     [[durable_objects.bindings]]

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workflows/reference/limits/
 title: Limits \u00b7 Cloudflare Workflows docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-11T09:01:02.064797+00:00
+fetched_at: 2026-12-09T14:29:41.917335+00:00
 ---
 
 # Limits · Cloudflare Workflows docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-11T09:01:02.064797+00:00
 
 # Limits
 
-Last updated Nov 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview waiting instances do not count towards instance concurrency limits Cron-triggered instances on Workers Paid Increasing Workflow step limits Increasing Workflow CPU limits Increasing Workflow subrequest limitsWall time limits by invocation type
 
@@ -122,7 +122,7 @@ Maximum length of a cron expression | 256 characters
   
 ### Increasing Workflow step limits
 
-Each Workflow instance supports 10,000 steps by default, but this can be increased up to 25,000 steps in your Wrangler configuration. Refer to [Workflow step limits](https://developers.cloudflare.com/workflows/build/workers-api/#workflow-step-limits) for more information.
+Each Workflow instance supports 10,000 steps by default, but this can be increased up to 25,000 steps in your configuration file. Refer to [Workflow step limits](https://developers.cloudflare.com/workflows/build/workers-api/#workflow-step-limits) for more information.
 
 ### Increasing Workflow CPU limits
 
@@ -135,7 +135,30 @@ If your Workflow exceeds its CPU time limit, it will throw the following error:
 
 This will appear as `exceededCpu` in [`wrangler tail`](https://developers.cloudflare.com/workers/wrangler/commands/general/#tail) outcomes and as `exceededResources` in [Workers metrics](https://developers.cloudflare.com/workers/observability/metrics-and-analytics/#invocation-statuses).
 
-By default, the maximum CPU time per Workflow invocation is set to 30 seconds, but can be increased for all invocations associated with a Workflow definition by setting `limits.cpu_ms` in your Wrangler configuration:
+By default, the maximum CPU time per Workflow invocation is set to 30 seconds, but can be increased for all invocations associated with a Workflow definition by setting `limits.cpu_ms` in your Wrangler configuration (or `worker.limits.cpuMs` in `cloudflare.config.ts`):
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	// ...rest of your configuration...
+      	entrypoint,
+      	limits: {
+      		cpuMs: 300000, // 300,000 milliseconds = 5 minutes
+      	},
+      	// ...rest of your configuration...
+      },
+    });
+
+Wrangler
     
     
     {
@@ -163,7 +186,30 @@ If your Workflow exceeds its subrequest limit, it will throw the following error
 
 This will appear as `exceededResources` in [Workers metrics](https://developers.cloudflare.com/workers/observability/metrics-and-analytics/#invocation-statuses) and as `exception` in [`wrangler tail`](https://developers.cloudflare.com/workers/wrangler/commands/general/#tail) outcomes.
 
-By default, the maximum number of subrequests per Workflow instance is 10,000 on Workers Paid plans, but this can be increased up to 10 million by setting `limits.subrequests` in your Wrangler configuration:
+By default, the maximum number of subrequests per Workflow instance is 10,000 on Workers Paid plans, but this can be increased up to 10 million by setting `limits.subrequests` in your Wrangler configuration (or `worker.limits.subrequests` in `cloudflare.config.ts`):
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	// ...rest of your configuration...
+      	entrypoint,
+      	limits: {
+      		subrequests: 10000000, // 10 million (maximum)
+      	},
+      	// ...rest of your configuration...
+      },
+    });
+
+Wrangler
     
     
     {
@@ -215,7 +261,7 @@ Incoming HTTP request | Unlimited | No hard limit while the client remains conne
 
   8. Workflows will return a HTTP 429 rate limited error if you exceed the rate of new Workflow instance creation. ↩ ↩2
 
-  9. On the Workers Free plan, Workflow instance state and logs are retained for 3 days. On the Workers Paid plan, instance state and logs are retained for 7 days by default, and you can configure retention up to 30 days. Workflows created before the [Workers Paid default changed](https://developers.cloudflare.com/changelog/post/2026-09-10-paid-retention-default/) keep their existing 30-day default. You can change the retention period by setting [`default_retention`](https://developers.cloudflare.com/workflows/build/workers-api/#default-instance-retention) on the Workflow binding, or [`retention`](https://developers.cloudflare.com/workflows/build/workers-api/#workflowinstancecreateoptions) on an individual instance. ↩
+  9. On the Workers Free plan, Workflow instance state and logs are retained for 3 days. On the Workers Paid plan, instance state and logs are retained for 7 days by default, and you can configure retention up to 30 days. Workflows created before the [Workers Paid default changed](https://developers.cloudflare.com/changelog/post/2026-09-10-paid-retention-default/) keep their existing 30-day default. You can change the retention period by setting [`default_retention`](https://developers.cloudflare.com/workflows/build/workers-api/#default-instance-retention) (`defaultRetention` in `cloudflare.config.ts`), or [`retention`](https://developers.cloudflare.com/workflows/build/workers-api/#workflowinstancecreateoptions) on an individual instance. ↩
 
   10. Match pattern: _`^[a-zA-Z0-9_][a-zA-Z0-9-_]\*$`_ ↩ ↩2
 

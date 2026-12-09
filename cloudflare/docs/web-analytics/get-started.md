@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/web-analytics/get-started/
 title: Enabling Cloudflare Web Analytics \u00b7 Cloudflare Web Analytics docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:16:53.534795+00:00
+fetched_at: 2026-12-09T14:29:13.069027+00:00
 ---
 
 # Enabling Cloudflare Web Analytics · Cloudflare Web Analytics docs
@@ -17,9 +17,9 @@ fetched_at: 2026-10-08T07:16:53.534795+00:00
 
 # Get started
 
-Last updated Apr 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/web-analytics/get-started/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewSites not proxied through CloudflareSites proxied through CloudflarePages projects
+OverviewSites not proxied through CloudflareSites proxied through CloudflareSet up RUM with ZarazPages projects
 
 ## Sites not proxied through Cloudflare
 
@@ -80,6 +80,41 @@ For more information on how to configure which sites or pages you track with Web
 Important
 
 If you have a `Cache-Control` header set to `public, no-transform`, Cloudflare proxy will not be able to modify the original payload of the website. Therefore, the Beacon script will not be automatically injected to your site, and Web Analytics will not work. Refer to [Origin cache control](https://developers.cloudflare.com/cache/concepts/cache-control/) for more information.
+
+* * *
+
+## Set up RUM with Zaraz
+
+To add Real User Monitoring (RUM) as a tool in Cloudflare Zaraz, your site must be [proxied through Cloudflare](https://developers.cloudflare.com/dns/proxy-status/). Measurement still runs in the visitor's browser.
+
+  1. In the Cloudflare dashboard, go to the **Tag Setup** page.
+
+[ Go to **Tag setup** ↗ ](https://dash.cloudflare.com/?to=/:account/tag-management/zaraz)
+  2. In **History** , turn on [Preview & Publish Workflow](https://developers.cloudflare.com/zaraz/history/preview-mode/).
+
+  3. Return to **Tag Setup** and select **Third-party tools** > **Add new tool**.
+
+  4. Select **Cloudflare Real User Monitoring** and select **Continue**.
+
+  5. Select **Save** to save the tool as a draft. If the zone has no Web Analytics site, saving creates one with **Enable with JS Snippet installation**. Existing site settings stay unchanged.
+
+  6. (Optional) Assign the component to a purpose in [Zaraz consent management](https://developers.cloudflare.com/zaraz/consent-management/).
+
+  7. When you are ready to publish, check how your site currently loads RUM:
+
+     * If your current setting is **Enable** , **Enable, excluding visitor data in the EU (EEA, GB, CH)** , or **Disable** , go to **Web Analytics** > **Manage site**. Select **Enable with JS Snippet installation** , then select **Update**.
+     * If your site already loads the beacon from a manual snippet, Cloudflare Pages, or a tag manager, remove or disable that loader. If you use a Zaraz Custom HTML tool for RUM, disable it in the same draft.
+     * If you created the site in step 5, you do not need to change its Web Analytics settings.
+  8. In Zaraz, review the pending changes and select **Publish** to load the beacon according to your consent settings.
+
+
+
+
+Note
+
+To configure location-based consent checks in Zaraz Consent Management platform (CMP), refer to [Restricting consent checks based on location](https://developers.cloudflare.com/zaraz/consent-management/api/#restricting-consent-checks-based-on-location).
+
+To switch from Zaraz to **Enable** or **Enable, excluding visitor data in the EU (EEA, GB, CH)** , follow the [Web Analytics switch-back steps](https://developers.cloudflare.com/zaraz/faq/#how-do-i-switch-rum-from-zaraz-back-to-web-analytics).
 
 * * *
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/browser-run/playwright/
 title: Playwright \u00b7 Cloudflare Browser Run docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-12T09:30:28.058578+00:00
+fetched_at: 2026-12-09T14:29:45.822415+00:00
 ---
 
 # Playwright · Cloudflare Browser Run docs
@@ -17,7 +17,7 @@ fetched_at: 2026-11-12T09:30:28.058578+00:00
 
 # Playwright
 
-Last updated Nov 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewUse Playwright in a Worker Take a screenshot Trace Assertions Storage state Keep Alive Session Reuse Set a custom user agentLocal debugging with headful mode (experimental)Session management List open sessions List recent sessions Active limitsPlaywright API
 
@@ -53,11 +53,37 @@ If you want to skip the steps and get started quickly, select **Deploy to Cloudf
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/cloudflare/browser-run/tree/main/packages/playwright-cloudflare/examples/todomvc)
 
-Make sure you have the [browser binding](https://developers.cloudflare.com/browser-run/reference/wrangler/#bindings) configured in your Wrangler configuration file:
+Make sure you have the [browser binding](https://developers.cloudflare.com/browser-run/reference/configuration/#bindings) configured in your Worker configuration file:
 
 Note
 
-To use the latest version of `@cloudflare/playwright`, your Worker configuration must include the `nodejs_compat` compatibility flag and a `compatibility_date` of 2025-09-15 or later. This change is necessary because the library's functionality requires the native `node.fs` API.
+To use the latest version of `@cloudflare/playwright`, your Worker configuration must include the `nodejs_compat` compatibility flag and a compatibility date of `2025-09-15` or later. This change is necessary because the library's functionality requires the native `node:fs` API.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "cloudflare-playwright-example",
+      	entrypoint,
+      	workersDev: true,
+      	compatibilityFlags: ["nodejs_compat"],
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-09",
+      	env: {
+      		MYBROWSER: bindings.browser(),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
@@ -67,7 +93,7 @@ To use the latest version of `@cloudflare/playwright`, your Worker configuration
     	"workers_dev": true,
     	"compatibility_flags": ["nodejs_compat"],
     	// Set this to today's date
-    	"compatibility_date": "2026-11-12",
+    	"compatibility_date": "2026-12-09",
     	"upload_source_maps": true,
     	"browser": {
     		"binding": "MYBROWSER",
@@ -81,7 +107,7 @@ To use the latest version of `@cloudflare/playwright`, your Worker configuration
     workers_dev = true
     compatibility_flags = [ "nodejs_compat" ]
     # Set this to today's date
-    compatibility_date = "2026-11-12"
+    compatibility_date = "2026-12-09"
     upload_source_maps = true
     
     [browser]
@@ -229,12 +255,54 @@ One of the most common use cases for using Playwright is software testing. Playw
 
 Playwright supports [storage state ↗︎](https://playwright.dev/docs/api/class-browsercontext#browsercontext-storage-state) to obtain and persist cookies and other storage data. In this example, you will use storage state to persist cookies and other storage data in [Workers KV](https://developers.cloudflare.com/kv).
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Add the KV binding to `cloudflare.config.ts`. `cf deploy` provisions a KV namespace automatically when `id` is omitted, and `cf dev` uses local KV storage:
+
+Wrangler
+
 First, ensure you have a KV namespace. You can create a new one with:
+
+npmyarnpnpm
     
     
     npx wrangler kv namespace create KV
+    
+    
+    yarn wrangler kv namespace create KV
+    
+    
+    pnpm wrangler kv namespace create KV
 
 Then, add the KV namespace to your Wrangler configuration file:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "storage-state-examples",
+      	entrypoint,
+      	compatibilityFlags: ["nodejs_compat"],
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-09",
+      	env: {
+      		MYBROWSER: bindings.browser(),
+      		KV: bindings.kv(),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
@@ -243,14 +311,14 @@ Then, add the KV namespace to your Wrangler configuration file:
     	"upload_source_maps": true,
     	"compatibility_flags": ["nodejs_compat"],
     	// Set this to today's date
-    	"compatibility_date": "2026-11-12",
+    	"compatibility_date": "2026-12-09",
     	"browser": {
     		"binding": "MYBROWSER",
     	},
     	"kv_namespaces": [
     		{
     			"binding": "KV",
-    			"id": "<YOUR-KV-NAMESPACE-ID>",
+    			"id": "<YOUR_KV_NAMESPACE_ID>",
     		},
     	],
     }
@@ -261,14 +329,14 @@ Then, add the KV namespace to your Wrangler configuration file:
     upload_source_maps = true
     compatibility_flags = [ "nodejs_compat" ]
     # Set this to today's date
-    compatibility_date = "2026-11-12"
+    compatibility_date = "2026-12-09"
     
     [browser]
     binding = "MYBROWSER"
     
     [[kv_namespaces]]
     binding = "KV"
-    id = "<YOUR-KV-NAMESPACE-ID>"
+    id = "<YOUR_KV_NAMESPACE_ID>"
 
 Now, you can use the storage state to persist cookies and other storage data in KV:
 
@@ -349,7 +417,16 @@ The `userAgent` parameter does not bypass bot protection. Requests from Browser 
 
 ## Local debugging with headful mode (experimental)
 
-When developing locally with `wrangler dev` or `vite dev`, Chrome runs in headless mode by default. To launch Chrome in visible (headful) mode, set the `X_BROWSER_HEADFUL` environment variable:
+When developing locally, Chrome runs in headless mode by default. To launch Chrome in visible (headful) mode, set the `X_BROWSER_HEADFUL` environment variable:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    X_BROWSER_HEADFUL=true cf dev
+
+Wrangler
     
     
     X_BROWSER_HEADFUL=true npx wrangler dev

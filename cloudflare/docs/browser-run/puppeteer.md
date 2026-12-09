@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/browser-run/puppeteer/
 title: Puppeteer \u00b7 Cloudflare Browser Run docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-12T09:30:27.601159+00:00
+fetched_at: 2026-12-09T14:29:45.476543+00:00
 ---
 
 # Puppeteer · Cloudflare Browser Run docs
@@ -17,7 +17,7 @@ fetched_at: 2026-11-12T09:30:27.601159+00:00
 
 # Puppeteer
 
-Last updated Nov 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewUse Puppeteer in a Worker Keep Alive Set a custom user agentLocal debugging with headful mode (experimental)Element selectionSession management List open sessions List recent sessions Active limitsPuppeteer API
 
@@ -49,7 +49,7 @@ The current version is [`@cloudflare/puppeteer` v2.0.0 ↗︎](https://github.co
 
 ## Use Puppeteer in a Worker
 
-Once the [browser binding](https://developers.cloudflare.com/browser-run/reference/wrangler/#bindings) is configured and the `@cloudflare/puppeteer` library is installed, Puppeteer can be used in a Worker:
+Once the [browser binding](https://developers.cloudflare.com/browser-run/reference/configuration/#bindings) is configured and the `@cloudflare/puppeteer` library is installed, Puppeteer can be used in a Worker:
     
     
     import puppeteer from "@cloudflare/puppeteer";
@@ -113,7 +113,16 @@ The `userAgent` parameter does not bypass bot protection. Requests from Browser 
 
 ## Local debugging with headful mode (experimental)
 
-When developing locally with `wrangler dev` or `vite dev`, Chrome runs in headless mode by default. To launch Chrome in visible (headful) mode, set the `X_BROWSER_HEADFUL` environment variable:
+When developing locally, Chrome runs in headless mode by default. To launch Chrome in visible (headful) mode, set the `X_BROWSER_HEADFUL` environment variable:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    X_BROWSER_HEADFUL=true cf dev
+
+Wrangler
     
     
     X_BROWSER_HEADFUL=true npx wrangler dev

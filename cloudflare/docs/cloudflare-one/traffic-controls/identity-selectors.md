@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/identity-selectors/
 title: Identity-based policies \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-04T08:48:19.338181+00:00
+fetched_at: 2026-12-09T14:29:34.393741+00:00
 ---
 
 # Identity-based policies · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-04T08:48:19.338181+00:00
 
 # Identity-based policies
 
-Last updated Nov 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewGateway identity checks Automatic SCIM IdP updates Extended email addressesIdentity-based selectors OIDC Claims SAML Attributes User Email User Group IDs User Group Email User Group Names User NameIdP groups in Gateway Microsoft Entra ID GitHub Google Okta (OIDC) Okta (SAML) Generic SAML IdP Generic OIDC IdP
 
@@ -26,7 +26,7 @@ With Cloudflare One, you can create Secure Web Gateway policies that filter outb
 
 For example, you can create different security rules for different teams — block social media for contractors but allow it for marketing.
 
-You may also filter outbound traffic based on additional signals from [device posture checks](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/).
+To target devices by OS, hostname, serial number, physical-device ID, hardware, or client version, use [device attribute selectors](https://developers.cloudflare.com/cloudflare-one/traffic-controls/device-attributes/) directly. You can combine these with [device posture checks](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/) for health requirements such as disk encryption or running processes.
 
 ## Gateway identity checks
 
@@ -91,7 +91,7 @@ Policy type | Behavior
 Egress policy | Match exact address only  
 Resolver policy | Match exact address only  
   
-To force Gateway to match all email address variants, go to **Traffic policies** > **Traffic settings** > **Policy settings** and turn on **Match extended email addresses**. This setting applies to all firewall, egress, and resolver policies.
+To force Gateway to match all email address variants, go to **Traffic controls** > **Traffic settings** > **Policy settings** and turn on **Match extended email addresses**. This setting applies to all firewall, egress, and resolver policies. With the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/), run `cf zero-trust gateway configurations edit --settings-extended-email-matching-enabled true`.
 
 ## Identity-based selectors
 

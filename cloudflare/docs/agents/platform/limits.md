@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/platform/limits/
 title: Limits \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-28T08:04:00.875937+00:00
+fetched_at: 2026-12-09T14:29:14.731211+00:00
 ---
 
 # Limits · Cloudflare Agents docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-28T08:04:00.875937+00:00
 
 # Limits
 
-Last updated Oct 27, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Limits that apply to authoring, deploying, and running Agents are detailed below.
 
@@ -28,7 +28,8 @@ Feature | Limit
 ---|---  
 Max concurrent (running) Agents per account | Tens of millions+ 1  
 Max definitions per account | ~250,000+ 2  
-Max state stored per unique Agent | 1 GB  
+Max state stored per unique Agent | 10 GB on Workers Paid. Refer to [Durable Objects limits](https://developers.cloudflare.com/durable-objects/platform/limits/)  
+Max size of one SQLite row or stored value | 8 MB  
 Max compute time per Agent | 30 seconds (refreshed per HTTP request / incoming WebSocket message) 3  
 Duration (wall clock) per step 3 | Unlimited (for example, waiting on a database call or an LLM response)  
   

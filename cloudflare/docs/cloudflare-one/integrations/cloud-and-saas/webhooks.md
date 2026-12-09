@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/cloud-and-saas/webhooks/
 title: Webhooks \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:24.328460+00:00
+fetched_at: 2026-12-09T14:29:28.956668+00:00
 ---
 
 # Webhooks · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # Webhooks
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesCreate a webhookAuthentication methodsTest deliveryEdit, turn off, or delete a webhookManage existing webhooks with Terraform Import a webhook Look up webhooksSend a posture finding instance to a webhookPayload formatLimitationsTroubleshooting
 
@@ -70,7 +70,7 @@ headers.jsonjson
          cf zero-trust casb webhooks evaluate \
            --destination-url https://example.com/webhook \
            --authentication-type "Bearer Auth" \
-           --headers @headers.json
+           --headers "$(cat headers.json)"
 
 The output includes `success` and the `status_code` that the destination returned.
 
@@ -80,13 +80,13 @@ The output includes `success` and the `status_code` that the destination returne
            --label "Send to SIEM" \
            --destination-url https://example.com/webhook \
            --authentication-type "Bearer Auth" \
-           --headers @headers.json
+           --headers "$(cat headers.json)"
          rm headers.json
 
      * `--label`: The webhook **Name**.
      * `--authentication-type`: The **Authentication method** : `None`, `Basic Auth`, `Bearer Auth`, `Static Headers`, or `HMAC-Signing`.
      * `--headers`: The headers to send. Header values are not returned in the output.
-     * `--signing-secret`: The signing secret, for `HMAC-Signing`. Save it to a file with no trailing newline and pass it as `@signing-secret.txt`, then delete the file.
+     * `--signing-secret`: The signing secret, for `HMAC-Signing`. If you saved the secret in `signing-secret.txt`, use `--signing-secret="$(cat signing-secret.txt)"` and delete the file afterward.
      * `--status`: (Optional) `enabled` or `disabled`. Defaults to `enabled`.
   4. Note the `id` in the output. You need it to update, delete, or send findings to the webhook.
 

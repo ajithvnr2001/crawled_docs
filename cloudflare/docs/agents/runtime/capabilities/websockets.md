@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/runtime/capabilities/websockets/
 title: WebSockets \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-21T09:24:32.391085+00:00
+fetched_at: 2026-12-09T14:29:43.362710+00:00
 ---
 
 # WebSockets · Cloudflare Agents docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-21T09:24:32.391085+00:00
 
 # WebSockets
 
-Last updated Nov 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewInstall the capabilityOptionsHandle connections Connections Find connections Tag connections Share connections with another handler setCallables Choose a callable Declare callables Call from a client Stream results ContextTransportsSync stateReadonly connectionsControl the protocol per connectionMethodsOn the Agent class
 
@@ -92,7 +92,7 @@ OverviewInstall the capabilityOptionsHandle connections Connections Find connect
     	},
     } satisfies ExportedHandler<Env>;
 
-`routeAgentRequest()` sends `/agents/room-agent/{name}` to the `RoomAgent` object called `{name}`. Authenticate the request before you route it. For more information, refer to [Route requests](https://developers.cloudflare.com/agents/runtime/routing/).
+`routeAgentRequest()` sends `/agents/room-agent/{name}` to the `RoomAgent` object called `{name}`. Authenticate the request before it reaches the object. For more information, refer to [Authentication](https://developers.cloudflare.com/agents/runtime/routing/authentication/).
 
 `WebSockets` claims every upgrade, even without handlers. It is the only catch-all capability, so the Lifecycle offers each upgrade to the other capabilities first. Without `WebSockets`, the Lifecycle declines upgrades. Plain HTTP requests still reach your `onRequest()`.
 

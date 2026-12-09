@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workflows/build/trigger-workflows/
 title: Trigger Workflows \u00b7 Cloudflare Workflows docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-11T09:01:02.469472+00:00
+fetched_at: 2026-12-09T14:29:18.058851+00:00
 ---
 
 # Trigger Workflows · Cloudflare Workflows docs
@@ -18,28 +18,28 @@ fetched_at: 2026-11-11T09:01:02.469472+00:00
 
 # Trigger Workflows
 
-Last updated Nov 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWorkers API (Bindings) Schedule a Workflow directly Inspect a Workflow's status Explicitly pause a Workflow Resume a Workflow Stop a Workflow Restart a Workflow Delete Workflow instances Trigger a Workflow from another WorkflowREST API (HTTP)Command line (CLI)
 
 You can trigger Workflows both programmatically and via the Workflows APIs, including:
 
-  1. With [Workers](https://developers.cloudflare.com/workers) via HTTP requests in a `fetch` handler, or bindings from a `queue` or `scheduled` handler
-  2. On a recurring interval by defining `schedules` on a Workflow binding in your Wrangler configuration
+  1. With [Workers](https://developers.cloudflare.com/workers/) via HTTP requests in a `fetch` handler, or from a `queue` or `scheduled` handler
+  2. On a recurring interval by defining `schedules` on a Workflow in your configuration file
   3. Using the [Workflows REST API](https://developers.cloudflare.com/api/resources/workflows/methods/list/)
-  4. Via the [wrangler CLI](https://developers.cloudflare.com/workers/wrangler/commands/workflows/#workflows) in your terminal
+  4. Via the [Wrangler CLI or Cloudflare CLI (`cf`)](https://developers.cloudflare.com/workflows/reference/cli-commands/) in your terminal
 
 
 
 ## Workers API (Bindings)
 
-You can interact with Workflows programmatically from any Worker script by creating a binding to a Workflow. A Worker can bind to multiple Workflows, including Workflows defined in other Workers projects (scripts) within your account.
+You can interact with Workflows programmatically from any Worker script — either directly through [`ctx.exports`](https://developers.cloudflare.com/workflows/build/workers-api/#call-a-workflow-through-ctxexports) in the same Worker, or by creating a binding to a Workflow. A Worker can bind to multiple Workflows, including Workflows defined in other Workers projects (scripts) within your account.
 
 You can trigger a Workflow:
 
   * Directly over HTTP via the [`fetch`](https://developers.cloudflare.com/workers/runtime-apis/handlers/fetch/) handler
   * From a [Queue consumer](https://developers.cloudflare.com/queues/configuration/javascript-apis/#consumer) inside a `queue` handler
-  * On a recurring schedule by defining `schedules` on the Workflow binding in `wrangler.jsonc`
+  * On a recurring schedule by defining `schedules` on the Workflow in your configuration file
   * From a [Cron Trigger](https://developers.cloudflare.com/workers/configuration/cron-triggers/) inside a `scheduled` handler
   * Within a [Durable Object](https://developers.cloudflare.com/durable-objects/)
 
@@ -49,7 +49,35 @@ Note
 
 New to Workflows? Start with the [Workflows tutorial](https://developers.cloudflare.com/workflows/get-started/guide/) to deploy your first Workflow and familiarize yourself with Workflows concepts.
 
-To bind to a Workflow from your Workers code, you need to define a [binding](https://developers.cloudflare.com/workers/wrangler/configuration/) to a specific Workflow. For example, to bind to the Workflow defined in the [get started guide](https://developers.cloudflare.com/workflows/get-started/guide/), you would configure the [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/) with the below:
+To call a Workflow from your Workers code, configure it in your configuration file. For example, for the Workflow defined in the [get started guide](https://developers.cloudflare.com/workflows/get-started/guide/), add the following configuration:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { defineConfig, exports } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "workflows-tutorial",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-09",
+      	exports: {
+      		// Must match the class defined in your code that extends WorkflowEntrypoint
+      		MyWorkflow: exports.workflow({
+      			// The name of the Workflow
+      			name: "workflows-tutorial",
+      		}),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
@@ -58,7 +86,7 @@ To bind to a Workflow from your Workers code, you need to define a [binding](htt
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-11-10",
+    	"compatibility_date": "2026-12-09",
     	"workflows": [
     		{
     			// The name of the Workflow
@@ -79,18 +107,53 @@ To bind to a Workflow from your Workers code, you need to define a [binding](htt
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-11-10"
+    compatibility_date = "2026-12-09"
     
     [[workflows]]
     name = "workflows-tutorial"
     binding = "MY_WORKFLOW"
     class_name = "MyWorkflow"
 
-The `binding = "MY_WORKFLOW"` line defines the JavaScript variable that our Workflow methods are accessible on, including `create` (which triggers a new instance) or `get` (which returns the status of an existing instance).
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Because `MyWorkflow` is declared under `worker.exports`, your Worker accesses it directly on `ctx.exports.MyWorkflow` without a separate `env` binding. It exposes the same `Workflow` methods — including `create` (which triggers a new instance) and `get` (which returns the status of an existing instance). To call this Workflow from a different Worker, add a [`bindings.workflow()`](https://developers.cloudflare.com/workflows/build/workers-api/#cross-script-calls) entry under `worker.env` in the calling Worker.
+
+Wrangler
+
+The `binding = "MY_WORKFLOW"` line defines the JavaScript variable (`env.MY_WORKFLOW`) that your Workflow methods are accessible on, including `create` (which triggers a new instance) or `get` (which returns the status of an existing instance).
 
 ### Schedule a Workflow directly
 
-If you want to create Workflow instances on a recurring interval, add a `schedules` array (up to 100 cron expressions per account) to the Workflow binding in your Wrangler configuration:
+If you want to create Workflow instances on a recurring interval, add `schedules` (up to 100 cron expressions per account) to your Workflow configuration:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { defineConfig, exports } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "workflows-tutorial",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-09",
+      	exports: {
+      		MyWorkflow: exports.workflow({
+      			name: "workflows-tutorial",
+      			schedules: ["0 * * * *"],
+      		}),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
@@ -99,7 +162,7 @@ If you want to create Workflow instances on a recurring interval, add a `schedul
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-11-10",
+    	"compatibility_date": "2026-12-09",
     	"workflows": [
     		{
     			"name": "workflows-tutorial",
@@ -116,13 +179,21 @@ If you want to create Workflow instances on a recurring interval, add a `schedul
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-11-10"
+    compatibility_date = "2026-12-09"
     
     [[workflows]]
     name = "workflows-tutorial"
     binding = "MY_WORKFLOW"
     class_name = "MyWorkflow"
     schedules = [ "0 * * * *" ]
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Each matching cron expression creates a new Workflow instance automatically. Use this when you want to run a Workflow on a schedule without defining `triggers.scheduled()` and a separate `scheduled` handler.
+
+Wrangler
 
 Each matching cron expression creates a new Workflow instance automatically. Use this when you want to run a Workflow on a schedule without defining top-level `triggers.crons` and a separate `scheduled` handler.
 
@@ -142,6 +213,76 @@ On [Workers Paid](https://developers.cloudflare.com/workers/platform/pricing/#wo
 
 This also applies to a Workflow with a [concurrency limit](https://developers.cloudflare.com/workflows/build/concurrency-limits/#per-workflow-concurrency-limits): instances created by `schedules` are not held back by the limit during the one-hour window. After the window, the instance yields and is queued until both your account and the Workflow have a free slot.
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+The following example shows how you can manage Workflows from within a Worker using `ctx.exports`, including:
+
+  * Retrieving the status of an existing Workflow instance by its ID
+  * Creating (triggering) a new Workflow instance
+  * Returning the status of a given instance ID
+
+
+
+src/index.jsjs
+    
+    
+    export default {
+    	async fetch(req, env, ctx) {
+    		// Get instanceId from query parameters
+    		const instanceId = new URL(req.url).searchParams.get("instanceId");
+    
+    		// If an ?instanceId=<id> query parameter is provided, fetch the status
+    		// of an existing Workflow by its ID.
+    		if (instanceId) {
+    			let instance = await ctx.exports.MyWorkflow.get(instanceId);
+    			return Response.json({
+    				status: await instance.status(),
+    			});
+    		}
+    
+    		// Else, create a new instance of our Workflow, passing in any (optional)
+    		// params and return the ID.
+    		const newId = crypto.randomUUID();
+    		let instance = await ctx.exports.MyWorkflow.create({ id: newId });
+    		return Response.json({
+    			id: instance.id,
+    			details: await instance.status(),
+    		});
+    	},
+    };
+
+src/index.tsts
+    
+    
+    export default {
+    	async fetch(req: Request, env: Env, ctx: ExecutionContext) {
+    		// Get instanceId from query parameters
+    		const instanceId = new URL(req.url).searchParams.get("instanceId");
+    
+    		// If an ?instanceId=<id> query parameter is provided, fetch the status
+    		// of an existing Workflow by its ID.
+    		if (instanceId) {
+    			let instance = await ctx.exports.MyWorkflow.get(instanceId);
+    			return Response.json({
+    				status: await instance.status(),
+    			});
+    		}
+    
+    		// Else, create a new instance of our Workflow, passing in any (optional)
+    		// params and return the ID.
+    		const newId = crypto.randomUUID();
+    		let instance = await ctx.exports.MyWorkflow.create({ id: newId });
+    		return Response.json({
+    			id: instance.id,
+    			details: await instance.status(),
+    		});
+    	},
+    };
+
+Wrangler
+
 Use the latest Wrangler release when configuring Workflow schedules. If your local Wrangler schema does not recognize `schedules` yet, update Wrangler before deploying.
 
 The following example shows how you can manage Workflows from within a Worker, including:
@@ -149,6 +290,36 @@ The following example shows how you can manage Workflows from within a Worker, i
   * Retrieving the status of an existing Workflow instance by its ID
   * Creating (triggering) a new Workflow instance
   * Returning the status of a given instance ID
+
+
+
+src/index.jsjs
+    
+    
+    export default {
+    	async fetch(req, env) {
+    		// Get instanceId from query parameters
+    		const instanceId = new URL(req.url).searchParams.get("instanceId");
+    
+    		// If an ?instanceId=<id> query parameter is provided, fetch the status
+    		// of an existing Workflow by its ID.
+    		if (instanceId) {
+    			let instance = await env.MY_WORKFLOW.get(instanceId);
+    			return Response.json({
+    				status: await instance.status(),
+    			});
+    		}
+    
+    		// Else, create a new instance of our Workflow, passing in any (optional)
+    		// params and return the ID.
+    		const newId = crypto.randomUUID();
+    		let instance = await env.MY_WORKFLOW.create({ id: newId });
+    		return Response.json({
+    			id: instance.id,
+    			details: await instance.status(),
+    		});
+    	},
+    };
 
 src/index.tsts
     
@@ -181,6 +352,10 @@ src/index.tsts
     		});
     	},
     };
+
+Note
+
+The remaining examples on this page call methods on `env.MY_WORKFLOW`. When calling a Workflow declared in `exports` in the same Worker, call the same methods on `ctx.exports.MyWorkflow` instead.
 
 ### Inspect a Workflow's status
 
@@ -257,6 +432,23 @@ To run registered rollback handlers before terminating, pass `rollback: true`:
     
     let instance = await env.MY_WORKFLOW.get("abc-123");
     await instance.terminate({ rollback: true }); // Returns Promise<void>
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+You can also run rollback handlers from the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/):
+    
+    
+    cf workflows instances terminate <INSTANCE_ID> --workflow-name <WORKFLOW_NAME> --status terminate --rollback
+
+During `cf dev`, terminate local Workflow instances in [Local Explorer](https://developers.cloudflare.com/workflows/build/local-development/#local-explorer).
+
+Note
+
+Pass `--status terminate` with `cf workflows instances terminate`. The `--status` value, not the subcommand, selects the action. The command asks you to confirm before it sends the request. In a script or other non-interactive shell, add `--force` to confirm.
+
+Wrangler
 
 You can also run rollback handlers from Wrangler:
     
@@ -456,6 +648,21 @@ Delete up to 100 instances in one call with `deleteBatch()`:
 
 `deleteBatch()` accepts between 1 and 100 IDs. Missing IDs are returned as per-instance errors. Duplicate IDs count toward the limit and are deleted once, with the result repeated for each input position. If any ID is invalid, the call fails before deleting any instances.
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Use `cf workflows instances delete` to delete a single instance. To delete up to 100 instances at once, use `cf workflows instances batch delete` with repeated `--instances` flags or inline JSON in `--body`.
+    
+    
+    cf workflows instances delete <INSTANCE_ID> --workflow-name <WORKFLOW_NAME>
+    cf workflows instances batch delete <WORKFLOW_NAME> --instances <INSTANCE_ID> --instances <INSTANCE_ID>
+    cf workflows instances batch delete <WORKFLOW_NAME> --body '{"instances":["instance-abc","instance-def"]}'
+
+Pass an explicit instance ID from `cf workflows instances list --workflow-name <WORKFLOW_NAME>`. During `cf dev`, delete local Workflow instances in [Local Explorer](https://developers.cloudflare.com/workflows/build/local-development/#local-explorer).
+
+Wrangler
+
 Wrangler accepts one or more instance IDs or a file containing a top-level JSON array of strings. You can combine positional IDs with `--filename`, up to 100 IDs total. Use `latest` to delete the most recently created instance.
 
 instance-ids.jsonjson
@@ -535,7 +742,7 @@ Refer to the [Workflows REST API documentation](https://developers.cloudflare.co
 
 ## Command line (CLI)
 
-Refer to the [CLI quick start](https://developers.cloudflare.com/workflows/get-started/guide/) to learn more about how to manage and trigger Workflows via the command-line.
+For more information on managing and triggering Workflows from the command line, refer to [CLI commands](https://developers.cloudflare.com/workflows/reference/cli-commands/) and [Build your first Workflow](https://developers.cloudflare.com/workflows/get-started/guide/).
 
 [PreviousWorkers API](https://developers.cloudflare.com/workflows/build/workers-api/)[NextSleeping and retrying](https://developers.cloudflare.com/workflows/build/sleeping-and-retrying/)
 

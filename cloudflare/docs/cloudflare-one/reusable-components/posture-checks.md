@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/
 title: Posture checks \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:23.253196+00:00
+fetched_at: 2026-12-09T14:29:36.287182+00:00
 ---
 
 # Posture checks · Cloudflare One docs
@@ -18,11 +18,19 @@ fetched_at: 2026-12-08T12:58:23.253196+00:00
 
 # Posture checks
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-Overview1\. Enable device posture checks2\. Verify device posture checks3\. Build a device posture policy4\. Ensure traffic is going through the Cloudflare One ClientPolicy enforcement rate Expiration Polling frequency
+OverviewDevice attributes in Gateway1\. Enable device posture checks2\. Verify device posture checks3\. Build a device posture policy4\. Ensure traffic is going through the Cloudflare One ClientPolicy enforcement rate Expiration Polling frequency
 
 With Cloudflare Zero Trust, you can configure Zero Trust policies that rely on additional signals from the Cloudflare One Client or from third-party endpoint security providers. When device posture checks are configured, users can only connect to a protected application or network resource if they have a managed or healthy device.
+
+## Device attributes in Gateway
+
+To target devices by OS, hostname, serial number, physical-device ID, hardware, client version, or tags, use [Gateway device attribute selectors](https://developers.cloudflare.com/cloudflare-one/traffic-controls/device-attributes/) directly. You do not need to create a posture check for those attributes. Use posture checks for health requirements such as disk encryption, running processes, and endpoint security provider results.
+
+Device attributes and tags support DNS policies. The Passed Device Posture Checks selector supports network, HTTP, and egress policies. For a comparison, refer to the [policy support matrix](https://developers.cloudflare.com/cloudflare-one/traffic-controls/device-attributes/#policy-support).
+
+The following setup applies to posture checks used in Access and Gateway.
 
 ## 1\. Enable device posture checks
 
@@ -79,7 +87,7 @@ Because Gateway evaluates network and HTTP policies on every request, it maintai
 
 Caution
 
-Gateway does not terminate an [active session](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/client-sessions/#configure-warp-sessions-in-gateway) even if a subsequent posture check fails during that session. Gateway only evaluates posture checks at the beginning of a session, and ongoing sessions will remain uninterrupted.
+Gateway does not terminate an [active session](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/client-sessions/#configure-client-sessions-in-gateway) even if a subsequent posture check fails during that session. Gateway only evaluates posture checks at the beginning of a session, and ongoing sessions will remain uninterrupted.
 
 For example, if you establish an SSH session based on a successful posture check, but a posture requirement fails after the session has started, the session will remain active.
 

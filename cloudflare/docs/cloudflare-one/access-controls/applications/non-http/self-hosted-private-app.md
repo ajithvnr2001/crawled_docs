@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/access-controls/applications/non-http/self-hosted-private-app/
 title: Secure a private IP or hostname \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T11:11:05.566944+00:00
+fetched_at: 2026-12-09T14:29:32.288018+00:00
 ---
 
 # Secure a private IP or hostname · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-07T11:11:05.566944+00:00
 
 # Secure a private IP or hostname
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesAdd your application to AccessAuthentication flow HTTPS applications Plaintext HTTP applications Other non-HTTP applicationsOrder of precedence Access vs Gateway policies Private hostname vs private IP Overlapping private application destinationsLimitations Browser Isolation is not compatible with apps on non-443 ports Google Chrome restricts access to private hostnames
 
@@ -163,7 +163,7 @@ The `allow_authenticate_via_warp` field corresponds to **Authenticate with Cloud
 
   3. Create the application with [`cf zero-trust access applications create`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-applications-create):
          
-         cf zero-trust access applications create --body @private-app.json
+         cf zero-trust access applications create --body "$(cat private-app.json)"
 
 
 

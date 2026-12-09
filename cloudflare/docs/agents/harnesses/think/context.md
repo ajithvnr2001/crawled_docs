@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/harnesses/think/context/
 title: Context \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-24T12:11:00.445690+00:00
+fetched_at: 2026-12-09T14:29:38.267707+00:00
 ---
 
 # Context · Cloudflare Agents docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-24T12:11:00.445690+00:00
 
 # Context
 
-Last updated Nov 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewDeclare blocksProvidersWhat the model is sentSkills and contextRelated
 
@@ -135,6 +135,8 @@ Think adds `set_context` and `search_context` to the turn's tools when a block n
     
     
     await this.context.appendToBlock("memory", `Timezone: ${timezone}`);
+
+A block your code writes with `setBlock()` or `appendToBlock()` reaches the model once, after the next user message, and stays there. Blocks you add or remove enter or leave the prompt at the next rebuild, after a compaction or a refresh.
 
 ## What the model is sent
 

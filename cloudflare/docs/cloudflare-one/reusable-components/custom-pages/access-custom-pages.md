@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/reusable-components/custom-pages/access-custom-pages/
 title: Access custom pages \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T11:11:03.861948+00:00
+fetched_at: 2026-12-09T14:29:23.506757+00:00
 ---
 
 # Access custom pages · Cloudflare One docs
@@ -22,7 +22,7 @@ Reusable components
 
 # Access custom pages
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPage typesCreate a custom page Login template exampleAssign a page to an application Account defaultsTemplate data Template restrictionsEdit and maintain templates
 
@@ -73,7 +73,7 @@ Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-sta
 
   2. Validate the template with [`cf zero-trust access custom-pages validate`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-custom-pages-validate):
          
-         cf zero-trust access custom-pages validate --type login --template @login.html
+         cf zero-trust access custom-pages validate --type login --template="$(cat login.html)"
 
 Set `--type` to `login`, `identity_denied`, `forbidden`, or `interstitial`. The output lists blocking `errors` and non-blocking `warnings`, and the template contract `version`. Resolve any errors before you continue.
 
@@ -82,7 +82,7 @@ Set `--type` to `login`, `identity_denied`, `forbidden`, or `interstitial`. The 
          cf zero-trust access custom-pages create \
            --name "Corporate login" \
            --type login \
-           --custom-html @login.html \
+           --custom-html="$(cat login.html)" \
            --contract-version 2
 
 Set `--contract-version` to the `version` from the validation output. If you omit `--contract-version`, Access saves the page as a legacy page and serves the HTML without rendering Liquid.
@@ -160,7 +160,7 @@ app.jsonjson
 
   3. Update the application with [`cf zero-trust access applications update`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-applications-update):
          
-         cf zero-trust access applications update <APP_ID> --body @app.json
+         cf zero-trust access applications update <APP_ID> --body "$(cat app.json)"
 
   4. Exercise the application flow. Allow time for configuration changes to propagate before retesting.
 

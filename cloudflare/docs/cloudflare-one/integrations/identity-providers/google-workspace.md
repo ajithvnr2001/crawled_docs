@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/google-workspace/
 title: Google Workspace \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:17.564176+00:00
+fetched_at: 2026-12-09T14:29:26.406405+00:00
 ---
 
 # Google Workspace · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # Google Workspace
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSet up Google Workspace as an identity provider 1\. Configure Google Workspace 2\. Add Google Workspace to Cloudflare OneAuthentication options API configurationTroubleshooting Error 401: deleted_client Redirect loop when protecting Google apps with Access Group membership not reflected in Access policies Use multiple Google Workspace domains in Access policies
 
@@ -130,7 +130,7 @@ google-workspace-idp.jsonjson
      * `prompt` and `use_login_hint`: (Optional) Refer to Authentication options.
   2. Add the identity provider with [`cf zero-trust identity-providers create`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-create):
          
-         cf zero-trust identity-providers create --body @google-workspace-idp.json
+         cf zero-trust identity-providers create --body "$(cat google-workspace-idp.json)"
          rm google-workspace-idp.json
 
   3. Note the `id` in the output. To complete setup, open the identity provider in the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/) and visit the generated link. The link prompts you to log in to your Google admin account and to authorize Cloudflare Access to view group information. If you are not the Google Workspace administrator, share the link with the administrator.

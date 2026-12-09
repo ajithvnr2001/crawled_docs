@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/windows-prelogin/
 title: Connect the Cloudflare One Client before Windows login \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:15.651676+00:00
+fetched_at: 2026-12-09T14:29:35.904212+00:00
 ---
 
 # Connect the Cloudflare One Client before Windows login · Cloudflare One docs
@@ -22,7 +22,7 @@ Team and resources[Devices](https://developers.cloudflare.com/cloudflare-one/tea
 
 # Connect the Cloudflare One Client before Windows login
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Create a service token2\. Create a device enrollment policy2\. (Optional) Restrict access during pre-login3\. Configure the MDM file
 
@@ -65,9 +65,31 @@ With Cloudflare Zero Trust, you can use an on-premise Active Directory (or simil
 
   4. Choose a **Service Token Duration**. This sets the expiration date for the token.
 
-  5. Select **Generate token**. You will see the generated Client ID and Client Secret for the service token, as well as their respective request headers.
+  5. (Optional) In **Tags** , select **Add tag** and enter a key-value pair, such as `environment: production`. You can add up to five tags.
 
-  6. Copy the Client Secret.
+  6. Select **Generate token**. You will see the generated Client ID and Client Secret for the service token, as well as their respective request headers.
+
+  7. Copy the Client Secret.
+
+Caution
+
+This is the only time Cloudflare Access will display the Client Secret. If you lose the Client Secret, you must generate a new service token.
+
+
+
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Service Tokens Write** permission.
+
+  1. Create the service token with [`cf zero-trust access service-tokens create`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-service-tokens-create):
+         
+         cf zero-trust access service-tokens create \
+           --name "CI/CD token" \
+           --duration 8760h \
+           --tags '{"environment":"production"}'
+
+     * `--duration`: The **Service Token Duration** , in hours, for example `8760h` for one year. Use `forever` for a token that does not expire. Defaults to `8760h`.
+     * `--tags`: (Optional) Up to five key-value tags.
+  2. Copy the `client_id` and `client_secret` values in the output.
 
 Caution
 
@@ -77,20 +99,17 @@ This is the only time Cloudflare Access will display the Client Secret. If you l
 
 
   1. Make a `POST` request to the [Access Service Tokens](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/service_tokens/methods/create/) endpoint:
-
-Required API token permissions
-
-At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
-     * `Access: Service Tokens Write`
-Create a service tokenbash
-    
-    curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/access/service_tokens" \
-    	--request POST \
-    	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
-    	--json '{
-    		"name": "CI/CD token",
-    		"duration": "8760h"
-    	}'
+         
+         curl "https://api.cloudflare.com/client/v4/accounts/%7Baccount_id%7D/access/service_tokens" \
+         	--request POST \
+         	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+         	--json '{
+         		"name": "CI/CD token",
+         		"duration": "8760h",
+         		"tags": {
+         				"environment": "production"
+         		}
+         	}'
 
   2. Copy the `client_id` and `client_secret` values returned in the response.
 
@@ -194,8 +213,10 @@ Selector | Operator | Value | Logic
 ---|---|---|---  
 Destination IP | in list | `Active Directory servers` | And  
 User email | in | `non_identity@<team-name>.cloudflareaccess.com` | And  
-Passed Device Posture Checks | in | `Windows 10 or higher (OS version)` |   
+Device OS | is | _Windows_ , version `>= 10.0` |   
   
+To add the OS version condition, select **Device OS** , choose _Windows_ , and select **Add version** with the `>=` operator. [Device attributes](https://developers.cloudflare.com/cloudflare-one/traffic-controls/device-attributes/) do not require a separate posture check.
+
 Action  
 ---  
 Allow  

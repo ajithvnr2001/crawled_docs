@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/keycloak/
 title: Keycloak (SAML) \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:17.167610+00:00
+fetched_at: 2026-12-09T14:29:25.620281+00:00
 ---
 
 # Keycloak (SAML) · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # Keycloak (SAML)
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSet up Keycloak (SAML)
 
@@ -119,7 +119,7 @@ keycloak-idp.jsonjson
      * `idp_public_certs`: The X509 certificate from the Keycloak realm keys, in PEM format with line breaks escaped as `\n`.
   2. Add the identity provider with [`cf zero-trust identity-providers create`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-create):
          
-         cf zero-trust identity-providers create --body @keycloak-idp.json
+         cf zero-trust identity-providers create --body "$(cat keycloak-idp.json)"
 
   3. Note the `id` in the output.
 

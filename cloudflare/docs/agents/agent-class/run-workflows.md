@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/agent-class/run-workflows/
 title: Run Workflows \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-11T09:01:02.898583+00:00
+fetched_at: 2026-12-09T14:29:15.737962+00:00
 ---
 
 # Run Workflows · Cloudflare Agents docs
@@ -18,11 +18,13 @@ fetched_at: 2026-11-11T09:01:02.898583+00:00
 
 # Run Workflows
 
-Last updated Nov 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewQuick start 1\. Define a Workflow 2\. Start a Workflow from an Agent 3\. Configure WranglerAgentWorkflow class Type parameters Properties Instance methods (non-durable) Step methods (durable) DefaultProgress typeAgent workflow methods runWorkflow(workflowName, params, options?) sendWorkflowEvent(workflowName, instanceId, event) getWorkflowStatus(workflowName, instanceId) getWorkflow(instanceId) getWorkflows(criteria?) deleteWorkflow(instanceId) deleteWorkflows(criteria?) terminateWorkflow(instanceId) pauseWorkflow(instanceId) resumeWorkflow(instanceId) restartWorkflow(instanceId, options?) approveWorkflow(instanceId, options?) rejectWorkflow(instanceId, options?) migrateWorkflowBinding(oldName, newName)Lifecycle callbacksWorkflow tracking Status valuesExamples Human-in-the-loop approval Retry with backoff State synchronization Custom progress types Cleanup strategyBidirectional communication Workflow to Agent Agent to WorkflowBest practicesLimitationsRelated resources
 
 Integrate [Cloudflare Workflows](https://developers.cloudflare.com/workflows/) with Agents for durable, multi-step background processing while Agents handle real-time communication.
+
+Cloudflare Workflows is a separate product, and a Workflow instance runs on the Workflows service, not inside the Agent. The Agent's workflow methods start instances, send them events, pause, resume, terminate, and restart them, and keep a record of each instance the Agent started. They do not run the steps themselves.
 
 Agents vs. Workflows
 
@@ -176,7 +178,7 @@ Use `runWorkflow()` to start and track workflows:
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-11-10",
+    	"compatibility_date": "2026-12-09",
     	"durable_objects": {
     		"bindings": [{ "name": "MY_AGENT", "class_name": "MyAgent" }],
     	},
@@ -195,7 +197,7 @@ Use `runWorkflow()` to start and track workflows:
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-11-10"
+    compatibility_date = "2026-12-09"
     
     [[durable_objects.bindings]]
     name = "MY_AGENT"
@@ -266,7 +268,9 @@ Broadcast a message to all WebSocket clients connected to the Agent.
 
 #### waitForApproval(step, options?)
 
-Wait for an approval event. Throws `WorkflowRejectedError` if rejected.
+Wait for an approval event. Returns the metadata passed to `approveWorkflow()`, or `undefined` when none was sent. Throws `WorkflowRejectedError` if rejected.
+
+If no decision arrives before `timeout`, the error from `step.waitForEvent()` propagates. The timeout defaults to 24 hours and accepts up to 365 days. Refer to [Timeout handling](https://developers.cloudflare.com/agents/concepts/agentic-patterns/human-in-the-loop/#timeout-handling) to continue after a timeout.
     
     
     const approval = await this.waitForApproval(step, {

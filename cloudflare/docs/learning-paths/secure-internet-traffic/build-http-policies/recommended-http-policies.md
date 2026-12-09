@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/learning-paths/secure-internet-traffic/build-http-policies/recommended-http-policies/
 title: Recommended HTTP policies \u00b7 Cloudflare Learning Paths
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:05.900256+00:00
+fetched_at: 2026-12-09T14:29:33.643084+00:00
 ---
 
 # Recommended HTTP policies · Cloudflare Learning Paths
@@ -22,7 +22,7 @@ Secure Internet Traffic
 
 # Recommended HTTP policies
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAll-HTTP-Application-InspectBypassAndroid-HTTP-Application-InspectionBypassAll-HTTP-Domain-Inspection-BypassAll-HTTP-SecurityRisks-BlocklistAll-HTTP-ContentCategories-BlocklistAll-HTTP-DomainHost-BlocklistAll-HTTP-Application-BlocklistPrivilegedUsers-HTTP-Any-IsolateQuarantined-Users-HTTP-Restricted-AccessAll-HTTP-Domain-Isolate
 
@@ -78,12 +78,12 @@ Create a Zero Trust Gateway rulebash
 
 ## Android-HTTP-Application-InspectionBypass
 
-Bypass HTTPS inspection for Android applications (such as Google Drive) that use certificate pinning, which is incompatible with Gateway inspection.
+Bypass HTTPS inspection for Android applications (such as Google Drive) that use certificate pinning, which is incompatible with Gateway inspection. Select [Device OS](https://developers.cloudflare.com/cloudflare-one/traffic-controls/device-attributes/) directly; no OS posture check is required.
 
 Selector | Operator | Value | Logic | Action  
 ---|---|---|---|---  
 Application | in | _Google Drive_ | And | Do Not Inspect  
-Passed Device Posture Checks | in | _OS Version Android (OS version)_ |  |   
+Device OS | is | _Android_ |  |   
   
 Required API token permissions
 
@@ -107,7 +107,7 @@ Create a Zero Trust Gateway rulebash
     				"http"
     		],
     		"traffic": "any(app.ids[] in {554})",
-    		"device_posture": "any(device_posture.checks.passed[] in {\"<ANDROID_VERSION_POSTURE_CHECK_UUID >\"})"
+    		"identity": "device.os.type == \"android\""
     	}'
     
     
@@ -120,7 +120,7 @@ Create a Zero Trust Gateway rulebash
       action      = "off"
       filters     = ["http"]
       traffic     = "any(app.ids[*] in {554})"
-      device_posture = "any(device_posture.checks.passed[*] in {\"${"$"}{cloudflare_zero_trust_list.android_version_posture_check.id}\"})"
+      identity    = "device.os.type == \"android\""
     }
 
 ## All-HTTP-Domain-Inspection-Bypass

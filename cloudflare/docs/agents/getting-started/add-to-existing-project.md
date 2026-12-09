@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/getting-started/add-to-existing-project/
 title: Add to an existing project \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-30T08:19:23.696977+00:00
+fetched_at: 2026-12-09T14:29:15.432485+00:00
 ---
 
 # Add to an existing project · Cloudflare Agents docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-30T08:19:23.696977+00:00
 
 # Add to an existing project
 
-Last updated Oct 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Install the Agents SDK2\. Add a Durable Object3\. Install the Lifecycle4\. Add capabilities5\. Route requests to the Durable Object6\. DeployTroubleshooting onStart(), onRequest(), or a capability never runs The object cannot determine its name Scheduled work stops runningNext steps
 
@@ -33,6 +33,8 @@ If you are starting a new project, follow [Build your first Durable Agent](https
   * A Workers project with a [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/).
   * A Durable Object class with [SQLite storage](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/), or a new one. The Lifecycle keeps its job queue in SQLite, so it does not run on a [KV-backed Durable Object](https://developers.cloudflare.com/durable-objects/api/legacy-kv-storage-api/).
   * Objects addressed by name, with `getByName()` or `idFromName()`. The Lifecycle reads the object's name from `ctx.id.name`, which objects created with `newUniqueId()` or `idFromString()` do not have.
+  * Node.js 22 or later, which Wrangler 4.145.0 requires.
+  * For local development and tests: Wrangler 4.145.0 or later and, if you test with Vitest, `@cloudflare/vitest-plugin` 1.9.1 or later. Agents store up to 8 MB in one SQLite row, as production allows. Older local runtimes, including every `@cloudflare/vitest-pool-workers` release, store less (about 2.2 MB per row in most releases, 4 MiB in a few) and fail larger writes with `SQLITE_TOOBIG`.
 
 
 

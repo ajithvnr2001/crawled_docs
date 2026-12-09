@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/d1/tutorials/build-a-comments-api/
 title: Build a Comments API \u00b7 Cloudflare D1 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:58.204331+00:00
+fetched_at: 2026-12-09T14:29:20.878687+00:00
 ---
 
 # Build a Comments API · Cloudflare D1 docs
@@ -153,7 +153,7 @@ Confirm that your Wrangler configuration file contains the `d1_databases` bindin
            "main": "src/index.ts",
            "upload_source_maps": true,
            // Set this to today's date
-           "compatibility_date": "2026-12-08",
+           "compatibility_date": "2026-12-09",
            "d1_databases": [
              {
                "binding": "DB",
@@ -167,7 +167,7 @@ Confirm that your Wrangler configuration file contains the `d1_databases` bindin
          main = "src/index.ts"
          upload_source_maps = true
          # Set this to today's date
-         compatibility_date = "2026-12-08"
+         compatibility_date = "2026-12-09"
          
          [[d1_databases]]
          binding = "DB" # available in your Worker on env.DB
@@ -206,7 +206,7 @@ Cloudflare CLI
 
   1. Run the schema against your local database first (`cf d1` targets remote by default, so pass `--local` with `cf d1 raw`):
          
-         cf d1 raw <YOUR_DATABASE_ID> --sql @schemas/schema.sql --local
+         cf d1 raw <YOUR_DATABASE_ID> --sql="$(cat schemas/schema.sql)" --local
 
   2. Verify the table was created locally:
          
@@ -214,7 +214,7 @@ Cloudflare CLI
 
   3. Once you are satisfied with the schema, apply it to your remote (production) database:
          
-         cf d1 query <YOUR_DATABASE_ID> --sql @schemas/schema.sql
+         cf d1 query <YOUR_DATABASE_ID> --sql="$(cat schemas/schema.sql)"
 
 
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/harnesses/think/channels/
 title: Channels \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-28T08:04:01.869544+00:00
+fetched_at: 2026-12-09T14:29:38.718695+00:00
 ---
 
 # Channels · Cloudflare Agents docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-28T08:04:01.869544+00:00
 
 # Channels
 
-Last updated Oct 27, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewConfigure channels Channel kindsPer-channel policySelect a channel on a turnDeliver out of bandRelationship to messengersObservabilityReferenceRelated
 
@@ -40,7 +40,7 @@ Override `configureChannels()` to return a map of channel id to `ChannelDefiniti
     
     
     import { Think, messengerChannel } from "@cloudflare/think";
-    import { telegram } from "@chat-adapter/telegram";
+    import { telegramMessenger } from "@cloudflare/think/messengers/telegram";
     
     export class Assistant extends Think {
     	configureChannels() {
@@ -59,17 +59,23 @@ Override `configureChannels()` to return a map of channel id to `ChannelDefiniti
     				maxTurns: 3,
     			},
     			// A messenger channel (Chat SDK webhook).
-    			telegram: messengerChannel(telegram({/* adapter config */})),
+    			telegram: messengerChannel(
+    				telegramMessenger({
+    					token: this.env.TELEGRAM_BOT_TOKEN,
+    					userName: "support_bot",
+    					secretToken: this.env.TELEGRAM_WEBHOOK_SECRET_TOKEN,
+    				}),
+    			),
     		};
     	}
     }
     
     
-    import { Think, messengerChannel } from "@cloudflare/think";
-    import { telegram } from "@chat-adapter/telegram";
+    import { Think, messengerChannel, type ThinkChannels } from "@cloudflare/think";
+    import { telegramMessenger } from "@cloudflare/think/messengers/telegram";
     
     export class Assistant extends Think<Env> {
-    	configureChannels() {
+    	configureChannels(): ThinkChannels {
     		return {
     			// Override policy for the built-in web channel.
     			web: {
@@ -86,8 +92,10 @@ Override `configureChannels()` to return a map of channel id to `ChannelDefiniti
     			},
     			// A messenger channel (Chat SDK webhook).
     			telegram: messengerChannel(
-    				telegram({
-    					/* adapter config */
+    				telegramMessenger({
+    					token: this.env.TELEGRAM_BOT_TOKEN,
+    					userName: "support_bot",
+    					secretToken: this.env.TELEGRAM_WEBHOOK_SECRET_TOKEN,
     				}),
     			),
     		};
@@ -107,7 +115,7 @@ Field | Type | Description
 `conversation` | messenger conversation mode or resolver | Messenger thread routing (see [Messengers](https://developers.cloudflare.com/agents/harnesses/think/messengers/)).  
 `delivery` | channel delivery policy | Messenger delivery policy.  
   
-Use the `defineChannels()` helper for type inference, and `messengerChannel()` to wrap a Chat SDK adapter definition as a `kind: "messenger"` channel.
+Use `messengerChannel()` to wrap a Chat SDK adapter definition as a `kind: "messenger"` channel. Add a `ThinkChannels` return type or `satisfies ThinkChannels` when you want compile-time checks for inline channel maps.
 
 ### Channel kinds
 
@@ -146,7 +154,11 @@ Pass `channel` to [`runTurn()`](https://developers.cloudflare.com/agents/harness
     	}
     }
 
-Inside a turn, the active channel is available as `this.activeChannel` (a `ChannelContext` with `channelId`, `kind`, and messenger details when relevant). A turn with no `channel` runs without a channel context and applies no channel policy.
+Inside a turn, the active channel is available as `this.activeChannel` (a `ChannelContext` with `channelId`, `kind`, and messenger details when relevant).
+
+Turns from browser clients over WebSocket chat (`useAgentChat`) always run on the implicit `web` channel. A `web` entry in `configureChannels()` applies its `instructions`, `tools`, and `maxTurns` to them. The channel is stamped on each new user message, so continuations after tool results and recovered turns keep it. Clients cannot choose or forge a channel. Regenerating a message that another channel sent runs on `web` and leaves that message's channel unchanged. A continuation after a tool result keeps `web`, but one that runs after the agent was evicted takes the stored message's channel. More generally, a continuation without a `channel` extends the channel of the turn before it, including a channel passed explicitly to `runTurn({ continuation: true, channel })`.
+
+A new turn from `runTurn()` or `chat()` with no `channel` runs without a channel context and applies no channel policy. Pass `channel: "web"` to apply the `web` policy to such a turn.
 
 ## Deliver out of band
 
@@ -230,7 +242,6 @@ Member | Description
 `deliverNotice(text, options?)` | Send an out-of-band message to a channel with no model turn.  
 `activeChannel` | The `ChannelContext` for the in-flight turn, or `undefined`.  
 `renderAttachment(attachment)` | Map a reply attachment to channel notice text (or `undefined` to skip).  
-`defineChannels(channels)` | Identity helper for channel-map type inference.  
 `messengerChannel(definition)` | Wrap a Chat SDK adapter as a `kind: "messenger"` channel.  
   
 ## Related

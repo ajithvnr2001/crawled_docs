@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/fundamentals/concepts/cloudflare-ip-addresses/
 title: Cloudflare IP addresses \u00b7 Cloudflare Fundamentals docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:11:21.965900+00:00
+fetched_at: 2026-12-09T14:29:37.134182+00:00
 ---
 
 # Cloudflare IP addresses · Cloudflare Fundamentals docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:11:21.965900+00:00
 
 # Cloudflare IP addresses
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/fundamentals/concepts/cloudflare-ip-addresses/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAllow Cloudflare IP addressesConfigure origin server Allowlist Cloudflare IP addresses Block other IP addresses (recommended)Review external tools Further protection Customize Cloudflare IP addresses IP range updatesAWS VPC routing conflict with Cloudflare IP ranges
 
@@ -59,7 +59,9 @@ For more specific guidance, contact your hosting provider or website administrat
 
 ### Block other IP addresses (recommended)
 
-If someone discovers your origin server's IP address — for example, through historical DNS records or mail server configuration — they could send traffic directly to your server, bypassing Cloudflare's security protections entirely. To prevent this, block all traffic that does not come from Cloudflare IP addresses or the IP addresses of your trusted partners, vendors, or applications.
+If someone discovers your origin server's IP address — for example, through historical DNS records or mail server configuration — they could send traffic directly to your server, bypassing Cloudflare's security protections entirely. To restrict direct access, block all traffic that does not come from Cloudflare IP addresses or the IP addresses of your trusted partners, vendors, or applications.
+
+Cloudflare IP ranges are shared across customers. Allowlisting them does not prove that a request passed through your zone or its security rules. Combine this network filter with [origin authentication](https://developers.cloudflare.com/fundamentals/reference/http-headers/#trust-visitor-ip-headers), especially before trusting visitor IP headers for security decisions.
 
 For example, you might [update your iptables ↗︎](https://www.linode.com/docs/guides/control-network-traffic-with-iptables/#block-or-allow-traffic-by-port-number-to-create-an-iptables-firewall) with the following commands:
     

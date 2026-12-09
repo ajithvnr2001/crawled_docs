@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-crawl-control/reference/graphql-api/
 title: GraphQL API \u00b7 Cloudflare AI Crawl Control docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:04:27.208448+00:00
+fetched_at: 2026-12-09T14:29:12.755186+00:00
 ---
 
 # GraphQL API · Cloudflare AI Crawl Control docs
@@ -18,11 +18,13 @@ fetched_at: 2026-10-08T07:04:27.208448+00:00
 
 # GraphQL API
 
-Last updated Apr 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ai-crawl-control/reference/graphql-api/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewKey filtersQuery examplesRelated
 
 AI Crawl Control analytics are available through Cloudflare's [GraphQL Analytics API](https://developers.cloudflare.com/analytics/graphql-api/). You can query the same data shown in the dashboard to build custom reports, integrate with monitoring systems, or export for analysis. Test queries using the [GraphQL API Explorer ↗︎](https://graphql.cloudflare.com/), or capture the exact queries the dashboard uses via [Chrome DevTools](https://developers.cloudflare.com/analytics/graphql-api/tutorials/capture-graphql-queries-from-dashboard/).
+
+AI Crawl Control queries use the `httpRequestsAdaptiveGroups` adaptive dataset, which retains at least 31 days of data on every plan. Query-window limits vary by plan. Use the [GraphQL Settings node](https://developers.cloudflare.com/analytics/graphql-api/features/discovery/settings/) to retrieve `notOlderThan` (how far back a query can read, in seconds) and `maxDuration` (the maximum time range per query, in seconds) for your zone.
 
 ## Key filters
 

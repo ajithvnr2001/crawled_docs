@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workflows/build/concurrency-limits/
 title: Concurrency limits \u00b7 Cloudflare Workflows docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-11T09:00:58.957103+00:00
+fetched_at: 2026-12-09T14:29:44.674462+00:00
 ---
 
 # Concurrency limits · Cloudflare Workflows docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-11T09:00:58.957103+00:00
 
 # Concurrency limits
 
-Last updated Nov 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPer-Workflow concurrency limits Set a per-Workflow concurrency limit How per-Workflow concurrency limits are applied Change or remove a per-Workflow concurrency limitRelated resources
 
@@ -36,7 +36,36 @@ Use a per-Workflow concurrency limit to:
 
 ### Set a per-Workflow concurrency limit
 
-Configure `limit` within the `concurrency` property of your Workflow definition in your Wrangler configuration, then deploy your Worker:
+Configure `limit` within the `concurrency` property of your Workflow definition in your configuration file, then deploy your Worker:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { defineConfig, exports } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "my-worker",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-09",
+      	exports: {
+      		MyWorkflow: exports.workflow({
+      			name: "my-workflow",
+      			concurrency: {
+      				limit: 10,
+      			},
+      		}),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
@@ -63,17 +92,25 @@ Configure `limit` within the `concurrency` property of your Workflow definition 
 
 With this configuration, no more than 10 instances of `MyWorkflow` run at once, no matter how many you create.
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+For all fields on `exports.workflow()`, refer to [Declare exports](https://developers.cloudflare.com/cf/projects/cloudflare-config/#declare-exports).
+
+Wrangler
+
 You can also set `concurrency` on a Workflow declared in [`exports`](https://developers.cloudflare.com/workflows/build/workers-api/#declare-workflows-in-exports). For all the fields, refer to the [Wrangler configuration reference](https://developers.cloudflare.com/workers/wrangler/configuration/#workflows).
+
+Concurrency limits require Wrangler 4.127.0 or above.
 
 `limit` must be a positive integer, and cannot be higher than your account's concurrency limit. A Workflow's concurrency limit can only make it more restrictive. It does not raise your account limit.
 
 When you choose a limit, count instances that sleep or retry briefly as using a slot while they wait.
 
-Concurrency limits require Wrangler 4.127.0 or above.
-
 Note
 
-`concurrency` cannot be combined with `script_name`. If you bind to a Workflow defined in another Worker, set `concurrency` on the Worker that defines the Workflow.
+If you bind to a Workflow defined in another Worker, set `concurrency` on the Worker that defines the Workflow (`concurrency` cannot be combined with `script_name` in Wrangler).
 
 Concurrency limits are not applied in local development.
 
@@ -92,6 +129,14 @@ Concurrency limits are not applied in local development.
 ### Change or remove a per-Workflow concurrency limit
 
 To change the limit, update `concurrency.limit` and redeploy your Worker.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+To remove the limit, remove `concurrency` from `exports.workflow()` in `cloudflare.config.ts` and run `cf deploy`.
+
+Wrangler
 
 To remove the limit, remove `concurrency` from your Wrangler configuration and run `wrangler deploy`.
 

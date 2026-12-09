@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/harnesses/think/lifecycle-hooks/
 title: Lifecycle hooks \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-24T12:11:01.107578+00:00
+fetched_at: 2026-12-09T14:29:38.151491+00:00
 ---
 
 # Lifecycle hooks · Cloudflare Agents docs
@@ -22,9 +22,9 @@ fetched_at: 2026-11-24T12:11:01.107578+00:00
 
 # Lifecycle hooks
 
-Last updated Nov 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewHook summaryExecution orderbeforeTurn TurnContext TurnConfig ExamplesbeforeStepbeforeToolCallafterToolCallonStepEndonChunkonChatResponseonChatErrorclassifyChatError Example
+OverviewHook summaryExecution orderbeforeTurn TurnContext Turn identity TurnConfig ExamplesbeforeStepbeforeToolCallafterToolCallonStepEndonChunkonChatResponseonChatErrorclassifyChatError Example
 
 Think owns the `streamText` call and provides hooks at each stage of the chat turn. Hooks fire on every turn regardless of entry path — WebSocket chat, sub-agent `chat()`, `saveMessages()`, durable `submitMessages()` execution, `continueLastTurn()`, and auto-continuation after tool results.
 
@@ -42,7 +42,7 @@ Hook | When it fires | Return | Async
 `onChunk(ctx)` | Per streaming chunk | void | yes  
 `onChatResponse(result)` | After turn completes and message is persisted | void | yes  
 `onChatError(error, ctx?)` | On error during a turn | error to propagate | no  
-`classifyChatError(error, ctx?)` | On a turn error, when `contextOverflow.reactive` is enabled | `ChatErrorClassification` or void | no  
+`classifyChatError(error, ctx?)` | When a turn errors, to choose retry, compaction, or failure | `ChatErrorClassification` or void | no  
   
 ## Execution order
 
@@ -79,10 +79,29 @@ Field | Type | Description
 `system` | `string` | Assembled system prompt (`getSystemPrompt()` override, then context blocks)  
 `messages` | `ModelMessage[]` | Assembled model messages (truncated, pruned)  
 `tools` | `ToolSet` | Merged tool set (workspace + getTools + session + extensions + MCP + client)  
-`model` | `LanguageModel` | The model from `getModel()`  
+`model` | `LanguageModel` | The resolved model (a string from `getModel()` is already resolved here)  
 `continuation` | `boolean` | Whether this is a continuation turn (auto-continue after tool result)  
 `body` | `Record<string, unknown>` | Custom body fields from the client request  
+`requestId` | `string | undefined` | The request this turn runs for. Refer to Turn identity  
+`trigger` | `TurnTrigger | undefined` | What admitted the turn, such as `"ws-chat"`, `"rpc"`, or `"submission"`  
+`abortSignal` | `AbortSignal | undefined` | Aborts when the turn is cancelled. Pass it to I/O the hook awaits  
+`messenger` | `MessengerContext | undefined` | The messenger thread this turn answers, fixed when the turn was admitted. Refer to [Messengers](https://developers.cloudflare.com/agents/harnesses/think/messengers/#messenger-context)  
   
+### Turn identity
+
+Every turn has a request ID. `beforeTurn`, `beforeToolCall`, `onChatResponse`, and `onChatError` all receive the same ID for the same turn, so state a subclass keeps for a turn can be keyed by it instead of by a shared field that a later turn could overwrite.
+
+Anywhere else inside a turn, such as a tool's `execute` or a helper called from a hook, read `this.activeTurn`. It returns `{ requestId, trigger, continuation, channel? }` for the running turn, and `undefined` outside a turn, including in work a turn schedules to run later.
+    
+    
+    override async beforeTurn(ctx: TurnContext) {
+    	console.log("turn", ctx.requestId, "admitted by", ctx.trigger);
+    	const profile = await loadProfile({ signal: ctx.abortSignal });
+    	return { system: `${ctx.system}\n\n${profile}` };
+    }
+
+A continuation turn, for example the one that runs after a tool approval, has its own request ID rather than the ID of the turn that asked for the approval.
+
 ### TurnConfig
 
 All fields are optional. Return only what you want to change.
@@ -192,6 +211,8 @@ Field | Type | Description
 `toolName` | `string` | Name of the tool being called  
 `input` | `unknown` | Input the model provided  
 `toolCallId` | `string` | ID for this tool call  
+`stepNumber` | `number | undefined` | Index of the step this call belongs to  
+`requestId` | `string | undefined` | Request ID of the turn making the call. Refer to Turn identity  
 `messages` | `ModelMessage[]` | Messages visible at tool execution time  
 `abortSignal` | `AbortSignal | undefined` | Signal that aborts if the turn is canceled  
   

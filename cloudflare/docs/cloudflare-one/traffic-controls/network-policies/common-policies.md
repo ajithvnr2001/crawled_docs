@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/common-policies/
 title: Common network policies \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:08.408884+00:00
+fetched_at: 2026-12-09T14:29:34.288517+00:00
 ---
 
 # Common network policies · Cloudflare One docs
@@ -22,9 +22,9 @@ fetched_at: 2026-12-08T12:58:08.408884+00:00
 
 # Common policies
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewBlock unauthorized applicationsCheck user identityEnforce device postureEnforce session durationAllow only approved traffic 1\. Allow HTTP and HTTPS traffic 2\. Block all other trafficFilter HTTPS traffic when inspecting on all portsRestrict private network access to proxy endpoint users Source IP proxy endpoints Authorization proxy endpointsRestrict access to private networks 1\. Allow company employees 2\. Block everyone elseOverride IP address
+OverviewBlock unauthorized applicationsCheck user identityTarget company devicesEnforce device postureEnforce session durationAllow only approved traffic 1\. Allow HTTP and HTTPS traffic 2\. Block all other trafficFilter HTTPS traffic when inspecting on all portsRestrict private network access to proxy endpoint users Source IP proxy endpoints Authorization proxy endpointsRestrict access to private networks 1\. Allow company employees 2\. Block everyone elseOverride IP address
 
 The following policies are commonly used to secure network traffic. Network policies are evaluated in order from top to bottom, and the first matching policy applies. Place more specific Allow policies above broader Block policies.
 
@@ -128,16 +128,16 @@ Create a Zero Trust Gateway rulebash
     		"device_posture": ""
     	}'
 
-## Enforce device posture
+## Target company devices
 
-Require devices to have certain software installed or other configuration attributes. For instructions on enabling a device posture check, refer to the [device posture section](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/). For example, you can use a list of [device serial numbers](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/corp-device/) to ensure users can only access an application if they connect with the Cloudflare One Client from a company device:
+Use [device attributes](https://developers.cloudflare.com/cloudflare-one/traffic-controls/device-attributes/) to target an OS, hostname, physical-device ID, or serial number directly. For example, block access to an application when the device serial number is outside your company list:
 
-In the following example, you can use a list of [device serial numbers](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/corp-device/) to ensure users can only access an application if they connect with the Cloudflare One Client from a company device:
+Use the [Device Serial Number selector](https://developers.cloudflare.com/cloudflare-one/traffic-controls/device-attributes/) with a reusable serial number list. This example blocks access to an application when the serial number is outside the list, including when no serial number is available:
 
 Selector | Operator | Value | Logic | Action  
 ---|---|---|---|---  
 SNI Domain | is | `internalapp.com` | And | Block  
-Passed Device Posture Checks | not in | _Device serial numbers_ |  |   
+Device Serial Number | not in list | _Device serial numbers_ |  |   
   
 Create the policy with [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create):
     
@@ -149,7 +149,7 @@ Create the policy with [`cf zero-trust gateway rules create`](https://developers
       --action block \
       --filters l4 \
       --traffic 'any(net.sni.domains[*] == "internalapp.com")' \
-      --device-posture 'not(any(device_posture.checks.passed[*] in {"<DEVICE_SERIAL_NUMBERS_LIST_UUID>"}))'
+      --identity 'not(device.serial_number in $<DEVICE_SERIAL_NUMBERS_LIST_UUID>)'
 
 Required API token permissions
 
@@ -173,10 +173,10 @@ Create a Zero Trust Gateway rulebash
     				"l4"
     		],
     		"traffic": "any(net.sni.domains[*] == \"internalapp.com\")",
-    		"device_posture": "not(any(device_posture.checks.passed[*] in {\"<DEVICE_SERIAL_NUMBERS_LIST_UUID>\"}))"
+    		"identity": "not(device.serial_number in $<DEVICE_SERIAL_NUMBERS_LIST_UUID>)"
     	}'
 
-To get the UUIDs of your device posture checks, use the [List device posture rules](https://developers.cloudflare.com/api/resources/zero_trust/subresources/devices/subresources/posture/methods/list/) endpoint.
+To get the list UUID, use the [List Gateway lists](https://developers.cloudflare.com/api/resources/zero_trust/subresources/gateway/subresources/lists/methods/list/) endpoint.
     
     
     resource "cloudflare_zero_trust_gateway_policy" "all_net_applicationaccess_allow" {
@@ -188,8 +188,19 @@ To get the UUIDs of your device posture checks, use the [List device posture rul
       action      = "block"
       filters     = ["l4"]
       traffic     = "any(net.sni.domains[*] == \"internalapp.com\")"
-    	posture			=	"not(any(device_posture.checks.passed[*] in {\"${"$"}${cloudflare_zero_trust_list.allowed_devices_sn_list.id}\"}))"
+      identity    = format("not(device.serial_number in $%s)", cloudflare_zero_trust_list.allowed_devices_sn_list.id)
     }
+
+## Enforce device posture
+
+Use [device posture checks](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/) to require disk encryption, a running process, or an endpoint security provider result. For example, block access to an application unless the device passes a disk encryption check:
+
+Selector | Operator | Value | Logic | Action  
+---|---|---|---|---  
+SNI Domain | is | `internalapp.com` | And | Block  
+Passed Device Posture Checks | not in | _Disk encryption_ |  |   
+  
+You can combine posture checks with device attribute conditions in the same policy.
 
 ## Enforce session duration
 

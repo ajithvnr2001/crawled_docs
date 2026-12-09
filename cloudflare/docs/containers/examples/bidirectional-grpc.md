@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/containers/examples/bidirectional-grpc/
 title: Bidirectional gRPC with Workers and Containers \u00b7 Cloudflare Containers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-20T09:50:37.963376+00:00
+fetched_at: 2026-12-09T14:29:21.658142+00:00
 ---
 
 # Bidirectional gRPC with Workers and Containers · Cloudflare Containers docs
@@ -20,7 +20,7 @@ fetched_at: 2026-11-20T09:50:37.963376+00:00
 
 Route a bidirectional gRPC stream through Spectrum and a Worker to a Cloudflare Container.
 
-Last updated Nov 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesCreate the projectDefine the gRPC serviceCreate the container serverBuild the container imageConfigure Workers and ContainersForward sockets to the containerCreate the test clientPrepare TLS credentialsRun the example locallyDeploy the example
 
@@ -629,10 +629,10 @@ The development server logs `Worker received TCP connection` and `Durable Object
 
 Create request files without printing the PEM values:
          
-         node --input-type=module -e 'import fs from "node:fs"; for (const [name, file] of [["GRPC_TLS_CERT", "cert"], ["GRPC_TLS_KEY", "key"]]) { fs.writeFileSync(`certs/${file}-secret.json`, JSON.stringify({name, value: fs.readFileSync(`certs/${file}.pem`, "utf8"), scopes: ["workers"]}), {mode: 0o600}); }'
+         node --input-type=module -e 'import fs from "node:fs"; for (const [name, file] of [["GRPC_TLS_CERT", "cert"], ["GRPC_TLS_KEY", "key"]]) { fs.writeFileSync(`certs/${file}-secret.json`, JSON.stringify([{name, value: fs.readFileSync(`certs/${file}.pem`, "utf8"), scopes: ["workers"]}]), {mode: 0o600}); }'
          cf auth login
-         cf secrets-store secrets create <SECRETS_STORE_ID> --body @certs/cert-secret.json
-         cf secrets-store secrets create <SECRETS_STORE_ID> --body @certs/key-secret.json
+         cf secrets-store secrets create <SECRETS_STORE_ID> --body "$(cat certs/cert-secret.json)"
+         cf secrets-store secrets create <SECRETS_STORE_ID> --body "$(cat certs/key-secret.json)"
          rm certs/cert-secret.json certs/key-secret.json
 
 These commands create remote secrets. Use your CA-issued certificate and key for production.

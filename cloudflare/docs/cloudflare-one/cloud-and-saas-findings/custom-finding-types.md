@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/custom-finding-types/
 title: Custom finding types \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:25.316040+00:00
+fetched_at: 2026-12-09T14:29:31.388899+00:00
 ---
 
 # Custom finding types · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-08T12:58:25.316040+00:00
 
 # Custom finding types
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesStandard and custom finding typesHow custom finding types work Example scenario Finding type fieldsRego detection logic Rego guidelines for custom finding type expressions Rego validation Supported Rego built-ins Rego referencesFind the values for a custom finding typeCreate a custom finding typeVerify custom finding type behaviorCustom finding types restrictions and limitsUse custom finding types in policies Example scenario Guidelines for using policies with custom finding typesManage custom finding types Duplicate a finding type Edit a custom finding type Delete a custom finding type Disable a custom finding type Manage existing custom finding types with TerraformQuarantined custom finding types Why a custom finding is quarantined Manually quarantine a custom finding type Resolve a quarantined custom findingExample expressions Iterate over an array Handle a nullable value Use an associated asset
 
@@ -248,7 +248,7 @@ disabled-user.regotxt
            --severity Medium \
            --asset-vendor MICROSOFT \
            --asset-class MicrosoftUser \
-           --expression @disabled-user.rego \
+           --expression="$(cat disabled-user.rego)" \
            --applies-to-all-integrations true
 
 The output shows `"valid": true` if the expression compiles. Otherwise, `errors` lists each problem with its line and column. Like **Validate** in the dashboard, this does not run the expression against asset data.
@@ -261,7 +261,7 @@ The output shows `"valid": true` if the expression compiles. Otherwise, `errors`
            --severity Medium \
            --asset-vendor MICROSOFT \
            --asset-class MicrosoftUser \
-           --expression @disabled-user.rego \
+           --expression="$(cat disabled-user.rego)" \
            --applies-to-all-integrations true
 
 To limit the finding type to specific integrations, set `--applies-to-all-integrations false` and add `--integration-ids <INTEGRATION_ID_1> <INTEGRATION_ID_2>`.

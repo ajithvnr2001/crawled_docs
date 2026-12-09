@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/browser-run/how-to/og-images-astro/
 title: Generate OG images for Astro sites \u00b7 Cloudflare Browser Run docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T10:37:17.811167+00:00
+fetched_at: 2026-12-09T14:29:46.012460+00:00
 ---
 
 # Generate OG images for Astro sites · Cloudflare Browser Run docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-26T10:37:17.811167+00:00
 
 # Generate OG images for Astro sites
 
-Last updated Nov 25, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Create the OG image template2\. Generate OG images at build time3\. Add OG meta tags to your pages4\. Test your OG imagesCustomize the template Add a background image Use custom fonts Add Tailwind CSSPerformance considerations Image optimizationNext stepsRelated resources
 
@@ -121,10 +121,26 @@ This tutorial assumes your markdown posts have frontmatter fields for `title`, `
 Adjust the `readPosts()` function in the script to match your frontmatter structure.
 
 Before proceeding, deploy your site to ensure the `/social-card` route is live:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
     
     
-    # For Cloudflare Workers
+    cf deploy
+
+Wrangler
+
+npmyarnpnpm
+    
+    
     npx wrangler deploy
+    
+    
+    yarn wrangler deploy
+    
+    
+    pnpm wrangler deploy
 
 Update the `BASE_URL` in the script below to match your deployed site URL.
 
@@ -337,10 +353,26 @@ Update your blog post layout to reference the generated images:
 ## 4\. Test your OG images
 
 Before testing, make sure to deploy your site with the newly generated social card images:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
     
     
-    # For Cloudflare Workers
+    cf deploy
+
+Wrangler
+
+npmyarnpnpm
+    
+    
     npx wrangler deploy
+    
+    
+    yarn wrangler deploy
+    
+    
+    pnpm wrangler deploy
 
 Use these tools to verify your OG images render correctly:
 

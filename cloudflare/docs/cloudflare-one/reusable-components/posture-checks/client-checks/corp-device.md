@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/corp-device/
 title: Device serial numbers \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:23.070319+00:00
+fetched_at: 2026-12-09T14:29:23.285674+00:00
 ---
 
 # Device serial numbers · Cloudflare One docs
@@ -22,7 +22,7 @@ Reusable components[Posture checks](https://developers.cloudflare.com/cloudflare
 
 # Device serial numbers
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesCreate a list of serial numbersValidate the serial number macOS Windows Linux iOS, Android and ChromeOS
 
@@ -37,20 +37,14 @@ Cloudflare One allows you to build Zero Trust rules based on device serial numbe
 
 ## Create a list of serial numbers
 
-To create rules based on device serial numbers, you first need to create a [Gateway List](https://developers.cloudflare.com/cloudflare-one/reusable-components/lists/) of numbers.
+For Gateway, use the [Device Serial Number selector](https://developers.cloudflare.com/cloudflare-one/traffic-controls/device-attributes/) to enter serial numbers directly. To reuse a serial number list across Gateway or Access policies, create a [Gateway List](https://developers.cloudflare.com/cloudflare-one/reusable-components/lists/):
 
   1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Reusable components** > **Lists**.
-
   2. Select **Create manual list** or **Upload CSV**. For larger teams, we recommend uploading a CSV or using Cloudflare's [API endpoint](https://developers.cloudflare.com/api/resources/zero_trust/subresources/gateway/subresources/lists/methods/list/).
-
   3. Give your list a descriptive name, as this name will appear when configuring your policies.
-
   4. Set **List Type** to _Serial numbers_.
-
   5. Enter the serial numbers of the devices your team manages, or upload your CSV file.
-
   6. Select **Save**.
-
 
 
 
@@ -64,9 +58,11 @@ Create a list of type `SERIAL` with [`cf zero-trust gateway lists create`](https
       --type SERIAL \
       --items '[{"value":"<SERIAL_NUMBER_1>"},{"value":"<SERIAL_NUMBER_2>"}]'
 
-For larger teams, put the items in a JSON file and pass it with `--items @serial-numbers.json`.
+For larger teams, save the items in `serial-numbers.json` and pass the JSON with `--items "$(cat serial-numbers.json)"`.
 
-You can now create an [Access policy](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/) or a Gateway [network policy](https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/common-policies/#enforce-device-posture) that checks if the device presents a serial number on your list. In Access, the serial number check will appear as a _Device Posture - Serial Number List_ selector. In Gateway, your serial number list will appear in the **Value** dropdown when you choose the [Passed Device Posture Check](https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/#device-posture) selector.
+In Gateway, select **Device Serial Number** , choose **in list** or **not in list** , and select your list. No posture check is required. For an example, refer to [Target company devices](https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/common-policies/#target-company-devices).
+
+In an [Access policy](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/), use the _Device Posture - Serial Number List_ selector. Existing Gateway policies using the list through _Passed Device Posture Checks_ continue to work.
 
 ## Validate the serial number
 

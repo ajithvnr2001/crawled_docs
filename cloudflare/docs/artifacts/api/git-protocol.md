@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/artifacts/api/git-protocol/
 title: Git protocol \u00b7 Cloudflare Artifacts docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-17T10:23:34.345914+00:00
+fetched_at: 2026-12-09T14:29:36.629086+00:00
 ---
 
 # Git protocol · Cloudflare Artifacts docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-17T10:23:34.345914+00:00
 
 # Git protocol
 
-Last updated Nov 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAuthentication Token format Git extraHeader parameter HTTPS remote with Basic authProtocol supportToken scopes
 
@@ -41,7 +41,9 @@ HTTP Basic auth in the remote URL | Use for short-lived, one-off commands when y
   
 ### Token format
 
-Use the complete token returned by Artifacts for Bearer authentication. Tokens include an `?expires=` suffix with their expiry as a Unix timestamp in seconds. Do not assume a fixed token prefix or secret length. For HTTP Basic authentication, use only the portion before `?expires=` as the password.
+Use the complete token returned by Artifacts for Bearer authentication. Repo tokens are issued in the format `art_v2_<route>_<40 hex>?expires=<unix_seconds>`, where `<route>` identifies the jurisdiction of the token's namespace (`x` for unrestricted, `e` for `eu`, `u` for `us`, and `f` for `fedramp`) and `?expires=` is the token's expiry as a Unix timestamp in seconds. To check when a token expires, parse the value after `?expires=`. For HTTP Basic authentication, use only the portion before `?expires=` as the password.
+
+Tokens issued before the `art_v2_` format, in the format `art_v1_<40 hex>?expires=<unix_seconds>`, remain valid until they expire or are revoked. Treat tokens as opaque strings and do not assume a fixed token prefix or secret length in your own code.
 
 ### Git `extraHeader` parameter
 
@@ -70,6 +72,13 @@ Use this form only when you need a self-contained remote URL for a short-lived c
 
 Use any non-empty username in the URL. Artifacts accepts that username but does not otherwise use or log it, so `x` is just a placeholder.
 
+Caution
+
+Git credential helpers, such as `osxkeychain` on macOS or Git Credential Manager on Windows, can save credentials from a remote URL after a successful request. Later commands against the same host can then authenticate with the saved token without you passing it. To avoid this, use the `http.extraHeader` form, or disable the helper for the command with `git -c credential.helper= clone ...`. To remove a saved token, run:
+    
+    
+    printf 'protocol=https\nhost=<ACCOUNT_ID>.artifacts.cloudflare.net\n\n' | git credential reject
+
 ## Protocol support
 
 Artifacts supports Git protocol v1 and v2 for clone and fetch. Git clients negotiate the protocol automatically.
@@ -88,7 +97,7 @@ Scope | Commands | Notes
 `read` | `git clone`, `git fetch`, `git pull` | Use for read-only access.  
 `write` | `git clone`, `git fetch`, `git pull`, `git push` | `git push` mutates the repo and requires a write token.  
   
-[PreviousREST API](https://developers.cloudflare.com/artifacts/api/rest-api/)[NextWrangler commands](https://developers.cloudflare.com/artifacts/api/wrangler/)
+[PreviousCLI commands](https://developers.cloudflare.com/artifacts/api/cli-commands/)[NextErrors](https://developers.cloudflare.com/artifacts/api/errors/)
 
 Was this helpful?
 

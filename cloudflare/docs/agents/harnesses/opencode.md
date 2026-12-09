@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/harnesses/opencode/
 title: OpenCode \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-21T09:24:35.021603+00:00
+fetched_at: 2026-12-09T14:29:39.985669+00:00
 ---
 
 # OpenCode · Cloudflare Agents docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-21T09:24:35.021603+00:00
 
 # OpenCode
 
-Last updated Nov 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow it worksInstallUse it in a Durable ObjectChoose a modelSend promptsWork with sessionsStream events to clientsAdd pluginsConnect an MCP serverAdd an Agent Skill
 
@@ -80,7 +80,7 @@ npmyarnpnpmbun
     
     bun add agents@latest @opencode/sdk@2 @opencode/plugin@2
 
-Use the latest `agents` release. The OpenCode packages are optional peer dependencies, required by this integration, with a supported range of `^2.0.24`.
+Use the latest `agents` release. The OpenCode packages are optional peer dependencies, required by this integration, with a supported range of `^2.2.3`. Agents SDK 0.35.1 is tested with OpenCode 2.4.3. When you upgrade `agents`, update `@opencode/sdk` and `@opencode/plugin` to 2.2.3 or a later 2.x release at the same time. OpenCode changes its stored tables the first time it starts on the new version, and that change cannot be undone, so do not roll back to an earlier OpenCode version.
 
 Add the `AI` binding, a SQLite-backed Durable Object, and `nodejs_compat` to your Wrangler configuration:
     
@@ -89,7 +89,7 @@ Add the `AI` binding, a SQLite-backed Durable Object, and `nodejs_compat` to you
     	"name": "opencode-agent",
     	"main": "src/index.ts",
     	// Set this to today's date
-    	"compatibility_date": "2026-11-21",
+    	"compatibility_date": "2026-12-09",
     	"compatibility_flags": ["nodejs_compat"],
     	"ai": { "binding": "AI", "remote": true },
     	"durable_objects": {
@@ -102,7 +102,7 @@ Add the `AI` binding, a SQLite-backed Durable Object, and `nodejs_compat` to you
     name = "opencode-agent"
     main = "src/index.ts"
     # Set this to today's date
-    compatibility_date = "2026-11-21"
+    compatibility_date = "2026-12-09"
     compatibility_flags = [ "nodejs_compat" ]
     
     [ai]
@@ -203,8 +203,8 @@ src/index.jsjs
     		opencode: ({ storage }) =>
     			OpenCodeWorkerd.create({
     				storage,
-    				config: { default_agent: "build" },
-    				models: { fetch: false },
+    				config: { default_agent: "build", automations: false },
+    				models: { fetch: false, snapshot: false },
     				plugins: [this.ai.plugin, workerTools],
     			}),
     		defaults: {
@@ -246,8 +246,8 @@ src/index.tsts
     		opencode: ({ storage }) =>
     			OpenCodeWorkerd.create({
     				storage,
-    				config: { default_agent: "build" },
-    				models: { fetch: false },
+    				config: { default_agent: "build", automations: false },
+    				models: { fetch: false, snapshot: false },
     				plugins: [this.ai.plugin, workerTools],
     			}),
     		defaults: {
@@ -273,7 +273,7 @@ src/index.tsts
     	},
     } satisfies ExportedHandler<Env>;
 
-Pass the factory's `storage` to `OpenCodeWorkerd.create()` so OpenCode uses the prefixed database. Register `this.ai.plugin` to add a provider named "Cloudflare" (id `cloudflare`) to OpenCode. `models: { fetch: false }` skips OpenCode's external model catalog refresh. The provider registers the models you name with `this.ai()`.
+Pass the factory's `storage` to `OpenCodeWorkerd.create()` so OpenCode uses the prefixed database. Register `this.ai.plugin` to add a provider named "Cloudflare" (id `cloudflare`) to OpenCode. On OpenCode 2.4.0 or later, set `config: { automations: false }`. OpenCode 2.4 offers the model an automation toolset (reminders, timers, and cron jobs) that does not run in a Durable Object yet, so without this setting the model can promise a reminder that never comes. Earlier 2.x releases do not have this option, so leave it out there. Set `models: { fetch: false, snapshot: false }` so that OpenCode neither fetches the models.dev catalog nor decodes its bundled copy: the decoded catalog alone takes about 26 MB of the object's 128 MB of memory. Use this setting when your models come from `this.ai.plugin`, which registers the models you name with `this.ai()`.
 
 The Lifecycle manages host startup. The factory runs again when the harness reopens an idle host, so it must support repeated calls.
 

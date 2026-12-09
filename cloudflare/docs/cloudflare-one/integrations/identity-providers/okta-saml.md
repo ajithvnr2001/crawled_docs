@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/okta-saml/
 title: Okta (SAML) \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:16.493070+00:00
+fetched_at: 2026-12-09T14:29:25.312738+00:00
 ---
 
 # Okta (SAML) · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # Okta (SAML)
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSet up Okta as a SAML providerExample API configuration
 
@@ -125,7 +125,7 @@ okta-saml-idp.jsonjson
      * `attributes`: (Recommended) The SAML attributes to add to users' identity. The `groups` attribute is required if you want to create policies based on [Okta groups](https://developers.cloudflare.com/cloudflare-one/traffic-controls/identity-selectors/#okta-saml).
   2. Add the identity provider with [`cf zero-trust identity-providers create`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-create):
          
-         cf zero-trust identity-providers create --body @okta-saml-idp.json
+         cf zero-trust identity-providers create --body "$(cat okta-saml-idp.json)"
 
   3. Note the `id` in the output.
 

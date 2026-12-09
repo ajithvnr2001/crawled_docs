@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/email-security/policies/inbound/allow-policies/
 title: Allow policies \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:13.057897+00:00
+fetched_at: 2026-12-09T14:29:30.476076+00:00
 ---
 
 # Allow policies · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-08T12:58:13.057897+00:00
 
 # Allow policies
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow allow policies work Accept senderConfigure allow policies Use case 1 Use case 2 Use case 3 CSV uploadsExport allow policiesEdit allow policyDelete allow policy
 
@@ -284,7 +284,7 @@ To create many allow policies at once, as you would with a CSV upload, use [`cf 
     
     
     cf email-security allow-policies bulk-apply \
-      --posts @policies.json \
+      --posts "$(cat policies.json)" \
       --patches '[]' \
       --puts '[]' \
       --deletes '[]'

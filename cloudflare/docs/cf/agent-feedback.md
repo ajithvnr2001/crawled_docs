@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cf/agent-feedback/
 title: Agent feedback \u00b7 Cloudflare CLI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:55.506777+00:00
+fetched_at: 2026-12-09T14:29:33.149075+00:00
 ---
 
 # Agent feedback · Cloudflare CLI docs
@@ -17,7 +17,7 @@ fetched_at: 2026-12-01T18:53:55.506777+00:00
 
 # Agent feedback
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewReview an existing projectSend with the Cloudflare CLISend with the Cloudflare API MCP server
 
@@ -64,7 +64,7 @@ Sign in with `cf auth login` or set `CLOUDFLARE_API_TOKEN` before sending feedba
       --impact worked_around \
       --message "The deploy output did not identify the selected environment. I checked the dashboard to confirm."
 
-To send a JSON report from a file, run `cf feedback send --body @feedback.json`. For example, the following report describes a CLI search issue. Replace the sample `submission_id` with a new UUID before sending.
+To send a saved JSON report, run `cf feedback send --body "$(cat feedback.json)"`. For example, the following report describes a CLI search issue. Replace the sample `submission_id` with a new UUID before sending.
 
 feedback.jsonjson
     

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/flagship/reference/cli-commands/
 title: CLI commands \u00b7 Cloudflare Flagship docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:42.818634+00:00
+fetched_at: 2026-12-09T14:29:20.771129+00:00
 ---
 
 # CLI commands · Cloudflare Flagship docs
@@ -85,7 +85,7 @@ cloudflare.config.tsts
     worker: {
     	name: "my-worker",
     	// Set this to today's date
-    	compatibilityDate: "2026-12-08",
+    	compatibilityDate: "2026-12-09",
     	entrypoint,
     	env: {
     		FLAGS: bindings.flagship(),
@@ -340,7 +340,7 @@ The following content appears twice: first for the Cloudflare CLI (`cf`), then f
 
 Cloudflare CLI
 
-Pass variations as a JSON object to `--variations` (or from a file using `@path/to/file.json`). The Flagship API infers the flag's value type automatically from the JSON types in `--variations` — omit `--type`. All variations on a flag must share the same value type (`boolean`, `string`, `number`, or JSON object/array).
+Pass a JSON object to `--variations`. To use a saved object, pass its contents with `--variations "$(cat variations.json)"`. The Flagship API infers the flag's value type automatically from the JSON types in `--variations` — omit `--type`. All variations on a flag must share the same value type (`boolean`, `string`, `number`, or JSON object/array).
     
     
     # String flag.
@@ -455,7 +455,7 @@ The following content appears twice: first for the Cloudflare CLI (`cf`), then f
 
 Cloudflare CLI
 
-Targeting rules decide which variation to serve for a given evaluation context. Pass rules as a JSON array to `--rules` (either inline JSON or `@path/to/rules.json`). Rules are evaluated in ascending `priority` order; the first matching rule wins.
+Targeting rules decide which variation to serve for a given evaluation context. Pass a JSON array to `--rules`. Rules are evaluated in ascending `priority` order; the first matching rule wins.
 
 Each rule object has the following fields:
 
@@ -476,7 +476,7 @@ Create a flag with an inline rule and percentage rollout:
     	--enabled true \
     	--rules '[{"priority":1,"serve_variation":"on","conditions":[{"attribute":"plan","operator":"equals","value":"enterprise"},{"attribute":"country","operator":"in","value":["US","CA"]}],"rollout":{"percentage":25,"attribute":"user_id"}}]'
 
-For multi-rule or nested `AND`/`OR` configurations, store the rules in a JSON file and pass `@path/to/file.json` to `--rules`:
+For multi-rule or nested `AND`/`OR` configurations, save the rules in `rules.json` and pass its contents to `--rules`:
 
 rules.jsonjson
     
@@ -508,7 +508,7 @@ rules.jsonjson
     	--variations '{"strict":50,"normal":200,"relaxed":1000}' \
     	--default-variation normal \
     	--enabled true \
-    	--rules @rules.json
+    	--rules "$(cat rules.json)"
 
 For the full list of operators and logical grouping syntax, refer to [Targeting rules](https://developers.cloudflare.com/flagship/targeting/) and [Operators](https://developers.cloudflare.com/flagship/targeting/operators/).
 
@@ -672,14 +672,14 @@ Caution
 
 `cf flagship apps flags update` replaces the entire flag definition. Any optional fields you omit — such as `description` or `metadata` — are cleared rather than preserved. Read the current flag with `cf flagship apps flags get` before updating so you do not overwrite existing fields.
 
-Read the current flag into a file, edit the fields you want to change, and send the updated definition with `--body @flag.json`:
+Read the current flag into a file, edit the fields you want to change, and send the updated definition with `--body "$(cat flag.json)"`:
     
     
     cf flagship apps flags get premium-banner --app-id <APP_ID> > flag.json
     # Edit variations or rules in flag.json, then replace the flag definition:
     cf flagship apps flags update premium-banner \
     	--app-id <APP_ID> \
-    	--body @flag.json
+    	--body "$(cat flag.json)"
 
 You can also pass every required field directly as flags:
     
@@ -905,7 +905,7 @@ Your application must pass a stable `userId` in its evaluation context to keep a
 Send the full definition back to Flagship:
     
     
-    cf flagship apps flags update new-checkout --app-id <APP_ID> --body @flag.json
+    cf flagship apps flags update new-checkout --app-id <APP_ID> --body "$(cat flag.json)"
 
 For multi-variant A/B/n splits using cumulative rollout thresholds, refer to [Percentage rollouts](https://developers.cloudflare.com/flagship/targeting/percentage-rollouts/#abn-testing).
 
@@ -965,7 +965,7 @@ The following content appears twice: first for the Cloudflare CLI (`cf`), then f
 
 Cloudflare CLI
 
-Use `cf flagship apps flags evaluate` (`POST`) to evaluate a flag with a JSON context object (or `@context.json`), including nested objects, arrays, numbers, booleans, and `null`:
+Use `cf flagship apps flags evaluate` (`POST`) to evaluate a flag with a JSON context object. The object can contain nested objects, arrays, numbers, booleans, and `null`. To use a saved object, pass its contents with `--context "$(cat context.json)"`.
     
     
     cf flagship apps flags evaluate <APP_ID> \

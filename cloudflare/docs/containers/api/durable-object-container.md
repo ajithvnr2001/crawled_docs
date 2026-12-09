@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/containers/api/durable-object-container/
 title: Durable Object Container API \u00b7 Cloudflare Containers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T02:58:49.590693+00:00
+fetched_at: 2026-12-09T14:29:13.580958+00:00
 ---
 
 # Durable Object Container API · Cloudflare Containers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-04T02:58:49.590693+00:00
 
 # Durable Object Container API
 
-Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAttributes images  runningMethods start inspect exec snapshotContainer  destroy signal setInactivityTimeout getTcpPort monitor interceptOutboundHttp interceptAllOutboundHttp interceptOutboundHttpsRelated resources
 
@@ -402,7 +402,7 @@ For examples, refer to [Handle errors and retry safely](https://developers.cloud
 
 Note
 
-The Worker API has no method to list snapshots. Store the returned `id`, for example in Durable Object storage.
+The Worker API has no method to list, inspect, or delete snapshots. Store the returned `id`, for example in Durable Object storage, or use the Cloudflare CLI or API as described in [Manage snapshots](https://developers.cloudflare.com/containers/guides/snapshots/#manage-snapshots).
 
 #### Parameters
 

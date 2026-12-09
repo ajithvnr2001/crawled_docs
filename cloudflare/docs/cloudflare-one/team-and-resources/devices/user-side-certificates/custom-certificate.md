@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/user-side-certificates/custom-certificate/
 title: Deploy custom certificate \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:20.426997+00:00
+fetched_at: 2026-12-09T14:29:22.997189+00:00
 ---
 
 # Deploy custom certificate · Cloudflare One docs
@@ -22,7 +22,7 @@ Team and resources[Devices](https://developers.cloudflare.com/cloudflare-one/tea
 
 # Deploy custom certificate
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewGenerate a custom root CADeploy a custom root certificateUse a custom root certificateTroubleshooting Error 526: Invalid SSL certificate Python 3.13+ SSL errors with the Cloudflare One Client
 
@@ -132,15 +132,15 @@ You can now use the generated custom root certificate for inspection.
 
 Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** and **SSL and Certificates Write** permissions.
 
-  1. Upload the certificate and private key with `cf ssl mtls-certificates create`:
+  1. Upload the certificate and private key with `cf ssl mtls-certificates create`. Replace `custom-root-cert.pem` and `custom-root-private-key.pem` with your PEM file paths:
          
          cf ssl mtls-certificates create \
            --name "Custom Gateway root CA" \
            --ca true \
-           --certificates @<CUSTOM-ROOT-CERT>.pem \
-           --private-key @<CUSTOM-ROOT-PRIVATE-KEY>.pem
+           --certificates="$(cat custom-root-cert.pem)" \
+           --private-key="$(cat custom-root-private-key.pem)"
 
-Pass the PEM files with the `@` prefix. If uploading a certificate chain, the certificate file must contain the root certificate first, followed by any intermediate certificates. Note the `id` in the output.
+If uploading a certificate chain, the certificate file must contain the root certificate first, followed by any intermediate certificates. Note the `id` in the output.
 
   2. Deploy the certificate across the Cloudflare global network with [`cf zero-trust gateway certificates activate`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-certificates-activate):
          

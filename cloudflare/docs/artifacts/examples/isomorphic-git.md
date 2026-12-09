@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/artifacts/examples/isomorphic-git/
 title: isomorphic-git \u00b7 Cloudflare Artifacts docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:21.061367+00:00
+fetched_at: 2026-12-09T14:29:36.410242+00:00
 ---
 
 # isomorphic-git · Cloudflare Artifacts docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:05:21.061367+00:00
 
 # isomorphic-git
 
-Last updated May 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/artifacts/examples/isomorphic-git/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites Install the dependencyExample
 
@@ -73,7 +73,7 @@ src/index.jsjs
     		const repoName = `worker-demo-${crypto.randomUUID().slice(0, 8)}`;
     		const created = await env.ARTIFACTS.create(repoName);
     
-    		// Artifacts tokens include expiry metadata: art_v1_<secret>?expires=<unix_seconds>
+    		// Artifacts tokens include expiry metadata: art_v2_<route>_<secret>?expires=<unix_seconds>
     		// Git Basic auth expects only the token secret as the password
     		const tokenSecret = created.token.split("?expires=")[0];
     
@@ -145,7 +145,7 @@ src/index.tsts
     		const repoName = `worker-demo-${crypto.randomUUID().slice(0, 8)}`;
     		const created = await env.ARTIFACTS.create(repoName);
     
-    		// Artifacts tokens include expiry metadata: art_v1_<secret>?expires=<unix_seconds>
+    		// Artifacts tokens include expiry metadata: art_v2_<route>_<secret>?expires=<unix_seconds>
     		// Git Basic auth expects only the token secret as the password
     		const tokenSecret = created.token.split("?expires=")[0];
     

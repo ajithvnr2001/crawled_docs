@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/browser-run/how-to/pdf-generation/
 title: Generate PDFs Using HTML and CSS \u00b7 Cloudflare Browser Run docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-12T09:30:27.937174+00:00
+fetched_at: 2026-12-09T14:29:46.147951+00:00
 ---
 
 # Generate PDFs Using HTML and CSS · Cloudflare Browser Run docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-12T09:30:27.937174+00:00
 
 # Generate PDFs Using HTML and CSS
 
-Last updated Nov 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Define HTML and CSS2\. Load HTML and CSS Into Browser3\. Generate and Return PDFConclusionCustom fonts
 
@@ -37,90 +37,158 @@ The following example shows you how to generate a PDF using [Puppeteer](https://
 
 ## Prerequisites
 
-  1. Use the `create-cloudflare` CLI to generate a new Hello World Cloudflare Worker script:
+  1. Create a new Worker project named `browser-worker`:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
 
+Cloudflare CLI
+         
+         cf init browser-worker
+
+Wrangler
 
 npmyarnpnpm
-    
-    
-    npm create cloudflare@latest -- browser-worker
-    
-    
-    yarn create cloudflare browser-worker
-    
-    
-    pnpm create cloudflare@latest browser-worker
+         
+         npm create cloudflare@latest -- browser-worker
+         
+         yarn create cloudflare browser-worker
+         
+         pnpm create cloudflare@latest browser-worker
+
+Change into the project directory:
+         
+         cd browser-worker
 
   2. Install `@cloudflare/puppeteer`, which allows you to control the Browser Run instance:
 
-
-
 npmyarnpnpmbun
-    
-    
-    npm i -D @cloudflare/puppeteer
-    
-    
-    yarn add -D @cloudflare/puppeteer
-    
-    
-    pnpm add -D @cloudflare/puppeteer
-    
-    
-    bun add -d @cloudflare/puppeteer
+         
+         npm i -D @cloudflare/puppeteer
+         
+         yarn add -D @cloudflare/puppeteer
+         
+         pnpm add -D @cloudflare/puppeteer
+         
+         bun add -d @cloudflare/puppeteer
 
-  3. Add your Browser Run binding to your new Wrangler configuration:
+  3. Add your Browser Run binding and `nodejs_compat` to your Worker configuration:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+         
+         import { bindings, defineConfig } from "cf/config";
+         import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+         
+         export default defineConfig({
+         	worker: {
+         		name: "browser-worker",
+         		entrypoint,
+         		// Set this to today's date
+         		compatibilityDate: "2026-12-09",
+         		compatibilityFlags: ["nodejs_compat"],
+         		env: {
+         			BROWSER: bindings.browser(),
+         		},
+         	},
+         });
+
+Wrangler
+         
+         {
+         	"name": "browser-worker",
+         	"main": "src/index.ts",
+         	// Set this to today's date
+         	"compatibility_date": "2026-12-09",
+         	"compatibility_flags": ["nodejs_compat"],
+         	"browser": {
+         		"binding": "BROWSER",
+         	},
+         }
+         
+         name = "browser-worker"
+         main = "src/index.ts"
+         # Set this to today's date
+         compatibility_date = "2026-12-09"
+         compatibility_flags = [ "nodejs_compat" ]
+         
+         [browser]
+         binding = "BROWSER"
+
+Connect to remote Browser Run during local development
+
+By default, local development runs Puppeteer, Playwright, CDP, and `.quickAction()` against local Chrome. To connect to Cloudflare's managed Browser Run service instead, set `dev: { remote: true }` on `bindings.browser()` in `cloudflare.config.ts` (or `"remote": true` on the browser binding in Wrangler configuration). For more information, refer to [remote bindings](https://developers.cloudflare.com/workers/local-development/#remote-bindings).
+
+  4. Replace the contents of `src/index.ts` with the following skeleton script:
+
+src/index.jsjs
+         
+         import puppeteer from "@cloudflare/puppeteer";
+         
+         const generateDocument = (name) => "";
+         
+         export default {
+         	async fetch(request, env) {
+         		const { searchParams } = new URL(request.url);
+         		const name = searchParams.get("name");
+         
+         		if (!name) {
+         			return new Response("Please provide a name using the ?name= parameter");
+         		}
+         
+         		const browser = await puppeteer.launch(env.BROWSER);
+         		const page = await browser.newPage();
+         
+         		// Step 1: Define HTML and CSS
+         		const document = generateDocument(name);
+         
+         		// Step 2: Send HTML and CSS to our browser
+         		await page.setContent(document);
+         
+         		// Step 3: Generate and return PDF
+         
+         		return new Response();
+         	},
+         };
+
+src/index.tsts
+         
+         import puppeteer from "@cloudflare/puppeteer";
+         
+         interface Env {
+         	BROWSER: Fetcher;
+         }
+         
+         const generateDocument = (name: string) => "";
+         
+         export default {
+         	async fetch(request, env): Promise<Response> {
+         		const { searchParams } = new URL(request.url);
+         		const name = searchParams.get("name");
+         
+         		if (!name) {
+         			return new Response("Please provide a name using the ?name= parameter");
+         		}
+         
+         		const browser = await puppeteer.launch(env.BROWSER);
+         		const page = await browser.newPage();
+         
+         		// Step 1: Define HTML and CSS
+         		const document = generateDocument(name);
+         
+         		// Step 2: Send HTML and CSS to our browser
+         		await page.setContent(document);
+         
+         		// Step 3: Generate and return PDF
+         
+         		return new Response();
+         	},
+         } satisfies ExportedHandler<Env>;
 
 
-    
-    
-    {
-    	"browser": {
-    		"binding": "BROWSER",
-    	},
-    }
-    
-    
-    [browser]
-    binding = "BROWSER"
 
-Use real headless browser during local development
-
-To interact with a real headless browser during local development, set `"remote" : true` in the Browser binding configuration. Learn more in our [remote bindings documentation](https://developers.cloudflare.com/workers/local-development/#remote-bindings).
-
-  4. Replace the contents of `src/index.ts` (or `src/index.js` for JavaScript projects) with the following skeleton script:
-
-
-    
-    
-    import puppeteer from "@cloudflare/puppeteer";
-    
-    const generateDocument = (name: string) => {};
-    
-    export default {
-    	async fetch(request, env) {
-    		const { searchParams } = new URL(request.url);
-    		let name = searchParams.get("name");
-    
-    		if (!name) {
-    			return new Response("Please provide a name using the ?name= parameter");
-    		}
-    
-    		const browser = await puppeteer.launch(env.BROWSER);
-    		const page = await browser.newPage();
-    
-    		// Step 1: Define HTML and CSS
-    		const document = generateDocument(name);
-    
-    		// Step 2: Send HTML and CSS to our browser
-    		await page.setContent(document);
-    
-    		// Step 3: Generate and return PDF
-    
-    		return new Response();
-    	},
-    };
 
 ## 1\. Define HTML and CSS
 
@@ -222,9 +290,97 @@ Now that you have your PDF data, return it to the client in the `Response` with 
 ## Conclusion
 
 The full Worker script now looks as follows:
+
+src/index.jsjs
     
     
     import puppeteer from "@cloudflare/puppeteer";
+    
+    const generateDocument = (name) => {
+    	return `
+    <!DOCTYPE html>
+    <html lang="en">
+      <head>
+        <meta charset="utf-8" />
+        <style>
+    	  html, body, #container {
+    		width: 100%;
+    	    height: 100%;
+    		margin: 0;
+    	  }
+          body {
+            font-family: Baskerville, Georgia, Times, serif;
+            background-color: #f7f1dc;
+          }
+          strong {
+            color: #5c594f;
+    		font-size: 128px;
+    		margin: 32px 0 48px 0;
+          }
+    	  em {
+    		font-size: 24px;
+    	  }
+          #container {
+    		flex-direction: column;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+    		text-align: center;
+          }
+        </style>
+      </head>
+    
+      <body>
+        <div id="container">
+    		<em>This is to certify that</em>
+    		<strong>${name}</strong>
+    		<em>has rendered a PDF using Cloudflare Workers</em>
+    	</div>
+      </body>
+    </html>
+    `;
+    };
+    
+    export default {
+    	async fetch(request, env) {
+    		const { searchParams } = new URL(request.url);
+    		const name = searchParams.get("name");
+    
+    		if (!name) {
+    			return new Response("Please provide a name using the ?name= parameter");
+    		}
+    
+    		const browser = await puppeteer.launch(env.BROWSER);
+    		const page = await browser.newPage();
+    
+    		// Step 1: Define HTML and CSS
+    		const document = generateDocument(name);
+    
+    		// Step 2: Send HTML and CSS to our browser
+    		await page.setContent(document);
+    
+    		// Step 3: Generate and return PDF
+    		const pdf = await page.pdf({ printBackground: true });
+    
+    		// Close browser since we no longer need it
+    		await browser.close();
+    
+    		return new Response(pdf, {
+    			headers: {
+    				"content-type": "application/pdf",
+    			},
+    		});
+    	},
+    };
+
+src/index.tsts
+    
+    
+    import puppeteer from "@cloudflare/puppeteer";
+    
+    interface Env {
+    	BROWSER: Fetcher;
+    }
     
     const generateDocument = (name: string) => {
     	return `
@@ -255,7 +411,7 @@ The full Worker script now looks as follows:
             display: flex;
             align-items: center;
             justify-content: center;
-    		text-align: center
+    		text-align: center;
           }
         </style>
       </head>
@@ -272,9 +428,9 @@ The full Worker script now looks as follows:
     };
     
     export default {
-    	async fetch(request, env) {
+    	async fetch(request, env): Promise<Response> {
     		const { searchParams } = new URL(request.url);
-    		let name = searchParams.get("name");
+    		const name = searchParams.get("name");
     
     		if (!name) {
     			return new Response("Please provide a name using the ?name= parameter");
@@ -286,10 +442,10 @@ The full Worker script now looks as follows:
     		// Step 1: Define HTML and CSS
     		const document = generateDocument(name);
     
-    		// // Step 2: Send HTML and CSS to our browser
+    		// Step 2: Send HTML and CSS to our browser
     		await page.setContent(document);
     
-    		// // Step 3: Generate and return PDF
+    		// Step 3: Generate and return PDF
     		const pdf = await page.pdf({ printBackground: true });
     
     		// Close browser since we no longer need it
@@ -301,9 +457,18 @@ The full Worker script now looks as follows:
     			},
     		});
     	},
-    };
+    } satisfies ExportedHandler<Env>;
 
-You can run this script to test it via:
+Run the Worker locally to test it:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf dev
+
+Wrangler
 
 npmyarnpnpm
     
@@ -316,7 +481,15 @@ npmyarnpnpm
     
     pnpm wrangler dev
 
-With your script now running, you can pass in a `?name` parameter to the local URL (such as `http://localhost:8787/?name=Harley`) and should see the following:
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+With your script running, pass a `?name` parameter to the local URL (such as `http://localhost:5173/?name=Harley`) to see the generated PDF:
+
+Wrangler
+
+With your script running, pass a `?name` parameter to the local URL (such as `http://localhost:8787/?name=Harley`) to see the generated PDF:
 
 ![A screenshot of a generated PDF, with the author's name shown in a mock certificate.](https://developers.cloudflare.com/cdn-cgi/image/onerror=redirect,width=2078,height=1258,format=webp/_astro/pdf-generation.Diel53Hp.png).
 

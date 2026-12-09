@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/analytics/graphql-api/features/filtering/
 title: Filtering \u00b7 Cloudflare Analytics docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:12.903984+00:00
+fetched_at: 2026-12-09T14:29:13.279085+00:00
 ---
 
 # Filtering · Cloudflare Analytics docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:05:12.903984+00:00
 
 # Filtering
 
-Last updated Apr 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/analytics/graphql-api/features/filtering/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewFilter Structure Zone filter Account filter Table (dataset) filter OperatorsExamples General example Filter on a specific node Filter on multiple fields Filter using the OR operator Filter an array by one value Filter an array by multiple values Filter end usersSubqueries (advanced filters)
 
@@ -177,7 +177,7 @@ The following GraphQL example shows how to apply a filter to multiple fields, in
 #### SQL
     
     
-    WHERE (datetime > "2018-01-01T10:00:00Z") AND (datetime < "2018-01-01T10:00:00Z")
+    WHERE (datetime > "2018-01-01T10:00:00Z") AND (datetime < "2018-01-01T11:00:00Z")
 
 ### Filter using the `OR` operator
 

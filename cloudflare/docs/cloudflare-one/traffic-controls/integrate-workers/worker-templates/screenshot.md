@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/integrate-workers/worker-templates/screenshot/
 title: Capture a screenshot \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-16T06:37:09.860312+00:00
+fetched_at: 2026-12-09T14:29:45.051440+00:00
 ---
 
 # Capture a screenshot · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-16T06:37:09.860312+00:00
 
 # Capture a screenshot
 
-Last updated Oct 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewConfigure the WorkerForward and test
 
@@ -78,7 +78,7 @@ Keep the `import type` declarations for `GatewayMiddlewareContext` and `GatewayM
     binding = "CAPTURES"
     bucket_name = "gateway-screenshots"
 
-The browser binding's `quickAction()` method requires a compatibility date of `2026-03-24` or later. Refer to [Browser Run configuration](https://developers.cloudflare.com/browser-run/reference/wrangler/).
+The browser binding's `quickAction()` method requires a compatibility date of `2026-03-24` or later. Refer to [Browser Run configuration](https://developers.cloudflare.com/browser-run/reference/configuration/).
 
 Replace `https://example.com/` with a public test page you control. The local browser interface includes only the Quick Action used here.
 

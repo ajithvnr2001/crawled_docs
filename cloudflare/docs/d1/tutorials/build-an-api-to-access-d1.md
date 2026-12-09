@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/d1/tutorials/build-an-api-to-access-d1/
 title: Build an API to access D1 using a proxy Worker \u00b7 Cloudflare D1 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:57.599403+00:00
+fetched_at: 2026-12-09T14:29:21.303691+00:00
 ---
 
 # Build an API to access D1 using a proxy Worker · Cloudflare D1 docs
@@ -403,7 +403,7 @@ The following content appears twice: first for the Cloudflare CLI (`cf`), then f
 
 Cloudflare CLI
          
-         cf d1 raw <DATABASE_ID> --sql @schemas/schema.sql --local
+         cf d1 raw <DATABASE_ID> --sql="$(cat schemas/schema.sql)" --local
 
 Upon successful execution, a new table is added to your local database (`cf d1` targets remote by default, so pass `--local` with `cf d1 raw` for local development state). To connect local development to your remote database instead, set `dev: { remote: true }` on `bindings.d1()`. For more information, refer to [Remote bindings](https://developers.cloudflare.com/workers/local-development/#remote-bindings).
 
@@ -560,7 +560,7 @@ Cloudflare CLI
 
   1. Add the table to your remote (production) database (without `--local`, `cf d1 query` targets your remote database by default):
          
-         cf d1 query <DATABASE_ID> --sql @schemas/schema.sql
+         cf d1 query <DATABASE_ID> --sql="$(cat schemas/schema.sql)"
 
 You should now be able to view the table in the [Cloudflare dashboard > **Storage & Databases** > **D1** ↗︎](https://dash.cloudflare.com/?to=/:account/workers/d1/).
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/download/
 title: Download Cloudflare One Client stable releases \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:33.322945+00:00
+fetched_at: 2026-12-09T14:29:16.798791+00:00
 ---
 
 # Download Cloudflare One Client stable releases · Cloudflare One docs
@@ -22,7 +22,7 @@ Team and resources[Devices](https://developers.cloudflare.com/cloudflare-one/tea
 
 # Download Cloudflare One Client stable releases
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWindowsmacOSLinuxiOSAndroidChromeOS
 
@@ -1472,7 +1472,7 @@ The legacy iOS client, [1.1.1.1: Faster Internet ↗︎](https://apps.apple.com/
 
 ## Android
 
-**OS version** | 5.0+  
+**OS version** | 7.0+  
 ---|---  
   
 [Download from the Google Play store ↗︎](https://play.google.com/store/apps/details?id=com.cloudflare.cloudflareoneagent) or search for "Cloudflare One Agent".

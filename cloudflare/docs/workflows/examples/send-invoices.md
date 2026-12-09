@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workflows/examples/send-invoices/
 title: Pay cart and send invoice \u00b7 Cloudflare Workflows docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:24.989127+00:00
+fetched_at: 2026-12-09T14:29:43.907936+00:00
 ---
 
 # Pay cart and send invoice · Cloudflare Workflows docs
@@ -20,7 +20,7 @@ fetched_at: 2026-10-13T08:48:24.989127+00:00
 
 Send invoice when shopping cart is checked out and paid for
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 In this example, we implement a Workflow for an e-commerce website that is triggered every time a shopping cart is created.
 
@@ -151,6 +151,160 @@ This is a simplified example of processing a shopping cart. We would assume more
     		);
     	}
     }
+
+Add a `fetch` handler in `src/index.ts` to trigger and inspect Workflow instances:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+src/index.jsjs
+    
+    
+    // Default page for admin
+    // Remove in production
+    
+    export default {
+    	async fetch(req, env, ctx) {
+    		let url = new URL(req.url);
+    
+    		let id = new URL(req.url).searchParams.get("instanceId");
+    
+    		// Get the status of an existing instance, if provided
+    		if (id) {
+    			let instance = await ctx.exports.cartInvoicesWorkflow.get(id);
+    			return Response.json({
+    				status: await instance.status(),
+    			});
+    		}
+    
+    		if (url.pathname.startsWith("/new")) {
+    			let instance = await ctx.exports.cartInvoicesWorkflow.create({
+    				params: {
+    					cartId: "123",
+    				},
+    			});
+    			return Response.json({
+    				id: instance.id,
+    				details: await instance.status(),
+    			});
+    		}
+    
+    		return new Response(
+    			`<html><body><a href="/new">new instance</a> or add ?instanceId=...</body></html>`,
+    			{
+    				headers: {
+    					"content-type": "text/html;charset=UTF-8",
+    				},
+    			},
+    		);
+    	},
+    };
+
+src/index.tsts
+    
+    
+    // Default page for admin
+    // Remove in production
+    
+    export default {
+    	async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+    		let url = new URL(req.url);
+    
+    		let id = new URL(req.url).searchParams.get("instanceId");
+    
+    		// Get the status of an existing instance, if provided
+    		if (id) {
+    			let instance = await ctx.exports.cartInvoicesWorkflow.get(id);
+    			return Response.json({
+    				status: await instance.status(),
+    			});
+    		}
+    
+    		if (url.pathname.startsWith("/new")) {
+    			let instance = await ctx.exports.cartInvoicesWorkflow.create({
+    				params: {
+    					cartId: "123",
+    				},
+    			});
+    			return Response.json({
+    				id: instance.id,
+    				details: await instance.status(),
+    			});
+    		}
+    
+    		return new Response(
+    			`<html><body><a href="/new">new instance</a> or add ?instanceId=...</body></html>`,
+    			{
+    				headers: {
+    					"content-type": "text/html;charset=UTF-8",
+    				},
+    			},
+    		);
+    	},
+    };
+
+Here is a minimal `package.json`. `cf dev`, `cf build`, and `cf deploy` use a Cloudflare build tool that is installed in your project. This example uses Wrangler. For more information, refer to [How `cf` runs your project](https://developers.cloudflare.com/cf/projects/#how-cf-runs-your-project).
+    
+    
+    {
+    	"type": "module",
+    	"devDependencies": {
+    		"cf": "latest",
+    		"wrangler": "latest"
+    	},
+    	"dependencies": {
+    		"mimetext": "^3.0.24"
+    	}
+    }
+
+Wrangler
+
+src/index.jsjs
+    
+    
+    // Default page for admin
+    // Remove in production
+    
+    export default {
+    	async fetch(req, env) {
+    		let url = new URL(req.url);
+    
+    		let id = new URL(req.url).searchParams.get("instanceId");
+    
+    		// Get the status of an existing instance, if provided
+    		if (id) {
+    			let instance = await env.CART_WORKFLOW.get(id);
+    			return Response.json({
+    				status: await instance.status(),
+    			});
+    		}
+    
+    		if (url.pathname.startsWith("/new")) {
+    			let instance = await env.CART_WORKFLOW.create({
+    				params: {
+    					cartId: "123",
+    				},
+    			});
+    			return Response.json({
+    				id: instance.id,
+    				details: await instance.status(),
+    			});
+    		}
+    
+    		return new Response(
+    			`<html><body><a href="/new">new instance</a> or add ?instanceId=...</body></html>`,
+    			{
+    				headers: {
+    					"content-type": "text/html;charset=UTF-8",
+    				},
+    			},
+    		);
+    	},
+    };
+
+src/index.tsts
+    
     
     // Default page for admin
     // Remove in production
@@ -192,7 +346,7 @@ This is a simplified example of processing a shopping cart. We would assume more
     	},
     };
 
-Here's a minimal package.json:
+Here is a minimal `package.json`:
     
     
     {
@@ -204,7 +358,37 @@ Here's a minimal package.json:
     	}
     }
 
-And finally [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/):
+And finally, the configuration file:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig, exports } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    worker: {
+    	name: "cart-invoices",
+    	entrypoint,
+    	// Set this to today's date
+    	compatibilityDate: "2026-12-09",
+    	compatibilityFlags: ["nodejs_compat"],
+    	exports: {
+    		cartInvoicesWorkflow: exports.workflow({
+    			name: "cart-invoices-workflow",
+    		}),
+    	},
+    	env: {
+    		SEND_EMAIL: bindings.sendEmail(),
+    	},
+    },
+    });
+
+Wrangler
     
     
     {
@@ -213,7 +397,7 @@ And finally [Wrangler configuration file](https://developers.cloudflare.com/work
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-10-13",
+    	"compatibility_date": "2026-12-09",
     	"compatibility_flags": [
     		"nodejs_compat"
     	],
@@ -237,7 +421,7 @@ And finally [Wrangler configuration file](https://developers.cloudflare.com/work
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-10-13"
+    compatibility_date = "2026-12-09"
     compatibility_flags = [ "nodejs_compat" ]
     
     [[workflows]]
@@ -248,7 +432,15 @@ And finally [Wrangler configuration file](https://developers.cloudflare.com/work
     [[send_email]]
     name = "SEND_EMAIL"
 
-If you're using TypeScript, run [`wrangler types`](https://developers.cloudflare.com/workers/wrangler/commands/general/#types) whenever you modify your Wrangler configuration file. This generates types for the `env` object based on your bindings, as well as [runtime types](https://developers.cloudflare.com/workers/languages/typescript/).
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+If you use TypeScript, run `cf workers types` whenever you modify `cloudflare.config.ts`. This writes `.cloudflare/types/index.d.ts` with types for `ctx.exports`, `env`, and the Workers runtime.
+
+Wrangler
+
+If you're using TypeScript, run [`wrangler types`](https://developers.cloudflare.com/workers/wrangler/commands/workers/#types) whenever you modify your Wrangler configuration file. This generates types for the `env` object based on your bindings, as well as [runtime types](https://developers.cloudflare.com/workers/languages/typescript/).
 
 [PreviousHuman-in-the-Loop Image Tagging with waitForEvent](https://developers.cloudflare.com/workflows/examples/wait-for-event/)[NextIntegrate Workflows with Twilio](https://developers.cloudflare.com/workflows/examples/twilio/)
 

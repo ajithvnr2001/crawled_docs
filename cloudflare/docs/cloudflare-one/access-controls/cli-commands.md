@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/
 title: Access CLI commands \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T11:11:03.313548+00:00
+fetched_at: 2026-12-09T14:29:32.148441+00:00
 ---
 
 # Access CLI commands · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-07T11:11:03.313548+00:00
 
 # Access CLI commands
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overviewzero-trust access applicationszero-trust access policieszero-trust access rule-groupszero-trust access service-tokenszero-trust access tagszero-trust access custom-pageszero-trust access mtls-certificateszero-trust access targetszero-trust access infrastructurezero-trust access userszero-trust access user-populationszero-trust access logszero-trust access signing-keyszero-trust access saml-encryption-certificateszero-trust access mfazero-trust organizationaccess
 
@@ -28,7 +28,7 @@ Note
 
 `cf zero-trust access` commands operate on remote Cloudflare resources only (`--local` is not supported).
 
-  * `applications create` and `applications update` only accept `--body`. Pass the application as JSON, either inline or from a file with `--body @app.json`.
+  * `applications create` and `applications update` only accept `--body`. Pass the application as inline JSON. If it is stored in `app.json`, use `--body "$(cat app.json)"`.
   * `update` commands replace the whole resource. Pass the current values of any fields that you want to keep. For example, `applications update` requires `type` and `destinations`, and `policies update` clears a policy's `session_duration` if you omit `--session-duration`. Use the matching `get` command to read the current values first.
   * Pass `-f` (`--force`) to `delete`, `revoke`, and `revoke-tokens` commands to skip the confirmation prompt in scripts, CI, or coding agents.
 

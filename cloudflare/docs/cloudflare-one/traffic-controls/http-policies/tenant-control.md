@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/tenant-control/
 title: Modify HTTP request headers in Gateway \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:08.683836+00:00
+fetched_at: 2026-12-09T14:29:22.450301+00:00
 ---
 
 # Modify HTTP request headers in Gateway · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-08T12:58:08.683836+00:00
 
 # Modify HTTP request headers in Gateway
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHeader operations Add headers Overwrite headers Delete headersDynamic header valuesConfigure header operations Dashboard Cloudflare CLI (cf) API Verify custom headersUse cases SaaS tenant control Forward user identity to upstream services Strip internal headers Exempt users in Cloudflare WAF Use custom headers with Browser Isolation
 
@@ -112,7 +112,7 @@ To create an HTTP policy with header operations, run [`cf zero-trust gateway rul
       --rule-settings-set-headers '{"X-Forwarded-User": ["@{identity.email}"]}' \
       --rule-settings-delete-headers X-Debug-Token X-Internal-Only
 
-  * `--rule-settings-add-headers` and `--rule-settings-set-headers`: The **Add** and **Overwrite** operations, as a JSON object that maps each header name to a list of values, or `@path/to/file.json`.
+  * `--rule-settings-add-headers` and `--rule-settings-set-headers`: The **Add** and **Overwrite** operations, as a JSON object that maps each header name to a list of values.
   * `--rule-settings-delete-headers`: The **Remove** operations, as one or more header names separated by spaces.
   * `--enabled true`: Turns on the policy. `cf` creates policies turned off unless you pass this flag.
 

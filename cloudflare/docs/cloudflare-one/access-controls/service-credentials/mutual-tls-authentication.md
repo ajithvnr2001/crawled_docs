@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/access-controls/service-credentials/mutual-tls-authentication/
 title: Mutual TLS \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T11:11:04.452560+00:00
+fetched_at: 2026-12-09T14:29:31.090251+00:00
 ---
 
 # Mutual TLS · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-07T11:11:04.452560+00:00
 
 # Mutual TLS
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewEnforce mTLS authentication Prerequisites Add mTLS to your Access applicationTest mTLS Test using cURL Test in a browserGenerate mTLS certificates OpenSSL Cloudflare PKIAdd Client-Cert and Client-Cert-Chain headers (RFC 9440) Security considerations Size limits Example Transform Rules Cloudflare WorkersForward a client certificate (legacy) Cloudflare API Managed Transforms Cloudflare WorkersKnown limitationsNotifications for mutual TLS certificates
 
@@ -140,10 +140,10 @@ Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-sta
          
          cf zero-trust access mtls-certificates create \
            --name "Example root CA" \
-           --certificate @ca-chain.pem \
+           --certificate="$(cat ca-chain.pem)" \
            --associated-hostnames app.example.com
 
-     * `--certificate`: The certificate content. Pass the file with `@`. A value that starts with `-----BEGIN` is parsed as an option name.
+     * `--certificate`: The certificate content. Use `--certificate=` with the PEM contents so the CLI treats `-----BEGIN` as part of the value.
      * `--associated-hostnames`: The fully-qualified domain names (FQDN) of the applications that will use this certificate. Each hostname must belong to a domain in your Cloudflare account. To add more than one hostname, repeat the option.
   3. Create an Access policy that uses the **Valid Certificate** (`certificate`) or **Common Name** (`common_name`) selector. If this is for a client who does not need to log in through an IdP, set `--decision` to `non_identity` (**Service Auth**):
          
@@ -160,7 +160,7 @@ To allow any client certificate that can authenticate with the root CA, use `--i
 
   5. In `app.json`, add `{"id": "<POLICY_ID>"}` to the `policies` array, then update the application:
          
-         cf zero-trust access applications update <APP_ID> --body @app.json
+         cf zero-trust access applications update <APP_ID> --body "$(cat app.json)"
 
 
 

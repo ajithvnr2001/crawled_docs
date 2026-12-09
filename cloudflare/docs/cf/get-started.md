@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cf/get-started/
 title: Get started \u00b7 Cloudflare CLI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:48.792093+00:00
+fetched_at: 2026-12-09T14:29:17.527902+00:00
 ---
 
 # Get started · Cloudflare CLI docs
@@ -34,7 +34,7 @@ Every `cf` workflow starts the same way: install the CLI, sign in, and run a com
 
 Install `cf` globally so the command is available in every directory:
 
-npmyarnpnpmbun
+npmyarnpnpm
     
     
     npm install --global cf
@@ -44,9 +44,6 @@ npmyarnpnpmbun
     
     
     pnpm add --global cf
-    
-    
-    bun add --global cf
 
 The package installs two commands that run the same CLI: `cf` and `cloudflare`. Use `cloudflare` if another tool named `cf` is already on your `PATH`.
 
@@ -55,9 +52,14 @@ Confirm the installation:
     
     cf --version
 
-To update `cf` later, install the latest release:
+To update an existing `cf` installation later, run:
+    
+    
+    cf self-update
 
-npmyarnpnpmbun
+`cf self-update` detects the package manager that installed `cf` and updates it to the latest release. Pass a release tag or exact version (such as `cf self-update 1.2.3`) to install a specific release, or `--dry-run` to preview the package manager command without running it. You can also update a global installation directly with your package manager:
+
+npmyarnpnpm
     
     
     npm install --global cf@latest
@@ -67,9 +69,6 @@ npmyarnpnpmbun
     
     
     pnpm add --global cf@latest
-    
-    
-    bun add --global cf@latest
 
 A project can also add `cf` as a development dependency. Inside that project, the global `cf` command runs the version installed in the project, so collaborators, coding agents, and continuous integration (CI) use the same release. Projects created with `cf init` already include it.
 

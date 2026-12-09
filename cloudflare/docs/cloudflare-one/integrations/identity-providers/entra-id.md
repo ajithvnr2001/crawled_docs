@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/entra-id/
 title: Microsoft Entra ID \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:18.594103+00:00
+fetched_at: 2026-12-09T14:29:27.537114+00:00
 ---
 
 # Microsoft Entra ID · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # Microsoft Entra ID
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSet up Entra ID as an identity provider 1\. Obtain Entra ID settings 2\. Configure API permissions in Entra ID 3\. Add Entra ID as an identity providerSynchronize users and groups Prerequisites 1\. Enable SCIM in Cloudflare One 2\. Configure SCIM in Entra ID Provisioning attributesEntra groups in Zero Trust policies Automatic entry Manual entry Nested groupsForce user interaction during device client reauthentication
 
@@ -163,7 +163,7 @@ You can also set the following optional `config` fields:
      * `claims`: Corresponds to **OIDC Claims**. A list of [custom OIDC claims](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/generic-oidc/#custom-oidc-claims) that you wish to add to your users' identity.
   2. Add the identity provider with [`cf zero-trust identity-providers create`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-create):
          
-         cf zero-trust identity-providers create --body @entra-id-idp.json
+         cf zero-trust identity-providers create --body "$(cat entra-id-idp.json)"
          rm entra-id-idp.json
 
   3. Note the `id` in the output. To [test](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/#test-idps-in-cloudflare-one) that your connection is working, select **Test** next to the identity provider in the dashboard.
@@ -179,7 +179,6 @@ Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
 
-  * `Individual Access Identity Provider Admin`
   * `Access: Identity Providers Write`
   * `Zero Trust Write`
   * `Access: Organizations, Identity Providers, and Groups Write`
@@ -320,7 +319,7 @@ Keep all other fields from the `get` output. You do not need to add the `client_
 
   3. Update the identity provider with [`cf zero-trust identity-providers update`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-update):
          
-         cf zero-trust identity-providers update <IDP_ID> --body @idp.json
+         cf zero-trust identity-providers update <IDP_ID> --body "$(cat idp.json)"
 
   4. In the output, copy the `scim_base_url` (**SCIM Endpoint**) and `secret` (**SCIM Secret**) values from `scim_config`. You will need to enter these values into Entra ID. The secret is only shown when SCIM is first turned on. To regenerate the secret later, use the dashboard.
 
@@ -442,8 +441,6 @@ You can require users to re-enter their credentials into Entra ID whenever they 
 Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
-     * `Individual Access Identity Provider Read`
-     * `Individual Access Identity Provider Admin`
      * `Access: Identity Providers Write`
      * `Access: Identity Providers Read`
      * `Zero Trust Read`
@@ -461,7 +458,6 @@ Get an Access identity providerbash
 Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
-     * `Individual Access Identity Provider Admin`
      * `Access: Identity Providers Write`
      * `Zero Trust Write`
      * `Access: Organizations, Identity Providers, and Groups Write`

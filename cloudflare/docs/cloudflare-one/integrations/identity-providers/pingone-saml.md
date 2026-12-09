@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/pingone-saml/
 title: PingOne (SAML) \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:15.325964+00:00
+fetched_at: 2026-12-09T14:29:24.442959+00:00
 ---
 
 # PingOne (SAML) · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # PingOne (SAML)
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSet up PingOne as a SAML provider1\. Create an application in PingOne 2\. Add PingOne to Cloudflare One
 
@@ -111,7 +111,7 @@ pingone-saml-idp.jsonjson
      * (Optional) To configure [additional SAML options](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/generic-saml/#optional-configurations), add fields such as `sign_request`, `email_attribute_name`, `attributes`, and `header_attributes` to `config`.
   2. Add the identity provider with [`cf zero-trust identity-providers create`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-create):
          
-         cf zero-trust identity-providers create --body @pingone-saml-idp.json
+         cf zero-trust identity-providers create --body "$(cat pingone-saml-idp.json)"
 
   3. Note the `id` in the output. To enable SCIM, refer to [Synchronize users and groups](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/generic-saml/#synchronize-users-and-groups).
 

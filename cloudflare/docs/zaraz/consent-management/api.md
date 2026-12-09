@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/zaraz/consent-management/api/
 title: Consent API \u00b7 Cloudflare Zaraz docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:18:17.472962+00:00
+fetched_at: 2026-12-09T14:29:12.710837+00:00
 ---
 
 # Consent API · Cloudflare Zaraz docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:18:17.472962+00:00
 
 # Consent API
 
-Last updated Apr 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/zaraz/consent-management/api/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBackgroundEvents Consent API Ready Consent Choices UpdatedPropertiesMethods Get Set Get All Set All Get All Checkboxes Set Checkboxes Set All Checkboxes Send queued eventsExamples Restricting consent checks based on location
 
@@ -210,7 +210,7 @@ If some Pageview-based events were not sent due to a lack of consent, they can b
 
 ### Restricting consent checks based on location
 
-You can combine multiple features of Zaraz to effectively disable Consent Management for some visitors. For example, if you would like to use it only for visitors from the EU, you can disable the automatic showing of the consent modal and add a Custom HTML tool with the following script:
+You can configure Zaraz to prompt for consent based on location. To prompt visitors from the European Economic Area (EEA), the United Kingdom, and Switzerland, turn off automatic display of the consent modal and add a Custom HTML tool with the following script:
     
     
     <script>
@@ -220,10 +220,20 @@ You can combine multiple features of Zaraz to effectively disable Consent Manage
     }
     
     function handleZarazConsentAPIReady() {
-      const consent_cookie = getCookie("cf_consent")
-      const isEUCountry = "{{system.device.location.isEUCountry}}" === "1"
-      if (!consent_cookie) {
-        if (isEUCountry) {
+      const consentCookie = getCookie("cf_consent")
+      const euFlag = "{{system.device.location.isEUCountry}}"
+      const rawCountry = "{{system.device.location.country}}"
+      const country = rawCountry.trim().toUpperCase()
+      const isEUCountry = euFlag === "1"
+      const isAdditionalCountry = ["IS", "LI", "NO", "GB", "CH"].includes(country)
+      const isKnownEUFlag = ["1", "0", "false", ""].includes(euFlag)
+      const isUnknownLocation =
+        !isKnownEUFlag ||
+        !/^[A-Z]{2}$/.test(country) ||
+        ["XX", "T1"].includes(country)
+    
+      if (!consentCookie) {
+        if (isEUCountry || isAdditionalCountry || isUnknownLocation) {
           zaraz.consent.modal = true
         } else {
           zaraz.consent.setAll(true)
@@ -232,16 +242,18 @@ You can combine multiple features of Zaraz to effectively disable Consent Manage
       }
     }
     
-    if (zaraz.consent?.APIReady) {
+    if (window.zaraz?.consent?.APIReady) {
       handleZarazConsentAPIReady()
     } else {
       document.addEventListener("zarazConsentAPIReady", handleZarazConsentAPIReady)
     }
     </script>
 
-Note: If you've customized the cookie name for the Consent Manager, use that customized name instead of "cf_consent" in the snippet above.
+If you customized the cookie name for the Consent Manager, use that customized name instead of `cf_consent` in the snippet.
 
-By letting this Custom HTML tool to run without consent requirements, the modal will appear to all EU visitors, while for other visitors consent will be automatically granted. The `{{ system.device.location.isEUCountry }}` property will be `1` if the visitor is from an EU country and `0` otherwise. You can use any other property or variable to customize the Consent Management behavior in a similar manner, such as `{{ system.device.location.country }}` to restrict consent checks based on country code.
+Allow this Custom HTML tool to run without consent requirements. For visitors without a consent cookie, the script shows the consent modal in the EEA, the United Kingdom, and Switzerland. For other known locations, the script grants consent automatically.
+
+The `{{ system.device.location.isEUCountry }}` property returns `1` for visitors in the European Union (EU) and `0` for all other visitors. The script also checks `{{ system.device.location.country }}` for Iceland (`IS`), Liechtenstein (`LI`), and Norway (`NO`), which are in the EEA but not in the EU, as well as the United Kingdom (`GB`) and Switzerland (`CH`). The modal also appears if the country code is `XX` (unknown) or `T1` (Tor), or if either location property has an unexpected value.
 
 [PreviousCustom CSS](https://developers.cloudflare.com/zaraz/consent-management/custom-css/)[NextEmbeds](https://developers.cloudflare.com/zaraz/embeds/)
 

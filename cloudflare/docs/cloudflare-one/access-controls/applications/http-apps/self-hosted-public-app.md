@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/self-hosted-public-app/
 title: Publish a self-hosted application to the Internet \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T11:11:04.893361+00:00
+fetched_at: 2026-12-09T14:29:32.397128+00:00
 ---
 
 # Publish a self-hosted application to the Internet · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-07T11:11:04.893361+00:00
 
 # Publish a self-hosted application to the Internet
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Add your application to Access2\. Connect your origin to Cloudflare3\. Validate the Access tokenPartial (CNAME) setup Add a published application route Create a CNAME record at your DNS providerProduct compatibility
 
@@ -119,14 +119,14 @@ app.jsonjson
      * `app_launcher_visible`: Whether the application appears in the [App Launcher](https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/app-launcher/).
   4. Create the application with [`cf zero-trust access applications create`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-applications-create):
          
-         cf zero-trust access applications create --body @app.json
+         cf zero-trust access applications create --body "$(cat app.json)"
 
   5. Note the `id` and `aud` in the output. You need the `aud` tag to validate the Access token.
 
 
 
 
-To change the application later, run `cf zero-trust access applications update <APP_ID> --body @app.json`. The update replaces the whole application, so the file must include every setting that you want to keep.
+To change the application later, run `cf zero-trust access applications update <APP_ID> --body "$(cat app.json)"`. The update replaces the whole application, so the file must include every setting that you want to keep.
 
 ## 2\. Connect your origin to Cloudflare
 

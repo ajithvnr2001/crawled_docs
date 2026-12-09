@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/service-providers/custom/
 title: Custom device posture integration \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:15.053199+00:00
+fetched_at: 2026-12-09T14:29:23.737432+00:00
 ---
 
 # Custom device posture integration · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # Custom device posture integration
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewExternal API requirements Authentication Data passed to external API Expected response from external APISet up custom device posture checks 1\. Create a service token 2\. Create an Access application 3\. Add a service provider integration 4\. Configure the posture checkDevice posture attributes
 
@@ -153,7 +153,7 @@ Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-sta
            --name "Custom posture provider" \
            --type custom_s2s \
            --integration-config-access-client-id "<ACCESS_CLIENT_ID>" \
-           --integration-config-access-client-secret @access-client-secret.txt \
+           --integration-config-access-client-secret="$(cat access-client-secret.txt)" \
            --integration-config-api-url "https://api.example.com" \
            --interval 1h
          rm access-client-secret.txt

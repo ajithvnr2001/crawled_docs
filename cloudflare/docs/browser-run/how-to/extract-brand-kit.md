@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/browser-run/how-to/extract-brand-kit/
 title: Extract a brand kit from any website \u00b7 Cloudflare Browser Run docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-12T09:30:28.208058+00:00
+fetched_at: 2026-12-09T14:29:46.517199+00:00
 ---
 
 # Extract a brand kit from any website · Cloudflare Browser Run docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-12T09:30:28.208058+00:00
 
 # Extract a brand kit from any website
 
-Last updated Nov 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Create a Worker project2\. Install Puppeteer3\. Create a KV namespace4\. Configure Browser Run5\. Write the in-page extraction script6\. Drive the browser and return the brand kit7\. Test the extractor8\. DeployExtend the extractorProduction considerationsRelated resources
 
@@ -54,6 +54,15 @@ To follow this tutorial, you need:
 
 Create a new Worker project named `brand-kit`:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    cf init brand-kit
+
+Wrangler
+
 npmyarnpnpm
     
     
@@ -66,6 +75,11 @@ npmyarnpnpm
     pnpm create cloudflare@latest brand-kit
 
 When prompted, choose a **Hello World** Worker using **TypeScript**.
+
+Change into the project directory:
+    
+    
+    cd brand-kit
 
 ## 2\. Install Puppeteer
 
@@ -87,7 +101,17 @@ npmyarnpnpmbun
 
 ## 3\. Create a KV namespace
 
-Extracting a brand kit drives a full browser session, so you want to cache the result and avoid re-running the browser for repeat lookups of the same URL. Create a [KV](https://developers.cloudflare.com/kv/) namespace for the cache:
+Extracting a brand kit drives a full browser session, so you want to cache the result and avoid re-running the browser for repeat lookups of the same URL.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+With `cf`, you do not need to create a [KV](https://developers.cloudflare.com/kv/) namespace manually. Declare `bindings.kv()` without an `id` in the next step, and `cf deploy` provisions the namespace automatically (while `cf dev` uses local KV storage).
+
+Wrangler
+
+Create a [KV](https://developers.cloudflare.com/kv/) namespace for the cache:
 
 npmyarnpnpm
     
@@ -104,7 +128,35 @@ Copy the namespace `id` from the command output. You will add it to your Wrangle
 
 ## 4\. Configure Browser Run
 
-Add a Browser Run binding, the KV namespace, and the [Node.js compatibility flag](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#nodejs-compatibility-flag) (required by Puppeteer) to your Wrangler configuration:
+Add a Browser Run binding, the KV namespace, and the [Node.js compatibility flag](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#nodejs-compatibility-flag) (required by Puppeteer) to your Worker configuration:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "brand-kit",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-09",
+      	compatibilityFlags: ["nodejs_compat"],
+      	env: {
+      		// Browser Run binding — driven by Puppeteer.
+      		BROWSER: bindings.browser(),
+      		// KV cache for extracted brand kits.
+      		CACHE: bindings.kv(),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
@@ -113,7 +165,7 @@ Add a Browser Run binding, the KV namespace, and the [Node.js compatibility flag
       "main": "src/index.ts",
       "upload_source_maps": true,
       // Set this to today's date
-      "compatibility_date": "2026-11-12",
+      "compatibility_date": "2026-12-09",
       "compatibility_flags": [
         "nodejs_compat"
       ],
@@ -133,7 +185,7 @@ Add a Browser Run binding, the KV namespace, and the [Node.js compatibility flag
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-11-12"
+    compatibility_date = "2026-12-09"
     compatibility_flags = ["nodejs_compat"]
     
     # Browser Run binding — driven by Puppeteer.
@@ -147,7 +199,7 @@ Add a Browser Run binding, the KV namespace, and the [Node.js compatibility flag
 
 Note
 
-Puppeteer requires the `nodejs_compat` compatibility flag and a `compatibility_date` of `2025-09-15` or later.
+Puppeteer requires the `nodejs_compat` compatibility flag and a compatibility date of `2025-09-15` or later.
 
 ## 5\. Write the in-page extraction script
 
@@ -655,17 +707,35 @@ The Worker checks KV first. On a cache miss, it launches a browser, loads the pa
 
 ## 7\. Test the extractor
 
-  1. Start your Worker in remote mode so Browser Run runs against managed headless Chrome:
+  1. Start your Worker locally:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf dev
+
+Wrangler
 
 npmyarnpnpm
          
-         npx wrangler dev --remote
+         npx wrangler dev
          
-         yarn wrangler dev --remote
+         yarn wrangler dev
          
-         pnpm wrangler dev --remote
+         pnpm wrangler dev
+
+Local development runs Puppeteer against Chrome on your machine. To test against Cloudflare's managed Browser Run service instead, set `dev: { remote: true }` on `bindings.browser()` in `cloudflare.config.ts`, or set `"remote": true` on the browser binding in Wrangler configuration.
 
   2. In another terminal, request a brand kit:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         curl "http://localhost:5173/?url=https://www.cloudflare.com/"
+
+Wrangler
          
          curl "http://localhost:8787/?url=https://www.cloudflare.com/"
 
@@ -677,6 +747,14 @@ The response is a JSON object with the extracted `name`, `description`, `logoUrl
 ## 8\. Deploy
 
   1. Deploy the Worker after local validation:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf deploy
+
+Wrangler
 
 npmyarnpnpm
          
@@ -716,7 +794,7 @@ Because everything is read from real computed styles, the values reflect what th
 
 Note
 
-`wrangler dev --remote` runs Browser Run against Cloudflare's network. Browser Run is not available in fully local development mode, so use `--remote` when testing locally.
+By default, local development runs Puppeteer against local Chrome. To test against Cloudflare's managed Browser Run service during local development, set `dev: { remote: true }` on `bindings.browser()` in `cloudflare.config.ts`, or run `wrangler dev --remote` (or set `"remote": true` on the browser binding in Wrangler configuration).
 
 ## Related resources
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/runtime/routing/authentication/
 title: Authentication \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-30T08:19:18.063485+00:00
+fetched_at: 2026-12-09T14:29:42.779145+00:00
 ---
 
 # Authentication · Cloudflare Agents docs
@@ -22,9 +22,9 @@ fetched_at: 2026-10-30T08:19:18.063485+00:00
 
 # Authentication
 
-Last updated Oct 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewUse the routing hooksCheck before routingPick the name on the serverRestrict what a connection can do
+OverviewUse the routing hooksCheck the route, not the URLPick the name on the serverRestrict what a connection can do
 
 Anyone who knows an agent's URL can send it requests. Check the caller in your Worker, before the request reaches the Durable Object. The object then only sees requests you have already allowed.
 
@@ -38,7 +38,11 @@ Anyone who knows an agent's URL can send it requests. Check the caller in your W
 
 
 
-The `route` argument holds the matched binding name as `className`, and the object's `name`:
+The `route` argument holds the binding and name the router matched. `route.className` is the matched Durable Object binding name, written as it is in `env` (for example `UserAgent`), not the kebab-case URL segment (`user-agent`). `route.name` is the object's name, exactly as it appears in the URL. The router does not percent-decode it.
+
+Set both hooks. `onBeforeConnect` runs for WebSocket upgrades, and `onBeforeRequest` runs for other requests. If you set only one, the other kind of request is not checked. With the [`cors` option](https://developers.cloudflare.com/agents/runtime/routing/options/#cors) set, `routeAgentRequest()` answers a matched `OPTIONS` preflight request with the CORS headers before either hook runs. The request never reaches the object.
+
+The following example checks both `route.className` and `route.name` in both hooks:
 
 src/index.jsjs
     
@@ -58,8 +62,8 @@ src/index.jsjs
     			if (!user) {
     				return new Response("Unauthorized", { status: 401 });
     			}
-    			// Each user can only reach the agent named after them.
-    			if (route.name !== user.id) {
+    			// Each user can only reach the UserAgent named after them.
+    			if (route.className !== "UserAgent" || route.name !== user.id) {
     				return new Response("Forbidden", { status: 403 });
     			}
     			const forwarded = new Request(req);
@@ -91,13 +95,16 @@ src/index.tsts
     
     export default {
     	async fetch(request: Request, env: Env): Promise<Response> {
-    		const check = async (req: Request, route: { name: string }) => {
+    		const check = async (
+    			req: Request,
+    			route: { className: string; name: string },
+    		) => {
     			const user = await authenticate(req, env);
     			if (!user) {
     				return new Response("Unauthorized", { status: 401 });
     			}
-    			// Each user can only reach the agent named after them.
-    			if (route.name !== user.id) {
+    			// Each user can only reach the UserAgent named after them.
+    			if (route.className !== "UserAgent" || route.name !== user.id) {
     				return new Response("Forbidden", { status: 403 });
     			}
     			const forwarded = new Request(req);
@@ -114,83 +121,27 @@ src/index.tsts
     	},
     } satisfies ExportedHandler<Env>;
 
+`routeAgentRequest()` matches every Durable Object binding in `env`, so a check on `route.name` alone would let a user reach an object with the same name in another class.
+
 Browsers cannot set an `Authorization` header on a WebSocket upgrade. For WebSocket clients, read a token from a cookie or a query parameter in `onBeforeConnect`. `useAgent` and `AgentClient` accept a `query` option for this.
 
 A header you add in the hook is only trustworthy if clients cannot reach the object any other way. Route every request to the object through the same check.
 
-## Check before routing
+## Check the route, not the URL
 
-You can also check the request before you call `routeAgentRequest()`. This works for any route, including ones `routeAgentRequest()` does not handle:
+Check the `className` and `name` the hooks receive instead of parsing `request.url` yourself. They are what the router resolved, so the check and the routing always agree on which object a request reaches.
 
-src/index.jsjs
-    
-    
-    import { routeAgentRequest } from "agents/routing";
-    
-    async function authenticate(request) {
-    	const token = request.headers.get("Authorization");
-    	return token ? { id: "user-123" } : null;
-    }
-    
-    export default {
-    	async fetch(request, env) {
-    		const url = new URL(request.url);
-    
-    		if (url.pathname.startsWith("/agents/")) {
-    			const user = await authenticate(request);
-    			if (!user) {
-    				return new Response("Unauthorized", { status: 401 });
-    			}
-    			// /agents/:binding/:name — the name is the fourth segment.
-    			const name = url.pathname.split("/")[3];
-    			if (name !== user.id) {
-    				return new Response("Forbidden", { status: 403 });
-    			}
-    		}
-    
-    		return (
-    			(await routeAgentRequest(request, env)) ??
-    			new Response("Not found", { status: 404 })
-    		);
-    	},
-    };
+A check in front of `routeAgentRequest()` that reads the pathname itself, for example with `url.pathname.startsWith("/agents/")` and `url.pathname.split("/")[3]`, must parse every URL the same way the router does. The two can disagree. In `agents` 0.35.0 and earlier, the router ignores empty path segments, so it routes `//agents/user-agent/alice` to the object `alice`. That path does not start with `/agents/`, so the pathname check does not run for it.
 
-src/index.tsts
-    
-    
-    import { routeAgentRequest } from "agents/routing";
-    
-    async function authenticate(request: Request): Promise<{ id: string } | null> {
-    	const token = request.headers.get("Authorization");
-    	return token ? { id: "user-123" } : null;
-    }
-    
-    export default {
-    	async fetch(request: Request, env: Env): Promise<Response> {
-    		const url = new URL(request.url);
-    
-    		if (url.pathname.startsWith("/agents/")) {
-    			const user = await authenticate(request);
-    			if (!user) {
-    				return new Response("Unauthorized", { status: 401 });
-    			}
-    			// /agents/:binding/:name — the name is the fourth segment.
-    			const name = url.pathname.split("/")[3];
-    			if (name !== user.id) {
-    				return new Response("Forbidden", { status: 403 });
-    			}
-    		}
-    
-    		return (
-    			(await routeAgentRequest(request, env)) ??
-    			new Response("Not found", { status: 404 })
-    		);
-    	},
-    } satisfies ExportedHandler<Env>;
+If your Worker checks the URL before calling `routeAgentRequest()`, move that check into `onBeforeConnect` and `onBeforeRequest`.
+
+For routes that `routeAgentRequest()` does not handle, such as your own URLs, check the caller in the code that serves them. For more information, refer to [Custom routing](https://developers.cloudflare.com/agents/runtime/routing/custom-routing/).
 
 ## Pick the name on the server
 
 Instead of checking the name the client sent, you can choose it yourself from the session. The client then never names the object. For more information, refer to [Custom routing](https://developers.cloudflare.com/agents/runtime/routing/custom-routing/#choose-the-object-on-the-server).
+
+If you pick the name on the server and your Worker also calls `routeAgentRequest()`, use its hooks to reject requests for those objects. Otherwise, a client can still reach any of them by name at `/agents/...`.
 
 ## Restrict what a connection can do
 

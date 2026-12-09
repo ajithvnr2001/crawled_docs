@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/use-cases/solutions/protect-traffic-post-quantum-encryption/
 title: Protect traffic with post-quantum encryption on Cloudflare \u00b7 Cloudflare use cases
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T02:58:42.419333+00:00
+fetched_at: 2026-12-09T14:29:13.639844+00:00
 ---
 
 # Protect traffic with post-quantum encryption on Cloudflare · Cloudflare use cases
@@ -18,7 +18,7 @@ fetched_at: 2026-12-04T02:58:42.419333+00:00
 
 # Protect traffic with post-quantum encryption on Cloudflare
 
-Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWebsites and APIs Check visitor traffic Configure the origin connection Authenticate a direct origin connectionZero Trust and workforce access Cloudflare One Client Browser-only Access Private applications behind Cloudflare Tunnel Cloudflare Gateway: protect inspected HTTPS traffic Access for Infrastructure SSHMagic Transit and Cloudflare WAN Third-party IPsec router or firewall Cloudflare One Appliance on Cloudflare WANWorkers, Pages, and storage Check a public hostname Configure outbound API calls Storage bindings Configure private access through Cloudflare TunnelRelated resources
 
@@ -109,9 +109,9 @@ Check visitor traffic for the proxied application hostname. Use TLS 1.3 and a co
 
 These settings apply to the connection between `cloudflared` and Cloudflare.
 
-  1. Check the transport used by the connector. Use QUIC for post-quantum key exchange. HTTP/2 does not support it.
+  1. Check the `cloudflared` version and transport used by the connector. Starting in version 2026.5.0, `cloudflared` supports post-quantum key exchange over both QUIC and HTTP/2. Earlier versions only support it over QUIC.
 
-  2. By default, `cloudflared` tries post-quantum key exchange first. If it cannot establish a post-quantum connection, it can fall back to classical key exchange. To require post-quantum key exchange without fallback, set the transport to `quic` and enable `--post-quantum`. Refer to the [Tunnel run parameters](https://developers.cloudflare.com/tunnel/reference/run-parameters/#post-quantum) for your installation.
+  2. By default, `cloudflared` tries post-quantum key exchange first. If it cannot establish a post-quantum connection, it can fall back to classical key exchange. To require post-quantum key exchange without fallback, enable `--post-quantum`. Refer to the [Tunnel run parameters](https://developers.cloudflare.com/tunnel/reference/run-parameters/#post-quantum) for your installation.
 
 
 

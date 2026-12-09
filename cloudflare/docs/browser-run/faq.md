@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/browser-run/faq/
 title: Frequently asked questions about Cloudflare Browser Run \u00b7 Cloudflare Browser Run docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:43.568575+00:00
+fetched_at: 2026-12-09T14:29:46.851337+00:00
 ---
 
 # Frequently asked questions about Cloudflare Browser Run · Cloudflare Browser Run docs
@@ -17,7 +17,7 @@ fetched_at: 2026-12-01T18:53:43.568575+00:00
 
 # FAQ
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewErrors & Troubleshooting Error: Cannot read properties of undefined (reading 'fetch') Error: 429 browser time limit exceeded Error: 422 unprocessable entity Why is my page content missing or incomplete?Getting started & Development Why run browsers in the cloud instead of locally? Does local development support all Browser Run features? How do I render authenticated pages using Quick Actions? Will Browser Run be detected by Bot Management? Can I allowlist Browser Run on my own website? Does Browser Run rotate IP addresses for outbound requests? Is there a limit to how many requests a single browser session can handle? Can I use custom fonts in Browser Run? How can I manage concurrency and session isolation with Browser Run?Session management Should I open a new browser for every task, or reuse a session and open tabsSecurity & Data Handling Does Cloudflare store or retain the HTML content I submit for rendering? Is there any temporary caching of submitted content?
 
@@ -98,11 +98,11 @@ With Browser Run, browser sessions run on Cloudflare's infrastructure, so your a
 
 You can also use [Cloudflare Queues](https://developers.cloudflare.com/queues/tutorials/web-crawler-with-browser-run/) to process batches of URLs asynchronously, allowing you to crawl at scale without managing queue infrastructure yourself.
 
-Browser sessions open on Cloudflare's global network, close to the incoming request. Browser Run is a [Workers binding](https://developers.cloudflare.com/browser-run/reference/wrangler/#bindings), so it integrates directly with [Durable Objects](https://developers.cloudflare.com/browser-run/how-to/browser-run-with-do/), Queues, and the rest of the Cloudflare developer platform.
+Browser sessions open on Cloudflare's global network, close to the incoming request. Browser Run is a [Workers binding](https://developers.cloudflare.com/browser-run/reference/configuration/#bindings), so it integrates directly with [Durable Objects](https://developers.cloudflare.com/browser-run/how-to/browser-run-with-do/), Queues, and the rest of the Cloudflare developer platform.
 
 ### Does local development support all Browser Run features?
 
-Wrangler uses local Chrome for Browser Run. On first use, Wrangler downloads Chrome if it is not already cached. For offline tests, run a browser test once while online and reuse the cache, or mock the binding.
+Local development (`cf dev` and `wrangler dev`) uses local Chrome for Browser Run. On first use, the local runtime downloads Chrome if it is not already cached. For offline tests, run a browser test once while online and reuse the cache, or mock the binding.
 
 Local development has the following limitations:
 
@@ -112,13 +112,22 @@ Local development has the following limitations:
 
 
 You can also run Chrome in visible (headful) mode during local development to visually debug your automation scripts (experimental). Set the `X_BROWSER_HEADFUL` environment variable before starting your dev server:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+    
+    
+    X_BROWSER_HEADFUL=true cf dev
+
+Wrangler
     
     
     X_BROWSER_HEADFUL=true npx wrangler dev
 
-Use real headless browser during local development
+Connect to remote Browser Run during local development
 
-To interact with a real headless browser during local development, set `"remote" : true` in the Browser binding configuration. Learn more in our [remote bindings documentation](https://developers.cloudflare.com/workers/local-development/#remote-bindings).
+By default, local development runs Puppeteer, Playwright, CDP, and `.quickAction()` against local Chrome. To connect to Cloudflare's managed Browser Run service instead, set `dev: { remote: true }` on `bindings.browser()` in `cloudflare.config.ts` (or `"remote": true` on the browser binding in Wrangler configuration). For more information, refer to [remote bindings](https://developers.cloudflare.com/workers/local-development/#remote-bindings).
 
 ### How do I render authenticated pages using Quick Actions?
 

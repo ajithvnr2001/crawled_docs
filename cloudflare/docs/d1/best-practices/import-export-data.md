@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/d1/best-practices/import-export-data/
 title: Import and export data (CLI and REST API) \u00b7 Cloudflare D1 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:58.764032+00:00
+fetched_at: 2026-12-09T14:29:20.977090+00:00
 ---
 
 # Import and export data (CLI and REST API) · Cloudflare D1 docs
@@ -28,7 +28,7 @@ Choose the method that matches your file size and workflow:
 
 Method | Import | Export | Best for  
 ---|---|---|---  
-**Cloudflare CLI (`cf`)** | `cf d1 query --sql @<file>` (uses `/query`, for small `.sql` files) | Not yet available | Importing small `.sql` schema or seed files locally or in CI.  
+**Cloudflare CLI (`cf`)** | `cf d1 query <DATABASE_ID> --sql="$(cat '<SQL_FILE>')"` (uses `/query`, for small `.sql` files) | Not yet available | Importing small `.sql` schema or seed files locally or in CI.  
 **Wrangler** | `wrangler d1 execute --remote --file` (up to 5 GiB via `/import`) | `wrangler d1 export --remote` | Bulk imports up to 5 GiB and full or partial SQL exports.  
 **REST API** | [`POST /import`](https://developers.cloudflare.com/api/resources/d1/subresources/database/methods/import/) (up to 5 GiB) | [`POST /export`](https://developers.cloudflare.com/api/resources/d1/subresources/database/methods/export/) | Programmatic bulk imports (up to 5 GiB) and exports in non-CLI environments or scripts without Wrangler.  
   
@@ -66,14 +66,14 @@ The following content appears twice: first for the Cloudflare CLI (`cf`), then f
 
 Cloudflare CLI
 
-For a small `.sql` schema or seed file in the current working directory, pass `--sql @users_export.sql` to `cf d1 query` (which targets your remote D1 database by default):
+For a small `.sql` schema or seed file in the current working directory, pass `--sql="$(cat users_export.sql)"` to `cf d1 query` (which targets your remote D1 database by default):
     
     
-    cf d1 query <DATABASE_ID> --sql @users_export.sql
+    cf d1 query <DATABASE_ID> --sql="$(cat users_export.sql)"
 
 Note
 
-`cf d1 query --sql @<file>` sends SQL through the `/query` endpoint rather than R2-staged bulk ingestion. For large SQL files (up to 5 GiB), use `npx wrangler d1 execute --remote --file` or Import using the REST API.
+`cf d1 query` sends SQL through the `/query` endpoint. For large SQL files (up to 5 GiB), use `npx wrangler d1 execute --remote --file` or Import using the REST API.
 
 To confirm your table was imported correctly and is queryable, execute a `SELECT` statement to fetch all the tables from your D1 database:
     

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/containers/configuration/scheduling-policy/
 title: Scheduling Policies \u00b7 Cloudflare Containers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T02:58:49.019951+00:00
+fetched_at: 2026-12-09T14:29:14.157588+00:00
 ---
 
 # Scheduling Policies · Cloudflare Containers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-04T02:58:49.019951+00:00
 
 # Scheduling Policies
 
-Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewUse the default scheduling policyUse the Durable Object scheduling policy Use the Cloudflare-managed image Configure named images Choose an instance size at runtime Start from an image or snapshot Manage updates from application code Configure SSHRelated resources
 
@@ -70,7 +70,7 @@ cloudflare.config.tsts
       	name: "api-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-04",
+      	compatibilityDate: "2026-12-09",
       	exports: {
       		ApiContainer: exports.durableObject({
       			storage: "sqlite",
@@ -137,7 +137,7 @@ cloudflare.config.tsts
       	name: "agent-computer",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-04",
+      	compatibilityDate: "2026-12-09",
       	exports: {
       		AgentComputer: exports.durableObject({
       			storage: "sqlite",
@@ -156,7 +156,7 @@ Wrangler
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-12-04",
+    	"compatibility_date": "2026-12-09",
     	"containers": [
     		{
     			"class_name": "AgentComputer",
@@ -189,7 +189,7 @@ Wrangler
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-12-04"
+    compatibility_date = "2026-12-09"
     
     [[containers]]
     class_name = "AgentComputer"
@@ -351,7 +351,7 @@ Container instances that use the `durable_object` policy do not participate in a
 
 ### Configure SSH
 
-The `durable_object` policy supports the `ssh` and `authorizedKeys` (`authorized_keys` in Wrangler) fields. Refer to [SSH](https://developers.cloudflare.com/containers/guides/ssh/).
+You can open a shell in instances that use the `durable_object` policy with `cf containers ssh` or `wrangler containers ssh`, without SSH keys. Instances in a jurisdiction need SSH keys. The policy also supports the `ssh` and `authorizedKeys` (`authorized_keys` in Wrangler) fields. Refer to [SSH](https://developers.cloudflare.com/containers/guides/ssh/).
 
 ## Related resources
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workflows/examples/backup-d1/
 title: Export and save D1 database \u00b7 Cloudflare Workflows docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:25.017855+00:00
+fetched_at: 2026-12-09T14:29:43.832479+00:00
 ---
 
 # Export and save D1 database · Cloudflare Workflows docs
@@ -20,9 +20,9 @@ fetched_at: 2026-10-13T08:48:25.017855+00:00
 
 Export a D1 database into R2 storage with Workflows
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-In this example, we implement a Workflow that runs on a schedule using the `schedules` field on the Workflow binding. That Workflow initiates a backup for a D1 database using the REST API, and then stores the SQL dump in an [R2](https://developers.cloudflare.com/r2) bucket.
+In this example, we implement a Workflow that runs on a schedule using `schedules` on the Workflow configuration. That Workflow initiates a backup for a D1 database using the REST API, and then stores the SQL dump in an [R2](https://developers.cloudflare.com/r2/) bucket.
 
 When the Workflow is triggered, it fetches the REST API to initiate an export job for a specific database. Then it fetches the same endpoint to check if the backup job is ready and the SQL dump is available to download.
 
@@ -114,7 +114,24 @@ This example provides simplified steps for backing up a [D1](https://developers.
     	},
     };
 
-Here is a minimal package.json:
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Here is a minimal `package.json`. `cf dev`, `cf build`, and `cf deploy` use a Cloudflare build tool that is installed in your project. This example uses Wrangler. For more information, refer to [How `cf` runs your project](https://developers.cloudflare.com/cf/projects/#how-cf-runs-your-project).
+    
+    
+    {
+    	"type": "module",
+    	"devDependencies": {
+    		"cf": "latest",
+    		"wrangler": "latest"
+    	}
+    }
+
+Wrangler
+
+Here is a minimal `package.json`:
     
     
     {
@@ -125,7 +142,43 @@ Here is a minimal package.json:
 
 Create `D1_REST_API_TOKEN` as a [secret](https://developers.cloudflare.com/workers/configuration/secrets/) with permission to export the target D1 database.
 
-Here is a [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/):
+Here is the configuration file:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig, exports } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    worker: {
+    	name: "backup-d1",
+    	entrypoint,
+    	// Set this to today's date
+    	compatibilityDate: "2026-12-09",
+    	compatibilityFlags: ["nodejs_compat"],
+    	exports: {
+    		backupWorkflow: exports.workflow({
+    			name: "backup-workflow",
+    			schedules: ["0 0 * * *"],
+    		}),
+    	},
+    	env: {
+    		ACCOUNT_ID: bindings.text("account-id"),
+    		DATABASE_ID: bindings.text("database-id"),
+    		D1_REST_API_TOKEN: bindings.secret(),
+    		BACKUP_BUCKET: bindings.r2({
+    			name: "d1-backups",
+    		}),
+    	},
+    },
+    });
+
+Wrangler
     
     
     {
@@ -134,7 +187,7 @@ Here is a [Wrangler configuration file](https://developers.cloudflare.com/worker
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-10-13",
+    	"compatibility_date": "2026-12-09",
     	"compatibility_flags": [
     		"nodejs_compat"
     	],
@@ -164,7 +217,7 @@ Here is a [Wrangler configuration file](https://developers.cloudflare.com/worker
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-10-13"
+    compatibility_date = "2026-12-09"
     compatibility_flags = [ "nodejs_compat" ]
     
     [vars]
@@ -181,11 +234,17 @@ Here is a [Wrangler configuration file](https://developers.cloudflare.com/worker
     binding = "BACKUP_BUCKET"
     bucket_name = "d1-backups"
 
-Each scheduled run creates a new Workflow instance automatically.
-
 Scheduled instances include the matching cron expression and scheduled trigger time on `event.schedule`.
 
-Use the latest Wrangler release when configuring Workflow schedules. If your local Wrangler schema does not recognize `schedules` yet, update Wrangler before deploying.
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Each scheduled run creates a new Workflow instance automatically once deployed with `cf deploy`.
+
+Wrangler
+
+Each scheduled run creates a new Workflow instance automatically. Use the latest Wrangler release when configuring Workflow schedules. If your local Wrangler schema does not recognize `schedules` yet, update Wrangler before deploying.
 
 [PreviousVideos](https://developers.cloudflare.com/workflows/videos/)[NextHuman-in-the-Loop Image Tagging with waitForEvent](https://developers.cloudflare.com/workflows/examples/wait-for-event/)
 

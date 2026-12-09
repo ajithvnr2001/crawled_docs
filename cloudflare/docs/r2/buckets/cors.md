@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/r2/buckets/cors/
 title: Configure CORS \u00b7 Cloudflare R2 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:04.255740+00:00
+fetched_at: 2026-12-09T14:29:20.085164+00:00
 ---
 
 # Configure CORS · Cloudflare R2 docs
@@ -139,7 +139,7 @@ The following content appears twice: first for the Cloudflare CLI (`cf`), then f
 
 Cloudflare CLI
          
-         cf r2 buckets cors replace <BUCKET_NAME> --body @cors.json
+         cf r2 buckets cors replace <BUCKET_NAME> --body "$(cat cors.json)"
 
 Wrangler
 

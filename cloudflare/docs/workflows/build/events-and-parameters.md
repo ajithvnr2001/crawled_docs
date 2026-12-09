@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workflows/build/events-and-parameters/
 title: Events and parameters \u00b7 Cloudflare Workflows docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:18:14.301277+00:00
+fetched_at: 2026-12-09T14:29:17.730566+00:00
 ---
 
 # Events and parameters · Cloudflare Workflows docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:18:14.301277+00:00
 
 # Events and parameters
 
-Last updated Jun 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/workflows/build/events-and-parameters/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPass data to a Workflow Wait for events Send events to running workflowsTypeScript and type parameters
 
@@ -30,8 +30,8 @@ Events are a powerful part of a Workflow, as you often want a Workflow to act on
 
 You can pass parameters to a Workflow in three ways:
 
-  * As an optional argument to the `create` method on a [Workflow binding](https://developers.cloudflare.com/workers/wrangler/commands/general/#trigger) when triggering a Workflow from a Worker.
-  * Via the `--params` flag when using the `wrangler` CLI to trigger a Workflow.
+  * As an optional argument to the `create` method on a [Workflow binding](https://developers.cloudflare.com/workflows/build/workers-api/#create) or [`ctx.exports`](https://developers.cloudflare.com/workflows/build/workers-api/#call-a-workflow-through-ctxexports) when triggering a Workflow from a Worker.
+  * Via the command-line interface (`wrangler` or `cf`) when triggering a Workflow.
   * Via the `step.waitForEvent` API, which allows a Workflow instance to wait for an event (and optional data) to be received _while it is running_. Workflow instances can be sent events from external services over HTTP or via the Workers API for Workflows.
 
 
@@ -82,10 +82,31 @@ Store state durably by returning it from your `step.do` callbacks.
     	},
     };
 
-To pass parameters via the `wrangler` command-line interface, pass a JSON string as the second parameter to the `workflows trigger` sub-command:
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+To pass an object to a Workflow using the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/), set `params` in the JSON request body:
     
     
-    npx wrangler@latest workflows trigger workflows-starter '{"some":"data"}'
+    cf workflows instances create workflows-starter --body '{"params":{"some":"data"}}'
+
+Use `--params` to pass a string. The CLI passes any leading `@` in the string through literally.
+
+Wrangler
+
+To pass parameters via the `wrangler` command-line interface, pass a JSON string as the second parameter to the `workflows trigger` subcommand:
+
+npmyarnpnpm
+    
+    
+    npx wrangler workflows trigger workflows-starter '{"some":"data"}'
+    
+    
+    yarn wrangler workflows trigger workflows-starter '{"some":"data"}'
+    
+    
+    pnpm wrangler workflows trigger workflows-starter '{"some":"data"}'
     
     
     🚀 Workflow instance "57c7913b-8e1d-4a78-a0dd-dce5a0b7aa30" has been queued successfully
@@ -264,7 +285,7 @@ By default, the `WorkflowEvent` passed to the `run` method of your Workflow defi
     	schedule?: WorkflowCronSchedule;
     };
 
-When a Workflow instance is created by a cron schedule configured on a Workflow binding, `event.schedule` includes the cron expression that created the instance and the scheduled trigger time:
+When a Workflow instance is created by a cron schedule configured on a Workflow, `event.schedule` includes the cron expression that created the instance and the scheduled trigger time:
     
     
     export class MyWorkflow extends WorkflowEntrypoint<Env> {
@@ -322,7 +343,7 @@ You can also provide a type parameter to the `Workflows` type when creating (tri
 
 
 
-[PreviousStep context](https://developers.cloudflare.com/workflows/build/step-context/)[NextSubscribe to instance events](https://developers.cloudflare.com/workflows/build/subscribe-to-instance-events/)
+[PreviousStep context](https://developers.cloudflare.com/workflows/build/step-context/)[NextConcurrency limits](https://developers.cloudflare.com/workflows/build/concurrency-limits/)
 
 Was this helpful?
 

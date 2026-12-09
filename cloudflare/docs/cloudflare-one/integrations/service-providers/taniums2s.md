@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/service-providers/taniums2s/
 title: Tanium - Posture checks \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:14.631417+00:00
+fetched_at: 2026-12-09T14:29:24.025580+00:00
 ---
 
 # Tanium - Posture checks · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # Tanium
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesSet up Tanium as a service provider 1\. Get Tanium settings 2\. Add Tanium as a service provider 3\. Configure the posture checkDevice posture attributes
 
@@ -88,7 +88,7 @@ Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-sta
          cf zero-trust devices posture integrations create \
            --name "Tanium" \
            --type tanium_s2s \
-           --integration-config-client-secret @client-secret.txt \
+           --integration-config-client-secret="$(cat client-secret.txt)" \
            --integration-config-api-url "<REST_API_URL>" \
            --interval 1h
          rm client-secret.txt

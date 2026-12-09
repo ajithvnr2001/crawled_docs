@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/wrangler/configuration/
 title: Configuration - Wrangler \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T11:11:07.430131+00:00
+fetched_at: 2026-12-09T14:29:14.085923+00:00
 ---
 
 # Configuration - Wrangler · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-07T11:11:07.430131+00:00
 
 # Configuration
 
-Last updated Dec 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSample Wrangler configurationEnvironmentsAutomatic provisioningTop-level only keysInheritable keysNon-inheritable keysTypes of routes Custom Domains Routes workers.devTriggersObservability IssuesCustom buildsLimitsBindings Browser Run D1 databases Dispatch namespace bindings (Workers for Platforms) Durable Objects Email bindings Environment variables Flagship Hyperdrive Images KV namespaces AI Search namespaces AI Search instances Queues R2 buckets Vectorize indexes Service bindings Static assets Analytics Engine Datasets Analytics SQL mTLS Certificates Workers AI WorkflowsAssetsContainers default scheduling policy durable_object scheduling policy Custom instance types SSH Authorized keysBundling Importing modules within a Worker Find additional modules Unbundled Workers Python WorkersLocal development settingsSecrets secrets configuration property Local developmentModule Aliasing Bundling issues Example: Aliasing dependencies from NPM Example: Aliasing Node.js APIsSource mapsWorkers SitesProxy supportSource of truthGenerated Wrangler configuration Custom build tool example
 
@@ -48,7 +48,7 @@ It is best practice to treat Wrangler's configuration file as the source of trut
     	"main": "src/index.js",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-12-07",
+    	"compatibility_date": "2026-12-09",
     	"workers_dev": false,
     	"route": {
     		"pattern": "example.org/*",
@@ -83,7 +83,7 @@ It is best practice to treat Wrangler's configuration file as the source of trut
     main = "src/index.js"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-12-07"
+    compatibility_date = "2026-12-09"
     workers_dev = false
     
     [route]
@@ -1956,15 +1956,15 @@ Configuration for SSH access to a Container instance through Wrangler. SSH confi
 The following options are available:
 
   * `enabled` `boolean` optional
-    * Whether SSH through Wrangler is enabled. Defaults to `true`. Set to `false` to disable SSH access.
+    * Whether `wrangler containers ssh` can connect. Defaults to `true`. Set to `false` to turn off shell and SSH access.
   * `port` `number` optional
-    * The port for the SSH service to run on. Defaults to `22`.
+    * The port for the SSH service to run on. Defaults to `22`. Only [OpenSSH connections](https://developers.cloudflare.com/containers/guides/ssh/#connect-with-openssh) use it.
 
 
 
 ### Authorized keys
 
-An authorized key is a public key that can be used to SSH into a Container.
+An authorized key is a public key that can be used to [connect to a Container with OpenSSH](https://developers.cloudflare.com/containers/guides/ssh/#connect-with-openssh). A shell opened with `wrangler containers ssh` does not need one.
 
 The following are properties of a key:
 

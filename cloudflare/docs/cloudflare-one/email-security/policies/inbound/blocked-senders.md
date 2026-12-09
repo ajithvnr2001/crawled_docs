@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/email-security/policies/inbound/blocked-senders/
 title: Blocked senders \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:12.354920+00:00
+fetched_at: 2026-12-09T14:29:30.363329+00:00
 ---
 
 # Blocked senders · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-08T12:58:12.354920+00:00
 
 # Blocked senders
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow blocked senders workConfigure blocked senders CSV uploadsExport blocked sendersEdit a blocked senderDelete a blocked sender
 
@@ -83,7 +83,7 @@ To add many blocked senders at once, as you would with a CSV upload, use [`cf em
     
     
     cf email-security block-senders bulk-apply \
-      --posts @blocked-senders.json \
+      --posts "$(cat blocked-senders.json)" \
       --patches '[]' \
       --puts '[]' \
       --deletes '[]'

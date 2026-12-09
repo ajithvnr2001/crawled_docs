@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workflows/examples/wait-for-event/
 title: Human-in-the-Loop Image Tagging with waitForEvent \u00b7 Cloudflare Workflows docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:24.836451+00:00
+fetched_at: 2026-12-09T14:29:43.768514+00:00
 ---
 
 # Human-in-the-Loop Image Tagging with waitForEvent · Cloudflare Workflows docs
@@ -20,9 +20,9 @@ fetched_at: 2026-10-13T08:48:24.836451+00:00
 
 Implement a Cloudflare Workflow that processes user-uploaded images, awaits human approval, and performs AI-based image tagging upon approval.
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewOverview of the WorkflowFrontend IntegrationWorkflow index.tsWorkflow wrangler.jsonc
+OverviewOverview of the WorkflowFrontend IntegrationWorkflow index.tsWorkflow configuration
 
 This example demonstrates how to use the `waitForEvent()` API in Cloudflare Workflows to introduce a human-in-the-loop step. The Workflow is triggered by an image upload, during which metadata is stored in a D1 database. The Workflow then waits for user approval, and upon approval, it uses Workers AI to generate image tags, which are stored in the database. An accompanying Next.js frontend application facilitates the image upload and approval process.
 
@@ -144,9 +144,53 @@ For the complete implementation of the `index.ts` file, please refer to the [Git
     	}
     }
 
-## Workflow wrangler.jsonc
+## Workflow configuration
 
-The Workflow configuration is defined in the `wrangler.jsonc` file. This file includes bindings for the R2 bucket, D1 database, Workers AI, and the Workflow itself. Ensure that all necessary bindings and environment variables are correctly set up to match your Cloudflare account and services.
+The Workflow configuration is defined in `wrangler.jsonc` (or `cloudflare.config.ts` if you use `cf`). This file includes the Workflow definition and bindings for the R2 bucket, D1 database, and Workers AI. Ensure that all necessary bindings and environment variables are correctly set up to match your Cloudflare account and services.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig, exports } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "workflows-waitforevent",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-09",
+      	observability: {
+      		enabled: true,
+      		headSamplingRate: 1,
+      	},
+      	exports: {
+      		MyWorkflow: exports.workflow({
+      			name: "workflows-starter",
+      		}),
+      	},
+      	env: {
+      		MY_WORKFLOW: bindings.workflow({
+      			name: "workflows-starter",
+      			worker: "workflows-waitforevent",
+      			exportName: "MyWorkflow",
+      		}),
+      		AI: bindings.ai(),
+      		workflow_demo_bucket: bindings.r2({
+      			name: "workflow-demo",
+      		}),
+      		DB: bindings.d1({
+      			name: "workflows-demo-d1",
+      		}),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
@@ -155,7 +199,7 @@ The Workflow configuration is defined in the `wrangler.jsonc` file. This file in
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-10-13",
+    	"compatibility_date": "2026-12-09",
     	"observability": {
     		"enabled": true,
     		"head_sampling_rate": 1,
@@ -191,7 +235,7 @@ The Workflow configuration is defined in the `wrangler.jsonc` file. This file in
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-10-13"
+    compatibility_date = "2026-12-09"
     
     [observability]
     enabled = true

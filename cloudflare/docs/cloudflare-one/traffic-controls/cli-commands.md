@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/
 title: Gateway CLI commands \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:26.333365+00:00
+fetched_at: 2026-12-09T14:29:22.880630+00:00
 ---
 
 # Gateway CLI commands · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-08T12:58:26.333365+00:00
 
 # Gateway CLI commands
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overviewzero-trust gateway ruleszero-trust gateway listszero-trust gateway locationszero-trust gateway dns-destination-ipszero-trust gateway proxy-endpointszero-trust gateway pacfileszero-trust gateway certificateszero-trust gateway configurationszero-trust gateway loggingzero-trust gateway categorieszero-trust gateway app-typesZero Trust account
 
@@ -30,7 +30,7 @@ Note
 
   * `rules create` creates policies with `--enabled false` by default. Unlike the dashboard, which turns on new policies, you must pass `--enabled true` for the policy to take effect.
   * `rules update` replaces the whole policy. Pass the policy's current `--name`, `--action`, `--filters`, `--traffic`, `--identity`, `--device-posture`, `--enabled`, and rule settings along with your changes. Rule settings that you omit are removed.
-  * Rule settings such as block page, [isolation](https://developers.cloudflare.com/cloudflare-one/remote-browser-isolation/isolation-policies/#policy-settings), egress, and resolver options are individual `--rule-settings-*` flags. To pass settings that do not have a flag, use `--body` with the full request body as JSON, for example `--body @policy.json`.
+  * Rule settings such as block page, [isolation](https://developers.cloudflare.com/cloudflare-one/remote-browser-isolation/isolation-policies/#policy-settings), egress, and resolver options are individual `--rule-settings-*` flags. To pass settings that do not have a flag, pass the full request body as JSON to `--body`. If it is stored in `policy.json`, use `--body "$(cat policy.json)"`.
   * `lists update` replaces all list items when you pass `--items`. To add or remove individual items, use `lists edit` with `--append` and `--remove`.
   * `proxy-endpoints create` only exposes `--kind` as a flag. Pass the endpoint name and source IPs with `--body`.
   * `configurations update` and `logging update` replace the whole configuration. To change individual settings, use `configurations edit`, which replaces only the settings groups that you pass, such as `block_page` or `browser_isolation`. Pass every value in a group that you want to keep, and run `configurations get` or `logging get` first to review the current values.
@@ -756,7 +756,7 @@ Raw JSON request body (bypasses individual flags)
 
 ## `zero-trust gateway lists`
 
-Create and manage [lists](https://developers.cloudflare.com/cloudflare-one/reusable-components/lists/) of domains, URLs, IP addresses, emails, serial numbers, and other values that you can reference in policies as `$<LIST_ID>`. Pass list items as a JSON array, for example `--items '[{"value": "example.com"}]'` or `--items @items.json`.
+Create and manage [lists](https://developers.cloudflare.com/cloudflare-one/reusable-components/lists/) of domains, URLs, IP addresses, emails, serial numbers, and other values that you can reference in policies as `$<LIST_ID>`. Pass list items as a JSON array, for example `--items '[{"value": "example.com"}]'` or `--items "$(cat items.json)"`.
 
 ### `zero-trust gateway lists create`
 

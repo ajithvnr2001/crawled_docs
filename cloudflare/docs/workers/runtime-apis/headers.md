@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/runtime-apis/headers/
 title: Headers \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T09:55:21.146282+00:00
+fetched_at: 2026-12-09T14:29:36.952884+00:00
 ---
 
 # Headers · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-18T09:55:21.146282+00:00
 
 # Headers
 
-Last updated Nov 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBackgroundDifferences getAll() method Set-Cookie handling USVString return typeCloudflare headersRelated resources
 
@@ -78,6 +78,8 @@ In Cloudflare Workers, the `Headers.get` method returns a [`USVString` ↗︎](h
 Cloudflare sets a number of its own custom headers on incoming requests and outgoing responses. While some may be used for its own tracking and bookkeeping, many of these can be useful to your own applications – or Workers – too.
 
 For a list of documented Cloudflare request headers, refer to [Cloudflare HTTP headers](https://developers.cloudflare.com/fundamentals/reference/http-headers/).
+
+Visitor IP headers depend on the destination of a `fetch()` subrequest. Refer to [CF-Connecting-IP in Worker subrequests](https://developers.cloudflare.com/fundamentals/reference/http-headers/#cf-connecting-ip-in-worker-subrequests) for same-zone, cross-zone, and external destination behavior, and the [trust requirements](https://developers.cloudflare.com/fundamentals/reference/http-headers/#trust-visitor-ip-headers) for using these headers in security decisions.
 
 ## Related resources
 

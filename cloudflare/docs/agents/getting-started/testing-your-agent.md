@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/getting-started/testing-your-agent/
 title: Testing your Agents \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-30T08:19:23.412358+00:00
+fetched_at: 2026-12-09T14:29:14.811155+00:00
 ---
 
 # Testing your Agents · Cloudflare Agents docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-30T08:19:23.412358+00:00
 
 # Testing your Agents
 
-Last updated Oct 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWriting and running tests Setup Write a test Run testsRunning Agents locally
 
@@ -36,6 +36,8 @@ Before you write your first test, install the necessary packages:
     
     
     npm install vitest@^4.1.0 @cloudflare/vitest-plugin --save-dev
+
+Use `@cloudflare/vitest-plugin` 1.9.1 or later. Older local runtimes store less (about 2.2 MB per row in most releases, 4 MiB in a few) and fail larger writes with `SQLITE_TOOBIG`, while Agents write rows up to 8 MB.
 
 Ensure that your `vitest.config.js` has the `cloudflareTest` plugin configured:
     

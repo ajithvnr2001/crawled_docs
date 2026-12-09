@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/resolver-policies/
 title: Resolver policies \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:07.109563+00:00
+fetched_at: 2026-12-09T14:29:33.859241+00:00
 ---
 
 # Resolver policies · Cloudflare One docs
@@ -18,9 +18,9 @@ fetched_at: 2026-12-08T12:58:07.109563+00:00
 
 # Resolver policies
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewUse cases Internal DNS Local Domain FallbackResolver connections Cloudflare Tunnel Cloudflare WAN Available DNS endpointsCreate a resolver policySend DNS queries sourced from dedicated egress IPs  Prerequisites Enable dedicated egress on a resolver policy Cloudflare CLI (cf) configuration API configurationSelectors Content Categories DNS Resolver IP DoH Subdomain Domain Host Location Query Record Type Security Categories Source Continent Source Country Source IP UsersComparison operatorsValue Regular expressionsLogical operators
+OverviewUse cases Internal DNS Local Domain FallbackResolver connections Cloudflare Tunnel Cloudflare WAN Available DNS endpointsCreate a resolver policySend DNS queries sourced from dedicated egress IPs  Prerequisites Enable dedicated egress on a resolver policy Cloudflare CLI (cf) configuration API configurationSelectors Content Categories Device attributes DNS Resolver IP DoH Subdomain Domain Host Location Query Record Type Security Categories Source Continent Source Country Source IP UsersComparison operatorsValue Regular expressionsLogical operators
 
 Note
 
@@ -148,7 +148,7 @@ Make sure your destination is not subject to [Local Domain Fallback](https://dev
       --rule-settings-dns-resolvers-ipv4 '[{"ip": "192.0.2.24", "port": 53, "route_through_private_network": true, "vnet_id": "<VIRTUAL_NETWORK_ID>"}]'
 
   * `--filters dns_resolver` and `--action resolve`: Creates a resolver policy.
-  * `--rule-settings-dns-resolvers-ipv4` and `--rule-settings-dns-resolvers-ipv6`: The custom DNS resolvers, as a JSON array or `@path/to/file.json`. For each resolver, set `ip`, an optional `port`, `route_through_private_network` (`true` to route queries privately, `false` to route them publicly), and, for private resolvers, the `vnet_id` of the [virtual network](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/private-net/cloudflared/tunnel-virtual-networks/).
+  * `--rule-settings-dns-resolvers-ipv4` and `--rule-settings-dns-resolvers-ipv6`: The custom DNS resolvers, as a JSON array. For each resolver, set `ip`, an optional `port`, `route_through_private_network` (`true` to route queries privately, `false` to route them publicly), and, for private resolvers, the `vnet_id` of the [virtual network](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/private-net/cloudflared/tunnel-virtual-networks/).
   * `--enabled true`: Turns on the policy. `cf` creates policies turned off unless you pass this flag.
 
 
@@ -270,14 +270,39 @@ The `egress` object uses the same schema as [egress policies](https://developers
 
 ## Selectors
 
+Use the [shared selector names](https://developers.cloudflare.com/cloudflare-one/traffic-controls/expression-syntax/#selector-names) when creating or updating expressions. Existing expressions using legacy names remain supported.
+
 ### Content Categories
 
 Use this selector to filter domains belonging to specific [content categories](https://developers.cloudflare.com/cloudflare-one/traffic-controls/domain-categories/#content-categories).
 
 UI name | API example | Evaluation phase  
 ---|---|---  
-Content Categories | `any(dns.content_category[*] in {1})` | Before DNS resolution  
+Content Categories | `any(content_categories[*] in {1})` | Before DNS resolution  
   
+### Device attributes
+
+Use device attributes to target devices directly, without creating a posture check. These selectors match information about enrolled Cloudflare One Clients, including administrator-assigned tags.
+
+The **Device attributes** group includes the following selectors:
+
+UI name | API example  
+---|---  
+Device OS | `device.os.type == "windows"`  
+Device Name | `device.name == "kiosk-01"`  
+Device Serial Number | `device.serial_number in {"ABC123" "DEF456"}`  
+Device ID | `device.id == "6d48997c-a1ec-4b16-b42e-d43ab4d071d1"`  
+Device Manufacturer | `device.manufacturer == "Acme"`  
+Device Model | `device.model == "Model One"`  
+Device Client Version | `device.client_version >= "2026.1.0"`  
+Device Tag | `device.tags["device-type"] == "kiosk"`  
+  
+You can [tag devices](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/#tag-devices) with key-value pairs and use **Device Tag** to apply policies to those groups.
+
+To match an OS version, select one **Device OS** and select **Add version**. For supported operators, OS-specific version fields, and matching behavior, refer to [Device attributes](https://developers.cloudflare.com/cloudflare-one/traffic-controls/device-attributes/).
+
+When using the API or Terraform, put device attribute expressions in `identity`.
+
 ### DNS Resolver IP
 
 Use this selector to apply policies to DNS queries that arrived to your Gateway Resolver IP address aligned with a registered DNS location. For most Gateway customers, this is an IPv4 anycast address and policies created using this IPv4 address will apply to all DNS locations. However, each DNS location has a dedicated IPv6 address and some Gateway customers have been supplied with a dedicated IPv4 address — these both can be used to apply policies to specific registered DNS locations.
@@ -300,7 +325,7 @@ Use this selector to match against a domain and all subdomains. For example, you
 
 UI name | API example | Evaluation phase  
 ---|---|---  
-Domain | `any(dns.domains[*] == "example.com")` | Before DNS resolution  
+Domain | `any(domains[*] == "example.com")` | Before DNS resolution  
   
 Gateway policies do not support domains with non-Latin characters directly. To use a domain with non-Latin characters, add it to a [list](https://developers.cloudflare.com/cloudflare-one/reusable-components/lists/).
 
@@ -310,7 +335,7 @@ Use this selector to match against only the hostname specified. For example, you
 
 UI name | API example | Evaluation phase  
 ---|---|---  
-Host | `dns.fqdn == "example.com"` | Before DNS resolution  
+Host | `host == "example.com"` | Before DNS resolution  
   
 Gateway policies do not support hostnames with non-Latin characters directly. To use a hostname with non-Latin characters, add it to a [list](https://developers.cloudflare.com/cloudflare-one/reusable-components/lists/).
 
@@ -340,7 +365,7 @@ Use this selector to match domains (and optionally, [IP addresses](https://devel
 
 UI name | API example | Evaluation phase  
 ---|---|---  
-Security Categories | `any(dns.security_category[*] in {1})` | Before DNS resolution  
+Security Categories | `any(security_categories[*] in {1})` | Before DNS resolution  
   
 ### Source Continent
 
@@ -360,7 +385,7 @@ South America | `SA`
   
 UI name | API example | Evaluation phase  
 ---|---|---  
-Source Continent IP Geolocation | `dns.src.geo.continent == "North America"` | Before DNS resolution  
+Source Continent IP Geolocation | `ip.src.continent == "North America"` | Before DNS resolution  
   
 ### Source Country
 
@@ -370,7 +395,7 @@ Geolocation is determined from the device's public IP address (typically assigne
 
 UI name | API example | Evaluation phase  
 ---|---|---  
-Source Country IP Geolocation | `dns.src.geo.country == "RU"` | Before DNS resolution  
+Source Country IP Geolocation | `ip.src.country == "RU"` | Before DNS resolution  
   
 ### Source IP
 

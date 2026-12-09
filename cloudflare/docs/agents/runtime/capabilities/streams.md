@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/runtime/capabilities/streams/
 title: Streams \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-30T08:19:17.150897+00:00
+fetched_at: 2026-12-09T14:29:14.256261+00:00
 ---
 
 # Streams · Cloudflare Agents docs
@@ -22,9 +22,9 @@ fetched_at: 2026-10-30T08:19:17.150897+00:00
 
 # Streams
 
-Last updated Oct 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewInstall the capabilityWrite chunks Resume a producerRead chunksServe over SSEFind and delete streams Delete a stream when its content movesStorageOn the Agent class
+OverviewInstall the capability More than one StreamsWrite chunks Resume a producerRead chunksServe over SSEFind and delete streams Delete a stream when its content movesStorageOn the Agent class
 
 Experimental
 
@@ -125,6 +125,40 @@ src/index.tsts
     		}
     	}
     }
+
+### More than one Streams
+
+Give a second `Streams` a `name` to keep its streams apart from the first:
+
+src/index.jsjs
+    
+    
+    import { DurableObject } from "cloudflare:workers";
+    import { Lifecycle } from "agents/lifecycle";
+    import { Streams } from "agents/streams";
+    
+    export class ReportAgent extends DurableObject {
+    	streams = new Streams();
+    	audit = new Streams({ name: "audit" });
+    	lifecycle = Lifecycle.install(this).use(this.streams).use(this.audit);
+    }
+
+src/index.tsts
+    
+    
+    import { DurableObject } from "cloudflare:workers";
+    import { Lifecycle } from "agents/lifecycle";
+    import { Streams } from "agents/streams";
+    
+    export class ReportAgent extends DurableObject<Env> {
+    	readonly streams = new Streams();
+    	readonly audit = new Streams({ name: "audit" });
+    	readonly lifecycle = Lifecycle.install(this)
+    		.use(this.streams)
+    		.use(this.audit);
+    }
+
+Each instance has its own streams, stream IDs, and tags. `open()`, `read()`, `status()`, `list()`, and `delete()` see only their own. A name must start with a lowercase letter followed by up to 31 lowercase letters, digits, or hyphens. Two instances with the same name in one object throw at install. The unnamed `Streams` keeps its tables. The `name` option is experimental.
 
 ## Write chunks
 

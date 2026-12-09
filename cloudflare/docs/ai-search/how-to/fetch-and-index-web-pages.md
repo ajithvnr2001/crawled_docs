@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-search/how-to/fetch-and-index-web-pages/
 title: Fetch and index single web pages \u00b7 Cloudflare AI Search docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:59.983340+00:00
+fetched_at: 2026-12-09T14:29:47.054689+00:00
 ---
 
 # Fetch and index single web pages · Cloudflare AI Search docs
@@ -91,7 +91,7 @@ Go to your application directory:
 
 ## 2\. Configure bindings
 
-Add both bindings to your Worker configuration file ([`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/) or your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/)): a [browser binding](https://developers.cloudflare.com/browser-run/reference/wrangler/#bindings) for Browser Run and an [AI Search namespace binding](https://developers.cloudflare.com/ai-search/api/items/workers-binding/) for uploads. The `/content` endpoint runs through the browser binding, so you do not need to install Puppeteer or any other package.
+Add both bindings to your Worker configuration file ([`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/) or your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/)): a [browser binding](https://developers.cloudflare.com/browser-run/reference/configuration/#bindings) for Browser Run and an [AI Search namespace binding](https://developers.cloudflare.com/ai-search/api/items/workers-binding/) for uploads. The `/content` endpoint runs through the browser binding, so you do not need to install Puppeteer or any other package.
 
 The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
 
@@ -108,7 +108,7 @@ cloudflare.config.tsts
       	name: "fetch-and-index",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-08",
+      	compatibilityDate: "2026-12-09",
       	env: {
       		BROWSER: bindings.browser({ dev: { remote: true } }),
       		AI_SEARCH: bindings.aiSearchNamespace({
@@ -128,7 +128,7 @@ Wrangler
       "main": "src/index.ts",
       "upload_source_maps": true,
       // Set this to today's date
-      "compatibility_date": "2026-12-08",
+      "compatibility_date": "2026-12-09",
       "browser": {
         "binding": "BROWSER",
         "remote": true
@@ -147,7 +147,7 @@ Wrangler
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-12-08"
+    compatibility_date = "2026-12-09"
     
     [browser]
     binding = "BROWSER"

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/runtime/routing/
 title: Routing \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-30T08:19:17.976797+00:00
+fetched_at: 2026-12-09T14:29:43.021442+00:00
 ---
 
 # Routing · Cloudflare Agents docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-30T08:19:17.976797+00:00
 
 # Routing
 
-Last updated Oct 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewRoute requests from a WorkerURL shapeSeveral agent classesName your agentsHandle sub-pathsNext steps
 
@@ -205,7 +205,7 @@ One per resource | A room or document ID | `/agents/chat-room/general`
 One per task | A generated ID | `/agents/report/report-2026-10-29`  
 A singleton | A fixed name | `/agents/app-config/default`  
   
-Use a name that clients cannot guess when the object holds private data, and check who is calling before you route. For more information, refer to [Authentication](https://developers.cloudflare.com/agents/runtime/routing/authentication/).
+Use a name that clients cannot guess when the object holds private data, and check who is calling before the request reaches the object. For more information, refer to [Authentication](https://developers.cloudflare.com/agents/runtime/routing/authentication/).
 
 The Lifecycle requires named objects. Startup fails for an object created with `newUniqueId()` or `idFromString()`, or with a name longer than 1,024 bytes.
 

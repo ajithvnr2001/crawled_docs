@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cf/agents/
 title: Use cf with coding agents \u00b7 Cloudflare CLI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:48.875045+00:00
+fetched_at: 2026-12-09T14:29:17.861755+00:00
 ---
 
 # Use cf with coding agents · Cloudflare CLI docs
@@ -27,15 +27,13 @@ Coding agents can use `cf` to work with your Cloudflare account. Commands return
 
   1. Install `cf` globally so every agent session can run it:
 
-npmyarnpnpmbun
+npmyarnpnpm
          
          npm install --global cf
          
          yarn global add cf
          
          pnpm add --global cf
-         
-         bun add --global cf
 
 Inside a project that installs `cf` as a dependency, the global command runs the project's copy.
 

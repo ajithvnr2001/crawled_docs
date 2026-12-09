@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/agent-class/durable-execution/
 title: Durable execution with fibers \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-28T08:03:49.084722+00:00
+fetched_at: 2026-12-09T14:29:15.537638+00:00
 ---
 
 # Durable execution with fibers · Cloudflare Agents docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-28T08:03:49.084722+00:00
 
 # Durable execution with fibers
 
-Last updated Oct 27, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewQuick startWhy fibers existkeepAlive How it works Configurable interval When to use keepAlive vs runFiberrunFiber Lifecycle Inline vs fire-and-forgetstartFiberCheckpoints with stash this.stash vs ctx.stashRecovery Chat recoveryConcurrent fibersTesting locallyAPI reference runFiber(name, fn) startFiber(name, fn, options) inspectFiber(fiberId) / inspectFiberByKey(idempotencyKey) listFibers(options) cancelFiber(fiberId, reason) / cancelFiberByKey(idempotencyKey, reason) resolveFiber(fiberId, result) deleteFibers(options) stash(data) / ctx.stash(data) onFiberRecovered(ctx) keepAlive() keepAliveWhile(fn)Related
 
@@ -119,7 +119,7 @@ Default: 30 seconds. The inactivity timeout is ~70–140 seconds, so 30 seconds 
 
 `keepAlive` prevents eviction but does nothing about recovery. If the agent _is_ evicted despite the heartbeat (code update, alarm timeout, resource limit), any in-progress work is lost.
 
-`runFiber` calls `keepAlive` internally _and_ persists the work in SQLite so it can be recovered. Use `keepAlive` alone when the work is cheap to redo or does not need checkpointing. Use `runFiber` when the work is expensive and you need to resume from where you left off.
+`runFiber` keeps the agent alive the same way (its own recovery alarm fires every `keepAliveIntervalMs` while the fiber runs) _and_ persists the work in SQLite so it can be recovered. Use `keepAlive` alone when the work is cheap to redo or does not need checkpointing. Use `runFiber` when the work is expensive and you need to resume from where you left off.
 
 Scenario | Use  
 ---|---  
@@ -187,13 +187,13 @@ Durable execution with checkpointing and recovery.
     
     runFiber("work", fn)
       ├─ Persist recovery metadata
-      ├─ keepAlive() — heartbeat starts
+      ├─ Arm the recovery alarm — it fires every keepAliveIntervalMs while fibers run
       ├─ Execute fn(ctx)
       │    ├─ ctx.stash(data) → persist snapshot
       │    ├─ ctx.stash(data) → persist snapshot
       │    └─ return result
       ├─ Delete recovery metadata
-      ├─ keepAlive dispose — heartbeat stops
+      ├─ Cancel the recovery alarm once no fiber runs and no row is left
       └─ Return result to caller
 
 #### Eviction and recovery
@@ -202,9 +202,9 @@ Durable execution with checkpointing and recovery.
     [DO evicted — all in-memory state lost]
     
       On next activation:
-      ├─ Request/connection → onStart() → check for orphaned fibers  [primary path]
+      ├─ Request/connection → startup recovery scan, before onStart()  [primary path]
       │  OR
-      ├─ Persisted alarm fires → housekeeping check                   [fallback path]
+      ├─ The persisted recovery alarm fires → recovery scan            [fallback path]
     
       Recovery:
       ├─ Load interrupted fibers from storage
@@ -212,6 +212,8 @@ Durable execution with checkpointing and recovery.
       │    ├─ Parse snapshot from JSON
       │    ├─ Call onFiberRecovered(ctx)
       │    └─ Delete recovery metadata after successful recovery
+      ├─ A row whose hook threw stays; the next scan retries it, the wait
+      │  doubling after each scan that recovered nothing (at most 5 minutes)
       └─ If onFiberRecovered calls runFiber() again → new fiber, normal execution
 
 Both recovery paths call the same hook. The alarm path is critical for background agents that have no incoming client connections — the persisted alarm wakes the agent on its own.
@@ -220,7 +222,7 @@ Both recovery paths call the same hook. The alarm path is critical for backgroun
 
 Fibers also work inside sub-agents. The fiber row and snapshots are stored in the sub-agent's own SQLite database, and `onFiberRecovered()` runs with the sub-agent as `this`.
 
-Sub-agents do not have independent alarm slots, so the top-level parent owns the physical heartbeat. When a sub-agent starts a fiber, the parent tracks enough metadata to route recovery checks back into the owning sub-agent, even if the child has no client connection or incoming RPC.
+Sub-agents do not have independent alarm slots, so the top-level parent owns the physical alarm. While a sub-agent has a fiber running or an interrupted fiber left, the parent keeps a copy of the sub-agent's recovery alarm. When it fires, the parent routes the recovery scan into that sub-agent, even with no client connection or incoming RPC.
 
 This keeps recovery local to the child while preserving the single physical alarm slot owned by the parent. A recovered continuation can use `schedule()` from inside the facet; the parent owns the physical alarm and routes the callback back to the child.
 
@@ -403,7 +405,7 @@ Key points:
 
 ## Concurrent fibers
 
-Multiple fibers can run at the same time. Each has its own row in SQLite with its own snapshot, and each calls `keepAlive()` independently (ref-counted, so the DO stays alive until all fibers complete).
+Multiple fibers can run at the same time. Each has its own row in SQLite with its own snapshot. They share one recovery alarm, which keeps the Durable Object alive until all fibers complete.
     
     
     void this.runFiber("fetch-data", async (ctx) => {
@@ -422,7 +424,7 @@ In `wrangler dev`, fiber recovery works identically to production. SQLite and al
   1. Start your agent and trigger a fiber (`runFiber`)
   2. Kill the wrangler process (Ctrl-C or SIGKILL)
   3. Restart wrangler
-  4. Recovery fires automatically — via `onStart()` if a request arrives, or via the persisted alarm if no clients connect
+  4. Recovery fires automatically: at startup (before `onStart()`) when a request arrives, or through the persisted alarm if no clients connect
 
 
 
@@ -430,7 +432,7 @@ In `wrangler dev`, fiber recovery works identically to production. SQLite and al
 
 ### runFiber(name, fn)
 
-Execute a durable fiber. The fiber is registered in SQLite before `fn` runs and deleted after it completes (or throws). `keepAlive()` is held for the duration.
+Execute a durable fiber. The fiber is registered in SQLite before `fn` runs and deleted after it completes (or throws). The recovery alarm keeps the agent alive for the duration.
 
   * **`name`** — identifier for the fiber, used in `onFiberRecovered` to distinguish fiber types. Not unique — multiple fibers can share a name.
   * **`fn`** — async function receiving a `FiberContext`. Closures work naturally (`this` and local variables are captured).

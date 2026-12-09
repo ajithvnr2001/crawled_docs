@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/get-started/
 title: Get started \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:04.829099+00:00
+fetched_at: 2026-12-09T14:29:30.734623+00:00
 ---
 
 # Get started · Cloudflare One docs
@@ -112,7 +112,7 @@ The policy permits the selected operation only when the request turns off public
          cf zero-trust cws policies create \
            --name restrict-r2-public-access \
            --filter 'application.name == "Cloudflare" and application.service == "r2" and application.operation == "r2-put-bucket-public-policy"' \
-           --rego-source @cf-r2-no-public-access.rego \
+           --rego-source="$(cat cf-r2-no-public-access.rego)" \
            --entrypoint valid
 
 Note the `id` in the output.

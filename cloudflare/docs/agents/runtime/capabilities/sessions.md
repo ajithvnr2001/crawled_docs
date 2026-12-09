@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/runtime/capabilities/sessions/
 title: Sessions \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-21T09:24:32.900067+00:00
+fetched_at: 2026-12-09T14:29:14.687684+00:00
 ---
 
 # Sessions · Cloudflare Agents docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-21T09:24:32.900067+00:00
 
 # Sessions
 
-Last updated Nov 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewChoose a session storeInstall the capabilityWrite messages Untrusted inputRead historyBranchesCompactionSearchObserve changesSeveral sessions in one objectStorageOn the Agent class
 
@@ -211,6 +211,8 @@ Method | Description
 
 Avoid `getHistory()` for an unbounded conversation, because it loads every message into memory at once.
 
+`getHistory()`, `history()` (without `newestFirst`), and `getHistoryRowStats()` start at the root, so they hold one entry per message before reading content. Past 200,000 visible messages they throw an error named `SessionPathTooLongError`, and never return a shorter history. Recognize it by `error.name`. Read newest-first, use `getRecentHistory()`, or compact the session.
+
 ## Branches
 
 A message can have more than one child. An append attaches to the latest message by default. Pass `parentId` to attach it somewhere else, or `null` to start a new root:
@@ -355,6 +357,8 @@ src/index.tsts
 
 `Sessions` stores a token estimate with each message, so checking the threshold never reads the conversation. If automatic compaction fails, it logs the error and leaves the conversation unchanged.
 
+A compaction function is handed at most the oldest 4 MiB of the visible history, counting each message as 1 KiB more than its stored size. A single oldest message larger than that is handed over alone. A long session that never compacted therefore compacts in rounds, each starting from the previous summary.
+
 You can also compact on demand:
 
 Method | Description  
@@ -363,6 +367,8 @@ Method | Description
 `addCompaction(summary, fromId, toId)` | Stores a summary you produced yourself for a range of messages  
 `getCompactions()` | Lists the stored summaries  
   
+`addCompaction()` throws when `fromId` is not `toId` or one of its ancestors, or when either is not a message of the session. Deleting messages keeps overlays applying. An overlay whose first, last, or preceding message is deleted moves to the nearest message that remains, and an overlay whose whole range is deleted is removed. Each `compact()` extends the previous summary, so the kept head stays where the first compaction left it.
+
 ## Search
 
 `search(query)` finds messages by their text:
@@ -382,6 +388,8 @@ Method | Description
     }
 
 The first `search()` call builds a full-text index of the messages already stored. After that, every write keeps the index up to date. An object that never searches never pays for an index. Only text parts are indexed.
+
+The index holds the first 1.9 MB of each message's text. A search returns hits in rank order up to `limit`, and stops early once their text passes 16 MiB.
 
 ## Observe changes
 
@@ -469,11 +477,43 @@ Handles are cached, so settings such as the compaction threshold stay in place a
 
 For user-facing chat, prefer one Durable Object per conversation. Each conversation then has its own storage, fails on its own, and hibernates on its own. Use several sessions in one object for drafts, local branches, or your own namespaces.
 
+Separately from session IDs, you can install a second `Sessions` in the same object by passing an experimental `name` option. It has its own tables, transcripts, compactions, search, and attachments:
+
+src/index.jsjs
+    
+    
+    import { DurableObject } from "cloudflare:workers";
+    import { Lifecycle } from "agents/lifecycle";
+    import { Sessions } from "agents/sessions";
+    
+    export class ConversationAgent extends DurableObject {
+    	sessions = new Sessions();
+    	drafts = new Sessions({ name: "drafts" });
+    	lifecycle = Lifecycle.install(this).use(this.sessions).use(this.drafts);
+    }
+
+src/index.tsts
+    
+    
+    import { DurableObject } from "cloudflare:workers";
+    import { Lifecycle } from "agents/lifecycle";
+    import { Sessions } from "agents/sessions";
+    
+    export class ConversationAgent extends DurableObject<Env> {
+    	readonly sessions = new Sessions();
+    	readonly drafts = new Sessions({ name: "drafts" });
+    	readonly lifecycle = Lifecycle.install(this)
+    		.use(this.sessions)
+    		.use(this.drafts);
+    }
+
+A name must start with a lowercase letter followed by up to 31 lowercase letters, digits, or hyphens. Two instances with the same name in one object throw at install. The unnamed `Sessions` keeps its tables.
+
 ## Storage
 
 `Sessions` stores its data in tables whose names start with `cf_agents_session_`. Appending a text message writes one row, on an object that has never searched. Messages too large for one row, and inline media, use extra rows.
 
-Errors come from the values you write. A message that cannot be serialized to JSON throws the `TypeError` from `JSON.stringify`. There is no error for a message that is too large.
+Errors come from the values you write. A message that cannot be serialized to JSON throws the `TypeError` from `JSON.stringify`. There is no error for a message that is too large. Reads that start at the root throw past 200,000 messages. Refer to Read history.
 
 ## On the Agent class
 

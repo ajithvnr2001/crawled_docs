@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/access-controls/policies/mfa-requirements/
 title: Enforce MFA \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T11:11:04.085901+00:00
+fetched_at: 2026-12-09T14:29:31.789542+00:00
 ---
 
 # Enforce MFA · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-07T11:11:04.085901+00:00
 
 # Enforce MFA
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewIdentity provider-based MFA Authentication methods in the JWTIndependent MFA Prerequisites Configure independent MFA for an application Configure independent MFA for a policy MFA session duration Precedence exampleInfrastructure applications Configure MFA for an infrastructure application Configure MFA for an infrastructure policy MFA session duration for SSH Precedence and conflict resolution
 
@@ -166,7 +166,7 @@ app.jsonjson
      * To inherit the organization setting, remove `mfa_config`.
   3. Update the application:
          
-         cf zero-trust access applications update <APP_ID> --body @app.json
+         cf zero-trust access applications update <APP_ID> --body "$(cat app.json)"
 
 
 

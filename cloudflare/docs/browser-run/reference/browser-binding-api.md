@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/browser-run/reference/browser-binding-api/
 title: Browser binding API \u00b7 Cloudflare Browser Run docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-21T09:24:36.919506+00:00
+fetched_at: 2026-12-09T14:29:45.336274+00:00
 ---
 
 # Browser binding API · Cloudflare Browser Run docs
@@ -18,13 +18,38 @@ fetched_at: 2026-11-21T09:24:36.919506+00:00
 
 # Browser binding API
 
-Last updated Nov 20, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSession methodsAcquire and connect to a session Session optionsDevTools methodsNext steps
 
 The Browser Run binding provides typed methods for browser session management from a [Cloudflare Worker](https://developers.cloudflare.com/workers/). Use these methods to acquire a session, connect a browser client, route browser requests through another Worker, and manage DevTools targets.
 
-Configure a [browser binding](https://developers.cloudflare.com/browser-run/reference/wrangler/#bindings) in your Wrangler configuration:
+Configure a [browser binding](https://developers.cloudflare.com/browser-run/reference/configuration/#bindings) in your Worker configuration:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+    worker: {
+    	name: "browser-binding-example",
+    	entrypoint,
+    	// Set this to today's date
+    	compatibilityDate: "2026-12-09",
+    	compatibilityFlags: ["nodejs_compat"],
+    	env: {
+    		BROWSER: bindings.browser(),
+    	},
+    },
+    });
+
+Wrangler
     
     
     {
@@ -33,7 +58,7 @@ Configure a [browser binding](https://developers.cloudflare.com/browser-run/refe
       "main": "src/index.ts",
       "upload_source_maps": true,
       // Set this to today's date
-      "compatibility_date": "2026-11-21",
+      "compatibility_date": "2026-12-09",
       "compatibility_flags": [
         "nodejs_compat"
       ],
@@ -47,7 +72,7 @@ Configure a [browser binding](https://developers.cloudflare.com/browser-run/refe
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-11-21"
+    compatibility_date = "2026-12-09"
     compatibility_flags = ["nodejs_compat"]
     
     [browser]
@@ -98,7 +123,7 @@ src/index.jsjs
     		};
     
     		const onMessage = (event) => {
-    			const message = JSON.parse(event.data);
+    			const message = JSON.parse(String(event.data));
     			if (message.id !== id) return;
     
     			cleanup();
@@ -152,7 +177,7 @@ src/index.tsts
     
     
     interface Env {
-    	BROWSER: Fetcher;
+    	BROWSER: BrowserRun;
     }
     
     type CdpResponse = {
@@ -186,8 +211,8 @@ src/index.tsts
     			reject(new Error("CDP connection closed before the command completed"));
     		};
     
-    		const onMessage = (event: MessageEvent<string>) => {
-    			const message = JSON.parse(event.data) as CdpResponse;
+    		const onMessage = (event: MessageEvent) => {
+    			const message = JSON.parse(String(event.data)) as CdpResponse;
     			if (message.id !== id) return;
     
     			cleanup();
@@ -263,7 +288,7 @@ Use `launch()` when you do not need to separate acquisition from connection:
     
     
     interface Env {
-    	BROWSER: Fetcher;
+    	BROWSER: BrowserRun;
     }
     
     async function useLaunch(env: Env): Promise<unknown> {
@@ -370,7 +395,7 @@ Use the returned `devtoolsFrontendUrl` to open Live View. To connect a CDP clien
 
 
 
-[PreviousWrangler commands](https://developers.cloudflare.com/browser-run/reference/wrangler-commands/)[NextFAQ](https://developers.cloudflare.com/browser-run/faq/)
+[PreviousCLI commands](https://developers.cloudflare.com/browser-run/reference/cli-commands/)[NextFAQ](https://developers.cloudflare.com/browser-run/faq/)
 
 Was this helpful?
 

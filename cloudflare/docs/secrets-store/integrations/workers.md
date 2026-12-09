@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/secrets-store/integrations/workers/
 title: Workers integration \u00b7 Cloudflare Secrets Store docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:46.194714+00:00
+fetched_at: 2026-12-09T14:29:18.440155+00:00
 ---
 
 # Workers integration · Cloudflare Secrets Store docs
@@ -72,7 +72,7 @@ Find your store ID from the [Secrets Store tab ↗︎](https://dash.cloudflare.c
 Pass a JSON array containing your secret's `name`, `value`, and `"scopes": ["workers"]` via `--body` using a temporary file so the value does not appear in shell history (refer to [CLI commands](https://developers.cloudflare.com/secrets-store/cli-commands/#cf-secrets-store-secrets-create) for the full `secrets.json` format and cleanup steps):
     
     
-    cf secrets-store secrets create <STORE_ID> --body @secrets.json
+    cf secrets-store secrets create <STORE_ID> --body "$(cat secrets.json)"
 
 Wrangler
 
@@ -202,7 +202,7 @@ cloudflare.config.tsts
       	name: "my-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-08",
+      	compatibilityDate: "2026-12-09",
       	env: {
       		MY_SECRET: bindings.secretsStoreSecret({
       			storeId: "<STORE_ID>",
@@ -219,7 +219,7 @@ Wrangler
     	"name": "my-worker",
     	"main": "./src/index.ts",
     	// Set this to today's date
-    	"compatibility_date": "2026-12-08",
+    	"compatibility_date": "2026-12-09",
     	"upload_source_maps": true,
     	"secrets_store_secrets": [
     		{
@@ -234,7 +234,7 @@ Wrangler
     name = "my-worker"
     main = "./src/index.ts"
     # Set this to today's date
-    compatibility_date = "2026-12-08"
+    compatibility_date = "2026-12-09"
     upload_source_maps = true
     
     [[secrets_store_secrets]]

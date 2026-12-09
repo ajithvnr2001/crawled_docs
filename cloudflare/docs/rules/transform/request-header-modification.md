@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/rules/transform/request-header-modification/
 title: Request Header Transform Rules \u00b7 Cloudflare Rules docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-27T10:39:59.382706+00:00
+fetched_at: 2026-12-09T14:29:37.082848+00:00
 ---
 
 # Request Header Transform Rules · Cloudflare Rules docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-27T10:39:59.382706+00:00
 
 # Request Header Transform Rules
 
-Last updated Nov 26, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewImportant remarksExecution orderTroubleshooting
 
@@ -67,7 +67,9 @@ For more complex request header modifications, consider using [Snippets](https:/
 
   * Due to protocol compliance reasons, modifying or removing request headers with [forbidden header names ↗︎](https://developer.mozilla.org/en-US/docs/Glossary/Forbidden_header_name) (such as `Accept-Encoding`) is generally not allowed in Request Header Transform Rules.
 
-  * You cannot modify the value of any header commonly used to identify the website visitor's IP address or initial protocol, such as `x-forwarded-for`, `true-client-ip`, `x-real-ip`, or `x-forwarded-proto`. Cloudflare removes the `x-real-ip` header before the request reaches your origin server, including when a [Snippet](https://developers.cloudflare.com/rules/snippets/) or [Worker](https://developers.cloudflare.com/workers/) sets it on a `fetch()` subrequest. To send the visitor's IP address to your origin server, use the `CF-Connecting-IP` header, the [**Add "True-Client-IP" header**](https://developers.cloudflare.com/rules/transform/managed-transforms/reference/#add-true-client-ip-header) Managed Transform, or a Snippet or Worker that sets a header with a different name.
+  * You cannot modify the value of any header commonly used to identify the website visitor's IP address or initial protocol, such as `x-forwarded-for`, `true-client-ip`, `x-real-ip`, or `x-forwarded-proto`.
+
+  * For custom visitor IP values in [Worker subrequests](https://developers.cloudflare.com/fundamentals/reference/http-headers/#cf-connecting-ip-in-worker-subrequests), behavior depends on the destination. In same-zone subrequests, setting `x-real-ip` to a valid IP address changes `CF-Connecting-IP`. Cross-zone subrequests to another Cloudflare zone use a fixed Worker IP address. For destinations not proxied by Cloudflare, a Worker can set `CF-Connecting-IP`, but `x-real-ip` is stripped before delivery by default.
 
   * Although you can remove the `x-forwarded-for` header in a Request Header Transform Rule, Cloudflare's backend proxy re-adds it (with the visitor's IP address) before the request reaches your origin server, because the proxy runs after all rule phases. The same applies to [Managed Transforms](https://developers.cloudflare.com/rules/transform/managed-transforms/). However, if the request is handled by Cloudflare Workers — which [run before the cache](https://developers.cloudflare.com/workers/reference/how-the-cache-works/) — the `x-forwarded-for` request header will be absent because the proxy has not yet re-added it.
 

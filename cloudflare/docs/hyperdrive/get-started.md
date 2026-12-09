@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/hyperdrive/get-started/
 title: Getting started \u00b7 Cloudflare Hyperdrive docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:46.979583+00:00
+fetched_at: 2026-12-09T14:29:17.219730+00:00
 ---
 
 # Getting started · Cloudflare Hyperdrive docs
@@ -66,7 +66,7 @@ Cloudflare CLI
 
 If you have not installed the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/), install it globally:
 
-npmyarnpnpmbun
+npmyarnpnpm
     
     
     npm install --global cf
@@ -76,9 +76,6 @@ npmyarnpnpmbun
     
     
     pnpm add --global cf
-    
-    
-    bun add --global cf
 
 Log in to your Cloudflare account:
     
@@ -298,7 +295,7 @@ cloudflare.config.tsts
       	name: "hyperdrive-example",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-08",
+      	compatibilityDate: "2026-12-09",
       	env: {
       		HYPERDRIVE: bindings.hyperdrive({
       			id: "<YOUR_HYPERDRIVE_ID>", // the ID associated with the Hyperdrive you just created
@@ -349,7 +346,7 @@ cloudflare.config.tsts
       	name: "hyperdrive-example",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-08",
+      	compatibilityDate: "2026-12-09",
       	env: {
       		HYPERDRIVE: bindings.hyperdrive({
       			id: "<YOUR_HYPERDRIVE_ID>", // the ID associated with the Hyperdrive you just created
@@ -693,7 +690,7 @@ cloudflare.config.tsts
       	name: "hyperdrive-tutorial",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-08",
+      	compatibilityDate: "2026-12-09",
       	env: {
       		HYPERDRIVE: bindings.hyperdrive({
       			id: "<YOUR_HYPERDRIVE_ID>",
@@ -819,7 +816,7 @@ cloudflare.config.tsts
       	name: "my-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-08",
+      	compatibilityDate: "2026-12-09",
       	placement: {
       		// Match your database region, for example "gcp:us-east4" or "azure:eastus"
       		region: "aws:us-east-1",

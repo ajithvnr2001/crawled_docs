@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/
 title: Traffic controls \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:09.973265+00:00
+fetched_at: 2026-12-09T14:29:34.496842+00:00
 ---
 
 # Traffic controls · Cloudflare One docs
@@ -17,7 +17,7 @@ fetched_at: 2026-12-08T12:58:09.973265+00:00
 
 # Traffic controls
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewThe need for an SWGTraffic policy types How Gateway relates to traditional firewalls Identity and device contextSet up Cloudflare Gateway traffic policies How to choose a Cloudflare Gateway policy type Choose a connection methodHow Gateway processes trafficTroubleshoot Cloudflare Gateway policies
 
@@ -114,13 +114,16 @@ Gateway policies can go beyond network attributes (domains, IPs, ports) and inco
 When users connect through the [Cloudflare One Client](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/), Gateway can evaluate:
 
   * **User identity** – Email address, group membership, and authentication method from your [identity provider](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/) (for example, Okta, Microsoft Entra ID, or Google Workspace).
-  * **Device posture** – Signals such as operating system version, disk encryption status, firewall state, and whether the device serial number matches a managed device list. For the full list of available checks, refer to [Device posture](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/).
+  * **Device attributes** \- OS, hostname, serial number, physical-device ID, manufacturer, model, client version, and assigned tags. Use [device attribute selectors](https://developers.cloudflare.com/cloudflare-one/traffic-controls/device-attributes/) directly without creating a posture check, including in DNS policies.
+  * **Device posture** \- Health signals such as disk encryption, firewall status, and running processes. For available checks, refer to [Device posture](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/).
 
 
 
 These signals can be combined with traffic selectors to create context-aware policies. For example, you can create an HTTP policy that allows access to a sensitive SaaS application only when the user belongs to a specific group **and** the device has disk encryption turned on.
 
 For details on building policies with identity selectors, refer to [Identity-based policies](https://developers.cloudflare.com/cloudflare-one/traffic-controls/identity-selectors/).
+
+For device selectors available in each policy type, refer to the [policy support matrix](https://developers.cloudflare.com/cloudflare-one/traffic-controls/device-attributes/#policy-support).
 
 Note
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/basin-sql/platform/pricing/
 title: Basin SQL - Pricing \u00b7 Basin SQL docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:27.797977+00:00
+fetched_at: 2026-12-09T14:29:44.941728+00:00
 ---
 
 # Basin SQL - Pricing · Basin SQL docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:05:27.797977+00:00
 
 # Pricing
 
-Last updated Oct 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/basin-sql/platform/pricing/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBasin SQL pricing What counts as data scannedBilling examples Example 1: Ad-hoc analytics on 500 GB of Parquet data Example 2: Heavy query workload on 10 TB datasetFrequently asked questions Is there a minimum billing increment per query? Does data scanned include R2 egress fees?Cloudflare billing policy
 
@@ -55,15 +55,17 @@ Data scanned is the compressed bytes read from R2 object storage to answer your 
 
 ## Billing examples
 
+[R2 Standard storage pricing is increasing](https://developers.cloudflare.com/changelog/post/2026-12-08-r2-pricing-update/) to $0.0185 / GB-month on January 1, 2027, and these examples use the new rate. Existing pay-as-you-go subscriptions move to the new rate on March 15, 2027.
+
 ### Example 1: Ad-hoc analytics on 500 GB of Parquet data
 
 A user stores 500 GB of Parquet data in Basin Catalog and runs queries that scan a total of 50 GB of compressed data during the month.
 
 Dimension | Usage | Included | Billable | Cost  
 ---|---|---|---|---  
-R2 storage | 500 GB-month | 10 GB-month | 490 GB-month | $7.35  
+R2 storage | 500 GB-month | 10 GB-month | 490 GB-month | $9.07  
 Basin SQL (data scanned) | 50 GB | 10 GB | 40 GB | $0.10  
-**Total** |  |  |  | **$7.45**  
+**Total** |  |  |  | **$9.17**  
   
 ### Example 2: Heavy query workload on 10 TB dataset
 
@@ -71,11 +73,11 @@ A data team stores 10 TB of compressed Parquet/Iceberg data and scans 50 TB of d
 
 Dimension | Usage | Included | Billable | Cost  
 ---|---|---|---|---  
-R2 storage | 10,000 GB-month | 10 GB-month | 9,990 GB-month | $149.85  
+R2 storage | 10,000 GB-month | 10 GB-month | 9,990 GB-month | $184.82  
 Basin SQL (data scanned) | 50,000 GB | 10 GB | 49,990 GB | $124.98  
 Basin Catalog operations | 2,000,000 | 1,000,000 | 1,000,000 | $9.00  
 Basin Catalog compaction (data) | 500 GB | 10 GB | 490 GB | $2.45  
-**Total** |  |  |  | **$286.28**  
+**Total** |  |  |  | **$321.25**  
   
 ## Frequently asked questions
 

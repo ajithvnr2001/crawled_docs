@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/runtime/observability/diagnostics-channels/
 title: Diagnostics channels \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-30T08:19:18.593874+00:00
+fetched_at: 2026-12-09T14:29:14.420732+00:00
 ---
 
 # Diagnostics channels · Cloudflare Agents docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-30T08:19:18.593874+00:00
 
 # Diagnostics channels
 
-Last updated Oct 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewEvent structureChannelsSubscribing to events Typed subscribe helper Raw diagnostics_channelEmit events from your own capabilityTail Workers (production)On the Agent classEvent reference RPC events State events Message, tool, and submission events Chat turn events Chat recovery events Chat context events Transcript events Fiber events Agent-tool recovery events Schedule and queue events Lifecycle events Workflow events MCP events Email eventsNext steps
 
@@ -337,7 +337,7 @@ Type | Payload | When
 
 Type | Payload | When  
 ---|---|---  
-`chat:request:failed` | `{ requestId?, stage, messagesPersisted?, error }` | A Think chat request fails while parsing, persisting, running, or streaming  
+`chat:request:failed` | `{ requestId?, stage, messagesPersisted?, error }` | A Think chat request fails while parsing, persisting, running, or streaming. `AIChatAgent` emits it when a reply's stream fails  
 `chat:recovery:detected` | `{ incidentId, requestId, attempt, maxAttempts, recoveryKind }` | An interrupted chat fiber is first observed  
 `chat:recovery:attempt` | `{ incidentId, requestId, attempt, maxAttempts, recoveryKind }` | The framework begins a recovery attempt  
 `chat:recovery:scheduled` | `{ incidentId, requestId, attempt, maxAttempts, recoveryKind }` | A retry or continuation callback is scheduled  
@@ -354,12 +354,13 @@ Type | Payload | When
 Type | Payload | When  
 ---|---|---  
 `chat:context:compacted` | `{ reason, shortened, requestId?, attempt? }` | Think compacts the session to handle a context-window overflow. `reason` is `"proactive"` (the `contextOverflow.proactive` guard fired before a step) or `"reactive"` (`contextOverflow.reactive` fired after an overflow). `shortened` is whether compaction actually reduced history — `false` means a retry would overflow again. Refer to [Context-window overflow recovery](https://developers.cloudflare.com/agents/harnesses/think/recovery/#context-window-overflow-recovery).  
+`chat:continuation:dropped` | `{ requestId, reason, stoppedRequestId? }` | `AIChatAgent` or Think dropped an auto-continuation that a tool result or approval scheduled. `reason` is `"answered"` (the reply it would continue already has its answer), `"moved_on"` (a newer message follows that reply), `"stopped"` (it was stopped before it ran), or `"awaiting_client"` (the reply still waits on a client for another tool result or approval). `requestId` is the continuation's ID, or `null` when no continuation had been started for the result: a stop dropped it, or it was an answer to an older reply (`"moved_on"`). `stoppedRequestId` is the turn whose stop dropped it. The tool result stays in the transcript. Think's continuation after `approveExecution()` or `rejectExecution()` is never dropped as `"answered"` or `"moved_on"`.  
   
 ### Transcript events
 
 Type | Payload | When  
 ---|---|---  
-`chat:transcript:repaired` | `{ requestId?, removedToolCalls, normalizedInputs, toolCallIds? }` | Think repairs a persisted transcript before sending it to the provider. `removedToolCalls` counts orphaned tool calls healed; `normalizedInputs` counts stringified or missing tool inputs repaired  
+`chat:transcript:repaired` | `{ requestId?, removedToolCalls, normalizedInputs, toolCallIds?, removedReasoningParts?, removedMessages? }` | Think repairs a persisted transcript before sending it to the provider. `removedToolCalls` counts orphaned tool calls healed. `normalizedInputs` counts stringified or missing tool inputs repaired. `removedReasoningParts` counts reasoning parts removed from the end of assistant messages. `removedMessages` holds each assistant message removed because nothing was left without that reasoning, as it was stored  
   
 ### Fiber events
 
@@ -415,6 +416,9 @@ Type | Payload | When
 ---|---|---  
 `job:slow_dispatch` | `{ capability, fn, id, thresholdMs }` | A job's `onJob` dispatch has run longer than its threshold. Long dispatches delay every other job on the object  
 `job:backlog_warning` | `{ capability, count }` | One capability has many due jobs in a single alarm cycle, usually because one-shot jobs are pushed without a stable ID  
+`job:exhausted` | `{ capability, fn, id, attempts }` | A job's attempts that ended with the isolate reached the limit  
+`job:hold_limit` | `{ capability, fn, id, heldForMs }` | A job kept failing with transient platform errors for 15 minutes and goes to `onJobError()`  
+`job:owner_missing` | `{ capability, fn, id }` | A due job's owner is not installed (reported once per owner in an isolate)  
 `alarm:memory_limit_reset` | `{ strikes, limit, sealed, error }` | An alarm hit the memory limit. `sealed` is `true` once the strike limit is reached  
   
 ### Workflow events
@@ -458,7 +462,7 @@ Trace model calls, tool runs, and approvals with Workers traces.
 
 Forward diagnostics channel events to a Tail Worker for production monitoring.
 
-[PreviousTracing](https://developers.cloudflare.com/agents/runtime/observability/tracing/)[NextChat agent](https://developers.cloudflare.com/agents/examples/chat-agent/)
+[PreviousTracing](https://developers.cloudflare.com/agents/runtime/observability/tracing/)[NextFile system](https://developers.cloudflare.com/agents/tools/filesystem/)
 
 Was this helpful?
 

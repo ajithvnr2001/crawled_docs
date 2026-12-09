@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/saas-apps/generic-saml-saas/
 title: Generic SAML application \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T11:11:05.270047+00:00
+fetched_at: 2026-12-09T14:29:32.665611+00:00
 ---
 
 # Generic SAML application · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-07T11:11:05.270047+00:00
 
 # Generic SAML application
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Get SaaS application URLs2\. Add your application to Access3\. Configure SSO in your SaaS application Validate SAML Response4\. Test the integrationSAML attributes SAML attribute statements JSONata attribute transforms NameID transform
 
@@ -126,7 +126,7 @@ saml-app.jsonjson
      * `allowed_idps`: (Optional) The identity providers that users can log in with. To find their IDs, run `cf zero-trust identity-providers list`.
   2. Create the application with [`cf zero-trust access applications create`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-applications-create):
          
-         cf zero-trust access applications create --body @saml-app.json
+         cf zero-trust access applications create --body "$(cat saml-app.json)"
 
   3. Copy the `sso_endpoint`, `idp_entity_id` (**Access Entity ID or Issuer**), and `public_key` values from the `saas_app` object in the output. To get them again later, run `cf zero-trust access applications get <APP_ID>`.
 

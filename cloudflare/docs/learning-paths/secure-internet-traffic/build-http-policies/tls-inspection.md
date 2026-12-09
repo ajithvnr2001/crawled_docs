@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/learning-paths/secure-internet-traffic/build-http-policies/tls-inspection/
 title: Use TLS inspection \u00b7 Cloudflare Learning Paths
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:11.903103+00:00
+fetched_at: 2026-12-09T14:29:33.353126+00:00
 ---
 
 # Use TLS inspection · Cloudflare Learning Paths
@@ -22,13 +22,13 @@ Secure Internet Traffic
 
 # Use TLS inspection
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewGet started 1\. Identify your goals 2\. Turn on TLS inspection 3\. Determine the certificate used for inspection 4\. Build a baseline Do Not Inspect policy 5\. Build the necessary pass-through rules
 
 TLS inspection (also known as TLS decryption or HTTPS inspection) allows Cloudflare Gateway to perform deeper traffic analysis and take actions like scanning request bodies for sensitive data, upgrading to a remote browser isolation session, and redirecting based on the complete URL and path of requests.
 
-TLS inspection is desirable for security policy involving users accessing sensitive systems, but it can also present challenges. Without TLS inspection turned on, policies can still use user identity, device posture, IP address, resolved domain, SNI, and a number of other attributes that support a Zero Trust security implementation.
+TLS inspection is desirable for security policy involving users accessing sensitive systems, but it can also present challenges. Without TLS inspection turned on, policies can still use user identity, [device attributes](https://developers.cloudflare.com/cloudflare-one/traffic-controls/device-attributes/), device posture, IP address, resolved domain, and SNI.
 
 Organizations are often hesitant to adopt TLS inspection practices due to concerns about interoperability with existing systems due to past experiences with legacy systems that conceptually worked in the same way. However, Cloudflare's approach to TLS inspection is capable, performant, modern, and above all, flexible. We understand that it is never possible to inspect absolutely all traffic — something will always break. Our recommendations keep this practical reality in mind.
 
@@ -55,10 +55,19 @@ If the answer to a majority of these questions is no and your organization relie
 
 To turn on TLS inspection for your Zero Trust organization:
 
-  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Traffic settings**.
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Traffic settings**.
   2. In **Proxy and inspection** , turn on **Inspect HTTPS requests with TLS decryption**.
 
 
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+Turn on TLS decryption with [`cf zero-trust gateway configurations edit`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-configurations-edit):
+    
+    
+    cf zero-trust gateway configurations edit --settings-tls-decrypt-enabled true
+
+This command changes only the TLS decryption setting. To check the current value, run `cf zero-trust gateway configurations get` and review `settings.tls_decrypt`.
 
   1. Add the following permission to your [`cloudflare_api_token` ↗︎](https://registry.terraform.io/providers/cloudflare/cloudflare/latest/docs/resources/api_token):
 
@@ -112,33 +121,45 @@ If your organization is newly adopting the security framework that requires TLS 
 
 You can build pass-through rules to accommodate any type of device or user group that should not be subject to inspection.
 
-For example, if users are issued a corporate-managed iPhone with limited permissions, set an additional Do Not Inspect policy for all traffic matching the device posture value. That could include the OS type, OS version, or a list of serial numbers (updated via the API with hooks from your MDM tool) for those iPhones:
+For example, use [device attribute selectors](https://developers.cloudflare.com/cloudflare-one/traffic-controls/device-attributes/) to bypass inspection for corporate Windows laptops running version `10.0.26100` or later. Select **Device OS** , choose _Windows_ , and select **Add version** with the `>=` operator. Combine this with **Device Serial Number** and a reusable serial number list:
 
 Selector | Operator | Value | Logic | Action  
 ---|---|---|---|---  
-Passed Device Posture | in | _iOS 17 or higher (OS version)_ | And | Do Not Inspect  
-Passed Device Posture | in | _iPhone Serial Numbers (Serial number)_ |  |   
+Device OS | is | _Windows_ , version `>= 10.0.26100` | And | Do Not Inspect  
+Device Serial Number | in list | _Corporate laptop serial numbers_ |  |   
   
   1. Create a list of device serial numbers that you do not want to inspect.
 
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+     * `Zero Trust Write`
 Create Zero Trust listbash
-         
-         curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/gateway/lists" \
-         	--request POST \
-         	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
-         	--json '{
-         		"description": "The serial numbers for administrators",
-         		"items": [
-         				{
-         						"value": "8GE8721RE"
-         				}
-         		],
-         		"name": "Admin Serial Numbers",
-         		"type": "SERIAL"
-         	}'
+    
+    curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/gateway/lists" \
+    	--request POST \
+    	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+    	--json '{
+    		"description": "Serial numbers for corporate Windows laptops",
+    		"items": [
+    				{
+    						"value": "8GE8721RE"
+    				}
+    		],
+    		"name": "Corporate laptop serial numbers",
+    		"type": "SERIAL"
+    	}'
 
   2. Create a Do Not Inspect policy that checks the device against the list of serial numbers.
 
+
+
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
 
 Create a Zero Trust Gateway rulebash
     
@@ -149,8 +170,7 @@ Create a Zero Trust Gateway rulebash
     	--json '{
     		"name": "Do not inspect corporate devices",
     		"traffic": "",
-    		"identity": "",
-    		"device_posture": "any(device_posture.checks.passed[*] in {\"<SERIAL_NUMBER_LIST_UUID>\"})",
+    		"identity": "device.os.type == \"windows\" and device.os.windows.version >= \"10.0.26100\" and device.serial_number in $<SERIAL_NUMBER_LIST_UUID>",
     		"action": "off",
     		"precedence": 14002,
     		"enabled": true,
@@ -165,6 +185,12 @@ Selector | Operator | Value | Action
 ---|---|---|---  
 Source Internal IP | in | `203.0.113.0/24` | Do Not Inspect  
   
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
+
 Create a Zero Trust Gateway rulebash
     
     

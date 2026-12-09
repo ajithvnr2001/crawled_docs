@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/harnesses/think/scheduled-tasks/
 title: Scheduled tasks \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-24T12:11:01.409472+00:00
+fetched_at: 2026-12-09T14:29:37.683924+00:00
 ---
 
 # Scheduled tasks · Cloudflare Agents docs
@@ -22,11 +22,11 @@ fetched_at: 2026-11-24T12:11:01.409472+00:00
 
 # Scheduled tasks
 
-Last updated Nov 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWhen to use a workflow instead
 
-Use `getScheduledTasks()` when code should create recurring Think turns or deterministic scheduled handlers. Think reconciles the declarations on startup, stores a durable one-shot schedule for the next occurrence, and re-arms the next occurrence after each run.
+Use `getScheduledTasks()` when code should create recurring Think turns or deterministic scheduled handlers. Think reconciles the declarations on startup, keeps one pending occurrence per task, and arms the next occurrence after each run.
     
     
     import { Think } from "@cloudflare/think";
@@ -112,7 +112,9 @@ The DSL supports `every <n> minutes`, `every <n> hours`, `every day at HH:mm`, `
 
 Each task must define exactly one of `prompt` or `handler`. Prompt tasks create a durable submission with [`submitMessages()`](https://developers.cloudflare.com/agents/harnesses/think/programmatic-submissions/). Handler tasks receive `{ taskId, scheduledFor, scheduledForDate, occurrenceKey, idempotencyKey, schedule, scheduleKind, timezone, metadata }` and are intended for app-owned work such as creating a Workflow run or writing a run ledger. Delivery is at-least-once; use `idempotencyKey` or `occurrenceKey` for your own durable idempotency.
 
-Static declarations reconcile on startup. If `getScheduledTasks()` reads product-owned data that can change while the Durable Object is live, call `internal_reconcileScheduledTasks()` after updating that data. During reconciliation Think records the task row before creating the underlying Agent schedule, so a missing `schedule_id` is only a pending reconcile state and is repaired on the next reconcile. The task `retry` option retries the prompt or handler action before the failure is logged. The next occurrence is still scheduled after the action succeeds or exhausts its retries, so failed occurrences do not block future runs.
+Declared tasks are armed on the agent that declares them, a sub-agent included: each sub-agent arms its own, and its root wakes it when one is due. To run a schedule once for many sub-agents, declare the task on the root.
+
+Each task is one durable job holding its next occurrence. Static declarations reconcile on startup. A changed schedule, timezone, or `retry` re-arms the task from now. A changed prompt, handler, or `metadata` keeps the pending occurrence. If `getScheduledTasks()` reads product-owned data that can change while the Durable Object is live, call `internal_reconcileScheduledTasks()` after updating that data. The task `retry` option retries the prompt or handler action before the failure goes to `onError()`. The next occurrence is still scheduled after the action succeeds or exhausts its retries, so failed occurrences do not block future runs.
 
 ## When to use a workflow instead
 

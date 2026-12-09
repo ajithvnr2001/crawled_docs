@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/secrets-store/cli-commands/
 title: CLI commands \u00b7 Cloudflare Secrets Store docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:43.359796+00:00
+fetched_at: 2026-12-09T14:29:18.697063+00:00
 ---
 
 # CLI commands · Cloudflare Secrets Store docs
@@ -68,7 +68,7 @@ secrets.jsonjson
     ]
     
     
-    cf secrets-store secrets create <STORE_ID> --body @secrets.json
+    cf secrets-store secrets create <STORE_ID> --body "$(cat secrets.json)"
     rm secrets.json
 
 ### `secrets-store secrets list`
@@ -173,7 +173,7 @@ Raw JSON request body (bypasses individual flags)
 
 
 
-`cf secrets-store secrets edit` sends a `PATCH` request, preserving fields you omit. To rotate a secret value without placing it in shell history, pass a temporary JSON file with `--body @secret-update.json` and remove the file. Repeat `--scopes` when setting multiple scopes (for example, `--scopes workers --scopes ai_gateway`).
+`cf secrets-store secrets edit` sends a `PATCH` request, preserving fields you omit. To rotate a secret value without placing it in shell history, pass the contents of a temporary JSON file with `--body "$(cat secret-update.json)"` and remove the file. Repeat `--scopes` when setting multiple scopes (for example, `--scopes workers --scopes ai_gateway`).
 
 ### `secrets-store secrets duplicate`
 

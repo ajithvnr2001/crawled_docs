@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/d1/best-practices/local-development/
 title: Local development \u00b7 Cloudflare D1 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:59.035167+00:00
+fetched_at: 2026-12-09T14:29:21.534004+00:00
 ---
 
 # Local development · Cloudflare D1 docs
@@ -103,7 +103,7 @@ To run SQL statements or a `.sql` file locally, use `cf d1 raw --local` (`cf d1 
     cf d1 raw <DATABASE_ID> --sql "CREATE TABLE IF NOT EXISTS users (user_id INTEGER PRIMARY KEY, email_address TEXT);" --local
     
     
-    cf d1 raw <DATABASE_ID> --sql @schema.sql --local
+    cf d1 raw <DATABASE_ID> --sql="$(cat schema.sql)" --local
 
 To apply [D1 migrations](https://developers.cloudflare.com/d1/reference/migrations/) to your local database:
     
@@ -248,7 +248,7 @@ cloudflare.config.tsts
       	name: "my-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-08",
+      	compatibilityDate: "2026-12-09",
       	env: {
       		DB: bindings.d1({
       			id: "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
@@ -263,7 +263,7 @@ Wrangler
     
     {
     	// Set this to today's date
-    	"compatibility_date": "2026-12-08",
+    	"compatibility_date": "2026-12-09",
     	"d1_databases": [
     		{
     			"binding": "DB",
@@ -275,7 +275,7 @@ Wrangler
     
     
     # Set this to today's date
-    compatibility_date = "2026-12-08"
+    compatibility_date = "2026-12-09"
     
     [[d1_databases]]
     binding = "DB"

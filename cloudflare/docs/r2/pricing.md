@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/r2/pricing/
 title: Pricing \u00b7 Cloudflare R2 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-31T08:10:20.254098+00:00
+fetched_at: 2026-12-09T14:29:44.516822+00:00
 ---
 
 # Pricing · Cloudflare R2 docs
@@ -17,9 +17,9 @@ fetched_at: 2026-10-31T08:10:20.254098+00:00
 
 # Pricing
 
-Last updated Oct 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewR2 pricing Free tier Storage usage Class A operations Class B operations Free operations Data retrieval Minimum storage durationBasin Catalog pricingData migration pricing Super Slurper SippyPricing calculatorR2 billing examples Standard storage example Infrequent access example Asset hostingCloudflare billing policyFrequently asked questions Will I be charged for failed requests to my R2 bucket?
+OverviewR2 pricing Free tier Storage usage Class A operations Class B operations Free operations Bandwidth Data retrieval Minimum storage durationBasin Catalog pricingData migration pricing Super Slurper SippyPricing calculatorR2 billing examples Standard storage example Infrequent access example Asset hostingCloudflare billing policyFrequently asked questions Will I be charged for failed requests to my R2 bucket?
 
 R2 charges based on the total volume of data stored, along with two classes of operations on that data:
 
@@ -28,7 +28,7 @@ R2 charges based on the total volume of data stored, along with two classes of o
 
 
 
-For the Infrequent Access storage class, data retrieval fees apply. There are no charges for egress bandwidth for any storage class.
+For the Infrequent Access storage class, data retrieval fees apply. There are no charges for egress for any storage class.
 
 All included usage is on a monthly basis.
 
@@ -38,13 +38,26 @@ To learn about potential cost savings from using R2, refer to the [R2 pricing ca
 
 ## R2 pricing
 
+Standard storage pricing change
+
+R2 Standard storage pricing is changing from $0.015 / GB-month to $0.0185 / GB-month:
+
+  * **New pay-as-you-go subscriptions:** If you subscribe or re-subscribe on or after January 1, 2027, you pay $0.0185 / GB-month from the start.
+  * **Existing pay-as-you-go subscriptions:** If your subscription started before January 1, 2027, you keep the $0.015 / GB-month rate until March 15, 2027, then pay $0.0185 / GB-month.
+  * **Contract customers:** Your current contract rates stay the same until your contract renews.
+
+
+
+All other R2 rates stay the same, and egress remains free.
+
 | Standard storage | Infrequent Access storage  
 ---|---|---  
-Storage | $0.015 / GB-month | $0.01 / GB-month  
+Storage | $0.0185 / GB-month | $0.01 / GB-month  
 Class A Operations | $4.50 / million requests | $9.00 / million requests  
 Class B Operations | $0.36 / million requests | $0.90 / million requests  
 Data Retrieval (processing) | None | $0.01 / GB  
 Egress (data transfer to Internet) | Free 1 | Free 1  
+Bandwidth | Default: up to 100 Gbps upload and 100 Gbps download per account 2 | Default: up to 100 Gbps upload and 100 Gbps download per account 2  
 Buckets per account | First 100,000 included + $0.10 per additional bucket per month | First 100,000 included + $0.10 per additional bucket per month  
   
 The bucket allowance is shared across all storage classes and applies regardless of your Workers plan. Refer to [R2 limits](https://developers.cloudflare.com/r2/platform/limits/) for bucket creation limits and how to request a limit increase.
@@ -102,6 +115,19 @@ Class B Operations include `HeadBucket`, `HeadObject`, `GetObject`, `UsageSummar
 
 Free operations include `DeleteObject`, `DeleteBucket` and `AbortMultipartUpload`.
 
+### Bandwidth
+
+Each Cloudflare account has a default R2 bandwidth limit of up to 100 Gbps for uploads and 100 Gbps for downloads. For more details, refer to [R2 bandwidth limits](https://developers.cloudflare.com/r2/platform/limits/#bandwidth).
+
+If your workload needs faster throughput for data ingestion or delivery, high-bandwidth options are available:
+
+  * **Reserved bandwidth:** Guaranteed bandwidth through dedicated network links, reserved for your usage. Dedicated network links are available in increments of 100 Gbps.
+  * **Higher bandwidth limit:** A higher R2 bandwidth limit across locations in Cloudflare's shared network.
+
+
+
+To learn more, contact the [Cloudflare Sales team ↗︎](https://www.cloudflare.com/plans/enterprise/contact/) or your account team.
+
 ### Data retrieval
 
 Data retrieval fees apply when you access or retrieve data from the Infrequent Access storage class. This includes any time objects are read or copied.
@@ -139,17 +165,19 @@ To learn about potential cost savings from using R2, refer to the [R2 pricing ca
 
 ## R2 billing examples
 
+[R2 Standard storage pricing is increasing](https://developers.cloudflare.com/changelog/post/2026-12-08-r2-pricing-update/) to $0.0185 / GB-month on January 1, 2027, and these examples use the new rate. Existing pay-as-you-go subscriptions move to the new rate on March 15, 2027.
+
 ### Standard storage example
 
 If a user writes 1,000 objects in R2 **Standard storage** for 1 month with an average size of 1 GB and reads each object 1,000 times during the month, the estimated cost for the month would be:
 
 | Usage | Free Tier | Billable Quantity | Price  
 ---|---|---|---|---  
-Storage | (1,000 objects) * (1 GB per object) = 1,000 GB-months | 10 GB-months | 990 GB-months | $14.85  
+Storage | (1,000 objects) * (1 GB per object) = 1,000 GB-months | 10 GB-months | 990 GB-months | $18.32  
 Class A Operations | (1,000 objects) * (1 write per object) = 1,000 writes | 1 million | 0 | $0.00  
 Class B Operations | (1,000 objects) * (1,000 reads per object) = 1 million reads | 10 million | 0 | $0.00  
 Data retrieval (processing) | (1,000 objects) * (1 GB per object) = 1,000 GB | NA | None | $0.00  
-**TOTAL** |  |  |  | **$14.85**  
+**TOTAL** |  |  |  | **$18.32**  
   
 ### Infrequent access example
 
@@ -203,10 +231,12 @@ Some requests that pass authentication and authorization but fail for other reas
 
   1. Egressing directly from R2, including via the [Workers API](https://developers.cloudflare.com/r2/api/workers/), [S3 API](https://developers.cloudflare.com/r2/api/s3/), and [`r2.dev` domains](https://developers.cloudflare.com/r2/buckets/public-buckets/#enable-managed-public-access) does not incur data transfer (egress) charges and is free. If you connect other metered services to an R2 bucket, you may be charged by those services. ↩ ↩2 ↩3
 
+  2. The bandwidth limit is shared across all storage classes in an account. For faster throughput options, including reserved bandwidth and higher bandwidth limits, refer to Bandwidth. ↩ ↩2
 
 
 
-[PreviousWrangler commands](https://developers.cloudflare.com/r2/reference/wrangler-commands/)[NextBasin Catalog ↗︎](https://developers.cloudflare.com/basin-catalog/)
+
+[PreviousUnicode interoperability](https://developers.cloudflare.com/r2/reference/unicode-interoperability/)[NextBasin Catalog ↗︎](https://developers.cloudflare.com/basin-catalog/)
 
 Was this helpful?
 

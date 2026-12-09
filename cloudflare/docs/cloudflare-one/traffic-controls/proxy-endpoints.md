@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/proxy-endpoints/
 title: Proxy endpoints \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:07.820424+00:00
+fetched_at: 2026-12-09T14:29:22.686564+00:00
 ---
 
 # Proxy endpoints · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-08T12:58:07.820424+00:00
 
 # Proxy endpoints
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview When to use proxy endpoints Logging What is a PAC file Types of proxy endpoints1\. Create a proxy endpoint2\. Create a PAC file Create a hosted PAC file Self-hosting PAC files Proxy endpoint limits3\. Configure your devices 3a. Install Cloudflare certificate 3b. Configure browser to use PAC file4\. Test your HTTP policy5\. (Optional) Configure firewallEdit proxy endpoints Edit authorization endpoint Edit source IP endpointLogsBillingLimitations Authorization endpoint limitations Safari and iOS not supported Traffic limitations Session duration Gateway DNS and resolver policies
 
@@ -214,7 +214,6 @@ Note the `subdomain` value returned by the API. You will use this to create the 
 Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
-     * `Individual Access App Admin`
      * `Access: Apps Write`
      * `Zero Trust Write`
      * `Access: Apps and Policies Write`
@@ -365,14 +364,14 @@ Replace `<SUBDOMAIN>` with the subdomain of your proxy endpoint. For more exampl
            --name "Office PAC file" \
            --description "Route browser traffic to Gateway" \
            --slug office-pac \
-           --contents @proxy.pac
+           --contents="$(cat proxy.pac)"
 
-     * `--contents`: The **PAC file JavaScript** , as a string or `@path/to/file.pac`.
+     * `--contents`: The JavaScript source of the PAC file.
      * `--slug`: (Optional) The **URL slug**. If you omit it, Cloudflare generates one. The slug cannot be changed after creation.
 
 The output includes the hosted PAC file `url`.
 
-  3. To change the PAC file later, run `cf zero-trust gateway pacfiles update <PACFILE_ID> --name "<NAME>" --description "<DESCRIPTION>" --contents @proxy.pac`. `update` replaces the PAC file, so `--name`, `--description`, and `--contents` are required on every update.
+  3. To change the PAC file later, run `cf zero-trust gateway pacfiles update <PACFILE_ID> --name "<NAME>" --description "<DESCRIPTION>" --contents="$(cat proxy.pac)"`. `update` replaces the PAC file, so `--name`, `--description`, and `--contents` are required on every update.
 
 
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/configuration/cloudflare-access/
 title: Cloudflare Access \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:30.038956+00:00
+fetched_at: 2026-12-09T14:29:17.013504+00:00
 ---
 
 # Cloudflare Access · Cloudflare AI Gateway docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-05T10:23:30.038956+00:00
 
 # Cloudflare Access
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow it worksSet up Access on a gatewayMake a requestLimitations
 
@@ -69,6 +69,8 @@ After the user authenticates to Access, send requests to the custom domain witho
       }'
 
 Every request must carry an Access token. Browsers attach the token automatically as a cookie after login. Other clients must send it explicitly. [`cloudflared access curl`](https://developers.cloudflare.com/cloudflare-one/access-controls/authenticate-agents/#make-requests-with-cloudflared-access-curl) handles this for command-line requests using [`cloudflared` on the client device](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/non-http/cloudflared-authentication/).
+
+If you also send your own provider API key in the `Authorization` header (for example, an OpenAI API key), send the Access token in the `cf-access-token` header instead.
 
 The following request runs a Workers AI model through the OpenAI-compatible endpoint:
     

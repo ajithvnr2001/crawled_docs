@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cf/
 title: Cloudflare CLI \u00b7 Cloudflare CLI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T09:55:28.704098+00:00
+fetched_at: 2026-12-09T14:29:17.657328+00:00
 ---
 
 # Cloudflare CLI · Cloudflare CLI docs
@@ -16,7 +16,7 @@ fetched_at: 2026-11-18T09:55:28.704098+00:00
 
 # Cloudflare CLI
 
-Last updated Nov 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewChoose your pathWhat cf providescf and Wrangler
 
@@ -28,7 +28,7 @@ Release candidate
 
 Install `cf` globally:
 
-npmyarnpnpmbun
+npmyarnpnpm
     
     
     npm install --global cf
@@ -38,9 +38,6 @@ npmyarnpnpmbun
     
     
     pnpm add --global cf
-    
-    
-    bun add --global cf
 
 To sign in and run your first command, refer to [Install and sign in](https://developers.cloudflare.com/cf/get-started/).
 
@@ -80,6 +77,8 @@ Authenticate with API tokens and run cf in pipelines.
 [Wrangler](https://developers.cloudflare.com/workers/wrangler/) is the CLI for Workers projects configured with `wrangler.jsonc` or `wrangler.toml`. `cf` covers the public Cloudflare API and uses `cloudflare.config.ts` for Workers projects.
 
 You can run `cf` resource commands alongside an existing Wrangler project without changing it. Before you run `cf dev`, `cf build`, or `cf deploy` in a Wrangler project, convert it with `cf migrate`. To compare the two tools and plan a move, refer to [`cf` for Wrangler users](https://developers.cloudflare.com/cf/wrangler/).
+
+For help updating commands that read local files, refer to [Known issues](https://developers.cloudflare.com/cf/known-issues/).
 
 [NextInstall and sign in](https://developers.cloudflare.com/cf/get-started/)
 

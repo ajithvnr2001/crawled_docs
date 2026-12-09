@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/jumpcloud-saml/
 title: JumpCloud (SAML) \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:17.092934+00:00
+fetched_at: 2026-12-09T14:29:25.860693+00:00
 ---
 
 # JumpCloud (SAML) · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # JumpCloud (SAML)
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSet up Jumpcloud as a SAML provider 1\. Create an SSO application in JumpCloud 2\. Add JumpCloud to Cloudflare OneSynchronize users and groups 1\. Enable SCIM in Cloudflare One 2\. Configure SCIM in JumpCloud Provisioning attributesExample API configuration
 
@@ -114,7 +114,7 @@ jumpcloud-idp.jsonjson
      * (Optional) To configure [additional SAML options](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/generic-saml/#optional-configurations), add fields such as `sign_request`, `email_attribute_name`, `attributes`, and `header_attributes` to `config`.
   2. Add the identity provider with [`cf zero-trust identity-providers create`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-create):
          
-         cf zero-trust identity-providers create --body @jumpcloud-idp.json
+         cf zero-trust identity-providers create --body "$(cat jumpcloud-idp.json)"
 
   3. Note the `id` in the output. To enable SCIM, refer to Synchronize users and groups.
 
@@ -185,7 +185,7 @@ Keep all other fields from the `get` output. You do not need to add the `client_
 
   4. Update the identity provider with [`cf zero-trust identity-providers update`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-update):
          
-         cf zero-trust identity-providers update <IDP_ID> --body @idp.json
+         cf zero-trust identity-providers update <IDP_ID> --body "$(cat idp.json)"
 
   5. In the output, copy the `scim_base_url` (**SCIM Endpoint**) and `secret` (**SCIM Secret**) values from `scim_config`. You will need to enter these values into JumpCloud. The secret is only shown when SCIM is first turned on. To regenerate the secret later, use the dashboard.
 

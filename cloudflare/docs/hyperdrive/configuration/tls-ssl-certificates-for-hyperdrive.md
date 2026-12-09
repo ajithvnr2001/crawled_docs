@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/hyperdrive/configuration/tls-ssl-certificates-for-hyperdrive/
 title: SSL/TLS certificates \u00b7 Cloudflare Hyperdrive docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:47.470268+00:00
+fetched_at: 2026-12-09T14:29:20.269661+00:00
 ---
 
 # SSL/TLS certificates · Cloudflare Hyperdrive docs
@@ -53,15 +53,22 @@ The following content appears twice: first for the Cloudflare CLI (`cf`), then f
 
 Cloudflare CLI
 
-Upload your root certificate authority (CA) certificate with `cf`. Prefix the file path with `@` so `cf` reads the PEM file contents:
+Upload your root certificate authority (CA) certificate with `cf`. Pass the PEM file contents to `--certificates`:
     
     
     cf ssl mtls-certificates create \
       --ca \
-      --certificates @<PATH_TO_CA_PEM_FILE>.pem \
+      --certificates="$(cat '<PATH_TO_CA_PEM_FILE>.pem')" \
       --name <CUSTOM_NAME_FOR_CA_CERT>
 
-Copy the certificate `id` from the JSON response for the next step.
+Copy the certificate `id` from the JSON response, then enable the certificate for Hyperdrive:
+    
+    
+    cf hyperdrive mtls bind \
+      --mtls-certificate-id <YOUR_CA_CERT_ID> \
+      --enabled
+
+To disable a certificate later (after removing it from any Hyperdrive configurations that reference it), run the same command with `--enabled=false`.
 
 Wrangler
 
@@ -160,16 +167,23 @@ The following content appears twice: first for the Cloudflare CLI (`cf`), then f
 
 Cloudflare CLI
 
-Upload your client certificate and private key using `cf`. Prefix the file paths with `@` so `cf` reads their PEM contents:
+Upload your client certificate and private key using `cf`. Pass the PEM file contents to `--certificates` and `--private-key`:
     
     
     cf ssl mtls-certificates create \
       --ca=false \
-      --certificates @client-cert.pem \
-      --private-key @client-key.pem \
+      --certificates="$(cat client-cert.pem)" \
+      --private-key="$(cat client-key.pem)" \
       --name <CUSTOM_NAME_FOR_CLIENT_CERTIFICATE>
 
-Copy the certificate `id` from the JSON response for the next step.
+Copy the certificate `id` from the JSON response, then enable the certificate for Hyperdrive:
+    
+    
+    cf hyperdrive mtls bind \
+      --mtls-certificate-id <YOUR_CLIENT_CERT_PAIR_ID> \
+      --enabled
+
+To disable a certificate later (after removing it from any Hyperdrive configurations that reference it), run the same command with `--enabled=false`.
 
 Wrangler
 

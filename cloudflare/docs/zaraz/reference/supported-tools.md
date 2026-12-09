@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/zaraz/reference/supported-tools/
 title: Supported tools \u00b7 Cloudflare Zaraz docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:18:18.868795+00:00
+fetched_at: 2026-12-09T14:29:12.929447+00:00
 ---
 
 # Supported tools · Cloudflare Zaraz docs
@@ -18,15 +18,16 @@ fetched_at: 2026-10-08T07:18:18.868795+00:00
 
 # Third-party tools
 
-Last updated Apr 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/zaraz/reference/supported-tools/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-Cloudflare Zaraz supports the following third-party tools:
+You can add the following tools from the Cloudflare Zaraz tool catalog:
 
 Name | Category  
 ---|---  
 Amplitude | Analytics  
 Bing | Advertising  
 Branch | Marketing automation  
+[Cloudflare Real User Monitoring (RUM)](https://developers.cloudflare.com/web-analytics/get-started/#set-up-rum-with-zaraz) | Analytics  
 Facebook Pixel | Advertising  
 Floodlight | Advertising  
 Google Ads | Advertising  

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/dns-policies/
 title: DNS policies \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:46:32.486157+00:00
+fetched_at: 2026-12-09T14:29:34.926837+00:00
 ---
 
 # DNS policies · Cloudflare One docs
@@ -18,9 +18,9 @@ fetched_at: 2026-10-13T08:46:32.486157+00:00
 
 # DNS policies
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewActions Allow Block Override Safe Search YouTube Restricted ModeSelectors Application Authoritative Nameserver IP Content Categories DNS CNAME Record DNS MX Record DNS PTR Record DNS Resolver IP DNS TXT Record DoH Subdomain (DNS over HTTPS) Domain Host Indicator Feeds Location Query Record Type Resolved Continent Resolved Country Resolved IP Request Context Categories Security Categories Source Continent Source Country Source IP Source Internal IP UsersComparison operatorsValue Regular expressionsLogical operatorsLimitations Third-party filtering conflict Cloudflare WAN forwarding Fallback DNS
+OverviewActions Allow Block Override Safe Search YouTube Restricted ModeSelectors Application Authoritative Nameserver IP Content Categories Device attributes DNS CNAME Record DNS MX Record DNS PTR Record DNS Resolver IP DNS TXT Record DoH Subdomain (DNS over HTTPS) Domain Host Indicator Feeds Location Query Record Type Resolved Continent Resolved Country Resolved IP Request Context Categories Security Categories Source Continent Source Country Source IP Source Internal IP UsersComparison operatorsValue Regular expressionsLogical operatorsLimitations Third-party filtering conflict Cloudflare WAN forwarding Fallback DNS
 
 DNS policies let you control which websites and services your users can reach by inspecting their DNS queries — the lookups that translate domain names into IP addresses. Because DNS policies act at the lookup stage, they work across all protocols and applications, not just web browsers.
 
@@ -104,6 +104,19 @@ Available selectors
 
 
 
+**Device attributes**
+
+  * Device OS
+  * Device Name
+  * Device Serial Number
+  * Device ID
+  * Device Manufacturer
+  * Device Model
+  * Device Client Version
+  * Device Tag
+
+
+
 Policies with Allow actions explicitly permit DNS queries to resolve. Gateway uses a [first-match principle](https://developers.cloudflare.com/cloudflare-one/traffic-controls/order-of-enforcement/#order-of-precedence), which means that if an Allow policy matches a query at a higher precedence than a Block policy, the query will be allowed to resolve. For example, the following configuration allows DNS queries to reach domains categorized as belonging to the Education content category:
 
 Selector | Operator | Value | Action  
@@ -155,6 +168,19 @@ Available selectors
   * User Group IDs
   * User Group Names
   * User Name
+
+
+
+**Device attributes**
+
+  * Device OS
+  * Device Name
+  * Device Serial Number
+  * Device ID
+  * Device Manufacturer
+  * Device Model
+  * Device Client Version
+  * Device Tag
 
 
 
@@ -257,6 +283,19 @@ The Override action cannot be used with selectors evaluated during or after DNS 
 
 
 
+**Device attributes**
+
+  * Device OS
+  * Device Name
+  * Device Serial Number
+  * Device ID
+  * Device Manufacturer
+  * Device Model
+  * Device Client Version
+  * Device Tag
+
+
+
 Policies with Override actions replace the real DNS answer with a destination you specify. When a user queries a domain that matches the policy, Gateway returns your custom IP address or hostname instead of the actual DNS record. For example, you can provide a custom response IP of `1.2.3.4` for all queries to `www.example.com` with the following policy:
 
 Selector | Operator | Value | Action | Override Hostname  
@@ -300,6 +339,19 @@ Available selectors
   * User Group IDs
   * User Group Names
   * User Name
+
+
+
+**Device attributes**
+
+  * Device OS
+  * Device Name
+  * Device Serial Number
+  * Device ID
+  * Device Manufacturer
+  * Device Model
+  * Device Client Version
+  * Device Tag
 
 
 
@@ -347,6 +399,19 @@ Available selectors
 
 
 
+**Device attributes**
+
+  * Device OS
+  * Device Name
+  * Device Serial Number
+  * Device ID
+  * Device Manufacturer
+  * Device Model
+  * Device Client Version
+  * Device Tag
+
+
+
 Similarly, you can enforce YouTube Restricted mode by choosing the _YouTube Restricted_ action. YouTube Restricted Mode is an automated filter for adult and offensive content built into YouTube. To enable YouTube Restricted Mode, you could set up a policy like the following:
 
 Selector | Operator | Value | Action  
@@ -356,6 +421,8 @@ DNS Domain | is | `youtube.com` | YouTube Restricted
 This setup ensures users will be blocked from accessing offensive sites using DNS.
 
 ## Selectors
+
+Use the [shared selector names](https://developers.cloudflare.com/cloudflare-one/traffic-controls/expression-syntax/#selector-names) when creating or updating expressions. Existing expressions using legacy names remain supported.
 
 Gateway matches DNS queries against the following selectors, or criteria.
 
@@ -371,12 +438,14 @@ The Override action cannot be used with selectors evaluated during or after DNS 
 
 ### Application
 
-You can apply DNS policies to a growing list of popular web applications. Refer to [Application and app types](https://developers.cloudflare.com/cloudflare-one/traffic-controls/application-app-types/) for more information.
+You can apply DNS policies to Cloudflare-managed applications and [custom applications](https://developers.cloudflare.com/cloudflare-one/team-and-resources/app-library/custom-applications/) created in your account with the same Application selector. Refer to [Applications and app types](https://developers.cloudflare.com/cloudflare-one/traffic-controls/application-app-types/) for more information.
 
 UI name | API example | Evaluation phase  
 ---|---|---  
-Application | `any(app.ids[*] in {505})` | Before DNS resolution  
+Application | `any(app.ids[*] in {505})` | Before and after DNS resolution  
   
+DNS application matching uses hostnames and resolved IP addresses, without checking the application's port/protocol constraints. Refer to [custom application matching](https://developers.cloudflare.com/cloudflare-one/traffic-controls/application-app-types/#custom-application-matching).
+
 ### Authoritative Nameserver IP
 
 Use this selector to match against the IP address of the authoritative nameserver IP address.
@@ -391,9 +460,34 @@ Use this selector to filter domains belonging to specific [content categories](h
 
 UI name | API example | Evaluation phase  
 ---|---|---  
-Content Categories | `any(dns.content_category[*] in {1})` | Before DNS resolution  
+Content Categories | `any(content_categories[*] in {1})` | Before DNS resolution  
   
 When using an Allow or Block action, you can optionally [block IP addresses](https://developers.cloudflare.com/cloudflare-one/traffic-controls/domain-categories/#filter-traffic-by-resolved-ip-category) or [filter categories for `CNAME` records](https://developers.cloudflare.com/cloudflare-one/traffic-controls/domain-categories/#ignore-cname-domain-categories).
+
+### Device attributes
+
+DNS policies support all device attribute and tag selectors, including OS version conditions and reusable serial number lists. Queries must carry enrolled-device context. For a comparison with posture checks, refer to the [policy support matrix](https://developers.cloudflare.com/cloudflare-one/traffic-controls/device-attributes/#policy-support).
+
+Use device attributes to target devices directly, without creating a posture check. These selectors match information about enrolled Cloudflare One Clients, including administrator-assigned tags.
+
+The **Device attributes** group includes the following selectors:
+
+UI name | API example  
+---|---  
+Device OS | `device.os.type == "windows"`  
+Device Name | `device.name == "kiosk-01"`  
+Device Serial Number | `device.serial_number in {"ABC123" "DEF456"}`  
+Device ID | `device.id == "6d48997c-a1ec-4b16-b42e-d43ab4d071d1"`  
+Device Manufacturer | `device.manufacturer == "Acme"`  
+Device Model | `device.model == "Model One"`  
+Device Client Version | `device.client_version >= "2026.1.0"`  
+Device Tag | `device.tags["device-type"] == "kiosk"`  
+  
+You can [tag devices](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/#tag-devices) with key-value pairs and use **Device Tag** to apply policies to those groups.
+
+To match an OS version, select one **Device OS** and select **Add version**. For supported operators, OS-specific version fields, and matching behavior, refer to [Device attributes](https://developers.cloudflare.com/cloudflare-one/traffic-controls/device-attributes/).
+
+When using the API or Terraform, put device attribute expressions in `identity`.
 
 ### DNS CNAME Record
 
@@ -453,7 +547,7 @@ Use this selector to match against a domain and all subdomains. For example, you
 
 UI name | API example | Evaluation phase  
 ---|---|---  
-Domain | `any(dns.domains[*] == "example.com")` | Before DNS resolution  
+Domain | `any(domains[*] == "example.com")` | Before DNS resolution  
   
 Gateway policies do not support domains with non-Latin characters directly. To use a domain with non-Latin characters, add it to a [list](https://developers.cloudflare.com/cloudflare-one/reusable-components/lists/).
 
@@ -463,7 +557,7 @@ Use this selector to match against only the hostname specified. For example, you
 
 UI name | API example | Evaluation phase  
 ---|---|---  
-Host | `dns.fqdn == "example.com"` | Before DNS resolution  
+Host | `host == "example.com"` | Before DNS resolution  
   
 Gateway policies do not support hostnames with non-Latin characters directly. To use a hostname with non-Latin characters, add it to a [list](https://developers.cloudflare.com/cloudflare-one/reusable-components/lists/).
 
@@ -547,7 +641,7 @@ Use this selector to match domains (and optionally, [IP addresses](https://devel
 
 UI name | API example | Evaluation phase  
 ---|---|---  
-Security Categories | `any(dns.security_category[*] in {1})` | Before DNS resolution  
+Security Categories | `any(security_categories[*] in {1})` | Before DNS resolution  
   
 When using an Allow or Block action, you can optionally [block IP addresses](https://developers.cloudflare.com/cloudflare-one/traffic-controls/domain-categories/#filter-traffic-by-resolved-ip-category) or [filter categories for `CNAME` records](https://developers.cloudflare.com/cloudflare-one/traffic-controls/domain-categories/#ignore-cname-domain-categories).
 
@@ -569,7 +663,7 @@ South America | `SA`
   
 UI name | API example | Evaluation phase  
 ---|---|---  
-Source Continent IP Geolocation | `dns.src.geo.continent == "North America"` | Before DNS resolution  
+Source Continent IP Geolocation | `ip.src.continent == "North America"` | Before DNS resolution  
   
 ### Source Country
 
@@ -579,7 +673,7 @@ Geolocation is determined from the device's public IP address (typically assigne
 
 UI name | API example | Evaluation phase  
 ---|---|---  
-Source Country IP Geolocation | `dns.src.geo.country == "RU"` | Before DNS resolution  
+Source Country IP Geolocation | `ip.src.country == "RU"` | Before DNS resolution  
   
 ### Source IP
 
@@ -595,7 +689,7 @@ Use this selector to apply policies to the source internal IP address of a DNS q
 
 UI name | API example | Evaluation phase  
 ---|---|---  
-Source Internal IP | `dns.src_internal_ip == 10.10.0.1` | Before DNS resolution  
+Source Internal IP | `ip.src_internal == 10.10.0.1` | Before DNS resolution  
   
 ### Users
 
@@ -636,6 +730,8 @@ In the **Value** field, you can input a single value when using an equality comp
 ### Regular expressions
 
 Regular expressions are evaluated using Rust. The Rust implementation is slightly different than regex libraries used elsewhere. For more information, refer to our guide for [Wildcards](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/app-paths/#wildcards). To evaluate if your regex matches, you can use [Rustexp ↗︎](https://rustexp.lpil.uk/).
+
+Gateway evaluates regular expressions with Unicode support turned off, so a pattern with non-ASCII characters, such as Cyrillic letters, returns an error. To turn Unicode on, add the `u` flag: `(?u)` at the start applies it to the whole expression, and `(?u:...)` applies it to part of it. Domain names with non-ASCII characters reach Gateway in their punycode form, which starts with `xn--`. To match such a domain, write the regular expression against its punycode form.
 
 If you want to match multiple values, you can use the pipe symbol (`|`) as an OR operator. You do not need to use an escape character (`\`) before the pipe symbol. For example, the following expression evaluates to true when the hostname matches either `.*whispersystems.org` or `.*signal.org`:
 

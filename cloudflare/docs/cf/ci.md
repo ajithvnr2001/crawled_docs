@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cf/ci/
 title: Use cf in CI \u00b7 Cloudflare CLI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:48.730741+00:00
+fetched_at: 2026-12-09T14:29:17.476116+00:00
 ---
 
 # Use cf in CI · Cloudflare CLI docs
@@ -33,15 +33,13 @@ This workflow builds the project once for every pull request and every push to `
 
   1. Add `cf` as a development dependency, so every run uses the same release:
 
-npmyarnpnpmbun
+npmyarnpnpm
          
          npm i -D cf
          
          yarn add -D cf
          
          pnpm add -D cf
-         
-         bun add -d cf
 
 Projects created with `cf init` or migrated with `cf migrate` already include it.
 

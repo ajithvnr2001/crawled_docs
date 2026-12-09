@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/secrets-store/manage-secrets/how-to/
 title: How to \u00b7 Cloudflare Secrets Store docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:45.834191+00:00
+fetched_at: 2026-12-09T14:29:18.188434+00:00
 ---
 
 # How to · Cloudflare Secrets Store docs
@@ -63,7 +63,7 @@ Find your store ID in the [Secrets Store page ↗︎](https://dash.cloudflare.co
 Pass a JSON array of secret objects (`name`, `value`, `scopes`, and optional `comment`) via `--body` using a temporary file so secret values do not appear in shell history (refer to [CLI commands](https://developers.cloudflare.com/secrets-store/cli-commands/#cf-secrets-store-secrets-create) for the full `secrets.json` format and cleanup steps):
     
     
-    cf secrets-store secrets create <STORE_ID> --body @secrets.json
+    cf secrets-store secrets create <STORE_ID> --body "$(cat secrets.json)"
 
 Add more objects to the JSON array to create multiple secrets in a single request.
 
@@ -206,7 +206,7 @@ Cloudflare CLI
 
 `cf secrets-store secrets edit` sends a `PATCH` request, so fields you omit remain unchanged.
 
-To update the secret value without placing it in shell history, write the updated fields to a temporary JSON file, pass `--body @secret-update.json`, and remove the file:
+To update the secret value without placing it in shell history, write the updated fields to a temporary JSON file, pass `--body "$(cat secret-update.json)"`, and remove the file:
 
 secret-update.jsonjson
     
@@ -218,7 +218,7 @@ secret-update.jsonjson
     }
     
     
-    cf secrets-store secrets edit <SECRET_ID> --store-id <STORE_ID> --body @secret-update.json
+    cf secrets-store secrets edit <SECRET_ID> --store-id <STORE_ID> --body "$(cat secret-update.json)"
     rm secret-update.json
 
 To update only non-sensitive metadata such as scopes or comments, pass flags directly (repeat `--scopes` for multiple scopes):

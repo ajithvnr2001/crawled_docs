@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/r2/buckets/bucket-locks/
 title: Bucket locks \u00b7 Cloudflare R2 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:04.213524+00:00
+fetched_at: 2026-12-09T14:29:19.884527+00:00
 ---
 
 # Bucket locks · Cloudflare R2 docs
@@ -63,7 +63,7 @@ Cloudflare CLI
 
   3. Apply a bucket lock configuration from a JSON file using [`cf r2 buckets locks replace`](https://developers.cloudflare.com/r2/reference/cli-commands/#cf-r2-buckets-locks-replace):
          
-         cf r2 buckets locks replace <BUCKET_NAME> --body @<FILE_PATH>
+         cf r2 buckets locks replace <BUCKET_NAME> --body "$(cat '<FILE_PATH>')"
 
 
 
@@ -204,7 +204,7 @@ To remove all bucket lock rules from a bucket, run [`cf r2 buckets locks delete`
     
     cf r2 buckets locks delete <BUCKET_NAME>
 
-To remove a specific rule while keeping others, omit it from your configuration file and apply the updated configuration with `cf r2 buckets locks replace <BUCKET_NAME> --body @<FILE_PATH>`.
+To remove a specific rule while keeping others, omit it from your configuration file and apply the updated configuration with `cf r2 buckets locks replace <BUCKET_NAME> --body "$(cat '<FILE_PATH>')"`.
 
 Wrangler
 

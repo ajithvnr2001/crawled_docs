@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/insights/dex/diagnostics/speed-test/
 title: Speed test \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:32.566954+00:00
+fetched_at: 2026-12-09T14:29:30.003216+00:00
 ---
 
 # Speed test · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-05T10:23:32.566954+00:00
 
 # Speed test
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewRun a speed testSpeed test metrics Internet speed Latency Network quality score
 
@@ -96,7 +96,7 @@ speed-test.jsonjson
 
   3. Start the speed test with [`cf zero-trust dex commands create`](https://developers.cloudflare.com/cloudflare-one/insights/dex/cli-commands/#cf-zero-trust-dex-commands-create):
          
-         cf zero-trust dex commands create --commands @speed-test.json
+         cf zero-trust dex commands create --commands "$(cat speed-test.json)"
 
   4. To check whether the test has finished, run `cf zero-trust dex commands list --page 1 --per-page 20 --device-id <DEVICE_ID>` and review the `status` of the `speed-test` command.
 

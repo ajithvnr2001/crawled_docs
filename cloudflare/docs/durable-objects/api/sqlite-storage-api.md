@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/
 title: SQLite-backed Durable Object Storage \u00b7 Cloudflare Durable Objects docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:11:05.857490+00:00
+fetched_at: 2026-12-09T14:29:21.430618+00:00
 ---
 
 # SQLite-backed Durable Object Storage · Cloudflare Durable Objects docs
@@ -18,9 +18,9 @@ fetched_at: 2026-10-08T07:11:05.857490+00:00
 
 # SQLite-backed Durable Object Storage
 
-Last updated Sep 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewAccess storageSQL API exec databaseSizePITR (Point In Time Recovery) API getCurrentBookmark getBookmarkForTime onNextSessionRestoreBookmarkSynchronous KV API get put delete listAsynchronous KV API get put delete listAlarms getAlarm setAlarm deleteAlarmOther deleteAll transactionSync transaction syncStorage properties sqlRelated resources
+OverviewAccess storageSQL API exec databaseSizePITR (Point In Time Recovery) API getCurrentBookmark getBookmarkForTime onNextSessionRestoreBookmarkExport a SQLite databaseSynchronous KV API get put delete listAsynchronous KV API get put delete listAlarms getAlarm setAlarm deleteAlarmOther deleteAll transactionSync transaction syncStorage properties sqlRelated resources
 
 Note
 
@@ -58,7 +58,7 @@ Creating new namespaces with the [key-value storage backend](https://developers.
 
 Storage billing on SQLite-backed Durable Objects
 
-Storage billing for SQLite-backed Durable Objects will be enabled in January 2026, with a target date of January 7, 2026 (no earlier). Only SQLite storage usage on and after the billing target date will incur charges. For more information, refer to [Billing for SQLite Storage](https://developers.cloudflare.com/changelog/2025-12-12-durable-objects-sqlite-storage-billing/).
+Storage billing for SQLite-backed Durable Objects will be enabled in January 2026, with a target date of January 7, 2026 (no earlier). Only SQLite storage usage on and after the billing target date will incur charges. For more information, refer to [Billing for SQLite Storage](https://developers.cloudflare.com/changelog/post/2025-12-12-durable-objects-sqlite-storage-billing/).
 
 ## Access storage
 
@@ -199,7 +199,10 @@ For predictable behavior, fully consume cursors synchronously before the next `a
     
     // ✅ Safe: cursor is fully consumed before any await
     const rows = this.ctx.storage.sql.exec("SELECT * FROM users").toArray();
-    const result = await fetch("https://example.com", { method: "POST", body: JSON.stringify(rows) });
+    const result = await fetch("https://example.com", {
+    	method: "POST",
+    	body: JSON.stringify(rows),
+    });
     
     
     // ⚠️ No snapshot isolation: cursor may reflect changes made after it was created
@@ -429,6 +432,24 @@ This method returns a special bookmark representing the point in time immediatel
     # restore to 2 days ago
     bookmark = ctx.storage.getBookmarkForTime(now - timedelta(days=2))
     ctx.storage.onNextSessionRestoreBookmark(bookmark)
+
+## Export a SQLite database
+
+Use the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/) to download a SQLite-backed Durable Object's database as a single `.sqlite` file without waking the object:
+    
+    
+    cf durable-objects export --worker <WORKER_NAME> --class <CLASS_NAME> --name <OBJECT_NAME>
+
+The command writes `<OBJECT_NAME>.sqlite` in the current directory by default.
+
+Common options:
+
+  * `--output <FILE>` (`-o`): Write the exported database to a specific file path.
+  * `--id <OBJECT_ID>`: Export an object by its 64-character hex ID (for example, objects created with `newUniqueId()`) instead of `--name`. Cannot be combined with `--name` or `--jurisdiction`.
+  * `--jurisdiction <JURISDICTION>`: Specify the [jurisdiction](https://developers.cloudflare.com/durable-objects/reference/data-location/#restrict-durable-objects-to-a-jurisdiction) for an object selected with `--name`: `eu`, `fedramp`, `us`, or `none` (default). Cannot be combined with `--id`.
+  * `--namespace-id <NAMESPACE_ID>`: Target a namespace by ID instead of `--worker` and `--class` when they are ambiguous. Cannot be combined with `--worker` or `--class`.
+
+
 
 ## Synchronous KV API
 

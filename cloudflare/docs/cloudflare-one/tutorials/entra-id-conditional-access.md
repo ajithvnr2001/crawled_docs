@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/tutorials/entra-id-conditional-access/
 title: Use Microsoft Entra ID Conditional Access policies in Cloudflare Access \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:13.578308+00:00
+fetched_at: 2026-12-09T14:29:22.210757+00:00
 ---
 
 # Use Microsoft Entra ID Conditional Access policies in Cloudflare Access · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-08T12:58:13.578308+00:00
 
 # Use Microsoft Entra ID Conditional Access policies in Cloudflare Access
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you beginSet up an identity provider for your applicationAdd API permission in Entra IDConfigure Conditional Access in Entra IDSync Conditional Access with Zero TrustCreate an Access application
 
@@ -102,7 +102,7 @@ Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-sta
 
   4. Update the identity provider with [`cf zero-trust identity-providers update`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-update):
          
-         cf zero-trust identity-providers update <IDP_ID> --body @entra-id.json
+         cf zero-trust identity-providers update <IDP_ID> --body "$(cat entra-id.json)"
 
 Access validates the Conditional Access configuration with Entra ID when you save. If the update returns `conditional_access_invalid_config`, check the API permission that you added in Entra ID.
 

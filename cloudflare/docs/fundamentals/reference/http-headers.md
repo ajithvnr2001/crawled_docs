@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/fundamentals/reference/http-headers/
 title: Cloudflare HTTP headers \u00b7 Cloudflare Fundamentals docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-16T09:12:13.537663+00:00
+fetched_at: 2026-12-09T14:29:36.888498+00:00
 ---
 
 # Cloudflare HTTP headers · Cloudflare Fundamentals docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-16T09:12:13.537663+00:00
 
 # Cloudflare HTTP headers
 
-Last updated Nov 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewRequest headers Accept-Encoding CF-Connecting-IP CF-Connecting-IPv6 CF-EW-Via CF-Pseudo-IPv4 True-Client-IP (Enterprise plan only) X-Forwarded-For X-Forwarded-Proto Cf-Ray CF-IPCountry CF-Visitor CDN-Loop CF-Connecting-O2O CF-Worker Connection Considerations for SpectrumResponse headers Removed response headers Added response headers
 
@@ -36,7 +36,7 @@ For incoming requests, the value of this header will always be set to `accept-en
 
 ### CF-Connecting-IP
 
-`CF-Connecting-IP` provides the client IP address connecting to Cloudflare to the origin web server. This header will only be sent on the traffic from Cloudflare's edge to your origin web server.
+`CF-Connecting-IP` provides the client IP address connecting to Cloudflare to the origin web server. For requests made by Workers, the value depends on the subrequest destination. Refer to CF-Connecting-IP in Worker subrequests.
 
 For guidance on logging your visitor's original IP address, refer to [Restoring original visitor IPs](https://developers.cloudflare.com/support/troubleshooting/restoring-visitor-ips/restoring-original-visitor-ips/).
 
@@ -48,11 +48,27 @@ In same-zone Worker subrequests, the value of `CF-Connecting-IP` reflects the va
 
 In cross-zone subrequests from one Cloudflare zone to another Cloudflare zone, the `CF-Connecting-IP` value will be set to the Worker client IP address `'2a06:98c0:3600::103'` for security reasons.
 
-For Worker subrequests destined for a non-Cloudflare customer zone, the Worker script controls the client IP headers: both `CF-Connecting-IP` and `x-real-ip` can be altered by the Worker. If the subrequest forwards the original request's headers unchanged, both headers reflect the client's IP address.
-
-To authenticate that traffic originates from your own zone, use zone-level or per-hostname [Authenticated Origin Pulls](https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/) with your own certificate, or [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/).
+For Worker subrequests to destinations not proxied by Cloudflare, the Worker can set or overwrite `CF-Connecting-IP`. The destination can therefore receive a value chosen by the Worker. `x-real-ip` is an internal Cloudflare header and is stripped before delivery to these destinations by default.
 
 When no Worker subrequest is triggered, `cf-connecting-ip` reflects the client's IP address and the `x-real-ip` header is stripped.
+
+#### Trust visitor IP headers
+
+Protect the Cloudflare-to-origin connection
+
+Visitor IP headers are not authentication credentials for users or clients. An IP address can be shared by multiple users.
+
+A connection from a [Cloudflare IP address](https://developers.cloudflare.com/fundamentals/concepts/cloudflare-ip-addresses/) does not prove that a request passed through your zone or its security rules. Cloudflare IP ranges are shared across customers.
+
+Before using `CF-Connecting-IP`, `True-Client-IP`, or `X-Forwarded-For` for IP-based access restrictions or rate limiting, authenticate the Cloudflare-to-origin connection.
+
+For public HTTPS origins, we recommend mutual TLS (mTLS) using [zone-level](https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/set-up/zone-level/) or [per-hostname Authenticated Origin Pulls](https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/set-up/per-hostname/). Use a client certificate dedicated to your zone or hostname. Configure your origin to require and verify client certificates, trusting only a certificate authority (CA) dedicated to that zone or hostname. If you use a shared CA, also validate the expected leaf certificate or an explicitly allowlisted certificate identity. Reject requests with missing, untrusted, or unexpected certificates. Refer to [When to use your own certificate](https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/#when-to-use-your-own-certificate) for these trust requirements. Global AOP uses a shared certificate and does not identify your zone.
+
+Alternatively, use [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/) and block direct public access to your origin.
+
+Your own Workers must also preserve or set visitor IP headers according to your application's trust requirements.
+
+An authenticated origin connection does not make client-supplied entries in `X-Forwarded-For` trustworthy. Use `CF-Connecting-IP` or `True-Client-IP`, or configure your application to parse `X-Forwarded-For` according to its trusted proxy chain.
 
 ### CF-Connecting-IPv6
 
@@ -77,6 +93,8 @@ If [Pseudo IPv4](https://developers.cloudflare.com/network/pseudo-ipv4/) is set 
 
 There is no difference between the `True-Client-IP` and `CF-Connecting-IP` headers besides the name of the header. Some Enterprise customers with legacy devices need `True-Client-IP` to avoid updating firewalls or load-balancers to read a custom header name.
 
+`True-Client-IP` does not provide additional authentication. The same visitor IP header trust requirements apply.
+
 To add a `True-Client-IP` HTTP header to requests, [enable the **Add "True-Client-IP" header** Managed Transform](https://developers.cloudflare.com/rules/transform/managed-transforms/configure/).
 
 Alternatively, if you do not wish to receive the `True-Client-IP` header or any HTTP header that may contain the visitor's IP address, [enable the **Remove visitor IP headers** Managed Transform](https://developers.cloudflare.com/rules/transform/managed-transforms/configure/).
@@ -100,6 +118,8 @@ Using the previous example where a request was proxied twice (proxies A and B) b
 Note
 
 To restore the original visitor IP address at your origin web server, Cloudflare recommends that your logs or applications look at `CF-Connecting-IP` or `True-Client-IP` instead of `X-Forwarded-For`. `CF-Connecting-IP` and `True-Client-IP` both have a consistent format containing only one IP address.
+
+Before relying on these values for security decisions, follow the visitor IP header trust requirements.
 
 ### X-Forwarded-Proto
 

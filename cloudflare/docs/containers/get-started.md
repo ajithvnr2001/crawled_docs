@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/containers/get-started/
 title: Get started \u00b7 Cloudflare Containers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T02:58:47.229782+00:00
+fetched_at: 2026-12-09T14:29:17.621234+00:00
 ---
 
 # Get started · Cloudflare Containers docs
@@ -17,7 +17,7 @@ fetched_at: 2026-12-04T02:58:47.229782+00:00
 
 # Get started
 
-Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites Ensure Docker is running locallyDeploy your first Container Check deployment status Make requests to ContainersUnderstanding the Code Configuration The Container Image Worker codeView Containers in your DashboardNext Steps
 
@@ -60,7 +60,7 @@ Cloudflare CLI
 
 The starter template uses Wrangler. To deploy it with `cf`, make sure your Node.js version meets the [Cloudflare CLI requirements](https://developers.cloudflare.com/cf/get-started/). Then install `cf`, Vite, and the [Cloudflare Vite plugin v2](https://developers.cloudflare.com/workers/vite-plugin/v2-beta/) as development dependencies:
 
-npmyarnpnpmbun
+npmyarnpnpm
     
     
     npm i -D cf vite@8 @cloudflare/vite-plugin@beta
@@ -70,9 +70,6 @@ npmyarnpnpmbun
     
     
     pnpm add -D cf vite@8 @cloudflare/vite-plugin@beta
-    
-    
-    bun add -d cf vite@8 @cloudflare/vite-plugin@beta
 
 Replace `wrangler.jsonc` with the `cloudflare.config.ts` from Configuration. Add `vite.config.ts` in the project root:
 
@@ -223,7 +220,7 @@ cloudflare.config.tsts
       	name: "hello-containers",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-04",
+      	compatibilityDate: "2026-12-09",
       	env: {
       		MY_CONTAINER: bindings.durableObject({
       			worker: "hello-containers",

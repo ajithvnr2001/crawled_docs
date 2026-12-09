@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/session-management/
 title: Session management \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T11:11:05.764354+00:00
+fetched_at: 2026-12-09T14:29:32.523824+00:00
 ---
 
 # Session management · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-07T11:11:05.764354+00:00
 
 # Session management
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSession durations Global session duration Policy session duration Application session duration Cloudflare One Client session duration MFA session duration Order of enforcementRevoke user sessions Per-Application Per-User Subsequent LoginsLog out as a userAJAX
 
@@ -129,7 +129,7 @@ To set the application session duration:
 
   3. Update the application:
          
-         cf zero-trust access applications update <APP_ID> --body @app.json
+         cf zero-trust access applications update <APP_ID> --body "$(cat app.json)"
 
 
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/access-controls/service-credentials/service-tokens/
 title: Service tokens \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T11:11:04.274088+00:00
+fetched_at: 2026-12-09T14:29:31.242098+00:00
 ---
 
 # Service tokens · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-07T11:11:04.274088+00:00
 
 # Service tokens
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCreate a service token Client Secret formatTag service tokens Add or edit tags Authorize service tokens by tagConnect your service to Access RequestStrict service token authenticationRotate service token secretsRecover a leaked service tokenRenew service tokensManage inactive service tokensTurn a service token on or offRevoke service tokensSet a token expiration alertReceive leaked service token alerts
 
@@ -303,7 +303,7 @@ app.jsonjson
 
   3. Update the application with the edited file:
          
-         cf zero-trust access applications update <APP_ID> --body @app.json
+         cf zero-trust access applications update <APP_ID> --body "$(cat app.json)"
 
   4. Add the header to any HTTP request. For example,
          
@@ -317,8 +317,6 @@ app.jsonjson
 Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
-     * `Individual Access App Read`
-     * `Individual Access App Admin`
      * `Access: Apps Write`
      * `Access: Apps Read`
      * `Zero Trust Read`
@@ -336,7 +334,6 @@ Get an Access applicationbash
 Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
-     * `Individual Access App Admin`
      * `Access: Apps Write`
      * `Zero Trust Write`
      * `Access: Apps and Policies Write`
@@ -510,7 +507,6 @@ Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
 
-  * `Individual Access Service Token Admin`
   * `Access: Service Tokens Write`
   * `Zero Trust Write`
 
@@ -527,7 +523,6 @@ Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
 
-  * `Individual Access Service Token Admin`
   * `Access: Service Tokens Write`
   * `Zero Trust Write`
 
@@ -643,7 +638,6 @@ Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
 
-  * `Individual Access Service Token Admin`
   * `Access: Service Tokens Write`
   * `Zero Trust Write`
 
@@ -680,7 +674,6 @@ Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
 
-  * `Individual Access Service Token Admin`
   * `Access: Service Tokens Write`
   * `Zero Trust Write`
 

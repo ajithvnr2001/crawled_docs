@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/platform/pricing/
 title: Pricing \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T02:58:54.228097+00:00
+fetched_at: 2026-12-09T14:29:44.632722+00:00
 ---
 
 # Pricing · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-04T02:58:54.228097+00:00
 
 # Pricing
 
-Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewControl usage costsWorkers Example pricing How to switch usage modelsWorkers LogsWorkers Trace Events LogpushWorkers KVHyperdriveQueuesWorkflowsD1 DefinitionsDurable Objects Compute billing Storage billingVectorize Calculating vector dimensionsR2Containers Network EgressService bindingsFine Print
 
@@ -464,9 +464,11 @@ R2 charges based on the total volume of data stored, along with two classes of o
 
 There are no charges for egress bandwidth.
 
+[R2 Standard storage pricing is increasing](https://developers.cloudflare.com/changelog/post/2026-12-08-r2-pricing-update/) to $0.0185 / GB-month on January 1, 2027. Existing pay-as-you-go subscriptions move to the new rate on March 15, 2027.
+
 | Free | Standard storage | Infrequent Access storage  
 ---|---|---|---  
-Storage | 10 GB-month / month | $0.015 / GB-month | $0.01 / GB-month  
+Storage | 10 GB-month / month | $0.0185 / GB-month | $0.01 / GB-month  
 Class A Operations | 1 million requests / month | $4.50 / million requests | $9.00 / million requests  
 Class B Operations | 10 million requests / month | $0.36 / million requests | $0.90 / million requests  
 Data Retrieval (processing) | None | None | $0.01 / GB  

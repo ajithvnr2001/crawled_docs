@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/d1/get-started/
 title: Getting started \u00b7 Cloudflare D1 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:58.430776+00:00
+fetched_at: 2026-12-09T14:29:21.188925+00:00
 ---
 
 # Getting started · Cloudflare D1 docs
@@ -346,9 +346,9 @@ After adding the D1 binding to `cloudflare.config.ts`, create a `schema.sql` fil
          CREATE TABLE IF NOT EXISTS Customers (CustomerId INTEGER PRIMARY KEY, CompanyName TEXT, ContactName TEXT);
          INSERT INTO Customers (CustomerID, CompanyName, ContactName) VALUES (1, 'Alfreds Futterkiste', 'Maria Anders'), (4, 'Around the Horn', 'Thomas Hardy'), (11, 'Bs Beverages', 'Victoria Ashworth'), (13, 'Bs Beverages', 'Random Name');
 
-  2. Initialize your local development database first by running `cf d1 raw` with `--local` and `@schema.sql`:
+  2. Initialize your local development database first by running `cf d1 raw` with `--local` and the SQL from `schema.sql`:
          
-         cf d1 raw <DATABASE_ID> --sql @schema.sql --local
+         cf d1 raw <DATABASE_ID> --sql="$(cat schema.sql)" --local
 
 Note
 
@@ -572,7 +572,7 @@ Before deploying your Worker to production, run `schema.sql` against your remote
 
   1. Create tables and add entries to your remote database with `schema.sql`:
          
-         cf d1 query <DATABASE_ID> --sql @schema.sql
+         cf d1 query <DATABASE_ID> --sql="$(cat schema.sql)"
 
   2. Validate the data is in your remote database:
          

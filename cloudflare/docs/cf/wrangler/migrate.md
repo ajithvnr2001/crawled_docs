@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cf/wrangler/migrate/
 title: Migrate a Wrangler project \u00b7 Cloudflare CLI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:48.441929+00:00
+fetched_at: 2026-12-09T14:29:12.900729+00:00
 ---
 
 # Migrate a Wrangler project · Cloudflare CLI docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-08T12:57:48.441929+00:00
 
 # Migrate a Wrangler project
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you beginPreview the migrationChoose a bundlerRun the migrationReview what changedRead the outputResolve follow-up items Durable Objects Environments Build settings Source maps D1 migrations Other required items Workflows and Containers SecretsFinish the projectValidate the projectDeployRemove the Wrangler configurationTroubleshooting No Wrangler configuration found Git worktree is not clean cloudflare.config.ts already exists Wrangler is missing or too old Migration incomplete Wrangler migration did not run Wrangler is not installed Unknown command: migrate
 
@@ -157,7 +157,7 @@ When framework setup does not choose a bundler, the output notes which bundler w
 
 To adopt the Vite bundler in a plain Worker project that does not use a framework or Vite yet, install Vite and the Cloudflare Vite plugin 2.0 before migrating (or migrate first and switch afterwards):
 
-npmyarnpnpmbun
+npmyarnpnpm
     
     
     npm i -D vite @cloudflare/vite-plugin@rc
@@ -167,9 +167,6 @@ npmyarnpnpmbun
     
     
     pnpm add -D vite @cloudflare/vite-plugin@rc
-    
-    
-    bun add -d vite @cloudflare/vite-plugin@rc
 
 Then create `vite.config.ts`:
 
@@ -359,6 +356,8 @@ Replace `--env <NAME>` with `--mode <NAME>`:
     cf build --mode staging
     cf deploy --mode staging
 
+`cf` does not use `CLOUDFLARE_ENV` to select a mode. If your scripts or CI set `CLOUDFLARE_ENV=staging` for Wrangler, pass `--mode staging` to each `cf` command that needs that mode. Setting `CLOUDFLARE_ENV` alone leaves the command's default mode unchanged.
+
 A required item that applies to the top-level configuration appears again for each environment that inherits it.
 
 Without `--mode`, the Wrangler bundler uses the `default` branch. The Vite bundler uses the `development` mode for `cf dev` and `production` for `cf build` and `cf deploy`. With the Vite bundler, an environment named `production` or `development` would be selected without `--mode`, so `cf migrate` marks it as required. Rename that `case`, for example to `"prod"`, and pass the new name with `--mode`.
@@ -461,7 +460,7 @@ Installing `cf` | Appears after a failed install or when no `package.json` is be
   
 To install `cf` as a development dependency, run:
 
-npmyarnpnpmbun
+npmyarnpnpm
     
     
     npm i -D cf
@@ -471,9 +470,6 @@ npmyarnpnpmbun
     
     
     pnpm add -D cf
-    
-    
-    bun add -d cf
 
 ### Workflows and Containers
 

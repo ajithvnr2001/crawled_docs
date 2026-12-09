@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/sdk/get-started/
 title: Getting started (Sandbox SDK 0.x) \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:51.763376+00:00
+fetched_at: 2026-12-09T14:29:17.089693+00:00
 ---
 
 # Getting started (Sandbox SDK 0.x) · Cloudflare Sandboxes docs
@@ -85,7 +85,7 @@ Cloudflare CLI
 
 The template uses Wrangler by default. Install `cf` as a dev dependency so `cloudflare.config.ts` can import `cf/config`:
 
-npmyarnpnpmbun
+npmyarnpnpm
     
     
     npm i -D cf
@@ -95,9 +95,6 @@ npmyarnpnpmbun
     
     
     pnpm add -D cf
-    
-    
-    bun add -d cf
 
 Then replace `wrangler.jsonc` with `cloudflare.config.ts`:
 
@@ -129,7 +126,7 @@ cloudflare.config.tsts
       	name: "my-sandbox",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-08",
+      	compatibilityDate: "2026-12-09",
       	compatibilityFlags: ["nodejs_compat"],
       	env: {
       		Sandbox: bindings.durableObject({

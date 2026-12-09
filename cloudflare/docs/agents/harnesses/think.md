@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/harnesses/think/
 title: Think \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-24T12:11:02.314759+00:00
+fetched_at: 2026-12-09T14:29:38.573052+00:00
 ---
 
 # Think · Cloudflare Agents docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-24T12:11:02.314759+00:00
 
 # Think
 
-Last updated Nov 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewQuick start Install Server Client Configuration TracingThink vs AIChatAgent When to use AIChatAgent When to use ThinkChoose a turn API runTurn() Pick a shortcut Add messages without a turnIn this sectionAcknowledgmentsExampleRelated
 
@@ -50,7 +50,7 @@ npmyarnpnpmbun
     
     bun add @cloudflare/think @cloudflare/computer agents ai zod @ai-sdk/provider react @ai-sdk/react
 
-Think supports AI SDK v6 and v7. Use `ai@^6` with `@ai-sdk/react@^3`, or use `ai@^7` with `@ai-sdk/react@^4`. Keep the AI SDK packages on matching major versions throughout your project.
+Think requires AI SDK v7: `ai@^7`, and `@ai-sdk/react@^4` if you use the React hooks. Keep the AI SDK packages on matching major versions throughout your project.
 
 ### Server
     
@@ -180,7 +180,7 @@ That is it. Think handles the WebSocket chat protocol, message persistence, the 
     {
       "$schema": "./node_modules/wrangler/config-schema.json",
       // Set this to today's date
-      "compatibility_date": "2026-11-24",
+      "compatibility_date": "2026-12-09",
       "compatibility_flags": [
         "nodejs_compat"
       ],
@@ -207,7 +207,7 @@ That is it. Think handles the WebSocket chat protocol, message persistence, the 
     
     
     # Set this to today's date
-    compatibility_date = "2026-11-24"
+    compatibility_date = "2026-12-09"
     compatibility_flags = ["nodejs_compat"]
     
     [ai]

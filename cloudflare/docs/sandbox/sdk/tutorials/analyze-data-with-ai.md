@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/sdk/tutorials/analyze-data-with-ai/
 title: Analyze data with AI (Sandbox SDK 0.x) \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:49.488055+00:00
+fetched_at: 2026-12-09T14:29:18.601041+00:00
 ---
 
 # Analyze data with AI (Sandbox SDK 0.x) · Cloudflare Sandboxes docs
@@ -322,12 +322,12 @@ The following content appears twice: first for the Cloudflare CLI (`cf`), then f
 
 Cloudflare CLI
 
-Put `{"type": "secret_text", "text": "<ANTHROPIC_API_KEY>"}` in an uncommitted JSON file using your key from the [Anthropic Console ↗︎](https://console.anthropic.com/) and upload it with `--body @<FILE>`:
+Put `{"type": "secret_text", "text": "<ANTHROPIC_API_KEY>"}` in an uncommitted JSON file using your key from the [Anthropic Console ↗︎](https://console.anthropic.com/) and pass its contents to `--body`:
     
     
     cf workers secrets update ANTHROPIC_API_KEY \
     	--worker analyze-data \
-    	--body @<SECRET_FILE>.json
+    	--body "$(cat '<SECRET_FILE>.json')"
 
 Wrangler
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/integrations/service-providers/sentinelone/
 title: SentinelOne - Posture checks \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:14.336797+00:00
+fetched_at: 2026-12-09T14:29:24.239912+00:00
 ---
 
 # SentinelOne - Posture checks · Cloudflare One docs
@@ -22,7 +22,7 @@ Integrations
 
 # SentinelOne
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesSet up SentinelOne as a service provider 1\. Obtain SentinelOne settings 2\. Add SentinelOne as a service provider 3\. Configure the posture checkDevice posture attributes Detect user risk behavior
 
@@ -83,7 +83,7 @@ Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-sta
          cf zero-trust devices posture integrations create \
            --name "SentinelOne" \
            --type sentinelone_s2s \
-           --integration-config-client-secret @api-token.txt \
+           --integration-config-client-secret="$(cat api-token.txt)" \
            --integration-config-api-url "https://<S1-DOMAIN>.sentinelone.net" \
            --interval 1h
          rm api-token.txt

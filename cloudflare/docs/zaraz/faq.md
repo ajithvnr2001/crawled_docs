@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/zaraz/faq/
 title: FAQ \u00b7 Cloudflare Zaraz docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:18:18.763879+00:00
+fetched_at: 2026-12-09T14:29:12.656871+00:00
 ---
 
 # FAQ · Cloudflare Zaraz docs
@@ -17,9 +17,9 @@ fetched_at: 2026-10-08T07:18:18.763879+00:00
 
 # FAQ
 
-Last updated Apr 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/zaraz/faq/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewGeneral Setting up Zaraz Zaraz Web APITools Google Analytics Facebook Pixel Google Ads Custom HTML Other toolsConsent How do I show the consent modal again to all users?
+OverviewGeneral Setting up Zaraz Zaraz Web APITools Google Analytics Facebook Pixel Google Ads Real User Monitoring Custom HTML Other toolsConsent How do I show the consent modal again to all users?
 
 Below you will find answers to our most commonly asked questions. If you cannot find the answer you are looking for, refer to the [community page ↗︎](https://community.cloudflare.com/) or [Discord channel ↗︎](https://discord.cloudflare.com) to explore additional resources.
 
@@ -165,6 +165,14 @@ Conversion ID and Conversion Label are usually provided by Google Ads as a "gtag
     });
 
 The Conversion ID is the first part of `send_to` parameter, without the `AW-`. In the above example it would be `123456789`. The Conversion Label is the second part of the `send_to` parameter, therefore `AbC-D_efG-h12_34-567` in the above example. When setting up your Google Ads conversions through Zaraz, take the information from the original scripts you were asked to implement.
+
+### Real User Monitoring
+
+#### How do I switch RUM from Zaraz back to Web Analytics?
+
+First, [disable the Cloudflare Real User Monitoring tool in Zaraz](https://developers.cloudflare.com/zaraz/custom-actions/edit-tools-and-actions/#enable-or-disable-a-tool). If you use [Preview & Publish Workflow](https://developers.cloudflare.com/zaraz/history/preview-mode/), select **Publish** to make that change live before switching modes in Web Analytics. This prevents both loaders from running at the same time.
+
+In **Web Analytics** > **Manage site** , select **Enable** or **Enable, excluding visitor data in the EU (EEA, GB, CH)** , then select **Update**. Web Analytics injects the beacon independently of Zaraz consent settings.
 
 ### Custom HTML
 

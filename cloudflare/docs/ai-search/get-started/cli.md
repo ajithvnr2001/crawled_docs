@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-search/get-started/cli/
 title: CLI \u00b7 Cloudflare AI Search docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:42.078024+00:00
+fetched_at: 2026-12-09T14:29:17.929259+00:00
 ---
 
 # CLI · Cloudflare AI Search docs
@@ -32,7 +32,7 @@ Cloudflare CLI
 
 Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) globally:
 
-npmyarnpnpmbun
+npmyarnpnpm
     
     
     npm install --global cf
@@ -42,9 +42,6 @@ npmyarnpnpmbun
     
     
     pnpm add --global cf
-    
-    
-    bun add --global cf
 
 Wrangler
 

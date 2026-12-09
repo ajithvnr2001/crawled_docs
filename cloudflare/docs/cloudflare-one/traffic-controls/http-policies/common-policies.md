@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/common-policies/
 title: Common HTTP policies \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:08.858037+00:00
+fetched_at: 2026-12-09T14:29:34.778145+00:00
 ---
 
 # Common HTTP policies · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-08T12:58:08.858037+00:00
 
 # Common policies
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBlock sites Block sites by hostname Block sites by URLBlock content categoriesBlock unauthorized applicationsCheck user identitySkip inspection for groups of applicationsCheck device posture Enforce a minimum OS version Check for a specific fileEnforce session durationIsolate high risk sites in remote browserBypass inspection for self-signed certificatesBlock file typesIsolate or block shadow IT applications 1\. Isolate unreviewed or in review applications 2\. Block unapproved applicationsBlock Google services Block Google Drive downloads Block Google Drive uploads Block Gmail downloads Block Google Translate proxyFilter WebSocket traffic
 
@@ -346,24 +346,24 @@ You can select either individual applications or the entire Do Not Inspect set, 
 
 ## Check device posture
 
-Require devices to have certain software installed or other configuration attributes. For instructions on setting up a device posture check, refer to [Enforce device posture](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/).
+Use [device attribute selectors](https://developers.cloudflare.com/cloudflare-one/traffic-controls/device-attributes/) for OS, hostname, serial number, physical-device ID, hardware, or client version. Use [device posture checks](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/) for health requirements such as installed software, disk encryption, or endpoint security provider results.
 
 ### Enforce a minimum OS version
 
-Perform an [OS version check](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/os-version/) to ensure users are running at least a minimum version.
+Select **Device OS** , choose _Windows_ , and select **Add version** with the `>=` operator. This example allows HTTP traffic from Windows devices running version `10.0.26100` or later without creating an OS posture check.
 
 Selector | Operator | Value | Action  
 ---|---|---|---  
-Passed Device Posture Checks | in | _Minimum OS version_ | Allow  
+Device OS | is | _Windows_ , version `>= 10.0.26100` | Allow  
       
     
     cf zero-trust gateway rules create \
       --name "Require OS version" \
-      --description "Perform an OS version check for minimum version" \
+      --description "Allow Windows devices running the minimum OS version" \
       --enabled true \
       --action allow \
       --filters http \
-      --device-posture 'any(device_posture.checks.passed[*] in {"<POSTURE_CHECK_UUID>"})'
+      --identity 'device.os.type == "windows" and device.os.windows.version >= "10.0.26100"'
 
 Required API token permissions
 
@@ -379,18 +379,17 @@ Create a Zero Trust Gateway rulebash
     	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
     	--json '{
     		"name": "Require OS version",
-    		"description": "Perform an OS version check for minimum version",
+    		"description": "Allow Windows devices running the minimum OS version",
     		"enabled": true,
     		"action": "allow",
     		"filters": [
     				"http"
     		],
     		"traffic": "",
-    		"identity": "",
-    		"device_posture": "any(device_posture.checks.passed[*] in {\"<POSTURE_CHECK_UUID>\"})"
+    		"identity": "device.os.type == \"windows\" and device.os.windows.version >= \"10.0.26100\""
     	}'
 
-To get the UUIDs of your device posture checks, use the [List device posture rules](https://developers.cloudflare.com/api/resources/zero_trust/subresources/devices/subresources/posture/methods/list/) endpoint.
+An Allow rule does not block requests that fail its conditions. Add a lower-precedence Block policy for the same destination to enforce this minimum version.
 
 ### Check for a specific file
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/device-uuid/
 title: Device UUID \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:22.459235+00:00
+fetched_at: 2026-12-09T14:29:22.543658+00:00
 ---
 
 # Device UUID · Cloudflare One docs
@@ -22,11 +22,13 @@ Reusable components[Posture checks](https://developers.cloudflare.com/cloudflare
 
 # Device UUID
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Assign UUIDs to devices2\. Create a list of UUIDs3\. Enable the posture check
 
 Cloudflare One allows you to build Zero Trust rules based on device UUIDs supplied in an MDM file. You can create these rules so that access to applications is granted only to users connecting from company devices.
+
+To target a device by its Cloudflare-assigned physical-device UUID in Gateway, use the [Device ID selector](https://developers.cloudflare.com/cloudflare-one/traffic-controls/device-attributes/#selectors). This posture check instead matches the `unique_client_id` value supplied through MDM.
 
 ## Prerequisites
 
@@ -40,9 +42,7 @@ Cloudflare One allows you to build Zero Trust rules based on device UUIDs suppli
 You will need to use a [managed deployment tool](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/) to assign UUIDs. It is not possible to assign them manually.
 
   1. Generate a unique identifier for each corporate device. For best practices on choosing UUIDs, refer to the [Android documentation ↗︎](https://developer.android.com/training/articles/user-data-ids#best-practices-android-identifiers).
-
   2. Enter the UUIDs into your MDM configuration file using the [`unique_client_id` key](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/parameters/#unique_client_id).
-
 
 
 
@@ -51,17 +51,11 @@ You will need to use a [managed deployment tool](https://developers.cloudflare.c
 To create rules based on device UUIDs, you first need to create a [Gateway List](https://developers.cloudflare.com/cloudflare-one/reusable-components/lists/) of UUIDs.
 
   1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Reusable components** > **Lists**.
-
   2. Select **Create manual list** or **Upload CSV**. For larger teams, we recommend uploading a CSV or using Cloudflare's [API endpoint](https://developers.cloudflare.com/api/resources/zero_trust/subresources/gateway/subresources/lists/methods/list/).
-
   3. Give your list a descriptive name, as this name will appear when configuring your policies.
-
   4. Set **List Type** to _Device IDs_.
-
   5. Enter the UUIDs of the devices your team manages, or upload your CSV file.
-
   6. Select **Save**.
-
 
 
 
@@ -75,7 +69,7 @@ Create a list of type `DEVICE` with [`cf zero-trust gateway lists create`](https
       --type DEVICE \
       --items '[{"value":"<UUID_1>"},{"value":"<UUID_2>"}]'
 
-For larger teams, put the items in a JSON file and pass it with `--items @device-uuids.json`.
+For larger teams, save the items in `device-uuids.json` and pass the JSON with `--items "$(cat device-uuids.json)"`.
 
 Note
 
@@ -84,20 +78,14 @@ Hyphens are automatically stripped from UUIDs. For example, the posture check wi
 ## 3\. Enable the posture check
 
   1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Reusable components** > **Posture checks**.
-
   2. Go to **Cloudflare One Client checks** and select **Add a check**.
-
   3. Select **Unique Client ID**.
-
-  4. You will be prompted for the following information:
-
+  4. You will be prompted for the following information: 
      * **Name** : Enter a unique name for this device posture check.
      * **Operating system** : Select the operating system of the device.
      * **List** : Select your list of UUIDs.
   5. Select **Save**.
-
   6. [Verify](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/#2-verify-device-posture-checks) that the posture check is returning the expected results.
-
 
 
 

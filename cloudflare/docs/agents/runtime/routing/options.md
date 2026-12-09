@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/runtime/routing/options/
 title: Routing options \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-30T08:19:18.309861+00:00
+fetched_at: 2026-12-09T14:29:39.787751+00:00
 ---
 
 # Routing options · Cloudflare Agents docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-30T08:19:18.309861+00:00
 
 # Routing options
 
-Last updated Oct 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrefixCORSPlacementPropsRetries
 
@@ -36,8 +36,8 @@ Option | Type | Description
 `locationHint` | `DurableObjectLocationHint` | Hints where to create objects, such as `"enam"`.  
 `props` | `object` | JSON-serializable values passed to `onStart(props)` when the request starts the object.  
 `routingRetry` | `false | RoutingRetryOptions` | Retries transient Durable Object errors. Enabled by default.  
-`onBeforeConnect` | `(request, route) => Response | Request | void` | Runs in the Worker before a WebSocket upgrade is forwarded.  
-`onBeforeRequest` | `(request, route) => Response | Request | void` | Runs in the Worker before an HTTP request is forwarded.  
+`onBeforeConnect` | `(request, route) => Response | Request | void` | Runs in the Worker before a WebSocket upgrade is forwarded. `route` is the matched `{ className, name }`.  
+`onBeforeRequest` | `(request, route) => Response | Request | void` | Runs in the Worker before an HTTP request is forwarded. `route` is the matched `{ className, name }`.  
   
 `onBeforeConnect` and `onBeforeRequest` are covered in [Authentication](https://developers.cloudflare.com/agents/runtime/routing/authentication/).
 
@@ -122,7 +122,7 @@ For credentialed requests, pass your own headers with a specific origin:
     	},
     } satisfies ExportedHandler<Env>;
 
-Matched `OPTIONS` requests get the CORS headers without reaching the object. Responses that `onBeforeRequest` returns also get them. WebSocket upgrade responses never do.
+Matched `OPTIONS` requests get the CORS headers without running the hooks or reaching the object. Responses that `onBeforeRequest` returns also get them. WebSocket upgrade responses never do.
 
 ## Placement
 

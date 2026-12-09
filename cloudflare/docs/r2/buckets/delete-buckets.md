@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/r2/buckets/delete-buckets/
 title: Delete buckets \u00b7 Cloudflare R2 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:03.877184+00:00
+fetched_at: 2026-12-09T14:29:20.028233+00:00
 ---
 
 # Delete buckets · Cloudflare R2 docs
@@ -87,7 +87,7 @@ Apply a lifecycle rule that expires all objects after 1 day:
     cf r2 buckets lifecycle replace <BUCKET_NAME> \
       --rules '[{"id":"expire-all","enabled":true,"conditions":{"prefix":""},"deleteObjectsTransition":{"condition":{"type":"Age","maxAge":86400}}}]'
 
-After the bucket is empty, clear the lifecycle rules (or restore your saved rules with `cf r2 buckets lifecycle replace <BUCKET_NAME> --body @lifecycle.json`):
+After the bucket is empty, clear the lifecycle rules (or restore your saved rules with `cf r2 buckets lifecycle replace <BUCKET_NAME> --body "$(cat lifecycle.json)"`):
     
     
     cf r2 buckets lifecycle replace <BUCKET_NAME> --rules '[]'

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/artifacts/api/rest-api/
 title: REST API \u00b7 Artifacts \u00b7 Cloudflare Artifacts docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-23T16:40:01.648207+00:00
+fetched_at: 2026-12-09T14:29:36.751519+00:00
 ---
 
 # REST API · Artifacts · Cloudflare Artifacts docs
@@ -18,9 +18,9 @@ fetched_at: 2026-10-23T16:40:01.648207+00:00
 
 # REST API
 
-Last updated Oct 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/artifacts/api/rest-api/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewBase URL and authenticationShared typesNamespaces Create a namespace List namespaces Get a namespace Delete a namespaceRepos Create a repo List repos Get a repo Delete a repo Fork a repo Import a public HTTPS remoteRepo content Read commit history Read a commit Read a tree Read a blob Read a file Read a raw fileTokens List tokens for a repo Create a token Revoke a tokenErrorsNext steps
+OverviewBase URL and authenticationShared typesNamespaces Create a namespace List namespaces Get a namespace Delete a namespaceRepos Create a repo List repos Get a repo Delete a repo Fork a repo Shallow fork a repo Import a public HTTPS remoteRepo content Read commit history Read a commit Read a tree Read a blob Read a file Read a raw fileTokens List tokens for a repo Create a token Revoke a tokenErrorsNext steps
 
 Use the Artifacts REST API to manage repos, remotes, forks, imports, and tokens from external systems.
 
@@ -85,7 +85,7 @@ Returned repo tokens are secrets. Do not log them or store them in long-lived re
     
     
     export type NamespaceName = string;
-    export type Jurisdiction = "eu" | "us";
+    export type Jurisdiction = "unrestricted" | "eu" | "us" | "fedramp";
     export type RepoName = string;
     export type BranchName = string;
     export type Scope = "read" | "write";
@@ -167,7 +167,7 @@ Use the account-level base URL.
 Request body:
 
   * `namespace` `NamespaceName` required
-  * `jurisdiction` `"eu" | "us"` optional (default: unrestricted)
+  * `jurisdiction` `"unrestricted" | "eu" | "us" | "fedramp"` optional (default: unrestricted)
 
 
     
@@ -275,7 +275,7 @@ Response type:
     		"description": "Repository for automation experiments",
     		"default_branch": "main",
     		"remote": "https://<ACCOUNT_ID>.artifacts.cloudflare.net/git/default/starter-repo.git",
-    		"token": "art_v1_0123456789abcdef0123456789abcdef01234567?expires=1760000000"
+    		"token": "art_v2_x_0123456789abcdef0123456789abcdef01234567?expires=1760000000"
     	},
     	"success": true,
     	"errors": [],
@@ -450,13 +450,88 @@ Response type:
     		"description": "Repository for automation experiments",
     		"default_branch": "main",
     		"remote": "https://<ACCOUNT_ID>.artifacts.cloudflare.net/git/default/starter-repo-copy.git",
-    		"token": "art_v1_89abcdef0123456789abcdef0123456789abcdef?expires=1760003600",
+    		"token": "art_v2_x_89abcdef0123456789abcdef0123456789abcdef?expires=1760003600",
     		"objects": 128
     	},
     	"success": true,
     	"errors": [],
     	"messages": []
     }
+
+### Shallow fork a repo
+
+Route: `POST /artifacts/namespaces/:namespace/repos/:name/shallow-fork`
+
+Copies the files of one commit from a source repo into the repo named in the route. The target repo must already exist and be empty. The target gets one new commit with no parent on its default branch. No other history, branches, tags, or objects from the source are copied.
+
+Note
+
+Shallow fork is in limited beta. Contact your account team to enable it for your account. Until it is enabled, this route returns `404 Not Found`.
+
+Request body:
+
+  * `source.namespace` `string` required
+  * `source.name` `RepoName` required
+  * `commit` `string` required — Full 40-character commit hash. Branch and tag names are not accepted.
+  * `message` `string` optional — Commit message for the new commit, 1–65,536 characters. Defaults to the source commit message.
+
+
+
+Response type:
+    
+    
+    export interface ShallowForkRequest {
+    	source: {
+    		namespace: string;
+    		name: RepoName;
+    	};
+    	commit: string;
+    	message?: string;
+    }
+    
+    export interface ShallowForkResult {
+    	head: string;
+    	tree: string;
+    	source_commit: string;
+    	objects: number;
+    }
+    
+    export type ShallowForkResponse = ApiEnvelope<ShallowForkResult>;
+    
+    
+    curl --request POST "$ARTIFACTS_BASE_URL/repos/customer-site-123/shallow-fork" \
+    	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+    	--header "Content-Type: application/json" \
+    	--data '{
+    	  "source": { "namespace": "templates", "name": "storefront" },
+    	  "commit": "9f2c1e7a4b8d3f6e0a1c5b9d2e7f4a8c3b6d1e0f"
+    	}'
+    
+    
+    {
+    	"result": {
+    		"head": "1b1cd1e7343b280990837641fa559c3cfe219693",
+    		"tree": "6402f7b7d13f21915d85d8ec2cd1e3faa1082ca8",
+    		"source_commit": "9f2c1e7a4b8d3f6e0a1c5b9d2e7f4a8c3b6d1e0f",
+    		"objects": 1843
+    	},
+    	"success": true,
+    	"errors": [],
+    	"messages": []
+    }
+
+The request returns `201 Created` for a new fork. Repeating the same request returns `200 OK` with the same `head`, so retries are safe.
+
+Status | Meaning  
+---|---  
+`400` | The body is invalid, the source is in a different [jurisdiction](https://developers.cloudflare.com/artifacts/guides/data-localization/), or the commit has more than 250,000 files and folders.  
+`404` | The source repo, the commit, or the target repo does not exist.  
+`409` | The target repo is not empty, for example because it already holds a different fork.  
+`413` | The copy would exceed the target repo's storage limit.  
+`422` | `commit` is not a commit, or the commit contains a file that cannot be copied.  
+`503` | Another write to the target repo is in progress. Retry after the `Retry-After` delay.  
+  
+For a step-by-step workflow, refer to [Fork repositories from templates](https://developers.cloudflare.com/artifacts/guides/fork-from-templates/).
 
 ### Import a public HTTPS remote
 
@@ -503,7 +578,7 @@ Pass a full HTTPS Git remote URL, for example `https://github.com/facebook/react
     		"description": null,
     		"default_branch": "main",
     		"remote": "https://<ACCOUNT_ID>.artifacts.cloudflare.net/git/default/react-mirror.git",
-    		"token": "art_v1_fedcba9876543210fedcba9876543210fedcba98?expires=1760007200"
+    		"token": "art_v2_x_fedcba9876543210fedcba9876543210fedcba98?expires=1760007200"
     	},
     	"success": true,
     	"errors": [],
@@ -668,7 +743,7 @@ Response type:
     {
     	"result": {
     		"id": "0123456789abcdef",
-    		"plaintext": "art_v1_0123456789abcdef0123456789abcdef01234567?expires=1760000000",
+    		"plaintext": "art_v2_x_0123456789abcdef0123456789abcdef01234567?expires=1760000000",
     		"scope": "read",
     		"expires_at": "<ISO_TIMESTAMP>"
     	},
@@ -728,7 +803,7 @@ Call the same Artifacts operations from a Worker through the Artifacts binding.
 
 Use repo remotes and tokens with standard git-over-HTTPS tooling.
 
-[PreviousWorkers binding](https://developers.cloudflare.com/artifacts/api/workers-binding/)[NextGit protocol](https://developers.cloudflare.com/artifacts/api/git-protocol/)
+[PreviousWorkers binding](https://developers.cloudflare.com/artifacts/api/workers-binding/)[NextCLI commands](https://developers.cloudflare.com/artifacts/api/cli-commands/)
 
 Was this helpful?
 

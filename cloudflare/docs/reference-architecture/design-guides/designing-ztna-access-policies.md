@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/reference-architecture/design-guides/designing-ztna-access-policies/
 title: Designing ZTNA access policies for Cloudflare Access \u00b7 Cloudflare Reference Architecture docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:11.223366+00:00
+fetched_at: 2026-12-09T14:29:33.299489+00:00
 ---
 
 # Designing ZTNA access policies for Cloudflare Access · Cloudflare Reference Architecture docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-13T08:48:11.223366+00:00
 
 # Designing ZTNA access policies for Cloudflare Access
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewIntroduction Who is this document for and what will you learn?Prerequisites Active domain in Cloudflare Network route to applications Identity Device postureBuilding policies Access application types Authentication Policies Access GroupsUse cases Only allow company wiki access to users on trusted devices Secure access to Salesforce Only allow secure admins access to database tools Secure RDP accessSummary
 
@@ -263,7 +263,7 @@ For example, you can define "Employees" once as an Access Group, and then use th
 
 Below is a diagram featuring an Access Group named "Secure Administrators," which uses a range of attributes to define the characteristics of secure administrators. The diagram shows the addition of two other Access Groups within "Secure Administrators". The groups include devices running on either the latest Windows or macOS, along with the requirement that the device must have either File
 
-![Figure 6 - An access group that matches to IT administrators on secure systems.](https://developers.cloudflare.com/cdn-cgi/image/onerror=redirect,width=1132,height=360,format=svg/_astro/cf1-ref-arch-24.aWooHqll.svg)Figure 6 - An access group that matches to IT administrators on secure systems.
+![Figure 6 - An access group that matches to IT administrators on secure systems.](https://developers.cloudflare.com/cdn-cgi/image/onerror=redirect,width=1132,height=360,format=svg/_astro/figure6.aWooHqll.svg)Figure 6 - An access group that matches to IT administrators on secure systems.
 
 ## Use cases
 
@@ -455,7 +455,7 @@ Authentication method | SMS
 **Additional Settings** |   
 Purpose justification | On  
   
-Here, we are introducing a high number of security posture checks, starting with MFA. We have two expressions regarding MFA: the first one requires that users authenticate with a MFA method. The second 'excludes' expression pointing out that SMS is not considered a valid authentication method. We do this because SMS is one of the easier methods for attackers to exploit and subvert, and therefore [considered less secure ↗︎](https://sec.okta.com/articles/2020/05/sms-two-factor-authentication-worse-just-good-password) than other MFA methods. As a result, we are only allowing access when the user provides stronger credentials such as a hard key or an OTP from an authenticator app. Enforcing these stricter MFA requirements reduces the risk of credential-based attacks, and makes it much more challenging for potential attackers to gain unauthorized access to this critical database—even if they have obtained the user's password.
+Here, we are introducing a high number of security posture checks, starting with MFA. We have two expressions regarding MFA: the first one requires that users authenticate with a MFA method. The second 'excludes' expression pointing out that SMS is not considered a valid authentication method. We do this because SMS is one of the easier methods for attackers to exploit and subvert, and therefore [considered less secure ↗︎](https://sec.okta.com/articles/2023/08/byo-telephony-and-future-sms-okta/) than other MFA methods. As a result, we are only allowing access when the user provides stronger credentials such as a hard key or an OTP from an authenticator app. Enforcing these stricter MFA requirements reduces the risk of credential-based attacks, and makes it much more challenging for potential attackers to gain unauthorized access to this critical database—even if they have obtained the user's password.
 
 Other posture elements here include:
 
@@ -522,10 +522,14 @@ Destination Port | 3389
 **Identity** |   
 User Group Names | Server Admins  
 **Device Posture** |   
-Passed Device Posture Checks | WARP Check (Mac OS) (File) Latest Version of macOS (OS version)  
+Passed Device Posture Checks | WARP Check (Mac OS) (File)  
+**Device attributes** |   
+Device OS | macOS, version `>= 14`  
 **Action** | Allow  
 **Enforce Cloudflare One Client session duration** | 60m0s  
   
+Use [Device OS with a nested version condition](https://developers.cloudflare.com/cloudflare-one/traffic-controls/device-attributes/#operating-systems-and-versions) for the minimum macOS version. Keep the file check as a posture requirement. Choose the minimum OS version required by your organization.
+
 Defining the application here is simple, as Cloudflare automatically fills in the IP range, and you need to limit the detected protocol to RDP. However, the rules for private IP applications are slightly different. You will notice they appear as network policies under the Cloudflare Gateway menu, despite managing them in Access. Certain options, such as checking for MFA and external evaluation, do not appear here. However, these attributes can be verified when the user activates their device client and authenticates to their organization.
 
 One option available here is enforcing the device agent client session duration. This means that after a certain amount of time, the user will be forced to reauthenticate. This feature allows you to take a Zero Trust approach to protecting private IP applications as well. It ensures that even if a user's credentials are compromised or their device is left unattended, the potential window for unauthorized access is limited. By regularly requiring reauthentication, we are continuously verifying the user's identity and authorization status, aligning with the core Zero Trust principle of "never trust, always verify."
@@ -546,7 +550,7 @@ Related resources
 
 
 
-[PreviousZero Trust for SaaS applications](https://developers.cloudflare.com/reference-architecture/design-guides/zero-trust-for-saas/)[NextNetwork-focused VPN migration](https://developers.cloudflare.com/reference-architecture/design-guides/network-vpn-migration/)
+[PreviousZero Trust for SaaS applications](https://developers.cloudflare.com/reference-architecture/design-guides/zero-trust-for-saas/)[NextIdentity-gated edge](https://developers.cloudflare.com/reference-architecture/design-guides/identity-gated-edge/)
 
 Was this helpful?
 

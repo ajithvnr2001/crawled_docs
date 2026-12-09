@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/browser-run/how-to/pre-render-pages/
 title: Pre-render pages for crawlers \u00b7 Cloudflare Browser Run docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-14T08:45:56.102589+00:00
+fetched_at: 2026-12-09T14:29:45.903637+00:00
 ---
 
 # Pre-render pages for crawlers · Cloudflare Browser Run docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-14T08:45:56.102589+00:00
 
 # Pre-render pages for crawlers
 
-Last updated Nov 13, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Configure Browser Run2\. Add the pre-rendering Worker3\. Test pre-rendering4\. DeployProduction considerationsRelated resources
 
@@ -49,7 +49,31 @@ The page you pre-render can run anywhere. The Worker in this tutorial only acts 
 
 ## 1\. Configure Browser Run
 
-Add a Browser Run binding to your Wrangler configuration:
+Add a Browser Run binding to your Worker configuration:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "my-prerender-worker",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-09",
+      	env: {
+      		BROWSER: bindings.browser(),
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
@@ -58,7 +82,7 @@ Add a Browser Run binding to your Wrangler configuration:
       "main": "src/index.ts",
       "upload_source_maps": true,
       // Set this to today's date
-      "compatibility_date": "2026-11-14",
+      "compatibility_date": "2026-12-09",
       "browser": {
         "binding": "BROWSER"
       }
@@ -69,18 +93,20 @@ Add a Browser Run binding to your Wrangler configuration:
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-11-14"
+    compatibility_date = "2026-12-09"
     
     [browser]
     binding = "BROWSER"
 
 Caution
 
-Using the `.quickAction()` method for Browser Run Quick Actions requires a `compatibility_date` of `2026-03-24` or later.
+Using the `.quickAction()` method for Browser Run Quick Actions requires a compatibility date of `2026-03-24` or later (`compatibilityDate` in `cloudflare.config.ts`, or `compatibility_date` in Wrangler configuration).
 
 ## 2\. Add the pre-rendering Worker
 
 Replace the contents of `src/index.ts` with the following Worker. Update `ALLOWED_HOSTNAMES` to include the hostnames that your Worker can pre-render.
+
+src/index.jsjs
     
     
     // Only render pages you control. This prevents the Worker from becoming
@@ -158,6 +184,8 @@ Replace the contents of `src/index.ts` with the following Worker. Update `ALLOWE
     		}
     	},
     };
+
+src/index.tsts
     
     
     interface Env {
@@ -251,6 +279,14 @@ The `waitUntil: "networkidle2"` option waits until the page has no more than two
 
   1. Start your Worker locally:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf dev
+
+Wrangler
+
 npmyarnpnpm
          
          npx wrangler dev
@@ -259,9 +295,17 @@ npmyarnpnpm
          
          pnpm wrangler dev
 
-Wrangler runs the `.quickAction()` call against a Chrome instance on your machine.
+Local development runs the `.quickAction()` call against a Chrome instance on your machine.
 
   2. In another terminal, request a rendered page:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         curl "http://localhost:5173/?url=https://example.com/"
+
+Wrangler
          
          curl "http://localhost:8787/?url=https://example.com/"
 
@@ -273,6 +317,14 @@ The response should contain the rendered HTML for the target page.
 ## 4\. Deploy
 
   1. Deploy the Worker after local validation:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+         
+         cf deploy
+
+Wrangler
 
 npmyarnpnpm
          

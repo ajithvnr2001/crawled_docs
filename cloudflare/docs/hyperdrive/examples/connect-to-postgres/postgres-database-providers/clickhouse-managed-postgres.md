@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/hyperdrive/examples/connect-to-postgres/postgres-database-providers/clickhouse-managed-postgres/
 title: ClickHouse Managed Postgres \u00b7 Cloudflare Hyperdrive docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:47.272277+00:00
+fetched_at: 2026-12-09T14:29:20.148429+00:00
 ---
 
 # ClickHouse Managed Postgres · Cloudflare Hyperdrive docs
@@ -65,11 +65,11 @@ The following content appears twice: first for the Cloudflare CLI (`cf`), then f
 
 Cloudflare CLI
 
-  1. Upload the CA certificate to your Cloudflare account. Prefix the file path with `@` so `cf` reads the PEM file contents:
+  1. Upload the CA certificate to your Cloudflare account. Pass the PEM file contents to `--certificates`:
          
          cf ssl mtls-certificates create \
            --ca \
-           --certificates @postgres-ca.pem \
+           --certificates="$(cat postgres-ca.pem)" \
            --name clickhouse-postgres-ca
 
   2. Copy the certificate `id` from the JSON response. Create a Hyperdrive configuration using that ID and your database connection details:
@@ -185,7 +185,7 @@ cloudflare.config.tsts
     	entrypoint,
     	// Dates on or after 2026-08-04 enable nodejs_compat by default
     	// Set this to today's date
-    	compatibilityDate: "2026-12-08",
+    	compatibilityDate: "2026-12-09",
     	env: {
     		HYPERDRIVE: bindings.hyperdrive({
     			id: "<YOUR_HYPERDRIVE_ID>",
@@ -203,7 +203,7 @@ Wrangler
     		"nodejs_compat"
     	],
     	// Set this to today's date
-    	"compatibility_date": "2026-12-08",
+    	"compatibility_date": "2026-12-09",
     	"hyperdrive": [
     		{
     			"binding": "HYPERDRIVE",
@@ -215,7 +215,7 @@ Wrangler
     
     compatibility_flags = [ "nodejs_compat" ]
     # Set this to today's date
-    compatibility_date = "2026-12-08"
+    compatibility_date = "2026-12-09"
     
     [[hyperdrive]]
     binding = "HYPERDRIVE"
