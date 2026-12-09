@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/overview/platform/
 title: Platform (Web App) - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-10-17T10:47:41.453104+00:00
+fetched_at: 2026-12-09T22:38:12.798718+00:00
 ---
 
 # Platform (Web App) - Fish Audio
@@ -10,6 +10,8 @@ fetched_at: 2026-10-17T10:47:41.453104+00:00
 > Source: https://docs.fish.audio/overview/platform/
 
 ## On this page
+
+Back to top
 
   * Create audio
   * Voices
@@ -33,11 +35,7 @@ The [Fish Audio web app](https://fish.audio/app) gives you every capability with
 
 This page is an orientation map of the web app. Use the links below to open each tool. To build with code instead, see the [SDK Quickstart](https://docs.fish.audio/developer-guide/sdk-guide/quickstart) or the [API Reference](https://docs.fish.audio/api-reference/introduction).
 
-## 
-
-​
-
-Create audio
+## Create audio
 
 ## Text-to-Speech
 
@@ -63,11 +61,7 @@ Generate music from a description.
 
 Split audio into stems (e.g. vocals and background).
 
-## 
-
-​
-
-Voices
+## Voices
 
 ## Voice Cloning
 
@@ -93,21 +87,13 @@ Manage the voice models you’ve created or saved.
 
 Create, preview, and publish reusable pronunciation rules. Follow the [dictionary guide](https://docs.fish.audio/developer-guide/core-features/fine-grained-control/pronunciation-dictionaries) to use a published version in TTS requests.
 
-## 
-
-​
-
-Produce projects
+## Produce projects
 
 ## Story Studio
 
 Assemble multi-speaker, long-form audio (audiobooks, dialogue, and narration) in a project editor.
 
-## 
-
-​
-
-Library & history
+## Library & history
 
 ## Generation History
 
@@ -117,11 +103,7 @@ Find, replay, and download everything you’ve generated.
 
 Your saved audio, models, and collections.
 
-## 
-
-​
-
-Account & billing
+## Account & billing
 
 ## API Keys
 
@@ -138,6 +120,10 @@ Track your consumption.
 ## Teams
 
 Shared workspaces, members, and billing for organizations.
+
+## Enterprise SSO
+
+Configure SAML 2.0 or OIDC single sign-on, domain verification, and JIT provisioning. Step-by-step guide.
 
 Was this page helpful?
 

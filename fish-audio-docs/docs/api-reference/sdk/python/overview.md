@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/overview/
 title: Overview - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T20:56:42.758485+00:00
+fetched_at: 2026-12-09T22:38:12.743255+00:00
 ---
 
 # Overview - Fish Audio
@@ -13,8 +13,7 @@ fetched_at: 2026-12-07T20:56:42.758485+00:00
 
 Back to top
 
-  * Fish Audio Python SDK
-  * Changes to PyPI Versioning
+  * Fish Audio Python SDK guide
   * Installation
   * Authentication
   * Quick Start
@@ -24,12 +23,19 @@ Back to top
     * Real-time Streaming
     * Voice agents: when the reply pauses
     * Voice Cloning
+    * Agents
+    * A first agent
+    * The life of an agent
+    * Let a user talk to it
+    * Read conversations and recordings
+    * Call a phone number
+    * Good to know
   * Resource Clients
+  * Webhooks
   * Tracing
   * Error Handling
     * Trace IDs
-  * Resources
-  * License
+  * Upgrading from 2025.x
 
 
 
@@ -43,17 +49,9 @@ Fish Audio Python SDK for text-to-speech and voice cloning
 
 Copy pageCopy page
 
-![Fish Audio Python SDK](https://raw.githubusercontent.com/fishaudio/fish-audio-python/refs/heads/main/.github/assets/banner-light.svg)
+# Fish Audio Python SDK guide
 
-# Fish Audio Python SDK
-
-[![PyPI version](https://img.shields.io/pypi/v/fish-audio-sdk.svg)](https://badge.fury.io/py/fish-audio-sdk) [![Python Version](https://img.shields.io/badge/python-3.9+-blue)](https://pypi.org/project/fish-audio-sdk/) [![PyPI - Downloads](https://img.shields.io/pypi/dm/fish-audio-sdk)](https://pypi.org/project/fish-audio-sdk/) [![codecov](https://img.shields.io/codecov/c/github/fishaudio/fish-audio-python)](https://codecov.io/gh/fishaudio/fish-audio-python) [![License](https://img.shields.io/github/license/fishaudio/fish-audio-python)](https://github.com/fishaudio/fish-audio-python/blob/main/LICENSE) The official Python library for the Fish Audio API **Documentation:** [Python SDK Guide](https://docs.fish.audio/developer-guide/sdk-guide/python/) | [API Reference](https://docs.fish.audio/api-reference/sdk/python/)
-
-> [!IMPORTANT]
-> 
-> ## Changes to PyPI Versioning
-> 
-> For existing users on Fish Audio Python SDK, please note that the starting version is now `1.0.0`. The last version before this was `2025.6.3`. You may need to adjust your version constraints accordingly. The original API in the `fish_audio_sdk` package has NOT been removed, but you will not receive any updates if you continue using the old versioning scheme. The simplest fix is to update your dependency to `fish-audio-sdk>=1.0.0` to continue receiving updates, or by pinning to a specific version like `fish-audio-sdk==1.0.0` when installing via your package manager. There are no changes to the API itself in this transition. If you’re using the legacy `fish_audio_sdk` and would like to switch to the newer, more robust `fishaudio` package, see the [migration guide](https://docs.fish.audio/archive/python-sdk-legacy/migration-guide) to upgrade.
+Every feature of the SDK with working examples. The [README](https://github.com/fishaudio/fish-audio-python#readme) is the short version, and the generated [API reference](https://docs.fish.audio/api-reference/sdk/python/client) lists every class and method. Package: [PyPI](https://pypi.org/project/fish-audio-sdk/) · [GitHub](https://github.com/fishaudio/fish-audio-python). **Contents:** Installation · Authentication · Quick start · Text-to-speech · Speech-to-text · Real-time streaming · Voice cloning · Agents · Resource clients · Webhooks · Tracing · Error handling · Upgrading from 2025.x
 
 ## Installation
     
@@ -142,8 +140,8 @@ Or provide directly:
     )
     
     # S3 Pro Free: the same model at $0 under fair-use limits, for testing and
-    # prototyping, including on a $0 API balance. The earlier name "s2.1-pro-free"
-    # is still accepted and is served by s3-pro-free.
+    # prototyping, including on a $0 API balance. It replaces "s2.1-pro-free":
+    # send "s3-pro-free" instead.
     free_audio = client.tts.convert(
         text="Free speech",
         model="s3-pro-free",
@@ -251,7 +249,7 @@ With `AsyncFishAudio`, await the call: it returns once the response starts, and 
             update_captions(stream.segments)  # timings so far, in seconds from the start
     
 
-Text without words (only punctuation, or a sound tag such as `[sigh]`) still produces audio, but the API has no timings for it: `segments` is then empty and `result.duration` is `None`. `s1` and `transcribe-1` are deprecated and will be retired on December 31, 2026. After that date, requests that specify them are served by `s3-pro` and `transcribe-2-pro`. Using a deprecated model emits a `FutureWarning`; with Python’s default warning filters it is shown once per calling line. A coroutine scheduled with `asyncio.create_task` or `gather` runs from asyncio’s code, so its warning points there and is shown once in all. A file transcription (`asr.transcribe()`) that names no model runs on the API’s default model (`transcribe-1` until it is retired, `transcribe-2-pro` after) and emits a `FutureWarning`, shown as the deprecation warnings above are; pass a model (the `model` argument or a `model` header) to silence it. Write the model ID exactly, for example `transcribe-2-pro`: the API runs a name it does not know on its default model, and the SDK does not check names. A model that only an httpx request hook or auth flow adds is not seen, so such a request still gets the warning; if you also turn warnings into errors, pass `model` in the call. See [Model Deprecations](https://docs.fish.audio/developer-guide/models-pricing/deprecations). [Learn more](https://docs.fish.audio/developer-guide/sdk-guide/python/text-to-speech)
+Text without words (only punctuation, or a sound tag such as `[sigh]`) still produces audio, but the API has no timings for it: `segments` is then empty and `result.duration` is `None`. `s1` and `transcribe-1` are deprecated and will be retired on December 31, 2026. After that date, requests that specify them are served by `s3-pro` and `transcribe-2-pro`. Using a deprecated model emits a `FutureWarning`; with Python’s default warning filters it is shown once per calling line. A coroutine scheduled with `asyncio.create_task` or `gather` runs from asyncio’s code, so its warning points there and is shown once in all. A file transcription (`asr.transcribe()`) that names no model runs on the API’s default model (`transcribe-1` until it is retired, `transcribe-2-pro` after) and emits a `FutureWarning`, shown as the deprecation warnings above are; pass a model (the `model` argument or a `model` header) to silence it. Write the model ID exactly, for example `transcribe-2-pro`: the API runs a name it does not know on its default model, and the SDK does not check names. A model that only an httpx request hook or auth flow adds is not seen, so such a request still gets the warning; if you also turn warnings into errors, pass `model` in the call. See [Model Deprecations](https://docs.fish.audio/developer-guide/models-pricing/deprecations). [Learn more](https://docs.fish.audio/features/text-to-speech)
 
 ### Speech-to-Text
     
@@ -287,7 +285,7 @@ Text without words (only punctuation, or a sound tag such as `[sigh]`) still pro
     print(plain.text)
     
 
-The Pro models also take `num_speakers`, `min_speakers` and `max_speakers` (speaker-count hints), and `transcribe-2-pro` takes `text_format="spoken"` (numbers in words), `verbatim=False` (asks the model to leave out fillers and false starts) and `keyterms=["Fish Audio", ...]` (terms to spell as listed). Options left as `None` are not sent; the API ignores those a model does not use. [Learn more](https://docs.fish.audio/developer-guide/sdk-guide/python/speech-to-text) **Realtime:** stream live audio and get the transcript turn by turn, with `transcribe-stream-2` (the default) or `transcribe-stream-1`. Send 16-bit mono PCM in 20–40 ms chunks as you capture it:
+The Pro models also take `num_speakers`, `min_speakers` and `max_speakers` (speaker-count hints), and `transcribe-2-pro` takes `text_format="spoken"` (numbers in words), `verbatim=False` (asks the model to leave out fillers and false starts) and `keyterms=["Fish Audio", ...]` (terms to spell as listed). Options left as `None` are not sent; the API ignores those a model does not use. [Learn more](https://docs.fish.audio/features/speech-to-text) **Realtime:** stream live audio and get the transcript turn by turn, with `transcribe-stream-2` (the default) or `transcribe-stream-1`. Send 16-bit mono PCM in 20–40 ms chunks as you capture it:
     
     
     import wave
@@ -359,7 +357,7 @@ A problem the session survives, such as a message the server cannot use, arrives
     print(" ".join(transcript))
     
 
-The client’s `timeout` covers HTTP requests and the WebSocket handshake, not a session in progress. To put a time limit on a session, use `asyncio.timeout` (Python 3.11+) with `AsyncFishAudio`, which raises `TimeoutError`, or with `FishAudio` call `stream.close()` from a timer thread, which ends the loop without an error. Either way you keep only what arrived before the limit:
+The client’s `timeout` covers HTTP requests and the WebSocket handshake, not a session in progress. It limits each wait of a request (to connect, to send, for the next bytes of the response), not the whole call. To put a time limit on a session, use `asyncio.timeout` (Python 3.11+) with `AsyncFishAudio`, which raises `TimeoutError`, or with `FishAudio` call `stream.close()` from a timer thread, which ends the loop without an error. Either way you keep only what arrived before the limit:
     
     
     import asyncio
@@ -467,7 +465,7 @@ The server collects text until it has about 50 characters, and it keeps the last
         ...
     
 
-[Learn more](https://docs.fish.audio/developer-guide/sdk-guide/python/websocket)
+[Learn more](https://docs.fish.audio/features/text-to-speech/realtime)
 
 ### Voice Cloning
 
@@ -497,7 +495,262 @@ The server collects text until it has about 50 characters, and it keeps the last
     audio = client.tts.convert(text="Using my saved voice", reference_id=voice.id)
     
 
-[Learn more](https://docs.fish.audio/developer-guide/sdk-guide/python/voice-cloning)
+[Learn more](https://docs.fish.audio/features/voice-cloning)
+
+### Agents
+
+`client.agents` creates and runs [voice agents](https://docs.fish.audio/agents/overview). Use it on your server: it needs your API key.
+
+What you want to do| `client.agents`  
+---|---  
+Create, rename, copy or delete an agent| `create`, `update`, `clone`, `delete`; `templates` to start from a ready one  
+Change its prompt, voice, model or other settings| `config.update` (the draft), `llm_models.list`, `background_sounds`  
+Put the draft live, see what is live, go back| `publish`, `versions`, `deployments.list`  
+Give it documents to answer from| `knowledge.sources`, `knowledge.folders`  
+Let it call your server or another service| `tools`, `integrations`  
+Test it| `tests`, `tests.batches`, `tests.runs`, `tests.folders`, `tests.settings`, `tests.tools`  
+Let a user talk to it in the browser| `sessions.create`  
+Read conversations and recordings, listen in, hang up| `sessions.list`, `sessions.get`, `sessions.get_recording`, `sessions.listen`, `sessions.end`  
+Call a phone number, or be called| `calls.create`, `phone_numbers`, `whatsapp_accounts`  
+  
+What the docs call a conversation is a `session` here. `sessions.create` returns the token that the browser SDK takes.
+
+#### A first agent
+
+The shortest path from nothing to a conversation: an agent, live, and a session a browser can join.
+    
+    
+    from fishaudio import FishAudio
+    
+    agents = FishAudio().agents
+    
+    agent_id = agents.create(
+        name="Hello agent",
+        config={"prompt": {"system_prompt": "You are a friendly assistant. Be brief."}},
+    ).agent_id
+    agents.publish(agent_id)  # only a published agent takes conversations
+    session = agents.sessions.create(agent_id=agent_id)
+    print(session.to_dict())  # give this to the browser SDK to join
+    
+
+When the conversation is over, end the session and delete the agent. A session ended before anyone joined is cancelled.
+    
+    
+    agents.sessions.end(session.session_id)
+    agents.delete(agent_id)
+    
+
+#### The life of an agent
+
+Changes to its `config` go to a draft. `publish` puts the draft live, and only a published agent takes conversations. This script tests the draft, publishes it, changes it, goes back, and deletes everything. If it stops halfway, what it made stays. Test runs are billed.
+    
+    
+    from fishaudio import ConflictError, FishAudio
+    
+    agents = FishAudio().agents
+    
+    # What it knows, and what it can do. A file on disk works too: source=Path("hours.md")
+    source = agents.knowledge.sources.create(
+        source=("hours.md", b"We are open Monday to Friday, 9:00 to 17:00."),
+    )
+    tool = agents.tools.create(
+        name="lookup_order",
+        description="Look up the delivery status of an order by its number.",
+        method="POST",
+        url="https://example.com/orders/lookup",  # your server
+        parameters={
+            "type": "object",
+            "properties": {
+                "order_number": {"type": "string", "description": "The order number"}
+            },
+            "required": ["order_number"],
+        },
+        body_template='{"order_number": "{{order_number}}"}',
+    )
+    agent_id = agents.create(
+        name="Order support",
+        config={
+            "prompt": {
+                "system_prompt": "You are the support agent of Acme. Keep answers short.",
+                "first_message_mode": "fixed",
+                "first_message": "Hi, this is Acme. How can I help?",
+            },
+            "knowledge_base": {
+                "enabled": True,
+                "knowledge_source_ids": [source.knowledge_source_id],
+            },
+            "tools": {"enabled": True, "tool_ids": [tool.tool_id]},
+        },
+    ).agent_id
+    
+    # A test is a conversation and what the next reply must do.
+    test = agents.tests.create(
+        name="Knows the opening hours",
+        conversation=[{"role": "user", "text": "Are you open on Sunday?"}],
+        expectation="Says that the shop is closed on Sunday.",
+        agent_ids=[agent_id],
+    )
+    
+    
+    def test_and_publish(title):
+        batch = agents.tests.batches.create(agent_id, all=True)
+        # Returns when every run has finished. A failed test does not raise.
+        batch = agents.tests.batches.wait(agent_id, batch.batch_id)
+        if batch.run_count == 0 or batch.passed != batch.run_count:
+            for run in batch.runs:
+                print(run.status, run.agent_reply, run.judge_reasoning or run.error)
+            raise SystemExit(f"Not published: {batch.passed} of {batch.run_count} passed")
+        # Publish the draft that was tested. If another was saved since, the API refuses.
+        try:
+            return agents.publish(
+                agent_id,
+                version_title=title,
+                expected_config_hash=batch.runs[0].config_hash,
+            )
+        except ConflictError as e:
+            if e.reason == "draft_changed":
+                raise SystemExit("Not published: the draft changed during the tests") from e
+            raise
+    
+    
+    first = test_and_publish("First version")
+    
+    # Send only what changes. A list, such as tool_ids, is replaced as a whole.
+    agents.config.update(
+        agent_id,
+        prompt={"system_prompt": "You are the support agent of Acme. Be warm and brief."},
+    )
+    test_and_publish("Warmer")
+    
+    # Go back. New conversations use the first version at once; the draft stays as it is.
+    agents.versions.rollback(agent_id, first.version_number)
+    
+    # Read what is live. `config.get` is the draft.
+    number = next(v.version_number for v in agents.versions.list(agent_id) if v.is_live)
+    live = agents.versions.get(agent_id, number)
+    print(f"Version {number} is live:", live.config.prompt.system_prompt)
+    
+    print("Agent id:", agent_id)
+    
+    # Leave this out to keep the agent: the examples below need its id.
+    # Clean up in this order: a tool cannot be deleted while an agent uses it.
+    agents.tests.delete(test.test_id)
+    agents.delete(agent_id)
+    agents.tools.delete(tool.tool_id)
+    agents.knowledge.sources.delete(source.knowledge_source_id)
+    
+
+Deleting an agent does not delete its conversations or test runs. Settings outside `config`, such as `public_enabled` in `agents.update()`, take effect at once.
+
+#### Let a user talk to it
+
+Make one session per conversation in a route of your server, and return it to the browser as it is. Conversations are billed to you, so check who is asking first.
+    
+    
+    # pip install fastapi
+    import os
+    
+    from fastapi import Depends, FastAPI, HTTPException, Request
+    from fishaudio import AsyncFishAudio
+    
+    app = FastAPI()
+    fish = AsyncFishAudio()
+    
+    
+    def signed_in_user(request: Request) -> str:
+        user_id = None  # replace with your own sign-in check
+        if user_id is None:
+            raise HTTPException(401, "Sign in first")
+        return user_id
+    
+    
+    @app.post("/api/voice-session")
+    async def voice_session(user_id: str = Depends(signed_in_user)):
+        session = await fish.agents.sessions.create(
+            agent_id=os.environ["FISH_AGENT_ID"],
+            end_user_id=user_id,  # your own id, to find this user's conversations later
+        )
+        return session.to_dict()
+    
+
+In the browser, the [web SDK](https://docs.fish.audio/agents/deploy/web-sdk) joins with it: `AgentSession.start({ sessionToken: await response.json() })`.
+
+#### Read conversations and recordings
+
+Loop over a list to get every item; the SDK requests the next page when the loop reaches it. For one page, read `items`, `has_more` and `next_cursor` of what `list` returns.
+    
+    
+    from fishaudio import FishAudio
+    
+    client = FishAudio()
+    
+    # All of this user's conversations, missed ones too.
+    # status="completed" leaves those out.
+    for row in client.agents.sessions.list(end_user_id="user-42"):
+        session = client.agents.sessions.get(row.session_id)
+        summary = session.analysis.summary if session.analysis else None
+        print(session.session_id, session.status, session.duration_seconds, summary)
+    
+        for item in session.items or []:
+            if item.type == "message":
+                print(f"  {item.role}: {item.content}")
+    
+
+A recording has a `status` and a track each for the agent and the user. A track that was saved has a `url`, also when the recording as a whole `failed`:
+    
+    
+    import httpx
+    
+    session_id = "sess_..."  # from the list above
+    recording = client.agents.sessions.get_recording(session_id)
+    print(recording.status, recording.error_code)  # "processing": ask again later
+    for number, track in enumerate(recording.tracks):
+        if track.url:  # the link expires
+            audio = httpx.get(track.url).raise_for_status()
+            with open(f"{session_id}-{number}-{track.role}.ogg", "wb") as f:
+                f.write(audio.content)
+    
+
+For a conversation that was not recorded (`conversation.record_audio` in the agent, or `record_audio` in `sessions.create`), the call raises `NotFoundError`.
+
+#### Call a phone number
+    
+    
+    import os
+    
+    from fishaudio import ConflictError, FishAudio
+    
+    client = FishAudio()
+    
+    try:
+        call = client.agents.calls.create(
+            agent_id=os.environ["FISH_AGENT_ID"],
+            # from client.agents.phone_numbers.list()
+            phone_number_id=os.environ["FISH_PHONE_NUMBER_ID"],
+            to_number="+14155550123",
+            idempotency_key="order-4711-reminder",  # the same each time this job runs
+        )
+        print(call.session_id)  # sessions.get() has the outcome in dial_status
+    except ConflictError as e:
+        if e.reason == "idempotency_key_conflict":
+            raise SystemExit("Still being handled. Run the job again later, same key.")
+        if e.reason == "agent_not_published":
+            raise SystemExit("Publish the agent first. Trying again does not help.")
+        raise
+    
+
+**Pass your own`idempotency_key` when your job may run again.** Without one, the SDK makes a key per call, which covers only its own resends. For 24 hours, the same key with the same body returns the call already placed; with a changed body it is refused (422, `reason` `idempotency_key_reuse`). [All reasons](https://docs.fish.audio/agents/telephony/outbound-calls#errors).
+
+#### Good to know
+
+  * **The SDK never resends a write** , except `calls.create`, with its key. The API itself does not recognise a repeated create: after an `APITimeoutError` or `APIConnectionError`, look whether it exists (the `list` beside the `create`, such as `agents.tools.list()`) before you create it again.
+  * **Reads are sent again** after a failed connection, 408, 429 or 5xx (`RequestOptions(max_retries=...)`, 2 by default), but not after a timeout or when the API asks for a wait of more than 60 s (`e.retry_after`).
+  * **`timeout` bounds each wait**, to connect, to send and for the next bytes of the response, not the whole call: 240 s by default, longer for `tools.test`. Set it on the client, or for one call with `RequestOptions(timeout=...)`. The `timeout` of `tests.batches.wait` is another one: when it stops asking. The batch goes on.
+  * **What you leave out is not sent.`None` is null in a JSON body**, and left out of a query or an upload. To pass on “not given” from a function of your own, use `fishaudio.OMIT` as the default. It works for arguments, not inside a dict of settings.
+  * **Types** are in `fishaudio.types.agents`. Settings are plain dicts; responses are objects, and `to_dict()` is the JSON as the API sent it. Where the API has a list of values, most types also take any other string, so that new values work; a wrong one in a body is answered with a 422 that names the field (`e.errors`).
+  * **An endpoint or field your version does not have yet** : `client.request("GET", "/v1/new/endpoint")`, and `additional_query_params` and `additional_body_params` in `RequestOptions`.
+
+The [Agents guide](https://docs.fish.audio/agents/overview) on docs.fish.audio explains prompts, voices, tools, knowledge and phone numbers, with every option of the API.
 
 ## Resource Clients
 
@@ -507,7 +760,115 @@ Resource| Description| Key Methods
 `client.asr`| Speech recognition| `transcribe()`, `stream_websocket()`  
 `client.voices`| Voice management| `list()`, `get()`, `create()`, `update()`, `delete()`  
 `client.account`| Account info| `get_credits()`, `get_package()`  
+`client.agents`| Voice agents| `create()`, `publish()`, `config.update()`, `sessions.create()`, and more under `tools`, `knowledge`, `tests`, `versions`, `calls`, `phone_numbers`, `integrations`  
   
+## Webhooks
+
+A voice agent sends requests to your server: [webhooks](https://docs.fish.audio/agents/monitor/webhooks) when a call ends or its analysis is ready, a request before an inbound call is answered, and [webhook-tool](https://docs.fish.audio/agents/build/webhook-tools) requests during a call. `fishaudio.webhooks` checks that a request comes from Fish Audio and gives you its content. It needs the signing secret of the endpoint or the tool, not an API key. Each kind of request has its own URL and signing secret:
+
+Request| Where you set its URL| Where its secret comes from| Read it with  
+---|---|---|---  
+Webhooks: `call.ended`, `call.analyzed`, `phone_call.dial_finished`| `webhooks.post_call` in the agent’s config| You choose it and set it as `secret` next to the URL| `unwrap()`  
+Inbound call: `call.inbound`| `webhooks.conversation_init` in the agent’s config| You choose it and set it as `secret` next to the URL| `unwrap()`  
+Webhook tool| `url` of the tool| `client.agents.tools.rotate_signing_secret()` turns signing on and returns the secret, only this once| `verify()`  
+  
+A change to the agent’s config takes effect when you publish the agent. Without a secret the platform does not sign the request, and both functions refuse it. All three can share one route. Give the tool a secret of its own. Call `unwrap()` with the other secrets first; if it raises `WebhookSignatureError`, call `verify()` with the tool’s secret. Tell a tool request from the others by the secret that matched, not by its body: a tool’s body can hold anything. Among the others, `kind` tells a webhook from an inbound call.
+    
+    
+    import os
+    
+    from fastapi import FastAPI, Request, Response
+    from fishaudio.types.agents import CallAnalyzedEvent, CallEndedEvent, CallInboundEvent
+    from fishaudio.webhooks import (
+        InboundCallResponse,
+        WebhookSignatureError,
+        unwrap,
+        verify,
+    )
+    
+    app = FastAPI()
+    customers = {"+15551234567": "Ada"}  # swap for your database
+    
+    
+    @app.exception_handler(WebhookSignatureError)
+    async def not_from_fish_audio(request: Request, error: WebhookSignatureError):
+        return Response(status_code=401)
+    
+    
+    @app.post("/fish/webhooks")
+    async def webhooks(request: Request):
+        # The raw body: the signature cannot be checked on `await request.json()`.
+        event = unwrap(
+            await request.body(), request.headers, secret=os.environ["FISH_WEBHOOK_SECRET"]
+        )
+        # payload is the model of its event: isinstance() tells which one.
+        if isinstance(event.payload, CallEndedEvent):
+            print(event.payload.session.session_id, event.payload.ended_reason)
+        elif isinstance(event.payload, CallAnalyzedEvent):
+            print(event.payload.session.session_id, event.payload.analysis.summary)
+        else:
+            print("not handled:", event.kind)  # also an event newer than this SDK
+        return Response(status_code=204)
+    
+    
+    @app.post("/fish/inbound")
+    async def inbound_call(request: Request) -> InboundCallResponse:
+        event = unwrap(
+            await request.body(), request.headers, secret=os.environ["FISH_INBOUND_SECRET"]
+        )
+        if not isinstance(event.payload, CallInboundEvent):
+            return {}
+        customer = customers.get(event.payload.call.caller_number)
+        return {"dynamic_variables": {"customer_name": customer} if customer else {}}
+    
+    
+    @app.post("/fish/tools/lookup-order")
+    async def lookup_order(request: Request):
+        arguments = verify(
+            await request.body(), request.headers, secret=os.environ["FISH_TOOL_SECRET"]
+        )
+        return {"order": arguments["order_number"], "status": "shipped"}
+    
+
+In Flask the raw body is `request.get_data()`, in Django `request.body`:
+    
+    
+    import os
+    
+    from fishaudio.webhooks import WebhookSignatureError, unwrap
+    from flask import Flask, request
+    
+    app = Flask(__name__)
+    
+    
+    @app.post("/fish/webhooks")
+    def webhooks():
+        try:
+            event = unwrap(
+                request.get_data(),
+                request.headers,
+                secret=os.environ["FISH_WEBHOOK_SECRET"],
+            )
+        except WebhookSignatureError:
+            return "", 401
+        print(event.kind)
+        return "", 204
+    
+
+  * `unwrap()` returns an event: `kind` is its name, `payload.event`, and `payload` the body as the model of that event: `CallEndedEvent`, `CallAnalyzedEvent`, `PhoneCallDialFinishedEvent` or `CallInboundEvent`, from `fishaudio.types.agents`. An event that is newer than your SDK version arrives as a plain `APIModel` with its name in `kind`; answer 2xx to events you do not handle. A field or a value that is newer than the model is kept, and `payload.to_dict()` is the body exactly as it was sent.
+  * `verify()` returns the body of a webhook-tool request: the parsed JSON, `None` when it is empty, or the text when its content type is not JSON. A request without a content type is read as JSON. The signature covers the body only. Do not rely on a value in the URL of a tool, and prefer POST to GET.
+  * `WebhookSignatureError` means that the request is not proven to come from Fish Audio, or is older than 5 minutes. `WebhookPayloadError` means that the signature is right and the body is not what the function reads. Both are a `WebhookError`.
+
+**Delivery.** Store a webhook, answer 2xx within 10 seconds and do slow work afterwards. After a timeout, a failed connection, 408, 429 or 5xx, the platform sends it again, up to 6 times in about 18 hours. Any other answer, 401 included, ends the delivery, and so does a host name that does not resolve. Each attempt is signed again with its own time, so a late one passes the 5-minute check. The same webhook can arrive more than once: store `payload.event_id` and skip the ones you have seen. The `X-Fish-Webhook-Id` header has the same id, but the signature does not cover headers. A caller is waiting during `call.inbound`: the platform waits 5 seconds (`timeout_seconds` in the config, at most 8) and then connects the call without your variables. With `variables.on_missing` set to `reject` in the agent’s config, a placeholder left with no value and no default refuses the call instead, so give those placeholders a default. It tries once more, at once, after a failed connection or an answer that is not 2xx, but not after a timeout. This request has no `event_id`. **Rotating a secret.**
+
+  1. Get the new secret. For webhooks and inbound calls, you choose it. For a tool, `rotate_signing_secret()` returns it; for 24 hours (`previous_secret_expires_in_seconds`) the platform signs new tool requests with both secrets, so the old one keeps working meanwhile.
+  2. Let your server accept both: `secret=[new, old]`.
+  3. For webhooks and inbound calls, set the new secret in the agent’s config and publish the agent. To have the platform sign with both for a while, set `keep_previous_secret_for_seconds` (counted from the config update).
+  4. Keep accepting both for two days after the change. A call that started before it keeps signing with the old secret only, for its tool requests and for its webhooks with all their retries.
+  5. Then accept only the new one: `secret=new`. One exception has no time limit: when you run the analysis of a call from before the change again, its `call.analyzed` is signed with the old secret. Keep `secret=[new, old]` while you may still do that, or that delivery fails. Rolling the agent back to a version from before the change also brings back its old webhook and inbound secrets: accept both again before you roll back.
+
+
+
 ## Tracing
 
 To continue your trace in the Fish Audio API, send a W3C `traceparent` header on each request. Use one of the ways below. A `traceparent` that the OpenTelemetry instrumentation sends replaces one you set yourself. **With OpenTelemetry** , configure a tracer provider and enable [`opentelemetry-instrumentation-httpx`](https://pypi.org/project/opentelemetry-instrumentation-httpx/). HTTP calls and the WebSocket handshakes of `tts.stream_websocket()` and `asr.stream_websocket()` then carry the current trace: the same trace id, under a client span that the instrumentation creates. A WebSocket stream connects when you first iterate it, so iterate it inside your span.
@@ -532,7 +893,7 @@ To continue your trace in the Fish Audio API, send a W3C `traceparent` header on
     )
     
 
-Or give the client an `httpx_client` with a request event hook, which runs for HTTP calls and WebSocket handshakes alike (with `AsyncFishAudio`, use an `httpx.AsyncClient` and an async hook). A client you pass in keeps its own settings, so set its `timeout`: httpx’s default is 5 seconds.
+Or give the client an `httpx_client` with a request event hook, which runs for HTTP calls and WebSocket handshakes alike (with `AsyncFishAudio`, use an `httpx.AsyncClient` and an async hook). A client you pass in keeps its own settings, so set its `timeout`: httpx’s default is 5 seconds. It needs no `base_url`, and `client.close()` leaves it open.
     
     
     import httpx
@@ -543,7 +904,6 @@ Or give the client an `httpx_client` with a request event hook, which runs for H
     
     
     http_client = httpx.Client(
-        base_url="https://api.fish.audio",
         timeout=240.0,
         event_hooks={"request": [add_traceparent]},
     )
@@ -587,6 +947,7 @@ Error response, or a refused WebSocket handshake| `APIError`, as one of the clas
 402| `PaymentRequiredError`  
 403| `PermissionError`  
 404| `NotFoundError`  
+409| `ConflictError`  
 422| `UnprocessableEntityError`  
 429| `RateLimitError`  
 5xx| `ServerError`  
@@ -618,7 +979,7 @@ Deprecated| Use instead
 `except httpx.ConnectTimeout` / `httpx.ReadTimeout`| `except APITimeoutError`  
 `except httpx_ws.WebSocketNetworkError` around `tts.stream_websocket`| `except WebSocketConnectionError`  
   
-`APIConnectionError` stays an `httpx.TransportError` and `APITimeoutError` an `httpx.TimeoutException`, so `except httpx.TransportError`, `httpx.TimeoutException` and `httpx.HTTPError` are not deprecated. When the error came from an httpx or httpx-ws exception (a connection failure, a timeout, a refused realtime handshake), that exception is the error’s `__cause__`. A status error built from an HTTP response has no underlying exception, so its `__cause__` is `None`. Mistakes the SDK finds before sending raise Python’s or pydantic’s own errors, and no request is sent: a value such as a `speed` outside 0.5 to 2.0 raises pydantic’s `ValidationError` (`fishaudio.exceptions.ValidationError` is not raised by the SDK), a missing API key raises `ValueError`, and a `stream_websocket` text source of the wrong kind raises `TypeError`. When you contact support, include the trace id and the error code. Every SDK error has them as `e.trace_id` and `e.error_code`; either can be `None`. An `APIError` also has all the headers of the error response as `e.headers`.
+`APIConnectionError` stays an `httpx.TransportError` and `APITimeoutError` an `httpx.TimeoutException`, so `except httpx.TransportError`, `httpx.TimeoutException` and `httpx.HTTPError` are not deprecated. When the error came from an httpx or httpx-ws exception (a connection failure, a timeout, a refused realtime handshake), that exception is the error’s `__cause__`. A status error built from an HTTP response has no underlying exception, so its `__cause__` is `None`. An `APIError` also says what the body says, where the API sends it: `e.reason` (a code such as `draft_changed`), `e.errors` (the invalid fields of a 422, each with `field` and `message`) and `e.retry_after` (seconds). `e.data` is the parsed body. `client.agents.tests.batches.wait()` raises `BatchTimeoutError`, also a `TimeoutError`, when the batch takes too long. Mistakes the SDK finds before sending raise Python’s or pydantic’s own errors, and no request is sent: a value such as a `speed` outside 0.5 to 2.0 raises pydantic’s `ValidationError` (`fishaudio.exceptions.ValidationError` is not raised by the SDK), a missing API key raises `ValueError`, and a `stream_websocket` text source of the wrong kind raises `TypeError`. When you contact support, include the trace id and the error code. Every SDK error has them as `e.trace_id` and `e.error_code`; either can be `None`. An `APIError` also has all the headers of the error response as `e.headers`.
     
     
     from fishaudio.exceptions import FishAudioError
@@ -643,17 +1004,9 @@ Responses to speech and transcription requests carry an `x-fish-trace-id` header
 
 The same `headers` attribute is on the streams of `tts.stream_with_timestamps()` and `asr.stream_websocket()` (empty until the connection opens on the first iteration), and on the results of `tts.convert_with_timestamps()` and `asr.transcribe()` (the latter also has `request_id`). `tts.convert()` returns only the audio; use `tts.stream()` as above when you need the headers. `tts.stream_websocket()` does not expose them yet.
 
-## Resources
+## Upgrading from 2025.x
 
-  * **Documentation:** [SDK Guide](https://docs.fish.audio/developer-guide/sdk-guide/python/) | [API Reference](https://docs.fish.audio/api-reference/sdk/python/)
-  * **Package:** [PyPI](https://pypi.org/project/fish-audio-sdk/) | [GitHub](https://github.com/fishaudio/fish-audio-python)
-  * **Legacy SDK:** [Documentation](https://docs.fish.audio/archive/python-sdk-legacy) | [Migration Guide](https://docs.fish.audio/archive/python-sdk-legacy/migration-guide)
-
-
-
-## License
-
-This project is licensed under the Apache-2.0 License - see the [LICENSE](https://docs.fish.audio/LICENSE) file for details.
+For existing users on Fish Audio Python SDK, please note that the starting version is now `1.0.0`. The last version before this was `2025.6.3`. You may need to adjust your version constraints accordingly. The original API in the `fish_audio_sdk` package has NOT been removed, but you will not receive any updates if you continue using the old versioning scheme. The simplest fix is to update your dependency to `fish-audio-sdk>=1.0.0,<2` to continue receiving updates (`2025.6.3` is a higher version number than any `1.x`, so `>=1.0.0` alone keeps it), or to pin a specific version like `fish-audio-sdk==1.0.0` when installing via your package manager. There are no changes to the API itself in this transition. If you’re using the legacy `fish_audio_sdk` and would like to switch to the newer, more robust `fishaudio` package, see the [migration guide](https://docs.fish.audio/archive/python-sdk-legacy/migration-guide) to upgrade. The legacy SDK keeps its own [documentation](https://docs.fish.audio/archive/python-sdk-legacy).
 
 Was this page helpful?
 

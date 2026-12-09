@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/changelog/
 title: Changelog - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T19:40:04.850021+00:00
+fetched_at: 2026-12-09T22:38:14.494207+00:00
 ---
 
 # Changelog - Fish Audio
@@ -22,6 +22,26 @@ Copy pageCopy page
 Complete release history and version updates for all Fish Audio products
 
 Copy pageCopy page
+
+SDKs: Voice Agents and webhook verification
+
+Fish Audio
+
+December 9, 2026
+
+## SDKs: Voice Agents and webhook verification
+
+`fish-audio-sdk` 1.13.0 (Python) and `fish-audio` 0.11.0 (JavaScript) bring two things: you run [voice agents](https://docs.fish.audio/agents/overview) from your server, and you verify the requests those agents send to it.`client.agents` in Python and `fishAudio.agents` in JavaScript cover agents, their configuration and versions, tools, knowledge sources, tests, phone numbers, outbound calls, integrations, and sessions with their transcripts and recordings. Request and response fields have the names of the API. A loop over a list goes through every page, and `tests.batches.wait()` waits for a test batch and returns it with its runs.Reads are sent again after a failed connection, 408, 429 or 5xx. Writes are sent once, except `calls.create`, which sends an `Idempotency-Key` so that a resend cannot place a second call. `client.request()` calls an endpoint the SDK has no method for yet, such as text messages, with the client’s key and errors.`fishaudio.webhooks` and `fish-audio/webhooks` check that a request comes from Fish Audio. `unwrap()` reads a post-call or inbound call webhook and returns its event, typed by its name; `verify()` reads a webhook-tool request and returns its body. `secret` also takes a list, so you can accept the new and the old secret while you change it. They need the signing secret, not an API key, and the JavaScript module runs on Node.js, Bun, Workers and other runtimes with Web Crypto.In JavaScript, `new FishAudioClient({ timeoutInSeconds, maxRetries })` sets the defaults of `fishAudio.agents` and `fishAudio.request()`. A lost connection there throws `FishAudioConnectionError`, and errors carry `reason`, `errors`, `retryAfter` and `requestId` when the response has them.Upgrade notes for JavaScript: a 409 is a `ConflictError`, also for the existing methods, so a check of `err.constructor === FishAudioError` or the error’s `name` no longer matches it. A result whose body takes longer than the time left in `timeoutInSeconds` fails with `FishAudioTimeoutError`.[Quickstart with the SDKs](https://docs.fish.audio/agents/sdk-quickstart) | [Verify webhooks](https://docs.fish.audio/agents/monitor/webhooks#verify-the-signature) | [JavaScript SDK reference](https://docs.fish.audio/api-reference/sdk/javascript/api-reference#agents) | Release notes: [Python](https://github.com/fishaudio/fish-audio-python/releases/tag/fish-audio-sdk-v1.13.0), [JavaScript](https://github.com/fishaudio/fish-audio-typescript/releases/tag/v0.11.0)
+
+SDKs: automatic Opus bitrate, best match first, word timings by default
+
+Fish Audio
+
+December 9, 2026
+
+## SDKs: automatic Opus bitrate, best match first, word timings by default
+
+Three defaults change in `fish-audio-sdk` 1.12.1 (Python), `fish-audio` 0.10.0 (JavaScript) and `fish-audio-go` 1.7.0. In Python, `format="opus"` without `opus_bitrate` uses the automatic bitrate (`-1000`), the API’s own default, instead of `32`, so files are about a quarter of the earlier size (about 60 kbps instead of about 270 kbps). In Python and Go, a title search of the public library (`voices.list(title=...)`, `Voices.List` with a `Title`) lists the best match first, sorted by `"score"`, and counts at most 200 matches (1,000 when sorted by use); searches with `self_only`/`SelfOnly` or `author_id`/`AuthorID`, and lists without a title, are unchanged. In JavaScript, `speechToText.convert()` asks for word timings, as the Python and Go SDKs do: `segments` is filled, and `speaker_turns` on the Pro models unless `diarize` is `false`.In JavaScript, an `apiKey` given as a function or a promise now authenticates HTTP requests too; before, only `convertRealtime()` sent it, and the other calls failed with 401. A key function is called for each attempt, retries included, so it can return a rotated key. `abortSignal` and `timeoutInSeconds` also stop a call that waits for a header or key function. Realtime text to speech emits `ERROR` with a `RealtimeTTSError` when the connection does not open within 30 s, and a refused realtime connection gets the same class as an HTTP error with that status, such as `PaymentRequiredError` for 402 and `TooManyRequestsError` for 429.In Go, a 400 is a `*BadRequestError` and a 402 a `*PaymentRequiredError`; `errors.As` with `*APIError` still matches both. Realtime text to speech now goes through the proxy in `HTTPS_PROXY`, as the other calls do, and fails after 45 s when the connection does not open. A proxy that refuses the tunnel gives an error instead of a panic. In Python, `fishaudio.utils.stream()` stops mpv at once when it is interrupted, for example by Ctrl-C.Upgrade notes: to keep the earlier behaviour, pass `config=TTSConfig(opus_bitrate=32)` in Python, `sort_by="task_count"` or `SortBy: "task_count"` for a title search, and `ignore_timestamps: true` in JavaScript, where timings add latency to recordings shorter than 30 seconds. In JavaScript, a client with both a key function and an `Authorization` header in `headers` now sends the key; a realtime text-to-speech connection that needs more than 30 s to open needs a larger `timeoutInSeconds`; and code that checks `err.constructor === FishAudioError` or the error’s `name` on a refused realtime connection should use `instanceof` or `statusCode`. In Go, use `errors.As` instead of a type assertion on `*APIError` for 400 and 402, and add `api.fish.audio` to `NO_PROXY` to keep realtime text to speech off the proxy.[JavaScript SDK upgrade notes](https://docs.fish.audio/api-reference/sdk/javascript/api-reference#upgrade-notes) | [Discover and reuse a Voice Library voice](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/discover-library-voice) | Release notes: [Python](https://github.com/fishaudio/fish-audio-python/releases/tag/fish-audio-sdk-v1.12.1), [JavaScript](https://github.com/fishaudio/fish-audio-typescript/releases/tag/v0.10.0), [Go](https://github.com/fishaudio/fish-audio-go/releases/tag/v1.7.0)
 
 Voice Agents: the knowledge sources API covers private sources
 

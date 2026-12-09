@@ -268,3 +268,6 @@
 {"url": "https://docs.fish.audio/agents/build/create-from-template/", "file": "agents/build/create-from-template.md", "title": "Create a Voice Agent from a Template - Fish Audio", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.fish.audio/api-reference/endpoint/agent/get-agent-template/", "file": "api-reference/endpoint/agent/get-agent-template.md", "title": "Get Voice Agent Template - Fish Audio", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.fish.audio/api-reference/endpoint/agent/list-agent-templates/", "file": "api-reference/endpoint/agent/list-agent-templates.md", "title": "List Voice Agent Templates - Fish Audio", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.fish.audio/agents/sdk-quickstart/", "file": "agents/sdk-quickstart.md", "title": "Voice Agents Quickstart with the SDKs - Fish Audio", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.fish.audio/api-reference/sdk/python/webhooks/", "file": "api-reference/sdk/python/webhooks.md", "title": "Webhooks - Fish Audio", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.fish.audio/overview/platform/enterprise-sso/", "file": "overview/platform/enterprise-sso.md", "title": "Enterprise SSO (SAML 2.0 & OIDC) - Fish Audio", "method": "scrapling+scrapegraph"}

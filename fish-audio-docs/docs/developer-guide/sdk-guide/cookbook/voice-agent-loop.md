@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/voice-agent-loop/
 title: Build a voice agent loop: speech in, reply, speech out - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T16:09:54.749735+00:00
+fetched_at: 2026-12-09T22:38:15.298730+00:00
 ---
 
 # Build a voice agent loop: speech in, reply, speech out - Fish Audio
@@ -152,6 +152,7 @@ JavaScript
         audio: new File([await readFile(audioPath)], audioPath),
         language: "en",
         model: "transcribe-1-pro", // requires fish-audio 0.2.0 or later
+        ignore_timestamps: true,
       });
     
       // Drop speaker markers such as <|speaker:0|>; keep cues such as [laughter].
@@ -172,7 +173,7 @@ JavaScript
     console.log("Agent:", reply);
     
 
-`heard` is an [`ASRResponse`](https://docs.fish.audio/api-reference/sdk/python/types#asrresponse-objects): `heard.text` is the full transcript and `heard.duration` is the clip length in seconds. With `transcribe-1-pro`, `heard.text` can contain inline speaker markers such as `<|speaker:0|>` and cues such as `[laughter]`. The recipe removes the speaker markers before it calls your LLM and keeps the cues as context; see [Speaker markers](https://docs.fish.audio/features/speech-to-text#speaker-markers). The Python calls pass `include_timestamps=False` because the loop needs only the text, and word timestamps add processing time. Pass `language="en"` as a hint when you know the caller’s language; see [Language](https://docs.fish.audio/features/speech-to-text#language).
+`heard` is an [`ASRResponse`](https://docs.fish.audio/api-reference/sdk/python/types#asrresponse-objects): `heard.text` is the full transcript and `heard.duration` is the clip length in seconds. With `transcribe-1-pro`, `heard.text` can contain inline speaker markers such as `<|speaker:0|>` and cues such as `[laughter]`. The recipe removes the speaker markers before it calls your LLM and keeps the cues as context; see [Speaker markers](https://docs.fish.audio/features/speech-to-text#speaker-markers). The Python calls pass `include_timestamps=False`, and the JavaScript call `ignore_timestamps: true`, because the loop needs only the text, and word timestamps add processing time. Pass `language="en"` as a hint when you know the caller’s language; see [Language](https://docs.fish.audio/features/speech-to-text#language).
 
 For the lowest latency, feed your LLM’s token stream straight into [`stream_websocket()`](https://docs.fish.audio/api-reference/sdk/python/resources#stream_websocket) instead of waiting for the full reply string. See [Realtime: LLM tokens → speech](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/realtime-llm-to-speech).
 

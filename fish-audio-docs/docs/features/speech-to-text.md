@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/speech-to-text/
 title: Speech to Text - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T20:56:45.848566+00:00
+fetched_at: 2026-12-09T22:38:15.635368+00:00
 ---
 
 # Speech to Text - Fish Audio
@@ -203,7 +203,7 @@ API (curl)
 
 For captions, group consecutive segments into caption-sized cues instead of writing one cue per word. The [captions cookbook](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/transcribe-to-captions) shows how.
 
-In the Python SDK, segment timestamps are **on by default**. Pass `include_timestamps=False` to skip them. That’s the _inverse_ of the API/JavaScript flag `ignore_timestamps`.
+In the Python and JavaScript SDKs, segment timestamps are **on by default**. In Python, pass `include_timestamps=False` to skip them. That’s the _inverse_ of the API/JavaScript flag `ignore_timestamps`. In JavaScript, pass `ignore_timestamps: true`.
 
 ## Multi-speaker conversations
 

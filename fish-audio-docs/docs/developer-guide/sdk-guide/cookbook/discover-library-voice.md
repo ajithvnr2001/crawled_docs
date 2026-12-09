@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/discover-library-voice/
 title: Discover and reuse a Voice Library voice - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:22.490557+00:00
+fetched_at: 2026-12-09T22:38:15.416675+00:00
 ---
 
 # Discover and reuse a Voice Library voice - Fish Audio
@@ -127,7 +127,7 @@ JavaScript
     # Response: { "total": 128, "items": [ { "_id": "...", "title": "...", ... } ] }
     
 
-Title search is fuzzy and ranked by usage, so the top result is usually the most popular match. Add `language=["en"]` to narrow by spoken language, or raise `page_size` and page with `page_number` to scan deeper.
+Title search is fuzzy and lists the best match first. It counts at most 200 matches. Add `language=["en"]` to narrow by spoken language, or raise `page_size` and page with `page_number` to scan deeper.
 
 ## Related
 

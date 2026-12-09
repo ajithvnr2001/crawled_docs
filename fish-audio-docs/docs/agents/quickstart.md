@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/quickstart/
 title: Voice Agents Quickstart - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T17:49:33.062428+00:00
+fetched_at: 2026-12-09T22:38:15.040896+00:00
 ---
 
 # Voice Agents Quickstart - Fish Audio
@@ -57,6 +57,8 @@ Install the skill (optional)
     
 
 ## Build it step by step
+
+Writing Python or JavaScript? The [quickstart with the SDKs](https://docs.fish.audio/agents/sdk-quickstart) does the API path below with the Fish Audio SDKs.
 
   * Console
 
@@ -439,4 +441,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/agents/quickstart.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/agents/quickstart)
 
-[Overview](https://docs.fish.audio/agents/overview)[Concepts](https://docs.fish.audio/agents/concepts)
+[Overview](https://docs.fish.audio/agents/overview)[Quickstart with the SDKs](https://docs.fish.audio/agents/sdk-quickstart)

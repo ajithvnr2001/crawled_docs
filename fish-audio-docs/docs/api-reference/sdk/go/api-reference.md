@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/go/api-reference/
 title: API Reference - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T20:56:45.420284+00:00
+fetched_at: 2026-12-09T22:38:15.907995+00:00
 ---
 
 # API Reference - Fish Audio
@@ -98,6 +98,8 @@ Back to top
   * type AuthenticationError
     * func (*AuthenticationError) Unwrap
   * type Author
+  * type BadRequestError
+    * func (*BadRequestError) Unwrap
   * type Client
     * func NewClient
     * func (*Client) Close
@@ -119,6 +121,8 @@ Back to top
     * func (*NotFoundError) Unwrap
   * type Package
   * type PaginatedResponse
+  * type PaymentRequiredError
+    * func (*PaymentRequiredError) Unwrap
   * type PermissionError
     * func (*PermissionError) Unwrap
   * type Prosody
@@ -197,7 +201,7 @@ Copy pageCopy page
         DefaultTimeout = 240 * time.Second
     
         // Version is the SDK version.
-        Version = "1.6.0" // x-release-please-version
+        Version = "1.7.0" // x-release-please-version
     )
     
 
@@ -912,7 +916,7 @@ StreamWebSocket opens a realtime speech-to-text session and streams audio to it.
     return stream.Err()
     
 
-Transcripts start with a speaker tag such as ”<|speaker:0|>” unless params.Results.Diarize is Bool(false). Canceling ctx, or reaching its deadline, ends the session at once, at any point from the dial on. The error, returned here or by Err, then matches context.Canceled or context.DeadlineExceeded with errors.Is, and context.Cause(ctx) too: to end a session because the audio source failed, cancel ctx with that error (context.WithCancelCause). This holds whichever way the end of ctx surfaced, including a connection timeout at ctx’s deadline during the dial; that error stays reachable with errors.As. A session that had already ended keeps its own result. With the default options the SDK sends a WebSocket ping every 20 seconds, which the server counts as activity: a session stays open, and billed, while the audio channel is idle. Close the channel or cancel ctx when your audio source stops, or set opts.PingInterval to 0 to let the server close a session after 30 idle seconds. opts.PingTimeout is not used: a ping that cannot be written ends the session, a missing pong does not.
+Transcripts start with a speaker tag such as ”<|speaker:0|>” unless params.Results.Diarize is Bool(false). The connection goes through the proxy that HTTPS_PROXY, HTTP_PROXY and NO_PROXY name, as with net/http, and must be open within 45 seconds, or before ctx’s deadline if that is sooner. Canceling ctx, or reaching its deadline, ends the session at once, at any point from the dial on. The error, returned here or by Err, then matches context.Canceled or context.DeadlineExceeded with errors.Is, and context.Cause(ctx) too: to end a session because the audio source failed, cancel ctx with that error (context.WithCancelCause). This holds whichever way the end of ctx surfaced, including a connection timeout at ctx’s deadline during the dial; that error stays reachable with errors.As. A session that had already ended keeps its own result. With the default options the SDK sends a WebSocket ping every 20 seconds, which the server counts as activity: a session stays open, and billed, while the audio channel is idle. Close the channel or cancel ctx when your audio source stops, or set opts.PingInterval to 0 to let the server close a session after 30 idle seconds. opts.PingTimeout is not used: a ping that cannot be written ends the session, a missing pong does not.
 
 ### func (*ASRService) Transcribe
     
@@ -1349,6 +1353,24 @@ Author represents voice model author information.
     }
     
 
+## type BadRequestError
+
+BadRequestError is raised when the API refuses the request as invalid (400), such as a parameter value it does not accept.
+    
+    
+    type BadRequestError struct {
+        *APIError
+    }
+    
+
+### func (*BadRequestError) Unwrap
+    
+    
+    func (e *BadRequestError) Unwrap() error
+    
+
+Unwrap lets errors.As match the embedded *APIError.
+
 ## type Client
 
 Client is the Fish Audio API client.
@@ -1429,7 +1451,7 @@ ConvertParams contains parameters for TTS conversion.
     type ConvertParams struct {
         // Text is the text to synthesize into speech (required).
         Text string `json:"text"`
-        // Model is the TTS model to use. Options: "s3-pro", "s3-pro-free", "s2.1-pro", "drama-3", "s2-pro", "s1" (retires 2026-12-31, then served by "s3-pro"); "s2.1-pro-free" is the earlier name of "s3-pro-free". Default: "s3-pro".
+        // Model is the TTS model to use. Options: "s3-pro", "s3-pro-free", "s2.1-pro", "drama-3", "s2-pro", "s1" (retires 2026-12-31, then served by "s3-pro"); "s2.1-pro-free" is replaced by "s3-pro-free". Default: "s3-pro".
         Model Model `json:"model,omitempty"`
         // ReferenceID is the voice model ID to use.
         ReferenceID string `json:"reference_id,omitempty"`
@@ -1549,7 +1571,8 @@ ListVoicesParams contains parameters for listing voices.
         PageSize int
         // PageNumber is the page number (1-indexed). Default: 1.
         PageNumber int
-        // Title filters by title.
+        // Title is the search term, matched against title, description and tags
+        // (with SelfOnly, the title only).
         Title string
         // Tags filters by tags.
         Tags []string
@@ -1561,7 +1584,10 @@ ListVoicesParams contains parameters for listing voices.
         Language []string
         // TitleLanguage filters by title language(s).
         TitleLanguage []string
-        // SortBy is the sort field. Options: "task_count", "created_at". Default: "task_count".
+        // SortBy is the sort order: "score" (best match first in a title search of
+        // the public library, which then gives at most 200 matches), "task_count"
+        // (most used first) or "created_at" (newest first). Default: "score" when
+        // Title is set without SelfOnly or AuthorID, else "task_count".
         SortBy string
     }
     
@@ -1589,8 +1615,8 @@ Model specifies the TTS model to use.
         ModelS2Pro Model = "s2-pro"
         // ModelS21Pro is the S2.1 Pro model, the SDK default in v1.2.x.
         ModelS21Pro Model = "s2.1-pro"
-        // ModelS21ProFree is the earlier name of ModelS3ProFree. The API still
-        // accepts it and serves it with s3-pro-free. Use ModelS3ProFree instead.
+        // ModelS21ProFree is the free S2.1 Pro model. ModelS3ProFree, the free
+        // tier of S3 Pro, replaces it. Use ModelS3ProFree instead.
         ModelS21ProFree Model = "s2.1-pro-free"
         // ModelDrama3 is the Drama 3 model.
         ModelDrama3 Model = "drama-3"
@@ -1664,6 +1690,24 @@ PaginatedResponse wraps paginated API responses.
         Items []T `json:"items"`
     }
     
+
+## type PaymentRequiredError
+
+PaymentRequiredError is raised when the account has not enough API credit for the request (402).
+    
+    
+    type PaymentRequiredError struct {
+        *APIError
+    }
+    
+
+### func (*PaymentRequiredError) Unwrap
+    
+    
+    func (e *PaymentRequiredError) Unwrap() error
+    
+
+Unwrap lets errors.As match the embedded *APIError.
 
 ## type PermissionError
 
@@ -1783,7 +1827,7 @@ StreamParams contains parameters for TTS streaming.
     type StreamParams struct {
         // Text is the text to synthesize into speech (required).
         Text string `json:"text"`
-        // Model is the TTS model to use. Options: "s3-pro", "s3-pro-free", "s2.1-pro", "drama-3", "s2-pro", "s1" (retires 2026-12-31, then served by "s3-pro"); "s2.1-pro-free" is the earlier name of "s3-pro-free". Default: "s3-pro".
+        // Model is the TTS model to use. Options: "s3-pro", "s3-pro-free", "s2.1-pro", "drama-3", "s2-pro", "s1" (retires 2026-12-31, then served by "s3-pro"); "s2.1-pro-free" is replaced by "s3-pro-free". Default: "s3-pro".
         Model Model `json:"-"`
         // ReferenceID is the voice model ID to use.
         ReferenceID string `json:"reference_id,omitempty"`
@@ -1814,7 +1858,7 @@ TTSConfig is reusable configuration for text-to-speech requests.
     
     
     type TTSConfig struct {
-        // Model is the TTS model to use. Options: "s3-pro", "s3-pro-free", "s2.1-pro", "drama-3", "s2-pro", "s1" (retires 2026-12-31, then served by "s3-pro"); "s2.1-pro-free" is the earlier name of "s3-pro-free". Default: "s3-pro".
+        // Model is the TTS model to use. Options: "s3-pro", "s3-pro-free", "s2.1-pro", "drama-3", "s2-pro", "s1" (retires 2026-12-31, then served by "s3-pro"); "s2.1-pro-free" is replaced by "s3-pro-free". Default: "s3-pro".
         Model Model `json:"model,omitempty"`
         // Format is the audio output format. Options: "mp3", "wav", "pcm", "opus". Default: "mp3".
         Format AudioFormat `json:"format,omitempty"`
@@ -1882,7 +1926,7 @@ Stream generates speech from text and returns an audio stream. params must not b
     func (s *TTSService) StreamWebSocket(ctx context.Context, textChan <-chan string, params *StreamParams, opts *WebSocketOptions) (*WebSocketAudioStream, error)
     
 
-StreamWebSocket streams text to speech over WebSocket for real-time generation. If the connection cannot be opened or the start message cannot be sent, it returns a nil stream and the error. The textChan receives text chunks to synthesize. Close the channel to end streaming. textChan must not be nil. Returns a WebSocketAudioStream that can be iterated for audio chunks. ctx is passed to the dial, and cancelling it interrupts the start event. It does not end a stream that has started; call Close or CloseWithError to stop one. To stop the stream when ctx ends and have it report why, call CloseWithError from context.AfterFunc:
+StreamWebSocket streams text to speech over WebSocket for real-time generation. If the connection cannot be opened or the start message cannot be sent, it returns a nil stream and the error. The textChan receives text chunks to synthesize. Close the channel to end streaming. textChan must not be nil. Returns a WebSocketAudioStream that can be iterated for audio chunks. The connection goes through the proxy that HTTPS_PROXY, HTTP_PROXY and NO_PROXY name, as with net/http, and must be open within 45 seconds, or before ctx’s deadline if that is sooner. ctx is passed to the dial, and cancelling it interrupts the start event. It does not end a stream that has started; call Close or CloseWithError to stop one. To stop the stream when ctx ends and have it report why, call CloseWithError from context.AfterFunc:
     
     
     stop := context.AfterFunc(ctx, func() { stream.CloseWithError(context.Cause(ctx)) })

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/build/webhook-tools/
 title: Webhook Tools for Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-06T16:30:18.076146+00:00
+fetched_at: 2026-12-09T22:38:14.732771+00:00
 ---
 
 # Webhook Tools for Voice Agents - Fish Audio
@@ -22,6 +22,7 @@ Back to top
   * Timeouts and error handling
   * Mock responses
   * Test your tool
+  * Verify requests
   * Create tools via the API
   * Escalate to a ticket mid-call
   * Limits
@@ -224,6 +225,80 @@ A tool can store mock responses: canned payloads, each with a `name`, a `status_
 ## Test your tool
 
 The tool editor’s **Test** tab fires a real request at your endpoint. Fill in the arguments as JSON (pre-filled with a sample based on your declared arguments) and send. You get back the status code, latency, response headers, and response body. A failing test never blocks saving the tool. There is no live call behind a test, so custom variables and `{{system.*}}` placeholders have no value: in the URL, header values and the body template they render empty unless you add the values to the arguments JSON, for example `{"patient_id": "pt_123"}` for a custom variable or a nested object such as `{"system": {"caller_number": "+15551234567"}}` for a system variable. Placeholders in the URL are filled from the arguments the same way a live call fills them, with each value URL-encoded. Response bodies are captured up to 64 KB; larger bodies are cut off and flagged with `response_truncated`. The same test is available over the API: [Test Tool](https://docs.fish.audio/api-reference/endpoint/agent/test-tool) takes the arguments as an optional JSON body and sends the same real request.
+
+## Verify requests
+
+A webhook tool can sign its requests so your endpoint can check that they come from Fish Audio. Signing is off until you turn it on with `POST /v1/agent/tools/{tool_id}/signing-secret/rotate`, which returns the secret once. Signed requests carry the `X-Fish-Webhook-Signature` header of [post-call webhooks](https://docs.fish.audio/agents/monitor/webhooks#verify-the-signature). With the [Python](https://docs.fish.audio/api-reference/sdk/python/webhooks) or [JavaScript](https://docs.fish.audio/api-reference/sdk/javascript/api-reference#webhooks) SDK, `rotate_signing_secret()` or `rotateSigningSecret()` turns signing on, and `verify()` checks a request and returns its body: the parsed JSON, or the text when the content type is not JSON. A wrong signature, or one more than 5 minutes old, raises `WebhookSignatureError`. The signature covers the body only, so do not rely on a value in the tool’s URL.
+
+Python
+
+JavaScript
+    
+    
+    import os
+    
+    from flask import Flask, request
+    from fishaudio.webhooks import WebhookSignatureError, verify
+    
+    # Once, on your side: signing on, and the secret to store.
+    # FishAudio().agents.tools.rotate_signing_secret(tool_id).secret
+    
+    app = Flask(__name__)
+    
+    
+    @app.post("/tools/lookup-order")
+    def lookup_order():
+        try:
+            arguments = verify(
+                request.get_data(),
+                request.headers,
+                secret=os.environ["FISH_TOOL_SECRET"],
+            )
+        except WebhookSignatureError:
+            return "", 401
+        if not isinstance(arguments, dict):
+            return {"error": "a JSON object is expected"}, 400
+        order_number = arguments.get("order_number")
+        if not isinstance(order_number, str):
+            return {"error": "order_number is missing"}, 400
+        return {"order_number": order_number, "status": "shipped"}
+    
+    
+    
+    // app/tools/lookup-order/route.js in Next.js. verify() takes a
+    // Fetch Request's body and headers in any runtime.
+    import {
+      verify,
+      WebhookSignatureError,
+    } from "fish-audio/webhooks";
+    
+    // Once, on your side: signing on, and the secret to store.
+    // const { agents } = new FishAudioClient();
+    // (await agents.tools.rotateSigningSecret(toolId)).secret
+    
+    export async function POST(request) {
+      const body = await request.arrayBuffer();
+      let args;
+      try {
+        args = await verify(body, request.headers, {
+          secret: process.env.FISH_TOOL_SECRET,
+        });
+      } catch (error) {
+        if (error instanceof WebhookSignatureError) {
+          return new Response(null, { status: 401 });
+        }
+        throw error;
+      }
+      const order_number = args?.order_number;
+      if (typeof order_number !== "string") {
+        return Response.json(
+          { error: "order_number is missing" },
+          { status: 400 },
+        );
+      }
+      return Response.json({ order_number, status: "shipped" });
+    }
+    
 
 ## Create tools via the API
 

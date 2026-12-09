@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/core/
 title: Core - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T20:56:43.009061+00:00
+fetched_at: 2026-12-09T22:38:14.644821+00:00
 ---
 
 # Core - Fish Audio
@@ -13,6 +13,18 @@ fetched_at: 2026-12-07T20:56:43.009061+00:00
 
 Back to top
 
+  * fishaudio.core.models
+  * APIModel Objects
+    * to_dict
+    * one_of
+    * json_object
+    * no_content
+    * parse_items
+    * parse
+  * fishaudio.core.retry
+    * Retry
+    * MAX_RETRY_AFTER
+    * retry_delay
   * fishaudio.core.websocket_options
     * DEFAULT_MAX_MESSAGE_SIZE_BYTES
     * MESSAGE_TOO_BIG
@@ -25,8 +37,13 @@ Back to top
   * ServerSentEvent Objects
   * SSEDecoder Objects
     * feed
+  * fishaudio.core.pagination
+  * _BasePage Objects
+    * to_dict
+  * AsyncPager Objects
   * fishaudio.core.omit
   * fishaudio.core.client_wrapper
+    * FileInput
     * iter_body
     * aiter_body
     * PRODUCT
@@ -34,15 +51,27 @@ Back to top
     * USER_AGENT
     * user_agent
   * BaseClientWrapper Objects
+    * url
     * get_headers
   * ClientWrapper Objects
     * request
+    * send
+    * send_list
     * client
     * close
   * AsyncClientWrapper Objects
     * request
+    * send
+    * send_list
     * client
     * close
+  * fishaudio.core.batches
+  * _Poll Objects
+    * pause
+  * BatchWait Objects
+    * wait
+  * AsyncBatchWait Objects
+    * wait
   * fishaudio.core.request_options
   * RequestOptions Objects
     * get_timeout
@@ -82,6 +111,94 @@ Reference
 Copy pageCopy page
 
 Copy pageCopy page
+
+# fishaudio.core.models
+
+Response models that accept whatever the API sends.
+
+## APIModel Objects
+    
+    
+    class APIModel(BaseModel)
+    
+
+A response object of the API. The API can add fields and values at any time, so nothing it sends is refused: a field this version of the SDK does not know is an attribute too, a value of another type than declared is kept as it was sent, and a missing field is None.
+
+#### to_dict
+    
+    
+    def to_dict() -> dict[str, Any]
+    
+
+The JSON object exactly as the API sent it, as a new dict.
+
+#### one_of
+    
+    
+    def one_of(key: str, models: Mapping[str, type[APIModel]]) -> PlainValidator
+    
+
+Validate an object as the model that its `key` field names. An object of a kind this version does not know becomes a plain `APIModel`.
+
+#### json_object
+    
+    
+    def json_object(response: httpx.Response) -> dict[str, Any]
+    
+
+The response’s JSON object. Raises `APIError` for any other body.
+
+#### no_content
+    
+    
+    def no_content(response: httpx.Response) -> None
+    
+
+Check the answer of an operation without a result: no body, or JSON. Anything else, such as a proxy’s sign-in page, is not the API’s answer and raises `APIError`.
+
+#### parse_items
+    
+    
+    def parse_items(response: httpx.Response, data: dict[str, Any], key: str,
+                    model: type[M]) -> list[M]
+    
+
+Each item of the list `data[key]` as `model`; one that is not an object is kept. A page without that list is not the API’s answer.
+
+#### parse
+    
+    
+    def parse(response: httpx.Response, model: type[M]) -> M
+    
+
+The response’s JSON object as `model`.
+
+# fishaudio.core.retry
+
+When a request that failed is sent again.
+
+#### Retry
+
+How an operation may be resent.
+
+  * `never`: sent once.
+  * `read`: resent when the connection fails and on 408, 429 and 5xx.
+  * `idempotency`: as `read`, with one `Idempotency-Key` on every attempt, and also while the API still works on the first attempt (409).
+
+
+
+#### MAX_RETRY_AFTER
+
+The longest `Retry-After` the SDK waits for, in seconds. A longer one is left to the caller, who gets it as `error.retry_after`.
+
+#### retry_delay
+    
+    
+    def retry_delay(error: FishAudioError, retry: Retry,
+                    resent: int) -> Optional[float]
+    
+
+Seconds to wait before sending the request again, or None to raise `error`. `resent` is how often it was sent again already.
 
 # fishaudio.core.websocket_options
 
@@ -167,6 +284,41 @@ Incrementally decode a Server-Sent Events byte stream. Feed raw response bytes w
 
 Add bytes from the stream and return the events they complete.
 
+# fishaudio.core.pagination
+
+Pages of list operations.
+
+## _BasePage Objects
+    
+    
+    class _BasePage(Generic[T])
+    
+
+**Attributes** :
+
+  * `items` \- The items of this page
+  * `has_more` \- Whether there are more pages
+  * `next_cursor` \- Pass it as `cursor` to get the next page. None on the last page
+  * `total` \- How many items there are on all pages, if the API counted them
+
+
+
+#### to_dict
+    
+    
+    def to_dict() -> dict[str, Any]
+    
+
+The JSON object exactly as the API sent it, as a new dict.
+
+## AsyncPager Objects
+    
+    
+    class AsyncPager(Generic[T])
+    
+
+A list call of the async client: `await` it for one page, or loop over it with `async for` to get every item. Nothing is sent before that.
+
 # fishaudio.core.omit
 
 OMIT sentinel for distinguishing None from not-provided parameters.
@@ -174,6 +326,10 @@ OMIT sentinel for distinguishing None from not-provided parameters.
 # fishaudio.core.client_wrapper
 
 HTTP client wrapper for managing requests and authentication.
+
+#### FileInput
+
+A file to upload: a `Path`, an open binary file, or a tuple of file name, content and optionally content type. The API needs the file’s name.
 
 #### iter_body
     
@@ -223,6 +379,14 @@ Return the User-Agent to send: the SDK’s own, then `caller` if set. A caller�
 
 Base wrapper with shared logic for sync/async clients.
 
+#### url
+    
+    
+    def url(path: str) -> str
+    
+
+`path` as the httpx client takes it: with `base_url` in front if the client is a supplied one that has no base URL of its own.
+
 #### get_headers
     
     
@@ -266,6 +430,53 @@ Make an HTTP request with error handling. **Arguments** :
 
 
 
+#### send
+    
+    
+    def send(method: str,
+             path: str,
+             *,
+             path_params: Optional[Mapping[str, Union[str, int]]] = None,
+             query: Optional[Mapping[str, Any]] = None,
+             body: Any = None,
+             form: Optional[Mapping[str, Any]] = None,
+             files: Optional[Mapping[str, Any]] = None,
+             retry: Retry = "never",
+             idempotency_key: Optional[str] = None,
+             timeout: Optional[float] = None,
+             request_options: Optional[RequestOptions] = None) -> httpx.Response
+    
+
+Send one operation of the API, again if `retry` allows it. **Arguments** :
+
+  * `method` \- HTTP method
+  * `path` \- Path, with its ids as `{name}`
+  * `path_params` \- The ids, by name
+  * `query` \- Query parameters. OMIT and None are not sent
+  * `body` \- JSON body. At its top level OMIT is not sent; None is null
+  * `form` \- Form fields. OMIT and None are not sent
+  * `files` \- Files of a multipart form
+  * `retry` \- When the request is sent again
+  * `idempotency_key` \- The caller’s key, for `retry="idempotency"`
+  * `timeout` \- Seconds, for an operation slower than the client’s default
+  * `request_options` \- Request-level overrides
+
+**Raises** : APIError, APIConnectionError: As `request`, for the last attempt
+
+#### send_list
+    
+    
+    def send_list(path: str,
+                  *,
+                  items: str,
+                  model: type[M],
+                  path_params: Optional[Mapping[str, Union[str, int]]] = None,
+                  query: Optional[Mapping[str, Any]] = None,
+                  request_options: Optional[RequestOptions] = None) -> Page[M]
+    
+
+GET a list. `items` is the field of the response that holds the items, each a `model`.
+
 #### client
     
     
@@ -281,7 +492,7 @@ Get underlying httpx.Client for advanced usage (e.g., WebSockets).
     def close() -> None
     
 
-Close the HTTP client.
+Close the HTTP client, unless it was supplied.
 
 ## AsyncClientWrapper Objects
     
@@ -317,6 +528,55 @@ Make an async HTTP request with error handling. **Arguments** :
 
 
 
+#### send
+    
+    
+    async def send(
+            method: str,
+            path: str,
+            *,
+            path_params: Optional[Mapping[str, Union[str, int]]] = None,
+            query: Optional[Mapping[str, Any]] = None,
+            body: Any = None,
+            form: Optional[Mapping[str, Any]] = None,
+            files: Optional[Mapping[str, Any]] = None,
+            retry: Retry = "never",
+            idempotency_key: Optional[str] = None,
+            timeout: Optional[float] = None,
+            request_options: Optional[RequestOptions] = None) -> httpx.Response
+    
+
+Send one operation of the API, again if `retry` allows it. **Arguments** :
+
+  * `method` \- HTTP method
+  * `path` \- Path, with its ids as `{name}`
+  * `path_params` \- The ids, by name
+  * `query` \- Query parameters. OMIT and None are not sent
+  * `body` \- JSON body. At its top level OMIT is not sent; None is null
+  * `form` \- Form fields. OMIT and None are not sent
+  * `files` \- Files of a multipart form
+  * `retry` \- When the request is sent again
+  * `idempotency_key` \- The caller’s key, for `retry="idempotency"`
+  * `timeout` \- Seconds, for an operation slower than the client’s default
+  * `request_options` \- Request-level overrides
+
+**Raises** : APIError, APIConnectionError: As `request`, for the last attempt
+
+#### send_list
+    
+    
+    def send_list(
+            path: str,
+            *,
+            items: str,
+            model: type[M],
+            path_params: Optional[Mapping[str, Union[str, int]]] = None,
+            query: Optional[Mapping[str, Any]] = None,
+            request_options: Optional[RequestOptions] = None) -> AsyncPager[M]
+    
+
+GET a list. `items` is the field of the response that holds the items, each a `model`.
+
 #### client
     
     
@@ -332,7 +592,90 @@ Get underlying httpx.AsyncClient for advanced usage (e.g., WebSockets).
     async def close() -> None
     
 
-Close the HTTP client.
+Close the HTTP client, unless it was supplied.
+
+# fishaudio.core.batches
+
+`client.agents.tests.batches.wait`, the one method of `client.agents` that is not an operation of the API. The generated clients inherit it.
+
+## _Poll Objects
+    
+    
+    class _Poll()
+    
+
+When to ask again.
+
+#### pause
+    
+    
+    def pause(batch: "AgentTestBatch") -> float
+    
+
+Seconds until the next request. The last one is at the deadline.
+
+## BatchWait Objects
+    
+    
+    class BatchWait()
+    
+
+#### wait
+    
+    
+    def wait(agent_id: str,
+             batch_id: str,
+             *,
+             timeout: float = 1800,
+             poll_interval: float = 3,
+             request_options: Optional[RequestOptions] = None) -> "AgentTestBatch"
+    
+
+Wait until every run of a test batch has finished, and return the batch with its counts and its runs. A completed batch is not a passed one: compare `passed` with `run_count`. **Arguments** :
+
+  * `agent_id` \- The agent the batch belongs to
+  * `batch_id` \- The batch, from `batches.create`
+  * `timeout` \- Seconds after which it stops asking. A request under way is not cut off; `request_options` has the timeout of each
+  * `poll_interval` \- Seconds between two requests
+  * `request_options` \- Request-level overrides for each request
+
+**Raises** :
+
+  * `BatchTimeoutError` \- If the batch is still running after `timeout`. It goes on running: call `wait` again, or `batches.cancel` to drop the runs that have not started
+
+
+
+## AsyncBatchWait Objects
+    
+    
+    class AsyncBatchWait()
+    
+
+#### wait
+    
+    
+    async def wait(
+            agent_id: str,
+            batch_id: str,
+            *,
+            timeout: float = 1800,
+            poll_interval: float = 3,
+            request_options: Optional[RequestOptions] = None) -> "AgentTestBatch"
+    
+
+Wait until every run of a test batch has finished, and return the batch with its counts and its runs. A completed batch is not a passed one: compare `passed` with `run_count`. **Arguments** :
+
+  * `agent_id` \- The agent the batch belongs to
+  * `batch_id` \- The batch, from `batches.create`
+  * `timeout` \- Seconds after which it stops asking. A request under way is not cut off; `request_options` has the timeout of each
+  * `poll_interval` \- Seconds between two requests
+  * `request_options` \- Request-level overrides for each request
+
+**Raises** :
+
+  * `BatchTimeoutError` \- If the batch is still running after `timeout`. It goes on running: call `wait` again, or `batches.cancel` to drop the runs that have not started
+
+
 
 # fishaudio.core.request_options
 
@@ -346,10 +689,11 @@ Request-level options for API calls.
 
 Options that can be provided on a per-request basis to override client defaults. **Attributes** :
 
-  * `timeout` \- Override the client’s default timeout (in seconds)
-  * `max_retries` \- Not used. The SDK does not retry requests, and the client has no retry setting, so this value is stored but ignored. To retry, catch the error and call again, or pass the client an `httpx_client` whose transport retries, for example `FishAudio(httpx_client=httpx.Client(base_url="https://api.fish.audio", timeout=240.0, transport=httpx.HTTPTransport(retries=3)))`; with `AsyncFishAudio` use `httpx.AsyncClient` and `httpx.AsyncHTTPTransport`. A client you pass in is used as it is, so give it the base URL and timeout. httpx retries only failed connection attempts, not error responses.
+  * `timeout` \- Override the client’s default timeout (in seconds). It limits each wait of an attempt (to connect, to send, for the next bytes of the response), not the whole call
+  * `max_retries` \- How many times to send the request again after a failed connection, a 408, a 429 or a 5xx. Only calls that are safe to repeat use it: the reads of `client.agents`, its outbound call (with an idempotency key), and `client.request` with GET. They default to 2. Every other call is sent once, whatever this says; to retry one, catch the error and call again, or pass the client an `httpx_client` whose transport retries, for example `FishAudio(httpx_client=httpx.Client(timeout=240.0, transport=httpx.HTTPTransport(retries=3)))`; with `AsyncFishAudio` use `httpx.AsyncClient` and `httpx.AsyncHTTPTransport`. A client you pass in keeps its own timeout, which is 5 seconds if you set none. httpx retries only failed connection attempts, not error responses.
   * `additional_headers` \- Additional headers to include in the request
   * `additional_query_params` \- Additional query parameters to include
+  * `additional_body_params` \- Additional top-level fields of the JSON or form body, such as one this version of the SDK does not have yet
 
 
 
@@ -699,4 +1043,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/api-reference/sdk/python/core.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/api-reference/sdk/python/core)
 
-[Types](https://docs.fish.audio/api-reference/sdk/python/types)[Utils](https://docs.fish.audio/api-reference/sdk/python/utils)
+[Webhooks](https://docs.fish.audio/api-reference/sdk/python/webhooks)[Utils](https://docs.fish.audio/api-reference/sdk/python/utils)

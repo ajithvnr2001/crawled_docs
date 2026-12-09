@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/monitor/webhooks/
 title: Voice Agent Webhooks - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T19:40:04.701107+00:00
+fetched_at: 2026-12-09T22:38:14.938591+00:00
 ---
 
 # Voice Agent Webhooks - Fish Audio
@@ -18,6 +18,8 @@ Back to top
   * Payload
     * Session fields and the sessions API
   * Verify the signature
+    * With the SDK
+    * Without the SDK
   * Delivery semantics
     * Idempotency
     * Forward compatibility
@@ -289,6 +291,72 @@ Deprecated field| Use instead| Notes
 The times are the same instants as in the sessions API but are written differently. A webhook writes UTC with a `Z` suffix, for example `2026-07-23T12:01:12Z`. The sessions API writes the same instant with a numeric offset, for example `2026-07-23T12:01:12+00:00`. Parse both into timestamps before you compare them, because comparing the strings will not match. Like `conversation_ended_at`, `ended_at` is `null` until the end time is known.
 
 ## Verify the signature
+
+### With the SDK
+
+The [Python](https://docs.fish.audio/api-reference/sdk/python/webhooks) and [JavaScript](https://docs.fish.audio/api-reference/sdk/javascript/api-reference#webhooks) SDKs do every step of the check below. `unwrap()` takes the raw request body, the headers, and the entry’s secret, and returns the event: `kind` is its name and `payload` its body. A wrong signature, or one more than 5 minutes old, raises `WebhookSignatureError`. `secret` also takes a list, so you can accept the new and the old secret while you change it. The inbound call webhook is read the same way.
+
+Python
+
+JavaScript
+    
+    
+    import os
+    
+    from flask import Flask, request
+    from fishaudio.webhooks import WebhookSignatureError, unwrap
+    
+    app = Flask(__name__)
+    
+    
+    @app.post("/fish-webhooks")
+    def fish_webhooks():
+        try:
+            # The raw body: the signature does not cover parsed JSON.
+            event = unwrap(
+                request.get_data(),
+                request.headers,
+                secret=os.environ["FISH_WEBHOOK_SECRET"],
+            )
+        except WebhookSignatureError:
+            return "", 401
+        if event.kind == "call.ended":
+            payload = event.payload
+            print(payload.session.session_id, payload.ended_reason)
+        return "", 204
+    
+    
+    
+    // app/fish-webhooks/route.js in Next.js. unwrap() takes the
+    // body and headers of a Fetch Request in any runtime.
+    import {
+      unwrap,
+      WebhookSignatureError,
+    } from "fish-audio/webhooks";
+    
+    export async function POST(request) {
+      // The raw body: the signature does not cover parsed JSON.
+      const body = await request.arrayBuffer();
+      let event;
+      try {
+        event = await unwrap(body, request.headers, {
+          secret: process.env.FISH_WEBHOOK_SECRET,
+        });
+      } catch (error) {
+        if (error instanceof WebhookSignatureError) {
+          return new Response(null, { status: 401 });
+        }
+        throw error;
+      }
+      if (event.kind === "call.ended") {
+        const { session, ended_reason } = event.payload;
+        console.log(session.session_id, ended_reason);
+      }
+      return new Response(null, { status: 204 });
+    }
+    
+
+### Without the SDK
 
 When an entry has a `secret`, every request to that endpoint carries a signature header with the send time and an HMAC-SHA256 of `{timestamp}.{raw_body}`, keyed with that entry’s own secret:
     

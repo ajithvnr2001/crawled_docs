@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/client/
 title: Client - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-06T16:30:19.437062+00:00
+fetched_at: 2026-12-09T22:38:14.379792+00:00
 ---
 
 # Client - Fish Audio
@@ -20,6 +20,8 @@ Back to top
     * asr
     * voices
     * account
+    * agents
+    * request
     * close
   * AsyncFishAudio Objects
     * __init__
@@ -27,6 +29,8 @@ Back to top
     * asr
     * voices
     * account
+    * agents
+    * request
     * close
 
 
@@ -80,8 +84,8 @@ Initialize Fish Audio client. **Arguments** :
 
   * `api_key` \- API key (can also use FISH_API_KEY env var)
   * `base_url` \- API base URL
-  * `timeout` \- Request timeout in seconds
-  * `httpx_client` \- Optional custom HTTP client
+  * `timeout` \- Seconds to wait for a connection, or for the next bytes of a response
+  * `httpx_client` \- Optional custom HTTP client. It keeps its own timeout, and its own base URL if it has one
 
 
 
@@ -121,13 +125,53 @@ Access voice management operations.
 
 Access account/billing operations.
 
+#### agents
+    
+    
+    @property
+    def agents() -> "AgentsClient"
+    
+
+Access voice agent operations.
+
+#### request
+    
+    
+    def request(
+            method: str,
+            path: str,
+            *,
+            query: Optional[Mapping[str, Any]] = None,
+            body: Any = None,
+            form: Optional[Mapping[str, Any]] = None,
+            files: Optional[Mapping[str, FileInput]] = None,
+            request_options: Optional[RequestOptions] = None) -> httpx.Response
+    
+
+Call an endpoint of the API that this version of the SDK has no method for. It is authenticated and raises the same errors as any other call. **Arguments** :
+
+  * `method` \- HTTP method
+  * `path` \- Path of the endpoint, such as `/v1/agent/agents`
+  * `query` \- Query parameters
+  * `body` \- JSON body. Not together with a form or files
+  * `form` \- Form fields
+  * `files` \- Files to upload, by form field: a `Path`, the content, an open binary file, or a tuple of file name, content and content type
+  * `request_options` \- Request-level overrides. A GET is sent again up to `max_retries` times, anything else is sent once
+
+**Returns** : The successful response **Example** :
+    
+    
+    response = client.request("GET", "/v1/agent/llm-models")
+    print(response.json())
+    
+
 #### close
     
     
     def close() -> None
     
 
-Close the HTTP client.
+Close the HTTP client. One you passed in stays open: close it yourself.
 
 ## AsyncFishAudio Objects
     
@@ -171,8 +215,8 @@ Initialize async Fish Audio client. **Arguments** :
 
   * `api_key` \- API key (can also use FISH_API_KEY env var)
   * `base_url` \- API base URL
-  * `timeout` \- Request timeout in seconds
-  * `httpx_client` \- Optional custom async HTTP client
+  * `timeout` \- Seconds to wait for a connection, or for the next bytes of a response
+  * `httpx_client` \- Optional custom async HTTP client. It keeps its own timeout, and its own base URL if it has one
 
 
 
@@ -212,13 +256,53 @@ Access voice management operations.
 
 Access account/billing operations.
 
+#### agents
+    
+    
+    @property
+    def agents() -> "AsyncAgentsClient"
+    
+
+Access voice agent operations.
+
+#### request
+    
+    
+    async def request(
+            method: str,
+            path: str,
+            *,
+            query: Optional[Mapping[str, Any]] = None,
+            body: Any = None,
+            form: Optional[Mapping[str, Any]] = None,
+            files: Optional[Mapping[str, FileInput]] = None,
+            request_options: Optional[RequestOptions] = None) -> httpx.Response
+    
+
+Call an endpoint of the API that this version of the SDK has no method for. It is authenticated and raises the same errors as any other call. **Arguments** :
+
+  * `method` \- HTTP method
+  * `path` \- Path of the endpoint, such as `/v1/agent/agents`
+  * `query` \- Query parameters
+  * `body` \- JSON body. Not together with a form or files
+  * `form` \- Form fields
+  * `files` \- Files to upload, by form field: a `Path`, the content, an open binary file, or a tuple of file name, content and content type
+  * `request_options` \- Request-level overrides. A GET is sent again up to `max_retries` times, anything else is sent once
+
+**Returns** : The successful response **Example** :
+    
+    
+    response = await client.request("GET", "/v1/agent/llm-models")
+    print(response.json())
+    
+
 #### close
     
     
     async def close() -> None
     
 
-Close the HTTP client.
+Close the HTTP client. One you passed in stays open: close it yourself.
 
 Was this page helpful?
 

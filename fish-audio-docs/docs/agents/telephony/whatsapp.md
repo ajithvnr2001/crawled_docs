@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/telephony/whatsapp/
 title: WhatsApp Business Calling - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T20:56:42.210877+00:00
+fetched_at: 2026-12-09T22:38:15.365193+00:00
 ---
 
 # WhatsApp Business Calling - Fish Audio
@@ -58,7 +58,7 @@ Outbound calls| No
 ## Prerequisites
 
   * A Meta app with the **WhatsApp** product added, and access to its App Dashboard. You need the app’s **App ID** and **App secret**.
-  * A WhatsApp Business Account (WABA) with a phone number registered for the Cloud API: the **WhatsApp Business Account ID** and the number’s **Phone number ID**.
+  * A WhatsApp Business Account (WABA) with a phone number registered for the Cloud API: its **Messaging account ID** and the number’s **Phone number ID**. Messaging account ID is the name Meta now shows for the WhatsApp Business Account ID (WABA ID); the value is the same. Find it in the App Dashboard under **Use cases** → **Customize** (on the Connect on WhatsApp use case) → **API Setup** , or in Meta Business Suite under **Settings** → **Accounts** → **Messaging accounts** , where selecting the account shows its ID.
   * A **System User access token** for that app with the `whatsapp_business_management` and `whatsapp_business_messaging` permissions.
   * Calling enabled on the number. The import turns it on for you; Meta grants it once the business has completed Business Verification. A number Meta declines still connects, with calling off and Meta’s reason kept on the number (shown on its status badge, and as `status_detail` over the API).
 
@@ -76,7 +76,7 @@ On the workspace **Phone numbers** page, choose **Add number** → **Import thir
 
 Enter your Meta credentials
 
-Fill in the App ID, App secret, Phone number ID, WhatsApp Business Account ID, and System User access token. The **Phone number** field is only a cross-check: the number Meta reports for the Phone number ID is the one that gets connected, and the form warns you if it differs. Optionally add a label, bind an agent right away, and, if the number is not yet registered for the Cloud API, its six-digit two-step verification PIN.
+Fill in the App ID, App secret, Phone number ID, Messaging account ID (WABA ID), and System User access token. The **Phone number** field is only a cross-check: the number Meta reports for the Phone number ID is the one that gets connected, and the form warns you if it differs. Optionally add a label, bind an agent right away, and, if the number is not yet registered for the Cloud API, its six-digit two-step verification PIN.
 
 3
 
@@ -92,7 +92,7 @@ Copy the two values from the panel into your Meta app, as described in the next 
 
 Connecting many numbers, or one per customer? Do the same import with the API: `POST /v1/agent/whatsapp-accounts` takes the same values and returns the callback URL and verify token for your Meta app.
 
-A `422` means Meta refused the credentials or a connection step: a wrong App secret, a token that belongs to another app, a token without the required permissions, a wrong WhatsApp Business Account or Phone number ID, a System User without access to the account, or a wrong PIN. The error carries Meta’s own message, never your token. A `502` means Meta could not be reached or failed; retry later. A `409` means the number is already connected on the platform, or the WhatsApp Business Account is connected to another workspace.
+A `422` means Meta refused the credentials or a connection step: a wrong App secret, a token that belongs to another app, a token without the required permissions, a wrong Messaging account ID or Phone number ID, a System User without access to the account, or a wrong PIN. The error carries Meta’s own message, never your token. A `502` means Meta could not be reached or failed; retry later. A `409` means the number is already connected on the platform, or the WhatsApp Business Account is connected to another workspace.
 
 The App secret and the access token are stored encrypted and never shown again. The secret verifies the signature of every webhook Meta sends; the token answers and ends calls on your behalf.
 
@@ -175,7 +175,7 @@ Field| Description
 ---|---  
 `app_id`| Required: the Meta app’s App ID.  
 `app_secret`| Required: the Meta app’s App secret. Write-only: stored encrypted, never returned.  
-`waba_id`| Required: the WhatsApp Business Account ID.  
+`waba_id`| Required: the Messaging account ID (WABA ID).  
 `phone_number_id`| Required: Meta’s Phone number ID of the number to connect.  
 `access_token`| Required: a System User access token for the app with `whatsapp_business_management` and `whatsapp_business_messaging`. Write-only, never returned.  
 `label`| Optional label, up to 120 characters. Defaults to the business name Meta reports.  

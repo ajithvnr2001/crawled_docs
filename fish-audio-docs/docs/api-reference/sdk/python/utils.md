@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/utils/
 title: Utils - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-06T16:30:18.500259+00:00
+fetched_at: 2026-12-09T22:38:15.467548+00:00
 ---
 
 # Utils - Fish Audio
@@ -117,7 +117,7 @@ Stream audio in real-time while playing it with mpv. This function plays the aud
 
   * `audio_stream` \- Audio byte chunks, such as `client.tts.stream(...)`
 
-**Returns** : Complete audio bytes after streaming finishes **Raises** :
+**Returns** : Complete audio bytes, once mpv has exited at the end of playback If the loop is interrupted (Ctrl-C, an error from `audio_stream`, or mpv exiting early), playback stops at once: mpv is terminated, killed if it has not exited within a second, and the original exception is raised. **Raises** :
 
   * `DependencyError` \- If mpv is not installed
 

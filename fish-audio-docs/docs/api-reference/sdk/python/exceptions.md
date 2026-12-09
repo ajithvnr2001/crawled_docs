@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/exceptions/
 title: Exceptions - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-06T16:30:19.226062+00:00
+fetched_at: 2026-12-09T22:38:12.504267+00:00
 ---
 
 # Exceptions - Fish Audio
@@ -15,17 +15,20 @@ Back to top
 
   * fishaudio.exceptions
   * FishAudioError Objects
+  * FieldError Objects
   * APIError Objects
   * BadRequestError Objects
   * AuthenticationError Objects
   * PaymentRequiredError Objects
   * PermissionError Objects
   * NotFoundError Objects
+  * ConflictError Objects
   * UnprocessableEntityError Objects
   * RateLimitError Objects
   * ServerError Objects
   * APIConnectionError Objects
   * APITimeoutError Objects
+  * BatchTimeoutError Objects
   * WebSocketError Objects
   * WebSocketConnectionError Objects
   * ASRRealtimeError Objects
@@ -60,6 +63,22 @@ Base exception for all Fish Audio SDK errors. **Attributes** :
 
 
 
+## FieldError Objects
+    
+    
+    @dataclass(frozen=True)
+    class FieldError()
+    
+
+One invalid field of a request, from `APIError.errors`. **Attributes** :
+
+  * `field` \- Path of the field, such as `prompt.first_message`
+  * `message` \- What is wrong with it
+  * `code` \- A machine-readable code
+  * `in_` \- The part of the request it is in: `body`, `query` or `header`
+
+
+
 ## APIError Objects
     
     
@@ -74,6 +93,11 @@ Raised when the API returns an error response. **Attributes** :
   * `headers` \- Headers of the error response (empty if there are none)
   * `trace_id` \- `headers["x-fish-trace-id"]`, or None
   * `error_code` \- `headers["x-fish-error-code"]`, or None
+  * `data` \- The body parsed as JSON, or None if it is not JSON
+  * `reason` \- Machine-readable reason from the body’s `reason` or `code`, such as `draft_changed` or `concurrency_limit_exceeded`, or None
+  * `errors` \- The invalid fields the body names (usually a 422), or an empty list
+  * `retry_after` \- Seconds to wait before calling again, if the API said so
+  * `request_id` \- `headers["x-request-id"]` or the body’s `request_id`, or None
 
 
 
@@ -117,6 +141,14 @@ Raised when permission is denied (403).
 
 Raised when a resource is not found (404).
 
+## ConflictError Objects
+    
+    
+    class ConflictError(APIError)
+    
+
+Raised when the request conflicts with the current state (409). `reason` says with what, such as `draft_changed`.
+
 ## UnprocessableEntityError Objects
     
     
@@ -156,6 +188,18 @@ Raised when the connection to the API fails or breaks: refused, DNS, TLS, or los
     
 
 Raised when a request or a WebSocket handshake times out. Also an `httpx.TimeoutException`.
+
+## BatchTimeoutError Objects
+    
+    
+    class BatchTimeoutError(FishAudioError, TimeoutError)
+    
+
+Raised when a test batch is still running after the time that `client.agents.tests.batches.wait` was given. The batch goes on running. Also a `TimeoutError`. **Attributes** :
+
+  * `batch` \- The batch as it was last read, with its counts
+
+
 
 ## WebSocketError Objects
     
