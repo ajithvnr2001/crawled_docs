@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/v2/hooks/useCapabilities/
 title: useCapabilities
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T11:44:40.351205+00:00
+fetched_at: 2026-12-10T17:57:39.184066+00:00
 ---
 
 # useCapabilities

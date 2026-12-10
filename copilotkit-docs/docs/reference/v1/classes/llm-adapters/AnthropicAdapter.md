@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/v1/classes/llm-adapters/AnthropicAdapter/
 title: AnthropicAdapter
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T16:20:11.378219+00:00
+fetched_at: 2026-12-10T17:57:41.917476+00:00
 ---
 
 # AnthropicAdapter

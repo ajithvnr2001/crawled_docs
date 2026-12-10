@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/v1/hooks/useCoAgent/
 title: useCoAgent
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T16:20:09.926130+00:00
+fetched_at: 2026-12-10T17:57:41.050153+00:00
 ---
 
 # useCoAgent

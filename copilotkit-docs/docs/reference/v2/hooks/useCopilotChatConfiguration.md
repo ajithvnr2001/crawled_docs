@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/v2/hooks/useCopilotChatConfiguration/
 title: useCopilotChatConfiguration
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T11:44:40.427360+00:00
+fetched_at: 2026-12-10T17:57:38.761678+00:00
 ---
 
 # useCopilotChatConfiguration

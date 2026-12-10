@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/v1/hooks/useFrontendTool/
 title: useFrontendTool
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T16:20:08.355486+00:00
+fetched_at: 2026-12-10T17:57:40.594339+00:00
 ---
 
 # useFrontendTool

@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/vue/hooks/useAgentContext/
 title: useAgentContext
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T16:20:07.058791+00:00
+fetched_at: 2026-12-10T17:57:37.024424+00:00
 ---
 
 # useAgentContext

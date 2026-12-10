@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/vue/hooks/useGenerativeUIFunction/
 title: useGenerativeUIFunction
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T16:20:05.702058+00:00
+fetched_at: 2026-12-10T17:57:36.144191+00:00
 ---
 
 # useGenerativeUIFunction

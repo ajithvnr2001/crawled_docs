@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/v1/export-map/
 title: Complete v1 to v2 export map
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T16:20:10.190402+00:00
+fetched_at: 2026-12-10T17:57:41.262823+00:00
 ---
 
 # Complete v1 to v2 export map

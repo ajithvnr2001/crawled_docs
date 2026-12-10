@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/vue/hooks/useComponent/
 title: useComponent
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T16:20:06.416591+00:00
+fetched_at: 2026-12-10T17:57:36.651269+00:00
 ---
 
 # useComponent

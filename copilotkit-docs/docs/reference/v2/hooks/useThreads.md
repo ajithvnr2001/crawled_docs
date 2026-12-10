@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/v2/hooks/useThreads/
 title: useThreads
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T16:20:14.272985+00:00
+fetched_at: 2026-12-10T17:57:37.841239+00:00
 ---
 
 # useThreads

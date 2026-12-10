@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/v1/sdk/python/CrewAI/
 title: CrewAI SDK
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T16:20:08.091752+00:00
+fetched_at: 2026-12-10T17:57:40.212043+00:00
 ---
 
 # CrewAI SDK

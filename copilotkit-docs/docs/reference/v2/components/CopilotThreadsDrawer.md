@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/v2/components/CopilotThreadsDrawer/
 title: CopilotThreadsDrawer
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T11:44:41.176355+00:00
+fetched_at: 2026-12-10T17:57:39.315329+00:00
 ---
 
 # CopilotThreadsDrawer

@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/v1/sdk/python/CrewAIAgent/
 title: CrewAIAgent
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T16:20:07.833833+00:00
+fetched_at: 2026-12-10T17:57:40.149059+00:00
 ---
 
 # CrewAIAgent

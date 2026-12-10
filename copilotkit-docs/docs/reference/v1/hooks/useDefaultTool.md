@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/v1/hooks/useDefaultTool/
 title: useDefaultTool
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T16:20:09.101043+00:00
+fetched_at: 2026-12-10T17:57:40.517411+00:00
 ---
 
 # useDefaultTool

@@ -1,0 +1,96 @@
+---
+url: https://docs.copilotkit.ai/cloudflare-agents/prebuilt-components/popup/
+title: CopilotPopup
+method: scrapling+scrapegraph
+fetched_at: 2026-12-10T17:57:33.503933+00:00
+---
+
+# CopilotPopup
+
+> Source: https://docs.copilotkit.ai/cloudflare-agents/prebuilt-components/popup/
+
+Chat/Prebuilt Components
+
+# CopilotPopup
+
+Floating chat bubble that toggles open an overlay chat window.
+
+Copy MarkdownOpen
+
+Pre-Built: Popup
+
+DemoCode
+
+[](https://showcase-cloudflare-agents-production.up.railway.app/demos/prebuilt-popup "Open in a new tab")[](https://github.com/CopilotKit/CopilotKit/tree/main/showcase/integrations/cloudflare-agents/src/app/demos/prebuilt-popup "View the code on GitHub")
+
+Waking up the demo
+
+## What is this?Copy Anchor Link
+
+`<CopilotPopup>` is a prebuilt floating launcher that opens an overlay chat window on top of your page content. It adds a copilot to an existing app without changing your page layout. Drop it in once and a bubble appears in the corner ready to chat.
+
+## When should I use this?Copy Anchor Link
+
+Use the popup when you want:
+
+  * A minimal-footprint copilot that overlays existing content on demand
+  * A launcher you can place on top of any page without reflowing the layout
+  * A quick assistant bubble that users open for short, task-focused chats
+
+
+
+If you need chat to live alongside your content rather than on top of it, use [CopilotSidebar](https://docs.copilotkit.ai/cloudflare-agents/prebuilt-components/sidebar). For a fully embedded chat pane, use [`<CopilotChat>`](https://docs.copilotkit.ai/cloudflare-agents/prebuilt-components/chat) directly.
+
+## Basic setupCopy Anchor Link
+
+Wrap your app in `<CopilotKit>` once (the provider wires the runtime, session, and agent registry) and render `<CopilotPopup>` as a sibling of your main content. The example below opens the popup by default and customizes the input placeholder via `labels`:
+
+Copy Text
+    
+    
+    import { CopilotKit, CopilotPopup } from "@copilotkit/react-core/v2";
+    import "@copilotkit/react-core/v2/styles.css";
+
+Import from `@copilotkit/react-core/v2`. The `CopilotPopup` in `@copilotkit/react-ui` is the [deprecated v1 popup](https://docs.copilotkit.ai/cloudflare-agents/migrate/v2).
+
+page.tsx
+
+Copy Text
+    
+    
+        <CopilotKit runtimeUrl="/api/copilotkit" agent="prebuilt-popup">
+          <MainContent />
+          <CopilotPopup
+            agentId="prebuilt-popup"
+            defaultOpen={true}
+            labels={{
+              chatInputPlaceholder: "Ask the popup anything...",
+            }}
+          />
+          <Suggestions />
+        </CopilotKit>
+
+`<MainContent />` and `<Suggestions />` are demo components. Replace them with your own content.
+
+## Configuring the popupCopy Anchor Link
+
+`<CopilotPopup>` accepts the same props as `<CopilotChat>` plus a few of its own. Commonly used options:
+
+Prop| Description  
+---|---  
+`defaultOpen`| Whether the popup starts open on first render.  
+`open` / `onOpenChange`| Control the open state from your own UI. See [Open, close, and feedback](https://docs.copilotkit.ai/cloudflare-agents/prebuilt-components/chat-controls).  
+`agentId`| Agent slug the popup should talk to (must match an agent configured on the runtime).  
+`labels`| User-facing copy for the header, placeholder, and disclaimer.  
+`header`| Slot for the popup header bar. See the [slot system](https://docs.copilotkit.ai/cloudflare-agents/custom-look-and-feel/slots).  
+`toggleButton`| Slot for the floating launcher button.  
+  
+## StylingCopy Anchor Link
+
+`CopilotPopup` participates in the slot system, so every piece of its UI is customizable, from Tailwind classes on the message view to a full component swap for the header or toggle button. See [custom look and feel](https://docs.copilotkit.ai/cloudflare-agents/custom-look-and-feel/slots) for the full slot reference.
+
+How is this guide?
+
+GoodBad
+
+[Previous PageCopilotSidebar](https://docs.copilotkit.ai/cloudflare-agents/prebuilt-components/sidebar)[Next PageOpen, close, and feedback](https://docs.copilotkit.ai/cloudflare-agents/prebuilt-components/chat-controls)

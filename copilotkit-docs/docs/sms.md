@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/sms/
 title: Bring your AI agent to SMS (early access) | CopilotKit
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T16:20:04.551265+00:00
+fetched_at: 2026-12-10T17:57:35.293168+00:00
 ---
 
 # Bring your AI agent to SMS (early access) | CopilotKit
@@ -137,6 +137,7 @@ Keep the agent you already built. CopilotKit connects to it over [AG-UI](https:/
   * [Claude Agent SDK](https://docs.copilotkit.ai/claude-sdk-typescript)
   * [![](https://docs.copilotkit.ai/logos/frameworks/google-antigravity.png)Antigravity](https://docs.copilotkit.ai/google-antigravity)
   * [OpenAI Agents](https://docs.copilotkit.ai/openai-agents-python)
+  * [![](https://docs.copilotkit.ai/logos/cloudflare-agents.svg)Cloudflare Agents](https://docs.copilotkit.ai/cloudflare-agents)
   * [Deep Agents](https://docs.copilotkit.ai/deepagents)
   * [![](https://docs.copilotkit.ai/logos/oracle-agent-spec.png)Agent Spec](https://docs.copilotkit.ai/agent-spec)
 

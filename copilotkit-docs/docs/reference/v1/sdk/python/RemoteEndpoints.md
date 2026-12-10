@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/v1/sdk/python/RemoteEndpoints/
 title: Remote Endpoints
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T16:20:07.657241+00:00
+fetched_at: 2026-12-10T17:57:39.829782+00:00
 ---
 
 # Remote Endpoints

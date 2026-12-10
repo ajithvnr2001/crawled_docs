@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/
 title: CopilotKit: bring your agent into any app
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T16:20:05.077520+00:00
+fetched_at: 2026-12-10T17:57:35.675269+00:00
 ---
 
 # CopilotKit: bring your agent into any app
@@ -35,7 +35,7 @@ Start the quickstart
 
 Copy prompt![](https://docs.copilotkit.ai/images/prompt-claude.webp)![](https://docs.copilotkit.ai/images/prompt-codex.webp)
 
-[](https://docs.copilotkit.ai/whatsapp "WhatsApp")[](https://docs.copilotkit.ai/sms "SMS")[](https://docs.copilotkit.ai/rcs "RCS")[](https://docs.copilotkit.ai/mastra "React")[](https://docs.copilotkit.ai/vue/mastra "Vue")[](https://docs.copilotkit.ai/angular/mastra "Angular")[](https://docs.copilotkit.ai/slack/mastra "Slack")[](https://docs.copilotkit.ai/openai-agents-python "OpenAI Agents SDK")[](https://docs.copilotkit.ai/deepagents "Deep Agents")[![](https://docs.copilotkit.ai/logos/oracle-agent-spec.png)](https://docs.copilotkit.ai/agent-spec "Agent Spec")[![](https://docs.copilotkit.ai/logos/frameworks/mastra.svg)](https://docs.copilotkit.ai/mastra "Mastra")[![](https://docs.copilotkit.ai/logos/frameworks/langgraph.png)](https://docs.copilotkit.ai/langgraph-python "LangChain \(Python\)")[![](https://docs.copilotkit.ai/logos/frameworks/crewai-crews.png)](https://docs.copilotkit.ai/crewai-crews "CrewAI Flows")[![](https://docs.copilotkit.ai/logos/frameworks/pydantic-ai.svg)](https://docs.copilotkit.ai/pydantic-ai "Pydantic AI")
+[](https://docs.copilotkit.ai/whatsapp "WhatsApp")[](https://docs.copilotkit.ai/sms "SMS")[](https://docs.copilotkit.ai/rcs "RCS")[](https://docs.copilotkit.ai/mastra "React")[](https://docs.copilotkit.ai/vue/mastra "Vue")[](https://docs.copilotkit.ai/angular/mastra "Angular")[](https://docs.copilotkit.ai/slack/mastra "Slack")[![](https://docs.copilotkit.ai/logos/cloudflare-agents.svg)](https://docs.copilotkit.ai/cloudflare-agents "Cloudflare Agents")[](https://docs.copilotkit.ai/deepagents "Deep Agents")[![](https://docs.copilotkit.ai/logos/oracle-agent-spec.png)](https://docs.copilotkit.ai/agent-spec "Agent Spec")[![](https://docs.copilotkit.ai/logos/frameworks/mastra.svg)](https://docs.copilotkit.ai/mastra "Mastra")[![](https://docs.copilotkit.ai/logos/frameworks/langgraph.png)](https://docs.copilotkit.ai/langgraph-python "LangChain \(Python\)")[![](https://docs.copilotkit.ai/logos/frameworks/crewai-crews.png)](https://docs.copilotkit.ai/crewai-crews "CrewAI Flows")[![](https://docs.copilotkit.ai/logos/frameworks/pydantic-ai.svg)](https://docs.copilotkit.ai/pydantic-ai "Pydantic AI")
 
 ## Guides
 
@@ -91,7 +91,7 @@ Build production AI agents with Claude Code as a library.
 
 TypeScriptPython
 
-[![](https://docs.copilotkit.ai/logos/frameworks/google-antigravity.png)Google Antigravity SDKBuild agents that read files, run commands, and edit code.](https://docs.copilotkit.ai/google-antigravity/quickstart)[OpenAI Agents SDKOpenAI's agent loop: a model, its tools, guardrails and handoffs.](https://docs.copilotkit.ai/openai-agents-python/quickstart)[Deep AgentsLangChain's agent harness for long-running agents that plan, delegate to subagents, and keep files, built on LangGraph.](https://docs.copilotkit.ai/deepagents/quickstart)[![](https://docs.copilotkit.ai/logos/oracle-agent-spec.png)Agent SpecOracle's open format for describing an agent once and running it on LangGraph or WayFlow.](https://docs.copilotkit.ai/agent-spec/quickstart)
+[![](https://docs.copilotkit.ai/logos/frameworks/google-antigravity.png)Google Antigravity SDKBuild agents that read files, run commands, and edit code.](https://docs.copilotkit.ai/google-antigravity/quickstart)[OpenAI Agents SDKOpenAI's agent loop: a model, its tools, guardrails and handoffs.](https://docs.copilotkit.ai/openai-agents-python/quickstart)[![](https://docs.copilotkit.ai/logos/cloudflare-agents.svg)Cloudflare AgentsCloudflare's SDK for stateful agents on Workers and Durable Objects.](https://docs.copilotkit.ai/cloudflare-agents/quickstart)[Deep AgentsLangChain's agent harness for long-running agents that plan, delegate to subagents, and keep files, built on LangGraph.](https://docs.copilotkit.ai/deepagents/quickstart)[![](https://docs.copilotkit.ai/logos/oracle-agent-spec.png)Agent SpecOracle's open format for describing an agent once and running it on LangGraph or WayFlow.](https://docs.copilotkit.ai/agent-spec/quickstart)
 
 ## Built with CopilotKit
 
