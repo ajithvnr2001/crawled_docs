@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/registry/api-reference/registry/retrieve-multiple-node-versions-in-a-single-request/
 title: Retrieve multiple node versions in a single request - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T22:12:05.757888+00:00
+fetched_at: 2026-12-10T23:50:10.950764+00:00
 ---
 
 # Retrieve multiple node versions in a single request - ComfyUI

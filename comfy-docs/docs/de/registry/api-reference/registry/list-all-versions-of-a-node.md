@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/registry/api-reference/registry/list-all-versions-of-a-node/
 title: List all versions of a node - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T22:12:05.065657+00:00
+fetched_at: 2026-12-10T23:50:12.198962+00:00
 ---
 
 # List all versions of a node - ComfyUI
