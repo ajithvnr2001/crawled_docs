@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-policies/logging-options/
 title: Logging options \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:30.931708+00:00
+fetched_at: 2026-12-10T16:35:02.855414+00:00
 ---
 
 # Logging options · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-05T10:23:30.931708+00:00
 
 # Logging options
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSet a DLP payload encryption public keyLog the payload of matched rules Turn on payload logging for a DLP policy View payload logs Report false and true positives to AI context analysis Data privacyLog generative AI prompt content Turn on AI prompt content logging for a DLP policy View prompt logsSend DLP forensic copies to Logpush destination
 
@@ -59,7 +59,7 @@ You can enable payload logging for any Allow or Block HTTP policy that uses the 
 
 
 
-The Gateway rule create help in `cf` v1.0.0-rc.7 exposes `--rule-settings-payload-log-enabled` for DLP payload logging. The DLP Profile traffic expression and end-to-end policy behavior have not been live-tested; use the dashboard workflow unless you have verified the expression and rule behavior in a safe test environment.
+The Gateway rule create help in `cf` exposes `--rule-settings-payload-log-enabled` for DLP payload logging. The DLP Profile traffic expression and end-to-end policy behavior have not been live-tested; use the dashboard workflow unless you have verified the expression and rule behavior in a safe test environment.
 
 Data Loss Prevention will now store a portion of the payload for HTTP requests that match this policy.
 
@@ -123,7 +123,7 @@ You can enable AI prompt content logging for any Allow or Block HTTP policy that
 
 
 
-The Gateway rule create help in `cf` v1.0.0-rc.7 does not show a dedicated option for AI prompt content capture. Use the dashboard workflow; do not treat the payload-logging option as an equivalent.
+The Gateway rule create help in `cf` does not show a dedicated option for AI prompt content capture. Use the dashboard workflow; do not treat the payload-logging option as an equivalent.
 
 Data Loss Prevention will now store the user prompt and AI model response for requests that match this policy.
 
@@ -167,7 +167,7 @@ To set up the DLP Forensic Copy Logpush job:
 
 
 
-The Gateway rule create help in `cf` v1.0.0-rc.7 exposes `--rule-settings-forensic-copy-enabled` for sending copies to storage. The Logpush destination and end-to-end delivery workflow have not been live-tested, so use the dashboard instructions for setup.
+The Gateway rule create help in `cf` exposes `--rule-settings-forensic-copy-enabled` for sending copies to storage. The Logpush destination and end-to-end delivery workflow have not been live-tested, so use the dashboard instructions for setup.
 
 DLP will now send a copy of HTTP requests that match this policy to your Logpush destination.
 

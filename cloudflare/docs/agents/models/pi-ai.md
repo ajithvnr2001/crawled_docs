@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/models/pi-ai/
 title: Pi AI \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:38.416138+00:00
+fetched_at: 2026-12-10T16:35:00.862837+00:00
 ---
 
 # Pi AI · Cloudflare Agents docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-09T14:29:38.416138+00:00
 
 # Pi AI
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewInstallCall a modelName a modelUse it with the Pi harnessCache, tag, and time out requestsFall back to another modelRead gateway metadataResume a dropped streamHow requests are routedGenerate imagesRelated resources
 
@@ -150,9 +150,10 @@ There are four ways to name a model:
     // 2. An AI Gateway dynamic route, by dynamic/<route>.
     ai("dynamic/support");
     
-    // 3. A model from Pi AI's Cloudflare AI Gateway catalog, by <provider>/<id>.
+    // 3. A model from the AI Gateway catalog, by <provider>/<id>.
     ai("anthropic/claude-opus-5.5");
     ai("openai/gpt-5.4");
+    ai("google/gemini-4-neon"); // From Agents SDK v0.35.1.
     
     // 4. Any Pi AI model object, from any Pi AI registry.
     ai(getBuiltinModel("anthropic", "claude-opus-5-5"));
@@ -162,6 +163,8 @@ Any other string throws a `TypeError`. The provider does not guess what a prefix
 A [dynamic route](https://developers.cloudflare.com/ai-gateway/features/routing/dynamic-routing/) runs on `env.AI.run()` under the gateway you created it on, so set that gateway's `id`. The route picks the model and answers in the chat completions format. It takes the same metadata defaults and overrides as a Workers AI id.
 
 A catalog id uses the AI Gateway catalog's spelling, `anthropic/claude-opus-5.5`. Pi AI's own list spells Claude ids the way Anthropic does (`claude-opus-5-5`), so the provider lists them under the catalog spelling. A model object from a vendor registry keeps the vendor's spelling.
+
+From Agents SDK v0.35.1, `google/` ids resolve too. Pi AI's gateway catalog lists no Google models, so the provider takes them from Pi AI's own Google registry (`@earendil-works/pi-ai/providers/google`), under the ids that the AI Gateway catalog serves them by. These are the Gemini models that Pi AI's Google registry lists, without Google's `-preview` suffix, because the catalog drops it. Other Google ids in the catalog, such as the Gemini TTS models, throw a `TypeError`. For example, `google/gemini-3.1-pro` is Google's `gemini-3.1-pro-preview`.
 
 The third and fourth forms keep Pi AI's model metadata, including `api`, `compat`, `thinkingLevelMap`, cost, context window, and maximum tokens. That metadata decides how each vendor is asked to think. For example, Claude Opus gets `thinking: { type: "adaptive" }` and GPT-5 gets `reasoning.effort`. `ai(model)` does not change the object you pass.
 
@@ -191,7 +194,7 @@ A model stream that is cut off, or that sends nothing for `streamIdleTimeoutMs`,
 
 The message's `rawStopReason` records the finish reason the provider sent. For OpenRouter, it adds the upstream provider's own reason, for example `stop.MALFORMED_RESPONSE`.
 
-The provider's model list is every Workers AI model Pi AI knows, plus every `<provider>/<id>` in Pi AI's AI Gateway catalog, so `models.getModel("cloudflare", "anthropic/claude-opus-5.5")` resolves.
+The provider's model list is every Workers AI model Pi AI knows, plus every `<provider>/<id>` in Pi AI's AI Gateway catalog, and, from Agents SDK v0.35.1, the `google/` ids, so `models.getModel("cloudflare", "anthropic/claude-opus-5.5")` resolves.
 
 ## Cache, tag, and time out requests
 
@@ -253,7 +256,7 @@ The gateway's own failures, such as a missing gateway or an unpaid account, beco
 
 ## Resume a dropped stream
 
-Through the binding, a stream from a catalog model or a dynamic route resumes after a dropped connection. You do not need to configure anything.
+Through the binding, a stream from an Anthropic or OpenAI catalog model or a dynamic route resumes after a dropped connection. You do not need to configure anything.
 
 AI Gateway names each streamed run in the `cf-aig-run-id` header and keeps its events. If the connection drops, the provider reconnects through the binding and replays the run from the last complete event. The stream continues with nothing lost or repeated.
 
@@ -268,17 +271,22 @@ Model | `api` | Through the binding | With an account id and token
 `@cf/` models and dynamic routes | `cloudflare-ai` | `env.AI.run()`, with Cloudflare's compatibility layer | The AI Gateway REST API, with the same compatibility layer  
 Anthropic models from Pi AI's gateway catalog | `anthropic-messages` | `env.AI.run()` to AI Gateway, in Anthropic Messages format | The REST API's `/ai/v1/messages`, in the same format  
 OpenAI models from Pi AI's gateway catalog | `openai-responses` | `env.AI.run()` to AI Gateway, in OpenAI Responses format | The REST API's `/ai/v1/responses`, in the same format  
-Any other model object, such as Anthropic, OpenAI, or Groq | its own `api` | The binding's `fetch` to AI Gateway's provider-native endpoint | `gateway.ai.cloudflare.com`, the provider-native endpoint  
+`google/` models from Pi AI's Google registry, from Agents SDK v0.35.1 | `google-generative-ai` | `env.AI.run()` to AI Gateway, in Google's Generate Content format | The REST API's `/ai/run`, as `{ model, input }`  
+Any other model object, such as Anthropic, OpenAI, Google, or Groq | its own `api` | The binding's `fetch` to AI Gateway's provider-native endpoint | `gateway.ai.cloudflare.com`, the provider-native endpoint  
   
 A model from Pi AI's Cloudflare AI Gateway catalog runs on `env.AI.run()` under its catalog id, in the model's native format. AI Gateway converts nothing, so Pi AI's own stream processors read the answer. The gateway picks the provider and bills through Unified Billing or a key stored on the gateway.
 
-Any other model object goes to AI Gateway's [provider-native endpoint](https://developers.cloudflare.com/ai-gateway/usage/providers/) through the binding's `fetch`. The provider takes the gateway provider from the model's `baseUrl` host. Pi AI's own converter builds the vendor's request body, and Pi AI parses the vendor's response stream.
+From Agents SDK v0.35.1, a `google/` model runs on `/run` too. Its body is Google's own Generate Content request, which Pi AI's Google implementation builds, and `/run` takes it as the model's input. Google's format carries each function call's thought signature, which Gemini 3 and later models require back on the next request. Through the binding, the provider asks `/run` to stream the answer. Over the REST API's `/ai/run`, with an account id and token, the provider does not ask for a stream, so a `google/` model gets one whole response, which Pi AI reads as a stream of one event.
 
-Either way, no vendor credential leaves your Worker. The provider never rewrites the model's `api`, `provider`, or `id`, so thinking signatures and encrypted reasoning items work on the next turn.
+Any other model object goes to AI Gateway's [provider-native endpoint](https://developers.cloudflare.com/ai-gateway/usage/providers/) through the binding's `fetch`. The provider takes the gateway provider from the model's `baseUrl` host. Pi AI's own converter builds the vendor's request body, and Pi AI parses the vendor's response stream. From Agents SDK v0.35.1, a Google model object goes to the `google-ai-studio` provider as Google's streaming call, `v1beta/models/<id>:streamGenerateContent?alt=sse`.
 
-The provider routes four `api` values: `cloudflare-ai`, `anthropic-messages`, `openai-responses`, and `openai-completions`. Models from several Pi AI registries use other values and cannot be routed yet, including `mistral-conversations`, `google-generative-ai`, `google-vertex`, `amazon-bedrock`, `azure-openai-responses`, and `openai-codex`. Such a model's stream ends with an `error` event that names its `api`. So does a model whose `baseUrl` host AI Gateway has no provider for.
+Either way, no vendor credential leaves your Worker. The provider never rewrites the model's `api`, `provider`, or `id`, so thinking signatures, Gemini's thought signatures, and encrypted reasoning items work on the next turn.
+
+The provider routes five `api` values: `cloudflare-ai`, `anthropic-messages`, `openai-responses`, `openai-completions`, and, from Agents SDK v0.35.1, `google-generative-ai`. Models from several Pi AI registries use other values and cannot be routed yet, including `mistral-conversations`, `google-vertex`, `amazon-bedrock`, `azure-openai-responses`, and `openai-codex`. Such a model's stream ends with an `error` event that names its `api`. So does a model whose `baseUrl` host AI Gateway has no provider for.
 
 On the `openai-completions` wire, the provider sends reasoning only as OpenAI's `reasoning_effort`. A model whose `compat.thinkingFormat` is anything else, such as `deepseek`, `qwen`, or `openrouter`, has its reasoning level dropped. A `cloudflare-compat` diagnostic on the message records the drop. Use Pi AI's own provider for that vendor if you need its thinking format.
+
+From Agents SDK v0.35.1, the `google-generative-ai` wire builds Pi AI's own Gemini thinking config. Gemini 3 and later models get a `thinkingLevel`, mapped through the model's `thinkingLevelMap`, so `xhigh` reaches only a model that declares it. Gemini 2.5 models get a `thinkingBudget`. On `/run`, the level is sent in lowercase, as the catalog documents it. When `completeSimple()` or `streamSimple()` gets no `reasoning` level, a Gemini 2.5 model gets `thinkingBudget: 0`, which turns thinking off. Gemini 2.5 Pro cannot turn thinking off, so it gets no budget and thinks as much as it decides to. A Gemini 3 or later model gets the lowest level its `thinkingLevelMap` declares, such as `minimal` or `low`. `ai.complete()` and `ai.stream()` send no thinking config, so the model uses its own default.
 
 `reasoningEffort` and `chatTemplateKwargs` are Workers AI options. On a third-party model they are dropped and recorded in a `cloudflare-compat` diagnostic. Use the Pi AI `reasoning` level instead.
 

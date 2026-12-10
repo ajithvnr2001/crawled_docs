@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/reference/troubleshooting/
 title: Troubleshooting \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-05T09:11:08.518078+00:00
+fetched_at: 2026-12-10T16:35:00.956896+00:00
 ---
 
 # Troubleshooting · Cloudflare AI Gateway docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-05T09:11:08.518078+00:00
 
 # Troubleshooting
 
-Last updated Nov 5, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAuthentication errors 401 or unauthenticated errors 400: Provider credentials required (2044) 401: Provider credentials rejected (2009)Unified Billing and credit errors 403: Unified Billing not available for the request (2049) 402: Insufficient Unified Billing balance (2052) 402: Payment error (2021) 429: Unified Billing rate limit (2018) 503: Unified Billing temporarily unavailable (7005)Account access errors 403: AI Gateway is not enabled for this account (2042) 403: Feature not enabled (2036)DLP issuesRequest failures 400: Bad request (7003) Requests timing out Requests returning errors from the provider 500: Model execution failed (2002) 400: Failed to get response from provider (2005)Caching issues Requests not being cached Unexpected cache hits or misses
 
@@ -137,7 +137,7 @@ Your Unified Billing credits ran out. Refer to 402: Insufficient Unified Billing
 
 ### 429: Unified Billing rate limit (2018)
 
-AI Gateway returns HTTP `429` with error code `2018` when a gateway exceeds the [Unified Billing request rate limit](https://developers.cloudflare.com/ai-gateway/reference/limits/#gateway-limits). This error is a rate limit, not a balance problem. On the `/ai/run` endpoint and the AI binding, the message is `Unified billing rate limit exceeded for this gateway. Please reduce request rate or use BYOK.`
+AI Gateway returns HTTP `429` with error code `2018` when an account exceeds the [Unified Billing request rate limit](https://developers.cloudflare.com/ai-gateway/reference/limits/#gateway-limits). The limit is shared across all gateways in the account. This error is a rate limit, not a balance problem. On the `/ai/run` endpoint and the AI binding, the message is `Unified billing rate limit exceeded for this gateway. Please reduce request rate or use BYOK.`
 
 To resolve the error:
 

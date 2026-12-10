@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/granular-permissions/
 title: Granular permissions for Gateway \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:46:33.823048+00:00
+fetched_at: 2026-12-10T16:34:59.477822+00:00
 ---
 
 # Granular permissions for Gateway · Cloudflare One docs
@@ -18,11 +18,11 @@ fetched_at: 2026-10-13T08:46:33.823048+00:00
 
 # Granular permissions for Gateway
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewAccount-level rolesResource-scoped rolesHow it worksGrant a granular permissionResource enumerationBrowser Isolation policiesBackward compatibilityRelated resources
+OverviewAccount-level rolesResource-scoped rolesHow it worksGrant a granular permissionResource enumerationTraffic profilesBrowser Isolation policiesBackward compatibilityRelated resources
 
-You can scope Cloudflare member permissions to individual Gateway [traffic policies](https://developers.cloudflare.com/cloudflare-one/traffic-controls/) and [lists](https://developers.cloudflare.com/cloudflare-one/traffic-controls/expression-syntax/#selectors-by-field-type), instead of granting account-wide access to every Gateway resource. For example, you can let a security analyst manage a specific set of HTTP policies without exposing DNS policies or account-wide configuration.
+You can scope Cloudflare member permissions to individual Gateway [traffic policies](https://developers.cloudflare.com/cloudflare-one/traffic-controls/), [lists](https://developers.cloudflare.com/cloudflare-one/reusable-components/lists/), and [traffic profiles](https://developers.cloudflare.com/cloudflare-one/traffic-controls/traffic-profiles/), instead of granting account-wide access to every Gateway resource. For example, you can let a security analyst manage a specific set of HTTP policies without exposing DNS policies or account-wide configuration.
 
 Granular permissions are a parallel layer to [account-scoped roles](https://developers.cloudflare.com/fundamentals/manage-members/roles/#account-scoped-roles) and do not replace them. Members who already hold an account-level role like `Cloudflare Gateway` or `Cloudflare Zero Trust` continue to have write access to every Gateway resource in the account.
 
@@ -46,12 +46,13 @@ These roles appear in the [roles reference](https://developers.cloudflare.com/fu
 
 ## Resource-scoped roles
 
-In addition to account-level roles, you can grant members access to **specific individual policies or lists**. For example, you can allow a team member to edit one HTTP isolation policy without exposing any other policies in the account.
+In addition to account-level roles, you can grant members access to **specific individual policies, lists, or profiles**. For example, you can allow a team member to edit one HTTP isolation policy without exposing any other policies in the account.
 
-Resource-scoped roles cover read and edit access to existing resources. They do not grant the ability to create new policies or lists. To create new resources, a member needs an account-level role.
+Resource-scoped roles cover read and edit access to existing resources. They do not grant the ability to create new policies, lists, or profiles. To create new resources, a member needs an account-level role.
 
 Gateway supports resource-scoped permissions for:
 
+  * **Individual Gateway traffic profiles** , allowing a member to read or edit an existing profile.
   * **Individual Gateway lists** , allowing a member to edit a specific list used in policy expressions.
   * **Individual Gateway policies** , allowing a member to edit a specific traffic policy. This applies to all policy families: 
     * DNS policies
@@ -68,14 +69,14 @@ Resource-scoped Gateway permissions do not include DNS locations. DNS locations 
 
 ## How it works
 
-For any API request on a specific Gateway policy or list, access is granted if the principal has **either** :
+For any API request on a specific Gateway policy, list, or profile, access is granted if the principal has **either** :
 
   * An account-level role that covers the resource (for example, `Zero Trust HTTP Policies Admin`, `Cloudflare Gateway`, or `Cloudflare Zero Trust`), **or**
-  * A [resource-scoped role](https://developers.cloudflare.com/fundamentals/manage-members/roles/#resource-scoped-roles) bound to that specific policy or list.
+  * A [resource-scoped role](https://developers.cloudflare.com/fundamentals/manage-members/roles/#resource-scoped-roles) bound to that specific policy, list, or profile.
 
 
 
-Listing endpoints return only the policies and lists the principal has at least read access to.
+Listing endpoints return only the policies, lists, and profiles the principal has at least read access to.
 
 ## Grant a granular permission
 
@@ -102,8 +103,17 @@ Endpoint | Method | Returns
 ---|---|---  
 `/accounts/{account_id}/gateway/rules` | `GET` | Gateway policies the principal can read or manage.  
 `/accounts/{account_id}/gateway/lists` | `GET` | Gateway lists the principal can read or manage.  
+`/accounts/{account_id}/gateway/profiles` | `GET` | Gateway traffic profiles the principal can read or manage.  
   
 Members with an account-level role that covers Gateway continue to see all resources in the account.
+
+## Traffic profiles
+
+You can grant read or edit access to individual [traffic profiles](https://developers.cloudflare.com/cloudflare-one/traffic-controls/traffic-profiles/). Resource-scoped access applies to existing profiles. Creating a profile requires an account-level role that permits profile creation.
+
+Profile and policy permissions are independent. A member who can edit a profile can change the conditions of every policy that references it, including policies they cannot edit directly. Review profile references before delegating edit access.
+
+`GET /accounts/{account_id}/gateway/profiles` returns profiles the caller can read. The references endpoint returns the total reference count, while policy details are limited to policies the caller can read.
 
 ## Browser Isolation policies
 

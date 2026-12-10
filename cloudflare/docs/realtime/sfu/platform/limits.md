@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/sfu/platform/limits/
 title: Limits, timeouts, and quotas \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-14T08:45:55.074549+00:00
+fetched_at: 2026-12-10T16:34:57.567211+00:00
 ---
 
 # Limits, timeouts, and quotas · Cloudflare Realtime docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-14T08:45:55.074549+00:00
 
 # Limits, timeouts, and quotas
 
-Last updated Nov 13, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAPI and resource limitsInactivity timeoutPeerConnection requirementsAdapter recoverySupported codecsUsage allowance
 
@@ -59,7 +59,7 @@ Application heartbeat expiry does not mean WebRTC disconnected. Media that keeps
 
 ## PeerConnection requirements
 
-Operations that require an established transport wait up to five seconds for connectivity before timing out. Complete initial transport negotiation before those operations. The [connection recipes](https://developers.cloudflare.com/realtime/sfu/get-started/connection-patterns/) show where to apply SDP and wait for connectivity.
+Complete the initial offer/answer exchange. Wait for the endpoint to connect before operations that require an established transport. The [connection recipes](https://developers.cloudflare.com/realtime/sfu/get-started/connection-patterns/) show where to apply SDP and wait for connectivity.
 
 ## Adapter recovery
 

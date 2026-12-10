@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cf/wrangler/migrate/
 title: Migrate a Wrangler project \u00b7 Cloudflare CLI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:12.900729+00:00
+fetched_at: 2026-12-10T16:35:02.681044+00:00
 ---
 
 # Migrate a Wrangler project · Cloudflare CLI docs
@@ -23,10 +23,6 @@ Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.
 OverviewBefore you beginPreview the migrationChoose a bundlerRun the migrationReview what changedRead the outputResolve follow-up items Durable Objects Environments Build settings Source maps D1 migrations Other required items Workflows and Containers SecretsFinish the projectValidate the projectDeployRemove the Wrangler configurationTroubleshooting No Wrangler configuration found Git worktree is not clean cloudflare.config.ts already exists Wrangler is missing or too old Migration incomplete Wrangler migration did not run Wrangler is not installed Unknown command: migrate
 
 `cf migrate` converts a Wrangler configuration file to `cloudflare.config.ts` and adds `cf` to your project. It handles most of the conversion, then lists the items that you finish by hand. This page covers the whole migration: preview, run, resolve follow-up items, finish the project, validate, and deploy.
-
-Release candidate
-
-`cf` 1.0 is in release candidate. The configuration format, Build Output, and the commands that develop and deploy projects are stable. A small number of less commonly used API commands can still change before 1.0.
 
 The examples on this page migrate `orders-api`, a Worker with a D1 database, a queue, a cron trigger, a route, and a Durable Object:
     
@@ -160,13 +156,13 @@ To adopt the Vite bundler in a plain Worker project that does not use a framewor
 npmyarnpnpm
     
     
-    npm i -D vite @cloudflare/vite-plugin@rc
+    npm i -D vite @cloudflare/vite-plugin@2
     
     
-    yarn add -D vite @cloudflare/vite-plugin@rc
+    yarn add -D vite @cloudflare/vite-plugin@2
     
     
-    pnpm add -D vite @cloudflare/vite-plugin@rc
+    pnpm add -D vite @cloudflare/vite-plugin@2
 
 Then create `vite.config.ts`:
 
@@ -180,7 +176,7 @@ vite.config.tsts
     	plugins: [cloudflare()],
     });
 
-If the project already uses the Cloudflare Vite plugin, install `@cloudflare/vite-plugin@rc` in the same way. Version 2.0 reads `cloudflare.config.ts` and has no `configPath` option. Remove `configPath` if `vite.config.ts` passes it to `cloudflare()`. `cf` supports the latest release of the Cloudflare Vite plugin 2.0.
+If the project already uses the Cloudflare Vite plugin, install `@cloudflare/vite-plugin@2` in the same way. Version 2.0 reads `cloudflare.config.ts` and has no `configPath` option. Remove `configPath` if `vite.config.ts` passes it to `cloudflare()`. `cf` supports the latest release of the Cloudflare Vite plugin 2.0.
 
 ## Run the migration
 
@@ -423,8 +419,6 @@ vite.config.tsts
     });
 
 On earlier versions of the Cloudflare Vite plugin, set `build.sourcemap` to `true` to generate source maps.
-
-How `cf migrate` reports source maps can change before 1.0.
 
 ### D1 migrations
 

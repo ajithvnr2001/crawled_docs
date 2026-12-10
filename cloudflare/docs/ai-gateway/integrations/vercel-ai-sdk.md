@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/integrations/vercel-ai-sdk/
 title: Vercel AI SDK \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-05T09:11:11.566071+00:00
+fetched_at: 2026-12-10T16:35:04.781154+00:00
 ---
 
 # Vercel AI SDK · Cloudflare AI Gateway docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-05T09:11:11.566071+00:00
 
 # Vercel AI SDK
 
-Last updated Nov 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewInstallationCall a catalog modelCall a vendor's model objectFall back to another modelSet gateway optionsUse an account id and API tokenRelated resources
 
@@ -28,7 +28,7 @@ The `ai-gateway-provider` package is deprecated. Use `createAI` instead.
 
 ## Installation
 
-Install the Agents SDK and the AI SDK. `createAI` needs `ai@^7` and `@ai-sdk/provider@^4`:
+Install the Agents SDK and the AI SDK. In Agents SDK v0.35.1 and later, `createAI` needs `ai@^7` and `@ai-sdk/provider@^4.0.22` (v0.35.0 accepts `^4`):
 
 npmyarnpnpmbun
     

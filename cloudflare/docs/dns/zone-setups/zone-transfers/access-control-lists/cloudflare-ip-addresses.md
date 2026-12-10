@@ -2,14 +2,14 @@
 url: https://developers.cloudflare.com/dns/zone-setups/zone-transfers/access-control-lists/cloudflare-ip-addresses/
 title: Cloudflare IP addresses - Access Control Lists (ACLs) \u00b7 Cloudflare DNS docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:11:04.568900+00:00
+fetched_at: 2026-12-10T16:35:05.449437+00:00
 ---
 
 # Cloudflare IP addresses - Access Control Lists (ACLs) · Cloudflare DNS docs
 
 > Source: https://developers.cloudflare.com/dns/zone-setups/zone-transfers/access-control-lists/cloudflare-ip-addresses/
 
-Cloudflare is updating the source IP addresses used for DNS zone transfers (AXFR/IXFR) and NOTIFY messages. You must update your allow lists before **December 1, 2026** to avoid service disruption. 
+Cloudflare is updating the source IP addresses used for DNS zone transfers (AXFR/IXFR) and NOTIFY messages. You must update your allow lists before **March 31, 2027** to avoid service disruption. 
 
   1. [Home](https://developers.cloudflare.com/)
   2. /[DNS](https://developers.cloudflare.com/dns/)
@@ -24,7 +24,7 @@ Cloudflare is updating the source IP addresses used for DNS zone transfers (AXFR
 
 # Cloudflare IP addresses
 
-Last updated Apr 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/dns/zone-setups/zone-transfers/access-control-lists/cloudflare-ip-addresses/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSource IP addressesCloudflare as Primary Allow range Transfer IPCloudflare as Secondary Allow range Notify IPs BIND server configuration
 
@@ -43,11 +43,11 @@ Action required: IP address migration
 
 Since April 15, 2026, Cloudflare sends from the new IP addresses listed above and temporarily falls back to the old IP addresses if the new ones are blocked.
 
-**On December 1, 2026, the old IP addresses will stop working.** Only the new IP addresses listed above will be used.
+**On March 31, 2027, the old IP addresses will stop working.** Only the new IP addresses listed above will be used.
 
 If you have an existing configuration, add the new IP addresses to your allow list first, verify that transfers and NOTIFY messages are working from the new addresses, and only then remove the old IP addresses.
 
-Old source IP addresses (deprecated — removed December 1, 2026)
+Old source IP addresses (deprecated — removed March 31, 2027)
     
     
     198.41.144.240/28
@@ -98,7 +98,7 @@ To run a BIND server as a primary, add the following statements to your zone fil
 
 Caution
 
-If you are updating an existing BIND configuration, first add the new IP addresses alongside the old ones in your `allow-transfer` directive. Verify that zone transfers are completing successfully from the new addresses, and only then remove the old IP addresses. The old IP addresses will stop working on **December 1, 2026**.
+If you are updating an existing BIND configuration, first add the new IP addresses alongside the old ones in your `allow-transfer` directive. Verify that zone transfers are completing successfully from the new addresses, and only then remove the old IP addresses. The old IP addresses will stop working on **March 31, 2027**.
 
 [PreviousAbout](https://developers.cloudflare.com/dns/zone-setups/zone-transfers/access-control-lists/)[NextCreate ACL](https://developers.cloudflare.com/dns/zone-setups/zone-transfers/access-control-lists/create-new-list/)
 

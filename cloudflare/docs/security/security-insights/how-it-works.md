@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/security/security-insights/how-it-works/
 title: How it works \u00b7 Security dashboard docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:15:30.895481+00:00
+fetched_at: 2026-12-10T16:34:56.473253+00:00
 ---
 
 # How it works · Security dashboard docs
@@ -18,9 +18,9 @@ fetched_at: 2026-10-08T07:15:30.895481+00:00
 
 # How it works
 
-Last updated Aug 26, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/security/security-insights/how-it-works/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewScan propertiesScan frequency
+OverviewScan propertiesScan frequencyEnable or disable scansStart a new scan
 
 Cloudflare runs regular security scans on your account. These scans check your Cloudflare account settings, DNS record configurations, and product configurations — such as SSL/TLS, WAF, and Access — across all domains in your account.
 
@@ -59,9 +59,132 @@ Caution
 
 Automated scans for Free accounts may be paused due to account inactivity. To ensure scans continue to run, regularly review Security Insights in the Cloudflare dashboard or through the [API](https://developers.cloudflare.com/api/resources/security_center/).
 
-All accounts can also manually start a scan from the **Security Insights** page in the Cloudflare dashboard.
+## Enable or disable scans
+
+Automatic Security Insights scans are enabled by default. This setting applies to the entire account, including all its zones. Turning scans on resumes automatic scanning. It does not start an on-demand scan.
+
+To change this setting, you need permission to manage scan settings. Refer to [Roles and permissions](https://developers.cloudflare.com/security/security-insights/roles-and-permissions/).
+
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com), go to the **Security Insights** page.
 
 [ Go to **Security insights** ↗ ](https://dash.cloudflare.com/?to=/:account/security-center)
+  2. Change the scan setting:
+
+     * To turn off automatic scans, under **Disable Security Center scans** , select **Disable scans**.
+     * To turn on automatic scans, under **Enable Security Center scans** , select **Enable scans**.
+  3. Confirm the setting changed. When scans are enabled, the page offers **Disable scans**. When scans are disabled, it offers **Enable scans**.
+
+
+
+
+Use an [API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) with **Account Security Center Insights Edit** permission scoped to your account. A zone-scoped token cannot change this account-level setting.
+
+  1. To check the current setting, send a `GET` request:
+
+Retrieves Account Statebash
+         
+         curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/security-center/state" \
+         	--request GET \
+         	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+
+  2. To turn on automatic scans, send a `PUT` request with `scans_enabled` set to `true`:
+
+Updates Account Statebash
+         
+         curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/security-center/state" \
+         	--request PUT \
+         	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+         	--json '{
+         		"scans_enabled": true
+         	}'
+
+To turn off automatic scans, use the same endpoint with `scans_enabled` set to `false`:
+
+Updates Account Statebash
+         
+         curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/security-center/state" \
+         	--request PUT \
+         	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+         	--json '{
+         		"scans_enabled": false
+         	}'
+
+  3. Confirm that the response returns the intended value in `result.scans_enabled`. Both `GET` and `PUT` return the account's scan state. The `scans_enabled` boolean is required in every `PUT` request.
+
+
+
+
+[Install and sign in to the Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/). If you use an API token, it must have **Account Security Center Insights Edit** permission scoped to your account. A zone-scoped token cannot change this account-level setting.
+
+  1. Select the account to manage:
+         
+         export CLOUDFLARE_ACCOUNT_ID=<ACCOUNT_ID>
+
+  2. Check the current setting:
+         
+         cf security-insights state get
+
+  3. To turn on automatic scans, set `--scans-enabled` to `true`:
+         
+         cf security-insights state update --scans-enabled true
+
+To turn off automatic scans, set `--scans-enabled` to `false`:
+         
+         cf security-insights state update --scans-enabled false
+
+  4. Confirm that `scans_enabled` in the returned JSON matches the intended setting. You can also run `cf security-insights state get` again to check.
+
+
+
+
+  1. [Set up the Cloudflare Terraform provider](https://developers.cloudflare.com/terraform/tutorial/initialize-terraform/). Authenticate with an API token that has **Account Security Center Insights Edit** permission scoped to your account.
+
+  2. Add the following account-level resource to your Terraform configuration:
+         
+         resource "cloudflare_security_insights_configuration" "account" {
+           account_id    = "<ACCOUNT_ID>"
+           scans_enabled = true
+         }
+
+To turn off automatic scans, set `scans_enabled = false`. To turn them on, set `scans_enabled = true`.
+
+  3. Review and apply the change:
+         
+         terraform plan
+         terraform apply
+
+  4. In the dashboard, confirm that the available action changes to **Disable scans** when enabled, or **Enable scans** when disabled. You can also check `result.scans_enabled` with the `GET` request in the API tab.
+
+
+
+
+Removing this resource or running `terraform destroy` only removes it from Terraform state. It does not turn off scans. To turn off scans, apply `scans_enabled = false` before removing the resource.
+
+## Start a new scan
+
+Accounts on all plans can start on-demand scans, subject to [Roles and permissions](https://developers.cloudflare.com/security/security-insights/roles-and-permissions/). Each account can start up to five on-demand scans in a rolling 24-hour window. Account-wide and zone-scoped scans share this quota.
+
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com), go to the **Security Insights** page.
+
+[ Go to **Security insights** ↗ ](https://dash.cloudflare.com/?to=/:account/security-center)
+  2. Select **Scan now** > **Full scan** to scan the account. To narrow the scan, select **By insight** or **By insight type** , then select an option.
+
+  3. [Review Security Insights](https://developers.cloudflare.com/security/security-insights/review-insights/) for the account.
+
+
+
+
+To start a full account scan through the API, send a `POST` request with an empty JSON object. Use an API token with **Account Security Center Insights Edit** permission scoped to the account:
+
+Start On-Demand Account Scanbash
+    
+    
+    curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/security-center/insights/scans" \
+    	--request POST \
+    	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+    	--json '	{}'
+
+The response returns the new scan ID in `result.scan_id`.
 
 [PreviousOverview](https://developers.cloudflare.com/security/security-insights/)[NextReview Security Insights](https://developers.cloudflare.com/security/security-insights/review-insights/)
 

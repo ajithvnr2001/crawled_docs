@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cf/get-started/first-worker/
 title: Deploy your first Worker \u00b7 Cloudflare CLI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:48.831516+00:00
+fetched_at: 2026-12-10T16:35:03.110126+00:00
 ---
 
 # Deploy your first Worker · Cloudflare CLI docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-08T12:57:48.831516+00:00
 
 # Deploy your first Worker
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you begin1\. Create a project3\. DeployCreate a project without promptsStart from an existing projectNext steps
 
@@ -60,7 +60,7 @@ Apart from `node_modules` and the lockfile from the install, `cf init` creates t
   * `cloudflare.config.ts` describes the Worker in TypeScript.
   * `vite.config.ts` adds the [Cloudflare Vite plugin](https://developers.cloudflare.com/workers/vite-plugin/), which runs your code in the Workers runtime during development and builds it for deployment. The project uses [Vite+ ↗︎](https://viteplus.dev/), which includes Vite and Vitest.
   * `test/index.test.ts` and `vitest.config.ts` run a test against the Worker in the Workers runtime.
-  * `package.json` has `dev`, `build`, and `deploy` scripts that run the matching `cf` commands, and `check`, `format`, `test`, and `typecheck` scripts that run Vite+. It lists `cf` and the release candidate of the Cloudflare Vite plugin 2.0, which `cf` uses, but not Wrangler.
+  * `package.json` has `dev`, `build`, and `deploy` scripts that run the matching `cf` commands, and `check`, `format`, `test`, and `typecheck` scripts that run Vite+. It lists `cf` and the Cloudflare Vite plugin 2.0 as development dependencies.
   * `.cloudflare/types/index.d.ts` holds generated binding and runtime types. The Vite plugin updates it when you run `cf dev` or `cf build`. The generated `.gitignore` excludes `.cloudflare/`.
 
 
@@ -114,16 +114,16 @@ Defines the default export of `cloudflare.config.ts`. Pass a configuration objec
 Options (4)
 
 `accountId?: string`
-    This is the ID of the account associated with your zone. It can also be specified through the `CLOUDFLARE_ACCOUNT_ID` environment variable.
+    The ID of the Cloudflare account to use. The `CLOUDFLARE_ACCOUNT_ID` environment variable takes precedence, but a deploy fails if they differ.
 
 `complianceRegion?: "public" | "fedramp-high"`
-    The compliance boundary in which commands should operate. When omitted, this can be supplied through `CLOUDFLARE_COMPLIANCE_REGION`.
+    The compliance region to use for API requests. The `CLOUDFLARE_COMPLIANCE_REGION` environment variable takes precedence.
 
 `worker?: ConfigInput<WorkerConfig>`
-    The Worker defined by this configuration.
+    The project's Worker.
 
 `containers?: ConfigInput<ContainerConfig>[]`
-    Container applications defined by this configuration.
+    The project's [Container](https://developers.cloudflare.com/containers/) applications. Link each one to a Durable Object with the `container` option of `exports.durableObject()`.
 
 worker: { (worker reference)
 
@@ -131,7 +131,7 @@ worker: { (worker reference)
 
 `worker?: ConfigInput<WorkerConfig>`
 
-The Worker defined by this configuration.
+The project's Worker.
 
 name: "my-worker", (name reference)
 
@@ -139,7 +139,7 @@ name: "my-worker", (name reference)
 
 `name: string`
 
-The name of your Worker.
+The name of the Worker.
 
 compatibilityDate: "<COMPATIBILITY_DATE>", (compatibilityDate reference)
 
@@ -147,7 +147,7 @@ compatibilityDate: "<COMPATIBILITY_DATE>", (compatibilityDate reference)
 
 `compatibilityDate: string`
 
-A date in the form yyyy-mm-dd, which will be used to determine which version of the Workers runtime is used. More details at [https://developers.cloudflare.com/workers/configuration/compatibility-dates](https://developers.cloudflare.com/workers/configuration/compatibility-dates)
+The [compatibility date](https://developers.cloudflare.com/workers/configuration/compatibility-dates/) in `yyyy-mm-dd` format. The Worker gets the runtime behavior changes made up to this date.
 
 entrypoint, (entrypoint reference)
 
@@ -155,7 +155,7 @@ entrypoint, (entrypoint reference)
 
 `entrypoint?: string | WorkerModule`
 
-The entrypoint module that will be executed. May be either a path string (e.g. `"./src/index.ts"`) or a module namespace imported with the `cf-worker` import attribute.
+The Worker's entrypoint module. Import it with the `cf-worker` import attribute so that types are inferred from it, or set its path. Omit it for a Worker that only serves static assets.
 
 env: { (env reference)
 
@@ -163,7 +163,7 @@ env: { (env reference)
 
 `env?: Record<string, Binding | false | null | undefined>`
 
-Bindings exposed on the Worker's `env` object. Construct entries with `bindings.kv(...)`, `bindings.r2(...)`, etc. Entries set to `false`, `null`, or `undefined` are omitted, which allows bindings to be included conditionally.
+Bindings on the Worker's `env` object, keyed by name. Create entries with the `bindings` methods, such as `bindings.kv()`. Entries set to `false`, `null`, or `undefined` are omitted, so bindings can be included conditionally. Refer to [Declare bindings](https://developers.cloudflare.com/cf/projects/cloudflare-config/#declare-bindings).
 
 WORLD: bindings.text("World"), (text reference)
 
@@ -171,7 +171,7 @@ WORLD: bindings.text("World"), (text reference)
 
 `text<T extends string>(value: T): TextBinding<T>;`
 
-Inline string value made available to the Worker on `env` under the binding name. For reference, see [https://developers.cloudflare.com/workers/wrangler/configuration/#environment-variables](https://developers.cloudflare.com/workers/wrangler/configuration/#environment-variables)
+A text [environment variable](https://developers.cloudflare.com/workers/configuration/environment-variables/).
 
 },
 
@@ -250,7 +250,7 @@ To skip the installation, add `--no-install`. Then run your package manager's in
 
 If you skip `cf init .`, then `cf dev`, `cf build`, and `cf deploy` run the same setup the first time you use them. In CI, they apply the changes without asking, so run `cf init .` locally and commit the result first. For details, refer to [Automatic configuration](https://developers.cloudflare.com/cf/projects/#automatic-configuration).
 
-Plain Vite apps work with this flow. `cf` also detects other frameworks, such as Astro, React Router, and SvelteKit, but detection does not mean the project builds. For example, Astro 6 and later does not build with `cf` during the beta.
+`cf` detects plain Vite apps and frameworks such as Astro, React Router, and SvelteKit. For automatic configuration with Astro, use Astro 7 or later.
 
 Wrangler projects
 

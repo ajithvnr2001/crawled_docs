@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/egress-policies/
 title: Egress policies \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:35.046510+00:00
+fetched_at: 2026-12-10T16:35:00.124040+00:00
 ---
 
 # Egress policies · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-09T14:29:35.046510+00:00
 
 # Egress policies
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewLoad balancingForce IP versionExample policies Secure access to SaaS applications Catch-all policyEgress methods Use default Cloudflare egress method Use dedicated egress IPsSelectors Application  Content Categories  Destination Continent Destination Country Destination IP Destination Port Device attributes Device Posture Domain  Host Protocol Proxy Endpoint Source Continent Source Country Source Internal IP Source IP Source Port Users Virtual NetworkComparison operatorsValueLogical operatorsLimitations Selector prerequisites
 
@@ -106,6 +106,8 @@ To learn more about IPv4 and IPv6 egress behavior, refer to [Egress locations](h
 ## Selectors
 
 Use the [shared selector names](https://developers.cloudflare.com/cloudflare-one/traffic-controls/expression-syntax/#selector-names) when creating or updating expressions. Existing expressions using legacy names remain supported.
+
+Through the Gateway API, you can reference a compatible [traffic profile](https://developers.cloudflare.com/cloudflare-one/traffic-controls/traffic-profiles/#use-profiles-through-the-api) to reuse conditions in the matching expression section. Check the profile's `compatible_filters` before referencing it.
 
 Selectors are the criteria that Gateway uses to match egress traffic against a policy. Gateway evaluates the following selectors:
 

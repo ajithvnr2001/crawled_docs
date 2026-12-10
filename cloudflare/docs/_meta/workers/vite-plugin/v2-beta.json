@@ -1,7 +1,7 @@
 {
   "url": "https://developers.cloudflare.com/workers/vite-plugin/v2-beta/",
   "file": "workers/vite-plugin/v2-beta.md",
-  "title": "v2 beta \u00b7 Cloudflare Workers docs",
+  "title": "Migrate from v1 to v2 \u00b7 Cloudflare Workers docs",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-12-01T18:53:45.411127+00:00"
+  "fetched_at": "2026-12-10T16:35:01.695434+00:00"
 }

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/sfu/get-started/
 title: Get started \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:14:36.416322+00:00
+fetched_at: 2026-12-10T16:34:58.010582+00:00
 ---
 
 # Get started · Cloudflare Realtime docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:14:36.416322+00:00
 
 # Get started
 
-Last updated Sep 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/realtime/sfu/get-started/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesRun the video roomHow the connection worksClean upNext steps
 
@@ -97,7 +97,7 @@ The backend coordinates the room and checks permissions. Media travels directly 
 
 ## Clean up
 
-Select **Leave** to remove one participant. The room creator can select **Terminate room** to end the room for everyone. Wait for confirmation; a failed cleanup remains available to retry.
+Select **Leave** to remove one participant. The room creator can select **Terminate room** to end the room for everyone. Wait for the room application to confirm the action. If the room reports a cleanup failure, retry it there.
 
 Stop the local development process when finished. Delete `.dev.vars` when you no longer need the local credentials. Delete a dedicated SFU app only after all applications using it have stopped.
 

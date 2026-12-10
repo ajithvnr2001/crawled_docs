@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/tiered-policies/
 title: Tiered policies \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:46:36.832139+00:00
+fetched_at: 2026-12-10T16:34:58.489555+00:00
 ---
 
 # Tiered policies · Cloudflare One docs
@@ -18,9 +18,9 @@ fetched_at: 2026-10-13T08:46:36.832139+00:00
 
 # Tiered policies
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewOrganizations vs. Tenant API
+OverviewTraffic profilesOrganizations vs. Tenant API
 
 Note
 
@@ -34,6 +34,10 @@ There are two approaches for setting up tiered policies, depending on your deplo
   * **[Tenant API](https://developers.cloudflare.com/cloudflare-one/traffic-controls/tiered-policies/tenant-api/)** — Manage DNS policies across parent and child accounts for Managed Service Provider (MSP) deployments.
 
 
+
+## Traffic profiles
+
+[Traffic profiles](https://developers.cloudflare.com/cloudflare-one/traffic-controls/traffic-profiles/) are account-scoped. Gateway policies that reference profiles cannot be shared across accounts. To share a policy with equivalent conditions, replace profile references with their current expressions and review the policy before sharing.
 
 ## Organizations vs. Tenant API
 

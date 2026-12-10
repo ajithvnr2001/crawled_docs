@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/static-assets/routing/advanced/serving-a-subdirectory/
 title: Serving a subdirectory \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-12T09:30:23.488236+00:00
+fetched_at: 2026-12-10T16:35:01.789358+00:00
 ---
 
 # Serving a subdirectory · Cloudflare Workers docs
@@ -22,13 +22,13 @@ fetched_at: 2026-11-12T09:30:23.488236+00:00
 
 # Serving a subdirectory
 
-Last updated Nov 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Set `assets.base_path` to serve static assets from a URL subpath. The files remain at the root of `assets.directory`.
 
 Note
 
-This option requires Wrangler 4.148.0 or later. With [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/), use `worker.assets.basePath` and `cf` 1.0.0-beta.13 or later. Your build configuration supplies the asset directory.
+This option requires Wrangler 4.148.0 or later. With [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/), use `worker.assets.basePath`. Your build configuration supplies the asset directory.
 
 For example, use this asset directory to serve a blog:
 

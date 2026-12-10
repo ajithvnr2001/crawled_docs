@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agent-readiness/features/page-insights/
 title: Share site and page insights \u00b7 Cloudflare Agent Readiness docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:11.019280+00:00
+fetched_at: 2026-12-10T16:34:56.966945+00:00
 ---
 
 # Share site and page insights · Cloudflare Agent Readiness docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-09T14:29:11.019280+00:00
 
 # Share site and page insights
 
-Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWhat happens when insight sharing is on Network observations Cloudflare verificationManage site and page insights sharingWhat information is shared Domain-level insights Page-level insightsInteraction with your existing preferencesLimitationsRelated resources
 
@@ -137,7 +137,7 @@ Page-level insights cover HTML pages that Cloudflare observed being served at le
 
 
 
-Not every insight is available for every page and domain. Some information may be unavailable. Others are withheld when too few requests are observed. For example, country and device breakdowns require at least 50 sampled served requests to the page.
+Not every insight is available for every page or domain. Some are unavailable because Cloudflare has no data for them. Others are withheld when too few requests are observed. For example, country and device breakdowns are omitted when requests came from too few distinct client IP addresses.
 
 Cloudflare filters addresses before sharing them:
 

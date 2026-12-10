@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/artifacts/guides/local-development/
 title: Local development \u00b7 Cloudflare Artifacts docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:17.807264+00:00
+fetched_at: 2026-12-10T16:34:57.249398+00:00
 ---
 
 # Local development · Cloudflare Artifacts docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-09T14:29:17.807264+00:00
 
 # Local development
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewRequirementsChoose a binding modeStart local developmentTest event subscriptions Start a Workflow from an event How local delivery worksLimitsKeep or reset local repositoriesImport repositories over HTTPS
 
@@ -27,8 +27,8 @@ The local Artifacts simulator lets you develop against a Git-compatible reposito
 ## Requirements
 
   * Git 2.32 or later on the `PATH` of the process that starts your dev server or tests.
-  * Wrangler 4.163.0 or later, Cloudflare Vite plugin 2.0.0-rc.0 or later, or `@cloudflare/vitest-plugin` 1.8.3 or later.
-  * To declare events in `cloudflare.config.ts`, `cf` 1.0.0-rc.0 or later.
+  * Wrangler 4.163.0 or later, Cloudflare Vite plugin 2.0 or later, or `@cloudflare/vitest-plugin` 1.8.3 or later.
+  * To declare events in `cloudflare.config.ts`, `cf` 1.0 or later.
 
 
 
@@ -75,7 +75,7 @@ cloudflare.config.tsts
          		name: "artifacts-worker",
          		entrypoint,
          		// Set this to today's date
-         		compatibilityDate: "2026-12-09",
+         		compatibilityDate: "2026-12-10",
          		env: {
          			ARTIFACTS: bindings.artifacts({ namespace: "default" }),
          		},
@@ -89,7 +89,7 @@ Wrangler
            "name": "artifacts-worker",
            "main": "src/index.ts",
            // Set this to today's date
-           "compatibility_date": "2026-12-09",
+           "compatibility_date": "2026-12-10",
            "artifacts": [
              {
                "binding": "ARTIFACTS",
@@ -101,7 +101,7 @@ Wrangler
          name = "artifacts-worker"
          main = "src/index.ts"
          # Set this to today's date
-         compatibility_date = "2026-12-09"
+         compatibility_date = "2026-12-10"
          
          [[artifacts]]
          binding = "ARTIFACTS"
@@ -145,6 +145,7 @@ The dev server prints each namespace's Git remote prefix at startup. The port is
 Local namespaces publish [Artifacts events](https://developers.cloudflare.com/artifacts/guides/event-subscriptions/) as you work, so you can build and test event-driven Workflows before you deploy. For example:
 
   * Set up a repo when it is created, imported, or forked
+  * Run a build, test, or review Workflow when code is pushed, cloned, or fetched
   * Clean up related data when a repo is deleted
   * Audit when repo tokens are created or revoked
 
@@ -153,11 +154,10 @@ Local namespaces publish [Artifacts events](https://developers.cloudflare.com/ar
 Locally, Artifacts publishes these events:
 
   * **Repo lifecycle** — `cf.artifacts.repo.created`, `cf.artifacts.repo.imported`, `cf.artifacts.repo.forked`, and `cf.artifacts.repo.deleted`.
+  * **Git operations** — `cf.artifacts.repo.pushed`, `cf.artifacts.repo.cloned`, and `cf.artifacts.repo.fetched`.
   * **Repo tokens** — `cf.artifacts.repo.token.created` and `cf.artifacts.repo.token.revoked`. Creating, importing, or forking a repo also publishes `cf.artifacts.repo.token.created` for the repo's initial token.
 
 
-
-Push, clone, and fetch events are not published locally yet. A Workflow that [builds and deploys on push](https://developers.cloudflare.com/artifacts/guides/build-and-deploy-on-push/) does not start in local development.
 
 Cloudflare Vite plugin 1.x does not start Workflows from local events yet.
 
@@ -167,7 +167,7 @@ Use the same `triggers.events` configuration that you deploy. Each target must b
 
 `wrangler dev` and Workers Vitest read `triggers.events` from your Wrangler config file. In `cloudflare.config.ts`, which the Vite plugin 2.x, Workers Vitest, and `cf` read, declare events on the Workflow export instead. The Workflow that declares an event receives it, so there is no `targets` list. The filter uses `repoName` instead of `repo_name`.
 
-`exports.workflow({ events })` requires `cf` 1.0.0-rc.0 or later. With earlier versions, TypeScript reports that `events` does not exist in `WorkflowExportOptions`. To use the `cloudflare.config.ts` example, install `cf` as a development dependency:
+To use `exports.workflow({ events })` in `cloudflare.config.ts`, install `cf` as a development dependency:
 
 npmyarnpnpm
     
@@ -197,7 +197,7 @@ cloudflare.config.tsts
       	name: "artifacts-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-09",
+      	compatibilityDate: "2026-12-10",
       	env: {
       		ARTIFACTS: bindings.artifacts({ namespace: "default" }),
       	},
@@ -222,7 +222,7 @@ Wrangler
     	"name": "artifacts-worker",
     	"main": "src/index.ts",
     	// Set this to today's date
-    	"compatibility_date": "2026-12-09",
+    	"compatibility_date": "2026-12-10",
     	"artifacts": [{ "binding": "ARTIFACTS", "namespace": "default" }],
     	"workflows": [
     		{
@@ -246,7 +246,7 @@ Wrangler
     name = "artifacts-worker"
     main = "src/index.ts"
     # Set this to today's date
-    compatibility_date = "2026-12-09"
+    compatibility_date = "2026-12-10"
     
     [[artifacts]]
     binding = "ARTIFACTS"

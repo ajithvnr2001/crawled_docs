@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/integrations/pi-ai/
 title: Pi AI \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:38.464555+00:00
+fetched_at: 2026-12-10T16:35:01.078590+00:00
 ---
 
 # Pi AI · Cloudflare AI Gateway docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-09T14:29:38.464555+00:00
 
 # Pi AI
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewInstallationCall a catalog modelCall a Pi AI model objectFall back to another modelSet gateway optionsUse an account id and API tokenRelated resources
 
@@ -93,7 +93,7 @@ Pass a `<provider>/<id>` from Pi AI's AI Gateway catalog. You do not need a vend
     	},
     };
 
-Use the catalog's spelling of the id, such as `anthropic/claude-opus-5.5` or `openai/gpt-5.5`. The request goes in the model's own format, Anthropic Messages or OpenAI Responses, so Pi AI's own parsers read the answer and thinking works as it does with the vendor. `id` sets the gateway and defaults to `default`. A dynamic route on that gateway is `dynamic/<route>`, for example `ai("dynamic/support")`.
+Use the catalog's spelling of the id, such as `anthropic/claude-opus-5.5` or `openai/gpt-5.5`. From Agents SDK v0.35.1, Gemini ids such as `google/gemini-4-neon` work too. The request goes in the model's own format, Anthropic Messages, OpenAI Responses, or Google's Generate Content, so Pi AI's own parsers read the answer and thinking works as it does with the vendor. `id` sets the gateway and defaults to `default`. A dynamic route on that gateway is `dynamic/<route>`, for example `ai("dynamic/support")`.
 
 ## Call a Pi AI model object
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/vite-plugin/existing-worker/
 title: Add a Vite frontend to an existing Worker \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:48.649386+00:00
+fetched_at: 2026-12-10T16:35:01.925334+00:00
 ---
 
 # Add a Vite frontend to an existing Worker · Cloudflare Workers docs
@@ -18,11 +18,7 @@ fetched_at: 2026-12-08T12:57:48.649386+00:00
 
 # Add a Vite frontend to an existing Worker
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
-
-Vite plugin v2 beta
-
-This guide uses [Vite plugin v2 beta](https://developers.cloudflare.com/workers/vite-plugin/v2-beta/) and the [cf CLI](https://developers.cloudflare.com/cf/). For the stable plugin, refer to the [React SPA with an API tutorial](https://developers.cloudflare.com/workers/vite-plugin/tutorial/).
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 You can serve a Vite single-page application, HTTP API, and WebSocket endpoint through one development server and one deployed Worker. Keep the existing Worker source and point the frontend's Cloudflare configuration at it:
     
@@ -37,19 +33,16 @@ You can serve a Vite single-page application, HTTP API, and WebSocket endpoint t
 
 From `frontend`, install Vite plugin v2 and `cf`:
 
-npmyarnpnpmbun
+npmyarnpnpm
     
     
-    npm i -D @cloudflare/vite-plugin@beta cf
+    npm i -D @cloudflare/vite-plugin@2 cf
     
     
-    yarn add -D @cloudflare/vite-plugin@beta cf
+    yarn add -D @cloudflare/vite-plugin@2 cf
     
     
-    pnpm add -D @cloudflare/vite-plugin@beta cf
-    
-    
-    bun add -d @cloudflare/vite-plugin@beta cf
+    pnpm add -D @cloudflare/vite-plugin@2 cf
 
 Run both Vite and `cf` from that directory so they use the same configuration and Build Output directory.
 

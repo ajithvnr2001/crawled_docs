@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-ai/configuration/ai-sdk/
 title: Vercel AI SDK \u00b7 Cloudflare Workers AI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:57.025875+00:00
+fetched_at: 2026-12-10T16:35:04.327708+00:00
 ---
 
 # Vercel AI SDK · Cloudflare Workers AI docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-08T12:57:57.025875+00:00
 
 # Vercel AI SDK
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSetupChoose a modelGenerate textStream textGenerate structured outputUse other model typesUse AI GatewayRelated resources
 
@@ -28,7 +28,7 @@ The `workers-ai-provider` package is deprecated. Use `createAI` instead.
 
 ## Setup
 
-Install the Agents SDK and the AI SDK. `createAI` needs `ai@^7` and `@ai-sdk/provider@^4`:
+Install the Agents SDK and the AI SDK. In Agents SDK v0.35.1 and later, `createAI` needs `ai@^7` and `@ai-sdk/provider@^4.0.22` (v0.35.0 accepts `^4`):
 
 npmyarnpnpmbun
     
@@ -61,7 +61,7 @@ cloudflare.config.tsts
     	name: "my-worker",
     	entrypoint,
     	// Set this to today's date
-    	compatibilityDate: "2026-12-08",
+    	compatibilityDate: "2026-12-10",
     	env: {
     		AI: bindings.ai({ dev: { remote: true } }),
     	},

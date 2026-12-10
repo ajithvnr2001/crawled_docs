@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/dns-policies/
 title: DNS policies \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:34.926837+00:00
+fetched_at: 2026-12-10T16:34:59.989364+00:00
 ---
 
 # DNS policies · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-09T14:29:34.926837+00:00
 
 # DNS policies
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewActions Allow Block Override Safe Search YouTube Restricted ModeSelectors Application Authoritative Nameserver IP Content Categories Device attributes DNS CNAME Record DNS MX Record DNS PTR Record DNS Resolver IP DNS TXT Record DoH Subdomain (DNS over HTTPS) Domain Host Indicator Feeds Location Query Record Type Resolved Continent Resolved Country Resolved IP Request Context Categories Security Categories Source Continent Source Country Source IP Source Internal IP UsersComparison operatorsValue Regular expressionsLogical operatorsLimitations Third-party filtering conflict Cloudflare WAN forwarding Fallback DNS
 
@@ -423,6 +423,8 @@ This setup ensures users will be blocked from accessing offensive sites using DN
 ## Selectors
 
 Use the [shared selector names](https://developers.cloudflare.com/cloudflare-one/traffic-controls/expression-syntax/#selector-names) when creating or updating expressions. Existing expressions using legacy names remain supported.
+
+Use [traffic profiles](https://developers.cloudflare.com/cloudflare-one/traffic-controls/traffic-profiles/) to reuse conditions from this policy section. A profile must support the policy type and match the section where you reference it.
 
 Gateway matches DNS queries against the following selectors, or criteria.
 

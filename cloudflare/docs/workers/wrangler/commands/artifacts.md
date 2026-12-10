@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/wrangler/commands/artifacts/
 title: Artifacts \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:18:06.482304+00:00
+fetched_at: 2026-12-10T16:34:56.819508+00:00
 ---
 
 # Artifacts · Cloudflare Workers docs
@@ -22,9 +22,9 @@ fetched_at: 2026-10-08T07:18:06.482304+00:00
 
 # Artifacts
 
-Last updated May 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/workers/wrangler/commands/artifacts/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-Manage [Artifacts](https://developers.cloudflare.com/artifacts/) namespaces, repositories, and repo-scoped tokens using Wrangler. Private beta
+Manage [Artifacts](https://developers.cloudflare.com/artifacts/) namespaces, repositories, and repo-scoped tokens using Wrangler.
 
 ## `artifacts namespaces list`
 
@@ -147,13 +147,13 @@ Create an Artifacts repository
 npmyarnpnpm
     
     
-    npx wrangler artifacts repos create <NAME>
+    npx wrangler artifacts repos create <NAME> --namespace <NAMESPACE>
     
     
-    yarn wrangler artifacts repos create <NAME>
+    yarn wrangler artifacts repos create <NAME> --namespace <NAMESPACE>
     
     
-    pnpm wrangler artifacts repos create <NAME>
+    pnpm wrangler artifacts repos create <NAME> --namespace <NAMESPACE>
 
   * `<NAME>``string` required
 
@@ -222,13 +222,13 @@ List Artifacts repositories in a namespace
 npmyarnpnpm
     
     
-    npx wrangler artifacts repos list
+    npx wrangler artifacts repos list --namespace <NAMESPACE>
     
     
-    yarn wrangler artifacts repos list
+    yarn wrangler artifacts repos list --namespace <NAMESPACE>
     
     
-    pnpm wrangler artifacts repos list
+    pnpm wrangler artifacts repos list --namespace <NAMESPACE>
 
   * `--namespace``string` required
 
@@ -281,13 +281,13 @@ Get an Artifacts repository
 npmyarnpnpm
     
     
-    npx wrangler artifacts repos get <NAME>
+    npx wrangler artifacts repos get <NAME> --namespace <NAMESPACE>
     
     
-    yarn wrangler artifacts repos get <NAME>
+    yarn wrangler artifacts repos get <NAME> --namespace <NAMESPACE>
     
     
-    pnpm wrangler artifacts repos get <NAME>
+    pnpm wrangler artifacts repos get <NAME> --namespace <NAMESPACE>
 
   * `<NAME>``string` required
 
@@ -344,13 +344,13 @@ Delete an Artifacts repository
 npmyarnpnpm
     
     
-    npx wrangler artifacts repos delete <NAME>
+    npx wrangler artifacts repos delete <NAME> --namespace <NAMESPACE>
     
     
-    yarn wrangler artifacts repos delete <NAME>
+    yarn wrangler artifacts repos delete <NAME> --namespace <NAMESPACE>
     
     
-    pnpm wrangler artifacts repos delete <NAME>
+    pnpm wrangler artifacts repos delete <NAME> --namespace <NAMESPACE>
 
   * `<NAME>``string` required
 
@@ -411,13 +411,13 @@ Issue a repo-scoped Artifacts token
 npmyarnpnpm
     
     
-    npx wrangler artifacts repos issue-token <REPO>
+    npx wrangler artifacts repos issue-token <REPO> --namespace <NAMESPACE>
     
     
-    yarn wrangler artifacts repos issue-token <REPO>
+    yarn wrangler artifacts repos issue-token <REPO> --namespace <NAMESPACE>
     
     
-    pnpm wrangler artifacts repos issue-token <REPO>
+    pnpm wrangler artifacts repos issue-token <REPO> --namespace <NAMESPACE>
 
   * `<REPO>``string` required
 

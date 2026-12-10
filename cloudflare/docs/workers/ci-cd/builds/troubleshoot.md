@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/ci-cd/builds/troubleshoot/
 title: Troubleshooting builds \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-09T09:25:00.310150+00:00
+fetched_at: 2026-12-10T16:35:02.204619+00:00
 ---
 
 # Troubleshooting builds · Cloudflare Workers docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-09T09:25:00.310150+00:00
 
 # Troubleshooting builds
 
-Last updated Nov 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewKnown issues or limitations Workers name requirement Missing Wrangler configuration file Incorrect account_id Stale API token Build timed out Build succeeds but the site returns a 404 or blank page npm ci reports that package.json and package-lock.json are out of sync Pull request comment shows "No Preview URL" Git integration issuesBuilds API errors "Resource not found" error "Invalid request body" (12002) when updating branch patternsFor additional support
 
@@ -101,9 +101,9 @@ A preview build can succeed while the pull request or merge request comment show
 Command | Minimum version  
 ---|---  
 `npx wrangler preview` | Wrangler 4.135.0  
-`npx cf previews deploy` | `cf` 1.0.0-beta.18  
+`npx cf previews deploy` | `cf` 1.0  
   
-Earlier versions of `cf previews deploy` print the Preview URLs in the build log but do not report them to Workers Builds. Update the version in your `package.json`.
+Older prereleases can print Preview URLs in the build log without reporting them to Workers Builds. Update the version in your `package.json`.
 
 
 

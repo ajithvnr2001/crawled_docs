@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/get-started/route-emails/
 title: Route emails \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:26.793700+00:00
+fetched_at: 2026-12-10T16:35:05.269570+00:00
 ---
 
 # Route emails · Cloudflare Email Service docs
@@ -20,7 +20,7 @@ fetched_at: 2026-12-08T12:58:26.793700+00:00
 
 Set up email routing to forward incoming emails to existing mailboxes or process them with Workers.
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSet up your domainRoute your first email Add a destination address Create a routing rule Test your routing rule Prerequisites Create an email processing Worker Configure routing to Worker Test your email routingNext steps
 
@@ -217,6 +217,8 @@ Before deploying, update the constants at the top of the file:
      * `FORWARD_TO_EMAIL`: A verified destination address on your Cloudflare account
 
 Calls to `message.forward()` fail if `FORWARD_TO_EMAIL` is not verified on your account. To add and verify an address, refer to [Add a destination address](https://developers.cloudflare.com/email-service/configuration/destination-addresses/#add-a-destination-address).
+
+To simulate incoming email before deploying, [test your Email Routing Worker locally](https://developers.cloudflare.com/email-service/observability/local-development/routing/).
 
   5. Deploy your Worker:
          

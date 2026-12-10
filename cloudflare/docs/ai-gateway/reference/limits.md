@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/reference/limits/
 title: Limits \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:55.087681+00:00
+fetched_at: 2026-12-10T16:35:01.179833+00:00
 ---
 
 # Limits · Cloudflare AI Gateway docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-01T18:53:55.087681+00:00
 
 # Limits
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewGateway limitsLog limits New AI Gateway customers Existing AI Gateway customersLogpush limitsDLP limits
 
@@ -34,9 +34,9 @@ Feature | Limit
 Gateways free plan | 10 per account  
 Gateways paid plan | 20 per account  
 Gateway name length | 64 characters  
-[Unified Billing](https://developers.cloudflare.com/ai-gateway/features/unified-billing/) request rate | 200 requests per 60 seconds per gateway 1  
+[Unified Billing](https://developers.cloudflare.com/ai-gateway/features/unified-billing/) request rate | 200 requests per 60 seconds per account 1  
   
-1 This rate limit applies to requests that use Cloudflare-managed credentials through [Unified Billing](https://developers.cloudflare.com/ai-gateway/features/unified-billing/). When the limit is exceeded, AI Gateway returns HTTP `429` with error code [`2018`](https://developers.cloudflare.com/ai-gateway/reference/troubleshooting/#429-unified-billing-rate-limit-2018). This limit does not apply to requests that use your own provider keys through [bring your own keys (BYOK)](https://developers.cloudflare.com/ai-gateway/configuration/bring-your-own-keys/).
+1 This rate limit applies to requests that use Cloudflare-managed credentials through [Unified Billing](https://developers.cloudflare.com/ai-gateway/features/unified-billing/). All gateways in an account share the same limit. When the limit is exceeded, AI Gateway returns HTTP `429` with error code [`2018`](https://developers.cloudflare.com/ai-gateway/reference/troubleshooting/#429-unified-billing-rate-limit-2018). This limit does not apply to requests that use your own provider keys through [bring your own keys (BYOK)](https://developers.cloudflare.com/ai-gateway/configuration/bring-your-own-keys/).
 
 ## Log limits
 

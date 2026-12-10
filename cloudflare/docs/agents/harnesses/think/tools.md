@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/harnesses/think/tools/
 title: Tools \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:37.848461+00:00
+fetched_at: 2026-12-10T16:35:05.209004+00:00
 ---
 
 # Tools · Cloudflare Agents docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-09T14:29:37.848461+00:00
 
 # Tools
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewTool merge orderConnect a workspaceBuilt-in workspace tools Run code with exec Call the agent's tools from code Change the tools Upgrade to Computer 0.10 Upgrade from @cloudflare/shellCustom toolsTool approvalPer-turn tool overridesMCP toolsCode execution tool Approvals (human-in-the-loop) The runtime handleFetch toolBrowser toolsExtensions Static extensions LLM-driven extensions Extension context blocks
 
@@ -39,6 +39,7 @@ On every turn, Think merges tools from multiple sources. Later sources override 
   5. **Skill tools** — `activate_skill`, `read_skill_resource`, `run_skill_script` (from `getSkills()`, refer to [Agent Skills](https://developers.cloudflare.com/agents/skills/))
   6. **MCP tools** — from connected MCP servers when `includeMcpTools` is `true`
   7. **Client tools** — from the browser (refer to [Client tools](https://developers.cloudflare.com/agents/harnesses/think/client-tools/))
+  8. **`beforeTurn` tools** — `tools` returned from `beforeTurn` for that turn, from `@cloudflare/think` 0.25.1 (not advised. Refer to Per-turn tool overrides.)
 
 
 
@@ -326,7 +327,13 @@ The `beforeTurn` hook can restrict or add tools for a specific turn:
     	};
     }
 
-`activeTools` limits which tools the model can call. `tools` adds extra tools for this turn only (merged on top of existing tools).
+`activeTools` limits which tools the model can call. `tools` adds extra tools for this turn only (merged on top of existing tools). Tools returned in `tools` reach the model in `@cloudflare/think` 0.25.1 and later (Agents SDK v0.35.1). `@cloudflare/think` 0.25.1 requires `agents` `>=0.35.1`. In `@cloudflare/think` 0.25.0, they are listed in the system prompt but not offered to the model.
+
+Not advised
+
+Returning `tools` from `beforeTurn` is supported for backward compatibility. Keep the model's tools the same on every turn instead. Providers cache a prompt by its prefix, and the tool definitions are part of that prefix. When the tool list changes between turns, the next request misses the cache ([Anthropic ↗︎](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#what-invalidates-the-cache), [OpenAI ↗︎](https://developers.openai.com/api/docs/guides/prompt-caching)). To reach tools that change, give the model one fixed tool-search tool and have `beforeTurn` supply the catalog it searches, or let the model call the tools from code with `exec` on a codemode backend.
+
+For the tool-search pattern, refer to the [`think-tool-search` example ↗︎](https://github.com/cloudflare/agents/tree/main/examples/think-tool-search). In this example, the model always receives the same two tools (`search_tools` and `call_tool`), while `beforeTurn` replaces the catalog they search and returns `{ activeTools: ["search_tools", "call_tool"] }` so the tool list never changes. `call_tool` refuses any tool that is out of reach for that turn and asks for approval when the tool it runs requires approval. Because the example uses only `activeTools` and not `tools`, it does not depend on the `@cloudflare/think` 0.25.1 fix.
 
 ## MCP tools
 

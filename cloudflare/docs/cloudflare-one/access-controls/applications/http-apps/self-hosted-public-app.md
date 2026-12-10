@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/self-hosted-public-app/
 title: Publish a self-hosted application to the Internet \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:32.397128+00:00
+fetched_at: 2026-12-10T16:35:01.612813+00:00
 ---
 
 # Publish a self-hosted application to the Internet · Cloudflare One docs
@@ -22,9 +22,9 @@ fetched_at: 2026-12-09T14:29:32.397128+00:00
 
 # Publish a self-hosted application to the Internet
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewPrerequisites1\. Add your application to Access2\. Connect your origin to Cloudflare3\. Validate the Access tokenPartial (CNAME) setup Add a published application route Create a CNAME record at your DNS providerProduct compatibility
+OverviewPrerequisites1\. Add your application to Access2\. Connect your origin to Cloudflare3\. Validate the Access tokenMake specific paths publicPartial (CNAME) setup Add a published application route Create a CNAME record at your DNS providerProduct compatibility
 
 You can securely publish internal tools and applications by adding Cloudflare Access as an authentication layer between the end user and your origin server.
 
@@ -145,6 +145,25 @@ To secure your origin, you must validate the [application token](https://develop
 One option is to configure the Cloudflare Tunnel daemon, `cloudflared`, to validate the token on your behalf. This is done by enabling [**Protect with Access**](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/origin-parameters/#access) in your Cloudflare Tunnel settings. Alternatively, if you do not wish to perform automatic validation with Cloudflare Tunnel, you can instead [manually configure your origin](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/) to check all requests for a valid token.
 
 Users can now connect to your self-hosted application after authenticating with Cloudflare Access.
+
+## Make specific paths public
+
+Use a public path override to make a path such as `/health` public without creating a second Access application with a Bypass policy. Configure the override on a public hostname in your existing self-hosted application. Requests that do not match the override are still subject to Access policies.
+
+Caution
+
+Matching requests skip Access authentication and all Access policy checks. They do not fall through to a broader or catch-all Access application. Add overrides only for paths that are safe for anyone to reach.
+
+  1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Access controls** > **Applications**.
+  2. Open the menu for your self-hosted application and select **Edit**.
+  3. Go to **Destinations**. Under **Public path overrides** , select **Manage public paths**.
+  4. For the hostname you want to update, enter a pattern, then select **Add path pattern**. Use `/health` for an exact path or `/assets/*` to match paths under `/assets/`. A pattern does not include an implicit wildcard. To match both `/health` and `/health/`, add them separately.
+  5. Select **Apply** , then select **Save** on the application. The override does not take effect until you save the application.
+  6. In a private browser window, verify that the public path reaches your origin without an Access prompt and that a path outside the override still requires Access.
+
+
+
+To restore Access protection for a path, remove its pattern in **Manage public paths** , select **Apply** , and save the application.
 
 ## Partial (CNAME) setup
 

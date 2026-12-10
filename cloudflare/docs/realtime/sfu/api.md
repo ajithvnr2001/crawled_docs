@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/sfu/api/
 title: Connection API \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:14:33.982722+00:00
+fetched_at: 2026-12-10T16:34:58.207567+00:00
 ---
 
 # Connection API · Cloudflare Realtime docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:14:33.982722+00:00
 
 # Connection API
 
-Last updated Sep 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/realtime/sfu/api/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCreate an applicationSession and track operations Correlate session creation Inspect a sessionDataChannel operationsWebSocket adapter operationsBatch resource operationsHandle responses and negotiationNetwork connectivityLearn with an example
 
@@ -52,7 +52,7 @@ Publish or subscribe to tracks | `POST /apps/{appId}/sessions/{sessionId}/tracks
 Update tracks | `PUT /apps/{appId}/sessions/{sessionId}/tracks/update`  
 Submit a renegotiation answer | `PUT /apps/{appId}/sessions/{sessionId}/renegotiate`  
 Close tracks | `PUT /apps/{appId}/sessions/{sessionId}/tracks/close`  
-Read session information | `GET /apps/{appId}/sessions/{sessionId}`  
+Inspect a connected session’s resources | `GET /apps/{appId}/sessions/{sessionId}`  
   
 Refer to [sessions and tracks](https://developers.cloudflare.com/realtime/sfu/concepts/sessions-tracks/) for publication and identifier ownership.
 
@@ -62,27 +62,29 @@ The optional `correlationId` query parameter on `sessions/new` is a diagnostic l
 
 ### Inspect a session
 
-Call `GET /apps/{appId}/sessions/{sessionId}` to inspect the session's media tracks and DataChannels. The response identifies media by `mid` and channels by their allocated `id`. For a remote resource, `sessionId` identifies its publisher:
+While your endpoint is connected to the SFU, use `GET /apps/{appId}/sessions/{sessionId}` to inspect its current tracks and DataChannels. After the PeerConnection closes, [discard the session ID](https://developers.cloudflare.com/realtime/sfu/concepts/sessions-tracks/#resource-lifetime). There is no final session snapshot to poll for.
+
+The response identifies media by `mid` and channels by their allocated `id`. A remote resource’s `sessionId` identifies its publisher.
     
     
     {
-      "tracks": [
-        {
-          "location": "local",
-          "mid": "0",
-          "trackName": "camera",
-          "status": "inactive"
-        }
-      ],
-      "dataChannels": [
-        {
-          "location": "remote",
-          "sessionId": "<PUBLISHER_SESSION_ID>",
-          "dataChannelName": "controls",
-          "id": 2,
-          "status": "active"
-        }
-      ]
+    	"tracks": [
+    		{
+    			"location": "local",
+    			"mid": "0",
+    			"trackName": "camera",
+    			"status": "inactive"
+    		}
+    	],
+    	"dataChannels": [
+    		{
+    			"location": "remote",
+    			"sessionId": "<PUBLISHER_SESSION_ID>",
+    			"dataChannelName": "controls",
+    			"id": 2,
+    			"status": "active"
+    		}
+    	]
     }
 
 Interpret the resource's `status` as follows:
@@ -93,7 +95,7 @@ Status | Media track | DataChannel
 `inactive` | Closed or unavailable. | No longer connecting or open.  
 `initializing` | Not applicable. | Still connecting.  
   
-A media track marked `active` does not prove that packets are arriving or playing. Use [endpoint statistics](https://developers.cloudflare.com/realtime/sfu/observability/#inspect-browser-media-statistics) to check delivery. Forced closure can leave a track listed as `inactive`.
+A media track marked `active` does not prove that packets are arriving or playing. Use [endpoint statistics](https://developers.cloudflare.com/realtime/sfu/observability/#inspect-browser-media-statistics) to check delivery. A track can remain listed as `inactive` while the session is connected.
 
 The response contains resource state, not SDP or request history. Pending requests can still change it, even when the resource lists are empty. Follow [retry and reconnect guidance](https://developers.cloudflare.com/realtime/sfu/concepts/negotiation/#retry-and-reconnect) before resuming mutations.
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/sfu/examples/video-room/
 title: Custom video room \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:14:35.452311+00:00
+fetched_at: 2026-12-10T16:34:57.833936+00:00
 ---
 
 # Custom video room · Cloudflare Realtime docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:14:35.452311+00:00
 
 # Custom video room
 
-Last updated Sep 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/realtime/sfu/examples/video-room/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow it worksPublication and discoveryIdentity and room permissionsDeploy the roomReconnect and cleanup Remove a deploymentAdapt the roomInspect the implementationTroubleshooting
 
@@ -87,7 +87,7 @@ Worker | Authenticate requests and route authorized application operations
 Durable Object | Own room membership, track discovery, room permissions, reconnect state, and cleanup  
 Realtime SFU | Receive published audio/video and forward the tracks requested by each receiving session  
   
-A hibernating WebSocket notifies browsers that a room revision changed. Browsers fetch the authoritative snapshot over HTTP. A periodic safety poll also checks for changes. Closing the notification socket does not by itself remove a participant.
+A hibernating WebSocket notifies browsers that a room revision changed. Browsers fetch the room Worker’s membership and publication snapshot over HTTP. They also poll the room Worker periodically for missed changes. Closing the notification socket does not by itself remove a participant.
 
 ## Publication and discovery
 

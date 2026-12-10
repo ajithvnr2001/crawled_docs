@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/artifacts/guides/fork-from-templates/
 title: Fork repositories from templates \u00b7 Cloudflare Artifacts docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:11.557448+00:00
+fetched_at: 2026-12-10T16:35:01.130776+00:00
 ---
 
 # Fork repositories from templates · Cloudflare Artifacts docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-09T14:29:11.557448+00:00
 
 # Fork repositories from templates
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you begin1\. Store your templates2\. Create an empty repo for the customer3\. Shallow fork the template4\. Give the customer accessHandle retries and errorsKeep several copies of popular templatesPlan for large templates
 
@@ -35,10 +35,6 @@ Target repo | Created by the request | Create it empty before the request
 Use it when | The copy needs history, for example an agent that works on a branch and is reviewed against the source | The copy is a fresh start, for example a new project from a template  
   
 For templates, use shallow fork. The customer gets exactly the template version you chose, and nothing from the template's history, other branches, or deleted files.
-
-Note
-
-Shallow fork is in limited beta. Contact your account team to enable it for your account. Until it is enabled, the shallow fork route returns `404 Not Found`.
 
 ## Before you begin
 

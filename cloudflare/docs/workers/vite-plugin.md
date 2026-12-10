@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/vite-plugin/
 title: Vite plugin \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-07T08:31:58.306443+00:00
+fetched_at: 2026-12-10T16:35:01.853652+00:00
 ---
 
 # Vite plugin · Cloudflare Workers docs
@@ -17,7 +17,7 @@ fetched_at: 2026-11-07T08:31:58.306443+00:00
 
 # Vite plugin
 
-Last updated Nov 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewFeaturesUse casesGet started
 
@@ -33,9 +33,7 @@ Miniflare starts a local [`workerd` ↗︎](https://github.com/cloudflare/worker
 
 Miniflare is not a security boundary for untrusted code. Although `workerd` attempts to restrict Worker code to configured resources, an implementation bug could allow code to escape those restrictions. The hosted Workers platform applies [additional layers of defense in depth](https://developers.cloudflare.com/workers/reference/security-model/) that Miniflare does not provide locally.
 
-Vite plugin v2 beta
-
-This documentation describes v1, the current stable version. For v2, refer to [Vite plugin v2 beta](https://developers.cloudflare.com/workers/vite-plugin/v2-beta/).
+For configuration and deployment changes in v2, refer to [Migrate from v1 to v2](https://developers.cloudflare.com/workers/vite-plugin/v2-beta/).
 
 ## Features
 
@@ -67,7 +65,7 @@ To create a standalone Worker from scratch, refer to [Get started](https://devel
 
 For a more in-depth look at adapting an existing Vite project and an introduction to key concepts, refer to the [Tutorial](https://developers.cloudflare.com/workers/vite-plugin/tutorial/).
 
-[PreviousEnvironment variables and secrets](https://developers.cloudflare.com/workers/local-development/environment-variables/)[NextChoosing between Wrangler & Vite](https://developers.cloudflare.com/workers/local-development/wrangler-vs-vite/)
+[PreviousSystem environment variables](https://developers.cloudflare.com/workers/wrangler/system-environment-variables/)[NextGet started](https://developers.cloudflare.com/workers/vite-plugin/get-started/)
 
 Was this helpful?
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cf/get-started/
 title: Get started \u00b7 Cloudflare CLI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:17.527902+00:00
+fetched_at: 2026-12-10T16:35:04.497047+00:00
 ---
 
 # Get started · Cloudflare CLI docs
@@ -17,7 +17,7 @@ fetched_at: 2026-12-09T14:29:17.527902+00:00
 
 # Get started
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewRequirementsInstall cfSign inRun your first command Find commandsSet up shell completionCredential orderSelect an accountSelect a zoneUse named profilesAuthenticate automationLoad credentials from a .env fileNext steps
 
@@ -69,6 +69,10 @@ npmyarnpnpm
     
     
     pnpm add --global cf@latest
+
+Note
+
+Beta releases of `cf` do not include `cf self-update`. If you are updating from a beta release, install `cf` 1.0 or later manually with your package manager.
 
 A project can also add `cf` as a development dependency. Inside that project, the global `cf` command runs the version installed in the project, so collaborators, coding agents, and continuous integration (CI) use the same release. Projects created with `cf init` already include it.
 

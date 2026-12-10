@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/sfu/features/media-transport-adapters/websocket-adapter/
 title: WebSocket adapter \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:14:36.127413+00:00
+fetched_at: 2026-12-10T16:34:58.111104+00:00
 ---
 
 # WebSocket adapter · Cloudflare Realtime docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:14:36.127413+00:00
 
 # WebSocket adapter
 
-Last updated Oct 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/realtime/sfu/features/media-transport-adapters/websocket-adapter/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSupported media and directionsPrepare your endpointMedia formats WebSocket binary format Audio ingest packets (buffer mode) Media egress packets (stream mode)Create adapter Send audio into the SFU Send audio or video to your servicePartial batch resultsClose adapterAutomatic reconnection for streaming Media buffering during reconnectTroubleshootingUsage and pricingLearn with an example
 
@@ -74,7 +74,7 @@ Only `payload` is used for ingest. Send small, frequent audio chunks within the 
 
 ### Media egress packets (stream mode)
 
-Audio messages contain PCM frames with timestamps and sequence numbers. Video messages contain JPEG frames with timestamps; a video sequence number may be unset. Each frame is a separate WebSocket message.
+Audio messages contain PCM frames with sequence numbers. When a PCM frame carries the source Opus RTP timestamp, read it in 48,000 ticks per second. JPEG frame timestamps use 90,000 presentation-clock ticks per second. A video sequence number may be unset. Each frame is a separate WebSocket message.
 
 The JPEG path supports H.264, H.265, VP8, and VP9 WebRTC input. Refer to [supported SFU codecs](https://developers.cloudflare.com/realtime/sfu/platform/limits/#supported-codecs) for the broader media-track codec list.
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/email-security/reference/dispositions-and-attributes/
 title: Dispositions and attributes \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:39.291673+00:00
+fetched_at: 2026-12-10T16:34:56.921994+00:00
 ---
 
 # Dispositions and attributes · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-13T08:48:39.291673+00:00
 
 # Dispositions and attributes
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewDispositions Available values Header structureAttributes Available values Header structure
 
@@ -54,6 +54,10 @@ The following disposition values follow an order of maliciousness:
     * **Recommendation** : Block after investigating (can be triggered by third-party mail services).
 
 
+
+Clean messages
+
+Traffic that does not match any of these patterns is assessed as clean. In PhishNet [Cloudy summaries](https://developers.cloudflare.com/cloudflare-one/email-security/settings/submission-settings/phishnet-365/#cloudy-summaries), a clean assessment appears as a "Clean" verdict.
 
 ### Header structure
 

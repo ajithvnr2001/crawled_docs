@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/framework-guides/web-apps/remix/
 title: Remix 3 \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T09:17:05.736009+00:00
+fetched_at: 2026-12-10T16:35:02.439244+00:00
 ---
 
 # Remix 3 · Cloudflare Workers docs
@@ -22,7 +22,7 @@ Framework guides
 
 # Remix 3
 
-Last updated Nov 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesCreate and deploy a Remix appStream a FrameNext steps
 
@@ -66,9 +66,9 @@ package.jsonjson
              "remix": "3.2.0"
            },
            "devDependencies": {
-             "@cloudflare/vite-plugin": "2.0.0-beta.v.15",
+             "@cloudflare/vite-plugin": "2.0.1",
              "@pitlane/vite-plugin-remix": "0.9.1",
-             "cf": "1.0.0-beta.30",
+             "cf": "1.0.0",
              "typescript": "7.0.2",
              "vite": "npm:@voidzero-dev/vite-plus-core@1.6.0",
              "vite-plus": "1.6.0"
@@ -97,7 +97,7 @@ cloudflare.config.jsjs
          export default defineConfig({
          	worker: {
          		name: "my-remix-app",
-         		compatibilityDate: "2026-11-13",
+         		compatibilityDate: "2026-12-10",
          		compatibilityFlags: ["nodejs_compat"],
          		entrypoint,
          		env: {
@@ -114,7 +114,7 @@ cloudflare.config.tsts
          export default defineConfig({
            worker: {
              name: "my-remix-app",
-             compatibilityDate: "2026-11-13",
+             compatibilityDate: "2026-12-10",
              compatibilityFlags: ["nodejs_compat"],
              entrypoint,
              env: {

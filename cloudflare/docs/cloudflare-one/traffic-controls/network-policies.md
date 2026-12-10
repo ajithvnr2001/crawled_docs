@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/
 title: Network policies \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:34.137732+00:00
+fetched_at: 2026-12-10T16:34:59.165284+00:00
 ---
 
 # Network policies · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-09T14:29:34.137732+00:00
 
 # Network policies
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewActions Allow Block Network OverrideSelectors Access Infrastructure Target Access Private App Application Browser Isolation  Content Categories Destination Continent Destination Country Destination IP Destination Port Detected Protocol Device attributes Device Posture Protocol Proxy Endpoint Security Categories SNI SNI Domain Source Continent Source Country Source Internal IP Source IP Source Port Traffic Destination  Traffic Source  Users Virtual NetworkComparison operatorsValue Regular expressionsLogical operators
 
@@ -311,6 +311,8 @@ Gateway will only log successful override connections in your [network logs](htt
 ## Selectors
 
 Use the [shared selector names](https://developers.cloudflare.com/cloudflare-one/traffic-controls/expression-syntax/#selector-names) when creating or updating expressions. Existing expressions using legacy names remain supported.
+
+Use [traffic profiles](https://developers.cloudflare.com/cloudflare-one/traffic-controls/traffic-profiles/) to reuse conditions from this policy section. A profile must support the policy type and match the section where you reference it.
 
 Gateway matches network traffic against the following selectors, or criteria.
 

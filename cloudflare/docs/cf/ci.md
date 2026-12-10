@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cf/ci/
 title: Use cf in CI \u00b7 Cloudflare CLI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:17.476116+00:00
+fetched_at: 2026-12-10T16:35:03.229234+00:00
 ---
 
 # Use cf in CI · Cloudflare CLI docs
@@ -17,13 +17,9 @@ fetched_at: 2026-12-09T14:29:17.476116+00:00
 
 # Use cf in CI
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewDeploy from GitHub ActionsProvide credentials Use a .env file for local automationPin the cf versionUnderstand non-interactive behavior Commit the project configurationBuild once, then deploy the buildCheck pull requests with a dry runDeploy previews from CITurn off telemetryRelated resources
-
-Release candidate
-
-`cf` 1.0 is in release candidate. The configuration format, Build Output, and the commands that develop and deploy projects are stable. A small number of less commonly used API commands can still change before 1.0.
 
 Run `cf` in continuous integration (CI) to check every pull request and deploy your Worker without a person present. In CI, `cf` authenticates with an API token and does not wait for input.
 

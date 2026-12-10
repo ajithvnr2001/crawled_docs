@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/artifacts/
 title: Artifacts \u00b7 Cloudflare Artifacts docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:01.811949+00:00
+fetched_at: 2026-12-10T16:34:57.402976+00:00
 ---
 
 # Artifacts · Cloudflare Artifacts docs
@@ -16,15 +16,15 @@ fetched_at: 2026-12-08T12:58:01.811949+00:00
 
 # Artifacts
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSet up with your coding agent
 
 Versioned storage that speaks Git.
 
-Cloudflare Artifacts allows developers to store and version files, code, and projects behind a Git-compatible interface. Create repositories programmatically, import existing repositories, and connect using Workers, the REST API, or standard Git clients.
+Available on all plans
 
-Artifacts requires a **[Workers Paid](https://developers.cloudflare.com/workers/platform/pricing/)** plan. Usage is not available on Workers Free. Refer to [Artifacts pricing](https://developers.cloudflare.com/artifacts/platform/pricing/).
+Cloudflare Artifacts allows developers to store and version files, code, and projects behind a Git-compatible interface. Create repositories programmatically, import existing repositories, and connect using Workers, the REST API, or standard Git clients.
 
 **Use Artifacts for:**
 

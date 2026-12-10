@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/get-started/
 title: Get started \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:46:33.241754+00:00
+fetched_at: 2026-12-10T16:34:59.759548+00:00
 ---
 
 # Get started · Cloudflare One docs
@@ -11,14 +11,14 @@ fetched_at: 2026-10-13T08:46:33.241754+00:00
 
   1. [Home](https://developers.cloudflare.com/)
   2. /[Cloudflare One](https://developers.cloudflare.com/cloudflare-one/)
-  3. /[Traffic Controls](https://developers.cloudflare.com/cloudflare-one/traffic-controls/)
-  4. /Get Started
+  3. /[Traffic controls](https://developers.cloudflare.com/cloudflare-one/traffic-controls/)
+  4. /Get started
 
 
 
 # Get started
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewRecommended deployment phases Phase 1: DNS filtering Phase 2: Network policies Phase 3: HTTP inspection Phase 4: Egress control and full integration
 
@@ -38,6 +38,8 @@ For each type of policy, we recommend the following workflow:
   4. Customize your configuration to the unique needs of your organization.
 
 
+
+Use [traffic profiles](https://developers.cloudflare.com/cloudflare-one/traffic-controls/traffic-profiles/) when multiple policies need the same conditions. Profiles keep those conditions linked, so you can update them in one place.
 
 ## Recommended deployment phases
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/security-center/
 title: Overview \u00b7 Cloudflare Security Center docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-27T10:39:59.407648+00:00
+fetched_at: 2026-12-10T16:34:56.427223+00:00
 ---
 
 # Overview · Cloudflare Security Center docs
@@ -16,7 +16,7 @@ fetched_at: 2026-11-27T10:39:59.407648+00:00
 
 # Cloudflare Security Center
 
-Last updated Nov 26, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewMain featuresAvailability
 
@@ -37,7 +37,7 @@ Cloudflare Security Center brings together your Cloudflare security products, th
   * **[Security Reports](https://developers.cloudflare.com/analytics/account-and-zone-analytics/app-security-reports/)** (beta): Gain visibility into requests blocked or challenged by Cloudflare application security products, including [HTTP DDoS Protection](https://developers.cloudflare.com/ddos-protection/managed-rulesets/http/), [WAF](https://developers.cloudflare.com/waf/), and [Bot Management](https://developers.cloudflare.com/bots/).
   * **[Brand Protection](https://developers.cloudflare.com/security-center/brand-protection/)** (beta): Search for newly registered domains that may be attempting to impersonate your brand. Brand Protection monitors for typosquatting, homoglyph attacks, and service concatenation.
 
-[Get started](https://developers.cloudflare.com/security-center/get-started/)
+[Manage Security Insights scans](https://developers.cloudflare.com/security/security-insights/how-it-works/#enable-or-disable-scans)
 
 * * *
 
@@ -45,11 +45,11 @@ Cloudflare Security Center brings together your Cloudflare security products, th
 
 Cloudflare Security Center is available to customers on all plans.
 
-The frequency of automatic security scans depends on your Cloudflare plan, ranging from every 7 days on Free, Pro, and Business plans to every 3 days on Enterprise plans. Refer to [Scan frequency](https://developers.cloudflare.com/security/security-insights/how-it-works/#scan-frequency) for more information.
+For automatic scan schedules, refer to [Security Insights scan frequency](https://developers.cloudflare.com/security/security-insights/how-it-works/#scan-frequency).
 
 If you have any comments, questions, or bugs to report, create a post in the [Cloudflare Community forum ↗︎](https://community.cloudflare.com/c/security/security-center/65).
 
-[NextGet started](https://developers.cloudflare.com/security-center/get-started/)
+[NextOverview](https://developers.cloudflare.com/security-center/intel-apis/)
 
 Was this helpful?
 

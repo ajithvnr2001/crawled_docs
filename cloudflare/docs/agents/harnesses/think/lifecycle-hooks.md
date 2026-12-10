@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/harnesses/think/lifecycle-hooks/
 title: Lifecycle hooks \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:38.151491+00:00
+fetched_at: 2026-12-10T16:35:04.683798+00:00
 ---
 
 # Lifecycle hooks · Cloudflare Agents docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-09T14:29:38.151491+00:00
 
 # Lifecycle hooks
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHook summaryExecution orderbeforeTurn TurnContext Turn identity TurnConfig ExamplesbeforeStepbeforeToolCallafterToolCallonStepEndonChunkonChatResponseonChatErrorclassifyChatError Example
 
@@ -111,7 +111,7 @@ Field | Type | Description
 `model` | `LanguageModel` | Override the model for this turn  
 `system` | `string` | Override the system prompt  
 `messages` | `ModelMessage[]` | Override the assembled messages  
-`tools` | `ToolSet` | Extra tools to merge (additive)  
+`tools` | `ToolSet` | Extra tools to merge (additive). Not advised. Refer to [Per-turn tool overrides](https://developers.cloudflare.com/agents/harnesses/think/tools/#per-turn-tool-overrides)  
 `activeTools` | `string[]` | Limit which tools the model can call  
 `toolChoice` | `ToolChoice` | Force a specific tool call  
 `maxSteps` | `number` | Override `maxSteps` for this turn  
@@ -122,6 +122,12 @@ Field | Type | Description
 `experimental_telemetry` | `object` | AI SDK telemetry settings for this turn  
 `experimental_transform` | `StreamTextTransform | StreamTextTransform[]` | AI SDK stream transform(s) for this turn — inspect or rewrite stream parts (for example, emit `source` parts derived from tool results). Applied in order.  
   
+Tools returned in `tools` reach the model in `@cloudflare/think` 0.25.1 and later (Agents SDK v0.35.1). In `@cloudflare/think` 0.25.0, they are listed in the system prompt but not offered to the model. For more information, refer to [Per-turn tool overrides](https://developers.cloudflare.com/agents/harnesses/think/tools/#per-turn-tool-overrides).
+
+Not advised
+
+Returning `tools` from `beforeTurn` is supported for backward compatibility. Keep the model's tools the same on every turn instead. Providers cache a prompt by its prefix, and the tool definitions are part of that prefix. When the tool list changes between turns, the next request misses the cache ([Anthropic ↗︎](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#what-invalidates-the-cache), [OpenAI ↗︎](https://developers.openai.com/api/docs/guides/prompt-caching)). To reach tools that change, give the model one fixed tool-search tool and have `beforeTurn` supply the catalog it searches, or let the model call the tools from code with [`exec` on a codemode backend](https://developers.cloudflare.com/agents/harnesses/think/tools/#call-the-agents-tools-from-code).
+
 ### Examples
 
 Switch to a cheaper model for continuation turns:

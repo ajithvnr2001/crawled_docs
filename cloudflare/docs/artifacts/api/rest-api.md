@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/artifacts/api/rest-api/
 title: REST API \u00b7 Artifacts \u00b7 Cloudflare Artifacts docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:36.751519+00:00
+fetched_at: 2026-12-10T16:35:01.330013+00:00
 ---
 
 # REST API · Artifacts · Cloudflare Artifacts docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-09T14:29:36.751519+00:00
 
 # REST API
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBase URL and authenticationShared typesNamespaces Create a namespace List namespaces Get a namespace Delete a namespaceRepos Create a repo List repos Get a repo Delete a repo Fork a repo Shallow fork a repo Import a public HTTPS remoteRepo content Read commit history Read a commit Read a tree Read a blob Read a file Read a raw fileTokens List tokens for a repo Create a token Revoke a tokenErrorsNext steps
 
@@ -463,10 +463,6 @@ Response type:
 Route: `POST /artifacts/namespaces/:namespace/repos/:name/shallow-fork`
 
 Copies the files of one commit from a source repo into the repo named in the route. The target repo must already exist and be empty. The target gets one new commit with no parent on its default branch. No other history, branches, tags, or objects from the source are copied.
-
-Note
-
-Shallow fork is in limited beta. Contact your account team to enable it for your account. Until it is enabled, this route returns `404 Not Found`.
 
 Request body:
 

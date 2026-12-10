@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/
 title: HTTP policies \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:35.343036+00:00
+fetched_at: 2026-12-10T16:34:59.009871+00:00
 ---
 
 # HTTP policies · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-09T14:29:35.343036+00:00
 
 # HTTP policies
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewActions Allow Block Redirect Forward  Isolate Do Not Inspect Do Not Isolate Do Not Scan QuarantineSelectors Access Infrastructure Target Access Private App Application Approval Status Application Body Phase Browser Isolation  Content Categories Destination Continent Destination Country Destination IP Device attributes Device Posture Domain Download and Upload File Size Download and Upload File Types Download and Upload Mime Type DLP Profile Is MCP  Host HTTP Method HTTP Response Package Ecosystem Package Name Package Namespace Package URL (PURL) Package Version Proxy Endpoint Security Risks Source Continent Source Country Source Internal IP Source IP Traffic Destination  Traffic Source  URL URL Path URL Path and Query URL Query Users Virtual NetworkComparison operatorsValue Regular expressionsLogical operators
 
@@ -737,6 +737,8 @@ Supported sandboxing file types
 ## Selectors
 
 Use the [shared selector names](https://developers.cloudflare.com/cloudflare-one/traffic-controls/expression-syntax/#selector-names) when creating or updating expressions. Existing expressions using legacy names remain supported.
+
+Use [traffic profiles](https://developers.cloudflare.com/cloudflare-one/traffic-controls/traffic-profiles/) to reuse conditions from this policy section. A profile must support the policy type and match the section where you reference it.
 
 Note
 

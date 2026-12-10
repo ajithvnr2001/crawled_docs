@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/sfu/concepts/negotiation/
 title: Negotiation and session lifecycle \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-14T08:45:55.501925+00:00
+fetched_at: 2026-12-10T16:34:58.571356+00:00
 ---
 
 # Negotiation and session lifecycle · Cloudflare Realtime docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-14T08:45:55.501925+00:00
 
 # Negotiation and session lifecycle
 
-Last updated Nov 13, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewOffer and answerSerialize mutations per session Example: simultaneous meeting joinsRetry and reconnectTeardownLearn with an example
 
@@ -94,15 +94,15 @@ Use the interrupted operation to choose the next step:
 
 Interrupted operation | Next step  
 ---|---  
-`sessions/new` | Create a replacement session.  
-`tracks/new` | Inspect allocations before creating more tracks. Repeated subscriptions can allocate duplicates. If the SDP response is lost, replace the connection.  
-`datachannels/new` | Recover visible allocations through session inspection. An empty snapshot cannot resolve an uncertain request. Retain successful allocations from partial responses.  
+`sessions/new` | If you did not receive or save the session ID, create a replacement only if you still need a connection.  
+`tracks/new` | If the PeerConnection is still connected, inspect its allocations before creating more tracks. Repeated subscriptions can allocate duplicates. If the SDP response is lost, replace the connection.  
+`datachannels/new` | If the PeerConnection is still connected, inspect its channel allocations. Retain successful items. If you cannot recover the IDs needed to continue, replace the connection.  
 `datachannels/establish` | Complete the transport's SDP exchange. If its response is lost, replace the connection. Repeating establish is not a state check.  
 `/renegotiate` | A repeated answer can fail after the first succeeds. If acceptance remains unknown, replace the connection. A retry error cannot resolve that uncertainty.  
 Forced media close or `datachannels/close` | While the session is live, retry unresolved IDs in order. Process each result.  
 Negotiated media close | Apply the original answer if available. Otherwise, close the PeerConnection and discard the session.  
   
-[Session inspection](https://developers.cloudflare.com/realtime/sfu/api/#inspect-a-session) can recover resource identifiers, but not lost SDP or request history. [`correlationId`](https://developers.cloudflare.com/realtime/sfu/api/#correlate-session-creation) labels diagnostics. It does not recover or deduplicate a session.
+[Session inspection](https://developers.cloudflare.com/realtime/sfu/api/#inspect-a-session) can recover resource identifiers on a connected session. An empty snapshot cannot resolve an earlier request, and inspection cannot recover lost SDP. [`correlationId`](https://developers.cloudflare.com/realtime/sfu/api/#correlate-session-creation) labels diagnostics. It does not recover or deduplicate a session.
 
 Give a replacement connection a new application attempt ID. Ignore old responses when updating it. Republish and rebuild subscriptions using the new session identifiers.
 

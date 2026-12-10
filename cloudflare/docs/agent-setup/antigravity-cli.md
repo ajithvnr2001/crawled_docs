@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agent-setup/antigravity-cli/
 title: Antigravity CLI + Cloudflare \u00b7 Agent setup docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T11:11:02.475838+00:00
+fetched_at: 2026-12-10T16:35:04.443097+00:00
 ---
 
 # Antigravity CLI + Cloudflare · Agent setup docs
@@ -77,6 +77,7 @@ Skills are instructions the agent loads on demand. The [cloudflare/skills](https
   * gateway-workersBuild, debug, or review Cloudflare Workers invoked by the Forward action in Gateway HTTP policies, including the GatewayMiddleware entrypoint, Gateway types, context, and continuation.
   * k2Build and troubleshoot Cloudflare K2 or K2 Streams durable logs. Use for stream setup, producing from Workers or HTTP, configuring retention and inputs, and consuming through subscriptions.
   * nextjs-on-cloudflareBuild, migrate, and deploy Next.js apps on Cloudflare Workers with vinext. Use when starting a Next.js project on Cloudflare, moving an existing app to Workers, choosing between vinext and OpenNext, or setting up vinext for Workers. For setup, migration, or deployment, install vinext's upstream skills with `npx skills add cloudflare/vinext` if missing, then read and follow the applicable skill and docs.
+  * programmable-flow-protectionWrite, verify, test, debug, review, or deploy Cloudflare Programmable Flow Protection (PFP) programs, C compiled to eBPF that passes or drops UDP packets for Magic Transit. Use for `cf_ebpf_main`, pfp-tools, pfp-verifier errors, PCAP debugging, PFP rules, state, challenges, and parameter maps, and for custom UDP protocols, such as gaming or VoIP, that must survive spoofed floods.
   * sandbox-migrate-to-nextMigrate Cloudflare Sandbox apps from stable @cloudflare/sandbox to @cloudflare/sandbox@next (SDK 1.0 preview). Use sandbox-next for apps already on the preview.
   * sandbox-nextBuild or maintain Cloudflare Sandbox apps on @cloudflare/sandbox@next (SDK 1.0 preview). Use sandbox-migrate-to-next when porting a stable app.
   * sandbox-stableBuild or maintain Cloudflare Sandbox apps on the stable @cloudflare/sandbox package. Use sandbox-next for preview apps and sandbox-migrate-to-next for stable-to-preview migrations.
@@ -113,7 +114,7 @@ Local dev, deploys, and Workers-specific commands.
 
 Use [Wrangler](https://developers.cloudflare.com/workers/wrangler/) for local development, deploys, and product-specific commands like `wrangler d1 migrations apply` or `wrangler tail`. The bundled **wrangler** Skill teaches the agent when to reach for it.
 
-Cloudflare CLI (beta)
+Cloudflare CLI
 
 The [Cloudflare CLI](https://developers.cloudflare.com/cf/), `cf`, covers the public Cloudflare API and prints JSON output. Install it with `npm install -g cf`, then follow [Use cf with AI agents](https://developers.cloudflare.com/cf/agents/).
 
@@ -169,7 +170,7 @@ All three — and the Cloudflare plugin configures Skills and the MCP server tog
 
 Can Antigravity CLI use the Cloudflare CLI?
 
-Yes. The [Cloudflare CLI](https://developers.cloudflare.com/cf/), `cf`, is in beta and covers the whole Cloudflare API and prints JSON output. Install it with `npm install -g cf`, sign in with `cf auth login`, and tell `agy` to prefer it in `AGENTS.md` or `~/.gemini/AGENTS.md`. Refer to [Use cf with AI agents](https://developers.cloudflare.com/cf/agents/).
+Yes. The [Cloudflare CLI](https://developers.cloudflare.com/cf/), `cf`, covers the whole Cloudflare API and prints JSON output. Install it with `npm install -g cf`, sign in with `cf auth login`, and tell `agy` to prefer it in `AGENTS.md` or `~/.gemini/AGENTS.md`. Refer to [Use cf with AI agents](https://developers.cloudflare.com/cf/agents/).
 
 How do I give Antigravity CLI access to my Cloudflare account?
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/account-limits/
 title: Account limits \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T09:55:23.806839+00:00
+fetched_at: 2026-12-10T16:35:00.761364+00:00
 ---
 
 # Account limits · Cloudflare One docs
@@ -17,7 +17,7 @@ fetched_at: 2026-11-18T09:55:23.806839+00:00
 
 # Account limits
 
-Last updated Nov 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAccessApplication LibraryGatewayData Loss Prevention (DLP)Cloudflare TunnelCloudflare MeshDigital Experience Monitoring (DEX)CertificatesMaximum number of charactersCloudflare One Client
 
@@ -77,6 +77,8 @@ DNS Logpush jobs | 5
 HTTP Logpush jobs | 5  
   
 HTTP policies using [Forward](https://developers.cloudflare.com/cloudflare-one/traffic-controls/integrate-workers/forward-traffic/) (beta) count toward the HTTP policy limit. Invoked Workers are subject to [Workers limits](https://developers.cloudflare.com/workers/platform/limits/), including memory, CPU, subrequest, and background execution limits.
+
+For [traffic profiles](https://developers.cloudflare.com/cloudflare-one/traffic-controls/traffic-profiles/), each expression can contain up to 4,096 bytes. The dashboard allows creation of up to 50 profiles. API account quotas can differ.
 
 ## Data Loss Prevention (DLP)
 

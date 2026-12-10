@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/sfu/concepts/sessions-tracks/
 title: Sessions and tracks \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-14T08:45:55.557107+00:00
+fetched_at: 2026-12-10T16:34:58.393085+00:00
 ---
 
 # Sessions and tracks · Cloudflare Realtime docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-14T08:45:55.557107+00:00
 
 # Sessions and tracks
 
-Last updated Nov 13, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewApplicationsSessions Session setupMedia tracksDiscovery and subscriptionsDataChannelsResource lifetimeLearn with an example
 
@@ -42,7 +42,7 @@ A participant does not have to correspond to exactly one session. The [video-roo
 
 ### Session setup
 
-Calling `POST /sessions/new` with no request body returns a `sessionId`, but does not establish the WebRTC connection. Follow a [connection recipe](https://developers.cloudflare.com/realtime/sfu/get-started/connection-patterns/) to complete the offer/answer exchange, then wait for the endpoint's connection state to become `connected`.
+Send `POST /sessions/new` with no request body. Omit the JSON payload entirely. The response supplies a `sessionId` for connection setup. Follow a [connection recipe](https://developers.cloudflare.com/realtime/sfu/get-started/connection-patterns/) to complete the offer/answer exchange, then wait for the endpoint's connection state to become `connected`.
 
 Create each session when the endpoint is ready to negotiate. If setup fails or the PeerConnection closes, create a new session and repeat connection setup.
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/browser-run/reference/timeouts/
 title: Quick Actions timeouts \u00b7 Cloudflare Browser Run docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:39.284152+00:00
+fetched_at: 2026-12-10T16:34:57.478621+00:00
 ---
 
 # Quick Actions timeouts · Cloudflare Browser Run docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:05:39.284152+00:00
 
 # Quick Actions timeouts
 
-Last updated Apr 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/browser-run/reference/timeouts/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview waitUntil optionsNotes and recommendations
 
@@ -30,10 +30,10 @@ Timer | Scope | Default | Max
 ---|---|---|---  
 `goToOptions.timeout` | Time to wait for the page to load before timeout. | 30 s | 60 s  
 `goToOptions.waitUntil` | Determines when page load is considered complete. Refer to `waitUntil` options for details. | `domcontentloaded` | —  
-`waitForSelector` | Time to wait for a specific element (any CSS selector) to appear on the page. | null | 60 s  
-`waitForTimeout` | Additional amount of time to wait after the page has loaded to proceed with actions. | null | 60 s  
-`actionTimeout` | Time to wait for the action itself (for example: a screenshot, PDF, or scrape) to complete after the page has loaded. | null | 5 min  
-`PDFOptions.timeout` | Same as `actionTimeout`, but only applies to the [/pdf endpoint](https://developers.cloudflare.com/browser-run/quick-actions/pdf-endpoint/). | 30 s | 5 min  
+`waitForSelector` | Time to wait for a specific element (any CSS selector) to appear on the page. | null | 2 min  
+`waitForTimeout` | Additional amount of time to wait after the page has loaded to proceed with actions. Must be less than `actionTimeout`. | null | 2 min  
+`actionTimeout` | Time to wait for the action itself (for example: a screenshot, PDF, or scrape) to complete after the page has loaded. | 30 s | 2 min  
+`PDFOptions.timeout` | Same as `actionTimeout`, but only applies to the [/pdf endpoint](https://developers.cloudflare.com/browser-run/quick-actions/pdf-endpoint/). | 30 s | 2 min  
   
 ### `waitUntil` options
 
@@ -51,6 +51,10 @@ For pages that rely on JavaScript to render content, use `networkidle0` or `netw
 ## Notes and recommendations
 
 You can set multiple timers — as long as one is complete, the request will fire.
+
+When `actionTimeout` is not set, the action itself can take up to 30 s, and the whole request can take up to 60 s. When you set `actionTimeout`, it is the limit for both.
+
+`waitForTimeout` must be less than `actionTimeout`, or less than 60 s when `actionTimeout` is not set. Otherwise, the request returns a `400`. To wait 60 s or longer, set `actionTimeout` to a larger value.
 
 If you are not getting the expected output:
 

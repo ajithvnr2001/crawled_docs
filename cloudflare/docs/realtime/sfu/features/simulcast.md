@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/sfu/features/simulcast/
 title: Simulcast \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:14:36.279677+00:00
+fetched_at: 2026-12-10T16:34:57.663352+00:00
 ---
 
 # Simulcast · Cloudflare Realtime docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:14:36.279677+00:00
 
 # Simulcast
 
-Last updated Sep 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/realtime/sfu/features/simulcast/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow it worksPublish multiple encodingsSubscribe to a simulcast trackChange the received layerQuality controlLearn with an example
 
@@ -120,7 +120,14 @@ This example prefers `f` and enables alphabetical fallback through `h` and `q`. 
 
 To change an existing subscription, update `preferredRid` through `PUT /apps/{appId}/sessions/{sessionId}/tracks/update` on your backend. The URL identifies the receiving session. Use that subscription's receiving `mid` in the request and select a RID advertised by the publisher.
 
-Check the track result before advancing application state. Refer to the [OpenAPI schema](https://developers.cloudflare.com/realtime/static/realtime-api-2024-05-21.yaml) for the complete update body.
+This request selects encoding `h` for the receiving transceiver with `mid` `7`.
+    
+    
+    {
+    	"tracks": [{ "mid": "7", "simulcast": { "preferredRid": "h" } }]
+    }
+
+Check the result for that `mid` before advancing application state. To receive a different publication, [subscribe to it](https://developers.cloudflare.com/realtime/sfu/get-started/connection-patterns/#receive-a-published-track) with `tracks/new`.
 
 ## Quality control
 

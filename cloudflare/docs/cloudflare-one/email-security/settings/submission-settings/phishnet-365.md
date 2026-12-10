@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/email-security/settings/submission-settings/phishnet-365/
 title: PhishNet Microsoft 365 \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:08:38.549099+00:00
+fetched_at: 2026-12-10T16:34:56.715820+00:00
 ---
 
 # PhishNet Microsoft 365 · Cloudflare One docs
@@ -22,7 +22,9 @@ fetched_at: 2026-10-08T07:08:38.549099+00:00
 
 # PhishNet Microsoft 365
 
-Last updated Sep 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/email-security/settings/submission-settings/phishnet-365/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+
+OverviewCloudy summaries Phishing simulation campaigns Turn off Cloudy summaries
 
 PhishNet is an add-in button that helps users to submit directly to Email security phish samples missed by Email security's detection.
 
@@ -36,6 +38,24 @@ To set up PhishNet Microsoft 365:
   6. Verify and complete the wizard.
 
 
+
+## Cloudy summaries
+
+When you review a message in the PhishNet add-in, the panel shows a "Reasons summary by Cloudy" box: an AI-generated explanation of the message assessment, starting with a verdict such as "We think this email is Clean because:".
+
+The verdict reflects the message's stored Email security [disposition](https://developers.cloudflare.com/cloudflare-one/email-security/reference/dispositions-and-attributes/). It is not an independent AI scan. Only the explanation is AI-generated, using fields from the stored assessment, such as the sender domain, sending organization and geography, links, attachments and QR codes, detected brands, authentication results (DMARC and SPF), and detection reasons. Cloudflare does not use customer data to generate summaries. For more information on how Cloudy handles data, refer to [Cloudy AI agent](https://developers.cloudflare.com/fundamentals/reference/cloudy-ai-agent/). The panel states that the summary "is not a guarantee of safety" and that the summarization may have inaccuracies.
+
+For the feature announcement, refer to the [Email security changelog](https://developers.cloudflare.com/cloudflare-one/changelog/email-security/#2026-05-06).
+
+### Phishing simulation campaigns
+
+Phishing simulation products send legitimate, authenticated mail. Because these messages pass authentication checks such as DMARC and SPF and contain no detected malicious payload, Email security assesses them as clean. The summary then reports a Clean verdict, even though the message is designed to look like a phishing email. This is expected behavior and applies for the duration of a simulation campaign.
+
+To prevent Email security from scanning simulation mail, configure an [allow policy](https://developers.cloudflare.com/cloudflare-one/email-security/policies/inbound/allow-policies/) for your phishing simulation sender.
+
+### Turn off Cloudy summaries
+
+There is currently no dashboard or add-in setting to turn off Cloudy summaries.
 
 [PreviousOverview](https://developers.cloudflare.com/cloudflare-one/email-security/settings/submission-settings/)[NextPhishNet for Google Workspace](https://developers.cloudflare.com/cloudflare-one/email-security/settings/submission-settings/phishnet-google-workspace/)
 

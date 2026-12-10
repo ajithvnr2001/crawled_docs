@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/artifacts/get-started/rest-api/
 title: Get started - REST API \u00b7 Cloudflare Artifacts docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:35.990088+00:00
+fetched_at: 2026-12-10T16:34:57.303394+00:00
 ---
 
 # Get started - REST API · Cloudflare Artifacts docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-09T14:29:35.990088+00:00
 
 # REST API
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Export your environment variables2\. Create a repo3\. Get the repo URL again4\. Push your first commit with git5\. Pull the repo with a regular git clientNext steps
 
@@ -32,7 +32,7 @@ Start by reading [Namespaces](https://developers.cloudflare.com/artifacts/concep
 
 You need:
 
-  * Access to Artifacts on the [Workers Paid plan](https://developers.cloudflare.com/artifacts/platform/pricing/).
+  * A Cloudflare account.
   * A namespace name, for example `default`.
   * A [Cloudflare API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) with **Artifacts** > **Read** and **Artifacts** > **Edit**.
   * A local `git` client.

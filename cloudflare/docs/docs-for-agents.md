@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/docs-for-agents/
 title: Docs for agents \u00b7 Docs for agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:55.471581+00:00
+fetched_at: 2026-12-10T16:35:01.972507+00:00
 ---
 
 # Docs for agents · Docs for agents docs
@@ -16,7 +16,7 @@ fetched_at: 2026-12-01T18:53:55.471581+00:00
 
 # Docs for agents
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewQuick startConcepts Agent skills Model Context Protocol (MCP) Command-line tools Model flexibility Context approachesSet up your agentMarkdown documentation for LLMs Copy from the current page Append /index.md to the URL Send an Accept: text/markdown header Site-wide endpoints Per-product endpointsOpenAPI specification
 
@@ -71,7 +71,7 @@ Each agent's Agent setup guide includes MCP server installation as part of its Q
 
 Agents that can run shell commands can also use a Cloudflare CLI:
 
-  * **[Cloudflare CLI](https://developers.cloudflare.com/cf/)** (`cf`, beta): Covers the whole Cloudflare API and prints JSON output. Agents can discover commands with `cf cli search` and inspect them with `cf schema`. To set it up, refer to [Use cf with AI agents](https://developers.cloudflare.com/cf/agents/).
+  * **[Cloudflare CLI](https://developers.cloudflare.com/cf/)** (`cf`): Covers the whole Cloudflare API and prints JSON output. Agents can discover commands with `cf cli search` and inspect them with `cf schema`. To set it up, refer to [Use cf with AI agents](https://developers.cloudflare.com/cf/agents/).
   * **[Wrangler](https://developers.cloudflare.com/workers/wrangler/)** : Develops and deploys Workers projects configured with `wrangler.jsonc` or `wrangler.toml`.
 
 

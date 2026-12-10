@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/reusable-components/lists/
 title: Lists \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:17.639386+00:00
+fetched_at: 2026-12-10T16:35:00.375739+00:00
 ---
 
 # Lists · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-13T08:48:17.639386+00:00
 
 # Lists
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewList typesCreate a list from a CSV fileCreate a list manuallyEdit a listLimitations List size Wildcard entries Non-Latin characters Duplicate entries URL slashes Extended email addresses API rate limit
 
@@ -29,6 +29,8 @@ Before creating a list, make note of the limitations.
 Note
 
 The lists described in this page are not the same as [custom lists](https://developers.cloudflare.com/waf/tools/lists/custom-lists/) defined at the account level. The two types of lists support different data types and have different validation rules.
+
+To reuse a complete Gateway condition, including its selector and operator, use a [traffic profile](https://developers.cloudflare.com/cloudflare-one/traffic-controls/traffic-profiles/). Profiles can also reference lists.
 
 ## List types
 
@@ -75,6 +77,29 @@ To upload the list to the Cloudflare dashboard:
 
 
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+`cf` takes list items as JSON instead of CSV.
+
+  1. Convert the CSV file to a JSON array of items. For example, with [`jq` ↗︎](https://jqlang.org/):
+         
+         jq -Rn '[inputs | select(length > 0) | split(",") | {value: .[0]} + (if (.[1] // "") != "" then {description: .[1]} else {} end)] | .[1:]' list-test.csv > list-test.json
+
+This command skips the header row, adds a description only for entries that have one, and assumes that descriptions do not contain commas.
+
+  2. Create the list with [`cf zero-trust gateway lists create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-lists-create):
+         
+         cf zero-trust gateway lists create \
+           --name "IPs imported from CSV" \
+           --description "Imported from list-test.csv" \
+           --type IP \
+           --items "$(cat list-test.json)"
+
+     * `--type`: The **List type** , for example `IP`, `DOMAIN`, `URL`, `EMAIL`, or `SERIAL`.
+     * `--items`: The list entries, as a JSON array of objects with a `value` and an optional `description`.
+
+
+
   1. Add the following permission to your [`cloudflare_api_token` ↗︎](https://registry.terraform.io/providers/cloudflare/cloudflare/latest/docs/resources/api_token):
 
      * `Zero Trust Write`
@@ -108,6 +133,37 @@ You can now use this list in the policy builder by choosing the _in list_ operat
   5. Select **Save**.
 
 
+
+  1. Create the list with [`cf zero-trust gateway lists create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-lists-create):
+         
+         cf zero-trust gateway lists create \
+           --name "Corporate IP list" \
+           --description "Private application IPs" \
+           --type IP \
+           --items '[{"value": "10.226.0.177/32"}, {"value": "10.226.1.177/32"}]'
+
+The output includes the list `id`. To reference the list in a policy expression, use `$<LIST_ID>`, for example `net.dst.ip in $<LIST_ID>`.
+
+  2. To add or remove entries later, use [`cf zero-trust gateway lists edit`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-lists-edit):
+         
+         cf zero-trust gateway lists edit <LIST_ID> \
+           --append '[{"value": "10.226.2.177/32", "description": "New application server"}]' \
+           --remove 10.226.0.177/32
+
+`--remove` takes one or more item values separated by spaces. To replace all entries in the list, use `cf zero-trust gateway lists update <LIST_ID> --name "<LIST_NAME>" --items '<JSON_ARRAY>'` instead.
+
+  3. To review the entries in a list, run:
+         
+         cf zero-trust gateway lists items list --list-id <LIST_ID>
+
+
+
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Zero Trust Write`
 
 Create Zero Trust listbash
     
@@ -252,7 +308,7 @@ Policy type | Behavior
 Egress policy | Match exact address only  
 Resolver policy | Match exact address only  
   
-To force Gateway to match all email address variants, go to **Traffic policies** > **Traffic settings** > **Policy settings** and turn on **Match extended email addresses**. This setting applies to all firewall, egress, and resolver policies.
+To force Gateway to match all email address variants, go to **Traffic controls** > **Traffic settings** > **Policy settings** and turn on **Match extended email addresses**. This setting applies to all firewall, egress, and resolver policies. With the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/), run `cf zero-trust gateway configurations edit --settings-extended-email-matching-enabled true`.
 
 ### API rate limit
 

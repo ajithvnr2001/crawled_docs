@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/features/routing/auto-router/
 title: Auto Router \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T02:58:53.098181+00:00
+fetched_at: 2026-12-10T16:35:01.024186+00:00
 ---
 
 # Auto Router · Cloudflare AI Gateway docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-04T02:58:53.098181+00:00
 
 # Auto Router
 
-Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow it worksGet startedSession affinityHeaders Routing reasonsModels Default models Choose your own modelsUse with OpenCode Install the AI Gateway plugin
 
@@ -149,6 +149,8 @@ Value | Description
 `cost_optimal_within_pool` | Auto Router selected the model with the best balance of expected quality and cost.  
 `forced_by_candidate_pool` | Only one model was eligible, so no selection was needed.  
 `pinned_by_turn` | Auto Router reused the model selected earlier in the turn.  
+`replaced_by_successor` | Auto Router routed the request to a newer successor of a retired model in the pool.  
+`unranked_pool` | Auto Router could not rank any model in the pool, so AI Gateway tried models in pool order.  
 `fallback_candidate_unavailable` | The selected model could not serve the request, so AI Gateway used another eligible model.  
 `fallback_key_not_in_candidates` | The routing decision was not valid, so AI Gateway selected a model without it.  
 `fallback_router_error` | The router was unavailable, so AI Gateway selected a model without it.  
@@ -165,13 +167,13 @@ Auto Router selects from the following models:
 
 Model | Provider  
 ---|---  
-`@cf/deepseek-ai/deepseek-v4-flash-0731` | `workers-ai`  
 `anthropic/claude-haiku-5.5` | `anthropic`  
 `anthropic/claude-opus-5.5` | `anthropic`  
 `anthropic/claude-sonnet-5.5` | `anthropic`  
-`moonshotai/kimi-k3` | `workers-ai`  
+`deepseek-ai/deepseek-v4.1-flash-1017` | `workers-ai`  
+`google/gemini-4-neon` | `google-vertex-ai`, `google-ai-studio`  
 `openai/gpt-6-luna` | `openai`  
-`openai/gpt-6.1-sol` | `openai`  
+`openai/gpt-6.2-sol` | `openai`  
 `xai/grok-4.7` | `xai`  
   
 ### Choose your own models
@@ -187,37 +189,32 @@ Header | Description
 `cf-aig-allowed-models` | A comma-separated list of models that Auto Router can select from. Supports the `*` wildcard, for example `anthropic/*`.  
 `cf-aig-allowed-providers` | A comma-separated list of providers that Auto Router can select from, for example `openai,anthropic`.  
   
-`cf-aig-allowed-models` replaces the default models with the models you provide. Entries can match a default model or one of the additional models below. The `*` wildcard does not match `/`, so use `anthropic/*` instead of `*`. If an entry matches no model, AI Gateway returns a `400` error. If you send both headers, a model must match both.
+`cf-aig-allowed-models` replaces the default models with the models you provide. Entries can match any model in the supported models table in this section. The `*` wildcard does not match `/`, so use `anthropic/*` instead of `*`. If no entry matches a supported model, AI Gateway returns a `400` error. If you send both headers, a model must match both.
 
-Auto Router only selects these additional models when they match one of the headers. The Provider column uses the values that `cf-aig-allowed-providers` accepts.
+Older models remain accepted in `cf-aig-allowed-models` for compatibility. In multi-model pools, AI Gateway may route a retired model to a newer successor (`replaced_by_successor`), even if you did not list it. AI Gateway bills these requests at the serving model's rate and still enforces `cf-aig-allowed-providers`, IAM policies, and spend limits. If Auto Router cannot rank any model in a pool, AI Gateway tries them in order (`unranked_pool`).
+
+Auto Router ranks and selects from the following models when they match `cf-aig-allowed-models` (including the default models). The Provider column uses the values that `cf-aig-allowed-providers` accepts.
 
 Model | Provider  
 ---|---  
-`@cf/deepseek-ai/deepseek-v4-pro-0813` | `workers-ai`  
-`@cf/google/gemma-4-26b-a4b-it` | `workers-ai`  
-`@cf/moonshotai/kimi-k2.7-code` | `workers-ai`  
-`@cf/openai/gpt-oss-20b` | `workers-ai`  
-`@cf/qwen/qwen3.8-27b` | `workers-ai`  
-`@cf/zai-org/glm-5.2` | `workers-ai`  
-`alibaba/qwen3.8-max` | `alibaba`  
-`anthropic/claude-fable-5` | `anthropic`  
 `anthropic/claude-fable-5.1` | `anthropic`  
-`anthropic/claude-opus-4.8` | `anthropic`  
-`anthropic/claude-opus-5` | `anthropic`  
-`anthropic/claude-sonnet-4.6` | `anthropic`  
-`anthropic/claude-sonnet-5` | `anthropic`  
-`fireworks/glm-5.3` | `fireworks`  
-`fireworks/glm-5.3-flash` | `fireworks`  
-`google/gemini-3.8-flash` | `google-vertex-ai`  
-`minimax/m3` | `minimax`  
-`openai/gpt-5.5` | `openai`  
-`openai/gpt-5.6-luna` | `openai`  
-`openai/gpt-5.6-sol` | `openai`  
-`openai/gpt-5.6-terra` | `openai`  
+`anthropic/claude-fable-5.2` | `anthropic`  
+`anthropic/claude-haiku-5.5` | `anthropic`  
+`anthropic/claude-opus-5.5` | `anthropic`  
+`anthropic/claude-sonnet-5.5` | `anthropic`  
+`deepseek-ai/deepseek-v4.1-flash-1017` | `workers-ai`  
+`google/gemini-3.8-flash` | `google-vertex-ai`, `google-ai-studio`  
+`google/gemini-4-argon` | `google-vertex-ai`, `google-ai-studio`  
+`google/gemini-4-carbon` | `google-vertex-ai`, `google-ai-studio`  
+`google/gemini-4-hydrogen` | `google-vertex-ai`, `google-ai-studio`  
+`google/gemini-4-neon` | `google-vertex-ai`, `google-ai-studio`  
 `openai/gpt-6-astra` | `openai`  
-`openai/gpt-6-sol` | `openai`  
-`xai/grok-4.5` | `xai`  
-`xai/grok-4.6` | `xai`  
+`openai/gpt-6-luna` | `openai`  
+`openai/gpt-6.1-sol` | `openai`  
+`openai/gpt-6.1-terra` | `openai`  
+`openai/gpt-6.2-astra` | `openai`  
+`openai/gpt-6.2-sol` | `openai`  
+`xai/grok-4.7` | `xai`  
   
 ## Use with OpenCode
 

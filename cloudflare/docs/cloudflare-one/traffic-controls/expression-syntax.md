@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/expression-syntax/
 title: Gateway policy expressions \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:35.445938+00:00
+fetched_at: 2026-12-10T16:34:59.614734+00:00
 ---
 
 # Gateway policy expressions · Cloudflare One docs
@@ -18,9 +18,9 @@ fetched_at: 2026-12-09T14:29:35.445938+00:00
 
 # Gateway policy expressions
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewExpression syntax Operators Logical operatorsArray handlingList handlingSelector namesExample expressions Block a domain in a DNS policy Block multiple content categories in an HTTP policy Allow traffic from a specific user group Block traffic to a destination IP range in a Network policy Combine identity and traffic conditions Target devices by operating systemGateway versus Ruleset EngineRelated resources
+OverviewExpression syntax Operators Logical operatorsArray handlingList handlingProfile referencesSelector namesExample expressions Block a domain in a DNS policy Block multiple content categories in an HTTP policy Allow traffic from a specific user group Block traffic to a destination IP range in a Network policy Combine identity and traffic conditions Target devices by operating systemGateway versus Ruleset EngineRelated resources
 
 Gateway policies use a wirefilter-based expression language to match traffic against selectors (criteria). This syntax is similar to, but distinct from, the [Rules language](https://developers.cloudflare.com/ruleset-engine/rules-language/) used by WAF, Rules, and other Cloudflare products. Refer to Gateway versus Ruleset Engine for details on the differences.
 
@@ -110,6 +110,17 @@ You can reference [lists](https://developers.cloudflare.com/cloudflare-one/reusa
     any(domains[*] in $<LIST_UUID>)
 
 To find a list's UUID, go to **Reusable components** > **Lists** in Zero Trust and select the list. The UUID appears in the browser URL. To find it with the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/), run [`cf zero-trust gateway lists list`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-lists-list) and use the `id` of the list.
+
+## Profile references
+
+Reference a [traffic profile](https://developers.cloudflare.com/cloudflare-one/traffic-controls/traffic-profiles/) with `expand("<PROFILE_ID>")`:
+    
+    
+    expand("<PROFILE_ID>") and net.dst.port == 443
+
+Use the reference in the profile's section: `traffic`, `identity`, or `device_posture`. The referenced profile remains linked to the policy. Updating the profile updates its conditions in every referencing policy.
+
+Profiles contain selector conditions from one section. They do not contain actions, action settings, or schedules, and cannot reference other profiles.
 
 ## Selector names
 
@@ -201,7 +212,7 @@ Do not reference the [Ruleset Engine fields reference](https://developers.cloudf
 
 
 
-[PreviousProxy](https://developers.cloudflare.com/cloudflare-one/traffic-controls/proxy/)[NextGranular permissions for Gateway](https://developers.cloudflare.com/cloudflare-one/traffic-controls/granular-permissions/)
+[PreviousTraffic profiles](https://developers.cloudflare.com/cloudflare-one/traffic-controls/traffic-profiles/)[NextGranular permissions for Gateway](https://developers.cloudflare.com/cloudflare-one/traffic-controls/granular-permissions/)
 
 Was this helpful?
 

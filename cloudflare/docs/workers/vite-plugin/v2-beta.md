@@ -1,50 +1,43 @@
 ---
 url: https://developers.cloudflare.com/workers/vite-plugin/v2-beta/
-title: v2 beta \u00b7 Cloudflare Workers docs
+title: Migrate from v1 to v2 \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:45.410741+00:00
+fetched_at: 2026-12-10T16:35:01.694187+00:00
 ---
 
-# v2 beta · Cloudflare Workers docs
+# Migrate from v1 to v2 · Cloudflare Workers docs
 
 > Source: https://developers.cloudflare.com/workers/vite-plugin/v2-beta/
 
   1. [Home](https://developers.cloudflare.com/)
   2. /[Workers](https://developers.cloudflare.com/workers/)
   3. /[Vite plugin](https://developers.cloudflare.com/workers/vite-plugin/)
-  4. /v2 beta
+  4. /Migrate from v1 to v2
 
 
 
-# v2 beta
+# Migrate from v1 to v2
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewDifferences from v1ConfigurationBuild and deploymentVite environmentGenerated typesLocal secrets and environment variablesLocal testing endpoints
 
-Vite plugin v2 is in beta
-
-v2 may change before general availability. The other Vite plugin pages describe v1, the current stable version.
-
 Vite plugin v2 uses [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/) for configuration and integrates with the [cf CLI](https://developers.cloudflare.com/cf/) for deployment.
 
-See [Deploy your first Worker](https://developers.cloudflare.com/cf/get-started/first-worker/) to quickly scaffold a new project using the beta.
+To scaffold a new project, refer to [Deploy your first Worker](https://developers.cloudflare.com/cf/get-started/first-worker/).
 
-Alternatively, to try the beta in an existing project, install the Vite plugin and `cf` as development dependencies.
+For an existing project, install the Vite plugin and `cf` as development dependencies.
 
-npmyarnpnpmbun
+npmyarnpnpm
     
     
-    npm i -D @cloudflare/vite-plugin@beta cf
+    npm i -D @cloudflare/vite-plugin@2 cf
     
     
-    yarn add -D @cloudflare/vite-plugin@beta cf
+    yarn add -D @cloudflare/vite-plugin@2 cf
     
     
-    pnpm add -D @cloudflare/vite-plugin@beta cf
-    
-    
-    bun add -d @cloudflare/vite-plugin@beta cf
+    pnpm add -D @cloudflare/vite-plugin@2 cf
 
 For an existing Worker with a separate frontend directory, refer to [Add a Vite frontend to an existing Worker](https://developers.cloudflare.com/workers/vite-plugin/existing-worker/).
 
@@ -52,7 +45,7 @@ For an existing Worker with a separate frontend directory, refer to [Add a Vite 
 
 The following table summarizes the main differences:
 
-| v1 | v2 beta  
+| v1 | v2  
 ---|---|---  
 Worker configuration | Loads `wrangler.jsonc`, `wrangler.json`, or `wrangler.toml` | Loads `cloudflare.config.ts`  
 Deployment | Deploys with `wrangler deploy` | Deploys with `cf deploy`  

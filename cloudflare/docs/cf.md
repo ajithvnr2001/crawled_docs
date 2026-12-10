@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cf/
 title: Cloudflare CLI \u00b7 Cloudflare CLI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:17.657328+00:00
+fetched_at: 2026-12-10T16:35:03.266467+00:00
 ---
 
 # Cloudflare CLI · Cloudflare CLI docs
@@ -16,15 +16,11 @@ fetched_at: 2026-12-09T14:29:17.657328+00:00
 
 # Cloudflare CLI
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewChoose your pathWhat cf providescf and Wrangler
 
 The Cloudflare CLI, `cf`, is one command-line interface for the public Cloudflare API and for Workers projects. Use it to manage zones, DNS, storage, and security settings, and to create, develop, and deploy Workers. Coding agents run the same commands you do.
-
-Release candidate
-
-`cf` 1.0 is in release candidate. The configuration format, Build Output, and the commands that develop and deploy projects are stable. A small number of less commonly used API commands can still change before 1.0.
 
 Install `cf` globally:
 

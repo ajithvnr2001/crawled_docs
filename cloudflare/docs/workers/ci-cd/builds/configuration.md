@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/ci-cd/builds/configuration/
 title: Configuration \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:44.531081+00:00
+fetched_at: 2026-12-10T16:35:02.306744+00:00
 ---
 
 # Configuration · Cloudflare Workers docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-01T18:53:44.531081+00:00
 
 # Configuration
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow Workers Builds worksSources of truth View build settings with cfBuild settings Overview Configure the Node.js heap Deploy command Preview command Automatic configuration for new projects API tokenFramework supportEnvironment variables Build variables and secrets Worker runtime variables and secrets Default variables
 
@@ -131,7 +131,7 @@ Example Command | Description
 ---|---  
 `yarn exec wrangler preview` | You can customize the package manager used to run Wrangler.  
 `npx wrangler preview --env staging` | If you have a [Wrangler environment](https://developers.cloudflare.com/workers/ci-cd/builds/advanced-setups/#wrangler-environments) Worker, you should set your Preview command with the environment flag. For more details, see [Advanced Setups](https://developers.cloudflare.com/workers/ci-cd/builds/advanced-setups/#wrangler-environments).  
-`npx cf previews deploy` | Deploy a Preview for a project that uses [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/). Use `cf` 1.0.0-beta.18 or later. Earlier versions do not report Preview URLs to Workers Builds, so [pull request comments](https://developers.cloudflare.com/workers/ci-cd/builds/troubleshoot/#pull-request-comment-shows-no-preview-url) show **No Preview URL**.  
+`npx cf previews deploy` | Deploy a Preview for a project that uses [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/). Use `cf` 1.0 or later. If a pull request comment shows **No Preview URL** , refer to [Troubleshooting](https://developers.cloudflare.com/workers/ci-cd/builds/troubleshoot/#pull-request-comment-shows-no-preview-url).  
   
 To configure what variables, secrets, and bindings your Preview uses, refer to [Preview settings](https://developers.cloudflare.com/workers/previews/configuration/).
 

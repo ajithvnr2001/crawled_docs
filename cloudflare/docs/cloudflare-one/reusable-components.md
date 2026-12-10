@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/reusable-components/
 title: Reusable components \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:09:46.235728+00:00
+fetched_at: 2026-12-10T16:35:00.467438+00:00
 ---
 
 # Reusable components · Cloudflare One docs
@@ -11,13 +11,16 @@ fetched_at: 2026-10-08T07:09:46.235728+00:00
 
   1. [Home](https://developers.cloudflare.com/)
   2. /[Cloudflare One](https://developers.cloudflare.com/cloudflare-one/)
-  3. /Reusable Components
+  3. /[Cloudflare One](https://developers.cloudflare.com/cloudflare-one/)
+  4. /Reusable components
 
 
 
 # Reusable components
 
-Last updated Sep 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/reusable-components/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+
+[Traffic profiles](https://developers.cloudflare.com/cloudflare-one/traffic-controls/traffic-profiles/) provide reusable groups of Gateway selector conditions. Manage them under **Traffic controls** > **Traffic profiles**.
 
   * [Lists](https://developers.cloudflare.com/cloudflare-one/reusable-components/lists/)
   * [Tags](https://developers.cloudflare.com/cloudflare-one/reusable-components/tags/)
