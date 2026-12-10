@@ -2,7 +2,7 @@
 url: https://www.canva.dev/docs/apps/intents/url-expander/implementation-guide/
 title: URL Expander intent implementation guide - Apps inside Canva - Canva Developers SDK Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-11-12T17:47:20.751565+00:00
+fetched_at: 2026-12-10T00:25:01.526563+00:00
 ---
 
 # URL Expander intent implementation guide - Apps inside Canva - Canva Developers SDK Documentation
@@ -101,17 +101,17 @@ Prebuilt UI
 
 # URL Expander intent implementation guide
 
-Import content from external URLs into Canva AI.
+Import content from external URLs into Cora.
 
 Copy page
 
-This guide helps you implement the [URL Expander intent](https://www.canva.dev/docs/apps/intents/url-expander/) to enable users to paste URLs from your platform and have the content automatically imported into Canva when using Canva AI.
+This guide helps you implement the [URL Expander intent](https://www.canva.dev/docs/apps/intents/url-expander/) to enable users to paste URLs from your platform and have the content automatically imported into Canva when using Cora.
 
 The URL Expander intent is provided as a preview. Preview intents are unstable and may change without warning. You can't release public apps using a preview intent until it's stable.
 
 ## How URL Expander works
 
-When a user pastes a URL into Canva AI, the URL Expander flow allows your app to:
+When a user pastes a URL into Cora, the URL Expander flow allows your app to:
 
   1. **Recognize supported URLs** : Identify URLs from your platform or service based on registered patterns.
   2. **Fetch content metadata** : Retrieve information about what the URL points to and display it as a preview.
@@ -526,7 +526,7 @@ Currently, when the user doesn't have a valid auth token, you must invoke and wa
 
 ## Testing the URL Expander intent
 
-Testing the URL Expander intent works differently from other intents because users never discover and install your app from an explicit App Panel. Instead, the URL Expander activates when users paste URLs directly into Canva AI.
+Testing the URL Expander intent works differently from other intents because users never discover and install your app from an explicit App Panel. Instead, the URL Expander activates when users paste URLs directly into Cora.
 
 To test your draft app:
 
@@ -535,7 +535,7 @@ To test your draft app:
   3. Under **Choose an intent to preview** , select **URL Expander**. Under **Preview app in** , select **Editor** , which is currently the only available surface.
   4. Click **Preview** to open your app in a test environment.
   5. To trigger your URL Expander: 
-     1. Click the search box and ensure Canva AI is selected.
+     1. Click the search box and ensure Cora is selected.
      2. Paste a URL from your service that your app should recognize.
      3. Your app's `expandUrl` and `getContent` methods will be called automatically.
      4. If successful, the content will be imported into the design.

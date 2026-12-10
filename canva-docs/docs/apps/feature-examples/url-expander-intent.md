@@ -2,7 +2,7 @@
 url: https://www.canva.dev/docs/apps/feature-examples/url-expander-intent/
 title: URL expander intent - Canva Developers SDK Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-11-17T18:48:10.628281+00:00
+fetched_at: 2026-12-10T00:25:02.484520+00:00
 ---
 
 # URL expander intent - Canva Developers SDK Documentation
@@ -69,7 +69,7 @@ Testing
 
 # URL expander intent
 
-URL expander integration for Canva AI to expand URLs to Canva supported assets.
+URL expander integration for Cora to expand URLs to Canva supported assets.
 
 Copy page
 

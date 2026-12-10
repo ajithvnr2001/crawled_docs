@@ -2,7 +2,7 @@
 url: https://www.canva.dev/docs/mcp/
 title: About Canva MCP - Canva for AI assistants - Canva Developers SDK Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-10-27T15:36:05.977247+00:00
+fetched_at: 2026-12-10T00:25:17.307897+00:00
 ---
 
 # About Canva MCP - Canva for AI assistants - Canva Developers SDK Documentation
@@ -21,9 +21,9 @@ Workflows
 
 [Design edit handoff](https://www.canva.dev/docs/apps/mcp/workflows/design-edit/)
 
-Add your tool to Canva AI
+Add your tool to Cora
 
-[Connectors in Canva AI](https://www.canva.dev/docs/apps/mcp/canva-ai/)
+[Connectors in Cora](https://www.canva.dev/docs/apps/mcp/cora/)
 
 Policies
 

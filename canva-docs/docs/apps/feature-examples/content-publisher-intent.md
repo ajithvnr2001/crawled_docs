@@ -2,7 +2,7 @@
 url: https://www.canva.dev/docs/apps/feature-examples/content-publisher-intent/
 title: Content publisher intent - Canva Developers SDK Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T23:21:56.124067+00:00
+fetched_at: 2026-12-10T00:25:01.993939+00:00
 ---
 
 # Content publisher intent - Canva Developers SDK Documentation
@@ -462,6 +462,8 @@ Copy
     
       OutputType,
     
+      Preview,
+    
       PreviewMedia,
     
       RenderPreviewUiInvocationContext,
@@ -497,8 +499,6 @@ Copy
       ImageCard,
     
     } from "@canva/app-ui-kit";
-    
-    import type { Preview } from "@canva/intents/content";
     
     import { isImagePreviewReady, type PublishSettings } from "./types";
     

@@ -2,7 +2,7 @@
 url: https://www.canva.dev/docs/apps/feature-examples/implement-multiple-intents/
 title: Multiple intents - Canva Developers SDK Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-11-17T18:48:13.082262+00:00
+fetched_at: 2026-12-10T00:25:01.699285+00:00
 ---
 
 # Multiple intents - Canva Developers SDK Documentation
@@ -229,9 +229,7 @@ Copy
     
     import "@canva/app-ui-kit/styles.css";
     
-    import { AppUiProvider, Box, Button } from "@canva/app-ui-kit";
-    
-    import { Rows, Text } from "@canva/app-ui-kit";
+    import { AppUiProvider, Box, Button, Rows, Text } from "@canva/app-ui-kit";
     
     import * as styles from "styles/components.css";
     
@@ -513,11 +511,9 @@ Copy
     
     import type { DesignEditorIntent } from "@canva/intents/design";
     
-    import { AppUiProvider } from "@canva/app-ui-kit";
+    import { AppUiProvider, Button, Rows, Text } from "@canva/app-ui-kit";
     
     import { createRoot } from "react-dom/client";
-    
-    import { Button, Rows, Text } from "@canva/app-ui-kit";
     
     import { requestOpenExternalUrl } from "@canva/platform";
     

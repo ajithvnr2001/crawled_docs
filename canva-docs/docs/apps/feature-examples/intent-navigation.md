@@ -2,7 +2,7 @@
 url: https://www.canva.dev/docs/apps/feature-examples/intent-navigation/
 title: Intent navigation - Canva Developers SDK Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-10-21T13:55:53.244862+00:00
+fetched_at: 2026-12-10T00:25:01.316475+00:00
 ---
 
 # Intent navigation - Canva Developers SDK Documentation
@@ -243,9 +243,7 @@ Copy
     
     import "@canva/app-ui-kit/styles.css";
     
-    import { AppUiProvider, Box } from "@canva/app-ui-kit";
-    
-    import { Rows, Text } from "@canva/app-ui-kit";
+    import { AppUiProvider, Box, Rows, Text } from "@canva/app-ui-kit";
     
     import * as styles from "styles/components.css";
     
@@ -641,11 +639,9 @@ Copy
     
     import type { DesignEditorIntent } from "@canva/intents/design";
     
-    import { AppUiProvider } from "@canva/app-ui-kit";
+    import { AppUiProvider, Button, Rows, Text } from "@canva/app-ui-kit";
     
     import { createRoot } from "react-dom/client";
-    
-    import { Button, Rows, Text } from "@canva/app-ui-kit";
     
     import { publish, bulkCreate } from "@canva/design";
     

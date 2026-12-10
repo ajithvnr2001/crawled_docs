@@ -2,7 +2,7 @@
 url: https://www.canva.dev/docs/apps/intents/url-expander/
 title: URL Expander intent - Apps inside Canva - Canva Developers SDK Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-10-21T13:56:03.698528+00:00
+fetched_at: 2026-12-10T00:25:02.064832+00:00
 ---
 
 # URL Expander intent - Apps inside Canva - Canva Developers SDK Documentation
@@ -101,13 +101,13 @@ Prebuilt UI
 
 # URL Expander intent
 
-Automatically import content from external URLs into Canva AI.
+Automatically import content from external URLs into Cora.
 
 Copy page
 
-URL Expander is a type of [intent](https://www.canva.dev/docs/apps/intents/) that enables users to seamlessly import content from external URLs directly into Canva when using Canva AI.
+URL Expander is a type of [intent](https://www.canva.dev/docs/apps/intents/) that enables users to seamlessly import content from external URLs directly into Canva when using Cora.
 
-When users paste URLs into Canva AI, your app can recognize supported URLs, fetch the associated content, and add it as context. This creates a frictionless experience where users can simply paste a link and immediately work with the content in their design.
+When users paste URLs into Cora, your app can recognize supported URLs, fetch the associated content, and add it as context. This creates a frictionless experience where users can simply paste a link and immediately work with the content in their design.
 
 Implementing this intent requires you to integrate Canva with your platform's content APIs to retrieve and deliver assets referenced by URLs.
 
