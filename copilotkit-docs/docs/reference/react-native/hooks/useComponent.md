@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/react-native/hooks/useComponent/
 title: useComponent
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T16:20:13.036749+00:00
+fetched_at: 2026-12-11T19:17:40.410932+00:00
 ---
 
 # useComponent

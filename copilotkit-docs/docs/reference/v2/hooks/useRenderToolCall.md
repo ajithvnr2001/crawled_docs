@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/v2/hooks/useRenderToolCall/
 title: useRenderToolCall
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T17:57:38.429876+00:00
+fetched_at: 2026-12-11T19:17:42.129655+00:00
 ---
 
 # useRenderToolCall

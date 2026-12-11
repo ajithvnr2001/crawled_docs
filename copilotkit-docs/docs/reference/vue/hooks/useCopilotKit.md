@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/vue/hooks/useCopilotKit/
 title: useCopilotKit
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T17:57:36.588553+00:00
+fetched_at: 2026-12-11T19:17:35.856144+00:00
 ---
 
 # useCopilotKit

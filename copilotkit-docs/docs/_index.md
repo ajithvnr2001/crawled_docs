@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/
 title: CopilotKit: bring your agent into any app
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T17:57:35.675269+00:00
+fetched_at: 2026-12-11T19:17:34.587057+00:00
 ---
 
 # CopilotKit: bring your agent into any app

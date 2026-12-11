@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/imessage/
 title: Bring your AI agent to iMessage (early access) | CopilotKit
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T17:57:35.338500+00:00
+fetched_at: 2026-12-11T19:17:34.864585+00:00
 ---
 
 # Bring your AI agent to iMessage (early access) | CopilotKit

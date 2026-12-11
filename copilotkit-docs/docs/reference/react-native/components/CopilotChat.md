@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/react-native/components/CopilotChat/
 title: CopilotChat
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T16:20:14.206830+00:00
+fetched_at: 2026-12-11T19:17:42.057220+00:00
 ---
 
 # CopilotChat

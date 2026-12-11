@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/vue/hooks/useCopilotChatConfiguration/
 title: useCopilotChatConfiguration
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T17:57:36.804942+00:00
+fetched_at: 2026-12-11T19:17:36.103571+00:00
 ---
 
 # useCopilotChatConfiguration

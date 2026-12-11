@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/vue/hooks/useCapabilities/
 title: useCapabilities
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T17:57:37.200485+00:00
+fetched_at: 2026-12-11T19:17:36.146204+00:00
 ---
 
 # useCapabilities

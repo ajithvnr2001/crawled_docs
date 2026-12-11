@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/v2/hooks/useSuggestions/
 title: useSuggestions
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T17:57:38.295004+00:00
+fetched_at: 2026-12-11T19:17:41.908492+00:00
 ---
 
 # useSuggestions

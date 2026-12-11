@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/sms/
 title: Bring your AI agent to SMS (early access) | CopilotKit
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T17:57:35.293168+00:00
+fetched_at: 2026-12-11T19:17:35.193786+00:00
 ---
 
 # Bring your AI agent to SMS (early access) | CopilotKit

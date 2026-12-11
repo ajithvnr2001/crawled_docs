@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/whatsapp/
 title: Bring your AI agent to WhatsApp | CopilotKit
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T17:57:35.169277+00:00
+fetched_at: 2026-12-11T19:17:34.972631+00:00
 ---
 
 # Bring your AI agent to WhatsApp | CopilotKit

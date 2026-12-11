@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/rcs/
 title: Bring your AI agent to RCS (early access) | CopilotKit
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T17:57:35.120659+00:00
+fetched_at: 2026-12-11T19:17:34.897768+00:00
 ---
 
 # Bring your AI agent to RCS (early access) | CopilotKit

@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/vue/components/CopilotKitProvider/
 title: CopilotKitProvider
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T17:57:37.478462+00:00
+fetched_at: 2026-12-11T19:17:36.853782+00:00
 ---
 
 # CopilotKitProvider

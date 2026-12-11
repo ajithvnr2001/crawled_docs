@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/v1/classes/llm-adapters/LangChainAdapter/
 title: LangChainAdapter
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T17:57:41.756852+00:00
+fetched_at: 2026-12-11T19:17:39.125605+00:00
 ---
 
 # LangChainAdapter

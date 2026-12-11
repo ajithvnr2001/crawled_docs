@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/react-native/hooks/useCapabilities/
 title: useCapabilities
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T16:20:12.661401+00:00
+fetched_at: 2026-12-11T19:17:41.126727+00:00
 ---
 
 # useCapabilities

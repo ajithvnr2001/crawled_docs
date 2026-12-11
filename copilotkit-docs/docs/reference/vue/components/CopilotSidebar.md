@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/vue/components/CopilotSidebar/
 title: CopilotSidebar
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T17:57:37.270934+00:00
+fetched_at: 2026-12-11T19:17:36.815063+00:00
 ---
 
 # CopilotSidebar

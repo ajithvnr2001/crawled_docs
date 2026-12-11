@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/vue/components/GenerativeUISurface/
 title: GenerativeUISurface
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T17:57:36.949135+00:00
+fetched_at: 2026-12-11T19:17:36.424115+00:00
 ---
 
 # GenerativeUISurface

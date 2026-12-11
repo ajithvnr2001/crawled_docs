@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/v1/classes/llm-adapters/GoogleGenerativeAIAdapter/
 title: GoogleGenerativeAIAdapter
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T17:57:41.960102+00:00
+fetched_at: 2026-12-11T19:17:39.474684+00:00
 ---
 
 # GoogleGenerativeAIAdapter
