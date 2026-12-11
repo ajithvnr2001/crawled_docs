@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workflows/build/workers-api/
 title: Workers API \u00b7 Cloudflare Workflows docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:44.405048+00:00
+fetched_at: 2026-12-11T17:50:13.972470+00:00
 ---
 
 # Workers API · Cloudflare Workflows docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-09T14:29:44.405048+00:00
 
 # Workers API
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWorkflowEntrypoint runWorkflowEventWorkflowStep stepWorkflowStepConfigRollback optionsWorkflowStepContextWorkflow step limitsWorkflow concurrency limitsDefault instance retentionWorkflow jurisdictionDeclare Workflows in exports Call a Workflow through ctx.exportsNonRetryableErrorCall Workflows from Workers Bind from Pages Cross-script callsWorkflow create createBatch deleteBatch getWorkflowInstanceCreateOptionsWorkflowInstance id status pause resume restart terminate delete sendEvent subscribe InstanceStatus
 
@@ -371,7 +371,7 @@ cloudflare.config.tsts
       	name: "my-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-09",
+      	compatibilityDate: "2026-12-11",
       	exports: {
       		MyWorkflow: exports.workflow({
       			name: "my-workflow",
@@ -432,7 +432,7 @@ cloudflare.config.tsts
       	name: "my-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-09",
+      	compatibilityDate: "2026-12-11",
       	exports: {
       		MyWorkflow: exports.workflow({
       			name: "my-workflow",
@@ -490,7 +490,7 @@ cloudflare.config.tsts
       	name: "my-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-09",
+      	compatibilityDate: "2026-12-11",
       	exports: {
       		MyWorkflow: exports.workflow({
       			name: "my-workflow",
@@ -590,7 +590,7 @@ cloudflare.config.tsts
       	name: "billing-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-09",
+      	compatibilityDate: "2026-12-11",
       	exports: {
       		MyWorkflow: exports.workflow({
       			name: "billing-workflow",
@@ -609,7 +609,7 @@ Wrangler
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-12-09",
+    	"compatibility_date": "2026-12-11",
     	"exports": {
     		"MyWorkflow": {
     			"type": "workflow",
@@ -625,7 +625,7 @@ Wrangler
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-12-09"
+    compatibility_date = "2026-12-11"
     
     [exports.MyWorkflow]
     type = "workflow"
@@ -642,7 +642,9 @@ Wrangler
 
 A `workflow` export accepts the same settings as a `workflows` binding: `limits`, `concurrency`, `schedules`, `default_retention`, and `jurisdiction`. When you run `wrangler deploy`, Wrangler creates or updates the Workflow with these settings. Refer to [Workflow exports](https://developers.cloudflare.com/workers/wrangler/configuration/#workflow-exports) for the full list of fields.
 
-You can declare the same Workflow as both a binding and an export. Both declarations must use the same class. They cannot set the same setting to different values.
+Do not add a `workflows` binding for a Workflow you declare in `exports`. The Worker that declares the Workflow calls it through `ctx.exports`.
+
+If your configuration already has a `workflows` binding to that Workflow, Wrangler still accepts it, as long as the binding uses the same class. From Wrangler 4.162.0, the binding cannot set `limits`, `concurrency`, `schedules`, `default_retention`, or `jurisdiction`. Wrangler returns an error that names the setting to move to the export.
 
 A `workflows` binding to a Workflow in another Worker cannot use the same `name` as a Workflow export in this Worker. Workflow names are unique per account.
 
@@ -781,7 +783,7 @@ cloudflare.config.tsts
       	name: "workflows-starter",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-09",
+      	compatibilityDate: "2026-12-11",
       	exports: {
       		// class that extends WorkflowEntrypoint in src/index.ts
       		MyWorkflow: exports.workflow({
@@ -809,7 +811,7 @@ Wrangler
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-12-09",
+    	"compatibility_date": "2026-12-11",
     	"workflows": [
     		{
     			// name of your workflow
@@ -828,7 +830,7 @@ Wrangler
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-12-09"
+    compatibility_date = "2026-12-11"
     
     [[workflows]]
     name = "workflows-starter"
@@ -872,7 +874,7 @@ cloudflare.config.tsts
       	name: "web-api-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-09",
+      	compatibilityDate: "2026-12-11",
       	env: {
       		// binding name env.MY_WORKFLOW
       		MY_WORKFLOW: bindings.workflow({
@@ -896,7 +898,7 @@ Wrangler
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-12-09",
+    	"compatibility_date": "2026-12-11",
     	"workflows": [
     		{
     			// name of your workflow
@@ -918,7 +920,7 @@ Wrangler
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-12-09"
+    compatibility_date = "2026-12-11"
     
     [[workflows]]
     name = "billing-workflow"

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/images/optimization/transformations/sources/
 title: Define source origins \u00b7 Cloudflare Images docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T10:37:16.659574+00:00
+fetched_at: 2026-12-11T17:50:15.971878+00:00
 ---
 
 # Define source origins · Cloudflare Images docs
@@ -22,7 +22,7 @@ Optimization
 
 # Define source origins
 
-Last updated Nov 25, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewConfigure allowed origins Zone WorkerHow the allowlist worksMatch hostnames and subdomainsMatch pathsFollow redirectsAllow any origin Zone Worker
 
@@ -70,18 +70,7 @@ For custom domains routed to a Worker, the Worker's `allowed_origins` list repla
 
 Worker allowlists
 
-When configuring an allowlist for a Worker, explicitly include every hostname used for relative or same-host sources, including its `workers.dev` hostname and connected custom domains.
-
-For example, consider a Worker that serves transformations from both:
-
-  * `image-app.<YOUR_SUBDOMAIN>.workers.dev`
-  * `images.example.com`
-
-
-
-You must add both hostnames to the allowlist to use `/image.png` as a relative source from either hostname in production.
-
-When developing locally, Images always accepts relative sources.
+A Worker's allowlist always accepts sources from the Worker's own zone, including relative sources such as `/image.png`. You only need to list external origins.
 
 ## Match hostnames and subdomains
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/browser-run/features/reuse-sessions/
 title: Reuse sessions \u00b7 Cloudflare Browser Run docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:46.394836+00:00
+fetched_at: 2026-12-11T17:50:15.385761+00:00
 ---
 
 # Reuse sessions · Cloudflare Browser Run docs
@@ -18,9 +18,9 @@ fetched_at: 2026-12-09T14:29:46.394836+00:00
 
 # Reuse sessions
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-Overview1\. Create a Worker project2\. Install Puppeteer3\. Configure your Worker4\. Code5\. Test6\. Deploy
+Overview1\. Create a Worker project2\. Install Puppeteer3\. Configure your Worker4\. Code5\. Test6\. DeployDisconnect or close a sessionTroubleshooting connect() failures Puppeteer and Playwright bindings Direct CDP WebSocket connections
 
 By default, each Browser Sessions request launches a new browser instance. Reusing sessions eliminates cold-start time and improves performance by reconnecting to an existing browser instead of launching a new one.
 
@@ -118,7 +118,7 @@ cloudflare.config.tsts
       	name: "browser-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-09",
+      	compatibilityDate: "2026-12-11",
       	compatibilityFlags: ["nodejs_compat"],
       	env: {
       		MYBROWSER: bindings.browser(),
@@ -135,7 +135,7 @@ Wrangler
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-12-09",
+    	"compatibility_date": "2026-12-11",
     	"compatibility_flags": ["nodejs_compat"],
     	"browser": {
     		"binding": "MYBROWSER",
@@ -148,7 +148,7 @@ Wrangler
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-12-09"
+    compatibility_date = "2026-12-11"
     compatibility_flags = [ "nodejs_compat" ]
     
     [browser]
@@ -203,25 +203,27 @@ If the browser receives no commands for longer than the idle [limit](https://dev
     			launched = true;
     		}
     
-    		const sessionId = browser.sessionId();
-    		const context = await browser.createBrowserContext();
-    
     		try {
-    			const page = await context.newPage();
-    			const response = await page.goto(reqUrl);
-    			const html = await response.text();
+    			const sessionId = browser.sessionId();
+    			const context = await browser.createBrowserContext();
+    			try {
+    				const page = await context.newPage();
+    				const response = await page.goto(reqUrl);
+    				const html = await response.text();
     
-    			return new Response(
-    				`${launched ? "Launched" : "Connected to"} ${sessionId} \n-----\n` +
-    					html,
-    				{
-    					headers: {
-    						"content-type": "text/plain",
+    				return new Response(
+    					`${launched ? "Launched" : "Connected to"} ${sessionId} \n-----\n` +
+    						html,
+    					{
+    						headers: {
+    							"content-type": "text/plain",
+    						},
     					},
-    				},
-    			);
+    				);
+    			} finally {
+    				await context.close();
+    			}
     		} finally {
-    			await context.close();
     			await browser.disconnect();
     		}
     	},
@@ -300,25 +302,27 @@ If the browser receives no commands for longer than the idle [limit](https://dev
     			launched = true;
     		}
     
-    		const sessionId = browser.sessionId();
-    		const context = await browser.createBrowserContext();
-    
     		try {
-    			const page = await context.newPage();
-    			const response = await page.goto(reqUrl);
-    			const html = await response!.text();
+    			const sessionId = browser.sessionId();
+    			const context = await browser.createBrowserContext();
+    			try {
+    				const page = await context.newPage();
+    				const response = await page.goto(reqUrl);
+    				const html = await response!.text();
     
-    			return new Response(
-    				`${launched ? "Launched" : "Connected to"} ${sessionId} \n-----\n` +
-    					html,
-    				{
-    					headers: {
-    						"content-type": "text/plain",
+    				return new Response(
+    					`${launched ? "Launched" : "Connected to"} ${sessionId} \n-----\n` +
+    						html,
+    					{
+    						headers: {
+    							"content-type": "text/plain",
+    						},
     					},
-    				},
-    			);
+    				);
+    			} finally {
+    				await context.close();
+    			}
     		} finally {
-    			await context.close();
     			await browser.disconnect();
     		}
     	},
@@ -350,7 +354,7 @@ If the browser receives no commands for longer than the idle [limit](https://dev
     	},
     };
 
-Do not call `browser.close()` when other clients share the session. This method terminates the browser and disconnects every client. Browser contexts isolate request state, but they do not coordinate browser-wide operations.
+Do not call `browser.close()` when other clients share the session. This method terminates the browser and disconnects every client. Browser contexts isolate request state, but they do not coordinate browser-wide operations. Refer to Disconnect or close a session for the differences between `disconnect()` and `close()`.
 
 Besides `puppeteer.sessions()`, Puppeteer provides other [session management methods](https://developers.cloudflare.com/browser-run/puppeteer/#session-management).
 
@@ -406,6 +410,78 @@ Then open:
     
     
     https://<YOUR_WORKER>.<YOUR_SUBDOMAIN>.workers.dev/?url=https://example.com
+
+## Disconnect or close a session
+
+When reusing sessions in `@cloudflare/puppeteer`, call `await browser.disconnect()` in a `finally` block to release your client's WebSocket without ending the shared session.
+
+The following table compares `browser.disconnect()` and `browser.close()` in Puppeteer:
+
+Method | Client CDP WebSocket | Remote browser session | When to use  
+---|---|---|---  
+`await browser.disconnect()` | Closes only your client's connection | Stays open for reuse | You or another client still need the session.  
+`await browser.close()` | Disconnects all clients when the browser closes | Ends the session | No client needs the session anymore.  
+  
+A session still counts toward your [concurrent browser limit](https://developers.cloudflare.com/browser-run/limits/) and browser time until Browser Run records that it has ended. If no one closes the session, the browser can stay open until the `keep_alive` inactivity timeout expires.
+
+Playwright behavior
+
+In `@cloudflare/playwright`, `await browser.close()` disconnects only your client if you used `connect()`. If you used `launch()`, it ends the session. To explicitly end a session by ID, use the Browser Run binding's [`closeSession(sessionId)`](https://developers.cloudflare.com/browser-run/reference/browser-binding-api/). For an example, refer to [Playwright session reuse](https://developers.cloudflare.com/browser-run/playwright/#session-reuse).
+
+## Troubleshooting `connect()` failures
+
+### Puppeteer and Playwright bindings
+
+When Browser Run rejects the WebSocket upgrade, `puppeteer.connect()` and `playwright.connect()` report the HTTP status and response text in the error message. The error does not expose separate `status` or `headers` properties. Log the session ID and the message:
+    
+    
+    import puppeteer from "@cloudflare/puppeteer";
+    
+    async function connectWithDiagnostics(binding, sessionId) {
+    	try {
+    		return await puppeteer.connect(binding, sessionId);
+    	} catch (error) {
+    		console.error("Failed to connect to browser session", {
+    			sessionId,
+    			message: error instanceof Error ? error.message : String(error),
+    		});
+    		throw error;
+    	}
+    }
+    
+    
+    import puppeteer, { type BrowserWorker } from "@cloudflare/puppeteer";
+    
+    async function connectWithDiagnostics(
+    	binding: BrowserWorker,
+    	sessionId: string,
+    ) {
+    	try {
+    		return await puppeteer.connect(binding, sessionId);
+    	} catch (error) {
+    		console.error("Failed to connect to browser session", {
+    			sessionId,
+    			message: error instanceof Error ? error.message : String(error),
+    		});
+    		throw error;
+    	}
+    }
+
+### Direct CDP WebSocket connections
+
+If your WebSocket client exposes the failed upgrade response, log the session ID, HTTP status, and `cf-ray` and `Retry-After` headers when present. For example, the Node.js `ws` library exposes the response through its [`unexpected-response` event ↗︎](https://github.com/websockets/ws/blob/master/doc/ws.md#event-unexpected-response). The `cf-ray` value helps Cloudflare Support trace the request.
+
+HTTP status | What it means | What to do  
+---|---|---  
+`401` or `403` | Authentication or authorization failed. | Before retrying, check your bearer token, the account ID in the URL, and the token's `Browser Rendering - Edit` permission for that account.  
+`404` | No matching session exists in the account. | Check the session ID and account ID, then look up your active sessions.  
+`410` | The session cannot accept a connection. | Try a different active session.  
+`429` | The service limited the request rate. | Wait for `Retry-After` if present. Otherwise, retry the same session with bounded exponential backoff.  
+`5xx` | A server error prevented the connection. | Retry the same session with bounded exponential backoff.  
+  
+Connecting to an existing session does not acquire a browser. Launch a new browser only if you have no suitable active session. Check the [acquisition limits](https://developers.cloudflare.com/browser-run/limits/#error-429-too-many-requests) before launching.
+
+To inspect why a session closed before you could reconnect, call [`puppeteer.history()`](https://developers.cloudflare.com/browser-run/puppeteer/#list-recent-sessions) or review [Browser close reasons](https://developers.cloudflare.com/browser-run/reference/browser-close-reasons/).
 
 [PreviousCustom fonts](https://developers.cloudflare.com/browser-run/features/custom-fonts/)[NextGuardrails](https://developers.cloudflare.com/browser-run/features/guardrails/)
 

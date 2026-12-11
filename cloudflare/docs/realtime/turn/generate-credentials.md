@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/turn/generate-credentials/
 title: Generate Credentials \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T00:05:06.320303+00:00
+fetched_at: 2026-12-11T17:50:15.230809+00:00
 ---
 
 # Generate Credentials · Cloudflare Realtime docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-03T00:05:06.320303+00:00
 
 # Generate Credentials
 
-Last updated Dec 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow it works Values on this pageCreate a TURN keyCreate credentials Generate credentials in a Worker Check that TURN worksRevoke credentials
 
@@ -169,6 +169,8 @@ Note
 The older `credentials/generate` endpoint returns `iceServers` as a single object instead of an array. It lists one STUN URL and TURN on ports 3478 and 5349 only. If you use it, pass it as `iceServers: [response.iceServers]`. For new integrations, use `credentials/generate-ice-servers`.
 
 The `ttl` value can be adjusted to expire the short lived key in a certain amount of time. This value should be larger than the time you'd expect the users to use the TURN service. For example, if you're using TURN for a video conferencing app, the value should be set to the longest video call you'd expect to happen in the app.
+
+To group usage in TURN analytics, you can also send an optional `customIdentifier` in the request. Use up to 32 ASCII characters and keep personal information and secrets out of the identifier. See [Tag users with custom identifiers](https://developers.cloudflare.com/realtime/turn/replacing-existing/#tag-users-with-custom-identifiers) for an example.
 
 When using short-lived TURN credentials with WebRTC, credentials can be refreshed during a WebRTC session using the `RTCPeerConnection` [`setConfiguration()` ↗︎](https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/setConfiguration) API.
 

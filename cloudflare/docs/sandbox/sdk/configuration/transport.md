@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/sdk/configuration/transport/
 title: Transport modes (Sandbox SDK 0.x) \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:51.978057+00:00
+fetched_at: 2026-12-11T17:50:12.767467+00:00
 ---
 
 # Transport modes (Sandbox SDK 0.x) · Cloudflare Sandboxes docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-08T12:57:51.978057+00:00
 
 # Transport modes
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewOverviewWhen to use RPC transport Subrequest limits How RPC transport helpsConfiguration HTTP transport (default) RPC transportTransport behavior Connection lifecycle Streaming support Error handlingChoosing a transportMigration guide Switch from HTTP to RPC Switch from RPC to HTTP Switch from deprecated WebSocket to RPCRelated resources
 
@@ -51,7 +51,7 @@ Use the RPC transport when your Worker or Durable Object makes many SDK operatio
 Cloudflare Workers have subrequest limits that apply when making requests to external services, including container API calls:
 
   * **Workers Free** : 50 subrequests per request
-  * **Workers Paid** : 1,000 subrequests per request
+  * **Workers Paid** : 10,000 subrequests per request by default, configurable up to 10 million
 
 
 
@@ -118,7 +118,7 @@ cloudflare.config.tsts
       	name: "my-sandbox-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-08",
+      	compatibilityDate: "2026-12-11",
       	env: {
       		SANDBOX_TRANSPORT: bindings.text("rpc"),
       		Sandbox: bindings.durableObject({
@@ -144,7 +144,7 @@ Wrangler
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-12-08",
+    	"compatibility_date": "2026-12-11",
     	"vars": {
     		"SANDBOX_TRANSPORT": "rpc"
     	},
@@ -169,7 +169,7 @@ Wrangler
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-12-08"
+    compatibility_date = "2026-12-11"
     
     [vars]
     SANDBOX_TRANSPORT = "rpc"
@@ -259,7 +259,7 @@ cloudflare.config.tsts
       	name: "my-sandbox-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-08",
+      	compatibilityDate: "2026-12-11",
       	env: {
       		SANDBOX_TRANSPORT: bindings.text("rpc"),
       	},
@@ -320,7 +320,7 @@ cloudflare.config.tsts
       	name: "my-sandbox-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-08",
+      	compatibilityDate: "2026-12-11",
       	env: {
       		// Remove SANDBOX_TRANSPORT or set to "http"
       		SANDBOX_TRANSPORT: bindings.text("http"),
@@ -363,7 +363,7 @@ cloudflare.config.tsts
       	name: "my-sandbox-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-08",
+      	compatibilityDate: "2026-12-11",
       	env: {
       		SANDBOX_TRANSPORT: bindings.text("rpc"),
       	},

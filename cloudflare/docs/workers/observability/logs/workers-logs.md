@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/observability/logs/workers-logs/
 title: Workers Logs \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:46.947697+00:00
+fetched_at: 2026-12-11T17:50:13.696348+00:00
 ---
 
 # Workers Logs · Cloudflare Workers docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-09T14:29:46.947697+00:00
 
 # Workers Logs
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewEnable Workers Logs Enabling with environmentsView logs from the dashboardStream logs using cf observability tailAlert on application events Notify on failures with Issues Alert on warning queries with MonitorsBest Practices Logging structured JSON objectsFeatures Invocation Logs Custom logs Head-based samplingLimitsData locationPricing Examples
 
@@ -195,6 +195,7 @@ Invocation logs can be disabled in wrangler by adding the `invocation_logs = fal
     {
     	"observability": {
     		"logs": {
+    			"enabled": true,
     			"invocation_logs": false
     		}
     	}
@@ -202,6 +203,7 @@ Invocation logs can be disabled in wrangler by adding the `invocation_logs = fal
     
     
     [observability.logs]
+    enabled = true
     invocation_logs = false
 
 Invocation Handler | Invocation Message  

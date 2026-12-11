@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/stream/uploading-videos/upload-via-link/
 title: Upload with a link \u00b7 Cloudflare Stream docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:44.445238+00:00
+fetched_at: 2026-12-11T17:50:14.829681+00:00
 ---
 
 # Upload with a link · Cloudflare Stream docs
@@ -18,11 +18,13 @@ fetched_at: 2026-12-08T12:57:44.445238+00:00
 
 # Upload with a link
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCheck video status
 
 If you have videos stored in a cloud storage bucket (R2, S3, GCS) or hosted by a service that exposes a download link, you can pass its URL. Stream will fetch the file on your behalf.
+
+To make a preview available before standard encoding finishes, set `encodingMode` to `previewFirst`. Refer to [Preview-first encoding](https://developers.cloudflare.com/stream/uploading-videos/#preview-first-encoding).
 
 Note
 
@@ -51,7 +53,7 @@ See the full Stream [REST API and SDK reference](https://developers.cloudflare.c
     
     
     cf stream videos copy \
-    	--url "https://pub-2da57dbfcf5f4369863991d59747d686.r2.dev/acadia.mp4" \
+    	--input "https://pub-2da57dbfcf5f4369863991d59747d686.r2.dev/acadia.mp4" \
     	--meta '{"name":"My First Stream Video"}'
 
 src/index.tsts
@@ -85,7 +87,7 @@ cloudflare.config.tsts
       worker: {
       	name: "my-worker",
       	// Set this to today's date
-      	compatibilityDate: "2026-12-08",
+      	compatibilityDate: "2026-12-11",
       	entrypoint,
       	env: {
       		STREAM: bindings.stream(),

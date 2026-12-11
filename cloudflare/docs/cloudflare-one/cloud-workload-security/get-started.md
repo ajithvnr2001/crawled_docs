@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/get-started/
 title: Get started \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:30.734623+00:00
+fetched_at: 2026-12-11T17:50:14.634140+00:00
 ---
 
 # Get started · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-09T14:29:30.734623+00:00
 
 # Get started
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesSet up the proxy locally Create the guardrail policy Create a policy set Create a deployment Create the proxy API token Prepare a certificate authority Configure the proxy Validate and start the proxy Route the CLI through the proxy Verify the guardrail Remove the test bucketNext steps
 
@@ -249,7 +249,7 @@ Start the proxy in that terminal:
          
          cws-proxy --config config.yaml
 
-Keep the terminal open. Wait for `remote_config_loaded` and `action_mapper_loaded` in the logs before sending requests. Do not point this terminal's `HTTP_PROXY` or `HTTPS_PROXY` variables at the local proxy.
+Keep the terminal open. Wait for `proxy_ready` in the logs before sending requests. On versions earlier than 0.3.0, check for `remote_config_loaded` and `action_mapper_loaded` instead. Do not point this terminal's `HTTP_PROXY` or `HTTPS_PROXY` variables at the local proxy.
 
   9. ### Route the CLI through the proxy
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/images/optimization/transformations/url/
 title: Transform via URL \u00b7 Cloudflare Images docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:45.403851+00:00
+fetched_at: 2026-12-11T17:50:15.933686+00:00
 ---
 
 # Transform via URL · Cloudflare Images docs
@@ -22,7 +22,7 @@ Optimization
 
 # Transform via URL
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewConfigure the URL interface for a zone Cloudflare CLI Dashboard REST APIConfigure the URL interface for a Worker Wrangler or Cloudflare CLI Local development REST APIHow Cloudflare processes transformationsNext steps
 
@@ -111,7 +111,7 @@ cloudflare.config.tsts
     worker: {
       name: "image-app",
       // Set this to today's date
-      compatibilityDate: "2026-12-08",
+      compatibilityDate: "2026-12-11",
       images: {
         urlTransformations: {
           enabled: true,
@@ -136,7 +136,7 @@ Wrangler
     [images.url_transformations]
     enabled = true
 
-If your source images are outside the Worker's zone, then set an explicit allowlist with `allowed_origins` in Wrangler or `allowedOrigins` in `cloudflare.config.ts`:
+If your source images are outside the Worker's zone, then set an explicit allowlist with `allowed_origins` in Wrangler or `allowedOrigins` in `cloudflare.config.ts`. Sources from the Worker's own zone are always accepted, so list only external origins:
 
 The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
 
@@ -151,14 +151,11 @@ cloudflare.config.tsts
     worker: {
       name: "image-app",
       // Set this to today's date
-      compatibilityDate: "2026-12-08",
+      compatibilityDate: "2026-12-11",
       images: {
         urlTransformations: {
           enabled: true,
-          allowedOrigins: [
-            "images.example.com",
-            "image-app.<YOUR_SUBDOMAIN>.workers.dev",
-          ],
+          allowedOrigins: ["images.example.com"],
         },
       },
     },
@@ -173,8 +170,7 @@ Wrangler
         "url_transformations": {
           "enabled": true,
           "allowed_origins": [
-            "images.example.com",
-            "image-app.<YOUR_SUBDOMAIN>.workers.dev"
+            "images.example.com"
           ]
         }
       }
@@ -183,10 +179,7 @@ Wrangler
     
     [images.url_transformations]
     enabled = true
-    allowed_origins = [
-      "images.example.com",
-      "image-app.<YOUR_SUBDOMAIN>.workers.dev",
-    ]
+    allowed_origins = ["images.example.com"]
 
 The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/stream/manage-video-library/using-webhooks/
 title: Use webhooks \u00b7 Cloudflare Stream docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T02:58:49.835640+00:00
+fetched_at: 2026-12-11T17:50:14.997302+00:00
 ---
 
 # Use webhooks · Cloudflare Stream docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-04T02:58:49.835640+00:00
 
 # Use webhooks
 
-Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSubscribe to webhook notificationsNotificationsError codesVerify webhook authenticity 1\. Parse the signature 2\. Create the signature source string 3\. Create the expected signature 4\. Compare expected and actual signaturesLimitationsExamples
 
@@ -108,7 +108,7 @@ Example POST request body sent in response to successful encodingjson
     }
 
   * `uid` – The video's unique identifier.
-  * `readytoStream` – Returns `true` when at least one quality level is encoded and ready to be streamed.
+  * `readytoStream` – Returns `true` when at least one quality level is encoded and ready to be streamed. For videos that use [preview-first encoding](https://developers.cloudflare.com/stream/uploading-videos/#preview-first-encoding), this is `true` as soon as the preview is ready.
   * `status` – The processing status. 
     * `state` – Returns `ready` when a video is done processing and all quality levels are encoded.
     * `pctComplete` – The percentage of processing that is complete. When this reaches `100`, all quality levels are available. 

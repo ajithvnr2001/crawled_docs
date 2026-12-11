@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/features/spend-limits/
 title: Spend limits \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:29.851787+00:00
+fetched_at: 2026-12-11T17:50:15.431967+00:00
 ---
 
 # Spend limits · Cloudflare AI Gateway docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-05T10:23:29.851787+00:00
 
 # Spend limits
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow it worksScoping with dimensions Dimension examplesConfigure spend limits Set spend limits by userBehavior when a limit is reachedMonitoring spendLimitations
 
@@ -75,7 +75,7 @@ Per-agent, per-model | `agent_id` metadata: split by value, `model`: split by va
   
 ## Configure spend limits
 
-Spend limits are configured for each gateway through the dashboard or the API. In the dashboard, select your gateway, then go to **Settings** > **Spend limits**. You can define up to 20 rules per gateway.
+Spend limits are configured for each gateway through the dashboard or the API. In the dashboard, select your gateway, then go to **Settings** > **Limits** > **Spend**. You can define up to 20 rules per gateway.
 
 ![Add spend limit rule form](https://developers.cloudflare.com/cdn-cgi/image/onerror=redirect,width=1350,height=1316,format=webp/_astro/spend-limits-add-rule.BnBR5VIn.png)
 
@@ -92,7 +92,7 @@ If your gateway is protected by [Cloudflare Access](https://developers.cloudflar
 To set a per-user budget:
 
   1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **AI** > **AI Gateway** and select your gateway.
-  2. Go to **Settings** > **Spend limits** and add a rule.
+  2. Go to **Settings** > **Limits** > **Spend** and add a rule.
   3. Under **Limit by metadata** , select **Add metadata dimension** and enter `cf.user_id` as the key.
   4. Set the dimension to **Split by value**.
   5. Set the budget amount and time window, then save.

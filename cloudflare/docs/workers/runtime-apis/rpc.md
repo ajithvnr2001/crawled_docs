@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/runtime-apis/rpc/
 title: Remote-procedure call (RPC) \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:27.031541+00:00
+fetched_at: 2026-12-11T17:50:13.264594+00:00
 ---
 
 # Remote-procedure call (RPC) · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-13T08:48:27.031541+00:00
 
 # Remote-procedure call (RPC)
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewExampleAll calls are asynchronousStructured cloneable types, and moreFunctions Return functions from RPC methods Send functions as parameters of RPC methodsClass Instances Promise pipeliningReadableStream, WritableStream, Request and ResponseForwarding RPC stubsVideo TutorialMore DetailsLimitations
 
@@ -37,30 +37,41 @@ The RPC system is designed to feel as similar as possible to calling a JavaScrip
 
 ## Example
 
-For example, if Worker B implements the public method `add(a, b)`:
+The TypeScript example below uses a separate directory for each Worker:
+    
+    
+    rpc-example/
+    ├── worker-a/
+    │   ├── src/index.ts
+    │   └── wrangler.jsonc
+    └── worker-b/
+        ├── src/index.ts
+        └── wrangler.jsonc
+
+Worker B implements the public method `add(a, b)`:
     
     
     {
     	"$schema": "./node_modules/wrangler/config-schema.json",
-    	"name": "worker_b",
-    	"main": "./src/workerB.js",
+    	"name": "worker-b",
+    	"main": "./src/index.ts",
+    	// Set this to today's date
+    	"compatibility_date": "2026-12-11",
     	"upload_source_maps": true
     }
     
     
     "$schema" = "./node_modules/wrangler/config-schema.json"
-    name = "worker_b"
-    main = "./src/workerB.js"
+    name = "worker-b"
+    main = "./src/index.ts"
+    # Set this to today's date
+    compatibility_date = "2026-12-11"
     upload_source_maps = true
     
     
     import { WorkerEntrypoint } from "cloudflare:workers";
     
     export default class extends WorkerEntrypoint {
-    	async fetch() {
-    		return new Response("Hello from Worker B");
-    	}
-    
     	add(a, b) {
     		return a + b;
     	}
@@ -70,22 +81,15 @@ For example, if Worker B implements the public method `add(a, b)`:
     import { WorkerEntrypoint } from "cloudflare:workers";
     
     export default class extends WorkerEntrypoint {
-    	async fetch() {
-    		return new Response("Hello from Worker B");
-    	}
-    
     	add(a: number, b: number) {
     		return a + b;
     	}
     }
     
     
-    from workers import WorkerEntrypoint, Response
+    from workers import WorkerEntrypoint
     
     class Default(WorkerEntrypoint):
-        async def fetch(self, request):
-            return Response("Hello from Worker B")
-    
         def add(self, a: int, b: int) -> int:
             return a + b
 
@@ -94,44 +98,63 @@ Worker A can declare a [binding](https://developers.cloudflare.com/workers/runti
     
     {
     	"$schema": "./node_modules/wrangler/config-schema.json",
-    	"name": "worker_a",
-    	"main": "./src/workerA.js",
+    	"name": "worker-a",
+    	"main": "./src/index.ts",
+    	// Set this to today's date
+    	"compatibility_date": "2026-12-11",
     	"upload_source_maps": true,
     	"services": [
     		{
     			"binding": "WORKER_B",
-    			"service": "worker_b"
+    			"service": "worker-b"
     		}
     	]
     }
     
     
     "$schema" = "./node_modules/wrangler/config-schema.json"
-    name = "worker_a"
-    main = "./src/workerA.js"
+    name = "worker-a"
+    main = "./src/index.ts"
+    # Set this to today's date
+    compatibility_date = "2026-12-11"
     upload_source_maps = true
     
     [[services]]
     binding = "WORKER_B"
-    service = "worker_b"
+    service = "worker-b"
 
-Making it possible for Worker A to call the `add()` method from Worker B:
+For TypeScript, generate Worker A's binding types from both configuration files. Run the following command from the `worker-a` directory:
+
+npmyarnpnpm
+    
+    
+    npx wrangler types -c ./wrangler.jsonc -c ../worker-b/wrangler.jsonc
+    
+    
+    yarn wrangler types -c ./wrangler.jsonc -c ../worker-b/wrangler.jsonc
+    
+    
+    pnpm wrangler types -c ./wrangler.jsonc -c ../worker-b/wrangler.jsonc
+
+Passing both files lets Wrangler resolve Worker B's default export. The generated `Env` interface types `WORKER_B` as a `Service` with the `add()` method. Do not set `entrypoint` to `default`; omitting `entrypoint` selects the default export.
+
+Worker A can then call `add()`:
     
     
     export default {
-    	async fetch(request, env) {
+    	async fetch(_request, env) {
     		const result = await env.WORKER_B.add(1, 2);
-    		return new Response(result);
+    		return new Response(result.toString());
     	},
     };
     
     
     export default {
-    	async fetch(request, env) {
+    	async fetch(_request, env): Promise<Response> {
     		const result = await env.WORKER_B.add(1, 2);
-    		return new Response(result);
+    		return new Response(result.toString());
     	},
-    };
+    } satisfies ExportedHandler<Env>;
     
     
     from workers import WorkerEntrypoint, Response
@@ -140,6 +163,19 @@ Making it possible for Worker A to call the `add()` method from Worker B:
         async def fetch(self, request):
             result = await self.env.WORKER_B.add(1, 2)
             return Response(f"Result: {result}")
+
+To run both TypeScript Workers locally, run the following command from the `rpc-example` directory. The first configuration is the primary Worker and is available at `http://localhost:8787`.
+
+npmyarnpnpm
+    
+    
+    npx wrangler dev -c ./worker-a/wrangler.jsonc -c ./worker-b/wrangler.jsonc
+    
+    
+    yarn wrangler dev -c ./worker-a/wrangler.jsonc -c ./worker-b/wrangler.jsonc
+    
+    
+    pnpm wrangler dev -c ./worker-a/wrangler.jsonc -c ./worker-b/wrangler.jsonc
 
 The client, in this case Worker A, calls Worker B and tells it to execute a specific procedure using specific arguments that the client provides. This is accomplished with standard JavaScript classes.
 
@@ -164,6 +200,7 @@ The RPC system also supports a number of types that are not Structured Cloneable
   * [ReadableStream](https://developers.cloudflare.com/workers/runtime-apis/streams/readablestream/) and [WritableStream](https://developers.cloudflare.com/workers/runtime-apis/streams/writablestream/), with automatic streaming flow control.
   * [Request](https://developers.cloudflare.com/workers/runtime-apis/request/) and [Response](https://developers.cloudflare.com/workers/runtime-apis/response/), for conveniently representing HTTP messages.
   * RPC stubs themselves, even if the stub was received from a third Worker.
+  * [`AbortSignal`](https://developers.cloudflare.com/workers/runtime-apis/web-standards/#abortcontroller-and-abortsignal), with the [`enable_abortsignal_rpc`](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#pass-abortsignal-over-rpc) flag. The receiver's signal aborts when the sender's does. To cancel a call, disposing it is usually better; refer to [Canceling calls](https://developers.cloudflare.com/workers/runtime-apis/rpc/lifecycle/#canceling-calls).
 
 
 

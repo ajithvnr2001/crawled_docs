@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/features/
 title: Features \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:30.361902+00:00
+fetched_at: 2026-12-11T17:50:15.557935+00:00
 ---
 
 # Features · Cloudflare AI Gateway docs
@@ -17,7 +17,7 @@ fetched_at: 2026-12-05T10:23:30.361902+00:00
 
 # Features
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCore Features Performance & Cost Optimization Security & Safety Observability & Analytics Advanced ConfigurationFeature Comparison by Use CaseGetting Started with Features
 
@@ -51,6 +51,7 @@ Control how much each user or group can spend, and which models and providers th
   * Shared budgets for teams or email domains
   * Individual spend caps for each user
   * Hourly, daily, weekly, or monthly budgets
+  * Email or webhook spend alerts as usage approaches or reaches a cap
   * Block or allowlist models by IdP group, user, email domain, or custom metadata
   * Test policies before they affect live traffic
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/runtime-apis/rpc/lifecycle/
 title: Workers RPC \u2014 Lifecycle \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:30.219834+00:00
+fetched_at: 2026-12-11T17:50:12.886008+00:00
 ---
 
 # Workers RPC — Lifecycle · Cloudflare Workers docs
@@ -22,9 +22,9 @@ fetched_at: 2026-12-05T10:23:30.219834+00:00
 
 # Lifecycle
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewLifetimes, Memory and Resource ManagementExplicit Resource Management How to use the using declaration in your WorkerAutomatic disposal and execution contexts End of event handler / execution context Stubs received as parameters in an RPC call Disposing RPC objects disposes stubs that are part of that objectDisposers and RpcTarget classesThe dup() method
+OverviewLifetimes, Memory and Resource ManagementExplicit Resource Management How to use the using declaration in your WorkerAutomatic disposal and execution contexts End of event handler / execution context Stubs received as parameters in an RPC call Disposing RPC objects disposes stubs that are part of that objectCanceling calls Dispose the call Pass an AbortSignalDisposers and RpcTarget classesThe dup() method
 
 ## Lifetimes, Memory and Resource Management
 
@@ -119,7 +119,7 @@ For example, the Worker below does not make use of the `using` declaration, but 
 
 A Worker invoked via RPC also has an execution context. The context begins when an RPC method on a `WorkerEntrypoint` is invoked. If no stubs are passed in the parameters or results of this RPC, the context ends (the event is "done") when the RPC returns. However, if any stubs are passed, then the execution context is implicitly extended until all such stubs are disposed (and all calls made through them have returned). As with HTTP, if the client disconnects, the server's execution context is canceled immediately, regardless of whether stubs still exist. A client that is itself another Worker is considered to have disconnected when its own execution context ends. Again, the context can be extended with [`ctx.waitUntil()`](https://developers.cloudflare.com/workers/runtime-apis/context).
 
-With the [`rpc_dispose_cancels_call`](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#disposing-a-pending-rpc-call-cancels-it) compatibility flag, disposing the promise returned by an RPC call before it settles cancels the call: the promise rejects with an `AbortError`, and the callee releases the stubs it received for that call. A Durable Object's method still runs to completion when its call is canceled.
+With the [`rpc_dispose_cancels_call`](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#disposing-a-pending-rpc-call-cancels-it) compatibility flag, disposing the promise returned by an RPC call before it settles cancels the call: the promise rejects with an `AbortError`, and the callee releases the stubs it received for that call. A Durable Object's method still runs to completion when its call is canceled. Refer to Canceling calls.
 
 ### Stubs received as parameters in an RPC call
 
@@ -137,6 +137,175 @@ This means you should almost always store the result of an RPC into a `using` de
 This way, if the result contains any stubs, they will be disposed of. Even if you don't expect the RPC to return stubs, if it returns any kind of an object, it is a good idea to store it into a `using` declaration. This way, if the RPC is extended in the future to return stubs, your code is ready.
 
 If you decide you want to keep a returned stub beyond the scope of the `using` declaration, you can call `dup()` on the stub before the end of the scope. (Remember to explicitly dispose the duplicate later.)
+
+## Canceling calls
+
+There are two ways to cancel an RPC call: dispose the promise the call returned, or pass the callee an [`AbortSignal`](https://developers.cloudflare.com/workers/runtime-apis/web-standards/#abortcontroller-and-abortsignal) and abort it. Dispose the call unless the callee has to stop its own work.
+
+### Dispose the call
+
+With the [`rpc_dispose_cancels_call`](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#disposing-a-pending-rpc-call-cancels-it) flag, disposing a pending call cancels it. This example gives up on a search after one second:
+    
+    
+    export default {
+    	async fetch(request, env) {
+    		const query = new URL(request.url).searchParams.get("q") ?? "";
+    		const call = env.SEARCH.search(query);
+    		const timer = setTimeout(() => call[Symbol.dispose](), 1000);
+    		try {
+    			return Response.json(await call);
+    		} catch (err) {
+    			if (err instanceof Error && err.name === "AbortError") {
+    				return new Response("Search timed out", { status: 504 });
+    			}
+    			throw err;
+    		} finally {
+    			clearTimeout(timer);
+    		}
+    	},
+    };
+    
+    
+    export default {
+    	async fetch(request: Request, env: Env) {
+    		const query = new URL(request.url).searchParams.get("q") ?? "";
+    		const call = env.SEARCH.search(query);
+    		const timer = setTimeout(() => call[Symbol.dispose](), 1000);
+    		try {
+    			return Response.json(await call);
+    		} catch (err) {
+    			if (err instanceof Error && err.name === "AbortError") {
+    				return new Response("Search timed out", { status: 504 });
+    			}
+    			throw err;
+    		} finally {
+    			clearTimeout(timer);
+    		}
+    	},
+    };
+
+The callee needs no code for this:
+    
+    
+    import { WorkerEntrypoint } from "cloudflare:workers";
+    
+    export class Search extends WorkerEntrypoint {
+    	async search(query) {
+    		const response = await fetch(
+    			`https://search.example.com/?q=${encodeURIComponent(query)}`,
+    		);
+    		return await response.json();
+    	}
+    }
+    
+    
+    import { WorkerEntrypoint } from "cloudflare:workers";
+    
+    export class Search extends WorkerEntrypoint {
+    	async search(query: string) {
+    		const response = await fetch(
+    			`https://search.example.com/?q=${encodeURIComponent(query)}`,
+    		);
+    		return await response.json();
+    	}
+    }
+
+When the call is disposed, the caller's `await` rejects with an `AbortError` right away. The callee's execution context ends, unless it holds other stubs or has pending [`ctx.waitUntil()`](https://developers.cloudflare.com/workers/runtime-apis/context/#waituntil) tasks, and its pending I/O, here the `fetch()`, is canceled, the same as when an HTTP client disconnects.
+
+Use this for nearly all calls to a stateless Worker:
+
+  * The callee needs no changes, so it works for any method, including methods you do not maintain.
+  * It cancels everything the callee is waiting on, not only the operations someone remembered to pass a signal to.
+  * The caller stops waiting immediately, rather than when the callee notices and returns.
+  * It releases the stubs the callee received, so nothing holds the callee's execution context open.
+  * It works with `using` declarations, so a call is also canceled when an exception leaves the scope early.
+
+
+
+### Pass an `AbortSignal`
+
+With the [`enable_abortsignal_rpc`](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#pass-abortsignal-over-rpc) flag, you can pass an `AbortSignal` over RPC. The callee gets a signal of its own, which aborts with the same reason when the caller aborts. Use it when canceling the call does not stop the work:
+
+  * **Durable Objects.** A Durable Object's pending I/O belongs to the object, not to the call, so a canceled call still runs to completion. The object has to check the signal to stop.
+  * **Work that continues after the call returns.** For example, a method that starts a job and returns at once. The callee still receives the abort after it returns.
+
+
+
+This example stops a Durable Object's report when the client that asked for it disconnects:
+    
+    
+    import { DurableObject } from "cloudflare:workers";
+    
+    export class Reports extends DurableObject {
+    	async build(signal) {
+    		const ids = (await this.ctx.storage.get("ids")) ?? [];
+    		const rows = [];
+    		for (const id of ids) {
+    			signal.throwIfAborted();
+    			const response = await fetch(`https://api.example.com/items/${id}`, {
+    				signal,
+    			});
+    			rows.push(await response.json());
+    		}
+    		return rows;
+    	}
+    }
+    
+    export default {
+    	async fetch(request, env) {
+    		const stub = env.REPORTS.getByName("daily");
+    		const controller = new AbortController();
+    		const call = stub.build(controller.signal);
+    		request.signal.addEventListener("abort", () => {
+    			controller.abort(); // Tells the object to stop.
+    			call[Symbol.dispose](); // Stops waiting for the result.
+    		});
+    		return Response.json(await call);
+    	},
+    };
+    
+    
+    import { DurableObject } from "cloudflare:workers";
+    
+    export class Reports extends DurableObject {
+    	async build(signal: AbortSignal) {
+    		const ids = (await this.ctx.storage.get<string[]>("ids")) ?? [];
+    		const rows = [];
+    		for (const id of ids) {
+    			signal.throwIfAborted();
+    			const response = await fetch(`https://api.example.com/items/${id}`, {
+    				signal,
+    			});
+    			rows.push(await response.json());
+    		}
+    		return rows;
+    	}
+    }
+    
+    export default {
+    	async fetch(request: Request, env: Env) {
+    		const stub = env.REPORTS.getByName("daily");
+    		const controller = new AbortController();
+    		const call = stub.build(controller.signal);
+    		request.signal.addEventListener("abort", () => {
+    			controller.abort(); // Tells the object to stop.
+    			call[Symbol.dispose](); // Stops waiting for the result.
+    		});
+    		return Response.json(await call);
+    	},
+    };
+
+`request.signal` aborts when the client disconnects for compatibility dates on or after `2026-11-17`, or with the [`enable_request_signal`](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#enable-requestsignal-for-incoming-requests) flag.
+
+A signal passed over RPC behaves as follows:
+
+  * It can be passed in either direction, nested in other values, as the `signal` of a [`Request`](https://developers.cloudflare.com/workers/runtime-apis/request/), and on to further calls.
+  * The abort reason is copied with the [structured clone algorithm ↗︎](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Structured_clone_algorithm). If the sender's signal is already aborted when it is sent, the reason is sent like any other argument. If the signal aborts later and the reason cannot be cloned, the receiver gets a `DataCloneError` as the reason instead.
+  * Holding the signal does not keep the callee's or the caller's execution context open.
+  * The signal aborts only when the sender aborts it. It does not abort when the sender's execution context ends or disconnects. To cancel the call in that case, dispose it.
+  * A Durable Object receives aborts, and passes them on to signals it forwards, for as long as it is running. A stateless Worker does so only while its execution context lasts, which a [`ctx.waitUntil()`](https://developers.cloudflare.com/workers/runtime-apis/context/#waituntil) task can extend.
+
+
 
 ## Disposers and `RpcTarget` classes
 

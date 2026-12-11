@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/privacy-pass/
 title: Privacy Pass \u00b7 Cloudflare Privacy Pass docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:37.535086+00:00
+fetched_at: 2026-12-11T17:50:13.380601+00:00
 ---
 
 # Privacy Pass · Cloudflare Privacy Pass docs
@@ -16,7 +16,7 @@ fetched_at: 2026-10-08T07:12:37.535086+00:00
 
 # Privacy Pass
 
-Last updated Oct 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/privacy-pass/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWhat is in these docsWhy it mattersUse casesWhy Cloudflare operates Privacy Pass infrastructureRelated products
 
@@ -40,7 +40,7 @@ Privacy Pass, an [IETF standard ↗︎](https://datatracker.ietf.org/doc/html/rf
 
 Verifying users on the Internet usually forces a trade-off between user experience and privacy, coming at the cost of either time spent solving CAPTCHAs or privacy lost to a trackable identifier. Privacy Pass eases that trade-off: a user proves a claim once, and receives tokens that can be redeemed later without revealing their identity or linking their activity.
 
-So far, the main use cases have been providing a privacy-preserving CAPTCHA alternative, such as through [Turnstile](https://developers.cloudflare.com/turnstile/) and verification for Cloudflare's [Privacy Proxy](https://developers.cloudflare.com/privacy-proxy/) and [Cloudflare OHTTP Relay (formerly Privacy Gateway)](https://developers.cloudflare.com/ohttp-relay/) products. However, by adjusting the deployment, Privacy Pass tokens can attest to any other information a service provider wants to prove.
+So far, the main use cases have been providing a privacy-preserving CAPTCHA alternative, such as through [Turnstile](https://developers.cloudflare.com/turnstile/) and verification for Cloudflare's [Privacy Proxy](https://developers.cloudflare.com/privacy-proxy/) and [Cloudflare OHTTP Relay (formerly Privacy Gateway)](https://developers.cloudflare.com/ohttp/relay/) products. However, by adjusting the deployment, Privacy Pass tokens can attest to any other information a service provider wants to prove.
 
 * * *
 
@@ -77,7 +77,7 @@ Every Privacy Pass use case comes down to the same idea: let clients prove somet
 
 A MASQUE-based forward proxy that uses Privacy Pass tokens to authenticate users without revealing their identity.
 
-**[Cloudflare OHTTP Relay](https://developers.cloudflare.com/ohttp-relay/)**
+**[Cloudflare OHTTP Relay](https://developers.cloudflare.com/ohttp/relay/)**
 
 Implements the Oblivious HTTP (OHTTP) standard for request-level privacy, hiding client IP addresses from application backends with Privacy Pass authentication.
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/stream/uploading-videos/direct-creator-uploads/
 title: Direct creator uploads \u00b7 Cloudflare Stream docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:44.564652+00:00
+fetched_at: 2026-12-11T17:50:14.925766+00:00
 ---
 
 # Direct creator uploads · Cloudflare Stream docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-08T12:57:44.564652+00:00
 
 # Direct creator uploads
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBasic POST request Step 1: Generate a unique, one-time upload URL Step 2: Upload the video to the one-time URLDirect creator uploads with tus protocol Step 1: Your backend provisions a one-time upload URL Step 2: Your end user's client uploads directly to StreamUpload-Metadata header syntaxTrack upload progress
 
@@ -56,7 +56,7 @@ To enable direct creator uploads with a `POST` request:
 
 ### Step 1: Generate a unique, one-time upload URL
 
-Generate a unique, one-time upload URL using the [Direct upload API](https://developers.cloudflare.com/api/resources/stream/subresources/direct_upload/methods/create/).
+Generate a unique, one-time upload URL using the [Direct upload API](https://developers.cloudflare.com/api/resources/stream/subresources/direct_upload/methods/create/). To make a preview available before standard encoding finishes, add `"encodingMode": "previewFirst"` to the request body. Refer to [Preview-first encoding](https://developers.cloudflare.com/stream/uploading-videos/#preview-first-encoding).
 
 Generate uploadsh
     
@@ -241,7 +241,7 @@ For more details on using tus and example client code, refer to [Resumable and l
 
 ## Upload-Metadata header syntax
 
-You can apply the [same constraints](https://developers.cloudflare.com/api/resources/stream/subresources/direct_upload/methods/create/) as Direct Creator Upload via basic upload when using tus. To do so, you must pass the `expiry` and `maxDurationSeconds` as part of the `Upload-Metadata` request header as part of the first request (made by the Worker in the example above.) The `Upload-Metadata` values are ignored from subsequent requests that do the actual file upload.
+You can apply the [same constraints](https://developers.cloudflare.com/api/resources/stream/subresources/direct_upload/methods/create/) as Direct Creator Upload via basic upload when using tus. To do so, you must pass the `expiry` and `maxDurationSeconds` as part of the `Upload-Metadata` request header as part of the first request (made by the Worker in the example above.) The `Upload-Metadata` values are ignored from subsequent requests that do the actual file upload. To use [preview-first encoding](https://developers.cloudflare.com/stream/uploading-videos/#preview-first-encoding), also pass `encodingmode` with the base64-encoded value `cHJldmlld0ZpcnN0` (`previewFirst`).
 
 The `Upload-Metadata` header should contain key-value pairs. The keys are text and the values should be encoded in base64. Separate the key and values by a space, _not_ an equal sign. To join multiple key-value pairs, include a comma with no additional spaces.
 

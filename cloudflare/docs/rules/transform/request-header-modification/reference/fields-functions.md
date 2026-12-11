@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/rules/transform/request-header-modification/reference/fields-functions/
 title: Available fields and functions \u00b7 Cloudflare Rules docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-27T10:39:58.878207+00:00
+fetched_at: 2026-12-11T17:50:13.035428+00:00
 ---
 
 # Available fields and functions · Cloudflare Rules docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-27T10:39:58.878207+00:00
 
 # Available fields and functions
 
-Last updated Nov 26, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewDate and signing functions
 
@@ -54,6 +54,7 @@ The available fields when setting an HTTP request header value using an expressi
   * `cf.tls_version`
   * `cf.tls_cipher`
   * `cf.tls_client_hello_length`
+  * [`cf.tls_client_key_exchange_group`](https://developers.cloudflare.com/ruleset-engine/rules-language/fields/reference/cf.tls_client_key_exchange_group/)
   * `cf.tls_client_random`
   * `cf.tls_client_extensions_sha1`
   * `cf.tls_client_extensions_sha1_le`

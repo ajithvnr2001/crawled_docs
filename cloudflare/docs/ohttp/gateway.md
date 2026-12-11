@@ -1,0 +1,94 @@
+---
+url: https://developers.cloudflare.com/ohttp/gateway/
+title: Cloudflare OHTTP Gateway \u00b7 Cloudflare Oblivious HTTP Suite docs
+method: scrapling+scrapegraph
+fetched_at: 2026-12-11T17:50:12.290450+00:00
+---
+
+# Cloudflare OHTTP Gateway · Cloudflare Oblivious HTTP Suite docs
+
+> Source: https://developers.cloudflare.com/ohttp/gateway/
+
+  1. [Home](https://developers.cloudflare.com/)
+  2. /[Cloudflare Oblivious HTTP Suite](https://developers.cloudflare.com/ohttp/)
+  3. /OHTTP Gateway
+
+
+
+# Cloudflare OHTTP Gateway
+
+Last updated Dec 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+
+OverviewAvailabilityPricingResources
+
+Implements an Oblivious HTTP gateway ([RFC 9458 ↗︎](https://www.rfc-editor.org/rfc/rfc9458.html)) to decrypt IP-blinded OHTTP requests and let your app servers handle plain HTTP.
+
+Cloudflare OHTTP Gateway is a managed service deployed on Cloudflare’s global network. It implements the gateway part of the Oblivious HTTP (OHTTP) [IETF standard ↗︎](https://www.rfc-editor.org/rfc/rfc9458.html), and supports both regular and [chunked OHTTP ↗︎](https://datatracker.ietf.org/doc/draft-ietf-ohai-chunked-ohttp/). Refer to [Cloudflare OHTTP Relay](https://developers.cloudflare.com/ohttp/relay/) for our managed OHTTP relay.
+
+* * *
+
+## Availability
+
+OHTTP Gateway is available as an add-on to all paid CDN plans (Pro, Business, and Enterprise).
+
+* * *
+
+## Pricing
+
+OHTTP Gateway is available as a zone-specific add-on to paid CDN plans (Pro, Business, and Enterprise). Customers will be billed on requests. OHTTP Gateway has a free tier of 1MM requests per month.
+
+**Limits**  
+Customer usage should not exceed 1000 RPS per Gateway. Payloads (requests and responses) are restricted to 1 MB for standard OHTTP and 5 MB for chunked OHTTP, with each chunk capped at 16 KB [per the RFC ↗︎](https://datatracker.ietf.org/doc/draft-ietf-ohai-chunked-ohttp/).
+
+Tier | Pricing  
+---|---  
+**Free tier** | 1MM requests per month free  
+**Paid tier** | $5/MM requests  
+  
+Successful origin requests are billed as standard CDN requests.
+
+**Example pricing**
+
+If you are on a Pro CDN plan and receive 1MM requests per month to your OHTTP Gateway, you will pay $0.
+
+If you are on an Enterprise CDN plan and receive 100MM requests per month to your OHTTP Gateway, you will pay
+
+  * $5 x (100MM requests - 1MM requests free) = $495/month, plus any CDN fees for requests to your origin in your contract
+
+
+
+* * *
+
+## Resources
+
+[Get started](https://developers.cloudflare.com/ohttp/gateway/get-started/)
+
+Learn how to set up Cloudflare OHTTP Gateway for your application.
+
+Get started
+
+[Authentication](https://developers.cloudflare.com/ohttp/gateway/reference/authentication/)
+
+Learn about how to protect your OHTTP Gateway from abuse.
+
+Learn more
+
+[Privacy model](https://developers.cloudflare.com/ohttp/gateway/reference/privacy-model/)
+
+Learn about the different parties and data shared in Cloudflare OHTTP Gateway.
+
+Learn more
+
+[Metrics](https://developers.cloudflare.com/ohttp/gateway/reference/metrics/)
+
+Learn about how to monitor OHTTP Gateway metrics.
+
+Learn more
+
+[PreviousOverview](https://developers.cloudflare.com/ohttp/)[NextGet Started](https://developers.cloudflare.com/ohttp/gateway/get-started/)
+
+Was this helpful?
+
+YesNo
+
+[Edit page](https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/ohttp/gateway/index.mdx)[Report issue](https://github.com/cloudflare/cloudflare-docs/issues/new/choose)

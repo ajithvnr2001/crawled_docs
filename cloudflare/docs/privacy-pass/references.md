@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/privacy-pass/references/
 title: References \u00b7 Cloudflare Privacy Pass docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:37.780632+00:00
+fetched_at: 2026-12-11T17:50:13.292077+00:00
 ---
 
 # References · Cloudflare Privacy Pass docs
@@ -17,7 +17,7 @@ fetched_at: 2026-10-08T07:12:37.780632+00:00
 
 # References
 
-Last updated Oct 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/privacy-pass/references/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewLibraries and implementationsRelated Cloudflare productsSpecifications and draftsTools and other resources
 
@@ -39,7 +39,7 @@ OverviewLibraries and implementationsRelated Cloudflare productsSpecifications a
 
   * [Privacy Proxy](https://developers.cloudflare.com/privacy-proxy/)
   * [Privacy Proxy deployment models](https://developers.cloudflare.com/privacy-proxy/concepts/deployment-models/)
-  * [Cloudflare OHTTP Relay (formerly Privacy Gateway)](https://developers.cloudflare.com/ohttp-relay/)
+  * [Cloudflare OHTTP Relay (formerly Privacy Gateway)](https://developers.cloudflare.com/ohttp/relay/)
   * [Turnstile](https://developers.cloudflare.com/turnstile/)
 
 

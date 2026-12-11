@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/stream/uploading-videos/resumable-uploads/
 title: Resumable and large files (tus) \u00b7 Cloudflare Stream docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-31T08:10:23.746993+00:00
+fetched_at: 2026-12-11T17:50:14.787927+00:00
 ---
 
 # Resumable and large files (tus) · Cloudflare Stream docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-31T08:10:23.746993+00:00
 
 # Resumable and large files (tus)
 
-Last updated Oct 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewRequirementsPrerequisitesUpload a video using tus Golang example Node.js exampleSpecify upload options Supported options in Upload-MetadataSet creator propertyGet the video ID when using tus
 
@@ -225,6 +225,9 @@ Setting arbitrary metadata values in the `Upload-Metadata` header sets values in
   * `watermark`
 
     * The watermark profile UID.
+  * `encodingmode`
+
+    * Set to `previewFirst` to make a preview available before standard encoding finishes. Refer to [Preview-first encoding](https://developers.cloudflare.com/stream/uploading-videos/#preview-first-encoding).
 
 
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/1.1.1.1/encryption/oblivious-dns-over-https/
 title: Oblivious DNS over HTTPS \u00b7 Cloudflare 1.1.1.1 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:04:03.644925+00:00
+fetched_at: 2026-12-11T17:50:13.486692+00:00
 ---
 
 # Oblivious DNS over HTTPS · Cloudflare 1.1.1.1 docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:04:03.644925+00:00
 
 # Oblivious DNS over HTTPS
 
-Last updated Oct 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/1.1.1.1/encryption/oblivious-dns-over-https/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow ODoH worksCloudflare and third-party productsRelated resources
 
@@ -60,7 +60,7 @@ To make ODoH queries you can use open source clients such as [dnscrypt-proxy ↗
 ## Related resources
 
   * [HPKE: Standardizing public-key encryption ↗︎](https://blog.cloudflare.com/hybrid-public-key-encryption/) blog post
-  * [Cloudflare OHTTP Relay (formerly Privacy Gateway)](https://developers.cloudflare.com/ohttp-relay/)
+  * [Cloudflare OHTTP Relay (formerly Privacy Gateway)](https://developers.cloudflare.com/ohttp/relay/)
 
 
 

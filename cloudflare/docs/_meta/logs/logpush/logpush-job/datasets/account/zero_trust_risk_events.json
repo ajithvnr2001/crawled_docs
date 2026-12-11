@@ -1,0 +1,7 @@
+{
+  "url": "https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/account/zero_trust_risk_events/",
+  "file": "logs/logpush/logpush-job/datasets/account/zero_trust_risk_events.md",
+  "title": "Zero Trust Risk Events \u00b7 Cloudflare Logs docs",
+  "method": "scrapling+scrapegraph",
+  "fetched_at": "2026-12-11T17:50:12.135689+00:00"
+}

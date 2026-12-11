@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/browser-run/limits/
 title: Limits \u00b7 Cloudflare Browser Run docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T09:57:32.633358+00:00
+fetched_at: 2026-12-11T17:50:15.054522+00:00
 ---
 
 # Limits · Cloudflare Browser Run docs
@@ -17,7 +17,7 @@ fetched_at: 2026-11-28T09:57:32.633358+00:00
 
 # Limits
 
-Last updated Nov 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWorkers Free /crawl endpoint limitsWorkers PaidFAQ How can I manage concurrency and session isolation with Browser Run? Can I increase the browser timeout? Is there a maximum session duration? I upgraded from the Workers Free plan, but I'm still hitting the 10-minute per day limit. What should I do? Why is my browser usage higher than expected?Troubleshooting Error: 429 Too many requests Error: 429 Browser time limit exceeded for today
 
@@ -93,13 +93,13 @@ If you recently upgraded to the [Workers Paid plan](https://developers.cloudflar
 
 ### Why is my browser usage higher than expected?
 
-If you are hitting the daily limit or seeing higher usage than expected, the most common cause is browser sessions that are not being closed properly. When a browser session is not explicitly closed with `browser.close()`, it remains open and continues to consume browser time until it times out (60 seconds by default, or up to 20 minutes if you use the `keep_alive` option).
+If you hit the daily limit, run out of concurrent browser slots, or see higher usage than expected, check for sessions that stay open after your code finishes. Open sessions use browser time and count toward your concurrent browser limit, even after you disconnect.
 
-To minimize usage:
+Choose the session cleanup approach that matches your workflow:
 
-  * Always call `browser.close()` when you are finished with a browser session.
-  * Wrap your browser code in a `try/finally` block to ensure `browser.close()` is called even if an error occurs.
-  * Use [`puppeteer.history()`](https://developers.cloudflare.com/browser-run/puppeteer/#list-recent-sessions) or [`playwright.history()`](https://developers.cloudflare.com/browser-run/playwright/#list-recent-sessions) to review recent sessions and identify any that closed due to `BrowserIdle` instead of `NormalClosure`. Sessions that close due to idle timeout indicate the browser was not closed explicitly.
+  * **One-off sessions:** If you used `launch()`, call `browser.close()` in a `finally` block to end the session even if your code throws. To end a session by ID, call the Browser Run binding's [`closeSession(sessionId)`](https://developers.cloudflare.com/browser-run/reference/browser-binding-api/).
+  * **Reused sessions:** Call `browser.disconnect()` in Puppeteer or `browser.close()` on a browser you obtained with Playwright's `connect()`. Both close only your client connection and [leave the session open for reuse](https://developers.cloudflare.com/browser-run/features/reuse-sessions/#disconnect-or-close-a-session).
+  * **Check for idle closures:** Use [`puppeteer.history()`](https://developers.cloudflare.com/browser-run/puppeteer/#list-recent-sessions) or [`playwright.history()`](https://developers.cloudflare.com/browser-run/playwright/#list-recent-sessions) to find sessions with the `BrowserIdle` close reason. These sessions reached their inactivity timeout.
 
 
 
@@ -113,7 +113,11 @@ Refer to [Browser close reasons](https://developers.cloudflare.com/browser-run/r
 
 ### Error: `429 Too many requests`
 
-When you make too many requests in a short period of time, Browser Run responds with HTTP status code `429 Too many requests` and a `Retry-After` response header. Quick Actions REST endpoints return error code `2001` in the JSON body:
+Browser Run returns HTTP status `429` when you exceed a limit. If an HTTP response includes `Retry-After`, wait for that interval before retrying.
+
+For Browser Sessions, check the error message from `launch()` and call [`puppeteer.limits()`](https://developers.cloudflare.com/browser-run/puppeteer/#active-limits) or [`playwright.limits()`](https://developers.cloudflare.com/browser-run/playwright/#active-limits) to see whether you can acquire a new browser. The SDK error does not expose response headers. If you reach the concurrent browser limit, wait for an open session to end before launching again. If you reach the acquisition rate limit, wait until you can acquire another browser. If you reach the daily browser time limit, wait until the next UTC day.
+
+For Quick Actions, rate-limited REST endpoints return error code `2001` in the JSON body:
     
     
     {
@@ -123,51 +127,27 @@ When you make too many requests in a short period of time, Browser Run responds 
 
 You can view your account's rate limits in the Workers Free and Workers Paid sections.
 
-The following example handles rate limiting by reading the `Retry-After` header and retrying after that delay:
+The following Quick Actions example retries once if the response includes a `Retry-After` delay in seconds:
     
     
-    const response = await fetch(
-    	"https://api.cloudflare.com/client/v4/accounts/<accountId>/browser-run/content",
-    	{
-    		method: "POST",
-    		headers: {
-    			"Content-Type": "application/json",
-    			Authorization: "Bearer <your-token>",
-    		},
-    		body: JSON.stringify({ url: "https://example.com" }),
+    const endpoint =
+    	"https://api.cloudflare.com/client/v4/accounts/<accountId>/browser-run/content";
+    const options = {
+    	method: "POST",
+    	headers: {
+    		"Content-Type": "application/json",
+    		Authorization: "Bearer <your-token>",
     	},
-    );
+    	body: JSON.stringify({ url: "https://example.com" }),
+    };
+    let response = await fetch(endpoint, options);
     
     if (response.status === 429) {
-    	const retryAfter = Number(response.headers.get("Retry-After") ?? "1");
-    	console.log(`Rate limited (code 2001). Waiting ${retryAfter} seconds...`);
-    	await new Promise((resolve) => setTimeout(resolve, retryAfter * 1000));
-    
-    	// Retry the request
-    	const retryResponse = await fetch(/* same request as above */);
-    }
-    
-    
-    import puppeteer from "@cloudflare/puppeteer";
-    
-    try {
-    	const browser = await puppeteer.launch(env.MYBROWSER);
-    
-    	const page = await browser.newPage();
-    	await page.goto("https://example.com");
-    	const content = await page.content();
-    
-    	await browser.close();
-    } catch (error) {
-    	if (error.status === 429) {
-    		const retryAfter = error.headers.get("Retry-After");
-    		console.log(
-    			`Browser instance limit reached. Waiting ${retryAfter} seconds...`,
-    		);
-    		await new Promise((resolve) => setTimeout(resolve, retryAfter * 1000));
-    
-    		// Retry launching browser
-    		const browser = await puppeteer.launch(env.MYBROWSER);
+    	const retryAfter = response.headers.get("Retry-After");
+    	if (retryAfter !== null && /^\d+$/.test(retryAfter)) {
+    		const delayMs = Number(retryAfter) * 1000;
+    		await new Promise((resolve) => setTimeout(resolve, delayMs));
+    		response = await fetch(endpoint, options);
     	}
     }
 
@@ -183,9 +163,9 @@ If you recently upgraded but still encounter the 10-minute per day limit, redepl
 
 ## Footnotes
 
-  1. Browsers close upon task completion or sixty seconds of inactivity (if you do not extend your browser timeout). Therefore, in practice, many workflows do not require a high number of concurrent browsers. ↩ ↩2
+  1. A browser session uses a concurrent slot until Browser Run records that the session has ended. ↩ ↩2
 
-  2. By default, a browser will time out after 60 seconds of inactivity. You can extend this to up to 20 minutes using the [`keep_alive` option](https://developers.cloudflare.com/browser-run/puppeteer/#keep-alive). Call `browser.close()` to release the browser instance immediately. ↩ ↩2
+  2. By default, a browser times out after 60 seconds of inactivity. You can extend this to up to 20 minutes using the [`keep_alive` option](https://developers.cloudflare.com/browser-run/puppeteer/#keep-alive). ↩ ↩2
 
   3. If you exceed the per-second rate limit, you will receive a `429` response. Refer to troubleshooting the `429 Too many requests` error. ↩ ↩2
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/turn/replacing-existing/
 title: Replacing existing TURN servers \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T00:05:07.239969+00:00
+fetched_at: 2026-12-11T17:50:15.512802+00:00
 ---
 
 # Replacing existing TURN servers · Cloudflare Realtime docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-03T00:05:07.239969+00:00
 
 # Replacing existing TURN servers
 
-Last updated Dec 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBenefitsRecommendations Separate environments with TURN keys Tag users with custom identifiers Monitor usage Monitor for credential abuseHow to bill end users for their TURN usage Example queries
 
@@ -47,15 +47,15 @@ There is no limit to how many end-user credentials you can create with a particu
 
 ### Tag users with custom identifiers
 
-Cloudflare Realtime TURN service lets you tag each credential with a custom identifier as you generate a credential like below:
+When you generate a credential, you can set `customIdentifier` to track TURN usage for a user or group. Use an internal ID of up to 32 ASCII characters, such as `user4523958`. Keep the mapping in your own system.
+
+The identifier appears in TURN analytics and may be visible to anyone with the TURN username. Do not include email addresses, government ID numbers, payment card numbers, secrets, or other sensitive information.
     
     
     curl https://rtc.live.cloudflare.com/v1/turn/keys/$TURN_KEY_ID/credentials/generate-ice-servers \
     --header "Authorization: Bearer $TURN_KEY_API_TOKEN" \
     --header "Content-Type: application/json" \
     --data '{"ttl": 864000, "customIdentifier": "user4523958"}'
-
-Use this field to aggregate usage for a specific user or group of users and collect analytics.
 
 ### Monitor usage
 

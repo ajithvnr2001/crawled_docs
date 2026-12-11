@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/features/policies/
 title: Policies \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:26.026828+00:00
+fetched_at: 2026-12-11T17:50:15.670269+00:00
 ---
 
 # Policies · Cloudflare AI Gateway docs
@@ -18,9 +18,9 @@ fetched_at: 2026-12-08T12:58:26.026828+00:00
 
 # Policies
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewHow it worksPolicy components Who Resources Action Conditions IdP groupsHow policies are evaluatedCreate a policyTest policiesSend identity with requests With Cloudflare Access With custom metadataResponses when a policy rejects a requestManage policies with the API Policy object Resource object Action object List policies Create a policy Get a policy Update a policy Delete a policy Get policy usage ErrorsExamples Company budget and team budget Individual caps inside a team budget Higher cap for one user Allow only specific modelsMigrate from spend limitsLimitations
+OverviewHow it worksPolicy components Who Resources Action Conditions IdP groupsHow policies are evaluatedCreate a policySet up spend alertsTest policiesSend identity with requests With Cloudflare Access With custom metadataResponses when a policy rejects a requestManage policies with the API Policy object Resource object Action object List policies Create a policy Get a policy Update a policy Delete a policy Get policy usage ErrorsExamples Company budget and team budget Individual caps inside a team budget Higher cap for one user Allow only specific modelsMigrate from spend limitsLimitations
 
 Policies let you control **who** can use **which models and providers** on a gateway, and **how much they can spend**. AI Gateway evaluates each request against the identity of the caller, then allows it, blocks it with a `403`, or checks it against one or more spend limits.
 
@@ -28,6 +28,7 @@ Use policies to:
 
   * Give a team or an email domain a shared monthly budget.
   * Cap spend for each individual user.
+  * Send email or webhook alerts as spend approaches or reaches a cap.
   * Block an identity provider (IdP) group from using expensive models.
   * Allow only specific models for a group.
 
@@ -198,7 +199,7 @@ If a block policy references an identity field that is missing from the request,
 
   4. Under **Who and what does this policy target?** , select who the policy applies to in **Who** , and the models or providers it covers in **Resources**.
 
-  5. Under **What should happen?** , select an action. For **Allow until capped** , enter an **Amount (USD)** and select a **Time window**.
+  5. Under **What should happen?** , select an action. For **Allow until capped** , enter an **Amount (USD)** , select a **Time window** , and optionally add spend alert thresholds.
 
   6. (Optional) Under **Under what conditions?** , select **Add condition** to add a condition, or write an expression in **Raw CEL**.
 
@@ -218,6 +219,24 @@ To change a policy, select the edit icon next to it, then select **Stage changes
 The following example blocks users in the `contractors` IdP group from all Claude Opus models:
 
 ![Create a policy form that blocks the anthropic/claude-opus-* models when the user groups contain contractors](https://developers.cloudflare.com/cdn-cgi/image/onerror=redirect,width=1792,height=1544,format=webp/_astro/policies-block-policy.WkLTT-De.png)
+
+## Set up spend alerts
+
+Set alert thresholds to track spend as it approaches or reaches a policy's cap. For example, add thresholds at 50% and 80% of a $100 daily cap.
+
+  1. In your gateway's **Policies** tab, create or edit a policy. Choose **Allow until capped** and select an hourly, daily, weekly, or monthly time window.
+  2. In **Alert at (% of limit)** , enter a whole number from 1 to 100 and press **Enter**. You can add up to five distinct thresholds.
+  3. Select **Stage policy** or **Stage changes** , then select **Publish changes**.
+  4. In the same gateway, go to **Settings**. Under **Limits** > **Policy alert notifications** , select **Add notification**.
+  5. Enter a notification name. Add email addresses or select a [configured webhook](https://developers.cloudflare.com/notifications/get-started/configure-webhooks/), then select **Create**.
+
+
+
+The notification covers all policies with alert thresholds on that gateway. To verify delivery, open the notification, select **Test** , and then select **Send test**.
+
+AI Gateway checks recorded spend when a matching request arrives. After spend crosses a threshold, a later matching request must see the updated spend to trigger the alert. If recorded spend jumps from 40% to 85% between checks, AI Gateway sends the 80% alert and skips the 50% alert.
+
+AI Gateway sends each alert at most once per threshold, policy, budget bucket, and time window. When policies share a budget bucket and time window, the policy with the highest cap determines which alerts apply.
 
 ## Test policies
 
@@ -350,12 +369,22 @@ The following action objects are supported:
     
     // Spend cap
     { "type": "limit", "amount": 1000, "period": "monthly", "technique": "named-interval" }
+    
+    // Spend cap with alert thresholds
+    {
+    	"type": "limit",
+    	"amount": 1000,
+    	"period": "monthly",
+    	"technique": "named-interval",
+    	"alerts": [{ "percentage": 50 }, { "percentage": 80 }]
+    }
 
 For a spend cap:
 
   * `amount` is in US dollars and must be greater than zero.
   * `period` is `hourly`, `daily`, `weekly`, or `monthly`. Refer to Action for when each period resets.
   * Set `technique` to `named-interval`.
+  * `alerts` (optional) is an array of up to five threshold objects, each with a unique whole-number `percentage` from `1` to `100`. Only supported when `technique` is `named-interval`. Refer to Set up spend alerts.
 
 
 
@@ -637,7 +666,7 @@ This policy blocks interns from every model except those listed. Interns still n
 
 ## Migrate from spend limits
 
-Policies replace the spend limits configured in **Settings** > **Spend limits**. Both features are enforced while both are configured, so a request must pass your spend limit rules and your policies.
+Policies replace the spend limits configured in **Settings** > **Limits** > **Spend**. Both features are enforced while both are configured, so a request must pass your spend limit rules and your policies.
 
 The following table maps spend limit rules to policies:
 
@@ -655,7 +684,7 @@ To migrate:
   1. Add a policy that covers all traffic you want to allow, such as a spend cap or **Allow without a cap** for **Everyone** on **All models and providers**. After you add the first policy, AI Gateway blocks any request that does not match a policy.
   2. Recreate each spend limit rule as its policy equivalent from the mapping table.
   3. Use Test policies to check that the policies allow and block the requests you expect.
-  4. Delete your spend limit rules in **Settings** > **Spend limits**.
+  4. Delete your spend limit rules in **Settings** > **Limits** > **Spend**.
 
 
 

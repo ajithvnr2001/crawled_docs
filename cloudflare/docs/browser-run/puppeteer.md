@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/browser-run/puppeteer/
 title: Puppeteer \u00b7 Cloudflare Browser Run docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:45.476543+00:00
+fetched_at: 2026-12-11T17:50:15.290560+00:00
 ---
 
 # Puppeteer · Cloudflare Browser Run docs
@@ -17,7 +17,7 @@ fetched_at: 2026-12-09T14:29:45.476543+00:00
 
 # Puppeteer
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewUse Puppeteer in a Worker Keep Alive Set a custom user agentLocal debugging with headful mode (experimental)Element selectionSession management List open sessions List recent sessions Active limitsPuppeteer API
 
@@ -87,16 +87,29 @@ This script [launches ↗︎](https://pptr.dev/api/puppeteer.puppeteernode.launc
 
 ### Keep Alive
 
-If users omit the `browser.close()` statement, it will stay open, ready to be connected to again and [re-used](https://developers.cloudflare.com/browser-run/features/reuse-sessions/) but it will, by default, close automatically after 1 minute of inactivity. Users can optionally extend this idle time up to 20 minutes, by using the `keep_alive` option, set in milliseconds:
+To keep a browser session open so subsequent invocations can [reuse it](https://developers.cloudflare.com/browser-run/features/reuse-sessions/), call `await browser.disconnect()` instead of `await browser.close()`. The `disconnect()` method closes only your Worker's Chrome DevTools Protocol (CDP) connection. The `close()` method ends the browser session for all clients. The session counts toward your [concurrent browser limit](https://developers.cloudflare.com/browser-run/limits/) until Browser Run records that it has ended.
+
+By default, Browser Run closes a session after 1 minute of browser inactivity. You can extend this timeout up to 20 minutes by passing `keep_alive` in milliseconds:
     
     
     const browser = await puppeteer.launch(env.MYBROWSER, { keep_alive: 1200000 });
-
-Using the above, the browser will stay open for up to 20 minutes, even if inactive.
+    try {
+    	console.log(await browser.version());
+    } finally {
+    	await browser.disconnect();
+    }
+    
+    
+    const browser = await puppeteer.launch(env.MYBROWSER, { keep_alive: 1200000 });
+    try {
+    	console.log(await browser.version());
+    } finally {
+    	await browser.disconnect();
+    }
 
 Note
 
-This is an inactivity timeout, not a maximum session duration. Sessions can remain open longer than 20 minutes as long as they stay active. To keep a session open beyond the inactivity timeout, send a command at least once within your configured window (for example, every 20 minutes). Refer to [session duration limits](https://developers.cloudflare.com/browser-run/limits/#is-there-a-maximum-session-duration) for more information.
+This is an inactivity timeout, not a maximum session duration. Sessions can remain open longer than 20 minutes as long as you send another browser command before the timeout expires. Refer to [session duration limits](https://developers.cloudflare.com/browser-run/limits/#is-there-a-maximum-session-duration) for more information.
 
 ### Set a custom user agent
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/containers/guides/snapshots/
 title: Use snapshots \u00b7 Cloudflare Containers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:13.453652+00:00
+fetched_at: 2026-12-11T17:50:12.991004+00:00
 ---
 
 # Use snapshots · Cloudflare Containers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-09T14:29:13.453652+00:00
 
 # Use snapshots
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCreate a container snapshotRestore a container snapshotManage snapshots List snapshots Get a snapshot Delete a snapshotUnderstand retentionRelated resources
 
@@ -149,7 +149,7 @@ Each response returns a page of snapshot objects in `result` and pagination meta
     		{
     			"id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
     			"parent_snapshot_id": null,
-    			"application_id": "f1e2d3c4-b5a6-4987-8765-43210fedcba9",
+    			"application_id": "f1e2d3c4b5a64987876543210fedcba9",
     			"snapshot_type": "rootfs",
     			"dir_id": null,
     			"image_ref": "registry.cloudflare.com/00000000000000000000000000000000/my-app@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/data-localization/faq/
 title: FAQs \u00b7 Cloudflare Data Localization Suite docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:10:41.854044+00:00
+fetched_at: 2026-12-11T17:50:13.411878+00:00
 ---
 
 # FAQs · Cloudflare Data Localization Suite docs
@@ -17,7 +17,7 @@ fetched_at: 2026-10-08T07:10:41.854044+00:00
 
 # FAQs
 
-Last updated Oct 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/data-localization/faq/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAre DLP and DLS the same?Are Cloudflare's services GDPR compliant?How can I use DLS?Does Regional Services work with HTTP/3 / QUIC?Can I apply Regional Services to only part of my traffic?How is traffic from users outside the configured region handled?Which Regional Services option works with Static IPs or BYOIP?What is the difference between managed and custom regions?Are there other options if I prefer not to have Cloudflare handle TLS termination (decryption)?I have configured Customer Metadata Boundary for EU region, I am accessing the Cloudflare Dashboard from Europe, why am I getting an error Data not available due to your account's Customer Metadata Boundary configuration?
 
@@ -73,7 +73,7 @@ Yes, you have these options available:
 
   * [Spectrum TCP/UDP Apps](https://developers.cloudflare.com/spectrum/) (without TLS termination)
   * [Magic Transit](https://developers.cloudflare.com/magic-transit/)
-  * [Cloudflare OHTTP Relay (formerly Privacy Gateway)](https://developers.cloudflare.com/ohttp-relay/)
+  * [Cloudflare OHTTP Relay (formerly Privacy Gateway)](https://developers.cloudflare.com/ohttp/relay/)
 
 
 

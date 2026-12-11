@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/privacy-proxy/
 title: Privacy Proxy \u00b7 Cloudflare Privacy Proxy docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:37.746026+00:00
+fetched_at: 2026-12-11T17:50:13.061003+00:00
 ---
 
 # Privacy Proxy · Cloudflare Privacy Proxy docs
@@ -16,7 +16,7 @@ fetched_at: 2026-10-08T07:12:37.746026+00:00
 
 # Privacy Proxy
 
-Last updated Oct 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/privacy-proxy/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewFeaturesRelated productsAvailability
 
@@ -62,7 +62,7 @@ Use Privacy Pass authentication
 
 ## Related products
 
-[Cloudflare OHTTP Relay](https://developers.cloudflare.com/ohttp-relay/)
+[Cloudflare OHTTP Relay](https://developers.cloudflare.com/ohttp/relay/)
 
 Cloudflare OHTTP Relay (formerly Privacy Gateway) implements the Oblivious HTTP (OHTTP) standard for request-level privacy, hiding client IP addresses from application backends.
 

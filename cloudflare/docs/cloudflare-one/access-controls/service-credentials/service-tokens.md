@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/access-controls/service-credentials/service-tokens/
 title: Service tokens \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:31.242098+00:00
+fetched_at: 2026-12-11T17:50:15.881081+00:00
 ---
 
 # Service tokens · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-09T14:29:31.242098+00:00
 
 # Service tokens
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCreate a service token Client Secret formatTag service tokens Add or edit tags Authorize service tokens by tagConnect your service to Access RequestStrict service token authenticationRotate service token secretsRecover a leaked service tokenRenew service tokensManage inactive service tokensTurn a service token on or offRevoke service tokensSet a token expiration alertReceive leaked service token alerts
 
@@ -557,9 +557,10 @@ Access considers a service token inactive when all of the following are true:
 
   * The token has not successfully authenticated with an Access application during the configured inactivity period.
   * The token is older than the configured inactivity period.
-  * The token is not directly referenced by an Access policy rule.
 
 
+
+Access does not delete a token that is directly referenced by an Access policy rule, but still disables the token if the action is set to disable.
 
 You can set the inactivity period to a whole number from 30 to 365 days. Disabled tokens remain in your account and can be turned on again. Deleted tokens cannot be recovered.
 

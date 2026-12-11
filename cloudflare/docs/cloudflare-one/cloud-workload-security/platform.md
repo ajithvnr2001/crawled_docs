@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/platform/
 title: Platform \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T02:58:55.695711+00:00
+fetched_at: 2026-12-11T17:50:14.733205+00:00
 ---
 
 # Platform · Cloudflare One docs
@@ -18,9 +18,9 @@ fetched_at: 2026-12-04T02:58:55.695711+00:00
 
 # Platform
 
-Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewAvailabilitySupported cloud providers Google CloudLimits Entity quotas Per-entity and relationship limitsProxy deployment options Local machine CI/CD runner Application host or container Shared proxy hostTraffic requirementsConfiguration refreshRequest authenticationLicenses
+OverviewAvailabilitySupported cloud providers Amazon Web Services Google CloudLimits Entity quotas Per-entity and relationship limitsProxy deployment options Local machine CI/CD runner Application host or container Shared proxy hostTraffic requirements Forwarded request headersConfiguration refreshRequest authenticationLicenses
 
 ## Availability
 
@@ -41,6 +41,12 @@ Amazon Web Services (AWS) | `AWS`
 Google Cloud | `GCP`  
   
 Use **Visual Builder** to select available services and operations for each application. For filter examples, refer to [Configure policies](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/guides/configure-policies/).
+
+### Amazon Web Services
+
+Starting in `cws-proxy` 0.3.0, the proxy can populate AWS policy input from credentials in requests signed with AWS Signature Version 4A (SigV4A).
+
+Before upgrading to 0.3.0, replace `input.application.aws.service` with `input.application.service` in your Rego policies.
 
 ### Google Cloud
 
@@ -124,7 +130,7 @@ Run the proxy alongside jobs in a continuous integration and continuous delivery
 
 For this pattern, the runner needs:
 
-  * A proxy process that is ready before jobs make cloud API requests. After starting the proxy, check the proxy logs for `remote_config_loaded` and `action_mapper_loaded` to confirm startup.
+  * A proxy process that is ready before jobs make cloud API requests. Starting in `cws-proxy` 0.3.0, check the proxy logs for `proxy_ready`. On earlier versions, check for `remote_config_loaded` and `action_mapper_loaded`.
   * The API credential supplied through the CI secret store, and a certificate authority (CA) certificate and private key available to the proxy process.
   * Client tools configured to use the proxy endpoint and trust its CA certificate. Apply client proxy settings to the cloud-request steps, separately from the proxy process.
 
@@ -155,6 +161,19 @@ Clients must use the proxy and trust its CA certificate. Keep the matching priva
 Clients on other hosts or in separate containers need a reachable proxy address. A loopback address such as `127.0.0.1` only reaches processes in the same network namespace.
 
 Domain ACLs control destination access separately from request policies. An allowed destination does not bypass policy checks.
+
+### Forwarded request headers
+
+Starting in `cws-proxy` 0.3.0, the proxy sets these headers when it forwards an inspected HTTP request:
+
+Header | Value  
+---|---  
+`Forwarded` | The client address observed by the proxy, in standard `for=` syntax.  
+`X-Forwarded-For` | The client address observed by the proxy.  
+`X-CWS-Source` | `CWS-Proxy`.  
+`X-CWS-Proxy-Version` | The running proxy version.  
+  
+The proxy replaces any client-supplied values for these headers. If a load balancer or network address translation (NAT) changes the source address, the proxy reports the address it observes. To match on that address, use `http.request.remote_addr` in filters or `input.http.request.remote_addr` in Rego. Raw CONNECT tunnels pass traffic through without rewriting these headers.
 
 ## Configuration refresh
 

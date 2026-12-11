@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/key-transparency/
 title: Overview \u00b7 Cloudflare Key Transparency Auditor docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:11:39.258797+00:00
+fetched_at: 2026-12-11T17:50:13.448880+00:00
 ---
 
 # Overview · Cloudflare Key Transparency Auditor docs
@@ -16,7 +16,7 @@ fetched_at: 2026-10-08T07:11:39.258797+00:00
 
 # Key Transparency Auditor
 
-Last updated Oct 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/key-transparency/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewRelated products
 
@@ -32,7 +32,7 @@ Cloudflare acts as an auditor of Key Transparency Logs to ensure the transparenc
 
 Certificate Transparency (CT) Monitoring is an opt-in feature in public beta that aims to improve security by allowing you to double-check any SSL/TLS certificates issued for your domain.
 
-[Cloudflare OHTTP Relay](https://developers.cloudflare.com/ohttp-relay/)
+[Cloudflare OHTTP Relay](https://developers.cloudflare.com/ohttp/relay/)
 
 Cloudflare OHTTP Relay (formerly Privacy Gateway) is a managed service deployed on Cloudflare's global network that implements part of the [Oblivious HTTP (OHTTP) IETF ↗︎](https://www.ietf.org/archive/id/draft-thomson-http-oblivious-01.html) standard. The goal of Cloudflare OHTTP Relay and Oblivious HTTP is to hide the client's IP address when interacting with an application backend.
 
