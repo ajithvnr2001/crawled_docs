@@ -2,7 +2,7 @@
 url: https://www.canva.dev/docs/apps/feature-examples/data-connector-intent/
 title: Data connector intent - Canva Developers SDK Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-11-17T18:48:17.925628+00:00
+fetched_at: 2026-12-11T02:56:40.888672+00:00
 ---
 
 # Data connector intent - Canva Developers SDK Documentation
@@ -177,56 +177,51 @@ README.mdREADME.md
     
     ): Promise<DataTable> => {
     
-      return new Promise((resolve) => {
-    
-        const { dataSourceRef, limit } = request;
-    
-        if (dataSourceRef != null) {
-    
-          // Parse the saved data source configuration from the request
-    
-          const dataRef = JSON.parse(dataSourceRef?.source) as RealEstateDataConfig;
+      const { dataSourceRef, limit } = request;
     
     
     
     
-          // Use selected stages from config, or default to all stages if none selected
+      // Parse the DataSourceRef that the selection UI passed to updateDataRef
     
-          const selectedStages = dataRef.selectedStageFilter?.length
-    
-            ? dataRef.selectedStageFilter
-    
-            : saleStageOptions;
+      const dataRef = JSON.parse(dataSourceRef.source) as RealEstateDataConfig;
     
     
     
     
-          // Fetch mock project data
+      // Use selected stages from config, or default to all stages if none selected
     
-          const projects = getProjects();
+      const selectedStages = dataRef.selectedStageFilter?.length
     
+        ? dataRef.selectedStageFilter
     
-    
-    
-          // Transform raw project data to Canva's DataTable format
-    
-          const dataTable = transformToDataTable(projects, selectedStages);
+        : saleStageOptions;
     
     
     
     
-          // Apply row limit as specified by Canva's data connector constraints
+      // Fetch mock project data
     
-          dataTable.rows = dataTable.rows.slice(0, limit.row);
-    
-    
+      const projects = getProjects();
     
     
-          resolve(dataTable);
     
-        }
     
-      });
+      // Transform raw project data to Canva's DataTable format
+    
+      const dataTable = transformToDataTable(projects, selectedStages);
+    
+    
+    
+    
+      // Apply row limit as specified by Canva's data connector constraints
+    
+      dataTable.rows = dataTable.rows.slice(0, limit.row);
+    
+    
+    
+    
+      return dataTable;
     
     };
     
@@ -685,7 +680,13 @@ Copy
     
     
     
-    import type { RenderSelectionUiRequest } from "@canva/intents/data";
+    import type {
+    
+      DataSourceRef,
+    
+      RenderSelectionUiRequest,
+    
+    } from "@canva/intents/data";
     
     import {
     
@@ -815,17 +816,36 @@ Copy
     
     
     
+        // The app creates the DataSourceRef. Canva stores it and passes it back:
+    
+        // - to getDataTable as request.dataSourceRef, for preview and refresh
+    
+        // - to renderSelectionUi as invocationContext.dataSourceRef, when the
+    
+        //   user edits an existing selection
+    
+        // Canva does not read the source string, so it can hold any serialized
+    
+        // config the app needs to fetch the same data again, up to 5KB.
+    
+        const dataSourceRef: DataSourceRef = {
+    
+          source: JSON.stringify({
+    
+            selectedStageFilter,
+    
+          } satisfies RealEstateDataConfig),
+    
+          title: "Sydney construction project sales in each release stage",
+    
+        };
+    
+    
+    
+    
         try {
     
-          // Call Canva's updateDataRef with the current configuration
-    
-          const result = await request.updateDataRef({
-    
-            source: JSON.stringify({ selectedStageFilter }),
-    
-            title: "Sydney construction project sales in each release stage",
-    
-          });
+          const result = await request.updateDataRef(dataSourceRef);
     
     
     

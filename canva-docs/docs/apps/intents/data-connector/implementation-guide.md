@@ -2,7 +2,7 @@
 url: https://www.canva.dev/docs/apps/intents/data-connector/implementation-guide/
 title: Data Connector intent implementation guide - Apps inside Canva - Canva Developers SDK Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-10-21T13:56:04.601567+00:00
+fetched_at: 2026-12-11T02:56:41.114327+00:00
 ---
 
 # Data Connector intent implementation guide - Apps inside Canva - Canva Developers SDK Documentation
@@ -298,11 +298,23 @@ To accomplish this, use the `renderSelectionUi` method:
     
     
     
+        // The source string is explained in Step 5. The filters are fixed to keep
+    
+        // this example short.
+    
         await updateDataRef({
     
-          source: selectedCategory,
+          source: JSON.stringify({
     
-          title: `${selectedCategory} Products`,
+            category: selectedCategory,
+    
+            inStock: true,
+    
+            maxPrice: 1000,
+    
+          }),
+    
+          title: `${selectedCategory} under $1000`,
     
         });
     
@@ -434,6 +446,10 @@ The following code samples demonstrates how to create a data source reference fr
     
     const dataSourceRef: DataSourceRef = {
     
+      // Canva does not read the source string, so it can hold any serialized
+    
+      // config the app needs to fetch the same data again, up to 5KB
+    
       source: JSON.stringify({
     
         category: "electronics",
@@ -456,16 +472,43 @@ To learn more, see [Data source references](https://www.canva.dev/docs/apps/inte
 
 ### Step 6: Store the data source reference
 
-An `updateDataRef` method is passed to the data selection UI via the `request` object. This method is used to store the data source reference on Canva's servers, enabling the data to be refreshed later.
+In the data selection UI, pass the data source reference to the `updateDataRef` method. Canva stores the reference and returns it to your app when a user refreshes or edits the data.
 
-The following code sample demonstrates how to use the `updateDataRef` method:
+The following code sample demonstrates how to store the data source reference from the previous step:
     
     
     import React, { useState } from "react";
     
     import { Button } from "@canva/app-ui-kit";
     
-    import type { RenderSelectionUiRequest } from "@canva/intents/data";
+    import type {
+    
+      DataSourceRef,
+    
+      RenderSelectionUiRequest,
+    
+    } from "@canva/intents/data";
+    
+    
+    
+    
+    // The data source reference from Step 5
+    
+    const dataSourceRef: DataSourceRef = {
+    
+      source: JSON.stringify({
+    
+        category: "electronics",
+    
+        inStock: true,
+    
+        maxPrice: 1000,
+    
+      }),
+    
+      title: "Electronics Under $1000",
+    
+    };
     
     
     
@@ -490,13 +533,9 @@ The following code sample demonstrates how to use the `updateDataRef` method:
     
         try {
     
-          const result = await updateDataRef({
+          // Canva stores this object and passes it back to getDataTable
     
-            source: "my-data-source-id",
-    
-            title: "My Data",
-    
-          });
+          const result = await updateDataRef(dataSourceRef);
     
     
     
@@ -585,9 +624,9 @@ The following code sample demonstrates how return a data table:
     
       getDataTable: async (request: GetDataTableRequest) => {
     
-        // Parse the data source reference
+        // Parse the source string that the app created in Step 5
     
-        const category = request.dataSourceRef.source;
+        const { category } = JSON.parse(request.dataSourceRef.source);
     
     
     
@@ -791,12 +830,14 @@ Limit the data to fit within the allowed constraints. This ensures users can alw
     
         const { limit, dataSourceRef } = request;
     
+        const { category } = JSON.parse(dataSourceRef.source);
+    
     
     
     
         // Fetch data from your source
     
-        const allData = await fetchDataFromAPI(dataSourceRef.source);
+        const allData = await fetchDataFromAPI(category);
     
     
     
@@ -894,12 +935,14 @@ Inform users that their data exceeds limits rather than silently truncating it:
     
         const { limit, dataSourceRef } = request;
     
+        const { category } = JSON.parse(dataSourceRef.source);
+    
     
     
     
         // Check data size first
     
-        const dataStats = await getDataStatistics(dataSourceRef.source);
+        const dataStats = await getDataStatistics(category);
     
     
     
@@ -933,7 +976,7 @@ Inform users that their data exceeds limits rather than silently truncating it:
     
         // Fetch and return data
     
-        const data = await fetchData(dataSourceRef.source);
+        const data = await fetchData(category);
     
         // ... convert to data table format
     
@@ -992,14 +1035,14 @@ For example:
     
       getDataTable: async (request: GetDataTableRequest) => {
     
-        const sourceId = request.dataSourceRef.source;
+        const { category } = JSON.parse(request.dataSourceRef.source);
     
     
     
     
         // Check if data source still exists
     
-        const exists = await checkDataSourceExists(sourceId);
+        const exists = await checkDataSourceExists(category);
     
     
     
@@ -1015,7 +1058,7 @@ For example:
     
         // Fetch and return data
     
-        const data = await fetchData(sourceId);
+        const data = await fetchData(category);
     
         return {
     
@@ -1248,11 +1291,23 @@ For example:
     
         if (invocationContext.reason === "data_selection" && invocationContext.dataSourceRef) {
     
-          // Load existing configuration
+          // Load the source string that the app created in Step 5
     
-          const savedCategory = invocationContext.dataSourceRef.source;
+          try {
     
-          setCategory(savedCategory);
+            const { category: savedCategory } = JSON.parse(
+    
+              invocationContext.dataSourceRef.source,
+    
+            );
+    
+            setCategory(savedCategory);
+    
+          } catch {
+    
+            // The stored reference is not valid JSON. Start with an empty selection.
+    
+          }
     
         }
     
