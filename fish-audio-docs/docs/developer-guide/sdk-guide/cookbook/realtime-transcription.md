@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/realtime-transcription/
 title: Transcribe a live audio stream in realtime - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-06T16:30:18.642993+00:00
+fetched_at: 2026-12-11T00:26:55.068142+00:00
 ---
 
 # Transcribe a live audio stream in realtime - Fish Audio
@@ -637,7 +637,7 @@ The audio goes in `data` as the raw PCM bytes, which must travel as MessagePack 
 
 ## Capture from a browser microphone
 
-Never put your long-lived `sk-fish-` API key in a web page. For browser microphone capture, either mint a single-use `ek-fish-` token on your backend to connect directly via `new WebSocket("wss://api.fish.audio/v1/asr/realtime", ["bearer", token])` (see [Ephemeral Tokens for Browsers and Client Apps](https://docs.fish.audio/developer-guide/getting-started/ephemeral-tokens); uses the default `transcribe-stream-1` because browsers cannot set the `model` header), or run a small relay on your server (below) that adds the `Authorization` and `model` headers and passes MessagePack frames through unchanged. The page then speaks the same protocol as the scripts above.
+Never put your long-lived `sk-fish-` API key in a web page. For browser microphone capture, mint a single-use `ek-fish-` token on your backend and connect directly while selecting a model with either `?model=` (`new WebSocket("wss://api.fish.audio/v1/asr/realtime?model=transcribe-stream-2", ["bearer", token])`) or a `"model", "<name>"` subprotocol pair (`new WebSocket("wss://api.fish.audio/v1/asr/realtime", ["bearer", token, "model", "transcribe-stream-2"])`; conflicting model values return `400`; see [Ephemeral Tokens for Browsers and Client Apps](https://docs.fish.audio/developer-guide/getting-started/ephemeral-tokens)). If you prefer routing audio through your own backend, you can also run a small relay on your server (below) that adds the `Authorization` and `model` headers and passes MessagePack frames through unchanged. The page then speaks the same protocol as the scripts above.
 
 relay.py
 

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime/
 title: WebSocket Realtime Speech to Text - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T20:56:44.452069+00:00
+fetched_at: 2026-12-11T00:26:55.711955+00:00
 ---
 
 # WebSocket Realtime Speech to Text - Fish Audio
@@ -350,7 +350,10 @@ Connect to `wss://api.fish.audio/v1/asr/realtime` with a WebSocket client. Every
 You need a [Fish Audio API key](https://docs.fish.audio/developer-guide/getting-started/api-key) with the `stt:write` scope (or a Classic key).
 
   * **From a server:** pass your `sk-fish-` API key in the `Authorization: Bearer <API key>` header. The examples on these pages use Python with `websockets` and `msgpack`, and Node.js with `ws` and `@msgpack/msgpack`.
-  * **From a browser, mobile, or desktop client:** never ship a long-lived `sk-fish-` key to the client. Mint a short-lived single-use `ek-fish-` token on your backend via [`POST /v1/auth/tokens`](https://docs.fish.audio/api-reference/endpoint/apikey/mint-ephemeral-token) and connect directly with `new WebSocket("wss://api.fish.audio/v1/asr/realtime", ["bearer", token])` (the gateway echoes `Sec-WebSocket-Protocol: bearer` on `101`). Because browser `WebSocket` connections cannot send custom headers like `model`, browser-direct connections use the default `transcribe-stream-1`; to select `transcribe-stream-2` from a browser, relay through your server as in [Transcribe a live audio stream](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/realtime-transcription#capture-from-a-browser-microphone). See [Ephemeral Tokens for Browsers and Client Apps](https://docs.fish.audio/developer-guide/getting-started/ephemeral-tokens).
+  * **From a browser, mobile, or desktop client:** never ship a long-lived `sk-fish-` key to the client. Mint a short-lived single-use `ek-fish-` token on your backend via [`POST /v1/auth/tokens`](https://docs.fish.audio/api-reference/endpoint/apikey/mint-ephemeral-token) and select a model using either the `?model=` query parameter or a `"model", "<name>"` WebSocket subprotocol pair:
+    * Query parameter: `new WebSocket("wss://api.fish.audio/v1/asr/realtime?model=transcribe-stream-2", ["bearer", token])`
+    * Subprotocol pair: `new WebSocket("wss://api.fish.audio/v1/asr/realtime", ["bearer", token, "model", "transcribe-stream-2"])`
+The gateway echoes `Sec-WebSocket-Protocol: bearer` on `101` (or `model` when you authenticate via `?token=` and select the model with the `"model", "<name>"` subprotocol pair; omitting subprotocols echoes none), and omitting the model uses the default `transcribe-stream-1`. Sending conflicting model values across the `model` header, `?model=`, and `Sec-WebSocket-Protocol` returns `400` (`conflicting_model`). See [Ephemeral Tokens for Browsers and Client Apps](https://docs.fish.audio/developer-guide/getting-started/ephemeral-tokens).
 
 This endpoint is separate from the realtime endpoints of the [compatible APIs](https://docs.fish.audio/developer-guide/compat/capabilities), which use manual commit and have no server-side turn detection.
 
@@ -365,13 +368,13 @@ This endpoint is separate from the realtime endpoints of the [compatible APIs](h
 Header| Required| Description  
 ---|---|---  
 `Authorization`| Yes| `Bearer <API key>`. Write the scheme exactly as `Bearer`, followed by a space and the key.  
-`model`| No| `transcribe-stream-1` (the default) or `transcribe-stream-2` (recommended), written exactly. Any other value, or no header, gets `transcribe-stream-1`. The legacy name `transcribe-1-pro-realtime` reaches `transcribe-stream-1`.  
+`model`| No| `transcribe-stream-1` (the default) or `transcribe-stream-2` (recommended), written exactly. Browser WebSocket clients can pass `?model=<name>` in the URL or `["model", "<name>"]` in `Sec-WebSocket-Protocol` instead of a header; conflicting values return `400`, and values with invalid characters or over 128 bytes in `?model=` or the subprotocol return `400`. Any other valid value, or omitting the model, gets `transcribe-stream-1`. The legacy name `transcribe-1-pro-realtime` reaches `transcribe-stream-1`.  
   
 Each open connection counts against the same concurrency limit as your other API requests, from the moment it opens until it closes, even while you send no audio. See [Concurrent request limits](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#concurrent-request-limits). A session cannot be resumed: a new connection is a new session. Sessions are billed per second of session duration (the time the connection is open, or the duration of the audio you send if that is longer, rounded up to the nearest second), as Realtime ASR. `transcribe-stream-2` is billed at a launch promotion price of $0.12 / session hour through December 31, 2026, and $0.26 / session hour from January 1, 2027 (08:00 UTC); `transcribe-stream-1` is $0.36 / session hour. See [ASR pricing](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#automatic-speech-recognition-asr-models). If the server refuses the upgrade, it answers with a plain HTTP response whose JSON body is `{"status": <int>, "message": <str>}`:
 
 Status| Meaning| What to do  
 ---|---|---  
-400| Not a valid WebSocket upgrade request; or a non-`ek-fish-` credential was sent in `?token=`, or a long-lived `sk-fish-` key was sent in `Sec-WebSocket-Protocol` (`x-fish-error-code: long_lived_key_in_query_forbidden`).| Connect with a WebSocket client. For a credential refusal, use `Authorization: Bearer` from a server, or mint a single-use `ek-fish-` token for clients.  
+400| Not a valid WebSocket upgrade request; conflicting model values across header, `?model=`, and subprotocol (`x-fish-error-code: conflicting_model`); duplicate, missing, invalid, or token-like WS model parameter (`invalid_model_parameter`); or a non-`ek-fish-` credential in `?token=` / long-lived `sk-fish-` key in `Sec-WebSocket-Protocol` (`long_lived_key_in_query_forbidden`).| Connect with a WebSocket client and pass a single valid model name (or omit it for the default). For a credential refusal, use `Authorization: Bearer` from a server, or mint a single-use `ek-fish-` token for clients.  
 401| The API key or ephemeral token is missing, invalid, expired, or already used, or the `Authorization` header does not start with `Bearer `.| Check the key and header, or mint a fresh single-use `ek-fish-` token.  
 402| Insufficient API credit, or the API key reached its USD spend limit (`x-fish-error-code: api_key_spend_limit_exceeded`).| Top up your balance, or raise/reset the key’s spend limit.  
 403| Missing `stt:write` scope (`x-fish-error-code: insufficient_scope`, `x-fish-required-scope: stt:write`), or request `Origin` is not in the ephemeral token’s `allowed_origins` (`origin_not_allowed`).| Grant `stt:write` to the scoped key or include the browser origin in `allowed_origins`.  

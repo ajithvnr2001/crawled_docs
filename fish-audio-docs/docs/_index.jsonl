@@ -270,4 +270,5 @@
 {"url": "https://docs.fish.audio/api-reference/endpoint/agent/list-agent-templates/", "file": "api-reference/endpoint/agent/list-agent-templates.md", "title": "List Voice Agent Templates - Fish Audio", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.fish.audio/agents/sdk-quickstart/", "file": "agents/sdk-quickstart.md", "title": "Voice Agents Quickstart with the SDKs - Fish Audio", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.fish.audio/api-reference/sdk/python/webhooks/", "file": "api-reference/sdk/python/webhooks.md", "title": "Webhooks - Fish Audio", "method": "scrapling+scrapegraph"}
-{"url": "https://docs.fish.audio/overview/platform/enterprise-sso/", "file": "overview/platform/enterprise-sso.md", "title": "Enterprise SSO (SAML 2.0 & OIDC) - Fish Audio", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.fish.audio/overview/platform/enterprise-sso/", "file": "overview/platform/enterprise-sso.md", "title": "Enterprise SSO & Directory Sync (SCIM) - Fish Audio", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.fish.audio/api-reference/endpoint/agent/preview-background-sound/", "file": "api-reference/endpoint/agent/preview-background-sound.md", "title": "Preview Voice Agent Background Sound - Fish Audio", "method": "scrapling+scrapegraph"}

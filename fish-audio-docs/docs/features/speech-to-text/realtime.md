@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/speech-to-text/realtime/
 title: Realtime Speech to Text - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T20:56:43.138795+00:00
+fetched_at: 2026-12-11T00:26:54.876115+00:00
 ---
 
 # Realtime Speech to Text - Fish Audio
@@ -300,7 +300,7 @@ Transcripts contain speaker tags such as `<|speaker:0|>`, stable within a sessio
 
 ### Keys and browsers
 
-Never put a long-lived `sk-fish-` API key in a web page. To connect directly from a browser, mint a short-lived single-use `ek-fish-` token on your backend and pass `["bearer", token]` as the WebSocket subprotocol (see [Ephemeral Tokens for Browsers and Client Apps](https://docs.fish.audio/developer-guide/getting-started/ephemeral-tokens); note that browser-direct WebSockets cannot set a custom `model` header and use the default `transcribe-stream-1`). If you need `transcribe-stream-2` from a browser, relay the audio through your server, as shown in the [quickstart](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/realtime-transcription#capture-from-a-browser-microphone).
+Never put a long-lived `sk-fish-` API key in a web page. To connect directly from a browser, mint a short-lived single-use `ek-fish-` token on your backend and select a model with either `?model=` (`new WebSocket("wss://api.fish.audio/v1/asr/realtime?model=transcribe-stream-2", ["bearer", token])`) or a `"model", "<name>"` subprotocol pair (`new WebSocket("wss://api.fish.audio/v1/asr/realtime", ["bearer", token, "model", "transcribe-stream-2"])`). Sending conflicting model values returns `400` (`conflicting_model`); omitting the model uses the default `transcribe-stream-1`. See [Ephemeral Tokens for Browsers and Client Apps](https://docs.fish.audio/developer-guide/getting-started/ephemeral-tokens), or use the optional server relay pattern in the [quickstart](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/realtime-transcription#capture-from-a-browser-microphone).
 
 ### Limits
 

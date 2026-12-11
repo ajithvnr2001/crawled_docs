@@ -1,7 +1,7 @@
 {
   "url": "https://docs.fish.audio/overview/platform/enterprise-sso/",
   "file": "overview/platform/enterprise-sso.md",
-  "title": "Enterprise SSO (SAML 2.0 & OIDC) - Fish Audio",
+  "title": "Enterprise SSO & Directory Sync (SCIM) - Fish Audio",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-12-09T22:38:12.960679+00:00"
+  "fetched_at": "2026-12-11T00:26:55.839017+00:00"
 }

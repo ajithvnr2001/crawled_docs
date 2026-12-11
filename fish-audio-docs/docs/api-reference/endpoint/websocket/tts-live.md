@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/websocket/tts-live/
 title: WebSocket TTS Streaming - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T16:09:55.996618+00:00
+fetched_at: 2026-12-11T00:26:55.502747+00:00
 ---
 
 # WebSocket TTS Streaming - Fish Audio
@@ -14,61 +14,61 @@ Messages
 Start TTS Session
     
     
-    {  
-      "event": "start",  
-      "request": {  
-        "text": "",  
-        "format": "mp3",  
-        "chunk_length": 300,  
-        "reference_id": "9a9cf47702da476aa4629e2506d4a857",  
-        "latency": "normal"  
-      }  
+    {
+      "event": "start",
+      "request": {
+        "text": "",
+        "format": "mp3",
+        "chunk_length": 300,
+        "reference_id": "9a9cf47702da476aa4629e2506d4a857",
+        "latency": "normal"
+      }
     }
 
 Send Text Chunk
     
     
-    {  
-      "event": "text",  
-      "text": "Hello, this is streaming text. "  
+    {
+      "event": "text",
+      "text": "Hello, this is streaming text. "
     }
 
 Flush Buffered Text
     
     
-    {  
-      "event": "flush"  
+    {
+      "event": "flush"
     }
 
 End TTS Session
     
     
-    {  
-      "event": "stop"  
+    {
+      "event": "stop"
     }
 
 Audio Chunk
     
     
-    {  
-      "event": "audio",  
-      "audio": "<binary audio data>"  
+    {
+      "event": "audio",
+      "audio": "<binary audio data>"
     }
 
 Session Complete
     
     
-    {  
-      "event": "finish",  
-      "reason": "stop"  
+    {
+      "event": "finish",
+      "reason": "stop"
     }
 
 Request Error
     
     
-    {  
-      "event": "error",  
-      "error": "Reference not found"  
+    {
+      "event": "error",
+      "error": "Reference not found"
     }
 
 TTS (v1)
@@ -99,68 +99,68 @@ The WebSocket TTS endpoint enables bidirectional streaming for low-latency text-
 
 The `request` payload inside `StartEvent` uses the same parameters as the HTTP [Text to Speech API](https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech). For more detailed field guidance, model-specific behavior, and examples, see that page. In WebSocket mode, `request.text` is typically empty in `StartEvent`, and the text content is sent through subsequent `TextEvent` messages.
 
-To connect directly from a browser, mobile, or desktop client without exposing your `sk-fish-` API key, mint a single-use `ek-fish-` token with `tts:write` and pass `["bearer", token]` as the WebSocket subprotocol. Because browser `WebSocket` connections cannot send custom headers like `model`, browser-direct sessions use the default model (`s2.1-pro`); relay through your server or use HTTP `fetch` with CORS when you need a specific `model` header. See [Ephemeral Tokens for Browsers and Client Apps](https://docs.fish.audio/developer-guide/getting-started/ephemeral-tokens).
+To connect directly from a browser, mobile, or desktop client without exposing your `sk-fish-` API key, mint a single-use `ek-fish-` token with `tts:write` and select a model with either the `?model=` query parameter (`new WebSocket("wss://api.fish.audio/v1/tts/live?model=s3-pro", ["bearer", token])`) or a `"model", "<name>"` subprotocol pair (`new WebSocket("wss://api.fish.audio/v1/tts/live", ["bearer", token, "model", "s3-pro"])`). Omitting the model uses the default (`s3-pro`), and passing conflicting model values returns `400` (`conflicting_model`). See [Ephemeral Tokens for Browsers and Client Apps](https://docs.fish.audio/developer-guide/getting-started/ephemeral-tokens).
 
 Messages
 
 Start TTS Session
     
     
-    {  
-      "event": "start",  
-      "request": {  
-        "text": "",  
-        "format": "mp3",  
-        "chunk_length": 300,  
-        "reference_id": "9a9cf47702da476aa4629e2506d4a857",  
-        "latency": "normal"  
-      }  
+    {
+      "event": "start",
+      "request": {
+        "text": "",
+        "format": "mp3",
+        "chunk_length": 300,
+        "reference_id": "9a9cf47702da476aa4629e2506d4a857",
+        "latency": "normal"
+      }
     }
 
 Send Text Chunk
     
     
-    {  
-      "event": "text",  
-      "text": "Hello, this is streaming text. "  
+    {
+      "event": "text",
+      "text": "Hello, this is streaming text. "
     }
 
 Flush Buffered Text
     
     
-    {  
-      "event": "flush"  
+    {
+      "event": "flush"
     }
 
 End TTS Session
     
     
-    {  
-      "event": "stop"  
+    {
+      "event": "stop"
     }
 
 Audio Chunk
     
     
-    {  
-      "event": "audio",  
-      "audio": "<binary audio data>"  
+    {
+      "event": "audio",
+      "audio": "<binary audio data>"
     }
 
 Session Complete
     
     
-    {  
-      "event": "finish",  
-      "reason": "stop"  
+    {
+      "event": "finish",
+      "reason": "stop"
     }
 
 Request Error
     
     
-    {  
-      "event": "error",  
-      "error": "Reference not found"  
+    {
+      "event": "error",
+      "error": "Reference not found"
     }
 
 Security Schemes
@@ -187,7 +187,7 @@ model
 
 type:enum
 
-TTS model to use for this session. If omitted or set to an unrecognized value, the session falls back to `s2.1-pro`. Use `s3-pro`, `s3-pro-free`, an S2.1-Pro model, or `s2-pro` for multi-speaker dialogue synthesis. `s1` is deprecated and will be retired on December 31, 2026. After that date, requests that specify `s1` are served by `s3-pro`.
+TTS model to use for this session. If omitted or set to an unrecognized value, the session falls back to `s3-pro`. Use `s3-pro`, `s3-pro-free`, an S2.1-Pro model, or `s2-pro` for multi-speaker dialogue synthesis. `s1` is deprecated and will be retired on December 31, 2026. After that date, requests that specify `s1` are served by `s3-pro`.
 
 Available options: `s1`, `s2-pro`, `s2.1-pro`, `drama-3`, `s3-pro`, `s3-pro-free`
 

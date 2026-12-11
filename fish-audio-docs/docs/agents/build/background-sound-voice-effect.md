@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/build/background-sound-voice-effect/
 title: Agent Background Sound & Voice Effect - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-22T15:30:42.616380+00:00
+fetched_at: 2026-12-11T00:26:56.181834+00:00
 ---
 
 # Agent Background Sound & Voice Effect - Fish Audio
@@ -147,11 +147,34 @@ Select the clip
       }'
     
 
-`custom_asset_id` is required with the `custom` preset and rejected with any other preset. An id that is not one of your clips is rejected with `422`.
+`custom_asset_id` is required with the `custom` preset and rejected with any other preset. An id that is not one of your clips is rejected with `422`.To listen to a clip you uploaded, request a preview URL by its `_id`.
+
+Preview a clip
+    
+    
+    curl "https://api.fish.audio/v1/agent/background-sounds/bgs_7ff7207884084c088c290ee7e7a8781e/preview" \
+      --header "Authorization: Bearer $FISH_API_KEY"
+    
+
+Response
+    
+    
+    {
+      "url": "https://...",
+      "expires_at": "2026-11-19T11:44:41Z"
+    }
+    
+
+  * **The URL works for 10 minutes.** It works until at least `expires_at`. After that, call the endpoint again for a fresh one.
+  * **You hear the clip as it plays in calls,** converted to mono Ogg/Opus and loudness-normalized, not the file you uploaded.
+  * **Treat the URL as a secret.** Anyone with it can download the clip until it expires, so keep it out of logs.
+
+An id that is not one of your clips, or a deleted clip, gets a `404`.
 
 Endpoint| Description  
 ---|---  
 [`GET /v1/agent/background-sounds`](https://docs.fish.audio/api-reference/endpoint/agent/list-background-sounds)| List your clips, newest first  
+[`GET /v1/agent/background-sounds/{asset_id}/preview`](https://docs.fish.audio/api-reference/endpoint/agent/preview-background-sound)| Get a short-lived URL to play a clip  
 [`POST /v1/agent/background-sounds`](https://docs.fish.audio/api-reference/endpoint/agent/create-background-sound)| Upload a clip  
 [`DELETE /v1/agent/background-sounds/{asset_id}`](https://docs.fish.audio/api-reference/endpoint/agent/delete-background-sound)| Delete a clip  
   

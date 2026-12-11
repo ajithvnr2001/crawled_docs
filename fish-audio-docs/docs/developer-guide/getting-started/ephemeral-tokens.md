@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/ephemeral-tokens/
 title: One-Time Ephemeral Tokens - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T16:09:54.077223+00:00
+fetched_at: 2026-12-11T00:26:55.360546+00:00
 ---
 
 # One-Time Ephemeral Tokens - Fish Audio
@@ -135,9 +135,9 @@ Node.js
 
 ### Browser WebSocket (Realtime STT and Live TTS)
 
-Browser `WebSocket` APIs cannot set custom request headers. Pass `["bearer", token]` as the WebSocket subprotocol list instead:
+Browser `WebSocket` APIs cannot set custom request headers. Pass `["bearer", token]` as the WebSocket subprotocol list, and select a model with either the `?model=` query parameter or a `"model", "<name>"` subprotocol pair:
 
-Browser
+Browser (query parameter)
     
     
     // Fetch a fresh single-use ek-fish- token from your own backend endpoint
@@ -145,10 +145,11 @@ Browser
       r.json()
     );
     
-    const ws = new WebSocket("wss://api.fish.audio/v1/asr/realtime", [
-      "bearer",
-      token,
-    ]);
+    // Option 1: pass ?model=<name> in the WebSocket URL
+    const ws = new WebSocket(
+      "wss://api.fish.audio/v1/asr/realtime?model=transcribe-stream-2",
+      ["bearer", token]
+    );
     ws.binaryType = "arraybuffer";
     
     ws.onopen = () => {
@@ -164,9 +165,21 @@ Browser
     };
     
 
-During the WebSocket handshake, the edge gateway extracts the `ek-fish-` token from `Sec-WebSocket-Protocol`, strips it before forwarding upstream, and echoes only `Sec-WebSocket-Protocol: bearer` in the `101 Switching Protocols` response per RFC 6455.
+Browser (subprotocol pair)
+    
+    
+    // Option 2: pass ["model", "<name>"] in the WebSocket subprotocol list
+    const ws = new WebSocket("wss://api.fish.audio/v1/asr/realtime", [
+      "bearer",
+      token,
+      "model",
+      "transcribe-stream-2",
+    ]);
+    
 
-**Model selection on browser WebSockets:** Because browser `WebSocket` connections cannot send custom headers like `model`, direct browser connections use each WebSocket endpoint’s default model (`transcribe-stream-1` on `/v1/asr/realtime`, `s2.1-pro` on `/v1/tts/live`). Native mobile/desktop clients and server relays can send the `model` header on WebSocket upgrades, and browser HTTP `fetch` requests can send `model` directly via CORS.
+During the WebSocket handshake, the edge gateway extracts the `ek-fish-` token and any `"model", "<name>"` pair from `Sec-WebSocket-Protocol`, strips both before forwarding upstream, and echoes one offered subprotocol in the `101 Switching Protocols` response per RFC 6455 (`bearer` when present, or `model` when you authenticate via `?token=` and pass the `"model", "<name>"` subprotocol pair; omitting subprotocols echoes none).
+
+**Model selection on WebSockets:** Omitting the model (or passing an empty `?model=`) uses each endpoint’s default model (`transcribe-stream-1` on `/v1/asr/realtime`, `s3-pro` on `/v1/tts/live`). Providing conflicting model values across the `model` header, `?model=`, and `Sec-WebSocket-Protocol` returns `400` (`conflicting_model`); duplicate, missing, malformed, or credential-like values return `400` (`invalid_model_parameter`). Model selection via `?model=` or subprotocol applies to WebSocket upgrades only — HTTP requests continue to use the `model` header.
 
 ### Browser HTTP `fetch` (TTS, STT, Voice Design)
 
@@ -218,6 +231,8 @@ Each `ek-fish-` token is **single-use** : mint a fresh token per request or per 
 
 HTTP Status| `x-fish-error-code` header| Meaning  
 ---|---|---  
+`400`| `conflicting_model`| Conflicting model values were sent across the `model` header, `?model=`, and `Sec-WebSocket-Protocol` on a WebSocket upgrade.  
+`400`| `invalid_model_parameter`| Duplicate, missing, malformed, or token-like value in a WebSocket `?model=` or `Sec-WebSocket-Protocol` `model` parameter.  
 `400`| `long_lived_key_in_query_forbidden`| A non-`ek-fish-` value was sent in `?token=`, or a long-lived `sk-fish-` key was sent in `Sec-WebSocket-Protocol`.  
 `401`| `invalid_ephemeral_token`| Token is unknown, malformed, already reaped after expiry, or its parent API key was revoked or expired.  
 `401`| `ephemeral_token_already_used`| Single-use token was already redeemed on an earlier request or connection.  
@@ -254,4 +269,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/developer-guide/getting-started/ephemeral-tokens.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/developer-guide/getting-started/ephemeral-tokens)
 
-[Scopes & Spend Limits](https://docs.fish.audio/developer-guide/getting-started/api-keys-and-scopes)[Models Overview](https://docs.fish.audio/developer-guide/models-pricing/models-overview)
+[Scopes & Spend Limits](https://docs.fish.audio/developer-guide/getting-started/api-keys-and-scopes)[Enterprise SSO & SCIM](https://docs.fish.audio/overview/platform/enterprise-sso)

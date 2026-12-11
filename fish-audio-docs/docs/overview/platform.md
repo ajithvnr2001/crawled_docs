@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/overview/platform/
 title: Platform (Web App) - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T22:38:12.798718+00:00
+fetched_at: 2026-12-11T00:26:56.119257+00:00
 ---
 
 # Platform (Web App) - Fish Audio
@@ -121,9 +121,9 @@ Track your consumption.
 
 Shared workspaces, members, and billing for organizations.
 
-## Enterprise SSO
+## Enterprise SSO & SCIM
 
-Configure SAML 2.0 or OIDC single sign-on, domain verification, and JIT provisioning. Step-by-step guide.
+Configure SAML 2.0 or OIDC single sign-on, domain verification, JIT provisioning, and SCIM 2.0 Directory Sync.
 
 Was this page helpful?
 

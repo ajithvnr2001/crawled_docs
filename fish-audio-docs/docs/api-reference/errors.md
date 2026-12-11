@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/errors/
 title: Errors - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T19:40:04.117306+00:00
+fetched_at: 2026-12-11T00:26:56.021811+00:00
 ---
 
 # Errors - Fish Audio
@@ -54,12 +54,18 @@ Status| Meaning| What to do
   
 ## Retries
 
-Retry `429` and `5xx` with exponential backoff. Don’t retry other `4xx` codes; they won’t succeed without a change to the request. The JavaScript SDK retries by itself: `429` and `5xx` responses, and also `408`, twice by default (see [Request options](https://docs.fish.audio/api-reference/sdk/javascript/api-reference#request-options)). The Python and Go SDKs do not retry; in Python, add a loop like this one: Install the Python SDK first: `pip install fish-audio-sdk`.
+Retry `429` and `5xx` with exponential backoff. Don’t retry other `4xx` codes; they won’t succeed without a change to the request. What the SDKs retry by themselves:
+
+  * **JavaScript:** `429` and `5xx` responses, and also `408`, twice by default (see [Request options](https://docs.fish.audio/api-reference/sdk/javascript/api-reference#request-options)). Of `fishAudio.agents`, only the reads and the outbound call are retried.
+  * **Python:** since 1.13.0, the reads of `client.agents`, its outbound call and `client.request()` with `GET` (see [Errors & Retries](https://docs.fish.audio/developer-guide/sdk-guide/python/errors#retries)).
+  * **Go:** nothing.
+
+For the Python calls that are not retried, add a loop like this one: Install the Python SDK first: `pip install fish-audio-sdk`.
     
     
     import time
     from fishaudio import FishAudio
-    from fishaudio.exceptions import RateLimitError, APIError
+    from fishaudio.exceptions import APIError
     
     client = FishAudio()
     
@@ -67,18 +73,17 @@ Retry `429` and `5xx` with exponential backoff. Don’t retry other `4xx` codes;
         try:
             audio = client.tts.convert(text="Hello!")
             break
-        except RateLimitError:
-            time.sleep(2 ** attempt)            # 1s, 2s, 4s, ...
         except APIError as e:
-            if e.status >= 500:
-                time.sleep(2 ** attempt)
-            else:
-                raise                            # 4xx: fix the request
+            if e.status != 429 and e.status < 500:
+                raise                            # other 4xx: fix the request
+            if attempt == 4:
+                raise                            # out of attempts
+            time.sleep(2 ** attempt)             # 1s, 2s, 4s, 8s
     
 
 ## Handling errors in the SDKs
 
-Each SDK gives an HTTP error a class for its status. This is what `fish-audio-sdk` 1.12.0 (Python), `fish-audio` 0.9.0 (JavaScript) and `fish-audio-go` v1.6.0 (Go) return:
+Each SDK gives an HTTP error a class for its status. This is what `fish-audio-sdk` 1.13.0 (Python), `fish-audio` 0.11.0 (JavaScript) and `fish-audio-go` v1.7.0 (Go) return:
 
   * Python
 
@@ -96,6 +101,7 @@ Status| Class
 `402`| `PaymentRequiredError`  
 `403`| `PermissionError`  
 `404`| `NotFoundError`  
+`409`| `ConflictError`  
 `422`| `UnprocessableEntityError`  
 `429`| `RateLimitError`  
 `5xx`| `ServerError`  
@@ -111,21 +117,23 @@ Status| Class
 `402`| `PaymentRequiredError`  
 `403`| `ForbiddenError`  
 `404`| `NotFoundError`  
+`409`| `ConflictError`  
 `422`| `UnprocessableEntityError`  
 `429`| `TooManyRequestsError`  
 `5xx`| `ServerError`  
 Any other status| `FishAudioError` (`425`: `TooEarlyError`)  
 Base of the classes above| `FishAudioError`  
-Network failure| `FishAudioError` with no `statusCode`  
+Network failure| `FishAudioError` with no `statusCode` (`FishAudioConnectionError` from `client.agents` and `client.request()`)  
 Timeout| `FishAudioTimeoutError`, a `FishAudioError` with no `statusCode`  
   
 Status| Type  
 ---|---  
-`400`| `*APIError`  
+`400`| `*BadRequestError`  
 `401`| `*AuthenticationError`  
-`402`| `*APIError`  
+`402`| `*PaymentRequiredError`  
 `403`| `*PermissionError`  
 `404`| `*NotFoundError`  
+`409`| `*APIError`  
 `422`| `*ValidationError`  
 `429`| `*RateLimitError`  
 `5xx`| `*ServerError`  
@@ -134,7 +142,7 @@ Base of the types above| `*APIError`, found with `errors.As`
 Network failure| the `net/http` error, wrapped; not an `*APIError`  
 Timeout| a wrapped `net.Error`: `errors.As(err, &netErr)` and `netErr.Timeout()` are true (`errors.Is(err, context.DeadlineExceeded)` for a deadline on `ctx`)  
   
-The classes for `400`, `402` and `422` and the connection errors are in Python since `fish-audio-sdk` 1.10.0; before, those statuses raised `APIError` and a connection failure raised httpx’s own error. JavaScript has a class per status since `fish-audio` 0.6.0. The base class carries the status and the response body: in Python, `e.status` and `e.body`, the raw text; in Go, `StatusCode` and `Body`, the raw text; in JavaScript, `err.statusCode` and `err.body`, the parsed JSON when the response is JSON; for any other response it may not be an object, so check it before you read fields.
+The classes for `400`, `402` and `422` and the connection errors are in Python since `fish-audio-sdk` 1.10.0; before, those statuses raised `APIError` and a connection failure raised httpx’s own error. `ConflictError` (`409`) is in Python since 1.13.0 and in JavaScript since `fish-audio` 0.11.0. JavaScript has a class per status since `fish-audio` 0.6.0, and Go has `*BadRequestError` and `*PaymentRequiredError` since `fish-audio-go` v1.7.0 (before, `400` and `402` returned `*APIError`). The base class carries the status and the response body: in Python, `e.status` and `e.body`, the raw text; in Go, `StatusCode` and `Body`, the raw text; in JavaScript, `err.statusCode` and `err.body`, the parsed JSON when the response is JSON; for any other response it may not be an object, so check it before you read fields.
 
 Python
 
@@ -175,7 +183,8 @@ JavaScript
         // errors, when present: [{ field, in, code, message }], e.g. GET /model?page_size=0
         console.error(err.body?.errors || err.body?.message || err.body || err.message);
       } else if (err instanceof FishAudioTimeoutError) {
-        // no response within timeoutInSeconds (240 s by default)
+        // no response headers within timeoutInSeconds (240 s by default); for a call
+        // whose body is read whole, such as voices.*, also no full body (0.11.0+)
       } else if (err instanceof FishAudioError) {
         if (err.statusCode === undefined) {
           // no status: a network error or your abortSignal; see err.message
