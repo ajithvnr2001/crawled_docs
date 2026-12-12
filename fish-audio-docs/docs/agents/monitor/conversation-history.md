@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/monitor/conversation-history/
 title: Voice Agent Conversation History - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T19:40:03.916277+00:00
+fetched_at: 2026-12-12T00:41:18.601368+00:00
 ---
 
 # Voice Agent Conversation History - Fish Audio
@@ -391,6 +391,7 @@ Sessions on a [custom LLM](https://docs.fish.audio/agents/build/custom-llm) also
 `ttft_timeout`| The model did not [start its reply](https://docs.fish.audio/agents/build/llm-fallback#when-a-reply-has-started) within its `ttft_timeout_ms`.  
 `total_timeout`| The model’s `total_timeout_ms` ran out before it started its reply.  
 `empty`| The response stream broke off with no output and no end signal. A reply that finished normally with nothing in it is the agent staying silent. That is not a fallback.  
+`refused`| The model’s provider ended the reply as a refusal with no output, for example a content filter. The next model was asked instead.  
 `kick_in`| The fallback ran in parallel and its reply was used. The agent’s own model had not started its reply within `kick_in_ms`.  
   
 New reasons may be added.

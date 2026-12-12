@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/models-pricing/migrate-from-transcribe-1/
 title: Migrate from transcribe-1 - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T16:09:54.014147+00:00
+fetched_at: 2026-12-12T00:41:17.035643+00:00
 ---
 
 # Migrate from transcribe-1 - Fish Audio
@@ -55,6 +55,7 @@ After December 31, 2026, your requests are served by `transcribe-2-pro` and bill
   * `text` can include speaker markers such as `<|speaker:0|>` when more than one person speaks.
   * `text` can include emotion and vocal-event cues such as `[laughter]`.
   * With timestamps requested, the response also includes `speaker_turns`.
+  * If you send `language`, `transcribe-2-pro` passes it to the model, which uses it to transcribe, and reports a hint it recognizes as the response’s `language` and `language_code` when the transcript agrees with it. Send only the language actually spoken. See [Language hints with transcribe-2-pro](https://docs.fish.audio/features/speech-to-text#language-hints-with-transcribe-2-pro).
   * Error bodies add `code` and `request_id` to `status` and `message`.
 
 The steps below cover each of these changes.

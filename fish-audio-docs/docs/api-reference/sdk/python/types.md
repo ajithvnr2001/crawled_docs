@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/types/
 title: Types - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T22:38:13.506793+00:00
+fetched_at: 2026-12-12T00:41:20.673475+00:00
 ---
 
 # Types - Fish Audio
@@ -195,7 +195,6 @@ Back to top
     * first_message_start
     * first_message_max_wait_ms
     * first_message_interruptible
-  * AgentBackgroundSoundConfig Objects
   * AgentVoiceConfig Objects
     * voice_id
     * engine
@@ -1750,14 +1749,6 @@ Milliseconds (1000-5000, default 3000) a `wait_for_caller` agent waits before it
 #### first_message_interruptible
 
 Whether the caller can cut the opener off. `true`: interruptible. `false`: protected, the opener always plays to the end and what the caller says meanwhile is dropped, not answered afterwards. `null` or omitted (default): interruptible, the same as `true`. It does not follow `conversation.interruptible`. Reads always return `true` or `false`.
-
-## AgentBackgroundSoundConfig Objects
-    
-    
-    class AgentBackgroundSoundConfig(APIModel)
-    
-
-Stored/read shape. Lenient like the rest of voice: a broken shape (a pairing a later write could never produce) reads as off rather than raising, so a row never fails to load. An asset later soft-deleted is not a broken shape — the session build drops it and logs a warning, this config keeps naming it.
 
 ## AgentVoiceConfig Objects
     
@@ -4844,8 +4835,7 @@ Configuration for a realtime speech-to-text session. **Attributes** :
   * `turn_detection` \- Turn detection settings. Default: None (server defaults)
   * `results` \- Result settings. Default: None (server defaults)
   * `context` \- Conversation history and custom vocabulary. Default: None
-  * `language_hints` \- `transcribe-stream-2` only. The language you expect in the session, as a language code such as `["en"]`, so accented speech is transcribed in the right language. The server currently takes one
-  * `language` \- more, or a code it does not support, is an invalid_config error that ends the session (ASRRealtimeError). It accepts some other spellings (“en-US”, “english”) and `session_started.config` shows the code in effect. `transcribe-stream-1` ignores the field without an error. Default: None (not sent)
+  * `language_hints` \- `transcribe-stream-2` only. The language you expect in the session, as a language code such as `["en"]`, so accented speech is transcribed in the right language. The server currently takes only one language. More, or a code it does not support, is an invalid_config error that ends the session (ASRRealtimeError). It accepts some other spellings (“en-US”, “english”) and `session_started.config` shows the code in effect. `transcribe-stream-1` ignores the field without an error. Default: None (not sent)
   * `client_reference_id` \- Your own ID for the session (up to 256 characters). Recorded with the session; not sent back. Default: None
 
 

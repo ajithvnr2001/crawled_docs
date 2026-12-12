@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/resources/
 title: Resources - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T22:38:14.307805+00:00
+fetched_at: 2026-12-12T00:41:20.049596+00:00
 ---
 
 # Resources - Fish Audio
@@ -185,10 +185,12 @@ Back to top
     * list
     * create
     * delete
+    * get_preview
   * AsyncAgentsBackgroundSoundsClient Objects
     * list
     * create
     * delete
+    * get_preview
   * fishaudio.resources.agents.sessions
   * AgentsSessionsClient Objects
     * list
@@ -397,17 +399,17 @@ Synchronous voice management operations.
         page_size: int = 10,
         page_number: int = 1,
         title: Optional[str] = OMIT,
-        tags: Optional[Union[list[str], str]] = OMIT,
+        tags: Optional[Union[builtins.list[str], str]] = OMIT,
         self_only: bool = False,
         author_id: Optional[str] = OMIT,
-        language: Optional[Union[list[str], str]] = OMIT,
-        title_language: Optional[Union[list[str], str]] = OMIT,
+        language: Optional[Union[builtins.list[str], str]] = OMIT,
+        title_language: Optional[Union[builtins.list[str], str]] = OMIT,
         sort_by: Optional[str] = OMIT,
-        request_options: Optional[RequestOptions] = None
+        request_options: Optional[RequestOptionsLike] = None
     ) -> PaginatedResponse[Voice]
     
 
-List available voices/models. **Arguments** :
+List available voices/models. Sent again after a lost connection, 408, 429 or 5xx, at most `request_options.max_retries` times (2 by default). **Arguments** :
 
   * `page_size` \- Number of results per page
   * `page_number` \- Page number (1-indexed)
@@ -443,10 +445,10 @@ List available voices/models. **Arguments** :
     
     def get(voice_id: str,
             *,
-            request_options: Optional[RequestOptions] = None) -> Voice
+            request_options: Optional[RequestOptionsLike] = None) -> Voice
     
 
-Get voice by ID. **Arguments** :
+Get voice by ID. Sent again after a lost connection, 408, 429 or 5xx, at most `request_options.max_retries` times (2 by default). **Arguments** :
 
   * `voice_id` \- Voice model ID
   * `request_options` \- Request-level overrides
@@ -472,7 +474,7 @@ Get voice by ID. **Arguments** :
                visibility: Visibility = "private",
                train_mode: str = "fast",
                enhance_audio_quality: bool = True,
-               request_options: Optional[RequestOptions] = None) -> Voice
+               request_options: Optional[RequestOptionsLike] = None) -> Voice
     
 
 Create/clone a new voice. **Arguments** :
@@ -513,7 +515,7 @@ Create/clone a new voice. **Arguments** :
                cover_image: Optional[bytes] = OMIT,
                visibility: Optional[Visibility] = OMIT,
                tags: Optional[builtins.list[str]] = OMIT,
-               request_options: Optional[RequestOptions] = None) -> None
+               request_options: Optional[RequestOptionsLike] = None) -> None
     
 
 Update voice metadata. **Arguments** :
@@ -542,7 +544,7 @@ Update voice metadata. **Arguments** :
     
     def delete(voice_id: str,
                *,
-               request_options: Optional[RequestOptions] = None) -> None
+               request_options: Optional[RequestOptionsLike] = None) -> None
     
 
 Delete a voice. **Arguments** :
@@ -573,13 +575,13 @@ Asynchronous voice management operations.
         page_size: int = 10,
         page_number: int = 1,
         title: Optional[str] = OMIT,
-        tags: Optional[Union[list[str], str]] = OMIT,
+        tags: Optional[Union[builtins.list[str], str]] = OMIT,
         self_only: bool = False,
         author_id: Optional[str] = OMIT,
-        language: Optional[Union[list[str], str]] = OMIT,
-        title_language: Optional[Union[list[str], str]] = OMIT,
+        language: Optional[Union[builtins.list[str], str]] = OMIT,
+        title_language: Optional[Union[builtins.list[str], str]] = OMIT,
         sort_by: Optional[str] = OMIT,
-        request_options: Optional[RequestOptions] = None
+        request_options: Optional[RequestOptionsLike] = None
     ) -> PaginatedResponse[Voice]
     
 
@@ -590,7 +592,7 @@ List available voices/models (async). See sync version for details.
     
     async def get(voice_id: str,
                   *,
-                  request_options: Optional[RequestOptions] = None) -> Voice
+                  request_options: Optional[RequestOptionsLike] = None) -> Voice
     
 
 Get voice by ID (async). See sync version for details.
@@ -598,17 +600,18 @@ Get voice by ID (async). See sync version for details.
 #### create
     
     
-    async def create(*,
-                     title: str,
-                     voices: builtins.list[bytes],
-                     description: Optional[str] = OMIT,
-                     texts: Optional[builtins.list[str]] = OMIT,
-                     tags: Optional[builtins.list[str]] = OMIT,
-                     cover_image: Optional[bytes] = OMIT,
-                     visibility: Visibility = "private",
-                     train_mode: str = "fast",
-                     enhance_audio_quality: bool = True,
-                     request_options: Optional[RequestOptions] = None) -> Voice
+    async def create(
+            *,
+            title: str,
+            voices: builtins.list[bytes],
+            description: Optional[str] = OMIT,
+            texts: Optional[builtins.list[str]] = OMIT,
+            tags: Optional[builtins.list[str]] = OMIT,
+            cover_image: Optional[bytes] = OMIT,
+            visibility: Visibility = "private",
+            train_mode: str = "fast",
+            enhance_audio_quality: bool = True,
+            request_options: Optional[RequestOptionsLike] = None) -> Voice
     
 
 Create/clone a new voice (async). See sync version for details.
@@ -623,7 +626,7 @@ Create/clone a new voice (async). See sync version for details.
                      cover_image: Optional[bytes] = OMIT,
                      visibility: Optional[Visibility] = OMIT,
                      tags: Optional[builtins.list[str]] = OMIT,
-                     request_options: Optional[RequestOptions] = None) -> None
+                     request_options: Optional[RequestOptionsLike] = None) -> None
     
 
 Update voice metadata (async). See sync version for details.
@@ -633,7 +636,7 @@ Update voice metadata (async). See sync version for details.
     
     async def delete(voice_id: str,
                      *,
-                     request_options: Optional[RequestOptions] = None) -> None
+                     request_options: Optional[RequestOptionsLike] = None) -> None
     
 
 Delete a voice (async). See sync version for details.
@@ -1418,11 +1421,8 @@ List your team’s tools, newest first. Filter with `agent_id` to see one agent�
 Create a workspace tool. `tool_type: webhook` calls your HTTP endpoint during conversations; `tool_type: client` is executed by your own frontend through the SDK (no URL). Describe the call with `parameters` (a JSON Schema object, checked at call time under `parameter_mode: strict`) or the older `arguments` list (every argument a required string, unchecked). Attach it to agents via the agent config’s `tools.tool_ids`. Credential headers (authorization_bearer / authorization_basic, and custom headers whose name looks like a credential, such as `X-Api-Key` or `X-Webhook-Token`) are write-only and read back as `has_secret`. Only what `body_template`, `url` and `headers` reference is sent to the endpoint. A non-GET tool with no `body_template` sends no body, so its parameters are lost unless the URL or headers use them; the response then lists them under `warnings` (as do Get Tool and Update Tool). The tool is still saved. **Arguments** :
 
   * `arguments` \- Older shape of `parameters`: each entry becomes a required string parameter. Mutually exclusive with `parameters` in one request. Reads return both, `arguments` being the string parameters of the schema.
-  * `parameters` \- Call parameters as a JSON Schema object (draft 2020-12):
-  * “type` - object` (filled in when omitted), `properties`, `required`. Standard meaning throughout: `required` means the key must be present,
-  * “type` - ["string", "null"]` allows null, `minLength: 1` makes a string non-empty, `enum` and `pattern` constrain the value, `default` fills a key the model left out. Mutually exclusive with `arguments` in one request. A tool created with `parameters` starts in `parameter_mode: strict`.
-  * `parameter_mode` \- Whether the agent runtime checks each call’s arguments against `parameters` before running the tool. `legacy` (the default for tools created with `arguments`, and every tool from before this field
-  * `existed)` \- no check, the model’s arguments run as sent. `strict` (the default for tools created with `parameters`): a call that does not satisfy the schema is refused and the model is told to ask the caller for the missing information, and the LLM provider’s constrained decoding is turned on where the model supports it (OpenAI models and a custom OpenAI-compatible endpoint receive the tool with `strict: true`, Gemini on the platform’s native channel runs validated function calling). Changing `parameters` never changes the mode, and the mode can be changed on its own.
+  * `parameters` \- Call parameters as a JSON Schema object (draft 2020-12): `type: object` (filled in when omitted), `properties`, `required`. Standard meaning throughout: `required` means the key must be present, `type: ["string", "null"]` allows null, `minLength: 1` makes a string non-empty, `enum` and `pattern` constrain the value, `default` fills a key the model left out. Mutually exclusive with `arguments` in one request. A tool created with `parameters` starts in `parameter_mode: strict`.
+  * `parameter_mode` \- Whether the agent runtime checks each call’s arguments against `parameters` before running the tool. `legacy` (the default for tools created with `arguments`, and every tool from before this field existed): no check, the model’s arguments run as sent. `strict` (the default for tools created with `parameters`): a call that does not satisfy the schema is refused and the model is told to ask the caller for the missing information, and the LLM provider’s constrained decoding is turned on where the model supports it (OpenAI models and a custom OpenAI-compatible endpoint receive the tool with `strict: true`, Gemini on the platform’s native channel runs validated function calling). Changing `parameters` never changes the mode, and the mode can be changed on its own.
   * `body_template` \- Request body sent for non-GET calls. `{{argument}}`, `{{system.*}}` and custom session variable placeholders are filled in at call time; a missing or null value becomes empty, except outside a JSON string, as described next. When the body’s content type is JSON (the default `application/json`, any `+json` type, or a `Content-Type` header saying so), a placeholder inside a JSON string, such as `{"note": "{{note}}"}`, is JSON-escaped, so quotes, backslashes and newlines in the value keep the body valid JSON. A placeholder outside a string, such as `{"count": {{count}}}`, is inserted as is, so it can carry a number, boolean or object; when its value is missing or null it becomes `null`, as in `{"count": null}`, so an optional parameter the agent leaves out keeps the body valid JSON; a template that is only one placeholder sends no body then. Other content types are filled in as is. The body is only this template: parameters are not added on their own. With an empty template a non-GET call sends no body, and a parameter that `url` and `headers` do not reference either never reaches the endpoint.
   * `pre_tool_speech` \- What the caller hears as this tool starts, when the agent’s own reply has not said anything yet. `auto` (the default for a new tool): the platform decides for each call whether a line is worth saying, and the model writes the line when one is said. `static`: the agent says `message` as written (required, one language). `off`: nothing (what a tool created before this field reads as). Applies to blocking webhook tools and to client tools with `expects_response: true`. It is stored but not used for other tools.
   * `request_options` \- Request-level overrides
@@ -1476,11 +1476,8 @@ Fetch one tool’s full definition. Credential header values are never returned 
 Patch tool fields; omitted fields keep their value (null is rejected — send an empty string to clear a text field). `headers` replaces the header list wholesale, and a header left out is deleted. To change one header, take the `headers` that Get Tool returned, change that one and send the whole list back: write-only headers (credentials) come back with `value: null`, and sending that null keeps the stored value, matched by name (case-insensitive) and kind. To replace a credential give its new value; to clear it send an empty string. Sending null for a header with no stored value of that name and kind returns 422, as does null on a header that is not write-only. Attached agents’ drafts pick up the change immediately; published versions stay frozen until re-published, except for credential values: a new authorization_bearer / authorization_basic value reaches published versions at their next session, as long as the header keeps its name and kind. Calls already in progress keep the value they started with. **Arguments** :
 
   * `arguments` \- Older shape of `parameters`: each entry becomes a required string parameter. Mutually exclusive with `parameters` in one request. Reads return both, `arguments` being the string parameters of the schema.
-  * `parameters` \- Call parameters as a JSON Schema object (draft 2020-12):
-  * “type` - object` (filled in when omitted), `properties`, `required`. Standard meaning throughout: `required` means the key must be present,
-  * “type` - ["string", "null"]` allows null, `minLength: 1` makes a string non-empty, `enum` and `pattern` constrain the value, `default` fills a key the model left out. Mutually exclusive with `arguments` in one request. A tool created with `parameters` starts in `parameter_mode: strict`.
-  * `parameter_mode` \- Whether the agent runtime checks each call’s arguments against `parameters` before running the tool. `legacy` (the default for tools created with `arguments`, and every tool from before this field
-  * `existed)` \- no check, the model’s arguments run as sent. `strict` (the default for tools created with `parameters`): a call that does not satisfy the schema is refused and the model is told to ask the caller for the missing information, and the LLM provider’s constrained decoding is turned on where the model supports it (OpenAI models and a custom OpenAI-compatible endpoint receive the tool with `strict: true`, Gemini on the platform’s native channel runs validated function calling). Changing `parameters` never changes the mode, and the mode can be changed on its own.
+  * `parameters` \- Call parameters as a JSON Schema object (draft 2020-12): `type: object` (filled in when omitted), `properties`, `required`. Standard meaning throughout: `required` means the key must be present, `type: ["string", "null"]` allows null, `minLength: 1` makes a string non-empty, `enum` and `pattern` constrain the value, `default` fills a key the model left out. Mutually exclusive with `arguments` in one request. A tool created with `parameters` starts in `parameter_mode: strict`.
+  * `parameter_mode` \- Whether the agent runtime checks each call’s arguments against `parameters` before running the tool. `legacy` (the default for tools created with `arguments`, and every tool from before this field existed): no check, the model’s arguments run as sent. `strict` (the default for tools created with `parameters`): a call that does not satisfy the schema is refused and the model is told to ask the caller for the missing information, and the LLM provider’s constrained decoding is turned on where the model supports it (OpenAI models and a custom OpenAI-compatible endpoint receive the tool with `strict: true`, Gemini on the platform’s native channel runs validated function calling). Changing `parameters` never changes the mode, and the mode can be changed on its own.
   * `body_template` \- Request body sent for non-GET calls. `{{argument}}`, `{{system.*}}` and custom session variable placeholders are filled in at call time; a missing or null value becomes empty, except outside a JSON string, as described next. When the body’s content type is JSON (the default `application/json`, any `+json` type, or a `Content-Type` header saying so), a placeholder inside a JSON string, such as `{"note": "{{note}}"}`, is JSON-escaped, so quotes, backslashes and newlines in the value keep the body valid JSON. A placeholder outside a string, such as `{"count": {{count}}}`, is inserted as is, so it can carry a number, boolean or object; when its value is missing or null it becomes `null`, as in `{"count": null}`, so an optional parameter the agent leaves out keeps the body valid JSON; a template that is only one placeholder sends no body then. Other content types are filled in as is. The body is only this template: parameters are not added on their own. With an empty template a non-GET call sends no body, and a parameter that `url` and `headers` do not reference either never reaches the endpoint.
   * `headers` \- Replaces the whole header list; a header left out is deleted. Send back what Get Tool returned, changed where you want: a write-only header read back with `value: null` keeps its stored value.
   * `pre_tool_speech` \- What the caller hears as this tool starts, when the agent’s own reply has not said anything yet. `auto` (the default for a new tool): the platform decides for each call whether a line is worth saying, and the model writes the line when one is said. `static`: the agent says `message` as written (required, one language). `off`: nothing (what a tool created before this field reads as). Applies to blocking webhook tools and to client tools with `expects_response: true`. It is stored but not used for other tools.
@@ -1650,11 +1647,8 @@ List your team’s tools, newest first. Filter with `agent_id` to see one agent�
 Create a workspace tool. `tool_type: webhook` calls your HTTP endpoint during conversations; `tool_type: client` is executed by your own frontend through the SDK (no URL). Describe the call with `parameters` (a JSON Schema object, checked at call time under `parameter_mode: strict`) or the older `arguments` list (every argument a required string, unchecked). Attach it to agents via the agent config’s `tools.tool_ids`. Credential headers (authorization_bearer / authorization_basic, and custom headers whose name looks like a credential, such as `X-Api-Key` or `X-Webhook-Token`) are write-only and read back as `has_secret`. Only what `body_template`, `url` and `headers` reference is sent to the endpoint. A non-GET tool with no `body_template` sends no body, so its parameters are lost unless the URL or headers use them; the response then lists them under `warnings` (as do Get Tool and Update Tool). The tool is still saved. **Arguments** :
 
   * `arguments` \- Older shape of `parameters`: each entry becomes a required string parameter. Mutually exclusive with `parameters` in one request. Reads return both, `arguments` being the string parameters of the schema.
-  * `parameters` \- Call parameters as a JSON Schema object (draft 2020-12):
-  * “type` - object` (filled in when omitted), `properties`, `required`. Standard meaning throughout: `required` means the key must be present,
-  * “type` - ["string", "null"]` allows null, `minLength: 1` makes a string non-empty, `enum` and `pattern` constrain the value, `default` fills a key the model left out. Mutually exclusive with `arguments` in one request. A tool created with `parameters` starts in `parameter_mode: strict`.
-  * `parameter_mode` \- Whether the agent runtime checks each call’s arguments against `parameters` before running the tool. `legacy` (the default for tools created with `arguments`, and every tool from before this field
-  * `existed)` \- no check, the model’s arguments run as sent. `strict` (the default for tools created with `parameters`): a call that does not satisfy the schema is refused and the model is told to ask the caller for the missing information, and the LLM provider’s constrained decoding is turned on where the model supports it (OpenAI models and a custom OpenAI-compatible endpoint receive the tool with `strict: true`, Gemini on the platform’s native channel runs validated function calling). Changing `parameters` never changes the mode, and the mode can be changed on its own.
+  * `parameters` \- Call parameters as a JSON Schema object (draft 2020-12): `type: object` (filled in when omitted), `properties`, `required`. Standard meaning throughout: `required` means the key must be present, `type: ["string", "null"]` allows null, `minLength: 1` makes a string non-empty, `enum` and `pattern` constrain the value, `default` fills a key the model left out. Mutually exclusive with `arguments` in one request. A tool created with `parameters` starts in `parameter_mode: strict`.
+  * `parameter_mode` \- Whether the agent runtime checks each call’s arguments against `parameters` before running the tool. `legacy` (the default for tools created with `arguments`, and every tool from before this field existed): no check, the model’s arguments run as sent. `strict` (the default for tools created with `parameters`): a call that does not satisfy the schema is refused and the model is told to ask the caller for the missing information, and the LLM provider’s constrained decoding is turned on where the model supports it (OpenAI models and a custom OpenAI-compatible endpoint receive the tool with `strict: true`, Gemini on the platform’s native channel runs validated function calling). Changing `parameters` never changes the mode, and the mode can be changed on its own.
   * `body_template` \- Request body sent for non-GET calls. `{{argument}}`, `{{system.*}}` and custom session variable placeholders are filled in at call time; a missing or null value becomes empty, except outside a JSON string, as described next. When the body’s content type is JSON (the default `application/json`, any `+json` type, or a `Content-Type` header saying so), a placeholder inside a JSON string, such as `{"note": "{{note}}"}`, is JSON-escaped, so quotes, backslashes and newlines in the value keep the body valid JSON. A placeholder outside a string, such as `{"count": {{count}}}`, is inserted as is, so it can carry a number, boolean or object; when its value is missing or null it becomes `null`, as in `{"count": null}`, so an optional parameter the agent leaves out keeps the body valid JSON; a template that is only one placeholder sends no body then. Other content types are filled in as is. The body is only this template: parameters are not added on their own. With an empty template a non-GET call sends no body, and a parameter that `url` and `headers` do not reference either never reaches the endpoint.
   * `pre_tool_speech` \- What the caller hears as this tool starts, when the agent’s own reply has not said anything yet. `auto` (the default for a new tool): the platform decides for each call whether a line is worth saying, and the model writes the line when one is said. `static`: the agent says `message` as written (required, one language). `off`: nothing (what a tool created before this field reads as). Applies to blocking webhook tools and to client tools with `expects_response: true`. It is stored but not used for other tools.
   * `request_options` \- Request-level overrides
@@ -1708,11 +1702,8 @@ Fetch one tool’s full definition. Credential header values are never returned 
 Patch tool fields; omitted fields keep their value (null is rejected — send an empty string to clear a text field). `headers` replaces the header list wholesale, and a header left out is deleted. To change one header, take the `headers` that Get Tool returned, change that one and send the whole list back: write-only headers (credentials) come back with `value: null`, and sending that null keeps the stored value, matched by name (case-insensitive) and kind. To replace a credential give its new value; to clear it send an empty string. Sending null for a header with no stored value of that name and kind returns 422, as does null on a header that is not write-only. Attached agents’ drafts pick up the change immediately; published versions stay frozen until re-published, except for credential values: a new authorization_bearer / authorization_basic value reaches published versions at their next session, as long as the header keeps its name and kind. Calls already in progress keep the value they started with. **Arguments** :
 
   * `arguments` \- Older shape of `parameters`: each entry becomes a required string parameter. Mutually exclusive with `parameters` in one request. Reads return both, `arguments` being the string parameters of the schema.
-  * `parameters` \- Call parameters as a JSON Schema object (draft 2020-12):
-  * “type` - object` (filled in when omitted), `properties`, `required`. Standard meaning throughout: `required` means the key must be present,
-  * “type` - ["string", "null"]` allows null, `minLength: 1` makes a string non-empty, `enum` and `pattern` constrain the value, `default` fills a key the model left out. Mutually exclusive with `arguments` in one request. A tool created with `parameters` starts in `parameter_mode: strict`.
-  * `parameter_mode` \- Whether the agent runtime checks each call’s arguments against `parameters` before running the tool. `legacy` (the default for tools created with `arguments`, and every tool from before this field
-  * `existed)` \- no check, the model’s arguments run as sent. `strict` (the default for tools created with `parameters`): a call that does not satisfy the schema is refused and the model is told to ask the caller for the missing information, and the LLM provider’s constrained decoding is turned on where the model supports it (OpenAI models and a custom OpenAI-compatible endpoint receive the tool with `strict: true`, Gemini on the platform’s native channel runs validated function calling). Changing `parameters` never changes the mode, and the mode can be changed on its own.
+  * `parameters` \- Call parameters as a JSON Schema object (draft 2020-12): `type: object` (filled in when omitted), `properties`, `required`. Standard meaning throughout: `required` means the key must be present, `type: ["string", "null"]` allows null, `minLength: 1` makes a string non-empty, `enum` and `pattern` constrain the value, `default` fills a key the model left out. Mutually exclusive with `arguments` in one request. A tool created with `parameters` starts in `parameter_mode: strict`.
+  * `parameter_mode` \- Whether the agent runtime checks each call’s arguments against `parameters` before running the tool. `legacy` (the default for tools created with `arguments`, and every tool from before this field existed): no check, the model’s arguments run as sent. `strict` (the default for tools created with `parameters`): a call that does not satisfy the schema is refused and the model is told to ask the caller for the missing information, and the LLM provider’s constrained decoding is turned on where the model supports it (OpenAI models and a custom OpenAI-compatible endpoint receive the tool with `strict: true`, Gemini on the platform’s native channel runs validated function calling). Changing `parameters` never changes the mode, and the mode can be changed on its own.
   * `body_template` \- Request body sent for non-GET calls. `{{argument}}`, `{{system.*}}` and custom session variable placeholders are filled in at call time; a missing or null value becomes empty, except outside a JSON string, as described next. When the body’s content type is JSON (the default `application/json`, any `+json` type, or a `Content-Type` header saying so), a placeholder inside a JSON string, such as `{"note": "{{note}}"}`, is JSON-escaped, so quotes, backslashes and newlines in the value keep the body valid JSON. A placeholder outside a string, such as `{"count": {{count}}}`, is inserted as is, so it can carry a number, boolean or object; when its value is missing or null it becomes `null`, as in `{"count": null}`, so an optional parameter the agent leaves out keeps the body valid JSON; a template that is only one placeholder sends no body then. Other content types are filled in as is. The body is only this template: parameters are not added on their own. With an empty template a non-GET call sends no body, and a parameter that `url` and `headers` do not reference either never reaches the endpoint.
   * `headers` \- Replaces the whole header list; a header left out is deleted. Send back what Get Tool returned, changed where you want: a write-only header read back with `value: null` keeps its stored value.
   * `pre_tool_speech` \- What the caller hears as this tool starts, when the agent’s own reply has not said anything yet. `auto` (the default for a new tool): the platform decides for each call whether a line is worth saying, and the model writes the line when one is said. `static`: the agent says `message` as written (required, one language). `off`: nothing (what a tool created before this field reads as). Applies to blocking webhook tools and to client tools with `expects_response: true`. It is stored but not used for other tools.
@@ -2733,8 +2724,7 @@ Delete a connection. It is refused with 409 while any agent’s draft config sti
 
 Attach a connection to an agent, or change the settings of an attachment the agent already has. The agent must be in the connection’s workspace, otherwise it is a 404 “Agent not found”. A new attachment starts from defaults for the fields you leave out: the provider’s default tools enabled, `confirm_before_write` true and `pre_tool_speech` `{"mode": "auto"}`. For an existing attachment only the fields you send change; `settings` is merged into the stored settings. Send `{}` to attach with all defaults. A null value is rejected (omit the field to keep it), and so are unknown tool names and `pre_tool_speech.mode: "static"`. This writes the agent’s draft, like the config PATCH: calls use the attachment after you publish the agent. The draft’s `config_hash` changes, so a publish that still sends the earlier `expected_config_hash` gets a 409\. Read what an agent has attached from `tools.integrations` in its config. **Arguments** :
 
-  * `pre_tool_speech` \- What the caller hears as one of this attachment’s tools starts, one setting for all of them. `auto` (the default for a new
-  * `attachment)` \- the platform decides for each call whether a line is worth saying, and the model writes the line when one is said. `off`: nothing (what an attachment made before this field reads as).
+  * `pre_tool_speech` \- What the caller hears as one of this attachment’s tools starts, one setting for all of them. `auto` (the default for a new attachment): the platform decides for each call whether a line is worth saying, and the model writes the line when one is said. `off`: nothing (what an attachment made before this field reads as).
   * `request_options` \- Request-level overrides
 
 
@@ -2885,8 +2875,7 @@ Delete a connection. It is refused with 409 while any agent’s draft config sti
 
 Attach a connection to an agent, or change the settings of an attachment the agent already has. The agent must be in the connection’s workspace, otherwise it is a 404 “Agent not found”. A new attachment starts from defaults for the fields you leave out: the provider’s default tools enabled, `confirm_before_write` true and `pre_tool_speech` `{"mode": "auto"}`. For an existing attachment only the fields you send change; `settings` is merged into the stored settings. Send `{}` to attach with all defaults. A null value is rejected (omit the field to keep it), and so are unknown tool names and `pre_tool_speech.mode: "static"`. This writes the agent’s draft, like the config PATCH: calls use the attachment after you publish the agent. The draft’s `config_hash` changes, so a publish that still sends the earlier `expected_config_hash` gets a 409\. Read what an agent has attached from `tools.integrations` in its config. **Arguments** :
 
-  * `pre_tool_speech` \- What the caller hears as one of this attachment’s tools starts, one setting for all of them. `auto` (the default for a new
-  * `attachment)` \- the platform decides for each call whether a line is worth saying, and the model writes the line when one is said. `off`: nothing (what an attachment made before this field reads as).
+  * `pre_tool_speech` \- What the caller hears as one of this attachment’s tools starts, one setting for all of them. `auto` (the default for a new attachment): the platform decides for each call whether a line is worth saying, and the model writes the line when one is said. `off`: nothing (what an attachment made before this field reads as).
   * `request_options` \- Request-level overrides
 
 
@@ -3179,7 +3168,23 @@ Upload an mp3/wav/ogg/m4a clip, up to 10 MB and 300 seconds. Send `multipart/for
                request_options: Optional[RequestOptions] = None) -> None
     
 
-Soft-deletes the clip. An agent still naming it in `voice.background_sound.custom_asset_id` falls back to silence for that ambience at its next session rather than failing the call. **Arguments** :
+Deletes the clip. An agent still naming it in `voice.background_sound.custom_asset_id` falls back to silence for that ambience at its next session rather than failing the call. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### get_preview
+    
+    
+    def get_preview(
+        asset_id: str,
+        *,
+        request_options: Optional[RequestOptions] = None
+    ) -> AgentBackgroundSoundPreview
+    
+
+Get a short-lived URL to play or download an uploaded clip. The URL points to the audio as it plays in calls: transcoded to mono Ogg/Opus and loudness-normalized, not your original upload. It works until `expires_at`, unless the clip is deleted first; after `expires_at`, call this again for a fresh one. Treat the URL as a secret and keep it out of logs. **Arguments** :
 
   * `request_options` \- Request-level overrides
 
@@ -3231,7 +3236,23 @@ Upload an mp3/wav/ogg/m4a clip, up to 10 MB and 300 seconds. Send `multipart/for
                      request_options: Optional[RequestOptions] = None) -> None
     
 
-Soft-deletes the clip. An agent still naming it in `voice.background_sound.custom_asset_id` falls back to silence for that ambience at its next session rather than failing the call. **Arguments** :
+Deletes the clip. An agent still naming it in `voice.background_sound.custom_asset_id` falls back to silence for that ambience at its next session rather than failing the call. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### get_preview
+    
+    
+    async def get_preview(
+        asset_id: str,
+        *,
+        request_options: Optional[RequestOptions] = None
+    ) -> AgentBackgroundSoundPreview
+    
+
+Get a short-lived URL to play or download an uploaded clip. The URL points to the audio as it plays in calls: transcoded to mono Ogg/Opus and loudness-normalized, not your original upload. It works until `expires_at`, unless the clip is deleted first; after `expires_at`, call this again for a fresh one. Treat the URL as a secret and keep it out of logs. **Arguments** :
 
   * `request_options` \- Request-level overrides
 
@@ -4784,17 +4805,18 @@ Synchronous TTS operations.
 #### stream
     
     
-    def stream(*,
-               text: str,
-               reference_id: Optional[str] = None,
-               references: Optional[list[ReferenceAudio]] = None,
-               format: Optional[AudioFormat] = None,
-               latency: Optional[LatencyMode] = None,
-               speed: Optional[float] = None,
-               language: Optional[str] = None,
-               config: TTSConfig = TTSConfig(),
-               model: Union[Model, str] = "s3-pro",
-               request_options: Optional[RequestOptions] = None) -> AudioStream
+    def stream(
+            *,
+            text: str,
+            reference_id: Optional[str] = None,
+            references: Optional[list[ReferenceAudio]] = None,
+            format: Optional[AudioFormat] = None,
+            latency: Optional[LatencyMode] = None,
+            speed: Optional[float] = None,
+            language: Optional[str] = None,
+            config: TTSConfig = TTSConfig(),
+            model: Union[Model, str] = "s3-pro",
+            request_options: Optional[RequestOptionsLike] = None) -> AudioStream
     
 
 Stream text-to-speech audio chunks. **Arguments** :
@@ -4838,7 +4860,7 @@ Stream text-to-speech audio chunks. **Arguments** :
                 language: Optional[str] = None,
                 config: TTSConfig = TTSConfig(),
                 model: Union[Model, str] = "s3-pro",
-                request_options: Optional[RequestOptions] = None) -> bytes
+                request_options: Optional[RequestOptionsLike] = None) -> bytes
     
 
 Convert text to speech and return complete audio as bytes. This is a convenience method that streams all audio chunks and combines them. For chunk-by-chunk processing, use stream() instead. **Arguments** :
@@ -4876,17 +4898,17 @@ Convert text to speech and return complete audio as bytes. This is a convenience
     
     
     def stream_with_timestamps(
-            *,
-            text: str,
-            reference_id: Optional[str] = None,
-            references: Optional[list[ReferenceAudio]] = None,
-            format: Optional[AudioFormat] = None,
-            latency: Optional[LatencyMode] = None,
-            speed: Optional[float] = None,
-            language: Optional[str] = None,
-            config: TTSConfig = TTSConfig(),
-            model: Union[Model, str] = "s3-pro",
-            request_options: Optional[RequestOptions] = None
+        *,
+        text: str,
+        reference_id: Optional[str] = None,
+        references: Optional[list[ReferenceAudio]] = None,
+        format: Optional[AudioFormat] = None,
+        latency: Optional[LatencyMode] = None,
+        speed: Optional[float] = None,
+        language: Optional[str] = None,
+        config: TTSConfig = TTSConfig(),
+        model: Union[Model, str] = "s3-pro",
+        request_options: Optional[RequestOptionsLike] = None
     ) -> TTSTimestampStream
     
 
@@ -4923,17 +4945,17 @@ Stream text-to-speech audio together with word-level timestamps. Each event carr
     
     
     def convert_with_timestamps(
-            *,
-            text: str,
-            reference_id: Optional[str] = None,
-            references: Optional[list[ReferenceAudio]] = None,
-            format: Optional[AudioFormat] = None,
-            latency: Optional[LatencyMode] = None,
-            speed: Optional[float] = None,
-            language: Optional[str] = None,
-            config: TTSConfig = TTSConfig(),
-            model: Union[Model, str] = "s3-pro",
-            request_options: Optional[RequestOptions] = None
+        *,
+        text: str,
+        reference_id: Optional[str] = None,
+        references: Optional[list[ReferenceAudio]] = None,
+        format: Optional[AudioFormat] = None,
+        latency: Optional[LatencyMode] = None,
+        speed: Optional[float] = None,
+        language: Optional[str] = None,
+        config: TTSConfig = TTSConfig(),
+        model: Union[Model, str] = "s3-pro",
+        request_options: Optional[RequestOptionsLike] = None
     ) -> TTSTimestampResult
     
 
@@ -5092,7 +5114,8 @@ Asynchronous TTS operations.
             language: Optional[str] = None,
             config: TTSConfig = TTSConfig(),
             model: Union[Model, str] = "s3-pro",
-            request_options: Optional[RequestOptions] = None) -> AsyncAudioStream
+            request_options: Optional[RequestOptionsLike] = None
+    ) -> AsyncAudioStream
     
 
 Stream text-to-speech audio chunks (async). **Arguments** :
@@ -5127,17 +5150,18 @@ Stream text-to-speech audio chunks (async). **Arguments** :
 #### convert
     
     
-    async def convert(*,
-                      text: str,
-                      reference_id: Optional[str] = None,
-                      references: Optional[list[ReferenceAudio]] = None,
-                      format: Optional[AudioFormat] = None,
-                      latency: Optional[LatencyMode] = None,
-                      speed: Optional[float] = None,
-                      language: Optional[str] = None,
-                      config: TTSConfig = TTSConfig(),
-                      model: Union[Model, str] = "s3-pro",
-                      request_options: Optional[RequestOptions] = None) -> bytes
+    async def convert(
+            *,
+            text: str,
+            reference_id: Optional[str] = None,
+            references: Optional[list[ReferenceAudio]] = None,
+            format: Optional[AudioFormat] = None,
+            latency: Optional[LatencyMode] = None,
+            speed: Optional[float] = None,
+            language: Optional[str] = None,
+            config: TTSConfig = TTSConfig(),
+            model: Union[Model, str] = "s3-pro",
+            request_options: Optional[RequestOptionsLike] = None) -> bytes
     
 
 Convert text to speech and return complete audio as bytes (async). This is a convenience method that streams all audio chunks and combines them. For chunk-by-chunk processing, use stream() instead. **Arguments** :
@@ -5185,7 +5209,7 @@ Convert text to speech and return complete audio as bytes (async). This is a con
         language: Optional[str] = None,
         config: TTSConfig = TTSConfig(),
         model: Union[Model, str] = "s3-pro",
-        request_options: Optional[RequestOptions] = None
+        request_options: Optional[RequestOptionsLike] = None
     ) -> AsyncTTSTimestampStream
     
 
@@ -5223,17 +5247,17 @@ Stream text-to-speech audio together with word-level timestamps (async). Each ev
     
     
     async def convert_with_timestamps(
-            *,
-            text: str,
-            reference_id: Optional[str] = None,
-            references: Optional[list[ReferenceAudio]] = None,
-            format: Optional[AudioFormat] = None,
-            latency: Optional[LatencyMode] = None,
-            speed: Optional[float] = None,
-            language: Optional[str] = None,
-            config: TTSConfig = TTSConfig(),
-            model: Union[Model, str] = "s3-pro",
-            request_options: Optional[RequestOptions] = None
+        *,
+        text: str,
+        reference_id: Optional[str] = None,
+        references: Optional[list[ReferenceAudio]] = None,
+        format: Optional[AudioFormat] = None,
+        latency: Optional[LatencyMode] = None,
+        speed: Optional[float] = None,
+        language: Optional[str] = None,
+        config: TTSConfig = TTSConfig(),
+        model: Union[Model, str] = "s3-pro",
+        request_options: Optional[RequestOptionsLike] = None
     ) -> TTSTimestampResult
     
 
@@ -5618,12 +5642,13 @@ Synchronous account operations.
 #### get_credits
     
     
-    def get_credits(*,
-                    check_free_credit: Optional[bool] = OMIT,
-                    request_options: Optional[RequestOptions] = None) -> Credits
+    def get_credits(
+            *,
+            check_free_credit: Optional[bool] = OMIT,
+            request_options: Optional[RequestOptionsLike] = None) -> Credits
     
 
-Get API credit balance. **Arguments** :
+Get API credit balance. Sent again after a lost connection, 408, 429 or 5xx, at most `request_options.max_retries` times (2 by default). **Arguments** :
 
   * `check_free_credit` \- Whether to check free credit availability
   * `request_options` \- Request-level overrides
@@ -5645,10 +5670,11 @@ Get API credit balance. **Arguments** :
     
     
     def get_package(*,
-                    request_options: Optional[RequestOptions] = None) -> Package
+                    request_options: Optional[RequestOptionsLike] = None
+                    ) -> Package
     
 
-Get package information. **Arguments** :
+Get package information. Sent again after a lost connection, 408, 429 or 5xx, at most `request_options.max_retries` times (2 by default). **Arguments** :
 
   * `request_options` \- Request-level overrides
 
@@ -5674,10 +5700,10 @@ Asynchronous account operations.
     async def get_credits(
             *,
             check_free_credit: Optional[bool] = OMIT,
-            request_options: Optional[RequestOptions] = None) -> Credits
+            request_options: Optional[RequestOptionsLike] = None) -> Credits
     
 
-Get API credit balance (async). **Arguments** :
+Get API credit balance (async). Sent again after a lost connection, 408, 429 or 5xx, at most `request_options.max_retries` times (2 by default). **Arguments** :
 
   * `check_free_credit` \- Whether to check free credit availability
   * `request_options` \- Request-level overrides
@@ -5699,11 +5725,11 @@ Get API credit balance (async). **Arguments** :
     
     
     async def get_package(*,
-                          request_options: Optional[RequestOptions] = None
+                          request_options: Optional[RequestOptionsLike] = None
                           ) -> Package
     
 
-Get package information (async). **Arguments** :
+Get package information (async). Sent again after a lost connection, 408, 429 or 5xx, at most `request_options.max_retries` times (2 by default). **Arguments** :
 
   * `request_options` \- Request-level overrides
 
@@ -5744,7 +5770,7 @@ Synchronous ASR operations.
             verbatim: Optional[bool] = None,
             keyterms: Optional[Sequence[str]] = None,
             model: Optional[str] = None,
-            request_options: Optional[RequestOptions] = None) -> ASRResponse
+            request_options: Optional[RequestOptionsLike] = None) -> ASRResponse
     
 
 Transcribe audio to text. **Arguments** :
@@ -5897,7 +5923,7 @@ Asynchronous ASR operations.
             verbatim: Optional[bool] = None,
             keyterms: Optional[Sequence[str]] = None,
             model: Optional[str] = None,
-            request_options: Optional[RequestOptions] = None) -> ASRResponse
+            request_options: Optional[RequestOptionsLike] = None) -> ASRResponse
     
 
 Transcribe audio to text (async). **Arguments** :

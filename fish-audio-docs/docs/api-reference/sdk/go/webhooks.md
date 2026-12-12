@@ -1,0 +1,169 @@
+---
+url: https://docs.fish.audio/api-reference/sdk/go/webhooks/
+title: Webhooks - Fish Audio
+method: scrapling+scrapegraph
+fetched_at: 2026-12-12T00:41:12.706742+00:00
+---
+
+# Webhooks - Fish Audio
+
+> Source: https://docs.fish.audio/api-reference/sdk/go/webhooks/
+
+## On this page
+
+Back to top
+
+  * webhooks
+  * Constants
+  * func Verify
+  * type Event
+    * func Unwrap
+  * type PayloadError
+    * func (*PayloadError) Error
+    * func (*PayloadError) IsFishAudioError
+  * type SignatureError
+    * func (*SignatureError) Error
+    * func (*SignatureError) IsFishAudioError
+
+
+
+Go SDK
+
+# Webhooks
+
+Copy pageCopy page
+
+Verify the requests Fish Audio sends to your server
+
+Copy pageCopy page
+
+# webhooks
+    
+    
+    import "github.com/fishaudio/fish-audio-go/webhooks"
+    
+
+Package webhooks verifies the requests Fish Audio sends to your server: webhooks (call.ended, call.analyzed, phone_call.dial_finished), the inbound-call request (call.inbound), and webhook-tool requests. It needs no API key and no client.
+    
+    
+    func handle(w http.ResponseWriter, r *http.Request) {
+    	r.Body = http.MaxBytesReader(w, r.Body, 1<<20)
+    	body, err := io.ReadAll(r.Body)
+    	…
+    	event, err := webhooks.Unwrap(body, r.Header, os.Getenv("FISH_WEBHOOK_SECRET"))
+    	var bad *webhooks.SignatureError
+    	if errors.As(err, &bad) {
+    		http.Error(w, "unauthorized", http.StatusUnauthorized)
+    		return
+    	}
+    	...
+    	switch {
+    	case event.Payload.OfCallEnded != nil:
+    		...
+    	}
+    }
+    
+
+Pass the raw body, as it arrived: the signature covers its exact bytes. The signature is the header X-Fish-Webhook-Signature: t=<unix seconds>,v1=<hex>, where hex is the lowercase hex of HMAC-SHA256 with the secret as key over “<t>.” followed by the body. A test of your handler can sign a request the same way.
+
+## Constants
+
+Kinds of event this version of the SDK has a type for. The platform can add events: ignore the ones you do not handle.
+    
+    
+    const (
+        KindCallEnded             = "call.ended"
+        KindCallAnalyzed          = "call.analyzed"
+        KindPhoneCallDialFinished = "phone_call.dial_finished"
+        KindCallInbound           = "call.inbound"
+    )
+    
+
+SignatureHeader is the header that carries the signature.
+    
+    
+    const SignatureHeader = "X-Fish-Webhook-Signature"
+    
+
+## func Verify
+    
+    
+    func Verify(body []byte, header http.Header, secrets ...string) ([]byte, error)
+    
+
+Verify verifies a webhook-tool request and returns its body, to decode into your own type: the body is what the tool’s template makes. When the request’s Content-Type is JSON (or there is none), the body must be JSON or empty. A GET request has no body: pass nil. The signature covers the body only, not the URL or the method: a value the tool puts in the URL is not protected by it. The errors are those of Unwrap.
+
+## type Event
+
+Event is a verified webhook or inbound-call request.
+    
+    
+    type Event struct {
+        // Kind is the event's name, the payload's "event", such as "call.ended".
+        Kind string
+        // Payload is the body. For a Kind this version of the SDK has a type
+        // for, that field of it is set; for any other, none is, and
+        // Payload.RawJSON() has the body.
+        Payload fishaudio.WebhookPayload
+    }
+    
+
+### func Unwrap
+    
+    
+    func Unwrap(body []byte, header http.Header, secrets ...string) (Event, error)
+    
+
+Unwrap verifies a webhook or an inbound-call request and returns its event. secrets is the signing secret of the endpoint, or the new and the old one while you rotate it: one of them must match. It returns a *SignatureError when the request is not proven to come from Fish Audio, a *PayloadError when the signature is right but the body is not an event, and another error when no secret, or a blank one, is given.
+
+## type PayloadError
+
+PayloadError is a request whose signature is right but whose body is not what the function reads: not JSON, or for Unwrap not an event.
+    
+    
+    type PayloadError struct{ Message string }
+    
+
+### func (*PayloadError) Error
+    
+    
+    func (e *PayloadError) Error() string
+    
+
+### func (*PayloadError) IsFishAudioError
+    
+    
+    func (e *PayloadError) IsFishAudioError()
+    
+
+IsFishAudioError marks it as an error of the SDK.
+
+## type SignatureError
+
+SignatureError is a request that is not proven to come from Fish Audio: the signature is missing, malformed or wrong, or its time is more than 5 minutes off this server’s clock. Do not use the request; answer 401.
+    
+    
+    type SignatureError struct{ Message string }
+    
+
+### func (*SignatureError) Error
+    
+    
+    func (e *SignatureError) Error() string
+    
+
+### func (*SignatureError) IsFishAudioError
+    
+    
+    func (e *SignatureError) IsFishAudioError()
+    
+
+IsFishAudioError marks it as an error of the SDK. Generated by [gomarkdoc](https://github.com/princjef/gomarkdoc)
+
+Was this page helpful?
+
+YesNo
+
+[Suggest edits](https://github.com/fishaudio/docs/edit/main/api-reference/sdk/go/webhooks.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/api-reference/sdk/go/webhooks)
+
+[Agent types](https://docs.fish.audio/api-reference/sdk/go/agent-types)[Errors](https://docs.fish.audio/api-reference/sdk/go/errors)

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/agent-errors/
 title: Voice Agents API Errors - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T19:40:04.921544+00:00
+fetched_at: 2026-12-12T00:41:18.776417+00:00
 ---
 
 # Voice Agents API Errors - Fish Audio
@@ -42,16 +42,26 @@ Errors from `/v1/agent/*` come back as JSON with a `status` and a `message`:
 
 The exceptions to that shape:
 
-  * **Validation failures** (`422`) return pydantic’s error list, one entry per problem. Offending input values are stripped, so write-only credentials are never echoed back:
+  * **Validation failures** (`422` when a field fails validation) add an `errors` list, one entry per problem (up to 20), each with the `field` as you sent it, where it was (`in`, such as `body` or `query`), a `code` and a `message`. The top-level `message` repeats the first problem and counts the rest. Offending input values are never echoed back, so write-only credentials stay out of the response:
         
-        [
-          {
-            "type": "value_error",
-            "loc": ["body", "prompt", "system_prompt"],
-            "msg": "Value error, system_prompt exceeds 64000 tokens (got 65001)",
-            "ctx": { "error": "system_prompt exceeds 64000 tokens (got 65001)" }
-          }
-        ]
+        {
+          "status": 422,
+          "message": "voice.speed: Must be a number (and 1 more)",
+          "errors": [
+            {
+              "field": "voice.speed",
+              "in": "body",
+              "code": "invalid_type",
+              "message": "Must be a number"
+            },
+            {
+              "field": "language",
+              "in": "body",
+              "code": "unknown_field",
+              "message": "Unknown field"
+            }
+          ]
+        }
         
 
   * **Phone-call creation** ([`POST /v1/agent/phone-calls`](https://docs.fish.audio/api-reference/endpoint/agent/create-phone-call)) adds a machine-readable `reason` field to its errors; see [Outbound calls](https://docs.fish.audio/agents/telephony/outbound-calls#errors) for the full list.
@@ -67,21 +77,20 @@ Status| Meaning| What to do
 ---|---|---  
 `400`| The request is well-formed JSON but semantically wrong| Read the `message`; it names the field or rule.  
 `401`| Missing, invalid, or expired API key| Send `Authorization: Bearer <key>`; check it on [API Keys](https://fish.audio/app/api-keys).  
-`402`| Out of API credit| Top up. Only session creation and phone-number purchase charge up front, so a `402` never leaves a partial charge.  
+`402`| Out of API credit| Top up. A `402` never leaves a partial charge: session creation only checks the balance, and a phone-number purchase is refused before the number is bought.  
 `403`| The action is not allowed for this caller| See 403 causes below.  
 `404`| The resource doesn’t exist, or isn’t yours| Cross-team access returns the same `404` as a missing id, so treat both identically.  
 `409`| A state conflict blocks the action| See 409 conflicts below.  
 `415`| Missing body or wrong `Content-Type`| JSON endpoints need `application/json`; knowledge-source uploads need `multipart/form-data`.  
-`422`| Field-level validation failed| Fix the fields listed in the error array.  
+`422`| Field-level validation failed| Fix the fields listed in `errors`. A `422` without `errors`, such as a refused [phone call](https://docs.fish.audio/agents/telephony/outbound-calls#errors), explains itself in `message` and `reason`.  
 `429`| A [limit](https://docs.fish.audio/agents/pricing#limits) was reached, or public session creation is rate limited| Retry after the `retry_after` delay when the response carries one. See Billing and rate limits.  
 `502`| An upstream dependency (conversation gateway, telephony provider) failed| Retry; for a failed phone-number purchase the row stays visible with status `error` and is safe to release.  
-`503`| A platform dependency is temporarily unavailable| Retry with backoff.  
   
 ## 400 vs 422
 
 `422` is field-level validation: unknown fields (the public surface rejects them), length caps, enum values, invalid IANA timezones, dynamic-variable naming. `400` is semantic: an [override](https://docs.fish.audio/agents/deploy/authenticated-sessions#overrides) not enabled for the agent, mutually exclusive pagination parameters (`page` \+ `cursor`), an undecodable cursor, a page offset past 100,000 rows, or a knowledge upload that isn’t UTF-8 plain text. Two quirks worth coding around:
 
-  * **Explicit`null` is rejected** on most `PATCH` fields with `422`: omit a field to keep its value, send `""` to clear a text field. Write-only secrets (`llm.custom.api_key`, webhook `secret`) treat `null` like omission and keep the stored value.
+  * **Explicit`null` is not a reliable way to clear a field.** On [Update Agent](https://docs.fish.audio/api-reference/endpoint/agent/update-agent) and [Update Draft Config](https://docs.fish.audio/api-reference/endpoint/agent/update-draft-config) it is accepted on almost every field: some fields treat it like omission and keep their value, others reset to their default. Omit a field to keep its value, send `""` to clear a text field. Write-only secrets (`llm.custom.api_key`, webhook `secret`) treat `null` like omission and keep the stored value.
   * **Path-parameter validation renders`404`, not `422`**: a non-integer `{version_number}` looks like a missing version.
 
 
@@ -112,7 +121,7 @@ Message| Cause and fix
   
 ## Billing and rate limits
 
-Exactly two endpoints charge before acting, and both can return `402 Out of API credit`: [`POST /v1/agent/sessions`](https://docs.fish.audio/api-reference/endpoint/agent/create-agent-session) (API-key and anonymous public callers alike) and [`POST /v1/agent/phone-numbers`](https://docs.fish.audio/api-reference/endpoint/agent/purchase-phone-number) (the first rental day). A public session whose agent owner is out of credit gets the same `402`, which the [Web SDK](https://docs.fish.audio/agents/deploy/web-sdk#errors) reports as `insufficient_credit`. Usage is settled after each call and never fails a request. `429` means a limit was reached. The first two are described under [Limits](https://docs.fish.audio/agents/pricing#limits).
+[`POST /v1/agent/sessions`](https://docs.fish.audio/api-reference/endpoint/agent/create-agent-session) (API-key and anonymous public callers alike) checks the balance and returns `402 Out of API credit` when it is used up. It charges nothing: the session is [charged when it ends](https://docs.fish.audio/agents/pricing#billing). [`POST /v1/agent/phone-numbers`](https://docs.fish.audio/api-reference/endpoint/agent/purchase-phone-number) with `provider: "twilio"` charges the first rental day before it buys the number, and returns the same `402` when that charge fails. A `sip` import rents nothing and is not charged. A public session whose agent owner is out of credit gets the same `402`, which the [Web SDK](https://docs.fish.audio/agents/deploy/web-sdk#errors) reports as `insufficient_credit`. Usage is settled after each call and never fails a request. `429` means a limit was reached. The first two are described under [Limits](https://docs.fish.audio/agents/pricing#limits).
 
 Cause| Where| Body  
 ---|---|---  
@@ -124,7 +133,7 @@ Apart from these, API-key traffic is not rate limited on this surface.
 
 ## 5xx
 
-`502` names the failing upstream in the message: the conversation gateway (`Agent gateway is unreachable`) or the telephony provider (`Twilio refused the request: …`). Retrying is safe. A failed phone-number purchase leaves the row visible with status `error`, refunds the day charge, and can be released; a failed release keeps the number live so releasing again retries. `503` means a platform dependency was briefly unreachable; retry with backoff.
+`502` names the failing upstream in the message: the conversation gateway (`Agent gateway is unreachable`) or the telephony provider (`Twilio refused the request: …`). Retrying is safe. A failed phone-number purchase leaves the row visible with status `error`, refunds the day charge, and can be released; a failed release keeps the number live so releasing again retries.
 
 ## Going further
 

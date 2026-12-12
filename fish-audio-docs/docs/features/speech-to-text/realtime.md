@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/speech-to-text/realtime/
 title: Realtime Speech to Text - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-11T00:26:54.876115+00:00
+fetched_at: 2026-12-12T00:41:17.379048+00:00
 ---
 
 # Realtime Speech to Text - Fish Audio
@@ -87,19 +87,19 @@ Model| `transcribe-stream-2` (recommended) or `transcribe-stream-1`| `transcribe
 Input| Live 16-bit PCM over a WebSocket| A complete audio file (WAV, MP3, Opus, and more)  
 Output| Events per turn: drafts, turn signals and the final transcript| One transcript, with optional timestamps and speaker turns  
 Turn detection| Yes| No  
-Session length| Up to 60 minutes| Recordings up to 60 minutes  
+Session length| Up to 3 hours| Recordings up to 60 minutes  
   
 The realtime endpoints of the [compatible APIs](https://docs.fish.audio/developer-guide/compat/capabilities) are separate from this endpoint. They use manual commit and have no server-side turn detection.
 
 ## Models
 
-Two models serve this endpoint, with the same turn detection, messages, and limits. Choose one with the `model` header when you connect.
+Two models serve this endpoint, with the same turn detection, messages, and limits. Choose one when you connect: with the `model` header from a server, or with `?model=` in the URL from a browser.
 
-  * **`transcribe-stream-2` (recommended)**: send `model: transcribe-stream-2`, written exactly. Adds: 
+  * **`transcribe-stream-2` (recommended)**: send `model: transcribe-stream-2` or `?model=transcribe-stream-2`, written exactly. Adds: 
     * **`language_hints`** : pass a single language hint (from 52 supported codes), the language you expect such as `["en"]`, in `config` or `configure` to guide recognition.
     * **`results.text_format`** : choose `"written"` (the default) for digits and symbols, or `"spoken"` for words, the way they were said, in `config` or `configure`.
     * **`results.primary_speaker`** : `true` transcribes the person speaking to your agent and leaves out background voices, using opt-in acoustic primary-speaker filtering on finalized multi-speaker turns (`config` or `configure`).
-  * **`transcribe-stream-1`** : the default when no `model` header is sent, or when the header is not an exact match. Refuses `results.text_format` and `results.primary_speaker` with `invalid_config` (or `configured` with `ok: false`), and ignores well-typed `language_hints`.
+  * **`transcribe-stream-1`** : the default when you name no model, or a [well-formed](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime#choose-the-model) name that is not an exact match. Refuses `results.text_format` and `results.primary_speaker` with `invalid_config` (or `configured` with `ok: false`), and ignores well-typed `language_hints`.
 
 Both models also support structured [`results.speaker_turns`](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime#speaker-turns). `session_started.config.model` names the model that serves the session. See the [Transcribe 2 model card](https://docs.fish.audio/developer-guide/models-pricing/models/transcribe-2#benchmarks) for benchmarks.
 
@@ -163,7 +163,7 @@ TypeScript
 
 The Python example reads a WAV file and the TypeScript example reads raw PCM; to make `speech.pcm`, run `ffmpeg -i input.mp3 -ac 1 -ar 16000 -f s16le speech.pcm`. Transcripts start with a speaker tag such as `<|speaker:0|>` by default; `diarize=False` (`diarize: false` in TypeScript) gives plain text. With `AsyncFishAudio`, pass an async iterator and read the events with `async for`.
 
-`client.asr.stream_websocket()` requires `fish-audio-sdk` 1.5.0 or later. [`client.speechToText.convertRealtime()`](https://docs.fish.audio/api-reference/sdk/javascript/api-reference#speech-to-text) requires `fish-audio` 0.2.0 or later and runs in Node.js only. For the control methods and errors of both SDKs, see [Choose what you receive](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/realtime-transcription#choose-what-you-receive) in the recipe.
+`client.asr.stream_websocket()` requires `fish-audio-sdk` 1.5.0 or later. [`client.speechToText.convertRealtime()`](https://docs.fish.audio/api-reference/sdk/javascript/api-reference#speech-to-text) requires `fish-audio` 0.2.0 or later and runs in Node.js only. Without a `model`, `fish-audio-sdk` 1.12.0 and `fish-audio` 0.9.0 or later use `transcribe-stream-2`, and earlier versions `transcribe-stream-1`. For the control methods and errors of both SDKs, see [Choose what you receive](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/realtime-transcription#choose-what-you-receive) in the recipe.
 
 ### Without the SDK
 
@@ -173,7 +173,7 @@ In other languages and in browsers, connect with any WebSocket client and exchan
 
 Connect
 
-Open `wss://api.fish.audio/v1/asr/realtime` from your server with the headers `Authorization: Bearer <API key>` and `model: transcribe-stream-2`. Without the `model` header the session runs on `transcribe-stream-1`.
+Open `wss://api.fish.audio/v1/asr/realtime` from your server with the headers `Authorization: Bearer <API key>` and `model: transcribe-stream-2`. Without a model the session runs on `transcribe-stream-1`. From a browser, use a token and `?model=` instead; see Keys and browsers.
 
 2
 
@@ -300,11 +300,23 @@ Transcripts contain speaker tags such as `<|speaker:0|>`, stable within a sessio
 
 ### Keys and browsers
 
-Never put a long-lived `sk-fish-` API key in a web page. To connect directly from a browser, mint a short-lived single-use `ek-fish-` token on your backend and select a model with either `?model=` (`new WebSocket("wss://api.fish.audio/v1/asr/realtime?model=transcribe-stream-2", ["bearer", token])`) or a `"model", "<name>"` subprotocol pair (`new WebSocket("wss://api.fish.audio/v1/asr/realtime", ["bearer", token, "model", "transcribe-stream-2"])`). Sending conflicting model values returns `400` (`conflicting_model`); omitting the model uses the default `transcribe-stream-1`. See [Ephemeral Tokens for Browsers and Client Apps](https://docs.fish.audio/developer-guide/getting-started/ephemeral-tokens), or use the optional server relay pattern in the [quickstart](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/realtime-transcription#capture-from-a-browser-microphone).
+Never put a long-lived `sk-fish-` API key in a web page. A browser `WebSocket` cannot send headers, so to connect directly from a browser, mint a short-lived single-use `ek-fish-` token on your backend, pass it in the subprotocol list, and choose the model in the URL:
+
+Browser
+    
+    
+    const ws = new WebSocket(
+      "wss://api.fish.audio/v1/asr/realtime?model=transcribe-stream-2",
+      ["bearer", token] // a single-use ek-fish- token from your backend
+    );
+    ws.binaryType = "arraybuffer"; // server messages are binary MessagePack frames
+    
+
+Without `?model=`, the session runs on `transcribe-stream-1`. See [Connect from a browser](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime#connect-from-a-browser) for the other forms, and [One-Time Ephemeral Tokens](https://docs.fish.audio/developer-guide/getting-started/ephemeral-tokens) for minting. To keep audio on your own servers instead, relay it as in the [quickstart](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/realtime-transcription#capture-from-a-browser-microphone).
 
 ### Limits
 
-A session lasts up to 60 minutes and a turn up to 60 seconds (past 50 seconds of turn length, the server may cut at a brief pause to avoid splitting a word). Each open connection counts against the same concurrency limit as your other API requests, from the moment it opens until it closes, even while you send no audio; see [Concurrent request limits](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#concurrent-request-limits). See [Limits](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime#limits) for the full list.
+A session lasts up to 3 hours and a turn up to 60 seconds (past 50 seconds of turn length, the server may cut at a brief pause to avoid splitting a word). A session on an `ek-fish-` token also ends when the token’s `max_session_duration_seconds` runs out (close 4008), 3,600 seconds by default: mint the token with `max_session_duration_seconds` above `10800`, for example `14400`, to use the full 3 hours ([why](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime#errors-and-close-codes)). Each open connection counts against the same concurrency limit as your other API requests, from the moment it opens until it closes, even while you send no audio; see [Concurrent request limits](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#concurrent-request-limits). See [Limits](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime#limits) for the full list.
 
 ### Pricing
 

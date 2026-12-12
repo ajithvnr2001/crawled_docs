@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/models-pricing/models/legacy/
 title: Legacy Models - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:16.109568+00:00
+fetched_at: 2026-12-12T00:41:16.869572+00:00
 ---
 
 # Legacy Models - Fish Audio
@@ -55,8 +55,6 @@ These models are still served. For new projects, we recommend [S3 Pro](https://d
   * TTFA and DPA guarantees available under an enterprise agreement
 
 
-
-S2.1-Pro is also the model used for text-to-speech requests that send no `model` header.
 
 ### S2-Pro
 
@@ -180,7 +178,7 @@ Transcribe 1 is `transcribe-1-pro` for recordings, `transcribe-stream-1` for liv
 Model| Capabilities  
 ---|---  
 `transcribe-1-pro`| Anything from short clips to long recordings (up to 60 minutes), including multi-speaker conversations. Speaker markers in `text`, structured `speaker_turns` with start and end times, speaker-count hints, and inline emotion and vocal-event cues such as `[高兴]` (happy) and `[laughter]` (optional via `tag_audio_events`). Supports optional timestamps.  
-`transcribe-stream-1`| Live audio streamed over the [realtime WebSocket](https://docs.fish.audio/features/speech-to-text/realtime), transcribed turn by turn while people speak. Turn detection for voice agents (eager end of turn, backchannel detection and background awareness), live drafts, conversation context, speaker tags and sound tags. Sessions up to 60 minutes.  
+`transcribe-stream-1`| Live audio streamed over the [realtime WebSocket](https://docs.fish.audio/features/speech-to-text/realtime), transcribed turn by turn while people speak. Turn detection for voice agents (eager end of turn, backchannel detection and background awareness), live drafts, conversation context, speaker tags and sound tags. Sessions up to 3 hours.  
   
 Pro labels speakers with inline `<|speaker:N|>` markers in `text`, alongside emotion cues. A label identifies the same speaker within one response only. When you request timestamps (`ignore_timestamps=false`), Pro also returns `speaker_turns`, a structured list of turns with each turn’s speaker, text, and start and end times, unless you send `diarize=false`. Timestamped `segments` are word-level, contain spoken words without these markers, and do not expose per-segment speaker IDs. See the [multi-speaker response example](https://docs.fish.audio/features/speech-to-text#multi-speaker-conversations) and [Speaker turns](https://docs.fish.audio/features/speech-to-text#speaker-turns). Pro has its own optional request fields: `tag_audio_events`, `diarize`, and the speaker-count hints `num_speakers`, `min_speakers`, and `max_speakers`. Speaker-count hints are applied on a best-effort basis and may have no effect on short recordings. For supported audio formats, file size, and length, see [Input audio](https://docs.fish.audio/features/speech-to-text#input-audio) and [Limits](https://docs.fish.audio/features/speech-to-text#limits). For costs, see [ASR pricing](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#automatic-speech-recognition-asr-models).
 
@@ -194,7 +192,7 @@ Model| Capabilities
 ---|---  
 `transcribe-1` (deprecated)| General transcription of short recordings, with optional timestamps. Serves requests whose `model` header is missing or not an exact match.  
   
-**If you use`transcribe-1`:** it is designed for short recordings; for recordings longer than a few minutes, use `transcribe-1-pro`. Speaker markers, speaker turns, and emotion and vocal-event cues are `transcribe-1-pro` features, so send the Pro request fields above only with `model: transcribe-1-pro`.
+**If you use`transcribe-1`:** it is designed for short recordings; for recordings longer than a few minutes, use `transcribe-2-pro`. Speaker markers, speaker turns, and emotion and vocal-event cues are `transcribe-1-pro` features, so send the Pro request fields above only with `model: transcribe-1-pro`.
 
 ## Support
 

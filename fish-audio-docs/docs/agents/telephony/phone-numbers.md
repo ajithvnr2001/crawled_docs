@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/telephony/phone-numbers/
 title: Phone Numbers for Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-11T00:26:56.247907+00:00
+fetched_at: 2026-12-12T00:41:20.899463+00:00
 ---
 
 # Phone Numbers for Voice Agents - Fish Audio
@@ -197,7 +197,7 @@ Request
 
 The response is the updated number object. `whatsapp_settings` itself cannot be `null`: omit it to change no switch.
 
-  * **Calling is also changed at Meta.** Turning `calling_enabled` on or off is applied to the number at Meta. A `502` or `503` means Meta did not apply it or could not be reached, and then nothing in the request is applied. A `409` means the number’s WhatsApp account is not `active`: its credentials stopped working, see [WhatsApp Business Calling](https://docs.fish.audio/agents/telephony/whatsapp#check-that-meta-verified-the-webhook). Meta grants calling only to businesses with a daily messaging limit of at least 2,000 unique recipients; see [WhatsApp Business Calling](https://docs.fish.audio/agents/telephony/whatsapp#prerequisites).
+  * **Calling is also changed at Meta.** Turning `calling_enabled` on or off is applied to the number at Meta. A `502` means Meta did not apply it or could not be reached, and then nothing in the request is applied. A `409` means the number’s WhatsApp account is not `active`: its credentials stopped working, see [WhatsApp Business Calling](https://docs.fish.audio/agents/telephony/whatsapp#check-that-meta-verified-the-webhook). Meta grants calling only to businesses with a daily messaging limit of at least 2,000 unique recipients; see [WhatsApp Business Calling](https://docs.fish.audio/agents/telephony/whatsapp#prerequisites).
   * **Only WhatsApp numbers have these switches.** `whatsapp_settings` on a `twilio` or `sip` number returns `409`, so a request sent to the wrong number does not pass silently.
   * **A misspelled switch name returns`422`.**
   * **One request can also set`label` or `agent_id`.** The switches are applied first, so a failure at Meta leaves the label and the binding as they were.

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/build/configuration/
 title: Voice Agent Configuration - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-06T16:30:18.007853+00:00
+fetched_at: 2026-12-12T00:41:21.387073+00:00
 ---
 
 # Voice Agent Configuration - Fish Audio
@@ -17,6 +17,7 @@ Back to top
   * First message
     * When the first message starts
     * Interrupting the first message
+  * Disclosure
   * Voice
   * Conversation settings
     * Turn-taking
@@ -86,7 +87,7 @@ Value| Builder label| Behavior
 
 Opening line| The caller speaks first| The caller stays silent  
 ---|---|---  
-**Fixed message**|  The agent lets the caller finish, then says the fixed text as its reply. It does not answer the caller with a separate turn first.| Once `first_message_max_wait_ms` has passed, the agent says the fixed text anyway. Use this when the call must always begin with the same words, such as an AI disclosure.  
+**Fixed message**|  The agent lets the caller finish, then says the fixed text as its reply. It does not answer the caller with a separate turn first.| Once `first_message_max_wait_ms` has passed, the agent says the fixed text anyway. Use this when the call must always begin with the same words. For a recording or AI notice, use a disclosure.  
 **Prompt**|  The agent lets the caller finish, then replies to what they said, following your prompt instructions. It does not say the default first message.| Once `first_message_max_wait_ms` has passed, the agent generates an opening line from the prompt instructions and says it.  
   
 `first_message_start: wait_for_caller` cannot be combined with `first_message_mode: off`: the agent would have nothing to say, so the Builder offers only **Fixed message** and **Prompt** under **Wait for caller**. The API rejects a configuration that sets both with `422`. When you switch from **Agent first** with **Off** to **Wait for caller** , the Builder moves the opening line to **Prompt** ; switching straight back restores **Off**. `prompt.first_message_max_wait_ms` (1000–5000, default `3000`) is how long the agent waits for the caller before it speaks anyway. It only applies when `first_message_start` is `wait_for_caller`. In the Builder this is **Speak anyway after** , with 1 s, 3 s, and 5 s shortcuts and a **Custom** value. Background noise, someone else talking nearby, or a short acknowledgment such as “mm-hmm” does not count as the caller speaking. A sound that never turns into a sentence can delay the first message a few seconds past `first_message_max_wait_ms`, so treat it as the point where the agent stops waiting, not as a hard ceiling.
@@ -105,6 +106,48 @@ When you write the agent without this setting, or with `null`, the first message
 Protected has a cost: a caller who starts talking over the first message cannot cut it off, and the agent never hears what they said. Keep the first message short, or use **Wait for caller** so the agent speaks into a quiet line.
 
 With Echo guard on, the first 3 seconds of the first message cannot be interrupted whichever way this is set.
+
+## Disclosure
+
+A disclosure is a notice the agent says before its first message, such as that the call is recorded or that the caller is talking to an AI. The caller cannot interrupt it, and what they say over it is dropped. It is off by default and is said in voice conversations only.
+
+Mode| What the caller hears  
+---|---  
+**Text**|  The agent says your text, up to 2,000 characters, with the same `{{placeholders}}` as the first message. It uses the agent’s voice and speed unless you set a voice or a speed for the disclosure.  
+**Audio clip**|  Your recording is played. It can be MP3, WAV, OGG, or M4A, up to 90 seconds and 10 MB. You also enter what the clip says. The transcript shows that text, and the agent says it if the clip cannot be played.  
+  
+  * Console
+
+  * API
+
+
+
+
+On the agent’s **Configuration** page, open **Advanced** and go to **Disclosure**.
+
+Set `prompt.disclosure`. For a recording, [upload the clip](https://docs.fish.audio/api-reference/endpoint/agent/create-disclosure-clip) first and send its `_id` as `audio_asset_id`.
+
+Field| Values| Description  
+---|---|---  
+`mode`| `off` (default), `text`, `audio`| Whether the agent says a disclosure, and from text or from a clip.  
+`text`| Up to 2,000 characters| What the agent says, or what the clip says. Required in both modes.  
+`voice_id`| A voice id, default `null`| The voice in `text` mode. `null` uses the agent’s voice.  
+`speed`| `0.5` to `2.0`, default `null`| The speaking speed in `text` mode. `null` uses `voice.speed`.  
+`audio_asset_id`| A clip `_id`, default `null`| The clip in `audio` mode.  
+      
+    
+    curl --request PATCH "https://api.fish.audio/v1/agent/agents/$AGENT_ID/config" \
+      --header "Authorization: Bearer $FISH_API_KEY" \
+      --header "Content-Type: application/json" \
+      --data '{
+        "prompt": {
+          "disclosure": {
+            "mode": "text",
+            "text": "This call is recorded. You are talking to an AI assistant."
+          }
+        }
+      }'
+    
 
 ## Voice
 
@@ -287,7 +330,7 @@ The response includes the draft’s new `config_hash`. Values outside the docume
 
 Section| What it holds| Documented in  
 ---|---|---  
-`prompt`| System prompt and first-message settings| This page  
+`prompt`| System prompt, first-message settings, and the disclosure| This page  
 `voice`| Voice profile, text-to-speech model, speaking language, expressive mode, background sound, and voice effect| [Voice & language](https://docs.fish.audio/agents/build/voice-language), [Background sound & voice effect](https://docs.fish.audio/agents/build/background-sound-voice-effect)  
 `asr`| Speech recognition model, multilingual recognition, strict language, and recognition keyterms| [Voice & language](https://docs.fish.audio/agents/build/voice-language#speech-recognition-model)  
 `conversation`| Call duration, turn-taking, interruption behavior, timezone, and storage| This page; storage in [Conversation history](https://docs.fish.audio/agents/monitor/conversation-history#what-gets-stored)  
@@ -327,4 +370,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/agents/build/configuration.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/agents/build/configuration)
 
-[Pricing & Limits](https://docs.fish.audio/agents/pricing)[Voice & Language](https://docs.fish.audio/agents/build/voice-language)
+[Pricing & Limits](https://docs.fish.audio/agents/pricing)[Create from Template](https://docs.fish.audio/agents/build/create-from-template)

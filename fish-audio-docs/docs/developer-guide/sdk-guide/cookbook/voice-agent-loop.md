@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/voice-agent-loop/
 title: Build a voice agent loop: speech in, reply, speech out - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T22:38:15.298730+00:00
+fetched_at: 2026-12-12T00:41:16.343526+00:00
 ---
 
 # Build a voice agent loop: speech in, reply, speech out - Fish Audio
@@ -56,7 +56,7 @@ Keep your API key secret! Never commit it to version control or share it publicl
 
 ## Recipe
 
-A voice agent is three stages chained together: [`asr.transcribe()`](https://docs.fish.audio/api-reference/sdk/python/resources#transcribe) turns the caller’s audio into text, your own LLM turns that text into a reply, and [`tts.stream()`](https://docs.fish.audio/api-reference/sdk/python/resources#stream) turns the reply back into speech. The transcript and the reply are just strings, so the only Fish Audio-specific parts are the first and last calls. Streaming the reply lets you start writing (or forwarding) audio before the whole sentence is synthesized. The recipe transcribes with `transcribe-1-pro`. Every tab selects it with the `model` request header, which the Python SDK sends for its `model` argument; without that header, the request is served and billed as `transcribe-1`. Install the Python SDK first: `pip install --upgrade fish-audio-sdk`.
+A voice agent is three stages chained together: [`asr.transcribe()`](https://docs.fish.audio/api-reference/sdk/python/resources#transcribe) turns the caller’s audio into text, your own LLM turns that text into a reply, and [`tts.stream()`](https://docs.fish.audio/api-reference/sdk/python/resources#stream) turns the reply back into speech. The transcript and the reply are just strings, so the only Fish Audio-specific parts are the first and last calls. Streaming the reply lets you start writing (or forwarding) audio before the whole sentence is synthesized. The recipe transcribes with `transcribe-2-pro`, the recommended model. Every tab selects it with the `model` request header, which the Python SDK sends for its `model` argument; without that header, the request is served and billed as `transcribe-1`. Install the Python SDK first: `pip install --upgrade fish-audio-sdk`.
 
 The `model` argument of `asr.transcribe()` requires `fish-audio-sdk` 1.5.0 or later.
 
@@ -84,7 +84,7 @@ JavaScript
         with open(audio_path, "rb") as f:
             heard = client.asr.transcribe(
                 audio=f.read(),
-                model="transcribe-1-pro",
+                model="transcribe-2-pro",
                 include_timestamps=False,
             )
     
@@ -117,7 +117,7 @@ JavaScript
             with open("speech.wav", "rb") as f:
                 heard = await client.asr.transcribe(
                     audio=f.read(),
-                    model="transcribe-1-pro",
+                    model="transcribe-2-pro",
                     include_timestamps=False,
                 )
     
@@ -150,8 +150,7 @@ JavaScript
     async function voiceAgentTurn(audioPath, outPath) {
       const heard = await client.speechToText.convert({
         audio: new File([await readFile(audioPath)], audioPath),
-        language: "en",
-        model: "transcribe-1-pro", // requires fish-audio 0.2.0 or later
+        model: "transcribe-2-pro", // requires fish-audio 0.2.0 or later
         ignore_timestamps: true,
       });
     
@@ -173,7 +172,7 @@ JavaScript
     console.log("Agent:", reply);
     
 
-`heard` is an [`ASRResponse`](https://docs.fish.audio/api-reference/sdk/python/types#asrresponse-objects): `heard.text` is the full transcript and `heard.duration` is the clip length in seconds. With `transcribe-1-pro`, `heard.text` can contain inline speaker markers such as `<|speaker:0|>` and cues such as `[laughter]`. The recipe removes the speaker markers before it calls your LLM and keeps the cues as context; see [Speaker markers](https://docs.fish.audio/features/speech-to-text#speaker-markers). The Python calls pass `include_timestamps=False`, and the JavaScript call `ignore_timestamps: true`, because the loop needs only the text, and word timestamps add processing time. Pass `language="en"` as a hint when you know the caller’s language; see [Language](https://docs.fish.audio/features/speech-to-text#language).
+`heard` is an [`ASRResponse`](https://docs.fish.audio/api-reference/sdk/python/types#asrresponse-objects): `heard.text` is the full transcript and `heard.duration` is the clip length in seconds. With `transcribe-2-pro`, `heard.text` can contain inline speaker markers such as `<|speaker:0|>` and cues such as `[laughter]`. The recipe removes the speaker markers before it calls your LLM and keeps the cues as context; see [Speaker markers](https://docs.fish.audio/features/speech-to-text#speaker-markers). The Python calls pass `include_timestamps=False`, and the JavaScript call `ignore_timestamps: true`, because the loop needs only the text, and word timestamps add processing time. Pass `language` as a hint only when you know the caller’s language: `transcribe-2-pro` uses it to transcribe. See [Language hints with transcribe-2-pro](https://docs.fish.audio/features/speech-to-text#language-hints-with-transcribe-2-pro).
 
 For the lowest latency, feed your LLM’s token stream straight into [`stream_websocket()`](https://docs.fish.audio/api-reference/sdk/python/resources#stream_websocket) instead of waiting for the full reply string. See [Realtime: LLM tokens → speech](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/realtime-llm-to-speech).
 

@@ -272,3 +272,11 @@
 {"url": "https://docs.fish.audio/api-reference/sdk/python/webhooks/", "file": "api-reference/sdk/python/webhooks.md", "title": "Webhooks - Fish Audio", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.fish.audio/overview/platform/enterprise-sso/", "file": "overview/platform/enterprise-sso.md", "title": "Enterprise SSO & Directory Sync (SCIM) - Fish Audio", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.fish.audio/api-reference/endpoint/agent/preview-background-sound/", "file": "api-reference/endpoint/agent/preview-background-sound.md", "title": "Preview Voice Agent Background Sound - Fish Audio", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.fish.audio/api-reference/sdk/go/webhooks/", "file": "api-reference/sdk/go/webhooks.md", "title": "Webhooks - Fish Audio", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.fish.audio/api-reference/sdk/go/client/", "file": "api-reference/sdk/go/client.md", "title": "Client - Fish Audio", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.fish.audio/api-reference/sdk/go/errors/", "file": "api-reference/sdk/go/errors.md", "title": "Errors - Fish Audio", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.fish.audio/api-reference/endpoint/agent/create-disclosure-clip/", "file": "api-reference/endpoint/agent/create-disclosure-clip.md", "title": "Create Voice Agent Disclosure Clip - Fish Audio", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.fish.audio/api-reference/endpoint/agent/list-disclosure-clips/", "file": "api-reference/endpoint/agent/list-disclosure-clips.md", "title": "List Voice Agent Disclosure Clips - Fish Audio", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.fish.audio/api-reference/endpoint/agent/delete-disclosure-clip/", "file": "api-reference/endpoint/agent/delete-disclosure-clip.md", "title": "Delete Voice Agent Disclosure Clip - Fish Audio", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.fish.audio/api-reference/sdk/go/agents/", "file": "api-reference/sdk/go/agents.md", "title": "Agents - Fish Audio", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.fish.audio/api-reference/sdk/go/agent-types/", "file": "api-reference/sdk/go/agent-types.md", "title": "Agent types - Fish Audio", "method": "scrapling+scrapegraph"}

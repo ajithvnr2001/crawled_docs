@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/build/webhook-tools/
 title: Webhook Tools for Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T22:38:14.732771+00:00
+fetched_at: 2026-12-12T00:41:18.721313+00:00
 ---
 
 # Webhook Tools for Voice Agents - Fish Audio
@@ -228,11 +228,13 @@ The tool editor’s **Test** tab fires a real request at your endpoint. Fill in 
 
 ## Verify requests
 
-A webhook tool can sign its requests so your endpoint can check that they come from Fish Audio. Signing is off until you turn it on with `POST /v1/agent/tools/{tool_id}/signing-secret/rotate`, which returns the secret once. Signed requests carry the `X-Fish-Webhook-Signature` header of [post-call webhooks](https://docs.fish.audio/agents/monitor/webhooks#verify-the-signature). With the [Python](https://docs.fish.audio/api-reference/sdk/python/webhooks) or [JavaScript](https://docs.fish.audio/api-reference/sdk/javascript/api-reference#webhooks) SDK, `rotate_signing_secret()` or `rotateSigningSecret()` turns signing on, and `verify()` checks a request and returns its body: the parsed JSON, or the text when the content type is not JSON. A wrong signature, or one more than 5 minutes old, raises `WebhookSignatureError`. The signature covers the body only, so do not rely on a value in the tool’s URL.
+A webhook tool can sign its requests so your endpoint can check that they come from Fish Audio. Signing is off until you turn it on with `POST /v1/agent/tools/{tool_id}/signing-secret/rotate`, or `rotate_signing_secret()` in the Python SDK, `rotateSigningSecret()` in the JavaScript SDK and `Tools.RotateSigningSecret` in the Go SDK. The response returns the secret once, so store it then. Send `{}` to have a secret generated, which is the recommended way, or your own `secret` of 24 to 256 characters. Signed requests, test requests included, carry the `X-Fish-Webhook-Signature` header with the same scheme as [post-call webhooks](https://docs.fish.audio/agents/monitor/webhooks#verify-the-signature). The signed body is the exact request body, and an empty string for a `GET`. The signature covers the body only, so do not rely on a value in the tool’s URL. With the [Python](https://docs.fish.audio/api-reference/sdk/python/webhooks), [JavaScript](https://docs.fish.audio/api-reference/sdk/javascript/api-reference#webhooks) or [Go](https://github.com/fishaudio/fish-audio-go/blob/main/docs/guide.md#webhooks-inbound-calls-and-tool-requests) SDK, `verify()` checks a request and returns its body: the parsed JSON, or the text when the content type is not JSON (Go’s `webhooks.Verify` returns the body bytes to decode into your own type). A wrong signature, or one more than 5 minutes old, raises `WebhookSignatureError`. Without an SDK, the verification code on the [post-call webhooks](https://docs.fish.audio/agents/monitor/webhooks#without-the-sdk) page works as is.
 
 Python
 
 JavaScript
+
+Go
     
     
     import os
@@ -299,6 +301,47 @@ JavaScript
       return Response.json({ order_number, status: "shipped" });
     }
     
+    
+    
+    import (
+        "encoding/json"
+        "errors"
+        "io"
+        "net/http"
+        "os"
+    
+        "github.com/fishaudio/fish-audio-go/webhooks"
+    )
+    
+    // Once, on your side: signing on, and the secret to store.
+    // resp, err := client.Agents.Tools.RotateSigningSecret(ctx, toolID, nil)
+    // resp.Secret
+    
+    func lookupOrder(w http.ResponseWriter, r *http.Request) {
+        body, err := io.ReadAll(r.Body)
+        if err != nil {
+            http.Error(w, "cannot read the body", http.StatusBadRequest)
+            return
+        }
+        verified, err := webhooks.Verify(body, r.Header, os.Getenv("FISH_TOOL_SECRET"))
+        var forged *webhooks.SignatureError
+        if errors.As(err, &forged) {
+            w.WriteHeader(http.StatusUnauthorized)
+            return
+        }
+        var args struct {
+            OrderNumber string `json:"order_number"`
+        }
+        if err != nil || json.Unmarshal(verified, &args) != nil || args.OrderNumber == "" {
+            http.Error(w, `{"error":"order_number is missing"}`, http.StatusBadRequest)
+            return
+        }
+        w.Header().Set("Content-Type", "application/json")
+        _ = json.NewEncoder(w).Encode(map[string]string{"order_number": args.OrderNumber, "status": "shipped"})
+    }
+    
+
+Calling the same endpoint again replaces the secret. The replaced secret keeps signing next to the new one, as a second `v1`, for `previous_secret_expires_in_seconds` (default 24 hours, at most 7 days, `0` to switch at once), so you can deploy the new secret without dropping a request. While that window is open, another rotation returns `409`. `DELETE /v1/agent/tools/{tool_id}/signing-secret/previous` ends the window early, and `DELETE /v1/agent/tools/{tool_id}/signing-secret` turns signing off. A change reaches every agent that uses the tool at its next session, published versions included. Client tools have no server-side request and can’t be signed. `verify()` accepts a request when either `v1` matches, and its `secret` also takes a list (in Go, pass more secrets), such as the new and the old secret.
 
 ## Create tools via the API
 

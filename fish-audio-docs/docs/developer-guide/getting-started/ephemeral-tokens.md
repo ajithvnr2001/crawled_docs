@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/ephemeral-tokens/
 title: One-Time Ephemeral Tokens - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-11T00:26:55.360546+00:00
+fetched_at: 2026-12-12T00:41:18.236681+00:00
 ---
 
 # One-Time Ephemeral Tokens - Fish Audio
@@ -131,6 +131,8 @@ Node.js
     // Return `token` ("ek-fish-...") to your authenticated client
     
 
+`max_session_duration_seconds` also decides how long a WebSocket session on the token can last. For [realtime speech to text](https://docs.fish.audio/features/speech-to-text/realtime), whose sessions last up to 3 hours, the default of 3,600 seconds ends the session after 1 hour: mint with a value above `10800`, for example `14400`, for the full 3 hours.
+
 ## Step 2: Connect directly from the client
 
 ### Browser WebSocket (Realtime STT and Live TTS)
@@ -161,6 +163,9 @@ Browser (query parameter)
         // Ephemeral token max_session_duration_seconds elapsed; mint a fresh token to reconnect
       } else if (event.code === 4002) {
         // Parent API key USD spend limit reached
+      } else if (event.code === 1006) {
+        // Refused upgrade or lost connection: the browser does not expose the HTTP
+        // status. Check the handshake in devtools; mint a fresh token before retrying
       }
     };
     
@@ -179,7 +184,7 @@ Browser (subprotocol pair)
 
 During the WebSocket handshake, the edge gateway extracts the `ek-fish-` token and any `"model", "<name>"` pair from `Sec-WebSocket-Protocol`, strips both before forwarding upstream, and echoes one offered subprotocol in the `101 Switching Protocols` response per RFC 6455 (`bearer` when present, or `model` when you authenticate via `?token=` and pass the `"model", "<name>"` subprotocol pair; omitting subprotocols echoes none).
 
-**Model selection on WebSockets:** Omitting the model (or passing an empty `?model=`) uses each endpoint’s default model (`transcribe-stream-1` on `/v1/asr/realtime`, `s3-pro` on `/v1/tts/live`). Providing conflicting model values across the `model` header, `?model=`, and `Sec-WebSocket-Protocol` returns `400` (`conflicting_model`); duplicate, missing, malformed, or credential-like values return `400` (`invalid_model_parameter`). Model selection via `?model=` or subprotocol applies to WebSocket upgrades only — HTTP requests continue to use the `model` header.
+**Model selection on WebSockets:** Omitting the model (or passing an empty `?model=`) uses each endpoint’s default model (`transcribe-stream-1` on `/v1/asr/realtime`, `s3-pro` on `/v1/tts/live`). On `/v1/asr/realtime`, a well-formed name that is not an exact match also runs `transcribe-stream-1`. Providing conflicting model values across the `model` header, `?model=`, and `Sec-WebSocket-Protocol` returns `400` (`conflicting_model`); duplicate, missing, malformed, or credential-like values return `400` (`invalid_model_parameter`). Model selection via `?model=` or subprotocol applies to WebSocket upgrades only — HTTP requests continue to use the `model` header.
 
 ### Browser HTTP `fetch` (TTS, STT, Voice Design)
 
@@ -223,7 +228,7 @@ Each `ek-fish-` token is **single-use** : mint a fresh token per request or per 
   * **Origin pinning (browser`http`/`https` only):** When `allowed_origins` is provided (up to 20 exact `http://host[:port]` or `https://host[:port]` origins; no wildcards, paths, or custom schemes such as `capacitor://`, `tauri://`, `app://`, or `file://`), the edge gateway requires the request’s `Origin` header to match an entry in the list. Native mobile or desktop clients that send no `Origin` header receive `403` (`origin_not_allowed`) when `allowed_origins` is set — omit `allowed_origins` for non-browser clients.
   * **Live parent key re-check:** At redemption time, Fish Audio re-verifies the parent scoped API key. Revoking the parent key, removing a required scope, or hitting its USD spend limit immediately blocks all unredeemed `ek-fish-` tokens minted by that key.
   * **WebSocket session guardrails:**
-    * Close code **`4008`** (`session_duration_exceeded`): the connection reached `max_session_duration_seconds`. Note that `max_session_duration_seconds` cannot extend an endpoint’s own maximum session cap (for example, 3,600 seconds / close `4413` on `/v1/asr/realtime`) — whichever limit is lower fires first.
+    * Close code **`4008`** (`session_duration_exceeded`): the connection reached `max_session_duration_seconds`. It closes at once, without a final message from the service: on `/v1/asr/realtime`, the open turn is not committed. Note that `max_session_duration_seconds` cannot extend an endpoint’s own maximum session cap (for example, 10,800 seconds / close `4413` on `/v1/asr/realtime`) — whichever limit is lower fires first. With the default of 3,600 seconds, a `/v1/asr/realtime` session ends after 1 hour; mint with a value above `10800`, for example `14400`, to use its full 3 hours ([why](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime#errors-and-close-codes)).
     * Close code **`4002`** (`api_key_spend_limit_exceeded`): the parent API key reached its USD spend limit mid-session.
   * **Gateway error codes during redemption:**
 

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/exceptions/
 title: Exceptions - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T22:38:12.504267+00:00
+fetched_at: 2026-12-12T00:41:20.116284+00:00
 ---
 
 # Exceptions - Fish Audio
@@ -57,8 +57,7 @@ Custom exceptions for the Fish Audio SDK.
 
 Base exception for all Fish Audio SDK errors. **Attributes** :
 
-  * `trace_id` \- The `x-fish-trace-id` of the response the error belongs
-  * `to` \- the error response, or the handshake of the WebSocket session it happened in. Quote it when you contact support. None when there was no response (the connection failed) or the server sent none.
+  * `trace_id` \- The `x-fish-trace-id` of the response the error belongs to, which is the error response or the handshake of the WebSocket session it happened in. Quote it when you contact support. None when there was no response (the connection failed) or the server sent none.
   * `error_code` \- A machine-readable code from the server: the `x-fish-error-code` header of an error response, or the `error_type` of a realtime speech-to-text error. None if the server sent none.
 
 

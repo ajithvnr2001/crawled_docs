@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/utils/
 title: Utils - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T22:38:15.467548+00:00
+fetched_at: 2026-12-12T00:41:18.883276+00:00
 ---
 
 # Utils - Fish Audio
@@ -38,7 +38,6 @@ Audio playback utility.
     
     
     def play(audio: Union[bytes, Iterable[bytes]],
-             *,
              notebook: bool = False,
              use_ffmpeg: bool = True) -> None
     
@@ -47,12 +46,11 @@ Play audio using various playback methods. **Arguments** :
 
   * `audio` \- Audio bytes or iterable of bytes
   * `notebook` \- Use Jupyter notebook playback (IPython.display.Audio). `use_ffmpeg` is then ignored: neither ffplay nor sounddevice is used.
-  * `use_ffmpeg` \- Outside notebook mode, play with ffplay (the default). If ffplay is not installed, DependencyError is raised; there is no fallback. Playback falls back to sounddevice only when ffplay exits with a non-zero status (an ffplay that reports a problem but exits with 0 counts as played). False plays with sounddevice (the `[utils]` extra).
+  * `use_ffmpeg` \- Outside notebook mode, play with ffplay (the default). If ffplay is not installed, DependencyError is raised; there is no fallback. Playback falls back to sounddevice only when ffplay exits with a non-zero status (an ffplay that reports a problem but exits with 0 counts as played). False plays with sounddevice (the `[utils]` extra). `notebook` and `use_ffmpeg` can also be given by position, in this order, as in the `play` of the ElevenLabs Python SDK: `play(audio, False, False)`.
 
 **Raises** :
 
-  * `DependencyError` \- If IPython is not installed (`notebook=True`, which is checked first), if ffplay is not installed (`use_ffmpeg=True`), or sounddevice or soundfile cannot be imported when sounddevice is
-  * `used` \- any ImportError from importing them (a missing package, or a missing native binding) is raised as DependencyError, with the original error chained to it. Other errors from importing them (an OSError for a missing PortAudio library, say) are raised as they are.
+  * `DependencyError` \- If IPython is not installed (`notebook=True`, which is checked first), if ffplay is not installed (`use_ffmpeg=True`), or sounddevice or soundfile cannot be imported when sounddevice is used. Any ImportError from importing them (a missing package, or a missing native binding) is raised as DependencyError, with the original error chained to it. Other errors from importing them (an OSError for a missing PortAudio library, say) are raised as they are.
 
 **Examples** :
     

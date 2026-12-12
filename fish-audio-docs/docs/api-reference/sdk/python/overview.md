@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/overview/
 title: Overview - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T22:38:12.743255+00:00
+fetched_at: 2026-12-12T00:41:19.052095+00:00
 ---
 
 # Overview - Fish Audio
@@ -31,6 +31,7 @@ Back to top
     * Call a phone number
     * Good to know
   * Resource Clients
+  * Request options
   * Webhooks
   * Tracing
   * Error Handling
@@ -530,10 +531,10 @@ The shortest path from nothing to a conversation: an agent, live, and a session 
     ).agent_id
     agents.publish(agent_id)  # only a published agent takes conversations
     session = agents.sessions.create(agent_id=agent_id)
-    print(session.to_dict())  # give this to the browser SDK to join
+    for_browser = session.to_dict()  # give this to the browser SDK to join
     
 
-When the conversation is over, end the session and delete the agent. A session ended before anyone joined is cancelled.
+Printing a response shows its credentials (a session’s `token`, a signed URL, a new signing secret) as `**********`, so they stay out of what you log; the attribute, `to_dict()` and `model_dump()` give the value. A logger that reads the fields or dumps the model itself still records it. When the conversation is over, end the session and delete the agent. A session ended before anyone joined is cancelled.
     
     
     agents.sessions.end(session.session_id)
@@ -762,6 +763,20 @@ Resource| Description| Key Methods
 `client.account`| Account info| `get_credits()`, `get_package()`  
 `client.agents`| Voice agents| `create()`, `publish()`, `config.update()`, `sessions.create()`, and more under `tools`, `knowledge`, `tests`, `versions`, `calls`, `phone_numbers`, `integrations`  
   
+## Request options
+
+Every HTTP call takes `request_options` for that one request: `timeout` (seconds), `max_retries`, `additional_headers`, `additional_query_params` and `additional_body_params`. Pass a `RequestOptions` or a plain dict with the same names; a type checker accepts the dict on every call except those of `client.agents`, which declare `RequestOptions`. `additional_body_params` sets top-level body fields, and replaces a field the call sets itself; it works on the MessagePack bodies of TTS and `asr.transcribe` too (`{"references": [...]}` is encoded as the `references` argument), a JSON body that is not an object is sent unchanged, and a GET, HEAD or OPTIONS takes none. `None` leaves a query parameter or an upload field out, and a header counts as not given. The WebSocket calls, `tts.stream_websocket()` and `asr.stream_websocket()`, take `ws_options` (`WebSocketOptions`) instead. Code written for the ElevenLabs Python SDK keeps its names: `timeout_in_seconds`, `additional_query_parameters` and `additional_body_parameters` do the same as `timeout`, `additional_query_params` and `additional_body_params`. Give one name per option: both raise `ValueError`, also when one of them is `None`. A key that is no option, such as ElevenLabs’ `chunk_size`, raises `TypeError`, so a typo is not ignored. `play(audio, notebook, use_ffmpeg)` also takes its arguments by position, as ElevenLabs’ `play` does.
+    
+    
+    from fishaudio import RequestOptions
+    
+    # As written for ElevenLabs
+    audio = client.tts.convert(text="Hello!", request_options={"timeout_in_seconds": 60})
+    
+    # The same with our names
+    audio = client.tts.convert(text="Hello!", request_options=RequestOptions(timeout=60))
+    
+
 ## Webhooks
 
 A voice agent sends requests to your server: [webhooks](https://docs.fish.audio/agents/monitor/webhooks) when a call ends or its analysis is ready, a request before an inbound call is answered, and [webhook-tool](https://docs.fish.audio/agents/build/webhook-tools) requests during a call. `fishaudio.webhooks` checks that a request comes from Fish Audio and gives you its content. It needs the signing secret of the endpoint or the tool, not an API key. Each kind of request has its own URL and signing secret:
@@ -962,7 +977,7 @@ Left as they were: a text-to-speech WebSocket stream gets a text message where a
 Left as they were: a response body httpx cannot decode (for example broken gzip)| `httpx.DecodingError`  
 Left as they were: a WebSocket message the SDK cannot decode| the decoder’s own error, not a `FishAudioError`: for example `ormsgpack.MsgpackDecodeError`, or pydantic’s `ValidationError` for a transcription event that does not match its model  
   
-The limit on the size of a received WebSocket message (`WebSocketOptions(max_message_size_bytes=...)`) is enforced only with httpx-ws 0.10 or newer; older versions accept larger messages. Code written for earlier versions keeps working, for now. Where the SDK used to let an httpx or httpx-ws error through, the error it raises now is also an instance of that error’s class and keeps its attributes:
+Reads are sent again after a failed connection, 408, 429 or 5xx, at most `RequestOptions(max_retries=...)` times (2 by default), but not after a timeout or when the API asks for a wait of more than 60 s (`e.retry_after`). Reads are `voices.list()`, `voices.get()`, `account.get_credits()`, `account.get_package()`, the reads of `client.agents` and `client.request("GET", ...)`. Speech, transcription and voice writes are sent once: the error is raised at the first failure. The limit on the size of a received WebSocket message (`WebSocketOptions(max_message_size_bytes=...)`) is enforced only with httpx-ws 0.10 or newer; older versions accept larger messages. Code written for earlier versions keeps working, for now. Where the SDK used to let an httpx or httpx-ws error through, the error it raises now is also an instance of that error’s class and keeps its attributes:
 
   * A connection that fails, breaks or times out is also the httpx class raised before, for example `httpx.ConnectError`, `httpx.ConnectTimeout` or `httpx.ReadError`, with `e.request`.
   * A refused `tts.stream_websocket` handshake is also an `httpx_ws.WebSocketUpgradeError`, with `e.response`. A refused `asr.stream_websocket` handshake raises the status class alone, as before.

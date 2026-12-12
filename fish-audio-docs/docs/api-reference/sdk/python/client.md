@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/client/
 title: Client - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T22:38:14.379792+00:00
+fetched_at: 2026-12-12T00:41:21.027387+00:00
 ---
 
 # Client - Fish Audio
@@ -145,7 +145,8 @@ Access voice agent operations.
             body: Any = None,
             form: Optional[Mapping[str, Any]] = None,
             files: Optional[Mapping[str, FileInput]] = None,
-            request_options: Optional[RequestOptions] = None) -> httpx.Response
+            request_options: Optional[RequestOptionsLike] = None
+    ) -> httpx.Response
     
 
 Call an endpoint of the API that this version of the SDK has no method for. It is authenticated and raises the same errors as any other call. **Arguments** :
@@ -155,7 +156,7 @@ Call an endpoint of the API that this version of the SDK has no method for. It i
   * `query` \- Query parameters
   * `body` \- JSON body. Not together with a form or files
   * `form` \- Form fields
-  * `files` \- Files to upload, by form field: a `Path`, the content, an open binary file, or a tuple of file name, content and content type
+  * `files` \- Files to upload, by form field: a `Path`, an open binary file with a file name, or a tuple of file name, content and optionally content type, such as `("faq.md", stream)`. The API needs the file’s name: content without one raises TypeError
   * `request_options` \- Request-level overrides. A GET is sent again up to `max_retries` times, anything else is sent once
 
 **Returns** : The successful response **Example** :
@@ -276,7 +277,8 @@ Access voice agent operations.
             body: Any = None,
             form: Optional[Mapping[str, Any]] = None,
             files: Optional[Mapping[str, FileInput]] = None,
-            request_options: Optional[RequestOptions] = None) -> httpx.Response
+            request_options: Optional[RequestOptionsLike] = None
+    ) -> httpx.Response
     
 
 Call an endpoint of the API that this version of the SDK has no method for. It is authenticated and raises the same errors as any other call. **Arguments** :
@@ -286,7 +288,7 @@ Call an endpoint of the API that this version of the SDK has no method for. It i
   * `query` \- Query parameters
   * `body` \- JSON body. Not together with a form or files
   * `form` \- Form fields
-  * `files` \- Files to upload, by form field: a `Path`, the content, an open binary file, or a tuple of file name, content and content type
+  * `files` \- Files to upload, by form field: a `Path`, an open binary file with a file name, or a tuple of file name, content and optionally content type, such as `("faq.md", stream)`. The API needs the file’s name: content without one raises TypeError
   * `request_options` \- Request-level overrides. A GET is sent again up to `max_retries` times, anything else is sent once
 
 **Returns** : The successful response **Example** :

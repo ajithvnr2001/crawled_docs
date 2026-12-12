@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/telephony/outbound-calls/
 title: Outbound Calls with Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T20:56:42.553827+00:00
+fetched_at: 2026-12-12T00:41:20.743962+00:00
 ---
 
 # Outbound Calls with Voice Agents - Fish Audio
@@ -199,7 +199,7 @@ Status| Reason| Cause
 `429`| `concurrency_limit_exceeded`| Every [line](https://docs.fish.audio/agents/pricing#concurrent-calls) of your team is in use. Retry after `retry_after`.  
 `429`| `cps_limit_exceeded`| New calls are being started faster than your team’s [dial rate](https://docs.fish.audio/agents/pricing#outbound-dial-rate). Retry after `retry_after`.  
   
-`502` and `503` follow the [general guidance](https://docs.fish.audio/api-reference/agent-errors#5xx): retrying is safe, especially with an `Idempotency-Key`.
+`502` follows the [general guidance](https://docs.fish.audio/api-reference/agent-errors#5xx): retrying is safe, especially with an `Idempotency-Key`.
 
 ## Going further
 

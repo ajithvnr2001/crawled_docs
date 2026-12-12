@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/changelog/
 title: Changelog - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T22:38:14.494207+00:00
+fetched_at: 2026-12-12T00:41:17.957077+00:00
 ---
 
 # Changelog - Fish Audio
@@ -23,6 +23,26 @@ Complete release history and version updates for all Fish Audio products
 
 Copy pageCopy page
 
+Realtime Speech to Text: choose the model from a browser
+
+Fish Audio
+
+December 11, 2026
+
+## Realtime Speech to Text: choose the model from a browser
+
+A browser can now choose the model when it connects to `wss://api.fish.audio/v1/asr/realtime` with a single-use `ek-fish-` token. A browser `WebSocket` cannot send the `model` header, so a direct browser connection got `transcribe-stream-1`; now it names the model in the URL, `?model=transcribe-stream-2`, or as the pair `"model", "transcribe-stream-2"` in the subprotocol list. If you name the model in more than one place, the values must be identical, or the connection is refused with `400` (`conflicting_model`).[Connect from a browser](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime#connect-from-a-browser) | [One-Time Ephemeral Tokens](https://docs.fish.audio/developer-guide/getting-started/ephemeral-tokens)
+
+Realtime Speech to Text: 3-hour sessions
+
+Fish Audio
+
+December 11, 2026
+
+## Realtime Speech to Text: 3-hour sessions
+
+A realtime speech-to-text session on `wss://api.fish.audio/v1/asr/realtime` now lasts up to 3 hours (10,800 seconds), up from 60 minutes, with `transcribe-stream-2` and `transcribe-stream-1`. `session_started` reports the limit in `limits.max_session_ms` (`10800000`). When a session reaches it, the open turn is committed and the session ends with `max_duration_exceeded` and close 4413, as before.A session on an `ek-fish-` token also ends when the token’s `max_session_duration_seconds` runs out, and that still defaults to 3,600 seconds. To use the full 3 hours from a browser or client app, mint the token with `max_session_duration_seconds` above `10800`, for example `14400`.[Realtime Speech to Text](https://docs.fish.audio/features/speech-to-text/realtime#limits) | [WebSocket reference](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime#limits) | [Ephemeral tokens](https://docs.fish.audio/developer-guide/getting-started/ephemeral-tokens#security-controls-and-runtime-behavior)
+
 SDKs: Voice Agents and webhook verification
 
 Fish Audio
@@ -42,6 +62,16 @@ December 9, 2026
 ## SDKs: automatic Opus bitrate, best match first, word timings by default
 
 Three defaults change in `fish-audio-sdk` 1.12.1 (Python), `fish-audio` 0.10.0 (JavaScript) and `fish-audio-go` 1.7.0. In Python, `format="opus"` without `opus_bitrate` uses the automatic bitrate (`-1000`), the API’s own default, instead of `32`, so files are about a quarter of the earlier size (about 60 kbps instead of about 270 kbps). In Python and Go, a title search of the public library (`voices.list(title=...)`, `Voices.List` with a `Title`) lists the best match first, sorted by `"score"`, and counts at most 200 matches (1,000 when sorted by use); searches with `self_only`/`SelfOnly` or `author_id`/`AuthorID`, and lists without a title, are unchanged. In JavaScript, `speechToText.convert()` asks for word timings, as the Python and Go SDKs do: `segments` is filled, and `speaker_turns` on the Pro models unless `diarize` is `false`.In JavaScript, an `apiKey` given as a function or a promise now authenticates HTTP requests too; before, only `convertRealtime()` sent it, and the other calls failed with 401. A key function is called for each attempt, retries included, so it can return a rotated key. `abortSignal` and `timeoutInSeconds` also stop a call that waits for a header or key function. Realtime text to speech emits `ERROR` with a `RealtimeTTSError` when the connection does not open within 30 s, and a refused realtime connection gets the same class as an HTTP error with that status, such as `PaymentRequiredError` for 402 and `TooManyRequestsError` for 429.In Go, a 400 is a `*BadRequestError` and a 402 a `*PaymentRequiredError`; `errors.As` with `*APIError` still matches both. Realtime text to speech now goes through the proxy in `HTTPS_PROXY`, as the other calls do, and fails after 45 s when the connection does not open. A proxy that refuses the tunnel gives an error instead of a panic. In Python, `fishaudio.utils.stream()` stops mpv at once when it is interrupted, for example by Ctrl-C.Upgrade notes: to keep the earlier behaviour, pass `config=TTSConfig(opus_bitrate=32)` in Python, `sort_by="task_count"` or `SortBy: "task_count"` for a title search, and `ignore_timestamps: true` in JavaScript, where timings add latency to recordings shorter than 30 seconds. In JavaScript, a client with both a key function and an `Authorization` header in `headers` now sends the key; a realtime text-to-speech connection that needs more than 30 s to open needs a larger `timeoutInSeconds`; and code that checks `err.constructor === FishAudioError` or the error’s `name` on a refused realtime connection should use `instanceof` or `statusCode`. In Go, use `errors.As` instead of a type assertion on `*APIError` for 400 and 402, and add `api.fish.audio` to `NO_PROXY` to keep realtime text to speech off the proxy.[JavaScript SDK upgrade notes](https://docs.fish.audio/api-reference/sdk/javascript/api-reference#upgrade-notes) | [Discover and reuse a Voice Library voice](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/discover-library-voice) | Release notes: [Python](https://github.com/fishaudio/fish-audio-python/releases/tag/fish-audio-sdk-v1.12.1), [JavaScript](https://github.com/fishaudio/fish-audio-typescript/releases/tag/v0.10.0), [Go](https://github.com/fishaudio/fish-audio-go/releases/tag/v1.7.0)
+
+API: s3-pro is the default text-to-speech model
+
+Fish Audio
+
+December 8, 2026
+
+## API: s3-pro is the default text-to-speech model
+
+Text-to-speech requests that send no `model` header, or one the API does not recognize, are now served by `s3-pro` and billed as `s3-pro`, at the same list price, instead of `s2.1-pro`. This applies to `POST /v1/tts`, the with-timestamps routes, and the `/v1/tts/live` WebSocket, including connections from a browser or client app that select no model.To keep `s2.1-pro`, send the `model: s2.1-pro` header. On a WebSocket from a browser or client app, use `?model=s2.1-pro` or the `"model", "s2.1-pro"` subprotocol pair.[Text to Speech](https://docs.fish.audio/features/text-to-speech) | [WebSocket reference](https://docs.fish.audio/api-reference/endpoint/websocket/tts-live) | [Ephemeral tokens](https://docs.fish.audio/developer-guide/getting-started/ephemeral-tokens)
 
 Voice Agents: the knowledge sources API covers private sources
 

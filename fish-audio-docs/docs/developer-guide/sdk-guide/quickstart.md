@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/quickstart/
 title: SDK Quickstart - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:15.919589+00:00
+fetched_at: 2026-12-12T00:41:21.076667+00:00
 ---
 
 # SDK Quickstart - Fish Audio
@@ -34,7 +34,7 @@ The fastest path from zero to playable audio with the official Fish Audio SDKs. 
 
 The JavaScript SDK (`fish-audio` on npm) requires Node.js 20 or later and works with both `import` and `require`. See the [JavaScript SDK reference](https://docs.fish.audio/api-reference/sdk/javascript/api-reference) for its full surface.
 
-The Go SDK (`github.com/fishaudio/fish-audio-go`) requires Go 1.22 or later. This quickstart covers Python and JavaScript; see the [Go SDK reference](https://docs.fish.audio/api-reference/sdk/go/api-reference) for the Go client.
+The Go SDK (`github.com/fishaudio/fish-audio-go`) requires Go 1.22 or later. This quickstart covers Python and JavaScript; see the [Go SDK reference](https://docs.fish.audio/api-reference/sdk/go/client) for the Go client.
 
 ## 1\. Install
 

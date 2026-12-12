@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/overview/capabilities/
 title: Overview - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T20:56:40.994760+00:00
+fetched_at: 2026-12-12T00:41:16.810422+00:00
 ---
 
 # Overview - Fish Audio
@@ -108,7 +108,7 @@ For speech to text, select the model with the `model` header on `POST /v1/asr`:
   * **`transcribe-1-pro`** : the previous Pro model, for everything from short clips to multi-speaker conversations (speaker markers and speaker turns) and long recordings, with inline emotion cues. Send `model: transcribe-1-pro` explicitly.
   * **`transcribe-1`** (deprecated, retiring December 31, 2026): general transcription of short recordings. A request whose `model` header is missing or not an exact match is served by this model; after retirement, by `transcribe-2-pro`. See [Migrate from transcribe-1](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-transcribe-1).
 
-To transcribe live audio, `transcribe-stream-2` (recommended) and `transcribe-stream-1` (the default when no `model` header is sent) stream transcripts turn by turn over a WebSocket, with turn detection for voice agents. They are available through the API; see [Realtime Speech to Text](https://docs.fish.audio/features/speech-to-text/realtime). To create a new voice from a text description, use `voice-design-1` on `POST /v1/voice-design`; see [Voice Design](https://docs.fish.audio/features/voice-design). See [Models Overview](https://docs.fish.audio/developer-guide/models-pricing/models-overview) and the [S3 Pro model card](https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro) for the full lineup and languages, and [Speech to Text](https://docs.fish.audio/features/speech-to-text#input-audio) for transcription formats and limits.
+To transcribe live audio, `transcribe-stream-2` (recommended) and `transcribe-stream-1` (the default when no model is named) stream transcripts turn by turn over a WebSocket, with turn detection for voice agents. They are available through the API; see [Realtime Speech to Text](https://docs.fish.audio/features/speech-to-text/realtime). To create a new voice from a text description, use `voice-design-1` on `POST /v1/voice-design`; see [Voice Design](https://docs.fish.audio/features/voice-design). See [Models Overview](https://docs.fish.audio/developer-guide/models-pricing/models-overview) and the [S3 Pro model card](https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro) for the full lineup and languages, and [Speech to Text](https://docs.fish.audio/features/speech-to-text#input-audio) for transcription formats and limits.
 
 ## Pick your path
 

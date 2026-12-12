@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/realtime-voice-agent/
 title: Build a realtime voice agent: streaming speech in, reply, speech out - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-11T00:26:55.243160+00:00
+fetched_at: 2026-12-12T00:41:17.305094+00:00
 ---
 
 # Build a realtime voice agent: streaming speech in, reply, speech out - Fish Audio
@@ -354,8 +354,8 @@ The server uses the conversation to recognize names and follow-ups:
   * **Turn automatic gain control off where you can** (`autoGainControl: false` in a browser), so quiet background sound is not amplified between phrases.
   * **Test with headphones first.** They keep the agent’s voice out of the microphone, so you can check turn-taking before you tune echo cancellation.
   * **Send audio as you capture it** , mono 16-bit PCM in 20–40 ms messages, at the device’s own rate if it is one of the supported rates. The server converts the rate, so do not resample. Telephony audio at 8 kHz is supported; decode μ-law or A-law call audio to 16-bit PCM first.
-  * **Watch your audio source.** The server closes a session after 30 seconds without any client message (`idle_timeout`, close 4408), but a WebSocket ping counts as one, and Python’s `websockets` sends a ping every 20 seconds by default. With that default, a session stays open even when your audio stops, and it counts against your concurrency limit until you close it or the 60-minute session limit ends it. If your audio source can stall, watch it in your own code and send `audio_done` or close the connection when it stops, or pass `ping_interval=None` to `websockets.connect` to leave idle detection to the server. Node’s `ws` sends no pings by default.
-  * **Keep keys on your server.** Never ship a long-lived `sk-fish-` key to a browser: connect directly with a backend-minted single-use `ek-fish-` token and select `transcribe-stream-2` via `?model=transcribe-stream-2` or `["bearer", token, "model", "transcribe-stream-2"]` (see [Ephemeral Tokens for Browsers and Client Apps](https://docs.fish.audio/developer-guide/getting-started/ephemeral-tokens); conflicting values return `400`), or optionally relay audio through your server as in [Capture from a browser microphone](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/realtime-transcription#capture-from-a-browser-microphone). Send `agent_speaking` on that same connection so it stays in order with the audio.
+  * **Watch your audio source.** The server closes a session after 30 seconds without any client message (`idle_timeout`, close 4408), but a WebSocket ping counts as one, and Python’s `websockets` sends a ping every 20 seconds by default. With that default, a session stays open even when your audio stops, and it counts against your concurrency limit until you close it or the 3-hour session limit ends it. If your audio source can stall, watch it in your own code and send `audio_done` or close the connection when it stops, or pass `ping_interval=None` to `websockets.connect` to leave idle detection to the server. Node’s `ws` sends no pings by default.
+  * **Keep keys on your server.** Never ship a long-lived `sk-fish-` key to a browser. Connect directly with a single-use `ek-fish-` token minted on your backend, and choose the model with `?model=transcribe-stream-2` in the URL (see [Connect from a browser](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime#connect-from-a-browser)); a token minted with the default `max_session_duration_seconds` ends the session after 1 hour, so mint it with a value above `10800`, for example `14400`, for calls up to 3 hours. Or relay the audio through your server as in [Capture from a browser microphone](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/realtime-transcription#capture-from-a-browser-microphone). Send `agent_speaking` on that same connection so it stays in order with the audio.
 
 
 

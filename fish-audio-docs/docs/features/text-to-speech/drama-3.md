@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/text-to-speech/drama-3/
 title: Drama 3 - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:21.266313+00:00
+fetched_at: 2026-12-12T00:41:21.122843+00:00
 ---
 
 # Drama 3 - Fish Audio
@@ -65,7 +65,7 @@ Name| Language| ID
 
 To use Drama 3, set the `model` header to `drama-3` on your existing `POST /v1/tts` request.
 
-If the `model` header is missing or misspelled, the request doesn’t fail: it falls back to `s2.1-pro`.
+If the `model` header is missing or misspelled, the request doesn’t fail: it falls back to `s3-pro`.
 
 ## Pricing
 

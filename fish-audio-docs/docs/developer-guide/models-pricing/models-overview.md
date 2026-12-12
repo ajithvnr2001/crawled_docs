@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/models-pricing/models-overview/
 title: Models Overview - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T20:56:41.723153+00:00
+fetched_at: 2026-12-12T00:41:17.727551+00:00
 ---
 
 # Models Overview - Fish Audio
@@ -91,11 +91,11 @@ These models are still served. For new projects, use the models above.
 
 Model| Status| Notes  
 ---|---|---  
-`s2.1-pro`| Legacy| TTFA and DPA guarantees available under an enterprise agreement. Used for text-to-speech requests that send no `model` header. 83 languages.  
+`s2.1-pro`| Legacy| TTFA and DPA guarantees available under an enterprise agreement. 83 languages.  
 `s2-pro`| Legacy| Previous-generation S2 model. Open-source.  
 `s1`| Deprecated, retiring December 31, 2026| 4 billion parameters, 0.008 WER, `(parenthesis)` emotion tags. After retirement, requests for `s1` are served by `s3-pro`. See [Migrate from S1](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-s1).  
 `transcribe-1-pro`| Legacy| Recordings with speakers and audio tags. Followed by `transcribe-2-pro`.  
-`transcribe-stream-1`| Legacy| Live audio with turn detection. The realtime endpoint’s default when no `model` header is sent. Followed by `transcribe-stream-2`.  
+`transcribe-stream-1`| Legacy| Live audio with turn detection. The realtime endpoint’s default when no model is named. Followed by `transcribe-stream-2`.  
 `transcribe-1`| Deprecated, retiring December 31, 2026| Short recordings. Serves speech-to-text requests whose `model` header is missing or not an exact match. After retirement, those requests are served by `transcribe-2-pro`. See [Migrate from transcribe-1](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-transcribe-1).  
   
 Full specifications, languages, and control syntax: [Legacy Models](https://docs.fish.audio/developer-guide/models-pricing/models/legacy), including [Transcribe 1](https://docs.fish.audio/developer-guide/models-pricing/models/legacy#transcribe-1). Retirement dates: [Model Deprecations](https://docs.fish.audio/developer-guide/models-pricing/deprecations).
@@ -119,4 +119,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/developer-guide/models-pricing/models-overview.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/developer-guide/models-pricing/models-overview)
 
-[One-Time Tokens](https://docs.fish.audio/developer-guide/getting-started/ephemeral-tokens)[S3 Pro](https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro)
+[Enterprise SSO & SCIM](https://docs.fish.audio/overview/platform/enterprise-sso)[S3 Pro](https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro)

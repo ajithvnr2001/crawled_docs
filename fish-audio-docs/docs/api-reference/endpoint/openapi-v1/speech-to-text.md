@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/openapi-v1/speech-to-text/
 title: Speech to Text - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T16:09:55.708001+00:00
+fetched_at: 2026-12-12T00:41:16.975941+00:00
 ---
 
 # Speech to Text - Fish Audio
@@ -389,7 +389,7 @@ cURL
       "reason": "<string>"
     }
 
-This BETA endpoint transcribes one audio file per request. Send the audio as `multipart/form-data` (a file upload) or `application/msgpack`. Base64-encoded audio in a JSON body is not supported.
+This BETA endpoint transcribes one audio file per request. Send the audio as `multipart/form-data` (a file upload) or `application/msgpack`. Base64-encoded audio in a JSON body is not supported: such a request returns 400 `invalid_audio`.
 
 ## Select a model
 
@@ -410,7 +410,7 @@ Multipart and MessagePack bodies use the same field names. Multipart values are 
 Field| Required| Default| Description  
 ---|---|---|---  
 `audio`| Yes| —| Exactly one audio file per request: a file upload for multipart, or binary bytes for MessagePack. The format is detected from the file contents, not the file name. See Supported audio formats.  
-`language`| No| Unset| Optional language hint, as a lowercase ISO 639-1 code such as `en`, `zh`, or `ja`. With `transcribe-1-pro`, the language is detected automatically either way; `transcribe-2-pro` also passes the hint to the model. An empty multipart value counts as unset. See Language.  
+`language`| No| Unset| Optional language hint, such as `en`, `zh`, or `ja`. With `transcribe-1-pro`, send a lowercase ISO 639-1 code; the language is detected automatically either way. `transcribe-2-pro` passes the hint to the model and also takes ISO 639-3 codes, English names, and locales. An empty multipart value counts as unset. See Language.  
 `ignore_timestamps`| No| `true`| Default `true` (no timestamps). Set to `false` to get word-level `segments` and `speaker_turns`. Timestamps add processing time.  
 `tag_audio_events`| No| `true`| `true`: bracketed emotion and vocal-event cues such as `[laughter]` or `[高兴]` stay in `text` and in `speaker_turns`. `false`: the cues are removed. Timestamps, `duration`, and billing do not change.  
 `diarize`| No| `auto`| `auto` or `true`: return `speaker_turns` when timestamps are requested. `false`: omit `speaker_turns` and the speaker markers in `text`; the rest of the transcript does not change.  
@@ -502,7 +502,7 @@ Field| Description
   
 A field that is not returned is absent from the JSON, never `null`. Do not depend on the order of keys in the JSON. **If you use`transcribe-1`:** rely on `text`, `duration`, `segments`, `language`, and `language_code`. Speaker markers, `speaker_turns`, and `request_id` are features of the Pro models.
 
-Both SDKs select the model through the `model` header. In Python, pass `model="transcribe-2-pro"` to `asr.transcribe()` (`fish-audio-sdk` 1.5.0 or later; on earlier versions, pass `request_options=RequestOptions(additional_headers={"model": "transcribe-2-pro"})`). In JavaScript, pass `model: "transcribe-2-pro"` in the request to `speechToText.convert()` (`fish-audio` 0.2.0 or later; on 0.1.0, pass `{ headers: { model: "transcribe-2-pro" } }` as the second argument). Select `transcribe-1-pro` the same way. `fish-audio-sdk` 1.9.0 or later and `fish-audio` 0.6.0 or later also send `tag_audio_events`, `diarize`, the speaker-count hints, `text_format`, `verbatim`, and `keyterms`, under the same names; with earlier versions, call the API directly, as in the examples above. The Python SDK returns the fields listed above (`fish-audio-sdk` 1.4.0 or later; earlier versions keep only `text`, `duration`, and `segments`). The JavaScript SDK returns the whole response body; its `STTResponse` type declares `text`, `duration`, `segments`, `request_id` (0.4.0 or later), and `speaker_turns` (0.6.0 or later).
+The SDKs select the model through the `model` header. In Python, pass `model="transcribe-2-pro"` to `asr.transcribe()` (`fish-audio-sdk` 1.5.0 or later; on earlier versions, pass `request_options=RequestOptions(additional_headers={"model": "transcribe-2-pro"})`). In JavaScript, pass `model: "transcribe-2-pro"` in the request to `speechToText.convert()` (`fish-audio` 0.2.0 or later; on 0.1.0, pass `{ headers: { model: "transcribe-2-pro" } }` as the second argument). In Go, set `Model: fishaudio.ASRModelTranscribe2Pro` in `TranscribeParams` (`fish-audio-go` 1.3.0 or later). Select `transcribe-1-pro` the same way. `fish-audio-sdk` 1.9.0 or later and `fish-audio` 0.6.0 or later also send `tag_audio_events`, `diarize`, the speaker-count hints, `text_format`, `verbatim`, and `keyterms`, under the same names, and `fish-audio-go` 1.4.0 or later sends them from `TranscribeParams.Pro` (`ASRProOptions`); with earlier versions, call the API directly, as in the examples above. The Python SDK returns the fields listed above (`fish-audio-sdk` 1.4.0 or later; earlier versions keep only `text`, `duration`, and `segments`). The JavaScript SDK returns the whole response body; its `STTResponse` type declares `text`, `duration`, `segments`, `request_id` (0.4.0 or later), and `speaker_turns` (0.6.0 or later).
 
 ### Multi-speaker response format
 
@@ -590,7 +590,8 @@ A segment is usually one word; in Chinese and Japanese it is usually one charact
 With `transcribe-2-pro`:
 
   * The hint is passed to the model and guides the transcription. Send it when you know the language of the recording. Without a hint, the response language is detected from the transcript, and for some languages it can be missing or name a related language, such as Hindi for Marathi.
-  * The hint can be an ISO 639-1 or ISO 639-3 code, an English language name, or a locale such as `pt-BR`, in any letter case. A hint the model does not recognize, such as `auto`, is ignored: the model transcribes without a hint, the response language is detected as with `transcribe-1-pro`, and no error is returned.
+  * The hint can be an ISO 639-1 or ISO 639-3 code, an English language name, or a locale such as `pt-BR`, in any letter case.
+  * The model recognizes hints for the languages listed in [Language hints with transcribe-2-pro](https://docs.fish.audio/features/speech-to-text#language-hints-with-transcribe-2-pro). Any other hint, such as `auto`, is ignored: the model transcribes without a hint, the response language is detected as with `transcribe-1-pro`, and no error is returned.
   * When the model recognizes the hint, `language` and `language_code` report the hint’s language, for example `Portuguese` and `pt` for `pt-BR`, if the transcript agrees with it: no language is detected in the transcript, the language detected is the hint’s, or, for a language that detection cannot identify, the transcript is mostly in a script that language is written in. Otherwise they report the detected language: Chinese speech sent with `language=ja` returns `Chinese` and `zh`.
   * For `bs`, `hr`, and `sr`, `language` is `Bosnian/Croatian/Serbian` and `language_code` is the code you sent.
   * Send the language that is actually spoken. A wrong hint can change the transcript, for example the script it is written in, and a wrong hint in the same script as the speech is not always caught: English speech sent with `language=az` can return `Azerbaijani`.
@@ -603,7 +604,7 @@ With `transcribe-2-pro`:
   * **Request size:** for long recordings, send compressed audio such as MP3, Opus, or AAC. An hour of 128 kbps MP3 is about 55 MiB. A request that is too large returns 413.
   * **One conversation per request:** send the whole recording in one request. Timestamps and speaker labels then cover the whole recording. Do not split a conversation, because labels are consistent only within one response.
 
-**If you use`transcribe-1`:** it is designed for short recordings; for recordings longer than a few minutes, use `transcribe-2-pro`. It accepts up to 50 MiB per request; keep MP3 and Opus files under 25 MiB. A request that exceeds the size limit returns 413 or 400. A long request can fail with 503 if it exceeds the processing-time limit. Retry, and if it keeps failing, use `transcribe-1-pro` or split the audio.
+**If you use`transcribe-1`:** it is designed for short recordings; for recordings longer than a few minutes, use `transcribe-2-pro`. It accepts up to 50 MiB per request; keep MP3 and Opus files under 25 MiB. A request that exceeds the size limit returns 413 or 400. A long request can fail with 503 if it exceeds the processing-time limit. Retry, and if it keeps failing, use `transcribe-2-pro` or split the audio.
 
 ### Processing time and timeouts
 
@@ -647,7 +648,7 @@ Status| `code`| Meaning| Retry?
 400| `invalid_parameter`| A parameter has a value it does not accept, or parameters conflict.| No  
 400| `invalid_audio`| The audio could not be decoded, or the format is not supported.| No  
 400| `audio_too_long`| The audio is longer than 60 minutes.| No  
-400| `audio_too_short`| The audio is too short to transcribe (under about 0.08 seconds).| No  
+400| `audio_too_short`| The audio is too short to transcribe.| No  
 400| —| The request body could not be read.| No  
 401| —| Missing or invalid API key.| No  
 402| —| Insufficient API credit.| No  
@@ -775,4 +776,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/api-reference/endpoint/openapi-v1/speech-to-text.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/api-reference/endpoint/openapi-v1/speech-to-text)
 
-[Audio Infill](https://docs.fish.audio/api-reference/endpoint/openapi-v1/audio-infill)[WebSocket Realtime Speech to Text](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime)
+[Duplex API Converse](https://docs.fish.audio/api-reference/endpoint/websocket/duplex-api-converse)[WebSocket Realtime Speech to Text](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime)

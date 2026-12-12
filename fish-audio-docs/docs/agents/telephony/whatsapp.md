@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/telephony/whatsapp/
 title: WhatsApp Business Calling - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-11T00:26:56.318655+00:00
+fetched_at: 2026-12-12T00:41:20.819510+00:00
 ---
 
 # WhatsApp Business Calling - Fish Audio
@@ -248,7 +248,7 @@ The App secret and the access token never appear in a response. `webhook_callbac
   * `409`: the number is already connected, or the WhatsApp Business Account is connected to another workspace.
   * `403` with the reason `phone_number_limit_reached`: your team holds as many phone numbers as it may; see [Limits](https://docs.fish.audio/agents/pricing#phone-numbers).
   * `404`: `agent_id` is not an agent of your default workspace.
-  * `502`: Meta could not be reached, timed out, throttled or failed; retry later. `503`: the platform cannot store credentials right now.
+  * `502`: Meta could not be reached, timed out, throttled or failed; retry later.
 
 Nothing is stored when a request fails. If Meta declines to turn calling on, the request still succeeds: the number has `calling_enabled: false` in `whatsapp_settings` and Meta’s reason in `status_detail`. A second number of the same WhatsApp Business Account joins the existing account and replaces its stored credentials with the ones you send.
 
