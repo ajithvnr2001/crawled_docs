@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/byoip/troubleshooting/
 title: Troubleshooting \u00b7 Cloudflare BYOIP docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:48.245410+00:00
+fetched_at: 2026-12-12T16:41:41.398054+00:00
 ---
 
 # Troubleshooting · Cloudflare BYOIP docs
@@ -17,9 +17,9 @@ fetched_at: 2026-12-01T18:53:48.245410+00:00
 
 # Troubleshooting
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewuRPF filtering and packet lossNon-SNI supportSelf-serve onboarding API errors
+OverviewuRPF filtering and packet lossNon-SNI supportSelf-serve onboarding API errorsPrefix delegations
 
 The following topics are useful for troubleshooting BYOIP issues.
 
@@ -41,6 +41,8 @@ Instead, you can use Address Maps to set a default SNI for IPs on your account o
 
 ## Self-serve onboarding API errors
 
+For errors when you add a prefix, refer to [Add Prefix errors](https://developers.cloudflare.com/byoip/troubleshooting/prefix-validation/#add-prefix-errors).
+
 When onboarding BYOIP prefixes via the API, you may encounter the following errors:
 
 Error code | Meaning | Resolution  
@@ -51,8 +53,23 @@ Error code | Meaning | Resolution
   
 Note
 
-Self-serve BYOIP onboarding is not available for prefixes used with Cloudflare Magic Transit by default. If you are an existing Magic Transit customer and want to test self-serve BYOIP onboarding, contact your account team to confirm eligibility and enable the required account configuration.
+Magic Transit customers can use self-serve BYOIP onboarding, with Cloudflare's ASN or their own ASN. The self-serve flow is not turned on by default for Magic Transit accounts. Contact your account team to turn it on for your account.
 
+## Prefix delegations
+
+Use the following table to fix common problems when you create, use, or remove a [prefix delegation](https://developers.cloudflare.com/byoip/concepts/prefix-delegations/). Account A owns the prefix, and Account B receives the delegation:
+
+Problem | Cause | Solution  
+---|---|---  
+Account B is not in the **Edit IP Prefixes** list. | Your user is not a member of Account B. Account B can also be outside your first 50 accounts, sorted by name. | Use the [API](https://developers.cloudflare.com/byoip/delegate-a-prefix/#create-a-delegation) with the account ID of Account B.  
+The **BYOIP addresses** tab shows an account ID instead of a name. | Account B is not in your first 50 accounts, sorted by name. | This is expected. Ask the owner of Account B to confirm the account ID.  
+The API returns `cidr_not_within_prefix`. | The CIDR is not inside the prefix, or the prefix is not approved. | Use a CIDR inside the prefix. Make sure that the prefix is approved.  
+The API returns `invalid_account_id`. | The account ID is not valid, or the account does not exist. | Copy the account ID again from the dashboard of Account B.  
+The API returns `delegation_exists`. | A delegation for the same CIDR and account already exists. | List the delegations to confirm. No action is necessary.  
+The removal returns `address_map_has_memberships`. | Account B has an address map that uses the delegated IP addresses and has zones or accounts attached. The removal would leave this address map with no IP addresses. | Refer to [If the removal fails](https://developers.cloudflare.com/byoip/delegate-a-prefix/#if-the-removal-fails).  
+Account B gets `address_maps_not_enabled_on_account` when it saves an address map. | Address maps are not enabled on Account A. No other account with address maps delegated IP addresses to Account B. | Contact your account team to enable address maps on Account A.  
+Account B cannot use the IP addresses with a service. | Account A did not bind the IP addresses to that service. | Ask Account A to update the [service binding](https://developers.cloudflare.com/byoip/service-bindings/).  
+  
 [PreviousRoute Leak Detection](https://developers.cloudflare.com/byoip/route-leak-detection/)[NextPrefix validation checks](https://developers.cloudflare.com/byoip/troubleshooting/prefix-validation/)
 
 Was this helpful?

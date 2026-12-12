@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/features/caching/
 title: Caching \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T11:17:35.296427+00:00
+fetched_at: 2026-12-12T16:41:42.111231+00:00
 ---
 
 # Caching · Cloudflare AI Gateway docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-30T11:17:35.296427+00:00
 
 # Caching
 
-Last updated Nov 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBenefits of Using CachingDefault configurationHow the cache key worksPer-request caching Skip cache (cf-aig-skip-cache) Cache TTL (cf-aig-cache-ttl) Custom cache key (cf-aig-cache-key)
 
@@ -131,7 +131,7 @@ Request skipping the cachebash
 
 ### Cache TTL (cf-aig-cache-ttl)
 
-Cache TTL, or Time To Live, is the duration a cached request remains valid before it expires and is refreshed from the original source. Use `cf-aig-cache-ttl` to set the caching duration for a request that already uses caching. To opt an individual request into caching, include `cf-aig-cache-key`. The minimum TTL is 60 seconds and the maximum TTL is one month.
+Cache TTL, or Time To Live, is the duration a cached request remains valid before it expires and is refreshed from the original source. Use `cf-aig-cache-ttl` to set the caching duration in seconds for a request. Including `cf-aig-cache-ttl` with a positive value opts the request into caching even when caching is disabled on the gateway. The minimum TTL is 60 seconds and the maximum TTL is one month.
 
 For example, if you set a TTL of one hour, it means that a request is kept in the cache for an hour. Within that hour, an identical request will be served from the cache instead of the original API. After an hour, the cache expires and the request will go to the original API for a fresh response, and that response will repopulate the cache for the next hour.
 
@@ -142,11 +142,9 @@ Request to be cached for an hourbash
     
     # Run `wrangler whoami` to get your account ID to replace $CLOUDFLARE_ACCOUNT_ID,
     # and `wrangler auth token` to get an auth token to replace $CLOUDFLARE_API_TOKEN.
-    # Use a key shared only by requests with equivalent responses.
     curl -X POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/ai/v1/chat/completions" \
       --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
       --header "Content-Type: application/json" \
-      --header "cf-aig-cache-key: responseWithCustomTtl" \
       --header "cf-aig-cache-ttl: 3600" \
       --data '{
         "model": "openai/gpt-4.1-mini",
@@ -160,11 +158,13 @@ Request to be cached for an hourbash
 
 ### Custom cache key (cf-aig-cache-key)
 
-The `cf-aig-cache-key` header lets you override the default cache key and opts the request into caching.
+The `cf-aig-cache-key` header lets you override the default cache key for a cached request.
 
-Choose a custom key that groups only requests with equivalent responses. Requests with the same custom key share a cached response. When you use the `cf-aig-cache-key` header for the first time, you will receive a response from the provider. Subsequent requests with the same custom key value will return the cached response. If you include `cf-aig-cache-ttl`, the request uses that value for its cache TTL. Otherwise, the request uses the default cache TTL configured for the gateway. For requests that include `cf-aig-cache-key`, the cache TTL is 5 minutes when neither `cf-aig-cache-ttl` nor a default gateway cache TTL is configured.
+`cf-aig-cache-key` does not enable caching on its own. To cache a request with a custom key, either enable default caching on the gateway or include the `cf-aig-cache-ttl` header on the request. If neither a gateway cache TTL nor `cf-aig-cache-ttl` is set, the request is not cached.
 
-As an example, when submitting a request to OpenAI, include the header in the following manner:
+Choose a custom key that groups only requests with equivalent responses. Requests with the same custom key share a cached response. When you send a request with a custom key for the first time, you receive a response from the provider. Subsequent requests with the same custom key value return the cached response. If you include `cf-aig-cache-ttl`, the request uses that value for its cache TTL. Otherwise, the request uses the default cache TTL configured for the gateway.
+
+As an example, when submitting a request to OpenAI, include `cf-aig-cache-key` along with `cf-aig-cache-ttl` (or enable default caching on your gateway):
 
 Request with custom cache keybash
     
@@ -175,6 +175,7 @@ Request with custom cache keybash
       --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
       --header "Content-Type: application/json" \
       --header "cf-aig-cache-key: responseA" \
+      --header "cf-aig-cache-ttl: 3600" \
       --data '{
         "model": "openai/gpt-4.1-mini",
         "messages": [

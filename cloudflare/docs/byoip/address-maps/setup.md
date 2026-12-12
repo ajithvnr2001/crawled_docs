@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/byoip/address-maps/setup/
 title: Set up address maps \u00b7 Cloudflare BYOIP docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:39.593296+00:00
+fetched_at: 2026-12-12T16:41:41.716482+00:00
 ---
 
 # Set up address maps · Cloudflare BYOIP docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:05:39.593296+00:00
 
 # Set up address maps
 
-Last updated May 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/byoip/address-maps/setup/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCreate address mapsManage address mapsNon-SNI support Spectrum HTTPS applications
 
@@ -154,7 +154,7 @@ Create Address Mapbash
     		"default_sni": "sni.example.com",
     		"enabled": false,
     		"ips": [
-    				"192.0.0.1"
+    				"192.0.2.1"
     		],
     		"memberships": []
     	}'

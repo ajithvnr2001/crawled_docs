@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-ai/platform/limits/
 title: Limits \u00b7 Cloudflare Workers AI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:56.038880+00:00
+fetched_at: 2026-12-12T16:41:42.402774+00:00
 ---
 
 # Limits · Cloudflare Workers AI docs
@@ -18,9 +18,9 @@ fetched_at: 2026-12-08T12:57:56.038880+00:00
 
 # Limits
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewRate limits by task type Automatic Speech Recognition Image Classification Image-to-Text Object Detection Summarization Text Classification Text Embeddings Text Generation Text-to-Image Translation
+OverviewRate limits by task type Automatic Speech Recognition Image Classification Image-to-Text Object Detection Summarization System One Text Classification Text Embeddings Text Generation Text-to-Image Translation
 
 Workers AI is now Generally Available. We've updated our rate limits to reflect this.
 
@@ -61,6 +61,12 @@ Rate limits are default per task type, with some per-model limits defined as fol
 ### [Summarization](https://developers.cloudflare.com/workers-ai/models/)
 
   * 1500 requests per minute
+
+
+
+### System One
+
+  * 500 requests per minute for the System One models: [@cf/cloudflare/clef](https://developers.cloudflare.com/workers-ai/models/clef/), [@cf/cloudflare/clef-2](https://developers.cloudflare.com/workers-ai/models/clef-2/), [@cf/cloudflare/clef-flash](https://developers.cloudflare.com/workers-ai/models/clef-flash/), [@cf/cloudflare/clef-omni](https://developers.cloudflare.com/workers-ai/models/clef-omni/), [@cf/cloudflare/clairic](https://developers.cloudflare.com/workers-ai/models/clairic/), and [@cf/cloudflare/clairic-flash](https://developers.cloudflare.com/workers-ai/models/clairic-flash/)
 
 
 

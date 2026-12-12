@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/byoip/service-bindings/
 title: IP address service bindings \u00b7 Cloudflare BYOIP docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:40.137294+00:00
+fetched_at: 2026-12-12T16:41:41.316331+00:00
 ---
 
 # IP address service bindings · Cloudflare BYOIP docs
@@ -17,7 +17,7 @@ fetched_at: 2026-10-08T07:05:40.137294+00:00
 
 # IP address service bindings
 
-Last updated Apr 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/byoip/service-bindings/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewScope CDN (Cache) Spectrum Magic Transit CDN egressTutorials
 
@@ -42,6 +42,8 @@ Customers using BYOIP with Magic Transit, [CDN services](https://developers.clou
 
 
 Refer to [Magic Transit with CDN](https://developers.cloudflare.com/byoip/service-bindings/magic-transit-with-cdn/) or [CDN and Spectrum](https://developers.cloudflare.com/byoip/service-bindings/cdn-and-spectrum/) for detailed guidance.
+
+Only the account that owns the prefix can create and manage service bindings. A [prefix delegation](https://developers.cloudflare.com/byoip/concepts/prefix-delegations/) does not give the delegated account access to service bindings. A delegated IP address works only with the service that it is bound to.
 
 Caution
 

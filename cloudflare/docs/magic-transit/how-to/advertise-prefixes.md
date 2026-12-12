@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/magic-transit/how-to/advertise-prefixes/
 title: Advertise prefixes \u00b7 Cloudflare Magic Transit docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:18.222497+00:00
+fetched_at: 2026-12-12T16:41:41.513892+00:00
 ---
 
 # Advertise prefixes · Cloudflare Magic Transit docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:12:18.222497+00:00
 
 # Advertise prefixes
 
-Last updated Oct 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/magic-transit/how-to/advertise-prefixes/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewOnboard prefixes IP prefixes BGP prefixes BGP prefix advertisement control methodsManage BGP prefixes Add a BGP prefix Advertise or withdraw a BGP prefix Delete an IP prefix Use the API to set AS prepends on a BGP prefixSafely withdraw a BYOIP prefix Mitigating stuck BGP routes Multi-step BYOIP withdrawal processBGP control to Magic Transit Virtual Network routing table Automatically announce and withdraw anycast-based Magic BGP routes Use communities to set AS prepends on an anycast prefixBGP control with Cloudflare Route Reflectors Example router configurationsBGP peeringRegional settings
 
@@ -84,6 +84,12 @@ You should only use one control method per prefix at any given time. Mixing mult
 
 Create a [POST request](https://developers.cloudflare.com/api/resources/addressing/subresources/prefixes/subresources/bgp_prefixes/methods/create/) to add a BGP prefix. For example:
 
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `IP Prefixes: Write`
+
 Create BGP Prefixbash
     
     
@@ -98,7 +104,7 @@ Create BGP Prefixbash
 
 Note
 
-You can only advertise your prefix after running pre-flight checks with Cloudflare. If your prefix status is grayed out and shows a _Withdrawn_ status, Cloudflare locks your prefix. Contact your account team to close the pre-flight checks phase and unlock your prefixes.
+You can only advertise your prefix after Cloudflare unlocks it. If your prefix status is grayed out and shows a _Withdrawn_ status, Cloudflare locks your prefix. If you onboarded the prefix with the self-serve BYOIP flow, refer to [Unlock a prefix onboarded with self-serve BYOIP](https://developers.cloudflare.com/magic-transit/get-started/#unlock-a-prefix-onboarded-with-self-serve-byoip) to learn when Cloudflare unlocks it. Otherwise, contact your account team to close the pre-flight checks phase and unlock your prefixes.
 
 Currently, only the default BGP prefix (that matches the IP prefix) can be controlled through the Cloudflare dashboard.
 

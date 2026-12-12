@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-ai/concepts/decision-models/
 title: Decision models \u00b7 Cloudflare Workers AI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:37.496067+00:00
+fetched_at: 2026-12-12T16:41:42.463163+00:00
 ---
 
 # Decision models · Cloudflare Workers AI docs
@@ -18,13 +18,13 @@ fetched_at: 2026-12-01T18:53:37.496067+00:00
 
 # Decision models
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAvailable decision modelsWhen to use decision modelsHow decision models workDecision model question types Noul Choice ScoreInterpret decision results Probabilities and calibration Confidence Score distributions Option constraintsDesign decision tasks Write narrow, clear questions Choose the right question type Include task-relevant context Match safeguards to riskLimitationsNext steps
 
 Decision models evaluate supplied information against questions with predefined answer spaces, such as whether a support request is urgent, which team should handle an invoice, or how severe an incident is. They return typed answers rather than open-ended text or arbitrary extracted values, which helps you connect AI judgments to application logic.
 
-On Cloudflare, you can run Cloudflare's **Clef** family of decision models ([Clef](https://developers.cloudflare.com/ai/models/@cf/cloudflare/clef/), [Clef-flash](https://developers.cloudflare.com/ai/models/@cf/cloudflare/clef-flash/), and [Clef-omni](https://developers.cloudflare.com/ai/models/@cf/cloudflare/clef-omni/)) directly on Workers AI, or call TypeSafe's **Jev** decision models ([Jev](https://developers.cloudflare.com/ai/models/typesafe/jev/) and [Jev 1.14](https://developers.cloudflare.com/ai/models/typesafe/jev-1.14.0/)) through AI Gateway.
+On Cloudflare, you can run Cloudflare's **Clef** family of decision models ([Clef 2](https://developers.cloudflare.com/ai/models/@cf/cloudflare/clef-2/), [Clef](https://developers.cloudflare.com/ai/models/@cf/cloudflare/clef/), [Clef-flash](https://developers.cloudflare.com/ai/models/@cf/cloudflare/clef-flash/), and [Clef-omni](https://developers.cloudflare.com/ai/models/@cf/cloudflare/clef-omni/)) directly on Workers AI, or call TypeSafe's **Jev** decision models ([Jev](https://developers.cloudflare.com/ai/models/typesafe/jev/) and [Jev 1.14](https://developers.cloudflare.com/ai/models/typesafe/jev-1.14.0/)) through AI Gateway.
 
 You provide an input state and define a set of named, typed questions, including each question's instructions and allowed options or scoring levels. For the core question types, the model returns structured results with probabilities. Typed results provide a predictable structure but do not guarantee correctness.
 
@@ -32,6 +32,7 @@ You provide an input state and define a set of named, typed questions, including
 
 Model | Model ID | Supported inputs | Notes  
 ---|---|---|---  
+[Clef 2](https://developers.cloudflare.com/ai/models/@cf/cloudflare/clef-2/) | `@cf/cloudflare/clef-2` | Text, JSON, images (up to 32) | Second-generation mixture-of-experts multimodal decision model on Workers AI, and the highest-quality Clef model (`65,536` context window).  
 [Clef](https://developers.cloudflare.com/ai/models/@cf/cloudflare/clef/) | `@cf/cloudflare/clef` | Text, JSON, images, video | 27B multimodal decision model on Workers AI (`65,536` context window).  
 [Clef-flash](https://developers.cloudflare.com/ai/models/@cf/cloudflare/clef-flash/) | `@cf/cloudflare/clef-flash` | Text, JSON, images, video | Fast 9B multimodal decision model on Workers AI (`24,576` context window).  
 [Clef-omni](https://developers.cloudflare.com/ai/models/@cf/cloudflare/clef-omni/) | `@cf/cloudflare/clef-omni` | Text, JSON, images, audio, video | 30B MoE (3B active) multimodal decision model on Workers AI (`64,000` context window).  
@@ -151,13 +152,14 @@ Decide when to send uncertain results for review, such as a `noul` probability n
   * Typed output does not guarantee correctness. A response can satisfy your schema and allowed options while still making the wrong judgment.
   * Probabilities and confidence scores are estimates, not guarantees. They do not replace application-level checks or evaluation on your own labeled data.
   * Separate questions in one request should not be assumed to be statistically independent unless you have verified that assumption for your model and task. Do not multiply probabilities across questions without validation.
-  * Capabilities vary by model and version, including context windows, supported question types, and media inputs. Consult the model documentation for [Clef](https://developers.cloudflare.com/ai/models/@cf/cloudflare/clef/), [Clef-flash](https://developers.cloudflare.com/ai/models/@cf/cloudflare/clef-flash/), [Clef-omni](https://developers.cloudflare.com/ai/models/@cf/cloudflare/clef-omni/), and [Jev](https://developers.cloudflare.com/ai/models/typesafe/jev/) for model-specific limits and schemas.
+  * Capabilities vary by model and version, including context windows, supported question types, and media inputs. Consult the model documentation for [Clef 2](https://developers.cloudflare.com/ai/models/@cf/cloudflare/clef-2/), [Clef](https://developers.cloudflare.com/ai/models/@cf/cloudflare/clef/), [Clef-flash](https://developers.cloudflare.com/ai/models/@cf/cloudflare/clef-flash/), [Clef-omni](https://developers.cloudflare.com/ai/models/@cf/cloudflare/clef-omni/), and [Jev](https://developers.cloudflare.com/ai/models/typesafe/jev/) for model-specific limits and schemas.
 
 
 
 ## Next steps
 
   * Review the decision model references for supported inputs, question schemas, and examples: 
+    * [Clef 2](https://developers.cloudflare.com/ai/models/@cf/cloudflare/clef-2/)
     * [Clef](https://developers.cloudflare.com/ai/models/@cf/cloudflare/clef/)
     * [Clef-flash](https://developers.cloudflare.com/ai/models/@cf/cloudflare/clef-flash/)
     * [Clef-omni](https://developers.cloudflare.com/ai/models/@cf/cloudflare/clef-omni/)

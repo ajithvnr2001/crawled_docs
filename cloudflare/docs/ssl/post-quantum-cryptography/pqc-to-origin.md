@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-to-origin/
 title: Post-quantum between Cloudflare and origin servers \u00b7 Cloudflare SSL/TLS docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:28.606550+00:00
+fetched_at: 2026-12-12T16:41:42.211713+00:00
 ---
 
 # Post-quantum between Cloudflare and origin servers · Cloudflare SSL/TLS docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-05T10:23:28.606550+00:00
 
 # Post-quantum between Cloudflare and origin servers
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPost-quantum key agreement ClientHello from Cloudflare Set upPost-quantum signatures Requirements Generate an ML-DSA certificate authority and leaf certificate Set up Authenticated Origin Pulls with an ML-DSA client certificate Set up Custom Origin Trust Store with an ML-DSA CA Verify end-to-end Avoid downgrades
 
@@ -39,6 +39,8 @@ This poses a question of how the origin servers - as well as other middleboxes (
 Cloudflare uses [automatic key exchange](https://developers.cloudflare.com/ssl/origin-configuration/automatic-key-exchange/) to learn which key agreements a zone's origin servers prefer. Cloudflare applies one preference across the zone. When the selected preference is [X25519MLKEM768](https://developers.cloudflare.com/ssl/post-quantum-cryptography/#hybrid-key-agreement), Cloudflare sends that key share in the initial `ClientHello` to allow for faster connection establishment.
 
 Cloudflare continues to advertise other allowed key agreements. If an origin requires another key share, it can use a [HelloRetryRequest ↗︎](https://www.rfc-editor.org/rfc/rfc8446.html#section-4.1.4) to request one. The retry adds one network round trip but does not break the connection.
+
+Before automatic key exchange selects a preference, Enterprise zones with no compliance requirement do not advertise `X25519MLKEM768` by default. Refer to [How automatic selection works](https://developers.cloudflare.com/ssl/origin-configuration/automatic-key-exchange/#how-automatic-selection-works).
 
 ### Set up
 

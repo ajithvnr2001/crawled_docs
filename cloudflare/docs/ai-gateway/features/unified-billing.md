@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/features/unified-billing/
 title: Unified Billing \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:29.945347+00:00
+fetched_at: 2026-12-12T16:41:42.314479+00:00
 ---
 
 # Unified Billing · Cloudflare AI Gateway docs
@@ -18,13 +18,15 @@ fetched_at: 2026-12-05T10:23:29.945347+00:00
 
 # Unified Billing
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesLoad credits Auto top-upCredential precedencePrevent Unified Billing fallback for BYOK third-party providersUse Unified Billing AI binding HTTP API Spend limits Zero Data Retention (ZDR)
 
 Unified Billing allows users to call Workers AI and connect to various AI providers (such as OpenAI, Anthropic, and Google AI Studio) and receive a single Cloudflare bill. To use Unified Billing, you must purchase and load credits into your Cloudflare account in the Cloudflare dashboard, which you can then spend with AI Gateway.
 
 A 5% fee is applied to all credits purchased through Unified Billing. For example, a $100 credit purchase will result in a $105 charge. Inference pricing from providers is passed through with no markup — you pay the same per-token rates as you would directly with the provider.
+
+For high-volume workloads and Enterprise accounts, Cloudflare offers volume discounts on token spend, invoiced billing with no service fee, and higher rate limits. For details, refer to [Enterprise and volume pricing](https://developers.cloudflare.com/ai-gateway/reference/pricing/enterprise/).
 
 Caution
 

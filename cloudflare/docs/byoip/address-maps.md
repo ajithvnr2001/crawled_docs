@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/byoip/address-maps/
 title: About address maps \u00b7 Cloudflare BYOIP docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:39.546324+00:00
+fetched_at: 2026-12-12T16:41:41.913326+00:00
 ---
 
 # About address maps · Cloudflare BYOIP docs
@@ -17,7 +17,7 @@ fetched_at: 2026-10-08T07:05:39.546324+00:00
 
 # About address maps
 
-Last updated May 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/byoip/address-maps/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow Address Maps works Static IPs or BYOIPImmutable address mapsSpectrum compatibility
 
@@ -49,6 +49,8 @@ Leased static IPs allow you to use a set of specifically assigned Cloudflare IPs
 
 With BYOIP, you use your IPs by bringing an address space that you lease or own and creating an address map.
 
+Another account can delegate IP addresses to your account. You can then create address maps in your account with those IP addresses. For more information, refer to [Prefix delegations](https://developers.cloudflare.com/byoip/concepts/prefix-delegations/#address-maps-in-account-b).
+
 * * *
 
 ## Immutable address maps
@@ -70,7 +72,7 @@ However, to control what IP address Cloudflare will use when responding to reque
     
     "edge_ips": {
       "type": "static",
-      "ips": ["1.2.3.4"]
+      "ips": ["203.0.113.4"]
     }
 
 For details, refer to the [Spectrum API](https://developers.cloudflare.com/api/resources/spectrum#%28resource%29%20spectrum%20%3E%20%28model%29%20edge_ips%20%3E%20%28schema%29%20%3E%20%28variant%29%201).

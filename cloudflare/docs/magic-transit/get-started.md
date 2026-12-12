@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/magic-transit/get-started/
 title: Get started \u00b7 Cloudflare Magic Transit docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T09:55:26.642751+00:00
+fetched_at: 2026-12-12T16:41:41.365859+00:00
 ---
 
 # Get started · Cloudflare Magic Transit docs
@@ -17,15 +17,21 @@ fetched_at: 2026-11-18T09:55:26.642751+00:00
 
 # Get started
 
-Last updated Nov 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewScope your configurationIPsVerify router compatibilityDraft Letter of Agency Example of a Letter of AgencyVerify IRR entries Optional: RPKI check for prefix validationSet maximum segment size MSS clamping recommendationsFollow router vendor guidelinesConfigure tunnelsConfigure static routes or BGP peeringRun pre-flight checksAdvertise prefixesNext steps
+OverviewScope your configurationIPsVerify router compatibilityDraft Letter of Agency Example of a Letter of AgencyVerify IRR entries Optional: RPKI check for prefix validationSet maximum segment size MSS clamping recommendationsFollow router vendor guidelinesConfigure tunnelsConfigure static routes or BGP peeringRun pre-flight checksAdvertise prefixes Unlock a prefix onboarded with self-serve BYOIPNext steps
 
 Before you can begin using Magic Transit, complete the following onboarding steps. Cloudflare can significantly accelerate this timeline during active-attack scenarios.
 
 ## Scope your configuration
 
-Magic Transit is not a self-serve product. Start by [engaging with our team ↗︎](https://www.cloudflare.com/network-services/products/magic-transit/) to assess your needs and implementation timeline. During this assessment, Cloudflare reviews specific requirements such as your prefix count and how fast you can go through the necessary steps to implement Magic Transit on your network.
+To start, [contact the Cloudflare team ↗︎](https://www.cloudflare.com/network-services/products/magic-transit/) to assess your needs and implementation timeline. During this assessment, Cloudflare reviews specific requirements such as your prefix count and how fast you can go through the necessary steps to implement Magic Transit on your network.
+
+Self-serve prefix onboarding
+
+You can onboard your own prefixes with the [self-serve BYOIP flow](https://developers.cloudflare.com/byoip/get-started/), with Cloudflare's ASN or your own ASN. The self-serve flow is not turned on by default for Magic Transit accounts. Contact your account team to turn it on for your account.
+
+The self-serve flow replaces the Draft Letter of Agency and Verify IRR entries steps on this page. Cloudflare generates the LOA and validates your IRR and RPKI records. Cloudflare also unlocks your prefix automatically. Refer to Advertise prefixes. The other steps on this page still apply.
 
 ## IPs
 
@@ -221,6 +227,24 @@ Also, when using [Cloudflare Network Interconnect](https://developers.cloudflare
 
 
 MSS clamps are used to backhaul data from the data center where traffic is ingested (close to the end user) to the facility with the CNI link.
+
+### Unlock a prefix onboarded with self-serve BYOIP
+
+If you onboarded your prefix with the [self-serve BYOIP flow](https://developers.cloudflare.com/byoip/get-started/), Cloudflare unlocks the prefix automatically when all of the following conditions are true:
+
+  * A Magic Transit service binding covers the entire prefix.
+  * The service binding finished provisioning. Provisioning takes about five hours after you create the binding.
+  * Your account has a Magic Transit [static route](https://developers.cloudflare.com/magic-transit/how-to/configure-routes/#configure-static-routes) that covers the prefix. The route prefix can be the same as the onboarded prefix or larger. Cloudflare does not check BGP routes for this condition.
+
+
+
+If the static route does not exist, the state of the service binding changes to `magic_transit_route_missing`, and the prefix stays locked. Create a static route that covers the prefix, and then wait up to 15 minutes. Cloudflare then activates the service binding and unlocks the prefix. After Cloudflare unlocks the prefix, Cloudflare does not check the static route again. You can change or remove the static route as necessary, for example to use BGP peering. The prefix stays unlocked.
+
+Cloudflare does not advertise the prefix for you. After Cloudflare unlocks the prefix, [advertise it](https://developers.cloudflare.com/magic-transit/how-to/advertise-prefixes/#advertise-or-withdraw-a-bgp-prefix) when you are ready.
+
+Caution
+
+Cloudflare unlocks the prefix automatically, but you must still complete the pre-flight checks with Cloudflare before you advertise the prefix. If you advertise the prefix before all checks pass, traffic to the prefix can be dropped or disrupted, and Magic Transit might not protect your network as expected.
 
 ## Next steps
 

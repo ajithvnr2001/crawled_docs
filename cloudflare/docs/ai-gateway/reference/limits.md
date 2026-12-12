@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/reference/limits/
 title: Limits \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T16:35:01.179833+00:00
+fetched_at: 2026-12-12T16:41:42.253591+00:00
 ---
 
 # Limits · Cloudflare AI Gateway docs
@@ -18,11 +18,15 @@ fetched_at: 2026-12-10T16:35:01.179833+00:00
 
 # Limits
 
-Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewGateway limitsLog limits New AI Gateway customers Existing AI Gateway customersLogpush limitsDLP limits
 
 The following limits apply to gateway configurations, logs, and related features in Cloudflare's platform.
+
+Need a higher limit?
+
+To request an increase to a limit, complete the [Limit Increase Request Form ↗︎](https://forms.gle/cuXu1QnQCrSNkkaS8). If the limit can be increased, Cloudflare will contact you with next steps.
 
 ## Gateway limits
 
@@ -36,7 +40,7 @@ Gateways paid plan | 20 per account
 Gateway name length | 64 characters  
 [Unified Billing](https://developers.cloudflare.com/ai-gateway/features/unified-billing/) request rate | 200 requests per 60 seconds per account 1  
   
-1 This rate limit applies to requests that use Cloudflare-managed credentials through [Unified Billing](https://developers.cloudflare.com/ai-gateway/features/unified-billing/). All gateways in an account share the same limit. When the limit is exceeded, AI Gateway returns HTTP `429` with error code [`2018`](https://developers.cloudflare.com/ai-gateway/reference/troubleshooting/#429-unified-billing-rate-limit-2018). This limit does not apply to requests that use your own provider keys through [bring your own keys (BYOK)](https://developers.cloudflare.com/ai-gateway/configuration/bring-your-own-keys/).
+1 This rate limit applies to requests that use Cloudflare-managed credentials through [Unified Billing](https://developers.cloudflare.com/ai-gateway/features/unified-billing/). All gateways in an account share the same limit. When the limit is exceeded, AI Gateway returns HTTP `429` with error code [`2018`](https://developers.cloudflare.com/ai-gateway/reference/troubleshooting/#429-unified-billing-rate-limit-2018). This limit does not apply to requests that use your own provider keys through [bring your own keys (BYOK)](https://developers.cloudflare.com/ai-gateway/configuration/bring-your-own-keys/). Enterprise accounts can configure higher custom limits. For details, refer to [Enterprise and volume pricing](https://developers.cloudflare.com/ai-gateway/reference/pricing/enterprise/).
 
 ## Log limits
 
@@ -79,10 +83,6 @@ Custom Wordlist keywords per account | 1,000
 Dataset cells per account | 1,000,000  
   
 DLP profiles are shared with Cloudflare One and are not coupled to individual gateways. You can apply the same DLP profiles across multiple gateways without additional profile limits. There is no separate limit on the number of DLP policies per gateway.
-
-Need a higher limit?
-
-To request an increase to a limit, complete the [Limit Increase Request Form ↗︎](https://forms.gle/cuXu1QnQCrSNkkaS8). If the limit can be increased, Cloudflare will contact you with next steps.
 
 [PreviousOverview](https://developers.cloudflare.com/ai-gateway/reference/)[NextTroubleshooting](https://developers.cloudflare.com/ai-gateway/reference/troubleshooting/)
 

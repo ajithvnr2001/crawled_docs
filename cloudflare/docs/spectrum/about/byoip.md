@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/spectrum/about/byoip/
 title: BYOIP \u00b7 Cloudflare Spectrum docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-19T10:02:05.736493+00:00
+fetched_at: 2026-12-12T16:41:41.179514+00:00
 ---
 
 # BYOIP · Cloudflare Spectrum docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-19T10:02:05.736493+00:00
 
 # BYOIP
 
-Last updated Nov 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAssign an IP addressExample
 
@@ -33,6 +33,8 @@ When switching from non-BYOIP to BYOIP, if you are already using a Spectrum appl
 The smallest prefixes that Cloudflare currently supports is /24 for IPv4 and /48 for IPv6.
 
 BYOIP does not come standard with Spectrum. To enable it, contact your account team.
+
+Another account can delegate BYOIP addresses to your account. You can then use those IP addresses for Spectrum applications. The account that owns the prefix must bind the IP addresses to Spectrum. For more information, refer to [Prefix delegations](https://developers.cloudflare.com/byoip/concepts/prefix-delegations/).
 
 UDP applications
 

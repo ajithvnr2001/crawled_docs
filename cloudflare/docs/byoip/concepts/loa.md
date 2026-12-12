@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/byoip/concepts/loa/
 title: Letter of Agency (LOA) \u00b7 Cloudflare BYOIP docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:39.909304+00:00
+fetched_at: 2026-12-12T16:41:41.432278+00:00
 ---
 
 # Letter of Agency (LOA) · Cloudflare BYOIP docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:05:39.909304+00:00
 
 # Letter of Agency
 
-Last updated Apr 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/byoip/concepts/loa/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewRequirementsAuto-generated LOATemplate
 
@@ -39,13 +39,15 @@ The LOA must specify the prefixes you are authorizing Cloudflare to announce and
 
 ## Auto-generated LOA
 
-If you are onboarding your own IPs via the [self-serve flow](https://developers.cloudflare.com/byoip/get-started/), you can set `delegate_loa_creation` (in the [Add Prefix API call](https://developers.cloudflare.com/api/resources/addressing/subresources/prefixes/methods/create/)) to `true` . This will allow Cloudflare to automatically generate the LOA, speeding up the process.
+If you onboard your prefix with the [self-serve flow](https://developers.cloudflare.com/byoip/get-started/), set `delegate_loa_creation` to `true` in the [Add Prefix](https://developers.cloudflare.com/api/resources/addressing/subresources/prefixes/methods/create/) request. This setting authorizes Cloudflare to generate the LOA on your behalf. Cloudflare generates the LOA after your prefix passes validation.
 
 Auto-generated LOAs rely on [RPKI-signed ROAs](https://developers.cloudflare.com/byoip/concepts/route-filtering-rpki/) and [ownership validation](https://developers.cloudflare.com/byoip/get-started/#validate-prefix-ownership) checks.
 
+If you cannot authorize Cloudflare to generate the LOA, use the manual onboarding process. Contact your account team, and send your LOA with the onboarding request.
+
 ## Template
 
-If you need to create an LOA document, you can use the template below.
+If you onboard your prefix manually, use the following template to create the LOA. Send the LOA to your account team with your onboarding request.
 
 Letter of Agency templatetxt
     

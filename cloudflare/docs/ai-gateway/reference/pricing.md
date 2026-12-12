@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/reference/pricing/
 title: Pricing \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-04T08:48:20.214027+00:00
+fetched_at: 2026-12-12T16:41:41.954133+00:00
 ---
 
 # Pricing · Cloudflare AI Gateway docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-04T08:48:20.214027+00:00
 
 # Pricing
 
-Last updated Nov 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewLogs Workers Logs Legacy LogsData Loss Prevention (DLP)GuardrailsUnified BillingLogpushPricing notes
 
@@ -61,7 +61,9 @@ DLP profiles are shared at the account level with [Cloudflare One](https://devel
 
 A 5% fee is applied to all credits purchased through [Unified Billing](https://developers.cloudflare.com/ai-gateway/features/unified-billing/). For example, a $100 credit purchase will result in a $105 charge. Inference pricing from providers is passed through with no markup — you pay the same per-token rates as you would directly with the provider.
 
-Credits can only be purchased with a credit card. Other payment methods, such as PayPal, are not supported.
+Self-serve credits can only be purchased with a credit or debit card. Other payment methods, such as PayPal, are not supported.
+
+For custom volume discounts, invoiced billing with no service fee, and higher rate limits on Enterprise plans, refer to [Enterprise and volume pricing](https://developers.cloudflare.com/ai-gateway/reference/pricing/enterprise/).
 
 ## Logpush
 
@@ -69,12 +71,12 @@ Credits can only be purchased with a credit card. Other payment methods, such as
 
 ## Pricing notes
 
-Prices subject to change. If you are an Enterprise customer, reach out to your account team to confirm pricing details.
+Prices are subject to change. Enterprise customers can negotiate custom volume discounts, invoiced billing, and higher rate limits. For details, refer to [Enterprise and volume pricing](https://developers.cloudflare.com/ai-gateway/reference/pricing/enterprise/) or contact your account team.
 
-[PreviousTroubleshooting](https://developers.cloudflare.com/ai-gateway/reference/troubleshooting/)[NextAudit logs](https://developers.cloudflare.com/ai-gateway/reference/audit-logs/)
+[PreviousTroubleshooting](https://developers.cloudflare.com/ai-gateway/reference/troubleshooting/)[NextEnterprise and volume pricing](https://developers.cloudflare.com/ai-gateway/reference/pricing/enterprise/)
 
 Was this helpful?
 
 YesNo
 
-[Edit page](https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/ai-gateway/reference/pricing.mdx)[Report issue](https://github.com/cloudflare/cloudflare-docs/issues/new/choose)
+[Edit page](https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/ai-gateway/reference/pricing/index.mdx)[Report issue](https://github.com/cloudflare/cloudflare-docs/issues/new/choose)
