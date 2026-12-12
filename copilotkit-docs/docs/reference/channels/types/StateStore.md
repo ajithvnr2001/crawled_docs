@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/channels/types/StateStore/
 title: StateStore
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T11:44:44.309588+00:00
+fetched_at: 2026-12-12T17:58:04.909813+00:00
 ---
 
 # StateStore

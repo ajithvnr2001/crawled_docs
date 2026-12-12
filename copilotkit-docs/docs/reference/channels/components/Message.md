@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/channels/components/Message/
 title: Message
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T11:44:45.329627+00:00
+fetched_at: 2026-12-12T17:58:05.852357+00:00
 ---
 
 # Message

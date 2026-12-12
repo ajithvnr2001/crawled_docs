@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/v2/hooks/useDefaultRenderTool/
 title: useDefaultRenderTool
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T17:57:38.688569+00:00
+fetched_at: 2026-12-12T17:58:03.082365+00:00
 ---
 
 # useDefaultRenderTool

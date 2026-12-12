@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/channels/components/Table/
 title: Table, Row, and Cell
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T11:44:45.140503+00:00
+fetched_at: 2026-12-12T17:58:05.762032+00:00
 ---
 
 # Table, Row, and Cell

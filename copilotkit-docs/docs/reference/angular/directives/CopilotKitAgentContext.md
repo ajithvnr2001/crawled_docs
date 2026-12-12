@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/angular/directives/CopilotKitAgentContext/
 title: CopilotKitAgentContext
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T11:44:47.577449+00:00
+fetched_at: 2026-12-12T17:58:10.091624+00:00
 ---
 
 # CopilotKitAgentContext

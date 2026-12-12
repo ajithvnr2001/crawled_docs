@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/angular/functions/injectAgentStore/
 title: injectAgentStore
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T11:44:47.365059+00:00
+fetched_at: 2026-12-12T17:58:10.343278+00:00
 ---
 
 # injectAgentStore

@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/core/enums/CopilotKitCoreErrorCode/
 title: CopilotKitCoreErrorCode
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T11:44:43.234701+00:00
+fetched_at: 2026-12-12T17:58:04.837743+00:00
 ---
 
 # CopilotKitCoreErrorCode

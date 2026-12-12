@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/core/
 title: @copilotkit/core
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T11:44:43.682832+00:00
+fetched_at: 2026-12-12T17:58:03.992477+00:00
 ---
 
 # @copilotkit/core

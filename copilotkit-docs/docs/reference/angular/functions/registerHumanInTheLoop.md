@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/angular/functions/registerHumanInTheLoop/
 title: registerHumanInTheLoop
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T11:44:46.786542+00:00
+fetched_at: 2026-12-12T17:58:08.980449+00:00
 ---
 
 # registerHumanInTheLoop

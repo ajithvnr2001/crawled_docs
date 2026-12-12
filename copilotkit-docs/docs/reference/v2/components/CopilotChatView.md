@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/v2/components/CopilotChatView/
 title: CopilotChatView
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T17:57:39.384015+00:00
+fetched_at: 2026-12-12T17:58:04.269058+00:00
 ---
 
 # CopilotChatView
@@ -72,6 +72,8 @@ Prop
 Type
 
 `messages?`Message[]
+
+`queuedMessages?`UserMessage[]
 
 `autoScroll?`"pin-to-bottom" | "pin-to-send" | "none" | boolean
 
@@ -175,7 +177,7 @@ Copy Text
 ## BehaviorCopy Anchor Link
 
   * **Auto-scroll** : When `autoScroll` is `true`, the view uses a stick-to-bottom strategy that keeps the latest message visible. A scroll-to-bottom button appears when the user scrolls up.
-  * **Welcome screen** : When `messages` is empty and `welcomeScreen` is not `false`, a welcome screen is rendered in place of the transcript. The welcome screen also stays hidden while the thread connects (`isConnecting`) and when the chat targets a specific thread (`hasExplicitThreadId`). The welcome screen receives the `input` and `suggestionView` elements so they can be placed within the welcome layout.
+  * **Welcome screen** : When `messages` is empty, no `queuedMessages` are waiting, and `welcomeScreen` is not `false`, a welcome screen is rendered in place of the transcript. The welcome screen also stays hidden while the thread connects (`isConnecting`) and when the chat targets a specific thread (`hasExplicitThreadId`). The welcome screen receives the `input` and `suggestionView` elements so they can be placed within the welcome layout.
   * **Connecting state** : While a thread's initial connect is in flight and no messages have arrived, the `connectingIndicator` is rendered in the transcript area. The root element exposes `data-copilot-connecting="true"` for the duration of the connect, so apps can style their own loading state with CSS.
   * **Input container positioning** : The input container is absolutely positioned at the bottom of the chat, and the scroll area pads its content to avoid overlap.
   * **Resize handling** : The scroll view monitors input container height changes to keep padding in sync and hides the scroll-to-bottom button during resize transitions.

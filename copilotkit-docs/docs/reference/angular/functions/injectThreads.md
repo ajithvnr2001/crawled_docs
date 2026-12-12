@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/angular/functions/injectThreads/
 title: injectThreads
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T11:44:47.069227+00:00
+fetched_at: 2026-12-12T17:58:08.919194+00:00
 ---
 
 # injectThreads

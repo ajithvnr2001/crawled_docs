@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/angular/functions/injectCapabilities/
 title: injectCapabilities
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T11:44:47.525321+00:00
+fetched_at: 2026-12-12T17:58:09.395362+00:00
 ---
 
 # injectCapabilities

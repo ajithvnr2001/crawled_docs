@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/channels/classes/Thread/
 title: Thread
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T11:44:45.987546+00:00
+fetched_at: 2026-12-12T17:58:06.493006+00:00
 ---
 
 # Thread

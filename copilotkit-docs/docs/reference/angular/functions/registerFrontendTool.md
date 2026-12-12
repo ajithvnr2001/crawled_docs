@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/angular/functions/registerFrontendTool/
 title: registerFrontendTool
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T11:44:46.865422+00:00
+fetched_at: 2026-12-12T17:58:09.100267+00:00
 ---
 
 # registerFrontendTool

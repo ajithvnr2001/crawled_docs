@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/channels/components/Section/
 title: Section
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T11:44:45.177006+00:00
+fetched_at: 2026-12-12T17:58:05.889969+00:00
 ---
 
 # Section

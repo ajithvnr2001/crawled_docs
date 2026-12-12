@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/channels/components/Context/
 title: Context
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T11:44:45.603405+00:00
+fetched_at: 2026-12-12T17:58:06.422022+00:00
 ---
 
 # Context

@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/channels/components/Header/
 title: Header
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T11:44:45.735858+00:00
+fetched_at: 2026-12-12T17:58:05.985444+00:00
 ---
 
 # Header

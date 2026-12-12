@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/v2/components/CopilotChatMessageView/
 title: CopilotChatMessageView
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T17:57:39.705622+00:00
+fetched_at: 2026-12-12T17:58:04.529916+00:00
 ---
 
 # CopilotChatMessageView
@@ -39,6 +39,8 @@ Type
 
 `messages?`Message[]
 
+`queuedMessages?`UserMessage[]
+
 `transformMessages?`(messages: Message[]) => Message[]
 
 `groupMessages?`(messages: Message[]) => MessageRow[]
@@ -47,7 +49,7 @@ Type
 
 `toolCallDisplay?`"grouped" | "line" | "stacked" | "turn" | "separate"
 
-`children?`(props: { isRunning: boolean; messages: Message[]; messageElements: React.ReactElement[]; interruptElement: React.ReactElement | null }) => React.ReactElement
+`children?`(props: { isRunning: boolean; messages: Message[]; messageElements: React.ReactElement[]; interruptElement: React.ReactElement | null; queuedMessageElements: React.ReactElement[] }) => React.ReactElement
 
 ## SlotsCopy Anchor Link
 

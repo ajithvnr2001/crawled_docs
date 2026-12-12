@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/strands/voice/
 title: Voice
 method: scrapling+scrapegraph
-fetched_at: 2026-12-06T11:41:13.716147+00:00
+fetched_at: 2026-12-12T17:58:08.264024+00:00
 ---
 
 # Voice

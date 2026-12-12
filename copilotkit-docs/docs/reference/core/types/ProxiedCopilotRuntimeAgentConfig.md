@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/core/types/ProxiedCopilotRuntimeAgentConfig/
 title: ProxiedCopilotRuntimeAgentConfig
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T11:44:43.348525+00:00
+fetched_at: 2026-12-12T17:58:03.622654+00:00
 ---
 
 # ProxiedCopilotRuntimeAgentConfig

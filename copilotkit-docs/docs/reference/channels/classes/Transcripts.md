@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/channels/classes/Transcripts/
 title: Transcripts
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T11:44:46.036987+00:00
+fetched_at: 2026-12-12T17:58:06.291070+00:00
 ---
 
 # Transcripts

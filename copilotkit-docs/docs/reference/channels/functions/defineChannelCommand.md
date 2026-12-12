@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/channels/functions/defineChannelCommand/
 title: defineChannelCommand
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T11:44:44.879653+00:00
+fetched_at: 2026-12-12T17:58:05.421730+00:00
 ---
 
 # defineChannelCommand

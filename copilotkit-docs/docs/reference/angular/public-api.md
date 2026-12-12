@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/angular/public-api/
 title: Public API inventory
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T11:44:46.398401+00:00
+fetched_at: 2026-12-12T17:58:07.905074+00:00
 ---
 
 # Public API inventory

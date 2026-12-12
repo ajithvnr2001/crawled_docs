@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/angular/functions/provideMCPApps/
 title: provideMCPApps
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T11:44:46.987843+00:00
+fetched_at: 2026-12-12T17:58:09.027618+00:00
 ---
 
 # provideMCPApps

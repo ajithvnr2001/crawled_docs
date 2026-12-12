@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/angular/functions/registerRenderToolCall/
 title: registerRenderToolCall
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T11:44:46.709663+00:00
+fetched_at: 2026-12-12T17:58:08.357720+00:00
 ---
 
 # registerRenderToolCall

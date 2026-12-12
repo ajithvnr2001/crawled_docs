@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/channels/functions/bind/
 title: bind
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T11:44:44.986235+00:00
+fetched_at: 2026-12-12T17:58:05.664777+00:00
 ---
 
 # bind
