@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/registry/api-reference/registry/add-review-to-a-specific-version-of-a-node/
 title: Add review to a specific version of a node - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T00:16:25.981885+00:00
+fetched_at: 2026-12-12T22:58:51.976858+00:00
 ---
 
 # Add review to a specific version of a node - ComfyUI

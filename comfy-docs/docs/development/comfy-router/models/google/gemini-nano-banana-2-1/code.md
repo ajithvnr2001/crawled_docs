@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/google/gemini-nano-banana-2-1/code/
 title: Use Gemini Nano Banana 2.1 with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T15:12:19.708678+00:00
+fetched_at: 2026-12-12T22:58:49.536848+00:00
 ---
 
 # Use Gemini Nano Banana 2.1 with Comfy Router - ComfyUI
@@ -247,6 +247,18 @@ string
 
 The media type of the file specified in the data or fileUri fields. Acceptable values include the following. For gemini-2.0-flash-lite and gemini-2.0-flash, the maximum length of an audio file is 8.4 hours and the maximum length of a video file (without audio) is one hour. For more information, see Gemini audio and video requirements. Text files must be UTF-8 encoded. The contents of the text file count toward the token limit. There is no limit on image resolution.Possible values: `application/pdf`, `audio/mpeg`, `audio/mp3`, `audio/wav`, `image/png`, `image/jpeg`, `image/webp`, `text/plain`, `video/mov`, `video/mpeg`, `video/mp4`, `video/mpg`, `video/avi`, `video/wmv`, `video/mpegps`, `video/flv`, `image/heic`, `image/heif`, `audio/flac`, `video/webm`
 
+contents[].parts[].imageMetadata
+
+object
+
+How an image edit uses this input image. Only some image models document this field; it is removed for the others and on a BYOK Google AI Studio key.
+
+contents[].parts[].imageMetadata.referenceType
+
+string
+
+`BASE_IMAGE` for the image to edit, or `MASK` for the edit mask, where white marks the area to change. Google checks the value.
+
 contents[].parts[].inlineData
 
 object
@@ -271,6 +283,32 @@ string
 
 How the model reads this part’s video. Set “AGENTIC” to let the model decide which segments to inspect, instead of fixed-rate frame sampling. Omit for the default fixed-rate sampling. Supported on gemini-3.7-flash and newer Flash models.
 
+contents[].parts[].mediaResolution
+
+object
+
+The detail at which the model reads this part’s image. A higher level uses more input tokens. This setting wins over `generationConfig.mediaResolution` for this part.
+
+contents[].parts[].mediaResolution.level
+
+string
+
+`MEDIA_RESOLUTION_LOW`, `MEDIA_RESOLUTION_MEDIUM`, `MEDIA_RESOLUTION_HIGH` or `MEDIA_RESOLUTION_ULTRA_HIGH`. Google checks the value.
+
+contents[].parts[].speechMetadata
+
+object
+
+Per-turn settings for the text-to-speech models. speaker names the configured speaker that reads this part in a multi-speaker request. style describes the delivery, for example “cheerful”. Both count as input tokens.
+
+contents[].parts[].speechMetadata.speaker
+
+string
+
+contents[].parts[].speechMetadata.style
+
+string
+
 contents[].parts[].text
 
 string
@@ -282,6 +320,24 @@ contents[].parts[].thought
 boolean
 
 Indicates this part is a thinking/reasoning step from the model.
+
+contents[].parts[].thoughtSignature
+
+string
+
+An opaque signature the model returns on a part. In a multi-turn request, send the parts of each earlier model turn back with their signatures unchanged. A signature can be several megabytes.
+
+contents[].parts[].toolCall
+
+object
+
+A tool call the model made, returned as Google sends it. An `SVG_LAYERING` image task returns its SVG in `toolCall.args.svg_code`.
+
+contents[].parts[].toolResponse
+
+object
+
+The result of an earlier `toolCall`, sent back in a later turn as Google defines it.
 
 contents[].role
 
@@ -307,6 +363,12 @@ string
 
 Aspect ratio for generated images
 
+generationConfig.imageConfig.background
+
+string
+
+Optional. `TRANSPARENT` asks for a PNG with an alpha channel and a transparent background. Only some image models document this field.
+
 generationConfig.imageConfig.imageOutputOptions
 
 object
@@ -329,7 +391,13 @@ generationConfig.imageConfig.imageSize
 
 string
 
-Optional. Specifies the size of generated images. Supported values are 1K, 2K, 4K. If not specified, the model will use default value 1K.
+Optional. Specifies the size of generated images. Supported values are 1K, 2K, 4K. If not specified, the model will use default value 1K. Some models also accept an exact size written as `WIDTHxHEIGHT` in pixels, for example `1536x1024`, and some default to 2K.
+
+generationConfig.imageConfig.task
+
+string
+
+Optional. Asks for an image task instead of a plain generation: `SVG_LAYERING` returns an editable layered SVG in a `toolCall` part (`toolCall.args.svg_code`), and `UPSCALE` upscales the input image. Only some image models document this field.
 
 generationConfig.maxOutputTokens
 
@@ -337,15 +405,75 @@ integer
 
 Maximum number of tokens that can be generated in the response. A token is approximately 4 characters. 100 tokens correspond to roughly 60-80 words.Range: `16` to `65536`
 
+generationConfig.mediaResolution
+
+string
+
+Optional. The default detail at which the model reads the input images: `MEDIA_RESOLUTION_LOW`, `MEDIA_RESOLUTION_MEDIUM` or `MEDIA_RESOLUTION_HIGH`. A higher level uses more input tokens. A part’s own `mediaResolution` wins over it. Google checks the value.
+
+generationConfig.responseFormat
+
+object[]
+
+The output audio format of the text-to-speech models. Set audio.mimeType to AUDIO_WAV, AUDIO_L16, AUDIO_MULAW or AUDIO_ALAW. When omitted, the audio is AUDIO_WAV.
+
+generationConfig.responseFormat[].audio
+
+object
+
+generationConfig.responseFormat[].audio.mimeType
+
+string
+
+One of AUDIO_WAV, AUDIO_L16, AUDIO_MULAW or AUDIO_ALAW.
+
 generationConfig.responseModalities
 
-`TEXT`, `IMAGE`[]
+`TEXT`, `IMAGE`, `AUDIO`[]
 
 generationConfig.seed
 
 integer
 
 When seed is fixed to a specific value, the model makes a best effort to provide the same response for repeated requests. Deterministic output isn’t guaranteed. Also, changing the model or parameter settings, such as the temperature, can cause variations in the response even when you use the same seed value. By default, a random seed value is used. Available for the following models:, gemini-2.5-flash, gemini-2.5-pro, gemini-2.5-flash-preview-04-1, gemini-2.5-pro-preview-05-0, gemini-2.0-flash-lite-00, gemini-2.0-flash-001
+
+generationConfig.speechConfig
+
+object
+
+Voice settings for the text-to-speech models (gemini-3.8-flash-tts and gemini-3.8-flash-lite-tts). Set voiceConfig for one speaker, or multiSpeakerVoiceConfig for two speakers.
+
+generationConfig.speechConfig.multiSpeakerVoiceConfig
+
+object
+
+The voices of a two-speaker conversation. Each speaker name must match the speechMetadata.speaker of the parts that speaker reads.
+
+generationConfig.speechConfig.multiSpeakerVoiceConfig.speakerVoiceConfigs
+
+object[]
+
+generationConfig.speechConfig.multiSpeakerVoiceConfig.speakerVoiceConfigs[].speaker
+
+string
+
+The speaker name, as used in speechMetadata.speaker.
+
+generationConfig.speechConfig.multiSpeakerVoiceConfig.speakerVoiceConfigs[].voiceConfig
+
+object
+
+The voice of a text-to-speech speaker: a prebuilt voice name such as Kore or Puck, or an Extended Voice Library id.
+
+generationConfig.speechConfig.voiceConfig
+
+object
+
+The voice of a text-to-speech speaker: a prebuilt voice name such as Kore or Puck, or an Extended Voice Library id.
+
+generationConfig.speechConfig.voiceConfig.voice
+
+string
 
 generationConfig.stopSequences
 
@@ -597,6 +725,18 @@ string
 
 The media type of the file specified in the data or fileUri fields. Acceptable values include the following. For gemini-2.0-flash-lite and gemini-2.0-flash, the maximum length of an audio file is 8.4 hours and the maximum length of a video file (without audio) is one hour. For more information, see Gemini audio and video requirements. Text files must be UTF-8 encoded. The contents of the text file count toward the token limit. There is no limit on image resolution.Possible values: `application/pdf`, `audio/mpeg`, `audio/mp3`, `audio/wav`, `image/png`, `image/jpeg`, `image/webp`, `text/plain`, `video/mov`, `video/mpeg`, `video/mp4`, `video/mpg`, `video/avi`, `video/wmv`, `video/mpegps`, `video/flv`, `image/heic`, `image/heif`, `audio/flac`, `video/webm`
 
+candidates[].content.parts[].imageMetadata
+
+object
+
+How an image edit uses this input image. Only some image models document this field; it is removed for the others and on a BYOK Google AI Studio key.
+
+candidates[].content.parts[].imageMetadata.referenceType
+
+string
+
+`BASE_IMAGE` for the image to edit, or `MASK` for the edit mask, where white marks the area to change. Google checks the value.
+
 candidates[].content.parts[].inlineData
 
 object
@@ -621,6 +761,32 @@ string
 
 How the model reads this part’s video. Set “AGENTIC” to let the model decide which segments to inspect, instead of fixed-rate frame sampling. Omit for the default fixed-rate sampling. Supported on gemini-3.7-flash and newer Flash models.
 
+candidates[].content.parts[].mediaResolution
+
+object
+
+The detail at which the model reads this part’s image. A higher level uses more input tokens. This setting wins over `generationConfig.mediaResolution` for this part.
+
+candidates[].content.parts[].mediaResolution.level
+
+string
+
+`MEDIA_RESOLUTION_LOW`, `MEDIA_RESOLUTION_MEDIUM`, `MEDIA_RESOLUTION_HIGH` or `MEDIA_RESOLUTION_ULTRA_HIGH`. Google checks the value.
+
+candidates[].content.parts[].speechMetadata
+
+object
+
+Per-turn settings for the text-to-speech models. speaker names the configured speaker that reads this part in a multi-speaker request. style describes the delivery, for example “cheerful”. Both count as input tokens.
+
+candidates[].content.parts[].speechMetadata.speaker
+
+string
+
+candidates[].content.parts[].speechMetadata.style
+
+string
+
 candidates[].content.parts[].text
 
 string
@@ -632,6 +798,24 @@ candidates[].content.parts[].thought
 boolean
 
 Indicates this part is a thinking/reasoning step from the model.
+
+candidates[].content.parts[].thoughtSignature
+
+string
+
+An opaque signature the model returns on a part. In a multi-turn request, send the parts of each earlier model turn back with their signatures unchanged. A signature can be several megabytes.
+
+candidates[].content.parts[].toolCall
+
+object
+
+A tool call the model made, returned as Google sends it. An `SVG_LAYERING` image task returns its SVG in `toolCall.args.svg_code`.
+
+candidates[].content.parts[].toolResponse
+
+object
+
+The result of an earlier `toolCall`, sent back in a later turn as Google defines it.
 
 candidates[].content.role
 
@@ -876,4 +1060,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/development/comfy-router/models/google/gemini-nano-banana-2-1/code.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/development/comfy-router/models/google/gemini-nano-banana-2-1/code)
 
-[Gemini 4 Hydrogen](https://docs.comfy.org/development/comfy-router/models/google/gemini-4-hydrogen/code)[Google Gemini](https://docs.comfy.org/development/comfy-router/models/google/gemini/code)
+[Gemini 4 Neon](https://docs.comfy.org/development/comfy-router/models/google/gemini-4-neon/code)[Gemini Nano Banana Pro 3](https://docs.comfy.org/development/comfy-router/models/google/gemini-nano-banana-pro-3/code)

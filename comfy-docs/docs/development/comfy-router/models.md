@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/
 title: Comfy Router models - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T00:16:24.212537+00:00
+fetched_at: 2026-12-12T22:58:48.641990+00:00
 ---
 
 # Comfy Router models - ComfyUI
@@ -449,7 +449,7 @@ Audio (70)
 
 
 
-Text (56)
+Text (52)
 
   * [Claude Fable 5.1](https://docs.comfy.org/development/comfy-router/models/anthropic/claude-fable-5-1/code): `anthropic/claude-fable-5-1`
   * [Claude Fable 5.2](https://docs.comfy.org/development/comfy-router/models/anthropic/claude-fable-5-2/code): `anthropic/claude-fable-5-2`
@@ -493,9 +493,6 @@ Text (56)
   * [GPT 5.6 Luna](https://docs.comfy.org/development/comfy-router/models/openai/gpt-5-6-luna/code): `openai/gpt-5.6-luna`
   * [GPT 5.6 Sol](https://docs.comfy.org/development/comfy-router/models/openai/gpt-5-6-sol/code): `openai/gpt-5.6-sol`
   * [GPT 5.6 Terra](https://docs.comfy.org/development/comfy-router/models/openai/gpt-5-6-terra/code): `openai/gpt-5.6-terra`
-  * [GPT 5 Mini](https://docs.comfy.org/development/comfy-router/models/openai/gpt-5-mini/code): `openai/gpt-5-mini`
-  * [GPT 5 Nano](https://docs.comfy.org/development/comfy-router/models/openai/gpt-5-nano/code): `openai/gpt-5-nano`
-  * [GPT 5](https://docs.comfy.org/development/comfy-router/models/openai/gpt-5/code): `openai/gpt-5`
   * [GPT 6.1 Sol](https://docs.comfy.org/development/comfy-router/models/openai/gpt-6-1-sol/code): `openai/gpt-6.1-sol`
   * [GPT 6.1 Terra](https://docs.comfy.org/development/comfy-router/models/openai/gpt-6-1-terra/code): `openai/gpt-6.1-terra`
   * [GPT 6.2 Astra](https://docs.comfy.org/development/comfy-router/models/openai/gpt-6-2-astra/code): `openai/gpt-6.2-astra`
@@ -503,7 +500,6 @@ Text (56)
   * [GPT 6 Astra](https://docs.comfy.org/development/comfy-router/models/openai/gpt-6-astra/code): `openai/gpt-6-astra`
   * [GPT 6 Luna](https://docs.comfy.org/development/comfy-router/models/openai/gpt-6-luna/code): `openai/gpt-6-luna`
   * [GPT 6 Sol](https://docs.comfy.org/development/comfy-router/models/openai/gpt-6-sol/code): `openai/gpt-6-sol`
-  * [o3](https://docs.comfy.org/development/comfy-router/models/openai/o3/code): `openai/o3`
   * [Chat Completions](https://docs.comfy.org/development/comfy-router/models/openrouter/chat-completions/code): `openrouter/chat-completions`
   * [Jev 1.13.0](https://docs.comfy.org/development/comfy-router/models/typesafe/jev-1-13-0/code): `typesafe/jev-1.13.0`
   * [Jev 1.14.0](https://docs.comfy.org/development/comfy-router/models/typesafe/jev-1-14-0/code): `typesafe/jev-1.14.0`
@@ -812,9 +808,6 @@ Model| ID| Input| Output
 [GPT 5.6 Luna](https://docs.comfy.org/development/comfy-router/models/openai/gpt-5-6-luna/code)| `openai/gpt-5.6-luna`| Text, Image| Text  
 [GPT 5.6 Sol](https://docs.comfy.org/development/comfy-router/models/openai/gpt-5-6-sol/code)| `openai/gpt-5.6-sol`| Text, Image| Text  
 [GPT 5.6 Terra](https://docs.comfy.org/development/comfy-router/models/openai/gpt-5-6-terra/code)| `openai/gpt-5.6-terra`| Text, Image| Text  
-[GPT 5 Mini](https://docs.comfy.org/development/comfy-router/models/openai/gpt-5-mini/code)| `openai/gpt-5-mini`| Text, Image| Text  
-[GPT 5 Nano](https://docs.comfy.org/development/comfy-router/models/openai/gpt-5-nano/code)| `openai/gpt-5-nano`| Text, Image| Text  
-[GPT 5](https://docs.comfy.org/development/comfy-router/models/openai/gpt-5/code)| `openai/gpt-5`| Text, Image| Text  
 [GPT 6.1 Sol](https://docs.comfy.org/development/comfy-router/models/openai/gpt-6-1-sol/code)| `openai/gpt-6.1-sol`| Text, Image| Text  
 [GPT 6.1 Terra](https://docs.comfy.org/development/comfy-router/models/openai/gpt-6-1-terra/code)| `openai/gpt-6.1-terra`| Text, Image| Text  
 [GPT 6.2 Astra](https://docs.comfy.org/development/comfy-router/models/openai/gpt-6-2-astra/code)| `openai/gpt-6.2-astra`| Text, Image| Text  
@@ -828,7 +821,6 @@ Model| ID| Input| Output
 [GPT Image 2.6 Flare](https://docs.comfy.org/development/comfy-router/models/openai/gpt-image-2-6-flare/code)| `openai/gpt-image-2.6-flare`| Text, Image| Image  
 [GPT Image 2.6 Sunburst](https://docs.comfy.org/development/comfy-router/models/openai/gpt-image-2-6-sunburst/code)| `openai/gpt-image-2.6-sunburst`| Text, Image| Image  
 [GPT Image 2](https://docs.comfy.org/development/comfy-router/models/openai/gpt-image-2/code)| `openai/gpt-image-2`| Text, Image| Image  
-[o3](https://docs.comfy.org/development/comfy-router/models/openai/o3/code)| `openai/o3`| Text, Image| Text  
   
 ## Openrouter
 

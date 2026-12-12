@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/google/gemini-nano-banana-pro-3/code/
 title: Use Gemini Nano Banana Pro 3 with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T19:24:03.104898+00:00
+fetched_at: 2026-12-12T22:58:49.432165+00:00
 ---
 
 # Use Gemini Nano Banana Pro 3 with Comfy Router - ComfyUI
@@ -66,12 +66,19 @@ cURL
                     {
                         "parts": [
                             {
-                                "text": "Describe a robot learning to paint, in two sentences.",
+                                "text": "A lighthouse on a cliff at dusk, watercolor.",
                             },
                         ],
                         "role": "user",
                     },
                 ],
+                "generationConfig": {
+                    "imageConfig": {
+                        "aspectRatio": "16:9",
+                        "imageSize": "2K",
+                    },
+                    "responseModalities": ["IMAGE"],
+                },
             },
         )
     
@@ -88,12 +95,19 @@ cURL
         {
           parts: [
             {
-              text: "Describe a robot learning to paint, in two sentences.",
+              text: "A lighthouse on a cliff at dusk, watercolor.",
             },
           ],
           role: "user",
         },
       ],
+      generationConfig: {
+        imageConfig: {
+          aspectRatio: "16:9",
+          imageSize: "2K",
+        },
+        responseModalities: ["IMAGE"],
+      },
     });
     
     console.log(data);
@@ -104,7 +118,7 @@ cURL
       -H "X-API-Key: $COMFY_API_KEY" \
       -H "Idempotency-Key: $(uuidgen)" \
       -H "Content-Type: application/json" \
-      -d "{\"contents\": [{\"parts\":[{\"text\":\"Describe a robot learning to paint, in two sentences.\"}],\"role\":\"user\"}]}"
+      -d "{\"contents\": [{\"parts\":[{\"text\":\"A lighthouse on a cliff at dusk, watercolor.\"}],\"role\":\"user\"}], \"generationConfig\": {\"imageConfig\":{\"aspectRatio\":\"16:9\",\"imageSize\":\"2K\"},\"responseModalities\":[\"IMAGE\"]}}"
     
 
 The same body, sent to `POST https://api.comfy.org/v2/models/vertexai/gemini-nano-banana-pro-3/requests`. Router answers `201` with a `request_id` as soon as the run is admitted, and the result is collected once it is ready, from this process or another one. [Queued delivery](https://docs.comfy.org/development/comfy-router/queue) walks through status, cancellation and collection.
@@ -130,12 +144,19 @@ cURL
                         {
                             "parts": [
                                 {
-                                    "text": "Describe a robot learning to paint, in two sentences.",
+                                    "text": "A lighthouse on a cliff at dusk, watercolor.",
                                 },
                             ],
                             "role": "user",
                         },
                     ],
+                    "generationConfig": {
+                        "imageConfig": {
+                            "aspectRatio": "16:9",
+                            "imageSize": "2K",
+                        },
+                        "responseModalities": ["IMAGE"],
+                    },
                 },
             )
             print("request_id:", handle.request_id)  # with the model ID, all another process needs
@@ -163,12 +184,19 @@ cURL
         {
           parts: [
             {
-              text: "Describe a robot learning to paint, in two sentences.",
+              text: "A lighthouse on a cliff at dusk, watercolor.",
             },
           ],
           role: "user",
         },
       ],
+      generationConfig: {
+        imageConfig: {
+          aspectRatio: "16:9",
+          imageSize: "2K",
+        },
+        responseModalities: ["IMAGE"],
+      },
     });
     console.log("requestId:", handle.requestId); // with the model ID, all another process needs
     
@@ -189,7 +217,7 @@ cURL
       -H "X-API-Key: $COMFY_API_KEY" \
       -H "Idempotency-Key: $(uuidgen)" \
       -H "Content-Type: application/json" \
-      -d "{\"contents\": [{\"parts\":[{\"text\":\"Describe a robot learning to paint, in two sentences.\"}],\"role\":\"user\"}]}"
+      -d "{\"contents\": [{\"parts\":[{\"text\":\"A lighthouse on a cliff at dusk, watercolor.\"}],\"role\":\"user\"}], \"generationConfig\": {\"imageConfig\":{\"aspectRatio\":\"16:9\",\"imageSize\":\"2K\"},\"responseModalities\":[\"IMAGE\"]}}"
     
     # 2. Poll until status is COMPLETED, waiting the Retry-After seconds each response names.
     REQUEST_ID="<request_id from the 201 body>"
@@ -237,6 +265,18 @@ string
 
 The media type of the file specified in the data or fileUri fields. Acceptable values include the following. For gemini-2.0-flash-lite and gemini-2.0-flash, the maximum length of an audio file is 8.4 hours and the maximum length of a video file (without audio) is one hour. For more information, see Gemini audio and video requirements. Text files must be UTF-8 encoded. The contents of the text file count toward the token limit. There is no limit on image resolution.Possible values: `application/pdf`, `audio/mpeg`, `audio/mp3`, `audio/wav`, `image/png`, `image/jpeg`, `image/webp`, `text/plain`, `video/mov`, `video/mpeg`, `video/mp4`, `video/mpg`, `video/avi`, `video/wmv`, `video/mpegps`, `video/flv`, `image/heic`, `image/heif`, `audio/flac`, `video/webm`
 
+contents[].parts[].imageMetadata
+
+object
+
+How an image edit uses this input image. Only some image models document this field; it is removed for the others and on a BYOK Google AI Studio key.
+
+contents[].parts[].imageMetadata.referenceType
+
+string
+
+`BASE_IMAGE` for the image to edit, or `MASK` for the edit mask, where white marks the area to change. Google checks the value.
+
 contents[].parts[].inlineData
 
 object
@@ -260,6 +300,18 @@ contents[].parts[].mediaProcessing
 string
 
 How the model reads this part’s video. Set “AGENTIC” to let the model decide which segments to inspect, instead of fixed-rate frame sampling. Omit for the default fixed-rate sampling. Supported on gemini-3.7-flash and newer Flash models.
+
+contents[].parts[].mediaResolution
+
+object
+
+The detail at which the model reads this part’s image. A higher level uses more input tokens. This setting wins over `generationConfig.mediaResolution` for this part.
+
+contents[].parts[].mediaResolution.level
+
+string
+
+`MEDIA_RESOLUTION_LOW`, `MEDIA_RESOLUTION_MEDIUM`, `MEDIA_RESOLUTION_HIGH` or `MEDIA_RESOLUTION_ULTRA_HIGH`. Google checks the value.
 
 contents[].parts[].speechMetadata
 
@@ -287,11 +339,23 @@ boolean
 
 Indicates this part is a thinking/reasoning step from the model.
 
+contents[].parts[].thoughtSignature
+
+string
+
+An opaque signature the model returns on a part. In a multi-turn request, send the parts of each earlier model turn back with their signatures unchanged. A signature can be several megabytes.
+
 contents[].parts[].toolCall
 
 object
 
 A tool call the model made, returned as Google sends it. An `SVG_LAYERING` image task returns its SVG in `toolCall.args.svg_code`.
+
+contents[].parts[].toolResponse
+
+object
+
+The result of an earlier `toolCall`, sent back in a later turn as Google defines it.
 
 contents[].role
 
@@ -315,13 +379,13 @@ generationConfig.imageConfig.aspectRatio
 
 string
 
-Aspect ratio for generated images
+Optional. Aspect ratio of the generated image. Omit it to let the model choose. It is not needed when `imageSize` is an exact `WIDTHxHEIGHT`, which already fixes the shape.Possible values: `1:1`, `2:3`, `3:2`, `3:4`, `4:3`, `4:5`, `5:4`, `9:16`, `16:9`, `21:9`, `1:4`, `4:1`, `1:8`, `8:1`
 
 generationConfig.imageConfig.background
 
 string
 
-Optional. `TRANSPARENT` asks for a PNG with an alpha channel and a transparent background. Only some image models document this field.
+Optional. `TRANSPARENT` asks for a PNG with an alpha channel and a transparent background; `OPAQUE` asks for a solid one; `AUTO` lets the model choose.Possible values: `AUTO`, `OPAQUE`, `TRANSPARENT`
 
 generationConfig.imageConfig.imageOutputOptions
 
@@ -343,21 +407,27 @@ Optional. The image format that the output should be saved as, on the Vertex AI 
 
 generationConfig.imageConfig.imageSize
 
-string
+`1K`, `2K`, `4K`, `8K` | string
 
-Optional. Specifies the size of generated images. Supported values are 1K, 2K, 4K. If not specified, the model will use default value 1K. Some models also accept an exact size written as `WIDTHxHEIGHT` in pixels, for example `1536x1024`, and some default to 2K.
+Optional. Size of the generated image: one of the named sizes `1K`, `2K`, `4K` or `8K`, or an exact size written as `WIDTHxHEIGHT` in pixels, for example `1536x1024`. An exact size may be at most 2048x2048 pixels in total area and at most 8:1 in either orientation; Vertex AI enforces those two limits, not this schema.
 
 generationConfig.imageConfig.task
 
 string
 
-Optional. Asks for an image task instead of a plain generation: `SVG_LAYERING` returns an editable layered SVG in a `toolCall` part (`toolCall.args.svg_code`), and `UPSCALE` upscales the input image. Only some image models document this field.
+Optional. Asks for an image task instead of a plain generation: `SVG_LAYERING` returns an editable layered SVG in a `toolCall` part (`toolCall.args.svg_code`), and `UPSCALE` upscales the input image.Possible values: `SVG_LAYERING`, `UPSCALE`
 
 generationConfig.maxOutputTokens
 
 integer
 
 Maximum number of tokens that can be generated in the response. A token is approximately 4 characters. 100 tokens correspond to roughly 60-80 words.Range: `16` to `65536`
+
+generationConfig.mediaResolution
+
+string
+
+Optional. The default detail at which the model reads the input images: `MEDIA_RESOLUTION_LOW`, `MEDIA_RESOLUTION_MEDIUM` or `MEDIA_RESOLUTION_HIGH`. A higher level uses more input tokens. A part’s own `mediaResolution` wins over it. Google checks the value.
 
 generationConfig.responseFormat
 
@@ -673,6 +743,18 @@ string
 
 The media type of the file specified in the data or fileUri fields. Acceptable values include the following. For gemini-2.0-flash-lite and gemini-2.0-flash, the maximum length of an audio file is 8.4 hours and the maximum length of a video file (without audio) is one hour. For more information, see Gemini audio and video requirements. Text files must be UTF-8 encoded. The contents of the text file count toward the token limit. There is no limit on image resolution.Possible values: `application/pdf`, `audio/mpeg`, `audio/mp3`, `audio/wav`, `image/png`, `image/jpeg`, `image/webp`, `text/plain`, `video/mov`, `video/mpeg`, `video/mp4`, `video/mpg`, `video/avi`, `video/wmv`, `video/mpegps`, `video/flv`, `image/heic`, `image/heif`, `audio/flac`, `video/webm`
 
+candidates[].content.parts[].imageMetadata
+
+object
+
+How an image edit uses this input image. Only some image models document this field; it is removed for the others and on a BYOK Google AI Studio key.
+
+candidates[].content.parts[].imageMetadata.referenceType
+
+string
+
+`BASE_IMAGE` for the image to edit, or `MASK` for the edit mask, where white marks the area to change. Google checks the value.
+
 candidates[].content.parts[].inlineData
 
 object
@@ -696,6 +778,18 @@ candidates[].content.parts[].mediaProcessing
 string
 
 How the model reads this part’s video. Set “AGENTIC” to let the model decide which segments to inspect, instead of fixed-rate frame sampling. Omit for the default fixed-rate sampling. Supported on gemini-3.7-flash and newer Flash models.
+
+candidates[].content.parts[].mediaResolution
+
+object
+
+The detail at which the model reads this part’s image. A higher level uses more input tokens. This setting wins over `generationConfig.mediaResolution` for this part.
+
+candidates[].content.parts[].mediaResolution.level
+
+string
+
+`MEDIA_RESOLUTION_LOW`, `MEDIA_RESOLUTION_MEDIUM`, `MEDIA_RESOLUTION_HIGH` or `MEDIA_RESOLUTION_ULTRA_HIGH`. Google checks the value.
 
 candidates[].content.parts[].speechMetadata
 
@@ -723,11 +817,23 @@ boolean
 
 Indicates this part is a thinking/reasoning step from the model.
 
+candidates[].content.parts[].thoughtSignature
+
+string
+
+An opaque signature the model returns on a part. In a multi-turn request, send the parts of each earlier model turn back with their signatures unchanged. A signature can be several megabytes.
+
 candidates[].content.parts[].toolCall
 
 object
 
 A tool call the model made, returned as Google sends it. An `SVG_LAYERING` image task returns its SVG in `toolCall.args.svg_code`.
+
+candidates[].content.parts[].toolResponse
+
+object
+
+The result of an earlier `toolCall`, sent back in a later turn as Google defines it.
 
 candidates[].content.role
 
@@ -911,12 +1017,21 @@ Traffic type used for the request (e.g., PROVISIONED_THROUGHPUT).
         {
           "parts": [
             {
-              "text": "Describe a robot learning to paint, in two sentences."
+              "text": "A lighthouse on a cliff at dusk, watercolor."
             }
           ],
           "role": "user"
         }
-      ]
+      ],
+      "generationConfig": {
+        "imageConfig": {
+          "aspectRatio": "16:9",
+          "imageSize": "2K"
+        },
+        "responseModalities": [
+          "IMAGE"
+        ]
+      }
     }
     
 

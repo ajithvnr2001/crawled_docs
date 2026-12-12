@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/registry/api-reference/registry/retrieve-all-publishers/
 title: Retrieve all publishers - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T00:16:26.949520+00:00
+fetched_at: 2026-12-12T22:58:53.460814+00:00
 ---
 
 # Retrieve all publishers - ComfyUI

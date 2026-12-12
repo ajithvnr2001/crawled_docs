@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/google/nano-banana-2/code/
 title: Use Nano Banana 2 with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T00:16:23.852964+00:00
+fetched_at: 2026-12-12T22:58:47.958221+00:00
 ---
 
 # Use Nano Banana 2 with Comfy Router - ComfyUI
@@ -285,6 +285,18 @@ string
 
 The media type of the file specified in the data or fileUri fields. Acceptable values include the following. For gemini-2.0-flash-lite and gemini-2.0-flash, the maximum length of an audio file is 8.4 hours and the maximum length of a video file (without audio) is one hour. For more information, see Gemini audio and video requirements. Text files must be UTF-8 encoded. The contents of the text file count toward the token limit. There is no limit on image resolution.Possible values: `application/pdf`, `audio/mpeg`, `audio/mp3`, `audio/wav`, `image/png`, `image/jpeg`, `image/webp`, `text/plain`, `video/mov`, `video/mpeg`, `video/mp4`, `video/mpg`, `video/avi`, `video/wmv`, `video/mpegps`, `video/flv`, `image/heic`, `image/heif`, `audio/flac`, `video/webm`
 
+contents[].parts[].imageMetadata
+
+object
+
+How an image edit uses this input image. Only some image models document this field; it is removed for the others and on a BYOK Google AI Studio key.
+
+contents[].parts[].imageMetadata.referenceType
+
+string
+
+`BASE_IMAGE` for the image to edit, or `MASK` for the edit mask, where white marks the area to change. Google checks the value.
+
 contents[].parts[].inlineData
 
 object
@@ -308,6 +320,18 @@ contents[].parts[].mediaProcessing
 string
 
 How the model reads this part’s video. Set “AGENTIC” to let the model decide which segments to inspect, instead of fixed-rate frame sampling. Omit for the default fixed-rate sampling. Supported on gemini-3.7-flash and newer Flash models.
+
+contents[].parts[].mediaResolution
+
+object
+
+The detail at which the model reads this part’s image. A higher level uses more input tokens. This setting wins over `generationConfig.mediaResolution` for this part.
+
+contents[].parts[].mediaResolution.level
+
+string
+
+`MEDIA_RESOLUTION_LOW`, `MEDIA_RESOLUTION_MEDIUM`, `MEDIA_RESOLUTION_HIGH` or `MEDIA_RESOLUTION_ULTRA_HIGH`. Google checks the value.
 
 contents[].parts[].speechMetadata
 
@@ -335,11 +359,23 @@ boolean
 
 Indicates this part is a thinking/reasoning step from the model.
 
+contents[].parts[].thoughtSignature
+
+string
+
+An opaque signature the model returns on a part. In a multi-turn request, send the parts of each earlier model turn back with their signatures unchanged. A signature can be several megabytes.
+
 contents[].parts[].toolCall
 
 object
 
 A tool call the model made, returned as Google sends it. An `SVG_LAYERING` image task returns its SVG in `toolCall.args.svg_code`.
+
+contents[].parts[].toolResponse
+
+object
+
+The result of an earlier `toolCall`, sent back in a later turn as Google defines it.
 
 contents[].role
 
@@ -406,6 +442,12 @@ generationConfig.maxOutputTokens
 integer
 
 Maximum number of tokens that can be generated in the response. A token is approximately 4 characters. 100 tokens correspond to roughly 60-80 words.Range: `16` to `65536`
+
+generationConfig.mediaResolution
+
+string
+
+Optional. The default detail at which the model reads the input images: `MEDIA_RESOLUTION_LOW`, `MEDIA_RESOLUTION_MEDIUM` or `MEDIA_RESOLUTION_HIGH`. A higher level uses more input tokens. A part’s own `mediaResolution` wins over it. Google checks the value.
 
 generationConfig.responseFormat
 
@@ -721,6 +763,18 @@ string
 
 The media type of the file specified in the data or fileUri fields. Acceptable values include the following. For gemini-2.0-flash-lite and gemini-2.0-flash, the maximum length of an audio file is 8.4 hours and the maximum length of a video file (without audio) is one hour. For more information, see Gemini audio and video requirements. Text files must be UTF-8 encoded. The contents of the text file count toward the token limit. There is no limit on image resolution.Possible values: `application/pdf`, `audio/mpeg`, `audio/mp3`, `audio/wav`, `image/png`, `image/jpeg`, `image/webp`, `text/plain`, `video/mov`, `video/mpeg`, `video/mp4`, `video/mpg`, `video/avi`, `video/wmv`, `video/mpegps`, `video/flv`, `image/heic`, `image/heif`, `audio/flac`, `video/webm`
 
+candidates[].content.parts[].imageMetadata
+
+object
+
+How an image edit uses this input image. Only some image models document this field; it is removed for the others and on a BYOK Google AI Studio key.
+
+candidates[].content.parts[].imageMetadata.referenceType
+
+string
+
+`BASE_IMAGE` for the image to edit, or `MASK` for the edit mask, where white marks the area to change. Google checks the value.
+
 candidates[].content.parts[].inlineData
 
 object
@@ -744,6 +798,18 @@ candidates[].content.parts[].mediaProcessing
 string
 
 How the model reads this part’s video. Set “AGENTIC” to let the model decide which segments to inspect, instead of fixed-rate frame sampling. Omit for the default fixed-rate sampling. Supported on gemini-3.7-flash and newer Flash models.
+
+candidates[].content.parts[].mediaResolution
+
+object
+
+The detail at which the model reads this part’s image. A higher level uses more input tokens. This setting wins over `generationConfig.mediaResolution` for this part.
+
+candidates[].content.parts[].mediaResolution.level
+
+string
+
+`MEDIA_RESOLUTION_LOW`, `MEDIA_RESOLUTION_MEDIUM`, `MEDIA_RESOLUTION_HIGH` or `MEDIA_RESOLUTION_ULTRA_HIGH`. Google checks the value.
 
 candidates[].content.parts[].speechMetadata
 
@@ -771,11 +837,23 @@ boolean
 
 Indicates this part is a thinking/reasoning step from the model.
 
+candidates[].content.parts[].thoughtSignature
+
+string
+
+An opaque signature the model returns on a part. In a multi-turn request, send the parts of each earlier model turn back with their signatures unchanged. A signature can be several megabytes.
+
 candidates[].content.parts[].toolCall
 
 object
 
 A tool call the model made, returned as Google sends it. An `SVG_LAYERING` image task returns its SVG in `toolCall.args.svg_code`.
+
+candidates[].content.parts[].toolResponse
+
+object
+
+The result of an earlier `toolCall`, sent back in a later turn as Google defines it.
 
 candidates[].content.role
 
