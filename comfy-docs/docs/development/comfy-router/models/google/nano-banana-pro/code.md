@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/google/nano-banana-pro/code/
 title: Use Nano Banana Pro with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-19T16:26:15.903697+00:00
+fetched_at: 2026-12-12T00:16:23.971381+00:00
 ---
 
 # Use Nano Banana Pro with Comfy Router - ComfyUI
@@ -243,10 +243,14 @@ This model is served by Comfy Router directly unless the request names another p
 
   * **Comfy** (default): `POST https://api.comfy.org/v2/models/vertexai/gemini-3-pro-image`
   * **fal** , as `fal/fal-nano-banana-pro`: `POST https://api.comfy.org/v2/models/vertexai/gemini-3-pro-image?model_provider=fal`
+    * Limits: 1K
+    * Fallback: if fal fails, the request retries once on Google (the default provider). Send `fallback_provider=false` to opt out. Rejected inputs and BYOK requests don’t fall back.
   * **MiniMax** , as `minimax/minimax-nano-banana-pro`: `POST https://api.comfy.org/v2/models/vertexai/gemini-3-pro-image?model_provider=minimax`
   * **Pika** , as `pika/pika-nano-banana-pro`: `POST https://api.comfy.org/v2/models/vertexai/gemini-3-pro-image?model_provider=pika`
   * **Runware** , as `runware/runware-nano-banana-pro`: `POST https://api.comfy.org/v2/models/vertexai/gemini-3-pro-image?model_provider=runware`
   * **WaveSpeed** , as `wavespeed/wavespeed-nano-banana-pro`: `POST https://api.comfy.org/v2/models/vertexai/gemini-3-pro-image?model_provider=wavespeed`
+    * Limits: 1K, 2K
+    * Fallback: if WaveSpeed fails, the request retries once on Google (the default provider). Send `fallback_provider=false` to opt out. Rejected inputs and BYOK requests don’t fall back.
 
 `strict_mode` defaults to false, so Router translates the native request body documented on this page into the provider’s own schema and translates the response back. See [`model_provider`, `strict_mode` and `fallback_provider`](https://docs.comfy.org/development/comfy-router/reference#post-v2modelsprovidermodel) in the API reference, and [Serving providers](https://docs.comfy.org/development/comfy-router/providers) for every model routed this way.
 
@@ -310,6 +314,20 @@ string
 
 How the model reads this part’s video. Set “AGENTIC” to let the model decide which segments to inspect, instead of fixed-rate frame sampling. Omit for the default fixed-rate sampling. Supported on gemini-3.7-flash and newer Flash models.
 
+contents[].parts[].speechMetadata
+
+object
+
+Per-turn settings for the text-to-speech models. speaker names the configured speaker that reads this part in a multi-speaker request. style describes the delivery, for example “cheerful”. Both count as input tokens.
+
+contents[].parts[].speechMetadata.speaker
+
+string
+
+contents[].parts[].speechMetadata.style
+
+string
+
 contents[].parts[].text
 
 string
@@ -321,6 +339,12 @@ contents[].parts[].thought
 boolean
 
 Indicates this part is a thinking/reasoning step from the model.
+
+contents[].parts[].toolCall
+
+object
+
+A tool call the model made, returned as Google sends it. An `SVG_LAYERING` image task returns its SVG in `toolCall.args.svg_code`.
 
 contents[].role
 
@@ -346,6 +370,12 @@ string
 
 Aspect ratio for generated images
 
+generationConfig.imageConfig.background
+
+string
+
+Optional. `TRANSPARENT` asks for a PNG with an alpha channel and a transparent background. Only some image models document this field.
+
 generationConfig.imageConfig.imageOutputOptions
 
 object
@@ -368,7 +398,13 @@ generationConfig.imageConfig.imageSize
 
 string
 
-Optional. Specifies the size of generated images. Supported values are 1K, 2K, 4K. If not specified, the model will use default value 1K.
+Optional. Specifies the size of generated images. Supported values are 1K, 2K, 4K. If not specified, the model will use default value 1K. Some models also accept an exact size written as `WIDTHxHEIGHT` in pixels, for example `1536x1024`, and some default to 2K.
+
+generationConfig.imageConfig.task
+
+string
+
+Optional. Asks for an image task instead of a plain generation: `SVG_LAYERING` returns an editable layered SVG in a `toolCall` part (`toolCall.args.svg_code`), and `UPSCALE` upscales the input image. Only some image models document this field.
 
 generationConfig.maxOutputTokens
 
@@ -376,15 +412,69 @@ integer
 
 Maximum number of tokens that can be generated in the response. A token is approximately 4 characters. 100 tokens correspond to roughly 60-80 words.Range: `16` to `65536`
 
+generationConfig.responseFormat
+
+object[]
+
+The output audio format of the text-to-speech models. Set audio.mimeType to AUDIO_WAV, AUDIO_L16, AUDIO_MULAW or AUDIO_ALAW. When omitted, the audio is AUDIO_WAV.
+
+generationConfig.responseFormat[].audio
+
+object
+
+generationConfig.responseFormat[].audio.mimeType
+
+string
+
+One of AUDIO_WAV, AUDIO_L16, AUDIO_MULAW or AUDIO_ALAW.
+
 generationConfig.responseModalities
 
-`TEXT`, `IMAGE`[]
+`TEXT`, `IMAGE`, `AUDIO`[]
 
 generationConfig.seed
 
 integer
 
 When seed is fixed to a specific value, the model makes a best effort to provide the same response for repeated requests. Deterministic output isn’t guaranteed. Also, changing the model or parameter settings, such as the temperature, can cause variations in the response even when you use the same seed value. By default, a random seed value is used. Available for the following models:, gemini-2.5-flash, gemini-2.5-pro, gemini-2.5-flash-preview-04-1, gemini-2.5-pro-preview-05-0, gemini-2.0-flash-lite-00, gemini-2.0-flash-001
+
+generationConfig.speechConfig
+
+object
+
+Voice settings for the text-to-speech models (gemini-3.8-flash-tts and gemini-3.8-flash-lite-tts). Set voiceConfig for one speaker, or multiSpeakerVoiceConfig for two speakers.
+
+generationConfig.speechConfig.multiSpeakerVoiceConfig
+
+object
+
+The voices of a two-speaker conversation. Each speaker name must match the speechMetadata.speaker of the parts that speaker reads.
+
+generationConfig.speechConfig.multiSpeakerVoiceConfig.speakerVoiceConfigs
+
+object[]
+
+generationConfig.speechConfig.multiSpeakerVoiceConfig.speakerVoiceConfigs[].speaker
+
+string
+
+The speaker name, as used in speechMetadata.speaker.
+
+generationConfig.speechConfig.multiSpeakerVoiceConfig.speakerVoiceConfigs[].voiceConfig
+
+object
+
+The voice of a text-to-speech speaker: a prebuilt voice name such as Kore or Puck, or an Extended Voice Library id.
+
+generationConfig.speechConfig.voiceConfig
+
+object
+
+The voice of a text-to-speech speaker: a prebuilt voice name such as Kore or Puck, or an Extended Voice Library id.
+
+generationConfig.speechConfig.voiceConfig.voice
+
+string
 
 generationConfig.stopSequences
 
@@ -660,6 +750,20 @@ string
 
 How the model reads this part’s video. Set “AGENTIC” to let the model decide which segments to inspect, instead of fixed-rate frame sampling. Omit for the default fixed-rate sampling. Supported on gemini-3.7-flash and newer Flash models.
 
+candidates[].content.parts[].speechMetadata
+
+object
+
+Per-turn settings for the text-to-speech models. speaker names the configured speaker that reads this part in a multi-speaker request. style describes the delivery, for example “cheerful”. Both count as input tokens.
+
+candidates[].content.parts[].speechMetadata.speaker
+
+string
+
+candidates[].content.parts[].speechMetadata.style
+
+string
+
 candidates[].content.parts[].text
 
 string
@@ -671,6 +775,12 @@ candidates[].content.parts[].thought
 boolean
 
 Indicates this part is a thinking/reasoning step from the model.
+
+candidates[].content.parts[].toolCall
+
+object
+
+A tool call the model made, returned as Google sends it. An `SVG_LAYERING` image task returns its SVG in `toolCall.args.svg_code`.
 
 candidates[].content.role
 

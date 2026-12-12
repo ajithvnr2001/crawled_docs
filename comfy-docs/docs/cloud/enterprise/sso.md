@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/cloud/enterprise/sso/
 title: Set up enterprise single sign-on - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T22:11:58.851930+00:00
+fetched_at: 2026-12-12T00:16:24.451162+00:00
 ---
 
 # Set up enterprise single sign-on - ComfyUI
@@ -21,7 +21,7 @@ Back to top
 
 
 
-Enterprise
+Teams
 
 # Set up enterprise single sign-on
 
@@ -30,6 +30,14 @@ Copy pageCopy page
 Verify your email domain, connect your identity provider, and test workspace access before requiring SSO for your team.
 
 Copy pageCopy page
+
+Single sign-on is available on Enterprise plans only.
+
+## Need single sign-on for your team?
+
+Talk to the Comfy enterprise team about an Enterprise plan with single sign-on for your company domain.
+
+Contact enterprise
 
 Single sign-on (SSO) lets employees sign in to Comfy Cloud with their company account and land in your enterprise workspace. Your IT administrator configures the identity provider and DNS. Your Comfy account team connects the verified domain to the workspace and schedules the rollout with you.
 

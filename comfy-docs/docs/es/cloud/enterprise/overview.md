@@ -1,11 +1,11 @@
 ---
 url: https://docs.comfy.org/es/cloud/enterprise/overview/
-title: Administraci\u00f3n de Comfy Enterprise - ComfyUI
+title: Comfy Teams - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T22:11:59.500941+00:00
+fetched_at: 2026-12-12T00:16:24.654356+00:00
 ---
 
-# Administración de Comfy Enterprise - ComfyUI
+# Comfy Teams - ComfyUI
 
 > Source: https://docs.comfy.org/es/cloud/enterprise/overview/
 
@@ -13,35 +13,107 @@ fetched_at: 2026-12-09T22:11:59.500941+00:00
 
 Volver arriba
 
+  * Qué incluye un espacio de trabajo en equipo
+  * Roles
+  * Planes Team y Enterprise
+  * Primeros pasos
   * Guías de administración
 
 
 
-Enterprise
+Equipos
 
-# Administración de Comfy Enterprise
-
-Copiar páginaCopiar página
-
-Administra el acceso de tu equipo, el uso de créditos y las alertas de gasto del espacio de trabajo.
+# Comfy Teams
 
 Copiar páginaCopiar página
 
-Administra cómo inicia sesión tu equipo, consulta a dónde van los créditos y configura alertas para el gasto del espacio de trabajo.
+Cómo los espacios de trabajo de equipo de Comfy comparten créditos, archivos y flujos, qué incluyen los planes Team y Enterprise, y dónde gestionar el gasto.
+
+Copiar páginaCopiar página
+
+Un espacio de trabajo en equipo ofrece a un grupo de personas un lugar común para trabajar en Comfy Cloud. Los flujos de trabajo, los archivos subidos, las salidas y los créditos pertenecen al espacio de trabajo y no a una sola persona, así que todo el equipo trabaja con la misma biblioteca y gasta del mismo fondo de créditos. Los propietarios del espacio de trabajo invitan a miembros, gestionan el plan y controlan el gasto. Los espacios de trabajo de Empresa añaden el inicio de sesión con la cuenta de la empresa y controles de gasto más estrictos.
+
+## Qué incluye un espacio de trabajo en equipo
+
+  * **Archivos y flujos de trabajo compartidos** : las subidas, las salidas generadas, el historial de trabajos y la biblioteca de flujos de trabajo son visibles para todos en el espacio de trabajo.
+  * **Un único fondo de créditos** : los miembros no se facturan por separado. Cada ejecución consume créditos del espacio de trabajo, y añadir o quitar miembros no cambia el precio.
+  * **Roles** : los propietarios gestionan miembros, facturación y configuración. Los miembros ejecutan flujos de trabajo.
+  * **Claves de API del espacio de trabajo** : las integraciones usan los créditos del espacio de trabajo y se pueden seguir por separado del uso de las personas.
+
+
+
+## Roles
+
+Rol| Puede  
+---|---  
+**Propietario**|  Invitar y eliminar miembros, cambiar roles, gestionar el plan y los créditos, crear presupuestos y ver el gasto de todos los miembros.  
+**Miembro**|  Ejecutar flujos de trabajo en el espacio de trabajo, ver la lista de miembros y ver su propio presupuesto y gasto de miembro.  
+  
+Un espacio de trabajo siempre conserva al menos un propietario. Consulta [Roles y permisos](https://docs.comfy.org/es/cloud/workspace#roles-y-permisos) para ver la lista completa.
+
+## Planes Team y Enterprise
+
+Función| Team| Enterprise  
+---|---|---  
+Créditos, archivos y flujos de trabajo compartidos| ✓| ✓  
+Roles de propietario y miembro| ✓| ✓  
+Límite de concurrencia para cada miembro| ✓| ✓  
+[Presupuestos y alertas](https://docs.comfy.org/es/cloud/enterprise/budgets)| ✓| ✓  
+[Desglose del gasto por miembro, modelo y clave de API](https://docs.comfy.org/es/cloud/enterprise/spend)| ✓| ✓  
+[Límites máximos que detienen el trabajo nuevo](https://docs.comfy.org/es/cloud/enterprise/budgets#aplicar-un-l%C3%ADmite-m%C3%A1ximo)| | ✓  
+[Inicio de sesión único](https://docs.comfy.org/es/cloud/enterprise/sso)| | ✓  
+[Restringir qué modelos de socios pueden ejecutar los miembros](https://docs.comfy.org/es/cloud/workspace#administrar-un-espacio-de-trabajo)| | ✓  
+Más miembros de los que incluye el plan| | ✓  
+  
+## Primeros pasos
+
+1
+
+Crear un espacio de trabajo en equipo
+
+Abre el menú del perfil, haz clic en el nombre del espacio de trabajo y selecciona **Crear espacio de trabajo**. Consulta [Crear un espacio de trabajo en equipo](https://docs.comfy.org/es/cloud/workspace#crear-un-espacio-de-trabajo-en-equipo).
+
+2
+
+Elegir un plan Team
+
+Abre **Choose a Plan** , selecciona **For Teams** y usa el control deslizante de créditos para fijar los créditos mensuales del equipo. El plan incluye un puesto para cada miembro. Consulta [Cómo se facturan los espacios de trabajo](https://docs.comfy.org/es/cloud/workspace#c%C3%B3mo-se-facturan-los-espacios-de-trabajo).
+
+3
+
+Invitar a tu equipo
+
+En **Configuración del espacio de trabajo** → **Miembros** , haz clic en **Invitar** e introduce las direcciones de correo. Consulta [Invitar miembros](https://docs.comfy.org/es/cloud/workspace#invitar-miembros).
+
+4
+
+Establecer un presupuesto
+
+Añade un presupuesto del espacio de trabajo para que los propietarios reciban alertas cuando el gasto se acerque a un importe mensual. Consulta [Establecer presupuestos del espacio de trabajo](https://docs.comfy.org/es/cloud/enterprise/budgets).
 
 ## Guías de administración
 
-## Configurar SSO para empresas
+## Gestionar espacios de trabajo y miembros
 
-Conecta tu proveedor de identidad, verifica tu dominio y prueba un inicio de sesión.
+Crea un espacio de trabajo en equipo, invita a miembros, cambia roles y alterna entre espacios de trabajo.
+
+## Establecer presupuestos del espacio de trabajo
+
+Crea un presupuesto recurrente, revisa las alertas y descubre cómo se aplican los límites máximos.
 
 ## Investigar el gasto del espacio de trabajo
 
-Rastrea un cambio en el uso de créditos hasta un miembro, un modelo, un despliegue o una clave API.
+Rastrea un cambio en el uso de créditos hasta un miembro, modelo, despliegue o clave de API.
 
-## Configurar presupuestos del espacio de trabajo
+## Configurar el inicio de sesión único (Empresa)
 
-Crea un presupuesto recurrente, revisa las alertas y aprende cómo funciona la aplicación del límite máximo estricto.
+Conecta tu proveedor de identidad, verifica tu dominio y prueba un inicio de sesión.
+
+## ¿Necesitas funciones de Empresa?
+
+Habla con el equipo de Empresa de Comfy sobre inicio de sesión único, límites máximos, control de modelos de socios o más puestos de los que incluye un plan Team.
+
+Contactar con el equipo de Empresa
 
 ¿Esta página le ayudó?
 
@@ -49,4 +121,4 @@ SíNo
 
 [Sugerir cambios](https://github.com/comfy-org/docs/edit/main/es/cloud/enterprise/overview.mdx)[Reportar problema](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/es/cloud/enterprise/overview)
 
-[Importar modelos](https://docs.comfy.org/es/cloud/import-models)[Inicio de sesión único](https://docs.comfy.org/es/cloud/enterprise/sso)
+[Créditos](https://docs.comfy.org/es/interface/credits)[Inicio de sesión único](https://docs.comfy.org/es/cloud/enterprise/sso)

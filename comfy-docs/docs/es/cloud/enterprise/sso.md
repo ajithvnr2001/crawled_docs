@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/cloud/enterprise/sso/
 title: Configura el inicio de sesi\u00f3n \u00fanico de empresa - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T22:11:59.676399+00:00
+fetched_at: 2026-12-12T00:16:24.412720+00:00
 ---
 
 # Configura el inicio de sesión único de empresa - ComfyUI
@@ -21,7 +21,7 @@ Volver arriba
 
 
 
-Enterprise
+Equipos
 
 # Configura el inicio de sesión único de empresa
 
@@ -30,6 +30,14 @@ Copiar páginaCopiar página
 Verifica tu dominio de correo, conecta tu proveedor de identidad y prueba el acceso al espacio de trabajo antes de exigir SSO.
 
 Copiar páginaCopiar página
+
+El inicio de sesión único solo está disponible en los planes Empresa.
+
+## ¿Tu equipo necesita inicio de sesión único?
+
+Habla con el equipo de Empresa de Comfy sobre un plan Empresa con inicio de sesión único para el dominio de tu empresa.
+
+Contactar con el equipo de Empresa
 
 El inicio de sesión único (SSO) permite que los empleados inicien sesión en Comfy Cloud con su cuenta de empresa y lleguen directamente a tu espacio de trabajo de Empresa. Tu administrador de TI configura el proveedor de identidad y el DNS. El equipo de cuentas de Comfy conecta el dominio verificado con el espacio de trabajo y coordina el despliegue contigo.
 

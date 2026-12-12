@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/openai/gpt-image-2/code/
 title: Use GPT Image 2 with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-19T16:26:14.340296+00:00
+fetched_at: 2026-12-12T00:16:23.740555+00:00
 ---
 
 # Use GPT Image 2 with Comfy Router - ComfyUI
@@ -180,6 +180,8 @@ This model is served by Comfy Router directly unless the request names another p
 
   * **Comfy** (default): `POST https://api.comfy.org/v2/models/openai/gpt-image-2`
   * **fal** , as `fal/fal-gpt-image-2`: `POST https://api.comfy.org/v2/models/openai/gpt-image-2?model_provider=fal`
+    * Rejected with `invalid_input`: `quality` other than `auto`, `hd`, `high`, `low`, `medium` or `standard` (e.g. `"max"`)
+    * Fallback: if fal fails, the request retries once on OpenAI (the default provider). Send `fallback_provider=false` to opt out. Rejected inputs and BYOK requests don’t fall back.
   * **MiniMax** , as `minimax/minimax-gpt-image-2`: `POST https://api.comfy.org/v2/models/openai/gpt-image-2?model_provider=minimax`
   * **Runware** , as `runware/runware-gpt-image-2`: `POST https://api.comfy.org/v2/models/openai/gpt-image-2?model_provider=runware`
   * **WaveSpeed** , as `wavespeed/wavespeed-gpt-image-2`: `POST https://api.comfy.org/v2/models/openai/gpt-image-2?model_provider=wavespeed`

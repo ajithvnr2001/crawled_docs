@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/byteplus/dreamina-seedance-2-5-260628/code/
 title: Use Dreamina Seedance 2.5 260628 with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T16:01:09.904128+00:00
+fetched_at: 2026-12-12T00:16:24.062932+00:00
 ---
 
 # Use Dreamina Seedance 2.5 260628 with Comfy Router - ComfyUI
@@ -204,6 +204,9 @@ This model is served by Comfy Router directly unless the request names another p
 
   * **Comfy** (default): `POST https://api.comfy.org/v2/models/byteplus/dreamina-seedance-2-5-260628`
   * **fal** , as `fal/fal-seedance-2.5`: `POST https://api.comfy.org/v2/models/byteplus/dreamina-seedance-2-5-260628?model_provider=fal`
+    * Limits: 480p, 720p, 1080p
+    * Rejected with `invalid_input`: `draft`
+    * Fallback: if fal fails, the request retries once on BytePlus (the default provider). Send `fallback_provider=false` to opt out. Rejected inputs and BYOK requests don’t fall back.
   * **Higgsfield** , as `higgsfield/higgsfield-seedance-2.5`: `POST https://api.comfy.org/v2/models/byteplus/dreamina-seedance-2-5-260628?model_provider=higgsfield`
     * Limits: 480p, 720p, 1080p; 4–30 seconds (default 5)
     * Rejected with `invalid_input`: `draft`
@@ -606,4 +609,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/development/comfy-router/models/byteplus/dreamina-seedance-2-5-260628/code.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/development/comfy-router/models/byteplus/dreamina-seedance-2-5-260628/code)
 
-[Dreamina Seedance 2.0 Mini](https://docs.comfy.org/development/comfy-router/models/byteplus/dreamina-seedance-2-0-mini/code)[Seed 2.0 Lite 260228](https://docs.comfy.org/development/comfy-router/models/byteplus/seed-2-0-lite-260228/code)
+[Dreamina Seedance 2.0 Mini](https://docs.comfy.org/development/comfy-router/models/byteplus/dreamina-seedance-2-0-mini/code)[Dreamina Seedance 2.5 Flash 261115](https://docs.comfy.org/development/comfy-router/models/byteplus/dreamina-seedance-2-5-flash-261115/code)

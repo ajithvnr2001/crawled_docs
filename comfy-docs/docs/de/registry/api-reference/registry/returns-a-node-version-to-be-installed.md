@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/registry/api-reference/registry/returns-a-node-version-to-be-installed/
 title: Returns a node version to be installed. - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T23:50:11.484443+00:00
+fetched_at: 2026-12-12T00:16:28.337444+00:00
 ---
 
 # Returns a node version to be installed. - ComfyUI

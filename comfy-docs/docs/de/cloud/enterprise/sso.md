@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/cloud/enterprise/sso/
 title: Enterprise-Single-Sign-on einrichten - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T22:11:59.286907+00:00
+fetched_at: 2026-12-12T00:16:24.566594+00:00
 ---
 
 # Enterprise-Single-Sign-on einrichten - ComfyUI
@@ -21,7 +21,7 @@ Nach oben
 
 
 
-Enterprise
+Teams
 
 # Enterprise-Single-Sign-on einrichten
 
@@ -30,6 +30,14 @@ Seite kopierenSeite kopieren
 E-Mail-Domain bestätigen, Identitätsanbieter verbinden und Workspace-Zugriff testen, bevor Sie SSO für Ihr Team verpflichtend machen.
 
 Seite kopierenSeite kopieren
+
+Single Sign-On ist nur in Enterprise-Plänen verfügbar.
+
+## Braucht Ihr Team Single Sign-On?
+
+Sprechen Sie mit dem Comfy-Enterprise-Team über einen Enterprise-Plan mit Single Sign-On für Ihre Unternehmensdomain.
+
+Enterprise kontaktieren
 
 Single Sign-on (SSO) ermöglicht es Ihren Mitarbeitenden, sich mit ihrem Firmenkonto bei Comfy Cloud anzumelden und direkt in Ihrem Enterprise-Workspace zu landen. Ihr IT-Administrator konfiguriert den Identitätsanbieter und das DNS. Ihr Comfy-Account-Team verbindet die verifizierte Domain mit dem Workspace und plant die Einführung gemeinsam mit Ihnen.
 
@@ -89,4 +97,4 @@ JaNein
 
 [Änderungen vorschlagen](https://github.com/comfy-org/docs/edit/main/de/cloud/enterprise/sso.mdx)[Problem melden](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/de/cloud/enterprise/sso)
 
-[Überblick](https://docs.comfy.org/de/cloud/enterprise/overview)[Budgets und Warnungen](https://docs.comfy.org/de/cloud/enterprise/budgets)
+[Übersicht](https://docs.comfy.org/de/cloud/enterprise/overview)[Budgets und Warnungen](https://docs.comfy.org/de/cloud/enterprise/budgets)
