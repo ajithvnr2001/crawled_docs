@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/errors/
 title: Errors - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-11T00:26:56.021811+00:00
+fetched_at: 2026-12-12T23:16:19.601999+00:00
 ---
 
 # Errors - Fish Audio
@@ -54,13 +54,13 @@ Status| Meaning| What to do
   
 ## Retries
 
-Retry `429` and `5xx` with exponential backoff. Don’t retry other `4xx` codes; they won’t succeed without a change to the request. What the SDKs retry by themselves:
+Before you retry a write, check whether it already took effect. For example, a second text-to-speech request may cost you twice. All three SDKs allow two retries by default for Agents reads, outbound calls and raw `GET` requests. They retry a failed connection, `408`, `429` or `5xx`. An outbound call reuses its `Idempotency-Key` and can also retry `409` with `idempotency_key_conflict`. Other Agents writes and other raw requests get no SDK retries.
 
-  * **JavaScript:** `429` and `5xx` responses, and also `408`, twice by default (see [Request options](https://docs.fish.audio/api-reference/sdk/javascript/api-reference#request-options)). Of `fishAudio.agents`, only the reads and the outbound call are retried.
-  * **Python:** since 1.13.0, the reads of `client.agents`, its outbound call and `client.request()` with `GET` (see [Errors & Retries](https://docs.fish.audio/developer-guide/sdk-guide/python/errors#retries)).
-  * **Go:** nothing.
+  * **JavaScript** also retries voice and User reads on the same failures. Both HTTP `convert()` methods and voice creation, updates and deletes retry only on `408`, `429` or `5xx`. A `Retry-After` over 60 seconds stops retries at once. See [Request options](https://docs.fish.audio/api-reference/sdk/javascript/api-reference#request-options).
+  * **Python** also retries `client.voices.list()`, `client.voices.get()`, `client.account.get_credits()` and `client.account.get_package()`. It sends HTTP speech requests and voice writes once.
+  * **Go** limits SDK retries to reads under `client.Agents`, `client.Agents.Calls.Create` and `client.Request` with `GET`.
 
-For the Python calls that are not retried, add a loop like this one: Install the Python SDK first: `pip install fish-audio-sdk`.
+This Python example retries text to speech on `429` and `5xx`. Use it only if you accept the risk of a second charge. Install the Python SDK first: `pip install fish-audio-sdk`.
     
     
     import time
@@ -83,7 +83,7 @@ For the Python calls that are not retried, add a loop like this one: Install the
 
 ## Handling errors in the SDKs
 
-Each SDK gives an HTTP error a class for its status. This is what `fish-audio-sdk` 1.13.0 (Python), `fish-audio` 0.11.0 (JavaScript) and `fish-audio-go` v1.7.0 (Go) return:
+The tables show the errors from `fish-audio-sdk` 1.15.0 (Python), `fish-audio` 0.14.0 (JavaScript) and `fish-audio-go` v1.8.3 (Go).
 
   * Python
 
@@ -123,9 +123,12 @@ Status| Class
 `5xx`| `ServerError`  
 Any other status| `FishAudioError` (`425`: `TooEarlyError`)  
 Base of the classes above| `FishAudioError`  
-Network failure| `FishAudioError` with no `statusCode` (`FishAudioConnectionError` from `client.agents` and `client.request()`)  
-Timeout| `FishAudioTimeoutError`, a `FishAudioError` with no `statusCode`  
+Connection failure on any HTTP method| `FishAudioConnectionError`, a `FishAudioError` with no `statusCode`  
+Timeout before headers or while reading a successful, buffered response| `FishAudioTimeoutError`, a `FishAudioError` with no `statusCode`  
+Timeout while reading an HTTP error body| The status error with `FishAudioTimeoutError` as `cause`  
   
+For `textToSpeech.convert()`, the timeout ends when the audio headers arrive. A lost connection while you read the audio gives the runtime’s own error. See [Exceptions](https://docs.fish.audio/api-reference/sdk/javascript/api-reference#exceptions).
+
 Status| Type  
 ---|---  
 `400`| `*BadRequestError`  
@@ -133,7 +136,7 @@ Status| Type
 `402`| `*PaymentRequiredError`  
 `403`| `*PermissionError`  
 `404`| `*NotFoundError`  
-`409`| `*APIError`  
+`409`| `*ConflictError`, which wraps `*APIError`  
 `422`| `*ValidationError`  
 `429`| `*RateLimitError`  
 `5xx`| `*ServerError`  
@@ -171,29 +174,33 @@ JavaScript
     
     
     import {
-      FishAudioError,            // base of the classes in the table; has .statusCode and .body
-      FishAudioTimeoutError,     // a timeout, a FishAudioError
-      UnprocessableEntityError,  // 422, a FishAudioError
+      FishAudioClient,
+      FishAudioConnectionError,
+      FishAudioError,
+      FishAudioTimeoutError,
+      UnprocessableEntityError,
     } from "fish-audio";
+    
+    const client = new FishAudioClient();
     
     try {
       await client.textToSpeech.convert({ text: "Hello!" });
     } catch (err) {
       if (err instanceof UnprocessableEntityError) {
-        // errors, when present: [{ field, in, code, message }], e.g. GET /model?page_size=0
-        console.error(err.body?.errors || err.body?.message || err.body || err.message);
-      } else if (err instanceof FishAudioTimeoutError) {
-        // no response headers within timeoutInSeconds (240 s by default); for a call
-        // whose body is read whole, such as voices.*, also no full body (0.11.0+)
+        console.error(err.errors ?? err.message);
+      } else if (
+        err instanceof FishAudioTimeoutError ||
+        err instanceof FishAudioConnectionError
+      ) {
+        // The API may have generated the audio. A retry could cost you twice.
+        console.error(err.message);
       } else if (err instanceof FishAudioError) {
-        if (err.statusCode === undefined) {
-          // no status: a network error or your abortSignal; see err.message
-        } else if (err.statusCode === 401) {
-          // invalid or missing key
-        } else if (err.statusCode === 429) {
-          // still rate limited after the SDK's own retries
-        } else {
-          console.error(err.statusCode, err.body);
+        // A missing status alone does not tell you why the request failed.
+        console.error(err.statusCode, err.message);
+        if (err.statusCode === 401) {
+          console.error("Invalid or missing API key.");
+        } else if (err.statusCode === 429 && err.retryAfter !== undefined) {
+          console.error("Rate limited. Retry delay in seconds:", err.retryAfter);
         }
       } else {
         throw err;

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/resources/
 title: Resources - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T00:41:20.049596+00:00
+fetched_at: 2026-12-12T23:16:22.349274+00:00
 ---
 
 # Resources - Fish Audio
@@ -300,8 +300,6 @@ Back to top
     * convert_with_timestamps
     * stream_websocket
   * fishaudio.resources.realtime
-  * _AutoFlush Objects
-    * sent
     * sync_text_source
     * async_text_source
   * AsyncTTSSession Objects
@@ -343,11 +341,6 @@ Back to top
     * encode_config
     * encode_message
     * decode_event
-  * _Protocol Objects
-    * on_close
-  * _Link Objects
-    * headers
-    * close
   * ASRRealtimeStream Objects
     * headers
     * close
@@ -357,8 +350,6 @@ Back to top
     * add_context
     * configure
     * keepalive
-  * _AsyncLink Objects
-    * headers
   * AsyncASRRealtimeStream Objects
     * headers
     * aclose
@@ -477,7 +468,7 @@ Get voice by ID. Sent again after a lost connection, 408, 429 or 5xx, at most `r
                request_options: Optional[RequestOptionsLike] = None) -> Voice
     
 
-Create/clone a new voice. **Arguments** :
+Create/clone a new voice. The SDK never sends it again itself, also not after a lost connection, 408, 429 or 5xx, whatever `request_options.max_retries` says: the API may have processed it. An `httpx_client` of your own that follows redirects, runs an auth flow or has a transport that retries can still send it again below the SDK. When the connection breaks or times out after the request may have reached the API, the `APIConnectionError` message ends with “The API may have created the voice: list your voices before you create it again, or you may get two.” **Arguments** :
 
   * `title` \- Voice model name
   * `voices` \- List of audio file bytes for training
@@ -518,7 +509,7 @@ Create/clone a new voice. **Arguments** :
                request_options: Optional[RequestOptionsLike] = None) -> None
     
 
-Update voice metadata. **Arguments** :
+Update voice metadata. The SDK never sends it again itself, also not after a lost connection, 408, 429 or 5xx, whatever `request_options.max_retries` says: the API may have processed it. An `httpx_client` of your own that follows redirects, runs an auth flow or has a transport that retries can still send it again below the SDK. When the connection breaks or times out after the request may have reached the API, the `APIConnectionError` message ends with “The API may have applied the change; sending it again is safe.” **Arguments** :
 
   * `voice_id` \- Voice model ID
   * `title` \- New title
@@ -547,7 +538,7 @@ Update voice metadata. **Arguments** :
                request_options: Optional[RequestOptionsLike] = None) -> None
     
 
-Delete a voice. **Arguments** :
+Delete a voice. The SDK never sends it again itself, also not after a lost connection, 408, 429 or 5xx, whatever `request_options.max_retries` says: the API may have processed it. An `httpx_client` of your own that follows redirects, runs an auth flow or has a transport that retries can still send it again below the SDK. When the connection breaks or times out after the request may have reached the API, the `APIConnectionError` message ends with “It may already be deleted; sending it again is safe, and returns 404 if it was.” **Arguments** :
 
   * `voice_id` \- Voice model ID
   * `request_options` \- Request-level overrides
@@ -4819,7 +4810,7 @@ Synchronous TTS operations.
             request_options: Optional[RequestOptionsLike] = None) -> AudioStream
     
 
-Stream text-to-speech audio chunks. **Arguments** :
+Stream text-to-speech audio chunks. The SDK never sends it again itself, also not after a lost connection, 408, 429 or 5xx, whatever `request_options.max_retries` says: the API may have processed it. An `httpx_client` of your own that follows redirects, runs an auth flow or has a transport that retries can still send it again below the SDK. **Arguments** :
 
   * `text` \- Text to synthesize
   * `reference_id` \- Voice reference ID (overrides config.reference_id if provided)
@@ -4832,7 +4823,12 @@ Stream text-to-speech audio chunks. **Arguments** :
   * `model` \- TTS model to use. Deprecated models (“s1”, which will be retired on December 31, 2026, and “speech-1.5”/“speech-1.6”) emit a FutureWarning.
   * `request_options` \- Request-level overrides
 
-**Returns** : AudioStream object that can be iterated for audio chunks **Example** :
+**Returns** : AudioStream object that can be iterated for audio chunks **Raises** :
+
+  * `APIError` \- The API answered with an error status, as the class for it (for example `PaymentRequiredError` for 402). Raised by this call, before the stream is returned.
+  * `APIConnectionError` \- The connection failed or timed out (`APITimeoutError`) before the answer, raised by this call; or it broke or timed out between chunks, raised while you iterate the stream or call `collect()`. When the request may have reached the API, the message ends with “The API may have generated the audio; sending it again is safe, but may bill it twice.” Audio you read before a break is yours; `collect()` raises and drops it.
+
+**Example** :
     
     
     from fishaudio import FishAudio
@@ -4863,7 +4859,7 @@ Stream text-to-speech audio chunks. **Arguments** :
                 request_options: Optional[RequestOptionsLike] = None) -> bytes
     
 
-Convert text to speech and return complete audio as bytes. This is a convenience method that streams all audio chunks and combines them. For chunk-by-chunk processing, use stream() instead. **Arguments** :
+Convert text to speech and return complete audio as bytes. This is a convenience method that streams all audio chunks and combines them. For chunk-by-chunk processing, use stream() instead. The SDK never sends it again itself, also not after a lost connection, 408, 429 or 5xx, whatever `request_options.max_retries` says: the API may have processed it. An `httpx_client` of your own that follows redirects, runs an auth flow or has a transport that retries can still send it again below the SDK. **Arguments** :
 
   * `text` \- Text to synthesize
   * `reference_id` \- Voice reference ID (overrides config.reference_id if provided)
@@ -4876,7 +4872,12 @@ Convert text to speech and return complete audio as bytes. This is a convenience
   * `model` \- TTS model to use. Deprecated models (“s1”, which will be retired on December 31, 2026, and “speech-1.5”/“speech-1.6”) emit a FutureWarning.
   * `request_options` \- Request-level overrides
 
-**Returns** : Complete audio as bytes **Example** :
+**Returns** : Complete audio as bytes **Raises** :
+
+  * `APIError` \- The API answered with an error status, as the class for it (for example `PaymentRequiredError` for 402).
+  * `APIConnectionError` \- The connection failed, broke or timed out (`APITimeoutError`), before the answer or while the audio arrives. When the request may have reached the API, the message ends with “The API may have generated the audio; sending it again is safe, but may bill it twice.”
+
+**Example** :
     
     
     from fishaudio import FishAudio
@@ -4912,7 +4913,7 @@ Convert text to speech and return complete audio as bytes. This is a convenience
     ) -> TTSTimestampStream
     
 
-Stream text-to-speech audio together with word-level timestamps. Each event carries the next audio bytes and the newest timing snapshot. The returned stream keeps the timings up to date in `stream.segments`. **Arguments** :
+Stream text-to-speech audio together with word-level timestamps. Each event carries the next audio bytes and the newest timing snapshot. The returned stream keeps the timings up to date in `stream.segments`. The SDK never sends it again itself, also not after a lost connection, 408, 429 or 5xx, whatever `request_options.max_retries` says: the API may have processed it. An `httpx_client` of your own that follows redirects, runs an auth flow or has a transport that retries can still send it again below the SDK. **Arguments** :
 
   * `text` \- Text to synthesize
   * `reference_id` \- Voice reference ID (overrides config.reference_id if provided)
@@ -4925,7 +4926,13 @@ Stream text-to-speech audio together with word-level timestamps. Each event carr
   * `model` \- TTS model to use. Deprecated models (“s1”, which will be retired on December 31, 2026, and “speech-1.5”/“speech-1.6”) emit a FutureWarning.
   * `request_options` \- Request-level overrides
 
-**Returns** : TTSTimestampStream that yields TTSTimestampEvent objects **Example** :
+**Returns** : TTSTimestampStream that yields TTSTimestampEvent objects **Raises** :
+
+  * `APIError` \- The API answered with an error status, as the class for it (for example `PaymentRequiredError` for 402). Raised by this call, before the stream is returned.
+  * `APIConnectionError` \- The connection failed or timed out (`APITimeoutError`) before the answer, raised by this call; or it broke or timed out between chunks, raised while you iterate the stream or call `collect()`. When the request may have reached the API, the message ends with “The API may have generated the audio; sending it again is safe, but may bill it twice.” Audio you read before a break is yours; `collect()` raises and drops it.
+  * `FishAudioError` \- The server reported an error inside the stream, or sent an event the SDK cannot read; raised while you iterate the stream or call `collect()`, with the trace id.
+
+**Example** :
     
     
     from fishaudio import FishAudio
@@ -4959,7 +4966,7 @@ Stream text-to-speech audio together with word-level timestamps. Each event carr
     ) -> TTSTimestampResult
     
 
-Convert text to speech and return the audio with word-level timestamps. This is a convenience method that reads the whole stream. To use audio and timings while they arrive, use stream_with_timestamps() instead. **Arguments** :
+Convert text to speech and return the audio with word-level timestamps. This is a convenience method that reads the whole stream. To use audio and timings while they arrive, use stream_with_timestamps() instead. The SDK never sends it again itself, also not after a lost connection, 408, 429 or 5xx, whatever `request_options.max_retries` says: the API may have processed it. An `httpx_client` of your own that follows redirects, runs an auth flow or has a transport that retries can still send it again below the SDK. **Arguments** :
 
   * `text` \- Text to synthesize
   * `reference_id` \- Voice reference ID (overrides config.reference_id if provided)
@@ -4972,7 +4979,13 @@ Convert text to speech and return the audio with word-level timestamps. This is 
   * `model` \- TTS model to use. Deprecated models (“s1”, which will be retired on December 31, 2026, and “speech-1.5”/“speech-1.6”) emit a FutureWarning.
   * `request_options` \- Request-level overrides
 
-**Returns** : TTSTimestampResult with the complete audio, the timing of each word in seconds from the start of the audio, and the audio duration. When the API has no timings for the text (for example text without words), `segments` is empty and `duration` is None. **Example** :
+**Returns** : TTSTimestampResult with the complete audio, the timing of each word in seconds from the start of the audio, and the audio duration. When the API has no timings for the text (for example text without words), `segments` is empty and `duration` is None. **Raises** :
+
+  * `APIError` \- The API answered with an error status, as the class for it (for example `PaymentRequiredError` for 402).
+  * `APIConnectionError` \- The connection failed, broke or timed out (`APITimeoutError`), before the answer or while the audio arrives. When the request may have reached the API, the message ends with “The API may have generated the audio; sending it again is safe, but may bill it twice.”
+  * `FishAudioError` \- The server reported an error inside the stream, or sent an event the SDK cannot read, with the trace id.
+
+**Example** :
     
     
     from fishaudio import FishAudio
@@ -5118,7 +5131,7 @@ Asynchronous TTS operations.
     ) -> AsyncAudioStream
     
 
-Stream text-to-speech audio chunks (async). **Arguments** :
+Stream text-to-speech audio chunks (async). The SDK never sends it again itself, also not after a lost connection, 408, 429 or 5xx, whatever `request_options.max_retries` says: the API may have processed it. An `httpx_client` of your own that follows redirects, runs an auth flow or has a transport that retries can still send it again below the SDK. **Arguments** :
 
   * `text` \- Text to synthesize
   * `reference_id` \- Voice reference ID (overrides config.reference_id if provided)
@@ -5131,7 +5144,12 @@ Stream text-to-speech audio chunks (async). **Arguments** :
   * `model` \- TTS model to use. Deprecated models (“s1”, which will be retired on December 31, 2026, and “speech-1.5”/“speech-1.6”) emit a FutureWarning.
   * `request_options` \- Request-level overrides
 
-**Returns** : AsyncAudioStream object that can be iterated for audio chunks **Example** :
+**Returns** : AsyncAudioStream object that can be iterated for audio chunks **Raises** :
+
+  * `APIError` \- The API answered with an error status, as the class for it (for example `PaymentRequiredError` for 402). Raised by this call, before the stream is returned.
+  * `APIConnectionError` \- The connection failed or timed out (`APITimeoutError`) before the answer, raised by this call; or it broke or timed out between chunks, raised while you iterate the stream or call `collect()`. When the request may have reached the API, the message ends with “The API may have generated the audio; sending it again is safe, but may bill it twice.” Audio you read before a break is yours; `collect()` raises and drops it.
+
+**Example** :
     
     
     from fishaudio import AsyncFishAudio
@@ -5164,7 +5182,7 @@ Stream text-to-speech audio chunks (async). **Arguments** :
             request_options: Optional[RequestOptionsLike] = None) -> bytes
     
 
-Convert text to speech and return complete audio as bytes (async). This is a convenience method that streams all audio chunks and combines them. For chunk-by-chunk processing, use stream() instead. **Arguments** :
+Convert text to speech and return complete audio as bytes (async). This is a convenience method that streams all audio chunks and combines them. For chunk-by-chunk processing, use stream() instead. The SDK never sends it again itself, also not after a lost connection, 408, 429 or 5xx, whatever `request_options.max_retries` says: the API may have processed it. An `httpx_client` of your own that follows redirects, runs an auth flow or has a transport that retries can still send it again below the SDK. **Arguments** :
 
   * `text` \- Text to synthesize
   * `reference_id` \- Voice reference ID (overrides config.reference_id if provided)
@@ -5177,7 +5195,12 @@ Convert text to speech and return complete audio as bytes (async). This is a con
   * `model` \- TTS model to use. Deprecated models (“s1”, which will be retired on December 31, 2026, and “speech-1.5”/“speech-1.6”) emit a FutureWarning.
   * `request_options` \- Request-level overrides
 
-**Returns** : Complete audio as bytes **Example** :
+**Returns** : Complete audio as bytes **Raises** :
+
+  * `APIError` \- The API answered with an error status, as the class for it (for example `PaymentRequiredError` for 402).
+  * `APIConnectionError` \- The connection failed, broke or timed out (`APITimeoutError`), before the answer or while the audio arrives. When the request may have reached the API, the message ends with “The API may have generated the audio; sending it again is safe, but may bill it twice.”
+
+**Example** :
     
     
     from fishaudio import AsyncFishAudio
@@ -5213,7 +5236,7 @@ Convert text to speech and return complete audio as bytes (async). This is a con
     ) -> AsyncTTSTimestampStream
     
 
-Stream text-to-speech audio together with word-level timestamps (async). Each event carries the next audio bytes and the newest timing snapshot. The returned stream keeps the timings up to date in `stream.segments`. **Arguments** :
+Stream text-to-speech audio together with word-level timestamps (async). Each event carries the next audio bytes and the newest timing snapshot. The returned stream keeps the timings up to date in `stream.segments`. The SDK never sends it again itself, also not after a lost connection, 408, 429 or 5xx, whatever `request_options.max_retries` says: the API may have processed it. An `httpx_client` of your own that follows redirects, runs an auth flow or has a transport that retries can still send it again below the SDK. **Arguments** :
 
   * `text` \- Text to synthesize
   * `reference_id` \- Voice reference ID (overrides config.reference_id if provided)
@@ -5226,7 +5249,13 @@ Stream text-to-speech audio together with word-level timestamps (async). Each ev
   * `model` \- TTS model to use. Deprecated models (“s1”, which will be retired on December 31, 2026, and “speech-1.5”/“speech-1.6”) emit a FutureWarning.
   * `request_options` \- Request-level overrides
 
-**Returns** : AsyncTTSTimestampStream that yields TTSTimestampEvent objects **Example** :
+**Returns** : AsyncTTSTimestampStream that yields TTSTimestampEvent objects **Raises** :
+
+  * `APIError` \- The API answered with an error status, as the class for it (for example `PaymentRequiredError` for 402). Raised by this call, before the stream is returned.
+  * `APIConnectionError` \- The connection failed or timed out (`APITimeoutError`) before the answer, raised by this call; or it broke or timed out between chunks, raised while you iterate the stream or call `collect()`. When the request may have reached the API, the message ends with “The API may have generated the audio; sending it again is safe, but may bill it twice.” Audio you read before a break is yours; `collect()` raises and drops it.
+  * `FishAudioError` \- The server reported an error inside the stream, or sent an event the SDK cannot read; raised while you iterate the stream or call `collect()`, with the trace id.
+
+**Example** :
     
     
     from fishaudio import AsyncFishAudio
@@ -5261,7 +5290,7 @@ Stream text-to-speech audio together with word-level timestamps (async). Each ev
     ) -> TTSTimestampResult
     
 
-Convert text to speech and return the audio with word-level timestamps (async). This is a convenience method that reads the whole stream. To use audio and timings while they arrive, use stream_with_timestamps() instead. **Arguments** :
+Convert text to speech and return the audio with word-level timestamps (async). This is a convenience method that reads the whole stream. To use audio and timings while they arrive, use stream_with_timestamps() instead. The SDK never sends it again itself, also not after a lost connection, 408, 429 or 5xx, whatever `request_options.max_retries` says: the API may have processed it. An `httpx_client` of your own that follows redirects, runs an auth flow or has a transport that retries can still send it again below the SDK. **Arguments** :
 
   * `text` \- Text to synthesize
   * `reference_id` \- Voice reference ID (overrides config.reference_id if provided)
@@ -5274,7 +5303,13 @@ Convert text to speech and return the audio with word-level timestamps (async). 
   * `model` \- TTS model to use. Deprecated models (“s1”, which will be retired on December 31, 2026, and “speech-1.5”/“speech-1.6”) emit a FutureWarning.
   * `request_options` \- Request-level overrides
 
-**Returns** : TTSTimestampResult with the complete audio, the timing of each word in seconds from the start of the audio, and the audio duration. When the API has no timings for the text (for example text without words), `segments` is empty and `duration` is None. **Example** :
+**Returns** : TTSTimestampResult with the complete audio, the timing of each word in seconds from the start of the audio, and the audio duration. When the API has no timings for the text (for example text without words), `segments` is empty and `duration` is None. **Raises** :
+
+  * `APIError` \- The API answered with an error status, as the class for it (for example `PaymentRequiredError` for 402).
+  * `APIConnectionError` \- The connection failed, broke or timed out (`APITimeoutError`), before the answer or while the audio arrives. When the request may have reached the API, the message ends with “The API may have generated the audio; sending it again is safe, but may bill it twice.”
+  * `FishAudioError` \- The server reported an error inside the stream, or sent an event the SDK cannot read, with the trace id.
+
+**Example** :
     
     
     from fishaudio import AsyncFishAudio
@@ -5399,22 +5434,6 @@ Stream text and receive audio in real-time via WebSocket (async). Perfect for co
 # fishaudio.resources.realtime
 
 Real-time text-to-speech sessions over WebSocket (`tts.stream_websocket`). How a session ends is decided in one place: `record()`. Whatever sees the end first (the server’s `finish` or `error`, the connection breaking, the text source failing, the caller stopping) records it there, at the moment it sees it, and that first outcome is what the caller gets. Anything that goes wrong afterwards, while closing, is logged and never raised.
-
-## _AutoFlush Objects
-    
-    
-    class _AutoFlush()
-    
-
-Whether a pause now needs a flush: the text sent since the last flush ends a sentence.
-
-#### sent
-    
-    
-    def sent(item: TextItem) -> bool
-    
-
-Note an item that was sent; True when a pause after it should flush.
 
 #### sync_text_source
     
@@ -5773,7 +5792,7 @@ Synchronous ASR operations.
             request_options: Optional[RequestOptionsLike] = None) -> ASRResponse
     
 
-Transcribe audio to text. **Arguments** :
+Transcribe audio to text. The SDK never sends it again itself, also not after a lost connection, 408, 429 or 5xx, whatever `request_options.max_retries` says: the API may have processed it. An `httpx_client` of your own that follows redirects, runs an auth flow or has a transport that retries can still send it again below the SDK. When the connection breaks or times out after the request may have reached the API, the `APIConnectionError` message ends with “The API may have transcribed the audio; sending it again is safe, but may bill it twice.” **Arguments** :
 
   * `audio` \- Audio file bytes
   * `language` \- Language code (e.g., “en”, “zh”). Auto-detected if not provided.
@@ -5926,7 +5945,7 @@ Asynchronous ASR operations.
             request_options: Optional[RequestOptionsLike] = None) -> ASRResponse
     
 
-Transcribe audio to text (async). **Arguments** :
+Transcribe audio to text (async). The SDK never sends it again itself, also not after a lost connection, 408, 429 or 5xx, whatever `request_options.max_retries` says: the API may have processed it. An `httpx_client` of your own that follows redirects, runs an auth flow or has a transport that retries can still send it again below the SDK. When the connection breaks or times out after the request may have reached the API, the `APIConnectionError` message ends with “The API may have transcribed the audio; sending it again is safe, but may bill it twice.” **Arguments** :
 
   * `audio` \- Audio file bytes
   * `language` \- Language code (e.g., “en”, “zh”). Auto-detected if not provided.
@@ -6080,47 +6099,6 @@ Pack an audio chunk or a control message for the wire.
 
 Parse a server message. Returns None for message types this SDK does not know.
 
-## _Protocol Objects
-    
-    
-    class _Protocol()
-    
-
-Turns server messages and closes into events or exceptions (sync and async).
-
-#### on_close
-    
-    
-    def on_close(disconnect: WebSocketDisconnect) -> NoReturn
-    
-
-Raise for a close the session reads before session_done. The normal end is session_done (read loops stop there), so any close before it, even 1000, means the transcript may be incomplete.
-
-## _Link Objects
-    
-    
-    class _Link()
-    
-
-The open connection, shared by the audio sender thread and control methods.
-
-#### headers
-    
-    
-    @property
-    def headers() -> httpx.Headers
-    
-
-The handshake response’s headers (empty before it).
-
-#### close
-    
-    
-    def close() -> None
-    
-
-End the link. Does not wait for a write that is blocked.
-
 ## ASRRealtimeStream Objects
     
     
@@ -6202,23 +6180,6 @@ Change settings during the session. The server answers with a configured event.
     
 
 Keep an idle session open. Rarely needed: WebSocket pings count as activity.
-
-## _AsyncLink Objects
-    
-    
-    class _AsyncLink()
-    
-
-The open connection, shared by the audio sender task and control methods.
-
-#### headers
-    
-    
-    @property
-    def headers() -> httpx.Headers
-    
-
-The handshake response’s headers (empty before it).
 
 ## AsyncASRRealtimeStream Objects
     

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/monitor/webhooks/
 title: Voice Agent Webhooks - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T00:41:18.116700+00:00
+fetched_at: 2026-12-12T23:16:20.023354+00:00
 ---
 
 # Voice Agent Webhooks - Fish Audio
@@ -338,7 +338,7 @@ phone_call.dial_finished
       "dial_status": "answered",
       "dial_sip_status": null,
       "dial_sip_reason": null,
-      "answered_by": "human",
+      "answered_by": "unknown",
       "session": {
         "id": "sess_5f3e…",
         "session_id": "sess_5f3e…",
@@ -350,7 +350,7 @@ phone_call.dial_finished
         "dial_status": "answered",
         "dial_sip_status": null,
         "dial_sip_reason": null,
-        "answered_by": "human",
+        "answered_by": "unknown",
         "caller_number": "+15551234567",
         "caller_id_withheld": false,
         "dialed_number": "+14155550100",
@@ -375,7 +375,7 @@ Added field| What it is
 `dial_status`| `answered`, `busy`, `no_answer`, or `failed` ([Why a call did not connect](https://docs.fish.audio/agents/telephony/outbound-calls#why-a-call-did-not-connect)).  
 `dial_sip_status`| Final SIP response code when the call failed to connect. `null` on answered calls or when the carrier gave none.  
 `dial_sip_reason`| Reason text sent with `dial_sip_status`. `null` on answered calls or when the carrier gave none.  
-`answered_by`| Deprecated. Answering-machine detection was removed, so this is `unknown` once answered and `null` before (older events may carry `human` or `voicemail`).  
+`answered_by`| At this point nobody has spoken yet, so an answered call always reads `unknown` here (`null` when the call was not answered). `call.analyzed` carries the final value.  
   
 These fields also appear on `session`. Because `session` is captured when the dial resolves, `ended_at` and `duration_seconds` stay `null` on answered calls until `call.ended` arrives.
 

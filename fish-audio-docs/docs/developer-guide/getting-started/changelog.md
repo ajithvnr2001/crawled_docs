@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/changelog/
 title: Changelog - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T00:41:17.957077+00:00
+fetched_at: 2026-12-12T23:16:19.488249+00:00
 ---
 
 # Changelog - Fish Audio
@@ -22,6 +22,16 @@ Copy pageCopy page
 Complete release history and version updates for all Fish Audio products
 
 Copy pageCopy page
+
+JavaScript SDK: timeouts and retries for all HTTP calls
+
+Fish Audio
+
+December 11, 2026
+
+## JavaScript SDK: timeouts and retries for all HTTP calls
+
+`fish-audio` 0.14.0 applies the client’s `timeoutInSeconds` and `maxRetries` to speech and voice writes too. For example, with `maxRetries: 0`, a `503` from text to speech now means one attempt instead of three.These writes can retry `408`, `429` or `5xx`. They stop if the connection drops before a status arrives. Check the error message before you send the request again. The API may already have created the voice or generated the audio.Web apps that import `fish-audio` now build with Vite, esbuild and webpack 5 without a Node.js polyfill. The SDK’s realtime methods still require Node.js.[JavaScript SDK reference](https://docs.fish.audio/api-reference/sdk/javascript/api-reference#request-options) | [Upgrade notes](https://docs.fish.audio/api-reference/sdk/javascript/api-reference#upgrade-notes) | [Release notes](https://github.com/fishaudio/fish-audio-typescript/releases/tag/v0.14.0)
 
 Realtime Speech to Text: choose the model from a browser
 
