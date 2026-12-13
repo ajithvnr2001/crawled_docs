@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/
 title: Comfy Router models - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T22:58:48.641990+00:00
+fetched_at: 2026-12-13T22:41:48.225947+00:00
 ---
 
 # Comfy Router models - ComfyUI
@@ -28,6 +28,7 @@ Back to top
   * Gemini Interactions
   * Google
   * HeyGen
+  * Hi3d
   * Higgsfield
   * Ideogram
   * Kling
@@ -183,7 +184,7 @@ Video (104)
 
 
 
-Image (134)
+Image (136)
 
   * [SwitchX](https://docs.comfy.org/development/comfy-router/models/beeble/switchx/code): `beeble/switchx`
   * [Erase V1](https://docs.comfy.org/development/comfy-router/models/black-forest-labs/erase-v1/code): `bfl/erase-v1`
@@ -237,6 +238,8 @@ Image (134)
   * [Nano Banana 2 Lite](https://docs.comfy.org/development/comfy-router/models/google/nano-banana-2-lite/code): `vertexai/gemini-3.1-flash-lite-image`
   * [Nano Banana 2](https://docs.comfy.org/development/comfy-router/models/google/nano-banana-2/code): `vertexai/gemini-3.1-flash-image`
   * [Nano Banana Pro](https://docs.comfy.org/development/comfy-router/models/google/nano-banana-pro/code): `vertexai/gemini-3-pro-image`
+  * [Embroidery](https://docs.comfy.org/development/comfy-router/models/hi3d/embroidery/code): `hi3d/embroidery`
+  * [Relief](https://docs.comfy.org/development/comfy-router/models/hi3d/relief/code): `hi3d/relief`
   * [Ideogram 4.5](https://docs.comfy.org/development/comfy-router/models/ideogram/ideogram-4-5/code): `ideogram/ideogram-4-5`
   * [Ideogram 4.6](https://docs.comfy.org/development/comfy-router/models/ideogram/ideogram-4-6/code): `ideogram/ideogram-4-6`
   * [Ideogram V3](https://docs.comfy.org/development/comfy-router/models/ideogram/ideogram-v3/code): `ideogram/ideogram-v3`
@@ -397,10 +400,14 @@ Audio (70)
 
 
 
-3D (47)
+3D (53)
 
   * [Swing Choreo](https://docs.comfy.org/development/comfy-router/models/cartwheel/swing-choreo/code): `cartwheel/swing-choreo`
   * [Swing Sketch](https://docs.comfy.org/development/comfy-router/models/cartwheel/swing-sketch/code): `cartwheel/swing-sketch`
+  * [Hi3dv3.0](https://docs.comfy.org/development/comfy-router/models/hi3d/hi3dv3-0/code): `hi3d/hi3dv3.0`
+  * [Multicolor](https://docs.comfy.org/development/comfy-router/models/hi3d/multicolor/code): `hi3d/multicolor`
+  * [Relief](https://docs.comfy.org/development/comfy-router/models/hi3d/relief/code): `hi3d/relief`
+  * [Split](https://docs.comfy.org/development/comfy-router/models/hi3d/split/code): `hi3d/split`
   * [Animations](https://docs.comfy.org/development/comfy-router/models/meshy/animations/code): `meshy/animations`
   * [Meshy 6 Image To 3D](https://docs.comfy.org/development/comfy-router/models/meshy/meshy-6-image-to-3d/code): `meshy/meshy-6-image-to-3d`
   * [Meshy 6 Multi Image To 3D](https://docs.comfy.org/development/comfy-router/models/meshy/meshy-6-multi-image-to-3d/code): `meshy/meshy-6-multi-image-to-3d`
@@ -419,6 +426,8 @@ Audio (70)
   * [Meshy N1](https://docs.comfy.org/development/comfy-router/models/meshy/meshy-n1/code): `meshy/meshy-n1`
   * [Meshy T2.5 Image To 3D](https://docs.comfy.org/development/comfy-router/models/meshy/meshy-t2-5-image-to-3d/code): `meshy/meshy-t2.5-image-to-3d`
   * [Meshy T2.5](https://docs.comfy.org/development/comfy-router/models/meshy/meshy-t2-5/code): `meshy/meshy-t2.5`
+  * [Meshy T3 Preview Image To 3D](https://docs.comfy.org/development/comfy-router/models/meshy/meshy-t3-preview-image-to-3d/code): `meshy/meshy-t3-preview-image-to-3d`
+  * [Meshy T3 Preview](https://docs.comfy.org/development/comfy-router/models/meshy/meshy-t3-preview/code): `meshy/meshy-t3-preview`
   * [Model Edit](https://docs.comfy.org/development/comfy-router/models/meshy/model-edit/code): `meshy/model-edit`
   * [Relief](https://docs.comfy.org/development/comfy-router/models/meshy/relief/code): `meshy/relief`
   * [Remesh](https://docs.comfy.org/development/comfy-router/models/meshy/remesh/code): `meshy/remesh`
@@ -692,6 +701,16 @@ Model| ID| Input| Output
 ---|---|---|---  
 [Starfish](https://docs.comfy.org/development/comfy-router/models/heygen/starfish/code)| `heygen/starfish`| Text| Audio  
   
+## Hi3d
+
+Model| ID| Input| Output  
+---|---|---|---  
+[Embroidery](https://docs.comfy.org/development/comfy-router/models/hi3d/embroidery/code)| `hi3d/embroidery`| Image| Image  
+[Hi3dv3.0](https://docs.comfy.org/development/comfy-router/models/hi3d/hi3dv3-0/code)| `hi3d/hi3dv3.0`| Image, 3D| 3D  
+[Multicolor](https://docs.comfy.org/development/comfy-router/models/hi3d/multicolor/code)| `hi3d/multicolor`| 3D| 3D  
+[Relief](https://docs.comfy.org/development/comfy-router/models/hi3d/relief/code)| `hi3d/relief`| Image| Image + 3D  
+[Split](https://docs.comfy.org/development/comfy-router/models/hi3d/split/code)| `hi3d/split`| 3D| 3D  
+  
 ## Higgsfield
 
 Model| ID| Input| Output  
@@ -781,6 +800,8 @@ Model| ID| Input| Output
 [Meshy N1](https://docs.comfy.org/development/comfy-router/models/meshy/meshy-n1/code)| `meshy/meshy-n1`| Image, 3D| 3D  
 [Meshy T2.5 Image To 3D](https://docs.comfy.org/development/comfy-router/models/meshy/meshy-t2-5-image-to-3d/code)| `meshy/meshy-t2.5-image-to-3d`| Image| 3D  
 [Meshy T2.5](https://docs.comfy.org/development/comfy-router/models/meshy/meshy-t2-5/code)| `meshy/meshy-t2.5`| Text| 3D  
+[Meshy T3 Preview Image To 3D](https://docs.comfy.org/development/comfy-router/models/meshy/meshy-t3-preview-image-to-3d/code)| `meshy/meshy-t3-preview-image-to-3d`| Image| 3D  
+[Meshy T3 Preview](https://docs.comfy.org/development/comfy-router/models/meshy/meshy-t3-preview/code)| `meshy/meshy-t3-preview`| Text| 3D  
 [Model Edit](https://docs.comfy.org/development/comfy-router/models/meshy/model-edit/code)| `meshy/model-edit`| Text, Image, 3D| 3D  
 [Relief](https://docs.comfy.org/development/comfy-router/models/meshy/relief/code)| `meshy/relief`| Image| Image + 3D  
 [Remesh](https://docs.comfy.org/development/comfy-router/models/meshy/remesh/code)| `meshy/remesh`| 3D| 3D  

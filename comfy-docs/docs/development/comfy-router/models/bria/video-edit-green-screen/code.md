@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/bria/video-edit-green-screen/code/
 title: Use Video Edit Green Screen with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T15:12:22.102328+00:00
+fetched_at: 2026-12-13T22:41:48.562457+00:00
 ---
 
 # Use Video Edit Green Screen with Comfy Router - ComfyUI
@@ -273,7 +273,7 @@ result.structured_prompt
 
 string
 
-The detailed JSON structured prompt.
+The detailed JSON structured prompt, or null on a COMPLETED result that carries none. Nullable because the key is PRESENT carrying null rather than omitted; observed live on bria/image-upscale-exact.
 
 result.video_url
 

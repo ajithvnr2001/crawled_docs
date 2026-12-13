@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/bria/image-edit-restore/code/
 title: Use Image Edit Restore with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-19T14:34:59.910805+00:00
+fetched_at: 2026-12-13T22:41:49.035149+00:00
 ---
 
 # Use Image Edit Restore with Comfy Router - ComfyUI
@@ -10,6 +10,8 @@ fetched_at: 2026-10-19T14:34:59.910805+00:00
 > Source: https://docs.comfy.org/development/comfy-router/models/bria/image-edit-restore/code/
 
 ## On this page
+
+Back to top
 
   * Quick start
   * Schema
@@ -34,11 +36,7 @@ Copy pageCopy page
 
 API Reference for `bria/image-edit-restore`, served by Comfy Router from Bria. **Input:** Image · **Output:** Image
 
-## 
-
-​
-
-Quick start
+## Quick start
 
 Create a key in [your Comfy workspace](https://platform.comfy.org/profile/api-keys?onboarding=router) and export it as `COMFY_API_KEY`. The Python and TypeScript snippets use the Comfy SDKs (`pip install comfy-sdk` and `npm install @comfyorg/sdk`); the cURL snippet is the same call over raw HTTP. **Model ID:** `bria/image-edit-restore` **Endpoint:** `POST https://api.comfy.org/v2/models/bria/image-edit-restore`
 
@@ -167,19 +165,9 @@ cURL
       -H "X-API-Key: $COMFY_API_KEY"
     
 
-## 
+## Schema
 
-​
-
-Schema
-
-### 
-
-​
-
-Input
-
-​
+### Input
 
 image
 
@@ -191,13 +179,7 @@ The photo to restore. Supported input types are Base64-encoded string or URL poi
 
 Generated from the schema Router serves at `GET /v2/models/bria/image-edit-restore/openapi.json`, the same document it validates a call against before the request reaches the provider.
 
-### 
-
-​
-
-Output
-
-​
+### Output
 
 error
 
@@ -205,15 +187,11 @@ object
 
 Error object (only present when status is ERROR)
 
-​
-
 error.code
 
 integer
 
 Error code.
-
-​
 
 error.details
 
@@ -221,15 +199,11 @@ string
 
 Additional error details.
 
-​
-
 error.message
 
 string
 
 Error message.
-
-​
 
 request_id
 
@@ -237,15 +211,11 @@ string
 
 Unique identifier for the request.
 
-​
-
 result
 
 object
 
 Result object (only present when status is COMPLETED)
-
-​
 
 result.image_url
 
@@ -253,15 +223,11 @@ string
 
 URL of the generated/edited image.
 
-​
-
 result.prompt
 
 string
 
 Original prompt.
-
-​
 
 result.refined_prompt
 
@@ -269,15 +235,11 @@ string
 
 Refined version of the prompt, or null on a COMPLETED generation Bria did not refine. Nullable because the key is PRESENT carrying null rather than omitted; observed live on bria/image-edit-gen-fill.
 
-​
-
 result.seed
 
 integer
 
 Seed used for generation.
-
-​
 
 result.structured_instruction
 
@@ -285,15 +247,11 @@ string
 
 The structured instruction, a JSON document serialized as a string, that `/v2/structured_instruction/generate` returns. That operation fills neither URL.
 
-​
-
 result.structured_prompt
 
 string
 
-The detailed JSON structured prompt.
-
-​
+The detailed JSON structured prompt, or null on a COMPLETED result that carries none. Nullable because the key is PRESENT carrying null rather than omitted; observed live on bria/image-upscale-exact.
 
 result.video_url
 
@@ -301,25 +259,15 @@ string
 
 URL of the generated video.
 
-​
-
 status
 
 string
 
 Current status of the request.Possible values: `IN_PROGRESS`, `COMPLETED`, `ERROR`, `UNKNOWN`
 
-## 
+## Examples
 
-​
-
-Examples
-
-### 
-
-​
-
-Input
+### Input
     
     
     {
@@ -327,11 +275,7 @@ Input
     }
     
 
-### 
-
-​
-
-Output
+### Output
     
     
     {
@@ -344,11 +288,7 @@ Output
     }
     
 
-## 
-
-​
-
-Before you ship
+## Before you ship
 
 The SDKs create an `Idempotency-Key` and reuse it for automatic retries. For manual retries, reuse the original key. Router can hold the connection for up to 10 minutes. When a request fails, Router sends an `X-Comfy-Error-Type` response header explaining why. A `422` means Router rejected the input before calling the provider, and a `413` means the request body was larger than Router accepts. Download generated assets promptly because [result URLs can expire](https://docs.comfy.org/development/comfy-router/reference#result-assets). Any size limit named in a field description above is the provider’s own bound on that field, quoted from the provider’s specification. Router applies a separate cap to the whole request body, which base64-encoded media counts against: see [request body size](https://docs.comfy.org/development/comfy-router/limitations#request-bodies-are-capped). This page documents one partner model called through Comfy Router. The same `comfy-sdk` / `@comfyorg/sdk` package also ships a second client, for running a whole ComfyUI workflow graph on Comfy Cloud: `Comfy(api_key=...)` / `new Comfy({ apiKey })`, with `client.workflows`, `client.assets` and `client.jobs`. See [Comfy SDKs](https://docs.comfy.org/development/api-development/sdks).
 
@@ -370,26 +310,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/development/comfy-router/models/bria/image-edit-restore/code.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/development/comfy-router/models/bria/image-edit-restore/code)
 
-[Use Image Edit Reseason with Comfy RouterPrevious](https://docs.comfy.org/development/comfy-router/models/bria/image-edit-reseason/code)[Use Video Edit Erase with Comfy RouterNext](https://docs.comfy.org/development/comfy-router/models/bria/video-edit-erase/code)
-
-⌘I
-
-[ComfyUI home page![light logo](https://mintcdn.com/dripart/WCFdTagRdhtvk9-o/logo/light.svg?fit=max&auto=format&n=WCFdTagRdhtvk9-o&q=85&s=ec112de87239058f5a931a7e4b594965)![dark logo](https://mintcdn.com/dripart/QzWbjSCBG7w61rR3/logo/dark.svg?fit=max&auto=format&n=QzWbjSCBG7w61rR3&q=85&s=62b4d879fb3aadbd7a468d1539032d6f)](https://docs.comfy.org/)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-Resources
-
-[installation](https://docs.comfy.org/installation/system_requirements)[Tutorials](https://docs.comfy.org/tutorials/basic/text-to-image)[Development](https://docs.comfy.org/development/overview)
-
-Products
-
-[Features](https://www.comfy.org/?utm_source=docs)[Gallery](https://www.comfy.org/gallery?utm_source=docs)[Download](https://www.comfy.org/download?utm_source=docs)
-
-Company
-
-[About](https://www.comfy.org/about?utm_source=docs)[Careers](https://www.comfy.org/careers?utm_source=docs)[Terms of Service](https://www.comfy.org/terms-of-service?utm_source=docs)[Privacy Policy](https://www.comfy.org/privacy-policy?utm_source=docs)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-[Powered byThis documentation is built and hosted on Mintlify, a developer documentation platform](https://www.mintlify.com?utm_campaign=poweredBy&utm_medium=referral&utm_source=dripart)
+[Image Edit Reseason](https://docs.comfy.org/development/comfy-router/models/bria/image-edit-reseason/code)[Image Upscale Exact](https://docs.comfy.org/development/comfy-router/models/bria/image-upscale-exact/code)

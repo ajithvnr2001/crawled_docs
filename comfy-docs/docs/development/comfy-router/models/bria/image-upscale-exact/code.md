@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/bria/image-upscale-exact/code/
 title: Use Image Upscale Exact with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-02T04:06:47.801782+00:00
+fetched_at: 2026-12-13T22:41:48.806500+00:00
 ---
 
 # Use Image Upscale Exact with Comfy Router - ComfyUI
@@ -303,7 +303,7 @@ result.structured_prompt
 
 string
 
-The detailed JSON structured prompt.
+The detailed JSON structured prompt, or null on a COMPLETED result that carries none. Nullable because the key is PRESENT carrying null rather than omitted; observed live on bria/image-upscale-exact.
 
 result.video_url
 

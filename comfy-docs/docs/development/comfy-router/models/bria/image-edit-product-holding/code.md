@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/bria/image-edit-product-holding/code/
 title: Use Image Edit Product Holding with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T15:12:23.255945+00:00
+fetched_at: 2026-12-13T22:41:49.823792+00:00
 ---
 
 # Use Image Edit Product Holding with Comfy Router - ComfyUI
@@ -299,7 +299,7 @@ result.structured_prompt
 
 string
 
-The detailed JSON structured prompt.
+The detailed JSON structured prompt, or null on a COMPLETED result that carries none. Nullable because the key is PRESENT carrying null rather than omitted; observed live on bria/image-upscale-exact.
 
 result.video_url
 

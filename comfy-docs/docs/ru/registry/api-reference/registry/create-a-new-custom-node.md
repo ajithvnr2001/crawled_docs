@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/registry/api-reference/registry/create-a-new-custom-node/
 title: Create a new custom node - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T22:58:52.849571+00:00
+fetched_at: 2026-12-13T22:41:52.611299+00:00
 ---
 
 # Create a new custom node - ComfyUI

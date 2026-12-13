@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/bria/image/code/
 title: Use Image with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T15:12:22.810262+00:00
+fetched_at: 2026-12-13T22:41:49.093869+00:00
 ---
 
 # Use Image with Comfy Router - ComfyUI
@@ -335,7 +335,7 @@ result.structured_prompt
 
 string
 
-The detailed JSON structured prompt.
+The detailed JSON structured prompt, or null on a COMPLETED result that carries none. Nullable because the key is PRESENT carrying null rather than omitted; observed live on bria/image-upscale-exact.
 
 result.video_url
 
@@ -394,4 +394,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/development/comfy-router/models/bria/image/code.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/development/comfy-router/models/bria/image/code)
 
-[Image Edit Restore](https://docs.comfy.org/development/comfy-router/models/bria/image-edit-restore/code)[Video Edit Erase](https://docs.comfy.org/development/comfy-router/models/bria/video-edit-erase/code)
+[Image Upscale Exact](https://docs.comfy.org/development/comfy-router/models/bria/image-upscale-exact/code)[Video Edit Erase](https://docs.comfy.org/development/comfy-router/models/bria/video-edit-erase/code)

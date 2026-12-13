@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/meshy/meshy-t2-5-image-to-3d/code/
 title: Use Meshy T2.5 Image To 3D with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T23:50:05.803632+00:00
+fetched_at: 2026-12-13T22:41:50.210429+00:00
 ---
 
 # Use Meshy T2.5 Image To 3D with Comfy Router - ComfyUI
@@ -191,7 +191,7 @@ auto_polycount
 
 boolean
 
-Let Meshy choose the face count from the input image. It applies only to meshy-t2.5. With any other ai_model, or together with target_polycount, Meshy refuses the request with a 400.
+Let Meshy choose the face count from the input image. It applies only to meshy-t2.5 and meshy-t3-preview. With any other ai_model, or together with target_polycount, Meshy refuses the request with a 400.
 
 auto_size
 
@@ -475,6 +475,12 @@ string
 
 Downloadable URL to the depth map image. Relief only.
 
+output.duration_ms
+
+integer
+
+The length of the input video in milliseconds, as Meshy measured it when the task was created. Video to Motion only.
+
 output.low_poly
 
 object
@@ -594,6 +600,18 @@ output.model_urls.usdz
 string
 
 Downloadable URL to the USDZ file.
+
+output.motion_format
+
+string
+
+The format of the motion clip, always glb. Video to Motion only.
+
+output.motion_url
+
+string
+
+Downloadable URL to the GLB motion clip, at 30 frames per second. Video to Motion only.
 
 output.processed_animation_fps_fbx_url
 

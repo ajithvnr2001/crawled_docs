@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/registry/api-reference/registry/validate-if-a-publisher-username-is-available/
 title: Validate if a publisher username is available - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T22:58:53.259745+00:00
+fetched_at: 2026-12-13T22:41:53.114380+00:00
 ---
 
 # Validate if a publisher username is available - ComfyUI
