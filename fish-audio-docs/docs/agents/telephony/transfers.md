@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/telephony/transfers/
 title: Voice Agent Call Transfers - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-29T16:26:04.587692+00:00
+fetched_at: 2026-12-13T22:59:41.512654+00:00
 ---
 
 # Voice Agent Call Transfers - Fish Audio
@@ -366,12 +366,12 @@ The caller and your team member have the same experience as with a phone number,
 | Warm| Cold  
 ---|---|---  
 **Who calls your endpoint**|  The platform, straight to the host in the URI.| The carrier that the caller’s call is on. The platform asks it to call your URI (a SIP REFER) and leaves the call.  
-**Where it works**|  Inbound and outbound calls.| Inbound calls, on a phone number that has cold transfers to SIP endpoints enabled.  
+**Where it works**|  Inbound and outbound calls.| Inbound and outbound calls, when the carrier accepts the handoff.  
 **Authentication**|  A username and password, see Authentication.| None. The carrier places the call and does not have your credentials.  
 **Custom headers**|  On the INVITE your endpoint receives.| Handed to the carrier, which decides whether to pass them on. See Custom SIP headers.  
 **Caller ID**|  The agent’s number. See Caller ID on transfers.| Set by the carrier, as for a cold transfer to a phone number.  
   
-Use a warm transfer when your endpoint asks for a password or must receive the headers. A warm destination with `warm_connect: "direct"` connects the caller as soon as your endpoint answers, with no briefing. When a call is on a number without cold transfers to SIP endpoints enabled, a cold SIP destination can’t be used: the transfer does not start and the agent stays on the line with the caller.
+Use a warm transfer when your endpoint asks for a password or must receive the headers. A warm destination with `warm_connect: "direct"` connects the caller as soon as your endpoint answers, with no briefing.
 
 ### Custom SIP headers
 
