@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/ms-agent-dotnet/shared-state/agent-readonly/
 title: Agent Read-Only Context
 method: scrapling+scrapegraph
-fetched_at: 2026-12-06T11:41:40.480768+00:00
+fetched_at: 2026-12-13T17:22:03.288464+00:00
 ---
 
 # Agent Read-Only Context

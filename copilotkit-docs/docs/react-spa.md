@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/react-spa/
 title: React SPA
 method: scrapling+scrapegraph
-fetched_at: 2026-12-06T11:41:20.563308+00:00
+fetched_at: 2026-12-13T17:21:49.378328+00:00
 ---
 
 # React SPA
@@ -261,7 +261,7 @@ Install the AG-UI client at the version that `@copilotkit/runtime` depends on:
 Copy Text
     
     
-    npm install @ag-ui/client@1.0.2
+    npm install @ag-ui/client@1.0.5
 
 server.ts
 

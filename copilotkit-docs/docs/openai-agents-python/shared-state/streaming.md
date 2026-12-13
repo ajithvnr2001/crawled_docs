@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/openai-agents-python/shared-state/streaming/
 title: State Streaming
 method: scrapling+scrapegraph
-fetched_at: 2026-12-06T11:41:25.108222+00:00
+fetched_at: 2026-12-13T17:21:51.206391+00:00
 ---
 
 # State Streaming

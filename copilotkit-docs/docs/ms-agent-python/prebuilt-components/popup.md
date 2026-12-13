@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/ms-agent-python/prebuilt-components/popup/
 title: CopilotPopup
 method: scrapling+scrapegraph
-fetched_at: 2026-12-06T11:41:30.663504+00:00
+fetched_at: 2026-12-13T17:21:55.212309+00:00
 ---
 
 # CopilotPopup

@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/claude-sdk-python/voice/
 title: Voice
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T13:02:15.979179+00:00
+fetched_at: 2026-12-13T17:21:43.945450+00:00
 ---
 
 # Voice

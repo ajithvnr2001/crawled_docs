@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/mastra/quickstart/
 title: Quickstart
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T13:02:29.001774+00:00
+fetched_at: 2026-12-13T17:22:09.954013+00:00
 ---
 
 # Quickstart

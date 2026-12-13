@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/ms-agent-harness-dotnet/programmatic-control/
 title: Programmatic Control
 method: scrapling+scrapegraph
-fetched_at: 2026-12-06T11:41:39.998532+00:00
+fetched_at: 2026-12-13T17:21:58.305535+00:00
 ---
 
 # Programmatic Control

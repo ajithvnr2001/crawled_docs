@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/pydantic-ai/multi-agent-flows/
 title: Multi-Agent Flows
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T13:02:27.943370+00:00
+fetched_at: 2026-12-13T17:21:49.423308+00:00
 ---
 
 # Multi-Agent Flows

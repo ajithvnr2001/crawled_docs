@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/pydantic-ai/
 title: Introduction
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T13:02:27.567410+00:00
+fetched_at: 2026-12-13T17:21:49.531979+00:00
 ---
 
 # Introduction
@@ -13,7 +13,7 @@ fetched_at: 2026-12-07T13:02:27.567410+00:00
 
 # Bring your Pydantic AI agentsinto any app
 
-CopilotKit is an open-source framework that connects your app to Pydantic AI agents. Give your agents chat, generative UI, human-in-the-loop, AG-UI Streams, Automatic Learning and more.
+CopilotKit is an open-source framework that connects your app to Pydantic AI agents. Give your agents chat, generative UI, human-in-the-loop, AG-UI Streams, and more.
 
 [Quickstart](https://docs.copilotkit.ai/pydantic-ai/quickstart)
 

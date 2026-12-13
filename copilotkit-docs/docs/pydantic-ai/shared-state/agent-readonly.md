@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/pydantic-ai/shared-state/agent-readonly/
 title: Agent Read-Only Context
 method: scrapling+scrapegraph
-fetched_at: 2026-12-06T11:41:20.257893+00:00
+fetched_at: 2026-12-13T17:21:49.088971+00:00
 ---
 
 # Agent Read-Only Context

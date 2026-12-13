@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/multimodal-attachments/
 title: Multimodal Attachments
 method: scrapling+scrapegraph
-fetched_at: 2026-12-06T11:41:25.512912+00:00
+fetched_at: 2026-12-13T17:21:53.603914+00:00
 ---
 
 # Multimodal Attachments

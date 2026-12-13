@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/google-adk/voice/
 title: Voice
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T13:01:53.159324+00:00
+fetched_at: 2026-12-13T17:21:41.152634+00:00
 ---
 
 # Voice

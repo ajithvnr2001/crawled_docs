@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/openai-agents-python/
 title: OpenAI Agents SDK
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T13:02:28.019524+00:00
+fetched_at: 2026-12-13T17:21:53.658456+00:00
 ---
 
 # OpenAI Agents SDK
@@ -13,7 +13,7 @@ CopilotKit + OpenAI Agents SDK
 
 # Bring your OpenAI Agents SDK agentsinto any app
 
-CopilotKit is an open-source framework that connects your app to OpenAI Agents SDK agents. Give your agents chat, generative UI, human-in-the-loop, AG-UI Streams, Automatic Learning and more.
+CopilotKit is an open-source framework that connects your app to OpenAI Agents SDK agents. Give your agents chat, generative UI, human-in-the-loop, AG-UI Streams, and more.
 
 [Quickstart](https://docs.copilotkit.ai/openai-agents-python/quickstart)
 

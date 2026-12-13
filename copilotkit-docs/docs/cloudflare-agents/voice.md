@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/cloudflare-agents/voice/
 title: Voice
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T17:57:35.247505+00:00
+fetched_at: 2026-12-13T17:21:43.786303+00:00
 ---
 
 # Voice

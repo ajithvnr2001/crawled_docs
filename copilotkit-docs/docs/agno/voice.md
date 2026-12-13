@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/agno/voice/
 title: Voice
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T13:02:23.448159+00:00
+fetched_at: 2026-12-13T17:21:44.374047+00:00
 ---
 
 # Voice

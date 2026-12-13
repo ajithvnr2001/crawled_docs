@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/ms-agent-dotnet/
 title: Introduction
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T13:02:29.252048+00:00
+fetched_at: 2026-12-13T17:22:09.823426+00:00
 ---
 
 # Introduction
@@ -13,7 +13,7 @@ fetched_at: 2026-12-07T13:02:29.252048+00:00
 
 # Bring your Microsoft Agent Framework agentsinto any app
 
-CopilotKit is an open-source framework that connects your app to Microsoft Agent Framework agents. Give your agents chat, generative UI, human-in-the-loop, AG-UI Streams, Automatic Learning and more.
+CopilotKit is an open-source framework that connects your app to Microsoft Agent Framework agents. Give your agents chat, generative UI, human-in-the-loop, AG-UI Streams, and more.
 
 [Quickstart](https://docs.copilotkit.ai/ms-agent-dotnet/quickstart)
 
