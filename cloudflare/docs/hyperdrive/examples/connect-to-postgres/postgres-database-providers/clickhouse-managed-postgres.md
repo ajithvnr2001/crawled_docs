@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/hyperdrive/examples/connect-to-postgres/postgres-database-providers/clickhouse-managed-postgres/
 title: ClickHouse Managed Postgres \u00b7 Cloudflare Hyperdrive docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:20.148429+00:00
+fetched_at: 2026-12-13T15:44:07.079741+00:00
 ---
 
 # ClickHouse Managed Postgres · Cloudflare Hyperdrive docs
@@ -24,7 +24,7 @@ Examples[Connect to PostgreSQL](https://developers.cloudflare.com/hyperdrive/exa
 
 Connect Hyperdrive to ClickHouse Managed Postgres.
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Get your connection details2\. Create a database configuration3\. Use Hyperdrive from your WorkerNext steps
 
@@ -72,7 +72,13 @@ Cloudflare CLI
            --certificates="$(cat postgres-ca.pem)" \
            --name clickhouse-postgres-ca
 
-  2. Copy the certificate `id` from the JSON response. Create a Hyperdrive configuration using that ID and your database connection details:
+  2. Copy the certificate `id` from the JSON response, and enable the certificate for Hyperdrive:
+         
+         cf hyperdrive mtls bind \
+           --mtls-certificate-id '<CA_CERTIFICATE_ID>' \
+           --enabled
+
+  3. Create a Hyperdrive configuration using the certificate ID and your database connection details:
          
          cf hyperdrive create \
            --name clickhouse-postgres \
@@ -87,7 +93,7 @@ Cloudflare CLI
 
 Replace each placeholder with your values. Use the direct endpoint port, which defaults to `5432`. Keep the password and command output private.
 
-  3. Copy the Hyperdrive configuration `id` from the output, and turn off query caching on the new configuration:
+  4. Copy the Hyperdrive configuration `id` from the output, and turn off query caching on the new configuration:
          
          cf hyperdrive edit <HYPERDRIVE_ID> --caching-disabled
 
@@ -108,7 +114,17 @@ npmyarnpnpm
          
          pnpm wrangler cert upload certificate-authority --ca-cert postgres-ca.pem --name clickhouse-postgres-ca
 
-  2. Copy the certificate ID from the command output. Create a Hyperdrive configuration using that ID and your database connection details:
+  2. Copy the certificate ID from the command output, and enable the certificate for Hyperdrive. Wrangler does not have a command for this step, so run it with the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/):
+
+npmyarnpnpm
+         
+         npx cf hyperdrive mtls bind --mtls-certificate-id '<CA_CERTIFICATE_ID>' --enabled
+         
+         yarn cf hyperdrive mtls bind --mtls-certificate-id '<CA_CERTIFICATE_ID>' --enabled
+         
+         pnpm cf hyperdrive mtls bind --mtls-certificate-id '<CA_CERTIFICATE_ID>' --enabled
+
+  3. Create a Hyperdrive configuration using the certificate ID and your database connection details:
 
 npmyarnpnpm
          
@@ -120,7 +136,7 @@ npmyarnpnpm
 
 Replace each placeholder with your values. Use the direct endpoint port, which defaults to `5432`. Keep the password and command output private.
 
-  3. Copy the Hyperdrive configuration ID from the output. Use this ID for the Worker binding in the next section.
+  4. Copy the Hyperdrive configuration ID from the output. Use this ID for the Worker binding in the next section.
 
 
 
@@ -185,7 +201,7 @@ cloudflare.config.tsts
     	entrypoint,
     	// Dates on or after 2026-08-04 enable nodejs_compat by default
     	// Set this to today's date
-    	compatibilityDate: "2026-12-09",
+    	compatibilityDate: "2026-12-13",
     	env: {
     		HYPERDRIVE: bindings.hyperdrive({
     			id: "<YOUR_HYPERDRIVE_ID>",
@@ -203,7 +219,7 @@ Wrangler
     		"nodejs_compat"
     	],
     	// Set this to today's date
-    	"compatibility_date": "2026-12-09",
+    	"compatibility_date": "2026-12-13",
     	"hyperdrive": [
     		{
     			"binding": "HYPERDRIVE",
@@ -215,7 +231,7 @@ Wrangler
     
     compatibility_flags = [ "nodejs_compat" ]
     # Set this to today's date
-    compatibility_date = "2026-12-09"
+    compatibility_date = "2026-12-13"
     
     [[hyperdrive]]
     binding = "HYPERDRIVE"

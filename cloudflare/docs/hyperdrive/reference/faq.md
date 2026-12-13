@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/hyperdrive/reference/faq/
 title: FAQ \u00b7 Cloudflare Hyperdrive docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:11:33.223111+00:00
+fetched_at: 2026-12-13T15:44:07.013789+00:00
 ---
 
 # FAQ · Cloudflare Hyperdrive docs
@@ -18,9 +18,9 @@ fetched_at: 2026-10-08T07:11:33.223111+00:00
 
 # FAQ
 
-Last updated Jul 5, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/hyperdrive/reference/faq/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewConnectivity Does Hyperdrive use specific IP addresses to connect to my database? Does Hyperdrive support connecting to D1 databases? Should I use Placement with Hyperdrive?Caching Does Hyperdrive invalidate cached reads when I write to my database Can I use Hyperdrive if some reads need read-after-write consistencyPricing Does Hyperdrive charge for data transfer / egress? Is Hyperdrive available on the Workers Free plan? Does Hyperdrive charge for additional compute?Limits Are there any limits to Hyperdrive?
+OverviewConnectivity Does Hyperdrive use specific IP addresses to connect to my database? Does Hyperdrive support connecting to D1 databases? Should I use Placement with Hyperdrive? Why do I need to enable a certificate for Hyperdrive after uploading it?Caching Does Hyperdrive invalidate cached reads when I write to my database Can I use Hyperdrive if some reads need read-after-write consistencyPricing Does Hyperdrive charge for data transfer / egress? Is Hyperdrive available on the Workers Free plan? Does Hyperdrive charge for additional compute?Limits Are there any limits to Hyperdrive?
 
 Below you will find answers to our most commonly asked questions regarding Hyperdrive.
 
@@ -45,6 +45,15 @@ D1 does not require round trips to create database connections. D1 is designed t
 Yes, if your Worker makes multiple queries per request. [Placement](https://developers.cloudflare.com/workers/configuration/placement/) runs your Worker near your database, reducing per-query latency from 20-30ms to 1-3ms. Hyperdrive handles connection pooling and setup. Placement reduces the network distance for query execution.
 
 Use `placement.region` if your database runs in AWS, GCP, or Azure. Use `placement.host` for databases hosted elsewhere.
+
+### Why do I need to enable a certificate for Hyperdrive after uploading it?
+
+Uploading a CA certificate or client (mTLS) certificate stores it in your Cloudflare account, but does not make it available to Hyperdrive. Enabling the certificate deploys it to the Cloudflare network so your Hyperdrive configurations can reference it. Run the following command after you upload the certificate and before you create or update a Hyperdrive configuration that uses it:
+    
+    
+    cf hyperdrive mtls bind --mtls-certificate-id <CERTIFICATE_ID> --enabled
+
+Wrangler does not have a command for this step. If you use Wrangler, run the command with `npx cf`. For the full steps, refer to [SSL/TLS certificates](https://developers.cloudflare.com/hyperdrive/configuration/tls-ssl-certificates-for-hyperdrive/).
 
 ## Caching
 
@@ -80,7 +89,7 @@ Hyperdrive itself does not charge for compute (CPU) or processing (wall clock) t
 
 Refer to the published [limits](https://developers.cloudflare.com/hyperdrive/platform/limits/) documentation.
 
-[PreviousSupported databases and features](https://developers.cloudflare.com/hyperdrive/reference/supported-databases-and-features/)[NextWrangler commands](https://developers.cloudflare.com/hyperdrive/reference/wrangler-commands/)
+[PreviousSupported databases and features](https://developers.cloudflare.com/hyperdrive/reference/supported-databases-and-features/)[NextCLI commands](https://developers.cloudflare.com/hyperdrive/reference/cli-commands/)
 
 Was this helpful?
 

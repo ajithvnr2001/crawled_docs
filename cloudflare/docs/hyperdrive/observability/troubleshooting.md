@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/hyperdrive/observability/troubleshooting/
 title: Troubleshoot and debug \u00b7 Cloudflare Hyperdrive docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:11:33.089834+00:00
+fetched_at: 2026-12-13T15:44:07.195432+00:00
 ---
 
 # Troubleshoot and debug · Cloudflare Hyperdrive docs
@@ -18,9 +18,9 @@ fetched_at: 2026-10-08T07:11:33.089834+00:00
 
 # Troubleshoot and debug
 
-Last updated Jul 5, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/hyperdrive/observability/troubleshooting/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewConfiguration errors Failure to connectConnection errors Hyperdrive specific errors Node errors Stale reads after writes Uncached queries Driver errors Stale connection and I/O context errors Improve performance
+OverviewConfiguration errors Failure to connect Certificate errorsConnection errors Hyperdrive specific errors Node errors Stale reads after writes Uncached queries Driver errors Stale connection and I/O context errors Improve performance
 
 Troubleshoot and debug errors commonly associated with connecting to a database with Hyperdrive.
 
@@ -50,6 +50,16 @@ Error message | Details | Recommended fixes
 ---|---|---  
 Server return error and closed connection. | This message occurs when you attempt to connect to a database that has client certificate verification enabled. | Ensure you are configuring your Hyperdrive with [client certificates](https://developers.cloudflare.com/hyperdrive/configuration/tls-ssl-certificates-for-hyperdrive/) if your database requires them.  
 TLS handshake failed: cert validation failed. | This message occurs when Hyperdrive has been configured with server CA certificates and is indicating that the certificate provided by the server has not been signed by the expected CA certificate. | Ensure you are using the correct CA certificate for Hyperdrive, or ensure you are connecting to the right database.  
+  
+### Certificate errors
+
+If you use a CA certificate or client certificate with Hyperdrive, you must enable the certificate for Hyperdrive after you upload it. Refer to [SSL/TLS certificates](https://developers.cloudflare.com/hyperdrive/configuration/tls-ssl-certificates-for-hyperdrive/).
+
+Issue | Details | Recommended fixes  
+---|---|---  
+A Hyperdrive configuration cannot use an uploaded certificate. | Uploading a certificate with `cf ssl mtls-certificates create` or `wrangler cert upload` does not enable it for Hyperdrive. Hyperdrive configurations can only reference certificates that are enabled for Hyperdrive. | Enable the certificate with `cf hyperdrive mtls bind --mtls-certificate-id <CERTIFICATE_ID> --enabled`, then create or update your Hyperdrive configuration.  
+Enabling a certificate fails with a permissions error. | Enabling a certificate requires access to both Hyperdrive and your account's SSL certificates. | Ensure your API token has the **Hyperdrive Write** and **Account SSL and Certificates Read** permissions.  
+Disabling a certificate fails. | You cannot disable a certificate while a Hyperdrive configuration references it. | Remove the certificate from every Hyperdrive configuration that references it, or delete those configurations, then run `cf hyperdrive mtls bind --mtls-certificate-id <CERTIFICATE_ID> --enabled=false`.  
   
 ## Connection errors
 
@@ -85,11 +95,8 @@ To resolve stale reads after writes, refer to [Query caching](https://developers
 If your queries are not being cached despite Hyperdrive having caching enabled, check the following:
 
   * **Stable or volatile PostgreSQL functions in your query** : Queries that contain PostgreSQL functions categorized as `STABLE` or `VOLATILE` are not cacheable. Common examples include `NOW()`, `CURRENT_TIMESTAMP`, `CURRENT_DATE`, `RANDOM()`, and `LASTVAL()`. To resolve this, move the function call to your application code and pass the result as a query parameter. For example, instead of `WHERE created_at > NOW()`, compute the timestamp in your Worker and pass it as a parameter: `WHERE created_at > $1`. Refer to [Query caching](https://developers.cloudflare.com/hyperdrive/concepts/query-caching/) for a full list of uncacheable functions.
-
   * **Function names in SQL comments** : Hyperdrive uses text-based pattern matching to detect some uncacheable functions. References to function names like `NOW()` in SQL comments can cause the query to be treated as uncacheable, even if the function is not actually called. Remove references to uncacheable function names from query text, including comments.
-
   * **Driver configuration** : Your driver may be configured such that your queries are not cacheable by Hyperdrive. This may happen if you are using the [Postgres.js ↗︎](https://github.com/porsager/postgres) driver with [`prepare: false` ↗︎](https://github.com/porsager/postgres?tab=readme-ov-file#prepared-statements). To resolve this, enable prepared statements with `prepare: true`.
-
 
 
 
