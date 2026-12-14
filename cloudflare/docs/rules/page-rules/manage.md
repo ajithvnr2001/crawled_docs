@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/rules/page-rules/manage/
 title: Manage Page Rules \u00b7 Cloudflare Rules docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:14:50.566607+00:00
+fetched_at: 2026-12-14T17:01:18.803345+00:00
 ---
 
 # Manage Page Rules · Cloudflare Rules docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:14:50.566607+00:00
 
 # Manage Page Rules
 
-Last updated Apr 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/rules/page-rules/manage/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCreate a page ruleEdit a page ruleDelete a page rule
 
@@ -29,6 +29,12 @@ Note
 Consider alternative [Rules](https://developers.cloudflare.com/rules/) options due to their enhanced configurability. Refer to the [migration guide](https://developers.cloudflare.com/rules/reference/page-rules-migration/) for details.
 
 For more flexibility and customization, consider using [Snippets](https://developers.cloudflare.com/rules/snippets/).
+
+API token compatibility
+
+[Account-owned API tokens](https://developers.cloudflare.com/fundamentals/api/get-started/account-owned-tokens/#compatibility-matrix) do not work with Page Rules, even with write permissions. Use a [user-owned API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) scoped to the zone.
+
+For least-privilege access, choose **Page Rules Read** to [list rules](https://developers.cloudflare.com/api/resources/page_rules/methods/list/) or **Page Rules Edit** to list, create, update, and delete rules.
 
 ## Create a page rule
 

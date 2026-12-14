@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/notifications/get-started/configure-webhooks/
 title: Configure webhooks \u00b7 Cloudflare Notifications docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:25.499168+00:00
+fetched_at: 2026-12-14T17:01:18.444858+00:00
 ---
 
 # Configure webhooks · Cloudflare Notifications docs
@@ -18,11 +18,11 @@ fetched_at: 2026-10-08T07:12:25.499168+00:00
 
 # Configure webhooks
 
-Last updated Oct 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/notifications/get-started/configure-webhooks/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCreate a webhookEdit or delete a webhookFirewall settingsGeneric webhooks Limitations of generic webhooks Use generic webhooks with WorkersPopular webhook services Google Chat Slack DataDog Discord OpsGenie Splunk Feishu Teams ServiceNow Generic webhook Configuration of secrets
 
-Webhooks let you deliver Cloudflare alerts to any service that accepts HTTP callbacks. You can connect to popular services like Slack, Google Chat, and PagerDuty, or configure a generic webhook for any custom endpoint.
+Webhooks let you deliver Cloudflare alerts to any service that accepts HTTP callbacks. You can connect to popular services like Slack, Google Chat, and Discord, or configure a generic webhook for any custom endpoint.
 
 Note
 
@@ -209,7 +209,7 @@ Terraform exampletf
       secret     = "<secret>"
     }
 
-[PreviousConfigure PagerDuty](https://developers.cloudflare.com/notifications/get-started/configure-pagerduty/)[NextAvailable alerts](https://developers.cloudflare.com/notifications/notification-available/)
+[PreviousConfigure PagerDuty](https://developers.cloudflare.com/notifications/get-started/configure-pagerduty/)[NextMonitors](https://developers.cloudflare.com/notifications/monitors/)
 
 Was this helpful?
 

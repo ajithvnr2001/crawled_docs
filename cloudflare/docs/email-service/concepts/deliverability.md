@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/concepts/deliverability/
 title: Email deliverability \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-12T09:30:27.662281+00:00
+fetched_at: 2026-12-14T17:01:18.828503+00:00
 ---
 
 # Email deliverability · Cloudflare Email Service docs
@@ -20,7 +20,7 @@ fetched_at: 2026-11-12T09:30:27.662281+00:00
 
 Understand bounce handling and reputation management for optimal email delivery.
 
-Last updated Nov 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBounces Hard bounces Soft bouncesReputation management Best practices Build reputation for a new domain
 
@@ -77,10 +77,14 @@ Cloudflare automatically manages:
 Avoid content that can trigger spam-detection or can be perceived as unwanted content:
 
   * Avoid spam trigger words (FREE, URGENT, GUARANTEED)
-  * Include both HTML and plain text versions
+  * Include both HTML and plain text versions of a complete message. A short plain-text message with a single bare link is more likely to be rejected.
   * Use legitimate URLs and clear sender identification
+  * Link to a domain you control. Do not use IP addresses in links, including `127.0.0.1` and other loopback addresses such as `http://127.0.0.1:3000`.
+  * Do not use preview or app-builder hosting domains in links, such as `*.vercel.app` or `*.netlify.app`. Use a domain you control instead.
 
 
+
+Test your messages with production-like templates and links to your own domain instead of development URLs.
 
 Ensure that you send only to intended recipients:
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/basin-pipelines/streams/logpush/
 title: Logpush as a source \u00b7 Cloudflare Basin Pipelines Docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:27.274705+00:00
+fetched_at: 2026-12-14T17:01:10.752400+00:00
 ---
 
 # Logpush as a source · Cloudflare Basin Pipelines Docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:05:27.274705+00:00
 
 # Logpush as a source
 
-Last updated Oct 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/basin-pipelines/streams/logpush/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSupported datasetsGet started
 
@@ -28,14 +28,7 @@ Basin Pipelines is available as a native Logpush destination. When you configure
 
 ## Supported datasets
 
-The Basin Pipelines destination supports the following Logpush datasets:
-
-Scope | Datasets  
----|---  
-Zone | `http_requests`, `firewall_events`, `dns_logs`  
-Account | `workers_trace_events`  
-  
-For the full list of fields available in each dataset, refer to [Datasets](https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/).
+The Basin Pipelines destination supports all Logpush datasets. For the full list of datasets and the fields available in each, refer to [Datasets](https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/).
 
 ## Get started
 

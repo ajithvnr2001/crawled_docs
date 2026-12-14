@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-ai/platform/pricing/
 title: Pricing \u00b7 Cloudflare Workers AI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T16:41:42.366844+00:00
+fetched_at: 2026-12-14T17:01:18.503762+00:00
 ---
 
 # Pricing · Cloudflare Workers AI docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-12T16:41:42.366844+00:00
 
 # Pricing
 
-Last updated Dec 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPay with AI Gateway creditsWhat are Neurons?LLM model pricingEmbeddings model pricingImage model pricingAudio model pricingOther model pricing
 
@@ -42,7 +42,7 @@ Workers Paid | 10,000 Neurons per day | $0.011 / 1,000 Neurons
   
 Note
 
-Some models require a paid billing method. This applies to `@cf/moonshotai/kimi-k2.6`, `@cf/moonshotai/kimi-k2.7-code`, `@cf/zai-org/glm-5.2`, `@cf/zai-org/glm-5.3`, `@cf/zai-org/glm-5.3-flash`, `@cf/deepseek-ai/deepseek-v4-flash-0731`, `@cf/deepseek-ai/deepseek-v4.1-flash-1017`, `@cf/deepseek-ai/deepseek-v4-pro-0813`, and `@cf/thinkingmachines/inkling-2-small`. You can access these models with either the [Workers Paid plan](https://developers.cloudflare.com/workers/platform/pricing/#workers) or prepaid [AI Gateway credits](https://developers.cloudflare.com/ai-gateway/features/unified-billing/).
+Some models require a paid billing method. This applies to `@cf/moonshotai/kimi-k2.6`, `@cf/moonshotai/kimi-k2.7-code`, `@cf/zai-org/glm-5.2`, `@cf/zai-org/glm-5.3`, `@cf/zai-org/glm-5.3-flash`, `@cf/deepseek-ai/deepseek-v4-flash-0731`, `@cf/deepseek-ai/deepseek-v4.1-flash-1017`, `@cf/deepseek-ai/deepseek-v4.1-flash-1214`, `@cf/deepseek-ai/deepseek-v4-pro-0813`, and `@cf/thinkingmachines/inkling-2-small`. You can access these models with either the [Workers Paid plan](https://developers.cloudflare.com/workers/platform/pricing/#workers) or prepaid [AI Gateway credits](https://developers.cloudflare.com/ai-gateway/features/unified-billing/).
 
 ## Pay with AI Gateway credits
 
@@ -89,6 +89,11 @@ $1.320 per M output tokens | 40000 neurons per M input tokens
 1273 neurons per M cached input tokens   
 120000 neurons per M output tokens  
 @cf/deepseek-ai/deepseek-v4.1-flash-1017 | $0.300 per M input tokens   
+$0.006 per M cached input tokens   
+$1.200 per M output tokens | 27273 neurons per M input tokens   
+545 neurons per M cached input tokens   
+109091 neurons per M output tokens  
+@cf/deepseek-ai/deepseek-v4.1-flash-1214 | $0.300 per M input tokens   
 $0.006 per M cached input tokens   
 $1.200 per M output tokens | 27273 neurons per M input tokens   
 545 neurons per M cached input tokens   

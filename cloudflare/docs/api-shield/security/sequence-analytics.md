@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/api-shield/security/sequence-analytics/
 title: Sequence Analytics \u00b7 Cloudflare API Shield docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-12T09:30:26.687320+00:00
+fetched_at: 2026-12-14T17:01:18.974633+00:00
 ---
 
 # Sequence Analytics · Cloudflare API Shield docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-12T09:30:26.687320+00:00
 
 # Sequence Analytics
 
-Last updated Nov 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewProcess Sequence building Sequence scoring Secure your API Repeated sequencesAvailabilityLimitations
 
@@ -43,7 +43,7 @@ API Shield uses your configured session identifier and operations in the `full` 
 
 ### Sequence scoring
 
-API Shield scores sequences by a metric called precedence score. Sequence Analytics displays sequences by the highest precedence score. High-scoring sequences contain API requests which are likely to occur together in order.
+API Shield scores sequences by a metric called correlation score. Sequence Analytics displays sequences by the highest correlation score. High-scoring sequences contain API requests which are likely to occur together in order.
 
 Using the example above, a high score means that the last operation in the sequence `POST /api/v1/transferFunds` is highly likely to be preceded by the other operations in sequence `GET /api/v1/users/{user_id}/accounts` followed by `GET /api/v1/accounts/{account_id}/balance`. The scores are probabilities, which API Shield estimates using data from the last 24 hours.
 

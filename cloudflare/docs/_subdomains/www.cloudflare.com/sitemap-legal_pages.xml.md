@@ -1,0 +1,12 @@
+---
+url: https://www.cloudflare.com/sitemap-legal_pages.xml
+title: https://www.cloudflare.com/sitemap-legal_pages.xml
+method: scrapling+scrapegraph
+fetched_at: 2026-12-14T17:01:10.074681+00:00
+---
+
+# https://www.cloudflare.com/sitemap-legal_pages.xml
+
+> Source: https://www.cloudflare.com/sitemap-legal_pages.xml
+
+https://www.cloudflare.com/candidate-privacy-notice/2026-11-20T05:05:00.155Zmonthly0.3https://www.cloudflare.com/cloudflare-customer-dpa/2026-12-11T14:44:35.169Zmonthly0.3https://www.cloudflare.com/cookie-policy/2026-12-10T17:54:31.996Zmonthly0.3https://www.cloudflare.com/de-de/privacypolicy/2026-11-20T05:04:59.745Zmonthly0.3https://www.cloudflare.com/domain-registration-agreement/2026-11-20T04:07:58.685Zmonthly0.3https://www.cloudflare.com/enterprise-support-sla/2026-11-20T05:04:57.496Zmonthly0.3https://www.cloudflare.com/enterpriseterms/2026-12-11T23:54:09.815Zmonthly0.3https://www.cloudflare.com/es-es/privacypolicy/2026-11-20T05:04:59.076Zmonthly0.3https://www.cloudflare.com/es-la/privacypolicy/2026-11-20T05:04:57.927Zmonthly0.3https://www.cloudflare.com/fr-fr/privacypolicy/2026-11-20T05:04:58.932Zmonthly0.3https://www.cloudflare.com/gdpr/subprocessors/cloudflare-services/2026-11-20T04:07:58.276Zmonthly0.3https://www.cloudflare.com/gdpr/subprocessors/professional-services/2026-11-20T04:07:58.157Zmonthly0.3https://www.cloudflare.com/it-it/privacypolicy/2026-11-20T05:04:58.771Zmonthly0.3https://www.cloudflare.com/ja-jp/privacypolicy/2026-11-20T05:04:58.622Zmonthly0.3https://www.cloudflare.com/ko-kr/privacypolicy/2026-11-20T05:04:58.458Zmonthly0.3https://www.cloudflare.com/legal/data-act-addendum/2026-11-20T04:07:58.033Zmonthly0.3https://www.cloudflare.com/legal/professional-services-addendum/2026-11-20T05:04:57.360Zmonthly0.3https://www.cloudflare.com/modern-slavery-act-statement/2026-11-20T05:04:59.849Zmonthly0.3https://www.cloudflare.com/privacypolicy/2026-12-11T23:14:53.565Zmonthly0.3https://www.cloudflare.com/pt-br/privacypolicy/2026-11-20T05:04:58.334Zmonthly0.3https://www.cloudflare.com/security-exhibit/2026-11-20T04:07:57.728Zmonthly0.3https://www.cloudflare.com/service-specific-terms-other-terms/2026-12-12T00:26:01.778Zmonthly0.3https://www.cloudflare.com/service-specific-terms-professional-services/2026-11-20T05:04:56.473Zmonthly0.3https://www.cloudflare.com/website-terms/2026-11-20T05:05:00.045Zmonthly0.3https://www.cloudflare.com/zh-cn/privacypolicy/2026-11-20T05:04:58.191Zmonthly0.3https://www.cloudflare.com/zh-tw/privacypolicy/2026-11-20T05:04:58.064Zmonthly0.3

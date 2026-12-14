@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/byoip/delegate-a-prefix/
 title: Delegate a prefix \u00b7 Cloudflare BYOIP docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T16:41:40.989177+00:00
+fetched_at: 2026-12-14T17:01:18.672347+00:00
 ---
 
 # Delegate a prefix · Cloudflare BYOIP docs
@@ -17,7 +17,7 @@ fetched_at: 2026-12-12T16:41:40.989177+00:00
 
 # Delegate a prefix
 
-Last updated Dec 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you beginChoose the dashboard or the APICreate a delegationVerify a delegationChange a delegationRemove a delegation If the removal failsRelated resources
 
@@ -37,12 +37,12 @@ In this page, Account A owns the prefix, and Account B receives the delegation.
 
 In the dashboard, you create and remove delegations in the **Edit IP Prefixes** form. The form has these limits:
 
-Requirement | Dashboard (Edit IP Prefixes form) | API  
+What you want to delegate | Dashboard | API  
 ---|---|---  
-Delegate the entire prefix | Yes | Yes  
-Delegate part of the prefix (a smaller CIDR) | No | Yes  
-Delegate to an account that you are not a member of | No | Yes  
-Delegate to an account that is not in your first 50 accounts, sorted by name | No | Yes  
+The entire prefix | Yes | Yes  
+Part of the prefix (a smaller CIDR) | No | Yes  
+To an account that you are not a member of | No | Yes  
+To an account outside your first 50 accounts, by name | No | Yes  
   
 On the **BYOIP addresses** tab, the dashboard shows an account name only for your first 50 accounts. For other delegated accounts, it shows the account ID. The delegation is still valid.
 

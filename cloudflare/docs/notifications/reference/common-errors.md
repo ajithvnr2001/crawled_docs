@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/notifications/reference/common-errors/
 title: Common errors \u00b7 Cloudflare Notifications docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:25.845056+00:00
+fetched_at: 2026-12-14T17:01:18.464079+00:00
 ---
 
 # Common errors · Cloudflare Notifications docs
@@ -18,13 +18,13 @@ fetched_at: 2026-10-08T07:12:25.845056+00:00
 
 # Common errors
 
-Last updated Oct 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/notifications/reference/common-errors/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWebhook test failed with status code 400 Bad RequestDeleted users are still receiving alerts
 
 ## Webhook test failed with status code 400 Bad Request
 
-This error can occur when you try to configure a webhook that is not currently supported, such as setting up a PagerDuty webhook. PagerDuty needs to be configured under [connected services](https://developers.cloudflare.com/notifications/get-started/configure-pagerduty/), not as a webhook.
+This error can occur when you try to configure a webhook that is not currently supported, such as setting up a PagerDuty webhook. Configure PagerDuty as an [Incident Management destination](https://developers.cloudflare.com/notifications/get-started/configure-pagerduty/), not as a webhook.
 
 ## Deleted users are still receiving alerts
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/learning-paths/data-center-protection/get-started/
 title: Get started \u00b7 Cloudflare Learning Paths
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:11:47.623753+00:00
+fetched_at: 2026-12-14T17:01:18.404031+00:00
 ---
 
 # Get started · Cloudflare Learning Paths
@@ -18,13 +18,19 @@ fetched_at: 2026-10-08T07:11:47.623753+00:00
 
 # Get started
 
-Last updated Aug 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/learning-paths/data-center-protection/get-started/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewScope your configurationIPsVerify router compatibilityDraft Letter of Agency Example of a Letter of AgencyVerify IRR entries Optional: RPKI check for prefix validationSet maximum segment size MSS clamping recommendationsFollow router vendor guidelinesBGP for Magic Transit prefix advertisement control (optional)
 
 ## Scope your configuration
 
-Magic Transit is not a self-serve product. Start by [engaging with our team ↗︎](https://www.cloudflare.com/network-services/products/magic-transit/) to assess your needs and implementation timeline. During this assessment, Cloudflare reviews specific requirements such as your prefix count and how fast you can go through the necessary steps to implement Magic Transit on your network.
+To start, [contact the Cloudflare team ↗︎](https://www.cloudflare.com/network-services/products/magic-transit/) to assess your needs and implementation timeline. During this assessment, Cloudflare reviews specific requirements such as your prefix count and how fast you can go through the necessary steps to implement Magic Transit on your network.
+
+Self-serve prefix onboarding
+
+You can onboard your own prefixes with the [self-serve BYOIP flow](https://developers.cloudflare.com/byoip/get-started/), with Cloudflare's ASN or your own ASN. The self-serve flow is not turned on by default for Magic Transit accounts. Contact your account team to turn it on for your account.
+
+The self-serve flow replaces the Draft Letter of Agency and Verify IRR entries steps on this page. Cloudflare generates the LOA and validates your IRR and RPKI records. Cloudflare unlocks your prefix after specific conditions are met. For the conditions, refer to [Unlock a prefix onboarded with self-serve BYOIP](https://developers.cloudflare.com/magic-transit/get-started/#unlock-a-prefix-onboarded-with-self-serve-byoip). The other steps in this learning path still apply, including the [pre-flight checks](https://developers.cloudflare.com/learning-paths/data-center-protection/run-pre-flight-checks/).
 
 ## IPs
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/rules/cloud-connector/providers/
 title: Supported cloud providers in Cloud Connector \u00b7 Cloudflare Rules docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-27T10:39:59.264685+00:00
+fetched_at: 2026-12-14T17:01:18.952008+00:00
 ---
 
 # Supported cloud providers in Cloud Connector · Cloudflare Rules docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-27T10:39:59.264685+00:00
 
 # Supported cloud providers in Cloud Connector
 
-Last updated Nov 26, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCloudflare R2Amazon Web Services - S3 SSL connections to AWS S3 endpoints Get the bucket URLGoogle Cloud Platform - Cloud Storage Get the bucket URLMicrosoft Azure - Blob Storage Get the bucket URLOracle Cloud Infrastructure Object Storage
 
@@ -51,6 +51,16 @@ The hostname of your S3 bucket URL must have one of the following formats (where
 
 
 
+For buckets in the AWS China Regions, the hostname must have one of the following formats, where `<REGION>` is a China Region such as `cn-north-1` or `cn-northwest-1`:
+
+  * `*s3.<REGION>.amazonaws.com.cn`
+  * `*s3.dualstack.<REGION>.amazonaws.com.cn`
+  * `*s3-website.<REGION>.amazonaws.com.cn`
+
+
+
+The `s3-website-<REGION>` format is not available in the AWS China Regions. To create a rule with an AWS China Regions hostname, use the [API](https://developers.cloudflare.com/rules/cloud-connector/create-api/) or [Terraform](https://developers.cloudflare.com/rules/cloud-connector/create-terraform/). The Cloudflare dashboard does not accept these hostnames yet.
+
 Cloud Connector supports both subdomain and URI path-style URLs:
 
   * **Subdomain-style URLs** : Set the hostname to `<BUCKET_NAME>.s3.amazonaws.com`. In this case, your files are accessible directly under the root of the bucket. For example, `https://example.com/index.html` will map to `https://<BUCKET_NAME>.s3.amazonaws.com/index.html`. When using **Full (Strict)** SSL/TLS mode, the `<BUCKET_NAME>` cannot include dots (use dashes instead). Refer to SSL connections to AWS S3 endpoints for details.
@@ -62,8 +72,8 @@ Cloud Connector supports both subdomain and URI path-style URLs:
 
 The SSL setting applied to requests between Cloud Connector and AWS S3 depends on the type of S3 endpoint you use:
 
-  * **HTTPS-supported endpoints** : For hostnames like `*s3.<REGION>.amazonaws.com` and `*s3.amazonaws.com`, Cloudflare will connect to AWS S3 over HTTPS if you set your zone's SSL/TLS mode to **Full** or **Full (Strict)**. When using **Full (Strict)** , the bucket name cannot include dots (use dashes instead).
-  * **Non-HTTPS endpoints** : For website-style hostnames such as `*s3-website.<REGION>.amazonaws.com` or `*s3-website-<REGION>.amazonaws.com`, which do not support HTTPS, Cloudflare will default to **Flexible SSL**.
+  * **HTTPS-supported endpoints** : For hostnames like `*s3.<REGION>.amazonaws.com`, `*s3.amazonaws.com`, and `*s3.<REGION>.amazonaws.com.cn`, Cloudflare will connect to AWS S3 over HTTPS if you set your zone's SSL/TLS mode to **Full** or **Full (Strict)**. When using **Full (Strict)** , the bucket name cannot include dots (use dashes instead).
+  * **Non-HTTPS endpoints** : For website-style hostnames such as `*s3-website.<REGION>.amazonaws.com`, `*s3-website-<REGION>.amazonaws.com`, or `*s3-website.<REGION>.amazonaws.com.cn`, which do not support HTTPS, Cloudflare will default to **Flexible SSL**.
 
 
 

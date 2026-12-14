@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/byoip/get-started/
 title: Get started \u00b7 Cloudflare BYOIP docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T16:41:41.651117+00:00
+fetched_at: 2026-12-14T17:01:18.611084+00:00
 ---
 
 # Get started · Cloudflare BYOIP docs
@@ -17,7 +17,7 @@ fetched_at: 2026-12-12T16:41:41.651117+00:00
 
 # Get started
 
-Last updated Dec 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you begin1\. Add and validate your prefix Add your prefix Validate prefix ownership Validate ASN ownership Check ASPA authorization Queue validation Optional: Delegate the prefix2\. Create service bindings Create the default service binding Optional: Create more-specific service bindings3\. Advertise the BGP prefix4\. Configure address maps for CDN
 
@@ -63,33 +63,47 @@ If you cannot add the prefix, or if validation does not pass, refer to [Troubles
   1. Use the [Add Prefix endpoint](https://developers.cloudflare.com/api/resources/addressing/subresources/prefixes/methods/create/) to add the prefix to the Cloudflare account that will own it.
 
 Set `asn` to `13335` to use Cloudflare's ASN. To use your own ASN, enter its number without the `AS` prefix. Your IRR route and ROA must authorize the selected ASN.
-         
-         curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/addressing/prefixes" --request POST --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" --json '{"cidr":"203.0.113.0/24","asn":13335,"delegate_loa_creation":true}'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+     * `Magic Transit Write`
+     * `IP Prefixes: Write`
+Add Prefixbash
+    
+    curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/addressing/prefixes" \
+    	--request POST \
+    	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+    	--json '{
+    		"cidr": "203.0.113.0/24",
+    		"asn": 13335,
+    		"delegate_loa_creation": true
+    	}'
 
 Responsejson
-         
-         {
-           "result": {
-             "id": "72823e95d6c64d48a8111fec81179816",
-             "created_at": "2025-02-25T00:34:11.423722Z",
-             "modified_at": "2025-02-25T00:34:11.423722Z",
-             "cidr": "203.0.113.0/24",
-             "account_id": "<ACCOUNT_ID>",
-             "description": "",
-             "approved": "P",
-             "on_demand_enabled": false,
-             "on_demand_locked": false,
-             "advertised": null,
-             "advertised_modified_at": null,
-             "loa_document_id": null,
-             "asn": 13335,
-             "ownership_validation_token": "<OWNERSHIP_VALIDATION_TOKEN>",
-             "delegate_loa_creation": true,
-             "irr_validation_state": "valid",
-             "rpki_validation_state": "pending",
-             "ownership_validation_state": "pending"
-           }
-         }
+    
+    {
+      "result": {
+        "id": "72823e95d6c64d48a8111fec81179816",
+        "created_at": "2025-02-25T00:34:11.423722Z",
+        "modified_at": "2025-02-25T00:34:11.423722Z",
+        "cidr": "203.0.113.0/24",
+        "account_id": "<ACCOUNT_ID>",
+        "description": "",
+        "approved": "P",
+        "on_demand_enabled": false,
+        "on_demand_locked": false,
+        "advertised": null,
+        "advertised_modified_at": null,
+        "loa_document_id": null,
+        "asn": 13335,
+        "ownership_validation_token": "<OWNERSHIP_VALIDATION_TOKEN>",
+        "delegate_loa_creation": true,
+        "irr_validation_state": "valid",
+        "rpki_validation_state": "pending",
+        "ownership_validation_state": "pending"
+      }
+    }
 
   2. Save the prefix `id` and `ownership_validation_token` from the response. You will use them in later steps.
 
@@ -183,9 +197,20 @@ If you publish an ASPA for your ASN, use your RIR's RPKI tooling to confirm its 
 ### Queue validation
 
 After publishing the required ownership tokens and updating any ASPA, use the [Validate Prefix endpoint](https://developers.cloudflare.com/api/resources/addressing/subresources/prefixes/methods/validate/) to queue validation:
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Magic Transit Write`
+  * `IP Prefixes: Write`
+
+Validate Prefixbash
     
     
-    curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/addressing/prefixes/$PREFIX_ID/validate" --request POST --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+    curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/addressing/prefixes/$PREFIX_ID/validate" \
+    	--request POST \
+    	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
 
 Checks run asynchronously. Use the [Prefix Details endpoint](https://developers.cloudflare.com/api/resources/addressing/subresources/prefixes/methods/get/) to monitor the results. You do not need to submit repeated validation requests while checks are pending.
 
@@ -216,15 +241,27 @@ Each prefix requires a default service binding that covers the entire prefix. Cl
   2. If necessary, use the [List Prefixes endpoint](https://developers.cloudflare.com/api/resources/addressing/subresources/prefixes/methods/list/) to find the prefix `id`.
 
   3. Use the [Create Service Binding endpoint](https://developers.cloudflare.com/api/resources/addressing/subresources/prefixes/subresources/service_bindings/methods/create/) to bind the entire prefix to the default service.
-         
-         curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/addressing/prefixes/$PREFIX_ID/bindings" --request POST --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" --json '{"cidr":"203.0.113.0/24","service_id":"<DEFAULT_SERVICE_ID>"}'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+     * `IP Prefixes: Write`
+Create Service Bindingbash
+    
+    curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/addressing/prefixes/$PREFIX_ID/bindings" \
+    	--request POST \
+    	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+    	--json '{
+    		"cidr": "203.0.113.0/24",
+    		"service_id": "<DEFAULT_SERVICE_ID>"
+    	}'
 
 
 
 
 BGP prefix provisioning
 
-Cloudflare automatically creates a corresponding BGP prefix in a withdrawn state. Allow at least five hours for provisioning before you advertise the BGP prefix.
+Cloudflare automatically creates a corresponding BGP prefix in a withdrawn state. Provisioning takes about five hours. Wait until provisioning is complete before you advertise the BGP prefix.
 
 Magic Transit
 
@@ -245,9 +282,23 @@ Example
 Suppose `203.0.113.0/24` uses Spectrum by default, but addresses `203.0.113.16` through `203.0.113.23` must use CDN. These eight contiguous addresses form `203.0.113.16/29`, so you can create one CDN binding for that CIDR.
 
 Use the [Create Service Binding endpoint](https://developers.cloudflare.com/api/resources/addressing/subresources/prefixes/subresources/service_bindings/methods/create/) to create the more-specific binding.
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `IP Prefixes: Write`
+
+Create Service Bindingbash
     
     
-    curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/addressing/prefixes/$PREFIX_ID/bindings" --request POST --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" --json '{"cidr":"203.0.113.16/29","service_id":"<SERVICE_ID>"}'
+    curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/addressing/prefixes/$PREFIX_ID/bindings" \
+    	--request POST \
+    	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+    	--json '{
+    		"cidr": "203.0.113.16/29",
+    		"service_id": "<SERVICE_ID>"
+    	}'
 
 The initial provisioning state in the response is `provisioning`:
 
@@ -273,7 +324,7 @@ Creating or deleting a service binding takes four to six hours to propagate acro
 
 Note
 
-Magic Transit can only be the default binding for an entire prefix. For more information, refer to [Service binding scope](https://developers.cloudflare.com/byoip/service-bindings/#scope).
+A Magic Transit service binding must cover the entire prefix. You cannot bind only part of a prefix to Magic Transit. To send some IP addresses in a Magic Transit prefix to CDN or Spectrum, create more-specific bindings for those IP addresses. For more information, refer to [Service binding scope](https://developers.cloudflare.com/byoip/service-bindings/#scope).
 
 ## 3\. Advertise the BGP prefix
 
@@ -284,8 +335,23 @@ After the default binding and any more-specific bindings are active, advertise t
   1. Use the [List BGP Prefixes endpoint](https://developers.cloudflare.com/api/resources/addressing/subresources/prefixes/subresources/bgp_prefixes/methods/list/) to get the BGP prefix `id`.
 
   2. Use the [Update BGP Prefix endpoint](https://developers.cloudflare.com/api/resources/addressing/subresources/prefixes/subresources/bgp_prefixes/methods/edit/) to advertise the prefix.
-         
-         curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/addressing/prefixes/$PREFIX_ID/bgp/prefixes/$BGP_PREFIX_ID" --request PATCH --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" --json '{"on_demand":{"advertised":true}}'
+
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+     * `Magic Transit Write`
+     * `IP Prefixes: Write`
+     * `IP Prefixes: BGP On Demand Write`
+Update BGP Prefixbash
+    
+    curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/addressing/prefixes/$PREFIX_ID/bgp/prefixes/$BGP_PREFIX_ID" \
+    	--request PATCH \
+    	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+    	--json '{
+    		"on_demand": {
+    				"advertised": true
+    		}
+    	}'
 
 
 

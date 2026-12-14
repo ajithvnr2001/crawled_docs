@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/observability/logs/workers-logs/
 title: Workers Logs \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-11T17:50:13.696348+00:00
+fetched_at: 2026-12-14T17:01:13.914332+00:00
 ---
 
 # Workers Logs · Cloudflare Workers docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-11T17:50:13.696348+00:00
 
 # Workers Logs
 
-Last updated Dec 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewEnable Workers Logs Enabling with environmentsView logs from the dashboardStream logs using cf observability tailAlert on application events Notify on failures with Issues Alert on warning queries with MonitorsBest Practices Logging structured JSON objectsFeatures Invocation Logs Custom logs Head-based samplingLimitsData locationPricing Examples
 
@@ -338,13 +338,13 @@ To enable head-based sampling, set `head_sampling_rate` within the observability
 
 Description | Limit  
 ---|---  
-Maximum log retention period | 7 Days  
-Maximum logs per account per day1 | 5 Billion  
-Maximum log size2 | 256 KB  
+Maximum log retention period | 7 days  
+Maximum log size | [256 KB](https://developers.cloudflare.com/workers/platform/limits/#log-size)  
+Daily Observability ingestion per account | Free: 0.5 GB (500 MB); Workers Paid and Enterprise: 5 TB (5,000 GB)  
   
-1 There is a daily limit of 5 billion logs per account per day. After the limit is exceed, a 1% head-based sample will be applied for the remainder of the day.
+Workers Logs data counts toward the account-wide ingestion limit. For details on sampling and when the limit resets, refer to [Daily ingestion limit](https://developers.cloudflare.com/observability/pricing/#daily-ingestion-limit).
 
-2 A single log has a maximum size limit of [256 KB](https://developers.cloudflare.com/workers/platform/limits/#log-size). Logs exceeding that size will be truncated and the log's `$cloudflare.truncated` field will be set to true.
+Cloudflare truncates logs that exceed the maximum size and sets their `$cloudflare.truncated` field to `true`.
 
 ## Data location
 

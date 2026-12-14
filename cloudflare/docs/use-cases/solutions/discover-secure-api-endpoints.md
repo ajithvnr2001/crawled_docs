@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/use-cases/solutions/discover-secure-api-endpoints/
 title: Discover and secure your API endpoints (Free, Pro, and Business) \u00b7 Cloudflare use cases
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:16:12.442400+00:00
+fetched_at: 2026-12-14T17:01:18.916627+00:00
 ---
 
 # Discover and secure your API endpoints (Free, Pro, and Business) · Cloudflare use cases
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:16:12.442400+00:00
 
 # Discover and secure your API endpoints (Free, Pro, and Business)
 
-Last updated Aug 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/use-cases/solutions/discover-secure-api-endpoints/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewKnow what you are exposing Audit your API surface manuallyEnforce HTTPS for all API traffic Set your SSL/TLS encryption mode Turn on Always Use HTTPS Set minimum TLS version to 1.2 Disable Automatic HTTPS Rewrites for API-only domainsRestrict access to your API endpoints Block requests missing expected headers Restrict HTTP methods per endpoint Rate limit API endpointsProtect against automated API abuse Turn on Bot Fight Mode (Free) Create exception rules for legitimate bot clients (Pro, Business) Configure Super Bot Fight Mode (Pro, Business) Detect leaked credentials on login endpointsMonitor your API traffic Review Security Events for API paths Tune rate limiting thresholds Set up notifications for security event spikesRelated resources
 
@@ -316,7 +316,7 @@ To configure Super Bot Fight Mode:
 
      * For more details on verified bots, refer to [Verified Bots](https://developers.cloudflare.com/bots/concepts/bot/verified-bots/).
      * For more details on supported file types, refer to [Static resource protection](https://developers.cloudflare.com/bots/additional-configurations/static-resources/).
-     * For more details on invisible code injection, refer to [JavaScript detections](https://developers.cloudflare.com/bots/additional-configurations/javascript-detections/).
+     * For more details on invisible code injection, refer to [JavaScript detections](https://developers.cloudflare.com/cloudflare-challenges/challenge-types/javascript-detections/).
      * For more details on WordPress optimization, refer to [Super Bot Fight Mode for WordPress](https://developers.cloudflare.com/bots/troubleshooting/wordpress-loopback-issue/).
 
 
@@ -356,7 +356,7 @@ For the full expression including account takeover (ATO) detection IDs, refer to
 
 Sequence Analytics and sequence mitigation custom rules (Enterprise)
 
-API Shield tracks the order of API endpoint requests over time, grouping important user journeys (sequences) across your API. Sequences with high precedence scores indicate requests that are likely to occur together in order. Anomalous sequences may indicate automated abuse, such as a bot that calls `/auth`, then `/account`, then `/transfer` in rapid succession. For more information, refer to [Sequence Analytics](https://developers.cloudflare.com/api-shield/security/sequence-analytics/).
+API Shield tracks the order of API endpoint requests over time, grouping important user journeys (sequences) across your API. Sequences with high correlation scores indicate requests that are likely to occur together in order. Anomalous sequences may indicate automated abuse, such as a bot that calls `/auth`, then `/account`, then `/transfer` in rapid succession. For more information, refer to [Sequence Analytics](https://developers.cloudflare.com/api-shield/security/sequence-analytics/).
 
 Enterprise users with a Fraud Detection subscription can also create [sequence mitigation custom rules](https://developers.cloudflare.com/api-shield/security/sequence-mitigation/custom-rules/) to mitigate invalid sequences of API calls.
 

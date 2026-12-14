@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/observability/pricing/
 title: Pricing \u00b7 Cloudflare Observability docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-12T09:30:25.656372+00:00
+fetched_at: 2026-12-14T17:01:13.847999+00:00
 ---
 
 # Pricing · Cloudflare Observability docs
@@ -17,9 +17,9 @@ fetched_at: 2026-11-12T09:30:25.656372+00:00
 
 # Pricing
 
-Last updated Nov 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewIncluded productsPlans When you reach your allowanceHow usage is measured Ingestion StoragePricing exampleExisting customersLog Explorer (Legacy)
+OverviewIncluded productsPlans When you reach your allowance Daily ingestion limitHow usage is measured Ingestion StoragePricing exampleExisting customersLog Explorer (Legacy)
 
 Note
 
@@ -65,9 +65,17 @@ You will be able to view your current ingestion and storage usage, remaining all
 
 On Free, Cloudflare stops ingesting new data when you reach the daily limit. Ingestion resumes when the allowance resets at 00:00 UTC. Data you already sent stays queryable until its seven-day retention period ends.
 
-On Paid, Cloudflare keeps ingesting and storing data. Usage beyond your allowance is billed at the rates in the plans table.
+On Paid, Cloudflare bills usage beyond your allowance at the rates in the plans table. Ingestion is subject to the daily ingestion limit.
 
 The Paid ingestion and storage allowances are separate. Unused ingestion allowance does not cover storage, and unused storage allowance does not cover ingestion. Unused allowances do not carry over to the next billing cycle.
+
+### Daily ingestion limit
+
+Workers Paid and Enterprise accounts have a daily Observability ingestion limit of 5 TB (5,000 GB) per account. This limit is separate from your billing-cycle allowance.
+
+If your account exceeds the limit, Cloudflare applies account-level sampling for the rest of the UTC day. Events dropped by sampling do not count toward billable ingestion. The daily limit resets at 00:00 UTC, and Cloudflare raises the sampling rate in stages over the following hours.
+
+Use the [Observability Usage Limit API](https://developers.cloudflare.com/api/observability/usage-limit/methods/get/) to check your account's daily limit and current sampling rate.
 
 ## How usage is measured
 

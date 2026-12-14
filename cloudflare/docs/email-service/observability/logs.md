@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/observability/logs/
 title: Activity log \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-16T06:38:30.834733+00:00
+fetched_at: 2026-12-14T17:01:18.694360+00:00
 ---
 
 # Activity log · Cloudflare Email Service docs
@@ -20,7 +20,7 @@ fetched_at: 2026-10-16T06:38:30.834733+00:00
 
 Email sending and routing statuses, authentication details, and message fields
 
-Last updated Oct 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewEmail sending statusesEmail routing statusesEmail details Authentication status Delivery information Message preview
 
@@ -40,6 +40,7 @@ For outbound emails sent through Email Service:
   * **Delivered** : Email successfully delivered to recipient's mail server.
   * **Delivery failed** : Email bounced (hard or soft bounce). This corresponds to the `deliveryFailed` status in the [GraphQL Analytics API](https://developers.cloudflare.com/email-service/observability/metrics-analytics/).
   * **Rejected** : Email was not sent because the recipient is on your account's [suppression list](https://developers.cloudflare.com/email-service/concepts/suppressions/).
+  * **Spam rejected** : Email Sending accepted the message through the API, then rejected it during a spam check before delivery. Email Sending did not send the message to the recipient's mail server. This corresponds to the `spamRejection` status in the [GraphQL Analytics API](https://developers.cloudflare.com/email-service/observability/metrics-analytics/). No recipient-side SMTP response is recorded because Email Sending did not attempt delivery. For prevention guidance, refer to [Email deliverability](https://developers.cloudflare.com/email-service/concepts/deliverability/).
   * **Failed** : Email failed to send due to configuration or authentication issues.
 
 

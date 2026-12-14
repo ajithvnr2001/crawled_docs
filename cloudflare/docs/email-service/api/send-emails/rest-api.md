@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/api/send-emails/rest-api/
 title: REST API \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:52.015231+00:00
+fetched_at: 2026-12-14T17:01:18.863698+00:00
 ---
 
 # REST API · Cloudflare Email Service docs
@@ -22,7 +22,7 @@ API
 
 # REST API
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAuthenticationRequest exampleAttachmentsCustom headersResponseError responsesRelated resources
 
@@ -120,13 +120,15 @@ A successful response returns the message ID and the delivery status for each re
     	}
     }
 
-  * `message_id` \- Message ID of the sent email
+  * `message_id` \- Message ID assigned by Email Sending. Email Sending does not preserve a `Message-ID` from your message headers. Use this value to refer to the message.
   * `delivered` \- Email addresses to which the message was delivered immediately
   * `permanent_bounces` \- Email addresses that permanently bounced
   * `queued` \- Email addresses for which delivery was queued for later
   * `suppressed_recipients` \- Email addresses dropped because they are on the [suppression list](https://developers.cloudflare.com/email-service/concepts/suppressions/). This list is populated only when [**Drop suppressed recipients**](https://developers.cloudflare.com/email-service/configuration/domains/#drop-suppressed-recipients) is on. When the setting is off, a request with a suppressed recipient fails instead.
 
 
+
+An HTTP `200` response means Email Sending accepted the request. It does not guarantee delivery to the recipient. Email Sending can still reject an accepted message as spam without returning an error to the API caller. The [Activity log](https://developers.cloudflare.com/email-service/observability/logs/) records the final outcome as **Spam rejected**.
 
 Workers binding vs REST API responses
 

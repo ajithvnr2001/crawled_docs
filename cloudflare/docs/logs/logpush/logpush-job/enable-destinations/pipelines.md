@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/logs/logpush/logpush-job/enable-destinations/pipelines/
 title: Enable Basin Pipelines \u00b7 Cloudflare Logs docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:15.696420+00:00
+fetched_at: 2026-12-14T17:01:10.583715+00:00
 ---
 
 # Enable Basin Pipelines · Cloudflare Logs docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:12:15.696420+00:00
 
 # Enable Basin Pipelines
 
-Last updated Oct 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/logs/logpush/logpush-job/enable-destinations/pipelines/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewManage via the Cloudflare dashboard
 
@@ -30,14 +30,7 @@ OverviewManage via the Cloudflare dashboard
 
 Instead of sending raw logs directly to a storage bucket as JSON, Logpush can route them to a pipeline to filter, enrich, and transform your data into Parquet or Apache Iceberg tables managed by [Basin Catalog](https://developers.cloudflare.com/basin-catalog/). This allows the data to be much more compact and optimized for analytics such as querying with [Basin SQL](https://developers.cloudflare.com/basin-sql/).
 
-The Basin Pipelines destination supports the following Logpush datasets:
-
-Scope | Datasets  
----|---  
-Zone | `http_requests`, `firewall_events`, `dns_logs`  
-Account | `workers_trace_events`  
-  
-For a full list of fields available in each dataset, refer to [Datasets](https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/).
+The Basin Pipelines destination supports all Logpush datasets. For a full list of datasets and the fields available in each, refer to [Datasets](https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/).
 
 ## Manage via the Cloudflare dashboard
 

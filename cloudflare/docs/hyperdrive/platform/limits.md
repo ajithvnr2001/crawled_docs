@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/hyperdrive/platform/limits/
 title: Limits \u00b7 Cloudflare Hyperdrive docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-27T10:39:58.333597+00:00
+fetched_at: 2026-12-14T17:01:18.772676+00:00
 ---
 
 # Limits · Cloudflare Hyperdrive docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-27T10:39:58.333597+00:00
 
 # Limits
 
-Last updated Nov 27, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewConfiguration limitsConnection limits Connection errorsQuery limitsRequest a limit increase
 
@@ -52,7 +52,7 @@ When Hyperdrive cannot acquire a connection to your origin database, you may see
 
 Error message | Cause  
 ---|---  
-`Failed to acquire a connection from the pool.` | The connection pool is exhausted because connections are held open too long. Long-running queries or transactions are a common cause.  
+`Failed to acquire a connection from the pool.` | The connection pool is exhausted because connections are held open too long. Long-running queries or transactions are a common cause. Using Postgres.js with `prepare: false` can also cause this. Refer to [Troubleshoot and debug](https://developers.cloudflare.com/hyperdrive/observability/troubleshooting/#postgresjs-queries-hang-or-fail-intermittently).  
 `Server connection attempt failed: connection_refused` | Your origin database is rejecting connections. This can occur when a firewall blocks Hyperdrive, or when your database provider's connection limit is exceeded.  
   
 For a complete list of error codes, refer to [Troubleshoot and debug](https://developers.cloudflare.com/hyperdrive/observability/troubleshooting/).

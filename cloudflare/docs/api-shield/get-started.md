@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/api-shield/get-started/
 title: Get started with API Shield \u00b7 Cloudflare API Shield docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-10T14:39:26.628908+00:00
+fetched_at: 2026-12-14T17:01:19.002447+00:00
 ---
 
 # Get started with API Shield · Cloudflare API Shield docs
@@ -17,7 +17,7 @@ fetched_at: 2026-10-10T14:39:26.628908+00:00
 
 # Get started with API Shield
 
-Last updated Oct 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSession identifiers To set up session identifiersCreate a Schema ProfileEnable the Sensitive Data Detection ruleset and accompanying rulesManage operationsAdd rate limits to your most sensitive endpointsExport a learned schemaView and configure Sequence AnalyticsAdditional configuration Set up JSON Web Tokens (JWT) validation Set up GraphQL malicious query protection Mutual TLS (mTLS) authentication
 
@@ -117,7 +117,7 @@ The export uses OpenAPI `v3.0.0`. To use a fixed profile, upload that file throu
 
 [Sequence Analytics](https://developers.cloudflare.com/api-shield/security/sequence-analytics/) identifies common patterns of API requests — for example, a user checking their account balance before initiating a funds transfer.
 
-Sequences are ranked by precedence score, which measures how likely specific API requests are to occur together in a consistent order. High-scoring sequences contain API requests that are likely to be preceded by the other operations in the sequence.
+Sequences are ranked by correlation score, which measures how likely specific API requests are to occur together in a consistent order. High-scoring sequences contain API requests that are likely to be preceded by the other operations in the sequence.
 
 [Sequence mitigation](https://developers.cloudflare.com/api-shield/security/sequence-mitigation/) allows you to enforce request patterns for authenticated clients communicating with your API. Use Sequence Analytics to identify the sequences your API clients follow, then apply API Shield protections (rate limiting, Schema validation, JWT validation, and mTLS) to the endpoints in your high-scoring sequences. Verify the expected endpoint order with your development team.
 
