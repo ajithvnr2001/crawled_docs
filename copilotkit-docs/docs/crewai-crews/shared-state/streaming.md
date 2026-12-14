@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/crewai-crews/shared-state/streaming/
 title: State Streaming
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T13:01:55.870098+00:00
+fetched_at: 2026-12-14T18:56:50.276804+00:00
 ---
 
 # State Streaming

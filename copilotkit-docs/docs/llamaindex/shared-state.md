@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/llamaindex/shared-state/
 title: Shared State
 method: scrapling+scrapegraph
-fetched_at: 2026-12-06T11:41:52.752089+00:00
+fetched_at: 2026-12-14T18:56:42.706136+00:00
 ---
 
 # Shared State

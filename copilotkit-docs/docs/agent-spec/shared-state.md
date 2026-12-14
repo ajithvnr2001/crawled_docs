@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/agent-spec/shared-state/
 title: Shared State
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T13:02:25.628100+00:00
+fetched_at: 2026-12-14T18:57:06.902963+00:00
 ---
 
 # Shared State

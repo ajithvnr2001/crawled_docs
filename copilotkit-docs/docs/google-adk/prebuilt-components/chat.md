@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/google-adk/prebuilt-components/chat/
 title: CopilotChat
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T13:01:54.867062+00:00
+fetched_at: 2026-12-14T18:56:49.274248+00:00
 ---
 
 # CopilotChat

@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/langgraph-typescript/
 title: LangChain
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T13:02:31.045856+00:00
+fetched_at: 2026-12-14T18:57:08.311414+00:00
 ---
 
 # LangChain
@@ -13,7 +13,7 @@ fetched_at: 2026-12-07T13:02:31.045856+00:00
 
 # Bring your LangChain agentsinto any app
 
-CopilotKit is an open-source framework that connects your app to LangChain agents. Give your agents chat, generative UI, human-in-the-loop, AG-UI Streams, Automatic Learning and more.
+CopilotKit is an open-source framework that connects your app to LangChain agents. Give your agents chat, generative UI, human-in-the-loop, AG-UI Streams, and more.
 
 [Quickstart](https://docs.copilotkit.ai/langgraph-typescript/quickstart)
 

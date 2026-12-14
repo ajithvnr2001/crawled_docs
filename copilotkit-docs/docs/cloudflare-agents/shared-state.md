@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/cloudflare-agents/shared-state/
 title: Shared State
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T17:57:35.472172+00:00
+fetched_at: 2026-12-14T18:56:51.287669+00:00
 ---
 
 # Shared State

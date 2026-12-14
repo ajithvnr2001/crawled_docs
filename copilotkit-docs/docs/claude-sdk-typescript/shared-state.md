@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/claude-sdk-typescript/shared-state/
 title: Shared State
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T13:02:07.590857+00:00
+fetched_at: 2026-12-14T18:56:56.959121+00:00
 ---
 
 # Shared State

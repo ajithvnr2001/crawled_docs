@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/google-antigravity/prebuilt-components/popup/
 title: CopilotPopup
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T13:01:52.120312+00:00
+fetched_at: 2026-12-14T18:56:48.937529+00:00
 ---
 
 # CopilotPopup

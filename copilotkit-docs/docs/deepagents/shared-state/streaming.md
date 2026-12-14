@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/deepagents/shared-state/streaming/
 title: State Streaming
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T13:01:55.102126+00:00
+fetched_at: 2026-12-14T18:56:50.323092+00:00
 ---
 
 # State Streaming

@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/langgraph-python/quickstart/
 title: Quickstart
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T13:02:31.126073+00:00
+fetched_at: 2026-12-14T18:57:08.649594+00:00
 ---
 
 # Quickstart

@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/llamaindex/
 title: Introduction
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T13:02:29.747960+00:00
+fetched_at: 2026-12-14T18:57:08.069864+00:00
 ---
 
 # Introduction
@@ -13,7 +13,7 @@ fetched_at: 2026-12-07T13:02:29.747960+00:00
 
 # Bring your LlamaIndex agentsinto any app
 
-CopilotKit is an open-source framework that connects your app to LlamaIndex agents. Give your agents chat, generative UI, human-in-the-loop, AG-UI Streams, Automatic Learning and more.
+CopilotKit is an open-source framework that connects your app to LlamaIndex agents. Give your agents chat, generative UI, human-in-the-loop, AG-UI Streams, and more.
 
 [Quickstart](https://docs.copilotkit.ai/llamaindex/quickstart)
 

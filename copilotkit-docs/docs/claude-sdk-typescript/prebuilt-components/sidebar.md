@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/claude-sdk-typescript/prebuilt-components/sidebar/
 title: CopilotSidebar
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T13:02:16.107232+00:00
+fetched_at: 2026-12-14T18:57:05.161542+00:00
 ---
 
 # CopilotSidebar

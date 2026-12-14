@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/google-adk/prebuilt-components/sidebar/
 title: CopilotSidebar
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T13:01:54.933887+00:00
+fetched_at: 2026-12-14T18:56:48.853674+00:00
 ---
 
 # CopilotSidebar

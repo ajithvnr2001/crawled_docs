@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/crewai-crews/shared-state/agent-readonly/
 title: Agent Read-Only Context
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T13:01:55.780464+00:00
+fetched_at: 2026-12-14T18:56:50.183120+00:00
 ---
 
 # Agent Read-Only Context

@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/langgraph-python/agent-app-context/
 title: Agent App Context
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T13:02:31.775531+00:00
+fetched_at: 2026-12-14T18:57:08.788268+00:00
 ---
 
 # Agent App Context

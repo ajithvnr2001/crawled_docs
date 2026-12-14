@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/langgraph-python/deploy-agentcore/
 title: AWS AgentCore
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T13:02:31.452082+00:00
+fetched_at: 2026-12-14T18:57:08.859403+00:00
 ---
 
 # AWS AgentCore

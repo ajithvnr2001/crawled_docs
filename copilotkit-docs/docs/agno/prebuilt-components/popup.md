@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/agno/prebuilt-components/popup/
 title: CopilotPopup
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T13:02:26.074750+00:00
+fetched_at: 2026-12-14T18:57:06.593546+00:00
 ---
 
 # CopilotPopup

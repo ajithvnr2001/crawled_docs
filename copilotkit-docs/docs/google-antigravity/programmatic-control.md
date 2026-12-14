@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/google-antigravity/programmatic-control/
 title: Programmatic Control
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T13:01:51.888495+00:00
+fetched_at: 2026-12-14T18:56:47.256632+00:00
 ---
 
 # Programmatic Control

@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/langgraph-python/shared-state/
 title: Shared State
 method: scrapling+scrapegraph
-fetched_at: 2026-12-06T11:41:57.470685+00:00
+fetched_at: 2026-12-14T18:56:45.446427+00:00
 ---
 
 # Shared State

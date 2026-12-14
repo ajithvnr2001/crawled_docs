@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/claude-sdk-typescript/shared-state/streaming/
 title: State Streaming
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T13:02:07.408594+00:00
+fetched_at: 2026-12-14T18:56:57.137650+00:00
 ---
 
 # State Streaming

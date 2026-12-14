@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/mastra/background-tasks/
 title: Background Tasks
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T13:02:29.110384+00:00
+fetched_at: 2026-12-14T18:57:07.731244+00:00
 ---
 
 # Background Tasks
