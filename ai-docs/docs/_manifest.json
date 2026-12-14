@@ -19,8 +19,8 @@
     "crawl4ai (AsyncWebCrawler fallback)",
     "scrapegraph-ai (cleanup_html/convert_to_md)"
   ],
-  "generated_at": "2026-12-13T18:47:49.291630+00:00",
-  "last_verified": "2026-12-13",
+  "generated_at": "2026-12-14T20:22:06.952389+00:00",
+  "last_verified": "2026-12-14",
   "pages": 5645,
   "pruned_404": 152,
   "pruned_non_page": 3
