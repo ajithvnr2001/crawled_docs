@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/registry/api-reference/registry/unpublish-delete-a-specific-version-of-a-node/
 title: Unpublish (delete) a specific version of a node - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-13T22:41:51.435843+00:00
+fetched_at: 2026-12-15T03:20:03.127391+00:00
 ---
 
 # Unpublish (delete) a specific version of a node - ComfyUI

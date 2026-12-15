@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/whats-new/
 title: What's New in Comfy - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T20:38:37.100018+00:00
+fetched_at: 2026-12-15T03:20:01.029606+00:00
 ---
 
 # What's New in Comfy - ComfyUI
@@ -29,11 +29,20 @@ Dec 6, 2026 · ComfyUI
 
 ComfyUI
 
-Week of December 6, 2026 (in progress, through December 7)
+Week of December 6 to 12, 2026
+
+**Using ComfyUI**
+
+  * **Updated** : [LiteGraph settings](https://docs.comfy.org/interface/settings/lite-graph). New Combo Widget settings show or hide the folder path in model widgets, sort options regardless of case, and hide `.safetensors` and `.sft` extensions.
 
 **Partner Nodes**
 
   * **New** : [HappyWan](https://docs.comfy.org/tutorials/partner-nodes/wan/happywan). Generate up to 45 seconds of video with audio from text, images or up to 70 references, and edit or extend existing clips.
+  * **New** : [LTX Video Shot Edit](https://docs.comfy.org/tutorials/partner-nodes/lightricks/ltx-shot-edit). Paint a change onto one or two frames of a finished clip, and LTX carries it through the whole shot with the original size, frame rate and audio.
+
+**Custom nodes and tools**
+
+  * **Updated** : [Comfy CLI reference](https://docs.comfy.org/comfy-cli/reference). A new Commands section covers every top-level command, synced with comfy-cli 1.29.0.
 
 
 
@@ -41,13 +50,15 @@ Dec 6, 2026 · Router
 
 Comfy Router
 
-Week of December 6, 2026 (in progress, through December 7)
+Week of December 6 to 12, 2026
 
   * **Updated** : [Queue Comfy Router requests](https://docs.comfy.org/development/comfy-router/queue) and [Comfy Router errors](https://docs.comfy.org/development/comfy-router/errors). List the files `persist_outputs` saved with the Comfy Cloud assets API, and fix each refusal the option can return.
 
 **New models on Comfy Router**
 
   * **fal** : [FLUX 3 Max I2V](https://docs.comfy.org/development/comfy-router/models/fal/flux-3-max-i2v/code) and [FLUX 3 Max Keyframes](https://docs.comfy.org/development/comfy-router/models/fal/flux-3-max-keyframes/code)
+  * **Google** : [Gemini Nano Banana Pro 3](https://docs.comfy.org/development/comfy-router/models/google/gemini-nano-banana-pro-3/code)
+  * **Wan** : [Happywan](https://docs.comfy.org/development/comfy-router/models/wan/happywan/code) and [Happywan Prime](https://docs.comfy.org/development/comfy-router/models/wan/happywan-prime/code)
 
 
 

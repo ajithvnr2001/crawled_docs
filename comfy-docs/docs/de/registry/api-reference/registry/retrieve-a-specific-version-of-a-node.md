@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/registry/api-reference/registry/retrieve-a-specific-version-of-a-node/
 title: Retrieve a specific version of a node - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-13T22:41:54.468097+00:00
+fetched_at: 2026-12-15T03:20:06.000779+00:00
 ---
 
 # Retrieve a specific version of a node - ComfyUI

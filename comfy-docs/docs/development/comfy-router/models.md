@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/
 title: Comfy Router models - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-13T22:41:48.225947+00:00
+fetched_at: 2026-12-15T03:20:00.804971+00:00
 ---
 
 # Comfy Router models - ComfyUI
@@ -75,7 +75,7 @@ Every model below is served by the same route, `POST /v2/models/{provider}/{mode
 
 ## Find by output
 
-Video (104)
+Video (106)
 
   * [SwitchX](https://docs.comfy.org/development/comfy-router/models/beeble/switchx/code): `beeble/switchx`
   * [FLUX 3.1 Video](https://docs.comfy.org/development/comfy-router/models/black-forest-labs/flux-3-1-video/code): `bfl/flux-3.1-video`
@@ -108,6 +108,7 @@ Video (104)
   * [Kling 3.0 Turbo](https://docs.comfy.org/development/comfy-router/models/kling/kling-3-0-turbo/code): `kling/kling-3.0-turbo`
   * [Kling 4.0 Flash](https://docs.comfy.org/development/comfy-router/models/kling/kling-4-0-flash/code): `kling/kling-4.0-flash`
   * [Kling 4.0](https://docs.comfy.org/development/comfy-router/models/kling/kling-4-0/code): `kling/kling-4.0`
+  * [Kling 4.5 Preview](https://docs.comfy.org/development/comfy-router/models/kling/kling-4-5-preview/code): `kling/kling-4.5-preview`
   * [Kling V2.5 Turbo](https://docs.comfy.org/development/comfy-router/models/kling/kling-v2-5-turbo/code): `kling/kling-v2-5-turbo`
   * [Kling V2.6](https://docs.comfy.org/development/comfy-router/models/kling/kling-v2-6/code): `kling/kling-v2-6`
   * [Kling V3 Omni](https://docs.comfy.org/development/comfy-router/models/kling/kling-v3-omni/code): `kling/kling-v3-omni`
@@ -134,6 +135,7 @@ Video (104)
   * [V3.5](https://docs.comfy.org/development/comfy-router/models/pixverse/v3-5/code): `pixverse/v3.5`
   * [V6 Max](https://docs.comfy.org/development/comfy-router/models/pixverse/v6-max/code): `pixverse/v6-max`
   * [V6](https://docs.comfy.org/development/comfy-router/models/pixverse/v6/code): `pixverse/v6`
+  * [V7](https://docs.comfy.org/development/comfy-router/models/pixverse/v7/code): `pixverse/v7`
   * [P Video 2 Pro Avatar](https://docs.comfy.org/development/comfy-router/models/pruna/p-video-2-pro-avatar/code): `pruna/p-video-2-pro-avatar`
   * [P Video 2 Pro Reference](https://docs.comfy.org/development/comfy-router/models/pruna/p-video-2-pro-reference/code): `pruna/p-video-2-pro-reference`
   * [P Video 2](https://docs.comfy.org/development/comfy-router/models/pruna/p-video-2/code): `pruna/p-video-2`
@@ -458,7 +460,7 @@ Audio (70)
 
 
 
-Text (52)
+Text (53)
 
   * [Claude Fable 5.1](https://docs.comfy.org/development/comfy-router/models/anthropic/claude-fable-5-1/code): `anthropic/claude-fable-5-1`
   * [Claude Fable 5.2](https://docs.comfy.org/development/comfy-router/models/anthropic/claude-fable-5-2/code): `anthropic/claude-fable-5-2`
@@ -506,6 +508,7 @@ Text (52)
   * [GPT 6.1 Terra](https://docs.comfy.org/development/comfy-router/models/openai/gpt-6-1-terra/code): `openai/gpt-6.1-terra`
   * [GPT 6.2 Astra](https://docs.comfy.org/development/comfy-router/models/openai/gpt-6-2-astra/code): `openai/gpt-6.2-astra`
   * [GPT 6.2 Sol](https://docs.comfy.org/development/comfy-router/models/openai/gpt-6-2-sol/code): `openai/gpt-6.2-sol`
+  * [GPT 6.3 Astra](https://docs.comfy.org/development/comfy-router/models/openai/gpt-6-3-astra/code): `openai/gpt-6.3-astra`
   * [GPT 6 Astra](https://docs.comfy.org/development/comfy-router/models/openai/gpt-6-astra/code): `openai/gpt-6-astra`
   * [GPT 6 Luna](https://docs.comfy.org/development/comfy-router/models/openai/gpt-6-luna/code): `openai/gpt-6-luna`
   * [GPT 6 Sol](https://docs.comfy.org/development/comfy-router/models/openai/gpt-6-sol/code): `openai/gpt-6-sol`
@@ -736,6 +739,7 @@ Model| ID| Input| Output
 [Kling 3.0 Turbo](https://docs.comfy.org/development/comfy-router/models/kling/kling-3-0-turbo/code)| `kling/kling-3.0-turbo`| Text| Video  
 [Kling 4.0 Flash](https://docs.comfy.org/development/comfy-router/models/kling/kling-4-0-flash/code)| `kling/kling-4.0-flash`| Text, Image, Video| Video  
 [Kling 4.0](https://docs.comfy.org/development/comfy-router/models/kling/kling-4-0/code)| `kling/kling-4.0`| Text, Image, Video| Video  
+[Kling 4.5 Preview](https://docs.comfy.org/development/comfy-router/models/kling/kling-4-5-preview/code)| `kling/kling-4.5-preview`| Text, Image| Video  
 [Kling Image 4.0](https://docs.comfy.org/development/comfy-router/models/kling/kling-image-4-0/code)| `kling/kling-image-4.0`| Text, Image| Image  
 [Kling Image O1](https://docs.comfy.org/development/comfy-router/models/kling/kling-image-o1/code)| `kling/kling-image-o1`| Text, Image| Image  
 [Kling Long Image 4.0](https://docs.comfy.org/development/comfy-router/models/kling/kling-long-image-4-0/code)| `kling/kling-long-image-4.0`| Text, Image| Image  
@@ -833,6 +837,7 @@ Model| ID| Input| Output
 [GPT 6.1 Terra](https://docs.comfy.org/development/comfy-router/models/openai/gpt-6-1-terra/code)| `openai/gpt-6.1-terra`| Text, Image| Text  
 [GPT 6.2 Astra](https://docs.comfy.org/development/comfy-router/models/openai/gpt-6-2-astra/code)| `openai/gpt-6.2-astra`| Text, Image| Text  
 [GPT 6.2 Sol](https://docs.comfy.org/development/comfy-router/models/openai/gpt-6-2-sol/code)| `openai/gpt-6.2-sol`| Text, Image| Text  
+[GPT 6.3 Astra](https://docs.comfy.org/development/comfy-router/models/openai/gpt-6-3-astra/code)| `openai/gpt-6.3-astra`| Text, Image| Text  
 [GPT 6 Astra](https://docs.comfy.org/development/comfy-router/models/openai/gpt-6-astra/code)| `openai/gpt-6-astra`| Text, Image| Text  
 [GPT 6 Luna](https://docs.comfy.org/development/comfy-router/models/openai/gpt-6-luna/code)| `openai/gpt-6-luna`| Text, Image| Text  
 [GPT 6 Sol](https://docs.comfy.org/development/comfy-router/models/openai/gpt-6-sol/code)| `openai/gpt-6-sol`| Text, Image| Text  
@@ -869,6 +874,7 @@ Model| ID| Input| Output
 [V3.5](https://docs.comfy.org/development/comfy-router/models/pixverse/v3-5/code)| `pixverse/v3.5`| Text| Video  
 [V6 Max](https://docs.comfy.org/development/comfy-router/models/pixverse/v6-max/code)| `pixverse/v6-max`| Text| Video  
 [V6](https://docs.comfy.org/development/comfy-router/models/pixverse/v6/code)| `pixverse/v6`| Text| Video  
+[V7](https://docs.comfy.org/development/comfy-router/models/pixverse/v7/code)| `pixverse/v7`| Text| Video  
   
 ## Pruna
 

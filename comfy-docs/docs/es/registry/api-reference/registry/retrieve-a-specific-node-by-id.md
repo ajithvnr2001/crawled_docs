@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/registry/api-reference/registry/retrieve-a-specific-node-by-id/
 title: Retrieve a specific node by ID - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T23:50:15.086764+00:00
+fetched_at: 2026-12-15T03:20:10.116380+00:00
 ---
 
 # Retrieve a specific node by ID - ComfyUI

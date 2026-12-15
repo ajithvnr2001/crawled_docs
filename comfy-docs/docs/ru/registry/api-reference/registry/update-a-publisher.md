@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/registry/api-reference/registry/update-a-publisher/
 title: Update a publisher - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-13T22:41:52.973317+00:00
+fetched_at: 2026-12-15T03:20:04.358040+00:00
 ---
 
 # Update a publisher - ComfyUI

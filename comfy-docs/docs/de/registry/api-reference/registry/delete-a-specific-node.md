@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/registry/api-reference/registry/delete-a-specific-node/
 title: Delete a specific node - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-13T22:41:55.299333+00:00
+fetched_at: 2026-12-15T03:20:06.665728+00:00
 ---
 
 # Delete a specific node - ComfyUI

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/registry/api-reference/registry/retrieve-a-node-by-comfyui-node-name/
 title: Retrieve a node by ComfyUI node name - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-13T22:41:54.175112+00:00
+fetched_at: 2026-12-15T03:20:05.405493+00:00
 ---
 
 # Retrieve a node by ComfyUI node name - ComfyUI

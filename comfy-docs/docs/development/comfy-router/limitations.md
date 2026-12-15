@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/limitations/
 title: Comfy Router capabilities and limits - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T00:16:24.288846+00:00
+fetched_at: 2026-12-15T03:20:00.443129+00:00
 ---
 
 # Comfy Router capabilities and limits - ComfyUI
@@ -100,7 +100,7 @@ Router cannot yet reliably price a call to the models below before it runs, so e
   * **openai** : `openai/gpt-image-1.5`
   * **openrouter** : `openrouter/images`
   * **pika** : `pika/pika-nano-banana-2` (priced from usage the provider reports after the run), `pika/pika-nano-banana-pro` (priced from usage the provider reports after the run)
-  * **pixverse** : `pixverse/v3.5` (priced from usage the provider reports after the run), `pixverse/v6` (priced from usage the provider reports after the run), `pixverse/v6-max` (priced from usage the provider reports after the run)
+  * **pixverse** : `pixverse/v3.5` (priced from usage the provider reports after the run), `pixverse/v6` (priced from usage the provider reports after the run), `pixverse/v6-max` (priced from usage the provider reports after the run), `pixverse/v7` (priced from usage the provider reports after the run)
   * **pruna** : `pruna/p-video-2-pro-avatar` (priced from the length or size of your input media as measured during the run), `pruna/p-video-upscale` (priced from the length or size of your input media as measured during the run)
   * **quiver** : `quiver/arrow-2` (priced from usage the provider reports after the run), `quiver/arrow-2-telos` (priced from usage the provider reports after the run)
   * **runware** : `runware/runware-gpt-image-2` (priced from usage the provider reports after the run), `runware/runware-gpt-image-2.5-flare` (priced from usage the provider reports after the run), `runware/runware-gpt-image-2.5-sunburst` (priced from usage the provider reports after the run), `runware/runware-nano-banana-2` (priced from usage the provider reports after the run), `runware/runware-nano-banana-pro` (priced from usage the provider reports after the run), `runware/runware-seedance-2.0` (priced from usage the provider reports after the run), `runware/runware-seedance-2.5` (priced from usage the provider reports after the run)
