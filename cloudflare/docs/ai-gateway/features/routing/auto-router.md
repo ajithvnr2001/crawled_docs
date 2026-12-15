@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/features/routing/auto-router/
 title: Auto Router \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T16:35:01.024186+00:00
+fetched_at: 2026-12-15T21:23:53.274225+00:00
 ---
 
 # Auto Router · Cloudflare AI Gateway docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-10T16:35:01.024186+00:00
 
 # Auto Router
 
-Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow it worksGet startedSession affinityHeaders Routing reasonsModels Default models Choose your own modelsUse with OpenCode Install the AI Gateway plugin
 
@@ -218,7 +218,41 @@ Model | Provider
   
 ## Use with OpenCode
 
-[OpenCode ↗︎](https://opencode.ai/) can use Auto Router as a custom model. Set the `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_GATEWAY_ID`, and `CLOUDFLARE_API_TOKEN` environment variables, then add this `opencode.json` file to your project root:
+[OpenCode ↗︎](https://opencode.ai/) can use Auto Router as a custom model. Set `CLOUDFLARE_ACCOUNT_ID` to your Cloudflare account ID, `CLOUDFLARE_GATEWAY_ID` to your gateway slug, and `CLOUDFLARE_API_TOKEN` to an [AI Gateway token with Run permission](https://developers.cloudflare.com/ai-gateway/configuration/authentication/).
+
+Run `opencode --version` to check your installed version. Add the matching configuration to `opencode.json` in your project root. If you already have an OpenCode configuration file, merge the example into it instead of replacing it.
+
+opencode.jsonjson
+    
+    
+    {
+    	"$schema": "https://opencode.ai/config.json",
+    	"providers": {
+    		"cloudflare-auto-gateway": {
+    			"name": "Cloudflare AI Gateway",
+    			"package": "@opencode/ai/providers/openai-compatible",
+    			"settings": {
+    				"baseURL": "https://gateway.ai.cloudflare.com/v1/{env:CLOUDFLARE_ACCOUNT_ID}/{env:CLOUDFLARE_GATEWAY_ID}/compat"
+    			},
+    			"headers": {
+    				"cf-aig-authorization": "Bearer {env:CLOUDFLARE_API_TOKEN}"
+    			},
+    			"models": {
+    				"cloudflare/auto": {
+    					"name": "Cloudflare Auto",
+    					"capabilities": {
+    						"input": ["text", "image"],
+    						"output": ["text"]
+    					},
+    					"limit": {
+    						"context": 1000000,
+    						"output": 32000
+    					}
+    				}
+    			}
+    		}
+    	}
+    }
 
 opencode.jsonjson
     
@@ -257,7 +291,7 @@ opencode.jsonjson
     	}
     }
 
-Start OpenCode with `opencode` and select **Cloudflare Auto**. For more OpenCode configuration options, refer to [OpenCode](https://developers.cloudflare.com/ai-gateway/integrations/coding-agents/opencode/).
+Start OpenCode with `opencode`, then open `/models` and select **Cloudflare Auto**. For more OpenCode configuration options, refer to [OpenCode](https://developers.cloudflare.com/ai-gateway/integrations/coding-agents/opencode/).
 
 ### Install the AI Gateway plugin
 

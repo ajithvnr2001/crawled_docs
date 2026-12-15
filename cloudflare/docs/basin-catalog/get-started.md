@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/basin-catalog/get-started/
 title: Getting started \u00b7 Cloudflare Basin Catalog docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:24.336196+00:00
+fetched_at: 2026-12-15T21:23:53.627466+00:00
 ---
 
 # Getting started · Cloudflare Basin Catalog docs
@@ -17,7 +17,7 @@ fetched_at: 2026-10-08T07:05:24.336196+00:00
 
 # Getting started
 
-Last updated Oct 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/basin-catalog/get-started/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Create an R2 bucket and enable the data catalog2\. Create an API token3\. Install uv4\. Install marimo and set up your project with uv5\. Create a Python notebook to interact with the data warehouseLearn more
 
@@ -39,7 +39,9 @@ This guide will instruct you through:
 
 Node.js version manager
 
-Use a Node version manager like [Volta ↗︎](https://volta.sh/) or [nvm ↗︎](https://github.com/nvm-sh/nvm) to avoid permission issues and change Node.js versions. [Wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/), discussed later in this guide, requires a Node version of `16.17.0` or later.
+Use [Vite+ (`vp env`) ↗︎](https://viteplus.dev/guide/env) to install and manage Node.js versions.
+
+For supported Node.js versions, refer to the [Wrangler system requirements](https://developers.cloudflare.com/workers/wrangler/install-and-update/#install-wrangler).
 
 ## 1\. Create an R2 bucket and enable the data catalog
 
@@ -83,7 +85,7 @@ When you run this command, take note of the **Warehouse** and **Catalog URI**. Y
 [ Go to **Basin Catalog** ↗ ](https://dash.cloudflare.com/?to=/:account/data-catalog/overview)
   2. Select **Create catalog**.
 
-  3. Enter the bucket name `r2-data-catalog-tutorial`. The wizard creates the bucket automatically if it does not already exist. Optionally choose a location hint.
+  3. In **Catalog name** , enter `r2-data-catalog-tutorial`. If the bucket does not exist, the dashboard creates it during setup. For placement options, refer to [Data location](https://developers.cloudflare.com/basin-catalog/platform/data-location/).
 
   4. Review the configuration and select **Create catalog**.
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/billing/manage/optimize-costs/
 title: Optimize costs \u00b7 Cloudflare Billing docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-14T08:45:56.983146+00:00
+fetched_at: 2026-12-15T21:23:52.189677+00:00
 ---
 
 # Optimize costs · Cloudflare Billing docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-14T08:45:56.983146+00:00
 
 # Optimize costs
 
-Last updated Nov 13, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewGeneral strategiesPer-product optimization Cache and CDN Workers & Durable Objects R2 Stream and Images Load BalancingMonitor and alertRelated resources
 
@@ -37,13 +37,13 @@ Understand [how charges accrue](https://developers.cloudflare.com/billing/unders
 
 ### Cache and CDN
 
-Cached responses are the cheapest path through Cloudflare. Every cache hit avoids origin fetch costs, Argo routing charges, and Workers execution.
+Cached responses are the cheapest path through Cloudflare. Every cache hit avoids origin fetch costs and Workers execution.
 
 Strategy | What it reduces  
 ---|---  
-Increase cache hit ratio with longer TTLs and appropriate `Cache-Control` headers | Argo data transfer, Workers invocations, origin load  
+Increase cache hit ratio with longer TTLs and appropriate `Cache-Control` headers | Workers invocations, origin load  
 Use [Cache Reserve](https://developers.cloudflare.com/cache/advanced-configuration/cache-reserve/) for long-tail content that is accessed infrequently | Origin fetches — keeps content cached even when it would normally be evicted  
-Use [tiered caching](https://developers.cloudflare.com/cache/how-to/tiered-cache/) to reduce origin pulls | Origin bandwidth and Argo transfer between Cloudflare data centers  
+Use [tiered caching](https://developers.cloudflare.com/cache/how-to/tiered-cache/) to reduce origin pulls | Origin bandwidth  
 Configure [cache rules](https://developers.cloudflare.com/cache/how-to/cache-rules/) to cache more static content by default | Overall cache hit ratio  
   
 ### Workers & Durable Objects

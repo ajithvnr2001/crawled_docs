@@ -1,8 +1,8 @@
 ---
 url: https://developers.cloudflare.com/basin-catalog/platform/
 title: Platform \u00b7 Cloudflare Basin Catalog docs
-method: crawl4ai+scrapegraph (scrapling: scrapling thin content (733 chars), fallback to crawl4ai)
-fetched_at: 2026-12-04T02:58:59.241172+00:00
+method: crawl4ai+scrapegraph (scrapling: scrapling thin content (734 chars), fallback to crawl4ai)
+fetched_at: 2026-12-15T21:23:54.374172+00:00
 ---
 
 # Platform · Cloudflare Basin Catalog docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-04T02:58:59.241172+00:00
 
 # Platform
 
-Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Was this helpful?
 

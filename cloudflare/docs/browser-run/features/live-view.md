@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/browser-run/features/live-view/
 title: Live View \u00b7 Cloudflare Browser Run docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-15T14:53:10.736945+00:00
+fetched_at: 2026-12-15T21:23:49.550476+00:00
 ---
 
 # Live View · Cloudflare Browser Run docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-15T14:53:10.736945+00:00
 
 # Live View
 
-Last updated Oct 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAccess Live View Cloudflare dashboard Generated URL (any browser) Native Chrome DevTools (Chrome only)View a new sessionView an existing sessionGenerate a Live View URL Set parameters REST API CDP
 
@@ -163,7 +163,7 @@ A read-only Live View guardrail applies only to the generated connection. Other 
 
 ### REST API
 
-Use the [Live View endpoint](https://developers.cloudflare.com/api/resources/browser_rendering/subresources/devtools/subresources/browser/subresources/live_view/methods/create/) to generate a URL:
+Use the [Live View endpoint](https://developers.cloudflare.com/api/browser-run/devtools/browser/live-view/methods/create/) to generate a URL:
     
     
     curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-run/devtools/browser/$SESSION_ID/live_view" \
@@ -227,7 +227,7 @@ CDP is Chrome's remote debugging protocol. `Cloudflare.getLiveView` is a Cloudfl
 
 To use Live View for a human operator handoff, refer to the [Human in the Loop workflow](https://developers.cloudflare.com/browser-run/features/human-in-the-loop/#cloudflaregetliveview).
 
-[PreviousKitesurf](https://developers.cloudflare.com/browser-run/kitesurf/)[NextHuman in the Loop](https://developers.cloudflare.com/browser-run/features/human-in-the-loop/)
+[PreviousCustom scripts](https://developers.cloudflare.com/browser-run/script/)[NextHuman in the Loop](https://developers.cloudflare.com/browser-run/features/human-in-the-loop/)
 
 Was this helpful?
 

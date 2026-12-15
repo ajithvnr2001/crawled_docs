@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agent-readiness/
 title: Agent Readiness \u00b7 Cloudflare Agent Readiness docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:10.976579+00:00
+fetched_at: 2026-12-15T21:23:47.104918+00:00
 ---
 
 # Agent Readiness · Cloudflare Agent Readiness docs
@@ -16,17 +16,23 @@ fetched_at: 2026-12-09T14:29:10.976579+00:00
 
 # Agent Readiness
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewFeaturesRelated resources
 
-Use Agent Readiness to configure how Cloudflare shares site and page insights with participating search and AI services.
+Use Agent Readiness to ensure AI agents can reach and interact with your site. Diagnostics finds the issues that stop agents from discovering, reading, and using your site, and shows you how to fix them.
 
-Insights provide metadata about your site. Sharing them does not deliver page content or override your content-access controls.
+You can also configure how Cloudflare shares site and page insights with participating search and AI services. Insights provide metadata about your site.
 
 [Get started](https://developers.cloudflare.com/agent-readiness/get-started/)
 
 ## Features
+
+[Diagnostics](https://developers.cloudflare.com/agent-readiness/features/diagnostics/)
+
+Optimize your site for AI agents. Find the issues that stop agents from discovering, reading, and using your site, and learn how to fix them.
+
+Use Diagnostics
 
 [Share site and page insights](https://developers.cloudflare.com/agent-readiness/features/page-insights/)
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/data-localization/compatibility/
 title: Cloudflare product compatibility \u00b7 Cloudflare Data Localization Suite docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T00:04:57.370972+00:00
+fetched_at: 2026-12-15T21:23:47.074775+00:00
 ---
 
 # Cloudflare product compatibility · Cloudflare Data Localization Suite docs
@@ -17,7 +17,7 @@ fetched_at: 2026-12-03T00:04:57.370972+00:00
 
 # Product compatibility
 
-Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewApplication PerformanceApplication SecurityDeveloper PlatformNetwork ServicesPlatformZero Trust
 
@@ -96,6 +96,7 @@ Smart Placement | ⚫️ | ✘ | ✘
 Stream | ⚫️ | ✘ | 🚧 4  
 Vectorize | ⚫️ | ✘ | ✘  
 Workers (deployed on a Zone) | ✅ | ✅ | 🚧 27  
+Workers for Platforms (deployed on a Zone) | ✅ | ✅ | 🚧 27  
 Workers AI | ⚫️ | ✘ | ✅  
 Workers KV | ⚫️ | ✘ | ✅ 28  
 Workers.dev | ✘ | ✘ | ✘  
@@ -195,7 +196,7 @@ With CMB set to EU, the Zone Dashboard **Caching** > **Tiered Cache** > **Smart 
 
   26. R2 Dashboard [Metrics and Analytics](https://developers.cloudflare.com/r2/platform/metrics-analytics/) are populated. [Jurisdictional Restrictions](https://developers.cloudflare.com/r2/reference/data-location/#jurisdictional-restrictions) guarantee objects in a bucket are stored within a specific jurisdiction. ↩
 
-  27. Logs / Analytics not available outside US region when using Customer Metadata Boundary. Use Logpush instead. ↩
+  27. Logs / Analytics not available outside US region when using Customer Metadata Boundary. Use Logpush instead. ↩ ↩2
 
   28. Jurisdictional Restrictions (storage) for Workers KV pairs is not supported today. ↩
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/
 title: MCP server portals \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-06T09:03:47.208901+00:00
+fetched_at: 2026-12-15T21:23:51.781888+00:00
 ---
 
 # MCP server portals · Cloudflare One docs
@@ -22,9 +22,9 @@ fetched_at: 2026-11-06T09:03:47.208901+00:00
 
 # MCP server portals
 
-Last updated Nov 5, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewKey featuresHow it works Transport Client identity header Built-in portal tools Session lifecycle NamingPrerequisitesAdd an MCP server Connect a private MCP server Configure manual OAuth credentials MCP Apps Server status Reauthenticate the MCP server Synchronize the MCP server Upstream OAuth callback URLsCreate a portal Customize login settingsManage tools and prompts Turn off individual tools or prompts Use an allowlist pattern Rename tools and prompts with aliases Tool and prompt namespacing Portal-native toolsManage portals via API List portals Create a portal List MCP servers Create an MCP server View tool-call analytics Force sync an MCP server Delete a portalConfigure via TerraformCode Mode Code Mode policies Upstream servers with Code Mode turned on Configure a Code Mode policy Connect with Code ModeRoute portal traffic through Gateway How Gateway routing works TLS decryption Supported transports Enable Gateway routing Example Gateway policy What happens when a request is blocked LimitationsConnect to a portal Connect Claude Desktop Test in Workers AI Playground Portal homepage Sign out of a portal Connect with a service token Device authenticationOptimize context Minimize tools Search and executeManage portal sessions Return to the server selection page Enable or disable a server inline Reauthenticate a server Authorize new serversView portal logs Log fields Export logs with LogpushKnown limitationsPolicy limitationsTroubleshooting Portal creation fails because of a zone hold After authenticating to the portal, my user receives the error No allowed servers available, check your Zero Trust Policies. The portal URL does not prompt for authentication when it is added to an MCP client. The portal returns a 522 error. An MCP server is stuck in Waiting status. An MCP server shows Stale status. Tool calls fail with an unauthorized error. OAuth authentication fails with a redirect URI error when connecting to an upstream MCP server. Tool calls fail when Gateway routing is turned on. Users cannot connect from an MCP client The portal homepage shows the wrong name or domain.
+OverviewKey featuresHow it works Transport Client identity header Built-in portal tools Session lifecycle NamingPrerequisitesAdd an MCP server Connect a private MCP server Configure manual OAuth credentials MCP Apps Server status Reauthenticate the MCP server Synchronize the MCP server Upstream OAuth callback URLsCreate a portal Customize login settingsManage tools and prompts Turn off individual tools or prompts Use an allowlist pattern Rename tools and prompts with aliases Tool and prompt namespacing Portal-native toolsManage portals via API List portals Create a portal List MCP servers Create an MCP server View tool-call analytics Force sync an MCP server Delete a portalConfigure via TerraformCode Mode Code Mode policies Upstream servers with Code Mode turned on Configure a Code Mode policy Connect with Code ModeRoute portal traffic through Gateway How Gateway routing works TLS decryption Supported transports Enable Gateway routing Example Gateway policy What happens when a request is blocked LimitationsConnect to a portal Connect Claude Desktop Test in Workers AI Playground Portal homepage Sign out of a portal Connect with a service token Device authenticationSkills over MCPOptimize context Minimize tools Search and executeManage portal sessions Return to the server selection page Enable or disable a server inline Reauthenticate a server Authorize new serversView portal logs Log fields Export logs with LogpushKnown limitationsPolicy limitationsTroubleshooting Portal creation fails because of a zone hold After authenticating to the portal, my user receives the error No allowed servers available, check your Zero Trust Policies. The portal URL does not prompt for authentication when it is added to an MCP client. The portal returns a 522 error. An MCP server is stuck in Waiting status. An MCP server shows Stale status. Tool calls fail with an unauthorized error. OAuth authentication fails with a redirect URI error when connecting to an upstream MCP server. Tool calls fail when Gateway routing is turned on. Users cannot connect from an MCP client The portal homepage shows the wrong name or domain.
 
 An MCP server portal centralizes multiple [Model Context Protocol (MCP) servers ↗︎](https://www.cloudflare.com/learning/ai/what-is-model-context-protocol-mcp/) onto a single HTTP endpoint.
 
@@ -38,6 +38,7 @@ MCP server portals provide the following capabilities:
 
   * **Streamlined access to multiple MCP servers** : MCP server portals support both unauthenticated MCP servers and MCP servers secured using OAuth (for example, via [Access for SaaS](https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/secure-mcp-servers/) or a [third-party OAuth provider](https://developers.cloudflare.com/agents/model-context-protocol/protocol/authorization/)). Users log in to the portal URL through Cloudflare Access and are prompted to authenticate separately to each server that requires OAuth.
   * **MCP protocol compatibility** : The portal supports stateless MCP `2026-07-28` and earlier 2025 Streamable HTTP clients and servers. The portal selects the supported protocol for each connection without requiring protocol settings.
+  * **Skills over MCP** : Clients can discover and read skills from upstream servers through the portal.
   * **Customized tools per portal** : Admins can tailor an MCP portal to a particular use case by choosing the specific tools and prompt templates that they want to make available to users through the portal. This allows users to access a curated set of tools and prompts — the less external context exposed to the AI model, the better the AI responses tend to be.
   * **Tool and prompt aliases** : Admins can rename tools and prompts and edit their descriptions at the portal or server level without modifying the upstream MCP server. Aliases help end users find the right tool and help AI agents select the correct one.
   * **Context optimization** : Portals support query parameter options that reduce context window usage by minimizing or hiding tool definitions. Refer to Optimize context for details.
@@ -1219,6 +1220,22 @@ Service tokens do not support per-user OAuth with upstream MCP servers. The port
 ### Device authentication
 
 MCP server portals require a browser-based authentication flow. [Device authentication](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/) (picking up identity from the Cloudflare One Client without a browser redirect) is not currently supported for MCP portals. Users must complete the Access login flow in a browser when first connecting.
+
+## Skills over MCP
+
+MCP server portals support the [MCP Skills extension ↗︎](https://skills.extensions.modelcontextprotocol.io/specification/beta/skills) (`io.modelcontextprotocol/skills`, SEP-2640). A skill provides workflow instructions in a `SKILL.md` file and can include supporting files. A caller can discover and read skills only from enabled upstream servers they are authorized to use. Access policies apply to servers, not individual skills.
+
+To use skills, connect to the portal with an [MCP client that supports the Skills extension ↗︎](https://modelcontextprotocol.io/extensions/client-matrix). No separate portal setting is required. The portal advertises the extension in `server/discover` on MCP `2026-07-28` and in `initialize` on MCP `2025-11-25`.
+
+Method | Portal behavior  
+---|---  
+`skills/list` | Lists available skills. Follow `nextCursor` when present to retrieve more results.  
+`skills/get` | Returns the entry for a skill by its portal URI, including its frontmatter and file manifest when the upstream provides one.  
+`resources/read` | Reads `SKILL.md` or a supporting file using its portal URI.  
+  
+The portal adds the upstream server ID to each skill and file URI. For example, if the server ID is `engineering`, `skill://code-review/SKILL.md` becomes `skill://engineering/code-review/SKILL.md`. Use the URIs returned by the portal. When authoring skills, use relative paths such as `references/checklist.md` to link to supporting files. The portal does not rewrite absolute `skill://` links inside skill files.
+
+The portal does not support the optional `resources/directory/read` method. Code Mode and context optimization do not turn off skill discovery, but they can change how the tools referenced by a skill are exposed to the client.
 
 ## Optimize context
 

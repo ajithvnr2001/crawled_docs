@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/billing/understand/usage-based-billing/
 title: Usage-based billing \u00b7 Cloudflare Billing docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-14T08:45:56.812303+00:00
+fetched_at: 2026-12-15T21:23:51.821179+00:00
 ---
 
 # Usage-based billing · Cloudflare Billing docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-14T08:45:56.812303+00:00
 
 # Usage-based billing
 
-Last updated Nov 13, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewProducts with usage-based billingOptimize usage-based costsMonitor your usageSet spending limitsUsage-based billing notifications Set up usage notificationsRelated resources
 
@@ -59,7 +59,7 @@ Reducing usage-based charges starts with understanding where your consumption co
 
 Strategy | What it reduces  
 ---|---  
-Increase cache hit ratio with longer TTLs and appropriate `Cache-Control` headers | Argo data transfer, Workers invocations, origin load  
+Increase cache hit ratio with longer TTLs and appropriate `Cache-Control` headers | Workers invocations, origin load  
 Use [Cache Reserve](https://developers.cloudflare.com/cache/advanced-configuration/cache-reserve/) for long-tail content | Origin fetches for infrequently accessed assets  
 Set up [R2 lifecycle rules](https://developers.cloudflare.com/r2/buckets/object-lifecycles/) to transition cold data to Infrequent Access | R2 storage costs  
 Use [Workers Smart Placement](https://developers.cloudflare.com/workers/configuration/placement/) for data-heavy Workers | Workers CPU time  

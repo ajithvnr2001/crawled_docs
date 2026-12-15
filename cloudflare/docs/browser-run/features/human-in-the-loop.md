@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/browser-run/features/human-in-the-loop/
 title: Human in the Loop \u00b7 Cloudflare Browser Run docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:35.770410+00:00
+fetched_at: 2026-12-15T21:23:49.346339+00:00
 ---
 
 # Human in the Loop · Cloudflare Browser Run docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:05:35.770410+00:00
 
 # Human in the Loop
 
-Last updated Jul 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/browser-run/features/human-in-the-loop/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewUse casesHow it works Structured handoff (recommended) Manual detectionCloudflare CDP commands Cloudflare.handoff Cloudflare.handoffComplete event Cloudflare.getHandoffState Cloudflare.getLiveViewExample: structured handoffExample: manual detectionBest practices Provide clear instructions Set appropriate timeouts Monitor handoff state
 
@@ -70,7 +70,7 @@ Refer to Example: manual detection for a complete code sample.
 
 Browser Run extends the standard [Chrome DevTools Protocol (CDP) ↗︎](https://chromedevtools.github.io/devtools-protocol/) with Cloudflare-specific commands under the `Cloudflare.*` namespace. These commands are only available when connected to a Browser Run session and provide capabilities that do not exist in the standard CDP specification, such as requesting human intervention, generating [Live View](https://developers.cloudflare.com/browser-run/features/live-view/) URLs, and tracking handoff state.
 
-You send these commands through a CDP session the same way you would send any standard CDP command. For full parameter and return type details, refer to the [protocol reference](https://developers.cloudflare.com/api/resources/browser_rendering/subresources/devtools/subresources/browser/methods/protocol/).
+You send these commands through a CDP session the same way you would send any standard CDP command. For full parameter and return type details, refer to the [protocol reference](https://developers.cloudflare.com/api/browser-run/devtools/browser/methods/protocol/).
 
 TypeScript types
 

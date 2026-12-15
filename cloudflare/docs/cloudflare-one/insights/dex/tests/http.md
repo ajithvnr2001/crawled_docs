@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/insights/dex/tests/http/
 title: HTTP test \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:31.531371+00:00
+fetched_at: 2026-12-15T21:23:51.541521+00:00
 ---
 
 # HTTP test · Cloudflare One docs
@@ -22,9 +22,9 @@ fetched_at: 2026-12-05T10:23:31.531371+00:00
 
 # HTTP test
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewCreate a testTest resultsExport DEX application test logsRelated resources
+OverviewCreate a testTest resultsUser-Agent headerExport DEX application test logsRelated resources
 
 Feature availability
 
@@ -100,9 +100,25 @@ HTTP status codes | [Status code ↗︎](https://developer.mozilla.org/en-US/doc
   
 Use these metrics together to identify where in the connection a problem occurs. For example, a high DNS response time with a normal server response time points to a DNS resolution issue rather than a problem with the target server.
 
+## User-Agent header
+
+Starting with [Cloudflare One Client version 2026.9.3927.0](https://developers.cloudflare.com/cloudflare-one/changelog/cloudflare-one-client/), DEX HTTP tests send a default `User-Agent` header. Its value depends on the operating system:
+
+System | `User-Agent` value  
+---|---  
+Windows | `cloudflare-dex/w-<CLIENT_VERSION>`  
+macOS | `cloudflare-dex/m-<CLIENT_VERSION>`  
+Linux | `cloudflare-dex/l-<CLIENT_VERSION>`  
+  
+`<CLIENT_VERSION>` is the version of the Cloudflare One Client on the device. To find DEX test requests in your application logs across client updates, match the `cloudflare-dex/` prefix instead of the full value.
+
+Caution
+
+Any HTTP client can send this `User-Agent`. Do not use it alone to grant access or skip security checks.
+
 ## Export DEX application test logs
 
-You can use [Logpush](https://developers.cloudflare.com/cloudflare-one/insights/logs/logpush/) to export [DEX application test](https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/account/dex_application_tests/) data to [R2](https://developers.cloudflare.com/r2/) (Cloudflare's object storage), a third-party cloud storage bucket, or a Security Information and Event Management (SIEM) tool. This is useful if you need to retain test data beyond the [7-day log retention period](https://developers.cloudflare.com/cloudflare-one/insights/logs/#log-retention) or correlate DEX data with other log sources.
+You can use [Logpush](https://developers.cloudflare.com/cloudflare-one/insights/logs/logpush/) to export [DEX application test](https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/account/dex_application_tests/) data to [a lakehouse on R2 via Basin Pipelines](https://developers.cloudflare.com/logs/logpush/logpush-job/enable-destinations/pipelines/), a third-party cloud storage bucket, or a Security Information and Event Management (SIEM) tool. This is useful if you need to retain test data beyond the [7-day log retention period](https://developers.cloudflare.com/cloudflare-one/insights/logs/#log-retention) or correlate DEX data with other log sources.
 
 ## Related resources
 

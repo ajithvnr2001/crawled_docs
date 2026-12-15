@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/basin-sql/sql-reference/
 title: SQL reference \u00b7 Basin SQL docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-23T16:40:06.788485+00:00
+fetched_at: 2026-12-15T21:23:44.788839+00:00
 ---
 
 # SQL reference · Basin SQL docs
@@ -17,9 +17,9 @@ fetched_at: 2026-10-23T16:40:06.788485+00:00
 
 # SQL reference
 
-Last updated Oct 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/basin-sql/sql-reference/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewQuery syntaxSchema discovery commands SHOW DATABASES SHOW NAMESPACES SHOW TABLES DESCRIBESELECT clause Syntax Column specification Examples DISTINCTCommon table expressions (CTEs) Syntax Chained CTEs CTE joined with another table Two CTEs joined togetherFROM clause SyntaxJOIN clause Supported join types Syntax Multi-way joins Self-joins Join conditions Best practices for joinsSubqueries Subqueries in FROM (derived tables) IN / NOT IN subqueries EXISTS / NOT EXISTS subqueries Scalar subqueriesWHERE clause Syntax Conditions ExamplesGROUP BY clause Syntax Examples GROUPING SETS, ROLLUP, and CUBEHAVING clause Syntax ExamplesORDER BY clause Syntax ExamplesLIMIT clause Syntax ExamplesOFFSET clause Syntax ExampleWindow functions Syntax Supported functions Examples QUALIFYSet operations Syntax Supported operations Examples RequirementsEXPLAIN EXPLAIN FORMAT JSONExpressions Literals Arithmetic operators String concatenation CASE expressions Type casting EXTRACTData type referenceOperator precedenceComplete query examples Basic query Filtered query with sorting Aggregation with HAVING Conditional categorization
+OverviewQuery syntaxWarehouse settingsSchema discovery commands SHOW DATABASES SHOW NAMESPACES SHOW TABLES DESCRIBESELECT clause Syntax Column specification Examples DISTINCTCommon table expressions (CTEs) Syntax Chained CTEs CTE joined with another table Two CTEs joined togetherFROM clause SyntaxJOIN clause Supported join types Syntax Multi-way joins Self-joins Join conditions Best practices for joinsSubqueries Subqueries in FROM (derived tables) IN / NOT IN subqueries EXISTS / NOT EXISTS subqueries Scalar subqueriesWHERE clause Syntax Conditions ExamplesGROUP BY clause Syntax Examples GROUPING SETS, ROLLUP, and CUBEHAVING clause Syntax ExamplesORDER BY clause Syntax ExamplesLIMIT clause Syntax ExamplesOFFSET clause Syntax ExampleWindow functions Syntax Supported functions Examples QUALIFYSet operations Syntax Supported operations Examples RequirementsEXPLAIN EXPLAIN FORMAT JSONExpressions Literals Arithmetic operators String concatenation CASE expressions Type casting EXTRACTData type referenceOperator precedenceComplete query examples Basic query Filtered query with sorting Aggregation with HAVING Conditional categorization
 
 Basin SQL is Cloudflare's serverless, distributed, analytics query engine for querying [Apache Iceberg ↗︎](https://iceberg.apache.org/) tables stored in [Basin Catalog](https://developers.cloudflare.com/basin-catalog/). This page documents the supported SQL syntax.
 
@@ -39,6 +39,33 @@ Basin SQL is Cloudflare's serverless, distributed, analytics query engine for qu
     [LIMIT number [OFFSET number]]
 
 Two or more queries can be combined with set operations (`UNION`, `UNION ALL`, `INTERSECT`, `EXCEPT`).
+
+* * *
+
+## Warehouse settings
+
+Use `stats.enabled` to control automatic table statistics for the selected warehouse. The setting persists across queries and applies to everyone who queries that warehouse.
+
+Table statistics help Basin SQL estimate how many rows each stage of a query will produce. The query planner uses these estimates to choose a more efficient execution plan. This can reduce memory usage and improve query performance, particularly for queries that join multiple large tables.
+
+To enable automatic table statistics, run the following statement.
+    
+    
+    SET stats.enabled = true;
+
+  * `SHOW stats.enabled;` returns the current setting.
+  * `SET stats.enabled = false;` disables automatic table statistics. This is the default.
+  * `RESET stats.enabled;` restores the inherited default (`false`).
+
+
+
+Note
+
+Stats require that [compaction](https://developers.cloudflare.com/basin-catalog/table-maintenance/) is enabled [Basin Catalog](https://developers.cloudflare.com/basin-catalog/).
+
+Currently, stats generation is limited to 100GB per-table snapshot. This will be raised in the near future. For append-only tables, Basin SQL scans the entire table the first time it generates statistics. Subsequent runs only scan files that have changed. For tables with updates or deletes, Basin SQL scans the entire table each time it generates statistics.
+
+There is no additional Basin SQL charge for enabling automatic table statistics. Standard R2 request charges apply when reading data files.
 
 * * *
 

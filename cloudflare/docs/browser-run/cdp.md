@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/browser-run/cdp/
 title: Chrome DevTools Protocol (CDP) \u00b7 Cloudflare Browser Run docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:34.930478+00:00
+fetched_at: 2026-12-15T21:23:49.798495+00:00
 ---
 
 # Chrome DevTools Protocol (CDP) · Cloudflare Browser Run docs
@@ -17,7 +17,7 @@ fetched_at: 2026-10-08T07:05:34.930478+00:00
 
 # Chrome DevTools Protocol (CDP)
 
-Last updated Sep 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/browser-run/cdp/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWhat is CDP?Use casesHow it works CDP over WebSocket HTTP APIWebSocket endpoints Acquire and connect to a browser Connect to an existing browser Connect to a pageTroubleshooting
 
@@ -63,7 +63,7 @@ HTTP endpoints are also available to manage the browser lifecycle without using 
 
 
 
-Check the [API reference](https://developers.cloudflare.com/api/resources/browser_rendering/) for the HTTP endpoints. The WebSocket endpoints and their parameters are documented in WebSocket endpoints.
+Check the [API reference](https://developers.cloudflare.com/api/browser-run/) for the HTTP endpoints. The WebSocket endpoints and their parameters are documented in WebSocket endpoints.
 
 ## WebSocket endpoints
 
@@ -87,7 +87,7 @@ Query parameters:
 Parameter | Type | Required | Default | Description  
 ---|---|---|---|---  
 `keep_alive` | `number` | No | `60000` | Session lifetime in milliseconds. The value must be between `10000` and `1200000`, inclusive.  
-`lab` | `boolean` | No | `false` | Uses Browser Run's experimental pool when set to `true`. These browser instances enable experimental Chrome features for testing before they reach stable Chrome.  
+`lab` | `boolean` | No | `false` | Uses Browser Run's experimental pool when set to `true`. Refer to [Lab sessions](https://developers.cloudflare.com/browser-run/features/lab/).  
 `recording` | `boolean` | No | `false` | Records the browser session when set to `true`.  
 `browser` | `string` | No | — | Selects the browser backend. The accepted value is `kitesurf`. Do not combine it with `keep_alive`, `lab`, or `recording`.  
   
@@ -116,7 +116,7 @@ Query parameters:
 Parameter | Type | Required | Default | Description  
 ---|---|---|---|---  
 `keep_alive` | `number` | No | `60000` | Only applies when acquiring a session. The value must be between `10000` and `1200000`.  
-`lab` | `boolean` | No | `false` | Only applies when acquiring a session. Uses Browser Run's experimental pool when set to `true`. These browser instances enable experimental Chrome features for testing before they reach stable Chrome.  
+`lab` | `boolean` | No | `false` | Only applies when acquiring a session. Uses Browser Run's experimental pool when set to `true`. Refer to [Lab sessions](https://developers.cloudflare.com/browser-run/features/lab/).  
 `recording` | `boolean` | No | `false` | Only applies when acquiring a session. Records the browser session when set to `true`.  
   
 Optional headers:

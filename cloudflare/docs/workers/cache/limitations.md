@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/cache/limitations/
 title: Limitations \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-19T10:02:09.155223+00:00
+fetched_at: 2026-12-15T21:23:50.239656+00:00
 ---
 
 # Limitations · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-19T10:02:09.155223+00:00
 
 # Limitations
 
-Last updated Nov 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewUnsupported scenarios Local tests HTTP methods WebSocket upgrades Custom RPC methods Status codes that are never cached Other invocation types Purge by host Cache pre-warmingLimits Response size Cache-Tag limits Purge rate limitsRelationship to other caches Zone-level cache configuration Cache API (caches.default) fetch() subrequest cachingComing soon
 
@@ -89,7 +89,7 @@ At launch, all Workers Caching responses are subject to the Free plan size limit
 
 ### `Cache-Tag` limits
 
-Limits on the number, length, and character set of `Cache-Tag` values are the same as Cloudflare's zone cache. Refer to [Cache tag limits](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/#a-few-things-to-remember) for the full list.
+Limits on the number, length, and character set of `Cache-Tag` values are the same as Cloudflare's zone cache. Refer to [Cache tag limits](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/#cache-tag-limits) for the full list.
 
 ### Purge rate limits
 
@@ -149,7 +149,7 @@ The following surfaces are in development:
 
 Cache analytics are available on your Worker's **Metrics** page in the dashboard. Refer to [I need more visibility](https://developers.cloudflare.com/workers/cache/debugging/#i-need-more-visibility).
 
-[PreviousDebugging](https://developers.cloudflare.com/workers/cache/debugging/)[NextOverview](https://developers.cloudflare.com/workers/runtime-apis/)
+[PreviousDebugging](https://developers.cloudflare.com/workers/cache/debugging/)[NextOverview](https://developers.cloudflare.com/workers/observability/)
 
 Was this helpful?
 

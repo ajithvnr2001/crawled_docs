@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/insights/logs/logpush/email-security-logs/
 title: Email security logs \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:08:52.676955+00:00
+fetched_at: 2026-12-15T21:23:53.204304+00:00
 ---
 
 # Email security logs · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:08:52.676955+00:00
 
 # Email security logs
 
-Last updated Apr 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cloudflare-one/insights/logs/logpush/email-security-logs/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewEnable detection logsEnable user action logs
 
@@ -38,7 +38,7 @@ To enable detection logs, refer to [Enable destinations](https://developers.clou
 
 User action logs record all administrative actions taken via the [API](https://developers.cloudflare.com/api/resources/email_security/) or the dashboard.
 
-Before you can enable user action logs for Email security, you must have a Logpush job configured for your storage destination. Refer to [Enable destinations](https://developers.cloudflare.com/logs/logpush/logpush-job/enable-destinations/) to enable logs on destinations such as Cloudflare R2, HTTP, Amazon S3, and more.
+Before you can enable user action logs for Email security, you must have a Logpush job configured for your storage destination. Refer to [Enable destinations](https://developers.cloudflare.com/logs/logpush/logpush-job/enable-destinations/) to enable logs on destinations such as [a lakehouse on R2 via Basin Pipelines](https://developers.cloudflare.com/logs/logpush/logpush-job/enable-destinations/pipelines/), HTTP, Amazon S3, and more.
 
 Once you have configured your destination, you can set up user action logs:
 

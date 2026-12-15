@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/browser-run/quick-actions/crawl-endpoint/
 title: /crawl - Crawl web content \u00b7 Cloudflare Browser Run docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-04T08:48:18.771697+00:00
+fetched_at: 2026-12-15T21:23:49.176828+00:00
 ---
 
 # /crawl - Crawl web content · Cloudflare Browser Run docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-04T08:48:18.771697+00:00
 
 # /crawl - Crawl web content
 
-Last updated Nov 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewEndpointRequired fieldsCommon use casesHow it worksInitiate the crawl jobRequest results of the crawl job Subscribe to lifecycle events Polling for completion URL outcomes robots.txt diagnostics Errored and blocked pagesCancel a crawl jobOptional parameters Pattern behavior Viewing skipped URLs render parameter Example with all optional parametersAdvanced usage Documentation site crawl Product catalog extraction with AI Fast static content fetch Crawl with authentication Wait for dynamic content Block unnecessary resourcesCrawler behavior How the crawler discovers URLs robots.txt and bot protection User-Agent Content SignalsTroubleshooting Crawl job returns no results or all URLs are skipped Crawl rejected by Content Signals Crawl job takes too long Crawl job cancelled due to limits JSON extraction errorsTroubleshooting
 
@@ -266,7 +266,7 @@ A successful cancellation will return a `200 OK` status code. The job status wil
 
 The following optional parameters can be used in your crawl request, in addition to the required `url` parameter. These are parameters specific to the `/crawl` endpoint.
 
-When `render` is `true` (the default), crawl jobs also support all standard Browser Run parameters such as `rejectResourceTypes`, `rejectRequestPattern`, `cookies`, and `setExtraHTTPHeaders`. When `render` is `false`, only the crawl-specific parameters listed in the table below are supported. For the full list, refer to the [API reference](https://developers.cloudflare.com/api/resources/browser_rendering/subresources/crawl/methods/create/).
+When `render` is `true` (the default), crawl jobs also support all standard Browser Run parameters such as `rejectResourceTypes`, `rejectRequestPattern`, `cookies`, and `setExtraHTTPHeaders`. When `render` is `false`, only the crawl-specific parameters listed in the table below are supported. For the full list, refer to the [API reference](https://developers.cloudflare.com/api/browser-run/crawl/methods/create/).
 
 Optional parameter | Type | Description  
 ---|---|---  
@@ -346,7 +346,7 @@ Crawls that use `render: true` use a headless browser and are billed under typic
 
 Looking for more parameters?
 
-Visit the [Browser Run API reference](https://developers.cloudflare.com/api/resources/browser_rendering/subresources/crawl/methods/create/) for all available parameters, such as setting HTTP credentials using `authenticate`, setting `cookies`, and customizing load behavior using `gotoOptions`.
+Visit the [Browser Run API reference](https://developers.cloudflare.com/api/browser-run/crawl/methods/create/) for all available parameters, such as setting HTTP credentials using `authenticate`, setting `cookies`, and customizing load behavior using `gotoOptions`.
 
 ### Documentation site crawl
 

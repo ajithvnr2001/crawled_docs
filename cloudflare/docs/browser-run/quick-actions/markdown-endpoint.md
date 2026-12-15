@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/browser-run/quick-actions/markdown-endpoint/
 title: /markdown - Extract Markdown from a webpage \u00b7 Cloudflare Browser Run docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:38.352734+00:00
+fetched_at: 2026-12-15T21:23:48.647592+00:00
 ---
 
 # /markdown - Extract Markdown from a webpage · Cloudflare Browser Run docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:05:38.352734+00:00
 
 # /markdown - Extract Markdown from a webpage
 
-Last updated Sep 26, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/browser-run/quick-actions/markdown-endpoint/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewEndpointRequired fieldsCommon use casesBasic usage Convert a URL to Markdown Convert raw HTML to MarkdownAdvanced usage Exclude unwanted requests (for example, CSS) Handling JavaScript-heavy pages Set a custom user agentTroubleshootingOther Markdown conversion features
 
@@ -26,8 +26,8 @@ The `/markdown` endpoint retrieves a webpage's content and converts it into Mark
 
 You can use this endpoint in two ways:
 
-  * **REST API** : [Create a custom API Token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) with `Browser Rendering - Edit` permission.
-  * **Workers Bindings** : Call the endpoint directly from a [Cloudflare Worker](https://developers.cloudflare.com/workers/) using the [Workers Bindings](https://developers.cloudflare.com/browser-run/reference/wrangler/#bindings). No API token is needed.
+  * **REST API** : [Create a custom API Token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) with `Browser Run - Edit` permission.
+  * **Workers Bindings** : Call the endpoint directly from a [Cloudflare Worker](https://developers.cloudflare.com/workers/) using the [Workers Bindings](https://developers.cloudflare.com/browser-run/reference/configuration/#bindings). No API token is needed.
 
 
 
@@ -124,11 +124,11 @@ Instead of fetching the content by specifying the URL, you can provide raw HTML 
 
 Looking for more parameters?
 
-Visit the [Browser Run API reference](https://developers.cloudflare.com/api/resources/browser_rendering/subresources/markdown/methods/create/) for all available parameters, such as setting HTTP credentials using `authenticate`, setting `cookies`, and customizing load behavior using `gotoOptions`.
+Visit the [Browser Run API reference](https://developers.cloudflare.com/api/browser-run/quick-action/methods/markdown/) for all available parameters, such as setting HTTP credentials using `authenticate`, setting `cookies`, and customizing load behavior using `gotoOptions`.
 
 ### Exclude unwanted requests (for example, CSS)
 
-You can refine the Markdown extraction by using the `rejectRequestPattern` parameter. In this example, requests matching the given regex pattern (such as CSS files) are excluded.
+You can refine the Markdown extraction by using the `rejectRequestPattern` parameter. In this example, requests matching the given regex pattern (such as CSS files) are excluded. Each `rejectRequestPattern` and `allowRequestPattern` entry is a JavaScript regular expression written as a string, without the surrounding `/` delimiters. It is matched against the full request URL.
     
     
     curl -X 'POST' 'https://api.cloudflare.com/client/v4/accounts/<accountId>/browser-run/markdown' \
@@ -136,7 +136,7 @@ You can refine the Markdown extraction by using the `rejectRequestPattern` param
       -H 'Authorization: Bearer <apiToken>' \
       -d '{
         "url": "https://example.com",
-        "rejectRequestPattern": ["/^.*\\.(css)/"]
+        "rejectRequestPattern": ["\\.css$"]
       }'
     
     

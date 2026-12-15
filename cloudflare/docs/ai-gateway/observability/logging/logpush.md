@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/observability/logging/logpush/
 title: Logpush \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T10:37:18.109242+00:00
+fetched_at: 2026-12-15T21:23:53.566705+00:00
 ---
 
 # Logpush · Cloudflare AI Gateway docs
@@ -22,7 +22,7 @@ Observability
 
 # Logpush
 
-Last updated Nov 25, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow logs are encryptedConfigure Logpush1\. Generate an RSA key pair locally2\. Upload public key to gateway settings3\. Set up Logpush4\. Receive encrypted logs5\. Decrypt logs
 
@@ -102,7 +102,9 @@ Once you have generated the key pair, upload the public key to your AI Gateway s
 
 Uploading your public key and turning on Logpush in your gateway settings enables Logpush for the gateway, but logs will not be exported until you also create and enable a Logpush job that specifies where to send them. All three are required.
 
-To create the Logpush job, choose your destination and follow the steps in the [Enable destinations](https://developers.cloudflare.com/logs/logpush/logpush-job/enable-destinations/) documentation. For example, to export logs to Cloudflare R2, refer to [Enable Cloudflare R2](https://developers.cloudflare.com/logs/logpush/logpush-job/enable-destinations/r2/). When configuring the job, select the AI Gateway dataset.
+To create the Logpush job, choose your destination and follow the steps in the [Enable destinations](https://developers.cloudflare.com/logs/logpush/logpush-job/enable-destinations/) documentation. For example, to export logs to a lakehouse on R2 via Basin Pipelines, refer to [Enable Basin Pipelines](https://developers.cloudflare.com/logs/logpush/logpush-job/enable-destinations/pipelines/). When configuring the job, select the AI Gateway dataset.
+
+The decryption script in step 5 reads gzip-compressed, newline-delimited JSON files. If you use Basin Pipelines, select **JSON** as the storage format and configure the sink to use [`gzip` compression](https://developers.cloudflare.com/basin-pipelines/sinks/available-sinks/r2/#json-format).
 
 ## 4\. Receive encrypted logs
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/use-cases/solutions/encrypt-all-keep-site-secure/
 title: Enforce HTTPS and encrypt all traffic (Free, Pro, and Business) \u00b7 Cloudflare use cases
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:16:12.359864+00:00
+fetched_at: 2026-12-15T21:23:50.795702+00:00
 ---
 
 # Enforce HTTPS and encrypt all traffic (Free, Pro, and Business) · Cloudflare use cases
@@ -18,11 +18,11 @@ fetched_at: 2026-10-08T07:16:12.359864+00:00
 
 # Enforce HTTPS and encrypt all traffic (Free, Pro, and Business)
 
-Last updated Aug 25, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/use-cases/solutions/encrypt-all-keep-site-secure/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewConfigure your SSL/TLS encryption mode Check your current mode Install a Cloudflare Origin CA certificate Set your encryption mode to Full (strict)Redirect all HTTP requests to HTTPS Turn on Always Use HTTPS Turn on Automatic HTTPS RewritesHarden your HTTPS configuration Set your minimum TLS version Turn on TLS 1.3 Turn on HSTS Review your cipher suitesMonitor third-party scripts with client-side security Turn on script monitoringVerify your configuration Use Automatic SSL/TLS Test with external toolsRelated resources
+OverviewConfigure your SSL/TLS encryption mode Check your current mode Install a Cloudflare Origin CA certificate Set your encryption mode to Full (strict)Redirect all HTTP requests to HTTPS Turn on Always Use HTTPS Turn on Automatic HTTPS RewritesHarden your HTTPS configuration Set your minimum TLS version Turn on TLS 1.3 Turn on HSTS Review your cipher suitesMonitor third-party scripts with client-side security Turn on script monitoring Review detected resourcesVerify your configuration Use Automatic SSL/TLS Test with external toolsRelated resources
 
-HTTPS on Cloudflare involves two separate connections: visitor to Cloudflare, and Cloudflare to your origin server. Both must be encrypted for end-to-end security. This guide walks through five stages:
+Visitors connect to Cloudflare, and Cloudflare connects to your origin server. To protect traffic across the whole connection, use HTTPS on both sides.
 
   1. Configure your SSL/TLS encryption mode.
   2. Redirect all HTTP requests to HTTPS.
@@ -40,7 +40,7 @@ Most procedures in this guide are configured per domain or [zone](https://develo
 
 ## Configure your SSL/TLS encryption mode
 
-Your SSL/TLS encryption mode controls how Cloudflare connects to your origin server. For end-to-end encryption, use **Full (strict)** — it encrypts both connections and verifies your origin certificate. For a detailed comparison of all available modes, refer to [Encryption modes](https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/).
+Your SSL/TLS encryption mode controls how Cloudflare connects to your origin server. For HTTPS requests, **Full (strict)** encrypts both connections and verifies your origin certificate. For a detailed comparison of all available modes, refer to [Encryption modes](https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/).
 
 ### Check your current mode
 
@@ -49,8 +49,8 @@ Your SSL/TLS encryption mode controls how Cloudflare connects to your origin ser
 [ Go to **Overview** ↗ ](https://dash.cloudflare.com/?to=/:account/:zone/ssl-tls)
   2. Check the current encryption mode displayed on the page.
 
-     * If the mode is already **Full (strict)** , skip to Redirect all HTTP requests to HTTPS.
-     * If the mode is not **Full (strict)** , continue below to install an origin certificate (if needed) and change the mode.
+     * If the mode is already **Full (strict)** or **Strict (SSL-Only Origin Pull)** , skip to Redirect all HTTP requests to HTTPS.
+     * For other modes, continue below to install an origin certificate (if needed) and change the mode.
 
 
 
@@ -118,16 +118,24 @@ To change your encryption mode in the dashboard:
   1. In the Cloudflare dashboard, go to the **SSL/TLS Overview** page.
 
 [ Go to **Overview** ↗ ](https://dash.cloudflare.com/?to=/:account/:zone/ssl-tls)
-  2. Choose an encryption mode.
+  2. Select **Configure**.
+
+  3. Under **Encryption mode** , select the individual mode that you want to use.
+
+  4. Select **Save** in the **Encryption mode** section.
 
 
 
 
-To adjust your encryption mode with the API, send a [`PATCH`](https://developers.cloudflare.com/api/resources/zones/subresources/settings/methods/edit/) request with `ssl` as the setting name in the URI path, and the `value` parameter set to your desired setting (`off`, `flexible`, `full`, `strict`, or `origin_pull`).
+To let Cloudflare manage upgrades, use [Automatic SSL/TLS](https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/#automatic-ssltls-default). This schedules a scan. It does not switch your zone to a specific mode when you select **Save**.
+
+To manage the mode yourself, first set [Automatic SSL/TLS](https://developers.cloudflare.com/api/resources/ssl/subresources/automatic_upgrader/methods/patch/) to `custom`. This stops automatic upgrades. Changing the zone to a less secure mode also disables automatic upgrades.
+
+Then send a [`PATCH`](https://developers.cloudflare.com/api/resources/zones/subresources/settings/methods/edit/) request to `/zones/{zone_id}/settings/ssl`. Set `value` to `off`, `flexible`, `full`, `strict`, or `origin_pull`. Use `strict` for **Full (strict)**. Only Enterprise zones can use `origin_pull` for **Strict (SSL-Only Origin Pull)**.
 
 Caution
 
-If your site shows a [526 error](https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-526/) after changing the encryption mode, your origin certificate may not meet the requirements for Full (strict). The certificate must be unexpired, issued by a trusted CA or Cloudflare Origin CA, and contain a Common Name (CN) or Subject Alternative Name (SAN) that matches your hostname. For redirect loop issues, refer to [ERR_TOO_MANY_REDIRECTS](https://developers.cloudflare.com/ssl/troubleshooting/too-many-redirects/).
+If you see [error 526](https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-526/), make sure that your certificate meets the [Full (strict) requirements](https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/full-strict/#use-when). For redirect loops, refer to [ERR_TOO_MANY_REDIRECTS](https://developers.cloudflare.com/ssl/troubleshooting/too-many-redirects/).
 
 ## Redirect all HTTP requests to HTTPS
 
@@ -309,25 +317,29 @@ After completing the previous stages, verify that your HTTPS configuration works
 
 ### Use Automatic SSL/TLS
 
-Cloudflare's Automatic SSL/TLS analyzes your origin server and selects the most secure encryption mode your origin supports. If your zone uses Automatic SSL/TLS (the default for new zones), Cloudflare adjusts the mode automatically and will not downgrade to a less secure mode if your origin certificate expires.
+Cloudflare enables Automatic SSL/TLS by default for new zones. Cloudflare tests whether it can upgrade the encryption mode. If your origin certificate expires, Cloudflare keeps the current mode.
 
 To check whether your zone uses Automatic SSL/TLS:
 
   1. In the Cloudflare dashboard, go to the **SSL/TLS Overview** page.
 
 [ Go to **Overview** ↗ ](https://dash.cloudflare.com/?to=/:account/:zone/ssl-tls)
-  2. Check whether **Automatic SSL/TLS** or **Custom SSL/TLS** is selected. If Custom is selected and you want Cloudflare to manage the mode automatically, select **Automatic SSL/TLS**.
+  2. Select **Configure**.
+
+  3. To allow automatic upgrades, select **Automatic SSL/TLS** under **Encryption mode**.
+
+  4. Select **Save**.
 
 
 
 
 Note
 
-The SSL/TLS Recommender is deprecated in favor of Automatic SSL/TLS. If you previously used the Recommender, Automatic SSL/TLS replaces it. Refer to [SSL/TLS Recommender](https://developers.cloudflare.com/ssl/origin-configuration/ssl-tls-recommender/) for migration details.
+Automatic SSL/TLS replaces the deprecated [SSL/TLS Recommender](https://developers.cloudflare.com/ssl/origin-configuration/ssl-tls-recommender/).
 
 ### Test with external tools
 
-Use [SSL Labs Server Test ↗︎](https://www.ssllabs.com/ssltest/) to verify your HTTPS configuration from outside the Cloudflare network. Enter your domain and review the report. An A or A+ grade indicates that your TLS configuration, certificate chain, and protocol support meet current security standards.
+Use [SSL Labs Server Test ↗︎](https://www.ssllabs.com/ssltest/) to test the connection from visitors to Cloudflare. Enter your domain and review the report. For a proxied hostname, the test does not measure the connection from Cloudflare to your origin.
 
 To test supported TLS versions, attempt a request to your website or application while specifying a TLS version.
 
@@ -367,7 +379,7 @@ For PCI DSS compliance, TLS 1.2 is the minimum required version. Refer to [PCI c
 
 
 
-[PreviousBlock bots](https://developers.cloudflare.com/use-cases/solutions/stop-malicious-bots/)[NextProtect your forms from spam and abuse](https://developers.cloudflare.com/use-cases/solutions/protect-sensitive-forms-fraud-abuse/)
+[PreviousBlock bots](https://developers.cloudflare.com/use-cases/solutions/stop-malicious-bots/)[NextPrepare for shopping agents](https://developers.cloudflare.com/use-cases/solutions/prepare-storefront-for-ai-agents/)
 
 Was this helpful?
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/browser-run/features/session-recording/
 title: Session recording \u00b7 Cloudflare Browser Run docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:36.227652+00:00
+fetched_at: 2026-12-15T21:23:49.003495+00:00
 ---
 
 # Session recording · Cloudflare Browser Run docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:05:36.227652+00:00
 
 # Session recording
 
-Last updated Sep 26, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/browser-run/features/session-recording/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewEnable session recordingEnable with CDP endpointView recordingsRetrieve a recording via APIRetrieve network activity via APIReplay a recordingLimitsrrweb limitations
 
@@ -92,7 +92,7 @@ For example, to enable session recording in an MCP client, add `recording=true` 
     
     {
     	"mcpServers": {
-    		"browser-rendering": {
+    		"browser-run": {
     			"command": "npx",
     			"args": [
     				"-y",

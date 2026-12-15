@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/billing/understand/how-charges-accrue/
 title: How charges accrue \u00b7 Cloudflare Billing docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-14T08:45:56.785215+00:00
+fetched_at: 2026-12-15T21:23:52.147450+00:00
 ---
 
 # How charges accrue · Cloudflare Billing docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-14T08:45:56.785215+00:00
 
 # How charges accrue
 
-Last updated Nov 13, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewA request through a Pro zone 1\. DNS resolution 2\. Edge request and TLS 3\. Cache lookup 4\. Argo Smart Routing (if enabled) 5\. Workers execution (if configured) 6\. Origin fetch and response 7\. R2 storage operations (if used) 8\. Cache write (miss path) 9\. Image Resizing (if configured) 10\. Response deliveredWhat this means for your invoiceCost optimization strategiesRelated resources
 
@@ -69,7 +69,7 @@ If Argo is enabled, Cloudflare routes the request through the fastest path acros
 
 Resource | Billing impact  
 ---|---  
-Argo data transfer | Metered per GB transferred between Cloudflare and your origin. First 1 GB included. Refer to [Argo Smart Routing](https://developers.cloudflare.com/argo-smart-routing/) for current rates.  
+Argo data transfer | Metered per GB of data transfer. First 1 GB included. Refer to [Argo Smart Routing](https://developers.cloudflare.com/argo-smart-routing/) for current rates.  
   
 ### 5\. Workers execution (if configured)
 
@@ -124,15 +124,15 @@ The final response is sent to the visitor. No additional charges apply at this s
 
 A single page load can generate dozens of requests. Each request may touch a different combination of the products above. Your monthly invoice aggregates all of these individual operations across all requests, all domains, and the full billing period.
 
-The key takeaway: **cached responses are the cheapest path**. Every cache hit avoids origin fetch costs, Argo routing charges, Workers execution, and R2 operations. Optimizing your cache hit ratio is the single most effective way to reduce usage-based charges.
+The key takeaway: **cached responses are the cheapest path**. Every cache hit avoids origin fetch costs, Workers execution, and R2 operations. Optimizing your cache hit ratio is the single most effective way to reduce usage-based charges.
 
 ## Cost optimization strategies
 
 Strategy | Products affected | Impact  
 ---|---|---  
-Maximize cache hit ratio with appropriate Cache-Control headers | Argo, Workers, origin bandwidth | High — every cache hit eliminates origin-side costs  
+Maximize cache hit ratio with appropriate Cache-Control headers | Workers, origin bandwidth | High — every cache hit eliminates origin-side costs  
 Use Cache Reserve for long-tail content | Cache, origin | Medium — reduces origin fetches for infrequently accessed content  
-Set appropriate TTLs to avoid unnecessary revalidation | Cache, Argo | Medium — reduces origin round-trips  
+Set appropriate TTLs to avoid unnecessary revalidation | Cache | Medium — reduces origin round-trips  
 Use Workers Smart Placement to run Workers closer to your data | Workers CPU time | Medium — reduces execution time for data-dependent Workers  
 Use R2 lifecycle rules to move infrequently accessed data to Infrequent Access tier | R2 storage | Medium — reduces storage costs for archival data  
 Monitor usage with the [billable usage dashboard](https://developers.cloudflare.com/billing/manage/billable-usage/) | All usage-based products | High — visibility is the first step to optimization  

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/insights/logs/
 title: Zero Trust logs \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-16T06:38:33.780782+00:00
+fetched_at: 2026-12-15T21:23:52.062257+00:00
 ---
 
 # Zero Trust logs · Cloudflare One docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-16T06:38:33.780782+00:00
 
 # Logs
 
-Last updated Oct 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewLog retentionLog Explorer Customer Metadata BoundaryData privacy
 
@@ -42,6 +42,7 @@ Cloudflare stores Zero Trust logs for different periods of time based on the ser
 **HTTP logs** | 24 hours | 30 days | 24 hours | 30 days | 30 days  
 **DEX logs** | 7 days | 7 days | 7 days | 7 days | 7 days  
 **Device posture logs** | 30 days | 30 days | 30 days | 30 days | 30 days  
+**Cloud & SaaS Security policy logs** | 180 days | 180 days | 180 days | 180 days | 180 days  
   
 ## Log Explorer Beta
 

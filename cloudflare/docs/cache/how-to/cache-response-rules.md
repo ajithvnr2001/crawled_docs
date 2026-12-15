@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cache/how-to/cache-response-rules/
 title: Cache Response Rules \u00b7 Cloudflare Cache (CDN) docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-29T08:14:00.011971+00:00
+fetched_at: 2026-12-15T21:23:50.727207+00:00
 ---
 
 # Cache Response Rules · Cloudflare Cache (CDN) docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-29T08:14:00.011971+00:00
 
 # Cache Response Rules
 
-Last updated Oct 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAvailabilityTroubleshootingRelationship with Cache Rules Example: OCC precedence over Edge TTLDifference from Workers and Transform RulesNotes
 
@@ -55,7 +55,7 @@ Number of rules | 10 | 25 | 50 | 300
   
 ## Troubleshooting
 
-When troubleshooting Cache Response Rules, use [Cloudflare Trace](https://developers.cloudflare.com/rules/trace-request/) to determine if a rule is triggering for a specific URL.
+When troubleshooting Cache Response Rules, use [Rules simulator](https://developers.cloudflare.com/rules/simulator/) to determine if a rule is triggering for a specific URL.
 
 ## Relationship with Cache Rules
 
@@ -66,7 +66,7 @@ Key differences:
   * **Cache eligibility** : Cache Rules remain the only mechanism to decide whether content is eligible for caching. However, Cache Response Rules can make a cacheable asset non-cacheable by setting the `no-store` directive using the `set_cache_control` action.
   * **Origin Cache Control (OCC)** : If any rule in the `http_response_cache_settings` phase matches, Cloudflare defaults to Origin Cache Control behavior (`origin_cache_control = true`).
   * **CDN-Cache-Control precedence** : `Cache-Control` directives set by Cache Response Rules take precedence over origin-set `Cloudflare-CDN-Cache-Control` and `CDN-Cache-Control` headers. For more information, refer to [CDN-Cache-Control header precedence](https://developers.cloudflare.com/cache/concepts/cdn-cache-control/#header-precedence).
-  * **Stacking** : Cache Response Rules stack the same way as Cache Rules. When multiple rules specify the same setting, the last matching rule wins.
+  * **Stacking** : Cache Response Rules stack the same way as Cache Rules. For most settings, the last matching rule wins. For [cache tags](https://developers.cloudflare.com/cache/how-to/cache-response-rules/settings/#action-set_cache_tags), Cloudflare applies each matching operation in rule order.
 
 
 
@@ -84,7 +84,9 @@ In this case, the Cache Response Rule takes precedence. Cloudflare caches the as
 
 ## Difference from Workers and Transform Rules
 
-Workers and [Response Header Transform Rules](https://developers.cloudflare.com/rules/transform/response-header-modification/) execute after the caching decision has been made and cannot influence whether or how a response is cached. Only [Cache Response Rules](https://developers.cloudflare.com/cache/how-to/cache-response-rules/) can modify caching behavior based on origin response headers.
+Changes that a Worker or a [Response Header Transform Rule](https://developers.cloudflare.com/rules/transform/response-header-modification/) makes to the returned response do not affect the cached response.
+
+A Worker can also set [`cf.cacheTags`](https://developers.cloudflare.com/workers/runtime-apis/request/#the-cf-property-requestinitcfproperties) when it calls `fetch()`. These tags take precedence over [cache tag changes](https://developers.cloudflare.com/cache/how-to/cache-response-rules/settings/#action-set_cache_tags) from Cache Response Rules.
 
 If you need to override `Cache-Control` directives from the origin (for example, remove `private` or add `s-maxage`), use a [Cache Response Rule](https://developers.cloudflare.com/cache/how-to/cache-response-rules/) — not a Worker or Transform Rule.
 

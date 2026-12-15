@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workflows/reference/limits/
 title: Limits \u00b7 Cloudflare Workflows docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:41.917335+00:00
+fetched_at: 2026-12-15T21:23:44.449414+00:00
 ---
 
 # Limits · Cloudflare Workflows docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-09T14:29:41.917335+00:00
 
 # Limits
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview waiting instances do not count towards instance concurrency limits Cron-triggered instances on Workers Paid Increasing Workflow step limits Increasing Workflow CPU limits Increasing Workflow subrequest limitsWall time limits by invocation type
 
@@ -32,7 +32,7 @@ Workflows cannot be deployed to Workers for Platforms namespaces, as Workflows d
 
 Feature | Workers Free | Workers Paid  
 ---|---|---  
-Workflow class definitions per script | 3MB max script size per [Worker size limits](https://developers.cloudflare.com/workers/platform/limits/#account-plan-limits) | 10MB max script size per [Worker size limits](https://developers.cloudflare.com/workers/platform/limits/#account-plan-limits)  
+Workflow class definitions per script | 64 MiB max script size (uncompressed) per [Worker size limits](https://developers.cloudflare.com/workers/platform/limits/#worker-size) | 64 MiB max script size (uncompressed) per [Worker size limits](https://developers.cloudflare.com/workers/platform/limits/#worker-size)  
 Total scripts per account | 100 | 500 (shared with [Worker script limits](https://developers.cloudflare.com/workers/platform/limits/#account-plan-limits)  
 Compute time per step 1 | 10 ms | 30 seconds (default) / configurable to 5 minutes of [active CPU time](https://developers.cloudflare.com/workers/platform/limits/#cpu-time)  
 Duration (wall clock) per step 1 | Unlimited | Unlimited - for example, waiting on network I/O calls or querying a database  

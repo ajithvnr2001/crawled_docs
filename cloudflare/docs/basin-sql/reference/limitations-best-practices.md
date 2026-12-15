@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/basin-sql/reference/limitations-best-practices/
 title: Limitations and best practices \u00b7 Basin SQL docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T02:58:54.702487+00:00
+fetched_at: 2026-12-15T21:23:44.496889+00:00
 ---
 
 # Limitations and best practices · Basin SQL docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-04T02:58:54.702487+00:00
 
 # Limitations and best practices
 
-Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewQuick referenceUnsupported SQL featuresUnsupported expression patternsRuntime constraintsCommon error codesBest practices
 
@@ -120,6 +120,7 @@ Code | Meaning
   8. Join large fact tables through dimension tables rather than directly joining two large fact tables. For example, join `http_requests` to `firewall_events` through a shared `zones` dimension rather than cross-joining both fact tables.
   9. Be cautious with `COUNT(DISTINCT)` across multi-way joins. This combination can produce very large intermediate results. Consider using `approx_distinct()` or breaking the query into smaller steps.
   10. Use explicit `JOIN` syntax instead of implicit joins (comma-separated `FROM`) for readability and to ensure the optimizer can choose optimal join ordering.
+  11. Enable [automatic table statistics](https://developers.cloudflare.com/basin-sql/sql-reference/#warehouse-settings) to help Basin SQL choose efficient join strategies and reduce memory usage for multi-table queries.
 
 
 

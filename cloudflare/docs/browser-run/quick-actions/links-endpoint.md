@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/browser-run/quick-actions/links-endpoint/
 title: /links - Retrieve links from a webpage \u00b7 Cloudflare Browser Run docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:24.399741+00:00
+fetched_at: 2026-12-15T21:23:48.593452+00:00
 ---
 
 # /links - Retrieve links from a webpage · Cloudflare Browser Run docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-13T08:48:24.399741+00:00
 
 # /links - Retrieve links from a webpage
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewEndpointRequired fieldsCommon use casesBasic usage Get all links on a pageAdvanced usage Retrieve only visible links Retrieve only links from the same domain Handling JavaScript-heavy pages Set a custom user agentTroubleshooting
 
@@ -27,7 +27,7 @@ The `/links` endpoint retrieves all links from a webpage. It can be used to extr
 You can use this endpoint in two ways:
 
   * **REST API** : [Create a custom API Token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) with `Browser Run - Edit` permission.
-  * **Workers Bindings** : Call the endpoint directly from a [Cloudflare Worker](https://developers.cloudflare.com/workers/) using the [Workers Bindings](https://developers.cloudflare.com/browser-run/reference/wrangler/#bindings). No API token is needed.
+  * **Workers Bindings** : Call the endpoint directly from a [Cloudflare Worker](https://developers.cloudflare.com/workers/) using the [Workers Bindings](https://developers.cloudflare.com/browser-run/reference/configuration/#bindings). No API token is needed.
 
 
 
@@ -177,7 +177,7 @@ This example grabs all links from the [Cloudflare Doc's homepage ↗︎](https:/
 
 Looking for more parameters?
 
-Visit the [Browser Run API reference](https://developers.cloudflare.com/api/resources/browser_rendering/subresources/links/methods/create/) for all available parameters, such as setting HTTP credentials using `authenticate`, setting `cookies`, and customizing load behavior using `gotoOptions`.
+Visit the [Browser Run API reference](https://developers.cloudflare.com/api/browser-run/quick-action/methods/links/) for all available parameters, such as setting HTTP credentials using `authenticate`, setting `cookies`, and customizing load behavior using `gotoOptions`.
 
 ### Retrieve only visible links
 

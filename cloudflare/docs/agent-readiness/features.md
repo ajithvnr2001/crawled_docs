@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agent-readiness/features/
 title: Features \u00b7 Cloudflare Agent Readiness docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:10.946383+00:00
+fetched_at: 2026-12-15T21:23:47.129133+00:00
 ---
 
 # Features · Cloudflare Agent Readiness docs
@@ -18,9 +18,10 @@ fetched_at: 2026-12-09T14:29:10.946383+00:00
 
 # Features
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
   * [Share site and page insights](https://developers.cloudflare.com/agent-readiness/features/page-insights/)
+  * [Diagnostics](https://developers.cloudflare.com/agent-readiness/features/diagnostics/)
 
 
 

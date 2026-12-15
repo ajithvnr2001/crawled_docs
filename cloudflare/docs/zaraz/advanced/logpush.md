@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/zaraz/advanced/logpush/
 title: Send Zaraz logs to Logpush \u00b7 Cloudflare Zaraz docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:18:17.037479+00:00
+fetched_at: 2026-12-15T21:23:53.114869+00:00
 ---
 
 # Send Zaraz logs to Logpush · Cloudflare Zaraz docs
@@ -18,11 +18,11 @@ fetched_at: 2026-10-08T07:18:17.037479+00:00
 
 # Send Zaraz logs to Logpush
 
-Last updated Apr 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/zaraz/advanced/logpush/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSetup 1\. Create a Logpush job 2\. Enable Logpush from Zaraz settingsFields
 
-Send Zaraz logs to an external storage provider like R2 or S3.
+Send Zaraz logs to [a lakehouse on R2 via Basin Pipelines](https://developers.cloudflare.com/logs/logpush/logpush-job/enable-destinations/pipelines/) or to an external storage provider like Amazon S3.
 
 This is an Enterprise only feature.
 

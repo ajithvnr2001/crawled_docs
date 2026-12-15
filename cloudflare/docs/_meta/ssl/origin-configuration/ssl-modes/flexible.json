@@ -3,8 +3,5 @@
   "file": "ssl/origin-configuration/ssl-modes/flexible.md",
   "title": "Flexible - SSL/TLS encryption modes \u00b7 Cloudflare SSL/TLS docs",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-08T07:15:44.077107+00:00",
-  "html_len": 138885,
-  "md_len": 4381,
-  "depth": 0
+  "fetched_at": "2026-12-15T21:23:51.324126+00:00"
 }

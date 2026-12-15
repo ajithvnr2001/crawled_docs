@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai/related-products/
 title: Related products \u00b7 Cloudflare AI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:08.775739+00:00
+fetched_at: 2026-12-15T21:23:50.044189+00:00
 ---
 
 # Related products · Cloudflare AI docs
@@ -10,14 +10,15 @@ fetched_at: 2026-10-08T07:05:08.775739+00:00
 > Source: https://developers.cloudflare.com/ai/related-products/
 
   1. [Home](https://developers.cloudflare.com/)
-  2. /[Ai](https://developers.cloudflare.com/ai/)
-  3. /Related Products
+  2. /[AI](https://developers.cloudflare.com/ai/)
+  3. /[AI](https://developers.cloudflare.com/ai/)
+  4. /Related products
 
 
 
 # Related products
 
-Last updated Sep 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ai/related-products/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 [Workers AI](https://developers.cloudflare.com/workers-ai/)
 
@@ -43,7 +44,7 @@ Store, query, and manage high-dimensional vector databases for AI embeddings.
 
 Analyze and control third-party AI crawlers on your website.
 
-[Browser Rendering](https://developers.cloudflare.com/browser-run/)
+[Browser Run](https://developers.cloudflare.com/browser-run/)
 
 Control and interact with headless browser instances for AI data extraction.
 

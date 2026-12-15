@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/browser-run/reference/browser-binding-api/
 title: Browser binding API \u00b7 Cloudflare Browser Run docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:45.336274+00:00
+fetched_at: 2026-12-15T21:23:52.753183+00:00
 ---
 
 # Browser binding API · Cloudflare Browser Run docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-09T14:29:45.336274+00:00
 
 # Browser binding API
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSession methodsAcquire and connect to a session Session optionsDevTools methodsNext steps
 
@@ -41,7 +41,7 @@ cloudflare.config.tsts
     	name: "browser-binding-example",
     	entrypoint,
     	// Set this to today's date
-    	compatibilityDate: "2026-12-09",
+    	compatibilityDate: "2026-12-15",
     	compatibilityFlags: ["nodejs_compat"],
     	env: {
     		BROWSER: bindings.browser(),
@@ -58,7 +58,7 @@ Wrangler
       "main": "src/index.ts",
       "upload_source_maps": true,
       // Set this to today's date
-      "compatibility_date": "2026-12-09",
+      "compatibility_date": "2026-12-15",
       "compatibility_flags": [
         "nodejs_compat"
       ],
@@ -72,7 +72,7 @@ Wrangler
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-12-09"
+    compatibility_date = "2026-12-15"
     compatibility_flags = ["nodejs_compat"]
     
     [browser]
@@ -327,6 +327,7 @@ Property | Description
 Option | Type | Description  
 ---|---|---  
 `keepAlive` | `number` | Session inactivity timeout in milliseconds. The value must be between 10 seconds and 20 minutes.  
+`lab` | `boolean` | Starts the session on the experimental pool. Refer to [Lab sessions](https://developers.cloudflare.com/browser-run/features/lab/).  
 `recording` | `boolean` | Records the session for later inspection.  
 `outboundByHost` | `Record<string, Fetcher>` | Routes requests for each hostname through a Worker Fetcher. Refer to [Route requests through an outbound Worker](https://developers.cloudflare.com/browser-run/features/outbound-workers/).  
 `guardrails` | `object` | Restricts the hostnames that the browser session can access. Refer to [Guardrails](https://developers.cloudflare.com/browser-run/features/guardrails/).  

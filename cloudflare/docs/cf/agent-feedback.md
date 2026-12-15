@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cf/agent-feedback/
 title: Agent feedback \u00b7 Cloudflare CLI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:33.149075+00:00
+fetched_at: 2026-12-15T21:23:52.098756+00:00
 ---
 
 # Agent feedback · Cloudflare CLI docs
@@ -17,7 +17,7 @@ fetched_at: 2026-12-09T14:29:33.149075+00:00
 
 # Agent feedback
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewReview an existing projectSend with the Cloudflare CLISend with the Cloudflare API MCP server
 
@@ -84,7 +84,7 @@ Add `--dry-run` to preview the request without sending feedback. Run `cf feedbac
 
 ## Send with the Cloudflare API MCP server
 
-If your agent is connected to the [Cloudflare API MCP server](https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/#cloudflare-api-mcp-server), it can send the approved report with `submit_feedback`. The tool requires `message`, `type`, and `impact`. It also accepts optional details such as the product, task, and expected and actual results. Keep `message` to 4,000 characters or fewer.
+If your agent is connected to the [Cloudflare API MCP server](https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/#cloudflare-api-mcp-server), it can send feedback with the `submit_feedback` tool. The tool requires `message`, `type`, and `impact`. It also accepts optional details such as the product, task, intent, a custom feedback type, and expected and actual results. Keep `message` to 32,000 characters or fewer.
 
 The tool returns a `submission_id`. Use either the CLI or the MCP tool for a given report, not both.
 

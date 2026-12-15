@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/browser-run/cdp/mcp-clients/
 title: Using with MCP clients (CDP) \u00b7 Cloudflare Browser Run docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:35.048425+00:00
+fetched_at: 2026-12-15T21:23:50.017484+00:00
 ---
 
 # Using with MCP clients (CDP) · Cloudflare Browser Run docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:05:35.048425+00:00
 
 # Using with MCP clients (CDP)
 
-Last updated Sep 26, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/browser-run/cdp/mcp-clients/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWhat is MCP?PrerequisitesConfigure your MCP client Claude Desktop and Claude Code OpenCode CursorExample usageHow it worksAdditional resourcesTroubleshooting
 
@@ -49,7 +49,7 @@ Add to `claude_desktop_config.json` (Claude Desktop) or `~/.claude.json` (Claude
     
     {
     	"mcpServers": {
-    		"browser-rendering": {
+    		"browser-run": {
     			"command": "npx",
     			"args": [
     				"-y",
@@ -68,7 +68,7 @@ Add to `.opencode.jsonc`:
     
     {
     	"mcp": {
-    		"browser-rendering": {
+    		"browser-run": {
     			"type": "local",
     			"command": [
     				"npx",
@@ -89,7 +89,7 @@ Add to `~/.cursor/mcp.json`:
     
     {
     	"mcpServers": {
-    		"browser-rendering": {
+    		"browser-run": {
     			"command": "npx",
     			"args": [
     				"-y",

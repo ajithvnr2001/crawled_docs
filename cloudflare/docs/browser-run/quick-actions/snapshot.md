@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/browser-run/quick-actions/snapshot/
 title: /snapshot - Capture multiple page formats \u00b7 Cloudflare Browser Run docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-20T09:50:41.972693+00:00
+fetched_at: 2026-12-15T21:23:48.252165+00:00
 ---
 
 # /snapshot - Capture multiple page formats · Cloudflare Browser Run docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-20T09:50:41.972693+00:00
 
 # /snapshot - Capture multiple page formats
 
-Last updated Nov 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewEndpointRequired fieldsCommon use casesBasic usage Capture a snapshot from a URLAdvanced usage Create a snapshot from custom HTML Choose which formats to return Capture a PDF, links, and scraped elements Extract JSON from the page Improve blurry screenshot resolution Handling JavaScript-heavy pages Set a custom user agentTroubleshooting
 
@@ -27,7 +27,7 @@ Browser Run provides individual endpoints for [HTML content](https://developers.
 You can use this endpoint in two ways:
 
   * **REST API** : [Create a custom API Token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) with `Browser Run - Edit` permission.
-  * **Workers Bindings** : Call the endpoint directly from a [Cloudflare Worker](https://developers.cloudflare.com/workers/) using the [Workers Bindings](https://developers.cloudflare.com/browser-run/reference/wrangler/#bindings). No API token is needed.
+  * **Workers Bindings** : Call the endpoint directly from a [Cloudflare Worker](https://developers.cloudflare.com/workers/) using the [Workers Bindings](https://developers.cloudflare.com/browser-run/reference/configuration/#bindings). No API token is needed.
 
 
 
@@ -120,7 +120,7 @@ You must provide either `url` or `html`:
 
 Looking for more parameters?
 
-Visit the [Browser Run API reference](https://developers.cloudflare.com/api/resources/browser_rendering/subresources/snapshot/methods/create/) for all available parameters, such as setting HTTP credentials using `authenticate`, setting `cookies`, and customizing load behavior using `gotoOptions`.
+Visit the [Browser Run API reference](https://developers.cloudflare.com/api/browser-run/quick-action/methods/snapshot/) for all available parameters, such as setting HTTP credentials using `authenticate`, setting `cookies`, and customizing load behavior using `gotoOptions`.
 
 ### Create a snapshot from custom HTML
 

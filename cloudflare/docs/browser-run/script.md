@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/browser-run/script/
 title: Custom scripts \u00b7 Cloudflare Browser Run docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:45.158248+00:00
+fetched_at: 2026-12-15T21:23:48.399410+00:00
 ---
 
 # Custom scripts · Cloudflare Browser Run docs
@@ -17,7 +17,7 @@ fetched_at: 2026-12-09T14:29:45.158248+00:00
 
 # Custom scripts
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewChoose an endpointEndpointCommon use casesRun a script in a new session Query parameters Basic usage Run a script on KitesurfRun a script in an existing session Basic usage Continue a session with the SDKsUse the browser bindingTry scripts in the dashboardRunner arguments Playwright Puppeteer CDP Page selectionReturn valuesErrors and timeouts Library timeoutsClose the sessionRun scripts concurrently in one sessionLimitsTroubleshooting
 
@@ -72,13 +72,13 @@ The request body requires `code` (string), a JavaScript function expression. Bro
 Parameter | Type | Required | Default | Description  
 ---|---|---|---|---  
 `keep_alive` | `number` | No | `60000` | Session idle timeout in milliseconds. The value must be between `10000` and `1200000`, inclusive.  
-`lab` | `boolean` | No | `false` | Uses Browser Run's experimental pool when set to `true`. These browser instances enable experimental Chrome features for testing before they reach stable Chrome.  
+`lab` | `boolean` | No | `false` | Uses Browser Run's experimental pool when set to `true`. Refer to [Lab sessions](https://developers.cloudflare.com/browser-run/features/lab/).  
 `recording` | `boolean` | No | `false` | [Records the browser session](https://developers.cloudflare.com/browser-run/features/session-recording/) when set to `true`.  
 `browser` | `string` | No | — | Selects the browser backend. The accepted value is `kitesurf`. Refer to Run a script on Kitesurf.  
   
 Looking for more parameters?
 
-Visit the [Browser Run API reference](https://developers.cloudflare.com/api/resources/browser_rendering/subresources/script/methods/create/) for all available parameters, such as selecting the runner with `library` and capping the script run with `timeout`.
+Visit the [Browser Run API reference](https://developers.cloudflare.com/api/browser-run/script/methods/create/) for all available parameters, such as selecting the runner with `library` and capping the script run with `timeout`.
 
 ### Basic usage
 
@@ -139,7 +139,7 @@ This endpoint takes no query parameters. The session keeps the launch options it
 
 Looking for more parameters?
 
-Visit the [Browser Run API reference](https://developers.cloudflare.com/api/resources/browser_rendering/subresources/script/methods/execute/) for all available parameters, such as attaching the run to a specific page with `targetId`.
+Visit the [Browser Run API reference](https://developers.cloudflare.com/api/browser-run/script/methods/execute/) for all available parameters, such as attaching the run to a specific page with `targetId`.
 
 ### Basic usage
     
@@ -241,7 +241,7 @@ cloudflare.config.tsts
       	name: "browser-script-example",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-09",
+      	compatibilityDate: "2026-12-15",
       	env: {
       		BROWSER: bindings.browser(),
       	},
@@ -256,7 +256,7 @@ Wrangler
       "name": "browser-script-example",
       "main": "src/index.ts",
       // Set this to today's date
-      "compatibility_date": "2026-12-09",
+      "compatibility_date": "2026-12-15",
       "browser": {
         "binding": "BROWSER"
       }
@@ -266,7 +266,7 @@ Wrangler
     name = "browser-script-example"
     main = "src/index.ts"
     # Set this to today's date
-    compatibility_date = "2026-12-09"
+    compatibility_date = "2026-12-15"
     
     [browser]
     binding = "BROWSER"
@@ -529,7 +529,7 @@ Disconnecting, for example with `puppeteer.disconnect()` or by dropping a WebSoc
 
 Requests to the same session and target are not serialized, so overlapping runs on one page can interfere with each other. To run scripts concurrently in one session, give each run its own target:
 
-  1. Create another page with the [DevTools Browser Targets Create API](https://developers.cloudflare.com/api/resources/browser_rendering/subresources/devtools/subresources/browser/subresources/targets/methods/create/) (`PUT /accounts/<accountId>/browser-run/devtools/browser/<sessionId>/json/new`).
+  1. Create another page with the [DevTools Browser Targets Create API](https://developers.cloudflare.com/api/browser-run/devtools/browser/targets/methods/create/) (`PUT /accounts/<accountId>/browser-run/devtools/browser/<sessionId>/json/new`).
   2. Pass the returned target ID as `targetId` to `/script/<sessionId>`.
 
 

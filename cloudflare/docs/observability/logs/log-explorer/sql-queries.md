@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/observability/logs/log-explorer/sql-queries/
 title: SQL queries supported \u00b7 Cloudflare Observability docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-16T06:37:10.297789+00:00
+fetched_at: 2026-12-15T21:23:45.795211+00:00
 ---
 
 # SQL queries supported · Cloudflare Observability docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-16T06:37:10.297789+00:00
 
 # SQL queries supported
 
-Last updated Oct 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overview SQL Clauses in detailFunctions Scalar functions Aggregation functionsExpressionsBinary Operators
 
@@ -41,7 +41,7 @@ Examples of queries include:
 
 Note
 
-  * A default `LIMIT` of 10,000 is applied if the `LIMIT` clause is omitted.
+  * Each query returns a maximum of 10,000 rows, which is also the default `LIMIT` if the `LIMIT` clause is omitted. This limit cannot be increased. To retrieve more records, run multiple queries with narrower filters (such as shorter time ranges), or use [Logpush](https://developers.cloudflare.com/logs/logpush/) for bulk export.
   * The `WHERE` clause supports up to 25 predicates, which can be grouped using parentheses.
 
 

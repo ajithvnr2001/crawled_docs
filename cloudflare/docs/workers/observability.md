@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/observability/
 title: Observability \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T09:57:29.043795+00:00
+fetched_at: 2026-12-15T21:23:52.973371+00:00
 ---
 
 # Observability · Cloudflare Workers docs
@@ -17,7 +17,7 @@ fetched_at: 2026-11-28T09:57:29.043795+00:00
 
 # Observability
 
-Last updated Nov 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewLogsTracesIssuesMetrics and analyticsQuery BuilderExporting dataDebuggingAdditional resources
 
@@ -41,7 +41,7 @@ Apply custom filtering, sampling, and transformation logic to your telemetry dat
 
 ### [Workers Logpush](https://developers.cloudflare.com/workers/observability/logs/logpush/)
 
-Send Workers Trace Event Logs to supported destinations like R2, S3, or logging providers.
+Send Workers Trace Event Logs to supported destinations like a lakehouse on R2 via Basin Pipelines, S3, or logging providers.
 
 ## Traces
 

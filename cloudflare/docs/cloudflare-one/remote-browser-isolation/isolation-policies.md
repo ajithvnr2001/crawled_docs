@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/remote-browser-isolation/isolation-policies/
 title: Isolation policies \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:11.181117+00:00
+fetched_at: 2026-12-15T21:23:52.399468+00:00
 ---
 
 # Isolation policies · Cloudflare One docs
@@ -18,9 +18,9 @@ fetched_at: 2026-12-08T12:58:11.181117+00:00
 
 # Isolation policies
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewIsolateDo Not IsolatePolicy settings Copy (from remote to client) Paste (from client to remote) File downloads File uploads Keyboard PrintingCustom block dialog Common policies Isolate all security threats Isolate high risk content Isolate news and media Isolate uncategorized content Isolate ChatGPT
+OverviewIsolateDo Not IsolatePolicy settings Copy (from remote to client) Paste (from client to remote) File downloads File uploads Keyboard Printing Watermarks Custom block dialog Common policies Isolate all security threats Isolate high risk content Isolate news and media Isolate uncategorized content Isolate ChatGPT
 
 With Browser Isolation, you can define policies to dynamically isolate websites based on identity, security threats, or content.
 
@@ -170,6 +170,20 @@ _Allow read-only actions_ | _Do not allow_ | _Do not allow_ | Users can find in 
   * _Do not allow_ : Prohibits users from printing isolated web pages to their local machine.
 
 
+
+Note
+
+If a policy applies a watermark and allows printing, users can print the page, but the printed copy does not include the watermark.
+
+### Watermarks Beta
+
+Use the **Watermarks** setting to overlay a visible [watermark](https://developers.cloudflare.com/cloudflare-one/reusable-components/watermarks/) on isolated pages. Watermarks deter screenshots of sensitive content and help trace them to a specific user. The watermark tiles across the full viewport and stays fixed on the browser window.
+
+No watermark is applied unless you select one for a policy. You create and manage watermark configurations in [**Reusable components** > **Watermarks**](https://developers.cloudflare.com/cloudflare-one/reusable-components/watermarks/).
+
+If a policy references a watermark that cannot be loaded, the page is blocked instead of served without a watermark.
+
+Watermarks apply to what users see on screen. Printed pages, downloaded files, and copied text do not include the watermark.
 
 ## Custom block dialog Beta
 

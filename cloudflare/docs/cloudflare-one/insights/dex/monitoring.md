@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/insights/dex/monitoring/
 title: Device monitoring \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T10:23:32.327784+00:00
+fetched_at: 2026-12-15T21:23:53.081108+00:00
 ---
 
 # Device monitoring · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-05T10:23:32.327784+00:00
 
 # Device monitoring
 
-Last updated Dec 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewDevice overview View metrics Available metricsDevice monitoring View a device's performance Network and device performance metricsExport DEX device state event logs
 
@@ -149,7 +149,7 @@ Replace `<START_TIME>` and `<END_TIME>` with ISO 8601 timestamps in UTC, for exa
 
 ## Export DEX device state event logs
 
-The log data for all [DEX device state events](https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/account/dex_device_state_events/) can be exported to [R2](https://developers.cloudflare.com/r2/), a cloud bucket, or a SIEM via [Logpush](https://developers.cloudflare.com/cloudflare-one/insights/logs/logpush/).
+The log data for all [DEX device state events](https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/account/dex_device_state_events/) can be exported to [a lakehouse on R2 via Basin Pipelines](https://developers.cloudflare.com/logs/logpush/logpush-job/enable-destinations/pipelines/), a cloud bucket, or a SIEM via [Logpush](https://developers.cloudflare.com/cloudflare-one/insights/logs/logpush/).
 
 [PreviousOverview](https://developers.cloudflare.com/cloudflare-one/insights/dex/)[NextOverview](https://developers.cloudflare.com/cloudflare-one/insights/dex/tests/)
 

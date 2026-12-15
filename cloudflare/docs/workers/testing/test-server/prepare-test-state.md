@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/testing/test-server/prepare-test-state/
 title: Prepare test state \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T00:04:56.025041+00:00
+fetched_at: 2026-12-15T21:23:48.522160+00:00
 ---
 
 # Prepare test state · Cloudflare Workers docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-03T00:04:56.025041+00:00
 
 # Prepare test state
 
-Last updated Dec 2, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAccess configured bindingsApply D1 migrationsPrepare Durable Object storageMock outbound requestsMock bindings with test Workers
 
@@ -296,7 +296,7 @@ The following content appears twice: first for the Cloudflare CLI (`cf`), then f
 
 Cloudflare CLI
 
-Use `envOverrides` with `bindings.worker()` when you want to control the behavior of a binding. It routes the binding to a test Worker running inside the test server. For example, a test Worker can replace the Browser Rendering binding and return a known screenshot without starting a browser.
+Use `envOverrides` with `bindings.worker()` when you want to control the behavior of a binding. It routes the binding to a test Worker running inside the test server. For example, a test Worker can replace the Browser Run binding and return a known screenshot without starting a browser.
 
 The test Worker can also expose JSRPC methods that configure its behavior. Use `worker.getExport()` to access the default export from your test. The test Worker in this example is a project of its own, so build it with `cf build` too.
     
@@ -310,7 +310,7 @@ The test Worker can also expose JSRPC methods that configure its behavior. Use `
     			projectDir: "./workers/web",
     			envOverrides: { BROWSER: bindings.worker({ worker: "mock-browser" }) },
     		},
-    		// The test Worker (mock-browser) that replaces the Browser Rendering binding
+    		// The test Worker (mock-browser) that replaces the Browser Run binding
     		{ projectDir: "./workers/mock-browser" },
     	],
     });
@@ -334,7 +334,7 @@ The test Worker can also expose JSRPC methods that configure its behavior. Use `
     			projectDir: "./workers/web",
     			envOverrides: { BROWSER: bindings.worker({ worker: "mock-browser" }) },
     		},
-    		// The test Worker (mock-browser) that replaces the Browser Rendering binding
+    		// The test Worker (mock-browser) that replaces the Browser Run binding
     		{ projectDir: "./workers/mock-browser" },
     	],
     });
@@ -422,7 +422,7 @@ For a small mock, write the test Worker's code inline with `miniflareConfig`, so
 
 Wrangler
 
-Use `bindingOverrides` when you want to control the behavior of a binding. It routes the binding to a test Worker running inside the harness. For example, a test Worker can replace the Browser Rendering binding and return a known screenshot without starting a browser.
+Use `bindingOverrides` when you want to control the behavior of a binding. It routes the binding to a test Worker running inside the harness. For example, a test Worker can replace the Browser Run binding and return a known screenshot without starting a browser.
 
 The test Worker can also expose JSRPC methods that configure its behavior. Use `worker.getExport()` to access the default export from your test.
     
@@ -433,7 +433,7 @@ The test Worker can also expose JSRPC methods that configure its behavior. Use `
     			configPath: "./workers/web/wrangler.jsonc",
     			bindingOverrides: { BROWSER: "mock-browser" },
     		},
-    		// The test Worker (mock-browser) that replaces the Browser Rendering binding
+    		// The test Worker (mock-browser) that replaces the Browser Run binding
     		{ configPath: "./workers/mock-browser/wrangler.jsonc" },
     	],
     });
@@ -454,7 +454,7 @@ The test Worker can also expose JSRPC methods that configure its behavior. Use `
     			configPath: "./workers/web/wrangler.jsonc",
     			bindingOverrides: { BROWSER: "mock-browser" },
     		},
-    		// The test Worker (mock-browser) that replaces the Browser Rendering binding
+    		// The test Worker (mock-browser) that replaces the Browser Run binding
     		{ configPath: "./workers/mock-browser/wrangler.jsonc" },
     	],
     });

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agent-setup/claude-code/
 title: Claude Code + Cloudflare \u00b7 Agent setup docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T16:35:04.387199+00:00
+fetched_at: 2026-12-15T21:23:47.488381+00:00
 ---
 
 # Claude Code + Cloudflare · Agent setup docs
@@ -33,7 +33,7 @@ Install the Claude Code CLI. For Windows, Homebrew, WinGet, or npm, see the [Cla
 
   2. **Launch Claude Code in your project**
 
-Start Claude Code from the root of your project, where `wrangler.jsonc` or `cloudflare.config.ts` lives (if either exists).
+Start Claude Code from the root of your project, where `cloudflare.config.ts` or `wrangler.jsonc` lives (if either exists).
          
          claude
 
@@ -67,7 +67,7 @@ Skills are instructions the agent loads on demand. The [cloudflare/skills](https
   * agents-sdkBuild, debug, or review Cloudflare Agents SDK applications using the agents package.
   * artifactsBuild, debug, or review code that uses Cloudflare Artifacts, Git-compatible versioned storage, from Workers, the REST API, or Git clients. Use for the env.ARTIFACTS binding, creating, forking, or importing repositories, repo-scoped tokens, and pushing commits from a Worker.
   * basinBuild and troubleshoot Cloudflare Basin analytics workflows with Basin Pipelines, Basin Catalog, and Basin SQL. Use for streaming data into R2 Iceberg tables, managing catalogs, or querying those tables; also use for requests using the former Data Platform, Pipelines, R2 Data Catalog, or R2 SQL names.
-  * cf-cliCloudflare's official cf CLI (beta) for the public Cloudflare API and Workers projects. Use for finding and running Cloudflare commands from the terminal — sign-in and profiles, cf cli search, cf schema, cf deploy/dev/build, resource commands for DNS, zones, D1, KV, and R2 — and for choosing between cf and Wrangler in a project.
+  * cf-cliCloudflare's official cf CLI (1.0, generally available) — the recommended default CLI for all new and existing Cloudflare projects. Use for finding and running Cloudflare commands from the terminal — sign-in and profiles, cf cli search, cf schema, cf docs search, cf init/dev/build/deploy, migrating Wrangler projects with cf migrate, resource commands for DNS, zones, D1, KV, and R2 — and for choosing between cf and Wrangler in a project.
   * cloudflareDiscover and choose Cloudflare products for apps, APIs, AI agents, storage, networking, and security. Use for architecture and product selection, including when the user describes a need without naming a Cloudflare product; then find the relevant skill or documentation. Also use when a Cloudflare-proxied site shows a Cloudflare error page, a `52x` status, a 1xxx error code, or a Cloudflare `403`, to decide whether to fix Cloudflare configuration or the origin.
   * cloudflare-app-bootstrapGet a Cloudflare Workers app to a working local request by connecting its bindings, secrets, and initial data, then verifying real application behavior. Use for app setup or onboarding after the project exists; use frameworks-on-cloudflare or cf-cli to create or configure the project, and wrangler or cf-cli for isolated commands.
   * cloudflare-email-serviceImplement or troubleshoot Cloudflare Email Sending and Email Routing integrations and their delivery configuration.
@@ -88,7 +88,7 @@ Skills are instructions the agent loads on demand. The [cloudflare/skills](https
   * workers-best-practicesCloudflare Workers best practices for production applications. Use when writing, reviewing, or configuring Workers.
   * workers-developmentRun, inspect, and debug Cloudflare Workers during local development with cf dev, wrangler dev, or the Cloudflare Vite plugin, using Local Explorer to read and seed binding data and query local traces and logs. Also routes production debugging to Workers observability. Use for debugging requests whether or not the project uses Wrangler.
   * workers-profilingProfile or debug CPU usage and memory allocation in deployed Cloudflare Workers and Durable Objects. Then use this information to optimize your code.
-  * wranglerRun or troubleshoot Wrangler CLI commands in projects that have a wrangler.jsonc, wrangler.json, or wrangler.toml file, including local development, Previews, deployment, and resource management. For new projects and projects without a Wrangler configuration file, use the cf CLI instead.
+  * wranglerRun or troubleshoot Wrangler CLI commands in existing projects that still have a wrangler.jsonc, wrangler.json, or wrangler.toml file, including local development, Previews, deployment, and resource management. Cloudflare CLI (cf) 1.0 is the recommended default for all new applications, and existing Wrangler projects are advised to attempt migrating to cf with cf migrate.
 
 
 
@@ -99,7 +99,6 @@ Live access to the Cloudflare API, docs, and observability.
 MCP servers provide typed tools to call into Cloudflare at runtime. There are two options: [Code Mode](https://blog.cloudflare.com/code-mode-mcp/) — a single server that covers the entire Cloudflare API (2,500+ endpoints in ~1,000 tokens) — or a set of focused, domain-specific servers hosted in the [cloudflare/mcp-server-cloudflare](https://github.com/cloudflare/mcp-server-cloudflare) repo. The full catalog is also in the [MCP servers for Cloudflare](https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/) docs.
 
   * Cloudflare API MCP Servercode modeBest when you want broad access across Cloudflare's APIs through code executionhttps://mcp.cloudflare.com/mcp
-  * Code mode APIcode modeBroad access to the full Cloudflare API via code execution, with minimal token overheadhttps://mcp.cloudflare.com/mcp
   * Browser Run serverFetch web pages, convert them to markdown and take screenshotshttps://browser.mcp.cloudflare.com/mcp
   * Cloudflare Blog serverSearch and read posts from the Cloudflare Bloghttps://blog.mcp.cloudflare.com/mcp
   * Cloudflare One CASB serverQuickly identify any security misconfigurations for SaaS applications to safeguard users & datahttps://casb.mcp.cloudflare.com/mcp
@@ -110,15 +109,15 @@ MCP servers provide typed tools to call into Cloudflare at runtime. There are tw
 
 
 
-Wrangler CLI
-
-Local dev, deploys, and Workers-specific commands.
-
-Use [Wrangler](https://developers.cloudflare.com/workers/wrangler/) for local development, deploys, and product-specific commands like `wrangler d1 migrations apply` or `wrangler tail`. The bundled **wrangler** Skill teaches the agent when to reach for it.
-
 Cloudflare CLI
 
-The [Cloudflare CLI](https://developers.cloudflare.com/cf/), `cf`, covers the public Cloudflare API and prints JSON output. Install it with `npm install -g cf`, then follow [Use cf with AI agents](https://developers.cloudflare.com/cf/agents/).
+Local development, deploys, and commands across the Cloudflare API.
+
+Use the [Cloudflare CLI](https://developers.cloudflare.com/cf/) (`cf`) for local development, deploys, and resource commands like `cf d1 migrations apply` or `cf observability tail`. It covers the public Cloudflare API and prints JSON output. Install it with `npm install -g cf`, then follow [Use cf with coding agents](https://developers.cloudflare.com/cf/agents/). The bundled `cf-cli` Skill teaches the agent when to reach for it.
+
+Existing Wrangler projects
+
+Projects with a `wrangler.jsonc` or `wrangler.toml` file can keep using [Wrangler](https://developers.cloudflare.com/workers/wrangler/), or move to `cf` with [Migrate a Wrangler project](https://developers.cloudflare.com/cf/wrangler/migrate/).
 
 Agent-friendly docs
 
@@ -155,9 +154,9 @@ For a full overview of how these docs are structured for agents, refer to the [D
 
 ## Tips
 
-  * The Skills plugin includes a wrangler Skill — Claude knows when to reach for `npx wrangler deploy`, `wrangler d1 migrations apply`, and other CLI commands automatically.
+  * The Skills plugin includes a `cf-cli` Skill — Claude knows when to reach for `cf deploy`, `cf d1 migrations apply`, and other CLI commands automatically.
   * The Cloudflare API MCP server uses Code Mode — Claude writes JavaScript against a TypeScript API to hit any of 2,500+ endpoints in ~1,000 tokens.
-  * Claude Code works best from the root of your Workers project where `wrangler.jsonc` or `cloudflare.config.ts` lives — this is what the agent uses to understand your bindings.
+  * Claude Code works best from the root of your Workers project where `cloudflare.config.ts` or `wrangler.jsonc` lives — this is what the agent uses to understand your bindings.
   * Use `claude mcp list` to verify Cloudflare servers are connected. For CI/CD, skip OAuth by passing a Cloudflare API token as a bearer token instead.
 
 
@@ -170,11 +169,11 @@ Installing additional MCP servers, and when to use Code Mode versus traditional 
 
 Should I use Skills, the MCP server, a CLI, or all of them?
 
-All three — and the Skills plugin configures them together. Skills give Claude persistent Cloudflare knowledge (when to use Durable Objects vs KV, what a good Workers project layout looks like). The Cloudflare API MCP server handles platform operations (DNS, WAF, R2 buckets, Zero Trust). Wrangler runs local dev and Workers-specific commands. The `wrangler` Skill teaches Claude when to reach for which. For tasks across the whole Cloudflare API, Claude can also use the [Cloudflare CLI](https://developers.cloudflare.com/cf/), `cf`.
+All three — and the Skills plugin configures them together. Skills give Claude persistent Cloudflare knowledge (when to use Durable Objects vs KV, what a good Workers project layout looks like). The Cloudflare API MCP server handles platform operations (DNS, WAF, R2 buckets, Zero Trust). The [Cloudflare CLI](https://developers.cloudflare.com/cf/) (`cf`) runs local dev, deploys, and commands across the Cloudflare API. The `cf-cli` Skill teaches Claude when to reach for which.
 
 Can Claude Code use the Cloudflare CLI?
 
-Yes. The [Cloudflare CLI](https://developers.cloudflare.com/cf/), `cf`, covers the whole Cloudflare API and prints JSON output. Install it with `npm install -g cf`, sign in with `cf auth login`, and tell Claude Code to prefer it in `CLAUDE.md`. Refer to [Use cf with AI agents](https://developers.cloudflare.com/cf/agents/).
+Yes. The [Cloudflare CLI](https://developers.cloudflare.com/cf/), `cf`, covers Workers projects and the whole Cloudflare API, and prints JSON output. Install it with `npm install -g cf`, sign in with `cf auth login`, and tell Claude Code to prefer it in `CLAUDE.md`. Refer to [Use cf with coding agents](https://developers.cloudflare.com/cf/agents/).
 
 How do I give Claude Code access to my Cloudflare account?
 
@@ -182,7 +181,7 @@ The first time Claude calls a Cloudflare tool, you will be redirected to authori
 
 Can Claude Code deploy to existing Workers projects?
 
-Yes. Run Claude Code from your existing project directory where `wrangler.jsonc` or `cloudflare.config.ts` is located, and it will understand your project configuration and deploy accordingly.
+Yes. Run Claude Code from your existing project directory where `cloudflare.config.ts` or `wrangler.jsonc` is located, and it will understand your project configuration and deploy accordingly.
 
 What does Code Mode mean for MCP?
 

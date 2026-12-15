@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/usage/web-search/
 title: Web Search \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:04:35.937113+00:00
+fetched_at: 2026-12-15T21:23:52.495397+00:00
 ---
 
 # Web Search · Cloudflare AI Gateway docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:04:35.937113+00:00
 
 # Web Search
 
-Last updated Jun 26, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ai-gateway/usage/web-search/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSupported providersAnthropic web searchOpenAI web searchxAI web searchAlibaba (Qwen) web searchSearch-first providers Perplexity ParallelModels without web search supportPricing and loggingRelated resources
 
@@ -349,7 +349,9 @@ The following models do not accept web search through AI Gateway:
 
 ## Pricing and logging
 
-Web search requests are billed at the upstream provider's web-search rates and flow through [Unified Billing](https://developers.cloudflare.com/ai-gateway/features/unified-billing/) along with the rest of the model call. AI Gateway does not charge a separate web-search fee.
+AI Gateway adds the provider's web search fee to the request cost, on top of token costs. [Unified Billing](https://developers.cloudflare.com/ai-gateway/features/unified-billing/) charges the fee with the rest of the model call, at the provider's public rate and with no markup. Google's free search allowances do not apply to Unified Billing requests.
+
+Requests that use [Bring Your Own Keys (BYOK)](https://developers.cloudflare.com/ai-gateway/configuration/bring-your-own-keys/) are not charged, because the provider bills you directly. Their cost in logs and analytics includes the fees.
 
 Web search tool calls and their results are visible in AI Gateway [logs](https://developers.cloudflare.com/ai-gateway/observability/logging/) alongside the rest of the request and response.
 

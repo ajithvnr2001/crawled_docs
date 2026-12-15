@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/browser-run/quick-actions/scrape-endpoint/
 title: /scrape - Scrape HTML elements \u00b7 Cloudflare Browser Run docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:38.667605+00:00
+fetched_at: 2026-12-15T21:23:48.900523+00:00
 ---
 
 # /scrape - Scrape HTML elements · Cloudflare Browser Run docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:05:38.667605+00:00
 
 # /scrape - Scrape HTML elements
 
-Last updated Sep 26, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/browser-run/quick-actions/scrape-endpoint/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewEndpointRequired fieldsCommon use casesBasic usage Extract headings and links from a URL Response fieldsAdvanced usage Handling JavaScript-heavy pages Set a custom user agentTroubleshooting
 
@@ -26,8 +26,8 @@ The `/scrape` endpoint extracts structured data from specific elements on a webp
 
 You can use this endpoint in two ways:
 
-  * **REST API** : [Create a custom API Token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) with `Browser Rendering - Edit` permission.
-  * **Workers Bindings** : Call the endpoint directly from a [Cloudflare Worker](https://developers.cloudflare.com/workers/) using the [Workers Bindings](https://developers.cloudflare.com/browser-run/reference/wrangler/#bindings). No API token is needed.
+  * **REST API** : [Create a custom API Token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) with `Browser Run - Edit` permission.
+  * **Workers Bindings** : Call the endpoint directly from a [Cloudflare Worker](https://developers.cloudflare.com/workers/) using the [Workers Bindings](https://developers.cloudflare.com/browser-run/reference/configuration/#bindings). No API token is needed.
 
 
 
@@ -141,7 +141,7 @@ Go to `https://example.com` and extract metadata from all `h1` and `a` elements 
     	},
     } satisfies ExportedHandler<Env>;
 
-Many more options exist, like setting HTTP credentials using `authenticate`, setting `cookies`, and using `gotoOptions` to control page load behaviour - check the endpoint [reference](https://developers.cloudflare.com/api/resources/browser_rendering/subresources/scrape/methods/create/) for all available parameters.
+Many more options exist, like setting HTTP credentials using `authenticate`, setting `cookies`, and using `gotoOptions` to control page load behaviour - check the endpoint [reference](https://developers.cloudflare.com/api/browser-run/quick-action/methods/scrape/) for all available parameters.
 
 ### Response fields
 
@@ -159,7 +159,7 @@ Many more options exist, like setting HTTP credentials using `authenticate`, set
 
 Looking for more parameters?
 
-Visit the [Browser Run API reference](https://developers.cloudflare.com/api/resources/browser_rendering/subresources/scrape/methods/create/) for all available parameters, such as setting HTTP credentials using `authenticate`, setting `cookies`, and customizing load behavior using `gotoOptions`.
+Visit the [Browser Run API reference](https://developers.cloudflare.com/api/browser-run/quick-action/methods/scrape/) for all available parameters, such as setting HTTP credentials using `authenticate`, setting `cookies`, and customizing load behavior using `gotoOptions`.
 
 ### Handling JavaScript-heavy pages
 

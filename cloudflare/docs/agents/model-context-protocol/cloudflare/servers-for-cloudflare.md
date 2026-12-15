@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/
 title: Cloudflare's own MCP servers \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:48.845332+00:00
+fetched_at: 2026-12-15T21:23:52.860245+00:00
 ---
 
 # Cloudflare's own MCP servers · Cloudflare Agents docs
@@ -22,9 +22,9 @@ fetched_at: 2026-12-01T18:53:48.845332+00:00
 
 # Cloudflare's own MCP servers
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewCloudflare API MCP server Connect to the Cloudflare API MCP server Install via agent and IDE plugins Available tools TroubleshootingProduct-specific MCP servers
+OverviewCloudflare API MCP server Connect to the Cloudflare API MCP server Install via agent and IDE plugins Available tools Telemetry TroubleshootingProduct-specific MCP servers
 
 Cloudflare runs a catalog of managed remote MCP servers which you can connect to using OAuth on clients like [Claude ↗︎](https://modelcontextprotocol.io/quickstart/user), [Windsurf ↗︎](https://docs.windsurf.com/windsurf/cascade/mcp), our own [AI Playground ↗︎](https://playground.ai.cloudflare.com/) or any [SDK that supports MCP ↗︎](https://github.com/cloudflare/agents/tree/main/packages/agents/src/mcp).
 
@@ -117,6 +117,10 @@ Tool | Purpose | Example arguments
 `whoami` | Returns an opaque profile `id` and, if available, a display `email` or `name`. | `{}`  
   
 If your MCP client runs its own Code Mode layer and needs a tool for each API operation instead of `search` and `execute`, connect to `https://mcp.cloudflare.com/mcp?codemode=false`. Both `docs` and `whoami` stay available in that mode. When enabled on the server, `submit_feedback` is also available in both modes to send feedback about Cloudflare products or the MCP server.
+
+### Telemetry
+
+Cloudflare collects usage data about tool calls and the Cloudflare API requests they send, to find bugs and improve the Cloudflare API MCP server. Refer to the [telemetry policy ↗︎](https://github.com/cloudflare/mcp/blob/main/TELEMETRY.md) for what is and is not collected.
 
 ### Troubleshooting
 

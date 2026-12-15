@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cache/how-to/cache-response-rules/create-api/
 title: Create a Cache Response Rule via API \u00b7 Cloudflare Cache (CDN) docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:42.284977+00:00
+fetched_at: 2026-12-15T21:23:50.688487+00:00
 ---
 
 # Create a Cache Response Rule via API · Cloudflare Cache (CDN) docs
@@ -22,7 +22,7 @@ Cache configuration
 
 # Create a rule via API
 
-Last updated Apr 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/cache/how-to/cache-response-rules/create-api/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBasic rule settingsProcedureExample requestsRequired API token permissions
 
@@ -111,12 +111,12 @@ Update a zone entry point rulesetbash
     	--json '{
     		"rules": [
     				{
-    						"expression": "any(http.response.headers.names[*] == \"Surrogate-Keys\")",
+    						"expression": "any(http.response.headers.names[*] == \"surrogate-keys\")",
     						"description": "Extract cache tags from alternative CDN response header",
     						"action": "set_cache_tags",
     						"action_parameters": {
     								"operation": "add",
-    								"expression": "split(http.response.headers[\"Surrogate-Keys\"][0], \",\", 1)"
+    								"expression": "split(http.response.headers[\"surrogate-keys\"][0], \",\", 128)"
     						}
     				}
     		]

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/observability/logs/log-explorer/faq/
 title: FAQ \u00b7 Cloudflare Observability docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-16T06:37:10.346991+00:00
+fetched_at: 2026-12-15T21:23:45.848098+00:00
 ---
 
 # FAQ · Cloudflare Observability docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-16T06:37:10.346991+00:00
 
 # FAQ
 
-Last updated Oct 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWhich fields (or columns) are available for querying?Why is the MatchedRules field empty for some requests?Why does my query not complete or time out?Why do I not see any logs in my queries after enabling the dataset?My query returned an error. How do I figure out what went wrong?Where is the data stored?Does Log Explorer support Customer Metadata Boundary?Are there any constraints on the log volume that Log Explorer can support?How is Log Explorer different from Logpush? Do I need both?Is there a free version or trial of Log Explorer?How is Log Explorer billed?Are logs from attack traffic included in my Log Explorer usage?How does Log Explorer store data in R2, and why do I not see it in my own R2 bucket?Are Custom Dashboards based on R2 Log Explorer data, or on GraphQL?How can I track my Log Explorer usage?How do I turn off Log Explorer? 1\. Stop log ingestion 2\. Cancel the Log Explorer subscription
 
@@ -31,6 +31,8 @@ These questions cover Log Explorer (Legacy).
 ## Which fields (or columns) are available for querying?
 
 All fields listed in [Datasets](https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/) for the [supported datasets](https://developers.cloudflare.com/observability/logs/log-explorer/manage-datasets/#supported-datasets) can be queried.
+
+Log Explorer does not support [WAF payload logging](https://developers.cloudflare.com/waf/payload-logging/) for the Firewall Events (`firewall_events`) dataset. To view or export encrypted matched payloads, use [Security Events](https://developers.cloudflare.com/waf/payload-logging/view/) or [Logpush](https://developers.cloudflare.com/waf/payload-logging/decrypt-in-logs/).
 
 ## Why is the `MatchedRules` field empty for some requests?
 

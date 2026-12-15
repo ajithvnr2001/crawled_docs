@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/platform/limits/
 title: Limits \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:14.731211+00:00
+fetched_at: 2026-12-15T21:23:44.548216+00:00
 ---
 
 # Limits · Cloudflare Agents docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-09T14:29:14.731211+00:00
 
 # Limits
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Limits that apply to authoring, deploying, and running Agents are detailed below.
 
@@ -43,7 +43,7 @@ To request an adjustment to a limit, complete the [Limit Increase Request Form �
 
   1. Yes, really. You can have tens of millions of Agents running concurrently, as each Agent is mapped to a [unique Durable Object](https://developers.cloudflare.com/durable-objects/concepts/what-are-durable-objects/) (actor). ↩
 
-  2. You can deploy up to [500 scripts per account](https://developers.cloudflare.com/workers/platform/limits/), but each script (project) can define multiple Agents. Each deployed script can be up to 10 MB on the [Workers Paid Plan](https://developers.cloudflare.com/workers/platform/pricing/#workers) ↩
+  2. You can deploy up to [500 scripts per account](https://developers.cloudflare.com/workers/platform/limits/), but each script (project) can define multiple Agents. Each deployed script can be up to 64 MiB (uncompressed) on both the Workers Free and Paid plans. Refer to [Worker size limits](https://developers.cloudflare.com/workers/platform/limits/#worker-size) ↩
 
   3. Compute (CPU) time per Agent is limited to 30 seconds, but this is refreshed when an Agent receives a new HTTP request, runs a [scheduled task](https://developers.cloudflare.com/agents/agent-class/schedule-tasks/), or an incoming WebSocket message. ↩ ↩2
 

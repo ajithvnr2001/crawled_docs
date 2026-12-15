@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/best-practices/
 title: Workers Best Practices \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T09:57:30.949651+00:00
+fetched_at: 2026-12-15T21:23:46.721077+00:00
 ---
 
 # Workers Best Practices · Cloudflare Workers docs
@@ -17,7 +17,7 @@ fetched_at: 2026-11-28T09:57:30.949651+00:00
 
 # Workers Best Practices
 
-Last updated Nov 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewConfiguration Keep your compatibility date current Enable nodejs_compat Enable source maps Generate binding types with wrangler types Store secrets with wrangler secret, not in source Configure environments deliberately Set up custom domains or routes correctlyRequest and response handling Stream request and response bodies Use waitUntil for work after the responseArchitecture Use bindings for Cloudflare services, not REST APIs Use Queues and Workflows for async and background work Use service bindings for Worker-to-Worker communication Use Hyperdrive for external database connections Use Durable Objects for WebSockets Use Workers Static Assets for new projectsObservability Enable Workers Logs and TracesCode patterns Do not store request-scoped state in global scope Always await or waitUntil your PromisesSecurity Use Web Crypto for secure token generation Do not use passThroughOnException as error handlingDevelopment and testing Test with @cloudflare/vitest-pluginRelated resources
 
@@ -35,7 +35,7 @@ The [`compatibility_date`](https://developers.cloudflare.com/workers/configurati
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-11-28",
+    	"compatibility_date": "2026-12-15",
     	"compatibility_flags": ["nodejs_compat"],
     }
     
@@ -44,7 +44,7 @@ The [`compatibility_date`](https://developers.cloudflare.com/workers/configurati
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-11-28"
+    compatibility_date = "2026-12-15"
     compatibility_flags = [ "nodejs_compat" ]
 
 For more information, refer to [Compatibility dates](https://developers.cloudflare.com/workers/configuration/compatibility-dates/).
@@ -59,7 +59,7 @@ The [`nodejs_compat`](https://developers.cloudflare.com/workers/runtime-apis/nod
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-11-28",
+    	"compatibility_date": "2026-12-15",
     	"compatibility_flags": ["nodejs_compat"],
     }
     
@@ -68,7 +68,7 @@ The [`nodejs_compat`](https://developers.cloudflare.com/workers/runtime-apis/nod
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-11-28"
+    compatibility_date = "2026-12-15"
     compatibility_flags = [ "nodejs_compat" ]
 
 For more information, refer to [Node.js compatibility](https://developers.cloudflare.com/workers/runtime-apis/nodejs/).
@@ -145,7 +145,7 @@ Secrets (API keys, tokens, database credentials) must never appear in your Wrang
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-11-28",
+    	"compatibility_date": "2026-12-15",
     	"compatibility_flags": ["nodejs_compat"],
     
     	// ✅ Good: non-secret configuration lives in version control
@@ -162,7 +162,7 @@ Secrets (API keys, tokens, database credentials) must never appear in your Wrang
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-11-28"
+    compatibility_date = "2026-12-15"
     compatibility_flags = [ "nodejs_compat" ]
     
     [vars]
@@ -203,7 +203,7 @@ Each environment is treated separately. Bindings and vars need to be declared pe
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-11-28",
+    	"compatibility_date": "2026-12-15",
     	"compatibility_flags": ["nodejs_compat"],
     
     	// This binding only applies to the root Worker
@@ -232,7 +232,7 @@ Each environment is treated separately. Bindings and vars need to be declared pe
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-11-28"
+    compatibility_date = "2026-12-15"
     compatibility_flags = [ "nodejs_compat" ]
     
     [[kv_namespaces]]
@@ -287,7 +287,7 @@ The most common mistake with routes is missing the DNS record. Without a proxied
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-11-28",
+    	"compatibility_date": "2026-12-15",
     	"compatibility_flags": ["nodejs_compat"],
     
     	// Option 1: Custom domain — Worker is the origin, DNS is managed automatically
@@ -305,7 +305,7 @@ The most common mistake with routes is missing the DNS record. Without a proxied
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-11-28"
+    compatibility_date = "2026-12-15"
     compatibility_flags = [ "nodejs_compat" ]
     
     [[routes]]
@@ -738,7 +738,7 @@ Create a new `Client` on each request. Hyperdrive manages the underlying pool, s
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-11-28",
+    	"compatibility_date": "2026-12-15",
     	"compatibility_flags": ["nodejs_compat"],
     
     	"hyperdrive": [{ "binding": "HYPERDRIVE", "id": "<YOUR_HYPERDRIVE_ID>" }],
@@ -749,7 +749,7 @@ Create a new `Client` on each request. Hyperdrive manages the underlying pool, s
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-11-28"
+    compatibility_date = "2026-12-15"
     compatibility_flags = [ "nodejs_compat" ]
     
     [[hyperdrive]]
@@ -960,7 +960,7 @@ For a purely static site, point `assets.directory` at your build output. No Work
     	// Static site — no Worker script needed
     	"name": "my-static-site",
     	// Set this to today's date
-    	"compatibility_date": "2026-11-28",
+    	"compatibility_date": "2026-12-15",
     	"compatibility_flags": ["nodejs_compat"],
     
     	"assets": {
@@ -971,7 +971,7 @@ For a purely static site, point `assets.directory` at your build output. No Work
     
     name = "my-static-site"
     # Set this to today's date
-    compatibility_date = "2026-11-28"
+    compatibility_date = "2026-12-15"
     compatibility_flags = [ "nodejs_compat" ]
     
     [assets]
@@ -995,7 +995,7 @@ Use structured JSON logging with `console.log` so logs are searchable and filter
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-11-28",
+    	"compatibility_date": "2026-12-15",
     	"compatibility_flags": ["nodejs_compat"],
     
     	"observability": {
@@ -1016,7 +1016,7 @@ Use structured JSON logging with `console.log` so logs are searchable and filter
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-11-28"
+    compatibility_date = "2026-12-15"
     compatibility_flags = [ "nodejs_compat" ]
     
     [observability]
@@ -1203,14 +1203,9 @@ A `Promise` that is not `await`ed, `return`ed, or passed to `ctx.waitUntil()` is
 
 Choose based on whether the response depends on the work. Use `await` or `return` for work that must complete before the response is correct. Use `ctx.waitUntil()` for work that can run after the response is sent and can finish within the `waitUntil()` time limit.
 
-Enable the `no-floating-promises` lint rule to catch these at development time. If you use ESLint, enable [`@typescript-eslint/no-floating-promises` ↗︎](https://typescript-eslint.io/rules/no-floating-promises/). If you use oxlint, enable [`typescript/no-floating-promises` ↗︎](https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-floating-promises.html).
-    
-    
-    # ESLint (typescript-eslint)
-    npx eslint --rule '{"@typescript-eslint/no-floating-promises": "error"}' src/
-    
-    # oxlint
-    npx oxlint --deny typescript/no-floating-promises src/
+For new Workers projects, use [`@cloudflare/oxlint-config` ↗︎](https://github.com/cloudflare/oxlint-config). This preset enables `typescript/no-floating-promises` to catch unfinished work before deployment. For setup instructions, refer to [Lint a Worker with Oxlint](https://developers.cloudflare.com/workers/vite-plugin/vite-plus/#lint-a-worker-with-oxlint).
+
+If your project already uses type-aware linting, enable [`@typescript-eslint/no-floating-promises` ↗︎](https://typescript-eslint.io/rules/no-floating-promises/) in ESLint or [`typescript/no-floating-promises` ↗︎](https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-floating-promises.html) in Oxlint.
 
 src/index.jsjs
     

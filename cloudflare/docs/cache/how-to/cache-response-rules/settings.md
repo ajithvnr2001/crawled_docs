@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cache/how-to/cache-response-rules/settings/
 title: Cache Response Rules settings \u00b7 Cloudflare Cache (CDN) docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-29T08:14:00.067328+00:00
+fetched_at: 2026-12-15T21:23:50.164774+00:00
 ---
 
 # Cache Response Rules settings · Cloudflare Cache (CDN) docs
@@ -22,7 +22,7 @@ Cache configuration
 
 # Available settings
 
-Last updated Oct 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewExpression fields Request fields Response fieldsFunctionsOperatorsAvailable actions Action: set_cache_settings Action: set_cache_tags Action: set_cache_control
 
@@ -146,14 +146,30 @@ Refer to [Create a rule via API](https://developers.cloudflare.com/cache/how-to/
 
 ### Action: set_cache_tags
 
-Modifies the cache tags associated with the response. Cache tags can be used for targeted [cache purging](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/).
+Changes the tags that Cloudflare uses to [purge a cached response](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/). Cloudflare starts with the origin tags and applies matching actions in rule order. It ignores case and removes duplicate tags.
+
+  * `add` adds tags to the current list.
+  * `remove` removes matching tags. If you remove every tag, the response has no tags.
+  * `set` replaces all tags from the origin and earlier rules. If the expression returns only empty or oversized tags, the new list is empty.
+
+
 
 Parameter | Type | Description  
 ---|---|---  
 `operation` | String | **Required.** One of: `add`, `remove`, `set`.  
-`values` | Array | A list of cache tag strings. Mutually exclusive with `expression`.  
-`expression` | String | An expression that evaluates to an array of cache tags. Mutually exclusive with `values`.  
+`values` | Array | Up to 25 static tags per action, each 1 to 100 bytes long. Mutually exclusive with `expression`.  
+`expression` | String | An expression that returns an array of tags. Cloudflare ignores empty values and values over 1,024 bytes. Mutually exclusive with `values`.  
   
+Cloudflare rejects a rule if a static value exceeds these limits or contains a space or a character outside printable ASCII. Cloudflare also rejects an expression that reads the `Cache-Tag` header, because Cloudflare already reads that header from the origin. If the source header is missing, Cloudflare skips the operation.
+
+The [limit of 1,000 tags per cached resource](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/#cache-tag-limits) applies to the final list after all matching rules run.
+
+For example, if your origin sends 990 distinct tags, you can add 10 new tags. If you remove 20 tags first, you can add 30 new tags.
+
+Cloudflare stores the resulting list alongside the original `Cache-Tag` headers. Large combined headers can cause cache misses even when the origin headers fit within the [response header limit](https://developers.cloudflare.com/fundamentals/reference/connection-limits/#response-limits). Removing tags in a rule does not reduce the size of the origin headers.
+
+If a Worker supplies tags through `cf.cacheTags` for the same fetch, Cloudflare combines them with the origin tags. It ignores tag changes from Cache Response Rules.
+
 API information
 
 API action: `set_cache_tags`.
@@ -171,7 +187,7 @@ API configuration example (expression)json
     
     "action_parameters": {
       "operation": "add",
-      "expression": "split(http.response.headers[\"Surrogate-Keys\"][0], \",\", 1)"
+      "expression": "split(http.response.headers[\"surrogate-keys\"][0], \",\", 128)"
     }
 
 Refer to [Create a rule via API](https://developers.cloudflare.com/cache/how-to/cache-response-rules/create-api/) for complete API examples.

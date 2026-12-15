@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai/
 title: Overview \u00b7 Cloudflare AI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:04:44.043498+00:00
+fetched_at: 2026-12-15T21:23:49.752956+00:00
 ---
 
 # Overview · Cloudflare AI docs
@@ -16,7 +16,7 @@ fetched_at: 2026-10-08T07:04:44.043498+00:00
 
 # AI
 
-Last updated Sep 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ai/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewGet startedRelated products
 
@@ -60,7 +60,7 @@ Create fully managed RAG pipelines for your AI applications.
 
 Analyze and control third-party AI crawlers on your website.
 
-[Browser Rendering](https://developers.cloudflare.com/browser-run/)
+[Browser Run](https://developers.cloudflare.com/browser-run/)
 
 Control and interact with headless browser instances for AI data extraction.
 

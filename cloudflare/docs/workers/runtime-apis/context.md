@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/runtime-apis/context/
 title: Context (ctx) \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T09:55:21.679169+00:00
+fetched_at: 2026-12-15T21:23:53.721839+00:00
 ---
 
 # Context (ctx) · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-18T09:55:21.679169+00:00
 
 # Context (ctx)
 
-Last updated Nov 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overviewpropsexports Specifying ctx.props when using ctx.exports TypeScript types for ctx.exports and ctx.propstracingwaitUntilpassThroughOnException
 
@@ -72,6 +72,10 @@ Now frontend-worker can make calls to doc-worker with code like `env.DOC_SERVICE
 The configuration contains a `props` value. This in an arbitrary JSON value. When the `DOC_SERVICE` binding is used, the `DocServiceApi` instance receiving the call will be able to access this `props` value as `this.ctx.props`. Here, we've configured `props` to specify that the call comes from frontend-worker, and that it should be allowed to read and write documents. However, the contents of `props` can be anything you want.
 
 The Workers platform is designed to ensure that `ctx.props` can only be set by someone who has permission to edit and deploy the worker to which it is being delivered. This means that you can trust that the content of `ctx.props` is authentic. There is no need to use secret keys or cryptographic signatures in a `ctx.props` value.
+
+Placement
+
+If the Worker receiving the call uses [placement](https://developers.cloudflare.com/workers/configuration/placement/), `ctx.props` can be missing. Placement does not pass on `props` when it forwards a `fetch()` call to the Worker's default entrypoint. RPC calls and calls to named entrypoints are not affected. For more information, refer to [Placement Behavior](https://developers.cloudflare.com/workers/configuration/placement/#placement-behavior).
 
 `ctx.props` can also be used to configure an RPC interface to represent a _specific_ resource, thus creating a "custom binding". For example, we could configure a Service Binding to our "doc-worker" which grants access only to a specific document:
     

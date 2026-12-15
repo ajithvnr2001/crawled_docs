@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ai-gateway/observability/costs/
 title: Costs \u00b7 Cloudflare AI Gateway docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:04:31.594150+00:00
+fetched_at: 2026-12-15T21:23:52.900134+00:00
 ---
 
 # Costs · Cloudflare AI Gateway docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:04:31.594150+00:00
 
 # Costs
 
-Last updated Sep 24, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ai-gateway/observability/costs/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewTrack costs across AI providersCustom costs
 
@@ -36,7 +36,7 @@ AI Gateway makes it easier to monitor and estimate token based costs across all 
 
 Note
 
-The cost metric is an **estimation** based on the number of tokens sent and received in requests. While this metric can help you monitor and predict cost trends, refer to your provider's dashboard for the most **accurate** cost details.
+The cost metric is an **estimation** based on the number of tokens sent and received in requests, plus usage fees for built-in provider tools (such as [web search](https://developers.cloudflare.com/ai-gateway/usage/web-search/#pricing-and-logging)) where supported. While this metric can help you monitor and predict cost trends, refer to your provider's dashboard for the most **accurate** cost details.
 
 Caution
 

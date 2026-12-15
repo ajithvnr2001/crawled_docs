@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ssl/get-started/
 title: Get started with SSL/TLS \u00b7 Cloudflare SSL/TLS docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:15:41.199816+00:00
+fetched_at: 2026-12-15T21:23:51.094730+00:00
 ---
 
 # Get started with SSL/TLS · Cloudflare SSL/TLS docs
@@ -17,7 +17,7 @@ fetched_at: 2026-10-08T07:15:41.199816+00:00
 
 # Get started
 
-Last updated May 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ssl/get-started/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you beginChoose an edge certificateChoose your encryption modeEnforce HTTPS connectionsSEO considerationsOptional - Enable additional features
 
@@ -66,7 +66,7 @@ Once you have chosen your edge certificate, [choose an encryption mode](https://
 
 Encryption modes control how Cloudflare manages two separate connections: one between visitors and Cloudflare, and another between Cloudflare and your origin server. Modes range from no encryption to strict validation of your origin certificate. For more context, refer to the [concepts page](https://developers.cloudflare.com/ssl/concepts/#ssltls-certificate).
 
-[Full (strict)](https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/full-strict/) mode — the most secure option — requires a valid, unexpired certificate on your origin server. You can use a certificate from a publicly trusted certificate authority (CA), or generate a free [Origin CA certificate](https://developers.cloudflare.com/ssl/origin-configuration/origin-ca/) from Cloudflare. Each encryption mode page lists its specific requirements.
+[Full (strict)](https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/full-strict/) mode requires a valid, unexpired certificate on your origin server. By default, you can use a certificate from a publicly trusted certificate authority (CA) or a free [Origin CA certificate](https://developers.cloudflare.com/ssl/origin-configuration/origin-ca/) from Cloudflare. If you use a [Custom Origin Trust Store](https://developers.cloudflare.com/ssl/origin-configuration/custom-origin-trust-store/), the certificate must chain to a CA in that store. Enterprise customers who require HTTPS to the origin even for HTTP visits can use [Strict (SSL-Only Origin Pull)](https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/ssl-only-origin-pull/).
 
 ## Enforce HTTPS connections
 

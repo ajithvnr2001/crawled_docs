@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/runtime-apis/request/
 title: Request \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T11:17:35.478627+00:00
+fetched_at: 2026-12-15T21:23:48.105220+00:00
 ---
 
 # Request · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-30T11:17:35.478627+00:00
 
 # Request
 
-Last updated Nov 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBackgroundConstructor ParametersProperties IncomingRequestCfPropertiesMethods Instance methodsThe Request context When passing a promise to fetch event .respondWith() Errors when attempting to access an inactive Request context Set the Content-Length headerDifferences The cf property The headers property Immutability Redirect handlingRelated resources
 
@@ -117,7 +117,8 @@ Invalid or incorrectly-named keys in the `cf` object will be silently ignored. C
     * A request’s cache key is what determines if two requests are the same for caching purposes. If a request has the same cache key as some previous request, then Cloudflare can serve the same cached response for both.
   * `cacheTags` Array<string> optional
 
-    * This option appends additional [**Cache-Tag**](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/) headers to the response from the origin server. This allows for purges of cached content based on tags provided by the Worker, without modifications to the origin server. This is performed using the [**Purge by Tag**](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/#purge-using-cache-tags) feature.
+    * Adds [cache tags](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/#cache-tag-limits) to the response that `fetch()` caches. Cloudflare combines the origin tags with the Worker tags and ignores tag changes from Cache Response Rules. Cloudflare ignores `cacheTags` when you fetch a hostname on another Cloudflare zone.
+    * The default limit for Worker tags is 1,024 bytes in total. Each comma between tags counts as one byte. Cloudflare processes the array in order. If a tag does not fit, Cloudflare skips that tag and continues with the next one. For example, two 512-byte tags need 1,025 bytes with the comma, so only the first tag fits.
   * `cacheTtl` `number` optional
 
     * This option forces Cloudflare to cache the response for this request, regardless of what headers are seen on the response. This is equivalent to setting two Page Rules: [**Edge Cache TTL**](https://developers.cloudflare.com/cache/how-to/edge-browser-cache-ttl/) and [**Cache Level** (to **Cache Everything**)](https://developers.cloudflare.com/rules/page-rules/reference/settings/). The value must be zero or a positive number. A value of `0` indicates that the cache asset expires immediately. This option applies to `GET` and `HEAD` request methods only.
@@ -376,6 +377,9 @@ All plans have access to:
   * `tlsClientHelloLength` string
 
     * The length of the client hello message sent in a [TLS handshake ↗︎](https://www.cloudflare.com/learning/ssl/what-happens-in-a-tls-handshake/). For example, `"508"`. Specifically, the length of the bytestring of the client hello.
+  * `tlsClientKeyExchangeGroup` string | undefined
+
+    * The TLS key exchange group negotiated between the client and Cloudflare, for example, `"X25519MLKEM768"` for a [hybrid post-quantum key exchange](https://developers.cloudflare.com/ssl/post-quantum-cryptography/#hybrid-key-agreement), or `"X25519"` or `"P-256"` for a classical key exchange. Returns `"UNK"` if TLS was used but no group was reported, which does not prove the exchange was classical, and `"NONE"` if no named group was used, for example TLS 1.2 with RSA key exchange. The property is not present if client TLS metadata is unavailable. The value describes the connection to Cloudflare, not the connection from Cloudflare to your origin. Your Worker reads the value after the TLS handshake, so it cannot upgrade a classical connection to post-quantum TLS. Refer to [Warn visitors without post-quantum TLS](https://developers.cloudflare.com/workers/examples/post-quantum-tls-notice/) for an example.
   * `tlsClientRandom` string
 
     * The value of the 32-byte random value provided by the client in a [TLS handshake ↗︎](https://www.cloudflare.com/learning/ssl/what-happens-in-a-tls-handshake/). Refer to [RFC 8446 ↗︎](https://datatracker.ietf.org/doc/html/rfc8446#section-4.1.2) for more details.

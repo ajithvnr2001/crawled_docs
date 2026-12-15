@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/browser-run/quick-actions/json-endpoint/
 title: /json - Capture structured data using AI \u00b7 Cloudflare Browser Run docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:45.556524+00:00
+fetched_at: 2026-12-15T21:23:49.252181+00:00
 ---
 
 # /json - Capture structured data using AI · Cloudflare Browser Run docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-09T14:29:45.556524+00:00
 
 # /json - Capture structured data using AI
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewEndpointRequired fieldsCommon use casesBasic usage With a Prompt and JSON schema With only a prompt With only a JSON schema (no prompt)Advanced usage Using a custom model (BYO API Key) Using a custom model with fallbacksTroubleshooting JSON extraction returns null or empty results Handling JavaScript-heavy pages Set a custom user agentTroubleshooting
 
@@ -344,7 +344,7 @@ In this case, you supply a JSON schema via the `response_format` parameter. The 
 
 Looking for more parameters?
 
-Visit the [Browser Run API reference](https://developers.cloudflare.com/api/resources/browser_rendering/subresources/json/methods/create/) for all available parameters, such as setting HTTP credentials using `authenticate`, setting `cookies`, and customizing load behavior using `gotoOptions`.
+Visit the [Browser Run API reference](https://developers.cloudflare.com/api/browser-run/quick-action/methods/json/) for all available parameters, such as setting HTTP credentials using `authenticate`, setting `cookies`, and customizing load behavior using `gotoOptions`.
 
 ### Using a custom model (BYO API Key)
 

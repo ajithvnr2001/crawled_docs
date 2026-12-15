@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/cache/purge/
 title: Purge and invalidate the cache \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-21T09:24:31.056140+00:00
+fetched_at: 2026-12-15T21:23:49.976188+00:00
 ---
 
 # Purge and invalidate the cache · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-21T09:24:31.056140+00:00
 
 # Purge and invalidate the cache
 
-Last updated Nov 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewTwo ways to call purgePurge modesPurge by tag Attach tags on write Trigger the purge Tag scope across entrypoints Use hierarchical tags Version-specific purgingPurge by path prefix Purge a single URLPurge everythingInvalidate cached responses Answer conditional requestsPurge propagationReturn valueRate limits
 
@@ -219,7 +219,7 @@ src/index.tsts
 
 The `Cache-Tag` header value is a comma-separated list of tags. Cloudflare strips this header before returning the response to clients.
 
-Tag values must be **printable ASCII** (no spaces, no Unicode), each tag is at most **1024 characters** long, and a response can carry up to **1000 tags**. Tag matching at purge time is **case-insensitive** , so `Foo` and `foo` purge the same set of responses. Invalid tags are silently dropped at storage time — the response is still cached with the remaining valid tags. Refer to [Cache tag limits](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/#a-few-things-to-remember) for the full list.
+Tag values must be **printable ASCII** (no spaces, no Unicode), each tag is at most **1024 characters** long, and a response can carry up to **1000 tags**. Tag matching at purge time is **case-insensitive** , so `Foo` and `foo` purge the same set of responses. Invalid tags are silently dropped at storage time — the response is still cached with the remaining valid tags. Refer to [Cache tag limits](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/#cache-tag-limits) for the full list.
 
 ### Trigger the purge
 
@@ -315,7 +315,7 @@ src/index.tsts
 
 Purging the tag `_path:/blog/2025/` then deletes every cached response whose URL starts with `/blog/2025/`.
 
-For limits on the number, length, and character set of tags, refer to [Cache tag limits](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/#a-few-things-to-remember).
+For limits on the number, length, and character set of tags, refer to [Cache tag limits](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/#cache-tag-limits).
 
 ### Version-specific purging
 
@@ -329,7 +329,7 @@ Add the [version metadata binding](https://developers.cloudflare.com/workers/run
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-11-21",
+    	"compatibility_date": "2026-12-15",
     	"cache": { "enabled": true, "cross_version_cache": true },
     	"version_metadata": { "binding": "CF_VERSION_METADATA" },
     }
@@ -339,7 +339,7 @@ Add the [version metadata binding](https://developers.cloudflare.com/workers/run
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-11-21"
+    compatibility_date = "2026-12-15"
     
     [cache]
     enabled = true

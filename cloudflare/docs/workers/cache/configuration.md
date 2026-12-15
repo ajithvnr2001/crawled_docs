@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/cache/configuration/
 title: Configuration \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-31T08:10:19.437377+00:00
+fetched_at: 2026-12-15T21:23:50.520507+00:00
 ---
 
 # Configuration · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-31T08:10:19.437377+00:00
 
 # Configuration
 
-Last updated Oct 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewEnable cachingDisable cachingPer-entrypoint cachingBypass cache for a requestVersioned deploymentsCross-version cachingEnvironment-specific configurationCache-Control semantics Set the freshness window with max-age Use stale-while-revalidate for low-latency refreshes Choose TTL and stale-while-revalidate values Serve stale on error with stale-if-error Header precedence Override Cache-Control from the calling WorkerResponse headers Cf-Cache-Status Cache-Tag Automatic bypass conditions Status codes that are never cached Range requests Vary Accept-Encoding and Content-Encoding
 
@@ -48,7 +48,7 @@ Add a `cache` block to your Wrangler configuration:
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-10-31",
+    	"compatibility_date": "2026-12-15",
     	"cache": {
     		"enabled": true,
     	},
@@ -59,7 +59,7 @@ Add a `cache` block to your Wrangler configuration:
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-10-31"
+    compatibility_date = "2026-12-15"
     
     [cache]
     enabled = true
@@ -78,7 +78,7 @@ To turn caching off, set `cache.enabled` to `false` (or remove the `cache` block
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-10-31",
+    	"compatibility_date": "2026-12-15",
     	"cache": {
     		"enabled": false,
     	},
@@ -89,7 +89,7 @@ To turn caching off, set `cache.enabled` to `false` (or remove the `cache` block
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-10-31"
+    compatibility_date = "2026-12-15"
     
     [cache]
     enabled = false
@@ -110,7 +110,7 @@ Requires Wrangler 4.107.0 or above.
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-10-31",
+    	"compatibility_date": "2026-12-15",
     	"cache": {
     		"enabled": true,
     	},
@@ -127,7 +127,7 @@ Requires Wrangler 4.107.0 or above.
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-10-31"
+    compatibility_date = "2026-12-15"
     
     [cache]
     enabled = true
@@ -203,7 +203,7 @@ If you want to maximize cache hit rate and are willing to accept slower rollouts
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-10-31",
+    	"compatibility_date": "2026-12-15",
     	"cache": {
     		"enabled": true,
     		"cross_version_cache": true,
@@ -215,7 +215,7 @@ If you want to maximize cache hit rate and are willing to accept slower rollouts
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-10-31"
+    compatibility_date = "2026-12-15"
     
     [cache]
     enabled = true
@@ -235,7 +235,7 @@ The `cache` block can be set at the top level and overridden per [environment](h
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-10-31",
+    	"compatibility_date": "2026-12-15",
     	"cache": {
     		"enabled": false,
     	},
@@ -253,7 +253,7 @@ The `cache` block can be set at the top level and overridden per [environment](h
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-10-31"
+    compatibility_date = "2026-12-15"
     
     [cache]
     enabled = false
@@ -534,7 +534,7 @@ src/index.tsts
     	},
     } satisfies ExportedHandler;
 
-The `Cache-Tag` header value is a comma-separated list of tags. The same limits as the zone cache apply — refer to [Cache tag limits](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/#a-few-things-to-remember) for the full list. The most common constraints to keep in mind:
+The `Cache-Tag` header value is a comma-separated list of tags. The same limits as the zone cache apply — refer to [Cache tag limits](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/#cache-tag-limits) for the full list. The most common constraints to keep in mind:
 
   * Tag values must be **printable ASCII** (`0x21`–`0x7E`) — no spaces, no Unicode, no control characters.
   * Each tag is at most **1024 characters** long.

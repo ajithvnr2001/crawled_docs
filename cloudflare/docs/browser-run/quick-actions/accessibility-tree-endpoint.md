@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/browser-run/quick-actions/accessibility-tree-endpoint/
 title: /accessibilityTree - Capture accessibility tree \u00b7 Cloudflare Browser Run docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:37.818202+00:00
+fetched_at: 2026-12-15T21:23:49.068515+00:00
 ---
 
 # /accessibilityTree - Capture accessibility tree · Cloudflare Browser Run docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:05:37.818202+00:00
 
 # /accessibilityTree - Capture accessibility tree
 
-Last updated Jul 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/browser-run/quick-actions/accessibility-tree-endpoint/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewEndpointRequired fieldsCommon use casesBasic usage Capture the accessibility tree from a URLOptional parametersAdvanced usage Include all nodes Capture a subtree Handle a root selector with no match Handling JavaScript-heavy pages Set a custom user agentTroubleshooting
 
@@ -130,7 +130,7 @@ Optional parameter | Type | Description
 
 Looking for more parameters?
 
-Visit the [Browser Run API reference](https://developers.cloudflare.com/api/resources/browser_rendering/) for all available parameters, such as setting HTTP credentials using `authenticate`, setting `cookies`, and customizing load behavior using `gotoOptions`.
+Visit the [Browser Run API reference](https://developers.cloudflare.com/api/browser-run/quick-action/methods/accessibility-tree/) for all available parameters, such as setting HTTP credentials using `authenticate`, setting `cookies`, and customizing load behavior using `gotoOptions`.
 
 ### Include all nodes
 

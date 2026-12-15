@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/basin-catalog/manage-catalogs/
 title: Manage catalogs \u00b7 Cloudflare Basin Catalog docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T02:58:52.719230+00:00
+fetched_at: 2026-12-15T21:23:44.873536+00:00
 ---
 
 # Manage catalogs · Cloudflare Basin Catalog docs
@@ -17,9 +17,9 @@ fetched_at: 2026-12-04T02:58:52.719230+00:00
 
 # Manage catalogs
 
-Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewEnable Basin Catalog on a bucketDisable Basin Catalog on a bucketEnable compactionDisable compactionEnable snapshot expirationDisable snapshot expirationAuthenticate your Iceberg engine Create API token in the dashboard Create API token via APIR2 Local UploadsLimitationsLearn more
+OverviewEnable Basin Catalog on a bucketDisable Basin Catalog on a bucketEnable compactionDisable compactionEnable snapshot expirationDisable snapshot expirationAuthenticate your Iceberg engine Create API token in the dashboard Create API token via APIR2 Local UploadsLearn more
 
 Learn how to:
 
@@ -38,7 +38,7 @@ Enabling the catalog on a bucket turns on the REST catalog interface and provide
 [ Go to **Basin Catalog** ↗ ](https://dash.cloudflare.com/?to=/:account/data-catalog/overview)
   2. Select **Create catalog**.
 
-  3. Enter an R2 bucket name. You can select an existing bucket or enter a new bucket name to create one. If creating a new bucket, optionally select a location hint.
+  3. In **Catalog name** , enter the name of an existing R2 bucket or enter a new name to create a bucket. For new buckets, refer to [Data location](https://developers.cloudflare.com/basin-catalog/platform/data-location/) to configure a location hint or jurisdiction.
 
   4. Select **Next** to configure table maintenance. Optionally enable [compaction](https://developers.cloudflare.com/basin-catalog/table-maintenance/) and [snapshot expiration](https://developers.cloudflare.com/basin-catalog/table-maintenance/) during setup.
 
@@ -417,12 +417,6 @@ npmyarnpnpm
     
     
     pnpm wrangler r2 bucket local-uploads enable <BUCKET_NAME>
-
-## Limitations
-
-  * Basin Catalog does not currently support R2 buckets in a non-default jurisdiction.
-
-
 
 ## Learn more
 

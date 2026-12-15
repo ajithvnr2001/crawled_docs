@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/flexible/
 title: Flexible - SSL/TLS encryption modes \u00b7 Cloudflare SSL/TLS docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:15:44.076909+00:00
+fetched_at: 2026-12-15T21:23:51.323675+00:00
 ---
 
 # Flexible - SSL/TLS encryption modes · Cloudflare SSL/TLS docs
@@ -22,16 +22,16 @@ Origin server
 
 # Flexible
 
-Last updated Sep 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/flexible/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewUse whenRequired setup Prerequisites ProcessLimitations
 
-Setting your encryption mode to **Flexible** makes your site partially secure. Cloudflare allows HTTPS connections between your visitor and Cloudflare, but all connections between Cloudflare and your origin are made through HTTP. As a result, an SSL certificate is not required on your origin.
+With **Flexible** , HTTPS requests on the default port (`443`) are encrypted between the visitor and Cloudflare. Cloudflare uses HTTP to connect to your origin for those requests, so the origin does not need an SSL certificate for that traffic. For other supported HTTPS ports, refer to Limitations.
     
     
     flowchart LR
-        accTitle: Flexible SSL/TLS Encryption
-        accDescr: With an encryption mode of Flexible, your application encrypts traffic between the visitor and Cloudflare, but not between Cloudflare and your server.
+        accTitle: Flexible SSL/TLS on port 443
+        accDescr: For HTTPS requests on port 443, your application encrypts traffic between the visitor and Cloudflare, but not between Cloudflare and your server.
         A[Visitor] <--Encrypted--> B((Cloudflare))<--Unencrypted--> C[(Origin server)]
     
 
@@ -52,12 +52,20 @@ To change your encryption mode in the dashboard:
   1. In the Cloudflare dashboard, go to the **SSL/TLS Overview** page.
 
 [ Go to **Overview** ↗ ](https://dash.cloudflare.com/?to=/:account/:zone/ssl-tls)
-  2. Choose an encryption mode.
+  2. Select **Configure**.
+
+  3. Under **Encryption mode** , select the individual mode that you want to use.
+
+  4. Select **Save** in the **Encryption mode** section.
 
 
 
 
-To adjust your encryption mode with the API, send a [`PATCH`](https://developers.cloudflare.com/api/resources/zones/subresources/settings/methods/edit/) request with `ssl` as the setting name in the URI path, and the `value` parameter set to your desired setting (`off`, `flexible`, `full`, `strict`, or `origin_pull`).
+To let Cloudflare manage upgrades, use [Automatic SSL/TLS](https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/#automatic-ssltls-default). This schedules a scan. It does not switch your zone to a specific mode when you select **Save**.
+
+To manage the mode yourself, first set [Automatic SSL/TLS](https://developers.cloudflare.com/api/resources/ssl/subresources/automatic_upgrader/methods/patch/) to `custom`. This stops automatic upgrades. Changing the zone to a less secure mode also disables automatic upgrades.
+
+Then send a [`PATCH`](https://developers.cloudflare.com/api/resources/zones/subresources/settings/methods/edit/) request to `/zones/{zone_id}/settings/ssl`. Set `value` to `off`, `flexible`, `full`, `strict`, or `origin_pull`. Use `strict` for **Full (strict)**. Only Enterprise zones can use `origin_pull` for **Strict (SSL-Only Origin Pull)**.
 
 ## Limitations
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/browser-run/reference/configuration/
 title: Configuration \u00b7 Cloudflare Browser Run docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:11.846032+00:00
+fetched_at: 2026-12-15T21:23:48.301929+00:00
 ---
 
 # Configuration · Cloudflare Browser Run docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-09T14:29:11.846032+00:00
 
 # Configuration
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewInstallBindingsLocal development Remote mode Headful mode (experimental)
 
@@ -58,10 +58,10 @@ cloudflare.config.tsts
     
     export default defineConfig({
       worker: {
-      	name: "browser-rendering",
+      	name: "browser-run",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-09",
+      	compatibilityDate: "2026-12-15",
       	compatibilityFlags: ["nodejs_compat"],
       	workersDev: true,
       	env: {
@@ -76,10 +76,10 @@ Wrangler
     {
     	"$schema": "./node_modules/wrangler/config-schema.json",
     	// Top-level configuration
-    	"name": "browser-rendering",
+    	"name": "browser-run",
     	"main": "src/index.ts",
     	// Set this to today's date
-    	"compatibility_date": "2026-12-09",
+    	"compatibility_date": "2026-12-15",
     	"upload_source_maps": true,
     	"workers_dev": true,
     	"compatibility_flags": ["nodejs_compat"],
@@ -90,10 +90,10 @@ Wrangler
     
     
     "$schema" = "./node_modules/wrangler/config-schema.json"
-    name = "browser-rendering"
+    name = "browser-run"
     main = "src/index.ts"
     # Set this to today's date
-    compatibility_date = "2026-12-09"
+    compatibility_date = "2026-12-15"
     upload_source_maps = true
     workers_dev = true
     compatibility_flags = [ "nodejs_compat" ]
@@ -140,10 +140,10 @@ cloudflare.config.tsts
     
     export default defineConfig({
       worker: {
-      	name: "browser-rendering",
+      	name: "browser-run",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-09",
+      	compatibilityDate: "2026-12-15",
       	env: {
       		MYBROWSER: bindings.browser({ dev: { remote: true } }),
       	},
@@ -154,10 +154,10 @@ Wrangler
     
     
     {
-    	"name": "browser-rendering",
+    	"name": "browser-run",
     	"main": "src/index.ts",
     	// Set this to today's date
-    	"compatibility_date": "2026-12-09",
+    	"compatibility_date": "2026-12-15",
     	"browser": {
     		"binding": "MYBROWSER",
     		"remote": true
@@ -165,10 +165,10 @@ Wrangler
     }
     
     
-    name = "browser-rendering"
+    name = "browser-run"
     main = "src/index.ts"
     # Set this to today's date
-    compatibility_date = "2026-12-09"
+    compatibility_date = "2026-12-15"
     
     [browser]
     binding = "MYBROWSER"

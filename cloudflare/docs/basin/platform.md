@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/basin/platform/
 title: Platform \u00b7 Cloudflare Basin docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:29.209612+00:00
+fetched_at: 2026-12-15T21:23:45.748747+00:00
 ---
 
 # Platform · Cloudflare Basin docs
@@ -11,13 +11,14 @@ fetched_at: 2026-10-08T07:05:29.209612+00:00
 
   1. [Home](https://developers.cloudflare.com/)
   2. /[Basin](https://developers.cloudflare.com/basin/)
-  3. /Platform
+  3. /[Basin](https://developers.cloudflare.com/basin/)
+  4. /Platform
 
 
 
 # Platform
 
-Last updated Oct 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/basin/platform/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewReview limits
 
@@ -29,7 +30,7 @@ Review access and pricing before planning your workload.
 
 ## Review limits
 
-Limits vary by product and workload. Review [Pipelines limits](https://developers.cloudflare.com/basin-pipelines/platform/limits/), [SQL limitations](https://developers.cloudflare.com/basin-sql/reference/limitations-best-practices/), and [Catalog limitations](https://developers.cloudflare.com/basin-catalog/manage-catalogs/#limitations).
+Limits vary by product and workload. Review [Pipelines limits](https://developers.cloudflare.com/basin-pipelines/platform/limits/), [SQL limitations](https://developers.cloudflare.com/basin-sql/reference/limitations-best-practices/), and [Catalog limits](https://developers.cloudflare.com/basin-catalog/platform/limits/).
 
 Was this helpful?
 

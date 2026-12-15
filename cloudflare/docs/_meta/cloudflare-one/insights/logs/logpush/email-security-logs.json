@@ -3,8 +3,5 @@
   "file": "cloudflare-one/insights/logs/logpush/email-security-logs.md",
   "title": "Email security logs \u00b7 Cloudflare One docs",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-08T07:08:52.677130+00:00",
-  "html_len": 278843,
-  "md_len": 3231,
-  "depth": 0
+  "fetched_at": "2026-12-15T21:23:53.204754+00:00"
 }

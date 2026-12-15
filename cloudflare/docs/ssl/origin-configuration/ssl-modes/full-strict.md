@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/full-strict/
 title: Full (strict) - SSL/TLS encryption modes \u00b7 Cloudflare SSL/TLS docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:15:44.246622+00:00
+fetched_at: 2026-12-15T21:23:50.882148+00:00
 ---
 
 # Full (strict) - SSL/TLS encryption modes · Cloudflare SSL/TLS docs
@@ -22,34 +22,34 @@ Origin server
 
 # Full (strict)
 
-Last updated Jul 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/full-strict/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewUse whenRequired setup Prerequisites ProcessLimitations
 
-When you set your encryption mode to **Full (strict)** , Cloudflare does everything in [Full mode](https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/full/) but also enforces more stringent requirements for origin certificates.
+Like [Full mode](https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/full/), **Full (strict)** connects to the origin over HTTP for HTTP requests and HTTPS for HTTPS requests. On HTTPS connections, Cloudflare also validates the origin certificate.
     
     
     flowchart LR
         accTitle: Full - Strict SSL/TLS Encryption
-        accDescr: With an encryption mode of Full (strict), your application encrypts traffic going to and coming from Cloudflare.
+        accDescr: For an HTTPS request, Cloudflare encrypts both connections and validates the origin certificate.
         A[Visitor] <--Encrypted--> B((Cloudflare))<--Encrypted--> C[("Origin server (verified) #9989;")]
     
 
 ## Use when
 
-For the best security, choose **Full (strict)** mode whenever possible (unless you are an [Enterprise customer](https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/ssl-only-origin-pull/)).
+Choose **Full (strict)** when your origin meets the certificate requirements below. Enterprise customers who require HTTPS to the origin even for HTTP visits can use [Strict (SSL-Only Origin Pull)](https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/ssl-only-origin-pull/).
 
-Your origin needs to be able to support an SSL certificate that is:
+Your origin certificate must meet all of the following requirements.
 
-  * Unexpired, meaning the certificate presents `notBeforeDate < now() < notAfterDate`.
-  * Issued by a [publicly trusted certificate authority ↗︎](https://github.com/cloudflare/cfssl_trust) or [Cloudflare’s Origin CA](https://developers.cloudflare.com/ssl/origin-configuration/origin-ca/).
-  * Contains a Common Name (CN) or Subject Alternative Name (SAN) that matches the requested or target hostname.
+  * It is within its validity period, meaning `notBeforeDate < now() < notAfterDate`.
+  * It chains to a trusted certificate authority (CA). By default, this can be a [publicly trusted CA ↗︎](https://github.com/cloudflare/cfssl_trust) or [Cloudflare Origin CA](https://developers.cloudflare.com/ssl/origin-configuration/origin-ca/). If you upload CAs to a [Custom Origin Trust Store](https://developers.cloudflare.com/ssl/origin-configuration/custom-origin-trust-store/), Cloudflare uses the uploaded CAs in place of the default trust store.
+  * A DNS name in the Subject Alternative Name (SAN) extension matches the requested or target hostname. Cloudflare uses the Common Name (CN) only if the certificate has no SAN extension.
 
 
 
 Note
 
-In addition to **Full (strict)** encryption, you can also set up [Authenticated Origin Pulls](https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/) to ensure all requests to your origin are evaluated before receiving a response.
+You can also set up [Authenticated Origin Pulls](https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/). Your origin can then verify the client certificate that Cloudflare presents on HTTPS connections.
 
 ## Required setup
 
@@ -71,12 +71,20 @@ To change your encryption mode in the dashboard:
   1. In the Cloudflare dashboard, go to the **SSL/TLS Overview** page.
 
 [ Go to **Overview** ↗ ](https://dash.cloudflare.com/?to=/:account/:zone/ssl-tls)
-  2. Choose an encryption mode.
+  2. Select **Configure**.
+
+  3. Under **Encryption mode** , select the individual mode that you want to use.
+
+  4. Select **Save** in the **Encryption mode** section.
 
 
 
 
-To adjust your encryption mode with the API, send a [`PATCH`](https://developers.cloudflare.com/api/resources/zones/subresources/settings/methods/edit/) request with `ssl` as the setting name in the URI path, and the `value` parameter set to your desired setting (`off`, `flexible`, `full`, `strict`, or `origin_pull`).
+To let Cloudflare manage upgrades, use [Automatic SSL/TLS](https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/#automatic-ssltls-default). This schedules a scan. It does not switch your zone to a specific mode when you select **Save**.
+
+To manage the mode yourself, first set [Automatic SSL/TLS](https://developers.cloudflare.com/api/resources/ssl/subresources/automatic_upgrader/methods/patch/) to `custom`. This stops automatic upgrades. Changing the zone to a less secure mode also disables automatic upgrades.
+
+Then send a [`PATCH`](https://developers.cloudflare.com/api/resources/zones/subresources/settings/methods/edit/) request to `/zones/{zone_id}/settings/ssl`. Set `value` to `off`, `flexible`, `full`, `strict`, or `origin_pull`. Use `strict` for **Full (strict)**. Only Enterprise zones can use `origin_pull` for **Strict (SSL-Only Origin Pull)**.
 
 ## Limitations
 

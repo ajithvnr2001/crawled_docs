@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/fundamentals/manage-members/roles/
 title: Account roles \u00b7 Cloudflare Fundamentals docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-27T10:39:59.590072+00:00
+fetched_at: 2026-12-15T21:23:53.349076+00:00
 ---
 
 # Account roles · Cloudflare Fundamentals docs
@@ -18,12 +18,46 @@ fetched_at: 2026-11-27T10:39:59.590072+00:00
 
 # Roles
 
-Last updated Nov 26, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewAccount-scoped rolesDomain-scoped rolesResource-scoped roles
+OverviewOrganization-scoped roles Account-scoped roles you can assign at Organization scopeAccount-scoped rolesDomain-scoped rolesResource-scoped roles
 
 Whenever you [add a new member](https://developers.cloudflare.com/fundamentals/manage-members/manage/) to your account, you can assign policies to those users and make use of the available roles. Roles can only ever be assigned to their given scope and multiple roles can be assigned to a given policy.
 
+## Organization-scoped roles
+
+Organization-scoped roles apply to resources that are part of an Organization, and they do not delegate access to resources within child accounts.
+
+Role | Description  
+---|---  
+Organization Super Administrator | Can edit any setting and manage memberships on Organizations and sub-organizations. Super Administrators can revoke the access of other Super Administrators.  
+Organization Administrator | Can create and edit sub-organizations, edit any setting, and view memberships.  
+Organization Administrator Read Only | Read-only access to Organizations and memberships.  
+Organization Audit Logs | View Organization details and audit logs.  
+Organization Resource Sharing | Manage shares, recipients, and shared resources.  
+  
+### Account-scoped roles you can assign at Organization scope
+
+These account-scoped roles can be assigned to Organization administrators to confer account-scoped permission to one or more accounts within an Organization at once.
+
+Role | Description  
+---|---  
+Super Administrator | Can edit any Cloudflare setting, make purchases, update billing, and manage memberships. Super Administrators can revoke the access of other Super Administrators.  
+Administrator | Can access the full account and edit subscriptions. Cannot manage memberships nor billing profile.  
+Administrator Read Only | Can access the full account in read only mode  
+Analytics | Can read Analytics.  
+Billing | Can edit the account's billing profile and subscriptions.  
+Billing Read | Can view billing profiles, subscriptions, usage data, invoices, entitlements, and rate plans.  
+Domain Administrator | Grants full access to zones in an account, as well as account-wide Firewall, Access, and Worker resources. Does not include domain registration.  
+Domain Administrator Read Only | Grants read-only access to zones in an account, and read-only access to account-wide Firewall, Access, and Worker resources.  
+Log Share | Can edit Log Share configuration.  
+Log Share Reader | Can read Enterprise Log Share.  
+Cloudflare Zero Trust | Can edit Cloudflare Zero Trust.  
+Cloudflare Zero Trust Read Only | Can access Cloudflare for Zero Trust read only mode.  
+Firewall | Can edit WAF, IP Firewall, and Zone Lockdown settings.  
+Workers Platform Admin | Can create, read, update, and delete all resources in the Workers Platform.  
+Workers Platform (Read-only) | Can read all resources in the Workers Platform.  
+  
 ## Account-scoped roles
 
 Account-scoped roles apply across an entire Cloudflare account, and through all domains in that account.
@@ -155,7 +189,7 @@ Resource-scoped roles apply for a specific resource within an account.
 
 Note
 
-Resource-scoped roles is currently in Beta.
+Resource-scoped roles are currently in Beta.
 
 Role | Description  
 ---|---  

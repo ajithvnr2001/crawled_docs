@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/fundamentals/reference/cloudflare-site-crawling/
 title: Cloudflare crawlers \u00b7 Cloudflare Fundamentals docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:11:25.081315+00:00
+fetched_at: 2026-12-15T21:23:47.014058+00:00
 ---
 
 # Cloudflare crawlers · Cloudflare Fundamentals docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:11:25.081315+00:00
 
 # Cloudflare crawlers
 
-Last updated Aug 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/fundamentals/reference/cloudflare-site-crawling/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCrawling situations Specific products Other situationsDeveloper product crawlers
 
@@ -30,6 +30,8 @@ Cloudflare may crawl or make HTTP requests to your site to make sure its protect
 
 Cloudflare will crawl your site when you have specific products enabled:
 
+  * [**Agent Readiness Diagnostics**](https://developers.cloudflare.com/agent-readiness/features/diagnostics/)
+    * _User-Agent_ : `Mozilla/5.0 (compatible; Cloudflare-AgentReadiness/1.0)`
   * [**Always Online**](https://developers.cloudflare.com/cache/how-to/always-online/)
     * _User-Agent_ : `Mozilla/5.0 (compatible; CloudFlare-AlwaysOnline/1.0; +http://www.cloudflare.com/always-online)`
   * [**Health checks**](https://developers.cloudflare.com/health-checks/)
@@ -40,9 +42,9 @@ Cloudflare will crawl your site when you have specific products enabled:
     * `POOL_ID` is a 16-character string associated with the load balancing pool ID being monitored.
   * [**Prefetch URLs**](https://developers.cloudflare.com/speed/optimization/content/prefetch-urls/)
     * _User-Agent_ : `Mozilla/5.0 (compatible; CloudFlare-Prefetch/0.1; +http://www.cloudflare.com/)`
-  * [**SSL/TLS recommender**](https://developers.cloudflare.com/ssl/origin-configuration/ssl-tls-recommender/)
+  * [**Automatic SSL/TLS**](https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/#automatic-ssltls-default) and the deprecated [SSL/TLS Recommender](https://developers.cloudflare.com/ssl/origin-configuration/ssl-tls-recommender/)
     * _User-Agent_ : `Cloudflare-SSLDetector`
-    * This crawler ignores your `robots.txt` file unless there are rules explicitly targeting the user agent.
+    * This crawler ignores your `robots.txt` file unless there are rules explicitly targeting the user agent. [Automatic key exchange](https://developers.cloudflare.com/ssl/origin-configuration/automatic-key-exchange/) uses separate TLS probes that do not fetch pages.
   * [**Security Insights**](https://developers.cloudflare.com/security/security-insights/review-insights/)
     * _User-Agent_ : `Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/92.0.4515.107 Safari/537.36 (compatible; +https://developers.cloudflare.com/security-center/)`
 

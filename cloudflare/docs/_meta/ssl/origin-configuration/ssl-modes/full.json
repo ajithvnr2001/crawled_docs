@@ -3,8 +3,5 @@
   "file": "ssl/origin-configuration/ssl-modes/full.md",
   "title": "Full - SSL/TLS encryption modes \u00b7 Cloudflare SSL/TLS docs",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-10-08T07:15:44.341537+00:00",
-  "html_len": 141487,
-  "md_len": 3579,
-  "depth": 0
+  "fetched_at": "2026-12-15T21:23:51.014555+00:00"
 }

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/configuration/placement/
 title: Placement \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:28.323654+00:00
+fetched_at: 2026-12-15T21:23:53.831401+00:00
 ---
 
 # Placement · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-13T08:48:28.323654+00:00
 
 # Placement
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewUnderstand placementEnable Smart Placement Review limitations Enable smart placement Check placement status Review request duration analytics Check the cf-placement headerConfigure explicit Placement Hints Specify a cloud region Specify a host endpoint List supported regionsPlacement Behavior Review limitations cf-placement headerMultiple Workers Example: Edge authentication with a placed back-end Durable Objects
 
@@ -252,6 +252,7 @@ The following limitations apply to both Smart Placement and Placement Hints:
   * Placement only affects the execution of [fetch event handlers](https://developers.cloudflare.com/workers/runtime-apis/handlers/fetch/). It does not affect [RPC methods](https://developers.cloudflare.com/workers/runtime-apis/rpc/) or [named entrypoints](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/rpc/#named-entrypoints). 
     * Workers without a fetch event handler are ignored by placement.
     * [Static assets](https://developers.cloudflare.com/workers/static-assets/) are always served from the location nearest to the incoming request. If your code retrieves assets via the [static assets binding](https://developers.cloudflare.com/workers/static-assets/binding/), assets are served from the location where your Worker runs.
+  * Placement does not pass on [`props`](https://developers.cloudflare.com/workers/runtime-apis/context/#props) from a [Service Binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/) when it forwards a `fetch()` call to the Worker's default entrypoint. For that call, `ctx.props` does not contain the values set on the binding. Calls that run in the location where they arrive keep their `props`. If your Worker relies on `ctx.props`, call it through [RPC methods](https://developers.cloudflare.com/workers/runtime-apis/rpc/) or a [named entrypoint](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/rpc/#named-entrypoints). Placement does not affect those calls.
 
 
 

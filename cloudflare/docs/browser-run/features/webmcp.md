@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/browser-run/features/webmcp/
 title: WebMCP \u00b7 Cloudflare Browser Run docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:46.313684+00:00
+fetched_at: 2026-12-15T21:23:52.801650+00:00
 ---
 
 # WebMCP · Cloudflare Browser Run docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-09T14:29:46.313684+00:00
 
 # WebMCP
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewGet started Manual testing with DevTools Using an AI AgentUse WebMCP with KitesurfLimitationsMore resourcesTroubleshooting
 
@@ -26,7 +26,7 @@ OverviewGet started Manual testing with DevTools Using an AI AgentUse WebMCP wit
 
 Browser Run supports WebMCP through two browser backends:
 
-  * **Chrome Lab** : Start a session with `lab=true`, `cf browser-run devtools browser create --lab`, `wrangler browser create --lab`, or `lab: true` in the `launch()` options of `@cloudflare/puppeteer` or `@cloudflare/playwright`.
+  * **Chrome Lab** : Start a [lab session](https://developers.cloudflare.com/browser-run/features/lab/) with `lab=true`, `cf browser-run devtools browser create --lab`, `wrangler browser create --lab`, or `lab: true` in the `launch()` options of `@cloudflare/puppeteer` or `@cloudflare/playwright`.
   * **[Kitesurf](https://developers.cloudflare.com/browser-run/kitesurf/)** : Add `browser=kitesurf` to the CDP WebSocket URL.
 
 

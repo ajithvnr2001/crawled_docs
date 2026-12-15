@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cf/get-started/first-worker/
 title: Deploy your first Worker \u00b7 Cloudflare CLI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T16:35:03.110126+00:00
+fetched_at: 2026-12-15T21:23:46.774678+00:00
 ---
 
 # Deploy your first Worker · Cloudflare CLI docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-10T16:35:03.110126+00:00
 
 # Deploy your first Worker
 
-Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you begin1\. Create a project3\. DeployCreate a project without promptsStart from an existing projectNext steps
 
@@ -199,11 +199,23 @@ Change the response in `src/index.ts`, save the file, and refresh the page. The 
 
 ## 3\. Deploy
 
-  1. If you have not signed in yet, sign in:
+  1. In the project directory, run the `check` script to regenerate types and check formatting, lint rules, and TypeScript errors:
+
+npmyarnpnpm
+         
+         npm run check
+         
+         yarn run check
+         
+         pnpm run check
+
+To catch floating promises that can leave work unfinished, you can [add `@cloudflare/oxlint-config`](https://developers.cloudflare.com/workers/vite-plugin/vite-plus/#lint-a-worker-with-oxlint) with Vite+ 1.7.0 or later. Run `check` again after setup.
+
+  2. If you have not signed in yet, sign in:
          
          cf auth login
 
-  2. Deploy the Worker:
+  3. Deploy the Worker:
          
          cf deploy
 
