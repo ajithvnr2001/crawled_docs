@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/types/
 title: Types - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T00:41:20.673475+00:00
+fetched_at: 2026-12-15T03:55:07.533651+00:00
 ---
 
 # Types - Fish Audio
@@ -21,11 +21,18 @@ Back to top
   * fishaudio.types.agents.params
   * AgentAsrPatchParam Objects
     * strict_language
+  * AgentDisclosurePatchParam Objects
+    * mode
+    * text
+    * voice_id
+    * speed
+    * audio_asset_id
   * AgentPromptPatchParam Objects
     * system_prompt
     * first_message_start
     * first_message_max_wait_ms
     * first_message_interruptible
+    * disclosure
   * AgentBackgroundSoundParam Objects
   * AgentVoicePatchParam Objects
     * voice_id
@@ -122,6 +129,7 @@ Back to top
     * custom
     * fallback
   * AgentConfigPatchParam Objects
+    * mode
     * variables
   * AgentCreateTemplateParam Objects
     * key
@@ -191,10 +199,17 @@ Back to top
     * restrict_origins
     * avatar
     * template
+  * AgentDisclosureConfig Objects
+    * mode
+    * text
+    * voice_id
+    * speed
+    * audio_asset_id
   * AgentPromptConfigView Objects
     * first_message_start
     * first_message_max_wait_ms
     * first_message_interruptible
+    * disclosure
   * AgentVoiceConfig Objects
     * voice_id
     * engine
@@ -281,6 +296,7 @@ Back to top
   * AgentVariablesConfig Objects
   * AgentConfig Objects
     * config_hash
+    * mode
   * AgentCustomLLMTestResult Objects
     * status_code
     * streams_content
@@ -341,6 +357,7 @@ Back to top
   * AgentSessionAnalysisResult Objects
     * error
     * transcript_incomplete
+    * output_limit_reached
     * finished_at
   * AgentSessionLlmEndpointError Objects
   * AgentSessionLlmFallback Objects
@@ -358,6 +375,11 @@ Back to top
     * rejection_detail
     * dial_sip_status
     * dial_sip_reason
+    * answered_by
+    * do_not_call_requested
+    * callback_requested
+    * callback_at
+    * callback_time_stated
     * silence_duration_seconds
     * silence_saved_amount
     * silence_windows
@@ -370,17 +392,29 @@ Back to top
     * rejection_detail
     * dial_sip_status
     * dial_sip_reason
+    * answered_by
+    * do_not_call_requested
+    * callback_requested
+    * callback_at
+    * callback_time_stated
     * silence_duration_seconds
     * silence_saved_amount
   * AgentSessionToken Objects
   * AgentTemplateLocaleText Objects
   * AgentTemplateField Objects
     * key
+  * AgentDisclosurePatch Objects
+    * mode
+    * text
+    * voice_id
+    * speed
+    * audio_asset_id
   * AgentPromptPatch Objects
     * system_prompt
     * first_message_start
     * first_message_max_wait_ms
     * first_message_interruptible
+    * disclosure
   * AgentBackgroundSoundPayload Objects
   * AgentVoicePatch Objects
     * voice_id
@@ -479,6 +513,7 @@ Back to top
     * custom
     * fallback
   * TemplateConfig Objects
+    * mode
     * variables
   * AgentTestSuccessCondition Objects
   * AgentTemplateTest Objects
@@ -634,6 +669,7 @@ Back to top
   * AgentWidget Objects
     * avatar
   * WebhookSession Objects
+    * callback_at
     * caller_number
     * batch_call_id
     * started_at
@@ -650,11 +686,15 @@ Back to top
     * event_id
     * ended_reason
     * llm_endpoint_errors
+    * engine_fallbacks
+    * llm_fallbacks
   * InboundCall Objects
     * caller_number
     * dialed_number
     * call_sid
     * session_id
+  * CallLlmFallbackEvent Objects
+    * event_id
   * IntegrationCredential Objects
   * IntegrationOption Objects
   * KnowledgeSource Objects
@@ -700,6 +740,7 @@ Back to top
     * caller_id_sync_status
     * caller_id_sync_error
     * status_reason
+    * unpaid_release_at
     * status_detail
     * supports_outbound
     * termination_uri
@@ -719,6 +760,7 @@ Back to top
     * caller_id_sync_status
     * caller_id_sync_error
     * status_reason
+    * unpaid_release_at
     * status_detail
     * supports_outbound
     * termination_uri
@@ -762,6 +804,39 @@ Back to top
     * segments
   * TTSTimestampResult Objects
     * headers
+  * fishaudio.types.auth
+  * EphemeralToken Objects
+    * headers
+  * fishaudio.types.duplex
+  * DuplexAudioConfig Objects
+  * DuplexVoice Objects
+  * DuplexTurns Objects
+  * DuplexBackchannel Objects
+  * DuplexPlayback Objects
+  * DuplexLimits Objects
+  * DuplexTextRules Objects
+  * DuplexStartedAudio Objects
+  * DuplexNoiseCancellation Objects
+  * DuplexAgentSnapshot Objects
+  * DuplexSessionStartedEvent Objects
+  * DuplexAudioEvent Objects
+  * DuplexTurnEagerEvent Objects
+  * DuplexTurnResumedEvent Objects
+  * DuplexTurnCommittedEvent Objects
+  * DuplexTurnDroppedEvent Objects
+  * DuplexTurnBackchannelEvent Objects
+  * DuplexTurnInterimEvent Objects
+  * DuplexTurnSpeechStartedEvent Objects
+  * DuplexTurnSpeechEndedEvent Objects
+  * DuplexReplyStartedEvent Objects
+  * DuplexReplyProgressEvent Objects
+  * DuplexReplyInterruptedEvent Objects
+  * DuplexReplyDoneEvent Objects
+  * DuplexAgentSpeechEvent Objects
+  * DuplexSessionEndingEvent Objects
+  * DuplexErrorEvent Objects
+  * DuplexUnknownEvent Objects
+    * DuplexEvent
   * fishaudio.types.account
   * Credits Objects
   * Package Objects
@@ -892,6 +967,32 @@ What the methods of `client.agents` take: plain dicts.
 
 Enforces voice.speaking_language whatever multilingual says: speech recognized as another language reaches the agent as [unintelligible speech]. Language is detected per utterance, so a short or heavily accented phrase in the speaking language can occasionally be detected as another language and replaced too. With deepgram:nova-3, speech in another language is usually not transcribed at all. Only enable it when you explicitly need to stop the agent from understanding other languages.
 
+## AgentDisclosurePatchParam Objects
+    
+    
+    class AgentDisclosurePatchParam(TypedDict)
+    
+
+#### mode
+
+`off` (default): no notice. `text`: the agent says `text`. `audio`: the clip named by `audio_asset_id` is played.
+
+#### text
+
+With `mode` `text`, the words the agent says. With `mode` `audio`, what the clip says, which is what the transcript shows. Takes `{{variables}}` like `first_message`. Required when `mode` is `text` or `audio`. Up to 2,000 characters.
+
+#### voice_id
+
+`text` mode: the voice the notice is said in. A Voice Library voice or one of your clones by id, or one of the live3 speech model’s own voices by its lowercase name (clara, nora, owen, marco, milo, jonah, harper, patricia, maddie, ethan, tyler, brianna), whatever `voice.engine` is: the notice is then said in that voice’s Voice Library counterpart. `null` (default): the agent’s voice.
+
+#### speed
+
+`text` mode: speaking rate of the notice, 0.5 to 2.0. It takes the place of `voice.speed` for the notice, it does not multiply it. `null` (default): `voice.speed`.
+
+#### audio_asset_id
+
+`audio` mode: the id of a clip uploaded through `POST /v1/agent/disclosure-clips`. Required when `mode` is `audio`. If the clip is deleted, the agent says no notice until another clip is set.
+
 ## AgentPromptPatchParam Objects
     
     
@@ -913,6 +1014,10 @@ Milliseconds (1000-5000, default 3000) a `wait_for_caller` agent waits before it
 #### first_message_interruptible
 
 Whether the caller can cut the opener off. `true`: interruptible. `false`: protected, the opener always plays to the end and what the caller says meanwhile is dropped, not answered afterwards. `null` or omitted (default): interruptible, the same as `true`. It does not follow `conversation.interruptible`. Reads always return `true` or `false`.
+
+#### disclosure
+
+A notice the agent says before its opening line on voice conversations, for example that the call is recorded or that the caller is talking to an AI. It is said word for word and cannot be interrupted: what the caller says over it is dropped and not answered afterwards. With `first_message_start` `wait_for_caller` it is said right before the opening line, once the wait is over. Text conversations do not send it. Patched field by field: a field left out keeps its value, and every field stays stored when `mode` changes.
 
 ## AgentBackgroundSoundParam Objects
     
@@ -1346,7 +1451,7 @@ The agent’s own model’s timeouts. Only with mode `manual`.
 
 #### custom
 
-Your own OpenAI-compatible endpoint; mutually exclusive with `model`, explicit null reverts to the platform model.
+Your own OpenAI-compatible endpoint; mutually exclusive with `model`, explicit null reverts to the platform model. It has no fallback by default: if it keeps failing, the call ends. To have other models answer, set `fallback` to mode `manual` with `models`.
 
 #### fallback
 
@@ -1357,6 +1462,10 @@ What the agent tries after its model fails. `platform` (default): the platform�
     
     class AgentConfigPatchParam(TypedDict)
     
+
+#### mode
+
+What runs the agent’s voice calls. pipeline, the default, chains the agent’s speech recognition (asr), language model (llm) and speech model (voice.engine). realtime (preview) puts Fish Audio’s realtime voice model, realtime-1-mini, on the call. One model listens, takes turns, writes the replies and speaks them in the agent’s voice (voice.voice_id), with the agent’s prompt and tools. Under realtime the agent keeps its llm, asr, voice.engine, voice.tts_model and turn-taking settings. They do not act on a realtime call and run the agent’s text conversations, its tests and the calls the realtime model does not take. It runs sessions in every language. A call it cannot take runs as pipeline with the agent’s text-to-speech model. Knowledge base documents are not used on realtime calls.
 
 #### variables
 
@@ -1650,7 +1759,7 @@ Partial update of a WhatsApp number’s switches: a key you send changes, a key 
 
 #### calling_enabled
 
-Turn calling on or off. Also applied at Meta, so it can fail with 502 or 503, and returns 409 while the WhatsApp account is not `active`.
+Turn calling on or off. Also applied at Meta, so it can fail with 502, and returns 409 while the WhatsApp account is not `active`.
 
 #### messaging_enabled
 
@@ -1730,6 +1839,32 @@ Custom avatar for the agent: either a two-color gradient orb or an HTTPS image U
 
 The template this agent was created from, and which version of it. This is a record only: the agent is not kept in sync with later changes to the template. Null when the agent was not created from a template. Set when the agent is created and cannot be changed afterwards.
 
+## AgentDisclosureConfig Objects
+    
+    
+    class AgentDisclosureConfig(APIModel)
+    
+
+#### mode
+
+`off` (default): no notice. `text`: the agent says `text`. `audio`: the clip named by `audio_asset_id` is played.
+
+#### text
+
+With `mode` `text`, the words the agent says. With `mode` `audio`, what the clip says, which is what the transcript shows. Takes `{{variables}}` like `first_message`. Required when `mode` is `text` or `audio`. Up to 2,000 characters.
+
+#### voice_id
+
+`text` mode: the voice the notice is said in. A Voice Library voice or one of your clones by id, or one of the live3 speech model’s own voices by its lowercase name (clara, nora, owen, marco, milo, jonah, harper, patricia, maddie, ethan, tyler, brianna), whatever `voice.engine` is: the notice is then said in that voice’s Voice Library counterpart. `null` (default): the agent’s voice.
+
+#### speed
+
+`text` mode: speaking rate of the notice, 0.5 to 2.0. It takes the place of `voice.speed` for the notice, it does not multiply it. `null` (default): `voice.speed`.
+
+#### audio_asset_id
+
+`audio` mode: the id of a clip uploaded through `POST /v1/agent/disclosure-clips`. Required when `mode` is `audio`. If the clip is deleted, the agent says no notice until another clip is set.
+
 ## AgentPromptConfigView Objects
     
     
@@ -1749,6 +1884,10 @@ Milliseconds (1000-5000, default 3000) a `wait_for_caller` agent waits before it
 #### first_message_interruptible
 
 Whether the caller can cut the opener off. `true`: interruptible. `false`: protected, the opener always plays to the end and what the caller says meanwhile is dropped, not answered afterwards. `null` or omitted (default): interruptible, the same as `true`. It does not follow `conversation.interruptible`. Reads always return `true` or `false`.
+
+#### disclosure
+
+A notice the agent says before its opening line on voice conversations, for example that the call is recorded or that the caller is talking to an AI. It is said word for word and cannot be interrupted: what the caller says over it is dropped and not answered afterwards. With `first_message_start` `wait_for_caller` it is said right before the opening line, once the wait is over. Text conversations do not send it. Patched field by field: a field left out keeps its value, and every field stays stored when `mode` changes.
 
 ## AgentVoiceConfig Objects
     
@@ -2186,6 +2325,10 @@ Defaults for `{{name}}` placeholders and what a placeholder without a value does
 
 Opaque content hash of this configuration as stored. On a draft it is the config_hash the next publish gives the version, so it equals the live version’s config_hash when nothing is unpublished. Pass it to Publish Agent as expected_config_hash.
 
+#### mode
+
+What runs the agent’s voice calls. pipeline, the default, chains the agent’s speech recognition (asr), language model (llm) and speech model (voice.engine). realtime (preview) puts Fish Audio’s realtime voice model, realtime-1-mini, on the call. One model listens, takes turns, writes the replies and speaks them in the agent’s voice (voice.voice_id), with the agent’s prompt and tools. Under realtime the agent keeps its llm, asr, voice.engine, voice.tts_model and turn-taking settings. They do not act on a realtime call and run the agent’s text conversations, its tests and the calls the realtime model does not take. It runs sessions in every language. A call it cannot take runs as pipeline with the agent’s text-to-speech model. Knowledge base documents are not used on realtime calls.
+
 ## AgentCustomLLMTestResult Objects
     
     
@@ -2482,6 +2625,10 @@ error: why the analysis failed. Null for every other status.
 
 True when the transcript still looked cut short after the analysis waited for it, so the summary, data and criteria may rest on an incomplete conversation. Can be true for completed and skipped.
 
+#### output_limit_reached
+
+True when the analysis output reached its length limit before writing every configured item. Completed entries are kept, and unreached data fields or criteria return null or unknown.
+
 #### finished_at
 
 When the analysis finished, as an RFC 3339 timestamp in UTC, for example `2026-07-20T06:05:07.250000Z`. Null while it has not finished.
@@ -2525,7 +2672,7 @@ One move of a reply to another model.
     class AgentSessionEngineRef(APIModel)
     
 
-What a session speaks with, in the terms of the agent’s `voice` settings.
+What a session speaks with, in the terms of the agent’s `voice` settings. The engine of an agent in `mode` realtime reads realtime.
 
 ## AgentSessionEngineFallback Objects
     
@@ -2537,7 +2684,7 @@ One time the session did not speak with the speech engine or the voice its agent
 
   * unsupported_language: the speech engine does not speak the session’s language in the agent’s voice, so the whole session was spoken by the agent’s text-to-speech model. live3 speaks English, and in a Voice Library voice or a clone also Japanese, Chinese, Korean, Spanish, French, German and Portuguese. Its own voices speak English only. `detail` is the session’s language.
   * invalid_config: the speech engine refused the agent’s voice settings, so the whole session was spoken by the agent’s text-to-speech model. `message` is what the engine said. A voice the engine cannot use is one of them, and `detail` then names the cause (for example no_clip, too_short or not_found).
-  * engine_unavailable: the speech engine was not available, when the session started or from `occurred_at` during it. Replies from `occurred_at` on were spoken by the agent’s text-to-speech model, which is the whole session when the engine could not take it.
+  * engine_unavailable: the speech engine was not available, when the session started or from `occurred_at` during it. Replies from `occurred_at` on were spoken by the agent’s text-to-speech model, which is the whole session when the engine could not take it. A realtime session the engine could not take ran from its start on the agent’s own llm, asr and text-to-speech model.
   * voice_unusable: on older sessions only. The speech engine could not use the agent’s voice, so the session stayed on the engine and spoke in the voice `to` names. When the cause is the voice itself, `detail` names it (for example no_transcript, too_long, text_mismatch, no_clip or not_found) and `message` is what the engine said. Such a session is now spoken by the agent’s text-to-speech model and reported as invalid_config.
 
 
@@ -2600,6 +2747,26 @@ busy, no_answer and failed: the final SIP response code the carrier or your SIP 
 
 The reason text the carrier or your SIP trunk sent with dial_sip_status, verbatim, for example `Busy here`. Null when it sent none.
 
+#### answered_by
+
+Who picked up an answered outbound call. `voicemail` when a voicemail was recognized during the call or read from the transcript after it. `human` when a person reacted to the agent in words. `unknown` until the call was read after it ended, and when nothing reacted to the agent: silence, a phone menu, call screening, a pickup followed by a hangup. The final value is the one in `call.analyzed`, or in a later read when `do_not_call_requested` is null there.
+
+#### do_not_call_requested
+
+Answered outbound calls: whether the person asked not to be called again, read from the transcript after the call ended. Null until then, when the call could not be read, and on other sessions.
+
+#### callback_requested
+
+Answered outbound calls: whether the other side asked for the call to be made again at another time, read from the transcript after the call ended. Null until then, when the call could not be read, and on other sessions.
+
+#### callback_at
+
+When to call again, UTC, worked out from what was said and the callee’s local time when the call ended. Null when no time was said and when `callback_requested` is not true.
+
+#### callback_time_stated
+
+Whether `callback_at` is a clock time or a delay that the person the call was for said themselves. False for a part of the day, a day with no time, a time someone else gave and a time the agent proposed.
+
 #### silence_duration_seconds
 
 Seconds of the session that were billed at the silence rate: of every stretch in which neither side spoke, the part past its first 10 seconds. They are part of the billed agent seconds. Null when none were: the session had no such silence, is not billed yet, or is priced by an Enterprise contract, which bills silence as the contract says.
@@ -2660,6 +2827,26 @@ busy, no_answer and failed: the final SIP response code the carrier or your SIP 
 
 The reason text the carrier or your SIP trunk sent with dial_sip_status, verbatim, for example `Busy here`. Null when it sent none.
 
+#### answered_by
+
+Who picked up an answered outbound call. `voicemail` when a voicemail was recognized during the call or read from the transcript after it. `human` when a person reacted to the agent in words. `unknown` until the call was read after it ended, and when nothing reacted to the agent: silence, a phone menu, call screening, a pickup followed by a hangup. The final value is the one in `call.analyzed`, or in a later read when `do_not_call_requested` is null there.
+
+#### do_not_call_requested
+
+Answered outbound calls: whether the person asked not to be called again, read from the transcript after the call ended. Null until then, when the call could not be read, and on other sessions.
+
+#### callback_requested
+
+Answered outbound calls: whether the other side asked for the call to be made again at another time, read from the transcript after the call ended. Null until then, when the call could not be read, and on other sessions.
+
+#### callback_at
+
+When to call again, UTC, worked out from what was said and the callee’s local time when the call ended. Null when no time was said and when `callback_requested` is not true.
+
+#### callback_time_stated
+
+Whether `callback_at` is a clock time or a delay that the person the call was for said themselves. False for a part of the day, a day with no time, a time someone else gave and a time the agent proposed.
+
 #### silence_duration_seconds
 
 Seconds of the session that were billed at the silence rate: of every stretch in which neither side spoke, the part past its first 10 seconds. They are part of the billed agent seconds. Null when none were: the session had no such silence, is not billed yet, or is priced by an Enterprise contract, which bills silence as the contract says.
@@ -2694,6 +2881,32 @@ Gallery and setup-form text in one UI locale, already localized.
 
 The key of the field, as `fields` in a create names it.
 
+## AgentDisclosurePatch Objects
+    
+    
+    class AgentDisclosurePatch(APIModel)
+    
+
+#### mode
+
+`off` (default): no notice. `text`: the agent says `text`. `audio`: the clip named by `audio_asset_id` is played.
+
+#### text
+
+With `mode` `text`, the words the agent says. With `mode` `audio`, what the clip says, which is what the transcript shows. Takes `{{variables}}` like `first_message`. Required when `mode` is `text` or `audio`. Up to 2,000 characters.
+
+#### voice_id
+
+`text` mode: the voice the notice is said in. A Voice Library voice or one of your clones by id, or one of the live3 speech model’s own voices by its lowercase name (clara, nora, owen, marco, milo, jonah, harper, patricia, maddie, ethan, tyler, brianna), whatever `voice.engine` is: the notice is then said in that voice’s Voice Library counterpart. `null` (default): the agent’s voice.
+
+#### speed
+
+`text` mode: speaking rate of the notice, 0.5 to 2.0. It takes the place of `voice.speed` for the notice, it does not multiply it. `null` (default): `voice.speed`.
+
+#### audio_asset_id
+
+`audio` mode: the id of a clip uploaded through `POST /v1/agent/disclosure-clips`. Required when `mode` is `audio`. If the clip is deleted, the agent says no notice until another clip is set.
+
 ## AgentPromptPatch Objects
     
     
@@ -2715,6 +2928,10 @@ Milliseconds (1000-5000, default 3000) a `wait_for_caller` agent waits before it
 #### first_message_interruptible
 
 Whether the caller can cut the opener off. `true`: interruptible. `false`: protected, the opener always plays to the end and what the caller says meanwhile is dropped, not answered afterwards. `null` or omitted (default): interruptible, the same as `true`. It does not follow `conversation.interruptible`. Reads always return `true` or `false`.
+
+#### disclosure
+
+A notice the agent says before its opening line on voice conversations, for example that the call is recorded or that the caller is talking to an AI. It is said word for word and cannot be interrupted: what the caller says over it is dropped and not answered afterwards. With `first_message_start` `wait_for_caller` it is said right before the opening line, once the wait is over. Text conversations do not send it. Patched field by field: a field left out keeps its value, and every field stays stored when `mode` changes.
 
 ## AgentBackgroundSoundPayload Objects
     
@@ -3158,7 +3375,7 @@ The agent’s own model’s timeouts. Only with mode `manual`.
 
 #### custom
 
-Your own OpenAI-compatible endpoint; mutually exclusive with `model`, explicit null reverts to the platform model.
+Your own OpenAI-compatible endpoint; mutually exclusive with `model`, explicit null reverts to the platform model. It has no fallback by default: if it keeps failing, the call ends. To have other models answer, set `fallback` to mode `manual` with `models`.
 
 #### fallback
 
@@ -3171,6 +3388,10 @@ What the agent tries after its model fails. `platform` (default): the platform�
     
 
 A template’s config in the shape of the body of `PATCH /v1/agent/agents/{agent_id}/config`. Only the settings the template sets are present.
+
+#### mode
+
+What runs the agent’s voice calls. pipeline, the default, chains the agent’s speech recognition (asr), language model (llm) and speech model (voice.engine). realtime (preview) puts Fish Audio’s realtime voice model, realtime-1-mini, on the call. One model listens, takes turns, writes the replies and speaks them in the agent’s voice (voice.voice_id), with the agent’s prompt and tools. Under realtime the agent keeps its llm, asr, voice.engine, voice.tts_model and turn-taking settings. They do not act on a realtime call and run the agent’s text conversations, its tests and the calls the realtime model does not take. It runs sessions in every language. A call it cannot take runs as pipeline with the agent’s text-to-speech model. Knowledge base documents are not used on realtime calls.
 
 #### variables
 
@@ -3916,6 +4137,10 @@ Custom avatar for the widget: either a two-color gradient orb or an HTTPS image 
     class WebhookSession(APIModel)
     
 
+#### callback_at
+
+When to call again, UTC with a `Z` suffix.
+
 #### caller_number
 
 E.164. An empty string on web sessions and when the number is withheld.
@@ -3986,6 +4211,14 @@ The same value as `session.end_reason`. Null in the rare case it is not settled 
 
 Failures of your custom LLM endpoint during the session. Empty on platform models, null when they could not be read.
 
+#### engine_fallbacks
+
+Each time the session did not speak with the speech engine or voice the agent is set up with, oldest first. Empty when it spoke as the agent is set up, null when they could not be read.
+
+#### llm_fallbacks
+
+Every move of a reply to another model, oldest first, including any whose `call.llm_fallback` did not arrive. Empty when the session stayed on its own model, null when they could not be read.
+
 ## InboundCall Objects
     
     
@@ -4007,6 +4240,16 @@ Twilio’s CallSid. An empty string when the call did not come through a Twilio 
 #### session_id
 
 The id the call’s session gets once the call connects.
+
+## CallLlmFallbackEvent Objects
+    
+    
+    class CallLlmFallbackEvent(APIModel)
+    
+
+#### event_id
+
+The same on every endpoint and every retry of this event. Use it to drop duplicates.
 
 ## IntegrationCredential Objects
     
@@ -4216,7 +4459,11 @@ Why the last synchronization failed; empty otherwise.
 
 #### status_reason
 
-Why the number is in `error`, `null` in every other status. `out_of_credit` means the API credit balance could not pay the number’s daily fee, so the number is suspended and refuses calls. Top up API credit and it resumes by itself. A number left unpaid for 30 days is released. `provisioning_failed` means buying or importing the number did not finish and it cannot take calls. Release it, then buy or import the number again. `released_by_carrier` means the carrier took the number back, so it can no longer place or take calls, and its daily fee has stopped. Release it and buy another number. More values may be added, so treat an unknown one as a generic error.
+Why the number is in `error`, `null` in every other status. `out_of_credit` means the API credit balance could not pay the number’s daily fee, so the number is suspended and refuses calls. Top up API credit and it resumes by itself. A number left unpaid for 30 days is released, see `unpaid_release_at`. The team’s owner and admins get an email when the number is suspended, a week before its release, and once it was released. `provisioning_failed` means buying or importing the number did not finish and it cannot take calls. Release it, then buy or import the number again. `released_by_carrier` means the carrier took the number back, so it can no longer place or take calls, and its daily fee has stopped. Release it and buy another number. More values may be added, so treat an unknown one as a generic error.
+
+#### unpaid_release_at
+
+When the number is released if its fee is still unpaid, set while `status_reason` is `out_of_credit`. The first daily check after this time releases it. `null` for every other number.
 
 #### status_detail
 
@@ -4294,7 +4541,11 @@ Why the last synchronization failed; empty otherwise.
 
 #### status_reason
 
-Why the number is in `error`, `null` in every other status. `out_of_credit` means the API credit balance could not pay the number’s daily fee, so the number is suspended and refuses calls. Top up API credit and it resumes by itself. A number left unpaid for 30 days is released. `provisioning_failed` means buying or importing the number did not finish and it cannot take calls. Release it, then buy or import the number again. `released_by_carrier` means the carrier took the number back, so it can no longer place or take calls, and its daily fee has stopped. Release it and buy another number. More values may be added, so treat an unknown one as a generic error.
+Why the number is in `error`, `null` in every other status. `out_of_credit` means the API credit balance could not pay the number’s daily fee, so the number is suspended and refuses calls. Top up API credit and it resumes by itself. A number left unpaid for 30 days is released, see `unpaid_release_at`. The team’s owner and admins get an email when the number is suspended, a week before its release, and once it was released. `provisioning_failed` means buying or importing the number did not finish and it cannot take calls. Release it, then buy or import the number again. `released_by_carrier` means the carrier took the number back, so it can no longer place or take calls, and its daily fee has stopped. Release it and buy another number. More values may be added, so treat an unknown one as a generic error.
+
+#### unpaid_release_at
+
+When the number is released if its fee is still unpaid, set while `status_reason` is `out_of_credit`. The first daily check after this time releases it. `null` for every other number.
 
 #### status_detail
 
@@ -4654,6 +4905,344 @@ Complete audio together with the timing of its text. The API cannot always time 
     
 
 Headers of the HTTP response, for example `x-fish-trace-id`. Empty on a model that was created without a response.
+
+# fishaudio.types.auth
+
+Types of `client.auth`.
+
+## EphemeralToken Objects
+    
+    
+    class EphemeralToken(APIModel)
+    
+
+A one-time `ek-fish-` token, minted for a browser, mobile or desktop client to connect to Fish Audio directly. The token is shown masked when the object is printed or logged; the `token` attribute holds the value to hand to the client. **Attributes** :
+
+  * `token` \- The token (`ek-fish-...`). The API returns it once
+  * `token_id` \- Identifier of the token (`etk_...`), not secret
+  * `expires_at` \- When the token can no longer be redeemed (UTC, ISO 8601)
+  * `expires_in` \- Seconds from minting until `expires_at`
+  * `scopes` \- The scopes the token carries
+  * `single_use` \- Whether the token is used up by its first request or connection
+  * `max_session_duration_seconds` \- How long a WebSocket session on the token can last
+
+
+
+#### headers
+    
+    
+    @property
+    def headers() -> httpx.Headers
+    
+
+Headers of the HTTP response. Empty on a model that was created without a response.
+
+# fishaudio.types.duplex
+
+Types for the Duplex API Converse (`/v1/duplex/converse`). The settings are sent in `session.start`; the events are what the server sends. Field names are the wire names.
+
+## DuplexAudioConfig Objects
+    
+    
+    class DuplexAudioConfig(_Settings)
+    
+
+The caller’s audio, and the agent’s. **Attributes** :
+
+  * `encoding` \- “pcm_s16le” (16-bit signed little-endian mono) or “mulaw” (8-bit G.711, at 8000 Hz only)
+  * `sample_rate` \- Sample rate of the caller’s audio, in Hz
+  * `output_sample_rate` \- Sample rate of the agent’s PCM audio. By default the server uses `sample_rate`
+  * `noise_cancellation` \- Ask the server to denoise the caller’s audio. `session.started` says whether it is on. Server default: False
+
+
+
+## DuplexVoice Objects
+    
+    
+    class DuplexVoice(_Settings)
+    
+
+The agent’s voice. **Attributes** :
+
+  * `reference_id` \- A Fish Voice Library model ID, 1 to 128 characters
+
+
+
+## DuplexTurns Objects
+    
+    
+    class DuplexTurns(_Settings)
+    
+
+Which turn events the server sends. Each is False on the server unless set. **Attributes** :
+
+  * `eager` \- `turn.eager` and `turn.resumed`, to start your reply during the caller’s pause
+  * `backchannel` \- `turn.backchannel` when the caller says “mm-hm” while the agent speaks
+  * `interim` \- `turn.interim` drafts of the caller’s words, for captions
+  * `speech_started` \- `turn.speech_started` and `turn.speech_ended`
+
+
+
+## DuplexBackchannel Objects
+    
+    
+    class DuplexBackchannel(_Settings)
+    
+
+The agent’s own backchannels. **Attributes** :
+
+  * `strength` \- How readily the agent backchannels, 1 to 10
+
+
+
+## DuplexPlayback Objects
+    
+    
+    class DuplexPlayback(_Settings)
+    
+
+Your playback, so that `heard_text` matches what the caller heard. **Attributes** :
+
+  * `delay_ms` \- Latency of your speaker or jitter buffer, 0 to 2000 ms. Server default: 0
+
+
+
+## DuplexLimits Objects
+    
+    
+    class DuplexLimits(_Received)
+    
+
+The session’s limits. A limit the server leaves out is None.
+
+## DuplexTextRules Objects
+    
+    
+    class DuplexTextRules(_Received)
+    
+
+How the reply text you send should be written. **Attributes** :
+
+  * `numbers` \- “spoken” (as words) or “written”
+  * `ack_in_t` \- Whether a reply may open with an acknowledgement such as “Sure”
+  * `avoid` \- Punctuation forms to avoid, such as “colon”
+
+
+
+## DuplexStartedAudio Objects
+    
+    
+    class DuplexStartedAudio(_Received)
+    
+
+The audio format of the session, as the server took it.
+
+## DuplexNoiseCancellation Objects
+    
+    
+    class DuplexNoiseCancellation(_Received)
+    
+
+Whether the caller’s audio is denoised, and the listening delay it adds.
+
+## DuplexAgentSnapshot Objects
+    
+    
+    class DuplexAgentSnapshot(_Received)
+    
+
+The agent’s reply at the time of the event. **Attributes** :
+
+  * `reply_id` \- The reply, or None when there is none
+  * `state` \- “idle”, “pending”, “speaking”, “interrupted”, “completed”, “partial” or “failed”
+  * `heard_text` \- What the caller has heard of it
+  * `basis` \- “aligned” or “estimated”
+
+
+
+## DuplexSessionStartedEvent Objects
+    
+    
+    class DuplexSessionStartedEvent(_Event)
+    
+
+The session is live: the first event. The SDK starts sending your audio now. **Attributes** :
+
+  * `session_id` \- The session’s ID
+  * `limits` \- Message, text and time limits
+  * `text_rules` \- How to write the reply text, for your LLM prompt
+  * `audio` \- The audio format in effect; play the agent’s audio at `audio.output_sample_rate`
+  * `noise_cancellation` \- Whether denoising is on
+
+
+
+## DuplexAudioEvent Objects
+    
+    
+    class DuplexAudioEvent(_Event)
+    
+
+The agent’s audio: PCM s16le mono at the output sample rate, silence included.
+
+## DuplexTurnEagerEvent Objects
+    
+    
+    class DuplexTurnEagerEvent(_Event)
+    
+
+The caller paused and may be done. Start your reply with `for_=eager_id`.
+
+## DuplexTurnResumedEvent Objects
+    
+    
+    class DuplexTurnResumedEvent(_Event)
+    
+
+The caller went on speaking: the eager turn will not be committed.
+
+## DuplexTurnCommittedEvent Objects
+    
+    
+    class DuplexTurnCommittedEvent(_Event)
+    
+
+The caller’s turn is final. **Attributes** :
+
+  * `kind` \- “turn”, or “aside” (it should not cancel a committed reply)
+  * `approved_eager_id` \- The eager turn this commits, if any: a reply sent for it is released
+  * `lead_ms` \- How much earlier the eager reply could start
+
+
+
+## DuplexTurnDroppedEvent Objects
+    
+    
+    class DuplexTurnDroppedEvent(_Event)
+    
+
+Sound that was not a turn of the caller’s. **Attributes** :
+
+  * `reason` \- “nonuser”, “filler”, “backchannel”, “echo”, “no_commit” or “asr_lost”
+
+
+
+## DuplexTurnBackchannelEvent Objects
+    
+    
+    class DuplexTurnBackchannelEvent(_Event)
+    
+
+The caller acknowledged the agent (“mm-hm”) while it spoke.
+
+## DuplexTurnInterimEvent Objects
+    
+    
+    class DuplexTurnInterimEvent(_Event)
+    
+
+A draft of the caller’s words, for captions.
+
+## DuplexTurnSpeechStartedEvent Objects
+    
+    
+    class DuplexTurnSpeechStartedEvent(_Event)
+    
+
+The server began tracking a caller sound (not necessarily a turn).
+
+## DuplexTurnSpeechEndedEvent Objects
+    
+    
+    class DuplexTurnSpeechEndedEvent(_Event)
+    
+
+The caller sound has ended.
+
+## DuplexReplyStartedEvent Objects
+    
+    
+    class DuplexReplyStartedEvent(_Event)
+    
+
+The agent started speaking a reply.
+
+## DuplexReplyProgressEvent Objects
+    
+    
+    class DuplexReplyProgressEvent(_Event)
+    
+
+How much of a reply has been spoken. **Attributes** :
+
+  * `basis` \- “aligned” or “estimated”
+
+
+
+## DuplexReplyInterruptedEvent Objects
+    
+    
+    class DuplexReplyInterruptedEvent(_Event)
+    
+
+A reply stopped before its end. Stop playing its queued audio. **Attributes** :
+
+  * `by` \- “caller”, “client” or “replaced”
+
+
+
+## DuplexReplyDoneEvent Objects
+    
+    
+    class DuplexReplyDoneEvent(_Event)
+    
+
+The last event of every reply. Put `heard_text` in your conversation history, never `unheard_text`. **Attributes** :
+
+  * `status` \- “completed”, “interrupted”, “partial”, “replaced”, “rejected” or “failed”
+  * `heard_text` \- What the caller heard
+  * `unheard_text` \- What was not played
+
+
+
+## DuplexAgentSpeechEvent Objects
+    
+    
+    class DuplexAgentSpeechEvent(_Event)
+    
+
+The agent made a sound of its own. **Attributes** :
+
+  * `kind` \- “backchannel” or “own”
+
+
+
+## DuplexSessionEndingEvent Objects
+    
+    
+    class DuplexSessionEndingEvent(_Event)
+    
+
+The session reaches its time limit in `in_s` seconds.
+
+## DuplexErrorEvent Objects
+    
+    
+    class DuplexErrorEvent(_Event)
+    
+
+An error the session survives (`recoverable` True). An error that ends the session is raised as `DuplexError` instead.
+
+## DuplexUnknownEvent Objects
+    
+    
+    class DuplexUnknownEvent(BaseModel)
+    
+
+An event of a type this SDK version does not know. `type` is always “unknown”, so checking `event.type` still narrows the known events; the wire type is in `wire_type` and the whole decoded message in `raw`. When a later version types the event, it stops arriving as unknown, so give your event handling a default branch.
+
+#### DuplexEvent
+
+Any event of a Duplex session; tell them apart by `type`.
 
 # fishaudio.types.account
 

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/models-pricing/models-overview/
 title: Models Overview - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T00:41:17.727551+00:00
+fetched_at: 2026-12-15T03:55:13.372651+00:00
 ---
 
 # Models Overview - Fish Audio
@@ -35,7 +35,7 @@ Copy pageCopy page
 
 ## Choose a Model
 
-Fish Audio has released models for text to speech, speech to text, and voice design. Start with the recommended model for your task:
+Fish Audio has released models for text to speech, speech to text, speech to speech, and voice design. Start with the recommended model for your task:
 
 You want to| Use| Where  
 ---|---|---  
@@ -43,6 +43,7 @@ Generate speech for apps, voice agents, IVR, or enterprise use| [`s3-pro`](https
 Try the API or prototype at no cost| [`s3-pro-free`](https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro#free-tier-s3-pro-free)| `POST /v1/tts`, the with-timestamps routes, the TTS WebSocket  
 Direct an expressive performance for content or entertainment| [`drama-3`](https://docs.fish.audio/features/text-to-speech/drama-3)| `POST /v1/tts`  
 Run a full-duplex voice agent| [`live-3`](https://docs.fish.audio/features/duplex-api)| [Duplex API](https://docs.fish.audio/features/duplex-api) (`wss://api.fish.audio/v1/duplex/converse`, 8 languages, $1.00 / session hour) and [Fish Audio Agent Platform](https://docs.fish.audio/agents/overview) (`voice.engine: "live3"`, English sessions)  
+Run a speech-to-speech voice agent| [`realtime-1-mini`](https://docs.fish.audio/api-reference/endpoint/websocket/realtime)| [Fish Realtime](https://docs.fish.audio/api-reference/endpoint/websocket/realtime) (`wss://api.fish.audio/v1/realtime`, OpenAI Realtime API protocol with the GA event names, $1.20 / session hour)  
 Transcribe recordings, with audio tags and speakers| [`transcribe-2-pro`](https://docs.fish.audio/developer-guide/models-pricing/models/transcribe-2#transcribe-2-pro) (recommended)| `POST /v1/asr`  
 Transcribe live audio for a voice agent| [`transcribe-stream-2`](https://docs.fish.audio/developer-guide/models-pricing/models/transcribe-2#transcribe-stream-2) (recommended)| `wss://api.fish.audio/v1/asr/realtime`  
 Create a new voice from a text description| [`voice-design-1`](https://docs.fish.audio/features/voice-design)| `POST /v1/voice-design`  

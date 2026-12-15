@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/changelog/
 title: Changelog - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T23:16:19.488249+00:00
+fetched_at: 2026-12-15T03:55:12.838351+00:00
 ---
 
 # Changelog - Fish Audio
@@ -22,6 +22,36 @@ Copy pageCopy page
 Complete release history and version updates for all Fish Audio products
 
 Copy pageCopy page
+
+Fish Realtime: Realtime1-Mini speech-to-speech API
+
+Fish Audio
+
+December 14, 2026
+
+## Fish Realtime: Realtime1-Mini speech-to-speech API
+
+Fish Realtime (`wss://api.fish.audio/v1/realtime?model=realtime-1-mini`) runs Realtime1-Mini, a speech-to-speech voice agent, over one WebSocket. The model hears the caller’s audio directly, decides when to speak and when it is interrupted, answers in a Fish Audio voice, and calls the function tools you define.The protocol is the OpenAI Realtime API protocol with the GA event names; client code written for it needs few changes. It costs $1.20 / session hour, billed per session second. A Scoped API key needs the `realtime:write` scope; a Classic key includes it.[Fish Realtime WebSocket reference](https://docs.fish.audio/api-reference/endpoint/websocket/realtime) | [Pricing](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#fish-realtime)
+
+SDKs: Duplex API and one-time tokens
+
+Fish Audio
+
+December 14, 2026
+
+## SDKs: Duplex API and one-time tokens
+
+`fish-audio-sdk` 1.16.0 (Python), `fish-audio` 0.15.0 (JavaScript) and `fish-audio-go` 1.10.0 add two things.`client.duplex.converse()` (Python), `fishAudio.duplex.converse()` (JavaScript, Node.js only) and `client.Duplex.Converse()` (Go) open a [Duplex API](https://docs.fish.audio/features/duplex-api) session: you stream the caller’s audio in, get turn events and the agent’s speech back, and send your LLM’s reply text on the same session. The SDK sends `session.start`, encodes the MessagePack frames, and sends silence while your audio falls behind real time, so the session stays open. When the server ends a session with an error, the SDK raises `DuplexError` (in Go, it returns `*fishaudio.DuplexError`).`client.auth.tokens.create()` (Python), `fishAudio.auth.tokens.create()` (JavaScript) and `client.Auth.Tokens.Create()` (Go) mint a [one-time `ek-fish-` token](https://docs.fish.audio/developer-guide/getting-started/ephemeral-tokens) on your server, with a Scoped key that has `tokens:mint` and the scopes the token gets, for a browser, mobile or desktop app. The SDKs never retry a mint, and printing the result hides the token.The three releases also add agent disclosure clips and the `call.llm_fallback` webhook event. Upgrade notes: in Python, `llm_fallbacks` and `engine_fallbacks` of a `call.ended` webhook are now models instead of dicts; in JavaScript, `CallEndedEvent` has two more required fields and `KnownWebhookEvent` a fifth member; in Go, `webhooks.Unwrap` sets `Payload.OfCallLLMFallback` for the new event.[Duplex API with an SDK](https://docs.fish.audio/features/duplex-api#connect-with-an-sdk) | [Mint a token with an SDK](https://docs.fish.audio/developer-guide/getting-started/ephemeral-tokens#step-1-mint-a-token-on-your-backend) | Release notes: [Python](https://github.com/fishaudio/fish-audio-python/releases/tag/fish-audio-sdk-v1.16.0), [JavaScript](https://github.com/fishaudio/fish-audio-typescript/releases/tag/v0.15.0), [Go](https://github.com/fishaudio/fish-audio-go/releases/tag/v1.10.0)
+
+Go SDK: one error type for a failed connection
+
+Fish Audio
+
+December 14, 2026
+
+## Go SDK: one error type for a failed connection
+
+In `fish-audio-go` 1.9.0, a call that got no answer from the API returns an error in which `errors.As` finds `*fishaudio.APIConnectionError`: the connection could not be opened, was lost before the response arrived, or timed out. This holds for text to speech and speech to text over HTTP, the opening of their WebSocket streams, voices, account, `client.Agents` and `Client.Request`. `Timeout()` tells a timeout from a lost connection. A canceled context, or one whose deadline passed, still gives the context’s error. Error text is unchanged, and `errors.Is` and `errors.As` find what they found before.A failed connection does not tell whether the API received the request, so send a write again only if doing it twice is safe.Upgrade note: when `Voices.Create` or `Voices.Update` fails before any response, the `Err` of the returned `*url.Error` now wraps the `*APIConnectionError`, around the error it held before. A type assertion on that field, such as `urlErr.Err.(*net.OpError)` or `urlErr.Err.(*fishaudio.APIConnectionError)`, does not match; use `errors.As` on the error.[Errors](https://docs.fish.audio/api-reference/errors#handling-errors-in-the-sdks) | Release notes: [Go](https://github.com/fishaudio/fish-audio-go/releases/tag/v1.9.0)
 
 JavaScript SDK: timeouts and retries for all HTTP calls
 

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/go/agent-types/
 title: Agent types - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T00:41:16.270732+00:00
+fetched_at: 2026-12-15T03:55:11.659769+00:00
 ---
 
 # Agent types - Fish Audio
@@ -20,7 +20,9 @@ Back to top
     * type AgentBackchannelConfig
     * type AgentBackchannelPatch
     * type AgentConfig
+    * type AgentConfigMode
     * type AgentConfigPatch
+    * type AgentConfigPatchMode
     * type AgentContextConfig
     * type AgentContextPatch
     * type AgentConversationConfig
@@ -35,6 +37,11 @@ Back to top
     * type AgentDeployment
     * type AgentDeploymentAction
     * type AgentDeploymentSource
+    * type AgentDisclosureClip
+    * type AgentDisclosureConfig
+    * type AgentDisclosureConfigMode
+    * type AgentDisclosurePatch
+    * type AgentDisclosurePatchMode
     * type AgentEchoGuard
     * type AgentEchoGuardPatch
     * type AgentGuardrailsConfig
@@ -95,6 +102,7 @@ Back to top
     * type AgentTemplateSummaryLanguages
     * type AgentTemplateTest
     * type TemplateConfig
+    * type TemplateConfigMode
   * Sessions
     * type AgentSession
     * type AgentSessionASROverridesPayload
@@ -500,6 +508,7 @@ Back to top
     * type CallEndedEvent
     * type CallEndedEventEndedReason
     * type CallInboundEvent
+    * type CallLLMFallbackEvent
     * type ConversationInitWebhook
     * type ConversationInitWebhookPayload
     * type InboundCall
@@ -519,6 +528,8 @@ Back to top
     * type WebhookSessionEndReason
     * type WebhookSessionSource
     * type WebhookSessionStatus
+  * Shared
+    * type DisclosureClipsCreateParams
 
 
 
@@ -737,7 +748,19 @@ AgentConfig is an object of the Agent API.
         // config_hash the next publish gives the version, so it equals the live
         // version's config_hash when nothing is unpublished. Pass it to Publish Agent
         // as expected_config_hash.
-        ConfigHash    string                    `json:"config_hash"`
+        ConfigHash string `json:"config_hash"`
+        // What runs the agent's voice calls. pipeline, the default, chains the agent's
+        // speech recognition (asr), language model (llm) and speech model
+        // (voice.engine). realtime (preview) puts Fish Audio's realtime voice model,
+        // realtime-1-mini, on the call. One model listens, takes turns, writes the
+        // replies and speaks them in the agent's voice (voice.voice_id), with the
+        // agent's prompt and tools. Under realtime the agent keeps its llm, asr,
+        // voice.engine, voice.tts_model and turn-taking settings. They do not act on a
+        // realtime call and run the agent's text conversations, its tests and the
+        // calls the realtime model does not take. It runs sessions in every language.
+        // A call it cannot take runs as pipeline with the agent's text-to-speech
+        // model. Knowledge base documents are not used on realtime calls.
+        Mode          Opt[AgentConfigMode]      `json:"mode"`
         Prompt        AgentPromptConfigView     `json:"prompt"`
         Voice         AgentVoiceConfig          `json:"voice"`
         ASR           AgentASRConfig            `json:"asr"`
@@ -787,12 +810,39 @@ RawJSON returns the object as the API sent it, with every field. **func (*AgentC
 
 UnmarshalJSON keeps the object in RawJSON.
 
+### type AgentConfigMode
+
+AgentConfigMode is a value the API knows; it may also send or accept a value that this version of the SDK has no constant for.
+    
+    
+    type AgentConfigMode string
+    
+    
+    
+    const (
+        AgentConfigModePipeline AgentConfigMode = "pipeline"
+        AgentConfigModeRealtime AgentConfigMode = "realtime"
+    )
+    
+
 ### type AgentConfigPatch
 
 AgentConfigPatch is an object of the Agent API.
     
     
     type AgentConfigPatch struct {
+        // What runs the agent's voice calls. pipeline, the default, chains the agent's
+        // speech recognition (asr), language model (llm) and speech model
+        // (voice.engine). realtime (preview) puts Fish Audio's realtime voice model,
+        // realtime-1-mini, on the call. One model listens, takes turns, writes the
+        // replies and speaks them in the agent's voice (voice.voice_id), with the
+        // agent's prompt and tools. Under realtime the agent keeps its llm, asr,
+        // voice.engine, voice.tts_model and turn-taking settings. They do not act on a
+        // realtime call and run the agent's text conversations, its tests and the
+        // calls the realtime model does not take. It runs sessions in every language.
+        // A call it cannot take runs as pipeline with the agent's text-to-speech
+        // model. Knowledge base documents are not used on realtime calls.
+        Mode          Opt[AgentConfigPatchMode]    `json:"mode"`
         Prompt        Opt[AgentPromptPatch]        `json:"prompt"`
         Voice         Opt[AgentVoicePatch]         `json:"voice"`
         ASR           Opt[AgentASRPatch]           `json:"asr"`
@@ -844,6 +894,21 @@ RawJSON returns the object as the API sent it, with every field. **func (*AgentC
     
 
 UnmarshalJSON keeps the object in RawJSON.
+
+### type AgentConfigPatchMode
+
+AgentConfigPatchMode is a value the API knows; it may also send or accept a value that this version of the SDK has no constant for.
+    
+    
+    type AgentConfigPatchMode string
+    
+    
+    
+    const (
+        AgentConfigPatchModePipeline AgentConfigPatchMode = "pipeline"
+        AgentConfigPatchModeRealtime AgentConfigPatchMode = "realtime"
+    )
+    
 
 ### type AgentContextConfig
 
@@ -1360,6 +1425,195 @@ AgentDeploymentSource is a value the API knows; it may also send or accept a val
     )
     
 
+### type AgentDisclosureClip
+
+AgentDisclosureClip is an object of the Agent API.
+    
+    
+    type AgentDisclosureClip struct {
+        ID              string  `json:"_id"`
+        Name            string  `json:"name"`
+        DurationSeconds float64 `json:"duration_seconds"`
+        SizeBytes       int     `json:"size_bytes"`
+        CreatedAt       string  `json:"created_at"`
+        // contains filtered or unexported fields
+    }
+    
+
+**func (AgentDisclosureClip) Format**
+    
+    
+    func (t AgentDisclosureClip) Format(f fmt.State, verb rune)
+    
+
+Format prints the exported fields, as fmt would, with a credential the API sent shown as [redacted]; RawJSON and MarshalJSON still have it. **func (AgentDisclosureClip) MarshalJSON**
+    
+    
+    func (t AgentDisclosureClip) MarshalJSON() ([]byte, error)
+    
+
+MarshalJSON leaves an absent Opt out. **func (AgentDisclosureClip) RawJSON**
+    
+    
+    func (t AgentDisclosureClip) RawJSON() json.RawMessage
+    
+
+RawJSON returns the object as the API sent it, with every field. **func (*AgentDisclosureClip) UnmarshalJSON**
+    
+    
+    func (t *AgentDisclosureClip) UnmarshalJSON(data []byte) error
+    
+
+UnmarshalJSON keeps the object in RawJSON.
+
+### type AgentDisclosureConfig
+
+AgentDisclosureConfig is an object of the Agent API.
+    
+    
+    type AgentDisclosureConfig struct {
+        // off (default): no notice. text: the agent says text. audio: the clip named
+        // by audio_asset_id is played.
+        Mode Opt[AgentDisclosureConfigMode] `json:"mode"`
+        // With mode text, the words the agent says. With mode audio, what the clip
+        // says, which is what the transcript shows. Takes {{variables}} like
+        // first_message. Required when mode is text or audio. Up to 2,000 characters.
+        Text Opt[string] `json:"text"`
+        // text mode: the voice the notice is said in. A Voice Library voice or one of
+        // your clones by id, or one of the live3 speech model's own voices by its
+        // lowercase name (clara, nora, owen, marco, milo, jonah, harper, patricia,
+        // maddie, ethan, tyler, brianna), whatever voice.engine is: the notice is then
+        // said in that voice's Voice Library counterpart. null (default): the agent's
+        // voice.
+        VoiceID Opt[string] `json:"voice_id"`
+        // text mode: speaking rate of the notice, 0.5 to 2.0. It takes the place of
+        // voice.speed for the notice, it does not multiply it. null (default):
+        // voice.speed.
+        Speed Opt[float64] `json:"speed"`
+        // audio mode: the id of a clip uploaded through POST
+        // /v1/agent/disclosure-clips. Required when mode is audio. If the clip is
+        // deleted, the agent says no notice until another clip is set.
+        AudioAssetID Opt[string] `json:"audio_asset_id"`
+        // contains filtered or unexported fields
+    }
+    
+
+**func (AgentDisclosureConfig) Format**
+    
+    
+    func (t AgentDisclosureConfig) Format(f fmt.State, verb rune)
+    
+
+Format prints the exported fields, as fmt would, with a credential the API sent shown as [redacted]; RawJSON and MarshalJSON still have it. **func (AgentDisclosureConfig) MarshalJSON**
+    
+    
+    func (t AgentDisclosureConfig) MarshalJSON() ([]byte, error)
+    
+
+MarshalJSON leaves an absent Opt out. **func (AgentDisclosureConfig) RawJSON**
+    
+    
+    func (t AgentDisclosureConfig) RawJSON() json.RawMessage
+    
+
+RawJSON returns the object as the API sent it, with every field. **func (*AgentDisclosureConfig) UnmarshalJSON**
+    
+    
+    func (t *AgentDisclosureConfig) UnmarshalJSON(data []byte) error
+    
+
+UnmarshalJSON keeps the object in RawJSON.
+
+### type AgentDisclosureConfigMode
+
+AgentDisclosureConfigMode is a value the API knows; it may also send or accept a value that this version of the SDK has no constant for.
+    
+    
+    type AgentDisclosureConfigMode string
+    
+    
+    
+    const (
+        AgentDisclosureConfigModeOff   AgentDisclosureConfigMode = "off"
+        AgentDisclosureConfigModeText  AgentDisclosureConfigMode = "text"
+        AgentDisclosureConfigModeAudio AgentDisclosureConfigMode = "audio"
+    )
+    
+
+### type AgentDisclosurePatch
+
+AgentDisclosurePatch is an object of the Agent API.
+    
+    
+    type AgentDisclosurePatch struct {
+        // off (default): no notice. text: the agent says text. audio: the clip named
+        // by audio_asset_id is played.
+        Mode Opt[AgentDisclosurePatchMode] `json:"mode"`
+        // With mode text, the words the agent says. With mode audio, what the clip
+        // says, which is what the transcript shows. Takes {{variables}} like
+        // first_message. Required when mode is text or audio. Up to 2,000 characters.
+        Text Opt[string] `json:"text"`
+        // text mode: the voice the notice is said in. A Voice Library voice or one of
+        // your clones by id, or one of the live3 speech model's own voices by its
+        // lowercase name (clara, nora, owen, marco, milo, jonah, harper, patricia,
+        // maddie, ethan, tyler, brianna), whatever voice.engine is: the notice is then
+        // said in that voice's Voice Library counterpart. null (default): the agent's
+        // voice.
+        VoiceID Opt[string] `json:"voice_id"`
+        // text mode: speaking rate of the notice, 0.5 to 2.0. It takes the place of
+        // voice.speed for the notice, it does not multiply it. null (default):
+        // voice.speed.
+        Speed Opt[float64] `json:"speed"`
+        // audio mode: the id of a clip uploaded through POST
+        // /v1/agent/disclosure-clips. Required when mode is audio. If the clip is
+        // deleted, the agent says no notice until another clip is set.
+        AudioAssetID Opt[string] `json:"audio_asset_id"`
+        // contains filtered or unexported fields
+    }
+    
+
+**func (AgentDisclosurePatch) Format**
+    
+    
+    func (t AgentDisclosurePatch) Format(f fmt.State, verb rune)
+    
+
+Format prints the exported fields, as fmt would, with a credential the API sent shown as [redacted]; RawJSON and MarshalJSON still have it. **func (AgentDisclosurePatch) MarshalJSON**
+    
+    
+    func (t AgentDisclosurePatch) MarshalJSON() ([]byte, error)
+    
+
+MarshalJSON leaves an absent Opt out. **func (AgentDisclosurePatch) RawJSON**
+    
+    
+    func (t AgentDisclosurePatch) RawJSON() json.RawMessage
+    
+
+RawJSON returns the object as the API sent it, with every field. **func (*AgentDisclosurePatch) UnmarshalJSON**
+    
+    
+    func (t *AgentDisclosurePatch) UnmarshalJSON(data []byte) error
+    
+
+UnmarshalJSON keeps the object in RawJSON.
+
+### type AgentDisclosurePatchMode
+
+AgentDisclosurePatchMode is a value the API knows; it may also send or accept a value that this version of the SDK has no constant for.
+    
+    
+    type AgentDisclosurePatchMode string
+    
+    
+    
+    const (
+        AgentDisclosurePatchModeOff   AgentDisclosurePatchMode = "off"
+        AgentDisclosurePatchModeText  AgentDisclosurePatchMode = "text"
+        AgentDisclosurePatchModeAudio AgentDisclosurePatchMode = "audio"
+    )
+    
+
 ### type AgentEchoGuard
 
 Echo guard per call channel: true on, false off, null uses the default.
@@ -1652,6 +1906,14 @@ The prompt section as a read returns it: the opener’s interruption choice is a
         // interruptible, the same as true. It does not follow
         // conversation.interruptible. Reads always return true or false.
         FirstMessageInterruptible Opt[bool] `json:"first_message_interruptible"`
+        // A notice the agent says before its opening line on voice conversations, for
+        // example that the call is recorded or that the caller is talking to an AI. It
+        // is said word for word and cannot be interrupted: what the caller says over
+        // it is dropped and not answered afterwards. With first_message_start
+        // wait_for_caller it is said right before the opening line, once the wait is
+        // over. Text conversations do not send it. Patched field by field: a field
+        // left out keeps its value, and every field stays stored when mode changes.
+        Disclosure Opt[AgentDisclosureConfig] `json:"disclosure"`
         // contains filtered or unexported fields
     }
     
@@ -1744,6 +2006,14 @@ AgentPromptPatch is an object of the Agent API.
         // interruptible, the same as true. It does not follow
         // conversation.interruptible. Reads always return true or false.
         FirstMessageInterruptible Opt[bool] `json:"first_message_interruptible"`
+        // A notice the agent says before its opening line on voice conversations, for
+        // example that the call is recorded or that the caller is talking to an AI. It
+        // is said word for word and cannot be interrupted: what the caller says over
+        // it is dropped and not answered afterwards. With first_message_start
+        // wait_for_caller it is said right before the opening line, once the wait is
+        // over. Text conversations do not send it. Patched field by field: a field
+        // left out keeps its value, and every field stays stored when mode changes.
+        Disclosure Opt[AgentDisclosurePatch] `json:"disclosure"`
         // contains filtered or unexported fields
     }
     
@@ -2606,7 +2876,7 @@ AgentsCloneParams holds the parameters of agents.clone.
     func (t AgentsCloneParams) Format(f fmt.State, verb rune)
     
 
-Format prints the exported fields, as fmt would, with a credential the API sent shown as [redacted]; RawJSON and MarshalJSON still have it.
+Format prints the exported fields, as fmt would, with a credential shown as [redacted].
 
 ### type AgentsListParams
 
@@ -2635,7 +2905,7 @@ AgentsListParams holds the parameters of agents.list.
     func (t AgentsListParams) Format(f fmt.State, verb rune)
     
 
-Format prints the exported fields, as fmt would, with a credential the API sent shown as [redacted]; RawJSON and MarshalJSON still have it.
+Format prints the exported fields, as fmt would, with a credential shown as [redacted].
 
 ### type AgentsListParamsPublicationState
 
@@ -2678,7 +2948,7 @@ AgentsPublishParams holds the parameters of agents.publish.
     func (t AgentsPublishParams) Format(f fmt.State, verb rune)
     
 
-Format prints the exported fields, as fmt would, with a credential the API sent shown as [redacted]; RawJSON and MarshalJSON still have it. **func (AgentsPublishParams) LogValue**
+Format prints the exported fields, as fmt would, with a credential shown as [redacted]. **func (AgentsPublishParams) LogValue**
     
     
     func (t AgentsPublishParams) LogValue() slog.Value
@@ -2744,7 +3014,7 @@ DeploymentsListParams holds the parameters of agents.deployments.list.
     func (t DeploymentsListParams) Format(f fmt.State, verb rune)
     
 
-Format prints the exported fields, as fmt would, with a credential the API sent shown as [redacted]; RawJSON and MarshalJSON still have it.
+Format prints the exported fields, as fmt would, with a credential shown as [redacted].
 
 ### type VersionsListParams
 
@@ -2766,7 +3036,7 @@ VersionsListParams holds the parameters of agents.versions.list.
     func (t VersionsListParams) Format(f fmt.State, verb rune)
     
 
-Format prints the exported fields, as fmt would, with a credential the API sent shown as [redacted]; RawJSON and MarshalJSON still have it.
+Format prints the exported fields, as fmt would, with a credential shown as [redacted].
 
 ### type VersionsRollbackParams
 
@@ -2788,7 +3058,7 @@ VersionsRollbackParams holds the parameters of agents.versions.rollback.
     func (t VersionsRollbackParams) Format(f fmt.State, verb rune)
     
 
-Format prints the exported fields, as fmt would, with a credential the API sent shown as [redacted]; RawJSON and MarshalJSON still have it.
+Format prints the exported fields, as fmt would, with a credential shown as [redacted].
 
 ## Templates
 
@@ -3469,6 +3739,18 @@ A template’s config in the shape of the body of PATCH /v1/agent/agents/{agent_
     
     
     type TemplateConfig struct {
+        // What runs the agent's voice calls. pipeline, the default, chains the agent's
+        // speech recognition (asr), language model (llm) and speech model
+        // (voice.engine). realtime (preview) puts Fish Audio's realtime voice model,
+        // realtime-1-mini, on the call. One model listens, takes turns, writes the
+        // replies and speaks them in the agent's voice (voice.voice_id), with the
+        // agent's prompt and tools. Under realtime the agent keeps its llm, asr,
+        // voice.engine, voice.tts_model and turn-taking settings. They do not act on a
+        // realtime call and run the agent's text conversations, its tests and the
+        // calls the realtime model does not take. It runs sessions in every language.
+        // A call it cannot take runs as pipeline with the agent's text-to-speech
+        // model. Knowledge base documents are not used on realtime calls.
+        Mode          Opt[TemplateConfigMode]      `json:"mode"`
         Prompt        Opt[AgentPromptPatch]        `json:"prompt"`
         Voice         Opt[AgentVoicePatch]         `json:"voice"`
         ASR           Opt[AgentASRPatch]           `json:"asr"`
@@ -3521,6 +3803,21 @@ RawJSON returns the object as the API sent it, with every field. **func (*Templa
 
 UnmarshalJSON keeps the object in RawJSON.
 
+### type TemplateConfigMode
+
+TemplateConfigMode is a value the API knows; it may also send or accept a value that this version of the SDK has no constant for.
+    
+    
+    type TemplateConfigMode string
+    
+    
+    
+    const (
+        TemplateConfigModePipeline TemplateConfigMode = "pipeline"
+        TemplateConfigModeRealtime TemplateConfigMode = "realtime"
+    )
+    
+
 ## Sessions
 
 ### type AgentSession
@@ -3562,18 +3859,41 @@ AgentSession is an object of the Agent API.
         DialSIPStatus Opt[int] `json:"dial_sip_status"`
         // The reason text the carrier or your SIP trunk sent with dial_sip_status,
         // verbatim, for example Busy here. Null when it sent none.
-        DialSIPReason    Opt[string]                 `json:"dial_sip_reason"`
-        AnsweredBy       Opt[AgentSessionAnsweredBy] `json:"answered_by"`
-        CallerNumber     Opt[string]                 `json:"caller_number"`
-        CallerIDWithheld Opt[bool]                   `json:"caller_id_withheld"`
-        DialedNumber     Opt[string]                 `json:"dialed_number"`
-        SIPCallID        Opt[string]                 `json:"sip_call_id"`
-        CallSid          Opt[string]                 `json:"call_sid"`
-        Timezone         Opt[string]                 `json:"timezone"`
-        CreatedAt        string                      `json:"created_at"`
-        StartedAt        Opt[string]                 `json:"started_at"`
-        EndedAt          Opt[string]                 `json:"ended_at"`
-        DurationSeconds  Opt[int]                    `json:"duration_seconds"`
+        DialSIPReason Opt[string] `json:"dial_sip_reason"`
+        // Who picked up an answered outbound call. voicemail when a voicemail was
+        // recognized during the call or read from the transcript after it. human when
+        // a person reacted to the agent in words. unknown until the call was read
+        // after it ended, and when nothing reacted to the agent: silence, a phone
+        // menu, call screening, a pickup followed by a hangup. The final value is the
+        // one in call.analyzed, or in a later read when do_not_call_requested is null
+        // there.
+        AnsweredBy Opt[AgentSessionAnsweredBy] `json:"answered_by"`
+        // Answered outbound calls: whether the person asked not to be called again,
+        // read from the transcript after the call ended. Null until then, when the
+        // call could not be read, and on other sessions.
+        DoNotCallRequested Opt[bool] `json:"do_not_call_requested"`
+        // Answered outbound calls: whether the other side asked for the call to be
+        // made again at another time, read from the transcript after the call ended.
+        // Null until then, when the call could not be read, and on other sessions.
+        CallbackRequested Opt[bool] `json:"callback_requested"`
+        // When to call again, UTC, worked out from what was said and the callee's
+        // local time when the call ended. Null when no time was said and when
+        // callback_requested is not true.
+        CallbackAt Opt[string] `json:"callback_at"`
+        // Whether callback_at is a clock time or a delay that the person the call was
+        // for said themselves. False for a part of the day, a day with no time, a time
+        // someone else gave and a time the agent proposed.
+        CallbackTimeStated Opt[bool]   `json:"callback_time_stated"`
+        CallerNumber       Opt[string] `json:"caller_number"`
+        CallerIDWithheld   Opt[bool]   `json:"caller_id_withheld"`
+        DialedNumber       Opt[string] `json:"dialed_number"`
+        SIPCallID          Opt[string] `json:"sip_call_id"`
+        CallSid            Opt[string] `json:"call_sid"`
+        Timezone           Opt[string] `json:"timezone"`
+        CreatedAt          string      `json:"created_at"`
+        StartedAt          Opt[string] `json:"started_at"`
+        EndedAt            Opt[string] `json:"ended_at"`
+        DurationSeconds    Opt[int]    `json:"duration_seconds"`
         // Seconds of the session that were billed at the silence rate: of every
         // stretch in which neither side spoke, the part past its first 10 seconds.
         // They are part of the billed agent seconds. Null when none were: the session
@@ -3873,7 +4193,7 @@ AgentSessionEndReason is a value the API knows; it may also send or accept a val
 
 ### type AgentSessionEngineFallback
 
-One time the session did not speak with the speech engine or the voice its agent is set up with. from is what it was set up with, to is what spoke instead. \- unsupported_language: the speech engine does not speak the session’s language in the agent’s voice, so the whole session was spoken by the agent’s text-to-speech model. live3 speaks English, and in a Voice Library voice or a clone also Japanese, Chinese, Korean, Spanish, French, German and Portuguese. Its own voices speak English only. detail is the session’s language. - invalid_config: the speech engine refused the agent’s voice settings, so the whole session was spoken by the agent’s text-to-speech model. message is what the engine said. A voice the engine cannot use is one of them, and detail then names the cause (for example no_clip, too_short or not_found). - engine_unavailable: the speech engine was not available, when the session started or from occurred_at during it. Replies from occurred_at on were spoken by the agent’s text-to-speech model, which is the whole session when the engine could not take it. - voice_unusable: on older sessions only. The speech engine could not use the agent’s voice, so the session stayed on the engine and spoke in the voice to names. When the cause is the voice itself, detail names it (for example no_transcript, too_long, text_mismatch, no_clip or not_found) and message is what the engine said. Such a session is now spoken by the agent’s text-to-speech model and reported as invalid_config.
+One time the session did not speak with the speech engine or the voice its agent is set up with. from is what it was set up with, to is what spoke instead. \- unsupported_language: the speech engine does not speak the session’s language in the agent’s voice, so the whole session was spoken by the agent’s text-to-speech model. live3 speaks English, and in a Voice Library voice or a clone also Japanese, Chinese, Korean, Spanish, French, German and Portuguese. Its own voices speak English only. detail is the session’s language. - invalid_config: the speech engine refused the agent’s voice settings, so the whole session was spoken by the agent’s text-to-speech model. message is what the engine said. A voice the engine cannot use is one of them, and detail then names the cause (for example no_clip, too_short or not_found). - engine_unavailable: the speech engine was not available, when the session started or from occurred_at during it. Replies from occurred_at on were spoken by the agent’s text-to-speech model, which is the whole session when the engine could not take it. A realtime session the engine could not take ran from its start on the agent’s own llm, asr and text-to-speech model. - voice_unusable: on older sessions only. The speech engine could not use the agent’s voice, so the session stayed on the engine and spoke in the voice to names. When the cause is the voice itself, detail names it (for example no_transcript, too_long, text_mismatch, no_clip or not_found) and message is what the engine said. Such a session is now spoken by the agent’s text-to-speech model and reported as invalid_config.
     
     
     type AgentSessionEngineFallback struct {
@@ -3932,7 +4252,7 @@ AgentSessionEngineFallbackReason is a value the API knows; it may also send or a
 
 ### type AgentSessionEngineRef
 
-What a session speaks with, in the terms of the agent’s voice settings.
+What a session speaks with, in the terms of the agent’s voice settings. The engine of an agent in mode realtime reads realtime.
     
     
     type AgentSessionEngineRef struct {
@@ -3979,8 +4299,9 @@ AgentSessionEngineRefEngine is a value the API knows; it may also send or accept
     
     
     const (
-        AgentSessionEngineRefEngineFishTTS AgentSessionEngineRefEngine = "fish_tts"
-        AgentSessionEngineRefEngineLive3   AgentSessionEngineRefEngine = "live3"
+        AgentSessionEngineRefEngineFishTTS  AgentSessionEngineRefEngine = "fish_tts"
+        AgentSessionEngineRefEngineLive3    AgentSessionEngineRefEngine = "live3"
+        AgentSessionEngineRefEngineRealtime AgentSessionEngineRefEngine = "realtime"
     )
     
 
@@ -4988,18 +5309,41 @@ One list row: lifecycle facts only — the conversation timeline lives on the de
         DialSIPStatus Opt[int] `json:"dial_sip_status"`
         // The reason text the carrier or your SIP trunk sent with dial_sip_status,
         // verbatim, for example Busy here. Null when it sent none.
-        DialSIPReason    Opt[string]                        `json:"dial_sip_reason"`
-        AnsweredBy       Opt[AgentSessionSummaryAnsweredBy] `json:"answered_by"`
-        CallerNumber     Opt[string]                        `json:"caller_number"`
-        CallerIDWithheld Opt[bool]                          `json:"caller_id_withheld"`
-        DialedNumber     Opt[string]                        `json:"dialed_number"`
-        SIPCallID        Opt[string]                        `json:"sip_call_id"`
-        CallSid          Opt[string]                        `json:"call_sid"`
-        Timezone         Opt[string]                        `json:"timezone"`
-        CreatedAt        string                             `json:"created_at"`
-        StartedAt        Opt[string]                        `json:"started_at"`
-        EndedAt          Opt[string]                        `json:"ended_at"`
-        DurationSeconds  Opt[int]                           `json:"duration_seconds"`
+        DialSIPReason Opt[string] `json:"dial_sip_reason"`
+        // Who picked up an answered outbound call. voicemail when a voicemail was
+        // recognized during the call or read from the transcript after it. human when
+        // a person reacted to the agent in words. unknown until the call was read
+        // after it ended, and when nothing reacted to the agent: silence, a phone
+        // menu, call screening, a pickup followed by a hangup. The final value is the
+        // one in call.analyzed, or in a later read when do_not_call_requested is null
+        // there.
+        AnsweredBy Opt[AgentSessionSummaryAnsweredBy] `json:"answered_by"`
+        // Answered outbound calls: whether the person asked not to be called again,
+        // read from the transcript after the call ended. Null until then, when the
+        // call could not be read, and on other sessions.
+        DoNotCallRequested Opt[bool] `json:"do_not_call_requested"`
+        // Answered outbound calls: whether the other side asked for the call to be
+        // made again at another time, read from the transcript after the call ended.
+        // Null until then, when the call could not be read, and on other sessions.
+        CallbackRequested Opt[bool] `json:"callback_requested"`
+        // When to call again, UTC, worked out from what was said and the callee's
+        // local time when the call ended. Null when no time was said and when
+        // callback_requested is not true.
+        CallbackAt Opt[string] `json:"callback_at"`
+        // Whether callback_at is a clock time or a delay that the person the call was
+        // for said themselves. False for a part of the day, a day with no time, a time
+        // someone else gave and a time the agent proposed.
+        CallbackTimeStated Opt[bool]   `json:"callback_time_stated"`
+        CallerNumber       Opt[string] `json:"caller_number"`
+        CallerIDWithheld   Opt[bool]   `json:"caller_id_withheld"`
+        DialedNumber       Opt[string] `json:"dialed_number"`
+        SIPCallID          Opt[string] `json:"sip_call_id"`
+        CallSid            Opt[string] `json:"call_sid"`
+        Timezone           Opt[string] `json:"timezone"`
+        CreatedAt          string      `json:"created_at"`
+        StartedAt          Opt[string] `json:"started_at"`
+        EndedAt            Opt[string] `json:"ended_at"`
+        DurationSeconds    Opt[int]    `json:"duration_seconds"`
         // Seconds of the session that were billed at the silence rate: of every
         // stretch in which neither side spoke, the part past its first 10 seconds.
         // They are part of the billed agent seconds. Null when none were: the session
@@ -5769,7 +6113,7 @@ SessionsGetParams holds the parameters of agents.sessions.get.
     func (t SessionsGetParams) Format(f fmt.State, verb rune)
     
 
-Format prints the exported fields, as fmt would, with a credential the API sent shown as [redacted]; RawJSON and MarshalJSON still have it.
+Format prints the exported fields, as fmt would, with a credential shown as [redacted].
 
 ### type SessionsListParams
 
@@ -5824,7 +6168,7 @@ SessionsListParams holds the parameters of agents.sessions.list.
     func (t SessionsListParams) Format(f fmt.State, verb rune)
     
 
-Format prints the exported fields, as fmt would, with a credential the API sent shown as [redacted]; RawJSON and MarshalJSON still have it.
+Format prints the exported fields, as fmt would, with a credential shown as [redacted].
 
 ## Analysis
 
@@ -6432,6 +6776,10 @@ The post-call analysis of the session.
         // for it, so the summary, data and criteria may rest on an incomplete
         // conversation. Can be true for completed and skipped.
         TranscriptIncomplete Opt[bool] `json:"transcript_incomplete"`
+        // True when the analysis output reached its length limit before writing every
+        // configured item. Completed entries are kept, and unreached data fields or
+        // criteria return null or unknown.
+        OutputLimitReached Opt[bool] `json:"output_limit_reached"`
         // When the analysis finished, as an RFC 3339 timestamp in UTC, for example
         // 2026-07-20T06:05:07.250000Z. Null while it has not finished.
         FinishedAt Opt[string] `json:"finished_at"`
@@ -7863,7 +8211,7 @@ ToolsListParams holds the parameters of agents.tools.list.
     func (t ToolsListParams) Format(f fmt.State, verb rune)
     
 
-Format prints the exported fields, as fmt would, with a credential the API sent shown as [redacted]; RawJSON and MarshalJSON still have it.
+Format prints the exported fields, as fmt would, with a credential shown as [redacted].
 
 ### type ToolsTestParams
 
@@ -7883,7 +8231,7 @@ ToolsTestParams holds the parameters of agents.tools.test.
     func (t ToolsTestParams) Format(f fmt.State, verb rune)
     
 
-Format prints the exported fields, as fmt would, with a credential the API sent shown as [redacted]; RawJSON and MarshalJSON still have it.
+Format prints the exported fields, as fmt would, with a credential shown as [redacted].
 
 ## Transfers
 
@@ -11240,7 +11588,7 @@ TestsBatchesCreateParams holds the parameters of agents.tests.batches.create.
     func (t TestsBatchesCreateParams) Format(f fmt.State, verb rune)
     
 
-Format prints the exported fields, as fmt would, with a credential the API sent shown as [redacted]; RawJSON and MarshalJSON still have it.
+Format prints the exported fields, as fmt would, with a credential shown as [redacted].
 
 ### type TestsBatchesGetParams
 
@@ -11260,7 +11608,7 @@ TestsBatchesGetParams holds the parameters of agents.tests.batches.get.
     func (t TestsBatchesGetParams) Format(f fmt.State, verb rune)
     
 
-Format prints the exported fields, as fmt would, with a credential the API sent shown as [redacted]; RawJSON and MarshalJSON still have it.
+Format prints the exported fields, as fmt would, with a credential shown as [redacted].
 
 ### type TestsBatchesListParams
 
@@ -11279,7 +11627,7 @@ TestsBatchesListParams holds the parameters of agents.tests.batches.list.
     func (t TestsBatchesListParams) Format(f fmt.State, verb rune)
     
 
-Format prints the exported fields, as fmt would, with a credential the API sent shown as [redacted]; RawJSON and MarshalJSON still have it.
+Format prints the exported fields, as fmt would, with a credential shown as [redacted].
 
 ### type TestsFoldersListParams
 
@@ -11301,7 +11649,7 @@ TestsFoldersListParams holds the parameters of agents.tests.folders.list.
     func (t TestsFoldersListParams) Format(f fmt.State, verb rune)
     
 
-Format prints the exported fields, as fmt would, with a credential the API sent shown as [redacted]; RawJSON and MarshalJSON still have it.
+Format prints the exported fields, as fmt would, with a credential shown as [redacted].
 
 ### type TestsListParams
 
@@ -11331,7 +11679,7 @@ TestsListParams holds the parameters of agents.tests.list.
     func (t TestsListParams) Format(f fmt.State, verb rune)
     
 
-Format prints the exported fields, as fmt would, with a credential the API sent shown as [redacted]; RawJSON and MarshalJSON still have it.
+Format prints the exported fields, as fmt would, with a credential shown as [redacted].
 
 ### type TestsListParamsTestType
 
@@ -11374,7 +11722,7 @@ TestsRunsListParams holds the parameters of agents.tests.runs.list.
     func (t TestsRunsListParams) Format(f fmt.State, verb rune)
     
 
-Format prints the exported fields, as fmt would, with a credential the API sent shown as [redacted]; RawJSON and MarshalJSON still have it.
+Format prints the exported fields, as fmt would, with a credential shown as [redacted].
 
 ### type TestsRunsListParamsStatus
 
@@ -11429,7 +11777,7 @@ TestsSettingsGetParams holds the parameters of agents.tests.settings.get.
     func (t TestsSettingsGetParams) Format(f fmt.State, verb rune)
     
 
-Format prints the exported fields, as fmt would, with a credential the API sent shown as [redacted]; RawJSON and MarshalJSON still have it.
+Format prints the exported fields, as fmt would, with a credential shown as [redacted].
 
 ### type TestsSettingsUpdateParams
 
@@ -11451,7 +11799,7 @@ TestsSettingsUpdateParams holds the parameters of agents.tests.settings.update.
     func (t TestsSettingsUpdateParams) Format(f fmt.State, verb rune)
     
 
-Format prints the exported fields, as fmt would, with a credential the API sent shown as [redacted]; RawJSON and MarshalJSON still have it.
+Format prints the exported fields, as fmt would, with a credential shown as [redacted].
 
 ## Knowledge base
 
@@ -11693,7 +12041,7 @@ KnowledgeFoldersListParams holds the parameters of agents.knowledge.folders.list
     func (t KnowledgeFoldersListParams) Format(f fmt.State, verb rune)
     
 
-Format prints the exported fields, as fmt would, with a credential the API sent shown as [redacted]; RawJSON and MarshalJSON still have it.
+Format prints the exported fields, as fmt would, with a credential shown as [redacted].
 
 ### type KnowledgeSource
 
@@ -11831,7 +12179,7 @@ KnowledgeSourcesCreateParams holds the parameters of agents.knowledge.sources.cr
     func (t KnowledgeSourcesCreateParams) Format(f fmt.State, verb rune)
     
 
-Format prints the exported fields, as fmt would, with a credential the API sent shown as [redacted]; RawJSON and MarshalJSON still have it.
+Format prints the exported fields, as fmt would, with a credential shown as [redacted].
 
 ### type KnowledgeSourcesListParams
 
@@ -11860,7 +12208,7 @@ KnowledgeSourcesListParams holds the parameters of agents.knowledge.sources.list
     func (t KnowledgeSourcesListParams) Format(f fmt.State, verb rune)
     
 
-Format prints the exported fields, as fmt would, with a credential the API sent shown as [redacted]; RawJSON and MarshalJSON still have it.
+Format prints the exported fields, as fmt would, with a credential shown as [redacted].
 
 ### type KnowledgeSourcesUpdateParams
 
@@ -11886,7 +12234,7 @@ KnowledgeSourcesUpdateParams holds the parameters of agents.knowledge.sources.up
     func (t KnowledgeSourcesUpdateParams) Format(f fmt.State, verb rune)
     
 
-Format prints the exported fields, as fmt would, with a credential the API sent shown as [redacted]; RawJSON and MarshalJSON still have it.
+Format prints the exported fields, as fmt would, with a credential shown as [redacted].
 
 ## Background sounds
 
@@ -12113,7 +12461,7 @@ BackgroundSoundsCreateParams holds the parameters of agents.background_sounds.cr
     func (t BackgroundSoundsCreateParams) Format(f fmt.State, verb rune)
     
 
-Format prints the exported fields, as fmt would, with a credential the API sent shown as [redacted]; RawJSON and MarshalJSON still have it.
+Format prints the exported fields, as fmt would, with a credential shown as [redacted].
 
 ## LLM
 
@@ -12290,6 +12638,7 @@ AgentLLMConfigRedactedModel is a value the API knows; it may also send or accept
         AgentLLMConfigRedactedModelGoogleGemini4NeonPriority       AgentLLMConfigRedactedModel = "google/gemini-4-neon-priority"
         AgentLLMConfigRedactedModelGoogleGemini25Flash             AgentLLMConfigRedactedModel = "google/gemini-2.5-flash"
         AgentLLMConfigRedactedModelGoogleGemma426bA4bIt            AgentLLMConfigRedactedModel = "google/gemma-4-26b-a4b-it"
+        AgentLLMConfigRedactedModelAnthropicClaudeHaiku55          AgentLLMConfigRedactedModel = "anthropic/claude-haiku-5.5"
         AgentLLMConfigRedactedModelAnthropicClaudeHaiku45          AgentLLMConfigRedactedModel = "anthropic/claude-haiku-4.5"
         AgentLLMConfigRedactedModelAnthropicClaudeSonnet46         AgentLLMConfigRedactedModel = "anthropic/claude-sonnet-4.6"
         AgentLLMConfigRedactedModelAnthropicClaudeSonnet55         AgentLLMConfigRedactedModel = "anthropic/claude-sonnet-5.5"
@@ -12603,6 +12952,7 @@ AgentLLMFallbackModelModel is a value the API knows; it may also send or accept 
         AgentLLMFallbackModelModelGoogleGemini4NeonPriority       AgentLLMFallbackModelModel = "google/gemini-4-neon-priority"
         AgentLLMFallbackModelModelGoogleGemini25Flash             AgentLLMFallbackModelModel = "google/gemini-2.5-flash"
         AgentLLMFallbackModelModelGoogleGemma426bA4bIt            AgentLLMFallbackModelModel = "google/gemma-4-26b-a4b-it"
+        AgentLLMFallbackModelModelAnthropicClaudeHaiku55          AgentLLMFallbackModelModel = "anthropic/claude-haiku-5.5"
         AgentLLMFallbackModelModelAnthropicClaudeHaiku45          AgentLLMFallbackModelModel = "anthropic/claude-haiku-4.5"
         AgentLLMFallbackModelModelAnthropicClaudeSonnet46         AgentLLMFallbackModelModel = "anthropic/claude-sonnet-4.6"
         AgentLLMFallbackModelModelAnthropicClaudeSonnet55         AgentLLMFallbackModelModel = "anthropic/claude-sonnet-5.5"
@@ -12703,6 +13053,7 @@ AgentLLMFallbackModelPayloadModel is a value the API knows; it may also send or 
         AgentLLMFallbackModelPayloadModelGoogleGemini4NeonPriority       AgentLLMFallbackModelPayloadModel = "google/gemini-4-neon-priority"
         AgentLLMFallbackModelPayloadModelGoogleGemini25Flash             AgentLLMFallbackModelPayloadModel = "google/gemini-2.5-flash"
         AgentLLMFallbackModelPayloadModelGoogleGemma426bA4bIt            AgentLLMFallbackModelPayloadModel = "google/gemma-4-26b-a4b-it"
+        AgentLLMFallbackModelPayloadModelAnthropicClaudeHaiku55          AgentLLMFallbackModelPayloadModel = "anthropic/claude-haiku-5.5"
         AgentLLMFallbackModelPayloadModelAnthropicClaudeHaiku45          AgentLLMFallbackModelPayloadModel = "anthropic/claude-haiku-4.5"
         AgentLLMFallbackModelPayloadModelAnthropicClaudeSonnet46         AgentLLMFallbackModelPayloadModel = "anthropic/claude-sonnet-4.6"
         AgentLLMFallbackModelPayloadModelAnthropicClaudeSonnet55         AgentLLMFallbackModelPayloadModel = "anthropic/claude-sonnet-5.5"
@@ -12798,6 +13149,7 @@ AgentLLMFallbackModelRedactedModel is a value the API knows; it may also send or
         AgentLLMFallbackModelRedactedModelGoogleGemini4NeonPriority       AgentLLMFallbackModelRedactedModel = "google/gemini-4-neon-priority"
         AgentLLMFallbackModelRedactedModelGoogleGemini25Flash             AgentLLMFallbackModelRedactedModel = "google/gemini-2.5-flash"
         AgentLLMFallbackModelRedactedModelGoogleGemma426bA4bIt            AgentLLMFallbackModelRedactedModel = "google/gemma-4-26b-a4b-it"
+        AgentLLMFallbackModelRedactedModelAnthropicClaudeHaiku55          AgentLLMFallbackModelRedactedModel = "anthropic/claude-haiku-5.5"
         AgentLLMFallbackModelRedactedModelAnthropicClaudeHaiku45          AgentLLMFallbackModelRedactedModel = "anthropic/claude-haiku-4.5"
         AgentLLMFallbackModelRedactedModelAnthropicClaudeSonnet46         AgentLLMFallbackModelRedactedModel = "anthropic/claude-sonnet-4.6"
         AgentLLMFallbackModelRedactedModelAnthropicClaudeSonnet55         AgentLLMFallbackModelRedactedModel = "anthropic/claude-sonnet-5.5"
@@ -13027,7 +13379,9 @@ AgentLLMPatch is an object of the Agent API.
     type AgentLLMPatch struct {
         Model Opt[AgentLLMPatchModel] `json:"model"`
         // Your own OpenAI-compatible endpoint; mutually exclusive with model, explicit
-        // null reverts to the platform model.
+        // null reverts to the platform model. It has no fallback by default: if it
+        // keeps failing, the call ends. To have other models answer, set fallback to
+        // mode manual with models.
         Custom Opt[AgentLLMCustomConfig] `json:"custom"`
         // What the agent tries after its model fails. platform (default): the
         // platform's built-in fallback for platform models, none for custom. manual:
@@ -13092,6 +13446,7 @@ AgentLLMPatchModel is a value the API knows; it may also send or accept a value 
         AgentLLMPatchModelGoogleGemini4NeonPriority       AgentLLMPatchModel = "google/gemini-4-neon-priority"
         AgentLLMPatchModelGoogleGemini25Flash             AgentLLMPatchModel = "google/gemini-2.5-flash"
         AgentLLMPatchModelGoogleGemma426bA4bIt            AgentLLMPatchModel = "google/gemma-4-26b-a4b-it"
+        AgentLLMPatchModelAnthropicClaudeHaiku55          AgentLLMPatchModel = "anthropic/claude-haiku-5.5"
         AgentLLMPatchModelAnthropicClaudeHaiku45          AgentLLMPatchModel = "anthropic/claude-haiku-4.5"
         AgentLLMPatchModelAnthropicClaudeSonnet46         AgentLLMPatchModel = "anthropic/claude-sonnet-4.6"
         AgentLLMPatchModelAnthropicClaudeSonnet55         AgentLLMPatchModel = "anthropic/claude-sonnet-5.5"
@@ -13463,6 +13818,7 @@ LLMModelID is a value the API knows; it may also send or accept a value that thi
         LLMModelIDGoogleGemini4NeonPriority       LLMModelID = "google/gemini-4-neon-priority"
         LLMModelIDGoogleGemini25Flash             LLMModelID = "google/gemini-2.5-flash"
         LLMModelIDGoogleGemma426bA4bIt            LLMModelID = "google/gemma-4-26b-a4b-it"
+        LLMModelIDAnthropicClaudeHaiku55          LLMModelID = "anthropic/claude-haiku-5.5"
         LLMModelIDAnthropicClaudeHaiku45          LLMModelID = "anthropic/claude-haiku-4.5"
         LLMModelIDAnthropicClaudeSonnet46         LLMModelID = "anthropic/claude-sonnet-4.6"
         LLMModelIDAnthropicClaudeSonnet55         LLMModelID = "anthropic/claude-sonnet-5.5"
@@ -14988,13 +15344,19 @@ PhoneNumber is an object of the Agent API.
         // Why the number is in error, null in every other status. out_of_credit means
         // the API credit balance could not pay the number's daily fee, so the number
         // is suspended and refuses calls. Top up API credit and it resumes by itself.
-        // A number left unpaid for 30 days is released. provisioning_failed means
+        // A number left unpaid for 30 days is released, see unpaid_release_at. The
+        // team's owner and admins get an email when the number is suspended, a week
+        // before its release, and once it was released. provisioning_failed means
         // buying or importing the number did not finish and it cannot take calls.
         // Release it, then buy or import the number again. released_by_carrier means
         // the carrier took the number back, so it can no longer place or take calls,
         // and its daily fee has stopped. Release it and buy another number. More
         // values may be added, so treat an unknown one as a generic error.
         StatusReason Opt[PhoneNumberStatusReason] `json:"status_reason"`
+        // When the number is released if its fee is still unpaid, set while
+        // status_reason is out_of_credit. The first daily check after this time
+        // releases it. null for every other number.
+        UnpaidReleaseAt Opt[string] `json:"unpaid_release_at"`
         // What failed when status is error; empty otherwise.
         StatusDetail Opt[string] `json:"status_detail"`
         // Whether the number can place calls (outbound and warm-transfer consult
@@ -15209,13 +15571,19 @@ PhoneNumberSummary is an object of the Agent API.
         // Why the number is in error, null in every other status. out_of_credit means
         // the API credit balance could not pay the number's daily fee, so the number
         // is suspended and refuses calls. Top up API credit and it resumes by itself.
-        // A number left unpaid for 30 days is released. provisioning_failed means
+        // A number left unpaid for 30 days is released, see unpaid_release_at. The
+        // team's owner and admins get an email when the number is suspended, a week
+        // before its release, and once it was released. provisioning_failed means
         // buying or importing the number did not finish and it cannot take calls.
         // Release it, then buy or import the number again. released_by_carrier means
         // the carrier took the number back, so it can no longer place or take calls,
         // and its daily fee has stopped. Release it and buy another number. More
         // values may be added, so treat an unknown one as a generic error.
         StatusReason Opt[PhoneNumberSummaryStatusReason] `json:"status_reason"`
+        // When the number is released if its fee is still unpaid, set while
+        // status_reason is out_of_credit. The first daily check after this time
+        // releases it. null for every other number.
+        UnpaidReleaseAt Opt[string] `json:"unpaid_release_at"`
         // What failed when status is error; empty otherwise.
         StatusDetail Opt[string] `json:"status_detail"`
         // Whether the number can place calls (outbound and warm-transfer consult
@@ -15483,7 +15851,7 @@ PhoneNumbersAvailableListParams holds the parameters of agents.phone_numbers.ava
     func (t PhoneNumbersAvailableListParams) Format(f fmt.State, verb rune)
     
 
-Format prints the exported fields, as fmt would, with a credential the API sent shown as [redacted]; RawJSON and MarshalJSON still have it.
+Format prints the exported fields, as fmt would, with a credential shown as [redacted].
 
 ### type PhoneNumbersAvailableListParamsNumberType
 
@@ -15534,7 +15902,7 @@ PhoneNumbersListParams holds the parameters of agents.phone_numbers.list.
     func (t PhoneNumbersListParams) Format(f fmt.State, verb rune)
     
 
-Format prints the exported fields, as fmt would, with a credential the API sent shown as [redacted]; RawJSON and MarshalJSON still have it.
+Format prints the exported fields, as fmt would, with a credential shown as [redacted].
 
 ### type PressKeysPatch
 
@@ -16413,7 +16781,7 @@ IntegrationsConnectionsListParams holds the parameters of agents.integrations.co
     func (t IntegrationsConnectionsListParams) Format(f fmt.State, verb rune)
     
 
-Format prints the exported fields, as fmt would, with a credential the API sent shown as [redacted]; RawJSON and MarshalJSON still have it.
+Format prints the exported fields, as fmt would, with a credential shown as [redacted].
 
 ### type WhatsAppAccount
 
@@ -16609,8 +16977,8 @@ Partial update of a WhatsApp number’s switches: a key you send changes, a key 
     
     
     type WhatsAppSettingsPayload struct {
-        // Turn calling on or off. Also applied at Meta, so it can fail with 502 or
-        // 503, and returns 409 while the WhatsApp account is not active.
+        // Turn calling on or off. Also applied at Meta, so it can fail with 502, and
+        // returns 409 while the WhatsApp account is not active.
         CallingEnabled Opt[bool] `json:"calling_enabled"`
         // Turn text-message replies on or off.
         MessagingEnabled Opt[bool] `json:"messaging_enabled"`
@@ -16802,6 +17170,14 @@ CallEndedEvent is an object of the Agent API.
         // Failures of your custom LLM endpoint during the session. Empty on platform
         // models, null when they could not be read.
         LLMEndpointErrors Opt[[]AgentSessionLLMEndpointError] `json:"llm_endpoint_errors"`
+        // Each time the session did not speak with the speech engine or voice the
+        // agent is set up with, oldest first. Empty when it spoke as the agent is set
+        // up, null when they could not be read.
+        EngineFallbacks Opt[[]AgentSessionEngineFallback] `json:"engine_fallbacks"`
+        // Every move of a reply to another model, oldest first, including any whose
+        // call.llm_fallback did not arrive. Empty when the session stayed on its own
+        // model, null when they could not be read.
+        LLMFallbacks Opt[[]AgentSessionLLMFallback] `json:"llm_fallbacks"`
         // contains filtered or unexported fields
     }
     
@@ -16893,6 +17269,48 @@ RawJSON returns the object as the API sent it, with every field. **func (*CallIn
     
     
     func (t *CallInboundEvent) UnmarshalJSON(data []byte) error
+    
+
+UnmarshalJSON keeps the object in RawJSON.
+
+### type CallLLMFallbackEvent
+
+CallLLMFallbackEvent is an object of the Agent API.
+    
+    
+    type CallLLMFallbackEvent struct {
+        Event string `json:"event"`
+        // The same on every endpoint and every retry of this event. Use it to drop
+        // duplicates.
+        EventID  string                  `json:"event_id"`
+        Session  WebhookSession          `json:"session"`
+        Fallback AgentSessionLLMFallback `json:"fallback"`
+        // contains filtered or unexported fields
+    }
+    
+
+**func (CallLLMFallbackEvent) Format**
+    
+    
+    func (t CallLLMFallbackEvent) Format(f fmt.State, verb rune)
+    
+
+Format prints the exported fields, as fmt would, with a credential the API sent shown as [redacted]; RawJSON and MarshalJSON still have it. **func (CallLLMFallbackEvent) MarshalJSON**
+    
+    
+    func (t CallLLMFallbackEvent) MarshalJSON() ([]byte, error)
+    
+
+MarshalJSON leaves an absent Opt out. **func (CallLLMFallbackEvent) RawJSON**
+    
+    
+    func (t CallLLMFallbackEvent) RawJSON() json.RawMessage
+    
+
+RawJSON returns the object as the API sent it, with every field. **func (*CallLLMFallbackEvent) UnmarshalJSON**
+    
+    
+    func (t *CallLLMFallbackEvent) UnmarshalJSON(data []byte) error
     
 
 UnmarshalJSON keeps the object in RawJSON.
@@ -17325,13 +17743,14 @@ WebhookAnalysisStatus is a value the API knows; it may also send or accept a val
 
 ### type WebhookPayload
 
-WebhookPayload is one of CallEndedEvent, CallAnalyzedEvent, PhoneCallDialFinishedEvent, CallInboundEvent: the field of that type is set, as the “event” field of the object says. For a “event” this version of the SDK does not know, none is set, and RawJSON has the object.
+WebhookPayload is one of CallEndedEvent, CallAnalyzedEvent, PhoneCallDialFinishedEvent, CallLLMFallbackEvent, CallInboundEvent: the field of that type is set, as the “event” field of the object says. For a “event” this version of the SDK does not know, none is set, and RawJSON has the object.
     
     
     type WebhookPayload struct {
         OfCallEnded             *CallEndedEvent
         OfCallAnalyzed          *CallAnalyzedEvent
         OfPhoneCallDialFinished *PhoneCallDialFinishedEvent
+        OfCallLLMFallback       *CallLLMFallbackEvent
         OfCallInbound           *CallInboundEvent
         // contains filtered or unexported fields
     }
@@ -17379,7 +17798,12 @@ WebhookSession is an object of the Agent API.
         DialSIPStatus Opt[int]                      `json:"dial_sip_status"`
         DialSIPReason Opt[string]                   `json:"dial_sip_reason"`
         // Deprecated: the API no longer uses it.
-        AnsweredBy Opt[WebhookSessionAnsweredBy] `json:"answered_by"`
+        AnsweredBy         Opt[WebhookSessionAnsweredBy] `json:"answered_by"`
+        DoNotCallRequested Opt[bool]                     `json:"do_not_call_requested"`
+        CallbackRequested  Opt[bool]                     `json:"callback_requested"`
+        // When to call again, UTC with a Z suffix.
+        CallbackAt         Opt[string] `json:"callback_at"`
+        CallbackTimeStated Opt[bool]   `json:"callback_time_stated"`
         // E.164. An empty string on web sessions and when the number is withheld.
         CallerNumber     string    `json:"caller_number"`
         CallerIDWithheld Opt[bool] `json:"caller_id_withheld"`
@@ -17554,6 +17978,26 @@ WebhookSessionStatus is a value the API knows; it may also send or accept a valu
         WebhookSessionStatusUnknown   WebhookSessionStatus = "unknown"
     )
     
+
+## Shared
+
+### type DisclosureClipsCreateParams
+
+DisclosureClipsCreateParams holds the parameters of agents.disclosure_clips.create.
+    
+    
+    type DisclosureClipsCreateParams struct {
+        File File `form:"file"`
+    }
+    
+
+**func (DisclosureClipsCreateParams) Format**
+    
+    
+    func (t DisclosureClipsCreateParams) Format(f fmt.State, verb rune)
+    
+
+Format prints the exported fields, as fmt would, with a credential shown as [redacted].
 
 Was this page helpful?
 

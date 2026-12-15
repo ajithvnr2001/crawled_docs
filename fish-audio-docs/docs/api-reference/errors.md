@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/errors/
 title: Errors - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T23:16:19.601999+00:00
+fetched_at: 2026-12-15T03:55:12.611403+00:00
 ---
 
 # Errors - Fish Audio
@@ -54,7 +54,7 @@ Status| Meaning| What to do
   
 ## Retries
 
-Before you retry a write, check whether it already took effect. For example, a second text-to-speech request may cost you twice. All three SDKs allow two retries by default for Agents reads, outbound calls and raw `GET` requests. They retry a failed connection, `408`, `429` or `5xx`. An outbound call reuses its `Idempotency-Key` and can also retry `409` with `idempotency_key_conflict`. Other Agents writes and other raw requests get no SDK retries.
+Before you retry a write, check whether it already took effect. For example, a second text-to-speech request may cost you twice. An `Idempotency-Key` header makes a retry safe only on endpoints that document it, such as [outbound calls](https://docs.fish.audio/agents/telephony/outbound-calls#retry-safely-with-an-idempotency-key). Other endpoints, for example text to speech, speech to text and creating a voice or an agent, ignore the header and run the request again. All three SDKs allow two retries by default for Agents reads, outbound calls and raw `GET` requests. They retry a failed connection, `408`, `429` or `5xx`. An outbound call reuses its `Idempotency-Key` and can also retry `409` with `idempotency_key_conflict`. Other Agents writes, token mints and other raw requests get no SDK retries.
 
   * **JavaScript** also retries voice and User reads on the same failures. Both HTTP `convert()` methods and voice creation, updates and deletes retry only on `408`, `429` or `5xx`. A `Retry-After` over 60 seconds stops retries at once. See [Request options](https://docs.fish.audio/api-reference/sdk/javascript/api-reference#request-options).
   * **Python** also retries `client.voices.list()`, `client.voices.get()`, `client.account.get_credits()` and `client.account.get_package()`. It sends HTTP speech requests and voice writes once.
@@ -83,7 +83,7 @@ This Python example retries text to speech on `429` and `5xx`. Use it only if yo
 
 ## Handling errors in the SDKs
 
-The tables show the errors from `fish-audio-sdk` 1.15.0 (Python), `fish-audio` 0.14.0 (JavaScript) and `fish-audio-go` v1.8.3 (Go).
+The tables show the errors from `fish-audio-sdk` 1.16.0 (Python), `fish-audio` 0.15.0 (JavaScript) and `fish-audio-go` v1.10.0 (Go).
 
   * Python
 
@@ -142,10 +142,10 @@ Status| Type
 `5xx`| `*ServerError`  
 Any other status| `*APIError`  
 Base of the types above| `*APIError`, found with `errors.As`  
-Network failure| the `net/http` error, wrapped; not an `*APIError`  
-Timeout| a wrapped `net.Error`: `errors.As(err, &netErr)` and `netErr.Timeout()` are true (`errors.Is(err, context.DeadlineExceeded)` for a deadline on `ctx`)  
+Network failure| `*APIConnectionError`, found with `errors.As`; not an `*APIError`  
+Timeout| `*APIConnectionError` with `Timeout()` true. When your `ctx` ends the call, you get the context’s error (`context.Canceled` or `context.DeadlineExceeded`), not an `*APIConnectionError`: check `ctx.Err()` first  
   
-The classes for `400`, `402` and `422` and the connection errors are in Python since `fish-audio-sdk` 1.10.0; before, those statuses raised `APIError` and a connection failure raised httpx’s own error. `ConflictError` (`409`) is in Python since 1.13.0 and in JavaScript since `fish-audio` 0.11.0. JavaScript has a class per status since `fish-audio` 0.6.0, and Go has `*BadRequestError` and `*PaymentRequiredError` since `fish-audio-go` v1.7.0 (before, `400` and `402` returned `*APIError`). The base class carries the status and the response body: in Python, `e.status` and `e.body`, the raw text; in Go, `StatusCode` and `Body`, the raw text; in JavaScript, `err.statusCode` and `err.body`, the parsed JSON when the response is JSON; for any other response it may not be an object, so check it before you read fields.
+The classes for `400`, `402` and `422` and the connection errors are in Python since `fish-audio-sdk` 1.10.0; before, those statuses raised `APIError` and a connection failure raised httpx’s own error. `ConflictError` (`409`) is in Python since 1.13.0 and in JavaScript since `fish-audio` 0.11.0. JavaScript has a class per status since `fish-audio` 0.6.0, and Go has `*BadRequestError` and `*PaymentRequiredError` since `fish-audio-go` v1.7.0 (before, `400` and `402` returned `*APIError`), and `*APIConnectionError` since v1.9.0 (before, a connection failure returned the `net/http` error, wrapped). The base class carries the status and the response body: in Python, `e.status` and `e.body`, the raw text; in Go, `StatusCode` and `Body`, the raw text; in JavaScript, `err.statusCode` and `err.body`, the parsed JSON when the response is JSON; for any other response it may not be an object, so check it before you read fields.
 
 Python
 

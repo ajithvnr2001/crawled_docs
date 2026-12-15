@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/go/webhooks/
 title: Webhooks - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T00:41:12.706742+00:00
+fetched_at: 2026-12-15T03:55:07.683914+00:00
 ---
 
 # Webhooks - Fish Audio
@@ -43,7 +43,7 @@ Copy pageCopy page
     import "github.com/fishaudio/fish-audio-go/webhooks"
     
 
-Package webhooks verifies the requests Fish Audio sends to your server: webhooks (call.ended, call.analyzed, phone_call.dial_finished), the inbound-call request (call.inbound), and webhook-tool requests. It needs no API key and no client.
+Package webhooks verifies the requests Fish Audio sends to your server: webhooks (call.ended, call.analyzed, phone_call.dial_finished, call.llm_fallback), the inbound-call request (call.inbound), and webhook-tool requests. It needs no API key and no client.
     
     
     func handle(w http.ResponseWriter, r *http.Request) {
@@ -75,6 +75,7 @@ Kinds of event this version of the SDK has a type for. The platform can add even
         KindCallEnded             = "call.ended"
         KindCallAnalyzed          = "call.analyzed"
         KindPhoneCallDialFinished = "phone_call.dial_finished"
+        KindCallLLMFallback       = "call.llm_fallback"
         KindCallInbound           = "call.inbound"
     )
     

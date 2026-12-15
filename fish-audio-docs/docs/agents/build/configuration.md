@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/build/configuration/
 title: Voice Agent Configuration - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T00:41:21.387073+00:00
+fetched_at: 2026-12-15T03:55:11.724610+00:00
 ---
 
 # Voice Agent Configuration - Fish Audio
@@ -114,7 +114,7 @@ A disclosure is a notice the agent says before its first message, such as that t
 Mode| What the caller hears  
 ---|---  
 **Text**|  The agent says your text, up to 2,000 characters, with the same `{{placeholders}}` as the first message. It uses the agent’s voice and speed unless you set a voice or a speed for the disclosure.  
-**Audio clip**|  Your recording is played. It can be MP3, WAV, OGG, or M4A, up to 90 seconds and 10 MB. You also enter what the clip says. The transcript shows that text, and the agent says it if the clip cannot be played.  
+**Audio clip**|  Your recording is played. It can be MP3, WAV, OGG, or M4A, up to 90 seconds and 10 MB. You also enter what the clip says, which is what the transcript shows. If you delete the clip, the agent says no disclosure until you set another clip.  
   
   * Console
 
@@ -133,7 +133,7 @@ Field| Values| Description
 `text`| Up to 2,000 characters| What the agent says, or what the clip says. Required in both modes.  
 `voice_id`| A voice id, default `null`| The voice in `text` mode. `null` uses the agent’s voice.  
 `speed`| `0.5` to `2.0`, default `null`| The speaking speed in `text` mode. `null` uses `voice.speed`.  
-`audio_asset_id`| A clip `_id`, default `null`| The clip in `audio` mode.  
+`audio_asset_id`| A clip `_id`, default `null`| The clip in `audio` mode. If the clip is deleted, the agent says no disclosure until another clip is set.  
       
     
     curl --request PATCH "https://api.fish.audio/v1/agent/agents/$AGENT_ID/config" \

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/javascript/api-reference/
 title: JavaScript SDK Reference - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T23:16:20.380143+00:00
+fetched_at: 2026-12-15T03:55:13.075597+00:00
 ---
 
 # JavaScript SDK Reference - Fish Audio
@@ -26,6 +26,10 @@ Back to top
     * Control methods
     * Errors
     * Close the session and stop the audio source
+  * Duplex API
+    * duplex.converse()
+  * Auth
+    * auth.tokens.create()
   * Voices
     * search()
     * get()
@@ -61,6 +65,7 @@ Back to top
   * WebSocket Classes
     * RealtimeEvents
     * RealtimeSTTStream
+    * DuplexStream
   * Event Classes
     * StartEvent
     * TextEvent
@@ -73,6 +78,7 @@ Back to top
     * FishAudioTimeoutError
     * FishAudioConnectionError
     * RealtimeSTTError
+    * DuplexError
     * RealtimeTTSError
   * Upgrade notes
 
@@ -88,7 +94,7 @@ Complete reference for the Fish Audio JavaScript and TypeScript SDK (fish-audio 
 
 Copy pageCopy page
 
-This page describes `fish-audio` 0.14.0. Release notes are on [GitHub](https://github.com/fishaudio/fish-audio-typescript/releases/tag/v0.14.0).
+This page describes `fish-audio` 0.15.0. Release notes are on [GitHub](https://github.com/fishaudio/fish-audio-typescript/releases/tag/v0.15.0).
 
 ## Install
     
@@ -110,7 +116,7 @@ CommonJS
     const { FishAudioClient } = require("fish-audio");
     
 
-A web app that imports `fish-audio` builds with Vite, esbuild and webpack 5 without a Node.js polyfill. Keep your API key on your server. The SDK’s WebSocket methods, `textToSpeech.convertRealtime()` and `speechToText.convertRealtime()`, still run only in Node.js.
+A web app that imports `fish-audio` builds with Vite, esbuild and webpack 5 without a Node.js polyfill. Keep your API key on your server. The SDK’s WebSocket methods, `textToSpeech.convertRealtime()`, `speechToText.convertRealtime()` and `duplex.converse()`, still run only in Node.js.
 
 ## Client
 
@@ -122,7 +128,7 @@ Import and initialize the client:
     const fishAudio = new FishAudioClient({ apiKey: process.env.FISH_API_KEY });
     
 
-Without `apiKey`, the client reads `FISH_API_KEY` from the environment. `apiKey` can also be a function or a promise that gives the bare key, without `Bearer `; a function is called for each attempt, retries included, so it can return a rotated key. Pass `baseUrl` to send requests to another address, such as a proxy. `timeoutInSeconds` and `maxRetries` on `new FishAudioClient()` set the defaults for **all HTTP calls** , including speech, voices, User, Agents and `request()`. A value on the call wins. Setting `maxRetries` does not enable retries for writes the SDK sends once. The SDK refuses HTTP redirects. If you get a redirect error, check `baseUrl` and your proxy. An absolute `baseUrl` keeps its query parameters. In a browser, the speech, voice and User HTTP methods also accept a relative path such as `"/api/fish"`. Agents and `request()` need an absolute URL.
+Without `apiKey`, the client reads `FISH_API_KEY` from the environment. `apiKey` can also be a function or a promise that gives the bare key, without `Bearer `; a function is called for each attempt, retries included, so it can return a rotated key. Pass `baseUrl` to send requests to another address, such as a proxy. `timeoutInSeconds` and `maxRetries` on `new FishAudioClient()` set the defaults for **all HTTP calls** , including speech, voices, User, Agents and `request()`. A value on the call wins. Setting `maxRetries` does not enable retries for writes the SDK sends once. The SDK refuses HTTP redirects. If you get a redirect error, check `baseUrl` and your proxy. An absolute `baseUrl` keeps its query parameters. In a browser, the speech, voice and User HTTP methods also accept a relative path such as `"/api/fish"`. Agents, `auth.tokens.create()` and `request()` need an absolute URL.
 
 ### request()
 
@@ -139,7 +145,7 @@ Returns: `Promise<unknown>`
 
 ### Request options
 
-Every HTTP method takes a `requestOptions` object as its last argument. Both `convertRealtime()` methods take `abortSignal`, `headers` for the WebSocket handshake and `timeoutInSeconds` to open the connection (30 seconds by default). Realtime text to speech also takes `autoFlush`.
+Every HTTP method takes a `requestOptions` object as its last argument. Both `convertRealtime()` methods and `duplex.converse()` take `abortSignal`, `headers` for the WebSocket handshake and `timeoutInSeconds` to open the connection (30 seconds by default). Realtime text to speech also takes `autoFlush`.
 
 Option| Default| Description  
 ---|---|---  
@@ -151,14 +157,14 @@ Option| Default| Description
 `additionalBodyParameters`| none| Add or replace top-level fields in a JSON object, a form or the text-to-speech body. Calls without a body, `GET` and `HEAD` ignore this option.  
 `apiKey`| none| An API key for this request instead of the client’s.  
   
-Only Agents and `request()` also accept `bodyParams`. Passing both names with non-null values throws a `TypeError` before the SDK sends the request. **When the SDK sends a request again**
+Only Agents, `auth.tokens.create()` and `request()` also accept `bodyParams`. Passing both names with non-null values throws a `TypeError` before the SDK sends the request. **When the SDK sends a request again**
 
 HTTP call| When it can retry  
 ---|---  
 Voice and User reads, Agents reads and `request()` with `GET`| A failed connection, `408`, `429` or `5xx`.  
 `agents.calls.create()`| The same failures as reads, plus `409` with `reason: "idempotency_key_conflict"`. Each attempt uses the same `Idempotency-Key`.  
 `textToSpeech.convert()`, `speechToText.convert()`, `voices.ivc.create()`, `voices.update()` and `voices.delete()`| Only `408`, `429` or `5xx`. If the connection fails before a status arrives, the SDK does not send the write again.  
-Other Agents writes and `request()` with any other method| Never, even if you set `maxRetries`.  
+Other Agents writes, `auth.tokens.create()` and `request()` with any other method| Never, even if you set `maxRetries`.  
   
 If a proxy returns `503` after the API created a voice, a retry can create a second voice. Set `maxRetries: 0` if you want the SDK to send the write only once. The SDK can retry an HTTP `408`, but it never retries its own timeout or a cancellation. If the connection breaks while the SDK reads a `503` body, it can still retry that status. If the body times out, it throws the status error with a `FishAudioTimeoutError` as `cause`. The SDK uses exponential backoff by default. **A`Retry-After` over 60 seconds fails at once** with the status error and the wait in `error.retryAfter`. The same limit applies when the SDK uses `X-RateLimit-Reset` instead. The SDK honors waits of 60 seconds or less. For the five writes that retry only on status, a `retry_after` in the body alone sets `error.retryAfter` but does not set the wait. This example sends the request once and waits up to 30 seconds for the response headers.
     
@@ -386,6 +392,62 @@ Leaving the loop early, or calling `stream.close()`, closes the connection. When
 
 Racing the read only stops the generator from waiting; `recorder.close()` in the `finally` block stops the capture, so release your device there. `controller.abort()` on its own ends the audio: the session then finishes with `session_done`, as it does when the source is exhausted. To end the session itself from outside the loop, pass `{ abortSignal }` as the third argument of `convertRealtime()`: when the signal aborts, the stream closes and throws the signal’s reason.
 
+## Duplex API
+
+### duplex.converse()
+
+Opens one [Duplex API](https://docs.fish.audio/features/duplex-api) call (`wss://api.fish.audio/v1/duplex/converse`), the voice layer of a voice agent whose LLM and tools you run: the caller’s audio goes in, turn events and the agent’s speech come out, and you send your LLM’s reply text on the same session. Node.js only; keep your API key on your server. A complete turn is in [Connect with an SDK](https://docs.fish.audio/features/duplex-api#connect-with-an-sdk).
+    
+    
+    // callerAudio: 20-100 ms Buffer chunks from the line
+    const call = fishAudio.duplex.converse(
+      {
+        audio: { encoding: "mulaw", sample_rate: 8000 },
+      },
+      callerAudio,
+    );
+    for await (const event of call) {
+      if (
+        event.type === "turn.committed" &&
+        event.kind === "turn"
+      ) {
+        // Not awaited: the loop keeps reading the agent's audio
+        call
+          .replyText(`r${event.seq}`, "Hello!", { last: true })
+          .catch(console.error);
+      }
+    }
+    
+
+Parameters: `request` (the `session.start` fields; `audio.encoding` and `audio.sample_rate` are required), `audioStream` (an iterable or async iterable), `requestOptions?` (`abortSignal`, `timeoutInSeconds` to connect, 30 seconds by default, `headers` for the handshake, `silenceFill`)   
+Returns: `DuplexStream`, at once; iterate it for events. A refused connection arrives through the iteration as the class for its status.
+
+  * **The SDK starts the session for you.** It sends `session.start` first, reads your audio source only after `session.started`, and sends each chunk as one `audio` frame.
+  * **Gaps are filled with silence.** The API closes a session after 30 seconds without audio, so while your source falls more than 200 ms behind real time, the SDK sends silence. Send the caller’s audio as it arrives; for a source that is bursty or runs ahead of real time, such as a file read without pacing, pass `{ silenceFill: false }`.
+  * **Senders:** `replyText(replyId, text, { last, for, flush })` streams a reply (a new `replyId` replaces the reply that is speaking), `cancelReply(replyId)`, `pauseListening()`, `resumeListening()`, and `close()`, which ends the session at once and drops events not read yet.
+  * **Ending a call.** The session ends normally when your audio source ends. To hang up after a goodbye, wait for that reply’s `reply.done` and for your playback to finish, then end the source or call `close()`.
+  * **Errors.** A failed session throws `DuplexError`. `call.rawResponse` holds the handshake response, for example its `x-fish-trace-id` header.
+
+
+
+## Auth
+
+### auth.tokens.create()
+
+Mints a one-time `ek-fish-` token (`POST /v1/auth/tokens`), so a browser, mobile or desktop app connects to Fish Audio without your API key. Call it on your server with a Scoped key that has `tokens:mint` and every scope in `scopes`; a Classic key gets a `ForbiddenError` (403, `classic_key_cannot_mint`). The SDK never retries it.
+    
+    
+    const minted = await fishAudio.auth.tokens.create({
+      scopes: ["stt:write"],
+      ttl_seconds: 120,
+      allowed_origins: ["https://app.example.com"],
+    });
+    // Return minted.token to your signed-in user's browser
+    
+
+Parameters: `request` (`CreateEphemeralTokenParams`: `scopes`, `ttl_seconds?`, `max_session_duration_seconds?`, `allowed_origins?`, `end_user_id?`), `requestOptions?`   
+Returns: `EphemeralToken` (`token`, `token_id`, `expires_at`, `expires_in`, `scopes`, `single_use`, `max_session_duration_seconds`) In Node.js, `console.log` of the result hides the token; `.withRawResponse()` also gives the response headers. Each token works for one request or one WebSocket connection, so a client made with one as `apiKey` should set `maxRetries: 0`. How a browser uses the token: [One-Time Tokens](https://docs.fish.audio/developer-guide/getting-started/ephemeral-tokens#step-2-connect-directly-from-the-client).
+
 ## Voices
 
 ### search()
@@ -483,6 +545,7 @@ Test it| `tests`, `tests.batches`, `tests.runs`, `tests.folders`, `tests.setting
 Let a user talk to it in the browser| `sessions.create`  
 Read conversations and recordings, listen in, hang up| `sessions.list`, `sessions.get`, `sessions.getRecording`, `sessions.listen`, `sessions.end`  
 Call a phone number, or be called| `calls.create`, `phoneNumbers`, `whatsappAccounts`  
+Upload a clip it plays as its disclosure before the first message| `disclosureClips` (`create`, `list`, `delete`); the clip’s `_id` goes in `prompt.disclosure.audio_asset_id` of the config  
   
 What the docs call a conversation is a `session` here. `sessions.create` returns the token that the browser SDK takes.
 
@@ -827,11 +890,11 @@ The [Agents guide](https://docs.fish.audio/agents/overview) explains prompts, vo
 
 ## Webhooks
 
-A voice agent sends requests to your server: [webhooks](https://docs.fish.audio/agents/monitor/webhooks) when a call ends or its analysis is ready, a request before an inbound call is answered, and [webhook-tool](https://docs.fish.audio/agents/build/webhook-tools) requests during a call. `fish-audio/webhooks` checks that a request comes from Fish Audio and gives you its content. It needs the signing secret of the endpoint or the tool, not an API key, and runs on Node.js, Bun, Workers and the Next.js edge runtime. Each kind of request has its own URL and signing secret:
+A voice agent sends requests to your server: [webhooks](https://docs.fish.audio/agents/monitor/webhooks) when a call ends, its analysis is ready or a reply switches models, a request before an inbound call is answered, and [webhook-tool](https://docs.fish.audio/agents/build/webhook-tools) requests during a call. `fish-audio/webhooks` checks that a request comes from Fish Audio and gives you its content. It needs the signing secret of the endpoint or the tool, not an API key, and runs on Node.js, Bun, Workers and the Next.js edge runtime. Each kind of request has its own URL and signing secret:
 
 Request| Where you set its URL| Where its secret comes from| Read it with  
 ---|---|---|---  
-Webhooks: `call.ended`, `call.analyzed`, `phone_call.dial_finished`| `webhooks.post_call` in the agent’s config| You choose it and set it as `secret` next to the URL| `unwrap()`  
+Webhooks: `call.ended`, `call.analyzed`, `phone_call.dial_finished`, `call.llm_fallback`| `webhooks.post_call` in the agent’s config| You choose it and set it as `secret` next to the URL| `unwrap()`  
 Inbound call: `call.inbound`| `webhooks.conversation_init` in the agent’s config| You choose it and set it as `secret` next to the URL| `unwrap()`  
 Webhook tool| `url` of the tool| `client.agents.tools.rotateSigningSecret()` turns signing on and returns the secret, only this once| `verify()`  
   
@@ -951,7 +1014,7 @@ In Express 5, with `express.raw()` on these routes and before any `express.json(
     app.listen(3000);
     
 
-  * `unwrap()` returns an event: `kind` is its name, `payload.event`, and `payload` the body as it was sent. `isKnownEvent(event)` is true for `call.ended`, `call.analyzed`, `phone_call.dial_finished` and `call.inbound`; after it, checking `kind` narrows `payload` to `CallEndedEvent`, `CallAnalyzedEvent`, `PhoneCallDialFinishedEvent` or `CallInboundEvent`, which `fish-audio/webhooks` also exports. An event that is newer than your SDK version arrives too, with an untyped `payload`. Answer 2xx to events you do not handle.
+  * `unwrap()` returns an event: `kind` is its name, `payload.event`, and `payload` the body as it was sent. `isKnownEvent(event)` is true for `call.ended`, `call.analyzed`, `phone_call.dial_finished`, `call.llm_fallback` and `call.inbound`; after it, checking `kind` narrows `payload` to `CallEndedEvent`, `CallAnalyzedEvent`, `PhoneCallDialFinishedEvent`, `CallLlmFallbackEvent` or `CallInboundEvent`, which `fish-audio/webhooks` also exports. An event that is newer than your SDK version arrives too, with an untyped `payload`. Answer 2xx to events you do not handle.
   * `verify()` returns the body of a webhook-tool request: the parsed JSON, `null` when it is empty, or the text when its content type is not JSON. A request without a content type is read as JSON. The signature covers the body only. Do not rely on a value in the URL of a tool, and prefer POST to GET.
   * `WebhookSignatureError` means that the request is not proven to come from Fish Audio, or is older than 5 minutes. `WebhookPayloadError` means that the signature is right and the body is not what the function reads. Both are a `WebhookError`.
 
@@ -1124,6 +1187,10 @@ Event| Meaning
 
 The session returned by `speechToText.convertRealtime()`: an async iterable of `RealtimeSTTEvent`, with the control methods above.
 
+### DuplexStream
+
+The session returned by `duplex.converse()`: an async iterable of its events, with the senders listed under duplex.converse() and `rawResponse`.
+
 ## Event Classes
 
 ### StartEvent
@@ -1181,11 +1248,21 @@ See Request options for which calls the SDK retries before it throws.
 
 A realtime speech-to-text session failed. Extends `FishAudioError` with `errorType`, `requestId`, `closeCode` and `recoverable`.
 
+### DuplexError
+
+A Duplex API session failed: the server sent an error that ends it, the connection closed with a code other than 1000 or was lost, the SDK refused something locally, or a sender was called while the session was not open. Extends `FishAudioError`. It can include `code` (the server’s error code, such as `invalid_session_start`; match on this field), `recoverable`, `closeCode` (`1006` when the connection was lost) and `sessionId`; an error the session survives arrives as an `error` event instead.
+
 ### RealtimeTTSError
 
 The connection did not open in time, the server sent an error or the connection closed before the stream finished. `RealtimeTTSError` extends `FishAudioError`. It can include `closeCode` (`1006` for a lost connection) and `rawResponse` if the server answered the handshake.
 
 ## Upgrade notes
+
+Upgrading from 0.14.0 to [0.15.0](https://github.com/fishaudio/fish-audio-typescript/releases/tag/v0.15.0):
+
+  * **`CallEndedEvent` has two more required fields, `engine_fallbacks` and `llm_fallbacks`** (each a list or `null`), as the API sends them. Code that builds a `CallEndedEvent` itself, such as a test fixture, now needs both.
+  * **`KnownWebhookEvent` has a fifth member, `call.llm_fallback`.** A `switch` on `kind` that ends in a `never` check now needs a case for it.
+  * **The fields that hold the key are no longer enumerable** : `_options` of the client and of each resource, and the options of the HTTP core, `auth.tokens` and `duplex`. A copy of a whole client made from its own properties (`Object.assign(target, client)`, `{ ...client }`, `structuredClone(client)`) no longer carries them. Printing the client or a resource no longer shows the API key; `client._options` itself is the same object as before.
 
 Upgrading from 0.13.2 to [0.14.0](https://github.com/fishaudio/fish-audio-typescript/releases/tag/v0.14.0):
 

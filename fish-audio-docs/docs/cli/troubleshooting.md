@@ -1,0 +1,76 @@
+---
+url: https://docs.fish.audio/cli/troubleshooting/
+title: Troubleshoot CLI commands - Fish Audio
+method: scrapling+scrapegraph
+fetched_at: 2026-12-15T03:55:06.875606+00:00
+---
+
+# Troubleshoot CLI commands - Fish Audio
+
+> Source: https://docs.fish.audio/cli/troubleshooting/
+
+## On this page
+
+Back to top
+
+  * Read the result
+  * Recover an interrupted operation
+  * Fix local setup
+
+
+
+Reference
+
+# Troubleshoot CLI commands
+
+Copy pageCopy page
+
+Interpret exit codes, recover from interrupted requests, and avoid duplicate charges.
+
+Copy pageCopy page
+
+## Read the result
+
+With `--json`, check the exit code first. Keep stdout and stderr separate.
+
+  * **stdout** carries results. A failed test batch can still produce a `fa agent check` report. An authentication failure can leave stdout empty.
+  * **stderr** carries JSON errors and diagnostics. Parse the error line separately from progress messages.
+
+A JSON error includes `error.code`, `error.message`, `error.http_status`, and `error.retryable`. Keep `error.request_id` when available for support.
+
+Exit| Common cause| Next step  
+---|---|---  
+`0`| Success| Consume the result or saved file.  
+`1`| Failed check or command error| Inspect the report and stderr. `agent diff --exit-code` also returns 1 for differences.  
+`2`| Invalid input or output path| Check `--help` and choose a new filename.  
+`3`| Missing credentials or insufficient permissions| Check the [team and key scopes](https://docs.fish.audio/cli/authentication).  
+`4`| Insufficient credit or unsuccessful top-up| Check `fa billing balance` or the existing order.  
+`5`| Connection failure, rate limit, or temporary service error| Back off before retrying reads. Verify the outcome of writes first.  
+`130`| Interrupted command| Check for partial output. A single Ctrl-C during microphone capture requests the final transcript.  
+  
+## Recover an interrupted operation
+
+A retryable connection error can occur after a request was accepted. Never automatically repeat a paid request or a write based on `retryable` alone.
+
+Operation| Check before retrying  
+---|---  
+Synthesis or transcription| Check the saved result and team usage. Repeating the request may incur another charge.  
+Agent tests| [Resume with the batch ID](https://docs.fish.audio/cli/ci#resume-a-batch).  
+Top-up| Run `fa billing top-up status REFERENCE --wait` with the existing order reference.  
+Outbound call| Reuse the original `--idempotency-key` with the same request.  
+  
+## Fix local setup
+
+  * **Command not found** — Check [the install directory](https://docs.fish.audio/cli/installation) and reopen the terminal.
+  * **No audio device** — Save with `-o hello.mp3`. On Linux, install `ffplay` or `mpv` for local playback.
+  * **Browser login failed** — Run `fa auth login` again for a fresh code. On a headless runner, use [a team API key](https://docs.fish.audio/cli/authentication).
+
+
+
+Was this page helpful?
+
+YesNo
+
+[Suggest edits](https://github.com/fishaudio/docs/edit/main/cli/troubleshooting.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/cli/troubleshooting)
+
+[Command reference](https://docs.fish.audio/cli/reference)

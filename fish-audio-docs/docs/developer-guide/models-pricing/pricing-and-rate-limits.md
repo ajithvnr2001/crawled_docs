@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits/
 title: Pricing & Rate Limits - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T00:41:17.140670+00:00
+fetched_at: 2026-12-15T03:55:13.339921+00:00
 ---
 
 # Pricing & Rate Limits - Fish Audio
@@ -17,6 +17,7 @@ Back to top
     * Text-to-Speech (TTS) Models
     * Automatic Speech Recognition (ASR) Models
     * Duplex API
+    * Fish Realtime
     * Voice Design
   * Rate Limits
     * Concurrent Request Limits
@@ -96,6 +97,20 @@ Model Name| Price (USD)
   * Each open Duplex WebSocket session holds one concurrency slot from the moment it opens until it closes, shared with your other API requests; see Concurrent Request Limits
 
 See [Duplex API](https://docs.fish.audio/features/duplex-api) and the [Converse WebSocket reference](https://docs.fish.audio/api-reference/endpoint/websocket/duplex-api-converse).
+
+### Fish Realtime
+
+Model Name| Price (USD)  
+---|---  
+`realtime-1-mini` (`wss://api.fish.audio/v1/realtime`)| $1.20 / session hour  
+  
+**How Fish Realtime billing works:**
+
+  * Charges are based on session duration from `session.created` until close (including silence), billed per second at $1.20 / session hour, once per session (rounded up to the nearest second)
+  * Connections that end before `session.created` are not billed
+  * Each open Realtime WebSocket session holds one concurrency slot from the moment it opens until it closes, shared with your other API requests; see Concurrent Request Limits
+
+See the [Fish Realtime WebSocket reference](https://docs.fish.audio/api-reference/endpoint/websocket/realtime).
 
 ### Voice Design
 

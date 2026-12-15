@@ -280,3 +280,14 @@
 {"url": "https://docs.fish.audio/api-reference/endpoint/agent/delete-disclosure-clip/", "file": "api-reference/endpoint/agent/delete-disclosure-clip.md", "title": "Delete Voice Agent Disclosure Clip - Fish Audio", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.fish.audio/api-reference/sdk/go/agents/", "file": "api-reference/sdk/go/agents.md", "title": "Agents - Fish Audio", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.fish.audio/api-reference/sdk/go/agent-types/", "file": "api-reference/sdk/go/agent-types.md", "title": "Agent types - Fish Audio", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.fish.audio/cli/asr/", "file": "cli/asr.md", "title": "Transcribe audio - Fish Audio", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.fish.audio/cli/quickstart/", "file": "cli/quickstart.md", "title": "Fish Audio CLI - Fish Audio", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.fish.audio/cli/authentication/", "file": "cli/authentication.md", "title": "Authentication and teams - Fish Audio", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.fish.audio/cli/ci/", "file": "cli/ci.md", "title": "Run Voice Agent tests in CI - Fish Audio", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.fish.audio/cli/reference/", "file": "cli/reference.md", "title": "CLI command reference - Fish Audio", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.fish.audio/cli/agents/", "file": "cli/agents.md", "title": "Manage Voice Agents - Fish Audio", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.fish.audio/api-reference/endpoint/websocket/realtime/", "file": "api-reference/endpoint/websocket/realtime.md", "title": "Fish Realtime - Fish Audio", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.fish.audio/cli/installation/", "file": "cli/installation.md", "title": "Install and update the CLI - Fish Audio", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.fish.audio/cli/voices/", "file": "cli/voices.md", "title": "Find, design, and clone voices - Fish Audio", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.fish.audio/cli/tts/", "file": "cli/tts.md", "title": "Generate and play speech - Fish Audio", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.fish.audio/cli/troubleshooting/", "file": "cli/troubleshooting.md", "title": "Troubleshoot CLI commands - Fish Audio", "method": "scrapling+scrapegraph"}

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/build/llm-fallback/
 title: LLM Fallback for Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-22T15:30:42.393555+00:00
+fetched_at: 2026-12-15T03:55:09.417906+00:00
 ---
 
 # LLM Fallback for Voice Agents - Fish Audio
@@ -132,7 +132,7 @@ Field| Range| Default| Meaning
 `ttft_timeout_ms`| 500–30,000| 5000| Milliseconds the model has to start its reply. Past it, the reply moves to the next model.  
 `total_timeout_ms`| 1,000–120,000| no limit| Milliseconds the model has to finish generating its reply. Must be at least `ttft_timeout_ms` when both are set.  
   
-The defaults apply to every model in `manual` mode. That includes the agent’s own model when you leave `primary` out. Both timeouts count from the moment a request goes to the model. A reply that calls a tool and then answers is two requests, and each has its own count. These numbers are starting points, not thresholds. A shorter `ttft_timeout_ms` reaches a fallback sooner. It also switches away from a model that was about to answer.
+The defaults apply to every model in `manual` mode. That includes the agent’s own model when you leave `primary` out. When the agent’s own model is a [custom LLM](https://docs.fish.audio/agents/build/custom-llm), `primary.ttft_timeout_ms` takes the place of the endpoint’s [`response_timeout_ms`](https://docs.fish.audio/agents/build/custom-llm#response-timeout) in `manual` mode. An endpoint that needs more than 5 seconds to start its reply needs `primary.ttft_timeout_ms` set here. Both timeouts count from the moment a request goes to the model. A reply that calls a tool and then answers is two requests, and each has its own count. These numbers are starting points, not thresholds. A shorter `ttft_timeout_ms` reaches a fallback sooner. It also switches away from a model that was about to answer.
 
 #### When a reply has started
 

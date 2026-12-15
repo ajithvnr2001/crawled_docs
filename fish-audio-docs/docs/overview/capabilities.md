@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/overview/capabilities/
 title: Overview - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T00:41:16.810422+00:00
+fetched_at: 2026-12-15T03:55:11.762856+00:00
 ---
 
 # Overview - Fish Audio
@@ -30,7 +30,7 @@ Everything Fish Audio can do, and how to build with it
 
 Copy pageCopy page
 
-Fish Audio is a voice AI platform. Most core features are available three ways: in the [web app](https://docs.fish.audio/overview/platform) (no code), through the [REST API](https://docs.fish.audio/api-reference/introduction), and via the official [SDK](https://docs.fish.audio/developer-guide/sdk-guide/quickstart) (the [Duplex API](https://docs.fish.audio/features/duplex-api) is available over WebSocket).
+Fish Audio is a voice AI platform. Use the [web app](https://docs.fish.audio/overview/platform) in your browser or the [CLI](https://docs.fish.audio/cli/quickstart) in your terminal. To integrate Fish Audio into an application, use the [REST API](https://docs.fish.audio/api-reference/introduction), [SDK](https://docs.fish.audio/developer-guide/sdk-guide/quickstart), or [Duplex API](https://docs.fish.audio/features/duplex-api) over WebSocket.
 
 ## Core features
 

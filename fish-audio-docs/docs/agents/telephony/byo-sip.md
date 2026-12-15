@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/telephony/byo-sip/
 title: Bring Your Own Number to Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T20:56:43.253344+00:00
+fetched_at: 2026-12-15T03:55:13.594657+00:00
 ---
 
 # Bring Your Own Number to Voice Agents - Fish Audio
@@ -192,6 +192,7 @@ For [cold transfers](https://docs.fish.audio/agents/telephony/transfers), enable
   * Route the number’s inbound calls to `sip:sip.fish.audio;transport=tcp`.
   * Configure digest credentials on the trunk and pass the same pair as `inbound_auth_username` and `inbound_auth_password`; add your PBX’s public IPs to `inbound_allowed_addresses` for defense in depth.
   * For outbound, expose a termination host reachable from the internet and pass it as `termination_uri`, with digest credentials if your PBX requires registration or authentication.
+  * For [cold transfers](https://docs.fish.audio/agents/telephony/transfers) to a phone number, your PBX receives a SIP REFER that names the number as a `tel:` address, such as `Refer-To: <tel:+14155550123>`. Some PBXs, Asterisk among them, read only a SIP address there and answer `400 Bad Request`. Set the destination as a [SIP endpoint](https://docs.fish.audio/agents/telephony/transfers#transfer-to-a-sip-endpoint) instead, with the number as the user, written the way your PBX dials it, and your PBX as the host, such as `sip:+14155550123@pbx.example.com`.
 
 
 

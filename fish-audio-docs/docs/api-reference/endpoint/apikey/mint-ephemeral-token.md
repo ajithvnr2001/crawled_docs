@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/apikey/mint-ephemeral-token/
 title: Mint One-Time Ephemeral Token - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T00:41:17.823603+00:00
+fetched_at: 2026-12-15T03:55:12.480613+00:00
 ---
 
 # Mint One-Time Ephemeral Token - Fish Audio
@@ -14,6 +14,12 @@ cURL
 Python
 
 JavaScript
+
+Go
+
+Python (HTTP)
+
+JavaScript (HTTP)
     
     
     # FISH_API_KEY must be a Scoped key with tokens:mint and stt:write; a Classic key gets 403
@@ -27,6 +33,78 @@ JavaScript
         "allowed_origins": ["https://app.example.com"],
         "end_user_id": "user_42"
       }'
+    
+    
+    
+    from fishaudio import FishAudio
+    
+    # FISH_API_KEY must be a Scoped key
+    # with tokens:mint and stt:write
+    client = FishAudio()
+    
+    minted = client.auth.tokens.create(
+        scopes=["stt:write"],
+        ttl_seconds=120,
+        max_session_duration_seconds=1800,
+        allowed_origins=["https://app.example.com"],
+        end_user_id="user_42",
+    )
+    # The token is shown masked; minted.token holds it
+    print(minted)
+    
+    
+    
+    import { FishAudioClient } from "fish-audio";
+    
+    // FISH_API_KEY must be a Scoped key
+    // with tokens:mint and stt:write
+    const fishAudio = new FishAudioClient();
+    
+    const minted = await fishAudio.auth.tokens.create({
+      scopes: ["stt:write"],
+      ttl_seconds: 120,
+      max_session_duration_seconds: 1800,
+      allowed_origins: ["https://app.example.com"],
+      end_user_id: "user_42",
+    });
+    // Node.js hides the token; minted.token holds it
+    console.log(minted);
+    
+    
+    
+    package main
+    
+    import (
+    	"context"
+    	"fmt"
+    	"log"
+    
+    	fishaudio "github.com/fishaudio/fish-audio-go"
+    )
+    
+    func main() {
+    	// FISH_API_KEY must be a Scoped key
+    	// with tokens:mint and stt:write
+    	client := fishaudio.NewClient()
+    	defer client.Close()
+    
+    	origins := []string{"https://app.example.com"}
+    	req := &fishaudio.CreateEphemeralTokenParams{
+    		Scopes: []string{"stt:write"},
+    	}
+    	req.TTLSeconds = fishaudio.Value(120)
+    	req.MaxSessionDurationSeconds = fishaudio.Value(1800)
+    	req.AllowedOrigins = fishaudio.Value(origins)
+    	req.EndUserID = fishaudio.Value("user_42")
+    
+    	ctx := context.Background()
+    	minted, err := client.Auth.Tokens.Create(ctx, req)
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	// minted.Token holds the token
+    	fmt.Println(minted.TokenID, minted.ExpiresAt)
+    }
     
     
     
@@ -154,6 +232,12 @@ cURL
 Python
 
 JavaScript
+
+Go
+
+Python (HTTP)
+
+JavaScript (HTTP)
     
     
     # FISH_API_KEY must be a Scoped key with tokens:mint and stt:write; a Classic key gets 403
@@ -167,6 +251,78 @@ JavaScript
         "allowed_origins": ["https://app.example.com"],
         "end_user_id": "user_42"
       }'
+    
+    
+    
+    from fishaudio import FishAudio
+    
+    # FISH_API_KEY must be a Scoped key
+    # with tokens:mint and stt:write
+    client = FishAudio()
+    
+    minted = client.auth.tokens.create(
+        scopes=["stt:write"],
+        ttl_seconds=120,
+        max_session_duration_seconds=1800,
+        allowed_origins=["https://app.example.com"],
+        end_user_id="user_42",
+    )
+    # The token is shown masked; minted.token holds it
+    print(minted)
+    
+    
+    
+    import { FishAudioClient } from "fish-audio";
+    
+    // FISH_API_KEY must be a Scoped key
+    // with tokens:mint and stt:write
+    const fishAudio = new FishAudioClient();
+    
+    const minted = await fishAudio.auth.tokens.create({
+      scopes: ["stt:write"],
+      ttl_seconds: 120,
+      max_session_duration_seconds: 1800,
+      allowed_origins: ["https://app.example.com"],
+      end_user_id: "user_42",
+    });
+    // Node.js hides the token; minted.token holds it
+    console.log(minted);
+    
+    
+    
+    package main
+    
+    import (
+    	"context"
+    	"fmt"
+    	"log"
+    
+    	fishaudio "github.com/fishaudio/fish-audio-go"
+    )
+    
+    func main() {
+    	// FISH_API_KEY must be a Scoped key
+    	// with tokens:mint and stt:write
+    	client := fishaudio.NewClient()
+    	defer client.Close()
+    
+    	origins := []string{"https://app.example.com"}
+    	req := &fishaudio.CreateEphemeralTokenParams{
+    		Scopes: []string{"stt:write"},
+    	}
+    	req.TTLSeconds = fishaudio.Value(120)
+    	req.MaxSessionDurationSeconds = fishaudio.Value(1800)
+    	req.AllowedOrigins = fishaudio.Value(origins)
+    	req.EndUserID = fishaudio.Value("user_42")
+    
+    	ctx := context.Background()
+    	minted, err := client.Auth.Tokens.Create(ctx, req)
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	// minted.Token holds the token
+    	fmt.Println(minted.TokenID, minted.ExpiresAt)
+    }
     
     
     
@@ -311,6 +467,12 @@ cURL
 Python
 
 JavaScript
+
+Go
+
+Python (HTTP)
+
+JavaScript (HTTP)
     
     
     # FISH_API_KEY must be a Scoped key with tokens:mint and stt:write; a Classic key gets 403
@@ -324,6 +486,78 @@ JavaScript
         "allowed_origins": ["https://app.example.com"],
         "end_user_id": "user_42"
       }'
+    
+    
+    
+    from fishaudio import FishAudio
+    
+    # FISH_API_KEY must be a Scoped key
+    # with tokens:mint and stt:write
+    client = FishAudio()
+    
+    minted = client.auth.tokens.create(
+        scopes=["stt:write"],
+        ttl_seconds=120,
+        max_session_duration_seconds=1800,
+        allowed_origins=["https://app.example.com"],
+        end_user_id="user_42",
+    )
+    # The token is shown masked; minted.token holds it
+    print(minted)
+    
+    
+    
+    import { FishAudioClient } from "fish-audio";
+    
+    // FISH_API_KEY must be a Scoped key
+    // with tokens:mint and stt:write
+    const fishAudio = new FishAudioClient();
+    
+    const minted = await fishAudio.auth.tokens.create({
+      scopes: ["stt:write"],
+      ttl_seconds: 120,
+      max_session_duration_seconds: 1800,
+      allowed_origins: ["https://app.example.com"],
+      end_user_id: "user_42",
+    });
+    // Node.js hides the token; minted.token holds it
+    console.log(minted);
+    
+    
+    
+    package main
+    
+    import (
+    	"context"
+    	"fmt"
+    	"log"
+    
+    	fishaudio "github.com/fishaudio/fish-audio-go"
+    )
+    
+    func main() {
+    	// FISH_API_KEY must be a Scoped key
+    	// with tokens:mint and stt:write
+    	client := fishaudio.NewClient()
+    	defer client.Close()
+    
+    	origins := []string{"https://app.example.com"}
+    	req := &fishaudio.CreateEphemeralTokenParams{
+    		Scopes: []string{"stt:write"},
+    	}
+    	req.TTLSeconds = fishaudio.Value(120)
+    	req.MaxSessionDurationSeconds = fishaudio.Value(1800)
+    	req.AllowedOrigins = fishaudio.Value(origins)
+    	req.EndUserID = fishaudio.Value("user_42")
+    
+    	ctx := context.Background()
+    	minted, err := client.Auth.Tokens.Create(ctx, req)
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	// minted.Token holds the token
+    	fmt.Println(minted.TokenID, minted.ExpiresAt)
+    }
     
     
     

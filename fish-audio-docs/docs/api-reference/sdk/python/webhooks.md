@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/webhooks/
 title: Webhooks - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T22:38:12.913195+00:00
+fetched_at: 2026-12-15T03:55:13.120380+00:00
 ---
 
 # Webhooks - Fish Audio
@@ -76,7 +76,7 @@ The signature is right, but the body is not what the function reads: not JSON, o
 A verified webhook or inbound-call request. **Attributes** :
 
   * `kind` \- The event’s name, `payload.event`. The platform can add new events, so ignore the ones you do not handle.
-  * `payload` \- The body as the model of its event: `CallEndedEvent`, `CallAnalyzedEvent`, `PhoneCallDialFinishedEvent` or `CallInboundEvent`. An event this version of the SDK has no model for is a plain `APIModel`. Check the type with `isinstance()`. A field or a value the model does not know is kept: `payload.to_dict()` is the body exactly as it was sent.
+  * `payload` \- The body as the model of its event: `CallEndedEvent`, `CallAnalyzedEvent`, `PhoneCallDialFinishedEvent`, `CallLlmFallbackEvent` or `CallInboundEvent`. An event this version of the SDK has no model for is a plain `APIModel`. Check the type with `isinstance()`. A field or a value the model does not know is kept: `payload.to_dict()` is the body exactly as it was sent.
 
 
 

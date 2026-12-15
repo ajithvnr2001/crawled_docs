@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/build/custom-llm/
 title: Custom LLM for Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-02T04:48:04.714562+00:00
+fetched_at: 2026-12-15T03:55:09.555977+00:00
 ---
 
 # Custom LLM for Voice Agents - Fish Audio
@@ -17,6 +17,7 @@ Back to top
     * Example request
   * Point the agent at your endpoint
   * Failure behavior
+    * Response timeout
     * See what your endpoint returned
   * Limitations
 
@@ -122,7 +123,7 @@ To set it up in the console:
 
   1. Open the agent’s **Configuration** and click the **Model** selector.
   2. Choose **\+ Custom LLM** at the bottom of the menu.
-  3. Enter the base URL, the model name and your API key.
+  3. Enter the base URL, the model name and your API key. If your endpoint takes more than 10 seconds to start responding, also set **Response timeout (s)**. See Response timeout.
   4. Click **Run test**. It sends one streaming turn with the agent’s prompt and tools, just like a live call.
   5. Click **Save and use**. The agent now uses your endpoint.
 
@@ -159,6 +160,7 @@ Field| Rules
 `model`| Sent to your endpoint verbatim as the request’s `model` field.  
 `api_key`| Sent to your endpoint as the `Authorization` bearer token. The field is write-only, so config and version reads return it as `null`. Omit it (or send `null`) on later patches to keep the stored key.  
 `headers`| Optional. Extra headers sent on every request to your endpoint. Names are case-insensitive, and values are printable ASCII. You can’t set headers the platform sends itself, such as `Authorization`, `Content-Type` or `Host`. Write-only like `api_key`: reads return `null`. Sending it replaces all stored headers, so include every header you want to keep. Omit it (or send `null`) to keep them; send `{}` to clear them.  
+`response_timeout_ms`| Optional. Milliseconds each request waits for your endpoint to start responding, from 1,000 to 60,000. The default is 10,000 (10 seconds), and reads return `null` while it is not set. Omit it (or send `null`) to keep the stored value; send `10000` to go back to the default. See Response timeout.  
   
 The console doesn’t show or edit headers, so set them through the API. Saving the endpoint in the console keeps them, and **Run test** sends them while the base URL matches the saved one. Once [published](https://docs.fish.audio/agents/deploy/versions-publishing), every session of the agent generates on your endpoint, whether it starts from the web, a phone call, or a [preview call](https://docs.fish.audio/agents/test/preview-calls) in the Builder. Rotating the key or headers works the same way as any other config change. Patch the new values into the draft, then publish; sessions started after the publish use them. Send `{ "llm": { "custom": null } }` to switch back to platform models.
 
@@ -166,11 +168,39 @@ The console doesn’t show or edit headers, so set them through the API. Saving 
 
 By default (`llm.fallback` at `platform`), a custom LLM never falls back to another model. A platform model answering with the wrong persona and no memory would be worse than a failed turn. To opt in, set `llm.fallback.mode` to `manual` and list the models to try when your endpoint fails. Platform models and other endpoints both work. Your endpoint can also be a fallback entry for another agent. See [LLM Fallback](https://docs.fish.audio/agents/build/llm-fallback).
 
-  * Each request gets one retry and a 10 second response cap.
+  * Each request waits for your endpoint to start responding for up to the response timeout, 10 seconds by default. A request that fails is sent once more.
   * When a generation still fails, the agent speaks a brief hold line and stays on the call.
   * After three consecutive failed generations the agent apologizes, hangs up, and the session ends with `end_reason: llm_endpoint_failure` (in the [sessions API](https://docs.fish.audio/agents/monitor/conversation-history#status-and-end-reason), the dashboard, and the `call.ended` webhook’s `ended_reason`).
 
 
+
+### Response timeout
+
+The response timeout is how long each request waits for your endpoint to start responding. It is 10 seconds unless you set `llm.custom.response_timeout_ms`, which takes 1,000 to 60,000 milliseconds. In the console, it is **Response timeout (s)** in the Custom LLM panel, entered in seconds. Raise it when your endpoint needs longer than 10 seconds before it sends anything, for example when it runs its own agent or a long retrieval before it answers.
+
+  * The wait ends when your endpoint sends its response headers. After that nothing limits the reply, however long it takes to stream. Some servers send the headers right away and others only with the first chunk of the stream. On the latter, the timeout covers the time to your first chunk.
+  * The caller hears silence while a request waits. A long timeout is a long silence on the call.
+  * A request that times out is sent once more with the same timeout. A reply that gets no response at all therefore fails after about twice the timeout: 20 seconds by default, 2 minutes at the maximum.
+  * With `llm.fallback.mode` set to `manual`, the response timeout is not used. The agent’s own model then has `llm.fallback.primary.ttft_timeout_ms` to produce its first token, 5 seconds unless you set it, 30 seconds at most. See [LLM Fallback](https://docs.fish.audio/agents/build/llm-fallback#timeouts).
+
+To set it on an endpoint the agent already has, patch `llm.custom` with the same `base_url` and `model`. The stored key and headers are kept:
+    
+    
+    curl --request PATCH "https://api.fish.audio/v1/agent/agents/$AGENT_ID/config" \
+      --header "Authorization: Bearer $FISH_API_KEY" \
+      --header "Content-Type: application/json" \
+      --data '{
+        "llm": {
+          "custom": {
+            "base_url": "https://llm.example.com/v1",
+            "model": "persona-70b",
+            "response_timeout_ms": 30000
+          }
+        }
+      }'
+    
+
+**Run test** and [Test Custom LLM](https://docs.fish.audio/api-reference/endpoint/agent/test-custom-llm) wait for the response headers for the response timeout too, whatever the fallback mode. In `manual` mode a call moves to a fallback after `primary.ttft_timeout_ms`, which can be sooner, so a test that passes doesn’t show your endpoint is fast enough for that timeout.
 
 ### See what your endpoint returned
 
@@ -185,7 +215,7 @@ Each failure has a type:
 `type`| Meaning  
 ---|---  
 `http_error`| Your endpoint answered with a non-2xx status  
-`timeout`| No response within 10 seconds  
+`timeout`| Your endpoint didn’t start responding within the response timeout  
 `connection_error`| The request got no answer, for example a DNS, TLS or refused connection  
 `invalid_response`| A 2xx response that was not a usable reply, such as a broken stream  
   

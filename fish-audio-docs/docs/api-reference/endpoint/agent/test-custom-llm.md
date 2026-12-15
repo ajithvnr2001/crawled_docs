@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/agent/test-custom-llm/
 title: Test Voice Agent Custom LLM Endpoint - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-02T04:48:04.351515+00:00
+fetched_at: 2026-12-15T03:55:08.616168+00:00
 ---
 
 # Test Voice Agent Custom LLM Endpoint - Fish Audio
@@ -116,13 +116,13 @@ cURL
 
 401
 
+403
+
 404
 
 422
 
 429
-
-503
     
     
     {
@@ -321,13 +321,13 @@ cURL
 
 401
 
+403
+
 404
 
 422
 
 429
-
-503
     
     
     {
@@ -377,7 +377,7 @@ cURL
       "reason": "<string>"
     }
 
-Fish sends one streamed chat-completions turn to the endpoint saved in the agent’s draft `llm.custom`, using its `base_url`, `model`, API key and headers, with the draft’s system prompt and tools, and reports what came back. The request has no body. The test reads the draft, so a change you save with [Update Voice Agent Draft Config](https://docs.fish.audio/api-reference/endpoint/agent/update-draft-config) can be tested right away. Calls use the published version, so [publish](https://docs.fish.audio/api-reference/endpoint/agent/publish-agent) once the test passes. To test a different endpoint, save it to `llm.custom` first. An agent with no custom LLM, or one saved without an API key, returns `422`, and so does a request body with any field. A problem with your endpoint is not an HTTP error. An unreachable or blocked host, a timeout, a non-2xx reply, or a reply that isn’t a server-sent-event stream all return `200`; read `error` and `status_code` to see what went wrong, not the HTTP status. To branch on the outcome, use `type` and `reason`. They take the same values as `llm_endpoint_errors` in [Get Voice Agent Session](https://docs.fish.audio/api-reference/endpoint/agent/get-agent-session), so an error you find here is the one you would see on a call. `error` is a readable explanation that can change, so don’t match on its text. The test sends one turn and doesn’t retry. It waits up to 10 seconds for the response headers and 10 seconds for the first content, gives up after 20 seconds in total, reads at most 256 KB of the reply, and doesn’t follow redirects. Your key and custom headers are never logged or returned; if your endpoint’s reply quotes them, they are masked in `error`. Each team can make 30 calls per minute to this endpoint. The 31st call within the same minute returns `429`, and the count starts again in the next minute. For setup in the console and the `llm.custom` fields, see [Custom LLM](https://docs.fish.audio/agents/build/custom-llm).
+Fish sends one streamed chat-completions turn to the endpoint saved in the agent’s draft `llm.custom`, using its `base_url`, `model`, API key and headers, with the draft’s system prompt and tools, and reports what came back. The request has no body. The test reads the draft, so a change you save with [Update Voice Agent Draft Config](https://docs.fish.audio/api-reference/endpoint/agent/update-draft-config) can be tested right away. Calls use the published version, so [publish](https://docs.fish.audio/api-reference/endpoint/agent/publish-agent) once the test passes. To test a different endpoint, save it to `llm.custom` first. An agent with no custom LLM, or one saved without an API key, returns `422`, and so does a request body with any field. A problem with your endpoint is not an HTTP error. An unreachable or blocked host, a timeout, a non-2xx reply, or a reply that isn’t a server-sent-event stream all return `200`; read `error` and `status_code` to see what went wrong, not the HTTP status. To branch on the outcome, use `type` and `reason`. They take the same values as `llm_endpoint_errors` in [Get Voice Agent Session](https://docs.fish.audio/api-reference/endpoint/agent/get-agent-session), so an error you find here is the one you would see on a call. `error` is a readable explanation that can change, so don’t match on its text. The test sends one turn and doesn’t retry. It waits for the response headers for the endpoint’s [`response_timeout_ms`](https://docs.fish.audio/agents/build/custom-llm#response-timeout), 10 seconds when it isn’t set. The first content then has up to 10 seconds more, so the test gives up after 20 seconds in total by default. The test doesn’t apply `llm.fallback`: in `manual` mode a call gives your endpoint [`primary.ttft_timeout_ms`](https://docs.fish.audio/agents/build/llm-fallback#timeouts) to produce its first token, which can be shorter than what passes here. It reads at most 256 KB of the reply and doesn’t follow redirects. Your key and custom headers are never logged or returned; if your endpoint’s reply quotes them, they are masked in `error`. Each team can make 30 calls per minute to this endpoint. The 31st call within the same minute returns `429`, and the count starts again in the next minute. For setup in the console and the `llm.custom` fields, see [Custom LLM](https://docs.fish.audio/agents/build/custom-llm).
 
 #### Authorizations
 

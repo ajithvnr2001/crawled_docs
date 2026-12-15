@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/go/agents/
 title: Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T00:41:13.647258+00:00
+fetched_at: 2026-12-15T03:55:08.078970+00:00
 ---
 
 # Agents - Fish Audio
@@ -26,6 +26,10 @@ Back to top
     * func (*AgentsConfigService) Update
   * type AgentsDeploymentsService
     * func (*AgentsDeploymentsService) List
+  * type AgentsDisclosureClipsService
+    * func (*AgentsDisclosureClipsService) Create
+    * func (*AgentsDisclosureClipsService) Delete
+    * func (*AgentsDisclosureClipsService) List
   * type AgentsIntegrationsConnectionsService
     * func (*AgentsIntegrationsConnectionsService) Attach
     * func (*AgentsIntegrationsConnectionsService) Create
@@ -281,6 +285,40 @@ AgentsDeploymentsService is client.Agents.Deployments.
     
 
 List sends GET /v1/agent/agents/{agent_id}/deployments. Every change of the agent’s live version, newest first: each publish that created a version and each rollback. Use it to see what was live when, and who or what moved it (source: console, api, or unknown for changes from before deployments were recorded). Paginate with cursor (from next_cursor) or page; the two are mutually exclusive.
+
+## type AgentsDisclosureClipsService
+
+AgentsDisclosureClipsService is client.Agents.DisclosureClips.
+    
+    
+    type AgentsDisclosureClipsService struct {
+        // contains filtered or unexported fields
+    }
+    
+
+### func (*AgentsDisclosureClipsService) Create
+    
+    
+    func (s *AgentsDisclosureClipsService) Create(ctx context.Context, params *DisclosureClipsCreateParams, opts ...RequestOptions) (*AgentDisclosureClip, error)
+    
+
+Create sends POST /v1/agent/disclosure-clips. Upload a recording of your disclosure as an mp3/wav/ogg/m4a clip, up to 10 MB and 90 seconds. Send multipart/form-data with the file in file. The returned id is what prompt.disclosure.audio_asset_id names.
+
+### func (*AgentsDisclosureClipsService) Delete
+    
+    
+    func (s *AgentsDisclosureClipsService) Delete(ctx context.Context, assetID string, opts ...RequestOptions) error
+    
+
+Delete sends DELETE /v1/agent/disclosure-clips/{asset_id}. Deletes the clip. An agent still naming it in prompt.disclosure.audio_asset_id says no disclosure from its next session on, rather than failing the call.
+
+### func (*AgentsDisclosureClipsService) List
+    
+    
+    func (s *AgentsDisclosureClipsService) List(ctx context.Context, opts ...RequestOptions) (*Page[AgentDisclosureClip], error)
+    
+
+List sends GET /v1/agent/disclosure-clips. List your team’s uploaded disclosure clips, newest first. Select one with prompt.disclosure.audio_asset_id (mode audio) on an agent’s config.
 
 ## type AgentsIntegrationsConnectionsService
 
@@ -583,7 +621,7 @@ List sends GET /v1/agent/phone-numbers. List your team’s phone numbers, newest
     func (s *AgentsPhoneNumbersService) Update(ctx context.Context, phoneNumberID string, params *PhoneNumberUpdatePayload, opts ...RequestOptions) (*PhoneNumber, error)
     
 
-Update sends PATCH /v1/agent/phone-numbers/{phone_number_id}. Change the label and/or repoint the number at another agent — the deployment-pipeline move (rebind from the staging agent to the production one). Send agent_id: null to unbind; unbound numbers ring busy. The agent must live in the number’s workspace. Rebinding is a routing-table update resolved on the next inbound call; nothing about the number itself is reprovisioned. Managed twilio numbers also accept transfer_caller_id, which picks the number a transfer target sees (cold and warm alike), and retry_caller_id_sync to re-apply it after a failed synchronization. Read caller_id_sync_status on the response. Imported sip numbers return 409 for either field because their carrier owns the setting. Every field here is a number setting, not agent config: changes apply from the next call without publishing, and publishing or rolling back the agent never changes them. Cold-transfer caller ID applies once caller_id_sync_status is synced. whatsapp numbers also accept whatsapp_settings, a partial object of the four switches: calling_enabled, messaging_enabled, audio_reply_enabled and typing_indicator_enabled. A key you send changes, a key you omit or send as null stays, and the field itself cannot be null. Changing calling_enabled is also applied at Meta: 409 while the WhatsApp account is not active, 502 or 503 when Meta refuses or cannot be reached. Other number types return 409 for whatsapp_settings, and an unknown key returns 422. When one request carries the switches and label or agent_id, everything is checked first and the switches are applied before the label and binding, so a failure at Meta leaves all of them unchanged.
+Update sends PATCH /v1/agent/phone-numbers/{phone_number_id}. Change the label and/or repoint the number at another agent — the deployment-pipeline move (rebind from the staging agent to the production one). Send agent_id: null to unbind; unbound numbers ring busy. The agent must live in the number’s workspace. Rebinding is a routing-table update resolved on the next inbound call; nothing about the number itself is reprovisioned. Managed twilio numbers also accept transfer_caller_id, which picks the number a transfer target sees (cold and warm alike), and retry_caller_id_sync to re-apply it after a failed synchronization. Read caller_id_sync_status on the response. Imported sip numbers return 409 for either field because their carrier owns the setting. Every field here is a number setting, not agent config: changes apply from the next call without publishing, and publishing or rolling back the agent never changes them. Cold-transfer caller ID applies once caller_id_sync_status is synced. whatsapp numbers also accept whatsapp_settings, a partial object of the four switches: calling_enabled, messaging_enabled, audio_reply_enabled and typing_indicator_enabled. A key you send changes, a key you omit or send as null stays, and the field itself cannot be null. Changing calling_enabled is also applied at Meta: 409 while the WhatsApp account is not active, 502 when Meta refuses or cannot be reached. Other number types return 409 for whatsapp_settings, and an unknown key returns 422. When one request carries the switches and label or agent_id, everything is checked first and the switches are applied before the label and binding, so a failure at Meta leaves all of them unchanged.
 
 ### func (*AgentsPhoneNumbersService) UpdateSIPConfig
     
@@ -611,6 +649,7 @@ AgentsService is the Agent API: client.Agents.
         Sessions         *AgentsSessionsService
         Calls            *AgentsCallsService
         BackgroundSounds *AgentsBackgroundSoundsService
+        DisclosureClips  *AgentsDisclosureClipsService
         LLMModels        *AgentsLLMModelsService
         Templates        *AgentsTemplatesService
         // contains filtered or unexported fields
@@ -639,7 +678,7 @@ Create sends POST /v1/agent/agents. Create an agent, optionally with its full in
     func (s *AgentsService) Delete(ctx context.Context, agentID string, opts ...RequestOptions) error
     
 
-Delete sends DELETE /v1/agent/agents/{agent_id}. Delete an agent together with its configuration and version history. Existing session records are retained.
+Delete sends DELETE /v1/agent/agents/{agent_id}. Delete an agent together with its configuration and version history. Its private knowledge sources (scope agent) are deleted (archived) with it and no longer appear in the knowledge source list. Existing session records are retained.
 
 ### func (*AgentsService) Get
     
@@ -1179,7 +1218,7 @@ AgentsWhatsAppAccountsService is client.Agents.WhatsAppAccounts.
     func (s *AgentsWhatsAppAccountsService) Create(ctx context.Context, params *WhatsAppAccountConnectPayload, opts ...RequestOptions) (*WhatsAppAccount, error)
     
 
-Create sends POST /v1/agent/whatsapp-accounts. Connect one WhatsApp Business number through your own Meta app. The number and its account are created in your default workspace, and any agent_id you bind must live there too. Fish checks that the access token belongs to your app and carries both WhatsApp permissions, reads the number from Meta, subscribes your app to the WABA’s webhooks and turns calling on. If Meta refuses to turn calling on (for example before Business Verification), the number is still connected with calling_enabled: false and the reason in its status_detail. A second number of the same WABA joins the existing account and replaces its stored credentials with the ones you send. The response is the account with its numbers. To finish, enter its webhook_callback_url and webhook_verify_token in your Meta app’s WhatsApp webhook settings; once Meta has verified them, webhook_verified_at becomes non-null (poll GET /v1/agent/whatsapp-accounts/{account_id}). app_secret and access_token are write-only and never returned. Errors: 422 when the credentials are wrong (the app secret, a token that belongs to another app, a missing WhatsApp permission or an expired token; the message carries Meta’s reason, never the token); 409 when the number is already connected to the platform or the WABA is connected in another workspace; 403 with reason: phone_number_limit_reached when your team holds as many numbers as it may; 404 when agent_id is not an agent of your default workspace; 502 when Meta cannot be reached, times out or fails (also while it checks your credentials, so nothing is known about them: retry later), or refuses a later step; 503 when this deployment cannot store credentials. Nothing is stored on any of them.
+Create sends POST /v1/agent/whatsapp-accounts. Connect one WhatsApp Business number through your own Meta app. The number and its account are created in your default workspace, and any agent_id you bind must live there too. Fish checks that the access token belongs to your app and carries both WhatsApp permissions, reads the number from Meta, subscribes your app to the WABA’s webhooks and turns calling on. If Meta refuses to turn calling on (for example before Business Verification), the number is still connected with calling_enabled: false and the reason in its status_detail. A second number of the same WABA joins the existing account and replaces its stored credentials with the ones you send. The response is the account with its numbers. To finish, enter its webhook_callback_url and webhook_verify_token in your Meta app’s WhatsApp webhook settings; once Meta has verified them, webhook_verified_at becomes non-null (poll GET /v1/agent/whatsapp-accounts/{account_id}). app_secret and access_token are write-only and never returned. Errors: 422 when the credentials are wrong (the app secret, a token that belongs to another app, a missing WhatsApp permission or an expired token; the message carries Meta’s reason, never the token); 409 when the number is already connected to the platform or the WABA is connected in another workspace; 403 with reason: phone_number_limit_reached when your team holds as many numbers as it may; 404 when agent_id is not an agent of your default workspace; 502 when Meta cannot be reached, times out or fails (also while it checks your credentials, so nothing is known about them: retry later), or refuses a later step. Nothing is stored on any of them.
 
 ### func (*AgentsWhatsAppAccountsService) Delete
     

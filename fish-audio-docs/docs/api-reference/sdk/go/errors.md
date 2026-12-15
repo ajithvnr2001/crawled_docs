@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/go/errors/
 title: Errors - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T00:41:13.216585+00:00
+fetched_at: 2026-12-15T03:55:13.716907+00:00
 ---
 
 # Errors - Fish Audio
@@ -207,7 +207,7 @@ FieldError is one field that failed validation, in the API’s 422 body.
 
 ## type FishAudioError
 
-FishAudioError is the base interface for all Fish Audio SDK errors.
+FishAudioError marks the error types of the SDK: *APIError and the typed errors that wrap it, *APIConnectionError, *WebSocketError, *ASRRealtimeError, *BatchTimeoutError, and the errors of client.Agents’s own checks of a call. Match it with errors.As. Not every error a call returns is one: an ended context of the caller’s, some checks of a call’s arguments, and some failures while a response that has arrived is read come without it, so check err != nil to catch every failure.
     
     
     type FishAudioError interface {
@@ -326,7 +326,7 @@ Unwrap lets errors.As match the embedded *APIError.
 
 ## type WebSocketError
 
-WebSocketError is a WebSocket failure. On a TTS WebSocket stream it is the error of a stream that the server ended with an error. For a server “error” message, Message is the message’s text, or a text of the SDK’s own when it has none; for a “finish” message with the reason “error” it is always the SDK’s own text. A TTS stream can also fail with the error of the connection or of a send, which are not WebSocketErrors, so check for any non-nil error. On a realtime speech-to-text session it is a failure on the SDK’s side of the connection: the dial, a send, a ping or pong, a lost connection, a message that cannot be decoded, or a send after the session ended. Err is the underlying error, if any. An error the server reports, or a close by the server before session_done, is an ASRRealtimeError.
+WebSocketError is a WebSocket failure. On a TTS WebSocket stream it is the error of a stream that the server ended with an error. For a server “error” message, Message is the message’s text, or a text of the SDK’s own when it has none; for a “finish” message with the reason “error” it is always the SDK’s own text. A TTS stream can also fail with the error of the connection or of a send, which are not WebSocketErrors, so check for any non-nil error. On a realtime speech-to-text session it is a failure on the SDK’s side of the connection: the dial, a send, a ping or pong, a lost connection, a message that cannot be decoded, or a send after the session ended. Err is the underlying error, if any; for a dial that failed on its own, not by the end of the context, Err is an *APIConnectionError around the dial’s error. An error the server reports, or a close by the server before session_done, is an ASRRealtimeError.
     
     
     type WebSocketError struct {

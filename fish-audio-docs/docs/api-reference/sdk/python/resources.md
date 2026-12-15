@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/resources/
 title: Resources - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T23:16:22.349274+00:00
+fetched_at: 2026-12-15T03:55:09.372166+00:00
 ---
 
 # Resources - Fish Audio
@@ -243,6 +243,15 @@ Back to top
     * get
     * update
     * rollback
+  * fishaudio.resources.agents.disclosure_clips
+  * AgentsDisclosureClipsClient Objects
+    * list
+    * create
+    * delete
+  * AsyncAgentsDisclosureClipsClient Objects
+    * list
+    * create
+    * delete
   * fishaudio.resources.agents.knowledge
   * AgentsKnowledgeClient Objects
   * AsyncAgentsKnowledgeClient Objects
@@ -299,6 +308,26 @@ Back to top
     * stream_with_timestamps
     * convert_with_timestamps
     * stream_websocket
+  * fishaudio.resources.auth
+  * AuthTokensClient Objects
+    * create
+  * AsyncAuthTokensClient Objects
+    * create
+  * AuthClient Objects
+  * AsyncAuthClient Objects
+  * fishaudio.resources.duplex
+  * DuplexStream Objects
+    * reply_text
+    * cancel_reply
+    * pause_listening
+    * resume_listening
+  * AsyncDuplexStream Objects
+    * reply_text
+    * cancel_reply
+    * pause_listening
+    * resume_listening
+  * DuplexClient Objects
+  * AsyncDuplexClient Objects
   * fishaudio.resources.realtime
     * sync_text_source
     * async_text_source
@@ -342,8 +371,6 @@ Back to top
     * encode_message
     * decode_event
   * ASRRealtimeStream Objects
-    * headers
-    * close
     * send
     * finalize
     * agent_speaking
@@ -351,8 +378,6 @@ Back to top
     * configure
     * keepalive
   * AsyncASRRealtimeStream Objects
-    * headers
-    * aclose
     * send
     * finalize
     * agent_speaking
@@ -1158,7 +1183,7 @@ Fetch one phone number, including its current agent binding and provisioning sta
                request_options: Optional[RequestOptions] = None) -> PhoneNumber
     
 
-Change the label and/or repoint the number at another agent — the deployment-pipeline move (rebind from the staging agent to the production one). Send `agent_id: null` to unbind; unbound numbers ring busy. The agent must live in the number’s workspace. Rebinding is a routing-table update resolved on the next inbound call; nothing about the number itself is reprovisioned. Managed `twilio` numbers also accept `transfer_caller_id`, which picks the number a transfer target sees (cold and warm alike), and `retry_caller_id_sync` to re-apply it after a failed synchronization. Read `caller_id_sync_status` on the response. Imported `sip` numbers return 409 for either field because their carrier owns the setting. Every field here is a number setting, not agent config: changes apply from the next call without publishing, and publishing or rolling back the agent never changes them. Cold-transfer caller ID applies once `caller_id_sync_status` is `synced`. `whatsapp` numbers also accept `whatsapp_settings`, a partial object of the four switches: `calling_enabled`, `messaging_enabled`, `audio_reply_enabled` and `typing_indicator_enabled`. A key you send changes, a key you omit or send as `null` stays, and the field itself cannot be `null`. Changing `calling_enabled` is also applied at Meta: 409 while the WhatsApp account is not `active`, 502 or 503 when Meta refuses or cannot be reached. Other number types return 409 for `whatsapp_settings`, and an unknown key returns 422. When one request carries the switches and `label` or `agent_id`, everything is checked first and the switches are applied before the label and binding, so a failure at Meta leaves all of them unchanged. **Arguments** :
+Change the label and/or repoint the number at another agent — the deployment-pipeline move (rebind from the staging agent to the production one). Send `agent_id: null` to unbind; unbound numbers ring busy. The agent must live in the number’s workspace. Rebinding is a routing-table update resolved on the next inbound call; nothing about the number itself is reprovisioned. Managed `twilio` numbers also accept `transfer_caller_id`, which picks the number a transfer target sees (cold and warm alike), and `retry_caller_id_sync` to re-apply it after a failed synchronization. Read `caller_id_sync_status` on the response. Imported `sip` numbers return 409 for either field because their carrier owns the setting. Every field here is a number setting, not agent config: changes apply from the next call without publishing, and publishing or rolling back the agent never changes them. Cold-transfer caller ID applies once `caller_id_sync_status` is `synced`. `whatsapp` numbers also accept `whatsapp_settings`, a partial object of the four switches: `calling_enabled`, `messaging_enabled`, `audio_reply_enabled` and `typing_indicator_enabled`. A key you send changes, a key you omit or send as `null` stays, and the field itself cannot be `null`. Changing `calling_enabled` is also applied at Meta: 409 while the WhatsApp account is not `active`, 502 when Meta refuses or cannot be reached. Other number types return 409 for `whatsapp_settings`, and an unknown key returns 422. When one request carries the switches and `label` or `agent_id`, everything is checked first and the switches are applied before the label and binding, so a failure at Meta leaves all of them unchanged. **Arguments** :
 
   * `agent_id` \- Agent that answers this number’s inbound calls. Explicit null unbinds; omit the field to keep the current binding.
   * `transfer_caller_id` \- Managed `twilio` numbers only: the caller ID a transfer target sees, `agent_number` (this number) or `original_caller` (the caller’s own number). Applies to cold and warm transfers. It is a number setting, not agent config: no publish is needed and agent rollbacks leave it alone. Warm transfers follow it from the next call, cold transfers once `caller_id_sync_status` is `synced`. The deprecated boolean `cold_transfer_use_original_caller` is still accepted in its place.
@@ -1298,7 +1323,7 @@ Fetch one phone number, including its current agent binding and provisioning sta
             request_options: Optional[RequestOptions] = None) -> PhoneNumber
     
 
-Change the label and/or repoint the number at another agent — the deployment-pipeline move (rebind from the staging agent to the production one). Send `agent_id: null` to unbind; unbound numbers ring busy. The agent must live in the number’s workspace. Rebinding is a routing-table update resolved on the next inbound call; nothing about the number itself is reprovisioned. Managed `twilio` numbers also accept `transfer_caller_id`, which picks the number a transfer target sees (cold and warm alike), and `retry_caller_id_sync` to re-apply it after a failed synchronization. Read `caller_id_sync_status` on the response. Imported `sip` numbers return 409 for either field because their carrier owns the setting. Every field here is a number setting, not agent config: changes apply from the next call without publishing, and publishing or rolling back the agent never changes them. Cold-transfer caller ID applies once `caller_id_sync_status` is `synced`. `whatsapp` numbers also accept `whatsapp_settings`, a partial object of the four switches: `calling_enabled`, `messaging_enabled`, `audio_reply_enabled` and `typing_indicator_enabled`. A key you send changes, a key you omit or send as `null` stays, and the field itself cannot be `null`. Changing `calling_enabled` is also applied at Meta: 409 while the WhatsApp account is not `active`, 502 or 503 when Meta refuses or cannot be reached. Other number types return 409 for `whatsapp_settings`, and an unknown key returns 422. When one request carries the switches and `label` or `agent_id`, everything is checked first and the switches are applied before the label and binding, so a failure at Meta leaves all of them unchanged. **Arguments** :
+Change the label and/or repoint the number at another agent — the deployment-pipeline move (rebind from the staging agent to the production one). Send `agent_id: null` to unbind; unbound numbers ring busy. The agent must live in the number’s workspace. Rebinding is a routing-table update resolved on the next inbound call; nothing about the number itself is reprovisioned. Managed `twilio` numbers also accept `transfer_caller_id`, which picks the number a transfer target sees (cold and warm alike), and `retry_caller_id_sync` to re-apply it after a failed synchronization. Read `caller_id_sync_status` on the response. Imported `sip` numbers return 409 for either field because their carrier owns the setting. Every field here is a number setting, not agent config: changes apply from the next call without publishing, and publishing or rolling back the agent never changes them. Cold-transfer caller ID applies once `caller_id_sync_status` is `synced`. `whatsapp` numbers also accept `whatsapp_settings`, a partial object of the four switches: `calling_enabled`, `messaging_enabled`, `audio_reply_enabled` and `typing_indicator_enabled`. A key you send changes, a key you omit or send as `null` stays, and the field itself cannot be `null`. Changing `calling_enabled` is also applied at Meta: 409 while the WhatsApp account is not `active`, 502 when Meta refuses or cannot be reached. Other number types return 409 for `whatsapp_settings`, and an unknown key returns 422. When one request carries the switches and `label` or `agent_id`, everything is checked first and the switches are applied before the label and binding, so a failure at Meta leaves all of them unchanged. **Arguments** :
 
   * `agent_id` \- Agent that answers this number’s inbound calls. Explicit null unbinds; omit the field to keep the current binding.
   * `transfer_caller_id` \- Managed `twilio` numbers only: the caller ID a transfer target sees, `agent_number` (this number) or `original_caller` (the caller’s own number). Applies to cold and warm transfers. It is a number setting, not agent config: no publish is needed and agent rollbacks leave it alone. Warm transfers follow it from the next call, cold transfers once `caller_id_sync_status` is `synced`. The deprecated boolean `cold_transfer_use_original_caller` is still accepted in its place.
@@ -3611,7 +3636,7 @@ The WhatsApp accounts of your team across all its workspaces, newest first, each
             request_options: Optional[RequestOptions] = None) -> WhatsAppAccount
     
 
-Connect one WhatsApp Business number through your own Meta app. The number and its account are created in your default workspace, and any `agent_id` you bind must live there too. Fish checks that the access token belongs to your app and carries both WhatsApp permissions, reads the number from Meta, subscribes your app to the WABA’s webhooks and turns calling on. If Meta refuses to turn calling on (for example before Business Verification), the number is still connected with `calling_enabled: false` and the reason in its `status_detail`. A second number of the same WABA joins the existing account and replaces its stored credentials with the ones you send. The response is the account with its numbers. To finish, enter its `webhook_callback_url` and `webhook_verify_token` in your Meta app’s WhatsApp webhook settings; once Meta has verified them, `webhook_verified_at` becomes non-null (poll `GET /v1/agent/whatsapp-accounts/{account_id}`). `app_secret` and `access_token` are write-only and never returned. Errors: 422 when the credentials are wrong (the app secret, a token that belongs to another app, a missing WhatsApp permission or an expired token; the message carries Meta’s reason, never the token); 409 when the number is already connected to the platform or the WABA is connected in another workspace; 403 with `reason: phone_number_limit_reached` when your team holds as many numbers as it may; 404 when `agent_id` is not an agent of your default workspace; 502 when Meta cannot be reached, times out or fails (also while it checks your credentials, so nothing is known about them: retry later), or refuses a later step; 503 when this deployment cannot store credentials. Nothing is stored on any of them. **Arguments** :
+Connect one WhatsApp Business number through your own Meta app. The number and its account are created in your default workspace, and any `agent_id` you bind must live there too. Fish checks that the access token belongs to your app and carries both WhatsApp permissions, reads the number from Meta, subscribes your app to the WABA’s webhooks and turns calling on. If Meta refuses to turn calling on (for example before Business Verification), the number is still connected with `calling_enabled: false` and the reason in its `status_detail`. A second number of the same WABA joins the existing account and replaces its stored credentials with the ones you send. The response is the account with its numbers. To finish, enter its `webhook_callback_url` and `webhook_verify_token` in your Meta app’s WhatsApp webhook settings; once Meta has verified them, `webhook_verified_at` becomes non-null (poll `GET /v1/agent/whatsapp-accounts/{account_id}`). `app_secret` and `access_token` are write-only and never returned. Errors: 422 when the credentials are wrong (the app secret, a token that belongs to another app, a missing WhatsApp permission or an expired token; the message carries Meta’s reason, never the token); 409 when the number is already connected to the platform or the WABA is connected in another workspace; 403 with `reason: phone_number_limit_reached` when your team holds as many numbers as it may; 404 when `agent_id` is not an agent of your default workspace; 502 when Meta cannot be reached, times out or fails (also while it checks your credentials, so nothing is known about them: retry later), or refuses a later step. Nothing is stored on any of them. **Arguments** :
 
   * `app_id` \- Id of your Meta app (the one whose webhook you will configure).
   * `app_secret` \- Secret of your Meta app. Write-only: stored encrypted, used to verify Meta’s webhook signatures, never returned.
@@ -3692,7 +3717,7 @@ The WhatsApp accounts of your team across all its workspaces, newest first, each
             request_options: Optional[RequestOptions] = None) -> WhatsAppAccount
     
 
-Connect one WhatsApp Business number through your own Meta app. The number and its account are created in your default workspace, and any `agent_id` you bind must live there too. Fish checks that the access token belongs to your app and carries both WhatsApp permissions, reads the number from Meta, subscribes your app to the WABA’s webhooks and turns calling on. If Meta refuses to turn calling on (for example before Business Verification), the number is still connected with `calling_enabled: false` and the reason in its `status_detail`. A second number of the same WABA joins the existing account and replaces its stored credentials with the ones you send. The response is the account with its numbers. To finish, enter its `webhook_callback_url` and `webhook_verify_token` in your Meta app’s WhatsApp webhook settings; once Meta has verified them, `webhook_verified_at` becomes non-null (poll `GET /v1/agent/whatsapp-accounts/{account_id}`). `app_secret` and `access_token` are write-only and never returned. Errors: 422 when the credentials are wrong (the app secret, a token that belongs to another app, a missing WhatsApp permission or an expired token; the message carries Meta’s reason, never the token); 409 when the number is already connected to the platform or the WABA is connected in another workspace; 403 with `reason: phone_number_limit_reached` when your team holds as many numbers as it may; 404 when `agent_id` is not an agent of your default workspace; 502 when Meta cannot be reached, times out or fails (also while it checks your credentials, so nothing is known about them: retry later), or refuses a later step; 503 when this deployment cannot store credentials. Nothing is stored on any of them. **Arguments** :
+Connect one WhatsApp Business number through your own Meta app. The number and its account are created in your default workspace, and any `agent_id` you bind must live there too. Fish checks that the access token belongs to your app and carries both WhatsApp permissions, reads the number from Meta, subscribes your app to the WABA’s webhooks and turns calling on. If Meta refuses to turn calling on (for example before Business Verification), the number is still connected with `calling_enabled: false` and the reason in its `status_detail`. A second number of the same WABA joins the existing account and replaces its stored credentials with the ones you send. The response is the account with its numbers. To finish, enter its `webhook_callback_url` and `webhook_verify_token` in your Meta app’s WhatsApp webhook settings; once Meta has verified them, `webhook_verified_at` becomes non-null (poll `GET /v1/agent/whatsapp-accounts/{account_id}`). `app_secret` and `access_token` are write-only and never returned. Errors: 422 when the credentials are wrong (the app secret, a token that belongs to another app, a missing WhatsApp permission or an expired token; the message carries Meta’s reason, never the token); 409 when the number is already connected to the platform or the WABA is connected in another workspace; 403 with `reason: phone_number_limit_reached` when your team holds as many numbers as it may; 404 when `agent_id` is not an agent of your default workspace; 502 when Meta cannot be reached, times out or fails (also while it checks your credentials, so nothing is known about them: retry later), or refuses a later step. Nothing is stored on any of them. **Arguments** :
 
   * `app_id` \- Id of your Meta app (the one whose webhook you will configure).
   * `app_secret` \- Secret of your Meta app. Write-only: stored encrypted, used to verify Meta’s webhook signatures, never returned.
@@ -4052,6 +4077,114 @@ Make a published version the live one: the version new sessions run. The target 
 
 
 
+# fishaudio.resources.agents.disclosure_clips
+
+`client.agents.disclosure_clips`.
+
+## AgentsDisclosureClipsClient Objects
+    
+    
+    class AgentsDisclosureClipsClient()
+    
+
+Synchronous operations of `client.agents.disclosure_clips`.
+
+#### list
+    
+    
+    def list(
+        *,
+        request_options: Optional[RequestOptions] = None
+    ) -> Page[AgentDisclosureClip]
+    
+
+List your team’s uploaded disclosure clips, newest first. Select one with `prompt.disclosure.audio_asset_id` (mode `audio`) on an agent’s config. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### create
+    
+    
+    def create(*,
+               file: FileInput,
+               request_options: Optional[RequestOptions] = None
+               ) -> AgentDisclosureClip
+    
+
+Upload a recording of your disclosure as an mp3/wav/ogg/m4a clip, up to 10 MB and 90 seconds. Send `multipart/form-data` with the file in `file`. The returned id is what `prompt.disclosure.audio_asset_id` names. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### delete
+    
+    
+    def delete(asset_id: str,
+               *,
+               request_options: Optional[RequestOptions] = None) -> None
+    
+
+Deletes the clip. An agent still naming it in `prompt.disclosure.audio_asset_id` says no disclosure from its next session on, rather than failing the call. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+## AsyncAgentsDisclosureClipsClient Objects
+    
+    
+    class AsyncAgentsDisclosureClipsClient()
+    
+
+Asynchronous operations of `client.agents.disclosure_clips`.
+
+#### list
+    
+    
+    def list(
+        *,
+        request_options: Optional[RequestOptions] = None
+    ) -> AsyncPager[AgentDisclosureClip]
+    
+
+List your team’s uploaded disclosure clips, newest first. Select one with `prompt.disclosure.audio_asset_id` (mode `audio`) on an agent’s config. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### create
+    
+    
+    async def create(*,
+                     file: FileInput,
+                     request_options: Optional[RequestOptions] = None
+                     ) -> AgentDisclosureClip
+    
+
+Upload a recording of your disclosure as an mp3/wav/ogg/m4a clip, up to 10 MB and 90 seconds. Send `multipart/form-data` with the file in `file`. The returned id is what `prompt.disclosure.audio_asset_id` names. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### delete
+    
+    
+    async def delete(asset_id: str,
+                     *,
+                     request_options: Optional[RequestOptions] = None) -> None
+    
+
+Deletes the clip. An agent still naming it in `prompt.disclosure.audio_asset_id` says no disclosure from its next session on, rather than failing the call. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
 # fishaudio.resources.agents.knowledge
 
 `client.agents.knowledge`.
@@ -4269,7 +4402,7 @@ Update agent-level fields (name, description, status, public access and session-
                request_options: Optional[RequestOptions] = None) -> None
     
 
-Delete an agent together with its configuration and version history. Existing session records are retained. **Arguments** :
+Delete an agent together with its configuration and version history. Its private knowledge sources (scope `agent`) are deleted (archived) with it and no longer appear in the knowledge source list. Existing session records are retained. **Arguments** :
 
   * `request_options` \- Request-level overrides
 
@@ -4474,7 +4607,7 @@ Update agent-level fields (name, description, status, public access and session-
                      request_options: Optional[RequestOptions] = None) -> None
     
 
-Delete an agent together with its configuration and version history. Existing session records are retained. **Arguments** :
+Delete an agent together with its configuration and version history. Its private knowledge sources (scope `agent`) are deleted (archived) with it and no longer appear in the knowledge source list. Existing session records are retained. **Arguments** :
 
   * `request_options` \- Request-level overrides
 
@@ -4669,6 +4802,7 @@ Read the agent’s current draft configuration — the state the next publish wi
     
     def update(agent_id: str,
                *,
+               mode: Optional[Union[Literal["pipeline", "realtime"], str]] = OMIT,
                prompt: Optional[AgentPromptPatchParam] = OMIT,
                voice: Optional[AgentVoicePatchParam] = OMIT,
                asr: Optional[AgentAsrPatchParam] = OMIT,
@@ -4706,6 +4840,7 @@ Patch the draft configuration section by section; omitted sections keep their va
 
 Compare against this response, or against `config_hash`, rather than the request body. Publishing never rewrites these values. **Arguments** :
 
+  * `mode` \- What runs the agent’s voice calls. pipeline, the default, chains the agent’s speech recognition (asr), language model (llm) and speech model (voice.engine). realtime (preview) puts Fish Audio’s realtime voice model, realtime-1-mini, on the call. One model listens, takes turns, writes the replies and speaks them in the agent’s voice (voice.voice_id), with the agent’s prompt and tools. Under realtime the agent keeps its llm, asr, voice.engine, voice.tts_model and turn-taking settings. They do not act on a realtime call and run the agent’s text conversations, its tests and the calls the realtime model does not take. It runs sessions in every language. A call it cannot take runs as pipeline with the agent’s text-to-speech model. Knowledge base documents are not used on realtime calls.
   * `variables` \- Default values for the {{placeholders}} in the configured text, used when the session supplies none (the map replaces as a whole), and on_missing for a placeholder with neither: keep leaves it as written (default), empty renders it as empty text, reject refuses the session.
   * `request_options` \- Request-level overrides
 
@@ -4739,6 +4874,7 @@ Read the agent’s current draft configuration — the state the next publish wi
     async def update(
             agent_id: str,
             *,
+            mode: Optional[Union[Literal["pipeline", "realtime"], str]] = OMIT,
             prompt: Optional[AgentPromptPatchParam] = OMIT,
             voice: Optional[AgentVoicePatchParam] = OMIT,
             asr: Optional[AgentAsrPatchParam] = OMIT,
@@ -4776,6 +4912,7 @@ Patch the draft configuration section by section; omitted sections keep their va
 
 Compare against this response, or against `config_hash`, rather than the request body. Publishing never rewrites these values. **Arguments** :
 
+  * `mode` \- What runs the agent’s voice calls. pipeline, the default, chains the agent’s speech recognition (asr), language model (llm) and speech model (voice.engine). realtime (preview) puts Fish Audio’s realtime voice model, realtime-1-mini, on the call. One model listens, takes turns, writes the replies and speaks them in the agent’s voice (voice.voice_id), with the agent’s prompt and tools. Under realtime the agent keeps its llm, asr, voice.engine, voice.tts_model and turn-taking settings. They do not act on a realtime call and run the agent’s text conversations, its tests and the calls the realtime model does not take. It runs sessions in every language. A call it cannot take runs as pipeline with the agent’s text-to-speech model. Knowledge base documents are not used on realtime calls.
   * `variables` \- Default values for the {{placeholders}} in the configured text, used when the session supplies none (the map replaces as a whole), and on_missing for a placeholder with neither: keep leaves it as written (default), empty renders it as empty text, reject refuses the session.
   * `request_options` \- Request-level overrides
 
@@ -5430,6 +5567,238 @@ Stream text and receive audio in real-time via WebSocket (async). Perfect for co
         ):
             await f.write(audio_chunk)
     
+
+# fishaudio.resources.auth
+
+`client.auth`: tokens for clients that must not hold an API key.
+
+## AuthTokensClient Objects
+    
+    
+    class AuthTokensClient()
+    
+
+Synchronous operations of `client.auth.tokens`.
+
+#### create
+    
+    
+    def create(
+            *,
+            scopes: Sequence[str],
+            ttl_seconds: int = OMIT,
+            max_session_duration_seconds: int = OMIT,
+            allowed_origins: Optional[Sequence[str]] = OMIT,
+            end_user_id: Optional[str] = OMIT,
+            request_options: Optional[RequestOptionsLike] = None
+    ) -> EphemeralToken
+    
+
+Mint a one-time `ek-fish-` token for a browser, mobile or desktop client, so it connects to Fish Audio without your API key. Call it on your server, with a Scoped API key that has `tokens:mint` and every scope in `scopes`; a Classic key gets `PermissionError` (403, `classic_key_cannot_mint`). Each token works for one request or one WebSocket connection. The SDK never sends it again. **Arguments** :
+
+  * `scopes` \- What the token may do: `tts:write`, `stt:write`, `voice_design:write`, `realtime:write` or `agents:session`
+  * `ttl_seconds` \- Seconds the token can wait to be used, 30 to 900. The API’s default is 900
+  * `max_session_duration_seconds` \- Seconds a WebSocket session on the token can last, 60 to 14400. The API’s default is 3600
+  * `allowed_origins` \- Browser origins the token works from, such as `https://app.example.com`. Leave it out for a client that sends no `Origin` header, such as a mobile app
+  * `end_user_id` \- Your identifier for the end user, for audit
+  * `request_options` \- Request-level overrides
+
+**Returns** : The token, with `headers` of the response **Example** :
+    
+    
+    client = FishAudio(api_key="...")  # a Scoped key with tokens:mint
+    minted = client.auth.tokens.create(
+        scopes=["stt:write"],
+        ttl_seconds=120,
+        allowed_origins=["https://app.example.com"],
+    )
+    # Hand minted.token to the browser.
+    
+
+## AsyncAuthTokensClient Objects
+    
+    
+    class AsyncAuthTokensClient()
+    
+
+Asynchronous operations of `client.auth.tokens`.
+
+#### create
+    
+    
+    async def create(
+            *,
+            scopes: Sequence[str],
+            ttl_seconds: int = OMIT,
+            max_session_duration_seconds: int = OMIT,
+            allowed_origins: Optional[Sequence[str]] = OMIT,
+            end_user_id: Optional[str] = OMIT,
+            request_options: Optional[RequestOptionsLike] = None
+    ) -> EphemeralToken
+    
+
+Mint a one-time `ek-fish-` token for a browser, mobile or desktop client, so it connects to Fish Audio without your API key (async). Call it on your server, with a Scoped API key that has `tokens:mint` and every scope in `scopes`; a Classic key gets `PermissionError` (403, `classic_key_cannot_mint`). Each token works for one request or one WebSocket connection. The SDK never sends it again. **Arguments** :
+
+  * `scopes` \- What the token may do: `tts:write`, `stt:write`, `voice_design:write`, `realtime:write` or `agents:session`
+  * `ttl_seconds` \- Seconds the token can wait to be used, 30 to 900. The API’s default is 900
+  * `max_session_duration_seconds` \- Seconds a WebSocket session on the token can last, 60 to 14400. The API’s default is 3600
+  * `allowed_origins` \- Browser origins the token works from, such as `https://app.example.com`. Leave it out for a client that sends no `Origin` header, such as a mobile app
+  * `end_user_id` \- Your identifier for the end user, for audit
+  * `request_options` \- Request-level overrides
+
+**Returns** : The token, with `headers` of the response **Example** :
+    
+    
+    client = AsyncFishAudio(api_key="...")  # a Scoped key with tokens:mint
+    minted = await client.auth.tokens.create(
+        scopes=["stt:write"],
+        ttl_seconds=120,
+        allowed_origins=["https://app.example.com"],
+    )
+    # Hand minted.token to the browser.
+    
+
+## AuthClient Objects
+    
+    
+    class AuthClient()
+    
+
+Synchronous operations of `client.auth`.
+
+## AsyncAuthClient Objects
+    
+    
+    class AsyncAuthClient()
+    
+
+Asynchronous operations of `client.auth`.
+
+# fishaudio.resources.duplex
+
+Duplex API Converse sessions over WebSocket (`/v1/duplex/converse`). The protocol is described at <https://docs.fish.audio/features/duplex-api>; the rules every SDK follows are in <https://github.com/fishaudio/fish-audio-python/blob/main/docs/dev/realtime/duplex-converse.md>. The connection, the bounded close and the stream classes are the realtime speech-to-text client’s.
+
+## DuplexStream Objects
+    
+    
+    class DuplexStream(_SyncSessionStream[DuplexEvent])
+    
+
+A Duplex API Converse session (sync). Iterate it for the server’s events; the first is `session.started`. The connection opens on the first iteration. The SDK reads your audio source on a background thread from `session.started` on, and fills gaps in it with silence unless you turned that off. When the source ends, the session closes normally and the loop ends after the server’s last events. `close()` ends the session at once, from any thread, and so does leaving a `with` block; a bare `break` does not, so use `with`. Read the events from one thread at a time, and do not wait on slow work (an LLM call, a tool) in the loop: server audio never stops, and a late read delays `reply.interrupted`. Run that work on another thread. The senders can be called from any thread once `session.started` has arrived; before it and after the end they raise `DuplexError`. The SDK cannot interrupt an audio source that is blocked waiting for audio: make it end, or yield regularly, so the thread can exit.
+
+#### reply_text
+    
+    
+    def reply_text(reply_id: str,
+                   text: str,
+                   *,
+                   for_: Optional[str] = None,
+                   flush: bool = False,
+                   last: bool = False) -> None
+    
+
+Send reply text for the agent to speak. **Arguments** :
+
+  * `reply_id` \- Your ID for the reply, 1 to 64 characters. A new one preempts the reply being spoken
+  * `text` \- The next piece of the reply; may be "" with `flush` or `last`
+  * `for_` \- The `eager_id` or `turn_id` this reply answers. Sent on the reply’s first frame only, so passing the same value every time is safe; a different value on a later frame raises
+  * `flush` \- Speak the text so far without ending the reply
+  * `last` \- This is the end of the reply
+
+**Raises** :
+
+  * `DuplexError` \- If the text is over the session’s `max_text_bytes` or `for_` differs from the reply’s first frame (nothing is sent; the session goes on), or the session is not open
+
+
+
+#### cancel_reply
+    
+    
+    def cancel_reply(reply_id: str) -> None
+    
+
+Cancel a reply that is being spoken or held.
+
+#### pause_listening
+    
+    
+    def pause_listening() -> None
+    
+
+Stop listening to the caller (hold, keypad entry). The silence fill stops; audio your source yields is still sent, so gate the source if it must not transmit. The server’s idle limit is 300 s while paused.
+
+#### resume_listening
+    
+    
+    def resume_listening() -> None
+    
+
+Listen to the caller again.
+
+## AsyncDuplexStream Objects
+    
+    
+    class AsyncDuplexStream(_AsyncSessionStream[DuplexEvent])
+    
+
+A Duplex API Converse session (async). Iterate it with `async for`; the first event is `session.started`. The connection opens on the first iteration. The SDK reads your audio source in a task from `session.started` on, and fills gaps in it with silence unless you turned that off. When the source ends, the session closes normally and the loop ends after the server’s last events. `aclose()` ends the session at once, and so does leaving an `async with` block (a bare `break` does not, so use `async with`), and cancelling the task that reads: the `CancelledError` is raised there. Read from one task at a time. Up to 256 events wait for a slow reader; beyond that the SDK stops reading from the server. Server audio never stops, so do not await slow work (an LLM call, a tool) in the loop: start it with `asyncio.create_task` and keep reading.
+
+#### reply_text
+    
+    
+    async def reply_text(reply_id: str,
+                         text: str,
+                         *,
+                         for_: Optional[str] = None,
+                         flush: bool = False,
+                         last: bool = False) -> None
+    
+
+Send reply text for the agent to speak. See `DuplexStream.reply_text`. **Raises** :
+
+  * `DuplexError` \- If the text is over the session’s `max_text_bytes` or `for_` differs from the reply’s first frame (nothing is sent; the session goes on), or the session is not open
+
+
+
+#### cancel_reply
+    
+    
+    async def cancel_reply(reply_id: str) -> None
+    
+
+Cancel a reply that is being spoken or held.
+
+#### pause_listening
+    
+    
+    async def pause_listening() -> None
+    
+
+Stop listening to the caller (hold, keypad entry). The silence fill stops; audio your source yields is still sent, so gate the source if it must not transmit. The server’s idle limit is 300 s while paused.
+
+#### resume_listening
+    
+    
+    async def resume_listening() -> None
+    
+
+Listen to the caller again.
+
+## DuplexClient Objects
+    
+    
+    class DuplexClient()
+    
+
+Duplex API Converse (sync).
+
+## AsyncDuplexClient Objects
+    
+    
+    class AsyncDuplexClient()
+    
+
+Duplex API Converse (async).
 
 # fishaudio.resources.realtime
 
@@ -6102,27 +6471,10 @@ Parse a server message. Returns None for message types this SDK does not know.
 ## ASRRealtimeStream Objects
     
     
-    class ASRRealtimeStream()
+    class ASRRealtimeStream(_SyncSessionStream[ASRRealtimeEvent])
     
 
 A realtime speech-to-text session (sync). Iterate it for the server’s events. The connection opens on the first iteration and closes when the session ends, when an error is raised, or when you leave the loop early. Use it as a context manager (or call `close()`) if you keep a reference to it after leaving the loop. The audio stream is read on a background thread. When the session ends before the audio does, that thread stops as soon as the audio stream yields its next chunk, and closes the stream if it is a generator. The SDK cannot interrupt an audio stream that is blocked waiting for audio (for example a microphone read with no timeout): make your audio source end, or yield regularly, so the thread can exit. Closing does not wait for a server that has stopped reading: a write that is still pending after half a second is interrupted by cutting the connection, without a close frame. Read the events from one thread at a time. `close()` can be called from any thread, for example a timer that enforces a deadline: a loop running in another thread then ends without an error, within a quarter second (or once a handshake or write in progress finishes), and the events that arrived after the call are not delivered. Once `close()` has been called, the loop ends without an error, whatever ends the session. The control methods send a message at the current position in the audio stream; they can be called from any thread once `session_started` has been received.
-
-#### headers
-    
-    
-    @property
-    def headers() -> httpx.Headers
-    
-
-Headers of the handshake response, for example `x-fish-trace-id`. Empty until the connection opens on the first iteration; still readable after the session has ended or failed.
-
-#### close
-    
-    
-    def close() -> None
-    
-
-Close the connection. Safe to call more than once, and from any thread. Called while another thread is waiting for an event, it returns at once; that loop ends without an error at its next check (within a quarter second, or once a handshake or write in progress finishes) and closes the connection itself.
 
 #### send
     
@@ -6184,27 +6536,10 @@ Keep an idle session open. Rarely needed: WebSocket pings count as activity.
 ## AsyncASRRealtimeStream Objects
     
     
-    class AsyncASRRealtimeStream()
+    class AsyncASRRealtimeStream(_AsyncSessionStream[ASRRealtimeEvent])
     
 
 A realtime speech-to-text session (async). Iterate it with `async for` for the server’s events. The connection opens on the first iteration and closes when the session ends, when an error is raised, or when you leave the loop early. Use it as an async context manager (or call `aclose()`) if you keep a reference to it after leaving the loop. Closing cancels the task that reads the audio stream and closes the stream if it is an async generator. Up to 256 events are buffered for a consumer that reads slowly; beyond that the session stops reading from the server until the consumer catches up. Read the events from one task at a time: a read started while another is waiting raises `RuntimeError`. A read that was cancelled (for example by `asyncio.wait_for`) loses nothing; just read again. The control methods send a message at the current position in the audio stream; they can be awaited once `session_started` has been received. Keep reading: when you stop, the SDK buffers a few hundred events and then stops reading from the connection, which also stops it answering keepalive pings. A consumer that stays stalled past the keepalive timeout (20 s by default, see `ws_options`) while events keep arriving loses the connection.
-
-#### headers
-    
-    
-    @property
-    def headers() -> httpx.Headers
-    
-
-Headers of the handshake response, for example `x-fish-trace-id`. Empty until the connection opens on the first iteration; still readable after the session has ended or failed.
-
-#### aclose
-    
-    
-    async def aclose() -> None
-    
-
-Close the connection. Safe to call more than once.
 
 #### send
     

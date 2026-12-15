@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/client/
 title: Client - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T00:41:21.027387+00:00
+fetched_at: 2026-12-15T03:55:13.507067+00:00
 ---
 
 # Client - Fish Audio
@@ -18,8 +18,10 @@ Back to top
     * __init__
     * tts
     * asr
+    * duplex
     * voices
     * account
+    * auth
     * agents
     * request
     * close
@@ -27,8 +29,10 @@ Back to top
     * __init__
     * tts
     * asr
+    * duplex
     * voices
     * account
+    * auth
     * agents
     * request
     * close
@@ -107,6 +111,15 @@ Access TTS (text-to-speech) operations.
 
 Access ASR (speech-to-text) operations.
 
+#### duplex
+    
+    
+    @property
+    def duplex() -> DuplexClient
+    
+
+Access Duplex API Converse sessions.
+
 #### voices
     
     
@@ -124,6 +137,15 @@ Access voice management operations.
     
 
 Access account/billing operations.
+
+#### auth
+    
+    
+    @property
+    def auth() -> AuthClient
+    
+
+Access token operations: one-time tokens for browser and app clients.
 
 #### agents
     
@@ -239,6 +261,15 @@ Access TTS (text-to-speech) operations.
 
 Access ASR (speech-to-text) operations.
 
+#### duplex
+    
+    
+    @property
+    def duplex() -> AsyncDuplexClient
+    
+
+Access Duplex API Converse sessions.
+
 #### voices
     
     
@@ -256,6 +287,15 @@ Access voice management operations.
     
 
 Access account/billing operations.
+
+#### auth
+    
+    
+    @property
+    def auth() -> AsyncAuthClient
+    
+
+Access token operations: one-time tokens for browser and app clients.
 
 #### agents
     

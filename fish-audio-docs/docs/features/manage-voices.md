@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/manage-voices/
 title: Manage Voices - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T16:29:27.234863+00:00
+fetched_at: 2026-12-15T03:55:13.450568+00:00
 ---
 
 # Manage Voices - Fish Audio
@@ -151,7 +151,7 @@ API (curl)
 
 ### Filtering and pagination
 
-Narrow the list with `title`, `tags`, or `language`, and page with `page_size` and `page_number`. Omit `self_only` (API: `self`) to search the public [Voice Library](https://docs.fish.audio/overview/platform) instead of just your own models.
+Narrow the list with `title`, `tags`, or `language`, and page with `page_size` and `page_number`. Omit `self_only` (API: `self`) to search the public [Voice Library](https://docs.fish.audio/overview/platform) instead of just your own models. In the public Voice Library, `total` stops at `1000` and then means at least 1,000 voices; `total_is_exact` tells you whether it is the real count. You can page through the first 1,000 results only, and later pages come back empty. To reach other voices, narrow the search, for example with `title`.
 
 Python
 

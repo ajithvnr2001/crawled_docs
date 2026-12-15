@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/resources/agent-quickstart/
 title: Coding Assistant Quickstart - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T00:41:17.092336+00:00
+fetched_at: 2026-12-15T03:55:12.656187+00:00
 ---
 
 # Coding Assistant Quickstart - Fish Audio
@@ -29,7 +29,7 @@ Build with Fish Audio using your AI coding assistant: install the skill and star
 
 Copy pageCopy page
 
-Install the Fish Audio **agent skill** and your coding agent (Claude Code, Cursor, Codex, and others) writes correct, current Fish Audio code: right method names, units, and error types, instead of guessing. Here’s the fastest path.
+To run commands directly from a terminal, start with the [Fish Audio CLI](https://docs.fish.audio/cli/quickstart) and its [offline command and API catalog](https://docs.fish.audio/cli/reference). Install the Fish Audio **agent skill** and your coding agent (Claude Code, Cursor, Codex, and others) writes correct, current Fish Audio code: right method names, units, and error types, instead of guessing. Here’s the fastest path.
 
 1
 

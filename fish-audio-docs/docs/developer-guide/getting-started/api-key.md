@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/api-key/
 title: Get Your API Key - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T16:09:55.911252+00:00
+fetched_at: 2026-12-15T03:55:13.409016+00:00
 ---
 
 # Get Your API Key - Fish Audio
@@ -116,6 +116,8 @@ Call [`GET /apikey/self`](https://docs.fish.audio/api-reference/endpoint/apikey/
     curl https://api.fish.audio/apikey/self \
       -H "Authorization: Bearer $FISH_API_KEY"
     
+
+Use this call, not a voice read, to test a key. Reading public voices (`GET /model` and `GET /model/{id}`) needs no API key, and an invalid key there is treated as no key, so the call still returns `200`. Your private voices and `GET /model?self=true` still need a valid key.
 
 ## 4\. Make your first request
 

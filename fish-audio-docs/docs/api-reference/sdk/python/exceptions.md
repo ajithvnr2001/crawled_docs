@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/exceptions/
 title: Exceptions - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T00:41:20.116284+00:00
+fetched_at: 2026-12-15T03:55:13.299775+00:00
 ---
 
 # Exceptions - Fish Audio
@@ -32,6 +32,7 @@ Back to top
   * WebSocketError Objects
   * WebSocketConnectionError Objects
   * ASRRealtimeError Objects
+  * DuplexError Objects
   * ValidationError Objects
   * DependencyError Objects
 
@@ -229,6 +230,22 @@ Raised when a realtime speech-to-text session ends with an error. **Attributes**
   * `code` \- HTTP-style status from the server’s error event. None if not sent
   * `request_id` \- Identifier of the request; quote it when reporting a problem
   * `close_code` \- WebSocket close code (e.g., 4400, 4408, 1012). None if the error was raised before the connection closed
+
+
+
+## DuplexError Objects
+    
+    
+    class DuplexError(WebSocketError)
+    
+
+Raised when a Duplex session ends with an error, or a sender cannot send. **Attributes** :
+
+  * `message` \- A short English description, for humans
+  * `code` \- The server’s error code (e.g., “invalid_session_start”). None if the server sent no error event
+  * `recoverable` \- The error event’s `recoverable`. None without one
+  * `close_code` \- WebSocket close code (e.g., 4400, 4408). None if the session ended before a close arrived
+  * `session_id` \- From `session.started`. None before it
 
 
 
