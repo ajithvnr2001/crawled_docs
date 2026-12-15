@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/react-native/components/GenerativeUIActivity/
 title: GenerativeUIActivity
 method: scrapling+scrapegraph
-fetched_at: 2026-12-11T19:17:41.275965+00:00
+fetched_at: 2026-12-15T22:54:22.865560+00:00
 ---
 
 # GenerativeUIActivity

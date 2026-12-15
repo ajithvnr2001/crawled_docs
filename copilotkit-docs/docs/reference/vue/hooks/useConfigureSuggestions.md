@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/vue/hooks/useConfigureSuggestions/
 title: useConfigureSuggestions
 method: scrapling+scrapegraph
-fetched_at: 2026-12-11T19:17:36.247251+00:00
+fetched_at: 2026-12-15T22:54:18.295394+00:00
 ---
 
 # useConfigureSuggestions

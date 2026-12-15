@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/v1/components/CopilotTextarea/
 title: CopilotTextarea
 method: scrapling+scrapegraph
-fetched_at: 2026-12-11T19:17:39.200344+00:00
+fetched_at: 2026-12-15T22:54:20.958176+00:00
 ---
 
 # CopilotTextarea

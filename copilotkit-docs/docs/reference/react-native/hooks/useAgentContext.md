@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/react-native/hooks/useAgentContext/
 title: useAgentContext
 method: scrapling+scrapegraph
-fetched_at: 2026-12-11T19:17:40.994302+00:00
+fetched_at: 2026-12-15T22:54:21.949716+00:00
 ---
 
 # useAgentContext

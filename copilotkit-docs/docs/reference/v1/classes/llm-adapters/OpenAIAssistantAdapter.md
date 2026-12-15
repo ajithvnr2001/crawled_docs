@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/v1/classes/llm-adapters/OpenAIAssistantAdapter/
 title: OpenAIAssistantAdapter
 method: scrapling+scrapegraph
-fetched_at: 2026-12-11T19:17:39.157519+00:00
+fetched_at: 2026-12-15T22:54:20.990060+00:00
 ---
 
 # OpenAIAssistantAdapter

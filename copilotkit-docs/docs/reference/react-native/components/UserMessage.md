@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/react-native/components/UserMessage/
 title: UserMessage
 method: scrapling+scrapegraph
-fetched_at: 2026-12-11T19:17:41.196813+00:00
+fetched_at: 2026-12-15T22:54:22.116320+00:00
 ---
 
 # UserMessage
