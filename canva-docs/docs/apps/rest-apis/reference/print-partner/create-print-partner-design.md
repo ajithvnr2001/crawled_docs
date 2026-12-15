@@ -2,7 +2,7 @@
 url: https://www.canva.dev/docs/apps/rest-apis/reference/print-partner/create-print-partner-design/
 title: Create print partner design - Canva REST API reference - Canva Developers SDK Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-11-24T20:24:05.625563+00:00
+fetched_at: 2026-12-15T07:07:47.719497+00:00
 ---
 
 # Create print partner design - Canva REST API reference - Canva Developers SDK Documentation
@@ -243,6 +243,8 @@ Optional
 
 Minimum number of pages the design must have in the editor. The user cannot reduce the page count below this value. If both min_pages and max_pages are provided, min_pages must be less than or equal to max_pages.
 
+If min_pages is less than the minimum number of pages required for the product, the design is created with the product's minimum number of pages.
+
 **Minimum:** `1`
 
 **Maximum:** `500`
@@ -251,7 +253,7 @@ Minimum number of pages the design must have in the editor. The user cannot redu
 
 Optional
 
-Maximum number of pages the design can have in the editor. The user cannot add pages beyond this value. If both min_pages and max_pages are provided, min_pages must be less than or equal to max_pages.
+Maximum number of pages the design can have in the editor. The user cannot add pages beyond this value. If both min_pages and max_pages are provided, min_pages must be less than or equal to max_pages. max_pages must also be greater than or equal to the minimum number of pages required for the product.
 
 **Minimum:** `1`
 
