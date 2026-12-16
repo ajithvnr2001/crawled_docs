@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/whats-new/
 title: What's New in Comfy - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:20:01.029606+00:00
+fetched_at: 2026-12-16T17:51:41.405342+00:00
 ---
 
 # What's New in Comfy - ComfyUI

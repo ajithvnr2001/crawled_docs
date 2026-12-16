@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/wan/wan2-7-i2v/code/
 title: Use Wan 2.7 I2V with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T02:52:04.564993+00:00
+fetched_at: 2026-12-16T17:51:45.937972+00:00
 ---
 
 # Use Wan 2.7 I2V with Comfy Router - ComfyUI

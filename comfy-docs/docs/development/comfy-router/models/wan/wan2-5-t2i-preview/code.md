@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/wan/wan2-5-t2i-preview/code/
 title: Use Wan 2.5 T2I Preview with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T02:52:04.055122+00:00
+fetched_at: 2026-12-16T17:51:46.781275+00:00
 ---
 
 # Use Wan 2.5 T2I Preview with Comfy Router - ComfyUI

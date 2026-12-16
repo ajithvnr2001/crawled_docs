@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/stability/upscale-creative/code/
 title: Use Upscale Creative with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T02:52:10.950043+00:00
+fetched_at: 2026-12-16T17:51:54.865923+00:00
 ---
 
 # Use Upscale Creative with Comfy Router - ComfyUI

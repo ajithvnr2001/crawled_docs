@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/wan/happyhorse-1-1-t2v/code/
 title: Use HappyHorse 1.1 T2V with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T02:52:05.813296+00:00
+fetched_at: 2026-12-16T17:51:47.977351+00:00
 ---
 
 # Use HappyHorse 1.1 T2V with Comfy Router - ComfyUI

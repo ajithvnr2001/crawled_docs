@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/wan/happywan-prime/code/
 title: Use Happywan Prime with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T02:52:05.434956+00:00
+fetched_at: 2026-12-16T17:51:48.413187+00:00
 ---
 
 # Use Happywan Prime with Comfy Router - ComfyUI

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/veed/fabric-1-0/code/
 title: Use Fabric 1.0 with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T02:52:08.237144+00:00
+fetched_at: 2026-12-16T17:51:51.287790+00:00
 ---
 
 # Use Fabric 1.0 with Comfy Router - ComfyUI

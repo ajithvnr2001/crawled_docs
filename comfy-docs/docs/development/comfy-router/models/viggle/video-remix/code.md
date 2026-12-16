@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/viggle/video-remix/code/
 title: Use Video Remix with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T02:52:06.156267+00:00
+fetched_at: 2026-12-16T17:51:48.767683+00:00
 ---
 
 # Use Video Remix with Comfy Router - ComfyUI

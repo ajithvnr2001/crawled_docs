@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/stability/sd3-5-large-turbo/code/
 title: Use Sd3.5 Large Turbo with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T02:52:11.356484+00:00
+fetched_at: 2026-12-16T17:51:56.592792+00:00
 ---
 
 # Use Sd3.5 Large Turbo with Comfy Router - ComfyUI

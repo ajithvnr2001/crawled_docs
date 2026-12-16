@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/wan/wan2-6-r2v/code/
 title: Use Wan 2.6 R2V with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T02:52:04.687277+00:00
+fetched_at: 2026-12-16T17:51:45.566571+00:00
 ---
 
 # Use Wan 2.6 R2V with Comfy Router - ComfyUI

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/typesafe/jev-1-13-0/code/
 title: Use Jev 1.13.0 with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T02:52:08.331444+00:00
+fetched_at: 2026-12-16T17:51:51.986481+00:00
 ---
 
 # Use Jev 1.13.0 with Comfy Router - ComfyUI
@@ -365,4 +365,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/development/comfy-router/models/typesafe/jev-1-13-0/code.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/development/comfy-router/models/typesafe/jev-1-13-0/code)
 
-[V3.1 20260211 Text To Model](https://docs.comfy.org/development/comfy-router/models/tripo/v3-1-20260211-text-to-model/code)[Jev 1.14.0](https://docs.comfy.org/development/comfy-router/models/typesafe/jev-1-14-0/code)
+[V3.5 20261108 Text To Model](https://docs.comfy.org/development/comfy-router/models/tripo/v3-5-20261108-text-to-model/code)[Jev 1.14.0](https://docs.comfy.org/development/comfy-router/models/typesafe/jev-1-14-0/code)

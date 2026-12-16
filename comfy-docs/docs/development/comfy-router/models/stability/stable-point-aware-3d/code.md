@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/stability/stable-point-aware-3d/code/
 title: Use Stable Point Aware 3D with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T02:52:11.170050+00:00
+fetched_at: 2026-12-16T17:51:55.567797+00:00
 ---
 
 # Use Stable Point Aware 3D with Comfy Router - ComfyUI

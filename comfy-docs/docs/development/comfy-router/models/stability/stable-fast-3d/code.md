@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/stability/stable-fast-3d/code/
 title: Use Stable Fast 3D with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T02:52:11.465818+00:00
+fetched_at: 2026-12-16T17:51:55.447346+00:00
 ---
 
 # Use Stable Fast 3D with Comfy Router - ComfyUI

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/typesafe/jev-1-14-0/code/
 title: Use Jev 1.14.0 with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T02:52:08.143854+00:00
+fetched_at: 2026-12-16T17:51:52.114734+00:00
 ---
 
 # Use Jev 1.14.0 with Comfy Router - ComfyUI

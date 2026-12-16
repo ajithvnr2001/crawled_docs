@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/wavespeed/seedvr2/code/
 title: Use Seedvr 2 with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T02:52:02.708697+00:00
+fetched_at: 2026-12-16T17:51:44.324830+00:00
 ---
 
 # Use Seedvr 2 with Comfy Router - ComfyUI

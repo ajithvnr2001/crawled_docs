@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/wavespeed/flashvsr/code/
 title: Use Flashvsr with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T02:52:02.500328+00:00
+fetched_at: 2026-12-16T17:51:45.117953+00:00
 ---
 
 # Use Flashvsr with Comfy Router - ComfyUI

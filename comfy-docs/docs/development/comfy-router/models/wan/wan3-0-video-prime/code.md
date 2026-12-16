@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/wan/wan3-0-video-prime/code/
 title: Use Wan 3.0 Video Prime with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T02:52:03.386424+00:00
+fetched_at: 2026-12-16T17:51:44.821082+00:00
 ---
 
 # Use Wan 3.0 Video Prime with Comfy Router - ComfyUI

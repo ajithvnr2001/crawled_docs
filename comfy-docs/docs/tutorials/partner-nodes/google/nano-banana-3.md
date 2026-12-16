@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/tutorials/partner-nodes/google/nano-banana-3/
 title: Nano Banana 3: AI Image Generation, Editing and Layers in ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T19:24:04.640418+00:00
+fetched_at: 2026-12-16T17:51:40.267124+00:00
 ---
 
 # Nano Banana 3: AI Image Generation, Editing and Layers in ComfyUI - ComfyUI
@@ -20,6 +20,7 @@ Back to top
     * Image Edit
     * Layer Decomposition
     * Image to SVG
+    * Upscale
   * Settings that matter
   * Which model should you pick?
   * Get started
@@ -36,15 +37,16 @@ Generate and edit images with Nano Banana 3 in ComfyUI using ready-made workflow
 
 Copy pageCopy page
 
-Nano Banana 3 (`gemini-nano-banana-3`) is available in ComfyUI through Partner Nodes. Two nodes cover it: `Nano Banana 3` generates and edits images, and `Nano Banana 3 SVG` turns a design into an editable SVG document.
+Nano Banana 3 (`gemini-nano-banana-3`) is available in ComfyUI through Partner Nodes. Three nodes cover it: `Nano Banana 3` generates and edits images, `Nano Banana 3 SVG` turns a design into an editable SVG document, and `Gemini Nano Banana 3 Upscale` upscales an image at 2K, 4K or 8K.
 
 ## What Nano Banana 3 is good at
 
-  * **Generation and editing in one node** : start from a prompt, or connect reference images and describe the change. Up to 14 references are accepted per call.
+  * **Generation and editing in one node** : start from a prompt, or connect reference images and describe the change. Up to 14 references are accepted per call, and an optional `mask` limits an edit to the painted area
   * **1K to 8K output** : pick a preset, or set exact pixel sizes with `custom` for anything from a square icon to a tall poster.
   * **Native alpha** : with `background` set to `transparent` the node returns a real RGBA image, so cut-outs, stickers and logos drop straight into a composite.
   * **Layer decomposition** : ask for a split and one run returns a clean background plate plus each subject on its own full-canvas transparent layer.
   * **Editable SVG output** : the second node returns an SVG document plus the model’s own render of it, for design work that has to stay vector.
+  * **Upscaling** : the `Gemini Nano Banana 3 Upscale` node redraws a low-resolution image at `2K`, `4K` or `8K`, and a template upscales with `Nano Banana 3` at 8K.
   * **Adjustable thinking level** : `MINIMAL`, `MEDIUM` and `HIGH` trade speed and credits for more reasoning before the model draws, and `HIGH` also adds vector detail on SVG runs.
 
 
@@ -88,7 +90,7 @@ Open in Comfy Cloud
 
 ## Download Workflow
 
-Download JSON or search “Nano Banana Pro 3: Text to Image” in Template Library
+Download JSON or search “Nano Banana 3: Text to Image” in Template Library
 
 Write the description of the image you want and run the workflow. No input files are needed: the prompt is the only input, and the result is saved as a PNG. ![Studio scene of a chubby toy hand gripping a giant banana, surrounded by floating 3D toy props on a yellow sunburst background](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/api_nano_banana_pro_3_t2i.png)
 
@@ -100,7 +102,7 @@ Open in Comfy Cloud
 
 ## Download Workflow
 
-Download JSON or search “Nano Banana Pro 3: Image Edit” in Template Library
+Download JSON or search “Nano Banana 3: Image Edit” in Template Library
 
 **Input materials**
 
@@ -120,7 +122,7 @@ Open in Comfy Cloud
 
 ## Download Workflow
 
-Download JSON or search “Layer Decomposition: Nano Banana Pro 3” in Template Library
+Download JSON or search “Layer Decomposition: Nano Banana 3” in Template Library
 
 ## Download Sample Image
 
@@ -132,6 +134,24 @@ Load an image and ask for a split in the prompt, for example “split this scene
 
 `Nano Banana 3 SVG` takes an image plus an instruction and returns an SVG document on its `svg` output and the model’s own render on its `image` output. Connect `Save SVG` for the vector file and `Save Image` for the preview. Flat graphics convert to real paths, so a poster, a logo or a label comes back editable. Photographs inside the design stay as embedded high-resolution image layers, which is how the model keeps them intact. Dense artwork can come back simplified, so ask for dense vector detail and use `thinking_level` `HIGH` when fidelity matters. SVG runs take several minutes and cost more than an image run.
 
+### Upscale
+
+Upscale a low-resolution image to 8K. The template sends the image to `Nano Banana 3` at `8K` with the prompt `upscale this. refine details. preserve text. retain composition.` and saves the result next to the source. ![Brutalist pavilion upscaled with Nano Banana 3 at 8K](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/api_nano_banana_3_upscale.png)
+
+## Run on Comfy Cloud
+
+Open in Comfy Cloud
+
+## Download Workflow
+
+Download JSON or search “Nano Banana 3: Image Upscale” in Template Library
+
+## Download Sample Image
+
+The low-resolution photograph used by the workflow
+
+The model redraws fine detail when it upscales, so small text and textures can change. For an upscale without a prompt, add the `Gemini Nano Banana 3 Upscale` node from the node library and connect one image. It has a single `resolution` setting: `2K` doubles the size up to about 4 MP, `4K` (default) scales 4x for inputs up to about 2 MP and otherwise 2x up to about 16.7 MP, and `8K` scales 4x and needs an input larger than about 2 MP or with a 4096 px long side. Each image in a batch is upscaled and billed separately, and an input already at the limit comes back at the limit size, which can be smaller than the input.
+
 ## Settings that matter
 
 Setting| What it does  
@@ -139,11 +159,13 @@ Setting| What it does
 `resolution`| `1K`, `2K`, `4K` or `8K`, each with an aspect ratio, or `custom` for exact width and height between 512 and 5632 pixels in steps of 32, as long as width × height stays at or below 2048 × 2048 and the aspect ratio is no wider than 8:1. Presets are the way past that area limit. Higher resolutions cost more per image  
 `aspect_ratio`| With `auto` on an edit, the output follows the first reference image’s ratio when that ratio is in the list, otherwise it follows the input’s size. The other values are fixed ratios: `1:1`, `2:3`, `3:2`, `3:4`, `4:3`, `4:5`, `5:4`, `9:16`, `16:9`, `21:9`, `1:4`, `4:1`, `1:8`, `8:1`  
 `background`| `auto` lets the model decide, `opaque` forces a filled background, and `transparent` returns an RGBA image with real transparency  
+`mask`| Optional mask for an edit of image 1. Paint what should change in white, including shadows, and describe only that change. Gray above 50% counts as white, so soft edges have no effect, and the edit can blend slightly past the edge. The output keeps image 1’s size, resized into the 512 x 512 to 2048 x 2048 range if needed, and `resolution` is ignored  
 `thinking_level`| `MINIMAL` is the fastest and adds no reasoning cost; `MEDIUM` and `HIGH` spend more time and credits before the model draws  
 `images`| Up to 14 reference images per call. Each one is wired into a numbered input and passed to the model in order  
 `response_modalities`| `IMAGE` returns the picture. `IMAGE+TEXT` also returns the model’s text on the `text` output  
+`input_detail`| How much detail the model reads from each input image: `auto`, `low`, `medium`, `high` or `ultra_high`. `auto` uses Google’s default (`high`). It rarely changes results, and higher levels cost slightly more. With a mask, image 1 always uses the default  
 `seed`| The model ignores the value. Change it to run the node again with the same inputs  
-`system_prompt`| Foundational instructions that shape how the model answers. The default already tells it to always produce an image  
+`system_prompt`| Foundational instructions that shape how the model answers. The default already tells it to always produce an image. Not sent with a mask  
   
 8K output produces files between roughly 70 and 120 MB and takes about a minute per image, and a single run cannot return more than one 8K image. Keep templates and batch jobs at 1K to 4K.
 
@@ -159,7 +181,7 @@ Model| Output resolutions| Thinking levels| Best for
 ## Get started
 
   1. Update ComfyUI to 0.47.5 or newer: the workflows use the `Nano Banana 3` node
-  2. Double-click the canvas and search for “Nano Banana 3”, or open the Template Library and pick Text to Image, Image Edit or Layer Decomposition
+  2. Double-click the canvas and search for “Nano Banana 3”, or open the Template Library and pick Text to Image, Image Edit, Layer Decomposition or Image Upscale
   3. Enter a prompt. For editing, load an image into the `Load Image` node first
   4. Choose the resolution and thinking level, then run the workflow
 

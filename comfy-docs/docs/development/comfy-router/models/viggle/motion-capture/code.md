@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/viggle/motion-capture/code/
 title: Use Motion Capture with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T02:52:06.743364+00:00
+fetched_at: 2026-12-16T17:51:49.905729+00:00
 ---
 
 # Use Motion Capture with Comfy Router - ComfyUI

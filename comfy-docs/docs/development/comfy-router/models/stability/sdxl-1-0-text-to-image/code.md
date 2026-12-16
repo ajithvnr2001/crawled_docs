@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/stability/sdxl-1-0-text-to-image/code/
 title: Use Sdxl 1.0 Text To Image with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T02:52:11.739946+00:00
+fetched_at: 2026-12-16T17:51:55.838432+00:00
 ---
 
 # Use Sdxl 1.0 Text To Image with Comfy Router - ComfyUI

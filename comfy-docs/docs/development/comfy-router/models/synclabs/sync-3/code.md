@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/synclabs/sync-3/code/
 title: Use Sync 3 with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T02:52:10.356509+00:00
+fetched_at: 2026-12-16T17:51:55.055913+00:00
 ---
 
 # Use Sync 3 with Comfy Router - ComfyUI

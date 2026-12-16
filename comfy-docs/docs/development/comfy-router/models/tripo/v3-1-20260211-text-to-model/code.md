@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/tripo/v3-1-20260211-text-to-model/code/
 title: Use V3.1 20260211 Text To Model with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T02:52:08.672870+00:00
+fetched_at: 2026-12-16T17:51:51.855697+00:00
 ---
 
 # Use V3.1 20260211 Text To Model with Comfy Router - ComfyUI
@@ -396,4 +396,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/development/comfy-router/models/tripo/v3-1-20260211-text-to-model/code.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/development/comfy-router/models/tripo/v3-1-20260211-text-to-model/code)
 
-[V3.1 20260211 Multiview To Model](https://docs.comfy.org/development/comfy-router/models/tripo/v3-1-20260211-multiview-to-model/code)[Jev 1.13.0](https://docs.comfy.org/development/comfy-router/models/typesafe/jev-1-13-0/code)
+[V3.1 20260211 Multiview To Model](https://docs.comfy.org/development/comfy-router/models/tripo/v3-1-20260211-multiview-to-model/code)[V3.5 20261108 Image To Model](https://docs.comfy.org/development/comfy-router/models/tripo/v3-5-20261108-image-to-model/code)

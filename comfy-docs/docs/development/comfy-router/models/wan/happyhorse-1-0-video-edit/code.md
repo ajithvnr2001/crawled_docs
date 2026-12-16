@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/wan/happyhorse-1-0-video-edit/code/
 title: Use HappyHorse 1.0 Video Edit with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T02:52:06.060428+00:00
+fetched_at: 2026-12-16T17:51:47.504865+00:00
 ---
 
 # Use HappyHorse 1.0 Video Edit with Comfy Router - ComfyUI

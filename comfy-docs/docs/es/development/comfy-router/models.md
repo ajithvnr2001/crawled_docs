@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/development/comfy-router/models/
 title: Modelos de Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T22:58:48.480956+00:00
+fetched_at: 2026-12-16T17:51:40.886459+00:00
 ---
 
 # Modelos de Comfy Router - ComfyUI
@@ -28,6 +28,7 @@ Volver arriba
   * Gemini Interactions
   * Google
   * HeyGen
+  * Hi3d
   * Higgsfield
   * Ideogram
   * Kling
@@ -70,11 +71,11 @@ Todos los modelos disponibles en Comfy Router, agrupados por proveedor, con su m
 
 Copiar páginaCopiar página
 
-Todos los modelos que aparecen a continuación se sirven por la misma ruta, `POST /v2/models/{provider}/{model}`, con el cuerpo JSON propio del modelo. Cada página muestra una solicitud funcional en Python, TypeScript y cURL. Para descubrimiento, esquemas, errores, reintentos y facturación, consulta [Usar la API de Comfy Router](https://docs.comfy.org/es/development/comfy-router/api). Algunos de estos modelos también los puede servir un agregador en la misma ruta y con el mismo ID de modelo. [Proveedores de servicio](https://docs.comfy.org/es/development/comfy-router/providers) indica qué proveedor cubre cada modelo y cómo seleccionar uno.
+Comfy Router sirve 354 modelos, todos listados en esta página. Por salida: 109 de video, 136 de imagen, 73 de audio, 53 de 3D y 53 de texto. Un modelo con más de una salida, como video con audio, se cuenta una vez en el total y una vez en cada salida. Todos los modelos que aparecen a continuación se sirven por la misma ruta, `POST /v2/models/{provider}/{model}`, con el cuerpo JSON propio del modelo. Cada página muestra una solicitud funcional en Python, TypeScript y cURL. Para descubrimiento, esquemas, errores, reintentos y facturación, consulta [Usar la API de Comfy Router](https://docs.comfy.org/es/development/comfy-router/api). Algunos de estos modelos también los puede servir un agregador en la misma ruta y con el mismo ID de modelo. [Proveedores de servicio](https://docs.comfy.org/es/development/comfy-router/providers) indica qué proveedor cubre cada modelo y cómo seleccionar uno.
 
 ## Buscar por salida
 
-Video (104)
+Video (109)
 
   * [SwitchX](https://docs.comfy.org/es/development/comfy-router/models/beeble/switchx/code): `beeble/switchx`
   * [FLUX 3.1 Video](https://docs.comfy.org/es/development/comfy-router/models/black-forest-labs/flux-3-1-video/code): `bfl/flux-3.1-video`
@@ -100,6 +101,7 @@ Video (104)
   * [FLUX 3 Max](https://docs.comfy.org/es/development/comfy-router/models/fal/flux-3-max/code): `fal/flux-3-max`
   * [H3 Max Turbo](https://docs.comfy.org/es/development/comfy-router/models/fal/h3-max-turbo/code): `fal/h3-max-turbo`
   * [H3 Max](https://docs.comfy.org/es/development/comfy-router/models/fal/h3-max/code): `fal/h3-max`
+  * [Recast Pro](https://docs.comfy.org/es/development/comfy-router/models/fal/recast-pro/code): `fal/recast-pro`
   * [Gemini Omni 1.2 Flash](https://docs.comfy.org/es/development/comfy-router/models/gemini-interactions/gemini-omni-1-2-flash/code): `gemini-interactions/gemini-omni-1.2-flash`
   * [Higgsfield Genjutsu Motion Transfer V1.0](https://docs.comfy.org/es/development/comfy-router/models/higgsfield/higgsfield-genjutsu-motion-transfer-v1-0/code): `higgsfield/higgsfield-genjutsu-motion-transfer-v1.0`
   * [Higgsfield Kling 3.4k](https://docs.comfy.org/es/development/comfy-router/models/higgsfield/higgsfield-kling-3-4k/code): `higgsfield/higgsfield-kling-3-4k`
@@ -107,6 +109,7 @@ Video (104)
   * [Kling 3.0 Turbo](https://docs.comfy.org/es/development/comfy-router/models/kling/kling-3-0-turbo/code): `kling/kling-3.0-turbo`
   * [Kling 4.0 Flash](https://docs.comfy.org/es/development/comfy-router/models/kling/kling-4-0-flash/code): `kling/kling-4.0-flash`
   * [Kling 4.0](https://docs.comfy.org/es/development/comfy-router/models/kling/kling-4-0/code): `kling/kling-4.0`
+  * [Kling 4.5 Preview](https://docs.comfy.org/es/development/comfy-router/models/kling/kling-4-5-preview/code): `kling/kling-4.5-preview`
   * [Kling V2.5 Turbo](https://docs.comfy.org/es/development/comfy-router/models/kling/kling-v2-5-turbo/code): `kling/kling-v2-5-turbo`
   * [Kling V2.6](https://docs.comfy.org/es/development/comfy-router/models/kling/kling-v2-6/code): `kling/kling-v2-6`
   * [Kling V3 Omni](https://docs.comfy.org/es/development/comfy-router/models/kling/kling-v3-omni/code): `kling/kling-v3-omni`
@@ -118,13 +121,14 @@ Video (104)
   * [LTX 2.5 Pro](https://docs.comfy.org/es/development/comfy-router/models/ltx/ltx-2-5-pro/code): `ltx/ltx-2-5-pro`
   * [LTX Video Alpha Gen](https://docs.comfy.org/es/development/comfy-router/models/ltx/ltx-video-alpha-gen/code): `ltx/ltx-video-alpha-gen`
   * [LTX Video Compositing](https://docs.comfy.org/es/development/comfy-router/models/ltx/ltx-video-compositing/code): `ltx/ltx-video-compositing`
+  * [LTX Video Layout To Render](https://docs.comfy.org/es/development/comfy-router/models/ltx/ltx-video-layout-to-render/code): `ltx/ltx-video-layout-to-render`
   * [LTX Video Shot Edit](https://docs.comfy.org/es/development/comfy-router/models/ltx/ltx-video-shot-edit/code): `ltx/ltx-video-shot-edit`
   * [LTX Video To Video Hdr](https://docs.comfy.org/es/development/comfy-router/models/ltx/ltx-video-to-video-hdr/code): `ltx/ltx-video-to-video-hdr`
   * [LTX Video To Video Reframe](https://docs.comfy.org/es/development/comfy-router/models/ltx/ltx-video-to-video-reframe/code): `ltx/ltx-video-to-video-reframe`
   * [LTX Video Upscale](https://docs.comfy.org/es/development/comfy-router/models/ltx/ltx-video-upscale/code): `ltx/ltx-video-upscale`
   * [Ray 3.2](https://docs.comfy.org/es/development/comfy-router/models/luma_2/ray-3-2/code): `luma_2/ray-3.2`
   * [MiniMax H3](https://docs.comfy.org/es/development/comfy-router/models/minimax/minimax-h3/code): `minimax/minimax-h3`
-  * [Pika 2.5 Image To Video](https://docs.comfy.org/es/development/comfy-router/models/pika/pika-2-5-image-to-video/code): `pika/pika-2.5-image-to-video`
+  * [Pika 2.5 Imagen a Video](https://docs.comfy.org/es/development/comfy-router/models/pika/pika-2-5-image-to-video/code): `pika/pika-2.5-image-to-video`
   * [Pika 2.5 Texto a Video](https://docs.comfy.org/es/development/comfy-router/models/pika/pika-2-5-text-to-video/code): `pika/pika-2.5-text-to-video`
   * [Pika H3 Flex Imagen a Video](https://docs.comfy.org/es/development/comfy-router/models/pika/pika-h3-flex-image-to-video/code): `pika/pika-h3-flex-image-to-video`
   * [Pika H3 Flex Referencia a Video](https://docs.comfy.org/es/development/comfy-router/models/pika/pika-h3-flex-reference-to-video/code): `pika/pika-h3-flex-reference-to-video`
@@ -133,6 +137,7 @@ Video (104)
   * [V3.5](https://docs.comfy.org/es/development/comfy-router/models/pixverse/v3-5/code): `pixverse/v3.5`
   * [V6 Max](https://docs.comfy.org/es/development/comfy-router/models/pixverse/v6-max/code): `pixverse/v6-max`
   * [V6](https://docs.comfy.org/es/development/comfy-router/models/pixverse/v6/code): `pixverse/v6`
+  * [V7](https://docs.comfy.org/es/development/comfy-router/models/pixverse/v7/code): `pixverse/v7`
   * [P Video 2 Pro Avatar](https://docs.comfy.org/es/development/comfy-router/models/pruna/p-video-2-pro-avatar/code): `pruna/p-video-2-pro-avatar`
   * [P Video 2 Pro Referencia](https://docs.comfy.org/es/development/comfy-router/models/pruna/p-video-2-pro-reference/code): `pruna/p-video-2-pro-reference`
   * [P Video 2](https://docs.comfy.org/es/development/comfy-router/models/pruna/p-video-2/code): `pruna/p-video-2`
@@ -145,6 +150,7 @@ Video (104)
   * [Sync 3](https://docs.comfy.org/es/development/comfy-router/models/synclabs/sync-3/code): `synclabs/sync-3`
   * [Clean Audio Video](https://docs.comfy.org/es/development/comfy-router/models/veed/clean-audio-video/code): `veed/clean-audio-video`
   * [Fabric 1.0](https://docs.comfy.org/es/development/comfy-router/models/veed/fabric-1-0/code): `veed/fabric-1.0`
+  * [Fabric 2.0](https://docs.comfy.org/es/development/comfy-router/models/veed/fabric-2-0/code): `veed/fabric-2.0`
   * [Fabric H3](https://docs.comfy.org/es/development/comfy-router/models/veed/fabric-h3/code): `veed/fabric-h3`
   * [Lipsync 2.0](https://docs.comfy.org/es/development/comfy-router/models/veed/lipsync-2-0/code): `veed/lipsync-2.0`
   * [Eliminación de Fondo de Video Rápida](https://docs.comfy.org/es/development/comfy-router/models/veed/video-background-removal-fast/code): `veed/video-background-removal-fast`
@@ -183,7 +189,7 @@ Video (104)
 
 
 
-Imagen (134)
+Imagen (136)
 
   * [SwitchX](https://docs.comfy.org/es/development/comfy-router/models/beeble/switchx/code): `beeble/switchx`
   * [Erase V1](https://docs.comfy.org/es/development/comfy-router/models/black-forest-labs/erase-v1/code): `bfl/erase-v1`
@@ -237,6 +243,8 @@ Imagen (134)
   * [Nano Banana 2 Lite](https://docs.comfy.org/es/development/comfy-router/models/google/nano-banana-2-lite/code): `vertexai/gemini-3.1-flash-lite-image`
   * [Nano Banana 2](https://docs.comfy.org/es/development/comfy-router/models/google/nano-banana-2/code): `vertexai/gemini-3.1-flash-image`
   * [Nano Banana Pro](https://docs.comfy.org/es/development/comfy-router/models/google/nano-banana-pro/code): `vertexai/gemini-3-pro-image`
+  * [Embroidery](https://docs.comfy.org/es/development/comfy-router/models/hi3d/embroidery/code): `hi3d/embroidery`
+  * [Relief](https://docs.comfy.org/es/development/comfy-router/models/hi3d/relief/code): `hi3d/relief`
   * [Ideogram 4.5](https://docs.comfy.org/es/development/comfy-router/models/ideogram/ideogram-4-5/code): `ideogram/ideogram-4-5`
   * [Ideogram 4.6](https://docs.comfy.org/es/development/comfy-router/models/ideogram/ideogram-4-6/code): `ideogram/ideogram-4-6`
   * [Ideogram V3](https://docs.comfy.org/es/development/comfy-router/models/ideogram/ideogram-v3/code): `ideogram/ideogram-v3`
@@ -322,7 +330,7 @@ Imagen (134)
 
 
 
-Audio (70)
+Audio (73)
 
   * [FLUX 3.1 Video](https://docs.comfy.org/es/development/comfy-router/models/black-forest-labs/flux-3-1-video/code): `bfl/flux-3.1-video`
   * [FLUX 3 Video](https://docs.comfy.org/es/development/comfy-router/models/black-forest-labs/flux-3-video/code): `bfl/flux-3-video`
@@ -347,8 +355,9 @@ Audio (70)
   * [FLUX 3 Max](https://docs.comfy.org/es/development/comfy-router/models/fal/flux-3-max/code): `fal/flux-3-max`
   * [H3 Max Turbo](https://docs.comfy.org/es/development/comfy-router/models/fal/h3-max-turbo/code): `fal/h3-max-turbo`
   * [H3 Max](https://docs.comfy.org/es/development/comfy-router/models/fal/h3-max/code): `fal/h3-max`
-  * [S2.1 Pro](https://docs.comfy.org/development/comfy-router/models/fishaudio/s2-1-pro/code): `fishaudio/s2.1-pro`
-  * [S3 Pro](https://docs.comfy.org/development/comfy-router/models/fishaudio/s3-pro/code): `fishaudio/s3-pro`
+  * [Recast Pro](https://docs.comfy.org/es/development/comfy-router/models/fal/recast-pro/code): `fal/recast-pro`
+  * [S2.1 Pro](https://docs.comfy.org/es/development/comfy-router/models/fishaudio/s2-1-pro/code): `fishaudio/s2.1-pro`
+  * [S3 Pro](https://docs.comfy.org/es/development/comfy-router/models/fishaudio/s3-pro/code): `fishaudio/s3-pro`
   * [Gemini Omni 1.1 Flash](https://docs.comfy.org/es/development/comfy-router/models/gemini-interactions/gemini-omni-1-1-flash/code): `gemini-interactions/gemini-omni-1.1-flash`
   * [Gemini Omni Flash Preview](https://docs.comfy.org/es/development/comfy-router/models/gemini-interactions/gemini-omni-flash-preview/code): `gemini-interactions/gemini-omni-flash-preview`
   * [Lyria 3.5](https://docs.comfy.org/es/development/comfy-router/models/gemini-interactions/lyria-3-5/code): `gemini-interactions/lyria-3.5`
@@ -360,6 +369,7 @@ Audio (70)
   * [LTX 2.5 Fast](https://docs.comfy.org/es/development/comfy-router/models/ltx/ltx-2-5-fast/code): `ltx/ltx-2-5-fast`
   * [LTX 2.5 Pro](https://docs.comfy.org/es/development/comfy-router/models/ltx/ltx-2-5-pro/code): `ltx/ltx-2-5-pro`
   * [LTX Video Compositing](https://docs.comfy.org/es/development/comfy-router/models/ltx/ltx-video-compositing/code): `ltx/ltx-video-compositing`
+  * [LTX Video Layout To Render](https://docs.comfy.org/es/development/comfy-router/models/ltx/ltx-video-layout-to-render/code): `ltx/ltx-video-layout-to-render`
   * [LTX Video Shot Edit](https://docs.comfy.org/es/development/comfy-router/models/ltx/ltx-video-shot-edit/code): `ltx/ltx-video-shot-edit`
   * [LTX Video Upscale](https://docs.comfy.org/es/development/comfy-router/models/ltx/ltx-video-upscale/code): `ltx/ltx-video-upscale`
   * [MiniMax H3](https://docs.comfy.org/es/development/comfy-router/models/minimax/minimax-h3/code): `minimax/minimax-h3`
@@ -378,6 +388,7 @@ Audio (70)
   * [Clean Audio Video](https://docs.comfy.org/es/development/comfy-router/models/veed/clean-audio-video/code): `veed/clean-audio-video`
   * [Clean Audio](https://docs.comfy.org/es/development/comfy-router/models/veed/clean-audio/code): `veed/clean-audio`
   * [Fabric 1.0](https://docs.comfy.org/es/development/comfy-router/models/veed/fabric-1-0/code): `veed/fabric-1.0`
+  * [Fabric 2.0](https://docs.comfy.org/es/development/comfy-router/models/veed/fabric-2-0/code): `veed/fabric-2.0`
   * [Fabric H3](https://docs.comfy.org/es/development/comfy-router/models/veed/fabric-h3/code): `veed/fabric-h3`
   * [Lipsync 2.0](https://docs.comfy.org/es/development/comfy-router/models/veed/lipsync-2-0/code): `veed/lipsync-2.0`
   * [Veo 3.1 Fast Generate 001](https://docs.comfy.org/es/development/comfy-router/models/veo/veo-3-1-fast-generate-001/code): `veo/veo-3.1-fast-generate-001`
@@ -397,32 +408,39 @@ Audio (70)
 
 
 
-3D (46)
+3D (53)
 
   * [Swing Choreo](https://docs.comfy.org/es/development/comfy-router/models/cartwheel/swing-choreo/code): `cartwheel/swing-choreo`
   * [Swing Sketch](https://docs.comfy.org/es/development/comfy-router/models/cartwheel/swing-sketch/code): `cartwheel/swing-sketch`
+  * [Hi3dv3.0](https://docs.comfy.org/es/development/comfy-router/models/hi3d/hi3dv3-0/code): `hi3d/hi3dv3.0`
+  * [Multicolor](https://docs.comfy.org/es/development/comfy-router/models/hi3d/multicolor/code): `hi3d/multicolor`
+  * [Relief](https://docs.comfy.org/es/development/comfy-router/models/hi3d/relief/code): `hi3d/relief`
+  * [Split](https://docs.comfy.org/es/development/comfy-router/models/hi3d/split/code): `hi3d/split`
   * [Animations](https://docs.comfy.org/es/development/comfy-router/models/meshy/animations/code): `meshy/animations`
-  * [Meshy 6 Image To 3D](https://docs.comfy.org/development/comfy-router/models/meshy/meshy-6-image-to-3d/code): `meshy/meshy-6-image-to-3d`
-  * [Meshy 6 Multi Image To 3D](https://docs.comfy.org/development/comfy-router/models/meshy/meshy-6-multi-image-to-3d/code): `meshy/meshy-6-multi-image-to-3d`
+  * [Meshy 6 Image To 3D](https://docs.comfy.org/es/development/comfy-router/models/meshy/meshy-6-image-to-3d/code): `meshy/meshy-6-image-to-3d`
+  * [Meshy 6 Multi Image To 3D](https://docs.comfy.org/es/development/comfy-router/models/meshy/meshy-6-multi-image-to-3d/code): `meshy/meshy-6-multi-image-to-3d`
   * [Meshy 6](https://docs.comfy.org/es/development/comfy-router/models/meshy/meshy-6/code): `meshy/meshy-6`
-  * [Meshy 7.1 Image To 3D](https://docs.comfy.org/development/comfy-router/models/meshy/meshy-7-1-image-to-3d/code): `meshy/meshy-7.1-image-to-3d`
-  * [Meshy 7.1 Multi Image To 3D](https://docs.comfy.org/development/comfy-router/models/meshy/meshy-7-1-multi-image-to-3d/code): `meshy/meshy-7.1-multi-image-to-3d`
+  * [Meshy 7.1 Image To 3D](https://docs.comfy.org/es/development/comfy-router/models/meshy/meshy-7-1-image-to-3d/code): `meshy/meshy-7.1-image-to-3d`
+  * [Meshy 7.1 Multi Image To 3D](https://docs.comfy.org/es/development/comfy-router/models/meshy/meshy-7-1-multi-image-to-3d/code): `meshy/meshy-7.1-multi-image-to-3d`
   * [Meshy 7.1](https://docs.comfy.org/es/development/comfy-router/models/meshy/meshy-7-1/code): `meshy/meshy-7.1`
-  * [Meshy 7.5 Image To 3D](https://docs.comfy.org/development/comfy-router/models/meshy/meshy-7-5-image-to-3d/code): `meshy/meshy-7.5-image-to-3d`
-  * [Meshy 7.5 Multi Image To 3D](https://docs.comfy.org/development/comfy-router/models/meshy/meshy-7-5-multi-image-to-3d/code): `meshy/meshy-7.5-multi-image-to-3d`
+  * [Meshy 7.5 Image To 3D](https://docs.comfy.org/es/development/comfy-router/models/meshy/meshy-7-5-image-to-3d/code): `meshy/meshy-7.5-image-to-3d`
+  * [Meshy 7.5 Multi Image To 3D](https://docs.comfy.org/es/development/comfy-router/models/meshy/meshy-7-5-multi-image-to-3d/code): `meshy/meshy-7.5-multi-image-to-3d`
   * [Meshy 7.5](https://docs.comfy.org/es/development/comfy-router/models/meshy/meshy-7-5/code): `meshy/meshy-7.5`
-  * [Meshy 7 Retexture](https://docs.comfy.org/development/comfy-router/models/meshy/meshy-7-retexture/code): `meshy/meshy-7-retexture`
+  * [Meshy 7 Retexture](https://docs.comfy.org/es/development/comfy-router/models/meshy/meshy-7-retexture/code): `meshy/meshy-7-retexture`
   * [Meshy 7](https://docs.comfy.org/es/development/comfy-router/models/meshy/meshy-7/code): `meshy/meshy-7`
-  * [Meshy Latest Image To 3D](https://docs.comfy.org/development/comfy-router/models/meshy/meshy-latest-image-to-3d/code): `meshy/meshy-latest-image-to-3d`
-  * [Meshy Latest Multi Image To 3D](https://docs.comfy.org/development/comfy-router/models/meshy/meshy-latest-multi-image-to-3d/code): `meshy/meshy-latest-multi-image-to-3d`
-  * [Meshy Latest](https://docs.comfy.org/development/comfy-router/models/meshy/meshy-latest/code): `meshy/meshy-latest`
+  * [Meshy Latest Image To 3D](https://docs.comfy.org/es/development/comfy-router/models/meshy/meshy-latest-image-to-3d/code): `meshy/meshy-latest-image-to-3d`
+  * [Meshy Latest Multi Image To 3D](https://docs.comfy.org/es/development/comfy-router/models/meshy/meshy-latest-multi-image-to-3d/code): `meshy/meshy-latest-multi-image-to-3d`
+  * [Meshy Latest](https://docs.comfy.org/es/development/comfy-router/models/meshy/meshy-latest/code): `meshy/meshy-latest`
   * [Meshy N1](https://docs.comfy.org/es/development/comfy-router/models/meshy/meshy-n1/code): `meshy/meshy-n1`
-  * [Meshy T2.5 Image To 3D](https://docs.comfy.org/development/comfy-router/models/meshy/meshy-t2-5-image-to-3d/code): `meshy/meshy-t2.5-image-to-3d`
-  * [Meshy T2.5](https://docs.comfy.org/development/comfy-router/models/meshy/meshy-t2-5/code): `meshy/meshy-t2.5`
+  * [Meshy T2.5 Image To 3D](https://docs.comfy.org/es/development/comfy-router/models/meshy/meshy-t2-5-image-to-3d/code): `meshy/meshy-t2.5-image-to-3d`
+  * [Meshy T2.5](https://docs.comfy.org/es/development/comfy-router/models/meshy/meshy-t2-5/code): `meshy/meshy-t2.5`
+  * [Meshy T3 Preview Image To 3D](https://docs.comfy.org/es/development/comfy-router/models/meshy/meshy-t3-preview-image-to-3d/code): `meshy/meshy-t3-preview-image-to-3d`
+  * [Meshy T3 Preview](https://docs.comfy.org/es/development/comfy-router/models/meshy/meshy-t3-preview/code): `meshy/meshy-t3-preview`
   * [Model Edit](https://docs.comfy.org/es/development/comfy-router/models/meshy/model-edit/code): `meshy/model-edit`
   * [Relief](https://docs.comfy.org/es/development/comfy-router/models/meshy/relief/code): `meshy/relief`
   * [Remesh](https://docs.comfy.org/es/development/comfy-router/models/meshy/remesh/code): `meshy/remesh`
   * [Rigging](https://docs.comfy.org/es/development/comfy-router/models/meshy/rigging/code): `meshy/rigging`
+  * [Video To Motion](https://docs.comfy.org/es/development/comfy-router/models/meshy/video-to-motion/code): `meshy/video-to-motion`
   * [Stable Fast 3D](https://docs.comfy.org/es/development/comfy-router/models/stability/stable-fast-3d/code): `stability/stable-fast-3d`
   * [Stable Point Aware 3D](https://docs.comfy.org/es/development/comfy-router/models/stability/stable-point-aware-3d/code): `stability/stable-point-aware-3d`
   * [Hunyuan 3D Part](https://docs.comfy.org/es/development/comfy-router/models/tencent/hunyuan-3d-part/code): `tencent/hunyuan-3d-part`
@@ -448,7 +466,7 @@ Audio (70)
 
 
 
-Texto (52)
+Texto (53)
 
   * [Claude Fable 5.1](https://docs.comfy.org/es/development/comfy-router/models/anthropic/claude-fable-5-1/code): `anthropic/claude-fable-5-1`
   * [Claude Fable 5.2](https://docs.comfy.org/es/development/comfy-router/models/anthropic/claude-fable-5-2/code): `anthropic/claude-fable-5-2`
@@ -496,6 +514,7 @@ Texto (52)
   * [GPT 6.1 Terra](https://docs.comfy.org/es/development/comfy-router/models/openai/gpt-6-1-terra/code): `openai/gpt-6.1-terra`
   * [GPT 6.2 Astra](https://docs.comfy.org/es/development/comfy-router/models/openai/gpt-6-2-astra/code): `openai/gpt-6.2-astra`
   * [GPT 6.2 Sol](https://docs.comfy.org/es/development/comfy-router/models/openai/gpt-6-2-sol/code): `openai/gpt-6.2-sol`
+  * [GPT 6.3 Astra](https://docs.comfy.org/es/development/comfy-router/models/openai/gpt-6-3-astra/code): `openai/gpt-6.3-astra`
   * [GPT 6 Astra](https://docs.comfy.org/es/development/comfy-router/models/openai/gpt-6-astra/code): `openai/gpt-6-astra`
   * [GPT 6 Luna](https://docs.comfy.org/es/development/comfy-router/models/openai/gpt-6-luna/code): `openai/gpt-6-luna`
   * [GPT 6 Sol](https://docs.comfy.org/es/development/comfy-router/models/openai/gpt-6-sol/code): `openai/gpt-6-sol`
@@ -636,13 +655,14 @@ Modelo| ID| Entrada| Salida
 [H3 Max Turbo](https://docs.comfy.org/es/development/comfy-router/models/fal/h3-max-turbo/code)| `fal/h3-max-turbo`| Texto, Imagen, Video, Audio| Video + Audio  
 [H3 Max](https://docs.comfy.org/es/development/comfy-router/models/fal/h3-max/code)| `fal/h3-max`| Texto, Imagen, Video, Audio| Video + Audio  
 [Patina](https://docs.comfy.org/es/development/comfy-router/models/fal/patina/code)| `fal/patina`| Imagen| Imagen  
+[Recast Pro](https://docs.comfy.org/es/development/comfy-router/models/fal/recast-pro/code)| `fal/recast-pro`| Video, Imagen, Texto| Video + Audio  
   
 ## Fishaudio
 
 Modelo| ID| Entrada| Salida  
 ---|---|---|---  
-[S2.1 Pro](https://docs.comfy.org/development/comfy-router/models/fishaudio/s2-1-pro/code)| `fishaudio/s2.1-pro`| Texto| Audio  
-[S3 Pro](https://docs.comfy.org/development/comfy-router/models/fishaudio/s3-pro/code)| `fishaudio/s3-pro`| Texto| Audio  
+[S2.1 Pro](https://docs.comfy.org/es/development/comfy-router/models/fishaudio/s2-1-pro/code)| `fishaudio/s2.1-pro`| Texto| Audio  
+[S3 Pro](https://docs.comfy.org/es/development/comfy-router/models/fishaudio/s3-pro/code)| `fishaudio/s3-pro`| Texto| Audio  
   
 ## Freepik
 
@@ -691,6 +711,16 @@ Modelo| ID| Entrada| Salida
 ---|---|---|---  
 [Starfish](https://docs.comfy.org/es/development/comfy-router/models/heygen/starfish/code)| `heygen/starfish`| Texto| Audio  
   
+## Hi3d
+
+Modelo| ID| Entrada| Salida  
+---|---|---|---  
+[Embroidery](https://docs.comfy.org/es/development/comfy-router/models/hi3d/embroidery/code)| `hi3d/embroidery`| Imagen| Imagen  
+[Hi3dv3.0](https://docs.comfy.org/es/development/comfy-router/models/hi3d/hi3dv3-0/code)| `hi3d/hi3dv3.0`| Imagen, 3D| 3D  
+[Multicolor](https://docs.comfy.org/es/development/comfy-router/models/hi3d/multicolor/code)| `hi3d/multicolor`| 3D| 3D  
+[Relief](https://docs.comfy.org/es/development/comfy-router/models/hi3d/relief/code)| `hi3d/relief`| Imagen| Imagen + 3D  
+[Split](https://docs.comfy.org/es/development/comfy-router/models/hi3d/split/code)| `hi3d/split`| 3D| 3D  
+  
 ## Higgsfield
 
 Modelo| ID| Entrada| Salida  
@@ -716,6 +746,7 @@ Modelo| ID| Entrada| Salida
 [Kling 3.0 Turbo](https://docs.comfy.org/es/development/comfy-router/models/kling/kling-3-0-turbo/code)| `kling/kling-3.0-turbo`| Texto| Video  
 [Kling 4.0 Flash](https://docs.comfy.org/es/development/comfy-router/models/kling/kling-4-0-flash/code)| `kling/kling-4.0-flash`| Texto, Imagen, Video| Video  
 [Kling 4.0](https://docs.comfy.org/es/development/comfy-router/models/kling/kling-4-0/code)| `kling/kling-4.0`| Texto, Imagen, Video| Video  
+[Kling 4.5 Preview](https://docs.comfy.org/es/development/comfy-router/models/kling/kling-4-5-preview/code)| `kling/kling-4.5-preview`| Texto, Imagen| Video  
 [Kling Image 4.0](https://docs.comfy.org/es/development/comfy-router/models/kling/kling-image-4-0/code)| `kling/kling-image-4.0`| Texto, Imagen| Imagen  
 [Kling Image O1](https://docs.comfy.org/es/development/comfy-router/models/kling/kling-image-o1/code)| `kling/kling-image-o1`| Texto, Imagen| Imagen  
 [Kling Long Image 4.0](https://docs.comfy.org/es/development/comfy-router/models/kling/kling-long-image-4-0/code)| `kling/kling-long-image-4.0`| Texto, Imagen| Imagen  
@@ -745,6 +776,7 @@ Modelo| ID| Entrada| Salida
 [LTX 2.5 Pro](https://docs.comfy.org/es/development/comfy-router/models/ltx/ltx-2-5-pro/code)| `ltx/ltx-2-5-pro`| Texto| Video + Audio  
 [LTX Video Alpha Gen](https://docs.comfy.org/es/development/comfy-router/models/ltx/ltx-video-alpha-gen/code)| `ltx/ltx-video-alpha-gen`| Video| Video  
 [LTX Video Compositing](https://docs.comfy.org/es/development/comfy-router/models/ltx/ltx-video-compositing/code)| `ltx/ltx-video-compositing`| Video, Texto| Video + Audio  
+[LTX Video Layout To Render](https://docs.comfy.org/es/development/comfy-router/models/ltx/ltx-video-layout-to-render/code)| `ltx/ltx-video-layout-to-render`| Texto, Imagen, Video| Video + Audio  
 [LTX Video Shot Edit](https://docs.comfy.org/es/development/comfy-router/models/ltx/ltx-video-shot-edit/code)| `ltx/ltx-video-shot-edit`| Texto, Imagen, Video| Video + Audio  
 [LTX Video To Video Hdr](https://docs.comfy.org/es/development/comfy-router/models/ltx/ltx-video-to-video-hdr/code)| `ltx/ltx-video-to-video-hdr`| Video| Video  
 [LTX Video To Video Reframe](https://docs.comfy.org/es/development/comfy-router/models/ltx/ltx-video-to-video-reframe/code)| `ltx/ltx-video-to-video-reframe`| Video| Video  
@@ -763,28 +795,31 @@ Modelo| ID| Entrada| Salida
 Modelo| ID| Entrada| Salida  
 ---|---|---|---  
 [Animations](https://docs.comfy.org/es/development/comfy-router/models/meshy/animations/code)| `meshy/animations`| 3D| 3D  
-[Meshy 6 Image To 3D](https://docs.comfy.org/development/comfy-router/models/meshy/meshy-6-image-to-3d/code)| `meshy/meshy-6-image-to-3d`| Imagen| 3D  
-[Meshy 6 Multi Image To 3D](https://docs.comfy.org/development/comfy-router/models/meshy/meshy-6-multi-image-to-3d/code)| `meshy/meshy-6-multi-image-to-3d`| Imagen| 3D  
+[Meshy 6 Image To 3D](https://docs.comfy.org/es/development/comfy-router/models/meshy/meshy-6-image-to-3d/code)| `meshy/meshy-6-image-to-3d`| Imagen| 3D  
+[Meshy 6 Multi Image To 3D](https://docs.comfy.org/es/development/comfy-router/models/meshy/meshy-6-multi-image-to-3d/code)| `meshy/meshy-6-multi-image-to-3d`| Imagen| 3D  
 [Meshy 6](https://docs.comfy.org/es/development/comfy-router/models/meshy/meshy-6/code)| `meshy/meshy-6`| Texto| 3D  
-[Meshy 7.1 Image To 3D](https://docs.comfy.org/development/comfy-router/models/meshy/meshy-7-1-image-to-3d/code)| `meshy/meshy-7.1-image-to-3d`| Imagen| 3D  
-[Meshy 7.1 Multi Image To 3D](https://docs.comfy.org/development/comfy-router/models/meshy/meshy-7-1-multi-image-to-3d/code)| `meshy/meshy-7.1-multi-image-to-3d`| Imagen| 3D  
+[Meshy 7.1 Image To 3D](https://docs.comfy.org/es/development/comfy-router/models/meshy/meshy-7-1-image-to-3d/code)| `meshy/meshy-7.1-image-to-3d`| Imagen| 3D  
+[Meshy 7.1 Multi Image To 3D](https://docs.comfy.org/es/development/comfy-router/models/meshy/meshy-7-1-multi-image-to-3d/code)| `meshy/meshy-7.1-multi-image-to-3d`| Imagen| 3D  
 [Meshy 7.1](https://docs.comfy.org/es/development/comfy-router/models/meshy/meshy-7-1/code)| `meshy/meshy-7.1`| Texto| 3D  
-[Meshy 7.5 Image To 3D](https://docs.comfy.org/development/comfy-router/models/meshy/meshy-7-5-image-to-3d/code)| `meshy/meshy-7.5-image-to-3d`| Imagen| 3D  
-[Meshy 7.5 Multi Image To 3D](https://docs.comfy.org/development/comfy-router/models/meshy/meshy-7-5-multi-image-to-3d/code)| `meshy/meshy-7.5-multi-image-to-3d`| Imagen| 3D  
+[Meshy 7.5 Image To 3D](https://docs.comfy.org/es/development/comfy-router/models/meshy/meshy-7-5-image-to-3d/code)| `meshy/meshy-7.5-image-to-3d`| Imagen| 3D  
+[Meshy 7.5 Multi Image To 3D](https://docs.comfy.org/es/development/comfy-router/models/meshy/meshy-7-5-multi-image-to-3d/code)| `meshy/meshy-7.5-multi-image-to-3d`| Imagen| 3D  
 [Meshy 7.5](https://docs.comfy.org/es/development/comfy-router/models/meshy/meshy-7-5/code)| `meshy/meshy-7.5`| Texto| 3D  
-[Meshy 7 Retexture](https://docs.comfy.org/development/comfy-router/models/meshy/meshy-7-retexture/code)| `meshy/meshy-7-retexture`| Texto, Imagen, 3D| 3D  
+[Meshy 7 Retexture](https://docs.comfy.org/es/development/comfy-router/models/meshy/meshy-7-retexture/code)| `meshy/meshy-7-retexture`| Texto, Imagen, 3D| 3D  
 [Meshy 7](https://docs.comfy.org/es/development/comfy-router/models/meshy/meshy-7/code)| `meshy/meshy-7`| Texto| 3D  
-[Meshy Latest Image To 3D](https://docs.comfy.org/development/comfy-router/models/meshy/meshy-latest-image-to-3d/code)| `meshy/meshy-latest-image-to-3d`| Imagen| 3D  
-[Meshy Latest Multi Image To 3D](https://docs.comfy.org/development/comfy-router/models/meshy/meshy-latest-multi-image-to-3d/code)| `meshy/meshy-latest-multi-image-to-3d`| Imagen| 3D  
-[Meshy Latest](https://docs.comfy.org/development/comfy-router/models/meshy/meshy-latest/code)| `meshy/meshy-latest`| Texto| 3D  
+[Meshy Latest Image To 3D](https://docs.comfy.org/es/development/comfy-router/models/meshy/meshy-latest-image-to-3d/code)| `meshy/meshy-latest-image-to-3d`| Imagen| 3D  
+[Meshy Latest Multi Image To 3D](https://docs.comfy.org/es/development/comfy-router/models/meshy/meshy-latest-multi-image-to-3d/code)| `meshy/meshy-latest-multi-image-to-3d`| Imagen| 3D  
+[Meshy Latest](https://docs.comfy.org/es/development/comfy-router/models/meshy/meshy-latest/code)| `meshy/meshy-latest`| Texto| 3D  
 [Meshy N1](https://docs.comfy.org/es/development/comfy-router/models/meshy/meshy-n1/code)| `meshy/meshy-n1`| Imagen, 3D| 3D  
-[Meshy T2.5 Image To 3D](https://docs.comfy.org/development/comfy-router/models/meshy/meshy-t2-5-image-to-3d/code)| `meshy/meshy-t2.5-image-to-3d`| Imagen| 3D  
-[Meshy T2.5](https://docs.comfy.org/development/comfy-router/models/meshy/meshy-t2-5/code)| `meshy/meshy-t2.5`| Texto| 3D  
+[Meshy T2.5 Image To 3D](https://docs.comfy.org/es/development/comfy-router/models/meshy/meshy-t2-5-image-to-3d/code)| `meshy/meshy-t2.5-image-to-3d`| Imagen| 3D  
+[Meshy T2.5](https://docs.comfy.org/es/development/comfy-router/models/meshy/meshy-t2-5/code)| `meshy/meshy-t2.5`| Texto| 3D  
+[Meshy T3 Preview Image To 3D](https://docs.comfy.org/es/development/comfy-router/models/meshy/meshy-t3-preview-image-to-3d/code)| `meshy/meshy-t3-preview-image-to-3d`| Imagen| 3D  
+[Meshy T3 Preview](https://docs.comfy.org/es/development/comfy-router/models/meshy/meshy-t3-preview/code)| `meshy/meshy-t3-preview`| Texto| 3D  
 [Model Edit](https://docs.comfy.org/es/development/comfy-router/models/meshy/model-edit/code)| `meshy/model-edit`| Texto, Imagen, 3D| 3D  
 [Relief](https://docs.comfy.org/es/development/comfy-router/models/meshy/relief/code)| `meshy/relief`| Imagen| Imagen + 3D  
 [Remesh](https://docs.comfy.org/es/development/comfy-router/models/meshy/remesh/code)| `meshy/remesh`| 3D| 3D  
 [Rigging Check](https://docs.comfy.org/es/development/comfy-router/models/meshy/rigging-check/code)| `meshy/rigging-check`| 3D| Texto  
 [Rigging](https://docs.comfy.org/es/development/comfy-router/models/meshy/rigging/code)| `meshy/rigging`| 3D| 3D  
+[Video To Motion](https://docs.comfy.org/es/development/comfy-router/models/meshy/video-to-motion/code)| `meshy/video-to-motion`| Video| 3D  
   
 ## MiniMax
 
@@ -810,6 +845,7 @@ Modelo| ID| Entrada| Salida
 [GPT 6.1 Terra](https://docs.comfy.org/es/development/comfy-router/models/openai/gpt-6-1-terra/code)| `openai/gpt-6.1-terra`| Texto, Imagen| Texto  
 [GPT 6.2 Astra](https://docs.comfy.org/es/development/comfy-router/models/openai/gpt-6-2-astra/code)| `openai/gpt-6.2-astra`| Texto, Imagen| Texto  
 [GPT 6.2 Sol](https://docs.comfy.org/es/development/comfy-router/models/openai/gpt-6-2-sol/code)| `openai/gpt-6.2-sol`| Texto, Imagen| Texto  
+[GPT 6.3 Astra](https://docs.comfy.org/es/development/comfy-router/models/openai/gpt-6-3-astra/code)| `openai/gpt-6.3-astra`| Texto, Imagen| Texto  
 [GPT 6 Astra](https://docs.comfy.org/es/development/comfy-router/models/openai/gpt-6-astra/code)| `openai/gpt-6-astra`| Texto, Imagen| Texto  
 [GPT 6 Luna](https://docs.comfy.org/es/development/comfy-router/models/openai/gpt-6-luna/code)| `openai/gpt-6-luna`| Texto, Imagen| Texto  
 [GPT 6 Sol](https://docs.comfy.org/es/development/comfy-router/models/openai/gpt-6-sol/code)| `openai/gpt-6-sol`| Texto, Imagen| Texto  
@@ -846,6 +882,7 @@ Modelo| ID| Entrada| Salida
 [V3.5](https://docs.comfy.org/es/development/comfy-router/models/pixverse/v3-5/code)| `pixverse/v3.5`| Texto| Video  
 [V6 Max](https://docs.comfy.org/es/development/comfy-router/models/pixverse/v6-max/code)| `pixverse/v6-max`| Texto| Video  
 [V6](https://docs.comfy.org/es/development/comfy-router/models/pixverse/v6/code)| `pixverse/v6`| Texto| Video  
+[V7](https://docs.comfy.org/es/development/comfy-router/models/pixverse/v7/code)| `pixverse/v7`| Texto| Video  
   
 ## Pruna
 
@@ -987,6 +1024,7 @@ Modelo| ID| Entrada| Salida
 [Clean Audio Video](https://docs.comfy.org/es/development/comfy-router/models/veed/clean-audio-video/code)| `veed/clean-audio-video`| Video| Video + Audio  
 [Clean Audio](https://docs.comfy.org/es/development/comfy-router/models/veed/clean-audio/code)| `veed/clean-audio`| Audio| Audio  
 [Fabric 1.0](https://docs.comfy.org/es/development/comfy-router/models/veed/fabric-1-0/code)| `veed/fabric-1.0`| Imagen, Audio| Video + Audio  
+[Fabric 2.0](https://docs.comfy.org/es/development/comfy-router/models/veed/fabric-2-0/code)| `veed/fabric-2.0`| Imagen, Audio| Video + Audio  
 [Fabric H3](https://docs.comfy.org/es/development/comfy-router/models/veed/fabric-h3/code)| `veed/fabric-h3`| Imagen, Audio, Texto| Video + Audio  
 [Lipsync 2.0](https://docs.comfy.org/es/development/comfy-router/models/veed/lipsync-2-0/code)| `veed/lipsync-2.0`| Video, Audio| Video + Audio  
 [Video Background Removal Fast](https://docs.comfy.org/es/development/comfy-router/models/veed/video-background-removal-fast/code)| `veed/video-background-removal-fast`| Video| Video  

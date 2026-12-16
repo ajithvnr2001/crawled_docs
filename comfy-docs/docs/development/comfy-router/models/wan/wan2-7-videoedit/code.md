@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/wan/wan2-7-videoedit/code/
 title: Use Wan 2.7 Video Edit with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T02:52:03.678034+00:00
+fetched_at: 2026-12-16T17:51:44.997464+00:00
 ---
 
 # Use Wan 2.7 Video Edit with Comfy Router - ComfyUI

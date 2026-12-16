@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/stability/upscale-conservative/code/
 title: Use Upscale Conservative with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T02:52:11.067478+00:00
+fetched_at: 2026-12-16T17:51:55.181660+00:00
 ---
 
 # Use Upscale Conservative with Comfy Router - ComfyUI

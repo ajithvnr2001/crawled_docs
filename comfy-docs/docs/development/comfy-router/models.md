@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/
 title: Comfy Router models - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T02:52:02.079398+00:00
+fetched_at: 2026-12-16T17:51:39.803577+00:00
 ---
 
 # Comfy Router models - ComfyUI
@@ -71,7 +71,7 @@ Every model available through Comfy Router, grouped by provider, with the input 
 
 Copy pageCopy page
 
-Comfy Router serves 354 models, all listed on this page. By output: 109 video, 136 image, 73 audio, 53 3D, 53 text. A model with more than one output, such as video with audio, counts once in the total and once under each of its outputs. Every model below is served by the same route, `POST /v2/models/{provider}/{model}`, with the model’s own JSON body. Each page shows a working request in Python, TypeScript, and cURL. For discovery, schemas, errors, retries, and billing, see [Using the Comfy Router API](https://docs.comfy.org/development/comfy-router/api). Some of these models can also be served by an aggregator on the same route and the same model ID. [Serving providers](https://docs.comfy.org/development/comfy-router/providers) lists which provider covers which model, and how to select one.
+Comfy Router serves 359 models, all listed on this page. By output: 109 video, 136 image, 73 audio, 58 3D, 53 text. A model with more than one output, such as video with audio, counts once in the total and once under each of its outputs. Every model below is served by the same route, `POST /v2/models/{provider}/{model}`, with the model’s own JSON body. Each page shows a working request in Python, TypeScript, and cURL. For discovery, schemas, errors, retries, and billing, see [Using the Comfy Router API](https://docs.comfy.org/development/comfy-router/api). Some of these models can also be served by an aggregator on the same route and the same model ID. [Serving providers](https://docs.comfy.org/development/comfy-router/providers) lists which provider covers which model, and how to select one.
 
 ## Find by output
 
@@ -408,8 +408,10 @@ Audio (73)
 
 
 
-3D (53)
+3D (58)
 
+  * [Seed 3D 3.0](https://docs.comfy.org/development/comfy-router/models/byteplus/seed3d-3-0/code): `byteplus/seed3d-3.0`
+  * [Waffle Cone 3D](https://docs.comfy.org/development/comfy-router/models/byteplus/waffle-cone-3d/code): `byteplus/waffle-cone-3d`
   * [Swing Choreo](https://docs.comfy.org/development/comfy-router/models/cartwheel/swing-choreo/code): `cartwheel/swing-choreo`
   * [Swing Sketch](https://docs.comfy.org/development/comfy-router/models/cartwheel/swing-sketch/code): `cartwheel/swing-sketch`
   * [Hi3dv3.0](https://docs.comfy.org/development/comfy-router/models/hi3d/hi3dv3-0/code): `hi3d/hi3dv3.0`
@@ -460,6 +462,9 @@ Audio (73)
   * [V3.1 20260211 Image To Model](https://docs.comfy.org/development/comfy-router/models/tripo/v3-1-20260211-image-to-model/code): `tripo/v3.1-20260211-image-to-model`
   * [V3.1 20260211 Multiview To Model](https://docs.comfy.org/development/comfy-router/models/tripo/v3-1-20260211-multiview-to-model/code): `tripo/v3.1-20260211-multiview-to-model`
   * [V3.1 20260211 Text To Model](https://docs.comfy.org/development/comfy-router/models/tripo/v3-1-20260211-text-to-model/code): `tripo/v3.1-20260211-text-to-model`
+  * [V3.5 20261108 Image To Model](https://docs.comfy.org/development/comfy-router/models/tripo/v3-5-20261108-image-to-model/code): `tripo/v3.5-20261108-image-to-model`
+  * [V3.5 20261108 Multiview To Model](https://docs.comfy.org/development/comfy-router/models/tripo/v3-5-20261108-multiview-to-model/code): `tripo/v3.5-20261108-multiview-to-model`
+  * [V3.5 20261108 Text To Model](https://docs.comfy.org/development/comfy-router/models/tripo/v3-5-20261108-text-to-model/code): `tripo/v3.5-20261108-text-to-model`
   * [Jst 2 Scene](https://docs.comfy.org/development/comfy-router/models/viggle/jst-2-scene/code): `viggle/jst-2-scene`
   * [Motion Capture](https://docs.comfy.org/development/comfy-router/models/viggle/motion-capture/code): `viggle/motion-capture`
   * [Text To Motion](https://docs.comfy.org/development/comfy-router/models/viggle/text-to-motion/code): `viggle/text-to-motion`
@@ -610,6 +615,7 @@ Model| ID| Input| Output
 [Seed Audio 1.0 Multilingual](https://docs.comfy.org/development/comfy-router/models/byteplus/seed-audio-1-0-multilingual/code)| `byteplus/seed-audio-1.0-multilingual`| Text| Audio  
 [Seed Audio 1.0](https://docs.comfy.org/development/comfy-router/models/byteplus/seed-audio-1-0/code)| `byteplus/seed-audio-1.0`| Text| Audio  
 [Seed Audio 1.5 261128](https://docs.comfy.org/development/comfy-router/models/byteplus/seed-audio-1-5-261128/code)| `byteplus/seed-audio-1-5-261128`| Text, Image, Audio, Video| Audio + Video  
+[Seed 3D 3.0](https://docs.comfy.org/development/comfy-router/models/byteplus/seed3d-3-0/code)| `byteplus/seed3d-3.0`| Image| 3D  
 [Seedance 1.0 Pro 250528](https://docs.comfy.org/development/comfy-router/models/byteplus/seedance-1-0-pro-250528/code)| `byteplus/seedance-1-0-pro-250528`| Text, Image| Video  
 [Seedance 1.0 Pro Fast 251015](https://docs.comfy.org/development/comfy-router/models/byteplus/seedance-1-0-pro-fast-251015/code)| `byteplus/seedance-1-0-pro-fast-251015`| Text, Image| Video  
 [Seedream 4.0 250828](https://docs.comfy.org/development/comfy-router/models/byteplus/seedream-4-0-250828/code)| `byteplus/seedream-4-0-250828`| Text, Image| Image  
@@ -618,6 +624,7 @@ Model| ID| Input| Output
 [Seedream 5.0 Flash 260915](https://docs.comfy.org/development/comfy-router/models/byteplus/seedream-5-0-flash-260915/code)| `byteplus/seedream-5-0-flash-260915`| Text, Image| Image  
 [Seedream 5.0 Pro 260628](https://docs.comfy.org/development/comfy-router/models/byteplus/seedream-5-0-pro-260628/code)| `byteplus/seedream-5-0-pro-260628`| Text, Image| Image  
 [Seedream 5.5 261028](https://docs.comfy.org/development/comfy-router/models/byteplus/seedream-5-5-261028/code)| `byteplus/seedream-5-5-261028`| Text, Image| Image  
+[Waffle Cone 3D](https://docs.comfy.org/development/comfy-router/models/byteplus/waffle-cone-3d/code)| `byteplus/waffle-cone-3d`| Image| 3D  
   
 ## Byteplusomnihuman
 
@@ -1009,6 +1016,9 @@ Model| ID| Input| Output
 [V3.1 20260211 Image To Model](https://docs.comfy.org/development/comfy-router/models/tripo/v3-1-20260211-image-to-model/code)| `tripo/v3.1-20260211-image-to-model`| Image| 3D  
 [V3.1 20260211 Multiview To Model](https://docs.comfy.org/development/comfy-router/models/tripo/v3-1-20260211-multiview-to-model/code)| `tripo/v3.1-20260211-multiview-to-model`| Image| 3D  
 [V3.1 20260211 Text To Model](https://docs.comfy.org/development/comfy-router/models/tripo/v3-1-20260211-text-to-model/code)| `tripo/v3.1-20260211-text-to-model`| Text| 3D  
+[V3.5 20261108 Image To Model](https://docs.comfy.org/development/comfy-router/models/tripo/v3-5-20261108-image-to-model/code)| `tripo/v3.5-20261108-image-to-model`| Image| 3D  
+[V3.5 20261108 Multiview To Model](https://docs.comfy.org/development/comfy-router/models/tripo/v3-5-20261108-multiview-to-model/code)| `tripo/v3.5-20261108-multiview-to-model`| Image| 3D  
+[V3.5 20261108 Text To Model](https://docs.comfy.org/development/comfy-router/models/tripo/v3-5-20261108-text-to-model/code)| `tripo/v3.5-20261108-text-to-model`| Text| 3D  
   
 ## Typesafe
 

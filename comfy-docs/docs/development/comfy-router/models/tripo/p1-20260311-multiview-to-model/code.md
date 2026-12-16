@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/tripo/p1-20260311-multiview-to-model/code/
 title: Use P1 20260311 Multiview To Model with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T02:52:09.814195+00:00
+fetched_at: 2026-12-16T17:51:53.166005+00:00
 ---
 
 # Use P1 20260311 Multiview To Model with Comfy Router - ComfyUI

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/veed/video-background-removal-green-screen/code/
 title: Use Video Background Removal Green Screen with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T02:52:07.642617+00:00
+fetched_at: 2026-12-16T17:51:50.196564+00:00
 ---
 
 # Use Video Background Removal Green Screen with Comfy Router - ComfyUI

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/veed/fabric-h3/code/
 title: Use Fabric H3 with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T02:52:08.045657+00:00
+fetched_at: 2026-12-16T17:51:50.809372+00:00
 ---
 
 # Use Fabric H3 with Comfy Router - ComfyUI

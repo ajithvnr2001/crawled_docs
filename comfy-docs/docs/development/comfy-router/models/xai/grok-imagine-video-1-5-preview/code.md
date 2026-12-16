@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/xai/grok-imagine-video-1-5-preview/code/
 title: Use Grok Imagine Video 1.5 Preview with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T02:52:02.294497+00:00
+fetched_at: 2026-12-16T17:51:43.247902+00:00
 ---
 
 # Use Grok Imagine Video 1.5 Preview with Comfy Router - ComfyUI

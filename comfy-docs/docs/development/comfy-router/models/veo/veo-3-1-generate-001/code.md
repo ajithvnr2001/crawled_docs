@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/veo/veo-3-1-generate-001/code/
 title: Use Veo 3.1 Generate 001 with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T02:52:07.407797+00:00
+fetched_at: 2026-12-16T17:51:50.672282+00:00
 ---
 
 # Use Veo 3.1 Generate 001 with Comfy Router - ComfyUI

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/tencent/hy-3d-3-6/code/
 title: Use Hy 3D 3.6 with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T02:52:10.032626+00:00
+fetched_at: 2026-12-16T17:51:54.469073+00:00
 ---
 
 # Use Hy 3D 3.6 with Comfy Router - ComfyUI

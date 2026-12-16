@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/tencent/hunyuan-3d-part/code/
 title: Use Hunyuan 3D Part with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T02:52:10.208988+00:00
+fetched_at: 2026-12-16T17:51:54.599838+00:00
 ---
 
 # Use Hunyuan 3D Part with Comfy Router - ComfyUI

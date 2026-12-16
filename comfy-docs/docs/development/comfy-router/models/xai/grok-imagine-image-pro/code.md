@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/xai/grok-imagine-image-pro/code/
 title: Use Grok Imagine Image Pro with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T02:52:03.244599+00:00
+fetched_at: 2026-12-16T17:51:44.583302+00:00
 ---
 
 # Use Grok Imagine Image Pro with Comfy Router - ComfyUI

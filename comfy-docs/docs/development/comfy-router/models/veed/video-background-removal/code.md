@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/veed/video-background-removal/code/
 title: Use Video Background Removal with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T02:52:07.516282+00:00
+fetched_at: 2026-12-16T17:51:50.357534+00:00
 ---
 
 # Use Video Background Removal with Comfy Router - ComfyUI
