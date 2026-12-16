@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/cli/installation/
 title: Install and update the CLI - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:55:06.734676+00:00
+fetched_at: 2026-12-16T03:02:51.015509+00:00
 ---
 
 # Install and update the CLI - Fish Audio
@@ -13,10 +13,10 @@ fetched_at: 2026-12-15T03:55:06.734676+00:00
 
 Back to top
 
+  * Install the latest release
   * Package managers
     * Homebrew
     * APT
-  * Pin a release
   * Update
   * Uninstall
 
@@ -28,11 +28,27 @@ Get Started
 
 Copy pageCopy page
 
-Choose an installer, pin a release for CI, and remove the CLI from macOS, Linux, or Windows.
+Install the latest Fish Audio CLI on macOS, Linux, or Windows, then update or uninstall it.
 
 Copy pageCopy page
 
-The [quickstart](https://docs.fish.audio/cli/quickstart) installs the latest stable release. The installers select the archive for your machine and verify its SHA-256 checksum. You can also [download the release files](https://github.com/fishaudio/fish-audio-cli/releases/latest) directly.
+## Install the latest release
+
+Use the installer for your platform. It downloads the latest stable release and verifies its SHA-256 checksum.
+
+macOS or Linux
+
+Windows x64
+    
+    
+    curl -fsSL https://fish.audio/install.sh | sh
+    
+    
+    
+    & ([scriptblock]::Create((irm https://fish.audio/install.ps1)))
+    
+
+On macOS or Linux, run `export PATH="$HOME/.local/bin:$PATH"` if the installer asks you to. Add the same line to your shell profile for future sessions. On Windows, open a new terminal. Run `fa --version` to verify the installation, then [sign in and generate speech](https://docs.fish.audio/cli/quickstart#save-your-first-mp3).
 
 Platform| Supported targets  
 ---|---  
@@ -40,11 +56,11 @@ macOS| Apple silicon and Intel
 Linux with glibc, including WSL| ARM64 and x86-64  
 Windows with PowerShell 5.1 or later| x64  
   
-On Linux, check your architecture with `uname -m` and your glibc version with `getconf GNU_LIBC_VERSION`. The 0.1.2 binaries require glibc 2.34 or later on x86-64 (amd64) and 2.39 or later on ARM64 (aarch64). This applies to the installer, Homebrew, and APT.
+On Linux, check your architecture with `uname -m` and your glibc version with `getconf GNU_LIBC_VERSION`. The CLI requires glibc 2.34 or later on x86-64 (amd64) and 2.39 or later on ARM64 (aarch64). This applies to the installer, Homebrew, and APT. To install in a custom location, set `FISHAUDIO_INSTALL_ROOT=DIR` (or pipe to `sh -s -- --root DIR` on macOS and Linux, or pass `-Root DIR` on Windows) and add `DIR/bin` to your `PATH`. You can also [download the release files](https://github.com/fishaudio/fish-audio-cli/releases/latest) directly.
 
 ## Package managers
 
-Choose one installation method to avoid multiple copies of `fa` on your PATH.
+If you prefer a package manager, choose one of these methods instead of running the installer.
 
 ### Homebrew
 
@@ -57,7 +73,11 @@ On macOS or Linux, install from the [Fish Audio tap](https://github.com/fishaudi
 
 ### APT
 
-On Debian or Ubuntu with `curl` and `sudo` installed, run this once to add the [signed Fish Audio repository](https://github.com/fishaudio/apt). It verifies the signing key and limits its use to this repository.
+On Debian or Ubuntu, add the [Fish Audio repository](https://github.com/fishaudio/apt) once before installing.
+
+Add the signed APT repository (first install only)
+
+These commands require `curl` and `sudo`. They verify the signing key and restrict its use to the Fish Audio repository.
     
     
     (
@@ -69,44 +89,27 @@ On Debian or Ubuntu with `curl` and `sudo` installed, run this once to add the [
       sudo install -Dm644 "$key" /etc/apt/keyrings/fishaudio.gpg
       echo 'deb [signed-by=/etc/apt/keyrings/fishaudio.gpg] https://fishaudio.github.io/apt stable main' | sudo tee /etc/apt/sources.list.d/fishaudio.list
       sudo apt update
-      sudo apt install fishaudio
-      fa --version
     )
     
 
-## Pin a release
-
-Run the download step in an empty directory. Review the script before running it. Replace `0.1.2` with the release you want.
-
-macOS or Linux
-
-Windows x64
+Once the repository is configured, install the CLI.
     
     
-    curl -fsSL https://fish.audio/install.sh -o install.sh
-    sh install.sh --version 0.1.2
-    export PATH="$HOME/.local/bin:$PATH"
+    sudo apt install fishaudio
     fa --version
     
-    
-    
-    Invoke-WebRequest https://fish.audio/install.ps1 -OutFile install.ps1
-    & .\install.ps1 -Version 0.1.2
-    $env:Path = "$HOME\.local\bin;$env:Path"
-    fa --version
-    
-
-The default directory is `~/.local/bin`. To change it, pass `--root DIR` or `-Root DIR` to the installer and add `DIR/bin` to your `PATH`.
 
 ## Update
 
-For Homebrew, run `brew upgrade fishaudio/tap/fishaudio`. For APT, run `sudo apt update && sudo apt install --only-upgrade fishaudio`. For a script installation, check for updates first. Run `fa update` to review and install the new release.
+For a script installation, run `fa update --check` to inspect whether a newer release is available, then run `fa update` to download, verify, and install it in place without prompting.
     
     
     fa update --check
     fa update
     fa --version
     
+
+Package-managed installations refuse `fa update` (exit `2`). For Homebrew, run `brew upgrade fishaudio/tap/fishaudio`. For APT, run `sudo apt update && sudo apt install --only-upgrade fishaudio`.
 
 ## Uninstall
 

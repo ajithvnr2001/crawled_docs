@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/models-pricing/models-overview/
 title: Models Overview - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:55:13.372651+00:00
+fetched_at: 2026-12-16T03:02:50.182283+00:00
 ---
 
 # Models Overview - Fish Audio
@@ -42,13 +42,13 @@ You want to| Use| Where
 Generate speech for apps, voice agents, IVR, or enterprise use| [`s3-pro`](https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro) (recommended)| `POST /v1/tts`, the with-timestamps routes, the TTS WebSocket  
 Try the API or prototype at no cost| [`s3-pro-free`](https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro#free-tier-s3-pro-free)| `POST /v1/tts`, the with-timestamps routes, the TTS WebSocket  
 Direct an expressive performance for content or entertainment| [`drama-3`](https://docs.fish.audio/features/text-to-speech/drama-3)| `POST /v1/tts`  
-Run a full-duplex voice agent| [`live-3`](https://docs.fish.audio/features/duplex-api)| [Duplex API](https://docs.fish.audio/features/duplex-api) (`wss://api.fish.audio/v1/duplex/converse`, 8 languages, $1.00 / session hour) and [Fish Audio Agent Platform](https://docs.fish.audio/agents/overview) (`voice.engine: "live3"`, English sessions)  
+Run a full-duplex voice agent| [`live-3`](https://docs.fish.audio/features/duplex-api)| [Duplex API](https://docs.fish.audio/features/duplex-api) (`wss://api.fish.audio/v1/duplex/converse`, 8 languages, $1.00 / session hour) and [Fish Audio Agent Platform](https://docs.fish.audio/agents/overview) (`voice.engine: "live3"`, the same 8 languages)  
 Run a speech-to-speech voice agent| [`realtime-1-mini`](https://docs.fish.audio/api-reference/endpoint/websocket/realtime)| [Fish Realtime](https://docs.fish.audio/api-reference/endpoint/websocket/realtime) (`wss://api.fish.audio/v1/realtime`, OpenAI Realtime API protocol with the GA event names, $1.20 / session hour)  
 Transcribe recordings, with audio tags and speakers| [`transcribe-2-pro`](https://docs.fish.audio/developer-guide/models-pricing/models/transcribe-2#transcribe-2-pro) (recommended)| `POST /v1/asr`  
 Transcribe live audio for a voice agent| [`transcribe-stream-2`](https://docs.fish.audio/developer-guide/models-pricing/models/transcribe-2#transcribe-stream-2) (recommended)| `wss://api.fish.audio/v1/asr/realtime`  
 Create a new voice from a text description| [`voice-design-1`](https://docs.fish.audio/features/voice-design)| `POST /v1/voice-design`  
   
-S3 Pro costs $15.00 / M UTF-8 bytes. TTFA, DPA, and zero data retention (ZDR) guarantees are available under an enterprise agreement. See [Pricing & Rate Limits](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits). To listen to the model, see the [Fish Audio S3 Pro page](https://fish.audio/s3-pro/).
+S3 Pro costs $15.00 / M UTF-8 bytes. TTFA, DPA, and zero data retention (ZDR) guarantees are available under an enterprise agreement. See [Pricing & Rate Limits](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits). To listen to the model, see the [Fish Audio S3 Pro page](https://fish.audio/s3-pro/). Realtime1-Mini costs $1.20 / session hour. Its independent benchmark results against other speech-to-speech models are on the [Fish Audio Realtime1-Mini page](https://fish.audio/realtime1-mini/).
 
 ## Model Evolution
 
@@ -66,7 +66,7 @@ Text to speech: S2.1-Pro branches into three model series. S3 Pro is for accurat
 
 ## Live 3 (full duplex)
 
-`live-3`. Listens while it speaks. 8 languages on the Duplex API ($1.00 / session hour), and English sessions on the Agent Platform.
+`live-3`. Listens while it speaks. 8 languages on the Duplex API ($1.00 / session hour) and on the Agent Platform.
 
 ## Speech to Text
 

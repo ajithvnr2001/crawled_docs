@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/overview/capabilities/
 title: Overview - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:55:11.762856+00:00
+fetched_at: 2026-12-16T03:02:49.294626+00:00
 ---
 
 # Overview - Fish Audio
@@ -30,7 +30,7 @@ Everything Fish Audio can do, and how to build with it
 
 Copy pageCopy page
 
-Fish Audio is a voice AI platform. Use the [web app](https://docs.fish.audio/overview/platform) in your browser or the [CLI](https://docs.fish.audio/cli/quickstart) in your terminal. To integrate Fish Audio into an application, use the [REST API](https://docs.fish.audio/api-reference/introduction), [SDK](https://docs.fish.audio/developer-guide/sdk-guide/quickstart), or [Duplex API](https://docs.fish.audio/features/duplex-api) over WebSocket.
+Fish Audio is a voice AI platform. Use the [web app](https://docs.fish.audio/overview/platform) in your browser or the [CLI](https://docs.fish.audio/cli/quickstart) in your terminal. To integrate Fish Audio into an application, use the [REST API](https://docs.fish.audio/api-reference/introduction), [SDK](https://docs.fish.audio/developer-guide/sdk-guide/quickstart), or, over WebSocket, the [Duplex API](https://docs.fish.audio/features/duplex-api) and [Fish Realtime](https://docs.fish.audio/features/fish-realtime).
 
 ## Core features
 
@@ -52,7 +52,11 @@ Transcribe live audio turn by turn with `transcribe-stream-2`, with turn detecti
 
 ## Duplex API
 
-Build full-duplex voice agents with `live-3` over a WebSocket API (not yet in the web app or SDKs): turn detection, backchannels, interruption handling, and streamed speech.
+Build full-duplex voice agents with `live-3` over a WebSocket API or `fa duplex converse` in the CLI (not yet in the web app or SDKs): turn detection, backchannels, interruption handling, and streamed speech.
+
+## Fish Realtime
+
+Run a speech-to-speech voice agent with `realtime-1-mini` over one WebSocket, using the OpenAI Realtime API protocol: the model hears the caller directly, takes turns, and calls your function tools.
 
 ## Voice Design
 
@@ -97,7 +101,8 @@ These text-to-speech models power most capabilities:
   * **`s3-pro`** : the recommended model. Tied for #1 overall on the Artificial Analysis Speech Arena, with lower latency than S2.1-Pro, TTFA, DPA, and ZDR guarantees available under an enterprise agreement, and the same `[bracket]` natural-language control and multi-speaker dialogue as the S2 models, plus paired scoped tags such as `<whisper>…</whisper>`.
   * **`s3-pro-free`** : the same model at $0 for testing, prototyping, and development, under fair-use limits and without the TTFA, DPA, and ZDR guarantees available for `s3-pro` under an enterprise agreement.
   * **`drama-3`** : built for voice direction and content creation, with plain-language directions, sounds and pauses, and paired scoped tags such as `<whisper>…</whisper>`. See [Drama 3](https://docs.fish.audio/features/text-to-speech/drama-3).
-  * **Live 3** (`live-3`): full-duplex speech model for voice agents. Available on the [Duplex API](https://docs.fish.audio/features/duplex-api) (`wss://api.fish.audio/v1/duplex/converse`, 8 languages, $1.00 / session hour) and on the [Fish Audio Agent Platform](https://docs.fish.audio/agents/overview) (`voice.engine: "live3"`), where it is the default for new English sessions.
+  * **Live 3** (`live-3`): full-duplex speech model for voice agents. Available on the [Duplex API](https://docs.fish.audio/features/duplex-api) (`wss://api.fish.audio/v1/duplex/converse`, 8 languages, $1.00 / session hour) and on the [Fish Audio Agent Platform](https://docs.fish.audio/agents/overview) (`voice.engine: "live3"`, the same 8 languages), where it is the default for new agents.
+  * **Realtime1-Mini** (`realtime-1-mini`): speech-to-speech model for voice agents. It hears the caller’s audio directly, with no speech-to-text step, and answers in a Fish Audio voice. Available on [Fish Realtime](https://docs.fish.audio/api-reference/endpoint/websocket/realtime) (`wss://api.fish.audio/v1/realtime`, $1.20 / session hour) and in the Agent Platform’s [realtime mode](https://docs.fish.audio/agents/build/realtime-mode) (preview).
   * **`s2.1-pro`** : improved quality, latency, and throughput over S2-Pro, with TTFA and DPA guarantees available under an enterprise agreement.
   * **`s2-pro`** : the previous-generation S2 model, with multi-speaker and natural-language expression control.
   * **`s1`** : the previous generation, with `(parenthesis)` emotion tags. S1 is deprecated and will be retired on December 31, 2026. After that date, requests that specify `s1` are served by `s3-pro`. See [Migrate from S1](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-s1).
@@ -115,6 +120,10 @@ To transcribe live audio, `transcribe-stream-2` (recommended) and `transcribe-st
 ## Use the web app
 
 No code: generate audio, clone voices, and produce projects in your browser.
+
+## Use the CLI
+
+Synthesize speech, transcribe audio, and manage Voice Agents from your terminal or CI with `fa`.
 
 ## Build with the SDK
 

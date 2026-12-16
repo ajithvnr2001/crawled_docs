@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/build/llm-fallback/
 title: LLM Fallback for Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:55:09.417906+00:00
+fetched_at: 2026-12-16T03:02:51.164058+00:00
 ---
 
 # LLM Fallback for Voice Agents - Fish Audio
@@ -110,7 +110,7 @@ Changes take effect for new sessions after you [publish](https://docs.fish.audio
 Field| Content  
 ---|---  
 `model`| A platform model id. Same values as `llm.model`.  
-`custom`| Your own OpenAI-compatible endpoint: `base_url`, `model`, `api_key`. Same rules as [`llm.custom`](https://docs.fish.audio/agents/build/custom-llm#point-the-agent-at-your-endpoint). Fallback endpoints don’t take `headers`.  
+`custom`| Your own OpenAI-compatible endpoint: `base_url`, `model`, `api_key`. These three are written the same way as in [`llm.custom`](https://docs.fish.audio/agents/build/custom-llm#point-the-agent-at-your-endpoint). A fallback endpoint doesn’t take `headers` or `response_timeout_ms`: to give it more time to start its reply, set the entry’s `ttft_timeout_ms`.  
   
 Rules:
 

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/manage-voices/
 title: Manage Voices - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:55:13.450568+00:00
+fetched_at: 2026-12-16T03:02:49.434770+00:00
 ---
 
 # Manage Voices - Fish Audio
@@ -151,7 +151,7 @@ API (curl)
 
 ### Filtering and pagination
 
-Narrow the list with `title`, `tags`, or `language`, and page with `page_size` and `page_number`. Omit `self_only` (API: `self`) to search the public [Voice Library](https://docs.fish.audio/overview/platform) instead of just your own models. In the public Voice Library, `total` stops at `1000` and then means at least 1,000 voices; `total_is_exact` tells you whether it is the real count. You can page through the first 1,000 results only, and later pages come back empty. To reach other voices, narrow the search, for example with `title`.
+Narrow the list with `title`, `tags`, or `language`, and page with `page_size` and `page_number`. Omit `self_only` (API: `self`) to search the public [Voice Library](https://docs.fish.audio/overview/platform) instead of just your own models. In the public Voice Library, a page must start within the first 1,000 voices but can end past them: with `page_size=30` the last page you can request is page 34, which ends at voice 1,020, and later pages come back empty. When `total_is_exact` is `false`, `total` only shows how far paging reaches (`1020` here), not how many voices match, so do not show it as a count. A title search in the default order (without `author_id` or `licensed`) returns at most its 200 best matches, and `total` counts only those. To reach other voices, narrow the search, for example with `title`.
 
 Python
 
@@ -169,6 +169,70 @@ API (curl)
     
     curl "https://api.fish.audio/model?self=true&title=narration&page_size=50&page_number=2" \
       --header "Authorization: Bearer $FISH_API_KEY"
+    
+
+To read every voice you can reach, request the next page while `has_more` is `true`: it is `false` on the last page paging can reach, even when more voices match. The SDKs return `has_more` and `total_is_exact` on each page, with the API’s other paging fields (in Go, `HasMore` and `TotalIsExact`, nil when the response leaves them out).
+
+Python
+
+JavaScript
+
+Go
+    
+    
+    page_number = 1
+    while True:
+        page = client.voices.list(
+            title="narration",
+            page_size=50,
+            page_number=page_number,
+        )
+        for v in page.items:
+            print(v.id, v.title)
+        if not page.has_more:
+            break
+        page_number += 1
+    
+    if page.total_is_exact:
+        print(f"{page.total} voices")
+    
+    
+    
+    let page;
+    let pageNumber = 1;
+    do {
+      page = await client.voices.search({
+        title: "narration",
+        page_size: 50,
+        page_number: pageNumber++,
+      });
+      for (const v of page.items) {
+        console.log(v._id, v.title);
+      }
+    } while (page.has_more);
+    
+    if (page.total_is_exact) {
+      console.log(`${page.total} voices`);
+    }
+    
+    
+    
+    for pageNumber := 1; ; pageNumber++ {
+    	page, err := client.Voices.List(ctx, &fishaudio.ListVoicesParams{
+    		Title:      "narration",
+    		PageSize:   50,
+    		PageNumber: pageNumber,
+    	})
+    	if err != nil {
+    		return err
+    	}
+    	for _, v := range page.Items {
+    		fmt.Println(v.ID, v.Title)
+    	}
+    	if page.HasMore == nil || !*page.HasMore {
+    		break
+    	}
+    }
     
 
 ### Visibility

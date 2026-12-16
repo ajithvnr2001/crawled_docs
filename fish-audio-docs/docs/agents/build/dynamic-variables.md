@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/build/dynamic-variables/
 title: Dynamic Variables for Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-29T16:26:04.897850+00:00
+fetched_at: 2026-12-16T03:02:51.110297+00:00
 ---
 
 # Dynamic Variables for Voice Agents - Fish Audio
@@ -195,12 +195,12 @@ Variable| Value| Notes
 ---|---|---  
 `system.channel`| `phone_inbound`, `phone_outbound`, or `web_voice`| Web SDK, API, and preview sessions are `web_voice`. A test uses its own channel, see [Agent tests](https://docs.fish.audio/agents/test/agent-tests).  
 `system.timezone`| The session’s resolved IANA timezone, for example `Asia/Tokyo`| `UTC` when nothing resolves. Always equals the session’s `timezone` field; see [which timezone a session uses](https://docs.fish.audio/agents/build/time-timezone#which-timezone-a-session-uses).  
-`system.today`| Today’s date in that timezone, ISO 8601 `YYYY-MM-DD`| The calendar date at session creation. There is no `system.now`; see Current date and time.  
-`system.language`| The session language code, one of the [52 supported languages](https://docs.fish.audio/agents/build/voice-language#speaking-language)| The `language` [override](https://docs.fish.audio/agents/deploy/authenticated-sessions#overrides) when the request carries one, otherwise the agent’s [speaking language](https://docs.fish.audio/agents/build/voice-language#speaking-language).  
-`system.caller_number`| The human party’s number, E.164| Inbound: the caller (empty if the carrier withheld the number, for example `anonymous` or one of Twilio’s placeholder numbers, or it is not a valid E.164 number). Outbound: the number you dialed. Empty on non-phone sessions.  
+`system.today`| Today’s date in that timezone, ISO 8601 `YYYY-MM-DD`, for example `2026-08-21`| The calendar date at session creation. There is no `system.now`; see Current date and time.  
+`system.language`| The session language code, one of the [52 supported languages](https://docs.fish.audio/agents/build/voice-language#speaking-language), for example `en`| The `language` [override](https://docs.fish.audio/agents/deploy/authenticated-sessions#overrides) when the request carries one, otherwise the agent’s [speaking language](https://docs.fish.audio/agents/build/voice-language#speaking-language).  
+`system.caller_number`| The human party’s number, E.164, for example `+14155550123`| Inbound: the caller (empty if the carrier withheld the number, for example `anonymous` or one of Twilio’s placeholder numbers, or it is not a valid E.164 number). Outbound: the number you dialed. Empty on non-phone sessions.  
 `system.caller_id_withheld`| `"true"` or `"false"` (text, like every system variable)| `"true"` when an inbound caller’s number was withheld, `"false"` for an inbound call with a number, an outbound call, and a WhatsApp call. Empty on non-phone sessions. See Phone numbers.  
 `system.caller_number_spoken`| The same number written for speech, for example `+1; 4 1 5; 5 5 5; 0 1 2 3`| Use it wherever the agent should say the number out loud; see Reading a number out loud. Empty whenever `system.caller_number` is empty.  
-`system.dialed_number`| Your workspace number, E.164| Inbound: the number that was called. Outbound: the number the call was placed from. Empty on non-phone sessions.  
+`system.dialed_number`| Your workspace number, E.164, for example `+14155550100`| Inbound: the number that was called. Outbound: the number the call was placed from. Empty on non-phone sessions.  
 `system.session_id`| The session’s id, for example `sess_5f3e…`| Send it from a webhook tool to tie each tool call to its session. Outside the agent, the same id is in the `POST /v1/agent/sessions` [response](https://docs.fish.audio/agents/deploy/authenticated-sessions), the SDK’s `connect` event, and `session.session_id` in [post-call webhooks](https://docs.fish.audio/agents/monitor/webhooks), and [`GET /v1/agent/sessions/{session_id}`](https://docs.fish.audio/agents/monitor/conversation-history#get-a-session) accepts it.  
   
 ### Reading a number out loud

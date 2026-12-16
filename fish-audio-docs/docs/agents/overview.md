@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/overview/
 title: Voice Agents Overview - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-22T15:30:40.459489+00:00
+fetched_at: 2026-12-16T03:02:51.351480+00:00
 ---
 
 # Voice Agents Overview - Fish Audio
@@ -103,6 +103,10 @@ Upload documents the agent retrieves from during conversations. Update a source 
 ## Tools
 
 Call your backend with [webhook tools](https://docs.fish.audio/agents/build/webhook-tools), run code in your app with [client tools](https://docs.fish.audio/agents/build/client-tools), and toggle built-in [system tools](https://docs.fish.audio/agents/build/system-tools).
+
+## Realtime mode
+
+Run voice calls on one speech-to-speech model that hears the caller directly, in every language. In preview.
 
 ## Dynamic variables
 

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/cli/authentication/
 title: Authentication and teams - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:55:06.428787+00:00
+fetched_at: 2026-12-16T03:02:50.228929+00:00
 ---
 
 # Authentication and teams - Fish Audio
@@ -15,6 +15,10 @@ Back to top
 
   * Sign in on your computer
   * Use a team API key
+  * Billing, ephemeral tokens, and audit logs
+    * Top up API credit
+    * Issue a token
+    * Revoke leaked keys
   * Protect your session
 
 
@@ -49,18 +53,64 @@ Use `fa team switch` to select a different team in the browser. To inspect the d
     fa auth key-info --use-api-key --json
     
 
-Read `team_id` and `effective_scopes`. `key-info` defaults to the environment key. Most other commands prefer a saved browser session. Pass `--use-api-key` on each supported command to select the environment key explicitly, even on a shared runner.
+Read `team_id` and `effective_scopes`. `key-info` defaults to `FISH_API_KEY`. Other supported commands fall back to `FISH_API_KEY` automatically when no local browser session exists, and prefer the saved session when one is present so a read-only login never silently escalates. Pass `--use-api-key` to select `FISH_API_KEY` explicitly, even on a shared machine.
 
 Task| Scopes for a scoped key  
 ---|---  
-Synthesize speech| `tts:write`  
+Synthesize speech or audio infill| `tts:write`  
 Transcribe audio| `stt:write`  
+Stream full-duplex speech| `realtime:write`  
 Design a voice| `voice_design:write`  
-Read or change workspace voices| `models:read` or `models:write`, respectively  
+Read workspace voices| `models:read`  
+Read dictionaries| `models:read` or `tts:write`  
+Change voices or dictionaries| `models:write`  
 Run and poll Voice Agent tests| `agents:write` and `agents:read`  
-Check API credit| `billing:read`  
+Check API credit or plan| `billing:read`  
+Mint single-use ephemeral tokens| `tokens:mint` plus the requested scopes  
+Read team audit logs| `audit_log:read` (owner/admin key)  
   
 For other endpoints, check `cli.api_key_permission` in [the offline API catalog](https://docs.fish.audio/cli/reference).
+
+## Billing, ephemeral tokens, and audit logs
+
+Both queries below use the team behind `FISH_API_KEY`. Checking the plan requires `billing:read`. For audit events, the team must have audit logs enabled and an owner or admin must create the scoped key with `audit_log:read`.
+    
+    
+    fa billing plan --use-api-key --json
+    fa audit list --since 2026-01-01T00:00:00Z --limit 25 --use-api-key --json
+    
+
+### Top up API credit
+
+Top-ups use your browser sign-in. Run `fa team current` and confirm you have the owner, admin, or billing role on the intended team. This example creates a one-time checkout for 10 USD. Choose an amount from 1 to 10,000 USD.
+    
+    
+    fa billing top-up --amount 10 --no-wait --json
+    
+
+Open `checkout_url` from the JSON receipt and pay once. Keep the link private. To wait for credit, set `REFERENCE` to the receipt’s `reference` in your shell and query the same order.
+    
+    
+    fa billing top-up status "${REFERENCE:?Set REFERENCE from the checkout receipt}" --wait
+    
+
+If creation was interrupted before you received a reference, follow the CLI recovery instructions with the same amount and `--request-id` within 23 hours.
+
+### Issue a token
+
+Mint a short-lived single-use `ek-fish-` client token. The required `--json` output contains the new secret. Send it directly to the client and keep it out of logs.
+    
+    
+    fa auth token mint --scope tts:write --ttl-seconds 60 --use-api-key --json
+    
+
+### Revoke leaked keys
+
+Check `exposed-keys.txt` first. Supply only keys you intend to permanently revoke, one per line. This command skips confirmation and requires no sign-in.
+    
+    
+    fa auth revoke-exposed --stdin --yes < exposed-keys.txt
+    
 
 ## Protect your session
 

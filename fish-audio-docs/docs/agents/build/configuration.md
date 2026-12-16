@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/build/configuration/
 title: Voice Agent Configuration - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:55:11.724610+00:00
+fetched_at: 2026-12-16T03:02:50.304431+00:00
 ---
 
 # Voice Agent Configuration - Fish Audio
@@ -52,7 +52,7 @@ Configuration is the Builder’s home tab: define how your agent behaves, how it
 
 ## System prompt
 
-The system prompt sets the personality, goals, and guardrails that steer every reply. It is capped at **64,000 tokens** , or **32,000 tokens** when the agent runs `google/gemma-4-26b-a4b-it`. The API rejects a longer prompt with `422 Unprocessable Entity`, and also a model change that would leave the prompt over the new model’s cap. [`GET /v1/agent/llm-models`](https://docs.fish.audio/api-reference/endpoint/agent/list-llm-models) returns each model’s cap as `max_system_prompt_tokens`. Keeping it under **2,000 tokens** is recommended: shorter prompts cut latency and cost, and hold the model’s attention better. It can also be replaced for a single session by sending `overrides.system_prompt` when [creating the session](https://docs.fish.audio/agents/deploy/authenticated-sessions#overrides). To personalize the prompt per session without replacing it, write `{{placeholders}}`: [custom variables](https://docs.fish.audio/agents/build/dynamic-variables#custom-variables) such as `{{customer_name}}` take the values you pass when creating the session, and [system variables](https://docs.fish.audio/agents/build/dynamic-variables#system-variables) such as `{{system.caller_number}}` or `{{system.today}}` are filled in by the platform.
+The system prompt sets the personality, goals, and guardrails that steer every reply. It is capped at **64,000 tokens** , or **32,000 tokens** when the agent runs `google/gemma-4-26b-a4b-it` or `realtime-1-mini` ([realtime mode](https://docs.fish.audio/agents/build/realtime-mode)). The API rejects a longer prompt with `422 Unprocessable Entity`, and also a model change that would leave the prompt over the new model’s cap. [`GET /v1/agent/llm-models`](https://docs.fish.audio/api-reference/endpoint/agent/list-llm-models) returns each model’s cap as `max_system_prompt_tokens`. Keeping it under **2,000 tokens** is recommended: shorter prompts cut latency and cost, and hold the model’s attention better. It can also be replaced for a single session by sending `overrides.system_prompt` when [creating the session](https://docs.fish.audio/agents/deploy/authenticated-sessions#overrides). To personalize the prompt per session without replacing it, write `{{placeholders}}`: [custom variables](https://docs.fish.audio/agents/build/dynamic-variables#custom-variables) such as `{{customer_name}}` take the values you pass when creating the session, and [system variables](https://docs.fish.audio/agents/build/dynamic-variables#system-variables) such as `{{system.caller_number}}` or `{{system.today}}` are filled in by the platform.
 
 Keep the prompt focused:
 
@@ -342,6 +342,8 @@ Section| What it holds| Documented in
 `variables`| Default values for the `{{placeholders}}` in the configured text and what a placeholder without a value does| [Dynamic variables](https://docs.fish.audio/agents/build/dynamic-variables#default-values)  
 `llm`| Conversation model settings, including a custom LLM endpoint and fallback models| [Custom LLM](https://docs.fish.audio/agents/build/custom-llm), [LLM Fallback](https://docs.fish.audio/agents/build/llm-fallback)  
   
+One field sits beside the sections: `mode` picks what runs the agent’s voice calls. `pipeline` (default) runs the language model (`llm`) with the speech model. `realtime` (preview) runs the whole call on one speech-to-speech model. See [Realtime mode](https://docs.fish.audio/agents/build/realtime-mode).
+
 ## Going further
 
 ## Voice & language

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/cli/troubleshooting/
 title: Troubleshoot CLI commands - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:55:06.875606+00:00
+fetched_at: 2026-12-16T03:02:49.924306+00:00
 ---
 
 # Troubleshoot CLI commands - Fish Audio
@@ -42,7 +42,7 @@ Exit| Common cause| Next step
 ---|---|---  
 `0`| Success| Consume the result or saved file.  
 `1`| Failed check or command error| Inspect the report and stderr. `agent diff --exit-code` also returns 1 for differences.  
-`2`| Invalid input or output path| Check `--help` and choose a new filename.  
+`2`| Invalid input, output path, or missing confirmation| Check `--help` and the target. Choose a fresh filename or use your package manager if needed. Confirm destructive actions only after review.  
 `3`| Missing credentials or insufficient permissions| Check the [team and key scopes](https://docs.fish.audio/cli/authentication).  
 `4`| Insufficient credit or unsuccessful top-up| Check `fa billing balance` or the existing order.  
 `5`| Connection failure, rate limit, or temporary service error| Back off before retrying reads. Verify the outcome of writes first.  
@@ -56,7 +56,7 @@ Operation| Check before retrying
 ---|---  
 Synthesis or transcription| Check the saved result and team usage. Repeating the request may incur another charge.  
 Agent tests| [Resume with the batch ID](https://docs.fish.audio/cli/ci#resume-a-batch).  
-Top-up| Run `fa billing top-up status REFERENCE --wait` with the existing order reference.  
+Top-up| Use the [original checkout reference or request ID](https://docs.fish.audio/cli/authentication#top-up-api-credit).  
 Outbound call| Reuse the original `--idempotency-key` with the same request.  
   
 ## Fix local setup

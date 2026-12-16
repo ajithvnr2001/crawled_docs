@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/cli/ci/
 title: Run Voice Agent tests in CI - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:55:06.454813+00:00
+fetched_at: 2026-12-16T03:02:50.095303+00:00
 ---
 
 # Run Voice Agent tests in CI - Fish Audio
@@ -33,7 +33,7 @@ Copy pageCopy page
 
 ## Run a manual check
 
-Save this as `.github/workflows/agent-tests.yml` on your default branch. Select **Actions → Test Voice Agent → Run workflow**. This job runs tests without publishing. It pins CLI version `0.1.2`. Change the pin when you adopt a new release.
+Save this as `.github/workflows/agent-tests.yml` on your default branch. Select **Actions → Test Voice Agent → Run workflow**. This job installs the latest stable CLI release and runs tests without publishing. To lock a runner to a specific release tag, pass `-s -- --version VERSION` to `sh`.
     
     
     name: Test Voice Agent
@@ -46,7 +46,7 @@ Save this as `.github/workflows/agent-tests.yml` on your default branch. Select 
           - name: Install Fish Audio CLI
             shell: bash
             run: |
-              curl -fsSL https://fish.audio/install.sh | sh -s -- --version 0.1.2
+              curl -fsSL https://fish.audio/install.sh | sh
               echo "$HOME/.local/bin" >> "$GITHUB_PATH"
           - name: Check the remote draft
             env:
@@ -55,7 +55,11 @@ Save this as `.github/workflows/agent-tests.yml` on your default branch. Select 
             shell: bash
             run: |
               if fa agent check "$AGENT_ID" --use-api-key --timeout 600 --json > report.json; then
-                jq -e '.publish_body' report.json > publish.json
+                jq -e --arg id "$AGENT_ID" '
+                  select(.passed == true and .batch.agent_id == $id)
+                  | .publish_body
+                  | select(.expected_config_hash | strings | length > 0)
+                ' report.json > publish.json
               else
                 code=$?
                 jq -c '.batch.runs[]? | {test_id, status, needs_review}' report.json

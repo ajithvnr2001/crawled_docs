@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/resources/agent-quickstart/
 title: Coding Assistant Quickstart - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:55:12.656187+00:00
+fetched_at: 2026-12-16T03:02:50.643598+00:00
 ---
 
 # Coding Assistant Quickstart - Fish Audio
@@ -53,6 +53,10 @@ Raw REST + WebSocket for any language: auth, endpoints, MessagePack/JSON/multipa
 
 Voice agents over the Agents API: create and publish an agent, reach it in the console, on your own page, or by phone, and read the conversation back.
 
+## fish-audio-cli
+
+Terminal, shell scripts, and CI with `fa` / `fishaudio`: TTS, ASR, voices, dictionaries, audio infill, duplex, Voice Agent drafts/tests, and offline API schemas.
+
 2
 
 Set your API key
@@ -88,6 +92,10 @@ Prompt in plain language; it uses the correct client, methods, and error types:
 ## Build a voice agent
 
 “Build a Fish Audio voice agent that takes orders for my bakery, and give me a browser demo I can talk to.”
+
+## Automate with the CLI
+
+“Use `fa` in a shell script to generate narration with SRT captions and run our Voice Agent test suite in GitHub Actions.”
 
 ## Install options
 
@@ -194,6 +202,13 @@ High-value URLs by task
   * [Python SDK Overview](https://docs.fish.audio/api-reference/sdk/python/overview.md)
   * [JavaScript SDK Reference](https://docs.fish.audio/api-reference/sdk/javascript/api-reference.md)
 
+**CLI & terminal automation**
+
+  * [CLI Quickstart](https://docs.fish.audio/cli/quickstart.md)
+  * [CLI Command & Offline API Reference](https://docs.fish.audio/cli/reference.md)
+  * [Voice Agents as Code (`fa agent`)](https://docs.fish.audio/cli/agents.md)
+  * [Run Voice Agent Tests in CI](https://docs.fish.audio/cli/ci.md)
+
 **Voice agents**
 
   * [Agents Quickstart](https://docs.fish.audio/agents/quickstart.md)
@@ -232,6 +247,7 @@ Task routing
   * **Clone or manage voices** → Creating Voice Models and the `/model` endpoints.
   * **Stream audio in real time** → WebSocket TTS Streaming and the realtime guides.
   * **Pick a model or estimate cost** → Models Overview and Pricing & Rate Limits.
+  * **Run terminal commands, scripts, or CI checks** → CLI Quickstart, CLI Command Reference (`fa api show --schema`), and Voice Agents in CI.
 
 
 

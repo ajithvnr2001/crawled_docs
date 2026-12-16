@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/websocket/realtime/
 title: Fish Realtime - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:55:06.690112+00:00
+fetched_at: 2026-12-16T03:02:50.547765+00:00
 ---
 
 # Fish Realtime - Fish Audio
@@ -55,7 +55,7 @@ Copy pageCopy page
   * The model decides when to speak: when the caller has finished, when they interrupt, and which sounds (such as “mm-hm” while the agent talks) are not an interruption.
   * The protocol is the OpenAI Realtime API protocol with the GA event names. Client code written for it needs few changes; see Differences from OpenAI Realtime.
 
-
+To see how Realtime1-Mini compares with other speech-to-speech models, the [Fish Audio Realtime1-Mini page](https://fish.audio/realtime1-mini/) has its independent benchmark results, where it is the only open-weight model on the Artificial Analysis Speech to Speech chart, and example calls you can try in Agent Builder.
 
 This is a different endpoint from the [Duplex API](https://docs.fish.audio/features/duplex-api) (`/v1/duplex/converse`), where you bring your own language model, and from the [OpenAI-compatible Realtime endpoint](https://docs.fish.audio/developer-guide/compat/realtime-protocol) (`/compat/v1/realtime`), which offers text to speech and transcription without an agent or turn detection.
 
@@ -197,6 +197,7 @@ Node.js
                     return  # the agent finished its answer
             elif kind == "error":
                 print(f"\n[error {event['error']['code']}] {event['error']['message']}")
+        sys.exit("The session closed before the agent finished its answer.")
     
     
     async def main(path):
@@ -320,6 +321,7 @@ Node.js
     });
     const send = event => ws.send(JSON.stringify(event));
     let sender;
+    let finished = false;
     
     ws.on("open", () => {
       send({
@@ -379,7 +381,10 @@ Node.js
           const { status, usage, output } = event.response;
           console.log(`\n[response ${status}, usage ${JSON.stringify(usage)}]`);
           const calls = output.filter(item => item.type === "function_call");
-          if (status === "completed" && calls.length === 0) ws.close(); // the agent finished its answer
+          if (status === "completed" && calls.length === 0) {
+            finished = true; // the agent finished its answer
+            ws.close();
+          }
           break;
         }
         case "error":
@@ -391,6 +396,10 @@ Node.js
     ws.on("close", () => {
       clearTimeout(sender);
       writeWav("reply.wav", Buffer.concat(reply), OUTPUT_RATE);
+      if (!finished) {
+        console.error("The session closed before the agent finished its answer.");
+        process.exitCode = 1;
+      }
     });
     ws.on("error", err => console.error(err.message));
     setTimeout(() => ws.close(), 60_000).unref();

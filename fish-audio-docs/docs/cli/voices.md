@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/cli/voices/
 title: Find, design, and clone voices - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:55:06.800175+00:00
+fetched_at: 2026-12-16T03:02:51.045309+00:00
 ---
 
 # Find, design, and clone voices - Fish Audio
@@ -16,6 +16,7 @@ Back to top
   * Find a public voice
   * Design a private voice
   * Clone from a recording
+  * Choose between fa voice and fa model
 
 
 
@@ -72,6 +73,22 @@ Use a recording you have permission to clone. Supply its exact transcript or omi
     
 
 Use the returned `id` with `fa tts --voice`. If creation is interrupted, check `fa voice list --mine --query "Studio voice"` before creating another voice.
+
+## Choose between `fa voice` and `fa model`
+
+Both commands return 32-character hex IDs that work interchangeably with `fa tts --voice`:
+
+  * **`fa voice`** manages workspace voices (`--mine`, `--workspace ID`), imports signed Voice Design receipts (`--from-design`), and searches public voices.
+  * **`fa model`** calls `/model` CRUD directly when you need training readiness polling (`--wait` and `--timeout`), link-shared visibility (`--visibility unlist`), or tag replacement (`--tag` and `--clear-tags`).
+
+
+    
+    
+    fa model create --title "Narrator" --audio sample.wav --text "The exact words in the sample." --wait --json
+    fa model update VOICE_ID --visibility unlist --tag narration --json
+    
+
+In non-interactive scripts, pass `--yes` to `fa voice delete` or `fa model delete`.
 
 Was this page helpful?
 

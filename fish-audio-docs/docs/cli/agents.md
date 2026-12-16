@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/cli/agents/
 title: Manage Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:55:06.551864+00:00
+fetched_at: 2026-12-16T03:02:50.351198+00:00
 ---
 
 # Manage Voice Agents - Fish Audio
@@ -57,7 +57,27 @@ New draft
     fa agent pull "$agent_id" --dir receptionist
     
 
-Edit `config.prompt.first_message` in `receptionist/agent.json`. The file also includes tools and tests. Review sensitive content before committing it. For a write-only secret, use `{"$env":"WEBHOOK_SECRET"}` and inject `WEBHOOK_SECRET` into the environment of `fa agent push` through your secret manager.
+Edit `config.prompt.first_message` in `receptionist/agent.json`. The file also includes tools and tests. Review sensitive content before committing it. For a write-only secret, use `{"$env":"WEBHOOK_SECRET"}` and inject `WEBHOOK_SECRET` into the environment of `fa agent push` through your secret manager. `agent.json` uses a strict eight-key top-level structure (`agent_id`, `team_id`, `revision`, `config`, `tools`, `tests`, `test_ids`, `references`):
+    
+    
+    {
+      "agent_id": "...",
+      "team_id": "...",
+      "revision": "...",
+      "config": {},
+      "tools": {},
+      "tests": {},
+      "test_ids": [],
+      "references": {}
+    }
+    
+
+  * Keep existing object keys intact; clear fields with `null`, `""`, `{}`, or `[]` instead of deleting keys, and add no unknown top-level properties.
+  * Declare a new inline tool or test under `tools` or `tests` with a `"new:ALIAS"` key and reference `"new:ALIAS"` in `config.tools.tool_ids` or `test_ids`.
+  * Pass `--force` to `fa agent pull` to overwrite local edits you have not pushed, and `--exit-code` to `fa agent diff` in scripts (`0` when clean, `1` when different).
+  * To delete an agent non-interactively, pass `--confirm-name "EXACT_NAME"` to `fa agent delete`.
+
+
     
     
     fa agent diff --dir receptionist
@@ -73,17 +93,23 @@ Push refreshes the local file. The live version stays unchanged until you publis
 
 ## Test and publish
 
-[Attach at least one test](https://docs.fish.audio/agents/test/agent-tests) to your draft. Run the tests and inspect `batch.runs` in the report.
+[Attach at least one test](https://docs.fish.audio/agents/test/agent-tests) to your draft. After a successful push, run the tests. The report may contain conversations, so save it in a private directory.
     
     
-    fa agent check "$agent_id" --json > report.json
+    report_dir=$(mktemp -d) &&
+      fa agent check "$agent_id" --json > "$report_dir/report.json"
     
 
-**Publishing changes the live agent.** After a successful check, use the report from this agent to publish only the tested configuration.
+Inspect `batch.runs` in `$report_dir/report.json`. **Publishing changes the live agent.** After a successful check, run this in the same shell to publish the tested configuration.
     
     
-    jq -e 'select(.passed == true) | .publish_body' report.json > publish.json &&
-      fa agent publish "$agent_id" --body publish.json --json
+    jq -e --arg id "$agent_id" '
+      select(.passed == true and .batch.agent_id == $id)
+      | .publish_body
+      | select(.expected_config_hash | strings | length > 0)
+    ' \
+      "${report_dir:?Run the check first}/report.json" > "$report_dir/publish.json" &&
+      fa agent publish "$agent_id" --body "$report_dir/publish.json" --json
     
 
 If the server returns HTTP 409, review the new draft and test it again. For automated checks, see [CI](https://docs.fish.audio/cli/ci).
@@ -98,7 +124,7 @@ Inspect `fa agent list-agent-versions "$agent_id" --json`. Find the row where `i
 
 ## Calls and recordings
 
-Use `fa agent phone search --country-code US` to check inventory and `fa agent phone list` to see your numbers. Buying a number starts a recurring rental. To call a consenting recipient, use a published agent and an owned number. Check `fa agent call start --help` before dialing.
+Use `fa agent phone search --country-code US` to check inventory and `fa agent phone list` to see your numbers. Buying a number starts a recurring rental. To call a consenting recipient, use a published agent and an owned number. Check `fa agent call start --help` before dialing. Without a terminal, pass `--yes` to `phone buy`, `phone release`, `call start`, or `call end`.
     
     
     fa agent call list --agent-id "$agent_id"

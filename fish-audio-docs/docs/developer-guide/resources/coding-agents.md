@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/resources/coding-agents/
 title: AI Coding Assistants - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:22.654918+00:00
+fetched_at: 2026-12-16T03:02:50.975688+00:00
 ---
 
 # AI Coding Assistants - Fish Audio
@@ -28,7 +28,7 @@ More
 
 Copy pageCopy page
 
-Install the Fish Audio skill so your coding agent writes correct SDK and API code
+Install the Fish Audio skills so your coding agent writes correct SDK, API, and CLI workflows
 
 Copy pageCopy page
 
@@ -53,6 +53,10 @@ Raw REST + WebSocket for any language or edge runtime: auth, endpoints, MessageP
 ## fish-audio-agents
 
 Voice agents over the Agents API: create and publish an agent, reach it in the console, on your own page, or by phone, and read the conversation back.
+
+## fish-audio-cli
+
+Terminal, shell scripts, and CI with `fa` / `fishaudio`: TTS, ASR, voices, dictionaries, audio infill, duplex, Voice Agent drafts/tests, and offline API schemas.
 
 ### Install options
 
@@ -106,6 +110,10 @@ Once installed, ask your agent in plain language; it will use the correct client
 ## Build a voice agent
 
 “Build a Fish Audio voice agent that takes orders for my bakery, and give me a browser demo I can talk to.”
+
+## Automate with the CLI
+
+“Use `fa` in a shell script to generate narration with SRT captions and run our Voice Agent test suite in GitHub Actions.”
 
 ## Or connect via MCP
 

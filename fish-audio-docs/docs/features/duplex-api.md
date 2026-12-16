@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/duplex-api/
 title: Duplex API - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:55:12.559873+00:00
+fetched_at: 2026-12-16T03:02:49.572717+00:00
 ---
 
 # Duplex API - Fish Audio
@@ -24,6 +24,7 @@ Back to top
     * 3\. Execute tools at the right time
     * 4\. Reconcile interruptions
     * 5\. Finish after the farewell
+  * Audio-only turns (for audio-in LLMs)
   * Choose a voice
   * Choose a language
   * Connection errors and recovery
@@ -54,7 +55,7 @@ Capability| How you use it
 Continuous audio| Send microphone or call audio and receive generated speech on the same WebSocket.  
 Eager turns| Start preparing a response during a caller’s pause, before their turn is committed.  
 Interruptions| Stop playback when the caller interrupts and continue from what they actually heard.  
-Your own model and tools| Stream text from your chosen LLM and keep tool execution in your backend.  
+Your own model and tools| Stream text from your chosen text or audio-native LLM (`turns.transcription: false`) and keep tool execution in your backend.  
 Voice selection| Configure a supported voice reference for the session.  
   
 The API is a voice protocol. Browser, WebRTC, or telephony connections to your application require the corresponding client or channel integration.
@@ -350,6 +351,34 @@ On `reply.interrupted`, stop playing queued audio from that reply. Use the final
 
 When your application decides to end the call, wait for the farewell’s `reply.done` and allow the playback buffer to drain before closing the connection. Closing immediately can cut off the final words.
 
+## Audio-only turns (for audio-in LLMs)
+
+If you use an audio-native LLM that reads caller audio directly, set `turns.transcription: false` in `session.start`. Fish skips speech-to-text transcription and runs server-side audio turn detection while continuing to stream caller audio directly to the voice model — preserving autonomous backchannels, prosody, and barge-in interruption handling.
+    
+    
+    {
+      "type": "session.start",
+      "audio": {
+        "encoding": "pcm_s16le",
+        "sample_rate": 16000,
+        "output_sample_rate": 24000
+      },
+      "turns": {
+        "transcription": false,
+        "eagerness": "default",
+        "eager": true,
+        "backchannel": true,
+        "speech_started": true
+      }
+    }
+    
+
+  * **`turns.transcription`** (default `true`): When `false`, Fish emits the same turn lifecycle (`turn.speech_started`, `turn.speech_ended`, `turn.eager`, `turn.resumed`, `turn.committed`, `turn.dropped`, `turn.backchannel`). `turn.eager` and `turn.committed` carry `text: null` and `language: null`, and `turn.backchannel` carries `text: null`. `turn.interim` is not emitted (even if `turns.interim: true`), `turn.committed.kind` is always `"turn"`, and `turn.dropped` only fires on `asr_lost`.
+  * **`turns.eagerness`** (`"default"` or `"low"`, optional): Accepted only when `turns.transcription` is `false` (sending `eagerness` with `transcription: true` fails with `invalid_session_start`). `"default"` favors lower turn-end latency; `"low"` waits longer before ending a turn.
+  * **`audio_start_ms` and `audio_end_ms`**: Integer offsets on `turn.eager` and `turn.committed` (and `audio_start_ms` on `turn.speech_started`), measured in milliseconds from sample 0 of the `audio` frames sent to the server — including frames sent before `session.started`, audio sent during `listen.pause`, and any silence frames inserted by an SDK, while excluding server-generated keepalives. (When `turns.transcription` is `true`, these fields are `null`.)
+
+Keep your local audio buffer aligned with every `audio` frame actually sent on the WebSocket (including silence frames — for example, pace your own stream and disable automatic silence fill where an SDK supports it, such as `silenceFill: false` in the JavaScript SDK, or send frames directly over the WebSocket). Slice `[audio_start_ms, audio_end_ms]` when `turn.eager` or `turn.committed` arrives, pass that audio slice to your audio-native LLM, and stream the reply text back over `reply.text` (with `for: eager_id` during speculative eager turns). Cancel in-flight speculative generation on `turn.resumed`, and reconcile interrupted replies using `reply.done.heard_text` as in transcribed mode.
+
 ## Choose a voice
 
 The starter defaults to **Clara**. Choose a preset from the **Voice** dropdown, or choose **Custom…** and enter a Fish Voice Library reference ID. Selecting a voice applies to the next call. These presets are Voice Library counterparts of the named Live 3 voices. For Duplex, send the reference ID in `session.start.voice.reference_id`, not a name such as `clara`.
@@ -445,4 +474,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/features/duplex-api.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/features/duplex-api)
 
-[Realtime](https://docs.fish.audio/features/speech-to-text/realtime)[Voice Design](https://docs.fish.audio/features/voice-design)
+[Realtime](https://docs.fish.audio/features/speech-to-text/realtime)[Fish Realtime](https://docs.fish.audio/features/fish-realtime)

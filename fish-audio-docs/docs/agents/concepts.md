@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/concepts/
 title: Voice Agents Core Concepts - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T19:40:05.124919+00:00
+fetched_at: 2026-12-16T03:02:51.396564+00:00
 ---
 
 # Voice Agents Core Concepts - Fish Audio
@@ -137,11 +137,11 @@ An agent talks with callers in one of two ways, set by its [speech model](https:
 ---|---|---  
 Models| Drama 3, S2.1 Pro| Live 3  
 Turn-taking| Takes turns: listens, then speaks| Listens while it speaks, and acknowledges the caller  
-Languages| All 52 speaking languages| English. Sessions in other languages use the cascade  
+Languages| All 52 speaking languages| English, Japanese, Chinese, Korean, Spanish, French, German, Portuguese. Sessions in other languages use the cascade  
 Voices| Any Voice Library voice, including your clones| Live 3’s own voices, or a Voice Library voice  
 Delivery controls| Speaking speed, expressive mode, pronunciation dictionaries| Set by the model, tuned with a situation prompt  
   
-New agents start on Live 3. Switch to the cascade for languages other than English, for the closest match to a cloned voice, or for control over delivery.
+New agents start on Live 3. Outside English, give the agent a Voice Library voice or one of your clones: Live 3’s own voices speak English only. A session in any other language runs on the cascade on its own. Switch to the cascade for the closest match to a cloned voice, or for control over delivery. Both run inside the agent’s default `pipeline` mode. In [realtime mode](https://docs.fish.audio/agents/build/realtime-mode) (preview), one speech-to-speech model runs the whole voice call instead.
 
 ## Deleting resources
 
@@ -184,4 +184,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/agents/concepts.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/agents/concepts)
 
-[Quickstart](https://docs.fish.audio/agents/quickstart)[Pricing & Limits](https://docs.fish.audio/agents/pricing)
+[Quickstart with the SDKs](https://docs.fish.audio/agents/sdk-quickstart)[Pricing & Limits](https://docs.fish.audio/agents/pricing)

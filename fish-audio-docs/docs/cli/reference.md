@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/cli/reference/
 title: CLI command reference - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:55:06.519931+00:00
+fetched_at: 2026-12-16T03:02:50.030297+00:00
 ---
 
 # CLI command reference - Fish Audio
@@ -14,6 +14,7 @@ fetched_at: 2026-12-15T03:55:06.519931+00:00
 Back to top
 
   * Map an API to a command
+  * Automation and command selection
   * Commands by group
 
 
@@ -54,9 +55,17 @@ Read `cli.command`, `cli.credential`, and `cli.api_key_permission`. For example,
 
 For scripts, prefer `--json`, check the [exit code](https://docs.fish.audio/cli/troubleshooting), and explicitly select [your key](https://docs.fish.audio/cli/authentication). For streaming transcripts, consume [JSON Lines](https://docs.fish.audio/cli/asr).
 
+## Automation and command selection
+
+  * **Headless confirmations** — Confirm the target, cost and intent before using `--yes` without a terminal for these commands (`fa agent phone buy`, `fa agent phone release`, `fa agent call start`, `fa agent call end`, `fa voice delete`, `fa model delete`, `fa dictionary archive`, `fa auth revoke-exposed`, and `fa api call DELETE`), or `--confirm-name "EXACT_NAME"` to `fa agent delete`. Missing confirmation exits with code `2`.
+  * **Agent shortcuts vs flat operations** — `fa agent phone` and `fa agent call` expose task flags for common telephony actions. Use the flat API subcommands (such as `fa agent purchase-or-import-phone-number --body` or `fa agent create-phone-call --body`) when you need full JSON request body overrides.
+  * **`fa voice` vs `fa model`** — Use [`fa voice`](https://docs.fish.audio/cli/voices) for workspace voices (`--mine`, `--workspace`, `--from-design`) and public search; use `fa model` for direct `/model` CRUD (`--wait`, `--visibility unlist`, `--clear-tags`).
+
+
+
 ## Commands by group
 
-Generated from `fa 0.1.2`. Expand a group to find a command. Run it with `--help` for option values and defaults.
+Expand a group to find a command. Run it with `--help` for option values and defaults in your installed version.
 
 fa agent
 

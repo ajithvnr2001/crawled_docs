@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/build/voice-language/
 title: Agent Voice & Language - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:23.468764+00:00
+fetched_at: 2026-12-16T03:02:51.461748+00:00
 ---
 
 # Agent Voice & Language - Fish Audio
@@ -207,11 +207,11 @@ API (curl)
 
 To switch back, pick Drama 3 or S2.1 Pro in the selector, or set `voice.engine` to `fish_tts`. The `live3_*` settings are ignored while Live 3 is off.
 
-Live 3 speaks English only. Sessions in another speaking language, including a per-session [language override](https://docs.fish.audio/agents/deploy/authenticated-sessions#overrides), speak through the agent’s text-to-speech model instead. In English sessions, the agent answers in English even when the caller switches language.
+Live 3 speaks English, Japanese, Chinese, Korean, Spanish, French, German, and Portuguese. Outside English, it speaks in a Voice Library voice or one of your clones, so give the agent a voice in its language. Sessions in any other speaking language, including a per-session [language override](https://docs.fish.audio/agents/deploy/authenticated-sessions#overrides), speak through the agent’s text-to-speech model instead. The agent answers in its speaking language even when the caller switches language.
 
 #### Live 3 voices
 
-An agent on Live 3 speaks either one of the voices that come with Live 3, or a voice from the Voice Library. Both are set in `voice.voice_id`. The voices that come with Live 3 exist only there and are not in the Voice Library. Set one by its name: `clara` (default), `nora`, `harper`, `patricia`, `owen`, `marco`, `milo`, or `jonah`. The Builder’s voice picker lists them under **Live 3 voices** , with samples. For a Voice Library voice or one of your clones, set `voice.voice_id` to its id. Live 3 recreates the voice from a sample, so it sounds close to, but not exactly like, the same voice on Drama 3 or S2.1 Pro. If Live 3 can’t use the voice, the session speaks as Clara.
+An agent on Live 3 speaks either one of the voices that come with Live 3, or a voice from the Voice Library. Both are set in `voice.voice_id`. The voices that come with Live 3 exist only there and are not in the Voice Library. Set one by its name: `clara` (default), `nora`, `harper`, `patricia`, `owen`, `marco`, `milo`, or `jonah`. They speak English only. For another speaking language, use a Voice Library voice or one of your clones. For a Voice Library voice or one of your clones, set `voice.voice_id` to its id. Live 3 recreates the voice from a sample, so it sounds close to, but not exactly like, the same voice on Drama 3 or S2.1 Pro. If Live 3 can’t use the voice, the session speaks through the agent’s text-to-speech model.
 
 #### Situation prompt
 
@@ -366,4 +366,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/agents/build/voice-language.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/agents/build/voice-language)
 
-[Configuration](https://docs.fish.audio/agents/build/configuration)[Background Sound & Voice Effect](https://docs.fish.audio/agents/build/background-sound-voice-effect)
+[Create from Template](https://docs.fish.audio/agents/build/create-from-template)[Realtime Mode](https://docs.fish.audio/agents/build/realtime-mode)

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/telephony/phone-numbers/
 title: Phone Numbers for Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T00:41:20.899463+00:00
+fetched_at: 2026-12-16T03:02:51.220948+00:00
 ---
 
 # Phone Numbers for Voice Agents - Fish Audio
@@ -53,8 +53,8 @@ The response is an `available_phone_numbers` array of inventory entries forwarde
 Parameter| Description  
 ---|---  
 `country_code`| ISO 3166-1 alpha-2 country code, `US` (default) or `CA`.  
-`area_code`| Restrict results to one area code, like `415`.  
-`number_type`| `local` (default). The managed inventory is US and Canada local numbers only; `toll_free` returns `400`.  
+`area_code`| Restrict results to one area code, like `415`. For toll-free numbers, one of `800`, `833`, `844`, `855`, `866`, `877` and `888`.  
+`number_type`| `local` (default) or `toll_free`. A toll-free number has its own [rental and per-minute price](https://docs.fish.audio/agents/pricing#phone-calls).  
 `provider`| Inventory to search. Only `twilio` (the default) is available: managed numbers with [call transfer](https://docs.fish.audio/agents/telephony/transfers) support.  
   
 A listed number can still be claimed by someone else before you buy it.

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/changelog/
 title: Changelog - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:55:12.838351+00:00
+fetched_at: 2026-12-16T03:02:49.843738+00:00
 ---
 
 # Changelog - Fish Audio
@@ -22,6 +22,16 @@ Copy pageCopy page
 Complete release history and version updates for all Fish Audio products
 
 Copy pageCopy page
+
+Duplex API: audio-only turn detection (turns.transcription: false)
+
+Fish Audio
+
+December 15, 2026
+
+## Duplex API: audio-only turn detection (`turns.transcription: false`)
+
+`/v1/duplex/converse` now supports audio-only turn detection for audio-native LLMs. Set `session.start.turns.transcription` to `false` (default `true`) and optionally choose `turns.eagerness` (`"default"` or `"low"`).Caller audio continues to stream directly to the voice model so autonomous backchannels and barge-in work normally, while Fish skips speech-to-text and keeps the turn lifecycle (`turn.speech_started`, `turn.speech_ended`, `turn.eager`, `turn.resumed`, `turn.committed`, `turn.dropped`, and `turn.backchannel`). `turn.eager` and `turn.committed` carry `text: null`, `language: null`, and caller input audio offsets (`audio_start_ms` / `audio_end_ms`) to slice your audio buffer; `turn.speech_started` carries `audio_start_ms`; `turn.backchannel` carries `text: null`; and `turn.interim` is not emitted when transcription is off. Existing sessions that omit `turns.transcription` or set it to `true` behave unchanged (with `audio_start_ms` and `audio_end_ms` set to `null`).[Audio-only turns guide](https://docs.fish.audio/features/duplex-api#audio-only-turns-for-audio-in-llms) | [Duplex API Converse reference](https://docs.fish.audio/api-reference/endpoint/websocket/duplex-api-converse)
 
 Fish Realtime: Realtime1-Mini speech-to-speech API
 

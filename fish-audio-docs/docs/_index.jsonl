@@ -291,3 +291,6 @@
 {"url": "https://docs.fish.audio/cli/voices/", "file": "cli/voices.md", "title": "Find, design, and clone voices - Fish Audio", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.fish.audio/cli/tts/", "file": "cli/tts.md", "title": "Generate and play speech - Fish Audio", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.fish.audio/cli/troubleshooting/", "file": "cli/troubleshooting.md", "title": "Troubleshoot CLI commands - Fish Audio", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.fish.audio/agents/build/realtime-mode/", "file": "agents/build/realtime-mode.md", "title": "Realtime Mode for Voice Agents - Fish Audio", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.fish.audio/features/fish-realtime/", "file": "features/fish-realtime.md", "title": "Fish Realtime - Fish Audio", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.fish.audio/developer-guide/integrations/vobiz/", "file": "developer-guide/integrations/vobiz.md", "title": "Vobiz - Fish Audio", "method": "scrapling+scrapegraph"}

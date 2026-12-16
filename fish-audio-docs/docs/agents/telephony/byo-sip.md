@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/telephony/byo-sip/
 title: Bring Your Own Number to Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:55:13.594657+00:00
+fetched_at: 2026-12-16T03:02:49.677765+00:00
 ---
 
 # Bring Your Own Number to Voice Agents - Fish Audio
@@ -19,6 +19,7 @@ Back to top
   * Inbound authentication
   * Carrier walkthroughs
     * Twilio Elastic SIP Trunking
+    * Vobiz
     * Asterisk, FreePBX, and other SIP platforms
   * Outbound calls and transfers
     * Caller ID on transfers
@@ -186,6 +187,10 @@ On the trunk’s **Termination** tab, note the termination SIP URI (`yourprefix.
 Allow transfers (optional)
 
 For [cold transfers](https://docs.fish.audio/agents/telephony/transfers), enable **Call Transfer (SIP REFER)** in the trunk’s settings and also allow transfers to the PSTN. If transfers are limited to SIP destinations, Twilio rejects every transfer to a phone number, so transfers to phone numbers won’t work. To choose the caller ID your team sees on a cold transfer, set **Caller ID for Transfer Target** : **Transferee** shows the caller’s number, **Transferor** shows your imported number.
+
+### Vobiz
+
+Follow the [Vobiz integration guide](https://docs.fish.audio/developer-guide/integrations/vobiz) to connect a Vobiz number, including Indian numbers, for inbound and outbound calls.
 
 ### Asterisk, FreePBX, and other SIP platforms
 
