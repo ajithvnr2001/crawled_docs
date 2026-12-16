@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/platform/limits/
 title: Limits \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T21:23:44.548216+00:00
+fetched_at: 2026-12-16T13:18:20.262668+00:00
 ---
 
 # Limits · Cloudflare Agents docs
@@ -35,9 +35,15 @@ Duration (wall clock) per step 3 | Unlimited (for example, waiting on a database
   
 * * *
 
-Need a higher limit?
+For a higher limit on an Agent, select **Workers** or **Durable Objects** according to which product sets the limit.
 
-To request an adjustment to a limit, complete the [Limit Increase Request Form ↗︎](https://forms.gle/eX6pXvit1wBv77Yw5). If the limit can be increased, Cloudflare will contact you with next steps.
+Request a limit increase
+
+Open [Limits in the Cloudflare dashboard ↗︎](https://dash.cloudflare.com/?to=/:account/limits-usage). To find it from your account, go to **Settings** > **Limits** under **Manage account**.
+
+Select **Request increase** , then choose the product and limit. If the product is listed but the limit is missing, select **Other** and describe the limit.
+
+If Cloudflare can increase the limit, we will contact you with next steps.
 
 ## Footnotes
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/platform/limits/
 title: Limits \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:27.451061+00:00
+fetched_at: 2026-12-16T13:18:20.167348+00:00
 ---
 
 # Limits · Cloudflare Email Service docs
@@ -20,7 +20,7 @@ fetched_at: 2026-12-08T12:58:27.451061+00:00
 
 Email sending quotas, rate limits, and how to request higher limits for production use
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewDaily sending limitsVerified destination addressesEmail content limitsSuppression list limitsZone limitsEmail Routing limits Routing to Workers on the Workers Free plan Emails sent from WorkersCompliance
 
@@ -40,7 +40,7 @@ Interface | Response
 [Workers binding](https://developers.cloudflare.com/email-service/api/send-emails/workers-api/) | `E_DAILY_LIMIT_EXCEEDED`  
 [REST API](https://developers.cloudflare.com/email-service/api/send-emails/rest-api/) | HTTP `429`  
   
-If you need higher sending limits sooner than automatic adjustment provides, refer to "Need a higher limit?" at the bottom of this page to request an increase.
+If you need a higher daily sending limit before it adjusts automatically, follow the steps in **Request a limit increase** at the bottom of this page.
 
 ## Verified destination addresses
 
@@ -119,9 +119,13 @@ All email sending must follow applicable anti-spam laws and regulations to maint
 
 
 
-Need a higher limit?
+Request a limit increase
 
-To request an adjustment to a limit, complete the [Limit Increase Request Form ↗︎](https://forms.gle/eX6pXvit1wBv77Yw5). If the limit can be increased, Cloudflare will contact you with next steps.
+Open [Limits in the Cloudflare dashboard ↗︎](https://dash.cloudflare.com/?to=/:account/limits-usage). To find it from your account, go to **Settings** > **Limits** under **Manage account**.
+
+Select **Request increase** , then choose the product and limit. If the product is listed but the limit is missing, select **Other** and describe the limit.
+
+If Cloudflare can increase the limit, we will contact you with next steps.
 
 [PreviousTest email routing locally](https://developers.cloudflare.com/email-service/observability/local-development/routing/)[NextPricing](https://developers.cloudflare.com/email-service/platform/pricing/)
 

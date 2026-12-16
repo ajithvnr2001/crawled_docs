@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/platform/limits/
 title: Limits \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-26T10:37:15.677895+00:00
+fetched_at: 2026-12-16T13:18:19.891346+00:00
 ---
 
 # Limits · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-26T10:37:15.677895+00:00
 
 # Limits
 
-Last updated Nov 25, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSpending limitsAccount plan limitsRequest and response limitsCPU timeMemoryDuration Runtime updatesDaily requestsSubrequests Worker-to-Worker subrequestsSimultaneous open connectionsEnvironment variablesWorker sizeWorker startup timeNumber of WorkersVersionsRoutes and domains Routes with wrangler dev --remoteCache API limitsLog sizeImage Resizing with WorkersStatic AssetsUnbound and Bundled plan limitsWall time limits by invocation typeRelated resources
 
@@ -48,9 +48,15 @@ per account | 5 | 1,000
 Number of Static Asset files per Worker version | 20,000 | 100,000  
 Individual Static Asset file size | 25 MiB | 25 MiB  
   
-Need a higher limit?
+For some Workers limits, the dashboard prompts you to upgrade from Workers Free to Workers Paid.
 
-To request an adjustment to a limit, complete the [Limit Increase Request Form ↗︎](https://forms.gle/eX6pXvit1wBv77Yw5). If the limit can be increased, Cloudflare will contact you with next steps.
+Request a limit increase
+
+Open [Limits in the Cloudflare dashboard ↗︎](https://dash.cloudflare.com/?to=/:account/limits-usage). To find it from your account, go to **Settings** > **Limits** under **Manage account**.
+
+Select **Request increase** , then choose the product and limit. If the product is listed but the limit is missing, select **Other** and describe the limit.
+
+If Cloudflare can increase the limit, we will contact you with next steps.
 
 * * *
 
@@ -338,9 +344,13 @@ To measure startup time, run `npx wrangler@latest deploy` or `npx wrangler@lates
 
 To reduce startup time, avoid expensive work in global scope. Move initialization logic into your handler or to build time. For example, generating or consuming a large schema at the top level is a common cause of exceeding this limit.
 
-Need a higher limit?
+Request a limit increase
 
-To request an adjustment to a limit, complete the [Limit Increase Request Form ↗︎](https://forms.gle/eX6pXvit1wBv77Yw5). If the limit can be increased, Cloudflare will contact you with next steps.
+Open [Limits in the Cloudflare dashboard ↗︎](https://dash.cloudflare.com/?to=/:account/limits-usage). To find it from your account, go to **Settings** > **Limits** under **Manage account**.
+
+Select **Request increase** , then choose the product and limit. If the product is listed but the limit is missing, select **Other** and describe the limit.
+
+If Cloudflare can increase the limit, we will contact you with next steps.
 
 * * *
 

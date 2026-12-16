@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/spectrum/
 title: Cloudflare Spectrum \u00b7 Cloudflare Spectrum docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-20T09:50:39.500950+00:00
+fetched_at: 2026-12-16T13:18:19.374830+00:00
 ---
 
 # Cloudflare Spectrum · Cloudflare Spectrum docs
@@ -16,9 +16,9 @@ fetched_at: 2026-11-20T09:50:39.500950+00:00
 
 # Cloudflare Spectrum
 
-Last updated Nov 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-Overview:::note Custom TCP/UDP applications require an Enterprise plan with Spectrum as a paid add-on. See Protocols per plan for details, or contact your account team to enable. :::FeaturesRelated productsMore resources
+Overview:::note For applications without a Worker origin, custom TCP/UDP ports require an Enterprise plan with Spectrum as a paid add-on. Refer to Protocols per plan for details, or contact your account team to enable. :::FeaturesRelated productsMore resources
 
 Spectrum provides security and acceleration for any [TCP ↗︎](https://www.cloudflare.com/learning/ddos/glossary/tcp-ip/) or [UDP ↗︎](https://www.cloudflare.com/learning/ddos/glossary/user-datagram-protocol-udp/) based application.
 
@@ -28,17 +28,17 @@ Spectrum allows you to route MQTT, email, file transfer, version control, games,
 
 Note
 
-Custom TCP/UDP applications require an Enterprise plan with Spectrum as a paid add-on. See [Protocols per plan](https://developers.cloudflare.com/spectrum/protocols-per-plan/) for details, or contact your account team to enable.
+For applications without a Worker origin, custom TCP/UDP ports require an Enterprise plan with Spectrum as a paid add-on. Refer to [Protocols per plan](https://developers.cloudflare.com/spectrum/protocols-per-plan/) for details, or contact your account team to enable.
 
 * * *
 
 ## Features
 
-[Route TCP traffic to a Worker](https://developers.cloudflare.com/spectrum/how-to/route-tcp-traffic-to-a-worker/)
+[Route TCP or UDP traffic to a Worker](https://developers.cloudflare.com/spectrum/how-to/route-traffic-to-a-worker/)
 
-Send inbound TCP connections to a Worker's `connect()` handler. Worker origins are in public beta.
+Send inbound TCP connections or UDP flows to a Worker's `connect()` handler.
 
-Use Route TCP traffic to a Worker
+Use Route TCP or UDP traffic to a Worker
 
 [Enable Proxy protocol](https://developers.cloudflare.com/spectrum/how-to/enable-proxy-protocol/)
 

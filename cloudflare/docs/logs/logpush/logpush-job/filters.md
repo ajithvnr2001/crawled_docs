@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/logs/logpush/logpush-job/filters/
 title: Filters \u00b7 Cloudflare Logs docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:16.014176+00:00
+fetched_at: 2026-12-16T13:18:20.497350+00:00
 ---
 
 # Filters · Cloudflare Logs docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:12:16.014176+00:00
 
 # Filters
 
-Last updated Sep 4, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/logs/logpush/logpush-job/filters/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewLogical OperatorsSet filters via API or dashboard API Dashboard
 
@@ -54,7 +54,9 @@ Does not contain | `!contains` | ✅ | ❌ | ❌ | ✅ | ❌ | `{"key":"ClientRe
 Value is in a set of values | `in` | ✅ | ✅ | ❌ | ❌ | ❌ | `{"key":"EdgeResponseStatus","operator":"in","value":[200,201]}`  
 Value is not in a set of values | `!in` | ✅ | ✅ | ❌ | ❌ | ❌ | `{"key":"EdgeResponseStatus","operator":"!in","value":[200,201]}`  
   
-The filter field has limits of approximately 30 operators and 1000 bytes. Anything exceeding this value will return an error.
+The filter field is limited to 1,000 bytes and 100 JSON tokens. In practice, this allows about 10 conditions. Filters that exceed either limit return an error.
+
+For more complex filtering, use [transformers](https://developers.cloudflare.com/logs/logpush/transformers/) instead.
 
 Note
 

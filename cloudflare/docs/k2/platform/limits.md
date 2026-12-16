@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/k2/platform/limits/
 title: Limits \u00b7 Cloudflare K2 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:11:39.134796+00:00
+fetched_at: 2026-12-16T13:18:20.223058+00:00
 ---
 
 # Limits · Cloudflare K2 docs
@@ -18,13 +18,13 @@ fetched_at: 2026-10-08T07:11:39.134796+00:00
 
 # Limits
 
-Last updated Oct 6, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/k2/platform/limits/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAccount limitsStreamsProduce recordsSubscriptions and consuming records
 
-Need a higher limit?
+Request a K2 limit increase
 
-To request an adjustment to a limit, complete the [Limit Increase Request Form ↗︎](https://forms.gle/eX6pXvit1wBv77Yw5). If the limit can be increased, Cloudflare will contact you with next steps.
+To request an adjustment to a K2 limit, complete the [Limit Increase Request Form ↗︎](https://forms.gle/eX6pXvit1wBv77Yw5). If Cloudflare can increase the limit, we will contact you with next steps.
 
 ## Account limits
 

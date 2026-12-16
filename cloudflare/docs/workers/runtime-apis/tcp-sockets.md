@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/runtime-apis/tcp-sockets/
 title: TCP sockets \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-20T09:50:39.202869+00:00
+fetched_at: 2026-12-16T13:18:18.958859+00:00
 ---
 
 # TCP sockets · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-20T09:50:39.202869+00:00
 
 # TCP sockets
 
-Last updated Nov 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 Overviewconnect() SocketAddress SocketOptions SocketInfo SocketOpportunistic TLS (StartTLS)Handle errorsClose TCP connectionsConsiderationsTroubleshooting proxy request failed, cannot connect to the specified address TCP Loop detected Connections to port 25 are prohibited
 
@@ -108,13 +108,16 @@ The `connect()` function returns a TCP socket, with both a [readable](https://de
 
 ### `Socket`
 
+  * `protocol` — `"tcp"` or `"udp"`
+
+    * This read-only property is available when [UDP ingress](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#udp-ingress) is enabled. Use it in a [`connect()` handler](https://developers.cloudflare.com/workers/runtime-apis/handlers/connect/#udp-flows) to distinguish TCP connections from UDP flows.
   * `readable` : ReadableStream
 
-    * Returns the readable side of the TCP socket.
+    * Returns the readable side of the socket. For TCP sockets, chunks are byte streams. For inbound UDP flows, each chunk is one datagram (`Uint8Array`).
   * `writable` : WritableStream
 
-    * Returns the writable side of the TCP socket.
-    * The `WritableStream` returned only accepts chunks of `Uint8Array` or its views.
+    * Returns the writable side of the socket.
+    * The `WritableStream` accepts `ArrayBuffer` or `ArrayBufferView` values (such as `Uint8Array`). For inbound UDP flows, each write sends one datagram.
   * `opened` `Promise<SocketInfo>`
 
     * This promise is resolved when the socket connection is established and is rejected if the socket encounters an error.
@@ -123,7 +126,7 @@ The `connect()` function returns a TCP socket, with both a [readable](https://de
     * This promise is resolved when the socket is closed and is rejected if the socket encounters an error.
   * `close()` `Promise<void>`
 
-    * Closes the TCP socket. Both the readable and writable streams are forcibly closed.
+    * Closes a TCP socket, forcibly closing both the readable and writable streams. For inbound UDP flows, return from `connect()` to end the flow.
   * `startTls()` : Socket
 
     * Upgrades an insecure socket to a secure one that uses TLS, returning a new [Socket](https://developers.cloudflare.com/workers/runtime-apis/tcp-sockets#socket). Note that in order to call `startTls()`, you must set [`secureTransport`](https://developers.cloudflare.com/workers/runtime-apis/tcp-sockets/#socketoptions) to `starttls` when initially calling `connect()` to create the socket.
@@ -200,7 +203,7 @@ You can close a TCP connection by calling `close()` on the socket. This will clo
   * Each open TCP socket counts towards the maximum number of [open connections](https://developers.cloudflare.com/workers/platform/limits/#simultaneous-open-connections) that can be simultaneously open.
   * When created from within a Durable Object, an open TCP socket keeps the Durable Object in memory and causes it to incur duration charges for up to 15 minutes per connection. After 15 minutes, the socket stops keeping the Durable Object alive (the socket itself continues operating) and the [standard eviction rules](https://developers.cloudflare.com/durable-objects/concepts/durable-object-lifecycle/) resume.
   * By default, Workers cannot create outbound TCP connections on port `25` to send email to SMTP mail servers. [Cloudflare Email Workers](https://developers.cloudflare.com/email-service/api/route-emails/) provides APIs to process and forward email.
-  * To handle inbound TCP connections, export a [`connect()` handler](https://developers.cloudflare.com/workers/runtime-apis/handlers/connect/). Another Worker can forward a connection over a [service binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/), or you can create a [Spectrum application with the Worker as its origin](https://developers.cloudflare.com/spectrum/how-to/route-tcp-traffic-to-a-worker/) to accept public TCP traffic. Inbound TCP is in public beta.
+  * To handle inbound TCP connections or UDP flows, export a [`connect()` handler](https://developers.cloudflare.com/workers/runtime-apis/handlers/connect/). Another Worker can forward a TCP connection over a [service binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/), or you can create a [Spectrum application with the Worker as its origin](https://developers.cloudflare.com/spectrum/how-to/route-traffic-to-a-worker/) to accept public TCP or UDP traffic.
 
 
 

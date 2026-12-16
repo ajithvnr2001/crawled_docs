@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/spectrum/reference/configuration-options/
 title: Configuration options \u00b7 Cloudflare Spectrum docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T00:05:07.327851+00:00
+fetched_at: 2026-12-16T13:18:19.558502+00:00
 ---
 
 # Configuration options · Cloudflare Spectrum docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-03T00:05:07.327851+00:00
 
 # Configuration options
 
-Last updated Dec 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewApplication typeWorker originIP addressesSMTPPortsPort rangesIP Access rulesArgo Smart RoutingVirtual network originEdge TLS Termination ALPNOrigin TLS TerminationSupported cipher suites by protocol
 
@@ -36,12 +36,10 @@ Some of these features require an Enterprise plan. If you would like to upgrade,
 
 The application type determines how data travels from the edge to your origin:
 
-  * Select **TCP/UDP** to proxy directly to an IP address, hostname, load balancer, or virtual network.
-  * Select **HTTP/HTTPS** to route traffic through Cloudflare's Layer 7 pipeline.
+  * **TCP/UDP** applications proxy traffic to an IP address, hostname, load balancer, virtual network, or Worker.
+  * **HTTP/HTTPS** applications route traffic through Cloudflare's Layer 7 pipeline.
 
 
-
-For a TCP application, you can select a Worker origin to send connections to a Worker's `connect()` handler.
 
 ## Worker origin
 
@@ -49,14 +47,14 @@ Public beta
 
 Spectrum applications with Worker origins are in public beta.
 
-Set `traffic_type` to `worker` and `origin_worker_id` to the immutable 32-character tag assigned to the target Worker. Refer to [Route TCP traffic to a Worker](https://developers.cloudflare.com/spectrum/how-to/route-tcp-traffic-to-a-worker/) for setup instructions.
+Set `traffic_type` to `worker` and `origin_worker_id` to the immutable 32-character tag assigned to the target Worker. Refer to [Route TCP or UDP traffic to a Worker](https://developers.cloudflare.com/spectrum/how-to/route-traffic-to-a-worker/) for setup instructions.
 
 Worker origins have the following constraints:
 
-  * For the TCP beta, `protocol` must specify TCP on a single port. Port ranges are not supported.
-  * Pro and Business zones without Spectrum Enterprise support one Worker-origin application per zone, in addition to their existing plan-supported applications. Free zones are not supported.
+  * `protocol` must specify TCP or UDP on a single port. Port ranges are not supported.
+  * Eligible zones without Spectrum Enterprise support one Worker-origin application per transport, in addition to their existing plan-supported applications.
   * On Pro and Business zones without Spectrum Enterprise, omit `tls`. Spectrum does not terminate TLS for these applications.
-  * With Spectrum Enterprise, `tls` can be `off` or `flexible`.
+  * With Spectrum Enterprise, `tls` can be `off` or `flexible` for TCP. UDP does not support edge TLS termination.
   * `origin_direct`, `origin_dns`, `origin_port`, `virtual_network_id`, Proxy Protocol, and Argo Smart Routing are not supported.
 
 
@@ -96,7 +94,7 @@ Cloudflare supports all TCP ports.
 
 Spectrum applications can be configured to proxy traffic on ranges of ports.
 
-Worker origins do not support port ranges. Configure a single TCP port instead.
+Worker origins do not support port ranges. Configure a single TCP or UDP port instead.
 
 For direct origins:
     

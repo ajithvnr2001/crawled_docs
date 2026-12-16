@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/r2/pricing/
 title: Pricing \u00b7 Cloudflare R2 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:44.516822+00:00
+fetched_at: 2026-12-16T13:18:19.776022+00:00
 ---
 
 # Pricing · Cloudflare R2 docs
@@ -17,7 +17,7 @@ fetched_at: 2026-12-09T14:29:44.516822+00:00
 
 # Pricing
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewR2 pricing Free tier Storage usage Class A operations Class B operations Free operations Bandwidth Data retrieval Minimum storage durationBasin Catalog pricingData migration pricing Super Slurper SippyPricing calculatorR2 billing examples Standard storage example Infrequent access example Asset hostingCloudflare billing policyFrequently asked questions Will I be charged for failed requests to my R2 bucket?
 
@@ -122,11 +122,11 @@ Each Cloudflare account has a default R2 bandwidth limit of up to 100 Gbps for u
 If your workload needs faster throughput for data ingestion or delivery, high-bandwidth options are available:
 
   * **Reserved bandwidth:** Guaranteed bandwidth through dedicated network links, reserved for your usage. Dedicated network links are available in increments of 100 Gbps.
-  * **Higher bandwidth limit:** A higher R2 bandwidth limit across locations in Cloudflare's shared network.
+  * **Higher bandwidth limit:** [Request a higher R2 bandwidth limit](https://developers.cloudflare.com/r2/platform/limits/#request-a-bandwidth-increase) across locations in Cloudflare's shared network.
 
 
 
-To learn more, contact the [Cloudflare Sales team ↗︎](https://www.cloudflare.com/plans/enterprise/contact/) or your account team.
+For reserved bandwidth, contact the [Cloudflare Sales team ↗︎](https://www.cloudflare.com/plans/enterprise/contact/) or your account team.
 
 ### Data retrieval
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/pages/configuration/monorepos/
 title: Monorepos \u00b7 Cloudflare Pages docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T09:57:31.928363+00:00
+fetched_at: 2026-12-16T13:18:20.422680+00:00
 ---
 
 # Monorepos · Cloudflare Pages docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-28T09:57:31.928363+00:00
 
 # Monorepos
 
-Last updated Nov 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSet upBuildsGit integration GitHub check runs and GitLab commit statusesMonorepo management toolsLimitations
 
@@ -57,7 +57,7 @@ While Pages does not provide specialized tooling for dependency management in mo
 ## Limitations
 
   * Monorepo support requires the V2 or [V3 build system](https://developers.cloudflare.com/pages/configuration/build-image/#v3-build-system).
-  * You can configure a maximum of 5 Pages projects per repository. If you need this limit raised, contact your Cloudflare account team or use the [Limit Increase Request Form ↗︎](https://forms.gle/eX6pXvit1wBv77Yw5).
+  * You can configure a maximum of 5 Pages projects per repository. If you need this limit raised, contact your Cloudflare account team or [request a limit increase](https://developers.cloudflare.com/pages/platform/limits/) for **Pages** and select **Other**.
 
 
 

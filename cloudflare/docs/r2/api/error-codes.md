@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/r2/api/error-codes/
 title: Error codes \u00b7 Cloudflare R2 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:47.891944+00:00
+fetched_at: 2026-12-16T13:18:20.395002+00:00
 ---
 
 # Error codes · Cloudflare R2 docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-01T18:53:47.891944+00:00
 
 # Error codes
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow errors are returnedError code reference Authentication and authorization errors Bucket errors Object errors Upload and request errors Multipart upload errors Service errors
 
@@ -64,7 +64,7 @@ Error Code | S3 Code | HTTP Status | Details | Recommended Fix
 10005 | InvalidBucketName | 400 | Bucket name does not meet naming requirements. | Bucket names must be 3-63 chars, lowercase alphanumeric and hyphens, start/end with alphanumeric.  
 10006 | NoSuchBucket | 404 | The specified bucket does not exist. | Verify the bucket name is correct and the bucket exists in your account.  
 10008 | BucketNotEmpty | 409 | Cannot delete bucket that contains objects. | Delete all objects in the bucket before deleting the bucket.  
-10009 | TooManyBuckets | 400 | Account bucket limit exceeded (default: 1,000,000 buckets). | Request a limit increase via the [Limits Increase Request Form ↗︎](https://forms.gle/eX6pXvit1wBv77Yw5).  
+10009 | TooManyBuckets | 400 | Account bucket limit exceeded (default: 1,000,000 buckets). | [Request a limit increase](https://developers.cloudflare.com/r2/platform/limits/) for **R2** > **Maximum number of buckets per account**.  
 10073 | BucketConflict | 409 | Bucket name already exists. | Choose a different bucket name. Bucket names must be unique within your account.  
   
 ### Object errors

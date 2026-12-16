@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/access-controls/service-credentials/service-tokens/
 title: Service tokens \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-11T17:50:15.881081+00:00
+fetched_at: 2026-12-16T13:18:20.726255+00:00
 ---
 
 # Service tokens · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-11T17:50:15.881081+00:00
 
 # Service tokens
 
-Last updated Dec 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCreate a service token Client Secret formatTag service tokens Add or edit tags Authorize service tokens by tagConnect your service to Access RequestStrict service token authenticationRotate service token secretsRecover a leaked service tokenRenew service tokensManage inactive service tokensTurn a service token on or offRevoke service tokensSet a token expiration alertReceive leaked service token alerts
 
@@ -437,6 +437,13 @@ To revoke the previous secret immediately, omit `--previous-client-secret-expire
 
 Make a `POST` request to the [Rotate a service token](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/service_tokens/methods/rotate/) endpoint. Set `previous_client_secret_expires_at` to an RFC 3339 timestamp when the previous secret should expire:
 
+Required API token permissions
+
+At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
+
+  * `Access: Service Tokens Write`
+  * `Zero Trust Write`
+
 Rotate a service tokenbash
     
     
@@ -563,6 +570,10 @@ Access considers a service token inactive when all of the following are true:
 Access does not delete a token that is directly referenced by an Access policy rule, but still disables the token if the action is set to disable.
 
 You can set the inactivity period to a whole number from 30 to 365 days. Disabled tokens remain in your account and can be turned on again. Deleted tokens cannot be recovered.
+
+Note
+
+Automatic cleanup temporarily does not work for accounts that use a [Customer Metadata Boundary](https://developers.cloudflare.com/data-localization/metadata-boundary/) that excludes the US region.
 
   1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Access controls** > **Access settings**.
 

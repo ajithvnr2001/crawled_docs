@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/hyperdrive/platform/limits/
 title: Limits \u00b7 Cloudflare Hyperdrive docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-14T17:01:18.772676+00:00
+fetched_at: 2026-12-16T13:18:20.196932+00:00
 ---
 
 # Limits · Cloudflare Hyperdrive docs
@@ -18,9 +18,9 @@ fetched_at: 2026-12-14T17:01:18.772676+00:00
 
 # Limits
 
-Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewConfiguration limitsConnection limits Connection errorsQuery limitsRequest a limit increase
+OverviewConfiguration limitsConnection limits Connection errorsQuery limitsLimit increases and support
 
 The following limits apply to Hyperdrive configurations, connections, and queries made to your configured origin databases.
 
@@ -68,11 +68,17 @@ Maximum cached query response size | 50 MB | 50 MB
   
 Queries exceeding the maximum duration are terminated. Query responses larger than 50 MB are not cached but are still returned to your Worker.
 
-## Request a limit increase
+## Limit increases and support
 
-You can request adjustments to limits that conflict with your project goals by contacting Cloudflare. Not all limits can be increased.
+Request a limit increase
 
-To request an increase, submit a [Limit Increase Request form ↗︎](https://forms.gle/eX6pXvit1wBv77Yw5). You can also ask questions in the Hyperdrive channel on [Cloudflare's Discord community ↗︎](https://discord.cloudflare.com/).
+Open [Limits in the Cloudflare dashboard ↗︎](https://dash.cloudflare.com/?to=/:account/limits-usage). To find it from your account, go to **Settings** > **Limits** under **Manage account**.
+
+Select **Request increase** , then choose the product and limit. If the product is listed but the limit is missing, select **Other** and describe the limit.
+
+If Cloudflare can increase the limit, we will contact you with next steps.
+
+You can also ask questions in the Hyperdrive channel on [Cloudflare's Discord community ↗︎](https://discord.cloudflare.com/).
 
 ## Footnotes
 

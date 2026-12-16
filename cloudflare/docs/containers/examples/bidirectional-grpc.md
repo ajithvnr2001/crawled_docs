@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/containers/examples/bidirectional-grpc/
 title: Bidirectional gRPC with Workers and Containers \u00b7 Cloudflare Containers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:21.658142+00:00
+fetched_at: 2026-12-16T13:18:19.720919+00:00
 ---
 
 # Bidirectional gRPC with Workers and Containers · Cloudflare Containers docs
@@ -20,7 +20,7 @@ fetched_at: 2026-12-09T14:29:21.658142+00:00
 
 Route a bidirectional gRPC stream through Spectrum and a Worker to a Cloudflare Container.
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesCreate the projectDefine the gRPC serviceCreate the container serverBuild the container imageConfigure Workers and ContainersForward sockets to the containerCreate the test clientPrepare TLS credentialsRun the example locallyDeploy the example
 
@@ -651,7 +651,7 @@ The Durable Object calls `.get()` on each [Secrets Store binding](https://develo
 
 A Worker tag is the immutable 32-character identifier that Cloudflare assigns to a Worker. It is different from the Worker name. Copy the Worker ID returned by the command. The Spectrum API uses this value as `origin_worker_id`.
 
-  4. [Create a Spectrum application with the Worker as its origin](https://developers.cloudflare.com/spectrum/how-to/route-tcp-traffic-to-a-worker/) and use:
+  4. [Create a Spectrum application with the Worker as its origin](https://developers.cloudflare.com/spectrum/how-to/route-traffic-to-a-worker/) and use:
 
      * Your public hostname, such as `grpc.example.com`, for `dns.name`.
      * The deployed Worker's tag for `origin_worker_id`.

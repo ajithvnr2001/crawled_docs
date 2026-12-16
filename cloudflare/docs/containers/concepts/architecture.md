@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/containers/concepts/architecture/
 title: Lifecycle of a Container \u00b7 Cloudflare Containers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T02:58:49.249144+00:00
+fetched_at: 2026-12-16T13:18:19.459981+00:00
 ---
 
 # Lifecycle of a Container · Cloudflare Containers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-04T02:58:49.249144+00:00
 
 # Lifecycle of a Container
 
-Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewDeploymentContainer instance lifecycleLifecycle of a request Client to Worker Worker to Durable Object Starting a Container Requests to running Containers Container runtime Container shutdown Lifecycle eventsAn example request
 
@@ -71,7 +71,7 @@ Recall that Containers are backed by [Durable Objects](https://developers.cloudf
 
 HTTP requests reach a Container through the Worker's [`fetch()` handler](https://developers.cloudflare.com/workers/runtime-apis/handlers/fetch/).
 
-For raw TCP traffic, a [Spectrum application with a Worker origin](https://developers.cloudflare.com/spectrum/how-to/route-tcp-traffic-to-a-worker/) invokes the Worker's [`connect()` handler](https://developers.cloudflare.com/workers/runtime-apis/handlers/connect/). The Worker can forward the socket through the Container's Durable Object to a process listening on a container port. This path supports protocols such as bidirectional gRPC. Refer to [Bidirectional gRPC with Workers and Containers](https://developers.cloudflare.com/containers/examples/bidirectional-grpc/) for a complete example.
+For raw TCP traffic, a [Spectrum application with a Worker origin](https://developers.cloudflare.com/spectrum/how-to/route-traffic-to-a-worker/) invokes the Worker's [`connect()` handler](https://developers.cloudflare.com/workers/runtime-apis/handlers/connect/). The Worker can forward the socket through the Container's Durable Object to a process listening on a container port. This path supports protocols such as bidirectional gRPC. Refer to [Bidirectional gRPC with Workers and Containers](https://developers.cloudflare.com/containers/examples/bidirectional-grpc/) for a complete example.
 
 Public beta
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/platform/betas/
 title: Betas \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-20T09:50:39.141712+00:00
+fetched_at: 2026-12-16T13:18:19.223955+00:00
 ---
 
 # Betas · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-20T09:50:39.141712+00:00
 
 # Betas
 
-Last updated Nov 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 These Cloudflare Workers features are in public beta. They are openly available, but may have limitations due to their early stage of development.
 
@@ -27,7 +27,7 @@ Product | Status | More info
 Email Workers | Public beta | [Docs](https://developers.cloudflare.com/email-service/api/route-emails/email-handler/)  
 Green Compute | Public beta | [Blog ↗︎](https://blog.cloudflare.com/earth-day-2022-green-compute-open-beta/)  
 [Outbound TCP sockets](https://developers.cloudflare.com/workers/runtime-apis/tcp-sockets/) | Public beta | [Docs](https://developers.cloudflare.com/workers/runtime-apis/tcp-sockets/)  
-[Inbound TCP connections](https://developers.cloudflare.com/workers/runtime-apis/handlers/connect/) | Public beta | [Docs](https://developers.cloudflare.com/spectrum/how-to/route-tcp-traffic-to-a-worker/)  
+[Inbound TCP and UDP traffic](https://developers.cloudflare.com/workers/runtime-apis/handlers/connect/) | Public beta | [Docs](https://developers.cloudflare.com/spectrum/how-to/route-traffic-to-a-worker/)  
   
 [PreviousSpending limits](https://developers.cloudflare.com/workers/platform/spend-management/)[NextDeploy to Cloudflare buttons](https://developers.cloudflare.com/workers/platform/deploy-buttons/)
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/r2/platform/limits/
 title: Limits \u00b7 Cloudflare R2 docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:44.714960+00:00
+fetched_at: 2026-12-16T13:18:19.926531+00:00
 ---
 
 # Limits · Cloudflare R2 docs
@@ -18,15 +18,15 @@ fetched_at: 2026-12-09T14:29:44.714960+00:00
 
 # Limits
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewRate limiting on managed public buckets through r2.devCloudflare REST APIBandwidth
+OverviewRate limiting on managed public buckets through r2.devCloudflare REST APIBandwidth Request a bandwidth increase
 
 Feature | Limit  
 ---|---  
 Data storage per bucket | Unlimited  
 Number of objects per bucket | Unlimited  
-Maximum number of buckets per account | Unlimited, with a default limit of 100,000. Each bucket above 100,000 costs [$0.10 per month](https://developers.cloudflare.com/r2/pricing/#r2-pricing).  
+Maximum number of buckets per account | 1,000,000 by default. The first 100,000 buckets are included. Each additional bucket costs [$0.10 per month](https://developers.cloudflare.com/r2/pricing/#r2-pricing).  
 Maximum rate of bucket management operations per bucket 1 | 50 per second  
 Number of custom domains per bucket | 100  
 Object key length | 1,024 bytes  
@@ -39,9 +39,13 @@ Default bandwidth per account | 100 Gbps upload / 100 Gbps download (details)
   
 Limits specified in MiB (mebibyte), GiB (gibibyte), or TiB (tebibyte) are storage units of measurement based on base-2. 1 GiB (gibibyte) is equivalent to 230 bytes (or 10243 bytes). This is distinct from 1 GB (gigabyte), which is 109 bytes (or 10003 bytes).
 
-Need a higher limit?
+Request a limit increase
 
-To request an adjustment to a limit, complete the [Limit Increase Request Form ↗︎](https://forms.gle/eX6pXvit1wBv77Yw5). If the limit can be increased, Cloudflare will contact you with next steps.
+Open [Limits in the Cloudflare dashboard ↗︎](https://dash.cloudflare.com/?to=/:account/limits-usage). To find it from your account, go to **Settings** > **Limits** under **Manage account**.
+
+Select **Request increase** , then choose the product and limit. If the product is listed but the limit is missing, select **Other** and describe the limit.
+
+If Cloudflare can increase the limit, we will contact you with next steps.
 
 ## Rate limiting on managed public buckets through `r2.dev`
 
@@ -80,7 +84,11 @@ You can break down bandwidth usage by:
 
 
 
-If your workload requires more upload or download bandwidth than your current limit, contact the [Cloudflare Sales team ↗︎](https://www.cloudflare.com/plans/enterprise/contact/) or your account team. High-bandwidth options include reserved bandwidth through dedicated network links and a higher R2 bandwidth limit. For more information, refer to [R2 pricing](https://developers.cloudflare.com/r2/pricing/#bandwidth).
+### Request a bandwidth increase
+
+To request a higher bandwidth limit on Cloudflare's shared network, open [Limits in the Cloudflare dashboard ↗︎](https://dash.cloudflare.com/?to=/:account/limits-usage). Select **Request increase** , choose **R2** , then select **Upload bandwidth per account** or **Download bandwidth per account**.
+
+For [reserved bandwidth](https://developers.cloudflare.com/r2/pricing/#bandwidth) on dedicated network links, contact the [Cloudflare Sales team ↗︎](https://www.cloudflare.com/plans/enterprise/contact/) or your account team.
 
 ## Footnotes
 
