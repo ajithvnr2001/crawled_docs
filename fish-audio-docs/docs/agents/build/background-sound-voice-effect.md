@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/build/background-sound-voice-effect/
 title: Agent Background Sound & Voice Effect - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-11T00:26:56.181834+00:00
+fetched_at: 2026-12-16T18:11:18.495529+00:00
 ---
 
 # Agent Background Sound & Voice Effect - Fish Audio
@@ -23,7 +23,7 @@ Back to top
 
 
 
-Build
+Voice & Audio
 
 # Agent Background Sound & Voice Effect
 
@@ -165,9 +165,9 @@ Response
     }
     
 
-  * **The URL works for 10 minutes.** It works until at least `expires_at`. After that, call the endpoint again for a fresh one.
+  * **The URL works for 10 minutes.** It works until `expires_at`, unless the clip is deleted first. After the URL expires, call the endpoint again for a fresh one.
   * **You hear the clip as it plays in calls,** converted to mono Ogg/Opus and loudness-normalized, not the file you uploaded.
-  * **Treat the URL as a secret.** Anyone with it can download the clip until it expires, so keep it out of logs.
+  * **Treat the URL as a secret.** Anyone with a working URL can download the clip, so keep it out of logs.
 
 An id that is not one of your clips, or a deleted clip, gets a `404`.
 
@@ -261,4 +261,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/agents/build/background-sound-voice-effect.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/agents/build/background-sound-voice-effect)
 
-[Voice & Language](https://docs.fish.audio/agents/build/voice-language)[Time & Timezone](https://docs.fish.audio/agents/build/time-timezone)
+[Voice & Language](https://docs.fish.audio/agents/build/voice-language)[Realtime Mode](https://docs.fish.audio/agents/build/realtime-mode)

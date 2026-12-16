@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/client/
 title: Client - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:55:13.507067+00:00
+fetched_at: 2026-12-16T18:11:20.141589+00:00
 ---
 
 # Client - Fish Audio
@@ -71,7 +71,7 @@ Synchronous Fish Audio API client. **Example** :
     
     # List voices
     voices = client.voices.list(page_size=20)
-    print(f"Found {voices.total} voices")
+    print(f"{len(voices.items)} voices on this page")
     
 
 #### __init__
@@ -219,7 +219,7 @@ Asynchronous Fish Audio API client. **Example** :
     
         # List voices
         voices = await client.voices.list(page_size=20)
-        print(f"Found {voices.total} voices")
+        print(f"{len(voices.items)} voices on this page")
     
     asyncio.run(main())
     

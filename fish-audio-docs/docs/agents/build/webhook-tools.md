@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/build/webhook-tools/
 title: Webhook Tools for Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T00:41:18.721313+00:00
+fetched_at: 2026-12-16T18:11:23.372023+00:00
 ---
 
 # Webhook Tools for Voice Agents - Fish Audio
@@ -220,7 +220,7 @@ Use `hide` when error responses might leak internal details you don’t want spo
 
 ## Mock responses
 
-A tool can store mock responses: canned payloads, each with a `name`, a `status_code` (100–599), a `content_type`, and a `body`. Mocks are saved with the tool’s configuration for test scenarios. [Simulation tests](https://docs.fish.audio/agents/test/agent-tests#tool-mocks) that mock all tools answer the tool with its first mock response. Live calls always hit the real endpoint.
+A tool can store mock responses: canned payloads, each with a `name`, a `status_code` (100–599), a `content_type`, and a `body`. Mocks are saved with the tool’s configuration for test scenarios. Single Turn and Tool tests, and [Simulation tests](https://docs.fish.audio/agents/test/agent-tests#tool-mocks) that mock all tools, answer the tool with its first mock response. Live calls always hit the real endpoint.
 
 ## Test your tool
 

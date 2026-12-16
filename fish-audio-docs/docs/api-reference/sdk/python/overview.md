@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/overview/
 title: Overview - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:55:13.250658+00:00
+fetched_at: 2026-12-16T18:11:20.029548+00:00
 ---
 
 # Overview - Fish Audio
@@ -569,7 +569,7 @@ The shortest path from nothing to a conversation: an agent, live, and a session 
     for_browser = session.to_dict()  # give this to the browser SDK to join
     
 
-Printing a response shows its credentials (a session’s `token`, a signed URL, a new signing secret, the values of stored or received headers) as `**********`, with header names kept, so they stay out of what you log; the attribute, `to_dict()` and `model_dump()` give the value. A logger that reads the fields or dumps the model itself still records it. A credential placed in a URL’s query (a tool’s `url`, a custom LLM’s `base_url`) is printed with the URL, and a tool test’s `response_body` is printed as received. When the conversation is over, end the session and delete the agent. A session ended before anyone joined is cancelled.
+Printing a response shows its credentials (a session’s `token`, a signed URL, a new signing secret, the values of stored or received headers) as `**********`, with header names kept, so they stay out of what you log; the attribute, `to_dict()` and `model_dump()` give the value. A logger that reads the fields or dumps the model itself still records it. A credential placed in a URL’s query (a tool’s `url`, a custom LLM’s `base_url`) is printed with the URL, and a tool test’s `response_body` is printed as received. An error tracker that records the local variables of a traceback (Sentry does by default) sees the API key and a webhook signing secret as `'[redacted]'` in the SDK’s frames. What you pass in a request, such as a custom LLM’s `api_key` or a header in a `request_options` dict, and what the server sends back are recorded as they are, and so is a variable of your own code that holds the key. When the conversation is over, end the session and delete the agent. A session ended before anyone joined is cancelled.
     
     
     agents.sessions.end(session.session_id)
@@ -1065,4 +1065,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/api-reference/sdk/python/overview.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/api-reference/sdk/python/overview)
 
-[Create Phone Call](https://docs.fish.audio/api-reference/endpoint/agent/create-phone-call)[Client](https://docs.fish.audio/api-reference/sdk/python/client)
+[Remove Entry](https://docs.fish.audio/api-reference/endpoint/agent/remove-do-not-call-entry)[Client](https://docs.fish.audio/api-reference/sdk/python/client)

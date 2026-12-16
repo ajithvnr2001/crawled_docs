@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/build/configuration/
 title: Voice Agent Configuration - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T03:02:50.304431+00:00
+fetched_at: 2026-12-16T18:11:23.497921+00:00
 ---
 
 # Voice Agent Configuration - Fish Audio
@@ -337,7 +337,7 @@ Section| What it holds| Documented in
 `context`| Facts the platform tells the agent on its own, currently the current date and time| This page  
 `tools`| Attached custom tools and system tool switches| [Tools](https://docs.fish.audio/agents/build/tools)  
 `knowledge_base`| Attached knowledge sources| [Knowledge base](https://docs.fish.audio/agents/build/knowledge-base)  
-`analysis`| Post-call summary, data fields, and success criteria| [Post-call analysis](https://docs.fish.audio/agents/monitor/post-call-analysis)  
+`analysis`| Post-call summary, structured data extraction (`data_fields`), and success criteria| [Post-call analysis](https://docs.fish.audio/agents/monitor/post-call-analysis)  
 `webhooks`| Post-call webhook delivery and the inbound call webhook| [Webhooks](https://docs.fish.audio/agents/monitor/webhooks)  
 `variables`| Default values for the `{{placeholders}}` in the configured text and what a placeholder without a value does| [Dynamic variables](https://docs.fish.audio/agents/build/dynamic-variables#default-values)  
 `llm`| Conversation model settings, including a custom LLM endpoint and fallback models| [Custom LLM](https://docs.fish.audio/agents/build/custom-llm), [LLM Fallback](https://docs.fish.audio/agents/build/llm-fallback)  

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/duplex-api/
 title: Duplex API - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T03:02:49.572717+00:00
+fetched_at: 2026-12-16T18:11:18.173247+00:00
 ---
 
 # Duplex API - Fish Audio
@@ -24,6 +24,7 @@ Back to top
     * 3\. Execute tools at the right time
     * 4\. Reconcile interruptions
     * 5\. Finish after the farewell
+  * Help Fish recognize names and phrases
   * Audio-only turns (for audio-in LLMs)
   * Choose a voice
   * Choose a language
@@ -316,11 +317,12 @@ Send `session.start` once, immediately after connecting, as the first binary Mes
       },
       "turns": {
         "eager": true
-      }
+      },
+      "keyterms": ["Katsu Sando", "Yuzu Kosho"]
     }
     
 
-See Choose a voice for Clara and the other preset reference IDs. Omitting `voice` selects the service’s default. A voice may need preparation, so use `session.started` as the readiness signal. The agent speaks English by default. See Choose a language to change it. Send audio continuously in real time in 20–100 ms chunks, including silence. The caller audio stream drives the session clock. Each WebSocket frame must contain one MessagePack map; `audio.data` is raw MessagePack binary, not base64 or an array of integers. For `pcm_s16le`, silence is zero-valued samples. Set `audio.noise_cancellation: true` to request server-side denoising of caller audio. It is off by default in the API; the starter requests it by default. Check `session.started.noise_cancellation.on` to confirm it is active and `delay_ms` for the added listening delay. If the service does not offer denoising, the session continues with `on: false`. It does not change the agent’s output audio or replace browser echo cancellation. Use the current field name: the old `audio.noise_cancel` spelling is rejected with `invalid_session_start` and close code `4400`. Read the negotiated input and output rates from `session.started.audio`, and configure playback using `output_sample_rate`. Use `session.started.limits` for the current message, text, held-reply, idle, and session limits. If you buffer speaker audio, set `playback.delay_ms` to reflect that delay so interruption alignment can account for it. You can also tune autonomous backchannels with `backchannel.strength` (`1`–`10`) or enable caller speech boundary events with `turns.speech_started: true`. See the [Converse reference](https://docs.fish.audio/api-reference/endpoint/websocket/duplex-api-converse) for all fields and supported audio formats.
+See Choose a voice for Clara and the other preset reference IDs. Omitting `voice` selects the service’s default. A voice may need preparation, so use `session.started` as the readiness signal. The agent speaks English by default. See Choose a language to change it. The optional keyterms help Fish recognize menu items in the caller’s speech. Send audio continuously in real time in 20–100 ms chunks, including silence. The caller audio stream drives the session clock. Each WebSocket frame must contain one MessagePack map; `audio.data` is raw MessagePack binary, not base64 or an array of integers. For `pcm_s16le`, silence is zero-valued samples. Set `audio.noise_cancellation: true` to request server-side denoising of caller audio. It is off by default in the API; the starter requests it by default. Check `session.started.noise_cancellation.on` to confirm it is active and `delay_ms` for the added listening delay. If the service does not offer denoising, the session continues with `on: false`. It does not change the agent’s output audio or replace browser echo cancellation. Use the current field name: the old `audio.noise_cancel` spelling is rejected with `invalid_session_start` and close code `4400`. Read the negotiated input and output rates from `session.started.audio`, and configure playback using `output_sample_rate`. Use `session.started.limits` for the current message, text, held-reply, idle, and session limits. If you buffer speaker audio, set `playback.delay_ms` to reflect that delay so interruption alignment can account for it. You can also tune autonomous backchannels with `backchannel.strength` (`1`–`10`) or enable caller speech boundary events with `turns.speech_started: true`. See the [Converse reference](https://docs.fish.audio/api-reference/endpoint/websocket/duplex-api-converse) for all fields and supported audio formats.
 
 #### Apply the session’s spoken-text rules
 
@@ -351,6 +353,25 @@ On `reply.interrupted`, stop playing queued audio from that reply. Use the final
 
 When your application decides to end the call, wait for the farewell’s `reply.done` and allow the playback buffer to drain before closing the connection. Closing immediately can cut off the final words.
 
+## Help Fish recognize names and phrases
+
+Use `keyterms` when you expect callers to mention names, products, or specialized vocabulary. The first frame above lists two menu items. Fish passes the list to the `transcribe-stream-2` speech recognizer as `context.terms`. Keyterms do not change reply text or pronunciation. If the caller asks about ingredients, you can change the glossary without restarting the call. After `session.started`, send this MessagePack frame to keep “Yuzu Kosho”, drop “Katsu Sando”, and add “Shiso”.
+    
+    
+    {
+      "type": "session.keyterms",
+      "keyterms": ["Yuzu Kosho", "Shiso"]
+    }
+    
+
+Each update **replaces the whole list**. Send `{"type": "session.keyterms", "keyterms": []}` to clear it. Fish sends no acknowledgement and restores the latest accepted list if its speech recognizer reconnects during the call. If you open a new Duplex WebSocket, include the terms you still need in the new `session.start`. Both frames accept up to **100 strings before deduplication**. Fish rejects `<` and control characters (including tabs, line breaks, and `\0`) anywhere in a term. It then trims whitespace and collapses each remaining run of whitespace to a single space. Each term must be **1–32 Unicode code points** after this step. Fish keeps the first occurrence of each identical normalized term in order, preserving case. Send at most **10 updates in any 2 seconds** , excluding the initial list. Invalid keyterms in `session.start` cause `invalid_session_start` and close the connection with code `4400`. An invalid or too frequent update returns a recoverable `invalid_message` and leaves the active list unchanged. See [keyterm errors](https://docs.fish.audio/api-reference/endpoint/websocket/duplex-api-converse#keyterm-errors). On `/v1/duplex/converse` with audio-only turns (`turns.transcription: false`), Fish validates both frames and rate-limits updates, but ignores the terms. Where `/v1/duplex/speak` is enabled, it ignores `turns.*` and uses keyterms for internal interruption detection. It sends no transcripts or turn events. Keyterms require a newer SDK than the basic Duplex example. If you use `fish-audio-sdk` through 1.17.0, `fish-audio` through 0.16.0, or `fish-audio-go` through 1.11.0, use the WebSocket frames above or upgrade to a release that includes the method below. Pass the initial list when you open the call. To update it, pass the full list as `terms`.
+
+SDK| Initial list| Replace during the call  
+---|---|---  
+Python| `keyterms` on `duplex.converse()`| `call.set_keyterms(terms)`  
+JavaScript| `keyterms` on `duplex.converse()`| `await call.setKeyterms(terms)`  
+Go| `DuplexParams.Keyterms`| `stream.SetKeyterms(ctx, terms)`  
+  
 ## Audio-only turns (for audio-in LLMs)
 
 If you use an audio-native LLM that reads caller audio directly, set `turns.transcription: false` in `session.start`. Fish skips speech-to-text transcription and runs server-side audio turn detection while continuing to stream caller audio directly to the voice model — preserving autonomous backchannels, prosody, and barge-in interruption handling.

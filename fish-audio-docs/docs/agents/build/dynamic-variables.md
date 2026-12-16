@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/build/dynamic-variables/
 title: Dynamic Variables for Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T03:02:51.110297+00:00
+fetched_at: 2026-12-16T18:11:18.397243+00:00
 ---
 
 # Dynamic Variables for Voice Agents - Fish Audio
@@ -58,6 +58,7 @@ First message, fixed text or prompt (`prompt.first_message`, `prompt.first_messa
 Session [overrides](https://docs.fish.audio/agents/deploy/authenticated-sessions#overrides) of those fields (`overrides.system_prompt`, `overrides.first_message`, `overrides.first_message_prompt`)| Yes| Yes  
 [Warm transfer briefing](https://docs.fish.audio/agents/telephony/transfers#customizing-the-briefing) (`conversation.transfer_destinations[].warm_briefing_instructions`)| Yes| Yes  
 [Fixed transfer announcement](https://docs.fish.audio/agents/telephony/transfers#the-transfer-announcement) (`conversation.transfer_destinations[].announcement_message`)| Yes| Yes  
+[Connected announcement](https://docs.fish.audio/agents/telephony/transfers#after-transfer-connects), generated instructions or fixed message (`conversation.transfer_destinations[].warm_connected_announcement_instructions`, `conversation.transfer_destinations[].warm_connected_announcement_message`)| Yes| Yes  
 [Transfer destination number](https://docs.fish.audio/agents/telephony/transfers#choosing-the-number-per-call) (`conversation.transfer_destinations[].phone_number`)| Yes| Yes  
 [SIP transfer headers](https://docs.fish.audio/agents/telephony/transfers#custom-sip-headers) (`conversation.transfer_destinations[].headers`)| Yes| Yes  
 [Webhook tool](https://docs.fish.audio/agents/build/webhook-tools#argument-templating) URL, header values, and body template| Yes| Yes  
@@ -202,6 +203,10 @@ Variable| Value| Notes
 `system.caller_number_spoken`| The same number written for speech, for example `+1; 4 1 5; 5 5 5; 0 1 2 3`| Use it wherever the agent should say the number out loud; see Reading a number out loud. Empty whenever `system.caller_number` is empty.  
 `system.dialed_number`| Your workspace number, E.164, for example `+14155550100`| Inbound: the number that was called. Outbound: the number the call was placed from. Empty on non-phone sessions.  
 `system.session_id`| The session’s id, for example `sess_5f3e…`| Send it from a webhook tool to tie each tool call to its session. Outside the agent, the same id is in the `POST /v1/agent/sessions` [response](https://docs.fish.audio/agents/deploy/authenticated-sessions), the SDK’s `connect` event, and `session.session_id` in [post-call webhooks](https://docs.fish.audio/agents/monitor/webhooks), and [`GET /v1/agent/sessions/{session_id}`](https://docs.fish.audio/agents/monitor/conversation-history#get-a-session) accepts it.  
+`system.campaign_attempt`| Which call to this contact this is, for example `2`| Only on a [campaign](https://docs.fish.audio/agents/telephony/campaigns)’s calls. The four campaign variables are empty on every other session.  
+`system.campaign_max_attempts`| The most calls this contact gets, for example `4`| When it equals `system.campaign_attempt`, this is the last call.  
+`system.campaign_callback`| `"true"` or `"false"`| `"true"` when the contact asked for a callback on an earlier call.  
+`system.campaign_callback_summary`| One or two sentences about the call that asked for the callback| Why the person wanted another call and what was agreed. Empty when there was none.  
   
 ### Reading a number out loud
 
@@ -303,4 +308,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/agents/build/dynamic-variables.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/agents/build/dynamic-variables)
 
-[System Tools](https://docs.fish.audio/agents/build/system-tools)[Custom LLM](https://docs.fish.audio/agents/build/custom-llm)
+[System Tools](https://docs.fish.audio/agents/build/system-tools)[Time & Timezone](https://docs.fish.audio/agents/build/time-timezone)

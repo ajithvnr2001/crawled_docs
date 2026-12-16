@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/types/
 title: Types - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:55:07.533651+00:00
+fetched_at: 2026-12-16T18:11:22.233807+00:00
 ---
 
 # Types - Fish Audio
@@ -112,6 +112,7 @@ Back to top
   * AgentLLMCustomConfigParam Objects
     * api_key
     * headers
+    * response_timeout_ms
   * AgentLLMParallelParam Objects
     * kick_in_ms
   * AgentLLMFallbackModelParam Objects
@@ -149,6 +150,7 @@ Back to top
   * AgentLLMCustomParam Objects
     * api_key
     * headers
+    * response_timeout_ms
   * AgentLLMFallbackModelPayloadParam Objects
     * custom
     * ttft_timeout_ms
@@ -292,6 +294,7 @@ Back to top
     * knowledge_sources
   * AgentContextConfig Objects
   * AgentLLMCustomConfigRedacted Objects
+    * response_timeout_ms
   * AgentLLMTimeouts Objects
   * AgentVariablesConfig Objects
   * AgentConfig Objects
@@ -496,6 +499,7 @@ Back to top
   * AgentLLMCustomConfig Objects
     * api_key
     * headers
+    * response_timeout_ms
   * AgentLLMParallelPayload Objects
     * kick_in_ms
   * AgentLLMFallbackModel Objects
@@ -1381,6 +1385,10 @@ Sent to your endpoint as the Authorization bearer token; write-only, reads retur
 
 Extra headers sent on every request to your endpoint, such as `x-vercel-protection-bypass`. Reads return the stored map. Omit to keep the stored headers, `{}` clears them.
 
+#### response_timeout_ms
+
+Milliseconds each request waits for your endpoint to start its response (the response headers, not the first token), 1000 to 60000. Past it the request fails as a `timeout` and is sent once more; once the response has started nothing limits it. Default 10000 (10 seconds). Omit to keep the stored value; send 10000 to go back to the default. With `llm.fallback.mode` `manual` the endpoint’s `llm.fallback.primary.ttft_timeout_ms` applies instead.
+
 ## AgentLLMParallelParam Objects
     
     
@@ -1566,6 +1574,10 @@ Sent to your endpoint as the Authorization bearer token; write-only, reads retur
 #### headers
 
 Extra headers sent on every request to your endpoint, such as `x-vercel-protection-bypass`. Reads return the stored map. Omit to keep the stored headers, `{}` clears them.
+
+#### response_timeout_ms
+
+Milliseconds each request waits for your endpoint to start its response (the response headers, not the first token), 1000 to 60000. Past it the request fails as a `timeout` and is sent once more; once the response has started nothing limits it. Default 10000 (10 seconds). Omit to keep the stored value; send 10000 to go back to the default. With `llm.fallback.mode` `manual` the endpoint’s `llm.fallback.primary.ttft_timeout_ms` applies instead.
 
 ## AgentLLMFallbackModelPayloadParam Objects
     
@@ -2298,6 +2310,10 @@ Facts the platform tells the agent on its own, one switch per fact. The same mec
     
 
 Read entity: the stored api_key never leaves the collection. The headers read back as stored, like the non-credential headers of a webhook tool.
+
+#### response_timeout_ms
+
+Milliseconds each request waits for your endpoint to start its response. Null: the default, 10000 ms (10 seconds).
 
 ## AgentLLMTimeouts Objects
     
@@ -3304,6 +3320,10 @@ Sent to your endpoint as the Authorization bearer token; write-only, reads retur
 #### headers
 
 Extra headers sent on every request to your endpoint, such as `x-vercel-protection-bypass`. Reads return the stored map. Omit to keep the stored headers, `{}` clears them.
+
+#### response_timeout_ms
+
+Milliseconds each request waits for your endpoint to start its response (the response headers, not the first token), 1000 to 60000. Past it the request fails as a `timeout` and is sent once more; once the response has started nothing limits it. Default 10000 (10 seconds). Omit to keep the stored value; send 10000 to go back to the default. With `llm.fallback.mode` `manual` the endpoint’s `llm.fallback.primary.ttft_timeout_ms` applies instead.
 
 ## AgentLLMParallelPayload Objects
     
@@ -4651,10 +4671,15 @@ Shared types used across the SDK.
     class PaginatedResponse(BaseModel, Generic[T])
     
 
-Generic paginated response. **Attributes** :
+One page of a list, such as `voices.list()`. The paging fields after `items` are None when the response does not include them. **Attributes** :
 
-  * `total` \- Total number of items across all pages
-  * `items` \- List of items on the current page
+  * `total` \- The number of items in this result, only when `total_is_exact` is True (a title search of the public library keeps at most its 200 best matches, and counts those). Otherwise it is a paging hint, not a count: when you browse the public voice library it stops at about 1,000 (for example 1020 with `page_size=30`), however many voices match.
+  * `items` \- The items of this page
+  * `has_more` \- Whether you can request the next page. False on the last page you can reach, even when more items match (see `window_limited`). Use it, not `total`, to stop paging: go on only while it is True. None when the response does not say.
+  * `total_is_exact` \- True when `total` is the exact number of items in this result.
+  * `window_limited` \- True when items of this result lie past the window that paging can reach (see `max_offset`), or when this page starts at or past `max_offset`. To reach them, narrow the query, for example with `title`.
+  * `max_offset` \- A page must start before this zero-based item offset; a page that starts at or past it has no items. None when the list sets no such limit.
+  * `accessible_upper_bound` \- The most items you can reach by paging with this page size. None when the list sets no such limit.
 
 
 

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/changelog/
 title: Changelog - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T03:02:49.843738+00:00
+fetched_at: 2026-12-16T18:11:17.696857+00:00
 ---
 
 # Changelog - Fish Audio
@@ -22,6 +22,16 @@ Copy pageCopy page
 Complete release history and version updates for all Fish Audio products
 
 Copy pageCopy page
+
+Duplex API: keyterms for caller transcription
+
+Fish Audio
+
+December 16, 2026
+
+## Duplex API: keyterms for caller transcription
+
+You can now give `/v1/duplex/converse` up to 100 names or phrases to help Fish recognize them in caller speech. Set `keyterms` in `session.start`, then send `session.keyterms` to replace or clear the list as the conversation changes.[Keyterms guide](https://docs.fish.audio/features/duplex-api#help-fish-recognize-names-and-phrases) | [Duplex API Converse reference](https://docs.fish.audio/api-reference/endpoint/websocket/duplex-api-converse)
 
 Duplex API: audio-only turn detection (turns.transcription: false)
 

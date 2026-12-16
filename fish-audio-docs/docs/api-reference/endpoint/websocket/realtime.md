@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/websocket/realtime/
 title: Fish Realtime - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T03:02:50.547765+00:00
+fetched_at: 2026-12-16T18:11:19.711861+00:00
 ---
 
 # Fish Realtime - Fish Audio
@@ -916,10 +916,14 @@ Create a key with the `realtime:write` scope.
 
 Concurrency limits shared by all your API requests.
 
+## LiveKit Agents
+
+Run Realtime1-Mini as the model of a LiveKit agent (Node.js).
+
 Was this page helpful?
 
 YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/api-reference/endpoint/websocket/realtime.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/api-reference/endpoint/websocket/realtime)
 
-[Duplex API Converse](https://docs.fish.audio/api-reference/endpoint/websocket/duplex-api-converse)[Speech to Text](https://docs.fish.audio/api-reference/endpoint/openapi-v1/speech-to-text)
+[Duplex API Converse](https://docs.fish.audio/api-reference/endpoint/websocket/duplex-api-converse)[Voice Design](https://docs.fish.audio/api-reference/endpoint/openapi-v1/voice-design)

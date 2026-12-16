@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/overview/
 title: Voice Agents Overview - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T03:02:51.351480+00:00
+fetched_at: 2026-12-16T18:11:22.432747+00:00
 ---
 
 # Voice Agents Overview - Fish Audio
@@ -88,7 +88,7 @@ Drop the [web SDK](https://docs.fish.audio/agents/deploy/web-sdk) into your app,
 
 Monitor
 
-Review transcripts, tool calls, and recordings in [conversation history](https://docs.fish.audio/agents/monitor/conversation-history), let [post-call analysis](https://docs.fish.audio/agents/monitor/post-call-analysis) summarize and evaluate every call, and push results to your backend with [webhooks](https://docs.fish.audio/agents/monitor/webhooks).
+Review transcripts, tool calls, and recordings in [conversation history](https://docs.fish.audio/agents/monitor/conversation-history), let [post-call analysis](https://docs.fish.audio/agents/monitor/post-call-analysis) summarize calls, extract structured data fields, and evaluate success criteria, and push results to your backend with [webhooks](https://docs.fish.audio/agents/monitor/webhooks).
 
 ## Capabilities
 

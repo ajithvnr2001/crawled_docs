@@ -1,7 +1,7 @@
 {
   "url": "https://docs.fish.audio/agents/monitor/post-call-analysis/",
   "file": "agents/monitor/post-call-analysis.md",
-  "title": "Voice Agent Post-call Analysis - Fish Audio",
+  "title": "Voice Agent Post-call Analysis & Data Extraction - Fish Audio",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-12-08T19:40:04.232336+00:00"
+  "fetched_at": "2026-12-16T18:11:23.028927+00:00"
 }

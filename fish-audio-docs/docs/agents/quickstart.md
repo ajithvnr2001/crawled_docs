@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/quickstart/
 title: Voice Agents Quickstart - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T00:41:13.732378+00:00
+fetched_at: 2026-12-16T18:11:22.559060+00:00
 ---
 
 # Voice Agents Quickstart - Fish Audio
@@ -438,6 +438,10 @@ Ground your agent in your own documents.
 ## Conversation history
 
 Review transcripts, tool calls, and recordings.
+
+## Post-call analysis & data extraction
+
+Generate summaries, extract structured data fields, and evaluate every call.
 
 Was this page helpful?
 

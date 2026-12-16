@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/sdk-quickstart/
 title: Voice Agents Quickstart with the SDKs - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T00:41:21.202544+00:00
+fetched_at: 2026-12-16T18:11:22.364997+00:00
 ---
 
 # Voice Agents Quickstart with the SDKs - Fish Audio
@@ -283,7 +283,7 @@ Go
     }
     
 
-When the [post-call analysis](https://docs.fish.audio/agents/monitor/post-call-analysis) has run and summaries are on, an ended session has a summary in `analysis`. When the call was recorded, `sessions.get_recording` in Python, `sessions.getRecording` in JavaScript or `Sessions.GetRecording` in Go returns its audio. To be told when a call ends instead of asking, use [webhooks](https://docs.fish.audio/agents/monitor/webhooks).
+When [post-call analysis](https://docs.fish.audio/agents/monitor/post-call-analysis) has run, an ended session carries its summary, any extracted `data` fields, and `criteria_results` in `analysis`. When the call was recorded, `sessions.get_recording` in Python, `sessions.getRecording` in JavaScript or `Sessions.GetRecording` in Go returns its audio. To be told when a call ends instead of asking, use [webhooks](https://docs.fish.audio/agents/monitor/webhooks).
 
 6
 
@@ -332,6 +332,10 @@ Get the transcript and analysis of every call on your server.
 ## Web SDK
 
 Join a session from the browser.
+
+## Post-call analysis & data extraction
+
+Configure summaries, structured data fields, and evaluation criteria.
 
 Was this page helpful?
 

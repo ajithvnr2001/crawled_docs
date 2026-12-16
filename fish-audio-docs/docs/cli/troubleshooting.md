@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/cli/troubleshooting/
 title: Troubleshoot CLI commands - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T03:02:49.924306+00:00
+fetched_at: 2026-12-16T18:11:19.299534+00:00
 ---
 
 # Troubleshoot CLI commands - Fish Audio
@@ -36,7 +36,7 @@ With `--json`, check the exit code first. Keep stdout and stderr separate.
   * **stdout** carries results. A failed test batch can still produce a `fa agent check` report. An authentication failure can leave stdout empty.
   * **stderr** carries JSON errors and diagnostics. Parse the error line separately from progress messages.
 
-A JSON error includes `error.code`, `error.message`, `error.http_status`, and `error.retryable`. Keep `error.request_id` when available for support.
+For [outbound campaigns](https://docs.fish.audio/cli/agents#outbound-campaigns), exit `1` can include a result on stdout. Check `rejected` or `invalid` before retrying a batch. If `resume` leaves the campaign paused, check `pause_reason`. A JSON error includes `error.code`, `error.message`, `error.http_status`, and `error.retryable`. Keep `error.request_id` when available for support. On HTTP 400 or 422, check `error.errors[]` for field-level problems. Each entry has a `message` and may include `field`, `in` (such as `body` or `query`) and `code`. Text mode lists each returned issue. Fix all reported fields before resubmitting. If the array is absent, use `error.message`.
 
 Exit| Common cause| Next step  
 ---|---|---  

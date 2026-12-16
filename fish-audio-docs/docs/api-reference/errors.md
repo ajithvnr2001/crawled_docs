@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/errors/
 title: Errors - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:55:12.611403+00:00
+fetched_at: 2026-12-16T18:11:18.284629+00:00
 ---
 
 # Errors - Fish Audio
@@ -54,11 +54,11 @@ Status| Meaning| What to do
   
 ## Retries
 
-Before you retry a write, check whether it already took effect. For example, a second text-to-speech request may cost you twice. An `Idempotency-Key` header makes a retry safe only on endpoints that document it, such as [outbound calls](https://docs.fish.audio/agents/telephony/outbound-calls#retry-safely-with-an-idempotency-key). Other endpoints, for example text to speech, speech to text and creating a voice or an agent, ignore the header and run the request again. All three SDKs allow two retries by default for Agents reads, outbound calls and raw `GET` requests. They retry a failed connection, `408`, `429` or `5xx`. An outbound call reuses its `Idempotency-Key` and can also retry `409` with `idempotency_key_conflict`. Other Agents writes, token mints and other raw requests get no SDK retries.
+Before you retry a write, check whether it already took effect. For example, a second text-to-speech request may cost you twice. An `Idempotency-Key` header makes a retry safe only on endpoints that document it, such as [outbound calls](https://docs.fish.audio/agents/telephony/outbound-calls#retry-safely-with-an-idempotency-key). Other endpoints, for example text to speech, speech to text and creating a voice or an agent, ignore the header and run the request again. All three SDKs allow two retries by default for Agents reads, outbound calls (`calls.create`), campaign creation (`campaigns.create`) and raw `GET` requests. They retry a failed connection, `408`, `429` or `5xx`. An outbound call or a campaign creation reuses its `Idempotency-Key` and can also retry `409` with `idempotency_key_conflict`. Other Agents writes, token mints and other raw requests get no SDK retries.
 
   * **JavaScript** also retries voice and User reads on the same failures. Both HTTP `convert()` methods and voice creation, updates and deletes retry only on `408`, `429` or `5xx`. A `Retry-After` over 60 seconds stops retries at once. See [Request options](https://docs.fish.audio/api-reference/sdk/javascript/api-reference#request-options).
   * **Python** also retries `client.voices.list()`, `client.voices.get()`, `client.account.get_credits()` and `client.account.get_package()`. It sends HTTP speech requests and voice writes once.
-  * **Go** limits SDK retries to reads under `client.Agents`, `client.Agents.Calls.Create` and `client.Request` with `GET`.
+  * **Go** limits SDK retries to reads under `client.Agents`, `client.Agents.Calls.Create`, `client.Agents.Campaigns.Create` and `client.Request` with `GET`.
 
 This Python example retries text to speech on `429` and `5xx`. Use it only if you accept the risk of a second charge. Install the Python SDK first: `pip install fish-audio-sdk`.
     
@@ -216,4 +216,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/api-reference/errors.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/api-reference/errors)
 
-[Tracing & Performance Analysis](https://docs.fish.audio/api-reference/observability)[Get API Credit](https://docs.fish.audio/api-reference/endpoint/wallet/get-api-credit)
+[Tracing & Performance Analysis](https://docs.fish.audio/api-reference/observability)[Text to Speech](https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech)

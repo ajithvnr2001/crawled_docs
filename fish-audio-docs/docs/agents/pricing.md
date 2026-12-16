@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/pricing/
 title: Voice Agents Pricing & Limits - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T03:02:50.761831+00:00
+fetched_at: 2026-12-16T18:11:22.667962+00:00
 ---
 
 # Voice Agents Pricing & Limits - Fish Audio
@@ -57,7 +57,7 @@ Conversation| $0.035 per minute through December 31, 2026, then $0.07
 Phone surcharge| +$0.01 per minute (+$0.04 to a toll-free number)  
 LLM usage| Included on the basic LLMs, by token on the others  
   
-  * **Conversation** covers speech recognition, the agent’s voice, the basic LLMs, knowledge base retrieval, and tool calls. A call admitted on burst costs $0.12 per minute.
+  * **Conversation** covers speech recognition, the agent’s voice, the basic LLMs, knowledge base retrieval, tool calls, and [post-call analysis](https://docs.fish.audio/agents/monitor/post-call-analysis). A call admitted on burst costs $0.12 per minute.
   * **Phone surcharge** is added on calls through a purchased number, and not on imported SIP numbers or WhatsApp calls. See Phone calls.
   * **LLM usage** depends on the model your agent runs. See LLM models.
 

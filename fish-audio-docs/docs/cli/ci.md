@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/cli/ci/
 title: Run Voice Agent tests in CI - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T03:02:50.095303+00:00
+fetched_at: 2026-12-16T18:11:23.737245+00:00
 ---
 
 # Run Voice Agent tests in CI - Fish Audio
@@ -82,7 +82,7 @@ The CLI prints the batch ID to stderr. If waiting is interrupted, supply that ID
 The workflow saves `publish.json` on a successful check. Files disappear when the job ends. For a separate approval job, transfer only `publish.json` as a restricted artifact, tied to this run and agent ID. In the approved job, install the CLI, supply the same team credentials and `AGENT_ID`, then publish.
     
     
-    fa agent publish "$AGENT_ID" --use-api-key --body publish.json --json
+    fa agent publish "$AGENT_ID" --use-api-key --body publish.json --json --summary
     
 
 The file contains the tested configuration hash. If the draft changed, HTTP 409 stops publication. Review and test the new draft.

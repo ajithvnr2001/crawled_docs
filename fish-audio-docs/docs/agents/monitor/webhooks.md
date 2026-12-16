@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/monitor/webhooks/
 title: Voice Agent Webhooks - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T23:16:20.023354+00:00
+fetched_at: 2026-12-16T18:11:22.911888+00:00
 ---
 
 # Voice Agent Webhooks - Fish Audio
@@ -305,6 +305,8 @@ Check `analysis.status` before reading `summary`, `data`, or `criteria_results`:
 `skipped`| Nothing to analyze (the caller never spoke, or analysis is off). `summary` is `null`, and `data` and `criteria_results` are empty.  
 `error`| Analysis failed. The cause is in `analysis.error`, `summary` is `null`, and `data` and `criteria_results` are empty.  
   
+`analysis.data` is an array of `{ name, type, value, rationale }` objects in your configured field order, not a key-value map. See [Read the results](https://docs.fish.audio/agents/monitor/post-call-analysis#read-the-results) for parsing examples and field types.
+
 ### Webhook-only fields and items
 
 The webhook’s `analysis` object includes extra fields outside the stable contract:
@@ -357,6 +359,7 @@ phone_call.dial_finished
         "sip_call_id": "7f3a9c@sbc.example.com",
         "call_sid": "",
         "batch_call_id": null,
+        "campaign": null,
         "conversation_started_at": "2026-07-23T12:01:12Z",
         "conversation_ended_at": null,
         "started_at": "2026-07-23T12:01:12Z",
@@ -463,7 +466,8 @@ Field| Webhook-specific behavior
 `caller_id_withheld`| `true` when hidden, `false` on shown phone/WhatsApp, outbound, and older calls, `null` on web and non-call sessions. Sent on `call.ended`, `call.analyzed`, and `phone_call.dial_finished`.  
 `sip_call_id`| Empty string (`""`) on web sessions and unanswered outbound dials. See [Match calls with your SIP records](https://docs.fish.audio/agents/telephony/byo-sip#match-calls-with-your-sip-records).  
 `call_sid`| Matches the inbound call webhook on Twilio inbound calls. Empty string (`""`) on web, outbound, and BYO SIP calls.  
-`batch_call_id`| Reserved field, always `null`.  
+`campaign`| The [campaign](https://docs.fish.audio/agents/telephony/campaigns#follow-a-campaign) that placed the call, with `id`, `contact_id`, `attempt` and `callback`. `null` on every other session.  
+`batch_call_id`| Deprecated, always `null`. See `campaign`.  
   
 ### Session fields and the sessions API
 

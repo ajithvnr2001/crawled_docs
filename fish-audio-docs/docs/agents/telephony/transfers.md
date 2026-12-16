@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/telephony/transfers/
 title: Voice Agent Call Transfers - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-13T22:59:41.512654+00:00
+fetched_at: 2026-12-16T18:11:18.861540+00:00
 ---
 
 # Voice Agent Call Transfers - Fish Audio
@@ -29,6 +29,7 @@ Back to top
   * What happens on a cold transfer
   * What happens on a warm transfer
     * Customizing the briefing
+  * After transfer connects
   * Warm transfer settings
     * Timeouts
     * Waiting for a person to answer
@@ -61,7 +62,7 @@ When a caller needs a person, the agent can transfer the call. Configure one or 
 ---|---|---  
 **Handoff**|  The agent announces the transfer and drops out; the carrier connects the caller to the destination.| The caller waits on hold while the agent briefs the human on a private call, then the two are connected.  
 **What the human hears first**|  The caller, directly.| The agent’s briefing: who is calling and what they need.  
-**Recording & analysis**| Stop at the handoff: nothing after it appears in [post-call analysis](https://docs.fish.audio/agents/monitor/post-call-analysis).| Recording continues after the human joins, capturing the full call audio; the transcript (and therefore analysis) covers only the agent’s segment, up to the merge.  
+**Recording & analysis**| Stop at the handoff: nothing after it appears in [post-call analysis](https://docs.fish.audio/agents/monitor/post-call-analysis).| Recording continues after the human joins, capturing the full call audio; the transcript (and therefore analysis) covers only the agent’s segment, up to the merge, plus any connected announcement.  
   
 ## Prerequisites
 
@@ -152,6 +153,10 @@ Field| Description
 `warm_connect`| Warm only: `confirm` (default) briefs the human and waits for their go-ahead before connecting, `briefing` connects right after the briefing without asking, `direct` connects as soon as the human answers, with no briefing.  
 `announcement_mode`| The sentence the agent says right before transferring, cold or warm: `generated` (default) words it itself, `fixed` says `announcement_message`, `off` adds none. See The transfer announcement.  
 `announcement_message`| The line `fixed` says, at most 500 characters. [Dynamic variables](https://docs.fish.audio/agents/build/dynamic-variables) are filled in per call. It is kept when you switch modes, and an empty message falls back to `generated`.  
+`warm_connected_tone`| Warm only: `true` plays a short tone for the caller and the human the moment they are connected. Default `false`. See After transfer connects.  
+`warm_connected_announcement_mode`| Warm only: a line both hear once connected, after the tone if it is on. `off` (default), `generated` (the agent words it), or `fixed` (says `warm_connected_announcement_message`).  
+`warm_connected_announcement_instructions`| Optional, for `generated`: what the sentence should say, at most 500 characters (UTF-16 code units, so most emoji count as two). [Dynamic variables](https://docs.fish.audio/agents/build/dynamic-variables) are filled in per call.  
+`warm_connected_announcement_message`| The line `fixed` says, with the same limit and variables. A message that is empty once filled in says nothing.  
 `warm_briefing_instructions`| Warm only: what the agent says to your team member before asking them to take the call, replacing the default introduction. Notes from the conversation are always added after it, and [dynamic variables](https://docs.fish.audio/agents/build/dynamic-variables) are filled in per call. At most 1000 characters. See Customizing the briefing.  
 `warm_ring_timeout_seconds`| Warm only: how long the human’s phone rings before the transfer counts as unanswered, in whole seconds from 5 to 120. Default 30. See Timeouts.  
 `warm_confirm_timeout_seconds`| Warm `confirm` and `briefing` only: how long the agent waits after the human answers before giving up, in whole seconds from 10 to 300. Default 60. See Timeouts.  
@@ -180,6 +185,7 @@ These apply to every option:
 
   * The sentence is said only once. If the agent already spoke in the same reply as the transfer, nothing is added. For example, if your system prompt has the agent say “Thanks, connecting you now.” itself, the caller hears that line and the fixed message is skipped. With **Fixed message** or **Off** , remove any instruction in your system prompt about what to say when transferring.
   * The caller cannot interrupt the sentence.
+  * Only the caller hears it. For a tone or line the caller and the human both hear once connected, see After transfer connects.
   * Once the transfer starts, the caller can no longer answer, so the agent asks its questions before transferring (see Questions before transferring). Don’t put a question in a fixed message either.
 
 
@@ -478,7 +484,7 @@ The agent greets the human, reads out the caller’s number digit by digit with 
 
 The calls merge
 
-With `warm_connect: "confirm"` the merge waits for the human to agree, with `briefing` it happens right after the briefing, and with `direct` the human is connected as soon as they answer, without a briefing. The hold music stops, the human joins the caller, and the agent leaves without another word.
+With `warm_connect: "confirm"` the merge waits for the human to agree, with `briefing` it happens right after the briefing, and with `direct` the human is connected as soon as they answer, without a briefing. The hold music stops, the human joins the caller, any connected tone or announcement plays, and the agent leaves without another word.
 
 If the human cannot be reached, declines, or the consult call hits voicemail, the caller comes off hold and the agent apologizes and continues helping. To keep the agent from briefing a voicemail or a phone menu, turn on Wait for a person to answer. It can retry if the caller asks. If the caller hangs up while on hold, the agent briefly tells the human what happened and ends the consult call.
 
@@ -517,6 +523,54 @@ Custom briefing
         }
       }'
     
+
+## After transfer connects
+
+Two settings on a warm destination decide what the caller and your colleague both hear the moment they are connected, so they know they can start talking. Both are off by default and work with every handoff choice, including `direct`.
+
+Setting| What plays  
+---|---  
+**Connected tone**|  A built-in tone of about one second.  
+**Connected announcement** , **Generated**|  One short sentence in the agent’s own words and the caller’s language, saying who they are now connected with and what about, for example “You’re now connected with our billing team about your refund.” Optional instructions replace what it says; it stays one short sentence.  
+**Connected announcement** , **Fixed message**|  Your text, word for word.  
+  
+With both on, the tone plays first. Neither can be interrupted, and the agent leaves once they finish. If the sentence isn’t ready in time, nothing takes its place: only the tone plays, or nothing if the tone is off. Unlike the transfer announcement, which only the caller hears before the transfer, these play after the merge for both people.
+
+  * Console
+
+  * API
+
+
+
+
+On a warm destination card, **After transfer connects** has a switch for **Connected tone** and one for **Connected announcement**. Turning on the announcement shows **Generated** (with an optional instructions field) and **Fixed message** (with a field for the line). Each mode keeps its own text when you switch.
+
+Set the four `warm_connected_*` fields on the destination (see the field table). Cold destinations ignore them.
+
+Request
+    
+    
+    curl --request PATCH "https://api.fish.audio/v1/agent/agents/$AGENT_ID/config" \
+      --header "Authorization: Bearer $FISH_API_KEY" \
+      --header "Content-Type: application/json" \
+      --data '{
+        "conversation": {
+          "transfer_destinations": [
+            {
+              "label": "Billing",
+              "phone_number": "+14155550100",
+              "mode": "warm",
+              "warm_connect": "confirm",
+              "warm_connected_tone": true,
+              "warm_connected_announcement_mode": "generated",
+              "warm_connected_announcement_instructions": "Say that they are now connected with our billing team."
+            }
+          ]
+        }
+      }'
+    
+
+For a fixed line, set `warm_connected_announcement_mode` to `fixed` and put the text in `warm_connected_announcement_message`.
 
 ## Warm transfer settings
 
@@ -775,4 +829,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/agents/telephony/transfers.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/agents/telephony/transfers)
 
-[Outbound Calls](https://docs.fish.audio/agents/telephony/outbound-calls)[Keypad Menu and Input](https://docs.fish.audio/agents/telephony/keypad)
+[Do Not Call](https://docs.fish.audio/agents/telephony/do-not-call)[Keypad Menu and Input](https://docs.fish.audio/agents/telephony/keypad)

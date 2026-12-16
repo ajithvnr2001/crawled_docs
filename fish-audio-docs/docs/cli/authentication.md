@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/cli/authentication/
 title: Authentication and teams - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T03:02:50.228929+00:00
+fetched_at: 2026-12-16T18:11:18.932182+00:00
 ---
 
 # Authentication and teams - Fish Audio
@@ -53,7 +53,7 @@ Use `fa team switch` to select a different team in the browser. To inspect the d
     fa auth key-info --use-api-key --json
     
 
-Read `team_id` and `effective_scopes`. `key-info` defaults to `FISH_API_KEY`. Other supported commands fall back to `FISH_API_KEY` automatically when no local browser session exists, and prefer the saved session when one is present so a read-only login never silently escalates. Pass `--use-api-key` to select `FISH_API_KEY` explicitly, even on a shared machine.
+Check `team_id` and `effective_scopes` before writing. `name` identifies the key. When Agent access and membership allow it, `team_name` identifies the team and `agent_workspace_id` identifies the workspace for new agents. Compare it with `workspace_id` in the [import plan](https://docs.fish.audio/cli/agents#copy-an-agent-to-another-team). `key-info` defaults to `FISH_API_KEY`. Other supported commands fall back to `FISH_API_KEY` automatically when no local browser session exists, and prefer the saved session when one is present so a read-only login never silently escalates. Pass `--use-api-key` to select `FISH_API_KEY` explicitly, even on a shared machine.
 
 Task| Scopes for a scoped key  
 ---|---  
@@ -64,6 +64,12 @@ Design a voice| `voice_design:write`
 Read workspace voices| `models:read`  
 Read dictionaries| `models:read` or `tts:write`  
 Change voices or dictionaries| `models:write`  
+Read Agent drafts and live versions| `agents:read`  
+Create, edit or publish agents| `agents:write`  
+Read campaigns, contacts or the do-not-call list| `agents:read`  
+Change campaigns, contacts or the do-not-call list| `agents:write`  
+Start a session (`create-agent-session`)| `agents:session`  
+End a session or place an outbound call| `agents:session` or `agents:write`  
 Run and poll Voice Agent tests| `agents:write` and `agents:read`  
 Check API credit or plan| `billing:read`  
 Mint single-use ephemeral tokens| `tokens:mint` plus the requested scopes  

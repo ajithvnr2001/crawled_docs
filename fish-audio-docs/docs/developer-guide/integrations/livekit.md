@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/integrations/livekit/
 title: LiveKit - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T16:09:55.518875+00:00
+fetched_at: 2026-12-16T18:11:19.237267+00:00
 ---
 
 # LiveKit - Fish Audio
@@ -19,6 +19,7 @@ Back to top
   * Basic usage
     * Key parameters
     * Streaming modes
+  * Realtime model (Node.js)
   * Resources
 
 
@@ -98,11 +99,31 @@ The plugin supports two synthesis modes:
     stream = tts.stream()
     
 
+## Realtime model (Node.js)
+
+[LiveKit Agents for Node.js](https://github.com/livekit/agents-js) also runs [Fish Realtime](https://docs.fish.audio/api-reference/endpoint/websocket/realtime) (Realtime1-Mini) as a speech-to-speech model, from `@livekit/agents-plugin-fishaudio` 1.12.1. The model hears the caller, decides when to speak, and answers in a Fish Audio voice, so the session needs no separate STT, TTS, VAD, or turn detector. The plugin needs Node.js 22 or later:
+    
+    
+    npm install @livekit/agents @livekit/agents-plugin-fishaudio
+    
+    
+    
+    import { voice } from "@livekit/agents";
+    import { realtime } from "@livekit/agents-plugin-fishaudio";
+    
+    const session = new voice.AgentSession({
+      llm: new realtime.RealtimeModel({ voice: "your_voice_model_id" }),
+    });
+    
+
+It reads `FISH_API_KEY`, or takes `apiKey`. Leave out `voice` for the default voice; `language` takes a tag such as `en` or `ja`, and when you leave it out the language of each sentence is detected. See the [plugin README](https://github.com/livekit/agents-js/tree/main/plugins/fishaudio) for the other options.
+
 ## Resources
 
   * [LiveKit Agents Documentation](https://docs.livekit.io/agents/)
   * [LiveKit GitHub](https://github.com/livekit/agents)
   * [Fish Audio Plugin Reference](https://docs.livekit.io/reference/python/v1/livekit/plugins/fishaudio/index.html)
+  * [Fish Audio plugin for Node.js](https://github.com/livekit/agents-js/tree/main/plugins/fishaudio)
   * [Fish Audio Voice Library](https://fish.audio/discovery/)
 
 

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/monitor/conversation-history/
 title: Voice Agent Conversation History - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T00:41:18.601368+00:00
+fetched_at: 2026-12-16T18:11:23.913573+00:00
 ---
 
 # Voice Agent Conversation History - Fish Audio
@@ -155,6 +155,7 @@ Parameter| Behavior
 `sip_call_id`| Exact match on the SIP `Call-ID` of the call’s INVITE, for looking up the session behind a carrier CDR entry  
 `end_user_id`| Exact, case-sensitive match on the `end_user_id` you set when [creating the session](https://docs.fish.audio/agents/deploy/authenticated-sessions), for listing one customer’s sessions  
 `call_sid`| Exact match on `call_sid`, for looking up the session behind an [inbound call webhook](https://docs.fish.audio/agents/monitor/webhooks#inbound-call-webhook) request  
+`campaign_id`| Sessions of the calls one [campaign](https://docs.fish.audio/agents/telephony/campaigns) placed  
 `created_after` / `created_before`| ISO 8601 timestamps  
   
 Values inside one comma-separated filter combine with “or”: `conversation_status=missed,error` returns the sessions that are either one. Different filters combine with “and”: a session has to match every filter you pass, so `status=failed&conversation_status=error` returns only failed sessions whose conversation status is `error`. An unknown value in `conversation_status` returns `400`. Pass `conversation_status` once and comma-separate the values, as in the example below: repeating the parameter (`conversation_status=missed&conversation_status=error`) is a `422` validation error.

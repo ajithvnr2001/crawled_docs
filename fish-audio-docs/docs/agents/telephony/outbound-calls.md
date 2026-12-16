@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/telephony/outbound-calls/
 title: Outbound Calls with Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T23:16:19.728153+00:00
+fetched_at: 2026-12-16T18:11:23.237043+00:00
 ---
 
 # Outbound Calls with Voice Agents - Fish Audio
@@ -156,7 +156,7 @@ After an answered call ends, the platform reads its transcript once and settles 
 
 Field| Values  
 ---|---  
-`do_not_call_requested`| `true` when the person asked not to be called again.  
+`do_not_call_requested`| `true` when the person asked not to be called again. The number then goes on your workspace’s [do-not-call list](https://docs.fish.audio/agents/telephony/do-not-call).  
 `callback_requested`| `true` when the other side asked to be called again at another time.  
 `callback_at`| When to call again, in UTC, worked out from what was said and the callee’s local time. `null` when no time was said.  
 `callback_time_stated`| `true` when `callback_at` is a clock time or a delay that the person the call was for said themselves, `false` for a part of the day or a bare day.  
@@ -209,6 +209,7 @@ Status| Reason| Cause
 `422`| `number_provider_unsupported`, `number_termination_missing`, `number_inactive`| The from-number can’t place calls; see [which numbers support outbound](https://docs.fish.audio/agents/telephony/byo-sip#outbound-calls-and-transfers).  
 `422`| `sip_headers_unsupported`| `sip_headers` was sent with a platform-purchased number. See per-call SIP headers.  
 `422`| `destination_invalid`, `destination_not_allowed`, `premium_destination_blocked`, `self_call_blocked`| The destination is refused; see allowed destinations.  
+`422`| `do_not_call`| The destination is on your workspace’s [do-not-call list](https://docs.fish.audio/agents/telephony/do-not-call).  
 `422`| `idempotency_key_reuse`| The key was already used with a different body; mint a fresh key per distinct call.  
 `429`| `concurrency_limit_exceeded`| Every [line](https://docs.fish.audio/agents/pricing#concurrent-calls) of your team is in use. Retry after `retry_after`.  
 `429`| `cps_limit_exceeded`| New calls are being started faster than your team’s [dial rate](https://docs.fish.audio/agents/pricing#outbound-dial-rate). Retry after `retry_after`.  
@@ -216,6 +217,10 @@ Status| Reason| Cause
 `502` follows the [general guidance](https://docs.fish.audio/api-reference/agent-errors#5xx): retrying is safe, especially with an `Idempotency-Key`.
 
 ## Going further
+
+## Campaigns
+
+Call a whole contact list, with calling hours, redials and callbacks.
 
 ## Webhooks
 
@@ -239,4 +244,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/agents/telephony/outbound-calls.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/agents/telephony/outbound-calls)
 
-[Inbound Calls](https://docs.fish.audio/agents/telephony/inbound-calls)[Call Transfers](https://docs.fish.audio/agents/telephony/transfers)
+[Inbound Calls](https://docs.fish.audio/agents/telephony/inbound-calls)[Campaigns](https://docs.fish.audio/agents/telephony/campaigns)

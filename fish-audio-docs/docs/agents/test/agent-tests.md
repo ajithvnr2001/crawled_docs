@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/test/agent-tests/
 title: Agent Tests - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T20:26:05.493129+00:00
+fetched_at: 2026-12-16T18:11:23.672438+00:00
 ---
 
 # Agent Tests - Fish Audio
@@ -65,7 +65,7 @@ Type| What it checks| Use it for
   
 Over the API, the type is the `test_type` field: `next_reply` for Single Turn, `tool`, or `simulation`. Each type’s section below ends with its request body for [Create Test](https://docs.fish.audio/api-reference/endpoint/agent/create-test), under the **API** tab.
 
-Tests run as text (no audio is synthesized), but the agent uses its full draft configuration: the [knowledge base](https://docs.fish.audio/agents/build/knowledge-base) is consulted, and the agent can invoke its attached tools. In Single Turn and Tool tests, [webhook tools](https://docs.fish.audio/agents/build/webhook-tools) send real HTTP requests, so point them at a staging endpoint. Simulation tests mock tools by default. For end-to-end verification with voice, use [preview calls](https://docs.fish.audio/agents/test/preview-calls).
+Tests run as text (no audio is synthesized), but the agent uses its full draft configuration: the [knowledge base](https://docs.fish.audio/agents/build/knowledge-base) is consulted, and the agent can invoke its attached tools. In Single Turn and Tool tests, a [webhook tool](https://docs.fish.audio/agents/build/webhook-tools) never calls your endpoint. It answers with its first [mock response](https://docs.fish.audio/agents/build/webhook-tools#mock-responses), and a tool without one fails as an unavailable tool does. Simulation tests mock tools by default, see Tool mocks. For end-to-end verification with voice, use [preview calls](https://docs.fish.audio/agents/test/preview-calls).
 
 ## Create a test
 

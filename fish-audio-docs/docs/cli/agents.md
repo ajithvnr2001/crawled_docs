@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/cli/agents/
 title: Manage Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T03:02:50.351198+00:00
+fetched_at: 2026-12-16T18:11:19.463524+00:00
 ---
 
 # Manage Voice Agents - Fish Audio
@@ -14,10 +14,19 @@ fetched_at: 2026-12-16T03:02:50.351198+00:00
 Back to top
 
   * Select an agent
+  * Compare draft and live settings
+  * Copy an agent to another team
+    * 1\. Export from the source team
+    * 2\. Check the destination
+    * 3\. Create and verify a draft
   * Review and push the draft
   * Test and publish
   * Roll back a live agent
+  * Connect Google Calendar
   * Calls and recordings
+  * Outbound campaigns
+    * Prepare a draft
+    * Manage the do-not-call list
 
 
 
@@ -50,6 +59,71 @@ New draft
     echo '{"name":"Receptionist"}' | fa agent create --body - --json > created.json &&
       agent_id=$(jq -er '.agent_id' created.json)
     
+
+For [realtime calls](https://docs.fish.audio/agents/build/realtime-mode), use `{"name":"Receptionist","config":{"mode":"realtime"}}` as the create body or send `{"mode":"realtime"}` to `update-draft-config`. The preview runs in every language but has only been evaluated in English. Agent tests still use the pipeline.
+
+## Compare draft and live settings
+    
+    
+    fa agent get-draft-config "$agent_id" --json
+    fa agent get-live-config "$agent_id" --json
+    
+
+The live command reads the version used for new sessions, even after a rollback. For metadata too, run `fa agent get-agent-version "$agent_id" live --json`. Both live lookups fail with `agent_not_published` when there is no published version. If you get `live_version_changed`, repeat the read. These responses include read-only fields. Use `pull` and `push` to edit the same agent. They do not transfer resources between teams.
+
+## Copy an agent to another team
+
+Use `clone` within one workspace. To copy across teams, export with the source credential, then import with the destination credential. The original stays unchanged.
+
+### 1\. Export from the source team
+
+Sign in to the source team and choose `--live` or `--draft`. The configuration comes from that version. The agent name, description, attached tests, and phone assignments reflect the current agent.
+    
+    
+    fa agent export "$agent_id" --live -o transfer.json
+    
+
+Keep the file private. It contains prompts and resource IDs. Review free text for sensitive information. Leave the file unchanged and put replacements in a separate map.
+
+### 2\. Check the destination
+
+Have your secret manager set `FISH_API_KEY` to the **destination** team’s key with `agents:read` and `agents:write`.
+    
+    
+    fa auth key-info --use-api-key --json
+    fa agent import transfer.json --dry-run --use-api-key --json
+    
+
+The dry run makes no changes. A blocked plan exits with `1` and prints `blockers` on stdout. Check `team_name`, `team_id`, and `workspace_id`. If there are dependencies, save just the `map_template` object as a private `map.json`. Replace each null using the corresponding entry in `dependencies`.
+
+Dependency| Destination value  
+---|---  
+Tool, test, knowledge source, voice, dictionary or audio asset| ID of an accessible destination resource. Create it first if needed. Voice and dictionary checks may need additional read access.  
+Webhooks, custom LLM, transfer destinations or variable defaults| Replacement configuration in the create request format. Supply fresh credentials, including any `required_secrets`.  
+Phone number or integration| Use the string `"manual"` to acknowledge the separate setup. Assign numbers and authorize integrations in the destination before publishing.  
+  
+For example, a transfer with one tool and one test could use this map.
+    
+    
+    {
+      "/tools/tool_ids/0": "DESTINATION_TOOL_ID",
+      "/tests/0": "DESTINATION_TEST_ID"
+    }
+    
+
+Repeat the dry run with `--map map.json`. Proceed only when `ready` is true. The API validates settings, feature access, and disclosure clips at creation.
+
+### 3\. Create and verify a draft
+
+Use the two IDs you reviewed. Omit `--map map.json` if the transfer has no dependencies.
+    
+    
+    fa agent import transfer.json --map map.json --use-api-key \
+      --confirm-team "${DESTINATION_TEAM_ID:?Set the reviewed team ID}" \
+      --confirm-workspace "${DESTINATION_WORKSPACE_ID:?Set the reviewed workspace ID}" --json
+    
+
+Save the returned `agent_id`. Finish any `manual` steps and test the draft with the destination credentials. Import never publishes. If interrupted, repeat the dry run with the **same transfer file and map**. The CLI checks the predicted agent ID, verifies the readable configuration, and resumes missing test links on confirmation. It stops if the draft conflicts or has been published. A fresh export creates a new import ID and can create another draft.
 
 ## Review and push the draft
     
@@ -109,10 +183,10 @@ Inspect `batch.runs` in `$report_dir/report.json`. **Publishing changes the live
       | select(.expected_config_hash | strings | length > 0)
     ' \
       "${report_dir:?Run the check first}/report.json" > "$report_dir/publish.json" &&
-      fa agent publish "$agent_id" --body "$report_dir/publish.json" --json
+      fa agent publish "$agent_id" --body "$report_dir/publish.json" --json --summary
     
 
-If the server returns HTTP 409, review the new draft and test it again. For automated checks, see [CI](https://docs.fish.audio/cli/ci).
+`--summary` returns `version_number`, `is_live`, `config_hash` and `created`. A value of `false` for `created` means the draft already matched the live version. Omit `--summary` for the full JSON receipt. If the server returns HTTP 409, review the new draft and test it again. For automated checks, see [CI](https://docs.fish.audio/cli/ci).
 
 ## Roll back a live agent
 
@@ -120,6 +194,39 @@ Inspect `fa agent list-agent-versions "$agent_id" --json`. Find the row where `i
     
     
     echo '{"expected_live_version":3}' | fa agent rollback "$agent_id" 2 --body - --json
+    
+
+## Connect Google Calendar
+
+If Google Calendar is available in [Integrations](https://fish.audio/app/agents/integrations/), authorize it there first. Check the provider tools and select a connection in the agent’s workspace.
+    
+    
+    fa agent list-integration-providers --json
+    fa agent list-integration-connections --provider-key google_calendar --json
+    
+
+For a new attachment, save this as `calendar.json`. It enables only availability checks on the primary calendar.
+    
+    
+    {
+      "enabled_tools": ["check_availability"],
+      "settings": {
+        "default_calendar_id": "primary",
+        "default_timezone": "Asia/Shanghai",
+        "working_hours": {
+          "start": "09:00",
+          "end": "18:00",
+          "days": [0, 1, 2, 3, 4]
+        },
+        "allow_attendees": false
+      }
+    }
+    
+
+Use an IANA time zone and 24-hour `HH:MM` times with the end later than the start. Days run from Monday (`0`) to Sunday (`6`). Omitting `days` selects weekdays. Attendee invitations default to off. Set `connection_id` to the selected `connections[].connection_id`. The command below changes the draft. Test and publish it for new calls to use the calendar. On an existing attachment, `settings` merges with stored settings and `enabled_tools` replaces the tool list. Review `tools.integrations` in the draft before applying changes.
+    
+    
+    fa agent attach-integration-connection-to-agent "${connection_id:?Select a connection}" "$agent_id" --body calendar.json --json
     
 
 ## Calls and recordings
@@ -132,6 +239,42 @@ Use `fa agent phone search --country-code US` to check inventory and `fa agent p
     
 
 Replace `SESSION_ID` with the session ID. Download only a ready track and keep recordings private.
+
+## Outbound campaigns
+
+List campaigns, then replace `CAMPAIGN_ID` with a value from `campaigns[].id`. Contacts include recipients still waiting for a call. Sessions show calls already placed.
+    
+    
+    fa agent campaign list --json
+    fa agent campaign get CAMPAIGN_ID --json
+    fa agent campaign contacts CAMPAIGN_ID --json
+    fa agent call list --campaign-id CAMPAIGN_ID --json
+    
+
+Use `fa agent campaign export CAMPAIGN_ID -o contacts.csv` to save a new file. Keep the CSV private. It can contain phone numbers, custom variables and call analysis.
+
+### Prepare a draft
+
+Inspect the body schemas before preparing your JSON files. Creating a campaign saves a draft without dialing. Use a unique idempotency key for each new campaign. If the response is lost, retry with the same key and identical body within 24 hours.
+    
+    
+    fa api show POST /v1/agent/campaigns --schema --json
+    fa api show POST '/v1/agent/campaigns/{campaign_id}/contacts' --schema --json
+    fa agent campaign create --help
+    fa agent campaign add-contacts --help
+    
+
+Check the team, caller numbers, published agent, calling hours and recipient consent before confirming any calls.
+
+  * `add-contacts` requires `--yes`. An active campaign can call new contacts immediately.
+  * `start` and `resume` require `--yes` and can place billable calls. Check `status`. If the platform keeps a campaign paused, `resume` exits with `1` and returns the campaign with its `pause_reason`.
+  * `pause` prevents new calls. `stop` requires `--yes` and is permanent. In both cases, calls in progress finish.
+
+
+
+### Manage the do-not-call list
+
+Use `fa agent do-not-call list --json` to review numbers blocked across the workspace. Use `fa agent do-not-call add --help` to prepare a batch. Removing a number allows calls to it again. Both `remove` and `remove-entry` require `--yes`. Capture batch results with `--json`. Exit `1` can mean some rows succeeded. Inspect `rejected` for contacts or `invalid` for do-not-call batches before retrying.
 
 Was this page helpful?
 
