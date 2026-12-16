@@ -2,7 +2,7 @@
 url: https://www.canva.dev/docs/apps/mcp/cora/
 title: Connectors in Cora - Canva for AI assistants - Canva Developers SDK Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T00:24:55.840845+00:00
+fetched_at: 2026-12-16T19:41:28.155061+00:00
 ---
 
 # Connectors in Cora - Canva for AI assistants - Canva Developers SDK Documentation
@@ -39,7 +39,7 @@ Connectors in Cora let Canva users access their tools, like Gmail, Notion, and G
 
 ## About Connectors in Cora
 
-![demo of how to access connectors in Cora](https://www.canva.dev/_next/static/media/canva-ai-connectors.c69502e2.gif)
+![demo of how to access connectors in Cora](https://www.canva.dev/_next/static/media/cora-connectors.2db6f427.gif)
 
 AI Connectors are currently read-only, and let Cora pull in real content from a user's connected tools. A user might ask Cora to turn their latest emails into a presentation, or build a project update from their calendar. Connectors make that possible without ever leaving Canva.
 
