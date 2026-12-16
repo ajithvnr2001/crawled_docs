@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/veed/fabric-h3/code/
 title: Use Fabric H3 with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-02T04:06:47.940438+00:00
+fetched_at: 2026-12-16T02:52:08.045657+00:00
 ---
 
 # Use Fabric H3 with Comfy Router - ComfyUI
@@ -199,6 +199,12 @@ string
 
 Optional text that guides object handling, emotion and camera movement.
 
+resolution
+
+string
+
+Optional output resolution, the short side of the frame. VEED renders 768p (the default when absent); 1080p and 2k are upscales of that render and are priced higher per second.Possible values: `768p`, `1080p`, `2k`
+
 Generated from the schema Router serves at `GET /v2/models/veed/fabric-h3/openapi.json`, the same document it validates a call against before the request reaches the provider.
 
 ### Output
@@ -377,7 +383,7 @@ Job status: PROCESSING, COMPLETED, FAILED or CANCELLED.
 
 ## Before you ship
 
-The SDKs create an `Idempotency-Key` and reuse it for automatic retries. For manual retries, reuse the original key. Router can hold the connection for up to 10 minutes. When a request fails, Router sends an `X-Comfy-Error-Type` response header explaining why. A `422` means Router rejected the input before calling the provider, and a `413` means the request body was larger than Router accepts. Download generated assets promptly because [result URLs can expire](https://docs.comfy.org/development/comfy-router/reference#result-assets). Any size limit named in a field description above is the provider’s own bound on that field, quoted from the provider’s specification. Router applies a separate cap to the whole request body, which base64-encoded media counts against: see [request body size](https://docs.comfy.org/development/comfy-router/limitations#request-bodies-are-capped). This page documents one partner model called through Comfy Router. The same `comfy-sdk` / `@comfyorg/sdk` package also ships a second client, for running a whole ComfyUI workflow graph on Comfy Cloud: `Comfy(api_key=...)` / `new Comfy({ apiKey })`, with `client.workflows`, `client.assets` and `client.jobs`. See [Comfy SDKs](https://docs.comfy.org/development/api-development/sdks).
+The SDKs create an `Idempotency-Key` and reuse it for automatic retries. For manual retries, reuse the original key. Router can hold the connection for up to 10 minutes. When a request fails, Router sends an `X-Comfy-Error-Type` response header explaining why. A `422` means Router rejected the input before calling the provider, and a `413` means the request body was larger than Router accepts. Download generated assets promptly because [result URLs can expire](https://docs.comfy.org/development/comfy-router/reference#result-assets). Any size limit named in a field description above is the provider’s own bound on that field, quoted from the provider’s specification. Router applies a separate cap to the whole request body, which base64-encoded media counts against: see [request body size](https://docs.comfy.org/development/comfy-router/limitations#request-bodies-are-capped). This page documents one partner model called through Comfy Router. The same `comfy-sdk` / `@comfyorg/sdk` package also ships a second client, for running a whole ComfyUI workflow graph on Comfy Cloud: `Comfy(api_key=...)` / `new Comfy({ apiKey })`, with `client.workflows`, `client.assets` and `client.jobs`. See [Comfy SDKs](https://docs.comfy.org/development/api-development/sdks). For this model’s price and how it compares with other models, see [router.comfy.org/pricing](https://router.comfy.org/pricing/).
 
 ## Headers
 
@@ -397,4 +403,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/development/comfy-router/models/veed/fabric-h3/code.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/development/comfy-router/models/veed/fabric-h3/code)
 
-[Fabric 1.0](https://docs.comfy.org/development/comfy-router/models/veed/fabric-1-0/code)[Lipsync 2.0](https://docs.comfy.org/development/comfy-router/models/veed/lipsync-2-0/code)
+[Fabric 2.0](https://docs.comfy.org/development/comfy-router/models/veed/fabric-2-0/code)[Lipsync 2.0](https://docs.comfy.org/development/comfy-router/models/veed/lipsync-2-0/code)

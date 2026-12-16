@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/stability/upscale-fast/code/
 title: Use Upscale Fast with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-09T17:17:31.501769+00:00
+fetched_at: 2026-12-16T02:52:10.848840+00:00
 ---
 
 # Use Upscale Fast with Comfy Router - ComfyUI
@@ -36,11 +36,7 @@ Copy pageCopy page
 
 API Reference for `stability/upscale-fast`, served by Comfy Router from Stability. **Input:** Image · **Output:** Image
 
-## 
-
-​
-
-Quick start
+## Quick start
 
 Create a key in [your Comfy workspace](https://platform.comfy.org/profile/api-keys?onboarding=router) and export it as `COMFY_API_KEY`. The Python and TypeScript snippets use the Comfy SDKs (`pip install comfy-sdk` and `npm install @comfyorg/sdk`); the cURL snippet is the same call over raw HTTP. **Model ID:** `stability/upscale-fast` **Endpoint:** `POST https://api.comfy.org/v2/models/stability/upscale-fast`
 
@@ -169,19 +165,9 @@ cURL
       -H "X-API-Key: $COMFY_API_KEY"
     
 
-## 
+## Schema
 
-​
-
-Schema
-
-### 
-
-​
-
-Input
-
-​
+### Input
 
 image
 
@@ -191,23 +177,15 @@ required
 
 A Comfy-signed asset URL of the source image.Format: `uri`
 
-​
-
 output_format
 
 string
 
-Only `png` is returned.Possible values: `png`
+Omitted is `png`. `jpeg` and `webp` are served only while the deployment’s stability output-format switch is on; otherwise they are refused with a 400 before any job runs. The format never changes the price.Possible values: `png`, `jpeg`, `webp`
 
 Generated from the schema Router serves at `GET /v2/models/stability/upscale-fast/openapi.json`, the same document it validates a call against before the request reaches the provider.
 
-### 
-
-​
-
-Output
-
-​
+### Output
 
 finish_reason
 
@@ -217,8 +195,6 @@ required
 
 Always SUCCESS on a 200.
 
-​
-
 image
 
 string (uri)
@@ -227,15 +203,11 @@ required
 
 Comfy-signed URL of the (first) PNG image, valid for up to 24 hours.Format: `uri`
 
-​
-
 images
 
 string (uri)[]
 
 SDXL only, when more than one image was returned. Every Comfy-signed image URL, in output order, each valid for up to 24 hours.
-
-​
 
 seed
 
@@ -245,17 +217,9 @@ required
 
 The seed the image was generated with.
 
-## 
+## Examples
 
-​
-
-Examples
-
-### 
-
-​
-
-Input
+### Input
     
     
     {
@@ -263,11 +227,7 @@ Input
     }
     
 
-### 
-
-​
-
-Output
+### Output
     
     
     {
@@ -277,13 +237,9 @@ Output
     }
     
 
-## 
+## Before you ship
 
-​
-
-Before you ship
-
-The SDKs create an `Idempotency-Key` and reuse it for automatic retries. For manual retries, reuse the original key. Router can hold the connection for up to 10 minutes. When a request fails, Router sends an `X-Comfy-Error-Type` response header explaining why. A `422` means Router rejected the input before calling the provider, and a `413` means the request body was larger than Router accepts. Download generated assets promptly because [result URLs can expire](https://docs.comfy.org/development/comfy-router/reference#result-assets). Any size limit named in a field description above is the provider’s own bound on that field, quoted from the provider’s specification. Router applies a separate cap to the whole request body, which base64-encoded media counts against: see [request body size](https://docs.comfy.org/development/comfy-router/limitations#request-bodies-are-capped). This page documents one partner model called through Comfy Router. The same `comfy-sdk` / `@comfyorg/sdk` package also ships a second client, for running a whole ComfyUI workflow graph on Comfy Cloud: `Comfy(api_key=...)` / `new Comfy({ apiKey })`, with `client.workflows`, `client.assets` and `client.jobs`. See [Comfy SDKs](https://docs.comfy.org/development/api-development/sdks).
+The SDKs create an `Idempotency-Key` and reuse it for automatic retries. For manual retries, reuse the original key. Router can hold the connection for up to 10 minutes. When a request fails, Router sends an `X-Comfy-Error-Type` response header explaining why. A `422` means Router rejected the input before calling the provider, and a `413` means the request body was larger than Router accepts. Download generated assets promptly because [result URLs can expire](https://docs.comfy.org/development/comfy-router/reference#result-assets). Any size limit named in a field description above is the provider’s own bound on that field, quoted from the provider’s specification. Router applies a separate cap to the whole request body, which base64-encoded media counts against: see [request body size](https://docs.comfy.org/development/comfy-router/limitations#request-bodies-are-capped). This page documents one partner model called through Comfy Router. The same `comfy-sdk` / `@comfyorg/sdk` package also ships a second client, for running a whole ComfyUI workflow graph on Comfy Cloud: `Comfy(api_key=...)` / `new Comfy({ apiKey })`, with `client.workflows`, `client.assets` and `client.jobs`. See [Comfy SDKs](https://docs.comfy.org/development/api-development/sdks). For this model’s price and how it compares with other models, see [router.comfy.org/pricing](https://router.comfy.org/pricing/).
 
 ## Headers
 

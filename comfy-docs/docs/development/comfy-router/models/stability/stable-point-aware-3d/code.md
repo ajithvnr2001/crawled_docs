@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/stability/stable-point-aware-3d/code/
 title: Use Stable Point Aware 3D with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-09T17:17:31.194693+00:00
+fetched_at: 2026-12-16T02:52:11.170050+00:00
 ---
 
 # Use Stable Point Aware 3D with Comfy Router - ComfyUI
@@ -36,11 +36,7 @@ Copy pageCopy page
 
 API Reference for `stability/stable-point-aware-3d`, served by Comfy Router from Stability. **Input:** Image · **Output:** 3D
 
-## 
-
-​
-
-Quick start
+## Quick start
 
 Create a key in [your Comfy workspace](https://platform.comfy.org/profile/api-keys?onboarding=router) and export it as `COMFY_API_KEY`. The Python and TypeScript snippets use the Comfy SDKs (`pip install comfy-sdk` and `npm install @comfyorg/sdk`); the cURL snippet is the same call over raw HTTP. **Model ID:** `stability/stable-point-aware-3d` **Endpoint:** `POST https://api.comfy.org/v2/models/stability/stable-point-aware-3d`
 
@@ -181,19 +177,9 @@ cURL
       -H "X-API-Key: $COMFY_API_KEY"
     
 
-## 
+## Schema
 
-​
-
-Schema
-
-### 
-
-​
-
-Input
-
-​
+### Input
 
 foreground_ratio
 
@@ -201,15 +187,11 @@ number
 
 How much of the frame the subject fills. Default 1.3.Range: `1` to `2`
 
-​
-
 guidance_scale
 
 number
 
 How closely the result follows the source. Default 3.Range: `1` to `10`
-
-​
 
 image
 
@@ -219,15 +201,11 @@ required
 
 A Comfy-signed asset URL of the source image.Format: `uri`
 
-​
-
 remesh
 
 string
 
 Remesh mode. Default `none`.Possible values: `none`, `triangle`, `quad`
-
-​
 
 seed
 
@@ -235,23 +213,17 @@ integer
 
 0 or omitted picks a random seed.Range: `0` to `4294967294`
 
-​
-
 target_count
 
 integer
 
 Target vertex or face count. Default 1000.Range: `100` to `20000`
 
-​
-
 target_type
 
 string
 
 What `target_count` counts. Default `none`.Possible values: `none`, `vertex`, `face`
-
-​
 
 texture_resolution
 
@@ -261,13 +233,7 @@ Texture size. Default 1024.Possible values: `512`, `1024`, `2048`
 
 Generated from the schema Router serves at `GET /v2/models/stability/stable-point-aware-3d/openapi.json`, the same document it validates a call against before the request reaches the provider.
 
-### 
-
-​
-
-Output
-
-​
+### Output
 
 finish_reason
 
@@ -277,8 +243,6 @@ required
 
 Always SUCCESS on a 200.
 
-​
-
 model
 
 string (uri)
@@ -286,8 +250,6 @@ string (uri)
 required
 
 Comfy-signed URL of the GLB, valid for up to 24 hours.Format: `uri`
-
-​
 
 seed
 
@@ -297,17 +259,9 @@ required
 
 The seed the model was generated with.
 
-## 
+## Examples
 
-​
-
-Examples
-
-### 
-
-​
-
-Input
+### Input
     
     
     {
@@ -318,11 +272,7 @@ Input
     }
     
 
-### 
-
-​
-
-Output
+### Output
     
     
     {
@@ -332,13 +282,9 @@ Output
     }
     
 
-## 
+## Before you ship
 
-​
-
-Before you ship
-
-The SDKs create an `Idempotency-Key` and reuse it for automatic retries. For manual retries, reuse the original key. Router can hold the connection for up to 10 minutes. When a request fails, Router sends an `X-Comfy-Error-Type` response header explaining why. A `422` means Router rejected the input before calling the provider, and a `413` means the request body was larger than Router accepts. Download generated assets promptly because [result URLs can expire](https://docs.comfy.org/development/comfy-router/reference#result-assets). Any size limit named in a field description above is the provider’s own bound on that field, quoted from the provider’s specification. Router applies a separate cap to the whole request body, which base64-encoded media counts against: see [request body size](https://docs.comfy.org/development/comfy-router/limitations#request-bodies-are-capped). This page documents one partner model called through Comfy Router. The same `comfy-sdk` / `@comfyorg/sdk` package also ships a second client, for running a whole ComfyUI workflow graph on Comfy Cloud: `Comfy(api_key=...)` / `new Comfy({ apiKey })`, with `client.workflows`, `client.assets` and `client.jobs`. See [Comfy SDKs](https://docs.comfy.org/development/api-development/sdks).
+The SDKs create an `Idempotency-Key` and reuse it for automatic retries. For manual retries, reuse the original key. Router can hold the connection for up to 10 minutes. When a request fails, Router sends an `X-Comfy-Error-Type` response header explaining why. A `422` means Router rejected the input before calling the provider, and a `413` means the request body was larger than Router accepts. Download generated assets promptly because [result URLs can expire](https://docs.comfy.org/development/comfy-router/reference#result-assets). Any size limit named in a field description above is the provider’s own bound on that field, quoted from the provider’s specification. Router applies a separate cap to the whole request body, which base64-encoded media counts against: see [request body size](https://docs.comfy.org/development/comfy-router/limitations#request-bodies-are-capped). This page documents one partner model called through Comfy Router. The same `comfy-sdk` / `@comfyorg/sdk` package also ships a second client, for running a whole ComfyUI workflow graph on Comfy Cloud: `Comfy(api_key=...)` / `new Comfy({ apiKey })`, with `client.workflows`, `client.assets` and `client.jobs`. See [Comfy SDKs](https://docs.comfy.org/development/api-development/sdks). For this model’s price and how it compares with other models, see [router.comfy.org/pricing](https://router.comfy.org/pricing/).
 
 ## Headers
 

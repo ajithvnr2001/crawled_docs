@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/
 title: Comfy Router models - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:20:00.804971+00:00
+fetched_at: 2026-12-16T02:52:02.079398+00:00
 ---
 
 # Comfy Router models - ComfyUI
@@ -71,11 +71,11 @@ Every model available through Comfy Router, grouped by provider, with the input 
 
 Copy pageCopy page
 
-Every model below is served by the same route, `POST /v2/models/{provider}/{model}`, with the model’s own JSON body. Each page shows a working request in Python, TypeScript, and cURL. For discovery, schemas, errors, retries, and billing, see [Using the Comfy Router API](https://docs.comfy.org/development/comfy-router/api). Some of these models can also be served by an aggregator on the same route and the same model ID. [Serving providers](https://docs.comfy.org/development/comfy-router/providers) lists which provider covers which model, and how to select one.
+Comfy Router serves 354 models, all listed on this page. By output: 109 video, 136 image, 73 audio, 53 3D, 53 text. A model with more than one output, such as video with audio, counts once in the total and once under each of its outputs. Every model below is served by the same route, `POST /v2/models/{provider}/{model}`, with the model’s own JSON body. Each page shows a working request in Python, TypeScript, and cURL. For discovery, schemas, errors, retries, and billing, see [Using the Comfy Router API](https://docs.comfy.org/development/comfy-router/api). Some of these models can also be served by an aggregator on the same route and the same model ID. [Serving providers](https://docs.comfy.org/development/comfy-router/providers) lists which provider covers which model, and how to select one.
 
 ## Find by output
 
-Video (106)
+Video (109)
 
   * [SwitchX](https://docs.comfy.org/development/comfy-router/models/beeble/switchx/code): `beeble/switchx`
   * [FLUX 3.1 Video](https://docs.comfy.org/development/comfy-router/models/black-forest-labs/flux-3-1-video/code): `bfl/flux-3.1-video`
@@ -101,6 +101,7 @@ Video (106)
   * [FLUX 3 Max](https://docs.comfy.org/development/comfy-router/models/fal/flux-3-max/code): `fal/flux-3-max`
   * [H3 Max Turbo](https://docs.comfy.org/development/comfy-router/models/fal/h3-max-turbo/code): `fal/h3-max-turbo`
   * [H3 Max](https://docs.comfy.org/development/comfy-router/models/fal/h3-max/code): `fal/h3-max`
+  * [Recast Pro](https://docs.comfy.org/development/comfy-router/models/fal/recast-pro/code): `fal/recast-pro`
   * [Gemini Omni 1.2 Flash](https://docs.comfy.org/development/comfy-router/models/gemini-interactions/gemini-omni-1-2-flash/code): `gemini-interactions/gemini-omni-1.2-flash`
   * [Higgsfield Genjutsu Motion Transfer V1.0](https://docs.comfy.org/development/comfy-router/models/higgsfield/higgsfield-genjutsu-motion-transfer-v1-0/code): `higgsfield/higgsfield-genjutsu-motion-transfer-v1.0`
   * [Higgsfield Kling 3.4k](https://docs.comfy.org/development/comfy-router/models/higgsfield/higgsfield-kling-3-4k/code): `higgsfield/higgsfield-kling-3-4k`
@@ -120,6 +121,7 @@ Video (106)
   * [LTX 2.5 Pro](https://docs.comfy.org/development/comfy-router/models/ltx/ltx-2-5-pro/code): `ltx/ltx-2-5-pro`
   * [LTX Video Alpha Gen](https://docs.comfy.org/development/comfy-router/models/ltx/ltx-video-alpha-gen/code): `ltx/ltx-video-alpha-gen`
   * [LTX Video Compositing](https://docs.comfy.org/development/comfy-router/models/ltx/ltx-video-compositing/code): `ltx/ltx-video-compositing`
+  * [LTX Video Layout To Render](https://docs.comfy.org/development/comfy-router/models/ltx/ltx-video-layout-to-render/code): `ltx/ltx-video-layout-to-render`
   * [LTX Video Shot Edit](https://docs.comfy.org/development/comfy-router/models/ltx/ltx-video-shot-edit/code): `ltx/ltx-video-shot-edit`
   * [LTX Video To Video Hdr](https://docs.comfy.org/development/comfy-router/models/ltx/ltx-video-to-video-hdr/code): `ltx/ltx-video-to-video-hdr`
   * [LTX Video To Video Reframe](https://docs.comfy.org/development/comfy-router/models/ltx/ltx-video-to-video-reframe/code): `ltx/ltx-video-to-video-reframe`
@@ -148,6 +150,7 @@ Video (106)
   * [Sync 3](https://docs.comfy.org/development/comfy-router/models/synclabs/sync-3/code): `synclabs/sync-3`
   * [Clean Audio Video](https://docs.comfy.org/development/comfy-router/models/veed/clean-audio-video/code): `veed/clean-audio-video`
   * [Fabric 1.0](https://docs.comfy.org/development/comfy-router/models/veed/fabric-1-0/code): `veed/fabric-1.0`
+  * [Fabric 2.0](https://docs.comfy.org/development/comfy-router/models/veed/fabric-2-0/code): `veed/fabric-2.0`
   * [Fabric H3](https://docs.comfy.org/development/comfy-router/models/veed/fabric-h3/code): `veed/fabric-h3`
   * [Lipsync 2.0](https://docs.comfy.org/development/comfy-router/models/veed/lipsync-2-0/code): `veed/lipsync-2.0`
   * [Video Background Removal Fast](https://docs.comfy.org/development/comfy-router/models/veed/video-background-removal-fast/code): `veed/video-background-removal-fast`
@@ -327,7 +330,7 @@ Image (136)
 
 
 
-Audio (70)
+Audio (73)
 
   * [FLUX 3.1 Video](https://docs.comfy.org/development/comfy-router/models/black-forest-labs/flux-3-1-video/code): `bfl/flux-3.1-video`
   * [FLUX 3 Video](https://docs.comfy.org/development/comfy-router/models/black-forest-labs/flux-3-video/code): `bfl/flux-3-video`
@@ -352,6 +355,7 @@ Audio (70)
   * [FLUX 3 Max](https://docs.comfy.org/development/comfy-router/models/fal/flux-3-max/code): `fal/flux-3-max`
   * [H3 Max Turbo](https://docs.comfy.org/development/comfy-router/models/fal/h3-max-turbo/code): `fal/h3-max-turbo`
   * [H3 Max](https://docs.comfy.org/development/comfy-router/models/fal/h3-max/code): `fal/h3-max`
+  * [Recast Pro](https://docs.comfy.org/development/comfy-router/models/fal/recast-pro/code): `fal/recast-pro`
   * [S2.1 Pro](https://docs.comfy.org/development/comfy-router/models/fishaudio/s2-1-pro/code): `fishaudio/s2.1-pro`
   * [S3 Pro](https://docs.comfy.org/development/comfy-router/models/fishaudio/s3-pro/code): `fishaudio/s3-pro`
   * [Gemini Omni 1.1 Flash](https://docs.comfy.org/development/comfy-router/models/gemini-interactions/gemini-omni-1-1-flash/code): `gemini-interactions/gemini-omni-1.1-flash`
@@ -365,6 +369,7 @@ Audio (70)
   * [LTX 2.5 Fast](https://docs.comfy.org/development/comfy-router/models/ltx/ltx-2-5-fast/code): `ltx/ltx-2-5-fast`
   * [LTX 2.5 Pro](https://docs.comfy.org/development/comfy-router/models/ltx/ltx-2-5-pro/code): `ltx/ltx-2-5-pro`
   * [LTX Video Compositing](https://docs.comfy.org/development/comfy-router/models/ltx/ltx-video-compositing/code): `ltx/ltx-video-compositing`
+  * [LTX Video Layout To Render](https://docs.comfy.org/development/comfy-router/models/ltx/ltx-video-layout-to-render/code): `ltx/ltx-video-layout-to-render`
   * [LTX Video Shot Edit](https://docs.comfy.org/development/comfy-router/models/ltx/ltx-video-shot-edit/code): `ltx/ltx-video-shot-edit`
   * [LTX Video Upscale](https://docs.comfy.org/development/comfy-router/models/ltx/ltx-video-upscale/code): `ltx/ltx-video-upscale`
   * [MiniMax H3](https://docs.comfy.org/development/comfy-router/models/minimax/minimax-h3/code): `minimax/minimax-h3`
@@ -383,6 +388,7 @@ Audio (70)
   * [Clean Audio Video](https://docs.comfy.org/development/comfy-router/models/veed/clean-audio-video/code): `veed/clean-audio-video`
   * [Clean Audio](https://docs.comfy.org/development/comfy-router/models/veed/clean-audio/code): `veed/clean-audio`
   * [Fabric 1.0](https://docs.comfy.org/development/comfy-router/models/veed/fabric-1-0/code): `veed/fabric-1.0`
+  * [Fabric 2.0](https://docs.comfy.org/development/comfy-router/models/veed/fabric-2-0/code): `veed/fabric-2.0`
   * [Fabric H3](https://docs.comfy.org/development/comfy-router/models/veed/fabric-h3/code): `veed/fabric-h3`
   * [Lipsync 2.0](https://docs.comfy.org/development/comfy-router/models/veed/lipsync-2-0/code): `veed/lipsync-2.0`
   * [Veo 3.1 Fast Generate 001](https://docs.comfy.org/development/comfy-router/models/veo/veo-3-1-fast-generate-001/code): `veo/veo-3.1-fast-generate-001`
@@ -649,6 +655,7 @@ Model| ID| Input| Output
 [H3 Max Turbo](https://docs.comfy.org/development/comfy-router/models/fal/h3-max-turbo/code)| `fal/h3-max-turbo`| Text, Image, Video, Audio| Video + Audio  
 [H3 Max](https://docs.comfy.org/development/comfy-router/models/fal/h3-max/code)| `fal/h3-max`| Text, Image, Video, Audio| Video + Audio  
 [Patina](https://docs.comfy.org/development/comfy-router/models/fal/patina/code)| `fal/patina`| Image| Image  
+[Recast Pro](https://docs.comfy.org/development/comfy-router/models/fal/recast-pro/code)| `fal/recast-pro`| Video, Image, Text| Video + Audio  
   
 ## Fishaudio
 
@@ -769,6 +776,7 @@ Model| ID| Input| Output
 [LTX 2.5 Pro](https://docs.comfy.org/development/comfy-router/models/ltx/ltx-2-5-pro/code)| `ltx/ltx-2-5-pro`| Text| Video + Audio  
 [LTX Video Alpha Gen](https://docs.comfy.org/development/comfy-router/models/ltx/ltx-video-alpha-gen/code)| `ltx/ltx-video-alpha-gen`| Video| Video  
 [LTX Video Compositing](https://docs.comfy.org/development/comfy-router/models/ltx/ltx-video-compositing/code)| `ltx/ltx-video-compositing`| Video, Text| Video + Audio  
+[LTX Video Layout To Render](https://docs.comfy.org/development/comfy-router/models/ltx/ltx-video-layout-to-render/code)| `ltx/ltx-video-layout-to-render`| Text, Image, Video| Video + Audio  
 [LTX Video Shot Edit](https://docs.comfy.org/development/comfy-router/models/ltx/ltx-video-shot-edit/code)| `ltx/ltx-video-shot-edit`| Text, Image, Video| Video + Audio  
 [LTX Video To Video Hdr](https://docs.comfy.org/development/comfy-router/models/ltx/ltx-video-to-video-hdr/code)| `ltx/ltx-video-to-video-hdr`| Video| Video  
 [LTX Video To Video Reframe](https://docs.comfy.org/development/comfy-router/models/ltx/ltx-video-to-video-reframe/code)| `ltx/ltx-video-to-video-reframe`| Video| Video  
@@ -1016,6 +1024,7 @@ Model| ID| Input| Output
 [Clean Audio Video](https://docs.comfy.org/development/comfy-router/models/veed/clean-audio-video/code)| `veed/clean-audio-video`| Video| Video + Audio  
 [Clean Audio](https://docs.comfy.org/development/comfy-router/models/veed/clean-audio/code)| `veed/clean-audio`| Audio| Audio  
 [Fabric 1.0](https://docs.comfy.org/development/comfy-router/models/veed/fabric-1-0/code)| `veed/fabric-1.0`| Image, Audio| Video + Audio  
+[Fabric 2.0](https://docs.comfy.org/development/comfy-router/models/veed/fabric-2-0/code)| `veed/fabric-2.0`| Image, Audio| Video + Audio  
 [Fabric H3](https://docs.comfy.org/development/comfy-router/models/veed/fabric-h3/code)| `veed/fabric-h3`| Image, Audio, Text| Video + Audio  
 [Lipsync 2.0](https://docs.comfy.org/development/comfy-router/models/veed/lipsync-2-0/code)| `veed/lipsync-2.0`| Video, Audio| Video + Audio  
 [Video Background Removal Fast](https://docs.comfy.org/development/comfy-router/models/veed/video-background-removal-fast/code)| `veed/video-background-removal-fast`| Video| Video  

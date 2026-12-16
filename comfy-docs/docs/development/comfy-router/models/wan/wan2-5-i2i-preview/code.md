@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/wan/wan2-5-i2i-preview/code/
 title: Use Wan 2.5 I2I Preview with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-21T15:11:29.626074+00:00
+fetched_at: 2026-12-16T02:52:04.934520+00:00
 ---
 
 # Use Wan 2.5 I2I Preview with Comfy Router - ComfyUI
@@ -303,6 +303,12 @@ string
 
 Task completion time
 
+output.last_frame_url
+
+string
+
+Last-frame JPEG URL. happywan and happywan-prime return it when parameters.return_last_frame is true. Link validity period 24 hours
+
 output.message
 
 string
@@ -314,6 +320,12 @@ output.orig_prompt
 string
 
 Original input prompt (for video tasks)
+
+output.output_format
+
+string
+
+Container of the generated video (happywan and happywan-prime tasks)
 
 output.results
 
@@ -425,7 +437,7 @@ Output information statistics. Only successful results are counted
 
 usage.SR
 
-integer
+number
 
 Video resolution level (I2V and wan3.0-video tasks)
 
@@ -433,11 +445,11 @@ usage.duration
 
 number
 
-Duration of generated video in seconds (I2V and wan3.0-video tasks)
+Duration of generated video in seconds (I2V, wan3.0-video and happywan tasks). With an input video, wan3.0 and happywan report the input video seconds plus the output seconds here. wan3.0 bills that total; happywan bills output_video_duration and input_video_duration at their own rates
 
 usage.fps
 
-integer
+number
 
 Frame rate of the generated video (wan3.0-video tasks)
 
@@ -451,13 +463,13 @@ usage.input_video_duration
 
 number
 
-Duration of the input video in seconds, 0.0 when no video input (wan3.0-video tasks)
+Duration of the input video in seconds, 0.0 when no video input (wan3.0-video and happywan tasks)
 
 usage.output_video_duration
 
 number
 
-Duration of the output video in seconds (wan3.0-video tasks)
+Duration of the output video in seconds (wan3.0-video and happywan tasks)
 
 usage.ratio
 
@@ -473,7 +485,7 @@ Image resolution (T2I and I2I tasks)
 
 usage.video_count
 
-integer
+number
 
 Number of generated videos (T2V tasks)
 
@@ -558,7 +570,7 @@ Detailed information about a failed request, reported at the ROOT of the envelop
 
 ## Before you ship
 
-The SDKs create an `Idempotency-Key` and reuse it for automatic retries. For manual retries, reuse the original key. Router can hold the connection for up to 10 minutes. When a request fails, Router sends an `X-Comfy-Error-Type` response header explaining why. A `422` means Router rejected the input before calling the provider, and a `413` means the request body was larger than Router accepts. Download generated assets promptly because [result URLs can expire](https://docs.comfy.org/development/comfy-router/reference#result-assets). Any size limit named in a field description above is the provider’s own bound on that field, quoted from the provider’s specification. Router applies a separate cap to the whole request body, which base64-encoded media counts against: see [request body size](https://docs.comfy.org/development/comfy-router/limitations#request-bodies-are-capped). This page documents one partner model called through Comfy Router. The same `comfy-sdk` / `@comfyorg/sdk` package also ships a second client, for running a whole ComfyUI workflow graph on Comfy Cloud: `Comfy(api_key=...)` / `new Comfy({ apiKey })`, with `client.workflows`, `client.assets` and `client.jobs`. See [Comfy SDKs](https://docs.comfy.org/development/api-development/sdks).
+The SDKs create an `Idempotency-Key` and reuse it for automatic retries. For manual retries, reuse the original key. Router can hold the connection for up to 10 minutes. When a request fails, Router sends an `X-Comfy-Error-Type` response header explaining why. A `422` means Router rejected the input before calling the provider, and a `413` means the request body was larger than Router accepts. Download generated assets promptly because [result URLs can expire](https://docs.comfy.org/development/comfy-router/reference#result-assets). Any size limit named in a field description above is the provider’s own bound on that field, quoted from the provider’s specification. Router applies a separate cap to the whole request body, which base64-encoded media counts against: see [request body size](https://docs.comfy.org/development/comfy-router/limitations#request-bodies-are-capped). This page documents one partner model called through Comfy Router. The same `comfy-sdk` / `@comfyorg/sdk` package also ships a second client, for running a whole ComfyUI workflow graph on Comfy Cloud: `Comfy(api_key=...)` / `new Comfy({ apiKey })`, with `client.workflows`, `client.assets` and `client.jobs`. See [Comfy SDKs](https://docs.comfy.org/development/api-development/sdks). For this model’s price and how it compares with other models, see [router.comfy.org/pricing](https://router.comfy.org/pricing/).
 
 ## Headers
 
@@ -578,4 +590,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/development/comfy-router/models/wan/wan2-5-i2i-preview/code.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/development/comfy-router/models/wan/wan2-5-i2i-preview/code)
 
-[HappyHorse 1.1 T2V](https://docs.comfy.org/development/comfy-router/models/wan/happyhorse-1-1-t2v/code)[Wan 2.5 I2V Preview](https://docs.comfy.org/development/comfy-router/models/wan/wan2-5-i2v-preview/code)
+[Happywan](https://docs.comfy.org/development/comfy-router/models/wan/happywan/code)[Wan 2.5 I2V Preview](https://docs.comfy.org/development/comfy-router/models/wan/wan2-5-i2v-preview/code)

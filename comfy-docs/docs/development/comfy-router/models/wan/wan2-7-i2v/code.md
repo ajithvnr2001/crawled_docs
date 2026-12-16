@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/wan/wan2-7-i2v/code/
 title: Use Wan 2.7 I2V with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-29T16:04:44.864347+00:00
+fetched_at: 2026-12-16T02:52:04.564993+00:00
 ---
 
 # Use Wan 2.7 I2V with Comfy Router - ComfyUI
@@ -255,6 +255,7 @@ Media asset list. Specifies reference materials (image, audio, video) for video 
   * wan2.7-r2v: first_frame (optional, max 1), reference_image, reference_video. At least one reference_image or reference_video is required, and reference images plus reference videos total at most 5. first_frame and reference_image: JPEG/JPG/PNG/BMP/WEBP (no alpha channel), 240-8000 pixels per side, aspect ratio between 1:8 and 8:1, at most 20MB, a public URL or a data:{MIME_type};base64,… URL. reference_video: a public HTTP/HTTPS URL; an inline data: URL is not accepted.
   * wan2.7-videoedit: video (exactly 1, the clip being edited: MP4/MOV, 2-10 seconds, 240-4096 pixels per side, at most 100MB, a public HTTP/HTTPS URL; an inline data: URL is not accepted) plus an optional 0 to 4 reference_image (JPEG/JPG/PNG/BMP/WEBP, 240-8000 pixels per side, aspect ratio between 1:8 and 8:1, at most 20MB, a public URL or a data:{MIME_type};base64,… URL).
   * wan3.0-video, wan3.0-video-prime: first_frame (max 1), last_frame (max 1), reference_image (max 10), reference_video (max 5 clips, total duration <= 15s), reference_audio (max 5 clips, total duration <= 15s), file (max 1, cannot be used with link), link (max 1, cannot be used with file). The reference_*/file/link types and first_frame/last_frame types are mutually exclusive within the same request. The array order defines the reference order of assets in the prompt (Image 1, Video 1, Audio 1, …). first_frame, last_frame and reference_image: JPEG/JPG/PNG/BMP/WEBP, 240-8000 pixels per side, aspect ratio at most 8:1, at most 20MB, a public URL or a data:{MIME_type};base64,… URL. reference_video, reference_audio, file and link: a public HTTP/HTTPS URL; an inline data: URL is not accepted.
+  * happywan, happywan-prime: first_frame (max 1), last_frame (max 1), reference_image (max 50), reference_video (max 10 clips, each 2-45 seconds, total duration <= 45s), reference_audio (max 10 clips, each 2-45 seconds, total duration <= 45s). first_frame and last_frame cannot be used with the reference_* types in the same request. Leave media unset for text-to-video. Video edit and video extend take a reference_video (plus optional reference_image and reference_audio) and set parameters.reference_task_type. The array order defines the reference order of assets in the prompt (Image 1, Video 1, Audio 1, …), counted per type. first_frame, last_frame and reference_image: JPEG/JPG/PNG/BMP/WEBP/HEIC/HEIF/TIFF/GIF, 240-8000 pixels per side, aspect ratio at most 8:1, at most 30MB, a public URL or a data:{MIME_type};base64,… URL. reference_video: MP4/MOV, 24-60 fps, 240-4096 pixels per side, at most 100MB, a public HTTP/HTTPS URL. reference_audio: WAV/MP3, at most 15MB, a public URL or a data:{MIME_type};base64,… URL.
   * happyhorse-1.0-i2v, happyhorse-1.1-i2v: first_frame only, exactly 1. These spellings take their first frame HERE and not in img_url. At least 300x300 pixels, aspect ratio between 1:2.5 and 2.5:1, JPEG/JPG/PNG/WEBP, at most 20MB, a public URL or a data:{MIME_type};base64,… URL.
   * happyhorse-1.0-r2v, happyhorse-1.1-r2v: reference_image only, 1 to 9 of them. This is the model’s only reference input. Shortest side at least 400 pixels, JPEG/JPG/PNG/WEBP, at most 20MB, a public URL or a data:{MIME_type};base64,… URL. reference_video is not an input type for this operation.
   * happyhorse-1.0-video-edit: video (exactly 1, the clip being edited: MP4/MOV, 3-60 seconds, longer side at most 4096 pixels, shorter side at least 360 pixels, aspect ratio between 1:2.5 and 2.5:1, at most 100MB, a public HTTP/HTTPS URL; an inline data: URL is not accepted) plus an optional 0 to 5 reference_image (JPEG/JPG/PNG/WEBP, at least 300x300 pixels, aspect ratio between 1:2.5 and 2.5:1, at most 20MB, a public URL or a data:{MIME_type};base64,… URL).
@@ -277,7 +278,7 @@ string
 
 required
 
-URL of the media file: a public HTTP/HTTPS URL, or — for exactly the IMAGE inputs the `media` description above lists for each model: first_frame and last_frame on wan2.7-i2v; first_frame and reference_image on wan2.7-r2v; reference_image on wan2.7-videoedit; first_frame, last_frame and reference_image on wan3.0-video and wan3.0-video-prime; first_frame on happyhorse-1.0-i2v and happyhorse-1.1-i2v; reference_image on happyhorse-1.0-r2v and happyhorse-1.1-r2v; and reference_image on happyhorse-1.0-video-edit — an inline `data:{MIME_type};base64,...` URL. No video, audio, file or link input on any of these models takes an inline data: URL. An oss://dashscope-instant temporary URL from the partner’s own upload service, or (on wan2.7-videoedit) an Asset Center asset_id, resolves only against the Alibaba Cloud account that uploaded it; Comfy makes the model call with its own key and exposes no upload route, so a caller’s own oss:// URL or asset_id is not a supported input. This field does not validate the URL scheme, so such a value is forwarded to the partner as-is rather than rejected here. See the `media` description for the per-model size and pixel limits and for the 100 MiB Router request-body cap that bounds an inline payload in aggregate.
+URL of the media file: a public HTTP/HTTPS URL, or — for exactly the IMAGE inputs the `media` description above lists for each model: first_frame and last_frame on wan2.7-i2v; first_frame and reference_image on wan2.7-r2v; reference_image on wan2.7-videoedit; first_frame, last_frame and reference_image on wan3.0-video and wan3.0-video-prime; first_frame, last_frame, reference_image and reference_audio on happywan and happywan-prime; first_frame on happyhorse-1.0-i2v and happyhorse-1.1-i2v; reference_image on happyhorse-1.0-r2v and happyhorse-1.1-r2v; and reference_image on happyhorse-1.0-video-edit — an inline `data:{MIME_type};base64,...` URL. No video, audio, file or link input on any of these models takes an inline data: URL. An oss://dashscope-instant temporary URL from the partner’s own upload service, or (on wan2.7-videoedit) an Asset Center asset_id, resolves only against the Alibaba Cloud account that uploaded it; Comfy makes the model call with its own key and exposes no upload route, so a caller’s own oss:// URL or asset_id is not a supported input. This field does not validate the URL scheme, so such a value is forwarded to the partner as-is rather than rejected here. See the `media` description for the per-model size and pixel limits and for the 100 MiB Router request-body cap that bounds an inline payload in aggregate.
 
 input.negative_prompt
 
@@ -289,7 +290,7 @@ input.prompt
 
 string
 
-Text prompt words. Supports Chinese and English. Past its own documented length a wan2.x model truncates the prompt rather than refusing it: 1,500 characters for wan2.5 and wan2.6 and 5,000 for wan2.7. wan3.0-video and wan3.0-video-prime take at most 20,000 characters. The provider refuses a request whose prompt and negative_prompt together are longer than about 60,850 bytes of UTF-8 text (about 20,000 Chinese characters), answering InvalidParameter `Range of input length should be [1, 61440]`. For wan2.6-r2v with multiple reference videos, use ‘character1’, ‘character2’, etc. to refer to subjects in the order of reference videos. Example: “Character1 sings on the roadside, Character2 dances beside it” For wan3.0-video reference mode, use ‘Image 1’, ‘Video 1’, ‘Audio 1’, etc. to refer to media assets in the corresponding order within the media array.
+Text prompt words. Supports Chinese and English. Past its own documented length a wan2.x model truncates the prompt rather than refusing it: 1,500 characters for wan2.5 and wan2.6 and 5,000 for wan2.7. wan3.0-video and wan3.0-video-prime take at most 20,000 characters, happywan and happywan-prime at most 25,000. The provider refuses a request whose prompt and negative_prompt together are longer than about 60,850 bytes of UTF-8 text (about 20,000 Chinese characters), answering InvalidParameter `Range of input length should be [1, 61440]`. For wan2.6-r2v with multiple reference videos, use ‘character1’, ‘character2’, etc. to refer to subjects in the order of reference videos. Example: “Character1 sings on the roadside, Character2 dances beside it” For wan3.0-video reference mode, use ‘Image 1’, ‘Video 1’, ‘Audio 1’, etc. to refer to media assets in the corresponding order within the media array.
 
 input.reference_video_urls
 
@@ -321,7 +322,7 @@ parameters
 
 object
 
-Video processing parameters
+Video processing parameters. happywan and happywan-prime use `HappyWanGenerationRequestParameters` on Comfy Router instead. On this proxy route they may also send reference_task_type, return_last_frame, output_format and ratio 21:9, which this proxy forwards unchanged.
 
 parameters.audio
 
@@ -329,7 +330,7 @@ boolean
 
 default:"true"
 
-Whether to add audio to the video. Supported for wan3.0-video and wan3.0-video-prime only; the provider documents no such switch for the other wan models.
+Whether to add audio to the video. Supported for wan3.0-video, wan3.0-video-prime, happywan and happywan-prime only; the provider documents no such switch for the other wan models.
 
 parameters.audio_setting
 
@@ -357,7 +358,8 @@ The duration of the video generated, in seconds:
   * wan2.6-r2v: 5 or 10 seconds only (no 15s support)
   * wan2.7-i2v, wan2.7-t2v: integer in [2, 15]
   * wan2.7-r2v, wan2.7-videoedit: integer in [2, 10]
-  * wan3.0-video: integer in [2, 30] without video input; with video input the total input video duration + output video duration must not exceed 30 seconds; -1 enables smart duration mode where the model picks a suitable duration This proxy returns 400 for a duration outside [-1, 30]. Range: `-1` to `30`
+  * wan3.0-video: integer in [2, 30] without video input; with video input the total input video duration + output video duration must not exceed 30 seconds; -1 enables smart duration mode where the model picks a suitable duration
+  * happywan, happywan-prime: integer in [2, 45], or -1; see `HappyWanGenerationRequestParameters` This proxy returns 400 for a duration outside [-1, 30], or for happywan and happywan-prime a duration other than -1 or an integer in [2, 45]. Range: `-1` to `30`
 
 
 
@@ -385,6 +387,7 @@ Resolution level. Supported values vary by model:
   * wan2.6 models (t2v, i2v, r2v): 720P, 1080P only (no 480P support)
   * wan2.7 models (i2v, t2v, r2v, videoedit): 720P, 1080P (default 1080P)
   * wan3.0-video, wan3.0-video-prime: 480P, 720P, 1080P (upstream default 1080P)
+  * happywan, happywan-prime: 480P, 720P, 1080P (upstream default 1080P)
   * happyhorse-1.0-* (t2v, i2v, r2v, video-edit): 720P, 1080P
   * happyhorse-1.1-* (t2v, i2v, r2v): 480P, 720P, 1080P This proxy rejects video generation requests that provide neither resolution nor size, because the resolution tier selects the billing rate. It upper-cases resolution before checking it and forwards the upper-cased value, returns 400 for a value outside this enum, and returns 400 for 480P (whether sent as resolution or as a 480P size) on the wan2.6, wan2.7 and happyhorse-1.0 models listed above as having no 480P. Possible values: `480P`, `720P`, `1080P`
 
@@ -457,6 +460,12 @@ string
 
 Task completion time
 
+output.last_frame_url
+
+string
+
+Last-frame JPEG URL. happywan and happywan-prime return it when parameters.return_last_frame is true. Link validity period 24 hours
+
 output.message
 
 string
@@ -468,6 +477,12 @@ output.orig_prompt
 string
 
 Original input prompt (for video tasks)
+
+output.output_format
+
+string
+
+Container of the generated video (happywan and happywan-prime tasks)
 
 output.results
 
@@ -579,7 +594,7 @@ Output information statistics. Only successful results are counted
 
 usage.SR
 
-integer
+number
 
 Video resolution level (I2V and wan3.0-video tasks)
 
@@ -587,11 +602,11 @@ usage.duration
 
 number
 
-Duration of generated video in seconds (I2V and wan3.0-video tasks)
+Duration of generated video in seconds (I2V, wan3.0-video and happywan tasks). With an input video, wan3.0 and happywan report the input video seconds plus the output seconds here. wan3.0 bills that total; happywan bills output_video_duration and input_video_duration at their own rates
 
 usage.fps
 
-integer
+number
 
 Frame rate of the generated video (wan3.0-video tasks)
 
@@ -605,13 +620,13 @@ usage.input_video_duration
 
 number
 
-Duration of the input video in seconds, 0.0 when no video input (wan3.0-video tasks)
+Duration of the input video in seconds, 0.0 when no video input (wan3.0-video and happywan tasks)
 
 usage.output_video_duration
 
 number
 
-Duration of the output video in seconds (wan3.0-video tasks)
+Duration of the output video in seconds (wan3.0-video and happywan tasks)
 
 usage.ratio
 
@@ -627,7 +642,7 @@ Image resolution (T2I and I2I tasks)
 
 usage.video_count
 
-integer
+number
 
 Number of generated videos (T2V tasks)
 
@@ -703,7 +718,7 @@ The video URL is valid for 24 hours. Download the video promptly if you need to 
 
 ## Before you ship
 
-The SDKs create an `Idempotency-Key` and reuse it for automatic retries. For manual retries, reuse the original key. Router can hold the connection for up to 10 minutes. When a request fails, Router sends an `X-Comfy-Error-Type` response header explaining why. A `422` means Router rejected the input before calling the provider, and a `413` means the request body was larger than Router accepts. Download generated assets promptly because [result URLs can expire](https://docs.comfy.org/development/comfy-router/reference#result-assets). Any size limit named in a field description above is the provider’s own bound on that field, quoted from the provider’s specification. Router applies a separate cap to the whole request body, which base64-encoded media counts against: see [request body size](https://docs.comfy.org/development/comfy-router/limitations#request-bodies-are-capped). This page documents one partner model called through Comfy Router. The same `comfy-sdk` / `@comfyorg/sdk` package also ships a second client, for running a whole ComfyUI workflow graph on Comfy Cloud: `Comfy(api_key=...)` / `new Comfy({ apiKey })`, with `client.workflows`, `client.assets` and `client.jobs`. See [Comfy SDKs](https://docs.comfy.org/development/api-development/sdks).
+The SDKs create an `Idempotency-Key` and reuse it for automatic retries. For manual retries, reuse the original key. Router can hold the connection for up to 10 minutes. When a request fails, Router sends an `X-Comfy-Error-Type` response header explaining why. A `422` means Router rejected the input before calling the provider, and a `413` means the request body was larger than Router accepts. Download generated assets promptly because [result URLs can expire](https://docs.comfy.org/development/comfy-router/reference#result-assets). Any size limit named in a field description above is the provider’s own bound on that field, quoted from the provider’s specification. Router applies a separate cap to the whole request body, which base64-encoded media counts against: see [request body size](https://docs.comfy.org/development/comfy-router/limitations#request-bodies-are-capped). This page documents one partner model called through Comfy Router. The same `comfy-sdk` / `@comfyorg/sdk` package also ships a second client, for running a whole ComfyUI workflow graph on Comfy Cloud: `Comfy(api_key=...)` / `new Comfy({ apiKey })`, with `client.workflows`, `client.assets` and `client.jobs`. See [Comfy SDKs](https://docs.comfy.org/development/api-development/sdks). For this model’s price and how it compares with other models, see [router.comfy.org/pricing](https://router.comfy.org/pricing/).
 
 ## Headers
 

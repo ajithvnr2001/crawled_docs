@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/xai/grok-imagine-image-pro/code/
 title: Use Grok Imagine Image Pro with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-11T14:59:05.957878+00:00
+fetched_at: 2026-12-16T02:52:03.244599+00:00
 ---
 
 # Use Grok Imagine Image Pro with Comfy Router - ComfyUI
@@ -38,11 +38,7 @@ API Reference for `xai/grok-imagine-image-pro`, served by Comfy Router from xAI.
 
 xAI retired `grok-imagine-image-pro` on [May 15, 2026](https://docs.x.ai/developers/migration/may-15-retirement), and routed its requests to `grok-imagine-image-quality`. xAI retired `grok-imagine-image-quality` on Nov 2, 2026. Requests are now served by `grok-imagine-image-2.0` at low quality. See [xAI’s migration notice](https://docs.x.ai/developers/migration/imagine-image-quality-nov-2).
 
-## 
-
-​
-
-Quick start
+## Quick start
 
 Create a key in [your Comfy workspace](https://platform.comfy.org/profile/api-keys?onboarding=router) and export it as `COMFY_API_KEY`. The Python and TypeScript snippets use the Comfy SDKs (`pip install comfy-sdk` and `npm install @comfyorg/sdk`); the cURL snippet is the same call over raw HTTP. **Model ID:** `xai/grok-imagine-image-pro` **Endpoint:** `POST https://api.comfy.org/v2/models/xai/grok-imagine-image-pro`
 
@@ -175,19 +171,9 @@ cURL
       -H "X-API-Key: $COMFY_API_KEY"
     
 
-## 
+## Schema
 
-​
-
-Schema
-
-### 
-
-​
-
-Input
-
-​
+### Input
 
 aspect_ratio
 
@@ -197,8 +183,6 @@ default:"\"auto\""
 
 Aspect ratio of the generated image. Defaults to auto for automatically selecting the best ratio for the prompt.Possible values: `1:1`, `3:4`, `4:3`, `9:16`, `16:9`, `2:3`, `3:2`, `9:19.5`, `19.5:9`, `9:20`, `20:9`, `1:2`, `2:1`, `auto`
 
-​
-
 model
 
 string
@@ -206,8 +190,6 @@ string
 default:"\"grok-imagine-image\""
 
 Model to be used. Supported: grok-imagine-image (default), grok-imagine-image-pro, grok-imagine-image-quality, grok-imagine-image-2.0. Deprecated -beta ids are aliased to their GA model.
-
-​
 
 n
 
@@ -217,8 +199,6 @@ default:"1"
 
 Number of images to be generatedRange: `1` to `10`
 
-​
-
 prompt
 
 string
@@ -227,15 +207,11 @@ required
 
 Prompt for image generation
 
-​
-
 quality
 
 string
 
 Quality of the output image. For grok-imagine-image-2.0 this selects the price tier: low, medium, or auto (xAI’s default when omitted; auto serves low for generation and medium for edits). Other models ignore it.Possible values: `low`, `medium`, `high`, `auto`
-
-​
 
 resolution
 
@@ -245,8 +221,6 @@ default:"\"1k\""
 
 Resolution of the generated image. Defaults to 1k.Possible values: `1k`, `2k`
 
-​
-
 response_format
 
 string
@@ -255,15 +229,11 @@ default:"\"url\""
 
 Response format to return the image in. Can be url or b64_json. Comfy coerces this to `url` on the outbound request — on the Comfy Router dispatch (`POST /v2/models/xai/{model}`) and on this `/proxy/` route too — because image results are served as re-hosted URLs either way. A value IN the enum is therefore accepted and ignored; send `url` or `b64_json` or omit the field, and the answer is the same. A value OUTSIDE the enum — excluding the UNSET spellings each surface recognises, described next — is REJECTED rather than coerced on BOTH surfaces, and only the shape of the refusal differs: this `/proxy/` route answers a `400` at ingress, and the `POST /v2/models/xai/{model}` Router dispatch answers the per-field `422` it owes the enum published here, before any partner call is made. The two surfaces differ on what counts as UNSET. On this `/proxy/` route an omitted field, an explicit `null` and `""` all mean unset and are coerced like any accepted value. The Router dispatch enforces the enum exactly as published, so `null` and `""` are non-members there like any other: OMIT the field to leave it unset on that surface.Possible values: `url`, `b64_json`
 
-​
-
 size
 
 string
 
 Size of the image (not supported)
-
-​
 
 style
 
@@ -271,15 +241,11 @@ string
 
 Style of the image (not supported)
 
-​
-
 user
 
 string
 
 A unique identifier representing your end-user, which can help xAI to monitor and detect abuse
-
-​
 
 image
 
@@ -287,15 +253,11 @@ object
 
 Input image object for xAI endpoints
 
-​
-
 image.type
 
 string
 
 Type of the image inputPossible values: `image_url`
-
-​
 
 image.url
 
@@ -305,23 +267,17 @@ required
 
 URL of the input image (public URL or base64-encoded data URI)
 
-​
-
 images
 
 object[]
 
 List of input images for multi-reference editing. Mutually exclusive with image. When multiple images are provided, refer to them as <IMAGE_0>, <IMAGE_1>, etc. in the prompt.
 
-​
-
 images[].type
 
 string
 
 Type of the image inputPossible values: `image_url`
-
-​
 
 images[].url
 
@@ -331,23 +287,17 @@ required
 
 URL of the input image (public URL or base64-encoded data URI)
 
-​
-
 mask
 
 object
 
 Input image object for xAI endpoints
 
-​
-
 mask.type
 
 string
 
 Type of the image inputPossible values: `image_url`
-
-​
 
 mask.url
 
@@ -359,13 +309,7 @@ URL of the input image (public URL or base64-encoded data URI)
 
 Generated from the schema Router serves at `GET /v2/models/xai/grok-imagine-image-pro/openapi.json`, the same document it validates a call against before the request reaches the provider.
 
-### 
-
-​
-
-Output
-
-​
+### Output
 
 block_reason
 
@@ -373,15 +317,11 @@ string
 
 If the request was blocked by input moderation, contains the block reason
 
-​
-
 data
 
 object[]
 
 A list of generated image objects
-
-​
 
 data[].b64_json
 
@@ -389,15 +329,11 @@ string
 
 A base64-encoded string representation of the generated image in jpeg encoding (if response_format is b64_json)
 
-​
-
 data[].mime_type
 
 string
 
 The MIME type of the generated image (e.g. image/png, image/jpeg, image/webp).
-
-​
 
 data[].url
 
@@ -405,15 +341,11 @@ string
 
 A url to the generated image (if response_format is url)
 
-​
-
 usage
 
 object
 
 Usage information for the image generation request
-
-​
 
 usage.cost_in_usd_ticks
 
@@ -421,17 +353,9 @@ integer
 
 Accurate cost of this request in USD ticks (10,000,000,000 ticks = 1 USD)
 
-## 
+## Examples
 
-​
-
-Examples
-
-### 
-
-​
-
-Input
+### Input
     
     
     {
@@ -440,11 +364,7 @@ Input
     }
     
 
-### 
-
-​
-
-Output
+### Output
     
     
     {
@@ -464,13 +384,9 @@ Output
     }
     
 
-## 
+## Before you ship
 
-​
-
-Before you ship
-
-The SDKs create an `Idempotency-Key` and reuse it for automatic retries. For manual retries, reuse the original key. Router can hold the connection for up to 10 minutes. When a request fails, Router sends an `X-Comfy-Error-Type` response header explaining why. A `422` means Router rejected the input before calling the provider, and a `413` means the request body was larger than Router accepts. Download generated assets promptly because [result URLs can expire](https://docs.comfy.org/development/comfy-router/reference#result-assets). Any size limit named in a field description above is the provider’s own bound on that field, quoted from the provider’s specification. Router applies a separate cap to the whole request body, which base64-encoded media counts against: see [request body size](https://docs.comfy.org/development/comfy-router/limitations#request-bodies-are-capped). This page documents one partner model called through Comfy Router. The same `comfy-sdk` / `@comfyorg/sdk` package also ships a second client, for running a whole ComfyUI workflow graph on Comfy Cloud: `Comfy(api_key=...)` / `new Comfy({ apiKey })`, with `client.workflows`, `client.assets` and `client.jobs`. See [Comfy SDKs](https://docs.comfy.org/development/api-development/sdks).
+The SDKs create an `Idempotency-Key` and reuse it for automatic retries. For manual retries, reuse the original key. Router can hold the connection for up to 10 minutes. When a request fails, Router sends an `X-Comfy-Error-Type` response header explaining why. A `422` means Router rejected the input before calling the provider, and a `413` means the request body was larger than Router accepts. Download generated assets promptly because [result URLs can expire](https://docs.comfy.org/development/comfy-router/reference#result-assets). Any size limit named in a field description above is the provider’s own bound on that field, quoted from the provider’s specification. Router applies a separate cap to the whole request body, which base64-encoded media counts against: see [request body size](https://docs.comfy.org/development/comfy-router/limitations#request-bodies-are-capped). This page documents one partner model called through Comfy Router. The same `comfy-sdk` / `@comfyorg/sdk` package also ships a second client, for running a whole ComfyUI workflow graph on Comfy Cloud: `Comfy(api_key=...)` / `new Comfy({ apiKey })`, with `client.workflows`, `client.assets` and `client.jobs`. See [Comfy SDKs](https://docs.comfy.org/development/api-development/sdks). For this model’s price and how it compares with other models, see [router.comfy.org/pricing](https://router.comfy.org/pricing/).
 
 ## Headers
 

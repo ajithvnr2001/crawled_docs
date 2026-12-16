@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/veed/fabric-1-0/code/
 title: Use Fabric 1.0 with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-31T13:26:46.540359+00:00
+fetched_at: 2026-12-16T02:52:08.237144+00:00
 ---
 
 # Use Fabric 1.0 with Comfy Router - ComfyUI
@@ -36,11 +36,7 @@ Copy pageCopy page
 
 API Reference for `veed/fabric-1.0`, served by Comfy Router from Veed. **Input:** Image, Audio · **Output:** Video + Audio
 
-## 
-
-​
-
-Quick start
+## Quick start
 
 Create a key in [your Comfy workspace](https://platform.comfy.org/profile/api-keys?onboarding=router) and export it as `COMFY_API_KEY`. The Python and TypeScript snippets use the Comfy SDKs (`pip install comfy-sdk` and `npm install @comfyorg/sdk`); the cURL snippet is the same call over raw HTTP. **Model ID:** `veed/fabric-1.0` **Endpoint:** `POST https://api.comfy.org/v2/models/veed/fabric-1.0`
 
@@ -177,19 +173,9 @@ cURL
       -H "X-API-Key: $COMFY_API_KEY"
     
 
-## 
+## Schema
 
-​
-
-Schema
-
-### 
-
-​
-
-Input
-
-​
+### Input
 
 audio_url
 
@@ -199,8 +185,6 @@ required
 
 Public http(s) URL of the speech track to lip-sync to. The video is as long as the audio. Refused with 400 when the audio is longer than the per-call input ceiling.
 
-​
-
 image_url
 
 string
@@ -208,8 +192,6 @@ string
 required
 
 Public http(s) URL of the image to animate.
-
-​
 
 resolution
 
@@ -221,19 +203,11 @@ Output resolution: 480p or 720p.
 
 Generated from the schema Router serves at `GET /v2/models/veed/fabric-1.0/openapi.json`, the same document it validates a call against before the request reaches the provider.
 
-### 
-
-​
-
-Output
-
-​
+### Output
 
 data
 
 object
-
-​
 
 data.credits_charged
 
@@ -241,15 +215,11 @@ integer
 
 Credits VEED charged for the job. Present once the job is COMPLETED.
 
-​
-
 data.credits_estimated
 
 integer
 
 Credits VEED quoted before the job ran. Present only on the submit response.
-
-​
 
 data.error
 
@@ -257,21 +227,15 @@ object
 
 Failure information. Present once the job has FAILED.
 
-​
-
 data.error.code
 
 string
 
 Machine-readable failure code.
 
-​
-
 data.error.details
 
 object[]
-
-​
 
 data.error.message
 
@@ -279,15 +243,11 @@ string
 
 Human-readable failure message.
 
-​
-
 data.job_id
 
 string
 
 Job id used to poll for status.
-
-​
 
 data.result
 
@@ -295,13 +255,9 @@ object
 
 The produced media. Present once the job is COMPLETED. Video routes answer `video`, Clean Audio answers `audio` and Video Background Removal answers `files`.
 
-​
-
 data.result.audio
 
 object
-
-​
 
 data.result.audio.content_type
 
@@ -309,15 +265,11 @@ string
 
 MIME type of the file.
 
-​
-
 data.result.audio.file_name
 
 string
 
 Name of the file.
-
-​
 
 data.result.audio.file_size
 
@@ -325,15 +277,11 @@ integer
 
 Size of the file in bytes.Format: `int64`
 
-​
-
 data.result.audio.url
 
 string
 
 URL the file can be downloaded from.
-
-​
 
 data.result.files
 
@@ -341,15 +289,11 @@ object[]
 
 Video Background Removal output. One WebM with alpha for `vp9`, or the RGB video and an alpha matte for `h264`.
 
-​
-
 data.result.files[].content_type
 
 string
 
 MIME type of the file.
-
-​
 
 data.result.files[].file_name
 
@@ -357,15 +301,11 @@ string
 
 Name of the file.
 
-​
-
 data.result.files[].file_size
 
 integer
 
 Size of the file in bytes.Format: `int64`
-
-​
 
 data.result.files[].url
 
@@ -373,13 +313,9 @@ string
 
 URL the file can be downloaded from.
 
-​
-
 data.result.video
 
 object
-
-​
 
 data.result.video.content_type
 
@@ -387,15 +323,11 @@ string
 
 MIME type of the file.
 
-​
-
 data.result.video.file_name
 
 string
 
 Name of the file.
-
-​
 
 data.result.video.file_size
 
@@ -403,15 +335,11 @@ integer
 
 Size of the file in bytes.Format: `int64`
 
-​
-
 data.result.video.url
 
 string
 
 URL the file can be downloaded from.
-
-​
 
 data.status
 
@@ -419,17 +347,9 @@ string
 
 Job status: PROCESSING, COMPLETED, FAILED or CANCELLED.
 
-## 
+## Examples
 
-​
-
-Examples
-
-### 
-
-​
-
-Input
+### Input
     
     
     {
@@ -439,11 +359,7 @@ Input
     }
     
 
-### 
-
-​
-
-Output
+### Output
     
     
     {
@@ -461,13 +377,9 @@ Output
     }
     
 
-## 
+## Before you ship
 
-​
-
-Before you ship
-
-The SDKs create an `Idempotency-Key` and reuse it for automatic retries. For manual retries, reuse the original key. Router can hold the connection for up to 10 minutes. When a request fails, Router sends an `X-Comfy-Error-Type` response header explaining why. A `422` means Router rejected the input before calling the provider, and a `413` means the request body was larger than Router accepts. Download generated assets promptly because [result URLs can expire](https://docs.comfy.org/development/comfy-router/reference#result-assets). Any size limit named in a field description above is the provider’s own bound on that field, quoted from the provider’s specification. Router applies a separate cap to the whole request body, which base64-encoded media counts against: see [request body size](https://docs.comfy.org/development/comfy-router/limitations#request-bodies-are-capped). This page documents one partner model called through Comfy Router. The same `comfy-sdk` / `@comfyorg/sdk` package also ships a second client, for running a whole ComfyUI workflow graph on Comfy Cloud: `Comfy(api_key=...)` / `new Comfy({ apiKey })`, with `client.workflows`, `client.assets` and `client.jobs`. See [Comfy SDKs](https://docs.comfy.org/development/api-development/sdks).
+The SDKs create an `Idempotency-Key` and reuse it for automatic retries. For manual retries, reuse the original key. Router can hold the connection for up to 10 minutes. When a request fails, Router sends an `X-Comfy-Error-Type` response header explaining why. A `422` means Router rejected the input before calling the provider, and a `413` means the request body was larger than Router accepts. Download generated assets promptly because [result URLs can expire](https://docs.comfy.org/development/comfy-router/reference#result-assets). Any size limit named in a field description above is the provider’s own bound on that field, quoted from the provider’s specification. Router applies a separate cap to the whole request body, which base64-encoded media counts against: see [request body size](https://docs.comfy.org/development/comfy-router/limitations#request-bodies-are-capped). This page documents one partner model called through Comfy Router. The same `comfy-sdk` / `@comfyorg/sdk` package also ships a second client, for running a whole ComfyUI workflow graph on Comfy Cloud: `Comfy(api_key=...)` / `new Comfy({ apiKey })`, with `client.workflows`, `client.assets` and `client.jobs`. See [Comfy SDKs](https://docs.comfy.org/development/api-development/sdks). For this model’s price and how it compares with other models, see [router.comfy.org/pricing](https://router.comfy.org/pricing/).
 
 ## Headers
 
@@ -487,4 +399,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/development/comfy-router/models/veed/fabric-1-0/code.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/development/comfy-router/models/veed/fabric-1-0/code)
 
-[Clean Audio](https://docs.comfy.org/development/comfy-router/models/veed/clean-audio/code)[Lipsync 2.0](https://docs.comfy.org/development/comfy-router/models/veed/lipsync-2-0/code)
+[Clean Audio](https://docs.comfy.org/development/comfy-router/models/veed/clean-audio/code)[Fabric 2.0](https://docs.comfy.org/development/comfy-router/models/veed/fabric-2-0/code)

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/wan/happywan/code/
 title: Use Happywan with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T20:38:34.465002+00:00
+fetched_at: 2026-12-16T02:52:04.792829+00:00
 ---
 
 # Use Happywan with Comfy Router - ComfyUI
@@ -142,6 +142,8 @@ parameters
 
 object
 
+required
+
 Video generation parameters for happywan and happywan-prime.
 
 parameters.audio
@@ -156,7 +158,7 @@ parameters.duration
 
 integer
 
-The duration of the generated video, in seconds: an integer in [2, 45] without video input. With video input, the input video duration plus the output video duration must not exceed 90 seconds. -1 (the upstream default) enables smart duration mode. Video edit must send -1. Video extend returns only the new segment. Input video seconds and output video seconds bill at their own rates. This proxy returns 400 for a duration outside [-1, 45].Range: `-1` to `45`
+The duration of the generated video, in seconds: -1, or an integer in [2, 45] without video input. 0 and 1 are not valid. With video input, the input video duration plus the output video duration must not exceed 90 seconds. -1 (the upstream default) enables smart duration mode; when duration is omitted this proxy forwards none, so that upstream default applies. Video edit must send -1. Video extend returns only the new segment. Input video seconds and output video seconds bill at their own rates. This proxy returns 400 for a duration other than -1 or an integer in [2, 45].Range: `-1` to `45`
 
 parameters.output_format
 
@@ -184,7 +186,9 @@ parameters.resolution
 
 string
 
-Resolution level of the generated video. The upstream default is 1080P. This proxy rejects a request that sends no resolution, because the resolution selects the billing rate. It upper-cases the value before it checks it, and returns 400 for a value outside this enum.Possible values: `480P`, `720P`, `1080P`
+required
+
+Resolution level of the generated video. Required: the resolution selects the billing rate, so this proxy does not fall back to the upstream default (1080P). It upper-cases the value before it checks it, and returns 400 for a value outside this enum.Possible values: `480P`, `720P`, `1080P`
 
 parameters.return_last_frame
 
@@ -472,7 +476,7 @@ Detailed information about a failed request, reported at the ROOT of the envelop
 
 ## Before you ship
 
-The SDKs create an `Idempotency-Key` and reuse it for automatic retries. For manual retries, reuse the original key. Router can hold the connection for up to 10 minutes. When a request fails, Router sends an `X-Comfy-Error-Type` response header explaining why. A `422` means Router rejected the input before calling the provider, and a `413` means the request body was larger than Router accepts. Download generated assets promptly because [result URLs can expire](https://docs.comfy.org/development/comfy-router/reference#result-assets). Any size limit named in a field description above is the provider’s own bound on that field, quoted from the provider’s specification. Router applies a separate cap to the whole request body, which base64-encoded media counts against: see [request body size](https://docs.comfy.org/development/comfy-router/limitations#request-bodies-are-capped). This page documents one partner model called through Comfy Router. The same `comfy-sdk` / `@comfyorg/sdk` package also ships a second client, for running a whole ComfyUI workflow graph on Comfy Cloud: `Comfy(api_key=...)` / `new Comfy({ apiKey })`, with `client.workflows`, `client.assets` and `client.jobs`. See [Comfy SDKs](https://docs.comfy.org/development/api-development/sdks).
+The SDKs create an `Idempotency-Key` and reuse it for automatic retries. For manual retries, reuse the original key. Router can hold the connection for up to 10 minutes. When a request fails, Router sends an `X-Comfy-Error-Type` response header explaining why. A `422` means Router rejected the input before calling the provider, and a `413` means the request body was larger than Router accepts. Download generated assets promptly because [result URLs can expire](https://docs.comfy.org/development/comfy-router/reference#result-assets). Any size limit named in a field description above is the provider’s own bound on that field, quoted from the provider’s specification. Router applies a separate cap to the whole request body, which base64-encoded media counts against: see [request body size](https://docs.comfy.org/development/comfy-router/limitations#request-bodies-are-capped). This page documents one partner model called through Comfy Router. The same `comfy-sdk` / `@comfyorg/sdk` package also ships a second client, for running a whole ComfyUI workflow graph on Comfy Cloud: `Comfy(api_key=...)` / `new Comfy({ apiKey })`, with `client.workflows`, `client.assets` and `client.jobs`. See [Comfy SDKs](https://docs.comfy.org/development/api-development/sdks). For this model’s price and how it compares with other models, see [router.comfy.org/pricing](https://router.comfy.org/pricing/).
 
 ## Headers
 

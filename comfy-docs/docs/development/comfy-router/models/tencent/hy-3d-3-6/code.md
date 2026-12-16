@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/tencent/hy-3d-3-6/code/
 title: Use Hy 3D 3.6 with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T16:01:09.217953+00:00
+fetched_at: 2026-12-16T02:52:10.032626+00:00
 ---
 
 # Use Hy 3D 3.6 with Comfy Router - ComfyUI
@@ -36,62 +36,11 @@ Copy pageCopy page
 
 API Reference for `tencent/hy-3d-3.6`, served by Comfy Router from Tencent. **Input:** Text, Image · **Output:** 3D
 
+This model is queued-only. Submit the request to `POST https://api.comfy.org/v2/models/tencent/hy-3d-3.6/requests` and poll for the result, as the snippets below do. The synchronous route (`POST /v2/models/tencent/hy-3d-3.6`) answers `403` / `not_enabled`. [Queued delivery](https://docs.comfy.org/development/comfy-router/queue) walks through status, cancellation and collection.
+
 ## Quick start
 
-Create a key in [your Comfy workspace](https://platform.comfy.org/profile/api-keys?onboarding=router) and export it as `COMFY_API_KEY`. The Python and TypeScript snippets use the Comfy SDKs (`pip install comfy-sdk` and `npm install @comfyorg/sdk`); the cURL snippet is the same call over raw HTTP. **Model ID:** `tencent/hy-3d-3.6` **Endpoint:** `POST https://api.comfy.org/v2/models/tencent/hy-3d-3.6`
-
-  * Wait for the result
-
-  * Queue and collect later
-
-
-
-
-Python
-
-TypeScript
-
-cURL
-    
-    
-    from comfy_sdk import Comfy
-    
-    # Reads COMFY_API_KEY from the environment.
-    # The SDK automatically creates an idempotency key and reuses it for automatic retries.
-    with Comfy() as client:
-        result = client.models.run(
-            "tencent/hy-3d-3.6",
-            {
-                "generate_type": "Geometry",
-                "image_url": "https://example.invalid/tencent/hy-3d-3.6/input.png",
-            },
-        )
-    
-    print(result)
-    
-    
-    
-    import { comfy } from "@comfyorg/sdk";
-    
-    // Reads COMFY_API_KEY from the environment.
-    // The SDK automatically creates an idempotency key and reuses it for automatic retries.
-    const { data } = await comfy.models.run("tencent/hy-3d-3.6", {
-      generate_type: "Geometry",
-      image_url: "https://example.invalid/tencent/hy-3d-3.6/input.png",
-    });
-    
-    console.log(data);
-    
-    
-    
-    curl https://api.comfy.org/v2/models/tencent/hy-3d-3.6 \
-      -H "X-API-Key: $COMFY_API_KEY" \
-      -H "Idempotency-Key: $(uuidgen)" \
-      -H "Content-Type: application/json" \
-      -d "{\"generate_type\": \"Geometry\", \"image_url\": \"https://example.invalid/tencent/hy-3d-3.6/input.png\"}"
-    
-
-The same body, sent to `POST https://api.comfy.org/v2/models/tencent/hy-3d-3.6/requests`. Router answers `201` with a `request_id` as soon as the run is admitted, and the result is collected once it is ready, from this process or another one. [Queued delivery](https://docs.comfy.org/development/comfy-router/queue) walks through status, cancellation and collection.
+Create a key in [your Comfy workspace](https://platform.comfy.org/profile/api-keys?onboarding=router) and export it as `COMFY_API_KEY`. The Python and TypeScript snippets use the Comfy SDKs (`pip install comfy-sdk` and `npm install @comfyorg/sdk`); the cURL snippet is the same call over raw HTTP. **Model ID:** `tencent/hy-3d-3.6` **Endpoint:** `POST https://api.comfy.org/v2/models/tencent/hy-3d-3.6/requests` Router answers `201` with a `request_id` as soon as the run is admitted, and the result is collected once it is ready, from this process or another one.
 
 Python
 
@@ -411,7 +360,7 @@ Task status. One of queued, in_progress, completed, failed
 
 ## Before you ship
 
-The SDKs create an `Idempotency-Key` and reuse it for automatic retries. For manual retries, reuse the original key. Router can hold the connection for up to 10 minutes. When a request fails, Router sends an `X-Comfy-Error-Type` response header explaining why. A `422` means Router rejected the input before calling the provider, and a `413` means the request body was larger than Router accepts. Download generated assets promptly because [result URLs can expire](https://docs.comfy.org/development/comfy-router/reference#result-assets). Any size limit named in a field description above is the provider’s own bound on that field, quoted from the provider’s specification. Router applies a separate cap to the whole request body, which base64-encoded media counts against: see [request body size](https://docs.comfy.org/development/comfy-router/limitations#request-bodies-are-capped). This page documents one partner model called through Comfy Router. The same `comfy-sdk` / `@comfyorg/sdk` package also ships a second client, for running a whole ComfyUI workflow graph on Comfy Cloud: `Comfy(api_key=...)` / `new Comfy({ apiKey })`, with `client.workflows`, `client.assets` and `client.jobs`. See [Comfy SDKs](https://docs.comfy.org/development/api-development/sdks).
+The SDKs create an `Idempotency-Key` and reuse it for automatic retries. For manual retries, reuse the original key. Router can hold the connection for up to 10 minutes. When a request fails, Router sends an `X-Comfy-Error-Type` response header explaining why. A `422` means Router rejected the input before calling the provider, and a `413` means the request body was larger than Router accepts. Download generated assets promptly because [result URLs can expire](https://docs.comfy.org/development/comfy-router/reference#result-assets). Any size limit named in a field description above is the provider’s own bound on that field, quoted from the provider’s specification. Router applies a separate cap to the whole request body, which base64-encoded media counts against: see [request body size](https://docs.comfy.org/development/comfy-router/limitations#request-bodies-are-capped). This page documents one partner model called through Comfy Router. The same `comfy-sdk` / `@comfyorg/sdk` package also ships a second client, for running a whole ComfyUI workflow graph on Comfy Cloud: `Comfy(api_key=...)` / `new Comfy({ apiKey })`, with `client.workflows`, `client.assets` and `client.jobs`. See [Comfy SDKs](https://docs.comfy.org/development/api-development/sdks). For this model’s price and how it compares with other models, see [router.comfy.org/pricing](https://router.comfy.org/pricing/).
 
 ## Headers
 
