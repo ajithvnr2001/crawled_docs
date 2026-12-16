@@ -2,7 +2,7 @@
 url: https://www.canva.dev/docs/apps/api/latest/app-scripts-changelog/
 title: Changelog for @canva/app-scripts - GA API reference - Canva Developers SDK Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-11-09T20:12:26.317254+00:00
+fetched_at: 2026-12-16T04:35:00.958254+00:00
 ---
 
 # Changelog for @canva/app-scripts - GA API reference - Canva Developers SDK Documentation
@@ -23,7 +23,7 @@ Asset: Test
 
 Design
 
-[addAudioTrack](https://www.canva.dev/docs/apps/api/latest/design-add-audio-track/)[addElementAtCursor](https://www.canva.dev/docs/apps/api/latest/design-add-element-at-cursor/)[addElementAtPoint](https://www.canva.dev/docs/apps/api/latest/design-add-element-at-point/)[addNativeElement](https://www.canva.dev/docs/apps/api/latest/design-add-native-element/)[addPage](https://www.canva.dev/docs/apps/api/latest/design-add-page/)[applyTemplate](https://www.canva.dev/docs/apps/api/latest/design-apply-template/)[autofillDesign](https://www.canva.dev/docs/apps/api/latest/design-autofill-design/)[bulkCreate.launch](https://www.canva.dev/docs/apps/api/latest/design-bulk-create-launch/)[createRichtextRange](https://www.canva.dev/docs/apps/api/latest/design-create-richtext-range/)[editContent](https://www.canva.dev/docs/apps/api/latest/design-edit-content/)[getBrandKitColors](https://www.canva.dev/docs/apps/api/latest/design-get-brand-kit-colors/)[getBrandTemplateMetadata](https://www.canva.dev/docs/apps/api/latest/design-get-brand-template-metadata/)[getCurrentPageContext](https://www.canva.dev/docs/apps/api/latest/design-get-current-page-context/)[getCurrentPageMetadata](https://www.canva.dev/docs/apps/api/latest/design-get-current-page-metadata/)[getDefaultPageDimensions](https://www.canva.dev/docs/apps/api/latest/design-get-default-page-dimensions/)[getDesignColors](https://www.canva.dev/docs/apps/api/latest/design-get-design-colors/)[getDesignMetadata](https://www.canva.dev/docs/apps/api/latest/design-get-design-metadata/)[getDesignTemplateMetadata](https://www.canva.dev/docs/apps/api/latest/design-get-design-template-metadata/)[getDesignToken](https://www.canva.dev/docs/apps/api/latest/design-get-design-token/)[initAppElement](https://www.canva.dev/docs/apps/api/latest/design-init-app-element/)[openDesign](https://www.canva.dev/docs/apps/api/latest/design-open-design/)[overlay.registerOnCanOpen](https://www.canva.dev/docs/apps/api/latest/design-overlay-register-on-can-open/)[publish.launch](https://www.canva.dev/docs/apps/api/latest/design-publish-launch/)[requestApplyPublicTemplate](https://www.canva.dev/docs/apps/api/latest/design-request-apply-public-template/)[requestBrandTemplates](https://www.canva.dev/docs/apps/api/latest/design-request-brand-templates/)[requestDataFieldMatching](https://www.canva.dev/docs/apps/api/latest/design-request-data-field-matching/)[requestExport](https://www.canva.dev/docs/apps/api/latest/design-request-export/)[selection.registerOnChange](https://www.canva.dev/docs/apps/api/latest/design-selection-register-on-change/)[setCurrentPageBackground](https://www.canva.dev/docs/apps/api/latest/design-set-current-page-background/)[setDataFieldLabelVisibility](https://www.canva.dev/docs/apps/api/latest/design-set-data-field-label-visibility/)[ui.startDragToCursor](https://www.canva.dev/docs/apps/api/latest/design-ui-start-drag-to-cursor/)[ui.startDragToPoint](https://www.canva.dev/docs/apps/api/latest/design-ui-start-drag-to-point/)[ui.startDrag](https://www.canva.dev/docs/apps/api/latest/design-ui-start-drag/)[Changelog](https://www.canva.dev/docs/apps/api/latest/design-changelog/)
+[addAudioTrack](https://www.canva.dev/docs/apps/api/latest/design-add-audio-track/)[addElementAtCursor](https://www.canva.dev/docs/apps/api/latest/design-add-element-at-cursor/)[addElementAtPoint](https://www.canva.dev/docs/apps/api/latest/design-add-element-at-point/)[addPage](https://www.canva.dev/docs/apps/api/latest/design-add-page/)[applyTemplate](https://www.canva.dev/docs/apps/api/latest/design-apply-template/)[autofillDesign](https://www.canva.dev/docs/apps/api/latest/design-autofill-design/)[bulkCreate.launch](https://www.canva.dev/docs/apps/api/latest/design-bulk-create-launch/)[createRichtextRange](https://www.canva.dev/docs/apps/api/latest/design-create-richtext-range/)[editContent](https://www.canva.dev/docs/apps/api/latest/design-edit-content/)[getBrandKitColors](https://www.canva.dev/docs/apps/api/latest/design-get-brand-kit-colors/)[getBrandTemplateMetadata](https://www.canva.dev/docs/apps/api/latest/design-get-brand-template-metadata/)[getCurrentPageContext](https://www.canva.dev/docs/apps/api/latest/design-get-current-page-context/)[getCurrentPageMetadata](https://www.canva.dev/docs/apps/api/latest/design-get-current-page-metadata/)[getDesignColors](https://www.canva.dev/docs/apps/api/latest/design-get-design-colors/)[getDesignMetadata](https://www.canva.dev/docs/apps/api/latest/design-get-design-metadata/)[getDesignTemplateMetadata](https://www.canva.dev/docs/apps/api/latest/design-get-design-template-metadata/)[getDesignToken](https://www.canva.dev/docs/apps/api/latest/design-get-design-token/)[initAppElement](https://www.canva.dev/docs/apps/api/latest/design-init-app-element/)[openDesign](https://www.canva.dev/docs/apps/api/latest/design-open-design/)[overlay.registerOnCanOpen](https://www.canva.dev/docs/apps/api/latest/design-overlay-register-on-can-open/)[publish.launch](https://www.canva.dev/docs/apps/api/latest/design-publish-launch/)[requestApplyPublicTemplate](https://www.canva.dev/docs/apps/api/latest/design-request-apply-public-template/)[requestBrandTemplates](https://www.canva.dev/docs/apps/api/latest/design-request-brand-templates/)[requestDataFieldMatching](https://www.canva.dev/docs/apps/api/latest/design-request-data-field-matching/)[requestExport](https://www.canva.dev/docs/apps/api/latest/design-request-export/)[selection.registerOnChange](https://www.canva.dev/docs/apps/api/latest/design-selection-register-on-change/)[setCurrentPageBackground](https://www.canva.dev/docs/apps/api/latest/design-set-current-page-background/)[setDataFieldLabelVisibility](https://www.canva.dev/docs/apps/api/latest/design-set-data-field-label-visibility/)[ui.startDragToCursor](https://www.canva.dev/docs/apps/api/latest/design-ui-start-drag-to-cursor/)[ui.startDragToPoint](https://www.canva.dev/docs/apps/api/latest/design-ui-start-drag-to-point/)[Changelog](https://www.canva.dev/docs/apps/api/latest/design-changelog/)
 
 Design: Test
 
@@ -86,6 +86,16 @@ Test
 The latest changes for the Canva Apps SDK @canva/app-scripts package.
 
 Copy page
+
+## v1.2.1 - 2026-11-30
+
+### Dependencies
+
+  * Upgraded `nodemon` from `3.0.1` to `^3.1.14`.
+  * Upgraded `node-forge` from `^1.4.1` to `^1.4.3` to address a security vulnerability.
+  * Upgraded `postcss-loader` from `^8.1.1` to `^8.2.1`.
+
+
 
 ## v1.2.0 - 2026-11-09
 
