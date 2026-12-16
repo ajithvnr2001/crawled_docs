@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/angular/functions/injectCopilotKitConfig/
 title: injectCopilotKitConfig
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T17:58:09.325772+00:00
+fetched_at: 2026-12-16T14:10:23.132522+00:00
 ---
 
 # injectCopilotKitConfig

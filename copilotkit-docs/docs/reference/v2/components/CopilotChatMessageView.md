@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/v2/components/CopilotChatMessageView/
 title: CopilotChatMessageView
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T17:58:04.529916+00:00
+fetched_at: 2026-12-16T14:10:20.051810+00:00
 ---
 
 # CopilotChatMessageView

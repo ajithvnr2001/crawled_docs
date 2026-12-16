@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/channels/sdk/direct-adapters/
 title: Direct provider adapters
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T17:58:05.320870+00:00
+fetched_at: 2026-12-16T14:10:20.984273+00:00
 ---
 
 # Direct provider adapters

@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/channels/components/Actions/
 title: Actions
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T17:58:06.448473+00:00
+fetched_at: 2026-12-16T14:10:22.001590+00:00
 ---
 
 # Actions

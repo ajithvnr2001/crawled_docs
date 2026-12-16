@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/channels/functions/renderToIR/
 title: renderToIR
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T17:58:05.356699+00:00
+fetched_at: 2026-12-16T14:10:20.889388+00:00
 ---
 
 # renderToIR

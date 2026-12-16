@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/core/enums/CopilotKitCoreRuntimeConnectionStatus/
 title: CopilotKitCoreRuntimeConnectionStatus
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T17:58:03.893982+00:00
+fetched_at: 2026-12-16T14:10:18.851596+00:00
 ---
 
 # CopilotKitCoreRuntimeConnectionStatus

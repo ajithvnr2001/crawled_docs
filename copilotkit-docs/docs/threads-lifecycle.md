@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/threads-lifecycle/
 title: Thread & History Lifecycle
 method: scrapling+scrapegraph
-fetched_at: 2026-12-13T17:21:44.023640+00:00
+fetched_at: 2026-12-16T14:10:24.230266+00:00
 ---
 
 # Thread & History Lifecycle

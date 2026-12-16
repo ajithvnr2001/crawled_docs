@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/channels/components/Markdown/
 title: Markdown
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T17:58:05.819050+00:00
+fetched_at: 2026-12-16T14:10:21.483546+00:00
 ---
 
 # Markdown

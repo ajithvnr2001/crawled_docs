@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/channels/components/Button/
 title: Button
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T17:58:06.376071+00:00
+fetched_at: 2026-12-16T14:10:22.230540+00:00
 ---
 
 # Button

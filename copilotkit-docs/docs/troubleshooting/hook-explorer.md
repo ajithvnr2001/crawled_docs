@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/troubleshooting/hook-explorer/
 title: Hook Explorer
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T17:58:07.872639+00:00
+fetched_at: 2026-12-16T14:10:23.949477+00:00
 ---
 
 # Hook Explorer

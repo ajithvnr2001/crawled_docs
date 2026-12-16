@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/core/enums/ToolCallStatus/
 title: ToolCallStatus
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T17:58:03.745413+00:00
+fetched_at: 2026-12-16T14:10:18.787597+00:00
 ---
 
 # ToolCallStatus

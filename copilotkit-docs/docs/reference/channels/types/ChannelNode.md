@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/channels/types/ChannelNode/
 title: ChannelNode
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T17:58:05.103556+00:00
+fetched_at: 2026-12-16T14:10:20.702644+00:00
 ---
 
 # ChannelNode

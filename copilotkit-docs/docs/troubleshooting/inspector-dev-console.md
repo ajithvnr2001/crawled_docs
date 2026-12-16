@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/troubleshooting/inspector-dev-console/
 title: Inspector and dev console
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T17:58:07.835586+00:00
+fetched_at: 2026-12-16T14:10:23.878030+00:00
 ---
 
 # Inspector and dev console
