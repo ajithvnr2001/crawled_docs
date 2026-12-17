@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/google-adk/shared-state/streaming/
 title: State Streaming
 method: scrapling+scrapegraph
-fetched_at: 2026-12-14T18:56:48.900756+00:00
+fetched_at: 2026-12-17T09:33:39.001159+00:00
 ---
 
 # State Streaming

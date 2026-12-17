@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/reference/angular/functions/connectAgentContext/
 title: connectAgentContext
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T17:58:10.260678+00:00
+fetched_at: 2026-12-17T09:33:32.758242+00:00
 ---
 
 # connectAgentContext

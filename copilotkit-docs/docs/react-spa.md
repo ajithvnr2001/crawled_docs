@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/react-spa/
 title: React SPA
 method: scrapling+scrapegraph
-fetched_at: 2026-12-13T17:21:49.378328+00:00
+fetched_at: 2026-12-17T09:33:46.880290+00:00
 ---
 
 # React SPA

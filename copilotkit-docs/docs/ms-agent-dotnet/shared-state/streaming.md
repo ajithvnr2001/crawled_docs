@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/ms-agent-dotnet/shared-state/streaming/
 title: State Streaming
 method: scrapling+scrapegraph
-fetched_at: 2026-12-13T17:22:02.950495+00:00
+fetched_at: 2026-12-17T09:33:36.791383+00:00
 ---
 
 # State Streaming

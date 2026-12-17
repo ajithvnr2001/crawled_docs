@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/crewai-crews/shared-state/
 title: Shared State
 method: scrapling+scrapegraph
-fetched_at: 2026-12-14T18:56:50.085723+00:00
+fetched_at: 2026-12-17T09:33:41.397285+00:00
 ---
 
 # Shared State

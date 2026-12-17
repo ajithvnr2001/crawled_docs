@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/prebuilt-components/copilot-threads-drawer/
 title: Threads Drawer
 method: scrapling+scrapegraph
-fetched_at: 2026-12-13T17:21:51.138105+00:00
+fetched_at: 2026-12-17T09:33:49.481206+00:00
 ---
 
 # Threads Drawer

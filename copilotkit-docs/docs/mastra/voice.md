@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/mastra/voice/
 title: Voice
 method: scrapling+scrapegraph
-fetched_at: 2026-12-13T17:21:40.606341+00:00
+fetched_at: 2026-12-17T09:33:36.879893+00:00
 ---
 
 # Voice

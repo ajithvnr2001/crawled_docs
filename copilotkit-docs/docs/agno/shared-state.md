@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/agno/shared-state/
 title: Shared State
 method: scrapling+scrapegraph
-fetched_at: 2026-12-14T18:57:06.395723+00:00
+fetched_at: 2026-12-17T09:33:43.895334+00:00
 ---
 
 # Shared State

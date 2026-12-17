@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/ms-agent-dotnet/shared-state/
 title: Shared State
 method: scrapling+scrapegraph
-fetched_at: 2026-12-13T17:22:03.431863+00:00
+fetched_at: 2026-12-17T09:33:37.130133+00:00
 ---
 
 # Shared State

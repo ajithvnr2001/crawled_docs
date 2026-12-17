@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/strands/prebuilt-components/popup/
 title: CopilotPopup
 method: scrapling+scrapegraph
-fetched_at: 2026-12-13T17:21:46.634163+00:00
+fetched_at: 2026-12-17T09:33:44.771129+00:00
 ---
 
 # CopilotPopup

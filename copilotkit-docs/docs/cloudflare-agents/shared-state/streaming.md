@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/cloudflare-agents/shared-state/streaming/
 title: State Streaming
 method: scrapling+scrapegraph
-fetched_at: 2026-12-14T18:56:51.104450+00:00
+fetched_at: 2026-12-17T09:33:41.463977+00:00
 ---
 
 # State Streaming

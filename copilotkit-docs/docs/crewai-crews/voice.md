@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/crewai-crews/voice/
 title: Voice
 method: scrapling+scrapegraph
-fetched_at: 2026-12-13T17:21:43.866095+00:00
+fetched_at: 2026-12-17T09:33:39.382958+00:00
 ---
 
 # Voice

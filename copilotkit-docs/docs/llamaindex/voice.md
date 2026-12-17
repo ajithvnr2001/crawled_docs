@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/llamaindex/voice/
 title: Voice
 method: scrapling+scrapegraph
-fetched_at: 2026-12-13T17:21:40.763471+00:00
+fetched_at: 2026-12-17T09:33:36.720613+00:00
 ---
 
 # Voice

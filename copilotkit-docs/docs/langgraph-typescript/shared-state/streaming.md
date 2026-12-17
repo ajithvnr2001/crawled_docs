@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/langgraph-typescript/shared-state/streaming/
 title: State Streaming
 method: scrapling+scrapegraph
-fetched_at: 2026-12-14T18:56:44.725552+00:00
+fetched_at: 2026-12-17T09:33:37.463274+00:00
 ---
 
 # State Streaming

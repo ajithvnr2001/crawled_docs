@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/google-antigravity/shared-state/
 title: Shared State
 method: scrapling+scrapegraph
-fetched_at: 2026-12-14T18:56:47.345621+00:00
+fetched_at: 2026-12-17T09:33:38.561383+00:00
 ---
 
 # Shared State

@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/ms-agent-python/voice/
 title: Voice
 method: scrapling+scrapegraph
-fetched_at: 2026-12-13T17:21:38.281809+00:00
+fetched_at: 2026-12-17T09:33:34.853559+00:00
 ---
 
 # Voice

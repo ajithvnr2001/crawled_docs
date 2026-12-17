@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/openai-agents-python/programmatic-control/
 title: Programmatic Control
 method: scrapling+scrapegraph
-fetched_at: 2026-12-13T17:21:51.415428+00:00
+fetched_at: 2026-12-17T09:33:50.195540+00:00
 ---
 
 # Programmatic Control

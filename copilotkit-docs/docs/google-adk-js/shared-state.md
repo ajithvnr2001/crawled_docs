@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/google-adk-js/shared-state/
 title: Shared State
 method: scrapling+scrapegraph
-fetched_at: 2026-12-14T18:56:49.234541+00:00
+fetched_at: 2026-12-17T09:33:39.077571+00:00
 ---
 
 # Shared State

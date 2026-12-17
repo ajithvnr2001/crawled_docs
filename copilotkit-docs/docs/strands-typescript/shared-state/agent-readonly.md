@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/strands-typescript/shared-state/agent-readonly/
 title: Agent Read-Only Context
 method: scrapling+scrapegraph
-fetched_at: 2026-12-13T17:21:46.444993+00:00
+fetched_at: 2026-12-17T09:33:47.008768+00:00
 ---
 
 # Agent Read-Only Context

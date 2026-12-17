@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/langgraph-python/voice/
 title: Voice
 method: scrapling+scrapegraph
-fetched_at: 2026-12-13T17:21:40.999328+00:00
+fetched_at: 2026-12-17T09:33:37.763689+00:00
 ---
 
 # Voice
