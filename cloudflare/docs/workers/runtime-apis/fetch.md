@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/runtime-apis/fetch/
 title: Fetch \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T11:17:35.639360+00:00
+fetched_at: 2026-12-17T08:12:45.817816+00:00
 ---
 
 # Fetch · Cloudflare Workers docs
@@ -18,9 +18,9 @@ fetched_at: 2026-11-30T11:17:35.639360+00:00
 
 # Fetch
 
-Last updated Nov 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewSyntax ParametersHow the Accept-Encoding header is handled Passthrough behaviorFetch a hostname in a Partial (CNAME) zoneRelated resources
+OverviewSyntax ParametersHow the Accept-Encoding header is handled Passthrough behaviorFetch a hostname in a Partial (CNAME) zoneOutbound fetch() IP protectionsRelated resources
 
 The [Fetch API ↗︎](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API) provides an interface for asynchronously fetching resources via HTTP requests inside of a Worker.
 
@@ -142,6 +142,22 @@ If you cannot add the record and the hostname resolves publicly, enable [`global
 Caution
 
 This flag applies to all global `fetch()` calls in the Worker, not just requests to the affected hostname. It does not change requests made through bindings. Requests to proxied hostnames in the same zone can be subject to Cloudflare rules or loop back to the same Worker. Test your other same-zone requests on a deployed Worker before enabling the flag in production. The flag has no effect in local `workerd`.
+
+## Outbound `fetch()` IP protections
+
+When a deployed Worker calls global `fetch()`, Cloudflare's edge enforces outbound IP protections regardless of whether [`global_fetch_strictly_public`](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#global-fetch-strictly-public) is enabled:
+
+  * **Private, loopback, or link-local IP literals** : Direct IP literals to private, loopback, or link-local addresses (for example, `127.0.0.1`, `10.0.0.1`, `169.254.169.254`, or `[::1]`) are blocked with HTTP `403` (error `1003`).
+  * **Hostnames resolving to reserved or private IP ranges** : Hostnames that resolve to `0.0.0.0/8`, `10.0.0.0/8`, `127.0.0.0/8`, `169.254.0.0/16`, `172.16.0.0/12`, `192.168.0.0/16`, `255.255.255.255/32`, `::1/128`, `fc00::/7`, or `fe80::/10` are blocked with HTTP `530` ([error `1016`](https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1016/#workers)).
+  * **Hostnames resolving to internal Cloudflare IPs** : Hostnames that resolve to Cloudflare-owned IP addresses are blocked with HTTP `409` ([error `1024`](https://developers.cloudflare.com/workers/observability/errors/#error-pages-generated-by-workers)).
+
+
+
+Public IP literals remain allowed.
+
+The [`global_fetch_strictly_public`](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#global-fetch-strictly-public) flag controls same-zone routing rather than IP blocking: it routes same-zone global `fetch()` requests through Cloudflare's public front door so WAF, Access, and Worker routes apply, instead of bypassing Cloudflare to the origin server. It does not affect requests made through bindings or local `workerd`.
+
+When fetching untrusted URLs, set `redirect: "error"` (which requires the [`fetch_redirect_error`](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#reject-redirects-in-fetch) compatibility flag for compatibility dates before `2026-12-22`) or `redirect: "manual"` so your Worker can inspect redirect targets before following them.
 
 ## Related resources
 

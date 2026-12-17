@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/configuration/integrations/
 title: Integrations \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:17:14.046112+00:00
+fetched_at: 2026-12-17T08:12:51.499877+00:00
 ---
 
 # Integrations · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:17:14.046112+00:00
 
 # Integrations
 
-Last updated Apr 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/workers/configuration/integrations/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewTypes of integrationsHow to use integrationsTips and best practices
 
@@ -41,7 +41,7 @@ To use any of the available integrations:
   * Determine which integration you want to use and make sure you have the necessary accounts and credentials for it.
   * In your Cloudflare Workers code, import the necessary libraries or modules for the integration.
   * Use the provided APIs and functions to connect to the integration and access its data or functionality.
-  * Store necessary secrets and keys using secrets via [`wrangler secret put <KEY>`](https://developers.cloudflare.com/workers/wrangler/commands/general/#secret).
+  * Authenticate securely: for services that support OpenID Connect (OIDC) workload identity federation — such as AWS, Google Cloud, Anthropic, OpenAI, or other OIDC providers — use [Federated credentials (OIDC)](https://developers.cloudflare.com/workers/configuration/federated-credentials/) instead of static keys. For services that require static API keys, store them using [`wrangler secret put <KEY>`](https://developers.cloudflare.com/workers/wrangler/commands/general/#secret).
 
 
 
@@ -49,7 +49,7 @@ To use any of the available integrations:
 
 To help you get the most out of using integrations with Cloudflare Workers:
 
-  * Secure your integrations and protect sensitive data. Ensure you use secure authentication and authorization where possible, and ensure the validity of libraries you import.
+  * Secure your integrations and protect sensitive data. Prefer short-lived [Federated credentials (OIDC)](https://developers.cloudflare.com/workers/configuration/federated-credentials/) over static API keys where supported, ensure you use secure authentication and authorization, and verify the libraries you import.
   * Use [caching](https://developers.cloudflare.com/workers/reference/how-the-cache-works) to improve performance and reduce the load on an external service.
   * Split your Workers into service-oriented architecture using [Service bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/) to make your application more modular, easier to maintain, and more performant.
   * Use [Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/) when communicating with external APIs and services, which create a DNS record on your behalf and treat your Worker as an application instead of a proxy.

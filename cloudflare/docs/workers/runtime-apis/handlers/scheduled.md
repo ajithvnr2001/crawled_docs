@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/runtime-apis/handlers/scheduled/
 title: Scheduled Handler \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-19T07:11:12.839617+00:00
+fetched_at: 2026-12-17T08:12:47.032703+00:00
 ---
 
 # Scheduled Handler · Cloudflare Workers docs
@@ -22,13 +22,15 @@ fetched_at: 2026-10-19T07:11:12.839617+00:00
 
 # Scheduled Handler
 
-Last updated Oct 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBackgroundSyntax Properties Handle multiple cron triggers Methods
 
 ## Background
 
 When a Worker is invoked via a [Cron Trigger](https://developers.cloudflare.com/workers/configuration/cron-triggers/), the `scheduled()` handler handles the invocation.
+
+The `scheduled()` handler runs on underutilized machines across Cloudflare's network and does not use [Worker Placement](https://developers.cloudflare.com/workers/configuration/placement/) directly. To run scheduled work in a specific location, call a `fetch()` handler through a Service Binding on a Worker configured with an explicit Placement Hint. For details and an example, refer to [Scheduled handlers (Cron Triggers)](https://developers.cloudflare.com/workers/configuration/placement/#scheduled-handlers-cron-triggers).
 
 Testing scheduled() handlers in local development
 
@@ -162,7 +164,7 @@ Note
 
 The runtime waits for the promise returned by the `scheduled()` handler to resolve (up to the 15-minute duration limit). You do not need to use `waitUntil()` for the runtime to wait for a single asynchronous task. `waitUntil()` is most useful when you need to run multiple concurrent tasks, or when you want the outcome of a specific promise to be recorded as the Cron Trigger invocation status.
 
-[PreviousQueue Handler ↗︎](https://developers.cloudflare.com/queues/configuration/javascript-apis/#consumer)[NextTail Handler](https://developers.cloudflare.com/workers/runtime-apis/handlers/tail/)
+[PreviousFetch Handler](https://developers.cloudflare.com/workers/runtime-apis/handlers/fetch/)[NextTail Handler](https://developers.cloudflare.com/workers/runtime-apis/handlers/tail/)
 
 Was this helpful?
 

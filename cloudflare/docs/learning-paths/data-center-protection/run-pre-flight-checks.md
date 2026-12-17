@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/learning-paths/data-center-protection/run-pre-flight-checks/
 title: Run pre-flight checks \u00b7 Cloudflare Learning Paths
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:11:47.641058+00:00
+fetched_at: 2026-12-17T08:12:48.907464+00:00
 ---
 
 # Run pre-flight checks · Cloudflare Learning Paths
@@ -18,21 +18,25 @@ fetched_at: 2026-10-08T07:11:47.641058+00:00
 
 # Run pre-flight checks
 
-Last updated Apr 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/learning-paths/data-center-protection/run-pre-flight-checks/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-After setting up your Magic Transit product, Cloudflare validates:
+Before you advertise your prefixes, check the following items:
 
   * Tunnel connectivity
   * Tunnel and endpoint [health checks](https://developers.cloudflare.com/magic-transit/reference/tunnel-health-checks/#types-of-health-checks)
+  * Maximum segment size (MSS) configurations
   * Letter of Agency (LOA)
   * Internet Routing Registry (IRR)
-  * Maximum segment size (MSS) configurations.
 
 
 
-Refer to [Get started](https://developers.cloudflare.com/learning-paths/data-center-protection/get-started/) for information about the above topics.
+For more information about these items, refer to [Get started](https://developers.cloudflare.com/learning-paths/data-center-protection/get-started/).
 
-Configurations for Cloudflare global network are applied and take around one day to rollout.
+Who runs these checks depends on how you onboard.
+
+**Self-serve BYOIP flow:** You run the checks. During prefix validation, Cloudflare generates the LOA and checks your IRR records. You must confirm that your tunnels are connected, your health checks pass, and your MSS values are correct.
+
+**Onboarding with Cloudflare Professional Services:** The Professional Services team runs the checks with you. For Professional Services timelines, refer to the Layer 3 DDoS Prevention services in the [Professional Services service-specific terms ↗︎](https://www.cloudflare.com/service-specific-terms-professional-services/).
 
 On your side, you should do the following:
 

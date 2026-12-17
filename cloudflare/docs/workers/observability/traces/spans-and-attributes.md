@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/observability/traces/spans-and-attributes/
 title: Spans and attributes \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-17T06:28:14.382405+00:00
+fetched_at: 2026-12-17T08:12:54.125149+00:00
 ---
 
 # Spans and attributes · Cloudflare Workers docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-17T06:28:14.382405+00:00
 
 # Spans and attributes
 
-Last updated Oct 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCurrently supported spans and attributes Attributes available on all spans Attributes available on all root spans Warning attributes Runtime API Handlers RPC D1 Browser Run Workers KV R2 Durable Object API Durable Object Storage SQL API Durable Object Storage KV API Durable Object Storage Alarms API Images images_output images_info Email Queues Rate limiting
 
@@ -582,58 +582,7 @@ Caller-side and callee-side spans use the execution color of the Worker or Durab
 
 ### [Durable Object Storage SQL API](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api)
 
-The SQL API allow you to modify the SQLite database embedded within a Durable Object.
-
-#### [`durable_object_storage_exec`](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/#exec)
-
-  * `db.system.name`
-  * `db.operation.name`
-  * `db.query.text`
-  * `cloudflare.durable_object.query.bindings`
-  * `cloudflare.durable_object.response.rows_read`
-  * `cloudflare.durable_object.response.rows_written`
-
-
-
-#### [`durable_object_storage_getDatabaseSize`](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/#databasesize)
-
-  * `db.operation.name`
-  * `cloudflare.durable_object.response.db_size`
-
-
-
-#### [`durable_object_storage_kv_get`](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/#get)
-
-  * `cloudflare.durable_object.kv.query.keys`
-  * `cloudflare.durable_object.kv.query.keys.count`
-
-
-
-#### [`durable_object_storage_kv_put`](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/#put)
-
-  * `cloudflare.durable_object.kv.query.keys`
-  * `cloudflare.durable_object.kv.query.keys.count`
-
-
-
-#### [`durable_object_storage_kv_delete`](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/#delete)
-
-  * `cloudflare.durable_object.kv.query.keys`
-  * `cloudflare.durable_object.kv.query.keys.count`
-  * `cloudflare.durable_object.kv.response.deleted_count`
-
-
-
-#### [`durable_object_storage_kv_list`](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/#list)
-
-  * `cloudflare.durable_object.kv.query.start`
-  * `cloudflare.durable_object.kv.query.startAfter`
-  * `cloudflare.durable_object.kv.query.end`
-  * `cloudflare.durable_object.kv.query.prefix`
-  * `cloudflare.durable_object.kv.query.reverse`
-  * `cloudflare.durable_object.kv.query.limit`
-
-
+The SQL API and the synchronous KV methods on `ctx.storage.kv` run against the SQLite database embedded in the Durable Object without waiting on I/O, so they do not emit spans. To trace a query, wrap it in a [custom span](https://developers.cloudflare.com/workers/observability/traces/custom-spans/).
 
 * * *
 

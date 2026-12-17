@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/containers/configuration/outbound-traffic/
 title: Handle outbound traffic \u00b7 Cloudflare Containers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T02:58:49.186211+00:00
+fetched_at: 2026-12-17T08:12:53.935627+00:00
 ---
 
 # Handle outbound traffic · Cloudflare Containers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-04T02:58:49.186211+00:00
 
 # Handle outbound traffic
 
-Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBlock outbound trafficAllow traffic to specific hostsBlock traffic to specific hostsDefine outbound handlersSecurely inject credentialsHTTPS traffic Trust the CA certificateNon-HTTP trafficChange policies at runtimeHandler precedenceTroubleshoot outbound uploadsLocal developmentRelated resources
 
@@ -327,6 +327,10 @@ This is especially useful for agentic workloads where you cannot fully trust the
 
 
 
+Avoid static secrets in the Worker too
+
+When calling AWS, Google Cloud, Anthropic, OpenAI, or another OIDC-capable API from an outbound handler, forward validated requests through a [federated credential binding](https://developers.cloudflare.com/workers/configuration/federated-credentials/) (`this.env.<BINDING>.fetch()`) instead of storing a static secret on your Worker. Neither the container nor your Worker holds credentials.
+
 Here, `props` carries the Durable Object ID, and the handler looks up a per-instance key from KV:
     
     
@@ -530,6 +534,7 @@ The error `Can't read from request stream after responding with an exception.` c
   * [Connect to Workers bindings](https://developers.cloudflare.com/containers/configuration/workers-connections/) — Access KV, R2, Durable Objects, and other bindings from a container
   * [Control outbound traffic (Sandboxes)](https://developers.cloudflare.com/sandbox/sdk/guides/outbound-traffic/) — Sandbox SDK API for outbound handlers
   * [Environment variables and secrets](https://developers.cloudflare.com/containers/configuration/environment-variables/) — Configure secrets and environment variables
+  * [Federated credentials (OIDC)](https://developers.cloudflare.com/workers/configuration/federated-credentials/) — Authenticate outbound calls to AWS, Google Cloud, Anthropic, OpenAI, and other OIDC APIs without static secrets
   * [Durable Object Container API](https://developers.cloudflare.com/containers/api/durable-object-container/) — Full `ctx.container` API reference
 
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-vpc/examples/private-s3-bucket/
 title: Access a private S3 bucket \u00b7 Cloudflare Workers VPC
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:02.246518+00:00
+fetched_at: 2026-12-17T08:12:52.143696+00:00
 ---
 
 # Access a private S3 bucket · Cloudflare Workers VPC
@@ -18,7 +18,7 @@ fetched_at: 2026-12-08T12:58:02.246518+00:00
 
 # Access a private S3 bucket
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Set up Cloudflare Tunnel2\. Create the Workers VPC Service3\. Configure S3 bucket policy Testing S3 access directly4\. Configure your Worker5\. Implement the Worker6\. Deploy and testNext steps
 
@@ -170,7 +170,7 @@ cloudflare.config.tsts
       	name: "private-s3-gateway",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-08",
+      	compatibilityDate: "2026-12-16",
       	env: {
       		S3_STORAGE: bindings.vpcService({
       			id: "<YOUR_SERVICE_ID>",
@@ -188,7 +188,7 @@ Wrangler
     	"main": "src/index.js",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-12-08",
+    	"compatibility_date": "2026-12-16",
     	"vpc_services": [
     		{
     			"binding": "S3_STORAGE",
@@ -203,7 +203,7 @@ Wrangler
     main = "src/index.js"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-12-08"
+    compatibility_date = "2026-12-16"
     
     [[vpc_services]]
     binding = "S3_STORAGE"
@@ -262,6 +262,7 @@ npmyarnpnpm
 
 ## Next steps
 
+  * Need IAM-authenticated access to an HTTPS Amazon S3 bucket without storing AWS access keys? Refer to [AWS federated credential bindings](https://developers.cloudflare.com/workers/configuration/federated-credentials/aws/)
   * Add [authentication and authorization](https://developers.cloudflare.com/workers/examples/auth-with-headers/)
   * Implement [rate limiting](https://developers.cloudflare.com/durable-objects/api/)
   * Set up [monitoring and alerting](https://developers.cloudflare.com/analytics/analytics-engine/)
@@ -269,7 +270,7 @@ npmyarnpnpm
 
 
 
-[PreviousAccess a private API or website](https://developers.cloudflare.com/workers-vpc/examples/private-api/)[NextConnect to a private database](https://developers.cloudflare.com/workers-vpc/examples/private-database/)
+[PreviousAccess a private API or website](https://developers.cloudflare.com/workers-vpc/examples/private-api/)[NextAuthenticate to a private API with OIDC tokens](https://developers.cloudflare.com/workers-vpc/examples/authenticate-private-api-oidc/)
 
 Was this helpful?
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-vpc/examples/private-api/
 title: Access a private API or website \u00b7 Cloudflare Workers VPC
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:02.343156+00:00
+fetched_at: 2026-12-17T08:12:52.069763+00:00
 ---
 
 # Access a private API or website · Cloudflare Workers VPC
@@ -18,7 +18,7 @@ fetched_at: 2026-12-08T12:58:02.343156+00:00
 
 # Access a private API or website
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisites1\. Set up Cloudflare Tunnel2\. Create the Workers VPC Service3\. Configure your Worker4\. Implement the Worker5\. Deploy and testNext steps
 
@@ -133,7 +133,7 @@ cloudflare.config.tsts
     	name: "private-api-gateway",
     	entrypoint,
     	// Set this to today's date
-    	compatibilityDate: "2026-12-08",
+    	compatibilityDate: "2026-12-16",
     	env: {
     		INTERNAL_API: bindings.vpcService({
     			id: "<YOUR_SERVICE_ID>",
@@ -152,7 +152,7 @@ Wrangler
     	"main": "src/index.js",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-12-08",
+    	"compatibility_date": "2026-12-16",
     	"vpc_services": [
     		{
     			"binding": "INTERNAL_API",
@@ -168,7 +168,7 @@ Wrangler
     main = "src/index.js"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-12-08"
+    compatibility_date = "2026-12-16"
     
     [[vpc_services]]
     binding = "INTERNAL_API"
@@ -228,6 +228,7 @@ npmyarnpnpm
 
 ## Next steps
 
+  * [Authenticate requests to your private API with OIDC tokens](https://developers.cloudflare.com/workers-vpc/examples/authenticate-private-api-oidc/) without storing static API keys
   * Add [authentication and authorization](https://developers.cloudflare.com/workers/examples/auth-with-headers/)
   * Implement [rate limiting](https://developers.cloudflare.com/durable-objects/api/)
   * Set up [monitoring and alerting](https://developers.cloudflare.com/analytics/analytics-engine/)

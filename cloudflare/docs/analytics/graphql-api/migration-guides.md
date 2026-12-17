@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/analytics/graphql-api/migration-guides/
 title: Migration guides \u00b7 Cloudflare Analytics docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:13.631099+00:00
+fetched_at: 2026-12-17T08:12:53.977244+00:00
 ---
 
 # Migration guides · Cloudflare Analytics docs
@@ -18,13 +18,15 @@ fetched_at: 2026-10-08T07:05:13.631099+00:00
 
 # Migration guides
 
-Last updated Apr 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/analytics/graphql-api/migration-guides/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewGraphQL migrationsZone Analytics migrationsNetwork Analytics migrations
 
 ## GraphQL migrations
 
 If you are currently using the deprecated `httpRequests1mByColoGroups` or `httpRequests1dByColoGroups` GraphQL API nodes, the [HTTP Requests by Colo Groups to HTTP Requests by Adaptive Groups](https://developers.cloudflare.com/analytics/graphql-api/migration-guides/graphql-api-analytics/) guide will help you migrate your queries to use the `httpRequestsAdaptiveGroups` node.
+
+If your queries return GraphQL deprecation warnings, refer to [Migrate deprecated GraphQL names](https://developers.cloudflare.com/analytics/graphql-api/migration-guides/deprecated-graphql-names/) for warning formats and migration guidance.
 
 ## Zone Analytics migrations
 

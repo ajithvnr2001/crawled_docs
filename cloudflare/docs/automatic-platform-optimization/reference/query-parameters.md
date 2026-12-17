@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/automatic-platform-optimization/reference/query-parameters/
 title: Query parameters and cached responses \u00b7 Cloudflare Automatic Platform Optimization docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:22.457703+00:00
+fetched_at: 2026-12-17T08:12:49.716544+00:00
 ---
 
 # Query parameters and cached responses · Cloudflare Automatic Platform Optimization docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:05:22.457703+00:00
 
 # Query parameters and cached responses
 
-Last updated Apr 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/automatic-platform-optimization/reference/query-parameters/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCookies prefixes that always bypass cache
 
@@ -54,6 +54,7 @@ APO serves cached content as long as the query parameters in the URL are one of 
   * `mkt_tok`
   * `epik`
   * `ck_subscriber_id`
+  * `srsltid`
 
 
 

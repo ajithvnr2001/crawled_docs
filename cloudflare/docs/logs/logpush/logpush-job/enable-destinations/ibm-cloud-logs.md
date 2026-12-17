@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/logs/logpush/logpush-job/enable-destinations/ibm-cloud-logs/
 title: Enable Logpush IBM Cloud Logs \u00b7 Cloudflare Logs docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:12:15.418840+00:00
+fetched_at: 2026-12-17T08:12:53.406884+00:00
 ---
 
 # Enable Logpush IBM Cloud Logs · Cloudflare Logs docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:12:15.418840+00:00
 
 # Enable IBM Cloud Logs
 
-Last updated Apr 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/logs/logpush/logpush-job/enable-destinations/ibm-cloud-logs/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewManage via the Cloudflare dashboardManage via API 1\. Create a job
 
@@ -96,7 +96,7 @@ To create a job, make a `POST` request to the Logpush jobs endpoint with the fol
     * batch_prefix and batch_suffix
     * record_prefix and record_suffix
     * record_delimiter
-  * **destination_conf** \- A log destination consisting of Instance ID, Region and [IBM API Key ↗︎](https://cloud.ibm.com/docs/account?topic=account-iamtoken_from_apikey) in the string format below.
+  * **destination_conf** \- A log destination consisting of Instance ID, Region, and [IBM API Key ↗︎](https://cloud.ibm.com/docs/iam?topic=iam-userapikey) in the string format below.
 
 
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/best-practices/
 title: Workers Best Practices \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T21:23:46.721077+00:00
+fetched_at: 2026-12-17T08:12:52.849294+00:00
 ---
 
 # Workers Best Practices · Cloudflare Workers docs
@@ -17,9 +17,9 @@ fetched_at: 2026-12-15T21:23:46.721077+00:00
 
 # Workers Best Practices
 
-Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewConfiguration Keep your compatibility date current Enable nodejs_compat Enable source maps Generate binding types with wrangler types Store secrets with wrangler secret, not in source Configure environments deliberately Set up custom domains or routes correctlyRequest and response handling Stream request and response bodies Use waitUntil for work after the responseArchitecture Use bindings for Cloudflare services, not REST APIs Use Queues and Workflows for async and background work Use service bindings for Worker-to-Worker communication Use Hyperdrive for external database connections Use Durable Objects for WebSockets Use Workers Static Assets for new projectsObservability Enable Workers Logs and TracesCode patterns Do not store request-scoped state in global scope Always await or waitUntil your PromisesSecurity Use Web Crypto for secure token generation Do not use passThroughOnException as error handlingDevelopment and testing Test with @cloudflare/vitest-pluginRelated resources
+OverviewConfiguration Keep your compatibility date current Enable nodejs_compat Enable source maps Generate binding types with wrangler types Store secrets with wrangler secret, not in source Configure environments deliberately Set up custom domains or routes correctlyRequest and response handling Stream request and response bodies Use waitUntil for work after the responseArchitecture Use bindings for Cloudflare services, not REST APIs Use Queues and Workflows for async and background work Use service bindings for Worker-to-Worker communication Use Hyperdrive for external database connections Use Durable Objects for WebSockets Use Workers Static Assets for new projectsObservability Enable Workers Logs and TracesCode patterns Do not store request-scoped state in global scope Always await or waitUntil your PromisesSecurity Prefer federated credentials over static API keys Use Web Crypto for secure token generation Do not use passThroughOnException as error handlingDevelopment and testing Test with @cloudflare/vitest-pluginRelated resources
 
 Best practices for Workers based on production patterns, Cloudflare's own internal usage, and common issues seen across the developer community.
 
@@ -35,7 +35,7 @@ The [`compatibility_date`](https://developers.cloudflare.com/workers/configurati
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-12-15",
+    	"compatibility_date": "2026-12-16",
     	"compatibility_flags": ["nodejs_compat"],
     }
     
@@ -44,7 +44,7 @@ The [`compatibility_date`](https://developers.cloudflare.com/workers/configurati
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-12-15"
+    compatibility_date = "2026-12-16"
     compatibility_flags = [ "nodejs_compat" ]
 
 For more information, refer to [Compatibility dates](https://developers.cloudflare.com/workers/configuration/compatibility-dates/).
@@ -59,7 +59,7 @@ The [`nodejs_compat`](https://developers.cloudflare.com/workers/runtime-apis/nod
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-12-15",
+    	"compatibility_date": "2026-12-16",
     	"compatibility_flags": ["nodejs_compat"],
     }
     
@@ -68,7 +68,7 @@ The [`nodejs_compat`](https://developers.cloudflare.com/workers/runtime-apis/nod
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-12-15"
+    compatibility_date = "2026-12-16"
     compatibility_flags = [ "nodejs_compat" ]
 
 For more information, refer to [Node.js compatibility](https://developers.cloudflare.com/workers/runtime-apis/nodejs/).
@@ -145,7 +145,7 @@ Secrets (API keys, tokens, database credentials) must never appear in your Wrang
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-12-15",
+    	"compatibility_date": "2026-12-16",
     	"compatibility_flags": ["nodejs_compat"],
     
     	// ✅ Good: non-secret configuration lives in version control
@@ -162,7 +162,7 @@ Secrets (API keys, tokens, database credentials) must never appear in your Wrang
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-12-15"
+    compatibility_date = "2026-12-16"
     compatibility_flags = [ "nodejs_compat" ]
     
     [vars]
@@ -189,6 +189,8 @@ You can also pipe secrets from other tools or environment variables:
     # Pipe from an environment variable or .env file
     echo "$API_KEY" | npx wrangler secret put API_KEY
 
+For providers that support OpenID Connect (OIDC) workload identity federation — such as AWS, Google Cloud, Anthropic, and OpenAI — prefer [Federated credentials (OIDC)](https://developers.cloudflare.com/workers/configuration/federated-credentials/) so you do not store static API keys at all.
+
 For more information, refer to [Secrets](https://developers.cloudflare.com/workers/configuration/secrets/).
 
 ### Configure environments deliberately
@@ -203,7 +205,7 @@ Each environment is treated separately. Bindings and vars need to be declared pe
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-12-15",
+    	"compatibility_date": "2026-12-16",
     	"compatibility_flags": ["nodejs_compat"],
     
     	// This binding only applies to the root Worker
@@ -232,7 +234,7 @@ Each environment is treated separately. Bindings and vars need to be declared pe
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-12-15"
+    compatibility_date = "2026-12-16"
     compatibility_flags = [ "nodejs_compat" ]
     
     [[kv_namespaces]]
@@ -287,7 +289,7 @@ The most common mistake with routes is missing the DNS record. Without a proxied
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-12-15",
+    	"compatibility_date": "2026-12-16",
     	"compatibility_flags": ["nodejs_compat"],
     
     	// Option 1: Custom domain — Worker is the origin, DNS is managed automatically
@@ -305,7 +307,7 @@ The most common mistake with routes is missing the DNS record. Without a proxied
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-12-15"
+    compatibility_date = "2026-12-16"
     compatibility_flags = [ "nodejs_compat" ]
     
     [[routes]]
@@ -738,7 +740,7 @@ Create a new `Client` on each request. Hyperdrive manages the underlying pool, s
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-12-15",
+    	"compatibility_date": "2026-12-16",
     	"compatibility_flags": ["nodejs_compat"],
     
     	"hyperdrive": [{ "binding": "HYPERDRIVE", "id": "<YOUR_HYPERDRIVE_ID>" }],
@@ -749,7 +751,7 @@ Create a new `Client` on each request. Hyperdrive manages the underlying pool, s
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-12-15"
+    compatibility_date = "2026-12-16"
     compatibility_flags = [ "nodejs_compat" ]
     
     [[hyperdrive]]
@@ -960,7 +962,7 @@ For a purely static site, point `assets.directory` at your build output. No Work
     	// Static site — no Worker script needed
     	"name": "my-static-site",
     	// Set this to today's date
-    	"compatibility_date": "2026-12-15",
+    	"compatibility_date": "2026-12-16",
     	"compatibility_flags": ["nodejs_compat"],
     
     	"assets": {
@@ -971,7 +973,7 @@ For a purely static site, point `assets.directory` at your build output. No Work
     
     name = "my-static-site"
     # Set this to today's date
-    compatibility_date = "2026-12-15"
+    compatibility_date = "2026-12-16"
     compatibility_flags = [ "nodejs_compat" ]
     
     [assets]
@@ -995,7 +997,7 @@ Use structured JSON logging with `console.log` so logs are searchable and filter
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-12-15",
+    	"compatibility_date": "2026-12-16",
     	"compatibility_flags": ["nodejs_compat"],
     
     	"observability": {
@@ -1016,7 +1018,7 @@ Use structured JSON logging with `console.log` so logs are searchable and filter
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-12-15"
+    compatibility_date = "2026-12-16"
     compatibility_flags = [ "nodejs_compat" ]
     
     [observability]
@@ -1274,6 +1276,60 @@ src/index.tsts
     } satisfies ExportedHandler<Env>;
 
 ## Security
+
+### Prefer federated credentials over static API keys
+
+When calling external cloud or AI providers that support OpenID Connect (OIDC) federation — such as AWS, Google Cloud, Anthropic, and OpenAI — avoid storing long-lived API keys or IAM access keys in Worker secrets. Use [federated credential bindings](https://developers.cloudflare.com/workers/configuration/federated-credentials/) (`federated_credentials`) instead.
+
+With a federated credential binding, Cloudflare signs a short-lived OIDC JWT, exchanges it for temporary provider credentials, and authenticates outbound requests outside your Worker's memory. Neither the OIDC JWT nor the provider credential is accessible to Worker code, dependencies, or logs.
+    
+    
+    {
+      "$schema": "./node_modules/wrangler/config-schema.json",
+      "federated_credentials": [
+        {
+          "binding": "ORDERS_AWS",
+          "provider": "aws",
+          "role_arn": "arn:aws:iam::123456789012:role/orders-worker",
+          "region": "eu-west-1"
+        }
+      ]
+    }
+    
+    
+    [[federated_credentials]]
+    binding = "ORDERS_AWS"
+    provider = "aws"
+    role_arn = "arn:aws:iam::123456789012:role/orders-worker"
+    region = "eu-west-1"
+
+src/index.jsjs
+    
+    
+    export default {
+    	async fetch(_request, env) {
+    		// ✅ Good: Cloudflare handles STS exchange and SigV4 signing outside Worker memory
+    		return env.ORDERS_AWS.fetch(
+    			"https://orders-bucket.s3.eu-west-1.amazonaws.com/latest.json",
+    		);
+    	},
+    };
+
+src/index.tsts
+    
+    
+    export default {
+    	async fetch(_request: Request, env: Env): Promise<Response> {
+    		// ✅ Good: Cloudflare handles STS exchange and SigV4 signing outside Worker memory
+    		return env.ORDERS_AWS.fetch(
+    			"https://orders-bucket.s3.eu-west-1.amazonaws.com/latest.json",
+    		);
+    	},
+    } satisfies ExportedHandler<Env>;
+
+For custom APIs, Azure, HashiCorp Vault, or other OIDC verifiers without a built-in provider adapter, isolate an [`oidc_tokens` binding](https://developers.cloudflare.com/workers/configuration/federated-credentials/oidc-tokens/) inside a [dedicated gateway Worker](https://developers.cloudflare.com/workers/configuration/federated-credentials/custom-provider-gateways/) and expose narrow RPC methods or a host-allowlisted `fetch()` handler over a [Service binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/).
+
+For more information, refer to [Federated credentials (OIDC)](https://developers.cloudflare.com/workers/configuration/federated-credentials/).
 
 ### Use Web Crypto for secure token generation
 

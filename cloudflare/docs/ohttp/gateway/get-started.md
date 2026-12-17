@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ohttp/gateway/get-started/
 title: Get Started \u00b7 Cloudflare Oblivious HTTP Suite docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-11T17:50:12.455537+00:00
+fetched_at: 2026-12-17T08:12:48.847175+00:00
 ---
 
 # Get Started · Cloudflare Oblivious HTTP Suite docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-11T17:50:12.455537+00:00
 
 # Get Started
 
-Last updated Dec 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewEnsure your zone is on a Pro, Business, or Enterprise planTurn on an OHTTP Gateway on your zoneConfigure your relayConfigure your client ResourcesReview your application
 
@@ -233,8 +233,8 @@ Cloudflare OHTTP Gateway will only accept requests forwarded from a non-Cloudfla
 
 As a Cloudflare OHTTP Gateway customer, you need to set up client-side support for OHTTP. Clients are responsible for:
 
-  1. Encrypting requests using the OHTTP Gateway’s public key configuration from <https://gateway.oblivious-http.cloudflare.com/.well-known/ohttp-gateway>[ ↗︎](https://gateway.oblivious-http.cloudflare.com/.well-known/ohttp-gateway)
-  2. Sending encrypted requests to the OHTTP relay you configured
+  1. Obtaining key configuration by sending a GET request to your domain's `https://example.com/.well-known/ohttp-gateway`, conforming to [RFC 9458 ↗︎](https://datatracker.ietf.org/doc/rfc9458/)
+  2. Sending encrypted requests to the OHTTP relay you configured as a POST request to your domain's `https://example.com/.well-known/ohttp-gateway`, conforming to [RFC 9458 ↗︎](https://datatracker.ietf.org/doc/rfc9458/)
   3. Decrypting corresponding responses
 
 

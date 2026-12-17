@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/
 title: MCP server portals \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T13:18:20.124670+00:00
+fetched_at: 2026-12-17T08:12:50.342245+00:00
 ---
 
 # MCP server portals · Cloudflare One docs
@@ -24,7 +24,7 @@ fetched_at: 2026-12-16T13:18:20.124670+00:00
 
 Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewKey featuresHow it works Transport Client identity header Built-in portal tools Session lifecycle NamingPrerequisitesAdd an MCP server Connect a private MCP server Configure manual OAuth credentials MCP Apps Server status Reauthenticate the MCP server Synchronize the MCP server Upstream OAuth callback URLsCreate a portal Customize login settingsManage tools and prompts Turn off individual tools or prompts Use an allowlist pattern Rename tools and prompts with aliases Tool and prompt namespacing Portal-native toolsManage portals via API List portals Create a portal List MCP servers Create an MCP server View tool-call analytics Force sync an MCP server Delete a portalConfigure via TerraformCode Mode Code Mode policies Upstream servers with Code Mode turned on Configure a Code Mode policy Connect with Code ModeRoute portal traffic through Gateway How Gateway routing works TLS decryption Supported transports Enable Gateway routing Example Gateway policy What happens when a request is blocked LimitationsConnect to a portal Connect Claude Desktop Test in Workers AI Playground Portal homepage Sign out of a portal Connect with a service token Device authenticationSkills over MCPOptimize context Minimize tools Search and executeManage portal sessions Return to the server selection page Enable or disable a server inline Reauthenticate a server Authorize new serversView portal logs Log fields Export logs with LogpushKnown limitationsPolicy limitationsTroubleshooting Portal creation fails because of a zone hold After authenticating to the portal, my user receives the error No allowed servers available, check your Zero Trust Policies. The portal URL does not prompt for authentication when it is added to an MCP client. The portal returns a 522 error. An MCP server is stuck in Waiting status. An MCP server shows Stale status. Tool calls fail with an unauthorized error. OAuth authentication fails with a redirect URI error when connecting to an upstream MCP server. Tool calls fail when Gateway routing is turned on. Users cannot connect from an MCP client The portal homepage shows the wrong name or domain.
+OverviewKey featuresHow it works Transport Client identity header Built-in portal tools Session lifecycle NamingPrerequisitesAdd an MCP server Automatic OAuth registration Connect a private MCP server Configure manual OAuth credentials MCP Apps Server status Reauthenticate the MCP server Synchronize the MCP server Upstream OAuth callback URLsCreate a portal Customize login settingsManage tools and prompts Turn off individual tools or prompts Use an allowlist pattern Rename tools and prompts with aliases Tool and prompt namespacing Portal-native toolsManage portals via API List portals Create a portal List MCP servers Create an MCP server View tool-call analytics Force sync an MCP server Delete a portalConfigure via TerraformCode Mode Code Mode policies Upstream servers with Code Mode turned on Configure a Code Mode policy Connect with Code ModeRoute portal traffic through Gateway How Gateway routing works TLS decryption Supported transports Enable Gateway routing Example Gateway policy What happens when a request is blocked LimitationsConnect to a portal Connect Claude Desktop Test in Workers AI Playground Portal homepage Sign out of a portal Connect with a service token Device authenticationSkills over MCPOptimize context Minimize tools Search and executeManage portal sessions Return to the server selection page Enable or disable a server inline Reauthenticate a server Authorize new serversView portal logs Log fields Export logs with LogpushKnown limitationsPolicy limitationsTroubleshooting Portal creation fails because of a zone hold After authenticating to the portal, my user receives the error No allowed servers available, check your Zero Trust Policies. The portal URL does not prompt for authentication when it is added to an MCP client. The portal returns a 522 error. An MCP server is stuck in Waiting status. An MCP server shows Stale status. Tool calls fail with an unauthorized error. OAuth authentication fails with a redirect URI error when connecting to an upstream MCP server. Tool calls fail when Gateway routing is turned on. Users cannot connect from an MCP client The portal homepage shows the wrong name or domain.
 
 An MCP server portal centralizes multiple [Model Context Protocol (MCP) servers ↗︎](https://www.cloudflare.com/learning/ai/what-is-model-context-protocol-mcp/) onto a single HTTP endpoint.
 
@@ -156,7 +156,7 @@ Caution
 
 Blocked users can still connect to the server (and bypass your Access policies) by using its direct URL. If you want to enforce authentication through Cloudflare Access, [configure Access as the server's OAuth provider](https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/secure-mcp-servers/).
 
-  8. Under **OAuth credentials** , select **Automatic (recommended)** to use DCR. Some upstream OAuth providers restrict redirect URIs with an allowlist. Add the shared Cloudflare callback URL to that allowlist.
+  8. If the server uses OAuth, select **Automatic (recommended)** under **OAuth credentials**. Refer to Automatic OAuth registration for provider requirements and callback URLs.
 
   9. Select **Save and connect server**.
 
@@ -166,6 +166,16 @@ Blocked users can still connect to the server (and bypass your Access policies) 
 
 
 Cloudflare Access will validate the server connection and retrieve a list of prompts and tools. Once the server is successfully connected, the server status will change to **Ready**. You can now add the MCP server to an MCP server portal.
+
+### Automatic OAuth registration
+
+For new automatic registrations, Cloudflare uses [OAuth Client ID Metadata Documents (CIMD) ↗︎](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization#client-id-metadata-documents) when CIMD is available for your account and the upstream authorization server advertises `client_id_metadata_document_supported: true`. Cloudflare uses an HTTPS URL as the OAuth `client_id`. The provider fetches that URL to read the client's metadata, including its allowed redirect URIs. You do not need to register an OAuth application or provide a client secret.
+
+If CIMD is unavailable, Cloudflare uses [Dynamic Client Registration (DCR) ↗︎](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization#dynamic-client-registration) when the provider advertises a `registration_endpoint`. If neither method is available, use manual OAuth credentials.
+
+This setting controls how Cloudflare connects to the upstream MCP server. It does not change how MCP clients sign in to the portal.
+
+If Cloudflare uses DCR and your provider restricts redirect URIs, add the shared Cloudflare callback URL to the provider's allowlist before connecting the server. For per-user authorization, refer to Upstream OAuth callback URLs.
 
 ### Connect a private MCP server
 
@@ -185,7 +195,7 @@ To add the private MCP server:
 
 ### Configure manual OAuth credentials
 
-Use manual OAuth credentials when the upstream provider does not support [OAuth Dynamic Client Registration ↗︎](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization#dynamic-client-registration). This flow uses an OAuth application that you register with the upstream provider.
+Use manual OAuth credentials when automatic registration is unavailable or your upstream provider requires a pre-registered client. This flow uses an OAuth application that you register with the upstream provider.
 
   1. Add the MCP server with **OAuth** as its authentication method.
   2. In **Zero Trust** > **Access controls** > **MCP Portals** , go to the **MCP servers** tab.
@@ -273,9 +283,11 @@ MCP server portals use upstream OAuth callback URLs to authorize administrators 
 
 OAuth providers typically exact-match the full URI, including the path.
 
-OAuth providers with an allowlist can check redirect URIs at two points. The first is DCR, when Cloudflare registers the OAuth client. The second is after admin sign-in, before redirecting the admin back.
+For CIMD, the provider reads the allowed redirect URIs from the client metadata document. Administrator authorization uses the shared Cloudflare callback URL. For per-user authorization, the portal's metadata document lists the callback URL that the portal uses.
 
-If your upstream OAuth provider restricts redirect URIs, add the URLs that match your server's configuration:
+For DCR, providers with an allowlist can check redirect URIs during client registration and again after administrator sign-in, before redirecting the administrator back.
+
+If you use DCR or manual OAuth credentials and your provider restricts redirect URIs, add the URLs that match your server's configuration:
 
 OAuth configuration | **Use the Cloudflare-hosted OAuth callback** on? | Redirect URIs to add to the OAuth provider's allowlist  
 ---|---|---  

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/concepts/security/
 title: Sandbox security \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-23T16:39:57.597495+00:00
+fetched_at: 2026-12-17T08:12:53.270961+00:00
 ---
 
 # Sandbox security · Cloudflare Sandboxes docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-23T16:39:57.597495+00:00
 
 # Sandbox security
 
-Last updated Oct 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/sandbox/concepts/security/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewEverything in one sandbox is sharedCode can read what you put in its sandboxThe sandbox name decides what a request reachesEvery opening is also a way outOutput carries the same riskRelated resources
 
@@ -70,6 +70,8 @@ Credentials are safer outside the sandbox. A Container can send its request with
 
 A Dynamic Worker can receive a method that uses the credential in your Worker and returns only the result. The method and the outbound handler each decide which requests to make, so they limit what the code can do with the service. For both patterns, refer to [Call an authenticated API from a sandbox](https://developers.cloudflare.com/sandbox/network/call-an-authenticated-api/).
 
+For AWS, Google Cloud, Anthropic, OpenAI, and other OpenID Connect (OIDC) workload identity providers, [Federated credentials (OIDC)](https://developers.cloudflare.com/workers/configuration/federated-credentials/) keep credentials out of your Worker's memory too: Cloudflare exchanges and attaches short-lived tokens outside both the sandbox and the Worker.
+
 ## The sandbox name decides what a request reaches
 
 A Container keeps its files while it runs. A snapshot saves those files, including a token in `.git/config`, and restoring the snapshot brings them back. Your Worker reaches the same sandbox whenever it calls `getByName()` with the same name.
@@ -97,6 +99,7 @@ A web preview carries more risk, because it runs in the visitor's browser. When 
   * [Choose a sandbox environment](https://developers.cloudflare.com/sandbox/concepts/)
   * [Sandbox lifetime](https://developers.cloudflare.com/sandbox/concepts/lifetime/)
   * [Call an authenticated API from a sandbox](https://developers.cloudflare.com/sandbox/network/call-an-authenticated-api/)
+  * [Federated credentials (OIDC)](https://developers.cloudflare.com/workers/configuration/federated-credentials/)
   * [Preview a web application](https://developers.cloudflare.com/sandbox/previews/)
   * [Workers security model](https://developers.cloudflare.com/workers/reference/security-model/)
 

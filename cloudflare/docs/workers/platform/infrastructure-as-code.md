@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/platform/infrastructure-as-code/
 title: Infrastructure as Code (IaC) \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-20T09:50:40.551845+00:00
+fetched_at: 2026-12-17T08:12:46.080875+00:00
 ---
 
 # Infrastructure as Code (IaC) · Cloudflare Workers docs
@@ -18,9 +18,9 @@ fetched_at: 2026-11-20T09:50:40.551845+00:00
 
 # Infrastructure as Code (IaC)
 
-Last updated Nov 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewWorkers BundlingTerraformBindings in Terraform KV Namespace Binding R2 Bucket Binding D1 Database Binding Durable Object Binding Service Binding Queue Binding Vectorize Binding Workers AI Binding Hyperdrive Binding VPC Service Binding Analytics Engine Binding Environment Variables Secret Text Binding Complete ExampleCloudflare API LibrariesCloudflare REST API multipart/form-data upload API Python WorkersConsiderations with Durable ObjectsConsiderations with Worker Versions Resource immutability Module Content Import Behavior Examples
+OverviewWorkers BundlingTerraformBindings in Terraform KV Namespace Binding R2 Bucket Binding D1 Database Binding Durable Object Binding Service Binding Queue Binding Vectorize Binding Workers AI Binding Hyperdrive Binding VPC Service Binding Analytics Engine Binding Environment Variables Secret Text Binding Complete ExampleCloudflare API LibrariesCloudflare REST API multipart/form-data upload API Python WorkersConsiderations with Durable Objects REST API migrations object shapeConsiderations with Worker Versions Resource immutability Module Content Import Behavior Examples
 
 While [Wrangler](https://developers.cloudflare.com/workers/wrangler/configuration) makes it easy to upload and manage Workers, there are times when you need a more programmatic approach. This could involve using Infrastructure as Code (IaC) tools or interacting directly with the [Workers API](https://developers.cloudflare.com/api/resources/workers/). Examples include build and deploy scripts, CI/CD pipelines, custom developer tools, and automated testing.
 
@@ -967,7 +967,7 @@ For [Workers for Platforms](https://developers.cloudflare.com/cloudflare-for-pla
 
 ### Python Workers
 
-[Python Workers](https://developers.cloudflare.com/workers/languages/python/) have their own special `text/x-python` content type and `python_workers` compatibility flag for uploading using the multipart/form-data API.
+[Python Workers](https://developers.cloudflare.com/workers/languages/python/) use the `text/x-python` content type and the `python_workers` compatibility flag when uploading through the `multipart/form-data` API. For compatibility dates on or after `2026-04-21`, direct API uploads fail with `ModuleNotFoundError: No module named 'workers'` unless `workers-py` `1.9` or later bundles `workers-runtime-sdk` or you include `"disable_python_external_sdk"` in `compatibility_flags`. Refer to the [Python external SDK compatibility flag](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#python-external-sdk).
     
     
     curl https://api.cloudflare.com/client/v4/accounts/<account_id>/workers/scripts/my-hello-world-script \
@@ -984,7 +984,8 @@ For [Workers for Platforms](https://developers.cloudflare.com/cloudflare-for-pla
             ],
             "compatibility_date": "$today",
             "compatibility_flags": [
-              "python_workers"
+              "python_workers",
+              "disable_python_external_sdk"
             ]
           };type=application/json' \
       -F 'my-hello-world-script.py=@-;filename=my-hello-world-script.py;type=text/x-python' <<EOF
@@ -1028,6 +1029,45 @@ For [Workers for Platforms](https://developers.cloudflare.com/cloudflare-for-pla
     }
 
 To make this succeed, you first have to comment out the `durable_object` binding block, apply the plan, uncomment it, comment out the `migrations` block, then apply again. This time the plan will succeed. This also applies to the API or SDKs. This is an example where it makes sense to just manage the `cloudflare_worker` and/or `cloudflare_workers_deployment` resources while using Wrangler for build and Version management.
+
+### REST API `migrations` object shape
+
+When uploading a Worker directly with `PUT /accounts/{account_id}/workers/scripts/{script_name}`, the `migrations` field in the upload `metadata` JSON is a single object, not an array like Wrangler's `migrations` configuration.
+
+For a single-step migration, pass the migration directives directly on the object:
+    
+    
+    {
+    	"migrations": {
+    		"new_tag": "v1",
+    		"new_sqlite_classes": ["MyDO"]
+    	}
+    }
+
+To apply multiple migration steps in one upload, pass a `steps` array inside the object:
+    
+    
+    {
+    	"migrations": {
+    		"new_tag": "v2",
+    		"old_tag": "v1",
+    		"steps": [
+    			{
+    				"new_sqlite_classes": ["AnotherDO"]
+    			},
+    			{
+    				"renamed_classes": [
+    					{
+    						"from": "MyDO",
+    						"to": "RenamedDO"
+    					}
+    				]
+    			}
+    		]
+    	}
+    }
+
+On a first-time deploy, omit `old_tag` (or pass `""`). Passing a non-empty `old_tag` when no prior migration tag exists fails with HTTP `400` (error `10021`). On subsequent migrations, set `old_tag` to the currently deployed tag and `new_tag` to the new tag.
 
 ## Considerations with Worker Versions
 
@@ -1089,7 +1129,7 @@ If Terraform instead wants to replace the resource, citing a difference in compu
       }]
     }
 
-[PreviousWorkers for Platforms ↗︎](https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/)[NextGlossary](https://developers.cloudflare.com/workers/glossary/)
+[PreviousWorkers for Platforms ↗︎](https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/)[NextHow the Cache works](https://developers.cloudflare.com/workers/reference/how-the-cache-works/)
 
 Was this helpful?
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/dynamic-workers/usage/egress-control/
 title: Egress control \u00b7 Cloudflare Dynamic Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:24.531011+00:00
+fetched_at: 2026-12-17T08:12:53.343331+00:00
 ---
 
 # Egress control · Cloudflare Dynamic Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-13T08:48:24.531011+00:00
 
 # Egress control
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBlock all outbound accessIntercept outbound requestsInject credentials
 
@@ -92,6 +92,10 @@ From here, you can add any logic to the gateway, such as restricting destination
 A common pattern is attaching credentials to outbound requests so the dynamic Worker never sees the secret. Similar to [custom bindings](https://developers.cloudflare.com/dynamic-workers/usage/bindings/#custom-bindings-with-dynamic-workers), you can use [`ctx.props`](https://developers.cloudflare.com/workers/runtime-apis/context/#props) to pass per-tenant or per-request context to the gateway.
 
 The dynamic Worker calls `fetch()` normally. `HttpGateway` intercepts the request, attaches the token from the loader Worker's environment, and forwards it. The dynamic Worker never has access to `API_TOKEN`.
+
+Keyless auth for cloud and AI APIs
+
+If the upstream API supports OpenID Connect (OIDC) federation — such as AWS, Google Cloud, Anthropic, OpenAI, or another OIDC provider — forward validated requests from `HttpGateway` through a [federated credential binding](https://developers.cloudflare.com/workers/configuration/federated-credentials/) (`this.env.<BINDING>.fetch()`) instead of reading a static secret from `this.env`. Neither the dynamic Worker nor the loader Worker holds credentials.
     
     
     import { WorkerEntrypoint } from "cloudflare:workers";

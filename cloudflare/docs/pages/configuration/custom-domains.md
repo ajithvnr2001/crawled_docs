@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/pages/configuration/custom-domains/
 title: Custom domains \u00b7 Cloudflare Pages docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T09:57:32.197142+00:00
+fetched_at: 2026-12-17T08:12:48.443989+00:00
 ---
 
 # Custom domains · Cloudflare Pages docs
@@ -18,9 +18,9 @@ fetched_at: 2026-11-28T09:57:32.197142+00:00
 
 # Custom domains
 
-Last updated Nov 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewAdd a custom domain Add a custom apex domain Add a custom subdomainDelete a custom domainDisable access to *.pages.dev subdomainZone settingsCachingKnown issues CAA records Change DNS entry away from Pages and then back againRelevant resources
+OverviewAdd a custom domain Add a custom apex domain Add a custom subdomain Add a custom domain using the APIDelete a custom domainDisable access to *.pages.dev subdomainZone settingsCachingKnown issues CAA records Change DNS entry away from Pages and then back againRelevant resources
 
 When deploying your Pages project, you can point custom domains (or subdomains) to your site. For custom domains on Cloudflare Workers, refer to [Workers Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/).
 
@@ -33,12 +33,14 @@ To add a custom domain:
 [ Go to **Workers & Pages** ↗ ](https://dash.cloudflare.com/?to=/:account/workers-and-pages)
   2. Select your Pages project > **Custom domains**.
 
-  3. Select **Set up a domain**.
+  3. Select **Set up a custom domain**.
 
   4. Provide the domain that you would like to serve your Cloudflare Pages site on and select **Continue**.
 
 
 ![Adding a custom domain for your Pages project through the Cloudflare dashboard](https://developers.cloudflare.com/cdn-cgi/image/onerror=redirect,width=1401,height=410,format=webp/_astro/domains.zq4iMU_J.png)
+
+You can attach a custom domain to a Pages project before its first deployment because Cloudflare provisions `<YOUR_SITE>.pages.dev` at project creation. However, the custom domain cannot serve site content until a production deployment exists.
 
 ### Add a custom apex domain
 
@@ -64,11 +66,17 @@ Type | Name | Content
 ---|---|---  
 `CNAME` | `shop.example.com` | `<YOUR_SITE>.pages.dev`  
   
-If your site is already managed as a Cloudflare zone, the CNAME record will be added automatically after you confirm your DNS record.
+If your site is already managed as a Cloudflare zone and you add the domain through the Cloudflare dashboard, Cloudflare adds the `CNAME` record automatically after you confirm your DNS record.
 
 Note
 
 To ensure a custom domain is added successfully, you must go through the Add a custom domain process described above. Manually adding a custom CNAME record pointing to your Cloudflare Pages site - without first associating the domain (or subdomains) in the Cloudflare Pages dashboard - will result in your domain failing to resolve at the CNAME record address, and display a [`522` error](https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-522/).
+
+### Add a custom domain using the API
+
+When you add a custom domain through the Pages REST API (`POST /accounts/{account_id}/pages/projects/{project_name}/domains`), Cloudflare attaches the domain to your Pages project only. Unlike the dashboard workflow, the API does not automatically create a `CNAME` DNS record in your Cloudflare zone.
+
+To route traffic to your Pages project, create the `CNAME` record separately using the [Create DNS Record](https://developers.cloudflare.com/api/resources/dns/subresources/records/methods/create/) API endpoint, pointing your custom domain to `<YOUR_SITE>.pages.dev`.
 
 ## Delete a custom domain
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/
 title: Service bindings - Runtime APIs \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T09:17:10.878461+00:00
+fetched_at: 2026-12-17T08:12:47.200884+00:00
 ---
 
 # Service bindings - Runtime APIs · Cloudflare Workers docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-13T09:17:10.878461+00:00
 
 # Service bindings
 
-Last updated Nov 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAbout Service bindingsConfigurationInterfacesExample — build your first Service binding using RPCLifecycle Request cancellation Choose when work should stopLocal developmentDeploymentSmart PlacementLimits
 
@@ -32,7 +32,7 @@ Service bindings allow one Worker to call into another, without going through a 
 
 Service bindings provide the separation of concerns that microservice or service-oriented architectures provide, without configuration pain, performance overhead or need to learn RPC protocols.
 
-  * **Service bindings are fast.** When you use Service Bindings, there is zero overhead or added latency. By default, both Workers run on the same thread of the same Cloudflare server. And when you enable [Smart Placement](https://developers.cloudflare.com/workers/configuration/placement/), each Worker runs in the optimal location for overall performance.
+  * **Service bindings are fast.** When you use Service Bindings, there is zero overhead or added latency. By default, both Workers run on the same thread of the same Cloudflare server. When you configure [Placement](https://developers.cloudflare.com/workers/configuration/placement/) on a target Worker and call its default `fetch()` handler through a Service Binding, each Worker runs in the optimal location for overall performance.
   * **Service bindings are not just HTTP.** Worker A can expose methods that can be directly called by Worker B. Communicating between services only requires writing JavaScript methods and classes.
   * **Service bindings don't increase costs.** You can split apart functionality into multiple Workers, without incurring additional costs. Learn more about [pricing for Service Bindings](https://developers.cloudflare.com/workers/platform/pricing/#service-bindings).
 
@@ -234,13 +234,17 @@ When making changes to existing Workers, in most cases you should:
 
 ## Smart Placement
 
-[Smart Placement](https://developers.cloudflare.com/workers/configuration/placement/) automatically places your Worker in an optimal location that minimizes latency.
+[Placement](https://developers.cloudflare.com/workers/configuration/placement/) (Smart Placement and Placement Hints) runs your Worker in a location that minimizes latency to back-end infrastructure.
 
-You can use Smart Placement together with Service bindings to split your Worker into two services:
+You can use Placement together with Service bindings to split your application into an edge Worker and a placed back-end Worker:
 
 ![Smart Placement and Service Bindings](https://developers.cloudflare.com/cdn-cgi/image/onerror=redirect,width=1444,height=692,format=webp/_astro/smart-placement-service-bindings.Ce58BYeF.png)
 
-Refer to the [docs on Smart Placement](https://developers.cloudflare.com/workers/configuration/placement/#multiple-workers) for more.
+Placement applies only to [`fetch()`](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/http/) calls targeting the bound Worker's default entrypoint. [RPC methods](https://developers.cloudflare.com/workers/runtime-apis/rpc/) and [named entrypoints](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/rpc/#named-entrypoints) do not trigger Placement — they always run in the same location as the calling Worker.
+
+When a Service binding `fetch()` call is forwarded across a remote placement hop, [`ctx.props`](https://developers.cloudflare.com/workers/runtime-apis/context/#props) is not forwarded and becomes `{}` (an empty object) in the target Worker. Pass caller metadata in request headers or the request body instead.
+
+For an example, refer to [Multiple Workers](https://developers.cloudflare.com/workers/configuration/placement/#multiple-workers).
 
 ## Limits
 

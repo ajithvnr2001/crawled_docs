@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/common-policies/
 title: Common HTTP policies \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:34.778145+00:00
+fetched_at: 2026-12-17T08:12:49.668179+00:00
 ---
 
 # Common HTTP policies · Cloudflare One docs
@@ -22,7 +22,7 @@ fetched_at: 2026-12-09T14:29:34.778145+00:00
 
 # Common policies
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBlock sites Block sites by hostname Block sites by URLBlock content categoriesBlock unauthorized applicationsCheck user identitySkip inspection for groups of applicationsCheck device posture Enforce a minimum OS version Check for a specific fileEnforce session durationIsolate high risk sites in remote browserBypass inspection for self-signed certificatesBlock file typesIsolate or block shadow IT applications 1\. Isolate unreviewed or in review applications 2\. Block unapproved applicationsBlock Google services Block Google Drive downloads Block Google Drive uploads Block Gmail downloads Block Google Translate proxyFilter WebSocket traffic
 
@@ -806,20 +806,24 @@ Create a Zero Trust Gateway rulebash
 
 ## Filter WebSocket traffic
 
-Gateway does not inspect or log [WebSocket ↗︎](https://datatracker.ietf.org/doc/html/rfc6455) traffic. Instead, Gateway will only log the HTTP details used to make the WebSocket connection, as well as [network session information](https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/account/zero_trust_network_sessions/). To filter your WebSocket traffic, create a policy with the `101` HTTP response code.
+Use the [WebSocket Upgrade selector](https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/#websocket-upgrade) to allow or block [WebSocket ↗︎](https://datatracker.ietf.org/doc/html/rfc6455) upgrade requests. The selector matches the client request, regardless of whether the upgrade succeeds. Filtering on HTTP response code `101` only matches successful upgrades.
+
+Blocked WebSocket upgrade requests receive `403 Forbidden` instead of a `302 Found` redirect to the [block page](https://developers.cloudflare.com/cloudflare-one/reusable-components/custom-pages/gateway-block-page/).
+
+The following policy blocks WebSocket upgrade requests:
 
 Selector | Operator | Value | Action  
 ---|---|---|---  
-HTTP Response | is | _101 SWITCHING_PROTOCOLS_ | Allow  
+WebSocket Upgrade | is | _True_ | Block  
       
     
     cf zero-trust gateway rules create \
-      --name "Filter WebSocket" \
-      --description "Filter WebSocket traffic with HTTP response code 101" \
+      --name "Block WebSocket upgrades" \
+      --description "Block WebSocket upgrade requests" \
       --enabled true \
-      --action allow \
+      --action block \
       --filters http \
-      --traffic 'http.response.status_code == 101'
+      --traffic 'ws.upgrade'
 
 Required API token permissions
 
@@ -834,17 +838,21 @@ Create a Zero Trust Gateway rulebash
     	--request POST \
     	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
     	--json '{
-    		"name": "Filter WebSocket",
-    		"description": "Filter WebSocket traffic with HTTP response code 101",
+    		"name": "Block WebSocket upgrades",
+    		"description": "Block WebSocket upgrade requests",
     		"enabled": true,
-    		"action": "allow",
+    		"action": "block",
     		"filters": [
     				"http"
     		],
-    		"traffic": "http.response.status_code == 101",
+    		"traffic": "ws.upgrade",
     		"identity": "",
     		"device_posture": ""
     	}'
+
+Gateway logs the HTTP request used to establish the connection. WebSocket upgrade information is available in the [Gateway HTTP Logpush dataset](https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/account/gateway_http/#iswebsocketupgrade) as `IsWebSocketUpgrade` and through the [GraphQL Analytics API](https://developers.cloudflare.com/cloudflare-one/insights/analytics/gateway/#graphql-queries) as the `isWebsocketUpgrade` dimension on `gatewayL7RequestsAdaptiveGroups`. Both indicate whether the client requested an upgrade, even if it failed. The GraphQL dimension returns `1` for upgrade requests and `0` otherwise.
+
+Gateway also logs [network session information](https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/account/zero_trust_network_sessions/). Gateway does not inspect or log WebSocket message content.
 
 [PreviousOverview](https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/)[NextTLS decryption](https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/tls-decryption/)
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/data-localization/how-to/zero-trust/
 title: Data residency for Cloudflare One \u00b7 Cloudflare Data Localization Suite docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-31T08:10:22.797825+00:00
+fetched_at: 2026-12-17T08:12:48.500854+00:00
 ---
 
 # Data residency for Cloudflare One · Cloudflare Data Localization Suite docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-31T08:10:22.797825+00:00
 
 # Data residency for Cloudflare One
 
-Last updated Oct 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewFedRAMP environmentsProcessing region for Gateway Supported on-ramps Connection termination is separate from inspection location Available regions Gateway limitations Egress trafficConnection locationsAccess Processing region Log region Geo Key ManagerBrowser IsolationCASBLog region Gateway logs DLP payload and AI prompt logging SSH command logs
 
@@ -91,7 +91,14 @@ You can [bring your own certificate](https://developers.cloudflare.com/cloudflar
 
 Processing region for Gateway supports [predefined and custom DLP profiles](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-profiles/) that do not use [EDM, custom wordlists, document entries, or AI prompt topics](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/detection-entries/configure-detection-entries/), or [pattern entries with custom functions](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/detection-entries/custom-validation-workers/). [AI context analysis and OCR](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-profiles/advanced-settings/) are also unsupported.
 
-Feature availability in dedicated FedRAMP environments may differ from these Gateway limitations. Contact your account team for current FedRAMP feature support.
+Feature availability in dedicated FedRAMP environments may differ from these Gateway limitations. The following DLP features are not supported in the FedRAMP High environment:
+
+  * [AI context analysis](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-profiles/advanced-settings/).
+  * Predefined and custom [AI prompt topics](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/detection-entries/configure-detection-entries/), including prompt-topic classification of attachments.
+
+
+
+Contact your account team for current FedRAMP feature support.
 
 ### Egress traffic
 

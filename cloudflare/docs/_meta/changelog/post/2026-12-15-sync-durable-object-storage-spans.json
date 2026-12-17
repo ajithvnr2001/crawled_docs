@@ -1,0 +1,7 @@
+{
+  "url": "https://developers.cloudflare.com/changelog/post/2026-12-15-sync-durable-object-storage-spans/",
+  "file": "changelog/post/2026-12-15-sync-durable-object-storage-spans.md",
+  "title": "Workers tracing \u2014 synchronous Durable Object storage calls no longer emit spans \u00b7 Changelog",
+  "method": "scrapling+scrapegraph",
+  "fetched_at": "2026-12-17T08:12:42.546144+00:00"
+}

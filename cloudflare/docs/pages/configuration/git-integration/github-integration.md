@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/pages/configuration/git-integration/github-integration/
 title: GitHub integration \u00b7 Cloudflare Pages docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T09:57:32.009862+00:00
+fetched_at: 2026-12-17T08:12:48.763663+00:00
 ---
 
 # GitHub integration · Cloudflare Pages docs
@@ -22,11 +22,15 @@ Configuration
 
 # GitHub integration
 
-Last updated Nov 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewFeatures Custom branches Preview URLs Skipping a build via a commit message Check runsManage access Install and authorize the app Repository access Organizational access Remove access Reinstall the Cloudflare GitHub app
 
 You can connect each Cloudflare Pages project to a GitHub repository, and Cloudflare will automatically deploy your code every time you push a change to a branch.
+
+Note
+
+Pages Git integration supports SHA-1 Git repositories only. SHA-256 Git repositories are not supported. For workarounds, refer to [Known issues](https://developers.cloudflare.com/pages/platform/known-issues/#git-configuration).
 
 ## Features
 

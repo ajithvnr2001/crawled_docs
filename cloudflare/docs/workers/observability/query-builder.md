@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/observability/query-builder/
 title: Query Builder \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:39.555398+00:00
+fetched_at: 2026-12-17T08:12:45.038903+00:00
 ---
 
 # Query Builder · Cloudflare Workers docs
@@ -18,9 +18,9 @@ fetched_at: 2026-12-01T18:53:39.555398+00:00
 
 # Query Builder
 
-Last updated Dec 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewEnable Query BuilderWrite a query in the Cloudflare dashboardQuery composition Visualization Filter Search Group By Order By Limit Select time rangeViewing query results Visualizations tab Invocations tab Events tabSave queriesDelete queriesShare queriesExample: Composing a queryLimitsQuery performance
+OverviewEnable Query BuilderWrite a query in the Cloudflare dashboardQuery composition Visualization Filter Search Group By Order By Limit Select time rangeViewing query results Visualizations tab Invocations tab Events tabSave queriesDelete queriesShare queriesExample: Composing a queryQuery telemetry via the REST APILimitsQuery performance
 
 The Query Builder helps you write structured queries to investigate and visualize your telemetry data. The Query Builder searches the Workers Observability dataset, which currently includes all logs stored by [Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/).
 
@@ -219,6 +219,20 @@ Now, we can investigate by selecting the **Invocations** tab. We can see that th
 We can expand a single invocation to view the relevant logs, and continue to debug.
 
 ![Viewing the logs for a single Invocation](https://developers.cloudflare.com/cdn-cgi/image/onerror=redirect,width=2112,height=566,format=webp/_astro/wobs_invocation_logs_122.Bno9WyO1.png)
+
+## Query telemetry via the REST API
+
+You can run Query Builder queries programmatically with `POST /accounts/{account_id}/workers/observability/telemetry/query` and list available dataset fields with `POST /accounts/{account_id}/workers/observability/telemetry/keys`. Refer to the [Workers Observability REST API](https://developers.cloudflare.com/api/resources/workers/subresources/observability/) reference for the full request and response schemas.
+
+Keep these behaviors in mind when calling `POST /accounts/{account_id}/workers/observability/telemetry/query`:
+
+  * **Granularity** : The `granularity` parameter specifies the bucket width in **milliseconds** (not a bucket count), with a minimum of `1000` ms. When omitted, it defaults to `roundToNearest((to - from) / 60, 1000)`.
+  * **Timestamp formats** : Timestamps in `series[].time` use the format `"YYYY-MM-DD HH:MM:SS"` in **UTC** with no timezone suffix, while `events[].timestamp` is in Unix epoch milliseconds.
+  * **Empty buckets** : Time buckets with no matching events return `data: []` (an empty array), not `0`.
+  * **List filter operators** : The `in` and `not_in` filter operators require a **comma-separated string** value (for example, `"ok,exception"`). Passing a JSON array fails with HTTP `400`.
+  * **Ingestion latency** : Expect approximately 15–60 seconds of ingestion latency before newly generated logs appear in query results.
+
+
 
 ## Limits
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/byoip/get-started/
 title: Get started \u00b7 Cloudflare BYOIP docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-14T17:01:18.611084+00:00
+fetched_at: 2026-12-17T08:12:49.362555+00:00
 ---
 
 # Get started · Cloudflare BYOIP docs
@@ -17,7 +17,7 @@ fetched_at: 2026-12-14T17:01:18.611084+00:00
 
 # Get started
 
-Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you begin1\. Add and validate your prefix Add your prefix Validate prefix ownership Validate ASN ownership Check ASPA authorization Queue validation Optional: Delegate the prefix2\. Create service bindings Create the default service binding Optional: Create more-specific service bindings3\. Advertise the BGP prefix4\. Configure address maps for CDN
 
@@ -27,7 +27,7 @@ Review the [BYOIP Service-Specific Terms ↗︎](https://www.cloudflare.com/serv
 
 Magic Transit
 
-If you use [Cloudflare Magic Transit](https://developers.cloudflare.com/magic-transit/), you can also use this guide to onboard your prefix with Cloudflare's ASN or your own ASN. The self-serve flow is not turned on by default for Magic Transit accounts. Contact your account team to turn it on for your account. For the other Magic Transit onboarding steps, refer to [Get started with Magic Transit](https://developers.cloudflare.com/magic-transit/get-started/).
+If you use [Cloudflare Magic Transit](https://developers.cloudflare.com/magic-transit/), you can also use this guide to onboard your prefix with Cloudflare's ASN or your own ASN. The self-serve flow is not turned on by default for Magic Transit accounts. Contact your account team to turn it on for your account. Turning on the flow can take up to 10 business days. For Magic Transit, the self-serve flow does not support IPv6 prefixes, because they need extra provisioning from Cloudflare. For IPv6 Magic Transit prefixes, contact your account team, and refer to [Configure IPv6 (beta)](https://developers.cloudflare.com/magic-transit/how-to/ipv6/). For the other Magic Transit onboarding steps, refer to [Get started with Magic Transit](https://developers.cloudflare.com/magic-transit/get-started/).
 
 ## Before you begin
 
@@ -360,7 +360,7 @@ Confirm that the prefix is advertised before proceeding. Route propagation acros
 
 Caution
 
-Before Cloudflare advertises a production prefix, make sure that its service bindings and service-specific configuration are complete. Advertising an incomplete configuration can disrupt traffic to the prefix.
+Before you advertise a production prefix, make sure that its service bindings and service-specific configuration are complete. Advertising an incomplete configuration can disrupt traffic to the prefix.
 
 ## 4\. Configure address maps for CDN
 

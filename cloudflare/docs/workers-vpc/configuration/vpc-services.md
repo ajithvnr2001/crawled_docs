@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-vpc/configuration/vpc-services/
 title: VPC Services \u00b7 Cloudflare Workers VPC
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:18.371199+00:00
+fetched_at: 2026-12-17T08:12:52.287656+00:00
 ---
 
 # VPC Services · Cloudflare Workers VPC
@@ -18,9 +18,9 @@ fetched_at: 2026-12-09T14:29:18.371199+00:00
 
 # VPC Services
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewVPC Service configuration HTTP services TCP services Supported TLS certificates TLS certificate verification modeCustom CA and client certificates Upload certificates Attach certificates to a VPC Service Rotate or remove certificatesConfiguration examples HTTP service with IP addresses HTTP service with hostname TCP service (for example, PostgreSQL) Service with TLS certificate verification Service with a custom CA and client certificateManage VPC Services with the Cloudflare CLIWorkers binding configurationRequired rolesNext steps
+OverviewVPC Service configuration HTTP services TCP services Supported TLS certificates TLS certificate verification modeCustom CA and client certificates Upload certificates Attach certificates to a VPC Service Rotate or remove certificatesAuthenticate Worker requestsConfiguration examples HTTP service with IP addresses HTTP service with hostname TCP service (for example, PostgreSQL) Service with TLS certificate verification Service with a custom CA and client certificateManage VPC Services with the Cloudflare CLIWorkers binding configurationRequired rolesNext steps
 
 VPC Services are the core building block of Workers VPC. They represent specific resources in your private network that Workers can access through Cloudflare Tunnel.
 
@@ -348,6 +348,17 @@ Removing a certificate reference from a VPC Service, or deleting the VPC Service
 
 If a certificate does not match your origin, the connection fails instead of falling back to weaker verification, and `fetch()` throws an exception that includes the reason, for example `CERTIFICATE_VERIFY_FAILED`. Refer to [Troubleshooting](https://developers.cloudflare.com/workers-vpc/reference/troubleshooting/) for TLS errors.
 
+## Authenticate Worker requests
+
+Workers VPC provides private network connectivity, while transport and application authentication serve different roles:
+
+  * **Client certificates (mTLS)** are configured on the VPC Service. They prove the TLS connection came through that VPC Service, are shared by every Worker bound to it, and require uploading and rotating certificates.
+  * **[OpenID Connect (OIDC) token bindings](https://developers.cloudflare.com/workers/configuration/federated-credentials/oidc-tokens/) (`oidc_tokens`)** are configured on the calling Worker. Each `getToken()` call mints a five-minute Cloudflare-signed JSON Web Token (JWT) carrying your Worker's permanent identity (`sub: "worker:<WORKER_ID>"`) and environment (`execution: "deployed"` versus Previews), with no static API keys to store or rotate.
+
+
+
+You can use both layers together: HTTPS with a custom CA or client certificate for transport security, and an `oidc_tokens` bearer token for per-Worker authorization on your private API. Refer to [Authenticate to a private API with OIDC tokens](https://developers.cloudflare.com/workers-vpc/examples/authenticate-private-api-oidc/) for a complete walkthrough.
+
 ## Configuration examples
 
 These configurations represent the expected contract of the [REST API for creating a VPC Service](https://developers.cloudflare.com/api/resources/connectivity/subresources/directory/subresources/services/), a type of service within the broader connectivity directory.
@@ -512,7 +523,7 @@ cloudflare.config.tsts
       	name: "my-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-09",
+      	compatibilityDate: "2026-12-16",
       	env: {
       		PRIVATE_API: bindings.vpcService({
       			id: "e6a0817c-79c5-40ca-9776-a1c019defe70",
@@ -531,7 +542,7 @@ Wrangler
     	"main": "src/index.ts",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-12-09",
+    	"compatibility_date": "2026-12-16",
     	"vpc_services": [
     		{
     			"binding": "PRIVATE_API",
@@ -547,7 +558,7 @@ Wrangler
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-12-09"
+    compatibility_date = "2026-12-16"
     
     [[vpc_services]]
     binding = "PRIVATE_API"
@@ -571,7 +582,7 @@ cloudflare.config.tsts
       	name: "my-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-09",
+      	compatibilityDate: "2026-12-16",
       	env: {
       		PRIVATE_API: bindings.vpcService({
       			id: "daf43e8c-a81a-4242-9912-4a2ebe4fdd79",

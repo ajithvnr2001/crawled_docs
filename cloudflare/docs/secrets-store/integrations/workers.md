@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/secrets-store/integrations/workers/
 title: Workers integration \u00b7 Cloudflare Secrets Store docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:18.440155+00:00
+fetched_at: 2026-12-17T08:12:53.216634+00:00
 ---
 
 # Workers integration · Cloudflare Secrets Store docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-09T14:29:18.440155+00:00
 
 # Workers integration
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you begin1\. Set up account secrets in Secrets Store2\. Bind an account secret to your Worker Via CLI Via Dashboard3\. Access the secret on the env object Call get() on the binding variable
 
@@ -28,7 +28,7 @@ Consider the steps below to learn how to use values from your account secrets st
 
 Note
 
-This is different from Workers [Variables and Secrets](https://developers.cloudflare.com/workers/configuration/secrets/), where you define and manage your secrets on a per-Worker level.
+This is different from Workers [Variables and Secrets](https://developers.cloudflare.com/workers/configuration/secrets/), where you define and manage your secrets on a per-Worker level. If your Worker calls AWS, Google Cloud, Anthropic, OpenAI, or any other OpenID Connect (OIDC) workload identity provider, consider [Federated credentials (OIDC)](https://developers.cloudflare.com/workers/configuration/federated-credentials/) to authenticate without storing static secrets at all.
 
 ## Before you begin
 
@@ -202,7 +202,7 @@ cloudflare.config.tsts
       	name: "my-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-09",
+      	compatibilityDate: "2026-12-16",
       	env: {
       		MY_SECRET: bindings.secretsStoreSecret({
       			storeId: "<STORE_ID>",
@@ -219,7 +219,7 @@ Wrangler
     	"name": "my-worker",
     	"main": "./src/index.ts",
     	// Set this to today's date
-    	"compatibility_date": "2026-12-09",
+    	"compatibility_date": "2026-12-16",
     	"upload_source_maps": true,
     	"secrets_store_secrets": [
     		{
@@ -234,7 +234,7 @@ Wrangler
     name = "my-worker"
     main = "./src/index.ts"
     # Set this to today's date
-    compatibility_date = "2026-12-09"
+    compatibility_date = "2026-12-16"
     upload_source_maps = true
     
     [[secrets_store_secrets]]

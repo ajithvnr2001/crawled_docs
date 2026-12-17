@@ -1,0 +1,7 @@
+{
+  "url": "https://developers.cloudflare.com/workers-vpc/examples/authenticate-private-api-oidc/",
+  "file": "workers-vpc/examples/authenticate-private-api-oidc.md",
+  "title": "Authenticate to a private API with OIDC tokens \u00b7 Cloudflare Workers VPC",
+  "method": "scrapling+scrapegraph",
+  "fetched_at": "2026-12-17T08:12:43.417129+00:00"
+}

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/learning-paths/data-center-protection/get-started/
 title: Get started \u00b7 Cloudflare Learning Paths
 method: scrapling+scrapegraph
-fetched_at: 2026-12-14T17:01:18.404031+00:00
+fetched_at: 2026-12-17T08:12:48.968402+00:00
 ---
 
 # Get started · Cloudflare Learning Paths
@@ -18,7 +18,7 @@ fetched_at: 2026-12-14T17:01:18.404031+00:00
 
 # Get started
 
-Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewScope your configurationIPsVerify router compatibilityDraft Letter of Agency Example of a Letter of AgencyVerify IRR entries Optional: RPKI check for prefix validationSet maximum segment size MSS clamping recommendationsFollow router vendor guidelinesBGP for Magic Transit prefix advertisement control (optional)
 
@@ -28,13 +28,15 @@ To start, [contact the Cloudflare team ↗︎](https://www.cloudflare.com/networ
 
 Self-serve prefix onboarding
 
-You can onboard your own prefixes with the [self-serve BYOIP flow](https://developers.cloudflare.com/byoip/get-started/), with Cloudflare's ASN or your own ASN. The self-serve flow is not turned on by default for Magic Transit accounts. Contact your account team to turn it on for your account.
+You can onboard your own prefixes with the [self-serve BYOIP flow](https://developers.cloudflare.com/byoip/get-started/), with Cloudflare's ASN or your own ASN. The self-serve flow is not turned on by default for Magic Transit accounts. Contact your account team to turn it on for your account. Turning on the flow can take up to 10 business days. The self-serve flow does not support IPv6 prefixes, because they need extra provisioning from Cloudflare. For IPv6 prefixes, contact your account team, and refer to [Configure IPv6 (beta)](https://developers.cloudflare.com/magic-transit/how-to/ipv6/).
 
-The self-serve flow replaces the Draft Letter of Agency and Verify IRR entries steps on this page. Cloudflare generates the LOA and validates your IRR and RPKI records. Cloudflare unlocks your prefix after specific conditions are met. For the conditions, refer to [Unlock a prefix onboarded with self-serve BYOIP](https://developers.cloudflare.com/magic-transit/get-started/#unlock-a-prefix-onboarded-with-self-serve-byoip). The other steps in this learning path still apply, including the [pre-flight checks](https://developers.cloudflare.com/learning-paths/data-center-protection/run-pre-flight-checks/).
+The self-serve flow replaces the Draft Letter of Agency and Verify IRR entries steps on this page. Cloudflare generates the LOA and validates your IRR and RPKI records. Your prefix unlocks automatically after specific conditions are met. For the conditions, refer to [Unlock a prefix onboarded with self-serve BYOIP](https://developers.cloudflare.com/magic-transit/get-started/#unlock-a-prefix-onboarded-with-self-serve-byoip). The other steps in this learning path still apply, including the [pre-flight checks](https://developers.cloudflare.com/learning-paths/data-center-protection/run-pre-flight-checks/), which you run yourself.
 
 ## IPs
 
-To use Magic Transit, you need to own a publicly routable IP address block with a minimum size of `/24`. If you do not own a `/24` address block, you can use Magic Transit with a Cloudflare-owned IP address. This option is helpful if you do not meet the `/24` prefix length requirements or want to protect a smaller network.
+To use Magic Transit, you need to own a publicly routable IPv4 address block with a minimum size of `/24`. If you do not own a `/24` address block, you can use Magic Transit with a Cloudflare-owned IP address. This option is helpful if you do not meet the `/24` prefix length requirements or want to protect a smaller network.
+
+[IPv6 support for Magic Transit](https://developers.cloudflare.com/magic-transit/how-to/ipv6/) is in beta. IPv6 prefixes must be between `/48` and `/32`. To use IPv6, contact your account team.
 
 To protect your network with a Cloudflare IP address, contact your account manager. After you receive your IP address:
 

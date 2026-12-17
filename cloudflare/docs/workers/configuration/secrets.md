@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/configuration/secrets/
 title: Secrets \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:48.589624+00:00
+fetched_at: 2026-12-17T08:12:47.329757+00:00
 ---
 
 # Secrets · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-01T18:53:48.589624+00:00
 
 # Secrets
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBackgroundAccess your secrets with WorkersLocal Development with SecretsSecrets on deployed Workers Move a value between a variable and a secret Validate secrets before deploy Add TypeScript types for optional secrets Adding secrets to your project Delete secrets from your projectCompare secrets and environment variablesRelated resources
 
@@ -96,6 +96,10 @@ For more details on accessing `env` globally, refer to [Importing `env` as a glo
 Secrets Store (beta)
 
 Secrets described on this page are defined and managed on a per-Worker level. If you want to use account-level secrets, refer to [Secrets Store](https://developers.cloudflare.com/secrets-store/). Account-level secrets are configured on your Worker as a [Secrets Store binding](https://developers.cloudflare.com/secrets-store/integrations/workers/).
+
+Connect to cloud and AI providers without static secrets
+
+If your Worker calls AWS, Google Cloud, Anthropic, OpenAI, or any other OpenID Connect (OIDC) workload identity provider, use [Federated credentials (OIDC)](https://developers.cloudflare.com/workers/configuration/federated-credentials/) (`federated_credentials` or `oidc_tokens`) instead of storing static API keys as secrets. `federated_credentials` authenticates outbound requests outside your Worker's memory without exposing static keys or short-lived tokens to Worker code.
 
 ## Local Development with Secrets
 
@@ -265,6 +269,10 @@ You can upload secrets at the same time as your Worker code using the `--secrets
 
 Secrets not included in the file are preserved from the previous version. This is useful in CI/CD pipelines where you want to deploy code and update secrets in a single operation.
 
+Preserve secrets via the REST API
+
+When you update Worker code directly with the REST API, preserve existing `secret_text` bindings without re-uploading secret values by setting `keep_bindings: ["secret_text"]` in the upload `metadata` or by using `inherit` bindings with `version_id: "latest"`. For details, refer to [Multipart upload metadata](https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/).
+
 ### Delete secrets from your project
 
 #### Via Wrangler
@@ -311,6 +319,7 @@ Do not use plaintext environment variables to store sensitive information. Use [
 
 ## Related resources
 
+  * [Federated credentials (OIDC)](https://developers.cloudflare.com/workers/configuration/federated-credentials/) \- Authenticate Workers to AWS, Google Cloud, Anthropic, OpenAI, and other OIDC workload identity providers without storing static secrets.
   * [Wrangler secret commands](https://developers.cloudflare.com/workers/wrangler/commands/workers/#secret) \- Review the Wrangler commands to create, delete and list secrets.
   * [`secrets` configuration property](https://developers.cloudflare.com/workers/wrangler/configuration/#secrets-configuration-property) \- Declare required secret names in your Wrangler configuration. Used for validation during local development and deploy, and as the source of truth for type generation.
   * [Cloudflare Secrets Store](https://developers.cloudflare.com/secrets-store/) \- Encrypt and store sensitive information as secrets that are securely reusable across your account.

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/previews/resources/
 title: Resources and isolation \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:44.274558+00:00
+fetched_at: 2026-12-17T08:12:51.057400+00:00
 ---
 
 # Resources and isolation · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-01T18:53:44.274558+00:00
 
 # Resources and isolation
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBinding reference Resource bindings Select resources with cfDurable Objects Use ctx.exports (recommended) Use cf configuration Use an env bindingContainers Use ctx.exports with Containers Use an env container binding Container application cleanupD1 migrations 1\. Configure the shared staging database 2\. Create a Wrangler configuration file for migrations 3\. Override the database for one branch (optional) 4\. Add migration files 5\. Apply migrations to the Preview database 6\. Deploy the PreviewLimitations Service bindings Workflows Queue consumers Cron Triggers Routes
 
@@ -47,6 +47,8 @@ Containers | Automatically provisions a new container app and container instance
 `secrets_store_secrets` | Binds to a Secrets Store secret by `store_id` and `secret_name`. | Bind to a different store or secret name.  
 `dispatch_namespaces` | Binds to a Workers for Platforms dispatch namespace by `namespace`. | Bind to a different namespace.  
 `mtls_certificates` | Binds to an mTLS client certificate by `certificate_id`. | Bind to a different certificate.  
+[`federated_credentials`](https://developers.cloudflare.com/workers/configuration/federated-credentials/oidc-identity/#previews) | Exchanges a Preview-scoped OIDC token (`sub`: `worker:<WORKER_ID>:preview:<PREVIEW_ID>`, `execution: "preview"`) for provider credentials. | Configure a non-production role, service account, or federation rule that trusts the Preview subject, and point Previews at it.  
+[`oidc_tokens`](https://developers.cloudflare.com/workers/configuration/federated-credentials/oidc-tokens/) | Issues Preview-scoped OIDC JWTs (`sub`: `worker:<WORKER_ID>:preview:<PREVIEW_ID>`, `execution: "preview"`, `preview_id: "<PREVIEW_ID>"`) for the configured audience. | Point Previews at a staging verifier audience or trust policy scoped to the Preview subject.  
 `vpc_services` | Binds to a VPC service by `service_id`. | Bind to a different service.  
 `ratelimits` | Creates a Rate Limiting binding. The runtime binding name comes from `name`, not `binding`. | Use a different `namespace_id`.  
 `send_email` | Creates a Send Email binding. The runtime binding name comes from `name`, not `binding`. Successful delivery requires valid Email Routing setup. | Not applicable.  
@@ -64,7 +66,7 @@ cloudflare.config.jsjs
     	worker: {
     		name: "my-worker",
     		entrypoint: "./src/index.ts",
-    		compatibilityDate: "2026-12-01",
+    		compatibilityDate: "2026-12-16",
     		env: {
     			DB: bindings.d1({
     				id: isPreview ? "<PREVIEW_DATABASE_ID>" : "<PRODUCTION_DATABASE_ID>",
@@ -82,12 +84,10 @@ cloudflare.config.tsts
     	worker: {
     		name: "my-worker",
     		entrypoint: "./src/index.ts",
-    		compatibilityDate: "2026-12-01",
+    		compatibilityDate: "2026-12-16",
     		env: {
     			DB: bindings.d1({
-    				id: isPreview
-    					? "<PREVIEW_DATABASE_ID>"
-    					: "<PRODUCTION_DATABASE_ID>",
+    				id: isPreview ? "<PREVIEW_DATABASE_ID>" : "<PRODUCTION_DATABASE_ID>",
     			}),
     		},
     	},
@@ -116,7 +116,7 @@ With [`ctx.exports`](https://developers.cloudflare.com/workers/runtime-apis/cont
     
     {
     	// Set this to today's date
-    	"compatibility_date": "2026-12-01",
+    	"compatibility_date": "2026-12-16",
     	"migrations": [
     		{ "tag": "v1", "new_classes": ["Counter"] }
     	],
@@ -125,7 +125,7 @@ With [`ctx.exports`](https://developers.cloudflare.com/workers/runtime-apis/cont
     
     
     # Set this to today's date
-    compatibility_date = "2026-12-01"
+    compatibility_date = "2026-12-16"
     previews = { }
     
     [[migrations]]
@@ -209,7 +209,7 @@ Declare the SQLite-backed Durable Object migration and the container configurati
     
     {
     	// Set this to today's date
-    	"compatibility_date": "2026-12-01",
+    	"compatibility_date": "2026-12-16",
     	"migrations": [
     		{ "tag": "v1", "new_sqlite_classes": ["MyContainer"] }
     	],
@@ -235,7 +235,7 @@ Declare the SQLite-backed Durable Object migration and the container configurati
     
     
     # Set this to today's date
-    compatibility_date = "2026-12-01"
+    compatibility_date = "2026-12-16"
     
     [[migrations]]
     tag = "v1"
@@ -266,7 +266,7 @@ If your code uses an `env` binding, declare the Durable Object binding at the to
     
     {
     	// Set this to today's date
-    	"compatibility_date": "2026-12-01",
+    	"compatibility_date": "2026-12-16",
     	"migrations": [
     		{ "tag": "v1", "new_sqlite_classes": ["MyContainer"] }
     	],
@@ -302,7 +302,7 @@ If your code uses an `env` binding, declare the Durable Object binding at the to
     
     
     # Set this to today's date
-    compatibility_date = "2026-12-01"
+    compatibility_date = "2026-12-16"
     
     [[migrations]]
     tag = "v1"

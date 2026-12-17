@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/pages/configuration/api/
 title: REST API \u00b7 Cloudflare Pages docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:54.593401+00:00
+fetched_at: 2026-12-17T08:12:48.701778+00:00
 ---
 
 # REST API · Cloudflare Pages docs
@@ -18,9 +18,9 @@ fetched_at: 2026-12-01T18:53:54.593401+00:00
 
 # REST API
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewHow to use the API Get an API token Make requestsExamples Trigger a new build every hour Delete old deployments after a week Share project informationRelated resources
+OverviewHow to use the API Get an API token Make requestsDirect Upload via API Manifest format and asset hashes Multipart form encoding Asset upload response shapesExamples Trigger a new build every hour Delete old deployments after a week Share project informationRelated resources
 
 The [Pages API](https://developers.cloudflare.com/api/resources/pages/subresources/projects/methods/list/) allows you to build automations and integrate Pages with your development workflow. At a high level, the API endpoints let you manage deployments and builds and configure projects. Cloudflare supports [Deploy Hooks](https://developers.cloudflare.com/pages/configuration/deploy-hooks/) for headless CMS deployments. Refer to the [API documentation](https://developers.cloudflare.com/api/) for a full breakdown of object types and endpoints.
 
@@ -48,7 +48,7 @@ After creating your token, authenticate requests using your API token in the `Au
 
 #### List projects
 
-To list the Pages projects in your account, send a `GET` request to [List Cloudflare Pages projects](https://developers.cloudflare.com/api/resources/pages/subresources/projects/methods/list/) (`/accounts/{account_id}/pages/projects`). For this endpoint, `page` must be at least `1` and `per_page` accepts integers from `1` to `10`. Requesting a `per_page` value greater than `10` returns an HTTP `400` error (`8000024`).
+To list the Pages projects in your account, send a `GET` request to [List Cloudflare Pages projects](https://developers.cloudflare.com/api/resources/pages/subresources/projects/methods/list/) (`/accounts/{account_id}/pages/projects`). For this endpoint, `page` starts at `1` and `per_page` accepts integers from `1` to `10` (default `10`). Requesting a `page` or `per_page` value outside the supported range returns an HTTP `400` error (`8000024`).
 
 For example, to fetch the second page of up to 10 projects:
 
@@ -69,7 +69,7 @@ List Cloudflare Pages projectsbash
 
 #### List deployments
 
-To list deployments in a project, send a `GET` request to `/accounts/{account_id}/pages/projects/{project_name}/deployments`:
+To list deployments in a project, send a `GET` request to `/accounts/{account_id}/pages/projects/{project_name}/deployments`. For this endpoint, `page` starts at `1` and `per_page` accepts integers from `1` to `25` (default `25`). Requesting a `page` or `per_page` value outside the supported range returns an HTTP `400` error (`8000024`).
 
 Required API token permissions
 
@@ -87,6 +87,51 @@ List Pages deploymentsbash
     	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
 
 Replace `$ACCOUNT_ID`, `$PROJECT_NAME`, and `$CLOUDFLARE_API_TOKEN` with your values.
+
+Pagination limits
+
+Maximum and default `per_page` values vary by endpoint (`page` starts at `1`, and out-of-range values return HTTP `400` with code `8000024`):
+
+Endpoint | `per_page` range | Default `per_page`  
+---|---|---  
+`GET /accounts/{account_id}/pages/projects` | `1` to `10` | `10`  
+`GET /accounts/{account_id}/pages/projects/{project_name}/deployments` | `1` to `25` | `25`  
+`GET /accounts/{account_id}/pages/projects/{project_name}/domains` | `1` to `25` | `20`  
+  
+## Direct Upload via API
+
+When you automate [Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/) deployments through the Pages REST API instead of Wrangler, your requests must follow specific manifest, hashing, multipart encoding, and response requirements.
+
+### Manifest format and asset hashes
+
+The `manifest` JSON object maps each URL path to the content hash of its uploaded asset:
+
+  * **Leading slashes in keys:** Every key in `manifest` must start with `/` (for example, `"/index.html"` or `"/style.css"`). `POST /accounts/{account_id}/pages/projects/{project_name}/deployments` accepts slash-less keys (such as `"index.html"`) with HTTP `200`, but every route on the deployed site returns HTTP `404`.
+  * **Hash format:** Every hash value in `manifest` must be 32 lowercase hexadecimal characters (`^[0-9a-f]{32}$`). Invalid hash formats fail deployment with HTTP `400` (`8000144`). If `manifest` references a 32-character hexadecimal hash that you did not upload to `POST /pages/assets/upload`, requests to that path return HTTP `500` with an empty body.
+  * **Recommended hash formula:** To deduplicate assets with Wrangler (`POST /pages/assets/check-missing`) and avoid collisions between identical files that have different extensions, compute `blake3(base64(bytes) + extension).slice(0, 32)`. Pass `extension` without a leading dot (for example, `"html"`, or `""` when the filename has no extension).
+
+
+
+### Multipart form encoding
+
+When sending a `multipart/form-data` request to `POST /accounts/{account_id}/pages/projects/{project_name}/deployments`, send `manifest` as a plain text string field. Do not attach `manifest` as a file part or JSON `Blob` with a filename, because sending `manifest` as a file part fails with HTTP `400` (`8000096`).
+
+Send `_headers`, `_redirects`, and `_routes.json` as multipart file parts with a filename. Sending these files as plain text string fields causes Pages to silently ignore them.
+
+### Asset upload response shapes
+
+`POST /pages/assets/upload` returns a `result` object with upload counts and any unsuccessful keys:
+    
+    
+    {
+    	"success": true,
+    	"result": {
+    		"successful_key_count": 2,
+    		"unsuccessful_keys": []
+    	}
+    }
+
+By contrast, `POST /pages/assets/upsert-hashes` returns `{ "success": true }` without a `result` field.
 
 ## Examples
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/wrangler/configuration/
 title: Configuration - Wrangler \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-11T17:50:14.340496+00:00
+fetched_at: 2026-12-17T08:12:45.713870+00:00
 ---
 
 # Configuration - Wrangler · Cloudflare Workers docs
@@ -18,9 +18,9 @@ fetched_at: 2026-12-11T17:50:14.340496+00:00
 
 # Configuration
 
-Last updated Dec 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewSample Wrangler configurationEnvironmentsAutomatic provisioningTop-level only keysInheritable keysNon-inheritable keysTypes of routes Custom Domains Routes workers.devTriggersObservability IssuesCustom buildsLimitsBindings Browser Run D1 databases Dispatch namespace bindings (Workers for Platforms) Durable Objects Email bindings Environment variables Flagship Hyperdrive Images KV namespaces AI Search namespaces AI Search instances Queues R2 buckets Vectorize indexes Service bindings Static assets Analytics Engine Datasets Analytics SQL mTLS Certificates Workers AI WorkflowsAssetsContainers default scheduling policy durable_object scheduling policy Custom instance types SSH Authorized keysBundling Importing modules within a Worker Find additional modules Unbundled Workers Python WorkersLocal development settingsSecrets secrets configuration property Local developmentModule Aliasing Bundling issues Example: Aliasing dependencies from NPM Example: Aliasing Node.js APIsSource mapsWorkers SitesProxy supportSource of truthGenerated Wrangler configuration Custom build tool example
+OverviewSample Wrangler configurationEnvironmentsAutomatic provisioningTop-level only keysInheritable keysNon-inheritable keysTypes of routes Custom Domains Routes workers.devTriggersObservability IssuesCustom buildsLimitsBindings Browser Run D1 databases Dispatch namespace bindings (Workers for Platforms) Durable Objects Email bindings Environment variables Flagship Hyperdrive Images KV namespaces AI Search namespaces AI Search instances Queues R2 buckets Vectorize indexes Service bindings Static assets Analytics Engine Datasets Analytics SQL mTLS Certificates Federated credentials OIDC tokens Workers AI WorkflowsAssetsContainers default scheduling policy durable_object scheduling policy Custom instance types SSH Authorized keysBundling Importing modules within a Worker Find additional modules Unbundled Workers Python WorkersLocal development settingsSecrets secrets configuration property Local developmentModule Aliasing Bundling issues Example: Aliasing dependencies from NPM Example: Aliasing Node.js APIsSource mapsWorkers SitesProxy supportSource of truthGenerated Wrangler configuration Custom build tool example
 
 Wrangler optionally uses a configuration file to customize the development and deployment setup for a Worker.
 
@@ -48,7 +48,7 @@ It is best practice to treat Wrangler's configuration file as the source of trut
     	"main": "src/index.js",
     	"upload_source_maps": true,
     	// Set this to today's date
-    	"compatibility_date": "2026-12-11",
+    	"compatibility_date": "2026-12-16",
     	"workers_dev": false,
     	"route": {
     		"pattern": "example.org/*",
@@ -83,7 +83,7 @@ It is best practice to treat Wrangler's configuration file as the source of trut
     main = "src/index.js"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-12-11"
+    compatibility_date = "2026-12-16"
     workers_dev = false
     
     [route]
@@ -149,20 +149,15 @@ If you deploy a worker with resources and no resource IDs from the dashboard (fo
 Top-level keys apply to the Worker as a whole (and therefore all environments). They cannot be defined within named environments.
 
   * `keep_vars` `boolean` optional
-
     * Whether Wrangler should keep variables configured in the dashboard on deploy. Refer to source of truth.
   * `addresses` `string[]` optional
-
     * A list of inbound email addresses that [Email Routing](https://developers.cloudflare.com/email-service/configuration/email-routing-addresses/#configure-rules-with-wrangler) routes to this Worker. Each entry is either a literal recipient address (for example, `support@example.com`) or a `*@domain` catch-all (for example, `*@example.com`). Catch-all entries support apex domains only. When you deploy the Worker or its triggers, Wrangler reconciles the Worker's managed Email Routing rules with this list.
   * `send_metrics` `boolean` optional
-
     * Whether Wrangler should send usage data to Cloudflare for this project. Defaults to `true`. You can learn more about this in our [data policy ↗︎](https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler/telemetry.md).
   * `dependencies_instrumentation` `object` optional
-
     * Configures npm package dependency instrumentation when deploying or uploading a Worker version. Defaults to enabled.
     * `enabled` `boolean` — Whether Wrangler should collect and send npm package dependency metadata (package names and versions). Defaults to `true`.
   * `site` `object` optional deprecated
-
     * Refer to the Workers Sites section below for more information. Use [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/) instead.
     * This is not supported by the [Cloudflare Vite plugin](https://developers.cloudflare.com/workers/vite-plugin/).
 
@@ -253,55 +248,43 @@ The `main` key is optional for assets-only Workers.
 Non-inheritable keys are configurable at the top-level, but cannot be inherited by environments and must be specified for each environment.
 
   * `define` `Record<string, string>` optional
-
     * A map of values to substitute when deploying your Worker.
     * If you're using the [Cloudflare Vite plugin](https://developers.cloudflare.com/workers/vite-plugin/), `define` is replaced by Vite's [`define` ↗︎](https://vite.dev/config/shared-options.html#define).
   * `vars` `object` optional
-
     * A map of environment variables to set when deploying your Worker. Refer to [Environment variables](https://developers.cloudflare.com/workers/configuration/environment-variables/).
   * `durable_objects` `object` optional
-
     * A list of Durable Objects that your Worker should be bound to. Refer to Durable Objects.
   * `kv_namespaces` `object` optional
-
     * A list of KV namespaces that your Worker should be bound to. Refer to KV namespaces.
   * `r2_buckets` `object` optional
-
     * A list of R2 buckets that your Worker should be bound to. Refer to R2 buckets.
   * `analytics` `object` optional
-
     * An Analytics SQL binding. Refer to Analytics SQL.
   * `ai_search_namespaces` `object` optional
-
     * A list of AI Search namespaces that your Worker should be bound to. Refer to AI Search namespaces.
   * `ai_search` `object` optional
-
     * A list of AI Search instance bindings bound directly to pre-existing instances in the default namespace. Refer to AI Search instances.
   * `vectorize` `object` optional
-
     * A list of Vectorize indexes that your Worker should be bound to. Refer to Vectorize indexes.
   * `services` `object` optional
-
     * A list of service bindings that your Worker should be bound to. Refer to service bindings.
   * `queues` `object` optional
-
     * A list of Queue producers and consumers that your Worker should be bound to. Refer to Queues.
   * `workflows` `object` optional
-
     * A list of Workflows that your Worker should be bound to. Refer to Workflows.
   * `tail_consumers` `object` optional
-
     * A list of the Tail Workers your Worker sends data to. Refer to [Tail Workers](https://developers.cloudflare.com/workers/observability/logs/tail-workers/).
   * `secrets` `object` optional
-
     * Declares the secret names your Worker requires. Used for validation during local development and deploy, and as the source of truth for type generation. Refer to Secrets.
     * `required` `string[]` optional — A list of secret names that must be set to deploy your Worker.
   * `secrets_store_secrets` `object` optional
-
     * A list of Secrets Store bindings that your worker should be bound to. Refer to [Secrets Store](https://developers.cloudflare.com/secrets-store/).
   * `flagship` `object` optional
-
     * A list of Flagship apps that your Worker should be bound to. Refer to Flagship.
+  * `federated_credentials` `object` optional
+    * A list of federated credential bindings that authenticate outbound requests to supported cloud and AI providers without exposing tokens to Worker code. Refer to Federated credentials.
+  * `oidc_tokens` `object` optional
+    * A list of OIDC token bindings that issue short-lived OpenID Connect JWTs for your Worker identity. Refer to OIDC tokens.
 
 
 
@@ -449,14 +432,25 @@ Example:
 
 ## Observability
 
-The [Observability](https://developers.cloudflare.com/workers/observability/logs/workers-logs) setting allows you to automatically ingest, store, filter, and analyze logging data emitted from Cloudflare Workers directly from your Cloudflare Worker's dashboard.
+The [Observability](https://developers.cloudflare.com/workers/observability/logs/workers-logs/) setting allows you to automatically ingest, store, filter, and analyze logging and tracing data emitted from Cloudflare Workers directly from your Cloudflare Worker's dashboard.
 
   * `enabled` `boolean` optional
-    * Shorthand for `logs.enabled`. When set to `true` on a Worker, logs for the Worker are persisted. Defaults to `true` for all new Workers.
-  * `logs.enabled` `boolean` optional
-    * Whether logs for the Worker are persisted.
+    * Shorthand for `logs.enabled`. Enables logs only — does not enable traces (`traces.enabled` defaults to `false`). Defaults to `true` for all new Workers.
   * `head_sampling_rate` `number` optional
-    * A number between 0 and 1, where 0 indicates zero out of one hundred requests are logged, and 1 indicates every request is logged. If `head_sampling_rate` is unspecified, it is configured to a default value of 1 (100%). Read more about [head-based sampling](https://developers.cloudflare.com/workers/observability/logs/workers-logs/#head-based-sampling).
+    * Shorthand for `logs.head_sampling_rate`. A number between `0` and `1`, where `0` indicates zero out of one hundred requests are logged and `1` indicates every request is logged. Defaults to `1`. Refer to [Head-based sampling](https://developers.cloudflare.com/workers/observability/logs/workers-logs/#head-based-sampling).
+  * `redact_query_string` `boolean` optional
+    * Whether to redact query string values from logged request URLs.
+  * `logs` `object` optional
+    * `enabled` `boolean` optional Whether [Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/) is enabled for the Worker.
+    * `head_sampling_rate` `number` optional A number between `0` and `1` controlling the fraction of invocations logged. Defaults to `1`.
+    * `invocation_logs` `boolean` optional Whether [invocation logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/#invocation-logs) are emitted for each Worker invocation. Defaults to `true`.
+    * `persist` `boolean` optional Whether logs are stored in Cloudflare. Defaults to `true`. Set to `false` to export logs only to external `destinations`.
+    * `destinations` `string[]` optional Array of [OpenTelemetry export](https://developers.cloudflare.com/workers/observability/opentelemetry-export/) destination names to receive Worker logs.
+  * `traces` `object` optional
+    * `enabled` `boolean` optional Whether [Workers Traces](https://developers.cloudflare.com/workers/observability/traces/) is enabled for the Worker. Defaults to `false`.
+    * `head_sampling_rate` `number` optional A number between `0` and `1` controlling the fraction of invocations traced. Defaults to `1` when `traces.enabled` is `true`.
+    * `persist` `boolean` optional Whether traces are stored in Cloudflare. Defaults to `true`. Set to `false` to export traces only to external `destinations`.
+    * `destinations` `string[]` optional Array of [OpenTelemetry export](https://developers.cloudflare.com/workers/observability/opentelemetry-export/) destination names to receive Worker traces.
 
 
 
@@ -465,15 +459,39 @@ Example:
     
     {
     	"observability": {
-    		"enabled": true,
-    		"head_sampling_rate": 0.1, // 10% of requests are logged
+    		"redact_query_string": true,
+    		"logs": {
+    			"enabled": true,
+    			"head_sampling_rate": 0.1, // 10% of requests are logged
+    			"invocation_logs": true,
+    			"persist": true,
+    			"destinations": ["logs-destination-name"],
+    		},
+    		"traces": {
+    			"enabled": true,
+    			"head_sampling_rate": 0.05, // 5% of requests are traced
+    			"persist": true,
+    			"destinations": ["tracing-destination-name"],
+    		},
     	},
     }
     
     
     [observability]
-    enabled = true
-    head_sampling_rate = 0.1
+    redact_query_string = true
+    
+      [observability.logs]
+      enabled = true
+      head_sampling_rate = 0.1
+      invocation_logs = true
+      persist = true
+      destinations = [ "logs-destination-name" ]
+    
+      [observability.traces]
+      enabled = true
+      head_sampling_rate = 0.05
+      persist = true
+      destinations = [ "tracing-destination-name" ]
 
 ### Issues
 
@@ -593,23 +611,17 @@ Example:
 To bind D1 databases to your Worker, assign an array of the below object to the `[[d1_databases]]` key.
 
   * `binding` `string` required
-
     * The binding name used to refer to the D1 database. The value (string) you set will be used to reference this database in your Worker. The binding must be [a valid JavaScript variable name ↗︎](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types#variables). For example, `binding = "MY_DB"` or `binding = "productionDB"` would both be valid names for the binding.
   * `database_name` `string` required
-
     * The name of the database. This is a human-readable name that allows you to distinguish between different databases, and is set when you first create the database.
   * `database_id` `string` required
-
     * The ID of the database. The database ID is available when you first use `wrangler d1 create` or when you call `wrangler d1 list`, and uniquely identifies your database.
   * `preview_database_id` `string` optional
-
     * The preview ID of this D1 database. If provided, `wrangler dev` uses this ID. Otherwise, it uses `database_id`. This option is recommended when using `wrangler dev --remote` to avoid using your production database.
   * `migrations_dir` `string` optional
-
     * The migration directory containing the migration files. By default, `wrangler d1 migrations create` creates a folder named `migrations`. You can use `migrations_dir` to specify a different folder containing the migration files (for example, if you have a mono-repo setup, and want to use a single D1 instance across your apps/packages).
     * For more information, refer to [D1 Wrangler `migrations` commands](https://developers.cloudflare.com/workers/wrangler/commands/d1/#d1-migrations-create) and [D1 migrations](https://developers.cloudflare.com/d1/reference/migrations/).
   * `migrations_pattern` `string` optional
-
     * A glob pattern (relative to your Wrangler config file) used to discover migration files. Defaults to `migrations/*.sql`.
     * Use this to opt in to nested layouts produced by ORMs like Drizzle (for example, `migrations/*/migration.sql`).
     * When `migrations_pattern` is set, `migrations_dir` must also be set, and `migrations_pattern` must start with whatever `migrations_dir` is set to. Each migration is recorded in the migrations table as a path relative to `migrations_dir`.
@@ -954,13 +966,10 @@ Example:
 [Flagship](https://developers.cloudflare.com/flagship/) is Cloudflare's feature flag service. Bind a Flagship app to evaluate flags from your Worker.
 
   * `binding` `string` required
-
     * The binding name used to refer to the Flagship app. The binding must be [a valid JavaScript variable name ↗︎](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types#variables).
   * `app_id` `string` optional
-
     * The ID of the Flagship app.
   * `remote` `boolean` optional
-
     * During local development, Flagship bindings use a [local flag store](https://developers.cloudflare.com/flagship/configuration/#local-development) by default. Set `remote` to `true` to evaluate against the remote app instead.
 
 
@@ -1444,6 +1453,122 @@ Example of a Wrangler configuration file that includes an mTLS certificate bindi
 
 mTLS certificate bindings can then be used at runtime to communicate with secured origins via their [`fetch` method](https://developers.cloudflare.com/workers/runtime-apis/bindings/mtls).
 
+### Federated credentials
+
+[Federated credential bindings](https://developers.cloudflare.com/workers/configuration/federated-credentials/) authenticate outbound requests to AWS, Google Cloud, Anthropic, and OpenAI using short-lived OpenID Connect (OIDC) federation without exposing tokens or provider credentials to Worker code.
+
+Assign an array of provider objects to the `federated_credentials` key. Each entry requires `binding` and `provider`, plus provider-specific fields.
+
+  * `binding` `string` required
+    * The binding name exposed on `env`.
+  * `provider` `string` required
+    * Target provider: `"aws"`, `"gcp"`, `"anthropic"`, or `"openai"`.
+  * `audience` `string` optional
+    * Overrides the JWT `aud` claim (`1` to `2,048` printable ASCII characters, no whitespace).
+
+
+
+Provider-specific fields:
+
+  * **AWS (`provider = "aws"`):**
+    * `role_arn` `string` required — IAM role ARN (`arn:aws:iam::<12-digit-account-id>:role/<role-name>`).
+    * `region` `string` required — AWS region for the STS exchange (for example, `"eu-west-1"`).
+  * **Google Cloud (`provider = "gcp"`):**
+    * `workload_identity_provider` `string` required — Resource name using the numeric project number (`projects/<PROJECT_NUMBER>/locations/global/workloadIdentityPools/<POOL_ID>/providers/<PROVIDER_ID>`). Pool and provider IDs must be 4 to 32 characters of `[a-z0-9-]` and cannot start with `gcp-`.
+    * `service_account` `string` optional — Service account email for impersonation, domain-wide delegation, or Cloud Run. Required with `subject` or `target_url`.
+    * `scopes` `string[]` optional — 1 to 20 OAuth scopes under `https://www.googleapis.com/auth/`. For access tokens, defaults to `["https://www.googleapis.com/auth/cloud-platform"]`. Required with `subject`. Omit with `target_url`.
+    * `subject` `string` optional — Workspace user email for keyless domain-wide delegation (requires `service_account` and `scopes`). Omit with `target_url`.
+    * `target_url` `string` optional — HTTPS origin of a [private Cloud Run service](https://developers.cloudflare.com/workers/configuration/federated-credentials/google-cloud/#call-a-private-cloud-run-service) (`targetUrl` in `cloudflare.config.ts`). Use the `run.app` service URL, not a tag URL or custom domain. Omit the port, path, trailing slash, query, and fragment. Requires `service_account` and cannot be combined with `scopes` or `subject`. The binding sends an ID token instead of an access token.
+  * **Anthropic (`provider = "anthropic"`):**
+    * `organization_id` `string` required — Lowercase Anthropic organization UUID.
+    * `federation_rule_id` `string` required — Federation rule ID (`fdrl_...`).
+    * `workspace_id` `string` optional — Workspace ID (`wrkspc_...`). Required when the rule applies to multiple workspaces or all workspaces.
+    * `service_account_id` `string` optional — Service account ID (`svac_...`). Optional check that the rule targets that exact service account.
+  * **OpenAI (`provider = "openai"`):**
+    * `identity_provider_id` `string` required — [OpenAI Workload Identity Provider ID](https://developers.cloudflare.com/workers/configuration/federated-credentials/openai/#1-configure-workload-identity-federation-in-openai). Copy the exact value from OpenAI.
+    * `service_account_id` `string` required — OpenAI service account ID from the provider mapping. Copy the exact value without changing its prefix.
+
+
+
+Example:
+    
+    
+    {
+      "$schema": "./node_modules/wrangler/config-schema.json",
+      "federated_credentials": [
+        {
+          "binding": "ORDERS_AWS",
+          "provider": "aws",
+          "role_arn": "arn:aws:iam::123456789012:role/orders-worker",
+          "region": "eu-west-1"
+        },
+        {
+          "binding": "ANALYTICS_GCP",
+          "provider": "gcp",
+          "workload_identity_provider": "projects/123456789012/locations/global/workloadIdentityPools/workers/providers/cloudflare",
+          "service_account": "analytics@my-project.iam.gserviceaccount.com"
+        }
+      ]
+    }
+    
+    
+    [[federated_credentials]]
+    binding = "ORDERS_AWS"
+    provider = "aws"
+    role_arn = "arn:aws:iam::123456789012:role/orders-worker"
+    region = "eu-west-1"
+    
+    [[federated_credentials]]
+    binding = "ANALYTICS_GCP"
+    provider = "gcp"
+    workload_identity_provider = "projects/123456789012/locations/global/workloadIdentityPools/workers/providers/cloudflare"
+    service_account = "analytics@my-project.iam.gserviceaccount.com"
+
+To configure federated credential bindings for [Previews](https://developers.cloudflare.com/workers/previews/), declare them under `previews.federated_credentials`.
+
+### OIDC tokens
+
+[OIDC token bindings](https://developers.cloudflare.com/workers/configuration/federated-credentials/oidc-tokens/) issue short-lived OpenID Connect JWTs (each with a unique `jti`) for your Worker identity through `env.<BINDING>.getToken()`. Each binding is scoped to one fixed audience.
+
+  * `binding` `string` required
+    * The binding name exposed on `env`.
+  * `audience` `string` required
+    * The `aud` claim of every issued JWT (`1` to `2,048` printable ASCII characters, no whitespace).
+  * `alg` `string` optional
+    * Signing algorithm: `"ES256"` (default) or `"RS256"`.
+
+
+
+Example:
+    
+    
+    {
+      "$schema": "./node_modules/wrangler/config-schema.json",
+      "oidc_tokens": [
+        {
+          "binding": "API_TOKEN",
+          "audience": "https://api.example.com"
+        },
+        {
+          "binding": "AZURE_OIDC",
+          "audience": "api://AzureADTokenExchange",
+          "alg": "RS256"
+        }
+      ]
+    }
+    
+    
+    [[oidc_tokens]]
+    binding = "API_TOKEN"
+    audience = "https://api.example.com"
+    
+    [[oidc_tokens]]
+    binding = "AZURE_OIDC"
+    audience = "api://AzureADTokenExchange"
+    alg = "RS256"
+
+To configure OIDC token bindings for [Previews](https://developers.cloudflare.com/workers/previews/), declare them under `previews.oidc_tokens`.
+
 ### Workers AI
 
 [Workers AI](https://developers.cloudflare.com/workers-ai/) allows you to run machine learning models, on the Cloudflare network, from your own code – whether that be from Workers, Pages, or anywhere via REST API.
@@ -1666,83 +1791,60 @@ The `default` policy stores the image and instance configuration on the Containe
 The following options are available:
 
   * `scheduling_policy` `string` optional
-
     * Set to `"default"`, or omit this field.
   * `image` `string` required
-
     * The image to use for the container. This can either be a local path to a `Dockerfile`, in which case `wrangler deploy` will build and push the image, or it can be an image reference. Supported registries are the Cloudflare Registry, Docker Hub, Amazon ECR, and Google Artifact Registry. For more information, refer to [Image Management](https://developers.cloudflare.com/containers/guides/image-management/).
   * `class_name` `string` conditional
-
     * The corresponding Durable Object class name. This will make this Durable Object a container-enabled Durable Object and allow each instance to control a container. Refer to the [Durable Object Container API](https://developers.cloudflare.com/containers/api/durable-object-container/) for details.
     * Omit this field when the Container is linked by `name` from `exports.<Class>.container`.
   * `name` `string` conditional
-
     * The name of your container. Used as an identifier. This will default to a combination of your Worker name, the class name, and your environment.
     * Required when `class_name` is omitted so that `exports.<Class>.container` can reference the Container.
   * `instance_type` `string | object` optional
-
     * The instance type determines the amount of memory, CPU, and disk given to the container instance. Supported values are `"lite"`, `"basic"`, `"standard-1"`, `"standard-2"`, `"standard-3"`, and `"standard-4"`. The default is `"lite"`. For more information, refer to [Limits and Instance Types](https://developers.cloudflare.com/containers/platform/limits/#instance-types).
     * To specify a custom instance type, refer to Custom instance types.
   * `max_instances` `number` optional
-
     * The maximum number of concurrent container instances. Stopped containers do not count towards this - you may have more container instances than this number overall, but only this many actively running containers at once. If a request to start a container will exceed this limit, that request will error.
     * Defaults to 20.
     * This value is only enforced when running in production on Cloudflare's network. This limit does not apply during local development, so you may run more instances than specified.
   * `image_build_context` `string` optional
-
     * The build context of the application, by default it is the directory of `image`.
   * `image_vars` `Record<string, string>` optional
-
     * Build-time variables, equivalent to using `--build-arg` with `docker build`. If you want to provide environment variables to your container at _runtime_ , you should [pass them to `ctx.container.start()`](https://developers.cloudflare.com/containers/examples/env-vars-and-secrets/).
   * `rollout_active_grace_period` `number` optional
-
     * During a [rollout](https://developers.cloudflare.com/containers/configuration/rollouts/), minimum seconds a container instance must already have been connected to its Durable Object before it may be replaced. Defaults to `0`. Still applies with `--containers-rollout=immediate`.
   * `rollout_step_percentage` `number | number[]` optional
-
     * Percentage of container instances to update at each [rollout](https://developers.cloudflare.com/containers/configuration/rollouts/) step. A single number uses that step size (`5`, `10`, `20`, `25`, `50`, or `100`). An array must contain ascending integer values from `10` through `100`, end in `100`, contain at most 10 entries, and contain no more entries than `max_instances`; its values are cumulative. Defaults to `100` if `max_instances` is omitted or less than `2`; otherwise defaults to `[10, 100]`. Override for one deploy with `--containers-rollout=immediate` (single 100% step; does not override grace period).
   * `observability` `object` optional
-
     * Overrides the root Worker observability configuration for this Container application.
   * `unsafe.configuration.experimental_flags` `string[]` optional
-
     * Experimental application flags.
   * `ssh` `object` optional
-
     * Configuration for SSH through Wrangler. Refer to SSH.
   * `wrangler_ssh` `object` optional; deprecated, use `ssh`
-
     * Deprecated alias for `ssh`. Still supported for backward compatibility.
   * `authorized_keys` `object[]` optional
-
     * Public keys that should be added to the Container's `authorized_keys` file.
   * `constraints` `object` optional
-
     * Placement constraints for the container. Refer to [Containers placement](https://developers.cloudflare.com/containers/concepts/placement/) for details.
   * `constraints.regions` `string[]` optional
-
     * Limit container placement to specific geographic regions. Valid values: `"ENAM"`, `"WNAM"`, `"EEUR"`, `"WEUR"`, `"APAC"`, `"SAM"`, `"ME"`, `"OC"`, `"AFR"`.
   * `constraints.jurisdiction` `string` optional
-
     * Restrict containers to compliance boundaries. Valid values: `"eu"`, `"fedramp"`.
   * `observability` `object` optional
-
     * Configures observability for this container application when deploying with `wrangler deploy`.
     * If omitted, Wrangler uses the top-level `observability` setting as a fallback for that container.
     * If set, it overrides the top-level `observability` setting for that container.
   * `observability.enabled` `boolean` optional
-
     * Shorthand for `observability.logs.enabled`.
   * `observability.logs.enabled` `boolean` optional
-
     * Whether logs for this container are persisted to Cloudflare's observability platform.
   * `observability.target_instance_percentage` `number` optional
-
     * Apply application-level observability changes to this percentage of running instances.
     * Must be an integer from `1` to `99`.
     * Cannot be used with `observability.target_instance_count`.
     * Requires observability to be enabled for the container.
   * `observability.target_instance_count` `number` optional
-
     * Apply application-level observability changes to this many running instances.
     * Must be a positive integer.
     * Cannot be used with `observability.target_instance_percentage`.
@@ -2135,28 +2237,20 @@ You can configure various aspects of local development, such as the local protoc
 
 
   * `inspector_port` `number` optional
-
     * Port for the local dev server's inspector (DevTools) to listen on. Defaults to `9229`. If you do not set this and the default port is in use, Wrangler picks another available port. Set this when you run several dev servers at once and need each inspector on a predictable port. The [`--inspector-port`](https://developers.cloudflare.com/workers/wrangler/commands/workers/#dev) flag overrides this value.
   * `inspector_ip` `string` optional
-
     * IP address for the local dev server's inspector to listen on. Defaults to `127.0.0.1`.
   * `local_protocol` `string` optional
-
     * Protocol that local dev server listens to requests on. Defaults to `http`.
   * `upstream_protocol` `string` optional
-
     * Protocol that the local dev server forwards requests on. Defaults to `https`.
   * `host` `string` optional
-
     * Host to forward requests to, defaults to the host of the first `route` of the Worker.
   * `enable_containers` `boolean` optional
-
     * Determines whether to enable containers during a local dev session, if they have been configured. Defaults to `true`. If set to `false`, you can develop the rest of your application without requiring Docker or other container tool, as long as you do not invoke any code that interacts with containers.
   * `container_engine` `string` optional
-
     * Used for local development of [Containers](https://developers.cloudflare.com/containers/guides/local-dev). Wrangler will attempt to automatically find the correct socket to use to communicate with your container engine. If that does not work (usually surfacing as an `internal error` when attempting to connect to your Container), you can try setting the socket path using this option. You can also set this via the environment variable `DOCKER_HOST`.
   * `generate_types` `boolean` optional
-
     * Generate types from your Worker configuration. Defaults to `false`.
 
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/local-development/
 title: Local development \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-01T18:53:42.827869+00:00
+fetched_at: 2026-12-17T08:12:51.910784+00:00
 ---
 
 # Local development · Cloudflare Workers docs
@@ -17,7 +17,7 @@ fetched_at: 2026-12-01T18:53:42.827869+00:00
 
 # Local development
 
-Last updated Nov 30, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSecurity considerationsCore concepts Worker execution vs BindingsStart a local development server Inbound TCP and gRPC Defaults Bindings during local developmentRemote bindings Example configuration Integration with environments Recommended remote bindings Unsupported remote bindings Important Considerations Connect to Access-protected Workers Programmatic APIwrangler dev --remote (Legacy) When to use Remote development Considerations Limitations
 
@@ -137,7 +137,7 @@ During local development, your Worker code interacts with these bindings using t
     {
     	"name": "my-worker",
     	// Set this to today's date
-    	"compatibility_date": "2026-12-01",
+    	"compatibility_date": "2026-12-16",
     
     	"r2_buckets": [
     		{
@@ -151,7 +151,7 @@ During local development, your Worker code interacts with these bindings using t
     
     name = "my-worker"
     # Set this to today's date
-    compatibility_date = "2026-12-01"
+    compatibility_date = "2026-12-16"
     
     [[r2_buckets]]
     bucket_name = "screenshots-bucket"
@@ -170,7 +170,7 @@ Remote Bindings work well together with [Workers Environments](https://developer
     {
     	"name": "my-worker",
     	// Set this to today's date
-    	"compatibility_date": "2026-12-01",
+    	"compatibility_date": "2026-12-16",
     
     	"env": {
     		"production": {
@@ -196,7 +196,7 @@ Remote Bindings work well together with [Workers Environments](https://developer
     
     name = "my-worker"
     # Set this to today's date
-    compatibility_date = "2026-12-01"
+    compatibility_date = "2026-12-16"
     
     [[env.production.r2_buckets]]
     bucket_name = "screenshots-bucket"
@@ -367,9 +367,9 @@ This allows you to run your [dynamic dispatch Worker](https://developers.cloudfl
 
 ### Unsupported remote bindings
 
-Certain bindings are not supported for remote connections (i.e. with `remote: true`) during local development. These will always use local simulations or local values.
+Certain bindings are not supported for remote connections (with `remote: true`) during local development. Most of these use local simulations or local values.
 
-Wrangler ignores `remote: true` on these bindings and usually warns about an unexpected field. Version Metadata ignores it without a warning. Queues does not warn either and continues routing to the local queue. Refer to [Supported bindings per development mode](https://developers.cloudflare.com/workers/local-development/bindings-per-env/).
+Wrangler ignores `remote: true` on most of these bindings and usually warns about an unexpected field. Version Metadata ignores it without a warning, and Queues continues routing to the local queue without a warning. Refer to [Supported bindings per development mode](https://developers.cloudflare.com/workers/local-development/bindings-per-env/).
 
   * [**Durable Objects**](https://developers.cloudflare.com/workers/wrangler/configuration/#durable-objects): Enabling remote connections for Durable Objects may be supported in the future, but currently will always run locally. However, using Durable Objects in combination with remote bindings is possible. Refer to Using remote resources with Durable Objects and Workflows below.
   * [**Workflows**](https://developers.cloudflare.com/workflows/): Enabling remote connections for Workflows may be supported in the future, but currently will only run locally. However, using Workflows in combination with remote bindings is possible. Refer to Using remote resources with Durable Objects and Workflows below.
@@ -380,6 +380,7 @@ Wrangler ignores `remote: true` on these bindings and usually warns about an une
   * [**Version Metadata**](https://developers.cloudflare.com/workers/runtime-apis/bindings/version-metadata/): Since your Worker code is running locally, version metadata (like commit hash, version tags) associated with a specific deployed version is not applicable or accurate.
   * [**Queues**](https://developers.cloudflare.com/queues/configuration/local-development/): Producer bindings send messages to the local queue, even if you set `remote: true`.
   * [**Rate Limiting**](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/#configuration): Local development sessions typically should not share or affect rate limits of your deployed Workers. Rate limiting logic should be tested against local simulations.
+  * [**Federated credentials**](https://developers.cloudflare.com/workers/configuration/federated-credentials/) and [**OIDC tokens**](https://developers.cloudflare.com/workers/configuration/federated-credentials/oidc-tokens/): Neither binding has a local signer. Wrangler 4.173.1 rejects `remote: true` for both. Remote development (`wrangler dev --remote`) is a separate mode and lacks a deployed Worker identity. [Inject a fake binding](https://developers.cloudflare.com/workers/testing/vitest-integration/#test-federated-credentials-and-oidc-tokens-offline) for offline tests or [configure a Preview](https://developers.cloudflare.com/workers/configuration/federated-credentials/oidc-identity/#previews) to test a real trust policy.
 
 
 

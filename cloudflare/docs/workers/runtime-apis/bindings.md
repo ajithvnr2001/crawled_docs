@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/runtime-apis/bindings/
 title: Bindings (env) \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:27.449996+00:00
+fetched_at: 2026-12-17T08:12:51.189330+00:00
 ---
 
 # Bindings (env) · Cloudflare Workers docs
@@ -18,11 +18,11 @@ fetched_at: 2026-10-13T08:48:27.449996+00:00
 
 # Bindings (env)
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWhat is a binding?Making changes to bindingsHow to access env Importing env as a global Overriding env values
 
-Bindings allow your Worker to interact with resources on the Cloudflare Developer Platform. Bindings provide better performance and less restrictions when accessing resources from Workers than the [REST APIs](https://developers.cloudflare.com/api/) which are intended for non-Workers applications.
+Bindings allow your Worker to interact with resources on the Cloudflare Developer Platform as well as external cloud and AI services. For Cloudflare services, bindings provide better performance and fewer restrictions than the [REST APIs](https://developers.cloudflare.com/api/), which are intended for non-Workers applications. For external providers that support OpenID Connect (OIDC) or mutual TLS, [Federated credentials (OIDC)](https://developers.cloudflare.com/workers/configuration/federated-credentials/) and [mTLS certificates](https://developers.cloudflare.com/workers/runtime-apis/bindings/mtls/) bring the same capability-binding model to outbound requests without storing static credentials in your Worker.
 
 During local development, bindings connect to locally simulated resources by default. You can also configure them to connect to real, production resources using [remote bindings](https://developers.cloudflare.com/workers/local-development/#remote-bindings).
 
@@ -39,11 +39,13 @@ The following bindings are available today:
   * [Durable Objects](https://developers.cloudflare.com/durable-objects/api/)
   * [Dynamic Worker Loaders](https://developers.cloudflare.com/workers/runtime-apis/bindings/worker-loader/)
   * [Environment Variables](https://developers.cloudflare.com/workers/configuration/environment-variables/)
+  * [Federated credentials](https://developers.cloudflare.com/workers/configuration/federated-credentials/)
   * [Hyperdrive](https://developers.cloudflare.com/hyperdrive/)
   * [Images](https://developers.cloudflare.com/images/optimization/binding/)
   * [KV](https://developers.cloudflare.com/kv/api/)
   * [Media Transformations](https://developers.cloudflare.com/stream/transform-videos/bindings/)
   * [mTLS](https://developers.cloudflare.com/workers/runtime-apis/bindings/mtls/)
+  * [OIDC tokens](https://developers.cloudflare.com/workers/configuration/federated-credentials/oidc-tokens/)
   * [Queues](https://developers.cloudflare.com/queues/configuration/javascript-apis/)
   * [R2](https://developers.cloudflare.com/r2/api/workers/workers-api-reference/)
   * [Rate Limiting](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/)
@@ -102,7 +104,7 @@ When you declare a binding on your Worker, you grant it a specific capability, s
     		await self.env.MY_BUCKET.put(key, request.body)
     		return Response(f"Put {key} successfully!")
 
-You can think of a binding as a permission and an API in one piece. With bindings, you never have to add secret keys or tokens to your Worker in order to access resources on your Cloudflare account — the permission is embedded within the API itself. The underlying secret is never exposed to your Worker's code, and therefore can't be accidentally leaked.
+You can think of a binding as a permission and an API in one piece. With bindings, you never have to add secret keys or tokens to your Worker in order to access resources on your Cloudflare account — the permission is embedded within the API itself. The underlying secret is never exposed to your Worker's code, and therefore can't be accidentally leaked. [Federated credential bindings](https://developers.cloudflare.com/workers/configuration/federated-credentials/) extend this same model to external providers such as AWS, Google Cloud, Anthropic, and OpenAI by signing short-lived OIDC tokens and authenticating outbound requests outside your Worker's memory.
 
 ## Making changes to bindings
 
@@ -322,7 +324,7 @@ Imagine a user has defined the [environment variable](https://developers.cloudfl
 
 This can be useful when testing code that relies on an imported `env` object.
 
-[PreviousWorkers Sites configuration](https://developers.cloudflare.com/workers/configuration/sites/configuration/)
+[PreviousReference and security](https://developers.cloudflare.com/workers/configuration/federated-credentials/oidc-identity/)
 
 Was this helpful?
 

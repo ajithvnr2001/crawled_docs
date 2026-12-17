@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/byoip/troubleshooting/
 title: Troubleshooting \u00b7 Cloudflare BYOIP docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T16:41:41.398054+00:00
+fetched_at: 2026-12-17T08:12:49.087172+00:00
 ---
 
 # Troubleshooting · Cloudflare BYOIP docs
@@ -17,7 +17,7 @@ fetched_at: 2026-12-12T16:41:41.398054+00:00
 
 # Troubleshooting
 
-Last updated Dec 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewuRPF filtering and packet lossNon-SNI supportSelf-serve onboarding API errorsPrefix delegations
 
@@ -53,7 +53,7 @@ Error code | Meaning | Resolution
   
 Note
 
-Magic Transit customers can use self-serve BYOIP onboarding, with Cloudflare's ASN or their own ASN. The self-serve flow is not turned on by default for Magic Transit accounts. Contact your account team to turn it on for your account.
+Magic Transit customers can use self-serve BYOIP onboarding, with Cloudflare's ASN or their own ASN. The self-serve flow is not turned on by default for Magic Transit accounts. Contact your account team to turn it on for your account. Turning on the flow can take up to 10 business days.
 
 ## Prefix delegations
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/
 title: Overview \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:17:08.144755+00:00
+fetched_at: 2026-12-17T08:12:52.376418+00:00
 ---
 
 # Overview · Cloudflare Workers docs
@@ -16,7 +16,7 @@ fetched_at: 2026-10-08T07:17:08.144755+00:00
 
 # Cloudflare Workers
 
-Last updated Apr 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/workers/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBuild with WorkersIntegrate with Workers
 
@@ -25,7 +25,7 @@ A serverless platform for building, deploying, and scaling apps across [Cloudfla
 With Cloudflare Workers, you can expect to:
 
   * Deliver fast performance with high reliability anywhere in the world
-  * Build full-stack apps with your framework of choice, including [React](https://developers.cloudflare.com/workers/framework-guides/web-apps/react/), [Vue](https://developers.cloudflare.com/workers/framework-guides/web-apps/vue/), [Svelte](https://developers.cloudflare.com/workers/framework-guides/web-apps/sveltekit/), [Next](https://developers.cloudflare.com/workers/framework-guides/web-apps/nextjs/), [Astro](https://developers.cloudflare.com/workers/framework-guides/web-apps/astro/), [React Router](https://developers.cloudflare.com/workers/framework-guides/web-apps/react-router/), [and more](https://developers.cloudflare.com/workers/framework-guides/)
+  * Build full-stack apps with your framework of choice, including [React](https://developers.cloudflare.com/workers/framework-guides/web-apps/react/), [Vue](https://developers.cloudflare.com/workers/framework-guides/web-apps/vue/), [Svelte](https://developers.cloudflare.com/workers/framework-guides/web-apps/sveltekit/), [Next](https://developers.cloudflare.com/workers/framework-guides/web-apps/nextjs/), [Astro](https://developers.cloudflare.com/workers/framework-guides/web-apps/astro/), [React Router](https://developers.cloudflare.com/workers/framework-guides/web-apps/react-router/), [fate](https://developers.cloudflare.com/workers/framework-guides/web-apps/fate/), [and more](https://developers.cloudflare.com/workers/framework-guides/)
   * Use your preferred language, including [JavaScript](https://developers.cloudflare.com/workers/languages/javascript/), [TypeScript](https://developers.cloudflare.com/workers/languages/typescript/), [Python](https://developers.cloudflare.com/workers/languages/python/), [Rust](https://developers.cloudflare.com/workers/languages/rust/), [and more](https://developers.cloudflare.com/workers/runtime-apis/webassembly/)
   * Gain deep visibility and insight with built-in [observability](https://developers.cloudflare.com/workers/observability/logs/)
   * Get started for free and grow with flexible [pricing](https://developers.cloudflare.com/workers/platform/pricing/), affordable at any scale
@@ -64,7 +64,7 @@ Monitor performance, debug issues, and analyze traffic with [real-time logs](htt
 
 ## Integrate with Workers
 
-Connect to external services like databases, APIs, and storage via [Bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/), enabling functionality with just a few lines of code:
+Connect to Cloudflare services like databases, APIs, and storage via [Bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/), or authenticate directly to AWS, Google Cloud, Anthropic, OpenAI, and any other OpenID Connect (OIDC) workload identity provider without storing static API keys using [Federated credentials (OIDC)](https://developers.cloudflare.com/workers/configuration/federated-credentials/):
 
 **Storage**
 

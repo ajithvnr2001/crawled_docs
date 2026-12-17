@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cf/wrangler/reference/
 title: Wrangler to cf reference \u00b7 Cloudflare CLI docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T00:05:07.847315+00:00
+fetched_at: 2026-12-17T08:12:53.796195+00:00
 ---
 
 # Wrangler to cf reference · Cloudflare CLI docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-03T00:05:07.847315+00:00
 
 # Wrangler to cf reference
 
-Last updated Dec 1, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCommands SecretsConfiguration fieldsBuild settingsConvert environments to modesConvert Durable Object migrationsComplete example
 
@@ -73,6 +73,8 @@ Wrangler field | `cloudflare.config.ts` | Notes
 `vars` | `bindings.text()` or `bindings.json()` | Strings use `text()`. Other values use `json()`.  
 `secrets.required` | `bindings.secret()` | —  
 KV, D1, R2, Hyperdrive, and other bindings | The matching `bindings` builder | Preview resource fields are a required item.  
+`federated_credentials` | `bindings.federatedCredential({ provider, ... })` | Pass `provider`. Keys become camelCase, such as `roleArn` and `workloadIdentityProvider`.  
+`oidc_tokens` | `bindings.oidcToken({ audience, alg })` | —  
 `services` | `bindings.worker({ worker })` | A legacy service environment is a required item.  
 `queues.producers` | `bindings.queue({ name })` | —  
 `queues.consumers` | `triggers.queue({ name })` | Consumer settings become camelCase options, such as `maxBatchSize`.  
@@ -169,16 +171,16 @@ Defines the default export of `cloudflare.config.ts`. Pass a configuration objec
 Options (4)
 
 `accountId?: string`
-    This is the ID of the account associated with your zone. It can also be specified through the `CLOUDFLARE_ACCOUNT_ID` environment variable.
+    The ID of the Cloudflare account to use. The `CLOUDFLARE_ACCOUNT_ID` environment variable takes precedence, but a deploy fails if they differ.
 
 `complianceRegion?: "public" | "fedramp-high"`
-    The compliance boundary in which commands should operate. When omitted, this can be supplied through `CLOUDFLARE_COMPLIANCE_REGION`.
+    The compliance region to use for API requests. The `CLOUDFLARE_COMPLIANCE_REGION` environment variable takes precedence.
 
 `worker?: ConfigInput<WorkerConfig>`
-    The Worker defined by this configuration.
+    The project's Worker.
 
 `containers?: ConfigInput<ContainerConfig>[]`
-    Container applications defined by this configuration.
+    The project's [Container](https://developers.cloudflare.com/containers/) applications. Link each one to a Durable Object with the `container` option of `exports.durableObject()`.
 
 worker: { (worker reference)
 
@@ -186,7 +188,7 @@ worker: { (worker reference)
 
 `worker?: ConfigInput<WorkerConfig>`
 
-The Worker defined by this configuration.
+The project's Worker.
 
 name: "orders-api", (name reference)
 
@@ -194,7 +196,7 @@ name: "orders-api", (name reference)
 
 `name: string`
 
-The name of your Worker.
+The name of the Worker.
 
 entrypoint, (entrypoint reference)
 
@@ -202,7 +204,7 @@ entrypoint, (entrypoint reference)
 
 `entrypoint?: string | WorkerModule`
 
-The entrypoint module that will be executed. May be either a path string (e.g. `"./src/index.ts"`) or a module namespace imported with the `cf-worker` import attribute.
+The Worker's entrypoint module. Import it with the `cf-worker` import attribute so that types are inferred from it, or set its path. Omit it for a Worker that only serves static assets.
 
 compatibilityDate: "2026-08-24", (compatibilityDate reference)
 
@@ -210,7 +212,7 @@ compatibilityDate: "2026-08-24", (compatibilityDate reference)
 
 `compatibilityDate: string`
 
-A date in the form yyyy-mm-dd, which will be used to determine which version of the Workers runtime is used. More details at [https://developers.cloudflare.com/workers/configuration/compatibility-dates](https://developers.cloudflare.com/workers/configuration/compatibility-dates)
+The [compatibility date](https://developers.cloudflare.com/workers/configuration/compatibility-dates/) in `yyyy-mm-dd` format. The Worker gets the runtime behavior changes made up to this date.
 
 exports: { (exports reference)
 
@@ -218,7 +220,7 @@ exports: { (exports reference)
 
 `exports?: Record<string, Export>`
 
-Configuration for named exports declared by the Worker. Each entry's key is the exported class name; the value configures the export. - Construct entries with `exports.durableObject(...)`. - Declares Durable Object classes exported from this Worker. For more information about Durable Objects, see the documentation at [https://developers.cloudflare.com/workers/learning/using-durable-objects](https://developers.cloudflare.com/workers/learning/using-durable-objects). For reference, see [https://developers.cloudflare.com/workers/wrangler/configuration/#durable-objects](https://developers.cloudflare.com/workers/wrangler/configuration/#durable-objects). - Construct entries with `exports.workflow(...)`. - Declares Workflows defined by this Worker. For more information about Workflows, see the documentation at [https://developers.cloudflare.com/workflows/](https://developers.cloudflare.com/workflows/).
+Settings for the Worker's exports, keyed by export name: `default` or the name of an exported class. Create entries with `exports.worker()`, `exports.durableObject()`, or `exports.workflow()`. Refer to [Declare exports](https://developers.cloudflare.com/cf/projects/cloudflare-config/#declare-exports).
 
 Counter: exports.durableObject({ storage: "sqlite" }), (durableObject, storage reference)
 
@@ -226,27 +228,27 @@ Counter: exports.durableObject({ storage: "sqlite" }), (durableObject, storage r
 
 `durableObject<TContainer extends ContainerDefinition | undefined = undefined>(options: DurableObjectCreatedExportOptions<TContainer>): DurableObjectCreatedExport<TContainer>;`
 
-Declares a Durable Object class defined by this Worker. For more information about Durable Objects, see the documentation at [https://developers.cloudflare.com/workers/learning/using-durable-objects](https://developers.cloudflare.com/workers/learning/using-durable-objects) For reference, see [https://developers.cloudflare.com/workers/wrangler/configuration/#durable-objects](https://developers.cloudflare.com/workers/wrangler/configuration/#durable-objects)
+A [Durable Object](https://developers.cloudflare.com/durable-objects/reference/durable-objects-migrations/#define-a-durable-object-class) class that the Worker exports.
 
 Options (4)
 
 `state?: "created"`
-    
+    The lifecycle state of the class.
 
 `storage: "sqlite"`
-    Selects the SQLite-backed storage engine (recommended for new classes).
+    The SQLite storage backend, recommended for new classes.
 
 `container?: TContainer`
-    Attach a Container application to this Durable Object by config reference.
+    The Container application to attach to the Durable Object, from `defineContainer()`.
 
 `storage: "legacy-kv"`
-    Selects the legacy key-value storage engine.
+    The key-value storage backend, for namespaces that already use it.
 
 `storage`RequiredLink to storage
 
 `storage: "sqlite" | "legacy-kv"`
 
-Selects the SQLite-backed storage engine (recommended for new classes). Selects the legacy key-value storage engine.
+The SQLite storage backend, recommended for new classes. The key-value storage backend, for namespaces that already use it.
 
 OldCounter: exports.durableObject({ (durableObject reference)
 
@@ -254,15 +256,15 @@ OldCounter: exports.durableObject({ (durableObject reference)
 
 `durableObject(options: DurableObjectRenamedExportOptions): DurableObjectRenamedExport;`
 
-Rename a provisioned Durable Object namespace's class.
+A Durable Object class [renamed](https://developers.cloudflare.com/durable-objects/reference/durable-objects-migrations/#rename-a-durable-object-class) to the live class named by `renamedTo`.
 
 Options (2)
 
 `state: "renamed"`
-    
+    The lifecycle state of the class.
 
 `renamedTo: string`
-    The destination class name. Must be a valid JavaScript identifier and must appear as a live (`state: "created"`) `durableObject` entry in the same `exports` map.
+    The new name of the class, which must have a live entry in `exports`.
 
 state: "renamed", (state reference)
 
@@ -270,7 +272,7 @@ state: "renamed", (state reference)
 
 `state: "renamed"`
 
-The type definition does not include a description.
+The lifecycle state of the class.
 
 renamedTo: "Counter", (renamedTo reference)
 
@@ -278,7 +280,7 @@ renamedTo: "Counter", (renamedTo reference)
 
 `renamedTo: string`
 
-The destination class name. Must be a valid JavaScript identifier and must appear as a live (`state: "created"`) `durableObject` entry in the same `exports` map.
+The new name of the class, which must have a live entry in `exports`.
 
 }),
 
@@ -288,18 +290,18 @@ UnusedCounter: exports.durableObject({ state: "deleted" }), (durableObject, stat
 
 `durableObject(options: DurableObjectDeletedExportOptions): DurableObjectDeletedExport;`
 
-Retire a provisioned Durable Object namespace whose class has been removed from code.
+A deleted Durable Object class, whose namespace and data are [permanently deleted](https://developers.cloudflare.com/durable-objects/reference/durable-objects-migrations/#delete-a-durable-object-class).
 
 Options (1)
 
 `state: "deleted"`
-    
+    The lifecycle state of the class.
 
 `state`RequiredLink to state
 
 `state: "deleted"`
 
-The type definition does not include a description.
+The lifecycle state of the class.
 
 },
 
@@ -342,16 +344,16 @@ Defines the default export of `cloudflare.config.ts`. Pass a configuration objec
 Options (4)
 
 `accountId?: string`
-    This is the ID of the account associated with your zone. It can also be specified through the `CLOUDFLARE_ACCOUNT_ID` environment variable.
+    The ID of the Cloudflare account to use. The `CLOUDFLARE_ACCOUNT_ID` environment variable takes precedence, but a deploy fails if they differ.
 
 `complianceRegion?: "public" | "fedramp-high"`
-    The compliance boundary in which commands should operate. When omitted, this can be supplied through `CLOUDFLARE_COMPLIANCE_REGION`.
+    The compliance region to use for API requests. The `CLOUDFLARE_COMPLIANCE_REGION` environment variable takes precedence.
 
 `worker?: ConfigInput<WorkerConfig>`
-    The Worker defined by this configuration.
+    The project's Worker.
 
 `containers?: ConfigInput<ContainerConfig>[]`
-    Container applications defined by this configuration.
+    The project's [Container](https://developers.cloudflare.com/containers/) applications. Link each one to a Durable Object with the `container` option of `exports.durableObject()`.
 
 accountId: "<ACCOUNT_ID>", (accountId reference)
 
@@ -359,7 +361,7 @@ accountId: "<ACCOUNT_ID>", (accountId reference)
 
 `accountId?: string`
 
-This is the ID of the account associated with your zone. It can also be specified through the `CLOUDFLARE_ACCOUNT_ID` environment variable.
+The ID of the Cloudflare account to use. The `CLOUDFLARE_ACCOUNT_ID` environment variable takes precedence, but a deploy fails if they differ.
 
 worker: { (worker reference)
 
@@ -367,7 +369,7 @@ worker: { (worker reference)
 
 `worker?: ConfigInput<WorkerConfig>`
 
-The Worker defined by this configuration.
+The project's Worker.
 
 name: "orders-api", (name reference)
 
@@ -375,7 +377,7 @@ name: "orders-api", (name reference)
 
 `name: string`
 
-The name of your Worker.
+The name of the Worker.
 
 entrypoint, (entrypoint reference)
 
@@ -383,7 +385,7 @@ entrypoint, (entrypoint reference)
 
 `entrypoint?: string | WorkerModule`
 
-The entrypoint module that will be executed. May be either a path string (e.g. `"./src/index.ts"`) or a module namespace imported with the `cf-worker` import attribute.
+The Worker's entrypoint module. Import it with the `cf-worker` import attribute so that types are inferred from it, or set its path. Omit it for a Worker that only serves static assets.
 
 compatibilityDate: "2026-08-24", (compatibilityDate reference)
 
@@ -391,7 +393,7 @@ compatibilityDate: "2026-08-24", (compatibilityDate reference)
 
 `compatibilityDate: string`
 
-A date in the form yyyy-mm-dd, which will be used to determine which version of the Workers runtime is used. More details at [https://developers.cloudflare.com/workers/configuration/compatibility-dates](https://developers.cloudflare.com/workers/configuration/compatibility-dates)
+The [compatibility date](https://developers.cloudflare.com/workers/configuration/compatibility-dates/) in `yyyy-mm-dd` format. The Worker gets the runtime behavior changes made up to this date.
 
 compatibilityFlags: ["nodejs_compat"], (compatibilityFlags reference)
 
@@ -399,9 +401,7 @@ compatibilityFlags: ["nodejs_compat"], (compatibilityFlags reference)
 
 `compatibilityFlags?: string[]`
 
-A list of flags that enable features from upcoming features of the Workers runtime, usually used together with `compatibilityDate`. More details at [https://developers.cloudflare.com/workers/configuration/compatibility-flags/](https://developers.cloudflare.com/workers/configuration/compatibility-flags/)
-
-Default: `[]`
+[Compatibility flags](https://developers.cloudflare.com/workers/configuration/compatibility-flags/) that turn individual runtime behavior changes on or off, regardless of `compatibilityDate`.
 
 env: { (env reference)
 
@@ -409,7 +409,7 @@ env: { (env reference)
 
 `env?: Record<string, Binding | false | null | undefined>`
 
-Bindings exposed on the Worker's `env` object. Construct entries with `bindings.kv(...)`, `bindings.r2(...)`, etc. Entries set to `false`, `null`, or `undefined` are omitted, which allows bindings to be included conditionally.
+Bindings on the Worker's `env` object, keyed by name. Create entries with the `bindings` methods, such as `bindings.kv()`. Entries set to `false`, `null`, or `undefined` are omitted, so bindings can be included conditionally. Refer to [Declare bindings](https://developers.cloudflare.com/cf/projects/cloudflare-config/#declare-bindings).
 
 ENVIRONMENT: bindings.text("production"), (text reference)
 
@@ -417,7 +417,7 @@ ENVIRONMENT: bindings.text("production"), (text reference)
 
 `text<T extends string>(value: T): TextBinding<T>;`
 
-Inline string value made available to the Worker on `env` under the binding name. For reference, see [https://developers.cloudflare.com/workers/wrangler/configuration/#environment-variables](https://developers.cloudflare.com/workers/wrangler/configuration/#environment-variables)
+A text [environment variable](https://developers.cloudflare.com/workers/configuration/environment-variables/).
 
 DB: bindings.d1({ (d1 reference)
 
@@ -425,18 +425,18 @@ DB: bindings.d1({ (d1 reference)
 
 `d1(options?: D1BindingOptions): D1Binding;`
 
-Binding to a D1 database. For reference, see [https://developers.cloudflare.com/workers/wrangler/configuration/#d1-databases](https://developers.cloudflare.com/workers/wrangler/configuration/#d1-databases)
+A binding to a [D1 database](https://developers.cloudflare.com/d1/worker-api/).
 
 Options (4)
 
 `id?: string`
-    The UUID of this D1 database (not required).
+    The ID of the database.
 
 `name?: string`
-    The name of this D1 database.
+    The name of the database.
 
 `jurisdiction?: string`
-    The jurisdiction where an automatically provisioned D1 database will be created.
+    The jurisdiction that an automatically provisioned database is created in.
 
 `dev?: BindingDevOptions`
     Options that only apply during local development.
@@ -447,7 +447,7 @@ name: "orders-db", (name reference)
 
 `name?: string`
 
-The name of this D1 database.
+The name of the database.
 
 id: "<DATABASE_ID>", (id reference)
 
@@ -455,7 +455,7 @@ id: "<DATABASE_ID>", (id reference)
 
 `id?: string`
 
-The UUID of this D1 database (not required).
+The ID of the database.
 
 }),
 
@@ -465,12 +465,12 @@ JOBS: bindings.queue<Job>({ name: "orders-jobs" }), (queue, name reference)
 
 `queue<TBody = unknown>(options?: QueueBindingOptions): TypedQueueBinding<TBody>;`
 
-Producer binding to a Cloudflare Queue. For reference, see [https://developers.cloudflare.com/workers/wrangler/configuration/#queues](https://developers.cloudflare.com/workers/wrangler/configuration/#queues)
+A producer binding to a [queue](https://developers.cloudflare.com/queues/configuration/javascript-apis/).
 
 Options (3)
 
 `name?: string`
-    The name of this Queue.
+    The name of the queue.
 
 `deliveryDelay?: number`
     The number of seconds to wait before delivering a message.
@@ -482,20 +482,20 @@ Options (3)
 
 `name?: string`
 
-The name of this Queue.
+The name of the queue.
 
 COUNTERS: bindings.durableObject({ (durableObject reference)
 
 `durableObject`BuilderLink to durableObject
 
-`durableObject<TWorker extends WorkerReference, TExportName extends DurableObjectExportName<TWorker>>(options: DurableObjectBindingOptions<TWorker, TExportName>): DurableObjectBinding<TWorker, TExportName>;`
+`durableObject<TWorker extends WorkerReference, TExportName extends DurableObjectExportName<TWorker>>(options: DurableObjectBindingOptions<TWorker, TExportName>): DurableObjectBinding<TWorker, NoInfer<TExportName>>;`
 
-Binding to a Durable Object class. `worker` is the name or config of the Worker that defines the class; `exportName` is the exported class name. For reference, see [https://developers.cloudflare.com/workers/wrangler/configuration/#durable-objects](https://developers.cloudflare.com/workers/wrangler/configuration/#durable-objects)
+A binding to a [Durable Object](https://developers.cloudflare.com/durable-objects/api/) class.
 
 Options (2)
 
 `worker: TWorker`
-    The name or config of the Worker that defines the Durable Object class.
+    The name or definition of the Worker that exports the class. Pass the definition for typed bindings. For this Worker's own exports, use `ctx.exports` instead.
 
 `exportName: TExportName`
     The exported class name of the Durable Object.
@@ -506,7 +506,7 @@ worker: "orders-api", (worker reference)
 
 `worker: TWorker`
 
-The name or config of the Worker that defines the Durable Object class.
+The name or definition of the Worker that exports the class. Pass the definition for typed bindings. For this Worker's own exports, use `ctx.exports` instead.
 
 exportName: "Counter", (exportName reference)
 
@@ -526,7 +526,7 @@ exports: { (exports reference)
 
 `exports?: Record<string, Export>`
 
-Configuration for named exports declared by the Worker. Each entry's key is the exported class name; the value configures the export. - Construct entries with `exports.durableObject(...)`. - Declares Durable Object classes exported from this Worker. For more information about Durable Objects, see the documentation at [https://developers.cloudflare.com/workers/learning/using-durable-objects](https://developers.cloudflare.com/workers/learning/using-durable-objects). For reference, see [https://developers.cloudflare.com/workers/wrangler/configuration/#durable-objects](https://developers.cloudflare.com/workers/wrangler/configuration/#durable-objects). - Construct entries with `exports.workflow(...)`. - Declares Workflows defined by this Worker. For more information about Workflows, see the documentation at [https://developers.cloudflare.com/workflows/](https://developers.cloudflare.com/workflows/).
+Settings for the Worker's exports, keyed by export name: `default` or the name of an exported class. Create entries with `exports.worker()`, `exports.durableObject()`, or `exports.workflow()`. Refer to [Declare exports](https://developers.cloudflare.com/cf/projects/cloudflare-config/#declare-exports).
 
 Counter: exports.durableObject({ storage: "sqlite" }), (durableObject, storage reference)
 
@@ -534,27 +534,27 @@ Counter: exports.durableObject({ storage: "sqlite" }), (durableObject, storage r
 
 `durableObject<TContainer extends ContainerDefinition | undefined = undefined>(options: DurableObjectCreatedExportOptions<TContainer>): DurableObjectCreatedExport<TContainer>;`
 
-Declares a Durable Object class defined by this Worker. For more information about Durable Objects, see the documentation at [https://developers.cloudflare.com/workers/learning/using-durable-objects](https://developers.cloudflare.com/workers/learning/using-durable-objects) For reference, see [https://developers.cloudflare.com/workers/wrangler/configuration/#durable-objects](https://developers.cloudflare.com/workers/wrangler/configuration/#durable-objects)
+A [Durable Object](https://developers.cloudflare.com/durable-objects/reference/durable-objects-migrations/#define-a-durable-object-class) class that the Worker exports.
 
 Options (4)
 
 `state?: "created"`
-    
+    The lifecycle state of the class.
 
 `storage: "sqlite"`
-    Selects the SQLite-backed storage engine (recommended for new classes).
+    The SQLite storage backend, recommended for new classes.
 
 `container?: TContainer`
-    Attach a Container application to this Durable Object by config reference.
+    The Container application to attach to the Durable Object, from `defineContainer()`.
 
 `storage: "legacy-kv"`
-    Selects the legacy key-value storage engine.
+    The key-value storage backend, for namespaces that already use it.
 
 `storage`RequiredLink to storage
 
 `storage: "sqlite" | "legacy-kv"`
 
-Selects the SQLite-backed storage engine (recommended for new classes). Selects the legacy key-value storage engine.
+The SQLite storage backend, recommended for new classes. The key-value storage backend, for namespaces that already use it.
 
 },
 
@@ -564,7 +564,7 @@ triggers: [ (triggers reference)
 
 `triggers?: Trigger[]`
 
-Event triggers — fetch routes, queue consumers, cron schedules, Email Routing addresses, and raw sockets — that invoke this Worker. Construct entries with `triggers.fetch(...)`, `triggers.queue(...)`, `triggers.scheduled(...)`, `triggers.email(...)`, or `triggers.connect(...)`. For reference, see [https://developers.cloudflare.com/workers/wrangler/configuration/#triggers](https://developers.cloudflare.com/workers/wrangler/configuration/#triggers)
+Event triggers that invoke the Worker: fetch routes, queue consumers, cron schedules, Email Routing addresses, and raw sockets. Create entries with `triggers.fetch()`, `triggers.queue()`, `triggers.scheduled()`, `triggers.email()`, or `triggers.connect()`. Refer to [Declare triggers](https://developers.cloudflare.com/cf/projects/cloudflare-config/#declare-triggers).
 
 triggers.fetch({ (fetch reference)
 
@@ -572,15 +572,15 @@ triggers.fetch({ (fetch reference)
 
 `fetch(options: FetchTriggerOptions): FetchTrigger;`
 
-Fetch trigger — a route that your Worker should be published to. For reference, see [https://developers.cloudflare.com/workers/wrangler/configuration/#types-of-routes](https://developers.cloudflare.com/workers/wrangler/configuration/#types-of-routes)
+A trigger that invokes the Worker's `fetch()` handler for requests that match a [route](https://developers.cloudflare.com/workers/configuration/routing/routes/).
 
 Options (2)
 
 `pattern: string`
-    A route that your Worker should be published to. For reference, see [https://developers.cloudflare.com/workers/wrangler/configuration/#types-of-routes](https://developers.cloudflare.com/workers/wrangler/configuration/#types-of-routes)
+    The [route](https://developers.cloudflare.com/workers/configuration/routing/routes/) pattern, such as `"example.com/*"`.
 
 `zone?: string`
-    The DNS zone the pattern is attached to. Required when the pattern is ambiguous.
+    The name or ID of the zone that the pattern belongs to. Required when the pattern is ambiguous.
 
 pattern: "api.example.com/*", (pattern reference)
 
@@ -588,7 +588,7 @@ pattern: "api.example.com/*", (pattern reference)
 
 `pattern: string`
 
-A route that your Worker should be published to. For reference, see [https://developers.cloudflare.com/workers/wrangler/configuration/#types-of-routes](https://developers.cloudflare.com/workers/wrangler/configuration/#types-of-routes)
+The [route](https://developers.cloudflare.com/workers/configuration/routing/routes/) pattern, such as `"example.com/*"`.
 
 zone: "example.com", (zone reference)
 
@@ -596,7 +596,7 @@ zone: "example.com", (zone reference)
 
 `zone?: string`
 
-The DNS zone the pattern is attached to. Required when the pattern is ambiguous.
+The name or ID of the zone that the pattern belongs to. Required when the pattern is ambiguous.
 
 }),
 
@@ -606,15 +606,15 @@ triggers.queue({ name: "orders-jobs", maxBatchSize: 10 }), (queue, name, maxBatc
 
 `queue(options: QueueConsumerTriggerOptions): QueueConsumerTrigger;`
 
-Queue consumer trigger — invokes this Worker when messages arrive on the named queue. For reference, see [https://developers.cloudflare.com/workers/wrangler/configuration/#queues](https://developers.cloudflare.com/workers/wrangler/configuration/#queues)
+A trigger that invokes the Worker's `queue()` handler when messages arrive on a [queue](https://developers.cloudflare.com/queues/).
 
 Options (8)
 
 `name: string`
-    The name of the queue from which this consumer should consume.
+    The name of the queue to consume.
 
 `deadLetterQueue?: string`
-    The queue to send messages that failed to be consumed.
+    The name of the [dead letter queue](https://developers.cloudflare.com/queues/configuration/dead-letter-queues/) for messages that fail to be consumed.
 
 `maxBatchSize?: number`
     The maximum number of messages per batch.
@@ -623,7 +623,7 @@ Options (8)
     The maximum number of seconds to wait to fill a batch with messages.
 
 `maxConcurrency?: number`
-    The maximum number of concurrent consumer Worker invocations. Leaving this unset will allow your consumer to scale to the maximum concurrency needed to keep up with the message backlog.
+    The maximum number of concurrent consumer invocations. If unset, the consumer scales to keep up with the message backlog. Refer to [Consumer concurrency](https://developers.cloudflare.com/queues/configuration/consumer-concurrency/).
 
 `maxRetries?: number`
     The maximum number of retries for each message.
@@ -632,13 +632,13 @@ Options (8)
     The number of seconds to wait before retrying a message.
 
 `visibilityTimeoutMs?: number`
-    The number of milliseconds to wait for pulled messages to become visible again.
+    The number of milliseconds before pulled messages become visible again.
 
 `name`RequiredLink to name
 
 `name: string`
 
-The name of the queue from which this consumer should consume.
+The name of the queue to consume.
 
 `maxBatchSize`OptionalLink to maxBatchSize
 
@@ -652,18 +652,18 @@ triggers.scheduled({ schedule: "0 * * * *" }), (scheduled, schedule reference)
 
 `scheduled(options: ScheduledTriggerOptions): ScheduledTrigger;`
 
-Scheduled (cron) trigger — invokes this Worker on the given schedules. More details here [https://developers.cloudflare.com/workers/platform/cron-triggers](https://developers.cloudflare.com/workers/platform/cron-triggers)
+A trigger that invokes the Worker's `scheduled()` handler on a [cron schedule](https://developers.cloudflare.com/workers/configuration/cron-triggers/).
 
 Options (1)
 
 `schedule: string`
-    A "cron" definition to trigger a Worker's "scheduled" function. Lets you call Workers periodically, much like a cron job. More details here [https://developers.cloudflare.com/workers/platform/cron-triggers](https://developers.cloudflare.com/workers/platform/cron-triggers)
+    The [cron expression](https://developers.cloudflare.com/workers/configuration/cron-triggers/#supported-cron-expressions) that sets the schedule, such as `"0 * * * *"`.
 
 `schedule`RequiredLink to schedule
 
 `schedule: string`
 
-A "cron" definition to trigger a Worker's "scheduled" function. Lets you call Workers periodically, much like a cron job. More details here [https://developers.cloudflare.com/workers/platform/cron-triggers](https://developers.cloudflare.com/workers/platform/cron-triggers)
+The [cron expression](https://developers.cloudflare.com/workers/configuration/cron-triggers/#supported-cron-expressions) that sets the schedule, such as `"0 * * * *"`.
 
 ],
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/static-assets/direct-upload/
 title: Direct Uploads \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T09:17:13.720263+00:00
+fetched_at: 2026-12-17T08:12:47.791446+00:00
 ---
 
 # Direct Uploads · Cloudflare Workers docs
@@ -18,9 +18,9 @@ fetched_at: 2026-11-13T09:17:13.720263+00:00
 
 # Direct Uploads
 
-Last updated Nov 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewUpload manifest LimitationsUpload Static AssetsCreate/Deploy New VersionProgrammatic Example
+OverviewUpload manifest LimitationsUpload Static AssetsCreate/Deploy New Version Update asset configuration without re-uploading files Upload static assets without a Worker scriptProgrammatic Example
 
 Note
 
@@ -62,9 +62,13 @@ The asset manifest is a ledger which keeps track of files we want to use in our 
 
 Include every file path the new version needs, including unchanged files. Cloudflare reuses files you have already uploaded, but does not add their paths to the new manifest automatically. Uploading new files does not change earlier versions' assets. Refer to [Version skew and static assets](https://developers.cloudflare.com/workers/versions-and-deployments/version-skew/).
 
-The [manifest upload request](https://developers.cloudflare.com/api/resources/workers/subresources/scripts/subresources/assets/subresources/upload/methods/create/) describes each file which we intend to upload. Each file is its own key representing the file path and name, and is an object which contains metadata about the file.
+The [manifest upload request](https://developers.cloudflare.com/api/resources/workers/subresources/scripts/subresources/assets/subresources/upload/methods/create/) (`POST /accounts/{account_id}/workers/scripts/{script_name}/assets-upload-session`) describes each file to upload. Each key in `manifest` is a file path, and its value is an object containing `hash` and `size` (in bytes):
 
-`hash` represents a 32 hexadecimal character hash of the file, while `size` is the size (in bytes) of the file.
+  * Every path key must start with `/`.
+  * Every `hash` must be an even-length hexadecimal string of at most 32 characters (for example, a 32-character hex digest). A path without a leading `/` or a longer digest such as a 64-character SHA-256 hash fails with HTTP `400` and error code `10304`.
+  * To deduplicate assets with Wrangler uploads, compute each hash with `blake3(base64(bytes) + extension).slice(0, 32)`, where `extension` has no leading dot (for example, `"html"`, or `""` when the file has no extension).
+
+
     
     
     curl -X POST https://api.cloudflare.com/client/v4/accounts/{account_id}/workers/scripts/{script_name}/assets-upload-session \
@@ -73,15 +77,15 @@ The [manifest upload request](https://developers.cloudflare.com/api/resources/wo
     --data '{
       "manifest": {
     		"/filea.html": {
-    			"hash": "08f1dfda4574284ab3c21666d1",
+    			"hash": "08f1dfda4574284ab3c21666d1a2b3c4",
     			"size": 12
     		},
     		"/fileb.html": {
-    			"hash": "4f1c1af44620d531446ceef93f",
+    			"hash": "4f1c1af44620d531446ceef93f7e8d9c",
     			"size": 23
     		},
     		"/filec.html": {
-    			"hash": "54995e302614e0523757a04ec1",
+    			"hash": "54995e302614e0523757a04ec16f5e4d",
     			"size": 23
     		}
     	}
@@ -94,15 +98,15 @@ The [manifest upload request](https://developers.cloudflare.com/api/resources/wo
     --data '{
       "manifest": {
     		"/filea.html": {
-    			"hash": "08f1dfda4574284ab3c21666d1",
+    			"hash": "08f1dfda4574284ab3c21666d1a2b3c4",
     			"size": 12
     		},
     		"/fileb.html": {
-    			"hash": "4f1c1af44620d531446ceef93f",
+    			"hash": "4f1c1af44620d531446ceef93f7e8d9c",
     			"size": 23
     		},
     		"/filec.html": {
-    			"hash": "54995e302614e0523757a04ec1",
+    			"hash": "54995e302614e0523757a04ec16f5e4d",
     			"size": 23
     		}
     	}
@@ -117,8 +121,8 @@ In addition to the JWT, the response instructs users how to optimally batch uplo
     	"result": {
     		"jwt": "<UPLOAD_TOKEN>",
     		"buckets": [
-    			["08f1dfda4574284ab3c21666d1", "4f1c1af44620d531446ceef93f"],
-    			["54995e302614e0523757a04ec1"]
+    			["08f1dfda4574284ab3c21666d1a2b3c4", "4f1c1af44620d531446ceef93f7e8d9c"],
+    			["54995e302614e0523757a04ec16f5e4d"]
     		]
     	},
     	"success": true,
@@ -144,15 +148,15 @@ The provided `Content-Type` header of each file part will be attached when event
 
 The `Authorization` header must be provided as a bearer token, using the JWT (upload token) from the aforementioned manifest upload call.
 
-Once every file in the manifest has been uploaded, a status code of 201 will be returned, with the `jwt` field present. This JWT is a final "completion" token used to attach this asset set to a Worker version. This completion token is valid for 1 hour.
+Upload each bucket from `buckets` in a separate request. Non-final bucket uploads return HTTP `202` with an empty `result: {}` and no `jwt`. Once every file in the manifest finishes uploading, the final bucket upload returns HTTP `201` with the completion `jwt` in `result`. Use this completion token to attach the asset set to a Worker version. The completion token is valid for one hour.
 
 The completion token confirms that asset upload is complete. You must still attach the assets to a Worker version and deploy it to receive production traffic. The deployment change takes time to reach every location on the network.
 
 ## Create/Deploy New Version
 
-[Script](https://developers.cloudflare.com/api/resources/workers/subresources/scripts/methods/update/), [Version](https://developers.cloudflare.com/api/resources/workers/subresources/scripts/subresources/versions/methods/create/), and [Workers for Platform script](https://developers.cloudflare.com/api/resources/workers_for_platforms/subresources/dispatch/subresources/namespaces/subresources/scripts/methods/update/) upload endpoints require specifying a metadata part in the form data. Here, we can provide the completion token from the previous (upload assets) step.
+[Script](https://developers.cloudflare.com/api/resources/workers/subresources/scripts/methods/update/), [Version](https://developers.cloudflare.com/api/resources/workers/subresources/scripts/subresources/versions/methods/create/), and [Workers for Platform script](https://developers.cloudflare.com/api/resources/workers_for_platforms/subresources/dispatch/subresources/namespaces/subresources/scripts/methods/update/) upload endpoints require specifying a metadata part in the form data. Provide the completion token from the asset upload step in `assets.jwt`.
 
-Example Worker Metadata Specifying Completion Tokenbash
+Example Worker Metadata Specifying Completion Tokenjson
     
     
     {
@@ -163,11 +167,13 @@ Example Worker Metadata Specifying Completion Tokenbash
       "compatibility_date": "2021-09-14"
     }
 
-If this is a Worker which already has assets, and you wish to just re-use the existing set of assets, we do not have to specify the completion token again. Instead, we can pass the boolean `keep_assets` option.
+If your Worker already has assets and you want to reuse the existing asset bundle without specifying a completion token, pass `keep_assets: true`:
 
-`keep_assets` reuses the existing asset set. To include both old and new files, submit a manifest with all required paths. Then attach the completion token for that upload.
+  * `keep_assets: true` clones both the asset bundle and `assets.config` from the **most recently uploaded** version (which may differ from the currently deployed version if an unpublished version exists).
+  * `keep_assets: true` silently ignores any `assets.config` supplied in the same request.
+  * To include both old and new files, submit a manifest with all required paths and attach the completion token from that upload.
 
-Example Worker Metadata Specifying keep_assetsbash
+Example Worker Metadata Specifying keep_assetsjson
     
     
     {
@@ -176,25 +182,25 @@ Example Worker Metadata Specifying keep_assetsbash
       "compatibility_date": "2021-09-14"
     }
 
-Asset [routing configuration](https://developers.cloudflare.com/workers/wrangler/configuration/#assets) can be provided in the `assets` object, such as `html_handling` and `not_found_handling`.
+Provide asset [routing configuration](https://developers.cloudflare.com/workers/wrangler/configuration/#assets) in `assets.config`, such as `html_handling` and `not_found_handling`.
 
-Example Worker Metadata Specifying Asset Configurationbash
+Example Worker Metadata Specifying Asset Configurationjson
     
     
     {
       "main_module": "main.js",
       "assets": {
         "jwt": "<completion_token>",
-        "config" {
+        "config": {
           "html_handling": "auto-trailing-slash"
         }
       },
       "compatibility_date": "2021-09-14"
     }
 
-Optionally, an assets binding can be provided if you wish to fetch and serve assets from within your Worker code.
+Optionally, include an assets binding to fetch and serve assets from within your Worker code.
 
-Example Worker Metadata Specifying Asset Bindingbash
+Example Worker Metadata Specifying Asset Bindingjson
     
     
     {
@@ -209,8 +215,33 @@ Example Worker Metadata Specifying Asset Bindingbash
           "type": "assets"
         }
         ...
-      ]
+      ],
       "compatibility_date": "2021-09-14"
+    }
+
+### Update asset configuration without re-uploading files
+
+Because `keep_assets: true` ignores `assets.config` in the same request, use one of two approaches to update `assets.config` without re-uploading asset files:
+
+  * Re-submit the existing asset manifest to `POST /accounts/{account_id}/workers/scripts/{script_name}/assets-upload-session`. When all hashes already exist, the API returns `buckets: []` and an immediate completion `jwt`. Pass that `jwt` alongside the updated `assets.config` to `PUT /accounts/{account_id}/workers/scripts/{script_name}` or `POST /accounts/{account_id}/workers/scripts/{script_name}/versions`.
+  * Send a beta `PATCH /accounts/{account_id}/workers/workers/{worker_id}/versions/latest` request with `Content-Type: application/merge-patch+json` and `{"assets": {"config": {...}}}` to merge updates into `assets.config`. Do not include `keep_assets: true` in this request.
+
+
+
+### Upload static assets without a Worker script
+
+To deploy a static-assets-only Worker, omit `main_module` and any JavaScript module parts from the multipart upload. Send only the `metadata` part with `assets` containing the completion `jwt` and optional `config`. This works on both `PUT /accounts/{account_id}/workers/scripts/{script_name}` and `POST /accounts/{account_id}/workers/scripts/{script_name}/versions`.
+
+Example metadata for an assets-only Workerjson
+    
+    
+    {
+      "assets": {
+        "jwt": "<completion_token>",
+        "config": {
+          "html_handling": "auto-trailing-slash"
+        }
+      }
     }
 
 ## Programmatic Example
@@ -320,7 +351,9 @@ This example is from [cloudflare-typescript ↗︎](https://github.com/cloudflar
     						const fileContent = fs.readFileSync(fullPath);
     						const extension = extname(relativePath).substring(1);
     
-    						// Generate a hash for the file
+    						// Generate a 32-character hex hash for the file.
+    						// SHA-256 passes API validation; to deduplicate assets with Wrangler
+    						// uploads, use blake3(base64(bytes) + extension).slice(0, 32) instead.
     						const hash = crypto
     							.createHash("sha256")
     							.update(fileContent.toString("base64") + extension)
@@ -731,7 +764,9 @@ This example is from [cloudflare-typescript ↗︎](https://github.com/cloudflar
                 const fileContent = fs.readFileSync(fullPath);
                 const extension = extname(relativePath).substring(1);
     
-                // Generate a hash for the file
+                // Generate a 32-character hex hash for the file.
+                // SHA-256 passes API validation; to deduplicate assets with Wrangler
+                // uploads, use blake3(base64(bytes) + extension).slice(0, 32) instead.
                 const hash = crypto
                   .createHash('sha256')
                   .update(fileContent.toString('base64') + extension)

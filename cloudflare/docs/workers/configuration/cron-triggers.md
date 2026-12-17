@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/configuration/cron-triggers/
 title: Cron Triggers \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-19T10:02:06.383074+00:00
+fetched_at: 2026-12-17T08:12:46.931169+00:00
 ---
 
 # Cron Triggers · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-19T10:02:06.383074+00:00
 
 # Cron Triggers
 
-Last updated Nov 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBackgroundAdd a Cron Trigger 1\. Define a scheduled event listener 2\. Update configurationSupported cron expressions ExamplesTest Cron Triggers locally Use Local Explorer Use an HTTP requestView past eventsRemove a Cron Trigger Via the dashboardLimitsGreen ComputeRelated resources
 
@@ -27,6 +27,8 @@ OverviewBackgroundAdd a Cron Trigger 1\. Define a scheduled event listener 2\. U
 Cron Triggers allow users to map a cron expression to a Worker using a [`scheduled()` handler](https://developers.cloudflare.com/workers/runtime-apis/handlers/scheduled/) that enables Workers to be executed on a schedule.
 
 Cron Triggers are ideal for running periodic jobs, such as for maintenance or calling third-party APIs to collect up-to-date data. Workers scheduled by Cron Triggers will run on underutilized machines to make the best use of Cloudflare's capacity and route traffic efficiently.
+
+[Worker Placement](https://developers.cloudflare.com/workers/configuration/placement/) does not apply directly to `scheduled()` handlers. To run scheduled work close to a specific database or API, bind your Worker to itself (or to a separate placed Worker), call `fetch()` on that Service Binding from `scheduled()`, and configure an explicit Placement Hint. For an example, refer to [Scheduled handlers (Cron Triggers)](https://developers.cloudflare.com/workers/configuration/placement/#scheduled-handlers-cron-triggers).
 
 Note
 
@@ -109,16 +111,16 @@ Defines the default export of `cloudflare.config.ts`. Pass a configuration objec
 Options (4)
 
 `accountId?: string`
-    This is the ID of the account associated with your zone. It can also be specified through the `CLOUDFLARE_ACCOUNT_ID` environment variable.
+    The ID of the Cloudflare account to use. The `CLOUDFLARE_ACCOUNT_ID` environment variable takes precedence, but a deploy fails if they differ.
 
 `complianceRegion?: "public" | "fedramp-high"`
-    The compliance boundary in which commands should operate. When omitted, this can be supplied through `CLOUDFLARE_COMPLIANCE_REGION`.
+    The compliance region to use for API requests. The `CLOUDFLARE_COMPLIANCE_REGION` environment variable takes precedence.
 
 `worker?: ConfigInput<WorkerConfig>`
-    The Worker defined by this configuration.
+    The project's Worker.
 
 `containers?: ConfigInput<ContainerConfig>[]`
-    Container applications defined by this configuration.
+    The project's [Container](https://developers.cloudflare.com/containers/) applications. Link each one to a Durable Object with the `container` option of `exports.durableObject()`.
 
 worker: { (worker reference)
 
@@ -126,7 +128,7 @@ worker: { (worker reference)
 
 `worker?: ConfigInput<WorkerConfig>`
 
-The Worker defined by this configuration.
+The project's Worker.
 
 name: "my-worker", (name reference)
 
@@ -134,7 +136,7 @@ name: "my-worker", (name reference)
 
 `name: string`
 
-The name of your Worker.
+The name of the Worker.
 
 entrypoint, (entrypoint reference)
 
@@ -142,7 +144,7 @@ entrypoint, (entrypoint reference)
 
 `entrypoint?: string | WorkerModule`
 
-The entrypoint module that will be executed. May be either a path string (e.g. `"./src/index.ts"`) or a module namespace imported with the `cf-worker` import attribute.
+The Worker's entrypoint module. Import it with the `cf-worker` import attribute so that types are inferred from it, or set its path. Omit it for a Worker that only serves static assets.
 
 compatibilityDate: "<COMPATIBILITY_DATE>", (compatibilityDate reference)
 
@@ -150,7 +152,7 @@ compatibilityDate: "<COMPATIBILITY_DATE>", (compatibilityDate reference)
 
 `compatibilityDate: string`
 
-A date in the form yyyy-mm-dd, which will be used to determine which version of the Workers runtime is used. More details at [https://developers.cloudflare.com/workers/configuration/compatibility-dates](https://developers.cloudflare.com/workers/configuration/compatibility-dates)
+The [compatibility date](https://developers.cloudflare.com/workers/configuration/compatibility-dates/) in `yyyy-mm-dd` format. The Worker gets the runtime behavior changes made up to this date.
 
 triggers: [triggers.scheduled({ schedule: "0 * * * *" })], (triggers, scheduled, schedule reference)
 
@@ -158,24 +160,24 @@ triggers: [triggers.scheduled({ schedule: "0 * * * *" })], (triggers, scheduled,
 
 `triggers?: Trigger[]`
 
-Event triggers — fetch routes, queue consumers, cron schedules, Email Routing addresses, and raw sockets — that invoke this Worker. Construct entries with `triggers.fetch(...)`, `triggers.queue(...)`, `triggers.scheduled(...)`, `triggers.email(...)`, or `triggers.connect(...)`. For reference, see [https://developers.cloudflare.com/workers/wrangler/configuration/#triggers](https://developers.cloudflare.com/workers/wrangler/configuration/#triggers)
+Event triggers that invoke the Worker: fetch routes, queue consumers, cron schedules, Email Routing addresses, and raw sockets. Create entries with `triggers.fetch()`, `triggers.queue()`, `triggers.scheduled()`, `triggers.email()`, or `triggers.connect()`. Refer to [Declare triggers](https://developers.cloudflare.com/cf/projects/cloudflare-config/#declare-triggers).
 
 `scheduled`BuilderLink to scheduled
 
 `scheduled(options: ScheduledTriggerOptions): ScheduledTrigger;`
 
-Scheduled (cron) trigger — invokes this Worker on the given schedules. More details here [https://developers.cloudflare.com/workers/platform/cron-triggers](https://developers.cloudflare.com/workers/platform/cron-triggers)
+A trigger that invokes the Worker's `scheduled()` handler on a [cron schedule](https://developers.cloudflare.com/workers/configuration/cron-triggers/).
 
 Options (1)
 
 `schedule: string`
-    A "cron" definition to trigger a Worker's "scheduled" function. Lets you call Workers periodically, much like a cron job. More details here [https://developers.cloudflare.com/workers/platform/cron-triggers](https://developers.cloudflare.com/workers/platform/cron-triggers)
+    The [cron expression](https://developers.cloudflare.com/workers/configuration/cron-triggers/#supported-cron-expressions) that sets the schedule, such as `"0 * * * *"`.
 
 `schedule`RequiredLink to schedule
 
 `schedule: string`
 
-A "cron" definition to trigger a Worker's "scheduled" function. Lets you call Workers periodically, much like a cron job. More details here [https://developers.cloudflare.com/workers/platform/cron-triggers](https://developers.cloudflare.com/workers/platform/cron-triggers)
+The [cron expression](https://developers.cloudflare.com/workers/configuration/cron-triggers/#supported-cron-expressions) that sets the schedule, such as `"0 * * * *"`.
 
 },
 
@@ -367,7 +369,7 @@ The response uses the Local Explorer API envelope. Its `result` includes the han
 
 ## View past events
 
-To view the execution history of Cron Triggers, view **Cron Events** :
+To view Cron history (the execution history of your Cron Triggers), inspect **Cron Events** :
 
   1. In the Cloudflare dashboard, go to the **Workers & Pages** page.
 
@@ -381,7 +383,7 @@ To view the execution history of Cron Triggers, view **Cron Events** :
 
 
 
-Cron Events stores the 100 most recent invocations of the Cron scheduled event. [Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs) also records invocation logs for the Cron Trigger with a longer retention period and a filter & query interface. If you are interested in an API to access Cron Events, use Cloudflare's [GraphQL Analytics API](https://developers.cloudflare.com/analytics/graphql-api).
+**Cron Events** stores Cron history for the 100 most recent invocations of the Cron scheduled event. [Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/) also records invocation logs for the Cron Trigger with a longer retention period and a filter and query interface. To access Cron history programmatically, use Cloudflare's [GraphQL Analytics API](https://developers.cloudflare.com/analytics/graphql-api/).
 
 Note
 

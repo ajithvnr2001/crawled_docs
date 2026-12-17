@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/static-assets/headers/
 title: Headers \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T09:17:06.860673+00:00
+fetched_at: 2026-12-17T08:12:46.229857+00:00
 ---
 
 # Headers · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-13T09:17:06.860673+00:00
 
 # Headers
 
-Last updated Nov 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewDefault headersCustom headers Attach a header Detach a header Match a path
 
@@ -106,7 +106,9 @@ You may define up to 100 header rules. Each line in the `_headers` file has a 2,
 
 If a header is applied twice in the `_headers` file, the values are joined with a comma separator.
 
-Rules are applied in the order they appear in the file.
+Workers Static Assets stores rules keyed by path or URL pattern and evaluates matching rules in UTF-8 byte (lexicographical) order of the path or URL pattern, not in file order. For example, `/*` always runs before `/a/*` because `*` (`0x2A`) precedes `a` (`0x61`), regardless of which block appears first in `_headers`.
+
+If you define multiple blocks with the exact same path or URL pattern, Workers merges them into a single rule. Within any rule, all detach (`! `) directives execute before header assignments. As a result, a later block for the exact same path cannot detach a header set by an earlier block for that path.
 
 Caution
 
@@ -121,9 +123,16 @@ To give one file a different value from the rule that already covers it, detach 
 
 ### Detach a header
 
-You may wish to remove a default header or a header which has been added by a more pervasive rule. This can be done by prepending the header name with an exclamation mark and space (`! `).
+You can remove a Cloudflare default header or a header added by another matching rule by prepending the header name with an exclamation mark followed by a space (`! Header-Name`).
 
-Because rules are applied in file order, `! ` removes only what earlier rules have already added. A detach placed above the rule it is meant to override has no effect, so put the narrower rule after the broader one.
+Include a space after `!` (write `! Header-Name`, not `!Header-Name`). Omitting the space fails deployment with HTTP `400`, error code `100324` (`Expected a colon-separated header pair`).
+
+Because matching rules run in UTF-8 byte order of the path or URL pattern, `! ` removes a header only if it is a Cloudflare default header or was added by a rule whose pattern sorts earlier in UTF-8 byte order. Watch for patterns where a narrower rule sorts before a broader rule:
+
+  * Digits (`0`–`9`, `0x30`–`0x39`) sort before the placeholder character `:` (`0x3A`). Because `/p/0.txt` runs before `/p/:name`, a `! ` directive in `/p/0.txt` cannot detach a header set in `/p/:name`.
+  * Relative paths starting with `/` (`0x2F`) sort before absolute URLs starting with `https://` (`0x68`). Because `/abs/item.txt` runs before `https://example.com/abs/*`, a `! ` directive in `/abs/item.txt` cannot detach a header set in `https://example.com/abs/*`.
+
+
     
     
     /*
@@ -132,7 +141,7 @@ Because rules are applied in file order, `! ` removes only what earlier rules ha
     /*.jpg
       ! Content-Security-Policy
 
-Detaching and setting the header again is how one file takes a different value for a header such as `Cache-Control`:
+Detaching and setting the header again gives one file a different value for a header such as `Cache-Control`:
     
     
     /assets/*
@@ -142,7 +151,7 @@ Detaching and setting the header again is how one file takes a different value f
       ! Cache-Control
       Cache-Control: public, max-age=604800
 
-`/assets/model.bin` is served with `max-age=604800` alone. Reversing the two blocks causes both values to be joined, because the detach runs before the broader rule adds its value.
+`/assets/model.bin` is served with `Cache-Control: public, max-age=604800` alone. Because `/assets/*` (`*` is `0x2A`) always sorts before `/assets/model.bin` (`m` is `0x6D`) regardless of file order, reversing the two blocks produces the same `Cache-Control: public, max-age=604800` result.
 
 ### Match a path
 

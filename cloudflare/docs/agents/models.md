@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/agents/models/
 title: Models \u00b7 Cloudflare Agents docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-21T09:24:33.129380+00:00
+fetched_at: 2026-12-17T08:12:53.653359+00:00
 ---
 
 # Models · Cloudflare Agents docs
@@ -17,7 +17,7 @@ fetched_at: 2026-11-21T09:24:33.129380+00:00
 
 # Models
 
-Last updated Nov 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow a model is chosenWhat every model getsConnect to CloudflareCall models from a Durable Object Generate text with the AI SDK Stream over WebSocketsCall the AI binding directlyOpenAI-compatible endpointsChoose a provider
 
@@ -189,7 +189,7 @@ src/index.tsts
 
 To use a different model, change the string, such as `ai("openai/gpt-5.5")` or `ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017")`, or pass the vendor's own model object, such as `ai(openai("gpt-5.5"))`. All of these route through AI Gateway, so you do not need a vendor API key in your Worker.
 
-You can also use any other AI SDK provider directly, without `createAI`. The call then goes straight to the vendor, with your own API key, and skips AI Gateway:
+You can also use any other AI SDK provider directly, without `createAI`. The call then goes straight to the vendor, with your own API key, and skips AI Gateway. For direct calls to Anthropic, OpenAI, Amazon Bedrock, or Google Vertex AI without storing static API keys, pass a [federated credential binding](https://developers.cloudflare.com/workers/configuration/federated-credentials/) (`env.<BINDING>.fetch`) to the vendor SDK instead:
 
 npmyarnpnpmbun
     

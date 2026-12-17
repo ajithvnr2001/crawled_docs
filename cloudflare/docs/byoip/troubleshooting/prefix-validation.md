@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/byoip/troubleshooting/prefix-validation/
 title: Troubleshoot prefix validation \u00b7 Cloudflare BYOIP docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T16:41:41.562391+00:00
+fetched_at: 2026-12-17T08:12:49.243156+00:00
 ---
 
 # Troubleshoot prefix validation · Cloudflare BYOIP docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-12T16:41:41.562391+00:00
 
 # Troubleshoot prefix validation
 
-Last updated Dec 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAdd Prefix errorsIRR validationRPKI validationPrefix ownership validationNo ownership validation tokenASN ownership validationASPA validation
 
@@ -155,9 +155,9 @@ Cloudflare also checks RADB, but only for IRR validation. IRR validation confirm
 
 ## No ownership validation token
 
-If the response has a `loa_document_id` value but no `ownership_validation_token` field, you added the prefix with an LOA. Cloudflare does not create a token for these prefixes. Ownership validation remains `invalid` until Cloudflare verifies the LOA, and `approved` stays `P`.
+If the response has a `loa_document_id` value but no `ownership_validation_token` field, you added the prefix with an LOA. Cloudflare does not create a token for these prefixes. Ownership validation remains `invalid` until your account team verifies the LOA, and `approved` stays `P`.
 
-To continue, contact your account team to verify the LOA. To use the self-serve token flow instead, delete the prefix with the [Delete Prefix endpoint](https://developers.cloudflare.com/api/resources/addressing/subresources/prefixes/methods/delete/). Then add it again without `loa_document_id`. Refer to [Add your prefix](https://developers.cloudflare.com/byoip/get-started/#add-your-prefix).
+To continue, contact your account team to verify the LOA. To use the self-serve token flow instead, delete the prefix. Refer to [Delete a prefix](https://developers.cloudflare.com/byoip/delete-a-prefix/). Then add it again without `loa_document_id`. Refer to [Add your prefix](https://developers.cloudflare.com/byoip/get-started/#add-your-prefix).
 
 If you added the prefix without `loa_document_id` and lost the token, refer to [Add your prefix](https://developers.cloudflare.com/byoip/get-started/#add-your-prefix).
 

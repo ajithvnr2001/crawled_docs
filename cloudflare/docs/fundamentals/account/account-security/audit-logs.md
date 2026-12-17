@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/fundamentals/account/account-security/audit-logs/
 title: Audit Logs - version 2 \u00b7 Cloudflare Fundamentals docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-19T10:02:09.614947+00:00
+fetched_at: 2026-12-17T08:12:48.609345+00:00
 ---
 
 # Audit Logs - version 2 · Cloudflare Fundamentals docs
@@ -22,7 +22,7 @@ Accounts
 
 # Audit Logs - version 2
 
-Last updated Nov 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewKey featuresRetentionAccess Audit Logs API Dashboard LogpushResource History What Resource History gives you Use Resource History in the dashboard Use Resource History via the APIAudit Log structure Initiation type Activity ScopeExample how to query Audit LogsCommon terms and definitions Actor Action Account Resource Audit Log ID
 
@@ -241,6 +241,7 @@ Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
 
+  * `Audit Logs Read`
   * `Account Settings Write`
   * `Account Settings Read`
 
@@ -331,6 +332,7 @@ Required API token permissions
 
 At least one of the following [token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/) is required:
 
+  * `Audit Logs Read`
   * `Account Settings Write`
   * `Account Settings Read`
 
@@ -415,6 +417,32 @@ The actor represents who or what performed the action. Its identity attributes d
 
 
 Context is recorded only for actions performed through the Cloudflare dashboard or API. System-initiated actions are performed internally by Cloudflare, so they do not include a context.
+
+#### Actor fields by actor type
+
+Which actor fields are filled in depends on the actor type and, for `user` and `account` actors, on the context. Use the field that identifies the actor for each type, as listed below.
+
+The table uses the API field names. The Logpush fields of the [Audit Logs v2 dataset](https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/account/audit_logs_v2/) are `ActorType`, `ActorID`, `ActorContext`, `ActorEmail`, `ActorIPAddress`, and `ActorTokenDetails` (token ID and name).
+
+Actor type | Identifies the actor | Context | Other actor fields  
+---|---|---|---  
+`user` | `actor.id` (the user ID) | `api_token`, `api_key`, `oauth`, `dash`, or `api` | `actor.token_id` is set when the context is `api_token`. `actor.ip_address` is set. `actor.email` and `actor.token_name` are included when available and can be empty.  
+`account` | `actor.token_id` (the [account API token](https://developers.cloudflare.com/fundamentals/api/get-started/account-owned-tokens/) used) | `api_token` | `actor.id` is the account ID. `actor.ip_address` is set. `actor.email` is empty. `actor.token_name` is included when available and can be empty.  
+`cloudflare_admin` | Not exposed. The action was performed by Cloudflare staff. | Empty | `actor.id`, `actor.email`, `actor.ip_address`, and the context are empty.  
+`delegated_service` | Not exposed. The action was performed by a Cloudflare service acting on a user's behalf. | Empty | `actor.id`, `actor.email`, and `actor.ip_address` are empty. The `raw` fields describe the request.  
+`system` | Not exposed. The action was performed automatically by a Cloudflare system. | Empty | `actor.id`, `actor.email`, and `actor.ip_address` are empty. There is no HTTP request, so the `raw` fields are empty.  
+  
+To tell how a `user` actor authenticated, use the context together with `actor.id`:
+
+  * `api_token`: `actor.token_id` identifies the API token.
+  * `api_key`: The Global API Key of the user in `actor.id`. Each user has one Global API Key, so no key ID is recorded.
+  * `oauth`: An OAuth application acting as the user in `actor.id`. The application is not identified.
+  * `dash`: The user in `actor.id`, signed in to the Cloudflare dashboard.
+  * `api`: The user in `actor.id`, through the API. The credential type was not recorded.
+
+
+
+Rarely, an audit log has no actor type and no actor fields. This happens mostly when the client closed the connection before Cloudflare responded (`raw.status_code` is `499`): the actor details are recorded with the response, so they are missing from these entries.
 
 ### Action
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/durable-objects/reference/durable-object-class-migrations-legacy/
 title: Durable Object class migrations (legacy) \u00b7 Cloudflare Durable Objects docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:11:09.979837+00:00
+fetched_at: 2026-12-17T08:12:46.600316+00:00
 ---
 
 # Durable Object class migrations (legacy) · Cloudflare Durable Objects docs
@@ -18,9 +18,9 @@ fetched_at: 2026-10-08T07:11:09.979837+00:00
 
 # Durable Object class migrations (legacy)
 
-Last updated Sep 28, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/durable-objects/reference/durable-object-class-migrations-legacy/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewCreate migration Create Durable Object class with key-value storageDelete migrationRename migrationTransfer migrationMigration Wrangler configuration
+OverviewCreate migration Create Durable Object class with key-value storageDelete migrationRename migrationTransfer migrationMigration Wrangler configurationREST API migrations format
 
 Prefer declarative exports for new Workers
 
@@ -494,6 +494,27 @@ You cannot enable a SQLite storage backend on an existing, deployed Durable Obje
 Important
 
 Durable Object migrations are atomic operations and cannot be gradually deployed. To provide early feedback to developers, new Worker versions with new migrations cannot be uploaded. Refer to [Gradual deployments with Durable Objects](https://developers.cloudflare.com/workers/versions-and-deployments/gradual-deployments/with-durable-objects/) for more information.
+
+## REST API migrations format
+
+Unlike Wrangler's `migrations` array, the Workers script upload endpoint (`PUT /accounts/{account_id}/workers/scripts/{script_name}`) accepts `migrations` as a single object in the upload `metadata` JSON.
+
+Pass migration directives directly on the object for a single step (`{ "new_tag": "v1", "new_sqlite_classes": ["MyDO"] }`), or pass multiple steps using a `steps` array:
+    
+    
+    {
+    	"migrations": {
+    		"new_tag": "v2",
+    		"old_tag": "v1",
+    		"steps": [
+    			{
+    				"new_sqlite_classes": ["AnotherDO"]
+    			}
+    		]
+    	}
+    }
+
+On a first-time deploy, omit `old_tag` (or pass `""`). Passing a non-empty `old_tag` when no prior migration tag exists fails with HTTP `400` (error `10021`). On subsequent migrations, set `old_tag` to the currently deployed tag and `new_tag` to the new tag.
 
 [PreviousGlossary](https://developers.cloudflare.com/durable-objects/reference/glossary/)[NextRelease notes](https://developers.cloudflare.com/durable-objects/release-notes/)
 

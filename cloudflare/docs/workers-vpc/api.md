@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers-vpc/api/
 title: Workers Binding API \u00b7 Cloudflare Workers VPC
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:17:07.088828+00:00
+fetched_at: 2026-12-17T08:12:52.999124+00:00
 ---
 
 # Workers Binding API · Cloudflare Workers VPC
@@ -17,7 +17,7 @@ fetched_at: 2026-10-08T07:17:07.088828+00:00
 
 # Workers Binding API
 
-Last updated Sep 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/workers-vpc/api/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBinding types VPC Service VPC Networkfetch() Parameters Return value Examplesconnect() Parameters Return value ExamplesRequired rolesNext steps
 
@@ -121,6 +121,8 @@ The following examples apply to both VPC Service and VPC Network bindings.
     		});
     	},
     };
+
+To authenticate HTTP requests to a private API without storing a static bearer token in a secret, add an [OIDC token binding](https://developers.cloudflare.com/workers/configuration/federated-credentials/oidc-tokens/) and pass `await env.API_TOKEN.getToken()` in the `Authorization` header. Refer to [Authenticate to a private API with OIDC tokens](https://developers.cloudflare.com/workers-vpc/examples/authenticate-private-api-oidc/).
 
 #### Request with HTTPS and IP address
     

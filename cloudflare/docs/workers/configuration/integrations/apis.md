@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/configuration/integrations/apis/
 title: APIs \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:17:14.726913+00:00
+fetched_at: 2026-12-17T08:12:51.750245+00:00
 ---
 
 # APIs · Cloudflare Workers docs
@@ -22,7 +22,7 @@ fetched_at: 2026-10-08T07:17:14.726913+00:00
 
 # APIs
 
-Last updated Apr 23, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/workers/configuration/integrations/apis/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAuthenticationTips
 
@@ -63,7 +63,9 @@ Then, retrieve the secret value in your code using the following code snippet:
 
 Then use the secret value to authenticate with the external service. For example, if the external service requires an API key for authentication, include it in your request headers.
 
-For services that require mTLS authentication, use [mTLS certificates](https://developers.cloudflare.com/workers/runtime-apis/bindings/mtls) to present a client certificate.
+For APIs that support OpenID Connect (OIDC) workload identity federation — such as AWS, Google Cloud, Anthropic, and OpenAI — use [federated credential bindings](https://developers.cloudflare.com/workers/configuration/federated-credentials/) (`federated_credentials`) to authenticate requests without storing static secrets or exposing short-lived tokens to Worker code. For other OIDC providers or your own APIs, use [OIDC token bindings](https://developers.cloudflare.com/workers/configuration/federated-credentials/oidc-tokens/) (`oidc_tokens`).
+
+For services that require mTLS authentication, use [mTLS certificates](https://developers.cloudflare.com/workers/runtime-apis/bindings/mtls/) to present a client certificate.
 
 ## Tips
 

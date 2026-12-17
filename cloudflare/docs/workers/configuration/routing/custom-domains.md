@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/configuration/routing/custom-domains/
 title: Custom Domains \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T09:17:08.689114+00:00
+fetched_at: 2026-12-17T08:12:47.945023+00:00
 ---
 
 # Custom Domains · Cloudflare Workers docs
@@ -22,7 +22,7 @@ fetched_at: 2026-11-13T09:17:08.689114+00:00
 
 # Custom Domains
 
-Last updated Nov 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBackgroundAdd a Custom Domain Set up a Custom Domain in the dashboard Require sign-in for a Custom Domain Set up a Custom Domain in your Wrangler configuration fileWorker to Worker communication Security evaluation of same-zone subrequestsRequest matching behaviourInteraction with RoutesCertificatesRedirect between www and root domainMigrate from Routes Migrate from Routes via the dashboard Migrate from Routes via Wrangler
 
@@ -54,6 +54,10 @@ Custom Domains can be attached to your Worker via the Cloudflare dashboard, [Wra
 Caution
 
 You cannot create a Custom Domain on a hostname with an existing CNAME DNS record or on a zone you do not own.
+
+Reassign a Custom Domain via the API
+
+Reassigning a Custom Domain that is already attached to another Worker via `PUT /accounts/{account_id}/workers/domains` returns HTTP `409` (error code `100116`) unless you pass `"override_existing_origin": true` in the request body.
 
 ### Set up a Custom Domain in the dashboard
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/platform/betas/
 title: Betas \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T13:18:19.223955+00:00
+fetched_at: 2026-12-17T08:12:50.886147+00:00
 ---
 
 # Betas · Cloudflare Workers docs
@@ -28,6 +28,8 @@ Email Workers | Public beta | [Docs](https://developers.cloudflare.com/email-ser
 Green Compute | Public beta | [Blog ↗︎](https://blog.cloudflare.com/earth-day-2022-green-compute-open-beta/)  
 [Outbound TCP sockets](https://developers.cloudflare.com/workers/runtime-apis/tcp-sockets/) | Public beta | [Docs](https://developers.cloudflare.com/workers/runtime-apis/tcp-sockets/)  
 [Inbound TCP and UDP traffic](https://developers.cloudflare.com/workers/runtime-apis/handlers/connect/) | Public beta | [Docs](https://developers.cloudflare.com/spectrum/how-to/route-traffic-to-a-worker/)  
+[Federated credentials](https://developers.cloudflare.com/workers/configuration/federated-credentials/) | Public beta | [Docs](https://developers.cloudflare.com/workers/configuration/federated-credentials/)  
+[OIDC tokens](https://developers.cloudflare.com/workers/configuration/federated-credentials/oidc-tokens/) | Public beta | [Docs](https://developers.cloudflare.com/workers/configuration/federated-credentials/oidc-tokens/)  
   
 [PreviousSpending limits](https://developers.cloudflare.com/workers/platform/spend-management/)[NextDeploy to Cloudflare buttons](https://developers.cloudflare.com/workers/platform/deploy-buttons/)
 

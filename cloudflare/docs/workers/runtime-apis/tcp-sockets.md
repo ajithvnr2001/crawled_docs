@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/runtime-apis/tcp-sockets/
 title: TCP sockets \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T13:18:18.958859+00:00
+fetched_at: 2026-12-17T08:12:44.928142+00:00
 ---
 
 # TCP sockets · Cloudflare Workers docs
@@ -82,12 +82,13 @@ The `connect()` function returns a TCP socket, with both a [readable](https://de
 
 ### `SocketOptions`
 
-  * `secureTransport` "off" | "on" | "starttls" — Defaults to `off`
+  * `secureTransport` `"off" | "on" | "starttls"` — Defaults to `"off"`
 
-    * Specifies whether or not to use [TLS ↗︎](https://www.cloudflare.com/learning/ssl/transport-layer-security-tls/) when creating the TCP socket.
-    * `off` — Do not use TLS.
-    * `on` — Use TLS.
-    * `starttls` — Do not use TLS initially, but allow the socket to be upgraded to use TLS by calling [`startTls()`](https://developers.cloudflare.com/workers/runtime-apis/tcp-sockets/#opportunistic-tls-starttls).
+    * Specifies whether to use [Transport Layer Security (TLS) ↗︎](https://www.cloudflare.com/learning/ssl/transport-layer-security-tls/) when creating the TCP socket.
+    * `"off"` — Do not use TLS.
+    * `"on"` — Use TLS from the start of the connection.
+    * `"starttls"` — Do not use TLS initially, but allow the socket to upgrade to TLS by calling [`startTls()`](https://developers.cloudflare.com/workers/runtime-apis/tcp-sockets/#opportunistic-tls-starttls).
+    * Both `"on"` and `startTls()` enforce **TLS 1.2 or higher** (TLS 1.0 and TLS 1.1 are rejected) and validate the server certificate against trusted public certificate authority (CA) roots, checking expiration and hostname match. Custom CA certificates, turning off certificate verification, and `startTls({ expectedServerHostname })` are not supported.
   * `allowHalfOpen` boolean — Defaults to `false`
 
     * Defines whether the writable side of the TCP socket will automatically close on end-of-file (EOF). When set to `false`, the writable side of the TCP socket will automatically close on EOF. When set to `true`, the writable side of the TCP socket will remain open on EOF.

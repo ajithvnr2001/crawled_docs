@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/
 title: HTTP policies \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T16:34:59.009871+00:00
+fetched_at: 2026-12-17T08:12:50.611502+00:00
 ---
 
 # HTTP policies · Cloudflare One docs
@@ -18,9 +18,9 @@ fetched_at: 2026-12-10T16:34:59.009871+00:00
 
 # HTTP policies
 
-Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewActions Allow Block Redirect Forward  Isolate Do Not Inspect Do Not Isolate Do Not Scan QuarantineSelectors Access Infrastructure Target Access Private App Application Approval Status Application Body Phase Browser Isolation  Content Categories Destination Continent Destination Country Destination IP Device attributes Device Posture Domain Download and Upload File Size Download and Upload File Types Download and Upload Mime Type DLP Profile Is MCP  Host HTTP Method HTTP Response Package Ecosystem Package Name Package Namespace Package URL (PURL) Package Version Proxy Endpoint Security Risks Source Continent Source Country Source Internal IP Source IP Traffic Destination  Traffic Source  URL URL Path URL Path and Query URL Query Users Virtual NetworkComparison operatorsValue Regular expressionsLogical operators
+OverviewActions Allow Block Redirect Forward  Isolate Do Not Inspect Do Not Isolate Do Not Scan QuarantineSelectors Access Infrastructure Target Access Private App Application Approval Status Application Body Phase Browser Isolation  Content Categories Destination Continent Destination Country Destination IP Device attributes Device Posture Domain Download and Upload File Size Download and Upload File Types Download and Upload Mime Type DLP Profile Is MCP  Host HTTP Method HTTP Response Package Ecosystem Package Name Package Namespace Package URL (PURL) Package Version Proxy Endpoint Security Risks Source Continent Source Country Source Internal IP Source IP Traffic Destination  Traffic Source  URL URL Path URL Path and Query URL Query Users Virtual Network WebSocket UpgradeComparison operatorsValue Regular expressionsLogical operators
 
 Note
 
@@ -235,6 +235,8 @@ Selector | Operator | Value | Logic | Action
 Application | in | `Google Drive` | And | Block  
 Upload Mime Type | matches regex | `.*` |  |   
   
+When an HTTP policy blocks a WebSocket upgrade request, Gateway returns `403 Forbidden` instead of a `302 Found` redirect to the [block page](https://developers.cloudflare.com/cloudflare-one/reusable-components/custom-pages/gateway-block-page/).
+
 #### Cloudflare One Client block notifications
 
 Feature availability
@@ -1257,6 +1259,16 @@ UI name | API example
 ---|---  
 Virtual Network | `vnet.id == "957fc748-591a-e96s-a15d-1j90204a7923"`  
   
+### WebSocket Upgrade
+
+Whether the client requested a WebSocket upgrade, regardless of whether it succeeded. Use this Boolean selector in HTTP Allow and Block policies.
+
+UI name | API example  
+---|---  
+WebSocket Upgrade | `ws.upgrade`  
+  
+Use `not ws.upgrade` to match requests without a WebSocket upgrade. For a policy example and logging details, refer to [Filter WebSocket traffic](https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/common-policies/#filter-websocket-traffic).
+
 ## Comparison operators
 
 Comparison operators are the way Gateway matches traffic to a selector. When you choose a **Selector** in the dashboard policy builder, the **Operator** dropdown menu will display the available options for that selector.

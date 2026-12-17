@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/configuration/placement/
 title: Placement \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T21:23:53.831401+00:00
+fetched_at: 2026-12-17T08:12:47.518247+00:00
 ---
 
 # Placement · Cloudflare Workers docs
@@ -18,9 +18,9 @@ fetched_at: 2026-12-15T21:23:53.831401+00:00
 
 # Placement
 
-Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewUnderstand placementEnable Smart Placement Review limitations Enable smart placement Check placement status Review request duration analytics Check the cf-placement headerConfigure explicit Placement Hints Specify a cloud region Specify a host endpoint List supported regionsPlacement Behavior Review limitations cf-placement headerMultiple Workers Example: Edge authentication with a placed back-end Durable Objects
+OverviewUnderstand placementEnable Smart Placement Enable smart placement Check placement status Review request duration analyticsConfigure explicit Placement Hints Specify a cloud region Specify a host endpoint List supported regionsPlacement behavior Review limitations cf-placement headerMultiple Workers Example: Edge authentication with a placed back-end Durable ObjectsScheduled handlers (Cron Triggers)
 
 By default, [Workers](https://developers.cloudflare.com/workers/) and [Pages Functions](https://developers.cloudflare.com/pages/functions/) run in a data center closest to where the request was received. If your Worker makes requests to back-end infrastructure such as databases or APIs, it may be more performant to run that Worker closer to your back-end than the end user.
     
@@ -75,14 +75,6 @@ Smart Placement is enabled on a per-Worker basis. Once enabled, it analyzes the 
 For each candidate location, Smart Placement considers the Worker's performance and the network latency added by forwarding the request. If a candidate location is significantly faster, the request is forwarded there. Otherwise, the Worker runs in the default location closest to the request.
 
 Smart Placement only considers locations where the Worker has previously run. It cannot place your Worker in a location that does not normally receive traffic.
-
-### Review limitations
-
-  * Smart Placement only affects the execution of [fetch event handlers](https://developers.cloudflare.com/workers/runtime-apis/handlers/fetch/). It does not affect [RPC methods](https://developers.cloudflare.com/workers/runtime-apis/rpc/) or [named entrypoints](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/rpc/#named-entrypoints).
-  * Workers without a fetch event handler are ignored by Smart Placement.
-  * [Static assets](https://developers.cloudflare.com/workers/static-assets/) are always served from the location nearest to the incoming request. If your code retrieves assets via the [static assets binding](https://developers.cloudflare.com/workers/static-assets/binding/), assets are served from the location where your Worker runs.
-
-
 
 ### Enable smart placement
 
@@ -144,21 +136,6 @@ _(not present)_ | The Worker has not been analyzed yet. It runs in the default l
 Once Smart Placement is enabled, data about request duration is collected. Request duration is measured at the data center closest to the end user. By default, 1% of requests are not routed with Smart Placement to serve as a baseline for comparison.
 
 View your Worker's [request duration analytics](https://developers.cloudflare.com/workers/observability/metrics-and-analytics/#request-duration) to measure the impact of Smart Placement.
-
-### Check the `cf-placement` header
-
-Cloudflare adds a `cf-placement` header to all requests when placement is enabled. Use this header to check whether a request was routed with Smart Placement and where the Worker processed the request.
-
-The header value includes a placement type and an airport code indicating the data center location:
-
-  * `remote-LHR` — The request was routed using Smart Placement to a data center near London.
-  * `local-EWR` — The request was not routed using Smart Placement. The Worker ran in the default location near Newark.
-
-
-
-Caution
-
-The `cf-placement` header may be removed before Smart Placement exits beta.
 
 ## Configure explicit Placement Hints
 
@@ -241,31 +218,33 @@ Azure | `azure:{region}` | `azure:westeurope`, `azure:eastus`, `azure:southeasta
   
 For a full list of region codes, refer to [AWS regions ↗︎](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html), [GCP regions ↗︎](https://cloud.google.com/compute/docs/regions-zones), or [Azure regions ↗︎](https://learn.microsoft.com/en-us/azure/reliability/regions-list).
 
-## Placement Behavior
+## Placement behavior
 
-Workers placement behaves in similar fashion when either Smart Placement or Placement Hints are used. The following behavior applies to both.
+Workers placement behaves in a similar fashion when you use either Smart Placement or Placement Hints. The following behavior applies to both.
 
 ### Review limitations
 
 The following limitations apply to both Smart Placement and Placement Hints:
 
-  * Placement only affects the execution of [fetch event handlers](https://developers.cloudflare.com/workers/runtime-apis/handlers/fetch/). It does not affect [RPC methods](https://developers.cloudflare.com/workers/runtime-apis/rpc/) or [named entrypoints](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/rpc/#named-entrypoints). 
-    * Workers without a fetch event handler are ignored by placement.
+  * Placement only affects the execution of [`fetch()` event handlers](https://developers.cloudflare.com/workers/runtime-apis/handlers/fetch/) on a Worker's default entrypoint. It does not affect [RPC methods](https://developers.cloudflare.com/workers/runtime-apis/rpc/), [named entrypoints](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/rpc/#named-entrypoints), or [`scheduled()` handlers](https://developers.cloudflare.com/workers/runtime-apis/handlers/scheduled/). 
+    * Workers without a `fetch()` event handler are ignored by placement.
     * [Static assets](https://developers.cloudflare.com/workers/static-assets/) are always served from the location nearest to the incoming request. If your code retrieves assets via the [static assets binding](https://developers.cloudflare.com/workers/static-assets/binding/), assets are served from the location where your Worker runs.
-  * Placement does not pass on [`props`](https://developers.cloudflare.com/workers/runtime-apis/context/#props) from a [Service Binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/) when it forwards a `fetch()` call to the Worker's default entrypoint. For that call, `ctx.props` does not contain the values set on the binding. Calls that run in the location where they arrive keep their `props`. If your Worker relies on `ctx.props`, call it through [RPC methods](https://developers.cloudflare.com/workers/runtime-apis/rpc/) or a [named entrypoint](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/rpc/#named-entrypoints). Placement does not affect those calls.
+  * Placement does not forward [`ctx.props`](https://developers.cloudflare.com/workers/runtime-apis/context/#props) from a [Service Binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/) when a `fetch()` call is forwarded across a remote placement hop. On a remote hop, `ctx.props` is `{}` (an empty object). Calls that execute locally in the data center where they arrive preserve their `props`. If your Worker relies on `ctx.props`, call it through [RPC methods](https://developers.cloudflare.com/workers/runtime-apis/rpc/) or a [named entrypoint](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/rpc/#named-entrypoints) (which are not affected by placement), or pass caller metadata in request headers or the request body.
 
 
 
 ### `cf-placement` header
 
-Cloudflare adds a `cf-placement` header to all requests when placement is enabled. Use this header to check whether a request was routed with placement and where the Worker processed the request.
+Cloudflare adds a `cf-placement` response header when placement is enabled. Use this header to check whether a request was routed with placement and where the Worker executed.
 
-The header value includes a placement type and an airport code indicating the data center location:
+The header value includes a placement type and an airport code indicating the execution data center:
 
-  * `remote-LHR` — The request was routed using Smart Placement to a data center near London.
-  * `local-EWR` — The request was not routed using Smart Placement. The Worker ran in the default location near Newark.
+  * `remote-LHR` — The request was routed with placement to a data center near London.
+  * `local-EWR` — The request ran in the ingress data center near Newark without a remote placement hop.
 
 
+
+Inside a placed Worker's `fetch()` handler, [`request.cf.colo`](https://developers.cloudflare.com/workers/runtime-apis/request/#incomingrequestcfproperties) reports the ingress data center where the request entered Cloudflare's network, not the execution data center. Inspect the `cf-placement` response header (`remote-<COLO>` or `local-<COLO>`) to verify where the Worker ran.
 
 Caution
 
@@ -273,18 +252,22 @@ The `cf-placement` header may be removed before Smart Placement exits beta.
 
 ## Multiple Workers
 
-If you are building full-stack applications on Workers, split your edge logic (authentication, routing) and back-end logic (database queries, API calls) into separate Workers. Use [Service Bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/) to connect them with type-safe RPC.
+If you are building full-stack applications on Workers, split your edge logic (authentication, routing) and back-end logic (database queries, API calls) into separate Workers. Connect them with [HTTP Service Bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/http/) by calling `fetch()` on the placed Worker's default entrypoint.
 
 ![Smart Placement and Service Bindings](https://developers.cloudflare.com/cdn-cgi/image/onerror=redirect,width=1444,height=692,format=webp/_astro/smart-placement-service-bindings.Ce58BYeF.png)
 
 Enable placement on your back-end Worker to invoke it close to your database, while the edge Worker handles authentication close to the user.
 
+Note
+
+Placement triggers only on `fetch()` calls targeting a Worker's default entrypoint. [RPC methods](https://developers.cloudflare.com/workers/runtime-apis/rpc/) (`WorkerEntrypoint` methods) and [named entrypoints](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/rpc/#named-entrypoints) do not trigger placement — they always run in the same location as the caller. Because [`ctx.props`](https://developers.cloudflare.com/workers/runtime-apis/context/#props) on a Service Binding resets to `{}` across a remote placement hop, pass caller metadata such as an authenticated user ID in request headers or the request body.
+
 ### Example: Edge authentication with a placed back-end
 
 This example shows two Workers:
 
-  * `auth-worker` — runs at the edge (no placement), handles authentication
-  * `app-worker` — placed near your database, handles data queries
+  * `auth-worker` — runs at the edge (no placement), handles authentication, and forwards requests with `env.APP.fetch()`
+  * `app-worker` — placed near your database, handles data queries in its default `fetch()` handler
 
 
     
@@ -308,10 +291,8 @@ This example shows two Workers:
 auth-worker/src/index.tsts
     
     
-    import { AppWorker } from "../app-worker/src/index";
-    
     interface Env {
-    	APP: Service<AppWorker>;
+    	APP: Fetcher;
     }
     
     export default {
@@ -326,33 +307,64 @@ auth-worker/src/index.tsts
     			return new Response("Invalid token", { status: 403 });
     		}
     
-    		// Call the placed back-end Worker via RPC
-    		const data = await env.APP.getUser(userId);
-    		return Response.json(data);
+    		// Call the placed back-end Worker's default fetch() handler.
+    		// Pass metadata in headers or the body because ctx.props resets to {} on remote hops.
+    		const headers = new Headers(request.headers);
+    		headers.set("X-User-Id", userId);
+    		const placedRequest = new Request(request, { headers });
+    
+    		return env.APP.fetch(placedRequest);
     	},
     };
     
     async function validateToken(token: string): Promise<string | null> {
     	return token === "valid" ? "user-123" : null;
     }
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "app-worker",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-16",
+      	workersDev: false,
+      	placement: {
+      		region: "aws:us-east-1",
+      	},
+      },
+    });
+
+Wrangler
     
     
     {
     	"name": "app-worker",
     	"main": "src/index.ts",
+    	"workers_dev": false,
     	"upload_source_maps": true,
     	"placement": {
     		// Use one of the following options (mutually exclusive):
     		// "mode": "smart", // Cloudflare automatically places your Worker closest to the upstream with the most requests
-    		"region": "aws:us-east-1", // Explicit cloud region to run your Worker closest to - e.g. "gcp:us-east4" or "aws:us-east-1"
-    		// "host": "db.example.com:5432", // A host to probe (TCP/layer 4) - e.g. a database host - and place your Worker closest to
-    		// "hostname": "api.example.com", // A hostname to probe (HTTP/layer 7) - e.g. an API endpoint - and place your Worker closest to
+    		"region": "aws:us-east-1", // Explicit cloud region to run your Worker closest to (for example, "gcp:us-east4" or "aws:us-east-1")
+    		// "host": "db.example.com:5432", // A host to probe (TCP/layer 4), such as a database host
+    		// "hostname": "api.example.com", // A hostname to probe (HTTP/layer 7), such as an API endpoint
     	},
     }
     
     
     name = "app-worker"
     main = "src/index.ts"
+    workers_dev = false
     upload_source_maps = true
     
     [placement]
@@ -361,42 +373,56 @@ auth-worker/src/index.tsts
 app-worker/src/index.tsts
     
     
-    import { WorkerEntrypoint } from "cloudflare:workers";
-    
-    export default class AppWorker extends WorkerEntrypoint {
-    	async fetch() {
-    		return new Response(null, { status: 404 });
-    	}
-    
-    	// Each method runs near your database - multiple queries stay fast
-    	async getUser(userId: string) {
-    		const user = await this.env.DB.prepare("SELECT * FROM users WHERE id = ?")
-    			.bind(userId)
-    			.first();
-    		return user;
-    	}
-    
-    	async getUserListings(userId: string) {
-    		// Multiple round-trips to the DB are low-latency when placed nearby
-    		const user = await this.env.DB.prepare("SELECT * FROM users WHERE id = ?")
-    			.bind(userId)
-    			.first();
-    		const listings = await this.env.DB.prepare(
-    			"SELECT * FROM listings WHERE owner_id = ?",
-    		)
-    			.bind(userId)
-    			.all();
-    		const reviews = await this.env.DB.prepare(
-    			"SELECT * FROM reviews WHERE listing_id IN (SELECT id FROM listings WHERE owner_id = ?)",
-    		)
-    			.bind(userId)
-    			.all();
-    
-    		return { user, listings: listings.results, reviews: reviews.results };
-    	}
+    interface Env {
+    	DB: D1Database;
     }
+    
+    export default {
+    	// Default fetch() handler runs near your database - multiple queries stay fast
+    	async fetch(request: Request, env: Env): Promise<Response> {
+    		// Safe because workers_dev is false and no public routes are configured
+    		const userId = request.headers.get("X-User-Id");
+    		if (!userId) {
+    			return new Response("Missing user ID", { status: 400 });
+    		}
+    
+    		const url = new URL(request.url);
+    
+    		if (url.pathname === "/user") {
+    			const user = await env.DB.prepare("SELECT * FROM users WHERE id = ?")
+    				.bind(userId)
+    				.first();
+    			return Response.json(user);
+    		}
+    
+    		if (url.pathname === "/listings") {
+    			// Multiple round-trips to the DB are low-latency when placed nearby
+    			const user = await env.DB.prepare("SELECT * FROM users WHERE id = ?")
+    				.bind(userId)
+    				.first();
+    			const listings = await env.DB.prepare(
+    				"SELECT * FROM listings WHERE owner_id = ?",
+    			)
+    				.bind(userId)
+    				.all();
+    			const reviews = await env.DB.prepare(
+    				"SELECT * FROM reviews WHERE listing_id IN (SELECT id FROM listings WHERE owner_id = ?)",
+    			)
+    				.bind(userId)
+    				.all();
+    
+    			return Response.json({
+    				user,
+    				listings: listings.results,
+    				reviews: reviews.results,
+    			});
+    		}
+    
+    		return new Response("Not found", { status: 404 });
+    	},
+    };
 
-The `auth-worker` runs at the edge to reject unauthorized requests quickly. Authenticated requests are forwarded via RPC to `app-worker`, which runs near your database for fast queries.
+The `auth-worker` runs at the edge to reject unauthorized requests quickly. Authenticated requests are forwarded through `env.APP.fetch()` to the default `fetch()` handler of `app-worker`, which runs near your database for fast queries. Setting `"workers_dev": false` and configuring no public routes on `app-worker` keeps it unreachable from the public Internet so only `auth-worker` can call it via the Service Binding and supply `X-User-Id`.
 
 ### Durable Objects
 
@@ -433,6 +459,130 @@ src/index.tsts
     		return { session, prompts };
     	}
     }
+
+## Scheduled handlers (Cron Triggers)
+
+[`scheduled()` handlers](https://developers.cloudflare.com/workers/runtime-apis/handlers/scheduled/) invoked by [Cron Triggers](https://developers.cloudflare.com/workers/configuration/cron-triggers/) are not placed directly. They run on underutilized machines across Cloudflare's network regardless of your Placement configuration.
+
+To run scheduled work in a placed location, bind the Worker to itself (or to a separate placed Worker) with a [Service Binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/) and call `await env.SELF.fetch(...)` from `scheduled()`. Calling `fetch()` on the Service Binding routes the work through the Worker's default `fetch()` handler in the placed data center.
+
+Use an explicit Placement Hint (`region`, `host`, or `hostname`) rather than `mode: "smart"` for low-traffic or cron-only Workers. Smart Placement requires `fetch()` execution-time measurements across multiple locations before it optimizes routing. Without sufficient traffic, it reports `INSUFFICIENT_INVOCATIONS` and runs locally.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+cloudflare.config.tsts
+    
+    
+    import { bindings, defineConfig, triggers } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+      	name: "my-cron-worker",
+      	entrypoint,
+      	// Set this to today's date
+      	compatibilityDate: "2026-12-16",
+      	workersDev: false,
+      	placement: {
+      		region: "aws:us-east-1",
+      	},
+      	triggers: [triggers.scheduled({ schedule: "*/15 * * * *" })],
+      	env: {
+      		SELF: bindings.worker({ worker: "my-cron-worker" }),
+      	},
+      },
+    });
+
+Wrangler
+    
+    
+    {
+    	"name": "my-cron-worker",
+    	"main": "src/index.ts",
+    	"workers_dev": false,
+    	"triggers": {
+    		"crons": ["*/15 * * * *"],
+    	},
+    	"placement": {
+    		"region": "aws:us-east-1",
+    	},
+    	"services": [{ "binding": "SELF", "service": "my-cron-worker" }],
+    }
+    
+    
+    name = "my-cron-worker"
+    main = "src/index.ts"
+    workers_dev = false
+    
+    [triggers]
+    crons = [ "*/15 * * * *" ]
+    
+    [placement]
+    region = "aws:us-east-1"
+    
+    [[services]]
+    binding = "SELF"
+    service = "my-cron-worker"
+
+src/index.jsjs
+    
+    
+    export default {
+    	async scheduled(controller, env, ctx) {
+    		// Route scheduled work through the placed default fetch() handler
+    		const response = await env.SELF.fetch("https://internal/cron", {
+    			method: "POST",
+    			headers: { "X-Cron": controller.cron },
+    		});
+    
+    		if (!response.ok) {
+    			throw new Error(`Scheduled job failed with status ${response.status}`);
+    		}
+    	},
+    
+    	async fetch(request, env) {
+    		// Runs in the data center selected by the Placement Hint
+    		const cron = request.headers.get("X-Cron");
+    		// Perform database queries or back-end API calls here
+    		return new Response(`Processed cron: ${cron ?? "manual"}`);
+    	},
+    };
+
+src/index.tsts
+    
+    
+    interface Env {
+    	SELF: Fetcher;
+    }
+    
+    export default {
+    	async scheduled(
+    		controller: ScheduledController,
+    		env: Env,
+    		ctx: ExecutionContext,
+    	): Promise<void> {
+    		// Route scheduled work through the placed default fetch() handler
+    		const response = await env.SELF.fetch("https://internal/cron", {
+    			method: "POST",
+    			headers: { "X-Cron": controller.cron },
+    		});
+    
+    		if (!response.ok) {
+    			throw new Error(`Scheduled job failed with status ${response.status}`);
+    		}
+    	},
+    
+    	async fetch(request: Request, env: Env): Promise<Response> {
+    		// Runs in the data center selected by the Placement Hint
+    		const cron = request.headers.get("X-Cron");
+    		// Perform database queries or back-end API calls here
+    		return new Response(`Processed cron: ${cron ?? "manual"}`);
+    	},
+    };
+
+Setting `"workers_dev": false` (or `workersDev: false` in `cloudflare.config.ts`) and configuring no public routes prevents external requests from invoking the internal cron path directly. If this Worker must also serve public traffic, verify a shared secret header before executing scheduled work.
 
 [PreviousPage Rules](https://developers.cloudflare.com/workers/configuration/workers-with-page-rules/)[NextOverview](https://developers.cloudflare.com/workers/configuration/routing/)
 

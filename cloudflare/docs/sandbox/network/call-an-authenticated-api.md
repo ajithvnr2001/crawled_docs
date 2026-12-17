@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/sandbox/network/call-an-authenticated-api/
 title: Call an authenticated API from a sandbox \u00b7 Cloudflare Sandboxes docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:57:53.522446+00:00
+fetched_at: 2026-12-17T08:12:53.121029+00:00
 ---
 
 # Call an authenticated API from a sandbox · Cloudflare Sandboxes docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-08T12:57:53.522446+00:00
 
 # Call an authenticated API from a sandbox
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPrerequisitesStore the tokenCall the API from a ContainerCall the API from a Dynamic WorkerRelated resources
 
@@ -49,7 +49,7 @@ cloudflare.config.tsts
          		name: "sandbox-linux",
          		entrypoint,
          		// Set this to today's date
-         		compatibilityDate: "2026-12-08",
+         		compatibilityDate: "2026-12-16",
          		env: {
          			// Add to your existing env bindings
          			GITHUB_TOKEN: bindings.secret(),
@@ -104,6 +104,10 @@ npmyarnpnpm
 
 
 
+
+Avoid static secrets for cloud and AI APIs
+
+If the API your entrypoint calls supports OpenID Connect (OIDC) federation — such as AWS, Google Cloud, Anthropic, OpenAI, or another OIDC provider — use a [federated credential binding](https://developers.cloudflare.com/workers/configuration/federated-credentials/) (`this.env.<BINDING>.fetch()`) instead of storing a static secret. Neither the sandbox nor your Worker ever sees a token.
 
 ## Call the API from a Container
 
@@ -380,6 +384,7 @@ Authenticate callers to your Worker first, so other people cannot use the quota 
   * [`interceptOutboundHttps`](https://developers.cloudflare.com/containers/api/durable-object-container/#interceptoutboundhttps): intercept other Container destinations.
   * [Bindings](https://developers.cloudflare.com/dynamic-workers/usage/bindings/): pass other methods to a Dynamic Worker.
   * [Egress control](https://developers.cloudflare.com/dynamic-workers/usage/egress-control/): restrict or audit requests from a Dynamic Worker.
+  * [Federated credentials (OIDC)](https://developers.cloudflare.com/workers/configuration/federated-credentials/): authenticate outbound requests to AWS, Google Cloud, Anthropic, OpenAI, and other OIDC providers without storing static secrets.
   * [Secrets](https://developers.cloudflare.com/workers/configuration/secrets/): rotate or manage the token.
 
 

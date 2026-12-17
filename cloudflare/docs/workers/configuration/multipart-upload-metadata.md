@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/
 title: Multipart upload metadata \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-12T09:30:23.669464+00:00
+fetched_at: 2026-12-17T08:12:48.309301+00:00
 ---
 
 # Multipart upload metadata · Cloudflare Workers docs
@@ -18,9 +18,9 @@ fetched_at: 2026-11-12T09:30:23.669464+00:00
 
 # Multipart upload metadata
 
-Last updated Nov 11, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewSample metadataAttributesAdditional attributes: Workers Script Upload APIAdditional attributes: Version Upload APIBindings
+OverviewSample metadataAttributesAdditional attributes: Workers Script Upload APIAdditional attributes: Version Upload APIBindings Inherit bindings
 
 Note
 
@@ -53,25 +53,32 @@ The following attributes are configurable at the top-level.
 
 Note
 
-At a minimum, the `main_module` key is required to upload a Worker.
+`main_module` is required when uploading Worker code. For static-assets-only Workers, you can omit `main_module` when you provide `assets.jwt` or `keep_assets: true`.
 
-  * `main_module` `string` required
+  * `main_module` `string` optional
 
-    * The part name that contains the module entry point of the Worker that will be executed. For example, `main.js`.
+    * The part name that contains the module entry point of the Worker to execute (for example, `main.js`). Required when uploading Worker code, and optional for static-assets-only Workers when you provide `assets.jwt` or `keep_assets: true`.
   * `assets` `object` optional
 
     * [Asset](https://developers.cloudflare.com/workers/static-assets/) configuration for a Worker.
     * `config` `object` optional
       * [`base_path`](https://developers.cloudflare.com/workers/static-assets/routing/advanced/serving-a-subdirectory/) determines the URL path prefix where static assets are available.
-      * [html_handling](https://developers.cloudflare.com/workers/static-assets/routing/advanced/html-handling/) determines the redirects and rewrites of requests for HTML content.
-      * [not_found_handling](https://developers.cloudflare.com/workers/static-assets/#routing-behavior) determines the response when a request does not match a static asset.
+      * [`html_handling`](https://developers.cloudflare.com/workers/static-assets/routing/advanced/html-handling/) determines the redirects and rewrites of requests for HTML content.
+      * [`not_found_handling`](https://developers.cloudflare.com/workers/static-assets/#routing-behavior) determines the response when a request does not match a static asset.
+      * [`run_worker_first`](https://developers.cloudflare.com/workers/static-assets/binding/#run_worker_first) controls whether the Worker script runs before static assets. Accepts a boolean (`true` or `false`) or an array of route pattern strings.
     * `jwt` field provides a token authorizing assets to be attached to a Worker.
   * `keep_assets` `boolean` optional
 
-    * Specifies whether assets should be retained from a previously uploaded Worker version; used in lieu of providing a completion token.
+    * Inherits the asset bundle and `assets.config` from the most recently uploaded Worker version instead of requiring a completion token. Any `assets.config` sent in the same request is silently ignored. To update `assets.config` without re-uploading asset files, omit `keep_assets` and refer to [Direct Uploads](https://developers.cloudflare.com/workers/static-assets/direct-upload/#update-asset-configuration-without-re-uploading-files).
   * `bindings` array[object] optional
 
     * Bindings to expose in the Worker.
+  * `keep_bindings` array[string] optional
+
+    * List of binding types to preserve from the most recently uploaded Worker version without re-supplying their values. For example, pass `["secret_text"]` to preserve existing secrets during code-only uploads.
+  * `containers` array[object] optional
+
+    * [Containers](https://developers.cloudflare.com/containers/) configuration associating Durable Object classes in the Worker with containers. Each object specifies `class_name` (for example, `[{ "class_name": "MyContainer" }]`).
   * `placement` `object` optional
 
     * [Smart placement](https://developers.cloudflare.com/workers/configuration/placement/) object for the Worker.
@@ -165,6 +172,11 @@ Workers can interact with resources on the Cloudflare Developer Platform using [
     			"id": "<HYPERDRIVE_ID>"
     		},
     		{
+    			"type": "inherit",
+    			"name": "<VARIABLE_NAME>",
+    			"version_id": "latest"
+    		},
+    		{
     			"type": "kv_namespace",
     			"name": "<VARIABLE_NAME>",
     			"namespace_id": "<KV_ID>"
@@ -211,6 +223,12 @@ Workers can interact with resources on the Cloudflare Developer Platform using [
     		}
     	]
     }
+
+### Inherit bindings
+
+Use a binding with `"type": "inherit"` to carry an existing binding forward from an earlier version without re-supplying its value (for example, to preserve a `secret_text` binding).
+
+On `PUT /accounts/{account_id}/workers/scripts/{script_name}`, `POST /accounts/{account_id}/workers/scripts/{script_name}/versions`, and `PATCH /accounts/{account_id}/workers/scripts/{script_name}/settings`, `version_id` accepts only the literal `"latest"`. Passing a version UUID fails with HTTP `400` and error code `10057`. To inherit a binding from a specific version UUID, use the beta `POST /accounts/{account_id}/workers/workers/{worker_id}/versions` endpoint. For more information, refer to [Inherit binding errors (10057)](https://developers.cloudflare.com/workers/observability/errors/#inherit-binding-errors-10057).
 
 [PreviousExternal Services](https://developers.cloudflare.com/workers/configuration/integrations/external-services/)[NextPage Rules](https://developers.cloudflare.com/workers/configuration/workers-with-page-rules/)
 
