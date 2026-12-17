@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/overview/mcp/
 title: MCP Server - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T15:33:42.193397+00:00
+fetched_at: 2026-12-17T14:30:58.190812+00:00
 ---
 
 # MCP Server - Fish Audio
@@ -14,6 +14,7 @@ fetched_at: 2026-11-13T15:33:42.193397+00:00
 Back to top
 
   * Connect
+  * Check the connection
   * Try it
   * Tools
   * Credits
@@ -31,11 +32,11 @@ Connect Claude, Cursor, or another MCP client to your Fish Audio account for voi
 
 Copy pageCopy page
 
-The Fish Audio MCP server gives AI agents direct access to your Fish Audio account: they can browse the voice library, clone a voice, generate speech, transcribe audio, generate or edit images and videos, and produce multi-speaker [Story Studio](https://fish.audio/app/story-studio) projects for you.
+The Fish Audio Account MCP server lets your AI assistant browse the voice library, clone voices, generate speech, transcribe audio, generate or edit images and videos, and produce multi-speaker [Story Studio](https://fish.audio/app/story-studio) projects. The MCP shortcuts in the **Copy page** menu connect to [Docs MCP](https://docs.fish.audio/developer-guide/resources/coding-agents#docs-mcp) for documentation searches. To create media in your account, use the connection options below.
 
-  * **Endpoint** : `https://api.fish.audio/mcp` (streamable HTTP)
-  * **Authentication** : OAuth. Your MCP client opens a browser window, you sign in with your Fish Audio account, and choose the team the connection works in.
-  * **Billing** : usage is billed the same way as the [web app](https://fish.audio/app), not through the developer API. See Credits for what each tool costs.
+  * Connect to `https://api.fish.audio/mcp` over Streamable HTTP.
+  * Sign in with your Fish Audio account through OAuth in the browser and choose the team the connection can access.
+  * Check the selected team’s credits before generating. Some audio tools can use API credit when plan credits are unavailable.
 
 
 
@@ -45,9 +46,15 @@ The Fish Audio MCP server gives AI agents direct access to your Fish Audio accou
 
   * Claude.ai
 
+  * ChatGPT
+
   * Cursor
 
   * Codex CLI
+
+  * OpenClaw
+
+  * Hermes
 
   * Windsurf
 
@@ -58,11 +65,13 @@ The Fish Audio MCP server gives AI agents direct access to your Fish Audio accou
     claude mcp add --transport http fish-audio https://api.fish.audio/mcp
     
 
-Run `/mcp` inside Claude Code to sign in, then ask “Generate a short greeting with a warm English voice.”
+Run `/mcp` inside Claude Code to sign in.
 
-Go to **Settings → Connectors → Add custom connector** and enter `https://api.fish.audio/mcp`. Claude walks you through the sign-in.
+[Add Fish Audio to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Fish+Audio&connectorUrl=https%3A%2F%2Fapi.fish.audio%2Fmcp) and review the server address. To enter it yourself, go to **Customize → Connectors → Add custom connector** and paste `https://api.fish.audio/mcp`.
 
-Open the command palette (`Cmd/Ctrl+Shift+P`) → “Open MCP settings” → “Add custom MCP”, and add:
+In [ChatGPT Plugins](https://chatgpt.com/plugins), open **+** and select **Add custom MCP server**. Enter **Fish Audio** and `https://api.fish.audio/mcp`, then choose OAuth. Create and install the plugin, sign in, and select your team. This option requires permission to add a custom server in your ChatGPT workspace.
+
+[Add Fish Audio to Cursor](https://cursor.com/install-mcp?name=fish-audio&config=eyJ1cmwiOiJodHRwczovL2FwaS5maXNoLmF1ZGlvL21jcCJ9) and review the server URL before installing.To configure it manually, open the command palette (`Cmd/Ctrl+Shift+P`), choose **Open MCP settings** , then **Add custom MCP** , and add:
     
     
     {
@@ -80,6 +89,21 @@ Cursor prompts you to sign in on first use.
 
 Codex opens the browser sign-in when it adds the server. If it doesn’t, run `codex mcp login fish-audio`. Verify with `codex mcp list`.
 
+With the Gateway running, add the server in your terminal and sign in through your browser.
+    
+    
+    openclaw mcp set fish-audio '{"url":"https://api.fish.audio/mcp","transport":"streamable-http","auth":"oauth"}'
+    openclaw mcp login fish-audio
+    
+
+On a shared Gateway, review [OpenClaw’s credential sharing settings](https://docs.openclaw.ai/cli/mcp/transports) before signing in.
+
+Run this command, finish browser sign-in, and select the tools to enable.
+    
+    
+    hermes mcp add fish-audio --url https://api.fish.audio/mcp --auth oauth
+    
+
 Go to `Settings → Cascade → MCP Servers → View raw config` (`~/.codeium/windsurf/mcp_config.json`) and add:
     
     
@@ -89,6 +113,10 @@ Go to `Settings → Cascade → MCP Servers → View raw config` (`~/.codeium/wi
       }
     }
     
+
+## Check the connection
+
+Ask your assistant to “Run `list_my_workspaces` on Fish Audio. Report the team, workspaces, roles, and default workspace. Do nothing else.” This check is free. Compare the result with the team you chose at sign-in. Copying a command or opening a client does not establish a connection. If the tool is missing, check the server URL, finish OAuth sign-in, and refresh the client’s tool list. To change teams, disconnect and sign in again with the new team. To revoke access for **all connected apps** , choose **Sign out of all devices** in your Fish profile. This also signs out your other devices. Your current device stays signed in and API keys keep working.
 
 ## Try it
 
@@ -103,7 +131,7 @@ The [tools reference](https://docs.fish.audio/overview/mcp/tools) lists what eac
   * [Voices](https://docs.fish.audio/overview/mcp/tools#voices): search the voice library and clone voices
   * [Speech and transcription](https://docs.fish.audio/overview/mcp/tools#speech-and-transcription): text to speech and speech to text
   * [File uploads](https://docs.fish.audio/overview/mcp/tools#file-uploads): local files for transcription, cloning, and generation
-  * [Images and video](https://docs.fish.audio/overview/mcp/tools#images-and-video): models, estimates, and generation
+  * [Images and video](https://docs.fish.audio/overview/mcp/tools#images-and-video): [model IDs and reference prices](https://docs.fish.audio/overview/mcp/models), estimates, and generation
   * [Story Studio](https://docs.fish.audio/overview/mcp/tools#story-studio): long-form, multi-speaker audio projects
   * [Asset library](https://docs.fish.audio/overview/mcp/tools#asset-library): saved files, folders, and avatars
   * [Account and feedback](https://docs.fish.audio/overview/mcp/tools#account-and-feedback): credits, workspaces, and feedback to Fish Audio
@@ -115,6 +143,8 @@ The [tools reference](https://docs.fish.audio/overview/mcp/tools) lists what eac
 The tools the server exposes, with the exact tool names and what each one does.
 
 ## Credits
+
+Workspace checks and estimates are free. Generation and transcription use the selected team’s plan credits. Speech synthesis and transcription can draw on API credit if plan credits are unavailable. Ask for `get_credit_balance` and require approval before each paid step.
 
 Tool or area| Cost  
 ---|---  
@@ -137,7 +167,7 @@ In UTF-8, English letters, digits, and basic punctuation are one byte each, and 
   * The estimate or quote tells you when a request is over your plan, before anything is charged.
   * New voice clones are unlisted by default, so anyone with the voice ID can use them; ask for a private voice to keep one to your workspace.
   * Generated audio, images, and videos are returned as permanent links that anyone with the link can open.
-  * A connection is bound to the team you chose at sign-in; to work in another team, add the server again and choose that team.
+  * A connection is bound to the team you chose at sign-in. To change teams, disconnect and sign in again with the new team.
   * Voice, speech, transcription, and Story Studio tools use your team’s default workspace, while image, video, and asset library tools use the workspace you choose (`list_my_workspaces` lists them).
   * Tools can change between releases; reconnect your client to refresh its tool list.
 

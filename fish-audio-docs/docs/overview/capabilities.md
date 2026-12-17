@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/overview/capabilities/
 title: Overview - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T03:02:49.294626+00:00
+fetched_at: 2026-12-17T14:30:58.240454+00:00
 ---
 
 # Overview - Fish Audio
@@ -14,9 +14,12 @@ fetched_at: 2026-12-16T03:02:49.294626+00:00
 Back to top
 
   * Core features
-  * Also in the web app
+    * Generate and transcribe speech
+    * Build a voice agent
+    * Create a voice
+  * Start building
   * Models
-  * Pick your path
+  * In the web app
 
 
 
@@ -26,116 +29,123 @@ Get Started
 
 Copy pageCopy page
 
-Everything Fish Audio can do, and how to build with it
+Generate speech, transcribe audio, create voices, and build voice agents.
 
 Copy pageCopy page
 
-Fish Audio is a voice AI platform. Use the [web app](https://docs.fish.audio/overview/platform) in your browser or the [CLI](https://docs.fish.audio/cli/quickstart) in your terminal. To integrate Fish Audio into an application, use the [REST API](https://docs.fish.audio/api-reference/introduction), [SDK](https://docs.fish.audio/developer-guide/sdk-guide/quickstart), or, over WebSocket, the [Duplex API](https://docs.fish.audio/features/duplex-api) and [Fish Realtime](https://docs.fish.audio/features/fish-realtime).
+[S3 Pro](https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro#benchmarks), our text-to-speech model, is **#1** on Artificial Analysis Pronunciation Robustness, tied for **#1 overall** on the Artificial Analysis Speech Arena, and scores **100%** on the Cekura TTS benchmark (December 2026).
+
+Use Fish Audio in the [web app](https://docs.fish.audio/overview/platform), from the [CLI](https://docs.fish.audio/cli/quickstart), or through the [API](https://docs.fish.audio/api-reference/introduction) and [SDKs](https://docs.fish.audio/developer-guide/sdk-guide/quickstart).
+
+[Quickstart](https://docs.fish.audio/developer-guide/getting-started/quickstart)[Get your API key](https://docs.fish.audio/developer-guide/getting-started/api-key)
 
 ## Core features
 
+### Generate and transcribe speech
+
 ## Text to Speech
 
-Convert text into lifelike speech with the `s3-pro`, `drama-3`, `s2.1-pro`, `s2-pro`, and deprecated `s1` models.
+[](https://docs.fish.audio/features/text-to-speech)Text → Audio
 
-## Realtime Text to Speech
+Turn a script into natural speech.
 
-Stream speech as it generates, for voice agents and live apps.
+[Generate speech](https://docs.fish.audio/features/text-to-speech) · [Stream speech](https://docs.fish.audio/features/text-to-speech/realtime)
 
 ## Speech to Text
 
-Transcribe recordings with `transcribe-2-pro`: multi-speaker conversations, long recordings, emotion and sound tags, key terms, and optional timestamps.
+[](https://docs.fish.audio/features/speech-to-text)Audio → Text
 
-## Realtime Speech to Text
+Transcribe recordings and live audio.
 
-Transcribe live audio turn by turn with `transcribe-stream-2`, with turn detection for voice agents.
+[Transcribe a recording](https://docs.fish.audio/features/speech-to-text) · [Transcribe live audio](https://docs.fish.audio/features/speech-to-text/realtime)
 
-## Duplex API
+### Build a voice agent
 
-Build full-duplex voice agents with `live-3` over a WebSocket API or `fa duplex converse` in the CLI (not yet in the web app or SDKs): turn detection, backchannels, interruption handling, and streamed speech.
+Audio ⇄ Audio A voice agent listens, thinks, and speaks. Choose how much of that Fish Audio runs for you.
 
-## Fish Realtime
+Option| Listen| Think| Speak| Phone and hosting  
+---|---|---|---|---  
+**[Agent Platform](https://docs.fish.audio/agents/overview)** [From $0.0325 / min through Dec 31](https://docs.fish.audio/agents/pricing)| Fish Audio hosts it all. Use our LLM or bring your own.  
+**[Fish Realtime](https://docs.fish.audio/features/fish-realtime)** $1.20 / session hour| Fish Audio: one speech-to-speech model| You  
+**[Duplex API](https://docs.fish.audio/features/duplex-api)** $1.00 / session hour One connection. Turn‑taking included.| Fish AudioYour LLMFish Audio| You  
+**Your own pipeline** [Billed per API](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits) Three APIs you connect.| [Speech to Text](https://docs.fish.audio/features/speech-to-text/realtime)| Your LLM| [Text to Speech](https://docs.fish.audio/features/text-to-speech/realtime)| You  
+  
+No backend yet? Start with [Agent Platform](https://docs.fish.audio/agents/overview). Already have an LLM app? Start with the [Duplex API](https://docs.fish.audio/features/duplex-api).
 
-Run a speech-to-speech voice agent with `realtime-1-mini` over one WebSocket, using the OpenAI Realtime API protocol: the model hears the caller directly, takes turns, and calls your function tools.
+### Create a voice
 
 ## Voice Design
 
-Create a new voice from a text description with `voice-design-1`. No voice actor, consent, or cloning needed.
+Describe a voice in words and pick from generated samples.
 
 ## Voice Cloning
 
-Clone a voice instantly from a clip, or train a persistent model.
+Create a reusable voice from a recording.
 
-## Also in the web app
+## Start building
 
-These run in the browser, no code required. See the [Platform guide](https://docs.fish.audio/overview/platform).
+## SDKs
 
-## Professional Voice Clone
+Build with Python, TypeScript, or Go.
 
-Clone a real, verified voice at studio quality, then release it.
+## API
 
-## Voice Design in the web app
+Call REST and WebSocket endpoints.
 
-Design a voice from a plain-text description in your browser. Best for original characters.
+## CLI
 
-## Voice Changer
+Run it from your terminal or CI.
 
-Transform existing audio into a different voice.
+## AI coding agents
 
-## Story Studio
-
-Produce multi-speaker, long-form audio: audiobooks and narration.
-
-## Music & Sound Effects
-
-Generate music and cinematic sound effects from a prompt.
-
-## Audio Separation
-
-Split audio into stems, and related processing utilities.
+Install the Fish Audio skill.
 
 ## Models
 
-These text-to-speech models power most capabilities:
+The models behind each product.
 
-  * **`s3-pro`** : the recommended model. Tied for #1 overall on the Artificial Analysis Speech Arena, with lower latency than S2.1-Pro, TTFA, DPA, and ZDR guarantees available under an enterprise agreement, and the same `[bracket]` natural-language control and multi-speaker dialogue as the S2 models, plus paired scoped tags such as `<whisper>…</whisper>`.
-  * **`s3-pro-free`** : the same model at $0 for testing, prototyping, and development, under fair-use limits and without the TTFA, DPA, and ZDR guarantees available for `s3-pro` under an enterprise agreement.
-  * **`drama-3`** : built for voice direction and content creation, with plain-language directions, sounds and pauses, and paired scoped tags such as `<whisper>…</whisper>`. See [Drama 3](https://docs.fish.audio/features/text-to-speech/drama-3).
-  * **Live 3** (`live-3`): full-duplex speech model for voice agents. Available on the [Duplex API](https://docs.fish.audio/features/duplex-api) (`wss://api.fish.audio/v1/duplex/converse`, 8 languages, $1.00 / session hour) and on the [Fish Audio Agent Platform](https://docs.fish.audio/agents/overview) (`voice.engine: "live3"`, the same 8 languages), where it is the default for new agents.
-  * **Realtime1-Mini** (`realtime-1-mini`): speech-to-speech model for voice agents. It hears the caller’s audio directly, with no speech-to-text step, and answers in a Fish Audio voice. Available on [Fish Realtime](https://docs.fish.audio/api-reference/endpoint/websocket/realtime) (`wss://api.fish.audio/v1/realtime`, $1.20 / session hour) and in the Agent Platform’s [realtime mode](https://docs.fish.audio/agents/build/realtime-mode) (preview).
-  * **`s2.1-pro`** : improved quality, latency, and throughput over S2-Pro, with TTFA and DPA guarantees available under an enterprise agreement.
-  * **`s2-pro`** : the previous-generation S2 model, with multi-speaker and natural-language expression control.
-  * **`s1`** : the previous generation, with `(parenthesis)` emotion tags. S1 is deprecated and will be retired on December 31, 2026. After that date, requests that specify `s1` are served by `s3-pro`. See [Migrate from S1](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-s1).
+## S3 Pro
 
-For speech to text, select the model with the `model` header on `POST /v1/asr`:
+`s3-pro`Recommended for text to speech.
 
-  * **`transcribe-2-pro`** : the recommended model, with the same request fields and response format as `transcribe-1-pro`, plus language hints, written or spoken numbers, a verbatim option, and key terms. Send `model: transcribe-2-pro` explicitly. See [Transcribe 2](https://docs.fish.audio/developer-guide/models-pricing/models/transcribe-2).
-  * **`transcribe-1-pro`** : the previous Pro model, for everything from short clips to multi-speaker conversations (speaker markers and speaker turns) and long recordings, with inline emotion cues. Send `model: transcribe-1-pro` explicitly.
-  * **`transcribe-1`** (deprecated, retiring December 31, 2026): general transcription of short recordings. A request whose `model` header is missing or not an exact match is served by this model; after retirement, by `transcribe-2-pro`. See [Migrate from transcribe-1](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-transcribe-1).
+## Realtime1-Mini
 
-To transcribe live audio, `transcribe-stream-2` (recommended) and `transcribe-stream-1` (the default when no model is named) stream transcripts turn by turn over a WebSocket, with turn detection for voice agents. They are available through the API; see [Realtime Speech to Text](https://docs.fish.audio/features/speech-to-text/realtime). To create a new voice from a text description, use `voice-design-1` on `POST /v1/voice-design`; see [Voice Design](https://docs.fish.audio/features/voice-design). See [Models Overview](https://docs.fish.audio/developer-guide/models-pricing/models-overview) and the [S3 Pro model card](https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro) for the full lineup and languages, and [Speech to Text](https://docs.fish.audio/features/speech-to-text#input-audio) for transcription formats and limits.
+`realtime-1-mini`One model hears and responds.
 
-## Pick your path
+## Live 3
 
-## Use the web app
+`live-3`Voice layer for your own LLM.
 
-No code: generate audio, clone voices, and produce projects in your browser.
+## Drama 3
 
-## Use the CLI
+`drama-3`Directed, expressive performances.
 
-Synthesize speech, transcribe audio, and manage Voice Agents from your terminal or CI with `fa`.
+## Transcribe 2 Pro
 
-## Build with the SDK
+`transcribe-2-pro`Recommended for recordings.
 
-The Python library for your application.
+## Voice Design 1
 
-## Call the API
+`voice-design-1`New voices from a description.
 
-Raw REST and WebSocket endpoints for any language.
+[All models](https://docs.fish.audio/developer-guide/models-pricing/models-overview) · [Pricing and rate limits](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits)  
+`s1` and `transcribe-1` retire on December 31, 2026: [Deprecations](https://docs.fish.audio/developer-guide/models-pricing/deprecations).
 
-## Use your AI coding agent
+## In the web app
 
-Install the Fish Audio skill so your agent writes correct code.
+These run in the browser, no code required. See the [Platform guide](https://docs.fish.audio/overview/platform).
+
+## Create audio
+
+Voice changer, music and sound effects, audio separation.
+
+## Create voices
+
+Voice design and professional voice cloning.
+
+## Story Studio
+
+Multi-speaker audiobooks and narration.
 
 Was this page helpful?
 

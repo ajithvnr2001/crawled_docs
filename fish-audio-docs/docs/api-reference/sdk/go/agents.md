@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/go/agents/
 title: Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:55:08.078970+00:00
+fetched_at: 2026-12-17T14:31:07.304291+00:00
 ---
 
 # Agents - Fish Audio
@@ -21,6 +21,23 @@ Back to top
     * func (*AgentsBackgroundSoundsService) List
   * type AgentsCallsService
     * func (*AgentsCallsService) Create
+  * type AgentsCampaignsContactsService
+    * func (*AgentsCampaignsContactsService) Add
+    * func (*AgentsCampaignsContactsService) Clear
+    * func (*AgentsCampaignsContactsService) Delete
+    * func (*AgentsCampaignsContactsService) Get
+    * func (*AgentsCampaignsContactsService) List
+  * type AgentsCampaignsService
+    * func (*AgentsCampaignsService) Create
+    * func (*AgentsCampaignsService) Delete
+    * func (*AgentsCampaignsService) Export
+    * func (*AgentsCampaignsService) Get
+    * func (*AgentsCampaignsService) List
+    * func (*AgentsCampaignsService) Pause
+    * func (*AgentsCampaignsService) Resume
+    * func (*AgentsCampaignsService) Start
+    * func (*AgentsCampaignsService) Stop
+    * func (*AgentsCampaignsService) Update
   * type AgentsConfigService
     * func (*AgentsConfigService) Get
     * func (*AgentsConfigService) Update
@@ -30,6 +47,11 @@ Back to top
     * func (*AgentsDisclosureClipsService) Create
     * func (*AgentsDisclosureClipsService) Delete
     * func (*AgentsDisclosureClipsService) List
+  * type AgentsDoNotCallService
+    * func (*AgentsDoNotCallService) Add
+    * func (*AgentsDoNotCallService) Delete
+    * func (*AgentsDoNotCallService) List
+    * func (*AgentsDoNotCallService) Remove
   * type AgentsIntegrationsConnectionsService
     * func (*AgentsIntegrationsConnectionsService) Attach
     * func (*AgentsIntegrationsConnectionsService) Create
@@ -78,6 +100,7 @@ Back to top
     * func (*AgentsService) Update
   * type AgentsSessionsService
     * func (*AgentsSessionsService) Create
+    * func (*AgentsSessionsService) Delete
     * func (*AgentsSessionsService) End
     * func (*AgentsSessionsService) Get
     * func (*AgentsSessionsService) GetRecording
@@ -242,6 +265,147 @@ AgentsCallsService is client.Agents.Calls.
 
 Create sends POST /v1/agent/phone-calls. Place an outbound call from one of your phone numbers. Platform numbers dial US, Canada or Japan destinations, and a domestic trunk 0 after +81 (e.g. +81080…) is accepted and normalized to E.164 (+8180…). Imported SIP numbers dial through their own termination and may attach custom INVITE headers with sip_headers. Returns immediately with the session queued for dialing. Subscribe to the phone_call.dial_finished webhook or poll GET /v1/agent/sessions/{session_id} for the dial outcome and the leg’s sip_call_id. Ringing is never billed: metering starts when the callee answers. Errors carry a machine-readable reason (e.g. destination_not_allowed, insufficient_credit, concurrency_limit_exceeded).
 
+## type AgentsCampaignsContactsService
+
+AgentsCampaignsContactsService is client.Agents.Campaigns.Contacts.
+    
+    
+    type AgentsCampaignsContactsService struct {
+        // contains filtered or unexported fields
+    }
+    
+
+### func (*AgentsCampaignsContactsService) Add
+    
+    
+    func (s *AgentsCampaignsContactsService) Add(ctx context.Context, campaignID string, params *CampaignContactsAddPayload, opts ...RequestOptions) (*CampaignContactsAddResult, error)
+    
+
+Add sends POST /v1/agent/campaigns/{campaign_id}/contacts. Add up to 10,000 contacts. A row that cannot be called is left out and comes back in rejected with its reason, and the others are added. A number already in the campaign is rejected as duplicate, so sending the same rows again is safe.
+
+### func (*AgentsCampaignsContactsService) Clear
+    
+    
+    func (s *AgentsCampaignsContactsService) Clear(ctx context.Context, campaignID string, opts ...RequestOptions) error
+    
+
+Clear sends DELETE /v1/agent/campaigns/{campaign_id}/contacts. Remove every contact of a draft campaign.
+
+### func (*AgentsCampaignsContactsService) Delete
+    
+    
+    func (s *AgentsCampaignsContactsService) Delete(ctx context.Context, campaignID string, contactID string, opts ...RequestOptions) error
+    
+
+Delete sends DELETE /v1/agent/campaigns/{campaign_id}/contacts/{contact_id}. Place no more calls to a contact. A contact whose call is in progress is removed when that call ends.
+
+### func (*AgentsCampaignsContactsService) Get
+    
+    
+    func (s *AgentsCampaignsContactsService) Get(ctx context.Context, campaignID string, contactID string, opts ...RequestOptions) (*CampaignContact, error)
+    
+
+Get sends GET /v1/agent/campaigns/{campaign_id}/contacts/{contact_id}. One contact with every call placed to it.
+
+### func (*AgentsCampaignsContactsService) List
+    
+    
+    func (s *AgentsCampaignsContactsService) List(ctx context.Context, campaignID string, params *CampaignsContactsListParams, opts ...RequestOptions) (*Page[CampaignContactSummary], error)
+    
+
+List sends GET /v1/agent/campaigns/{campaign_id}/contacts. A campaign’s contacts in the order they were added, each with its last call.
+
+## type AgentsCampaignsService
+
+AgentsCampaignsService is client.Agents.Campaigns.
+    
+    
+    type AgentsCampaignsService struct {
+        Contacts *AgentsCampaignsContactsService
+        // contains filtered or unexported fields
+    }
+    
+
+### func (*AgentsCampaignsService) Create
+    
+    
+    func (s *AgentsCampaignsService) Create(ctx context.Context, params *CampaignCreatePayload, opts ...RequestOptions) (*Campaign, error)
+    
+
+Create sends POST /v1/agent/campaigns. Create an outbound campaign as a draft. It calls nobody until it is started. The campaign belongs to the workspace of its phone number, and its agent has to be in that workspace.
+
+### func (*AgentsCampaignsService) Delete
+    
+    
+    func (s *AgentsCampaignsService) Delete(ctx context.Context, campaignID string, opts ...RequestOptions) error
+    
+
+Delete sends DELETE /v1/agent/campaigns/{campaign_id}. Delete a draft, completed or stopped campaign and its contacts. The sessions of its calls stay.
+
+### func (*AgentsCampaignsService) Export
+    
+    
+    func (s *AgentsCampaignsService) Export(ctx context.Context, campaignID string, opts ...RequestOptions) (string, error)
+    
+
+Export sends GET /v1/agent/campaigns/{campaign_id}/export. Every contact as a CSV row: its number, status, calls and next call, its own variables as var. columns, and the post-call analysis of its last answered call.
+
+### func (*AgentsCampaignsService) Get
+    
+    
+    func (s *AgentsCampaignsService) Get(ctx context.Context, campaignID string, opts ...RequestOptions) (*Campaign, error)
+    
+
+Get sends GET /v1/agent/campaigns/{campaign_id}. One campaign with its counts.
+
+### func (*AgentsCampaignsService) List
+    
+    
+    func (s *AgentsCampaignsService) List(ctx context.Context, params *CampaignsListParams, opts ...RequestOptions) (*Page[Campaign], error)
+    
+
+List sends GET /v1/agent/campaigns. Your team’s campaigns with their counts, newest first.
+
+### func (*AgentsCampaignsService) Pause
+    
+    
+    func (s *AgentsCampaignsService) Pause(ctx context.Context, campaignID string, opts ...RequestOptions) (*Campaign, error)
+    
+
+Pause sends POST /v1/agent/campaigns/{campaign_id}/pause. Place no new calls. Calls in progress finish.
+
+### func (*AgentsCampaignsService) Resume
+    
+    
+    func (s *AgentsCampaignsService) Resume(ctx context.Context, campaignID string, opts ...RequestOptions) (*Campaign, error)
+    
+
+Resume sends POST /v1/agent/campaigns/{campaign_id}/resume. Dial again. A campaign the platform paused is checked first and stays paused, with its reason, while the cause still holds.
+
+### func (*AgentsCampaignsService) Start
+    
+    
+    func (s *AgentsCampaignsService) Start(ctx context.Context, campaignID string, opts ...RequestOptions) (*Campaign, error)
+    
+
+Start sends POST /v1/agent/campaigns/{campaign_id}/start. Start a draft. It runs at once, or is scheduled when start_at is still ahead. Calling it again changes nothing.
+
+### func (*AgentsCampaignsService) Stop
+    
+    
+    func (s *AgentsCampaignsService) Stop(ctx context.Context, campaignID string, opts ...RequestOptions) (*Campaign, error)
+    
+
+Stop sends POST /v1/agent/campaigns/{campaign_id}/stop. End the campaign for good: contacts still waiting are canceled, and calls in progress finish. A stopped campaign cannot be resumed.
+
+### func (*AgentsCampaignsService) Update
+    
+    
+    func (s *AgentsCampaignsService) Update(ctx context.Context, campaignID string, params *CampaignUpdatePayload, opts ...RequestOptions) (*Campaign, error)
+    
+
+Update sends PATCH /v1/agent/campaigns/{campaign_id}. Change the fields sent. A draft takes any of them. A scheduled, running or completed campaign takes name, max_concurrency and voicemail_message_on. A paused one also takes agent_id, phone_number_ids and default_dynamic_variables.
+
 ## type AgentsConfigService
 
 AgentsConfigService is client.Agents.Config.
@@ -266,7 +430,7 @@ Get sends GET /v1/agent/agents/{agent_id}/config. Read the agent’s current dra
     func (s *AgentsConfigService) Update(ctx context.Context, agentID string, params *AgentConfigPatch, opts ...RequestOptions) (*AgentConfig, error)
     
 
-Update sends PATCH /v1/agent/agents/{agent_id}/config. Patch the draft configuration section by section; omitted sections keep their value. Changes only affect live sessions after the next publish. prompt.system_prompt is limited to 64000 tokens, 32000 when llm.model is google/gemma-4-26b-a4b-it (422 beyond); keeping it under 2000 tokens is recommended for latency and cost. voice.voice_id accepts any public voice model id. voice.speaking_language accepts any of the 52 supported ISO 639-1 codes (the same set the console offers, see the Voice & language docs); anything else is 422. voice.expressive (default true) enables richer expressive delivery (emotion steering, laughter and sounds, pauses); off keeps the standard delivery. The asr section configures speech recognition. asr.model picks the model when voice.engine is fish_tts: fish_audio:transcribe-stream-2 or fish_audio:transcribe-stream-1 (Fish realtime recognition, which also decides end of turn and whether the caller is interrupting), or deepgram:nova-3. Under live3, speech recognition is managed automatically by the platform. Its former id fish_audio:transcribe-1-pro-realtime is still accepted and reads back as fish_audio:transcribe-stream-1. asr.multilingual (default false) lets recognition follow callers who switch language mid-call, off tells the recognizer to expect voice.speaking_language (models other than deepgram:nova-3 may still transcribe clear speech in another language). asr.strict_language (default false) enforces voice.speaking_language whatever asr.multilingual says: speech recognized as another language reaches the agent as [unintelligible speech]. Language is detected per utterance, so a short or heavily accented phrase in the speaking language can occasionally be detected as another language and replaced too. Only enable it when you explicitly need to stop the agent from understanding other languages. asr.keyterms is a recognition vocabulary of up to 50 plain terms (brand names, product terms, personal names), each at most 100 characters with no commas or semicolons. [] clears it and 20-50 focused terms work best. voice.background_sound sets a looping ambience the worker mixes under the agent’s voice: preset is off (default) or one of office, call_center, restaurant, cafe, city_street, phone_line, phone_line_digital, custom. volume (0-1, default 0.15) is the ambience’s gain relative to the voice. custom_asset_id names a clip uploaded through POST /v1/agent/background-sounds; required with preset: “custom”, refused otherwise (422). Replaces the whole object; an explicit null resets it to off. tool_ids and knowledge_source_ids replace their attachment lists wholesale and every id must resolve, else 422. The knowledge_sources list a config read returns under knowledge_base is read-only (422 if sent): drop it before sending a read knowledge_base back. llm.custom points the agent at your own OpenAI-compatible endpoint; mutually exclusive with llm.model, cleared with an explicit null. llm.fallback sets what the agent tries after its model fails: platform (default), manual (models in order, 1 to 3) or off. In manual, each model and primary (the agent’s own model) take optional ttft_timeout_ms (500-30000, default 5000 ms, i.e. 5 seconds, when not set) and total_timeout_ms (1000-120000, at least ttft_timeout_ms when both are set, no limit when not set), and the first model can set parallel.kick_in_ms (300-10000, default 1500) to run alongside the agent’s own model. The response is the draft as stored, which can differ from the request: - Every field comes back. Omitted fields keep their value or default. - asr.keyterms and voice.pronunciation_dictionary_ids are trimmed and de-duplicated in order. tool_ids is de-duplicated in order. - A tool that was archived drops out of tool_ids at the next tools write. - conversation.interruption_ignore_phrases collapses inner spaces and drops case-insensitive duplicates. - conversation.timezone, transfer phone numbers and transfer text fields are trimmed. - conversation.eagerness and conversation.response_wait_ms move together. The wait wins when both are sent, and the tier is derived from it. - conversation.response_max_wait_ms: 0 reads back as null (automatic). - conversation.backchannel keeps the fields you omit. strength: null goes back to the speech engine’s own setting. - conversation.reengage keeps the fields you omit, and conversation.reengage.schedule reads back as conversation.reengage.steps. - conversation also returns reengage_enabled, copied from reengage.enabled. It is deprecated. - knowledge_base.enabled becomes true when you attach sources and omit it. - llm.custom.base_url drops a trailing / and /chat/completions. llm.custom.model is trimmed. Setting llm.custom resets llm.model to the platform default. - Secrets read back as has_secret, and llm.custom.api_key as null. - voice.voice_id reads back as the name while the agent speaks one of the live3 voices. Switching voice.engine to fish_tts returns it to the agent’s Voice Library voice, and switching back to live3 restores the name. A new agent, and one still on the default voice when it switches to live3, starts on clara. - voice.live3_voice is deprecated and mirrors that name capitalized (Clara), null when voice.voice_id is a Voice Library voice. - voice also returns keyterms, multilingual_asr and asr_model copied from asr. They are deprecated. - config_hash and updated_at are set by the server. Compare against this response, or against config_hash, rather than the request body. Publishing never rewrites these values.
+Update sends PATCH /v1/agent/agents/{agent_id}/config. Patch the draft configuration section by section; omitted sections keep their value. Changes only affect live sessions after the next publish. prompt.system_prompt is limited to 64000 tokens, 32000 when llm.model is google/gemma-4-26b-a4b-it or the agent runs realtime-1-mini in realtime mode (422 beyond); keeping it under 2000 tokens is recommended for latency and cost. voice.voice_id accepts any public voice model id. voice.speaking_language accepts any of the 52 supported ISO 639-1 codes (the same set the console offers, see the Voice & language docs); anything else is 422. voice.expressive (default true) enables richer expressive delivery (emotion steering, laughter and sounds, pauses); off keeps the standard delivery. The asr section configures speech recognition. asr.model picks the model when voice.engine is fish_tts: fish_audio:transcribe-stream-2 or fish_audio:transcribe-stream-1 (Fish realtime recognition, which also decides end of turn and whether the caller is interrupting), or deepgram:nova-3. Under live3, speech recognition is managed automatically by the platform. Its former id fish_audio:transcribe-1-pro-realtime is still accepted and reads back as fish_audio:transcribe-stream-1. asr.multilingual (default false) lets recognition follow callers who switch language mid-call, off tells the recognizer to expect voice.speaking_language (models other than deepgram:nova-3 may still transcribe clear speech in another language). asr.strict_language (default false) enforces voice.speaking_language whatever asr.multilingual says: speech recognized as another language reaches the agent as [unintelligible speech]. Language is detected per utterance, so a short or heavily accented phrase in the speaking language can occasionally be detected as another language and replaced too. Only enable it when you explicitly need to stop the agent from understanding other languages. asr.keyterms is a recognition vocabulary of up to 50 plain terms (brand names, product terms, personal names), each at most 100 characters with no commas or semicolons. [] clears it and 20-50 focused terms work best. voice.background_sound sets a looping ambience the worker mixes under the agent’s voice: preset is off (default) or one of office, call_center, restaurant, cafe, city_street, phone_line, phone_line_digital, custom. volume (0-1, default 0.15) is the ambience’s gain relative to the voice. custom_asset_id names a clip uploaded through POST /v1/agent/background-sounds; required with preset: “custom”, refused otherwise (422). Replaces the whole object; an explicit null resets it to off. tool_ids and knowledge_source_ids replace their attachment lists wholesale and every id must resolve, else 422. The knowledge_sources list a config read returns under knowledge_base is read-only (422 if sent): drop it before sending a read knowledge_base back. llm.custom points the agent at your own OpenAI-compatible endpoint; mutually exclusive with llm.model, cleared with an explicit null. Its response_timeout_ms (1000-60000, default 10000 ms, i.e. 10 seconds, when not set) is how long each request waits for the endpoint to start its response; omitted, the stored value is kept. llm.fallback sets what the agent tries after its model fails: platform (default), manual (models in order, 1 to 3) or off. In manual, each model and primary (the agent’s own model) take optional ttft_timeout_ms (500-30000, default 5000 ms, i.e. 5 seconds, when not set) and total_timeout_ms (1000-120000, at least ttft_timeout_ms when both are set, no limit when not set), and the first model can set parallel.kick_in_ms (300-10000, default 1500) to run alongside the agent’s own model. The response is the draft as stored, which can differ from the request: - Every field comes back. Omitted fields keep their value or default. - asr.keyterms and voice.pronunciation_dictionary_ids are trimmed and de-duplicated in order. tool_ids is de-duplicated in order. - A tool that was archived drops out of tool_ids at the next tools write. - conversation.interruption_ignore_phrases collapses inner spaces and drops case-insensitive duplicates. - conversation.timezone, transfer phone numbers and transfer text fields are trimmed. - conversation.eagerness and conversation.response_wait_ms move together. The wait wins when both are sent, and the tier is derived from it. - conversation.response_max_wait_ms: 0 reads back as null (automatic). - conversation.backchannel keeps the fields you omit. strength: null goes back to the speech engine’s own setting. - conversation.reengage keeps the fields you omit, and conversation.reengage.schedule reads back as conversation.reengage.steps. - conversation also returns reengage_enabled, copied from reengage.enabled. It is deprecated. - knowledge_base.enabled becomes true when you attach sources and omit it. - llm.custom.base_url drops a trailing / and /chat/completions. llm.custom.model is trimmed. Setting llm.custom resets llm.model to the platform default. - Secrets read back as has_secret, and llm.custom.api_key as null. - voice.voice_id reads back as the name while the agent speaks one of the live3 voices. Switching voice.engine to fish_tts returns it to the agent’s Voice Library voice, and switching back to live3 restores the name. A new agent, and one still on the default voice when it switches to live3, starts on clara. - voice.live3_voice is deprecated and mirrors that name capitalized (Clara), null when voice.voice_id is a Voice Library voice. - voice also returns keyterms, multilingual_asr and asr_model copied from asr. They are deprecated. - config_hash and updated_at are set by the server. Compare against this response, or against config_hash, rather than the request body. Publishing never rewrites these values.
 
 ## type AgentsDeploymentsService
 
@@ -319,6 +483,48 @@ Delete sends DELETE /v1/agent/disclosure-clips/{asset_id}. Deletes the clip. An 
     
 
 List sends GET /v1/agent/disclosure-clips. List your team’s uploaded disclosure clips, newest first. Select one with prompt.disclosure.audio_asset_id (mode audio) on an agent’s config.
+
+## type AgentsDoNotCallService
+
+AgentsDoNotCallService is client.Agents.DoNotCall.
+    
+    
+    type AgentsDoNotCallService struct {
+        // contains filtered or unexported fields
+    }
+    
+
+### func (*AgentsDoNotCallService) Add
+    
+    
+    func (s *AgentsDoNotCallService) Add(ctx context.Context, params *DoNotCallAddParams, opts ...RequestOptions) (*DoNotCallAddResult, error)
+    
+
+Add sends POST /v1/agent/do-not-call. Put up to 10,000 numbers on the list. Outbound calls from the workspace to a listed number are refused with the reason do_not_call. Numbers already on the list are left as they are, a number sent twice counts once, and values that are not numbers in E.164 come back in invalid while the rest are added.
+
+### func (*AgentsDoNotCallService) Delete
+    
+    
+    func (s *AgentsDoNotCallService) Delete(ctx context.Context, entryID string, params *DoNotCallDeleteParams, opts ...RequestOptions) error
+    
+
+Delete sends DELETE /v1/agent/do-not-call/{entry_id}. Take one entry off the list. Its number can be called again.
+
+### func (*AgentsDoNotCallService) List
+    
+    
+    func (s *AgentsDoNotCallService) List(ctx context.Context, params *DoNotCallListParams, opts ...RequestOptions) (*Page[DoNotCallEntry], error)
+    
+
+List sends GET /v1/agent/do-not-call. The numbers a workspace’s outbound calls never dial, newest first. A number gets on the list when the person asks not to be called again during an outbound call, or when you add it.
+
+### func (*AgentsDoNotCallService) Remove
+    
+    
+    func (s *AgentsDoNotCallService) Remove(ctx context.Context, params *DoNotCallRemoveParams, opts ...RequestOptions) (*DoNotCallRemoveResult, error)
+    
+
+Remove sends POST /v1/agent/do-not-call/remove. Take up to 10,000 numbers off the list by number. They can be called again.
 
 ## type AgentsIntegrationsConnectionsService
 
@@ -494,7 +700,7 @@ AgentsKnowledgeSourcesService is client.Agents.Knowledge.Sources.
     func (s *AgentsKnowledgeSourcesService) Create(ctx context.Context, params *KnowledgeSourcesCreateParams, opts ...RequestOptions) (*KnowledgeSource, error)
     
 
-Create sends POST /v1/agent/knowledge-sources. Upload a plain-text or Markdown file (UTF-8, up to 1 MB) as a knowledge source. Send multipart/form-data with the file in source; name defaults to the file name. Without agent_id it creates a shared knowledge source: send folder_id to put it in a knowledge folder (otherwise it is created outside any folder; folder_id=root says so explicitly), and attach it to agents via the agent config’s knowledge_base.knowledge_source_ids. With agent_id it creates a private knowledge source of that agent and mounts it on the agent’s draft, so there is nothing to attach afterwards; publish the agent to put it live. It cannot be combined with a folder.
+Create sends POST /v1/agent/knowledge-sources. Upload a plain-text or Markdown file (UTF-8, up to 1 MB) as a knowledge source. Send multipart/form-data with the file in source; name defaults to the file name. Without agent_id it creates a shared knowledge source: send folder_id to put it in a knowledge folder (otherwise it is created outside any folder; folder_id=root says so explicitly), and attach it to agents via the agent config’s knowledge_base.knowledge_source_ids. With agent_id it creates a private knowledge source of that agent and mounts it on the agent’s draft, so there is nothing to attach afterwards; publish the agent to put it live. Private sources cannot go in a folder. Omit folder_id, pass root, or pass an empty string.
 
 ### func (*AgentsKnowledgeSourcesService) Delete
     
@@ -510,7 +716,7 @@ Delete sends DELETE /v1/agent/knowledge-sources/{source_id}. Delete a knowledge 
     func (s *AgentsKnowledgeSourcesService) Get(ctx context.Context, sourceID string, opts ...RequestOptions) (*KnowledgeSource, error)
     
 
-Get sends GET /v1/agent/knowledge-sources/{source_id}. Fetch one knowledge source including its full text content and current revision number. Any id in an agent’s config can be read here, whether the source is shared or private to the agent.
+Get sends GET /v1/agent/knowledge-sources/{source_id}. Fetch the full text and current revision number of a knowledge source. Use the source ID from the agent’s config for both shared and private sources. If the source has been deleted (archived), the request returns 404.
 
 ### func (*AgentsKnowledgeSourcesService) List
     
@@ -650,6 +856,8 @@ AgentsService is the Agent API: client.Agents.
         Calls            *AgentsCallsService
         BackgroundSounds *AgentsBackgroundSoundsService
         DisclosureClips  *AgentsDisclosureClipsService
+        Campaigns        *AgentsCampaignsService
+        DoNotCall        *AgentsDoNotCallService
         LLMModels        *AgentsLLMModelsService
         Templates        *AgentsTemplatesService
         // contains filtered or unexported fields
@@ -718,7 +926,7 @@ Publish sends POST /v1/agent/agents/{agent_id}/publish. Freeze the current draft
     func (s *AgentsService) TestCustomLLM(ctx context.Context, agentID string, opts ...RequestOptions) (*AgentCustomLLMTestResult, error)
     
 
-TestCustomLLM sends POST /v1/agent/agents/{agent_id}/llm/custom/test. Check that the agent’s saved custom LLM works. Fish sends one streamed chat-completions turn to the endpoint saved in the draft’s llm.custom, using its base_url, model, API key and headers, with the draft’s system prompt, a fixed user message and the draft’s tools, and reports what came back. There is no request body. The test reads the draft, so a change saved with PATCH /v1/agent/agents/{agent_id}/config can be tested right away. Calls use the published version: publish once the test passes. To test a different endpoint, save it to llm.custom first. An agent with no custom LLM, or one saved without an API key, returns 422. Any request body field also returns 422. Problems with your endpoint (unreachable or blocked host, timeout, a non-2xx status, a reply that is not a server-sent-event stream) are not HTTP errors: the call returns 200 and error says what went wrong. To branch on the outcome, read type and reason: they use the same values as llm_endpoint_errors in the session detail, so an error found here is the one you would see on a call. error stays as a readable explanation. The test itself has fixed limits. It sends one turn and does not retry. Fish waits up to 10 seconds for the response headers and up to 10 seconds for the first content, and gives up after 20 seconds in total. It reads at most 256 KB of the response and does not follow redirects. The API key and your custom headers are never written to logs or echoed back; where your endpoint’s reply quotes them, they are masked in error. Each team can make 30 of these calls per minute; the 31st within the same minute returns 429 and the count starts again the next minute.
+TestCustomLLM sends POST /v1/agent/agents/{agent_id}/llm/custom/test. Check that the agent’s saved custom LLM works. Fish sends one streamed chat-completions turn to the endpoint saved in the draft’s llm.custom, using its base_url, model, API key and headers, with the draft’s system prompt, a fixed user message and the draft’s tools, and reports what came back. There is no request body. The test reads the draft, so a change saved with PATCH /v1/agent/agents/{agent_id}/config can be tested right away. Calls use the published version: publish once the test passes. To test a different endpoint, save it to llm.custom first. An agent with no custom LLM, or one saved without an API key, returns 422. Any request body field also returns 422. Problems with your endpoint (unreachable or blocked host, timeout, a non-2xx status, a reply that is not a server-sent-event stream) are not HTTP errors: the call returns 200 and error says what went wrong. To branch on the outcome, read type and reason: they use the same values as llm_endpoint_errors in the session detail, so an error found here is the one you would see on a call. error stays as a readable explanation. The test sends one turn and does not retry. Fish waits for the response headers for the endpoint’s llm.custom.response_timeout_ms, 10 seconds when it is not set. The first content then has up to 10 seconds more, and the test gives up at the sum of the two, 20 seconds by default. The test does not apply llm.fallback: with mode manual a call gives the endpoint llm.fallback.primary.ttft_timeout_ms to produce its first token, which can be shorter than what passes here. It reads at most 256 KB of the response and does not follow redirects. The API key and your custom headers are never written to logs or echoed back; where your endpoint’s reply quotes them, they are masked in error. Each team can make 30 of these calls per minute; the 31st within the same minute returns 429 and the count starts again the next minute.
 
 ### func (*AgentsService) Update
     
@@ -745,6 +953,14 @@ AgentsSessionsService is client.Agents.Sessions.
     
 
 Create sends POST /v1/agent/sessions. Start a conversation session with an agent and receive a join token for the session transport (currently LiveKit WebRTC). Authenticate with an API key to start sessions with any agent in your team; without credentials only agents published as public are reachable, and when the agent restricts origins the request Origin must match its allowed origins. This call only issues the join token. The conversation starts when a client (the web SDK or the widget) joins with it, so create a session when a user starts a call, one per call. A session that no client joins before expires_at ends as failed. language (and overrides.language) accepts en, ja, zh, ko, es, fr, de, pt, it, nl; anything else is 422. Omit it to use the agent’s configured speaking language. overrides.asr.model picks the speech recognition model for this session, nested like the agent config’s asr section and with the same values as asr.model. It needs an API key. overrides.llm.fallback replaces the agent’s llm.fallback for this session, with the same shape and rules; each custom model needs its api_key. It needs an API key and llm.fallback in the agent’s overrides_allowed. When every concurrent line of your team is in use the answer is 429 with code: concurrency_limit_exceeded, a retry_after in seconds and a Retry-After header. The limit of a pay as you go team grows with its total top-ups, and burst admits sessions above it.
+
+### func (*AgentsSessionsService) Delete
+    
+    
+    func (s *AgentsSessionsService) Delete(ctx context.Context, params *AgentSessionDeletePayload, opts ...RequestOptions) (*AgentSessionDeleteResult, error)
+    
+
+Delete sends POST /v1/agent/sessions/delete. Delete sessions of your team together with their transcript, recording and post-call analysis. Send between 1 and 100 session IDs: one ID deletes one session, several delete a batch. Deletion cannot be undone. The call returns 200 with one result per ID, in results. Each result carries an outcome: deleted (also for a session deleted earlier), not_found (your team has no session with this ID), in_progress (the call, or the work that follows it, is still running: end the session first or try again shortly) or failed (the session was left unchanged, try again). One session that cannot be deleted does not stop the others. A deleted session stays in GET /v1/agent/sessions and in its total. The list and GET /v1/agent/sessions/{session_id} return it with conversation_status deleted and deleted_at set. It keeps session_id, agent_id, agent_name, status, source, direction, created_at and campaign, and every other field is null or empty. Its recording and an analysis rerun answer 410. A list filter on a field the deleted session no longer shows (conversation_status, end_reason, rejection_reason, caller_number, end_user_id, sip_call_id, call_sid) does not match it. Billing and usage records are kept: deleting a session does not change what the call cost.
 
 ### func (*AgentsSessionsService) End
     

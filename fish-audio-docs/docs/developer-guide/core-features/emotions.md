@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/core-features/emotions/
 title: Emotion Control - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:20.655545+00:00
+fetched_at: 2026-12-17T14:31:03.792068+00:00
 ---
 
 # Emotion Control - Fish Audio
@@ -82,7 +82,7 @@ Add emotional or stylistic cues in square brackets within your text:
     [excited] This is amazing news!
     
 
-The S2 TTS models will interpret these markers and adjust the voice accordingly.
+Each line above, sent on its own to `s3-pro` with the Voice Library voice Hannah: S2 and S3 Pro interpret these markers and adjust the voice accordingly.
 
 ## Complete Emotion Reference
 

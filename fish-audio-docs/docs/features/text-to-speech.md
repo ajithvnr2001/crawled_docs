@@ -1,11 +1,11 @@
 ---
 url: https://docs.fish.audio/features/text-to-speech/
-title: Text to Speech - Fish Audio
+title: Text to Speech Guide - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T00:41:21.308108+00:00
+fetched_at: 2026-12-17T14:30:58.425225+00:00
 ---
 
-# Text to Speech - Fish Audio
+# Text to Speech Guide - Fish Audio
 
 > Source: https://docs.fish.audio/features/text-to-speech/
 
@@ -37,7 +37,7 @@ Back to top
 
 Text to Speech
 
-# Text to Speech
+# Text to Speech Guide
 
 Copy pageCopy page
 
@@ -67,7 +67,7 @@ Audiobooks, explainers, ads, and video narration.
 
 ## Conversational AI
 
-Speak an assistant’s replies. Pair with [streaming](https://docs.fish.audio/features/text-to-speech/realtime) for low latency.
+Speak an assistant’s replies. Use [Streaming Text to Speech](https://docs.fish.audio/features/text-to-speech/realtime) for low latency.
 
 ## Accessibility & IVR
 
@@ -79,46 +79,96 @@ Speak in a [cloned voice](https://docs.fish.audio/features/voice-cloning) you ow
 
 ## Quick start
 
-Send text, get back audio. Choose your implementation: Install the Python SDK first: `pip install fish-audio-sdk`.
+Send text, get back audio with `s3-pro`, billed to your API credit. The [Quick Start](https://docs.fish.audio/developer-guide/getting-started/quickstart) walks through setup for each example.
 
-Python
+  * cURL
 
-API (curl)
+  * Python
 
-JavaScript
+  * JavaScript
+
+  * Go
+
+
+
+    
+    
+    curl https://api.fish.audio/v1/tts \
+      --fail \
+      -H "Authorization: Bearer $FISH_API_KEY" \
+      -H "Content-Type: application/json" \
+      -H "model: s3-pro" \
+      -d '{"text": "Hello! Welcome to Fish Audio.", "format": "mp3"}' \
+      --output welcome.mp3
+    
+
+Install the SDK first: `pip install fish-audio-sdk`.
     
     
     from fishaudio import FishAudio
     from fishaudio.utils import save
     
     client = FishAudio()  # reads FISH_API_KEY
-    audio = client.tts.convert(text="Hello from Fish Audio!", model="s3-pro")
-    save(audio, "out.mp3")
+    
+    audio = client.tts.convert(
+        text="Hello! Welcome to Fish Audio.",
+        model="s3-pro",
+    )
+    
+    save(audio, "welcome.mp3")
+    print("Saved welcome.mp3")
+    
+
+Install the SDK first: `npm install fish-audio`.
     
     
-    
-    curl --request POST https://api.fish.audio/v1/tts \
-      --header "Authorization: Bearer $FISH_API_KEY" \
-      --header "Content-Type: application/json" \
-      --header "model: s3-pro" \
-      --data '{ "text": "Hello from Fish Audio!", "format": "mp3" }' \
-      --output out.mp3
-    
-    
-    
+    import { writeFile } from "node:fs/promises";
     import { FishAudioClient } from "fish-audio";
-    import { writeFile } from "fs/promises";
     
-    const client = new FishAudioClient({ apiKey: process.env.FISH_API_KEY });
+    const client = new FishAudioClient(); // reads FISH_API_KEY
     
-    const stream = await client.textToSpeech.convert(
-      { text: "Hello from Fish Audio!" },
-      "s3-pro"
+    const audio = await client.textToSpeech.convert(
+      { text: "Hello! Welcome to Fish Audio." },
+      "s3-pro",
     );
     
-    const chunks = [];
-    for await (const chunk of stream) chunks.push(Buffer.from(chunk));
-    await writeFile("hello.mp3", Buffer.concat(chunks));
+    const bytes = await new Response(audio).arrayBuffer();
+    await writeFile("welcome.mp3", Buffer.from(bytes));
+    console.log("Saved welcome.mp3");
+    
+
+Install the SDK first, in a module: `go mod init first-request && go get github.com/fishaudio/fish-audio-go`.
+    
+    
+    package main
+    
+    import (
+    	"context"
+    	"fmt"
+    	"log"
+    	"os"
+    
+    	fishaudio "github.com/fishaudio/fish-audio-go"
+    )
+    
+    func main() {
+    	client := fishaudio.NewClient() // reads FISH_API_KEY
+    	defer client.Close()
+    
+    	ctx := context.Background()
+    	audio, err := client.TTS.Convert(ctx, &fishaudio.ConvertParams{
+    		Text:  "Hello! Welcome to Fish Audio.",
+    		Model: "s3-pro",
+    	})
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    
+    	if err := os.WriteFile("welcome.mp3", audio, 0o644); err != nil {
+    		log.Fatal(err)
+    	}
+    	fmt.Println("Saved welcome.mp3")
+    }
     
 
 ## Use a specific voice
@@ -230,7 +280,7 @@ Method| Returns| Use it for
             f.write(chunk)
     
 
-For real-time text streaming with `stream_websocket()`, see [Realtime Text to Speech](https://docs.fish.audio/features/text-to-speech/realtime).
+For real-time text streaming with `stream_websocket()`, see [Streaming Text to Speech](https://docs.fish.audio/features/text-to-speech/realtime).
 
 ### Word timestamps
 
@@ -307,7 +357,7 @@ Format| Notes
 `mp3` (default)| good size/quality balance; set `mp3_bitrate` to `64`, `128`, or `192`  
 `wav`| uncompressed, highest quality; set `sample_rate` (e.g. `44100`)  
 `pcm`| raw samples, no container; for low-latency playback and telephony pipelines  
-`opus`| efficient for streaming; bitrate is automatic (`opus_bitrate=-1000`)  
+`opus`| efficient for streaming; bitrate is automatic by default (`-1000`), or set `opus_bitrate` to `24000`, `32000`, `48000`, or `64000` (bps; in the Python SDK’s `TTSConfig`, `24`, `32`, `48`, or `64`)  
       
     
     from fishaudio.types import TTSConfig
@@ -324,7 +374,7 @@ Format| Notes
 
   * `latency="balanced"` (default): lower time-to-first-audio. Good for interactive use. For the measured time to first audio on `s3-pro` with `balanced` and `low`, see [S3 Pro benchmarks](https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro#benchmarks).
   * `latency="normal"`: most stable output, at higher latency. On `s3-pro`, you receive no audio until the whole first chunk of text has been turned into audio, so time to first audio grows with the length of that chunk: a long first chunk can delay the first audio by several seconds (3–5 seconds measured at the inference service for a first chunk of about 400–600 characters). If time to first audio matters, use `balanced` or `low`.
-  * `latency="low"`: lowest latency. Send it in the API request body, with the JavaScript SDK, or with the Python SDK: `TTSConfig(latency="low")` and the `LatencyMode` type accept it from `fish-audio-sdk` 1.8.1; in 1.8.0, `latency="low"` passed directly to a method is already sent, while `TTSConfig` rejects it. `latency: "low"` is not available on `s3-pro-free`.
+  * `latency="low"`: lowest latency. Send it in the API request body, with the JavaScript SDK, or with the Python SDK: `TTSConfig(latency="low")` and the `LatencyMode` type accept it from `fish-audio-sdk` 1.8.1; in 1.8.0, `latency="low"` passed directly to a method is already sent, while `TTSConfig` rejects it. On `s3-pro-free`, `latency: "low"` is accepted without error and runs at `balanced` latency.
   * `chunk_length` (`100`–`300`): smaller chunks start audio sooner; larger chunks are more efficient for long text. The API default is `300`; the Python SDK’s `TTSConfig` sends `200` unless you set it. On `s3-pro`, chunking is managed automatically by the service.
 
 
@@ -532,7 +582,7 @@ Each row has its own rules, so the tag you pick changes the readings. For exampl
 
 ## Going further
 
-## Stream as it generates
+## Streaming Text to Speech
 
 Lowest latency for conversational and live apps.
 
@@ -554,4 +604,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/features/text-to-speech.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/features/text-to-speech)
 
-[Changelog](https://docs.fish.audio/developer-guide/getting-started/changelog)[Realtime](https://docs.fish.audio/features/text-to-speech/realtime)
+[Changelog](https://docs.fish.audio/developer-guide/getting-started/changelog)[Streaming](https://docs.fish.audio/features/text-to-speech/realtime)

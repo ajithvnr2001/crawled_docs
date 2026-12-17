@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/resources/coding-agents/
 title: AI Coding Assistants - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T03:02:50.975688+00:00
+fetched_at: 2026-12-17T14:30:59.772546+00:00
 ---
 
 # AI Coding Assistants - Fish Audio
@@ -17,6 +17,8 @@ Back to top
     * Install options
   * Try it
   * Or connect via MCP
+    * Docs MCP
+    * Account MCP
   * Next steps
   * Support
 
@@ -117,7 +119,51 @@ Once installed, ask your agent in plain language; it will use the correct client
 
 ## Or connect via MCP
 
-The [Fish Audio MCP server](https://docs.fish.audio/overview/mcp) at `https://api.fish.audio/mcp` gives your agent tools instead of docs: it can search the voice library, clone voices, generate speech, transcribe audio, create images and videos, and produce Story Studio projects with your Fish Audio account (OAuth sign-in, no API key). See the [MCP server guide](https://docs.fish.audio/overview/mcp) for client setup and the [tool list](https://docs.fish.audio/overview/mcp/tools) for what the agent can call.
+Fish Audio runs two MCP servers. Add either or both:
+
+  * **Docs MCP** (`https://docs.fish.audio/mcp`): lets your agent search and read every page of these docs and the OpenAPI spec while it writes code, beyond the core rules the skills carry. No sign-in, no API key.
+  * **Account MCP** (`https://api.fish.audio/mcp`): lets your agent act in your Fish Audio account: generate speech, clone voices, transcribe audio. OAuth sign-in.
+
+
+
+### Docs MCP
+
+Claude Code
+
+Codex
+
+VS Code
+
+Cursor
+    
+    
+    claude mcp add --transport http --scope user \
+      fish-audio-docs https://docs.fish.audio/mcp
+    
+    
+    
+    codex mcp add fish-audio-docs --url https://docs.fish.audio/mcp
+    
+    
+    
+    code --add-mcp '{"name":"fish-audio-docs","type":"http","url":"https://docs.fish.audio/mcp"}'
+    
+    
+    
+    {
+      "mcpServers": {
+        "fish-audio-docs": {
+          "url": "https://docs.fish.audio/mcp"
+        }
+      }
+    }
+    
+
+Claude Code, Codex, and VS Code add the server for every project. In Cursor, add the `fish-audio-docs` entry to the `mcpServers` object in `~/.cursor/mcp.json` (every project) or `.cursor/mcp.json` (one project), next to any servers already there. The page menu at the top of every page (next to **Copy page**) can also copy the MCP URL, or open the install in Cursor or VS Code for you to confirm. The server answers with `search_fish_audio` (search the docs), `query_docs_filesystem_fish_audio` (read pages and the OpenAPI spec), and `submit_feedback` (report a wrong or unclear page to us).
+
+### Account MCP
+
+With the [account MCP server](https://docs.fish.audio/overview/mcp) at `https://api.fish.audio/mcp`, your agent works in your account: it can search the voice library, clone voices, generate speech, transcribe audio, create images and videos, and produce Story Studio projects (OAuth sign-in, no API key). See the [MCP server guide](https://docs.fish.audio/overview/mcp) for client setup and the [tool list](https://docs.fish.audio/overview/mcp/tools) for what the agent can call.
 
 This site also exposes [llms.txt](https://docs.fish.audio/llms.txt) and [llms-full.txt](https://docs.fish.audio/llms-full.txt) for agents that fetch docs directly.
 

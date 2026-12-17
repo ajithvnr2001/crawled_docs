@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/duplex-api/
 title: Duplex API - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T18:11:18.173247+00:00
+fetched_at: 2026-12-17T14:30:59.107168+00:00
 ---
 
 # Duplex API - Fish Audio
@@ -14,6 +14,7 @@ fetched_at: 2026-12-16T18:11:18.173247+00:00
 Back to top
 
   * What you can build
+  * Choosing the right voice product
   * Architecture
   * Try the voice-agent example
   * Connect with an SDK
@@ -45,7 +46,7 @@ Build your own voice agent with continuous audio, turn detection, interruption h
 
 Copy pageCopy page
 
-The **Fish Audio Duplex API** provides the voice layer for an application you build and operate. You bring your own language model, conversation logic, and business tools. The API receives caller audio, detects conversational turns, generates speech from your model’s text, and reports what was spoken when a caller interrupts. Use it when you want direct control of your backend and voice interaction. For the managed product with agent configuration, deployment, and monitoring, see [Fish Audio Agents](https://docs.fish.audio/agents/overview).
+The **Fish Audio Duplex API** provides the voice layer for an application you build and operate. You bring your own language model, conversation logic, and business tools. The API receives caller audio, detects conversational turns, generates speech from your model’s text, and reports what was spoken when a caller interrupts. Use it when you want direct control of your backend and voice interaction. The Duplex API runs **Live 3** (`live-3`), our full-duplex speech model. For an overview of the model, see the [Fish Audio Live 3 page](https://fish.audio/live3/).
 
 ## What you can build
 
@@ -60,6 +61,17 @@ Your own model and tools| Stream text from your chosen text or audio-native LLM 
 Voice selection| Configure a supported voice reference for the session.  
   
 The API is a voice protocol. Browser, WebRTC, or telephony connections to your application require the corresponding client or channel integration.
+
+## Choosing the right voice product
+
+Option| Listen| Think| Speak| Phone and hosting  
+---|---|---|---|---  
+**[Agent Platform](https://docs.fish.audio/agents/overview)** [From $0.0325 / min through Dec 31](https://docs.fish.audio/agents/pricing)| Fish Audio hosts it all. Use our LLM or bring your own.  
+**[Fish Realtime](https://docs.fish.audio/features/fish-realtime)** $1.20 / session hour| Fish Audio: one speech-to-speech model| You  
+**[Duplex API](https://docs.fish.audio/features/duplex-api)** $1.00 / session hour One connection. Turn‑taking included.| Fish AudioYour LLMFish Audio| You  
+**Your own pipeline** [Billed per API](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits) Three APIs you connect.| [Speech to Text](https://docs.fish.audio/features/speech-to-text/realtime)| Your LLM| [Text to Speech](https://docs.fish.audio/features/text-to-speech/realtime)| You  
+  
+No backend yet? Start with [Agent Platform](https://docs.fish.audio/agents/overview). Already have an LLM app? Start with the [Duplex API](https://docs.fish.audio/features/duplex-api).
 
 ## Architecture
 
@@ -364,7 +376,7 @@ Use `keyterms` when you expect callers to mention names, products, or specialize
     }
     
 
-Each update **replaces the whole list**. Send `{"type": "session.keyterms", "keyterms": []}` to clear it. Fish sends no acknowledgement and restores the latest accepted list if its speech recognizer reconnects during the call. If you open a new Duplex WebSocket, include the terms you still need in the new `session.start`. Both frames accept up to **100 strings before deduplication**. Fish rejects `<` and control characters (including tabs, line breaks, and `\0`) anywhere in a term. It then trims whitespace and collapses each remaining run of whitespace to a single space. Each term must be **1–32 Unicode code points** after this step. Fish keeps the first occurrence of each identical normalized term in order, preserving case. Send at most **10 updates in any 2 seconds** , excluding the initial list. Invalid keyterms in `session.start` cause `invalid_session_start` and close the connection with code `4400`. An invalid or too frequent update returns a recoverable `invalid_message` and leaves the active list unchanged. See [keyterm errors](https://docs.fish.audio/api-reference/endpoint/websocket/duplex-api-converse#keyterm-errors). On `/v1/duplex/converse` with audio-only turns (`turns.transcription: false`), Fish validates both frames and rate-limits updates, but ignores the terms. Where `/v1/duplex/speak` is enabled, it ignores `turns.*` and uses keyterms for internal interruption detection. It sends no transcripts or turn events. Keyterms require a newer SDK than the basic Duplex example. If you use `fish-audio-sdk` through 1.17.0, `fish-audio` through 0.16.0, or `fish-audio-go` through 1.11.0, use the WebSocket frames above or upgrade to a release that includes the method below. Pass the initial list when you open the call. To update it, pass the full list as `terms`.
+Each update **replaces the whole list**. Send `{"type": "session.keyterms", "keyterms": []}` to clear it. Fish sends no acknowledgement and restores the latest accepted list if its speech recognizer reconnects during the call. If you open a new Duplex WebSocket, include the terms you still need in the new `session.start`. Both frames accept up to **100 strings before deduplication**. Fish rejects `<` and control characters (including tabs, line breaks, and `\0`) anywhere in a term. It then trims whitespace and collapses each remaining run of whitespace to a single space. Each term must be **1–32 Unicode code points** after this step. Fish keeps the first occurrence of each identical normalized term in order, preserving case. Send at most **10 updates in any 2 seconds** , excluding the initial list. Invalid keyterms in `session.start` cause `invalid_session_start` and close the connection with code `4400`. An invalid or too frequent update returns a recoverable `invalid_message` and leaves the active list unchanged. See [keyterm errors](https://docs.fish.audio/api-reference/endpoint/websocket/duplex-api-converse#keyterm-errors). On `/v1/duplex/converse` with audio-only turns (`turns.transcription: false`), Fish validates both frames and rate-limits updates, but ignores the terms. Where `/v1/duplex/speak` is enabled, it ignores `turns.*` and uses keyterms for internal interruption detection. It sends no transcripts or turn events. Keyterms require a newer SDK than the basic Duplex example: `fish-audio-sdk` 1.18.0 (Python), `fish-audio` 0.17.0 (JavaScript), or `fish-audio-go` 1.12.0 or later. With an earlier release, use the WebSocket frames above or upgrade. Pass the initial list when you open the call. To update it, pass the full list as `terms`.
 
 SDK| Initial list| Replace during the call  
 ---|---|---  
@@ -394,7 +406,7 @@ If you use an audio-native LLM that reads caller audio directly, set `turns.tran
     }
     
 
-  * **`turns.transcription`** (default `true`): When `false`, Fish emits the same turn lifecycle (`turn.speech_started`, `turn.speech_ended`, `turn.eager`, `turn.resumed`, `turn.committed`, `turn.dropped`, `turn.backchannel`). `turn.eager` and `turn.committed` carry `text: null` and `language: null`, and `turn.backchannel` carries `text: null`. `turn.interim` is not emitted (even if `turns.interim: true`), `turn.committed.kind` is always `"turn"`, and `turn.dropped` only fires on `asr_lost`.
+  * **`turns.transcription`** (default `true`): When `false`, Fish emits the same turn lifecycle: `turn.committed` and `turn.dropped` need no flag, and the other events come only when you turn them on, as in transcribed mode: `turn.eager` and `turn.resumed` with `turns.eager`, `turn.backchannel` with `turns.backchannel`, and `turn.speech_started` and `turn.speech_ended` with `turns.speech_started`. These flags default to `false`. `turn.eager` and `turn.committed` carry `text: null` and `language: null`, and `turn.backchannel` carries `text: null`. `turn.interim` is not emitted (even if `turns.interim: true`), `turn.committed.kind` is always `"turn"`, and `turn.dropped` only fires on `asr_lost`.
   * **`turns.eagerness`** (`"default"` or `"low"`, optional): Accepted only when `turns.transcription` is `false` (sending `eagerness` with `transcription: true` fails with `invalid_session_start`). `"default"` favors lower turn-end latency; `"low"` waits longer before ending a turn.
   * **`audio_start_ms` and `audio_end_ms`**: Integer offsets on `turn.eager` and `turn.committed` (and `audio_start_ms` on `turn.speech_started`), measured in milliseconds from sample 0 of the `audio` frames sent to the server — including frames sent before `session.started`, audio sent during `listen.pause`, and any silence frames inserted by an SDK, while excluding server-generated keepalives. (When `turns.transcription` is `true`, these fields are `null`.)
 
@@ -495,4 +507,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/features/duplex-api.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/features/duplex-api)
 
-[Realtime](https://docs.fish.audio/features/speech-to-text/realtime)[Fish Realtime](https://docs.fish.audio/features/fish-realtime)
+[Streaming](https://docs.fish.audio/features/speech-to-text/realtime)[Fish Realtime](https://docs.fish.audio/features/fish-realtime)

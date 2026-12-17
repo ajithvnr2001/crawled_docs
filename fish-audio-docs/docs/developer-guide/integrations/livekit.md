@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/integrations/livekit/
 title: LiveKit - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T18:11:19.237267+00:00
+fetched_at: 2026-12-17T14:31:03.856734+00:00
 ---
 
 # LiveKit - Fish Audio

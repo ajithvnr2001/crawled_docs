@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/realtime-llm-to-speech/
 title: Realtime: LLM tokens \u2192 speech - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-05T16:29:27.064621+00:00
+fetched_at: 2026-12-17T14:30:59.643761+00:00
 ---
 
 # Realtime: LLM tokens → speech - Fish Audio
@@ -123,11 +123,11 @@ By default the engine buffers text until it has enough for natural prosody. Yiel
 
 The SDK sends the start/stop frames for you.
 
-A stream the server ends with an error, such as `Reference not found` for an unknown voice, raises `fishaudio.WebSocketError` (since `fish-audio-sdk` 1.9.0). Since 1.10.0, a lost connection raises `WebSocketConnectionError`, a subclass of it, and both carry `e.trace_id`. Retry with a new call. In 1.8.1, a lost connection raised `httpx_ws.WebSocketNetworkError` (with `AsyncFishAudio` and `httpx-ws` 0.9 or later, inside an exception group), and an `error` event such as `Reference not found` raised nothing: the stream kept waiting. See [Errors & Retries](https://docs.fish.audio/developer-guide/sdk-guide/python/errors) and the [Realtime WebSocket guide](https://docs.fish.audio/features/text-to-speech/realtime).
+A stream the server ends with an error, such as `Reference not found` for an unknown voice, raises `fishaudio.WebSocketError` (since `fish-audio-sdk` 1.9.0). Since 1.10.0, a lost connection raises `WebSocketConnectionError`, a subclass of it, and both carry `e.trace_id`. Retry with a new call. In 1.8.1, a lost connection raised `httpx_ws.WebSocketNetworkError` (with `AsyncFishAudio` and `httpx-ws` 0.9 or later, inside an exception group), and an `error` event such as `Reference not found` raised nothing: the stream kept waiting. See [Errors & Retries](https://docs.fish.audio/developer-guide/sdk-guide/python/errors) and [Streaming Text to Speech](https://docs.fish.audio/features/text-to-speech/realtime).
 
 ## Related
 
-  * [Realtime WebSocket guide](https://docs.fish.audio/features/text-to-speech/realtime)
+  * [Streaming Text to Speech](https://docs.fish.audio/features/text-to-speech/realtime)
   * [Errors & Retries](https://docs.fish.audio/developer-guide/sdk-guide/python/errors)
 
 

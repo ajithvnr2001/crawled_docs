@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/transcribe-to-captions/
 title: Transcribe audio to SRT/VTT captions - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T00:41:16.763817+00:00
+fetched_at: 2026-12-17T14:31:03.456377+00:00
 ---
 
 # Transcribe audio to SRT/VTT captions - Fish Audio
@@ -58,6 +58,12 @@ Keep your API key secret! Never commit it to version control or share it publicl
 This recipe uses `transcribe-2-pro`, the recommended model, which handles recordings up to 60 minutes long. Both tabs select it with the `model` request header, which the Python SDK sends for its `model` argument; without that header, the request is served and billed as `transcribe-1`. Call [`asr.transcribe()`](https://docs.fish.audio/api-reference/sdk/python/resources#transcribe) with `include_timestamps=True` (in JavaScript, `ignore_timestamps: false`) to get timed segments ([`ASRSegment`](https://docs.fish.audio/api-reference/sdk/python/types#asrsegment-objects)). Segments are word-level (one character, or a few, in Chinese and Japanese) and carry no punctuation, so group consecutive segments into caption-sized cues before you format them. Segment `start` / `end` are in **seconds** ; SRT wants `HH:MM:SS,mmm` (comma), WebVTT wants `HH:MM:SS.mmm` (dot). The recipe starts a new cue after a pause longer than 0.6 seconds, or when the cue would grow past 42 characters or 6 seconds. It joins words with a space, except between Chinese or Japanese characters, which are written without spaces. A segment can have `start` equal to `end`, so a cue with no duration gets a short one that ends no later than the next cue starts. Every cue therefore ends after it starts, as SRT and WebVTT players expect. Install the Python SDK first: `pip install --upgrade fish-audio-sdk`.
 
 The `model` argument of `asr.transcribe()` requires `fish-audio-sdk` 1.5.0 or later.
+
+Download a 10-second sample clip to run the examples as written, or use your own file:
+    
+    
+    curl -fO https://docs.fish.audio/samples/sample-speech.mp3
+    
 
 Python
 
@@ -125,7 +131,7 @@ JavaScript
         return f"{hours:02d}:{minutes:02d}:{seconds:02d}{separator}{ms:03d}"
     
     
-    with open("speech.wav", "rb") as f:
+    with open("sample-speech.mp3", "rb") as f:
         result = client.asr.transcribe(
             audio=f.read(),
             model="transcribe-2-pro",
@@ -223,7 +229,7 @@ JavaScript
     
     const result = await client.speechToText.convert(
       {
-        audio: new File([await readFile("speech.wav")], "speech.wav"),
+        audio: new File([await readFile("sample-speech.mp3")], "sample-speech.mp3"),
         ignore_timestamps: false,
         model: "transcribe-2-pro", // requires fish-audio 0.2.0 or later
       },

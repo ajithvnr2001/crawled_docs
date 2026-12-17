@@ -2,160 +2,122 @@
 url: https://docs.fish.audio/api-reference/endpoint/pronunciation-dictionary/delete-version/
 title: Delete Version - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-06T15:15:40.426698+00:00
+fetched_at: 2026-12-17T14:31:01.894921+00:00
 ---
 
 # Delete Version - Fish Audio
 
 > Source: https://docs.fish.audio/api-reference/endpoint/pronunciation-dictionary/delete-version/
 
-Delete (archive) a version
-
 cURL
+
+Python
+
+TypeScript
+
+Go
     
     
-    curl --request DELETE \
-      --url https://api.fish.audio/v1/pronunciation-dictionaries/{dictionary_id}/versions/{version_id} \
-      --header 'Authorization: Bearer <token>'
+    # YOUR_DICTIONARY_ID: the ID of one of your dictionaries.
+    # YOUR_VERSION_ID: the ID of one of its versions.
+    DICTIONARY_ID=YOUR_DICTIONARY_ID
+    VERSION_ID=YOUR_VERSION_ID
+    curl --fail --request DELETE \
+      https://api.fish.audio/v1/pronunciation-dictionaries/$DICTIONARY_ID/versions/$VERSION_ID \
+      --header "Authorization: Bearer $FISH_API_KEY"
     
     
-    import requests
     
-    url = "https://api.fish.audio/v1/pronunciation-dictionaries/{dictionary_id}/versions/{version_id}"
+    from fishaudio import FishAudio
     
-    headers = {"Authorization": "Bearer <token>"}
+    client = FishAudio()  # reads FISH_API_KEY
     
-    response = requests.delete(url, headers=headers)
+    # The SDK has no method for pronunciation dictionaries yet;
+    # client.request() sends the request with your key.
+    # YOUR_DICTIONARY_ID: the ID of one of your dictionaries.
+    # YOUR_VERSION_ID: the ID of one of its versions.
+    dictionary_id = "YOUR_DICTIONARY_ID"
+    version_id = "YOUR_VERSION_ID"
+    response = client.request(
+        "DELETE",
+        f"/v1/pronunciation-dictionaries/{dictionary_id}/versions/{version_id}",
+    )
+    print("Deleted version")
     
-    print(response.text)
     
     
-    const options = {method: 'DELETE', headers: {Authorization: 'Bearer <token>'}};
+    import { FishAudioClient } from "fish-audio";
     
-    fetch('https://api.fish.audio/v1/pronunciation-dictionaries/{dictionary_id}/versions/{version_id}', options)
-      .then(res => res.json())
-      .then(res => console.log(res))
-      .catch(err => console.error(err));
+    // Reads FISH_API_KEY from the environment.
+    const client = new FishAudioClient();
     
+    // The SDK has no method for pronunciation dictionaries yet;
+    // client.request() sends the request with your key.
+    // YOUR_DICTIONARY_ID: the ID of one of your dictionaries.
+    // YOUR_VERSION_ID: the ID of one of its versions.
+    const dictionaryId = "YOUR_DICTIONARY_ID";
+    const versionId = "YOUR_VERSION_ID";
+    await client.request(
+      "DELETE",
+      `/v1/pronunciation-dictionaries/${dictionaryId}/versions/${versionId}`
+    );
+    console.log("Deleted version");
     
-    <?php
-    
-    $curl = curl_init();
-    
-    curl_setopt_array($curl, [
-      CURLOPT_URL => "https://api.fish.audio/v1/pronunciation-dictionaries/{dictionary_id}/versions/{version_id}",
-      CURLOPT_RETURNTRANSFER => true,
-      CURLOPT_ENCODING => "",
-      CURLOPT_MAXREDIRS => 10,
-      CURLOPT_TIMEOUT => 30,
-      CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-      CURLOPT_CUSTOMREQUEST => "DELETE",
-      CURLOPT_HTTPHEADER => [
-        "Authorization: Bearer <token>"
-      ],
-    ]);
-    
-    $response = curl_exec($curl);
-    $err = curl_error($curl);
-    
-    curl_close($curl);
-    
-    if ($err) {
-      echo "cURL Error #:" . $err;
-    } else {
-      echo $response;
-    }
     
     
     package main
     
     import (
+    	"context"
     	"fmt"
-    	"net/http"
-    	"io"
+    	"log"
+    	"net/url"
+    
+    	"github.com/fishaudio/fish-audio-go"
     )
     
     func main() {
-    
-    	url := "https://api.fish.audio/v1/pronunciation-dictionaries/{dictionary_id}/versions/{version_id}"
-    
-    	req, _ := http.NewRequest("DELETE", url, nil)
-    
-    	req.Header.Add("Authorization", "Bearer <token>")
-    
-    	res, _ := http.DefaultClient.Do(req)
-    
-    	defer res.Body.Close()
-    	body, _ := io.ReadAll(res.Body)
-    
-    	fmt.Println(string(body))
-    
+    	client := fishaudio.NewClient() // reads FISH_API_KEY
+    	ctx := context.Background()
+    	// The SDK has no method for pronunciation dictionaries yet;
+    	// client.Request sends the request with your key.
+    	// YOUR_DICTIONARY_ID: the ID of one of your dictionaries.
+    	// YOUR_VERSION_ID: the ID of one of its versions.
+    	dictionaryID := "YOUR_DICTIONARY_ID"
+    	versionID := "YOUR_VERSION_ID"
+    	path := "/v1/pronunciation-dictionaries/" + url.PathEscape(dictionaryID) +
+    		"/versions/" + url.PathEscape(versionID)
+    	_, err := client.Request(ctx, "DELETE", path, nil)
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	fmt.Println("Deleted version")
     }
     
-    
-    HttpResponse<String> response = Unirest.delete("https://api.fish.audio/v1/pronunciation-dictionaries/{dictionary_id}/versions/{version_id}")
-      .header("Authorization", "Bearer <token>")
-      .asString();
-    
-    
-    require 'uri'
-    require 'net/http'
-    
-    url = URI("https://api.fish.audio/v1/pronunciation-dictionaries/{dictionary_id}/versions/{version_id}")
-    
-    http = Net::HTTP.new(url.host, url.port)
-    http.use_ssl = true
-    
-    request = Net::HTTP::Delete.new(url)
-    request["Authorization"] = 'Bearer <token>'
-    
-    response = http.request(request)
-    puts response.read_body
 
-401
+204
 
-403
+409 Latest version
 
-404
-
-409
-
-503
+409 Already archived
+    
+    
+    No content.
+    
     
     
     {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
+      "status": 409,
+      "message": "Cannot archive latest version"
     }
+    
     
     
     {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
+      "status": 409,
+      "message": "Pronunciation dictionary version is archived"
     }
     
-    
-    {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
-    }
-    
-    
-    {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
-    }
-    
-    
-    {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
-    }
 
 Pronunciation Dictionaries
 
@@ -191,159 +153,229 @@ versions
 
 Try it
 
-Delete (archive) a version
-
 cURL
+
+Python
+
+TypeScript
+
+Go
     
     
-    curl --request DELETE \
-      --url https://api.fish.audio/v1/pronunciation-dictionaries/{dictionary_id}/versions/{version_id} \
-      --header 'Authorization: Bearer <token>'
+    # YOUR_DICTIONARY_ID: the ID of one of your dictionaries.
+    # YOUR_VERSION_ID: the ID of one of its versions.
+    DICTIONARY_ID=YOUR_DICTIONARY_ID
+    VERSION_ID=YOUR_VERSION_ID
+    curl --fail --request DELETE \
+      https://api.fish.audio/v1/pronunciation-dictionaries/$DICTIONARY_ID/versions/$VERSION_ID \
+      --header "Authorization: Bearer $FISH_API_KEY"
     
     
-    import requests
     
-    url = "https://api.fish.audio/v1/pronunciation-dictionaries/{dictionary_id}/versions/{version_id}"
+    from fishaudio import FishAudio
     
-    headers = {"Authorization": "Bearer <token>"}
+    client = FishAudio()  # reads FISH_API_KEY
     
-    response = requests.delete(url, headers=headers)
+    # The SDK has no method for pronunciation dictionaries yet;
+    # client.request() sends the request with your key.
+    # YOUR_DICTIONARY_ID: the ID of one of your dictionaries.
+    # YOUR_VERSION_ID: the ID of one of its versions.
+    dictionary_id = "YOUR_DICTIONARY_ID"
+    version_id = "YOUR_VERSION_ID"
+    response = client.request(
+        "DELETE",
+        f"/v1/pronunciation-dictionaries/{dictionary_id}/versions/{version_id}",
+    )
+    print("Deleted version")
     
-    print(response.text)
     
     
-    const options = {method: 'DELETE', headers: {Authorization: 'Bearer <token>'}};
+    import { FishAudioClient } from "fish-audio";
     
-    fetch('https://api.fish.audio/v1/pronunciation-dictionaries/{dictionary_id}/versions/{version_id}', options)
-      .then(res => res.json())
-      .then(res => console.log(res))
-      .catch(err => console.error(err));
+    // Reads FISH_API_KEY from the environment.
+    const client = new FishAudioClient();
     
+    // The SDK has no method for pronunciation dictionaries yet;
+    // client.request() sends the request with your key.
+    // YOUR_DICTIONARY_ID: the ID of one of your dictionaries.
+    // YOUR_VERSION_ID: the ID of one of its versions.
+    const dictionaryId = "YOUR_DICTIONARY_ID";
+    const versionId = "YOUR_VERSION_ID";
+    await client.request(
+      "DELETE",
+      `/v1/pronunciation-dictionaries/${dictionaryId}/versions/${versionId}`
+    );
+    console.log("Deleted version");
     
-    <?php
-    
-    $curl = curl_init();
-    
-    curl_setopt_array($curl, [
-      CURLOPT_URL => "https://api.fish.audio/v1/pronunciation-dictionaries/{dictionary_id}/versions/{version_id}",
-      CURLOPT_RETURNTRANSFER => true,
-      CURLOPT_ENCODING => "",
-      CURLOPT_MAXREDIRS => 10,
-      CURLOPT_TIMEOUT => 30,
-      CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-      CURLOPT_CUSTOMREQUEST => "DELETE",
-      CURLOPT_HTTPHEADER => [
-        "Authorization: Bearer <token>"
-      ],
-    ]);
-    
-    $response = curl_exec($curl);
-    $err = curl_error($curl);
-    
-    curl_close($curl);
-    
-    if ($err) {
-      echo "cURL Error #:" . $err;
-    } else {
-      echo $response;
-    }
     
     
     package main
     
     import (
+    	"context"
     	"fmt"
-    	"net/http"
-    	"io"
+    	"log"
+    	"net/url"
+    
+    	"github.com/fishaudio/fish-audio-go"
     )
     
     func main() {
-    
-    	url := "https://api.fish.audio/v1/pronunciation-dictionaries/{dictionary_id}/versions/{version_id}"
-    
-    	req, _ := http.NewRequest("DELETE", url, nil)
-    
-    	req.Header.Add("Authorization", "Bearer <token>")
-    
-    	res, _ := http.DefaultClient.Do(req)
-    
-    	defer res.Body.Close()
-    	body, _ := io.ReadAll(res.Body)
-    
-    	fmt.Println(string(body))
-    
+    	client := fishaudio.NewClient() // reads FISH_API_KEY
+    	ctx := context.Background()
+    	// The SDK has no method for pronunciation dictionaries yet;
+    	// client.Request sends the request with your key.
+    	// YOUR_DICTIONARY_ID: the ID of one of your dictionaries.
+    	// YOUR_VERSION_ID: the ID of one of its versions.
+    	dictionaryID := "YOUR_DICTIONARY_ID"
+    	versionID := "YOUR_VERSION_ID"
+    	path := "/v1/pronunciation-dictionaries/" + url.PathEscape(dictionaryID) +
+    		"/versions/" + url.PathEscape(versionID)
+    	_, err := client.Request(ctx, "DELETE", path, nil)
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	fmt.Println("Deleted version")
     }
     
-    
-    HttpResponse<String> response = Unirest.delete("https://api.fish.audio/v1/pronunciation-dictionaries/{dictionary_id}/versions/{version_id}")
-      .header("Authorization", "Bearer <token>")
-      .asString();
-    
-    
-    require 'uri'
-    require 'net/http'
-    
-    url = URI("https://api.fish.audio/v1/pronunciation-dictionaries/{dictionary_id}/versions/{version_id}")
-    
-    http = Net::HTTP.new(url.host, url.port)
-    http.use_ssl = true
-    
-    request = Net::HTTP::Delete.new(url)
-    request["Authorization"] = 'Bearer <token>'
-    
-    response = http.request(request)
-    puts response.read_body
 
-401
+204
 
-403
+409 Latest version
 
-404
-
-409
-
-503
+409 Already archived
+    
+    
+    No content.
+    
     
     
     {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
+      "status": 409,
+      "message": "Cannot archive latest version"
     }
+    
     
     
     {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
+      "status": 409,
+      "message": "Pronunciation dictionary version is archived"
     }
     
-    
-    {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
-    }
-    
-    
-    {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
-    }
-    
-    
-    {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
-    }
 
-The latest version cannot be deleted; this returns 409. Publish a new version first if you need to retire it.
+A successful delete returns `204 No Content`. The version is archived: Get Version returns 404 for it. The latest version cannot be deleted; this returns 409. Publish a new version first if you need to retire it. Deleting a version that is already archived also returns 409.
+
+cURL
+
+Python
+
+TypeScript
+
+Go
+    
+    
+    # YOUR_DICTIONARY_ID: the ID of one of your dictionaries.
+    # YOUR_VERSION_ID: the ID of one of its versions.
+    DICTIONARY_ID=YOUR_DICTIONARY_ID
+    VERSION_ID=YOUR_VERSION_ID
+    curl --fail --request DELETE \
+      https://api.fish.audio/v1/pronunciation-dictionaries/$DICTIONARY_ID/versions/$VERSION_ID \
+      --header "Authorization: Bearer $FISH_API_KEY"
+    
+    
+    
+    from fishaudio import FishAudio
+    
+    client = FishAudio()  # reads FISH_API_KEY
+    
+    # The SDK has no method for pronunciation dictionaries yet;
+    # client.request() sends the request with your key.
+    # YOUR_DICTIONARY_ID: the ID of one of your dictionaries.
+    # YOUR_VERSION_ID: the ID of one of its versions.
+    dictionary_id = "YOUR_DICTIONARY_ID"
+    version_id = "YOUR_VERSION_ID"
+    response = client.request(
+        "DELETE",
+        f"/v1/pronunciation-dictionaries/{dictionary_id}/versions/{version_id}",
+    )
+    print("Deleted version")
+    
+    
+    
+    import { FishAudioClient } from "fish-audio";
+    
+    // Reads FISH_API_KEY from the environment.
+    const client = new FishAudioClient();
+    
+    // The SDK has no method for pronunciation dictionaries yet;
+    // client.request() sends the request with your key.
+    // YOUR_DICTIONARY_ID: the ID of one of your dictionaries.
+    // YOUR_VERSION_ID: the ID of one of its versions.
+    const dictionaryId = "YOUR_DICTIONARY_ID";
+    const versionId = "YOUR_VERSION_ID";
+    await client.request(
+      "DELETE",
+      `/v1/pronunciation-dictionaries/${dictionaryId}/versions/${versionId}`
+    );
+    console.log("Deleted version");
+    
+    
+    
+    package main
+    
+    import (
+    	"context"
+    	"fmt"
+    	"log"
+    	"net/url"
+    
+    	"github.com/fishaudio/fish-audio-go"
+    )
+    
+    func main() {
+    	client := fishaudio.NewClient() // reads FISH_API_KEY
+    	ctx := context.Background()
+    	// The SDK has no method for pronunciation dictionaries yet;
+    	// client.Request sends the request with your key.
+    	// YOUR_DICTIONARY_ID: the ID of one of your dictionaries.
+    	// YOUR_VERSION_ID: the ID of one of its versions.
+    	dictionaryID := "YOUR_DICTIONARY_ID"
+    	versionID := "YOUR_VERSION_ID"
+    	path := "/v1/pronunciation-dictionaries/" + url.PathEscape(dictionaryID) +
+    		"/versions/" + url.PathEscape(versionID)
+    	_, err := client.Request(ctx, "DELETE", path, nil)
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	fmt.Println("Deleted version")
+    }
+    
+
+204
+
+409 Latest version
+
+409 Already archived
+    
+    
+    No content.
+    
+    
+    
+    {
+      "status": 409,
+      "message": "Cannot archive latest version"
+    }
+    
+    
+    
+    {
+      "status": 409,
+      "message": "Pronunciation dictionary version is archived"
+    }
+    
 
 #### Authorizations
-
-​
 
 Authorization
 
@@ -357,15 +389,11 @@ Bearer authentication header of the form `Bearer <token>`, where `<token>` is yo
 
 #### Path Parameters
 
-​
-
 dictionary_id
 
 string
 
 required
-
-​
 
 version_id
 
@@ -385,4 +413,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/api-reference/endpoint/pronunciation-dictionary/delete-version.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/api-reference/endpoint/pronunciation-dictionary/delete-version)
 
-[Compare Versions](https://docs.fish.audio/api-reference/endpoint/pronunciation-dictionary/compare-versions)[Text to Speech](https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech)
+[Compare Versions](https://docs.fish.audio/api-reference/endpoint/pronunciation-dictionary/compare-versions)[Get Current API Key](https://docs.fish.audio/api-reference/endpoint/apikey/get-self-api-key)

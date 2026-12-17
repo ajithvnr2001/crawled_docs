@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime/
 title: WebSocket Realtime Speech to Text - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T00:41:18.448024+00:00
+fetched_at: 2026-12-17T14:31:01.105619+00:00
 ---
 
 # WebSocket Realtime Speech to Text - Fish Audio
@@ -343,7 +343,7 @@ asr
 
 realtime
 
-Connect to `wss://api.fish.audio/v1/asr/realtime` with a WebSocket client. Every message in both directions is one MessagePack map in a binary frame. A normal HTTP GET request does not start a session. For an introduction, see [Realtime Speech to Text](https://docs.fish.audio/features/speech-to-text/realtime).
+Connect to `wss://api.fish.audio/v1/asr/realtime` with a WebSocket client. Every message in both directions is one MessagePack map in a binary frame. A normal HTTP GET request does not start a session. For an introduction, see [Streaming Speech to Text](https://docs.fish.audio/features/speech-to-text/realtime).
 
 ## Before you start
 
@@ -930,7 +930,7 @@ Turn 0 is the user’s turn. The agent prepared its reply on `eager_end_of_turn`
 
 ## Related
 
-  * [Realtime Speech to Text](https://docs.fish.audio/features/speech-to-text/realtime): what the realtime model does and when to use it.
+  * [Streaming Speech to Text](https://docs.fish.audio/features/speech-to-text/realtime): how to transcribe live audio and detect turns.
   * [Transcribe a live audio stream](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/realtime-transcription): a complete client in Python and Node.js, and a browser microphone relay.
   * [Build a realtime voice agent](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/realtime-voice-agent): turn-taking, barge-in and backchannels.
   * [Speech to Text](https://docs.fish.audio/api-reference/endpoint/openapi-v1/speech-to-text): transcribe a complete audio file with `POST /v1/asr`.
@@ -1483,4 +1483,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/api-reference/endpoint/websocket/asr-realtime.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/api-reference/endpoint/websocket/asr-realtime)
 
-[Speech to Text](https://docs.fish.audio/api-reference/endpoint/openapi-v1/speech-to-text)[Voice Design](https://docs.fish.audio/api-reference/endpoint/openapi-v1/voice-design)
+[Speech to Text](https://docs.fish.audio/api-reference/endpoint/openapi-v1/speech-to-text)[Duplex API Converse](https://docs.fish.audio/api-reference/endpoint/websocket/duplex-api-converse)

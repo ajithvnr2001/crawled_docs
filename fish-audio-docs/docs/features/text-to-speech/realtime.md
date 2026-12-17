@@ -1,11 +1,11 @@
 ---
 url: https://docs.fish.audio/features/text-to-speech/realtime/
-title: Realtime Text to Speech - Fish Audio
+title: Streaming Text to Speech - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-06T16:30:19.296234+00:00
+fetched_at: 2026-12-17T14:30:58.572307+00:00
 ---
 
-# Realtime Text to Speech - Fish Audio
+# Streaming Text to Speech - Fish Audio
 
 > Source: https://docs.fish.audio/features/text-to-speech/realtime/
 
@@ -29,7 +29,7 @@ Back to top
 
 Text to Speech
 
-# Realtime Text to Speech
+# Streaming Text to Speech
 
 Copy pageCopy page
 
@@ -39,7 +39,7 @@ Copy pageCopy page
 
 Start playing audio before the whole clip is ready. Fish Audio streams speech in chunks, so your users hear the first words in a fraction of a second, essential for voice agents and live narration. Two modes: **HTTP streaming** for text you already have, and **WebSocket** for text that arrives incrementally (like LLM tokens).
 
-This page covers text to speech. To transcribe live audio, see [Realtime Speech to Text](https://docs.fish.audio/features/speech-to-text/realtime).
+This page covers text to speech. To transcribe live audio, see [Streaming Speech to Text](https://docs.fish.audio/features/speech-to-text/realtime).
 
 ## API reference
 
@@ -287,7 +287,7 @@ Both streaming paths take a `latency` mode:
 
   * `latency="balanced"` (default): low time-to-first-audio. Use it for voice agents and live LLM output.
   * `latency="normal"`: higher latency, best audio quality. Use it for narration and other output where you can wait for the first audio. On `s3-pro`, you receive no audio until the whole first chunk of text has been turned into audio, so a long first chunk (about 400–600 characters) can delay the first audio by several seconds. If time to first audio matters, use `balanced` or `low`.
-  * `"latency": "low"`: lowest latency, in the API request body, with the JavaScript SDK, or with the Python SDK: `TTSConfig(latency="low")` and the `LatencyMode` type accept it from `fish-audio-sdk` 1.8.1; in 1.8.0, `latency="low"` passed directly to a method is already sent, while `TTSConfig` rejects it. `latency: "low"` is not available on `s3-pro-free`.
+  * `"latency": "low"`: lowest latency, in the API request body, with the JavaScript SDK, or with the Python SDK: `TTSConfig(latency="low")` and the `LatencyMode` type accept it from `fish-audio-sdk` 1.8.1; in 1.8.0, `latency="low"` passed directly to a method is already sent, while `TTSConfig` rejects it. On `s3-pro-free`, `latency: "low"` is accepted without error and runs at `balanced` latency.
 
 
     

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/models-pricing/models/transcribe-2/
 title: Transcribe 2 - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T00:41:17.684801+00:00
+fetched_at: 2026-12-17T14:30:59.598467+00:00
 ---
 
 # Transcribe 2 - Fish Audio
@@ -66,7 +66,7 @@ Use it for subtitles for the deaf and hard of hearing (SDH), contact-center qual
   * **Text format** : `results.text_format` in `config` or `configure` sets the style for numbers, amounts, and times (`"written"` or `"spoken"`). `transcribe-stream-1` refuses it.
   * **Speaker turns & primary speaker**: `results.speaker_turns` returns structured speaker entries alongside `text` (on both models); `results.primary_speaker` enables opt-in acoustic primary-speaker filtering on finalized multi-speaker turns (`transcribe-stream-2` only).
 
-See [Realtime Speech to Text](https://docs.fish.audio/features/speech-to-text/realtime) and the [WebSocket reference](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime).
+See [Streaming Speech to Text](https://docs.fish.audio/features/speech-to-text/realtime) and the [WebSocket reference](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime).
 
 ## Benchmarks
 
@@ -121,7 +121,7 @@ Need help? Check out these resources:
   * [API Reference](https://docs.fish.audio/api-reference/introduction) \- Complete API documentation
   * [Create a Voice Clone](https://docs.fish.audio/api-reference/endpoint/model/create-model) \- Create a voice clone model
   * [Generate Speech](https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech) \- Generate realistic speech
-  * [Real-time Streaming](https://docs.fish.audio/features/text-to-speech/realtime) \- WebSocket for real-time streaming
+  * [Streaming Text to Speech](https://docs.fish.audio/features/text-to-speech/realtime) \- Stream audio over HTTP or WebSocket
   * [Discord Community](https://discord.com/invite/dF9Db2Tt3Y) \- Get help from the community
   * [Support Email](mailto:support@fish.audio) \- Contact our support team
 

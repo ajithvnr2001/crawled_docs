@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/quickstart/
 title: SDK Quickstart - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T00:41:21.076667+00:00
+fetched_at: 2026-12-17T14:30:59.547159+00:00
 ---
 
 # SDK Quickstart - Fish Audio
@@ -20,7 +20,7 @@ Back to top
 
 
 
-Set Up the SDK
+Get Started
 
 # SDK Quickstart
 
@@ -34,13 +34,15 @@ The fastest path from zero to playable audio with the official Fish Audio SDKs. 
 
 The JavaScript SDK (`fish-audio` on npm) requires Node.js 20 or later and works with both `import` and `require`. See the [JavaScript SDK reference](https://docs.fish.audio/api-reference/sdk/javascript/api-reference) for its full surface.
 
-The Go SDK (`github.com/fishaudio/fish-audio-go`) requires Go 1.22 or later. This quickstart covers Python and JavaScript; see the [Go SDK reference](https://docs.fish.audio/api-reference/sdk/go/client) for the Go client.
+The Go SDK (`github.com/fishaudio/fish-audio-go`) requires Go 1.22 or later. See the [Go SDK reference](https://docs.fish.audio/api-reference/sdk/go/client) for its full surface.
 
 ## 1\. Install
 
 Python
 
 JavaScript
+
+Go
     
     
     pip install fish-audio-sdk
@@ -52,8 +54,11 @@ JavaScript
     
     npm install fish-audio
     
-
-The JavaScript example plays the audio with `play()`, which runs `ffplay`, so install [ffmpeg](https://ffmpeg.org/) first; without it, `play()` throws `ffplay from ffmpeg not found`.
+    
+    
+    go mod init first-request
+    go get github.com/fishaudio/fish-audio-go
+    
 
 ## 2\. Authenticate
 
@@ -79,7 +84,7 @@ Once you have an account, you’ll need an API key to authenticate your requests
 
 Keep your API key secret! Never commit it to version control or share it publicly.
 
-Both SDKs read your key from the `FISH_API_KEY` environment variable:
+All three SDKs read your key from the `FISH_API_KEY` environment variable:
     
     
     export FISH_API_KEY=your_api_key_here
@@ -87,9 +92,18 @@ Both SDKs read your key from the `FISH_API_KEY` environment variable:
 
 ## 3\. Generate your first audio
 
-Python
+The examples use [`s3-pro`](https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro), our recommended model, and are the same as in the [Quick Start](https://docs.fish.audio/developer-guide/getting-started/quickstart). Requests are billed to your API credit: new developer accounts may receive a one-time free API credit on [Get Started](https://fish.audio/app/developers/get-started/?utm_source=docs&utm_medium=sdk-quickstart&utm_content=signup-credit); otherwise add API credit on [API Billing](https://fish.audio/app/developers/billing/).
 
-JavaScript
+  * Python
+
+  * JavaScript
+
+  * Go
+
+
+
+
+Save as `first_request.py` and run `python first_request.py`:
     
     
     from fishaudio import FishAudio
@@ -97,19 +111,68 @@ JavaScript
     
     client = FishAudio()  # reads FISH_API_KEY
     
-    audio = client.tts.convert(text="Hello from Fish Audio!", model="s3-pro")
-    save(audio, "output.mp3")
+    audio = client.tts.convert(
+        text="Hello! Welcome to Fish Audio.",
+        model="s3-pro",
+    )
     
-    
-    
-    import { FishAudioClient, play } from "fish-audio";
-    
-    const client = new FishAudioClient(); // reads FISH_API_KEY
-    const audio = await client.textToSpeech.convert({ text: "Hello from Fish Audio!" }, "s3-pro");
-    await play(audio);
+    save(audio, "welcome.mp3")
+    print("Saved welcome.mp3")
     
 
-Run it, and you’ll have `output.mp3` (Python) or local playback (JavaScript).
+Save as `first_request.mjs` and run `node first_request.mjs`:
+    
+    
+    import { writeFile } from "node:fs/promises";
+    import { FishAudioClient } from "fish-audio";
+    
+    const client = new FishAudioClient(); // reads FISH_API_KEY
+    
+    const audio = await client.textToSpeech.convert(
+      { text: "Hello! Welcome to Fish Audio." },
+      "s3-pro",
+    );
+    
+    const bytes = await new Response(audio).arrayBuffer();
+    await writeFile("welcome.mp3", Buffer.from(bytes));
+    console.log("Saved welcome.mp3");
+    
+
+Save as `main.go` in the module directory and run `go run .`:
+    
+    
+    package main
+    
+    import (
+    	"context"
+    	"fmt"
+    	"log"
+    	"os"
+    
+    	fishaudio "github.com/fishaudio/fish-audio-go"
+    )
+    
+    func main() {
+    	client := fishaudio.NewClient() // reads FISH_API_KEY
+    	defer client.Close()
+    
+    	ctx := context.Background()
+    	audio, err := client.TTS.Convert(ctx, &fishaudio.ConvertParams{
+    		Text:  "Hello! Welcome to Fish Audio.",
+    		Model: "s3-pro",
+    	})
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    
+    	if err := os.WriteFile("welcome.mp3", audio, 0o644); err != nil {
+    		log.Fatal(err)
+    	}
+    	fmt.Println("Saved welcome.mp3")
+    }
+    
+
+Each example saves `welcome.mp3` in the current directory. Open it in any media player.
 
 Want async in Python? Every method mirrors onto `AsyncFishAudio`: `async with AsyncFishAudio() as client: audio = await client.tts.convert(text="...", model="s3-pro")`.
 
@@ -123,7 +186,7 @@ Voices, formats, prosody, and model selection
 
 Instant cloning and persistent voice models
 
-## Realtime WebSocket
+## Streaming Text to Speech
 
 Stream LLM tokens to speech as they arrive
 

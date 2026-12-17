@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/integrations/hermes-agent/
 title: Hermes Agent - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:19.331932+00:00
+fetched_at: 2026-12-17T14:31:00.372605+00:00
 ---
 
 # Hermes Agent - Fish Audio
@@ -133,7 +133,7 @@ Save a short voice name in any Unicode script (up to 50 per profile), then use i
           settings:
             streaming: auto # auto | "off"
             live_transcription: realtime # realtime | compat
-            allow_free_model: true # false = never use s2.1-pro-free
+            allow_free_model: true # false = never use s3-pro-free
     
 
 Additional `plugins.entries.fish-audio.settings` options include `base_url` (an HTTPS URL, or HTTP on loopback, for a self-hosted Fish Audio endpoint) and `operator_account: true` (for operator-owned Fish accounts, hiding balances, billing links, and account-wide voices and dictionaries from end users).
@@ -142,7 +142,7 @@ Additional `plugins.entries.fish-audio.settings` options include `base_url` (an 
 
   * **Text-to-speech and streaming voice** : Voice replies, read-aloud, and voice notes use Fish Audio. S2 models (`s2.1-pro`, `s2-pro`) follow inline [emotion and delivery cues](https://docs.fish.audio/developer-guide/core-features/emotions) in square brackets such as `[excited]` or `[whispering]`, and support multi-speaker dialogue (`<|speaker:N|>`). On Hermes 0.21.6 or newer, CLI voice mode, the TUI, Desktop read-aloud, and gateway streaming stream 24 kHz PCM sentence by sentence (`POST /v1/tts`), retrying temporary rejections before audio starts; Hermes 0.21.5 synthesizes whole files before playback. (`s1` is deprecated and retires December 31, 2026.)
   * **Drama 3** : Switch to [Drama 3](https://docs.fish.audio/features/text-to-speech/drama-3) with `/fish model drama-3`. Plain-language performance directions and sounds in square brackets work in every voice reply; agents send word-level tags such as `<whisper>…</whisper>` and multi-speaker markup through `fish_speak`, which passes them to Fish Audio unchanged.
-  * **Speech-to-text and live dictation** : Voice notes and recordings use `transcribe-1-pro` (`transcribe-1` is deprecated and retires December 31, 2026). On Hermes 0.21.6 or newer, set `stt.streaming: true` for live dictation in CLI voice mode, the TUI, and Desktop’s composer mic. By default, live dictation streams 16-bit PCM to Fish Audio’s native [realtime speech-to-text](https://docs.fish.audio/features/speech-to-text/realtime) endpoint (`transcribe-stream-1`) for word-by-word draft captions, billed per second of open session; failed or incomplete live sessions automatically fall back to file transcription. Set `live_transcription: compat` to use the ElevenLabs-compatible endpoint with phrase captions billed per committed phrase.
+  * **Speech-to-text and live dictation** : Voice notes and recordings use `transcribe-1-pro` (`transcribe-1` is deprecated and retires December 31, 2026). On Hermes 0.21.6 or newer, set `stt.streaming: true` for live dictation in CLI voice mode, the TUI, and Desktop’s composer mic. By default, live dictation streams 16-bit PCM to Fish Audio’s native [Streaming Speech to Text](https://docs.fish.audio/features/speech-to-text/realtime) endpoint (`transcribe-stream-1`) for word-by-word draft captions, billed per second of open session; failed or incomplete live sessions automatically fall back to file transcription. Set `live_transcription: compat` to use the ElevenLabs-compatible endpoint with phrase captions billed per committed phrase.
   * **Pronunciation dictionaries** : Create, publish, and pin up to three reusable [pronunciation dictionaries](https://docs.fish.audio/developer-guide/core-features/fine-grained-control/pronunciation-dictionaries) per profile with `fish_pronunciations`, or pass per-call `pronunciations` (phonemes), `spoken_as` (plain-text alias replacements), or `dictionaries` to `fish_speak`.
   * **Agent tools** (toolset `fish_audio`): 
     * `fish_speak`: Expressive and multi-speaker speech with `delivery` (`voice` or `file`), non-overwriting `output_path`, `language`, `speed`, pronunciations, and `timestamps: true` (word timings, complete `.alignment.json` sidecar, and SRT/WebVTT subtitles).

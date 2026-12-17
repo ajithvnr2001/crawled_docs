@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/test/preview-calls/
 title: Voice Agent Preview Calls - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-02T04:48:04.838743+00:00
+fetched_at: 2026-12-17T14:31:11.538567+00:00
 ---
 
 # Voice Agent Preview Calls - Fish Audio
@@ -34,7 +34,7 @@ Talk to your draft agent in a live voice call, right in the Builder
 
 Copy pageCopy page
 
-Preview calls let you hold a live voice conversation with your agent without leaving the Builder. Every call runs against your current **draft** configuration: edit the system prompt, pick a different voice, and call again to hear the difference immediately, no publish required.
+Preview calls let you hold a live voice conversation with your agent without leaving the Builder. Every call runs against your current **draft** configuration: edit the system prompt, pick a different voice, and call again to hear the difference immediately, no publish required. A preview call is billed like a web session. See [Pricing](https://docs.fish.audio/agents/pricing#conversations).
 
 ## Start a preview call
 
@@ -136,4 +136,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/agents/test/preview-calls.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/agents/test/preview-calls)
 
-[LLM Fallback](https://docs.fish.audio/agents/build/llm-fallback)[Agent Tests](https://docs.fish.audio/agents/test/agent-tests)
+[Time & Timezone](https://docs.fish.audio/agents/build/time-timezone)[Agent Tests](https://docs.fish.audio/agents/test/agent-tests)

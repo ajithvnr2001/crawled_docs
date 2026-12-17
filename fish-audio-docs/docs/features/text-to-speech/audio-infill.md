@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/text-to-speech/audio-infill/
 title: Audio Infill - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:22.031875+00:00
+fetched_at: 2026-12-17T14:30:58.619115+00:00
 ---
 
 # Audio Infill - Fish Audio
@@ -140,7 +140,7 @@ Need help? Check out these resources:
   * [API Reference](https://docs.fish.audio/api-reference/introduction) \- Complete API documentation
   * [Create a Voice Clone](https://docs.fish.audio/api-reference/endpoint/model/create-model) \- Create a voice clone model
   * [Generate Speech](https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech) \- Generate realistic speech
-  * [Real-time Streaming](https://docs.fish.audio/features/text-to-speech/realtime) \- WebSocket for real-time streaming
+  * [Streaming Text to Speech](https://docs.fish.audio/features/text-to-speech/realtime) \- Stream audio over HTTP or WebSocket
   * [Discord Community](https://discord.com/invite/dF9Db2Tt3Y) \- Get help from the community
   * [Support Email](mailto:support@fish.audio) \- Contact our support team
 

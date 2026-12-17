@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/manage-voices/
 title: Manage Voices - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T03:02:49.434770+00:00
+fetched_at: 2026-12-17T14:30:58.732989+00:00
 ---
 
 # Manage Voices - Fish Audio

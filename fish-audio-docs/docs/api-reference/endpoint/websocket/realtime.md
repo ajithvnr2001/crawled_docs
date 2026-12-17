@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/websocket/realtime/
 title: Fish Realtime - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T18:11:19.711861+00:00
+fetched_at: 2026-12-17T14:31:00.905928+00:00
 ---
 
 # Fish Realtime - Fish Audio

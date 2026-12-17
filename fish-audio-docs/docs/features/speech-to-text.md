@@ -1,11 +1,11 @@
 ---
 url: https://docs.fish.audio/features/speech-to-text/
-title: Speech to Text - Fish Audio
+title: Speech to Text Guide - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T00:41:16.671260+00:00
+fetched_at: 2026-12-17T14:30:59.006862+00:00
 ---
 
-# Speech to Text - Fish Audio
+# Speech to Text Guide - Fish Audio
 
 > Source: https://docs.fish.audio/features/speech-to-text/
 
@@ -43,7 +43,7 @@ Back to top
 
 Speech to Text
 
-# Speech to Text
+# Speech to Text Guide
 
 Copy pageCopy page
 
@@ -51,7 +51,7 @@ Transcribe audio with transcribe-2-pro (recommended) or transcribe-1-pro, includ
 
 Copy pageCopy page
 
-Turn spoken audio into text with `transcribe-2-pro`, Fish Audio’s recommended automatic speech recognition (ASR) model. Send an audio file to `POST /v1/asr` with the header `model: transcribe-2-pro` to receive a transcript, its duration, and optional word-level timestamps. Pro handles multi-speaker conversations and recordings up to 60 minutes: it marks speakers inline in the transcript, returns a structured list of speaker turns when you request timestamps, and keeps emotion and vocal-event cues. `transcribe-2-pro` returns the same response format and also lets you choose how numbers are written, keep or leave out filler sounds, and list key terms; see transcribe-2-pro options. To transcribe live audio as people speak, with turn detection for voice agents, see [Realtime Speech to Text](https://docs.fish.audio/features/speech-to-text/realtime).
+Turn spoken audio into text with `transcribe-2-pro`, Fish Audio’s recommended automatic speech recognition (ASR) model. Send an audio file to `POST /v1/asr` with the header `model: transcribe-2-pro` to receive a transcript, its duration, and optional word-level timestamps. Pro handles multi-speaker conversations and recordings up to 60 minutes: it marks speakers inline in the transcript, returns a structured list of speaker turns when you request timestamps, and keeps emotion and vocal-event cues. `transcribe-2-pro` returns the same response format and also lets you choose how numbers are written, keep or leave out filler sounds, and list key terms; see transcribe-2-pro options. To transcribe live audio as people speak, with turn detection for voice agents, see [Streaming Speech to Text](https://docs.fish.audio/features/speech-to-text/realtime).
 
 ## Use it in the web app
 
@@ -109,7 +109,11 @@ Make audio and video content readable.
 
 ## Quick start
 
-Create an [API key](https://docs.fish.audio/developer-guide/getting-started/api-key) and set `FISH_API_KEY` in your environment. For the Python examples, [install the Fish Audio SDK](https://docs.fish.audio/developer-guide/sdk-guide/quickstart). Every example on this page selects `transcribe-2-pro`. The examples below also request timestamps. Install the Python SDK first: `pip install --upgrade "fish-audio-sdk>=1.5.0"`.
+Create an [API key](https://docs.fish.audio/developer-guide/getting-started/api-key) and set `FISH_API_KEY` in your environment. For the Python examples, [install the Fish Audio SDK](https://docs.fish.audio/developer-guide/sdk-guide/quickstart). Every example on this page selects `transcribe-2-pro`. The examples below also request timestamps. Install the Python SDK first: `pip install --upgrade "fish-audio-sdk>=1.5.0"`. Download a 10-second sample clip to run the examples as written, or use your own file:
+    
+    
+    curl -fO https://docs.fish.audio/samples/sample-speech.mp3
+    
 
 Python
 
@@ -123,7 +127,7 @@ JavaScript (Node.js 20+)
     
     client = FishAudio()  # reads FISH_API_KEY
     
-    with open("speech.wav", "rb") as f:
+    with open("sample-speech.mp3", "rb") as f:
         result = client.asr.transcribe(
             audio=f.read(),
             model="transcribe-2-pro",
@@ -140,7 +144,7 @@ JavaScript (Node.js 20+)
     curl --request POST https://api.fish.audio/v1/asr \
       --header "Authorization: Bearer $FISH_API_KEY" \
       --header "model: transcribe-2-pro" \
-      --form audio=@speech.wav \
+      --form audio=@sample-speech.mp3 \
       --form ignore_timestamps=false
     
     
@@ -149,7 +153,7 @@ JavaScript (Node.js 20+)
     import { readFile } from "node:fs/promises";
     
     const form = new FormData();
-    form.append("audio", new Blob([await readFile("speech.wav")]), "speech.wav");
+    form.append("audio", new Blob([await readFile("sample-speech.mp3")]), "sample-speech.mp3");
     form.append("ignore_timestamps", "false");
     
     const response = await fetch("https://api.fish.audio/v1/asr", {
@@ -195,7 +199,7 @@ API (curl)
     curl --request POST https://api.fish.audio/v1/asr \
       --header "Authorization: Bearer $FISH_API_KEY" \
       --header "model: transcribe-2-pro" \
-      --form audio=@speech.wav \
+      --form audio=@sample-speech.mp3 \
       --form ignore_timestamps=false | jq '.segments'
     
     # Each segment: { "text": "One", "start": 0.0, "end": 0.24 }
@@ -696,9 +700,9 @@ The response is the same as for multipart: `text`, `duration` (seconds), `segmen
 
 ## Going further
 
-## Transcribe live audio
+## Streaming Speech to Text
 
-Realtime transcription over a WebSocket, with turn detection for voice agents.
+Transcribe live audio over a WebSocket with turn detection.
 
 ## Generate speech
 
@@ -718,4 +722,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/features/speech-to-text.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/features/speech-to-text)
 
-[Japanese Phoneme Control](https://docs.fish.audio/developer-guide/core-features/fine-grained-control/japanese)[Realtime](https://docs.fish.audio/features/speech-to-text/realtime)
+[Japanese Phoneme Control](https://docs.fish.audio/developer-guide/core-features/fine-grained-control/japanese)[Streaming](https://docs.fish.audio/features/speech-to-text/realtime)

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/realtime-voice-agent/
 title: Build a realtime voice agent: streaming speech in, reply, speech out - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T00:41:17.305094+00:00
+fetched_at: 2026-12-17T14:30:59.244583+00:00
 ---
 
 # Build a realtime voice agent: streaming speech in, reply, speech out - Fish Audio
@@ -34,7 +34,7 @@ Realtime
 
 Copy pageCopy page
 
-Use realtime speech to text to know when the user has finished, start replies early, keep talking through backchannels and stop on interruptions
+Transcribe live audio to detect when the user has finished, start replies early, keep talking through backchannels and stop on interruptions
 
 Copy pageCopy page
 
@@ -369,7 +369,7 @@ Replace `think()` with a call to your LLM, and `speak()` with text to speech and
 
 ## Related
 
-  * [Realtime Speech to Text](https://docs.fish.audio/features/speech-to-text/realtime)
+  * [Streaming Speech to Text](https://docs.fish.audio/features/speech-to-text/realtime)
   * [Transcribe a live audio stream](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/realtime-transcription)
   * [WebSocket Realtime Speech to Text reference](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime)
   * [Realtime: LLM tokens → speech](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/realtime-llm-to-speech)

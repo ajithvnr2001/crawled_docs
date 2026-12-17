@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/archive/python-sdk-legacy/
 title: Legacy - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:23.520623+00:00
+fetched_at: 2026-12-17T14:31:04.572296+00:00
 ---
 
 # Legacy - Fish Audio

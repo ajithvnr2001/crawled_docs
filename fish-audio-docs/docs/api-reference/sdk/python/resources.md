@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/resources/
 title: Resources - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T18:11:21.358304+00:00
+fetched_at: 2026-12-17T14:31:05.887312+00:00
 ---
 
 # Resources - Fish Audio
@@ -175,6 +175,19 @@ Back to top
     * create
     * update
     * delete
+  * fishaudio.resources.agents.campaigns_contacts
+  * AgentsCampaignsContactsClient Objects
+    * list
+    * add
+    * get
+    * delete
+    * clear
+  * AsyncAgentsCampaignsContactsClient Objects
+    * list
+    * add
+    * get
+    * delete
+    * clear
   * fishaudio.resources.agents.tests_tools
   * AgentsTestsToolsClient Objects
     * list
@@ -191,6 +204,17 @@ Back to top
     * create
     * delete
     * get_preview
+  * fishaudio.resources.agents.do_not_call
+  * AgentsDoNotCallClient Objects
+    * list
+    * add
+    * remove
+    * delete
+  * AsyncAgentsDoNotCallClient Objects
+    * list
+    * add
+    * remove
+    * delete
   * fishaudio.resources.agents.sessions
   * AgentsSessionsClient Objects
     * list
@@ -200,6 +224,7 @@ Back to top
     * listen
     * get_recording
     * rerun_analysis
+    * delete
   * AsyncAgentsSessionsClient Objects
     * list
     * create
@@ -208,6 +233,7 @@ Back to top
     * listen
     * get_recording
     * rerun_analysis
+    * delete
   * fishaudio.resources.agents.whatsapp_accounts
   * AgentsWhatsappAccountsClient Objects
     * list
@@ -252,6 +278,29 @@ Back to top
     * list
     * create
     * delete
+  * fishaudio.resources.agents.campaigns
+  * AgentsCampaignsClient Objects
+    * list
+    * create
+    * get
+    * update
+    * delete
+    * start
+    * pause
+    * resume
+    * stop
+    * export
+  * AsyncAgentsCampaignsClient Objects
+    * list
+    * create
+    * get
+    * update
+    * delete
+    * start
+    * pause
+    * resume
+    * stop
+    * export
   * fishaudio.resources.agents.knowledge
   * AgentsKnowledgeClient Objects
   * AsyncAgentsKnowledgeClient Objects
@@ -319,11 +368,13 @@ Back to top
   * DuplexStream Objects
     * reply_text
     * cancel_reply
+    * set_keyterms
     * pause_listening
     * resume_listening
   * AsyncDuplexStream Objects
     * reply_text
     * cancel_reply
+    * set_keyterms
     * pause_listening
     * resume_listening
   * DuplexClient Objects
@@ -2102,9 +2153,9 @@ List your team’s knowledge sources, newest first: the shared ones and the priv
             request_options: Optional[RequestOptions] = None) -> KnowledgeSource
     
 
-Upload a plain-text or Markdown file (UTF-8, up to 1 MB) as a knowledge source. Send `multipart/form-data` with the file in `source`; `name` defaults to the file name. Without `agent_id` it creates a shared knowledge source: send `folder_id` to put it in a knowledge folder (otherwise it is created outside any folder; `folder_id=root` says so explicitly), and attach it to agents via the agent config’s `knowledge_base.knowledge_source_ids`. With `agent_id` it creates a private knowledge source of that agent and mounts it on the agent’s draft, so there is nothing to attach afterwards; publish the agent to put it live. It cannot be combined with a folder. **Arguments** :
+Upload a plain-text or Markdown file (UTF-8, up to 1 MB) as a knowledge source. Send `multipart/form-data` with the file in `source`; `name` defaults to the file name. Without `agent_id` it creates a shared knowledge source: send `folder_id` to put it in a knowledge folder (otherwise it is created outside any folder; `folder_id=root` says so explicitly), and attach it to agents via the agent config’s `knowledge_base.knowledge_source_ids`. With `agent_id` it creates a private knowledge source of that agent and mounts it on the agent’s draft, so there is nothing to attach afterwards; publish the agent to put it live. Private sources cannot go in a folder. Omit `folder_id`, pass `root`, or pass an empty string. **Arguments** :
 
-  * `folder_id` \- Put the source in this knowledge folder, which must be in the workspace the source is created in (your default workspace). Omit it, or send `root` (or an empty value), to create it outside any folder. 404 if the folder does not exist there. Not allowed together with `agent_id`: a private knowledge source cannot be in a folder (400).
+  * `folder_id` \- If you pass `agent_id`, passing a folder ID returns 400. Omit `folder_id`, pass `root`, or pass an empty string to leave the source outside any folder. For a shared source, you can pass a folder ID from your default workspace. If the folder does not exist there, the request returns 404.
   * `agent_id` \- Create the source as a private knowledge source of this agent, in the agent’s own workspace: it is appended to the agent’s draft `knowledge_base.knowledge_source_ids` and the draft’s `knowledge_base.enabled` is turned on. It reaches the live agent only after the next publish. 404 if the agent does not exist in your team; 400 if the draft already holds the maximum of 100 knowledge sources (nothing is created). Omit it to create a shared knowledge source in your default workspace.
   * `request_options` \- Request-level overrides
 
@@ -2118,7 +2169,7 @@ Upload a plain-text or Markdown file (UTF-8, up to 1 MB) as a knowledge source. 
             request_options: Optional[RequestOptions] = None) -> KnowledgeSource
     
 
-Fetch one knowledge source including its full text content and current revision number. Any id in an agent’s config can be read here, whether the source is shared or private to the agent. **Arguments** :
+Fetch the full text and current revision number of a knowledge source. Use the source ID from the agent’s config for both shared and private sources. If the source has been deleted (archived), the request returns 404. **Arguments** :
 
   * `request_options` \- Request-level overrides
 
@@ -2218,9 +2269,9 @@ List your team’s knowledge sources, newest first: the shared ones and the priv
             request_options: Optional[RequestOptions] = None) -> KnowledgeSource
     
 
-Upload a plain-text or Markdown file (UTF-8, up to 1 MB) as a knowledge source. Send `multipart/form-data` with the file in `source`; `name` defaults to the file name. Without `agent_id` it creates a shared knowledge source: send `folder_id` to put it in a knowledge folder (otherwise it is created outside any folder; `folder_id=root` says so explicitly), and attach it to agents via the agent config’s `knowledge_base.knowledge_source_ids`. With `agent_id` it creates a private knowledge source of that agent and mounts it on the agent’s draft, so there is nothing to attach afterwards; publish the agent to put it live. It cannot be combined with a folder. **Arguments** :
+Upload a plain-text or Markdown file (UTF-8, up to 1 MB) as a knowledge source. Send `multipart/form-data` with the file in `source`; `name` defaults to the file name. Without `agent_id` it creates a shared knowledge source: send `folder_id` to put it in a knowledge folder (otherwise it is created outside any folder; `folder_id=root` says so explicitly), and attach it to agents via the agent config’s `knowledge_base.knowledge_source_ids`. With `agent_id` it creates a private knowledge source of that agent and mounts it on the agent’s draft, so there is nothing to attach afterwards; publish the agent to put it live. Private sources cannot go in a folder. Omit `folder_id`, pass `root`, or pass an empty string. **Arguments** :
 
-  * `folder_id` \- Put the source in this knowledge folder, which must be in the workspace the source is created in (your default workspace). Omit it, or send `root` (or an empty value), to create it outside any folder. 404 if the folder does not exist there. Not allowed together with `agent_id`: a private knowledge source cannot be in a folder (400).
+  * `folder_id` \- If you pass `agent_id`, passing a folder ID returns 400. Omit `folder_id`, pass `root`, or pass an empty string to leave the source outside any folder. For a shared source, you can pass a folder ID from your default workspace. If the folder does not exist there, the request returns 404.
   * `agent_id` \- Create the source as a private knowledge source of this agent, in the agent’s own workspace: it is appended to the agent’s draft `knowledge_base.knowledge_source_ids` and the draft’s `knowledge_base.enabled` is turned on. It reaches the live agent only after the next publish. 404 if the agent does not exist in your team; 400 if the draft already holds the maximum of 100 knowledge sources (nothing is created). Omit it to create a shared knowledge source in your default workspace.
   * `request_options` \- Request-level overrides
 
@@ -2235,7 +2286,7 @@ Upload a plain-text or Markdown file (UTF-8, up to 1 MB) as a knowledge source. 
             request_options: Optional[RequestOptions] = None) -> KnowledgeSource
     
 
-Fetch one knowledge source including its full text content and current revision number. Any id in an agent’s config can be read here, whether the source is shared or private to the agent. **Arguments** :
+Fetch the full text and current revision number of a knowledge source. Use the source ID from the agent’s config for both shared and private sources. If the source has been deleted (archived), the request returns 404. **Arguments** :
 
   * `request_options` \- Request-level overrides
 
@@ -3092,6 +3143,217 @@ Delete a folder, empty or not. The knowledge sources inside it are not deleted: 
 
 
 
+# fishaudio.resources.agents.campaigns_contacts
+
+`client.agents.campaigns.contacts`.
+
+## AgentsCampaignsContactsClient Objects
+    
+    
+    class AgentsCampaignsContactsClient()
+    
+
+Synchronous operations of `client.agents.campaigns.contacts`.
+
+#### list
+    
+    
+    def list(
+        campaign_id: str,
+        *,
+        status: Union[
+            Literal[
+                "pending",
+                "in_progress",
+                "reached",
+                "not_reached",
+                "do_not_call",
+                "invalid",
+                "removed",
+                "canceled",
+            ],
+            str,
+        ] = OMIT,
+        to_number: str = OMIT,
+        page_size: int = OMIT,
+        cursor: str = OMIT,
+        request_options: Optional[RequestOptions] = None
+    ) -> Page[CampaignContactSummary]
+    
+
+A campaign’s contacts in the order they were added, each with its last call. **Arguments** :
+
+  * `to_number` \- A whole number in E.164 or its first digits.
+  * `cursor` \- `next_cursor` of the page before.
+  * `request_options` \- Request-level overrides
+
+
+
+#### add
+    
+    
+    def add(
+        campaign_id: str,
+        *,
+        contacts: Sequence[CampaignContactInputParam],
+        request_options: Optional[RequestOptions] = None
+    ) -> CampaignContactsAddResult
+    
+
+Add up to 10,000 contacts. A row that cannot be called is left out and comes back in `rejected` with its reason, and the others are added. A number already in the campaign is rejected as `duplicate`, so sending the same rows again is safe. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### get
+    
+    
+    def get(campaign_id: str,
+            contact_id: str,
+            *,
+            request_options: Optional[RequestOptions] = None) -> CampaignContact
+    
+
+One contact with every call placed to it. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### delete
+    
+    
+    def delete(campaign_id: str,
+               contact_id: str,
+               *,
+               request_options: Optional[RequestOptions] = None) -> None
+    
+
+Place no more calls to a contact. A contact whose call is in progress is removed when that call ends. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### clear
+    
+    
+    def clear(campaign_id: str,
+              *,
+              request_options: Optional[RequestOptions] = None) -> None
+    
+
+Remove every contact of a draft campaign. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+## AsyncAgentsCampaignsContactsClient Objects
+    
+    
+    class AsyncAgentsCampaignsContactsClient()
+    
+
+Asynchronous operations of `client.agents.campaigns.contacts`.
+
+#### list
+    
+    
+    def list(
+        campaign_id: str,
+        *,
+        status: Union[
+            Literal[
+                "pending",
+                "in_progress",
+                "reached",
+                "not_reached",
+                "do_not_call",
+                "invalid",
+                "removed",
+                "canceled",
+            ],
+            str,
+        ] = OMIT,
+        to_number: str = OMIT,
+        page_size: int = OMIT,
+        cursor: str = OMIT,
+        request_options: Optional[RequestOptions] = None
+    ) -> AsyncPager[CampaignContactSummary]
+    
+
+A campaign’s contacts in the order they were added, each with its last call. **Arguments** :
+
+  * `to_number` \- A whole number in E.164 or its first digits.
+  * `cursor` \- `next_cursor` of the page before.
+  * `request_options` \- Request-level overrides
+
+
+
+#### add
+    
+    
+    async def add(
+        campaign_id: str,
+        *,
+        contacts: Sequence[CampaignContactInputParam],
+        request_options: Optional[RequestOptions] = None
+    ) -> CampaignContactsAddResult
+    
+
+Add up to 10,000 contacts. A row that cannot be called is left out and comes back in `rejected` with its reason, and the others are added. A number already in the campaign is rejected as `duplicate`, so sending the same rows again is safe. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### get
+    
+    
+    async def get(
+            campaign_id: str,
+            contact_id: str,
+            *,
+            request_options: Optional[RequestOptions] = None) -> CampaignContact
+    
+
+One contact with every call placed to it. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### delete
+    
+    
+    async def delete(campaign_id: str,
+                     contact_id: str,
+                     *,
+                     request_options: Optional[RequestOptions] = None) -> None
+    
+
+Place no more calls to a contact. A contact whose call is in progress is removed when that call ends. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### clear
+    
+    
+    async def clear(campaign_id: str,
+                    *,
+                    request_options: Optional[RequestOptions] = None) -> None
+    
+
+Remove every contact of a draft campaign. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
 # fishaudio.resources.agents.tests_tools
 
 `client.agents.tests.tools`.
@@ -3284,6 +3546,177 @@ Get a short-lived URL to play or download an uploaded clip. The URL points to th
 
 
 
+# fishaudio.resources.agents.do_not_call
+
+`client.agents.do_not_call`.
+
+## AgentsDoNotCallClient Objects
+    
+    
+    class AgentsDoNotCallClient()
+    
+
+Synchronous operations of `client.agents.do_not_call`.
+
+#### list
+    
+    
+    def list(
+            *,
+            workspace_id: str = OMIT,
+            phone_number: str = OMIT,
+            page_size: int = OMIT,
+            cursor: str = OMIT,
+            request_options: Optional[RequestOptions] = None
+    ) -> Page[DoNotCallEntry]
+    
+
+The numbers a workspace’s outbound calls never dial, newest first. A number gets on the list when the person asks not to be called again during an outbound call, or when you add it. **Arguments** :
+
+  * `workspace_id` \- The workspace whose list to use. Required when your team has more than one workspace.
+  * `phone_number` \- A whole number in E.164 or its first digits, e.g. +1415. Returns the entries whose number starts with it.
+  * `cursor` \- `next_cursor` of the page before.
+  * `request_options` \- Request-level overrides
+
+
+
+#### add
+    
+    
+    def add(*,
+            phone_numbers: Sequence[str],
+            workspace_id: str = OMIT,
+            request_options: Optional[RequestOptions] = None
+            ) -> DoNotCallAddResult
+    
+
+Put up to 10,000 numbers on the list. Outbound calls from the workspace to a listed number are refused with the reason `do_not_call`. Numbers already on the list are left as they are, a number sent twice counts once, and values that are not numbers in E.164 come back in `invalid` while the rest are added. **Arguments** :
+
+  * `phone_numbers` \- Numbers in E.164, e.g. +14155550123. Spaces, dashes, dots and parentheses are ignored.
+  * `workspace_id` \- The workspace whose list to use. Required when your team has more than one workspace.
+  * `request_options` \- Request-level overrides
+
+
+
+#### remove
+    
+    
+    def remove(
+            *,
+            phone_numbers: Sequence[str],
+            workspace_id: str = OMIT,
+            request_options: Optional[RequestOptions] = None
+    ) -> DoNotCallRemoveResult
+    
+
+Take up to 10,000 numbers off the list by number. They can be called again. **Arguments** :
+
+  * `phone_numbers` \- Numbers in E.164, e.g. +14155550123. Spaces, dashes, dots and parentheses are ignored.
+  * `workspace_id` \- The workspace whose list to use. Required when your team has more than one workspace.
+  * `request_options` \- Request-level overrides
+
+
+
+#### delete
+    
+    
+    def delete(entry_id: str,
+               *,
+               workspace_id: str = OMIT,
+               request_options: Optional[RequestOptions] = None) -> None
+    
+
+Take one entry off the list. Its number can be called again. **Arguments** :
+
+  * `workspace_id` \- The workspace whose list to use. Required when your team has more than one workspace.
+  * `request_options` \- Request-level overrides
+
+
+
+## AsyncAgentsDoNotCallClient Objects
+    
+    
+    class AsyncAgentsDoNotCallClient()
+    
+
+Asynchronous operations of `client.agents.do_not_call`.
+
+#### list
+    
+    
+    def list(
+        *,
+        workspace_id: str = OMIT,
+        phone_number: str = OMIT,
+        page_size: int = OMIT,
+        cursor: str = OMIT,
+        request_options: Optional[RequestOptions] = None
+    ) -> AsyncPager[DoNotCallEntry]
+    
+
+The numbers a workspace’s outbound calls never dial, newest first. A number gets on the list when the person asks not to be called again during an outbound call, or when you add it. **Arguments** :
+
+  * `workspace_id` \- The workspace whose list to use. Required when your team has more than one workspace.
+  * `phone_number` \- A whole number in E.164 or its first digits, e.g. +1415. Returns the entries whose number starts with it.
+  * `cursor` \- `next_cursor` of the page before.
+  * `request_options` \- Request-level overrides
+
+
+
+#### add
+    
+    
+    async def add(
+            *,
+            phone_numbers: Sequence[str],
+            workspace_id: str = OMIT,
+            request_options: Optional[RequestOptions] = None
+    ) -> DoNotCallAddResult
+    
+
+Put up to 10,000 numbers on the list. Outbound calls from the workspace to a listed number are refused with the reason `do_not_call`. Numbers already on the list are left as they are, a number sent twice counts once, and values that are not numbers in E.164 come back in `invalid` while the rest are added. **Arguments** :
+
+  * `phone_numbers` \- Numbers in E.164, e.g. +14155550123. Spaces, dashes, dots and parentheses are ignored.
+  * `workspace_id` \- The workspace whose list to use. Required when your team has more than one workspace.
+  * `request_options` \- Request-level overrides
+
+
+
+#### remove
+    
+    
+    async def remove(
+            *,
+            phone_numbers: Sequence[str],
+            workspace_id: str = OMIT,
+            request_options: Optional[RequestOptions] = None
+    ) -> DoNotCallRemoveResult
+    
+
+Take up to 10,000 numbers off the list by number. They can be called again. **Arguments** :
+
+  * `phone_numbers` \- Numbers in E.164, e.g. +14155550123. Spaces, dashes, dots and parentheses are ignored.
+  * `workspace_id` \- The workspace whose list to use. Required when your team has more than one workspace.
+  * `request_options` \- Request-level overrides
+
+
+
+#### delete
+    
+    
+    async def delete(entry_id: str,
+                     *,
+                     workspace_id: str = OMIT,
+                     request_options: Optional[RequestOptions] = None) -> None
+    
+
+Take one entry off the list. Its number can be called again. **Arguments** :
+
+  * `workspace_id` \- The workspace whose list to use. Required when your team has more than one workspace.
+  * `request_options` \- Request-level overrides
+
+
+
 # fishaudio.resources.agents.sessions
 
 `client.agents.sessions`.
@@ -3311,6 +3744,7 @@ Synchronous operations of `client.agents.sessions`.
         sip_call_id: str = OMIT,
         end_user_id: str = OMIT,
         call_sid: str = OMIT,
+        campaign_id: str = OMIT,
         created_after: str = OMIT,
         created_before: str = OMIT,
         cursor: str = OMIT,
@@ -3332,6 +3766,7 @@ List your team’s sessions, newest first. Filter by agent, status, conversation
   * `sip_call_id` \- Exact-match SIP Call-ID of the call’s INVITE, for looking up the session behind a carrier CDR entry (phone sessions only).
   * `end_user_id` \- Exact-match end_user_id set at session creation.
   * `call_sid` \- Exact-match carrier call id (Twilio’s CallSid on inbound calls through a Twilio number), the call_sid the conversation_init request carries, for finding the session behind that request.
+  * `campaign_id` \- The calls one outbound campaign placed.
   * `page` \- 1-based page number (offset pagination). Returns total; mutually exclusive with cursor, which deep scans must use.
   * `include_total` \- Also count the filtered set on the cursor path.
   * `request_options` \- Request-level overrides
@@ -3445,6 +3880,23 @@ Run the session’s post-call analysis again when the first run did not give you
 
 
 
+#### delete
+    
+    
+    def delete(
+        *,
+        session_ids: Sequence[str],
+        request_options: Optional[RequestOptions] = None
+    ) -> AgentSessionDeleteResult
+    
+
+Delete sessions of your team together with their transcript, recording and post-call analysis. Send between 1 and 100 session IDs: one ID deletes one session, several delete a batch. Deletion cannot be undone. The call returns 200 with one result per ID, in `results`. Each result carries an `outcome`: `deleted` (also for a session deleted earlier), `not_found` (your team has no session with this ID), `in_progress` (the call, or the work that follows it, is still running: end the session first or try again shortly) or `failed` (the session was left unchanged, try again). One session that cannot be deleted does not stop the others. A deleted session stays in `GET /v1/agent/sessions` and in its `total`. The list and `GET /v1/agent/sessions/{session_id}` return it with `conversation_status` `deleted` and `deleted_at` set. It keeps `session_id`, `agent_id`, `agent_name`, `status`, `source`, `direction`, `created_at` and `campaign`, and every other field is null or empty. Its recording and an analysis rerun answer 410. A list filter on a field the deleted session no longer shows (`conversation_status`, `end_reason`, `rejection_reason`, `caller_number`, `end_user_id`, `sip_call_id`, `call_sid`) does not match it. Billing and usage records are kept: deleting a session does not change what the call cost. **Arguments** :
+
+  * `session_ids` \- IDs of the sessions to delete, between 1 and 100. One ID deletes one session. An ID listed more than once is handled once.
+  * `request_options` \- Request-level overrides
+
+
+
 ## AsyncAgentsSessionsClient Objects
     
     
@@ -3468,6 +3920,7 @@ Asynchronous operations of `client.agents.sessions`.
         sip_call_id: str = OMIT,
         end_user_id: str = OMIT,
         call_sid: str = OMIT,
+        campaign_id: str = OMIT,
         created_after: str = OMIT,
         created_before: str = OMIT,
         cursor: str = OMIT,
@@ -3489,6 +3942,7 @@ List your team’s sessions, newest first. Filter by agent, status, conversation
   * `sip_call_id` \- Exact-match SIP Call-ID of the call’s INVITE, for looking up the session behind a carrier CDR entry (phone sessions only).
   * `end_user_id` \- Exact-match end_user_id set at session creation.
   * `call_sid` \- Exact-match carrier call id (Twilio’s CallSid on inbound calls through a Twilio number), the call_sid the conversation_init request carries, for finding the session behind that request.
+  * `campaign_id` \- The calls one outbound campaign placed.
   * `page` \- 1-based page number (offset pagination). Returns total; mutually exclusive with cursor, which deep scans must use.
   * `include_total` \- Also count the filtered set on the cursor path.
   * `request_options` \- Request-level overrides
@@ -3599,6 +4053,23 @@ Return time-limited download URLs for the session’s audio recording, one per s
 
 Run the session’s post-call analysis again when the first run did not give you a usable result. There is no request body. Only an analysis that ended in `error` or `skipped`, one that finished on a transcript that was still incomplete, or one that is stuck can be rerun. An analysis is stuck when it has been `queued` for more than 5 minutes, or `running` for more than 15 minutes (its processing lease has expired). Any other analysis returns 409. A session whose content has been deleted under the data retention policy returns 410. A session with no analysis record returns 404 with `Analysis not found`. The rerun uses the analysis settings that were pinned when the session started, so changing the agent’s analysis settings afterwards does not change what a rerun produces. An analysis that completed on a full transcript is rejected with 409. The call returns 201 with the analysis as it stands right after it was queued: `status` is usually `queued` and the results are empty. The run finishes in the background, so poll `GET /v1/agent/sessions/{session_id}` and read its `analysis` for the outcome. A finished rerun sends the `call.analyzed` webhook again. Each team can make 30 of these calls per minute; the 31st within the same minute returns 429 and the count starts again the next minute. **Arguments** :
 
+  * `request_options` \- Request-level overrides
+
+
+
+#### delete
+    
+    
+    async def delete(
+        *,
+        session_ids: Sequence[str],
+        request_options: Optional[RequestOptions] = None
+    ) -> AgentSessionDeleteResult
+    
+
+Delete sessions of your team together with their transcript, recording and post-call analysis. Send between 1 and 100 session IDs: one ID deletes one session, several delete a batch. Deletion cannot be undone. The call returns 200 with one result per ID, in `results`. Each result carries an `outcome`: `deleted` (also for a session deleted earlier), `not_found` (your team has no session with this ID), `in_progress` (the call, or the work that follows it, is still running: end the session first or try again shortly) or `failed` (the session was left unchanged, try again). One session that cannot be deleted does not stop the others. A deleted session stays in `GET /v1/agent/sessions` and in its `total`. The list and `GET /v1/agent/sessions/{session_id}` return it with `conversation_status` `deleted` and `deleted_at` set. It keeps `session_id`, `agent_id`, `agent_name`, `status`, `source`, `direction`, `created_at` and `campaign`, and every other field is null or empty. Its recording and an analysis rerun answer 410. A list filter on a field the deleted session no longer shows (`conversation_status`, `end_reason`, `rejection_reason`, `caller_number`, `end_user_id`, `sip_call_id`, `call_sid`) does not match it. Billing and usage records are kept: deleting a session does not change what the call cost. **Arguments** :
+
+  * `session_ids` \- IDs of the sessions to delete, between 1 and 100. One ID deletes one session. An ID listed more than once is handled once.
   * `request_options` \- Request-level overrides
 
 
@@ -3866,8 +4337,8 @@ Synchronous operations of `client.agents.phone_numbers.available`.
 Search the purchasable number inventory. Buy an entry with `POST /v1/agent/phone-numbers`; availability is not a reservation, so a listed number can still be claimed by someone else first. **Arguments** :
 
   * `country_code` \- ISO 3166-1 alpha-2 country code; `US` or `CA`.
-  * `area_code` \- Restrict to one area code, e.g. 415.
-  * `number_type` \- The managed inventory is US/CA local numbers only; `toll_free` currently returns 400.
+  * `area_code` \- Restrict to one area code, e.g. 415. With `toll_free`, one of the toll-free prefixes 800, 833, 844, 855, 866, 877 and 888.
+  * `number_type` \- `local` or `toll_free`. A toll-free number has a higher monthly price and a higher per-minute rate on the calls it receives.
   * `provider` \- Inventory to search. Only the managed `twilio` inventory (call-transfer support) is available; the parameter is kept so importing your own numbers can extend it later.
   * `request_options` \- Request-level overrides
 
@@ -3897,8 +4368,8 @@ Asynchronous operations of `client.agents.phone_numbers.available`.
 Search the purchasable number inventory. Buy an entry with `POST /v1/agent/phone-numbers`; availability is not a reservation, so a listed number can still be claimed by someone else first. **Arguments** :
 
   * `country_code` \- ISO 3166-1 alpha-2 country code; `US` or `CA`.
-  * `area_code` \- Restrict to one area code, e.g. 415.
-  * `number_type` \- The managed inventory is US/CA local numbers only; `toll_free` currently returns 400.
+  * `area_code` \- Restrict to one area code, e.g. 415. With `toll_free`, one of the toll-free prefixes 800, 833, 844, 855, 866, 877 and 888.
+  * `number_type` \- `local` or `toll_free`. A toll-free number has a higher monthly price and a higher per-minute rate on the calls it receives.
   * `provider` \- Inventory to search. Only the managed `twilio` inventory (call-transfer support) is available; the parameter is kept so importing your own numbers can extend it later.
   * `request_options` \- Request-level overrides
 
@@ -4195,6 +4666,393 @@ Deletes the clip. An agent still naming it in `prompt.disclosure.audio_asset_id`
 
 
 
+# fishaudio.resources.agents.campaigns
+
+`client.agents.campaigns`.
+
+## AgentsCampaignsClient Objects
+    
+    
+    class AgentsCampaignsClient()
+    
+
+Synchronous operations of `client.agents.campaigns`.
+
+#### list
+    
+    
+    def list(*,
+             workspace_id: str = OMIT,
+             agent_id: str = OMIT,
+             phone_number_id: str = OMIT,
+             status: str = OMIT,
+             page_size: int = OMIT,
+             cursor: str = OMIT,
+             request_options: Optional[RequestOptions] = None) -> Page[Campaign]
+    
+
+Your team’s campaigns with their counts, newest first. **Arguments** :
+
+  * `workspace_id` \- Only the campaigns of this workspace.
+  * `agent_id` \- Only the campaigns of this agent.
+  * `phone_number_id` \- Only the campaigns calling from this number.
+  * `status` \- Only campaigns in these statuses, comma separated.
+  * `cursor` \- `next_cursor` of the page before.
+  * `request_options` \- Request-level overrides
+
+
+
+#### create
+    
+    
+    def create(*,
+               name: str,
+               agent_id: str,
+               phone_number_ids: Sequence[str],
+               calling_hours: CallingHoursParam,
+               start_at: Optional[str] = OMIT,
+               end_at: Optional[str] = OMIT,
+               retries: Optional[Sequence[CampaignRetryParam]] = OMIT,
+               max_concurrency: Optional[int] = OMIT,
+               voicemail_message_on: Union[Literal["last_call", "every_call"],
+                                           str] = OMIT,
+               default_dynamic_variables: Optional[Mapping[str,
+                                                           Union[str, int, float,
+                                                                 bool]]] = OMIT,
+               idempotency_key: Optional[str] = None,
+               request_options: Optional[RequestOptions] = None) -> Campaign
+    
+
+Create an outbound campaign as a draft. It calls nobody until it is started. The campaign belongs to the workspace of its phone number, and its agent has to be in that workspace. **Arguments** :
+
+  * `phone_number_ids` \- The number the campaign calls from. One for now.
+  * `start_at` \- The earliest call. Null starts as soon as `start` is called.
+  * `end_at` \- No call is placed after it, and the campaign stops.
+  * `retries` \- The redials after the first call, in order. Omitted: 1 hour, 1 day and 3 days. An empty list: no redial.
+  * `max_concurrency` \- Calls of this campaign in progress at once. Omitted: half of the team’s lines.
+  * `idempotency_key` \- Your own key for this request. The API acts once per key, so reuse it when you repeat the call yourself, for example after a timeout. By default each call gets a new one, which the SDK’s own retries share.
+  * `request_options` \- Request-level overrides
+
+
+
+#### get
+    
+    
+    def get(campaign_id: str,
+            *,
+            request_options: Optional[RequestOptions] = None) -> Campaign
+    
+
+One campaign with its counts. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### update
+    
+    
+    def update(campaign_id: str,
+               *,
+               name: Optional[str] = OMIT,
+               agent_id: Optional[str] = OMIT,
+               phone_number_ids: Optional[Sequence[str]] = OMIT,
+               start_at: Optional[str] = OMIT,
+               end_at: Optional[str] = OMIT,
+               calling_hours: Optional[CallingHoursParam] = OMIT,
+               retries: Optional[Sequence[CampaignRetryParam]] = OMIT,
+               max_concurrency: Optional[int] = OMIT,
+               voicemail_message_on: Optional[Union[Literal["last_call",
+                                                            "every_call"],
+                                                    str]] = OMIT,
+               default_dynamic_variables: Optional[Mapping[str,
+                                                           Union[str, int, float,
+                                                                 bool]]] = OMIT,
+               request_options: Optional[RequestOptions] = None) -> Campaign
+    
+
+Change the fields sent. A draft takes any of them. A scheduled, running or completed campaign takes `name`, `max_concurrency` and `voicemail_message_on`. A paused one also takes `agent_id`, `phone_number_ids` and `default_dynamic_variables`. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### delete
+    
+    
+    def delete(campaign_id: str,
+               *,
+               request_options: Optional[RequestOptions] = None) -> None
+    
+
+Delete a draft, completed or stopped campaign and its contacts. The sessions of its calls stay. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### start
+    
+    
+    def start(campaign_id: str,
+              *,
+              request_options: Optional[RequestOptions] = None) -> Campaign
+    
+
+Start a draft. It runs at once, or is scheduled when `start_at` is still ahead. Calling it again changes nothing. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### pause
+    
+    
+    def pause(campaign_id: str,
+              *,
+              request_options: Optional[RequestOptions] = None) -> Campaign
+    
+
+Place no new calls. Calls in progress finish. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### resume
+    
+    
+    def resume(campaign_id: str,
+               *,
+               request_options: Optional[RequestOptions] = None) -> Campaign
+    
+
+Dial again. A campaign the platform paused is checked first and stays paused, with its reason, while the cause still holds. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### stop
+    
+    
+    def stop(campaign_id: str,
+             *,
+             request_options: Optional[RequestOptions] = None) -> Campaign
+    
+
+End the campaign for good: contacts still waiting are canceled, and calls in progress finish. A stopped campaign cannot be resumed. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### export
+    
+    
+    def export(campaign_id: str,
+               *,
+               request_options: Optional[RequestOptions] = None) -> str
+    
+
+Every contact as a CSV row: its number, status, calls and next call, its own variables as `var.` columns, and the post-call analysis of its last answered call. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+## AsyncAgentsCampaignsClient Objects
+    
+    
+    class AsyncAgentsCampaignsClient()
+    
+
+Asynchronous operations of `client.agents.campaigns`.
+
+#### list
+    
+    
+    def list(
+            *,
+            workspace_id: str = OMIT,
+            agent_id: str = OMIT,
+            phone_number_id: str = OMIT,
+            status: str = OMIT,
+            page_size: int = OMIT,
+            cursor: str = OMIT,
+            request_options: Optional[RequestOptions] = None
+    ) -> AsyncPager[Campaign]
+    
+
+Your team’s campaigns with their counts, newest first. **Arguments** :
+
+  * `workspace_id` \- Only the campaigns of this workspace.
+  * `agent_id` \- Only the campaigns of this agent.
+  * `phone_number_id` \- Only the campaigns calling from this number.
+  * `status` \- Only campaigns in these statuses, comma separated.
+  * `cursor` \- `next_cursor` of the page before.
+  * `request_options` \- Request-level overrides
+
+
+
+#### create
+    
+    
+    async def create(*,
+                     name: str,
+                     agent_id: str,
+                     phone_number_ids: Sequence[str],
+                     calling_hours: CallingHoursParam,
+                     start_at: Optional[str] = OMIT,
+                     end_at: Optional[str] = OMIT,
+                     retries: Optional[Sequence[CampaignRetryParam]] = OMIT,
+                     max_concurrency: Optional[int] = OMIT,
+                     voicemail_message_on: Union[Literal["last_call",
+                                                         "every_call"],
+                                                 str] = OMIT,
+                     default_dynamic_variables: Optional[Mapping[str, Union[
+                         str, int, float, bool]]] = OMIT,
+                     idempotency_key: Optional[str] = None,
+                     request_options: Optional[RequestOptions] = None) -> Campaign
+    
+
+Create an outbound campaign as a draft. It calls nobody until it is started. The campaign belongs to the workspace of its phone number, and its agent has to be in that workspace. **Arguments** :
+
+  * `phone_number_ids` \- The number the campaign calls from. One for now.
+  * `start_at` \- The earliest call. Null starts as soon as `start` is called.
+  * `end_at` \- No call is placed after it, and the campaign stops.
+  * `retries` \- The redials after the first call, in order. Omitted: 1 hour, 1 day and 3 days. An empty list: no redial.
+  * `max_concurrency` \- Calls of this campaign in progress at once. Omitted: half of the team’s lines.
+  * `idempotency_key` \- Your own key for this request. The API acts once per key, so reuse it when you repeat the call yourself, for example after a timeout. By default each call gets a new one, which the SDK’s own retries share.
+  * `request_options` \- Request-level overrides
+
+
+
+#### get
+    
+    
+    async def get(campaign_id: str,
+                  *,
+                  request_options: Optional[RequestOptions] = None) -> Campaign
+    
+
+One campaign with its counts. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### update
+    
+    
+    async def update(campaign_id: str,
+                     *,
+                     name: Optional[str] = OMIT,
+                     agent_id: Optional[str] = OMIT,
+                     phone_number_ids: Optional[Sequence[str]] = OMIT,
+                     start_at: Optional[str] = OMIT,
+                     end_at: Optional[str] = OMIT,
+                     calling_hours: Optional[CallingHoursParam] = OMIT,
+                     retries: Optional[Sequence[CampaignRetryParam]] = OMIT,
+                     max_concurrency: Optional[int] = OMIT,
+                     voicemail_message_on: Optional[Union[Literal["last_call",
+                                                                  "every_call"],
+                                                          str]] = OMIT,
+                     default_dynamic_variables: Optional[Mapping[str, Union[
+                         str, int, float, bool]]] = OMIT,
+                     request_options: Optional[RequestOptions] = None) -> Campaign
+    
+
+Change the fields sent. A draft takes any of them. A scheduled, running or completed campaign takes `name`, `max_concurrency` and `voicemail_message_on`. A paused one also takes `agent_id`, `phone_number_ids` and `default_dynamic_variables`. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### delete
+    
+    
+    async def delete(campaign_id: str,
+                     *,
+                     request_options: Optional[RequestOptions] = None) -> None
+    
+
+Delete a draft, completed or stopped campaign and its contacts. The sessions of its calls stay. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### start
+    
+    
+    async def start(campaign_id: str,
+                    *,
+                    request_options: Optional[RequestOptions] = None) -> Campaign
+    
+
+Start a draft. It runs at once, or is scheduled when `start_at` is still ahead. Calling it again changes nothing. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### pause
+    
+    
+    async def pause(campaign_id: str,
+                    *,
+                    request_options: Optional[RequestOptions] = None) -> Campaign
+    
+
+Place no new calls. Calls in progress finish. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### resume
+    
+    
+    async def resume(campaign_id: str,
+                     *,
+                     request_options: Optional[RequestOptions] = None) -> Campaign
+    
+
+Dial again. A campaign the platform paused is checked first and stays paused, with its reason, while the cause still holds. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### stop
+    
+    
+    async def stop(campaign_id: str,
+                   *,
+                   request_options: Optional[RequestOptions] = None) -> Campaign
+    
+
+End the campaign for good: contacts still waiting are canceled, and calls in progress finish. A stopped campaign cannot be resumed. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### export
+    
+    
+    async def export(campaign_id: str,
+                     *,
+                     request_options: Optional[RequestOptions] = None) -> str
+    
+
+Every contact as a CSV row: its number, status, calls and next call, its own variables as `var.` columns, and the post-call analysis of its last answered call. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
 # fishaudio.resources.agents.knowledge
 
 `client.agents.knowledge`.
@@ -4335,6 +5193,8 @@ List your team’s agents, newest first. Paginate with `cursor` (follow `next_cu
     
     def create(*,
                name: str,
+               expected_workspace_id: Optional[str] = OMIT,
+               import_id: Optional[str] = OMIT,
                description: str = OMIT,
                template: Optional[AgentCreateTemplateParam] = OMIT,
                config: Optional[AgentConfigPatchParam] = OMIT,
@@ -4345,6 +5205,8 @@ List your team’s agents, newest first. Paginate with `cursor` (follow `next_cu
 
 Create an agent, optionally with its full initial configuration inline — one call provisions a ready-to-publish agent. The agent starts as a draft: publish it before creating sessions with it. Send `template` to start from a published template (see `GET /v1/agent/templates`). The config is laid in this order, each layer over the one before it, the way `PATCH /v1/agent/agents/{agent_id}/config` applies a body: the platform defaults, the template’s config in `template.language` (`en` when omitted), then the `config` of this request. A setting you send in `config` replaces the template’s setting; a list replaces the whole list; `variables.defaults` replaces the whole map; the objects `llm.custom`, `llm.fallback` and `webhooks.conversation_init` are replaced whole. The values in `template.fields` are then written into `variables.defaults` one key at a time, over any default of the same name; an optional field you leave out is written as an empty string, so its `{{placeholder}}` renders as empty text instead of being read out as written. The result goes through the same checks as a `config` sent without a template, before anything is created. The agent records the template’s key and current version, which every read of the agent returns as `template`. A create that fails leaves no agent behind. Errors: 422 when the template does not exist or is not published, has no content in the language (the message lists the languages it has), when `fields` has a key the template does not declare or leaves a required field out or blank, and when the laid config is not valid. 409 when `template.version` is sent and is not the template’s current version (the message has the current one); only the latest version is supported for now, and earlier versions will be supported later. The console adds a few rules of its own when it creates an agent from a template: it sets `voice.speaking_language` and the summary language to the conversation language, switches `voice.engine` to `fish_tts` for a language Live 3 does not support, picks a voice for the language when the template names none, sets `first_message_mode` to `fixed` when there is a first message and no mode, and fills in `company_name`-like fields. This endpoint does not: write what you want in `config`. For example, a template used in `zh` without `voice.speaking_language` set in `config` makes an agent that listens and speaks in the default `en`. The template’s test cases are not created either; take them from the template and create them with `POST /v1/agent/tests`. **Arguments** :
 
+  * `expected_workspace_id` \- Guard creation against a changed default workspace. A mismatch returns 409 before writing.
+  * `import_id` \- Optional random 32-character lowercase hex transfer ID. Reuse for retries. Only one agent can be created for this ID per team. Replays return 409. After a timeout, GET the first 32 hex digits of SHA-256 of the UTF-8 string agent-import-v1:{team_id}:{import_id} as the agent ID and verify the draft.
   * `template` \- Start from a published template. The agent’s config is laid in this order, each layer over the one before: the platform defaults, the template’s `config` in `template.language`, then this request’s `config` (a setting you send replaces the template’s setting, a list replaces the whole list, `variables.defaults` replaces the whole map, and `llm.custom`, `llm.fallback` and `webhooks.conversation_init` are replaced whole; a `null` means what it means in the config PATCH, which is to leave the template’s value except where the PATCH clears the setting). The field values in `template.fields` are written into `variables.defaults` last, key by key. The result goes through the same checks as a `config` sent without a template, before anything is created. The agent records `{key, version}` and returns it as `template`. The console’s own rules (speaking language, engine, voice, opener mode, summary language) are not added: write them in `config`. The template’s test cases are not created.
   * `config` \- Optional initial draft configuration, applied atop the platform defaults (and atop the template’s config, when `template` is sent); one call provisions a fully configured agent.
   * `avatar` \- Optional custom avatar for the agent: either a two-color gradient orb or an HTTPS image URL. Omit or send null for the default avatar.
@@ -4539,6 +5401,8 @@ List your team’s agents, newest first. Paginate with `cursor` (follow `next_cu
     
     async def create(*,
                      name: str,
+                     expected_workspace_id: Optional[str] = OMIT,
+                     import_id: Optional[str] = OMIT,
                      description: str = OMIT,
                      template: Optional[AgentCreateTemplateParam] = OMIT,
                      config: Optional[AgentConfigPatchParam] = OMIT,
@@ -4549,6 +5413,8 @@ List your team’s agents, newest first. Paginate with `cursor` (follow `next_cu
 
 Create an agent, optionally with its full initial configuration inline — one call provisions a ready-to-publish agent. The agent starts as a draft: publish it before creating sessions with it. Send `template` to start from a published template (see `GET /v1/agent/templates`). The config is laid in this order, each layer over the one before it, the way `PATCH /v1/agent/agents/{agent_id}/config` applies a body: the platform defaults, the template’s config in `template.language` (`en` when omitted), then the `config` of this request. A setting you send in `config` replaces the template’s setting; a list replaces the whole list; `variables.defaults` replaces the whole map; the objects `llm.custom`, `llm.fallback` and `webhooks.conversation_init` are replaced whole. The values in `template.fields` are then written into `variables.defaults` one key at a time, over any default of the same name; an optional field you leave out is written as an empty string, so its `{{placeholder}}` renders as empty text instead of being read out as written. The result goes through the same checks as a `config` sent without a template, before anything is created. The agent records the template’s key and current version, which every read of the agent returns as `template`. A create that fails leaves no agent behind. Errors: 422 when the template does not exist or is not published, has no content in the language (the message lists the languages it has), when `fields` has a key the template does not declare or leaves a required field out or blank, and when the laid config is not valid. 409 when `template.version` is sent and is not the template’s current version (the message has the current one); only the latest version is supported for now, and earlier versions will be supported later. The console adds a few rules of its own when it creates an agent from a template: it sets `voice.speaking_language` and the summary language to the conversation language, switches `voice.engine` to `fish_tts` for a language Live 3 does not support, picks a voice for the language when the template names none, sets `first_message_mode` to `fixed` when there is a first message and no mode, and fills in `company_name`-like fields. This endpoint does not: write what you want in `config`. For example, a template used in `zh` without `voice.speaking_language` set in `config` makes an agent that listens and speaks in the default `en`. The template’s test cases are not created either; take them from the template and create them with `POST /v1/agent/tests`. **Arguments** :
 
+  * `expected_workspace_id` \- Guard creation against a changed default workspace. A mismatch returns 409 before writing.
+  * `import_id` \- Optional random 32-character lowercase hex transfer ID. Reuse for retries. Only one agent can be created for this ID per team. Replays return 409. After a timeout, GET the first 32 hex digits of SHA-256 of the UTF-8 string agent-import-v1:{team_id}:{import_id} as the agent ID and verify the draft.
   * `template` \- Start from a published template. The agent’s config is laid in this order, each layer over the one before: the platform defaults, the template’s `config` in `template.language`, then this request’s `config` (a setting you send replaces the template’s setting, a list replaces the whole list, `variables.defaults` replaces the whole map, and `llm.custom`, `llm.fallback` and `webhooks.conversation_init` are replaced whole; a `null` means what it means in the config PATCH, which is to leave the template’s value except where the PATCH clears the setting). The field values in `template.fields` are written into `variables.defaults` last, key by key. The result goes through the same checks as a `config` sent without a template, before anything is created. The agent records `{key, version}` and returns it as `template`. The console’s own rules (speaking language, engine, voice, opener mode, summary language) are not added: write them in `config`. The template’s test cases are not created.
   * `config` \- Optional initial draft configuration, applied atop the platform defaults (and atop the template’s config, when `template` is sent); one call provisions a fully configured agent.
   * `avatar` \- Optional custom avatar for the agent: either a two-color gradient orb or an HTTPS image URL. Omit or send null for the default avatar.
@@ -4828,7 +5694,7 @@ Read the agent’s current draft configuration — the state the next publish wi
                request_options: Optional[RequestOptions] = None) -> AgentConfig
     
 
-Patch the draft configuration section by section; omitted sections keep their value. Changes only affect live sessions after the next publish. `prompt.system_prompt` is limited to 64000 tokens, 32000 when `llm.model` is `google/gemma-4-26b-a4b-it` (422 beyond); keeping it under 2000 tokens is recommended for latency and cost. `voice.voice_id` accepts any public voice model id. `voice.speaking_language` accepts any of the 52 supported ISO 639-1 codes (the same set the console offers, see the Voice & language docs); anything else is 422. `voice.expressive` (default `true`) enables richer expressive delivery (emotion steering, laughter and sounds, pauses); off keeps the standard delivery. The `asr` section configures speech recognition. `asr.model` picks the model when `voice.engine` is `fish_tts`: `fish_audio:transcribe-stream-2` or `fish_audio:transcribe-stream-1` (Fish realtime recognition, which also decides end of turn and whether the caller is interrupting), or `deepgram:nova-3`. Under `live3`, speech recognition is managed automatically by the platform. Its former id `fish_audio:transcribe-1-pro-realtime` is still accepted and reads back as `fish_audio:transcribe-stream-1`. `asr.multilingual` (default `false`) lets recognition follow callers who switch language mid-call, off tells the recognizer to expect `voice.speaking_language` (models other than `deepgram:nova-3` may still transcribe clear speech in another language). `asr.strict_language` (default `false`) enforces `voice.speaking_language` whatever `asr.multilingual` says: speech recognized as another language reaches the agent as `[unintelligible speech]`. Language is detected per utterance, so a short or heavily accented phrase in the speaking language can occasionally be detected as another language and replaced too. Only enable it when you explicitly need to stop the agent from understanding other languages. `asr.keyterms` is a recognition vocabulary of up to 50 plain terms (brand names, product terms, personal names), each at most 100 characters with no commas or semicolons. `[]` clears it and 20-50 focused terms work best. `voice.background_sound` sets a looping ambience the worker mixes under the agent’s voice: `preset` is `off` (default) or one of `office`, `call_center`, `restaurant`, `cafe`, `city_street`, `phone_line`, `phone_line_digital`, `custom`. `volume` (0-1, default 0.15) is the ambience’s gain relative to the voice. `custom_asset_id` names a clip uploaded through `POST /v1/agent/background-sounds`; required with `preset: "custom"`, refused otherwise (422). Replaces the whole object; an explicit null resets it to off. `tool_ids` and `knowledge_source_ids` replace their attachment lists wholesale and every id must resolve, else 422. The `knowledge_sources` list a config read returns under `knowledge_base` is read-only (422 if sent): drop it before sending a read `knowledge_base` back. `llm.custom` points the agent at your own OpenAI-compatible endpoint; mutually exclusive with `llm.model`, cleared with an explicit null. Its `response_timeout_ms` (1000-60000, default 10000 ms, i.e. 10 seconds, when not set) is how long each request waits for the endpoint to start its response; omitted, the stored value is kept. `llm.fallback` sets what the agent tries after its model fails: `platform` (default), `manual` (`models` in order, 1 to 3) or `off`. In `manual`, each model and `primary` (the agent’s own model) take optional `ttft_timeout_ms` (500-30000, default 5000 ms, i.e. 5 seconds, when not set) and `total_timeout_ms` (1000-120000, at least `ttft_timeout_ms` when both are set, no limit when not set), and the first model can set `parallel.kick_in_ms` (300-10000, default 1500) to run alongside the agent’s own model. The response is the draft as stored, which can differ from the request:
+Patch the draft configuration section by section; omitted sections keep their value. Changes only affect live sessions after the next publish. `prompt.system_prompt` is limited to 64000 tokens, 32000 when `llm.model` is `google/gemma-4-26b-a4b-it` or the agent runs `realtime-1-mini` in realtime mode (422 beyond); keeping it under 2000 tokens is recommended for latency and cost. `voice.voice_id` accepts any public voice model id. `voice.speaking_language` accepts any of the 52 supported ISO 639-1 codes (the same set the console offers, see the Voice & language docs); anything else is 422. `voice.expressive` (default `true`) enables richer expressive delivery (emotion steering, laughter and sounds, pauses); off keeps the standard delivery. The `asr` section configures speech recognition. `asr.model` picks the model when `voice.engine` is `fish_tts`: `fish_audio:transcribe-stream-2` or `fish_audio:transcribe-stream-1` (Fish realtime recognition, which also decides end of turn and whether the caller is interrupting), or `deepgram:nova-3`. Under `live3`, speech recognition is managed automatically by the platform. Its former id `fish_audio:transcribe-1-pro-realtime` is still accepted and reads back as `fish_audio:transcribe-stream-1`. `asr.multilingual` (default `false`) lets recognition follow callers who switch language mid-call, off tells the recognizer to expect `voice.speaking_language` (models other than `deepgram:nova-3` may still transcribe clear speech in another language). `asr.strict_language` (default `false`) enforces `voice.speaking_language` whatever `asr.multilingual` says: speech recognized as another language reaches the agent as `[unintelligible speech]`. Language is detected per utterance, so a short or heavily accented phrase in the speaking language can occasionally be detected as another language and replaced too. Only enable it when you explicitly need to stop the agent from understanding other languages. `asr.keyterms` is a recognition vocabulary of up to 50 plain terms (brand names, product terms, personal names), each at most 100 characters with no commas or semicolons. `[]` clears it and 20-50 focused terms work best. `voice.background_sound` sets a looping ambience the worker mixes under the agent’s voice: `preset` is `off` (default) or one of `office`, `call_center`, `restaurant`, `cafe`, `city_street`, `phone_line`, `phone_line_digital`, `custom`. `volume` (0-1, default 0.15) is the ambience’s gain relative to the voice. `custom_asset_id` names a clip uploaded through `POST /v1/agent/background-sounds`; required with `preset: "custom"`, refused otherwise (422). Replaces the whole object; an explicit null resets it to off. `tool_ids` and `knowledge_source_ids` replace their attachment lists wholesale and every id must resolve, else 422. The `knowledge_sources` list a config read returns under `knowledge_base` is read-only (422 if sent): drop it before sending a read `knowledge_base` back. `llm.custom` points the agent at your own OpenAI-compatible endpoint; mutually exclusive with `llm.model`, cleared with an explicit null. Its `response_timeout_ms` (1000-60000, default 10000 ms, i.e. 10 seconds, when not set) is how long each request waits for the endpoint to start its response; omitted, the stored value is kept. `llm.fallback` sets what the agent tries after its model fails: `platform` (default), `manual` (`models` in order, 1 to 3) or `off`. In `manual`, each model and `primary` (the agent’s own model) take optional `ttft_timeout_ms` (500-30000, default 5000 ms, i.e. 5 seconds, when not set) and `total_timeout_ms` (1000-120000, at least `ttft_timeout_ms` when both are set, no limit when not set), and the first model can set `parallel.kick_in_ms` (300-10000, default 1500) to run alongside the agent’s own model. The response is the draft as stored, which can differ from the request:
 
   * Every field comes back. Omitted fields keep their value or default.
   * `asr.keyterms` and `voice.pronunciation_dictionary_ids` are trimmed and de-duplicated in order. `tool_ids` is de-duplicated in order.
@@ -4900,7 +5766,7 @@ Read the agent’s current draft configuration — the state the next publish wi
             request_options: Optional[RequestOptions] = None) -> AgentConfig
     
 
-Patch the draft configuration section by section; omitted sections keep their value. Changes only affect live sessions after the next publish. `prompt.system_prompt` is limited to 64000 tokens, 32000 when `llm.model` is `google/gemma-4-26b-a4b-it` (422 beyond); keeping it under 2000 tokens is recommended for latency and cost. `voice.voice_id` accepts any public voice model id. `voice.speaking_language` accepts any of the 52 supported ISO 639-1 codes (the same set the console offers, see the Voice & language docs); anything else is 422. `voice.expressive` (default `true`) enables richer expressive delivery (emotion steering, laughter and sounds, pauses); off keeps the standard delivery. The `asr` section configures speech recognition. `asr.model` picks the model when `voice.engine` is `fish_tts`: `fish_audio:transcribe-stream-2` or `fish_audio:transcribe-stream-1` (Fish realtime recognition, which also decides end of turn and whether the caller is interrupting), or `deepgram:nova-3`. Under `live3`, speech recognition is managed automatically by the platform. Its former id `fish_audio:transcribe-1-pro-realtime` is still accepted and reads back as `fish_audio:transcribe-stream-1`. `asr.multilingual` (default `false`) lets recognition follow callers who switch language mid-call, off tells the recognizer to expect `voice.speaking_language` (models other than `deepgram:nova-3` may still transcribe clear speech in another language). `asr.strict_language` (default `false`) enforces `voice.speaking_language` whatever `asr.multilingual` says: speech recognized as another language reaches the agent as `[unintelligible speech]`. Language is detected per utterance, so a short or heavily accented phrase in the speaking language can occasionally be detected as another language and replaced too. Only enable it when you explicitly need to stop the agent from understanding other languages. `asr.keyterms` is a recognition vocabulary of up to 50 plain terms (brand names, product terms, personal names), each at most 100 characters with no commas or semicolons. `[]` clears it and 20-50 focused terms work best. `voice.background_sound` sets a looping ambience the worker mixes under the agent’s voice: `preset` is `off` (default) or one of `office`, `call_center`, `restaurant`, `cafe`, `city_street`, `phone_line`, `phone_line_digital`, `custom`. `volume` (0-1, default 0.15) is the ambience’s gain relative to the voice. `custom_asset_id` names a clip uploaded through `POST /v1/agent/background-sounds`; required with `preset: "custom"`, refused otherwise (422). Replaces the whole object; an explicit null resets it to off. `tool_ids` and `knowledge_source_ids` replace their attachment lists wholesale and every id must resolve, else 422. The `knowledge_sources` list a config read returns under `knowledge_base` is read-only (422 if sent): drop it before sending a read `knowledge_base` back. `llm.custom` points the agent at your own OpenAI-compatible endpoint; mutually exclusive with `llm.model`, cleared with an explicit null. Its `response_timeout_ms` (1000-60000, default 10000 ms, i.e. 10 seconds, when not set) is how long each request waits for the endpoint to start its response; omitted, the stored value is kept. `llm.fallback` sets what the agent tries after its model fails: `platform` (default), `manual` (`models` in order, 1 to 3) or `off`. In `manual`, each model and `primary` (the agent’s own model) take optional `ttft_timeout_ms` (500-30000, default 5000 ms, i.e. 5 seconds, when not set) and `total_timeout_ms` (1000-120000, at least `ttft_timeout_ms` when both are set, no limit when not set), and the first model can set `parallel.kick_in_ms` (300-10000, default 1500) to run alongside the agent’s own model. The response is the draft as stored, which can differ from the request:
+Patch the draft configuration section by section; omitted sections keep their value. Changes only affect live sessions after the next publish. `prompt.system_prompt` is limited to 64000 tokens, 32000 when `llm.model` is `google/gemma-4-26b-a4b-it` or the agent runs `realtime-1-mini` in realtime mode (422 beyond); keeping it under 2000 tokens is recommended for latency and cost. `voice.voice_id` accepts any public voice model id. `voice.speaking_language` accepts any of the 52 supported ISO 639-1 codes (the same set the console offers, see the Voice & language docs); anything else is 422. `voice.expressive` (default `true`) enables richer expressive delivery (emotion steering, laughter and sounds, pauses); off keeps the standard delivery. The `asr` section configures speech recognition. `asr.model` picks the model when `voice.engine` is `fish_tts`: `fish_audio:transcribe-stream-2` or `fish_audio:transcribe-stream-1` (Fish realtime recognition, which also decides end of turn and whether the caller is interrupting), or `deepgram:nova-3`. Under `live3`, speech recognition is managed automatically by the platform. Its former id `fish_audio:transcribe-1-pro-realtime` is still accepted and reads back as `fish_audio:transcribe-stream-1`. `asr.multilingual` (default `false`) lets recognition follow callers who switch language mid-call, off tells the recognizer to expect `voice.speaking_language` (models other than `deepgram:nova-3` may still transcribe clear speech in another language). `asr.strict_language` (default `false`) enforces `voice.speaking_language` whatever `asr.multilingual` says: speech recognized as another language reaches the agent as `[unintelligible speech]`. Language is detected per utterance, so a short or heavily accented phrase in the speaking language can occasionally be detected as another language and replaced too. Only enable it when you explicitly need to stop the agent from understanding other languages. `asr.keyterms` is a recognition vocabulary of up to 50 plain terms (brand names, product terms, personal names), each at most 100 characters with no commas or semicolons. `[]` clears it and 20-50 focused terms work best. `voice.background_sound` sets a looping ambience the worker mixes under the agent’s voice: `preset` is `off` (default) or one of `office`, `call_center`, `restaurant`, `cafe`, `city_street`, `phone_line`, `phone_line_digital`, `custom`. `volume` (0-1, default 0.15) is the ambience’s gain relative to the voice. `custom_asset_id` names a clip uploaded through `POST /v1/agent/background-sounds`; required with `preset: "custom"`, refused otherwise (422). Replaces the whole object; an explicit null resets it to off. `tool_ids` and `knowledge_source_ids` replace their attachment lists wholesale and every id must resolve, else 422. The `knowledge_sources` list a config read returns under `knowledge_base` is read-only (422 if sent): drop it before sending a read `knowledge_base` back. `llm.custom` points the agent at your own OpenAI-compatible endpoint; mutually exclusive with `llm.model`, cleared with an explicit null. Its `response_timeout_ms` (1000-60000, default 10000 ms, i.e. 10 seconds, when not set) is how long each request waits for the endpoint to start its response; omitted, the stored value is kept. `llm.fallback` sets what the agent tries after its model fails: `platform` (default), `manual` (`models` in order, 1 to 3) or `off`. In `manual`, each model and `primary` (the agent’s own model) take optional `ttft_timeout_ms` (500-30000, default 5000 ms, i.e. 5 seconds, when not set) and `total_timeout_ms` (1000-120000, at least `ttft_timeout_ms` when both are set, no limit when not set), and the first model can set `parallel.kick_in_ms` (300-10000, default 1500) to run alongside the agent’s own model. The response is the draft as stored, which can differ from the request:
 
   * Every field comes back. Omitted fields keep their value or default.
   * `asr.keyterms` and `voice.pronunciation_dictionary_ids` are trimmed and de-duplicated in order. `tool_ids` is de-duplicated in order.
@@ -5729,6 +6595,14 @@ Send reply text for the agent to speak. **Arguments** :
 
 Cancel a reply that is being spoken or held.
 
+#### set_keyterms
+    
+    
+    def set_keyterms(keyterms: Sequence[str]) -> None
+    
+
+Replace the caller’s transcription hints. Pass an empty list to clear them.
+
 #### pause_listening
     
     
@@ -5777,6 +6651,14 @@ Send reply text for the agent to speak. See `DuplexStream.reply_text`. **Raises*
     
 
 Cancel a reply that is being spoken or held.
+
+#### set_keyterms
+    
+    
+    async def set_keyterms(keyterms: Sequence[str]) -> None
+    
+
+Replace the caller’s transcription hints. Pass an empty list to clear them.
 
 #### pause_listening
     

@@ -1,77 +1,146 @@
 ---
 url: https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech/
-title: Text to Speech - Fish Audio
+title: Text to Speech API - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-10-17T10:47:20.840749+00:00
+fetched_at: 2026-12-17T14:31:06.843493+00:00
 ---
 
-# Text to Speech - Fish Audio
+# Text to Speech API - Fish Audio
 
 > Source: https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech/
 
 cURL
 
-Single Speaker
+Python
+
+TypeScript
+
+Go
     
     
-    curl --request POST \
-      --url https://api.fish.audio/v1/tts \
-      --header 'Authorization: Bearer <token>' \
-      --header 'Content-Type: application/json' \
-      --header 'model: s2.1-pro-free' \
+    # Sarah is a public voice from the Voice Library.
+    curl --fail --request POST https://api.fish.audio/v1/tts \
+      --header "Authorization: Bearer $FISH_API_KEY" \
+      --header "Content-Type: application/json" \
+      --header "model: s3-pro" \
       --data '{
         "text": "Hello! Welcome to Fish Audio.",
-        "reference_id": "model-id",
-        "temperature": 0.7,
-        "top_p": 0.7,
-        "prosody": {
-          "speed": 1,
-          "volume": 0,
-          "normalize_loudness": true
-        },
-        "chunk_length": 300,
-        "normalize": true,
-        "format": "mp3",
-        "sample_rate": 44100,
-        "mp3_bitrate": 128,
-        "latency": "normal",
-        "max_new_tokens": 1024,
-        "repetition_penalty": 1.2,
-        "min_chunk_length": 50,
-        "condition_on_previous_chunks": true,
-        "early_stop_threshold": 1
-      }'
+        "reference_id": "933563129e564b19a115bedd57b7406a",
+        "format": "mp3"
+      }' \
+      --output speech.mp3
+    
+    
+    
+    from pathlib import Path
+    
+    from fishaudio import FishAudio
+    
+    client = FishAudio()  # reads FISH_API_KEY
+    
+    # Sarah is a public voice from the Voice Library.
+    audio = client.tts.convert(
+        text="Hello! Welcome to Fish Audio.",
+        reference_id="933563129e564b19a115bedd57b7406a",
+        model="s3-pro",
+        format="mp3",
+    )
+    Path("speech.mp3").write_bytes(audio)
+    print("Wrote speech.mp3")
+    
+    
+    
+    import { FishAudioClient } from "fish-audio";
+    import { writeFile } from "node:fs/promises";
+    
+    // Reads FISH_API_KEY from the environment.
+    const client = new FishAudioClient();
+    
+    // Sarah is a public voice from the Voice Library.
+    const stream = await client.textToSpeech.convert(
+      {
+        text: "Hello! Welcome to Fish Audio.",
+        reference_id: "933563129e564b19a115bedd57b7406a",
+        format: "mp3",
+      },
+      "s3-pro"
+    );
+    await writeFile("speech.mp3", stream);
+    console.log("Wrote speech.mp3");
+    
+    
+    
+    package main
+    
+    import (
+    	"context"
+    	"fmt"
+    	"log"
+    	"os"
+    
+    	"github.com/fishaudio/fish-audio-go"
+    )
+    
+    func main() {
+    	client := fishaudio.NewClient() // reads FISH_API_KEY
+    	ctx := context.Background()
+    	// Sarah is a public voice from the Voice Library.
+    	params := &fishaudio.ConvertParams{
+    		Text:        "Hello! Welcome to Fish Audio.",
+    		ReferenceID: "933563129e564b19a115bedd57b7406a",
+    		Model:       "s3-pro",
+    		Format:      "mp3",
+    	}
+    	audio, err := client.TTS.Convert(ctx, params)
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	err = os.WriteFile("speech.mp3", audio, 0o644)
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	fmt.Println("Wrote speech.mp3")
+    }
+    
+
+200
+
+400 Unknown reference_id
+
+400 Missing text
 
 401
-
-402
-
-503
     
     
-    {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
-    }
+    Content-Type: audio/mpeg
+    
+    (the MP3 audio bytes)
+    
     
     
     {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
+      "message": "Reference not found",
+      "status": 400
     }
+    
     
     
     {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
+      "message": "Failed to parse json request body: missing field `text` at line 1 column 2",
+      "status": 400
     }
+    
+    
+    
+    {
+      "status": 401,
+      "message": "Invalid Token"
+    }
+    
 
 TTS (v1)
 
-# Text to Speech
+# Text to Speech API
 
 Copy pageCopy page
 
@@ -93,63 +162,132 @@ Try it
 
 cURL
 
-Single Speaker
+Python
+
+TypeScript
+
+Go
     
     
-    curl --request POST \
-      --url https://api.fish.audio/v1/tts \
-      --header 'Authorization: Bearer <token>' \
-      --header 'Content-Type: application/json' \
-      --header 'model: s2.1-pro-free' \
+    # Sarah is a public voice from the Voice Library.
+    curl --fail --request POST https://api.fish.audio/v1/tts \
+      --header "Authorization: Bearer $FISH_API_KEY" \
+      --header "Content-Type: application/json" \
+      --header "model: s3-pro" \
       --data '{
         "text": "Hello! Welcome to Fish Audio.",
-        "reference_id": "model-id",
-        "temperature": 0.7,
-        "top_p": 0.7,
-        "prosody": {
-          "speed": 1,
-          "volume": 0,
-          "normalize_loudness": true
-        },
-        "chunk_length": 300,
-        "normalize": true,
-        "format": "mp3",
-        "sample_rate": 44100,
-        "mp3_bitrate": 128,
-        "latency": "normal",
-        "max_new_tokens": 1024,
-        "repetition_penalty": 1.2,
-        "min_chunk_length": 50,
-        "condition_on_previous_chunks": true,
-        "early_stop_threshold": 1
-      }'
+        "reference_id": "933563129e564b19a115bedd57b7406a",
+        "format": "mp3"
+      }' \
+      --output speech.mp3
+    
+    
+    
+    from pathlib import Path
+    
+    from fishaudio import FishAudio
+    
+    client = FishAudio()  # reads FISH_API_KEY
+    
+    # Sarah is a public voice from the Voice Library.
+    audio = client.tts.convert(
+        text="Hello! Welcome to Fish Audio.",
+        reference_id="933563129e564b19a115bedd57b7406a",
+        model="s3-pro",
+        format="mp3",
+    )
+    Path("speech.mp3").write_bytes(audio)
+    print("Wrote speech.mp3")
+    
+    
+    
+    import { FishAudioClient } from "fish-audio";
+    import { writeFile } from "node:fs/promises";
+    
+    // Reads FISH_API_KEY from the environment.
+    const client = new FishAudioClient();
+    
+    // Sarah is a public voice from the Voice Library.
+    const stream = await client.textToSpeech.convert(
+      {
+        text: "Hello! Welcome to Fish Audio.",
+        reference_id: "933563129e564b19a115bedd57b7406a",
+        format: "mp3",
+      },
+      "s3-pro"
+    );
+    await writeFile("speech.mp3", stream);
+    console.log("Wrote speech.mp3");
+    
+    
+    
+    package main
+    
+    import (
+    	"context"
+    	"fmt"
+    	"log"
+    	"os"
+    
+    	"github.com/fishaudio/fish-audio-go"
+    )
+    
+    func main() {
+    	client := fishaudio.NewClient() // reads FISH_API_KEY
+    	ctx := context.Background()
+    	// Sarah is a public voice from the Voice Library.
+    	params := &fishaudio.ConvertParams{
+    		Text:        "Hello! Welcome to Fish Audio.",
+    		ReferenceID: "933563129e564b19a115bedd57b7406a",
+    		Model:       "s3-pro",
+    		Format:      "mp3",
+    	}
+    	audio, err := client.TTS.Convert(ctx, params)
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	err = os.WriteFile("speech.mp3", audio, 0o644)
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	fmt.Println("Wrote speech.mp3")
+    }
+    
+
+200
+
+400 Unknown reference_id
+
+400 Missing text
 
 401
-
-402
-
-503
     
     
-    {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
-    }
+    Content-Type: audio/mpeg
+    
+    (the MP3 audio bytes)
+    
     
     
     {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
+      "message": "Reference not found",
+      "status": 400
     }
+    
     
     
     {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
+      "message": "Failed to parse json request body: missing field `text` at line 1 column 2",
+      "status": 400
     }
+    
+    
+    
+    {
+      "status": 401,
+      "message": "Invalid Token"
+    }
+    
 
 This endpoint only accepts `application/json` and `application/msgpack`.For best results, upload reference audio using the [create model](https://docs.fish.audio/api-reference/endpoint/model/create-model) before using this one. This improves speech quality and reduces latency.To upload audio clips directly, without pre-uploading, serialize the request body with MessagePack as per the [instructions](https://docs.fish.audio/features/text-to-speech#direct-api-messagepack).
 
@@ -172,9 +310,136 @@ Audio formats supported:
 
 
 
-#### Authorizations
+cURL
 
-​
+Python
+
+TypeScript
+
+Go
+    
+    
+    # Sarah is a public voice from the Voice Library.
+    curl --fail --request POST https://api.fish.audio/v1/tts \
+      --header "Authorization: Bearer $FISH_API_KEY" \
+      --header "Content-Type: application/json" \
+      --header "model: s3-pro" \
+      --data '{
+        "text": "Hello! Welcome to Fish Audio.",
+        "reference_id": "933563129e564b19a115bedd57b7406a",
+        "format": "mp3"
+      }' \
+      --output speech.mp3
+    
+    
+    
+    from pathlib import Path
+    
+    from fishaudio import FishAudio
+    
+    client = FishAudio()  # reads FISH_API_KEY
+    
+    # Sarah is a public voice from the Voice Library.
+    audio = client.tts.convert(
+        text="Hello! Welcome to Fish Audio.",
+        reference_id="933563129e564b19a115bedd57b7406a",
+        model="s3-pro",
+        format="mp3",
+    )
+    Path("speech.mp3").write_bytes(audio)
+    print("Wrote speech.mp3")
+    
+    
+    
+    import { FishAudioClient } from "fish-audio";
+    import { writeFile } from "node:fs/promises";
+    
+    // Reads FISH_API_KEY from the environment.
+    const client = new FishAudioClient();
+    
+    // Sarah is a public voice from the Voice Library.
+    const stream = await client.textToSpeech.convert(
+      {
+        text: "Hello! Welcome to Fish Audio.",
+        reference_id: "933563129e564b19a115bedd57b7406a",
+        format: "mp3",
+      },
+      "s3-pro"
+    );
+    await writeFile("speech.mp3", stream);
+    console.log("Wrote speech.mp3");
+    
+    
+    
+    package main
+    
+    import (
+    	"context"
+    	"fmt"
+    	"log"
+    	"os"
+    
+    	"github.com/fishaudio/fish-audio-go"
+    )
+    
+    func main() {
+    	client := fishaudio.NewClient() // reads FISH_API_KEY
+    	ctx := context.Background()
+    	// Sarah is a public voice from the Voice Library.
+    	params := &fishaudio.ConvertParams{
+    		Text:        "Hello! Welcome to Fish Audio.",
+    		ReferenceID: "933563129e564b19a115bedd57b7406a",
+    		Model:       "s3-pro",
+    		Format:      "mp3",
+    	}
+    	audio, err := client.TTS.Convert(ctx, params)
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	err = os.WriteFile("speech.mp3", audio, 0o644)
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	fmt.Println("Wrote speech.mp3")
+    }
+    
+
+200
+
+400 Unknown reference_id
+
+400 Missing text
+
+401
+    
+    
+    Content-Type: audio/mpeg
+    
+    (the MP3 audio bytes)
+    
+    
+    
+    {
+      "message": "Reference not found",
+      "status": 400
+    }
+    
+    
+    
+    {
+      "message": "Failed to parse json request body: missing field `text` at line 1 column 2",
+      "status": 400
+    }
+    
+    
+    
+    {
+      "status": 401,
+      "message": "Invalid Token"
+    }
+    
+
+#### Authorizations
 
 Authorization
 
@@ -188,15 +453,13 @@ Bearer authentication header of the form `Bearer <token>`, where `<token>` is yo
 
 #### Headers
 
-​
-
 model
 
 enum<string>
 
-default:s2.1-pro
+default:s3-pro
 
-Specify which TTS model to use. Use `s2.1-pro-free` for the free developer tier. If omitted or set to an unrecognized value, the request falls back to `s2.1-pro`.
+Specify which TTS model to use. Use `s3-pro-free` for the free developer tier. If omitted or set to an unrecognized value, the request falls back to `s3-pro`.
 
 Available options: 
 
@@ -208,19 +471,23 @@ Available options:
 
 `s2.1-pro-free`, 
 
-`drama-3`
+`drama-3`, 
+
+`s3-pro`, 
+
+`s3-pro-free`
 
 #### Body
 
 application/jsonapplication/msgpackapplication/jsonapplication/msgpack
 
-Request body for text-to-speech synthesis. Supports single-speaker synthesis on all compatible TTS models. Multi-speaker dialogue synthesis is available with the S2 family (`s2-pro`, `s2.1-pro`, `s2.1-pro-free`) and `drama-3`, not `s1`.
+Request body for text-to-speech synthesis. Supports single-speaker synthesis on all compatible TTS models. Multi-speaker dialogue synthesis is available with `s3-pro`, `s3-pro-free`, the S2 family (`s2-pro`, `s2.1-pro`), and `drama-3`, not `s1`.
 
 ## Single Speaker
 
 Provide either `reference_id` (string) pointing to a voice model, or `references` (array of ReferenceAudio) for zero-shot cloning.
 
-## Multiple Speakers (Dialogue — S2 family and `drama-3`)
+## Multiple Speakers (Dialogue — `s3-pro`, `s3-pro-free`, S2 family and `drama-3`)
 
 For multi-speaker synthesis, provide:
 
@@ -244,8 +511,6 @@ Alternatively, for zero-shot multi-speaker:
       "reference_id": ["model-id-alice", "model-id-bob"]  
     }
 
-​
-
 text
 
 string
@@ -253,8 +518,6 @@ string
 required
 
 Text to convert to speech.
-
-​
 
 temperature
 
@@ -266,8 +529,6 @@ Controls expressiveness. Higher is more varied, lower is more consistent.
 
 Required range: `0 <= x <= 1`
 
-​
-
 top_p
 
 number
@@ -278,8 +539,6 @@ Controls diversity via nucleus sampling.
 
 Required range: `0 <= x <= 1`
 
-​
-
 references
 
 ReferenceAudio · object[]ReferenceAudio · object[][]ReferenceAudio · object[]ReferenceAudio · object[][]
@@ -288,15 +547,11 @@ Single speaker: array of reference audio samples
 
 Show child attributes
 
-​
-
 reference_id
 
 stringstring[]stringstring[]
 
 Single speaker: voice model ID string
-
-​
 
 prosody
 
@@ -305,8 +560,6 @@ ProsodyControl · object | null
 Speed and volume adjustments for the output.
 
 Show child attributes
-
-​
 
 chunk_length
 
@@ -318,8 +571,6 @@ Text segment size for processing.
 
 Required range: `100 <= x <= 300`
 
-​
-
 normalize
 
 boolean
@@ -327,8 +578,6 @@ boolean
 default:true
 
 Rewrites numbers, dates, units and symbols as spoken words before synthesis, improving stability. Uses `language` when it is set and otherwise detects the language of each text chunk.
-
-​
 
 language
 
@@ -343,8 +592,6 @@ Pattern: `^[A-Za-z0-9_-]*$`
 Example:
 
 `"en"`
-
-​
 
 format
 
@@ -364,15 +611,11 @@ Available options:
 
 `opus`
 
-​
-
 sample_rate
 
 integer | null
 
 Audio sample rate in Hz. When null, uses the format's default (44100 Hz for most formats, 48000 Hz for opus).
-
-​
 
 mp3_bitrate
 
@@ -389,8 +632,6 @@ Available options:
 `128`, 
 
 `192`
-
-​
 
 opus_bitrate
 
@@ -412,13 +653,11 @@ Available options:
 
 `64000`
 
-​
-
 latency
 
 enum<string>
 
-default:normal
+default:balanced
 
 Latency-quality trade-off. normal: best quality, balanced: reduced latency, low: lowest latency.
 
@@ -430,8 +669,6 @@ Available options:
 
 `balanced`
 
-​
-
 max_new_tokens
 
 integer
@@ -440,8 +677,6 @@ default:1024
 
 Maximum audio tokens to generate per text chunk.
 
-​
-
 repetition_penalty
 
 number
@@ -449,8 +684,6 @@ number
 default:1.2
 
 Penalty for repeating audio patterns. Values above 1.0 reduce repetition.
-
-​
 
 min_chunk_length
 
@@ -462,8 +695,6 @@ Minimum characters before splitting into a new chunk.
 
 Required range: `0 <= x <= 100`
 
-​
-
 condition_on_previous_chunks
 
 boolean
@@ -471,8 +702,6 @@ boolean
 default:true
 
 Use previous audio as context for voice consistency.
-
-​
 
 early_stop_threshold
 
@@ -484,15 +713,11 @@ Early stopping threshold for batch processing.
 
 Required range: `0 <= x <= 1`
 
-​
-
 features
 
 string[]
 
 Optional request-scoped TTS feature flags forwarded verbatim to the inference backend. Use ["quality-guard"] to enable the quality guard for this synthesis request. Feature availability is determined by the inference backend.
-
-​
 
 pronunciation_dictionary
 
@@ -521,4 +746,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/api-reference/endpoint/openapi-v1/text-to-speech.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/api-reference/endpoint/openapi-v1/text-to-speech)
 
-[Update Model](https://docs.fish.audio/api-reference/endpoint/model/update-model)[Text to Speech Stream with Timestamps](https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech-stream-with-timestamps)
+[Errors](https://docs.fish.audio/api-reference/errors)[Text to Speech Stream with Timestamps](https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech-stream-with-timestamps)

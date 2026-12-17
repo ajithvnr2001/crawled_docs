@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/overview/mcp/tools/
 title: MCP Tools - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-16T17:13:57.786864+00:00
+fetched_at: 2026-12-17T14:30:58.134558+00:00
 ---
 
 # MCP Tools - Fish Audio
@@ -81,7 +81,7 @@ Tool| What it does| Read-only| Charges credits
   
 ## Images and video
 
-Jobs run in the background, and finished results also appear in your [image and video history](https://fish.audio/app/image-video/history/). The agent can use a result from the same workspace as the input to another generation, for example to animate an image it made or to lip-sync a video to `text_to_speech` audio, without downloading it.
+Check the [model list and reference prices](https://docs.fish.audio/overview/mcp/models) for model IDs, supported operations, output sizes, counts, and durations. Ask your assistant for a fresh estimate before generating. Jobs run in the background, and finished results also appear in your [image and video history](https://fish.audio/app/image-video/history/). The agent can use a result from the same workspace as the input to another generation, for example to animate an image it made or to lip-sync a video to `text_to_speech` audio, without downloading it. For a talking avatar, set the `sourceAudio` input’s `object_key` to the `audio_url` returned by `text_to_speech` in the same workspace. Pass the portrait as `ref`. Use the same inputs for your estimate and the generation request.
 
 Tool| What it does| Read-only| Charges credits  
 ---|---|---|---  
@@ -157,4 +157,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/overview/mcp/tools.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/overview/mcp/tools)
 
-[Overview](https://docs.fish.audio/overview/mcp)[Models Overview](https://docs.fish.audio/developer-guide/models-pricing/models-overview)
+[Overview](https://docs.fish.audio/overview/mcp)[Models and prices](https://docs.fish.audio/overview/mcp/models)

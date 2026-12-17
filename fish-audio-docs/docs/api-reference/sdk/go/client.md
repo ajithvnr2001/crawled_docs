@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/go/client/
 title: Client - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:55:08.562128+00:00
+fetched_at: 2026-12-17T14:31:07.742663+00:00
 ---
 
 # Client - Fish Audio
@@ -120,6 +120,7 @@ Back to top
   * type DuplexAudioEvent
     * func (*DuplexAudioEvent) EventType
   * type DuplexBackchannel
+  * type DuplexEagerness
   * type DuplexEncoding
   * type DuplexError
     * func (*DuplexError) Error
@@ -158,6 +159,7 @@ Back to top
     * func (*DuplexStream) PauseListening
     * func (*DuplexStream) ReplyText
     * func (*DuplexStream) ResumeListening
+    * func (*DuplexStream) SetKeyterms
   * type DuplexTextRules
   * type DuplexTurnBackchannelEvent
     * func (*DuplexTurnBackchannelEvent) EventType
@@ -281,7 +283,7 @@ The default model, s3-pro, is billed. With no API credit, set Model: fishaudio.M
         DefaultTimeout = 240 * time.Second
     
         // Version is the SDK version.
-        Version = "1.10.0" // x-release-please-version
+        Version = "1.12.0" // x-release-please-version
     )
     
 
@@ -1482,7 +1484,7 @@ Close closes the HTTP client’s idle connections.
     func (c Client) Format(f fmt.State, _ rune)
     
 
-Format prints a Client with every verb as its base URL and timeout, never its API key: fmt would otherwise print the key in the unexported apiKey field for %v, %+v, %#v and %s.
+Format prints a Client with every verb as its base URL (scheme, host and path: a query or user info could hold a key) and timeout, never its API key: fmt would otherwise print the key in the unexported apiKey field for %v, %+v, %#v and %s.
 
 ### func (*Client) Request
     
@@ -1539,7 +1541,7 @@ WithHTTPClient sets the HTTP client the SDK uses for HTTP requests; the SDK neve
     func WithMaxRetries(n int) ClientOption
     
 
-WithMaxRetries sets how many times a call of client.Agents, or a GET sent with Client.Request, that may be sent again is sent again, at most: a read, on an *APIConnectionError that is not a timeout (no answer, or one lost while it was read), 408, 429 or 5xx, and a dial (Agents.Calls.Create) also while its first attempt is in progress. The default is 2; 0 turns it off. Other writes, and Client.Request with another method, are always sent once. Text to speech, speech to text, voices and account calls are not affected.
+WithMaxRetries sets how many times a call of client.Agents, or a GET sent with Client.Request, that may be sent again is sent again, at most: a read, on an *APIConnectionError that is not a timeout (no answer, or one lost while it was read), 408, 429 or 5xx, and the two writes that carry an Idempotency-Key (Agents.Calls.Create, Agents.Campaigns.Create) also on a 409 whose reason is idempotency_key_conflict. The default is 2; 0 turns it off. Other writes, and Client.Request with another method, are always sent once. Text to speech, speech to text, voices and account calls are not affected.
 
 ### func WithTimeout
     
@@ -1735,6 +1737,23 @@ DuplexBackchannel tunes the agent’s backchannels.
     }
     
 
+## type DuplexEagerness
+
+DuplexEagerness controls how long the server waits to end an audio-only turn.
+    
+    
+    type DuplexEagerness string
+    
+    
+    
+    const (
+        // DuplexEagernessDefault favors lower latency.
+        DuplexEagernessDefault DuplexEagerness = "default"
+        // DuplexEagernessLow waits longer before ending a turn.
+        DuplexEagernessLow DuplexEagerness = "low"
+    )
+    
+
 ## type DuplexEncoding
 
 DuplexEncoding is the encoding of the caller’s audio in a Duplex session.
@@ -1878,11 +1897,15 @@ DuplexParams are the settings of a Duplex session: the fields of session.start, 
         // Voice is the voice of the agent; nil means the server's default voice.
         Voice *DuplexVoice
         // Language is the language the agent speaks: en, zh, ja, es, pt, fr, de
-        // or ko. Empty means the server's default, en. The caller is
-        // transcribed in the language they speak, whatever this is.
+        // or ko. Empty means the server's default, en. When enabled, transcription
+        // follows the language the caller speaks.
         Language string
+        // Keyterms are words or phrases that help transcribe the caller.
+        // An empty slice is omitted. Use SetKeyterms to replace them mid-call.
+        Keyterms []string `msgpack:"keyterms,omitempty" json:"keyterms,omitempty"`
         // Turns chooses which turn events the server sends besides
-        // turn.committed. turn.eager (Eager) is the one a voice agent wants.
+        // turn.committed, and can turn transcription off for audio-only turn
+        // detection. turn.eager (Eager) is the one a voice agent wants.
         Turns *DuplexTurns
         // OwnSpeech chooses whether the agent breathes and backchannels on its
         // own. Empty means the server's default, natural.
@@ -2103,7 +2126,7 @@ DuplexStartedAudio is the audio format in effect.
 
 ## type DuplexStream
 
-DuplexStream is a Duplex session. Read it with Next, Event and Err from one goroutine. ReplyText, CancelReply, PauseListening, ResumeListening and Close are safe to call from any goroutine; each hands its message to the connection in call order with the audio, ahead of audio still waiting in the channel. Close it when you are done with it (defer stream.Close()): leaving the loop with break does not end the session.
+DuplexStream is a Duplex session. Read it with Next, Event and Err from one goroutine. ReplyText, CancelReply, SetKeyterms, PauseListening, ResumeListening and Close are safe to call from any goroutine. Each hands its message to the connection in call order with the audio, ahead of audio still waiting in the channel. Close it when you are done with it (defer stream.Close()): leaving the loop with break does not end the session.
     
     
     type DuplexStream struct {
@@ -2196,6 +2219,14 @@ ReplyText sends text of your LLM’s reply for the agent to speak (reply.text), 
 
 ResumeListening starts listening again (listen.resume). After a pause, the silence fill counts from here, so the pause is not filled; a resume while listening changes nothing.
 
+### func (*DuplexStream) SetKeyterms
+    
+    
+    func (s *DuplexStream) SetKeyterms(ctx context.Context, keyterms []string) error
+    
+
+SetKeyterms replaces the caller’s transcription hints (session.keyterms). A nil or empty slice clears them. The context can cancel the wait for the writer. Once the writer accepts the frame, the call waits for its result.
+
 ## type DuplexTextRules
 
 DuplexTextRules say how your LLM should write text for the voice, for its prompt.
@@ -2219,7 +2250,7 @@ DuplexTurnBackchannelEvent: the caller said “mm-hm” while the agent spoke.
     
     type DuplexTurnBackchannelEvent struct {
         Seq  int    `msgpack:"seq"`
-        Text string `msgpack:"text"`
+        Text string `msgpack:"text"` // Empty when transcription is off.
         AtMS int    `msgpack:"at_ms"`
     }
     
@@ -2238,8 +2269,13 @@ DuplexTurnCommittedEvent is the caller’s final turn.
     type DuplexTurnCommittedEvent struct {
         Seq      int    `msgpack:"seq"`
         TurnID   string `msgpack:"turn_id"`
-        Text     string `msgpack:"text"`
+        Text     string `msgpack:"text"` // Empty when transcription is off.
         Language string `msgpack:"language"`
+        // AudioStartMS and AudioEndMS mark the audio-only turn in the input
+        // stream, including silence added by the SDK; nil when transcription is
+        // on. See DuplexTurns.
+        AudioStartMS *int `msgpack:"audio_start_ms"`
+        AudioEndMS   *int `msgpack:"audio_end_ms"`
         // Kind is "turn" or "aside"; an aside does not cancel a committed reply.
         Kind string `msgpack:"kind"`
         // ApprovedEagerID is the eager turn this commits, whose held reply is
@@ -2279,16 +2315,21 @@ DuplexTurnDroppedEvent: a sound of the caller was not a turn.
 
 ## type DuplexTurnEagerEvent
 
-DuplexTurnEagerEvent: the caller paused and has probably finished. Start your LLM on Text, and answer with ReplyText(…, For: EagerID).
+DuplexTurnEagerEvent: the caller paused and has probably finished. Start your LLM on Text or the audio slice and answer with ReplyText(…, For: EagerID).
     
     
     type DuplexTurnEagerEvent struct {
-        Seq      int                 `msgpack:"seq"`
-        EagerID  string              `msgpack:"eager_id"`
-        TurnID   string              `msgpack:"turn_id"`
-        Text     string              `msgpack:"text"`
-        Language string              `msgpack:"language"`
-        Agent    DuplexAgentSnapshot `msgpack:"agent"`
+        Seq      int    `msgpack:"seq"`
+        EagerID  string `msgpack:"eager_id"`
+        TurnID   string `msgpack:"turn_id"`
+        Text     string `msgpack:"text"` // Empty when transcription is off.
+        Language string `msgpack:"language"`
+        // AudioStartMS and AudioEndMS mark the audio-only turn in the input
+        // stream, including silence added by the SDK; nil when transcription is
+        // on. See DuplexTurns.
+        AudioStartMS *int                `msgpack:"audio_start_ms"`
+        AudioEndMS   *int                `msgpack:"audio_end_ms"`
+        Agent        DuplexAgentSnapshot `msgpack:"agent"`
     }
     
 
@@ -2360,6 +2401,10 @@ DuplexTurnSpeechStartedEvent: the server started tracking a sound of the caller,
         Seq    int    `msgpack:"seq"`
         TurnID string `msgpack:"turn_id"`
         AtMS   int    `msgpack:"at_ms"`
+        // AudioStartMS marks the start in the input stream, including silence
+        // added by the SDK; nil when transcription is on. AtMS is on the
+        // session's output clock instead. See DuplexTurns.
+        AudioStartMS *int `msgpack:"audio_start_ms"`
     }
     
 
@@ -2371,7 +2416,7 @@ DuplexTurnSpeechStartedEvent: the server started tracking a sound of the caller,
 
 ## type DuplexTurns
 
-DuplexTurns chooses the turn events the server sends. Each is off unless set.
+DuplexTurns configures turn detection. The server leaves each switch off unless set, except Transcription, which defaults to true. AudioStartMS and AudioEndMS count milliseconds from the first input sample. They count every frame the SDK sends, including any silence it adds. To slice your own audio, set DuplexParams.DisableSilenceFill to true and send any silence yourself: your code never sees the silence the SDK adds.
     
     
     type DuplexTurns struct {
@@ -2381,11 +2426,17 @@ DuplexTurns chooses the turn events the server sends. Each is off unless set.
         // Backchannel sends DuplexTurnBackchannelEvent when the caller says
         // "mm-hm" while the agent speaks.
         Backchannel bool
-        // Interim sends DuplexTurnInterimEvent drafts of the caller's turn.
+        // Interim sends DuplexTurnInterimEvent drafts when transcription is on.
         Interim bool
         // SpeechStarted sends DuplexTurnSpeechStartedEvent and
         // DuplexTurnSpeechEndedEvent for each sound of the caller.
         SpeechStarted bool
+        // Transcription controls speech-to-text. Use Bool(false) for audio-only turns.
+        Transcription *bool
+        // Eagerness is accepted only when Transcription is Bool(false): with
+        // transcription on, the server refuses the session
+        // (invalid_session_start).
+        Eagerness DuplexEagerness
     }
     
 
@@ -2530,8 +2581,8 @@ LatencyMode specifies the generation latency mode.
     const (
         LatencyNormal   LatencyMode = "normal"
         LatencyBalanced LatencyMode = "balanced"
-        // LatencyLow gives earlier first audio on s3-pro. It is not available on
-        // s3-pro-free, which accepts it without a speed-up; s2.1-pro showed no
+        // LatencyLow gives earlier first audio on s3-pro. On s3-pro-free it is
+        // accepted without error and runs at balanced latency; s2.1-pro showed no
         // speed-up either.
         LatencyLow LatencyMode = "low"
     )
@@ -2640,12 +2691,37 @@ Package represents the user’s prepaid package information.
 
 ## type PaginatedResponse
 
-PaginatedResponse wraps paginated API responses.
+PaginatedResponse is one page of a list, such as Voices.List. The paging fields after Items are nil when the response does not include them.
     
     
     type PaginatedResponse[T any] struct {
+        // Total is the number of items in this result, only when TotalIsExact
+        // points to true (a title search of the public library keeps at most its
+        // 200 best matches, and counts those). Otherwise it is a paging hint, not
+        // a count: when you browse the public voice library it stops at about
+        // 1,000 (for example 1020 with PageSize 30), however many voices match.
         Total int `json:"total"`
+        // Items are the items of this page.
         Items []T `json:"items"`
+        // HasMore tells whether you can request the next page. It is false on the
+        // last page you can reach, even when more items match (see
+        // WindowLimited). Use it, not Total, to stop paging: go on only while it
+        // is non-nil and true. nil when the response does not say.
+        HasMore *bool `json:"has_more,omitempty"`
+        // TotalIsExact is true when Total is the exact number of items in this
+        // result.
+        TotalIsExact *bool `json:"total_is_exact,omitempty"`
+        // WindowLimited is true when items of this result lie past the window
+        // that paging can reach (see MaxOffset), or when this page starts at or
+        // past MaxOffset. To reach them, narrow the query, for example with Title.
+        WindowLimited *bool `json:"window_limited,omitempty"`
+        // MaxOffset is the zero-based item offset a page must start before; a
+        // page that starts at or past it has no items. nil when the list sets no
+        // such limit.
+        MaxOffset *int `json:"max_offset,omitempty"`
+        // AccessibleUpperBound is the most items you can reach by paging with
+        // this page size. nil when the list sets no such limit.
+        AccessibleUpperBound *int `json:"accessible_upper_bound,omitempty"`
     }
     
 
@@ -2705,8 +2781,9 @@ RequestOptions holds per-call overrides of client defaults. The methods of clien
         // may be sent again at all; see WithMaxRetries.
         MaxRetries Opt[int]
     
-        // IdempotencyKey identifies a dial (Agents.Calls.Create), so that
-        // sending it again has no second effect. By default the SDK makes one
+        // IdempotencyKey identifies a request to Agents.Calls.Create or
+        // Agents.Campaigns.Create, so that sending it again has no second
+        // effect. By default the SDK makes one
         // per call and uses it on every attempt; pass a key you have stored if
         // your own code may run the call again. A blank key is refused, and so
         // is a key on any other operation of client.Agents. Client.Request
@@ -3025,7 +3102,7 @@ Get returns a voice by ID. A response without the voice’s ID is an error: some
     func (s *VoicesService) List(ctx context.Context, params *ListVoicesParams) (*PaginatedResponse[Voice], error)
     
 
-List returns available voices/models.
+List returns one page of voices: your own (SelfOnly) or those of the public voice library. Request the next page while HasMore is non-nil and true; read Total as a count only when TotalIsExact is non-nil and true.
 
 ### func (*VoicesService) Update
     

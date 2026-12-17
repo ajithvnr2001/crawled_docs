@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/migration/
 title: Migrate to Fish Audio - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T20:56:46.008499+00:00
+fetched_at: 2026-12-17T14:31:10.489781+00:00
 ---
 
 # Migrate to Fish Audio - Fish Audio
@@ -27,309 +27,24 @@ Get Started
 
 Copy pageCopy page
 
-Run your existing OpenAI, OpenRouter, ElevenLabs, or Groq code on Fish Audio.
+Pick the provider your code calls today: OpenAI, OpenRouter, ElevenLabs, or Groq. Each has one Fish Audio base URL and one guide.
 
 Copy pageCopy page
 
-Your SDK| Base URL  
----|---  
-OpenAI| `https://api.fish.audio/compat/v1`  
-OpenRouter| `https://api.fish.audio/compat/api/v1`  
-ElevenLabs| `https://api.fish.audio/compat/elevenlabs`  
-Groq| `https://api.fish.audio/compat`  
+Keep the SDK your code uses today: set its base URL to Fish Audio and pass your [Fish Audio API key](https://docs.fish.audio/developer-guide/getting-started/api-key) as its key. Then follow the guide for your provider; it covers text to speech, speech to text, and what behaves differently.
+
+Your SDK| Base URL| Guide  
+---|---|---  
+OpenAI| `https://api.fish.audio/compat/v1`| [Migrate from OpenAI](https://docs.fish.audio/developer-guide/compat/migrate-from-openai)  
+OpenRouter| `https://api.fish.audio/compat/api/v1`| [Migrate from OpenRouter](https://docs.fish.audio/developer-guide/compat/migrate-from-openrouter)  
+ElevenLabs| `https://api.fish.audio/compat/elevenlabs`| [Migrate from ElevenLabs](https://docs.fish.audio/developer-guide/compat/migrate-from-elevenlabs)  
+Groq| `https://api.fish.audio/compat`| [Migrate from Groq](https://docs.fish.audio/developer-guide/compat/migrate-from-groq)  
   
-  * OpenAI
-
-  * OpenRouter
-
-  * ElevenLabs
-
-  * Groq
-
-
-
-
-1
-
-Set your API key
-
-Store your [Fish Audio API key](https://docs.fish.audio/developer-guide/getting-started/api-key) as an environment variable:
+Moving an ElevenLabs voice agent? Agents need the Fish Audio SDK; [Voice agents](https://docs.fish.audio/developer-guide/compat/migrate-from-elevenlabs#voice-agents) maps each call. The guides read the key from the `FISH_API_KEY` environment variable:
     
     
     export FISH_API_KEY="your_api_key"
     
-
-2
-
-Swap the base URL and generate
-
-Python
-
-Node
-
-curl
-    
-    
-    import os
-    from openai import OpenAI
-    
-    client = OpenAI(
-        base_url="https://api.fish.audio/compat/v1",
-        api_key=os.environ["FISH_API_KEY"],
-    )
-    
-    with client.audio.speech.with_streaming_response.create(
-        model="fish-audio/s3-pro",
-        input="Hello from Fish Audio!",
-        voice="",  # "" = default voice; see Voices below to pick one
-        response_format="mp3",
-    ) as response:
-        response.stream_to_file("hello.mp3")
-    
-    
-    
-    import OpenAI from "openai";
-    import fs from "node:fs";
-    
-    const client = new OpenAI({
-      baseURL: "https://api.fish.audio/compat/v1",
-      apiKey: process.env.FISH_API_KEY,
-    });
-    
-    const response = await client.audio.speech.create({
-      model: "fish-audio/s3-pro",
-      input: "Hello from Fish Audio!",
-      voice: "", // "" = default voice; see Voices below to pick one
-      response_format: "mp3",
-    });
-    fs.writeFileSync("hello.mp3", Buffer.from(await response.arrayBuffer()));
-    
-    
-    
-    curl https://api.fish.audio/compat/v1/audio/speech \
-      -H "Authorization: Bearer $FISH_API_KEY" \
-      -H "Content-Type: application/json" \
-      -d '{"model": "fish-audio/s3-pro",
-           "input": "Hello from Fish Audio!",
-           "response_format": "mp3"}' \
-      --output hello.mp3
-    
-
-Full guide: [Migrate from OpenAI](https://docs.fish.audio/developer-guide/compat/migrate-from-openai), covering transcription, chat audio, the Realtime WebSocket, and what each feature supports.
-
-1
-
-Set your API key
-
-Store your [Fish Audio API key](https://docs.fish.audio/developer-guide/getting-started/api-key) as an environment variable:
-    
-    
-    export FISH_API_KEY="your_api_key"
-    
-
-2
-
-Swap the base URL and generate
-
-From Python, use the OpenAI SDK against the same `/api/v1` base; that is how OpenRouter itself is used from Python.
-
-Node
-
-Python
-
-curl
-    
-    
-    import { OpenRouter } from "@openrouter/sdk";
-    import fs from "node:fs";
-    
-    const client = new OpenRouter({
-      apiKey: process.env.FISH_API_KEY,
-      serverURL: "https://api.fish.audio/compat/api/v1",
-    });
-    
-    const stream = await client.tts.createSpeech({
-      speechRequest: {
-        model: "fish-audio/s3-pro",
-        input: "Hello from Fish Audio!",
-        responseFormat: "mp3",
-      },
-    });
-    const chunks = [];
-    for await (const chunk of stream) chunks.push(chunk);
-    fs.writeFileSync("hello.mp3", Buffer.concat(chunks));
-    
-    
-    
-    import os
-    from openai import OpenAI
-    
-    client = OpenAI(
-        base_url="https://api.fish.audio/compat/api/v1",
-        api_key=os.environ["FISH_API_KEY"],
-    )
-    
-    with client.audio.speech.with_streaming_response.create(
-        model="fish-audio/s3-pro",
-        input="Hello from Fish Audio!",
-        voice="",  # "" = default voice; see Voices below to pick one
-        response_format="mp3",
-    ) as response:
-        response.stream_to_file("hello.mp3")
-    
-    
-    
-    curl https://api.fish.audio/compat/api/v1/audio/speech \
-      -H "Authorization: Bearer $FISH_API_KEY" \
-      -H "Content-Type: application/json" \
-      -d '{"model": "fish-audio/s3-pro",
-           "input": "Hello from Fish Audio!",
-           "response_format": "mp3"}' \
-      --output hello.mp3
-    
-
-Full guide: [Migrate from OpenRouter](https://docs.fish.audio/developer-guide/compat/migrate-from-openrouter), covering transcription, the model catalog, and what each feature supports.
-
-1
-
-Set your API key
-
-Store your [Fish Audio API key](https://docs.fish.audio/developer-guide/getting-started/api-key) as an environment variable:
-    
-    
-    export FISH_API_KEY="your_api_key"
-    
-
-2
-
-Swap the base URL and generate
-
-The key is sent as the standard `xi-api-key` header:
-
-Python
-
-Node
-
-curl
-    
-    
-    import os
-    from elevenlabs import ElevenLabs
-    
-    client = ElevenLabs(
-        base_url="https://api.fish.audio/compat/elevenlabs",
-        api_key=os.environ["FISH_API_KEY"],
-    )
-    
-    audio = b"".join(client.text_to_speech.convert(
-        voice_id="default",  # "default" = default voice; see Voices below
-        text="Hello from Fish Audio!",
-        model_id="fish-audio/s3-pro",
-        output_format="mp3_44100_128",
-    ))
-    open("hello.mp3", "wb").write(audio)
-    
-    
-    
-    import { ElevenLabsClient } from "@elevenlabs/elevenlabs-js";
-    import fs from "node:fs";
-    
-    const client = new ElevenLabsClient({
-      baseUrl: "https://api.fish.audio/compat/elevenlabs",
-      apiKey: process.env.FISH_API_KEY,
-    });
-    
-    // "default" = default voice; see Voices below to pick one
-    const stream = await client.textToSpeech.convert("default", {
-      text: "Hello from Fish Audio!",
-      modelId: "fish-audio/s3-pro",
-      outputFormat: "mp3_44100_128",
-    });
-    const chunks = [];
-    for await (const chunk of stream) chunks.push(chunk);
-    fs.writeFileSync("hello.mp3", Buffer.concat(chunks));
-    
-    
-    
-    curl "https://api.fish.audio/compat/elevenlabs/v1/text-to-speech/default?output_format=mp3_44100_128" \
-      -H "xi-api-key: $FISH_API_KEY" \
-      -H "Content-Type: application/json" \
-      -d '{"text": "Hello from Fish Audio!",
-           "model_id": "fish-audio/s3-pro"}' \
-      --output hello.mp3
-    
-
-Full guide: [Migrate from ElevenLabs](https://docs.fish.audio/developer-guide/compat/migrate-from-elevenlabs), covering speech-to-text, timestamps, realtime streaming, your voice library, and what each feature supports.
-
-1
-
-Set your API key
-
-Store your [Fish Audio API key](https://docs.fish.audio/developer-guide/getting-started/api-key) as an environment variable:
-    
-    
-    export FISH_API_KEY="your_api_key"
-    
-
-2
-
-Swap the base URL and generate
-
-The Groq SDK appends `/openai/v1` itself, so give it the bare `/compat` base:
-
-Python
-
-Node
-
-curl
-    
-    
-    import os
-    from groq import Groq
-    
-    client = Groq(
-        base_url="https://api.fish.audio/compat",
-        api_key=os.environ["FISH_API_KEY"],
-    )
-    
-    resp = client.audio.speech.create(
-        model="fish-audio/s3-pro",
-        input="Hello from Fish Audio!",
-        voice="",  # "" = default voice; see Voices below to pick one
-        response_format="mp3",
-    )
-    open("hello.mp3", "wb").write(resp.read())
-    
-    
-    
-    import Groq from "groq-sdk";
-    import fs from "node:fs";
-    
-    const client = new Groq({
-      apiKey: process.env.FISH_API_KEY,
-      baseURL: "https://api.fish.audio/compat",
-    });
-    
-    const resp = await client.audio.speech.create({
-      model: "fish-audio/s3-pro",
-      input: "Hello from Fish Audio!",
-      voice: "", // "" = default voice; see Voices below to pick one
-      response_format: "mp3",
-    });
-    fs.writeFileSync("hello.mp3", Buffer.from(await resp.arrayBuffer()));
-    
-    
-    
-    curl https://api.fish.audio/compat/openai/v1/audio/speech \
-      -H "Authorization: Bearer $FISH_API_KEY" \
-      -H "Content-Type: application/json" \
-      -d '{"model": "fish-audio/s3-pro",
-           "input": "Hello from Fish Audio!",
-           "response_format": "mp3"}' \
-      --output hello.mp3
-    
-
-Full guide: [Migrate from Groq](https://docs.fish.audio/developer-guide/compat/migrate-from-groq), covering transcription, the model catalog, and what each feature supports.
 
 ## From a framework
 
@@ -376,115 +91,11 @@ Vercel AI SDK
     fs.writeFileSync("hello.mp3", audio.uint8Array);
     
 
-Building a voice agent with Pipecat or LiveKit? Fish Audio has [native integrations](https://docs.fish.audio/developer-guide/integrations/pipecat) for those.
+Building a voice agent with Pipecat or LiveKit? Fish Audio has native integrations for [Pipecat](https://docs.fish.audio/developer-guide/integrations/pipecat) and [LiveKit](https://docs.fish.audio/developer-guide/integrations/livekit).
 
 ## Speech to text
 
-The same clients transcribe audio. Send a file to your protocol’s transcription endpoint:
-
-  * OpenAI
-
-  * ElevenLabs
-
-
-
-
-`POST /compat/v1/audio/transcriptions`. The OpenRouter and Groq base URLs serve the same endpoint.
-
-Python
-
-Node
-
-curl
-    
-    
-    import os
-    from openai import OpenAI
-    
-    client = OpenAI(
-        base_url="https://api.fish.audio/compat/v1",
-        api_key=os.environ["FISH_API_KEY"],
-    )
-    
-    transcript = client.audio.transcriptions.create(
-        model="fish-audio/transcribe-2-pro",
-        file=open("hello.mp3", "rb"),
-    )
-    print(transcript.text)
-    
-    
-    
-    import OpenAI from "openai";
-    import fs from "node:fs";
-    
-    const client = new OpenAI({
-      baseURL: "https://api.fish.audio/compat/v1",
-      apiKey: process.env.FISH_API_KEY,
-    });
-    
-    const transcript = await client.audio.transcriptions.create({
-      model: "fish-audio/transcribe-2-pro",
-      file: fs.createReadStream("hello.mp3"),
-    });
-    console.log(transcript.text);
-    
-    
-    
-    curl https://api.fish.audio/compat/v1/audio/transcriptions \
-      -H "Authorization: Bearer $FISH_API_KEY" \
-      -F model=fish-audio/transcribe-2-pro \
-      -F file=@hello.mp3
-    
-
-`POST /compat/elevenlabs/v1/speech-to-text`:
-
-Python
-
-Node
-
-curl
-    
-    
-    import os
-    from elevenlabs import ElevenLabs
-    
-    client = ElevenLabs(
-        base_url="https://api.fish.audio/compat/elevenlabs",
-        api_key=os.environ["FISH_API_KEY"],
-    )
-    
-    result = client.speech_to_text.convert(
-        file=open("hello.mp3", "rb"),
-        model_id="fish-audio/transcribe-2-pro",
-    )
-    print(result.text)
-    
-    
-    
-    import { ElevenLabsClient } from "@elevenlabs/elevenlabs-js";
-    import fs from "node:fs";
-    
-    const client = new ElevenLabsClient({
-      baseUrl: "https://api.fish.audio/compat/elevenlabs",
-      apiKey: process.env.FISH_API_KEY,
-    });
-    
-    const buf = fs.readFileSync("hello.mp3");
-    const result = await client.speechToText.convert({
-      file: new File([buf], "hello.mp3"),
-      modelId: "fish-audio/transcribe-2-pro",
-    });
-    console.log(result.text);
-    
-    
-    
-    curl https://api.fish.audio/compat/elevenlabs/v1/speech-to-text \
-      -H "xi-api-key: $FISH_API_KEY" \
-      -F model_id=fish-audio/transcribe-2-pro \
-      -F file=@hello.mp3
-    
-
-With `fish-audio/transcribe-2-pro` or `fish-audio/transcribe-1-pro`, the transcript text comes back as the model writes it, including inline [speaker markers](https://docs.fish.audio/features/speech-to-text#speaker-markers) such as `<|speaker:0|>` and cues such as `[laughter]`. On the ElevenLabs protocol, `tag_audio_events=false` leaves out the cues, and `diarize=false` does not remove the markers.
+Each guide shows the transcription call for its SDK. On every protocol, with `fish-audio/transcribe-2-pro` or `fish-audio/transcribe-1-pro`, the transcript text comes back as the model writes it, including inline [speaker markers](https://docs.fish.audio/features/speech-to-text#speaker-markers) such as `<|speaker:0|>` and cues such as `[laughter]`. On the ElevenLabs protocol, `tag_audio_events=false` leaves out the cues, and `diarize=false` does not remove the markers.
 
 Set `X-Fish-*` headers on each synthesis request (for example `extra_headers` or `request_options` in Python), not as a client’s default headers. On a transcription request, synthesis-only headers such as `X-Fish-Latency` are ignored and, except on OpenAI Realtime sessions, listed in the `Fish-Ignored-Headers` response header. See [Compatibility](https://docs.fish.audio/developer-guide/compat/capabilities#on-transcription-requests).
 
@@ -502,15 +113,17 @@ Model| What it is
 `fish-audio/transcribe-1-pro`| Speech-to-text for recordings, with speakers and audio tags (legacy; followed by `transcribe-2-pro`)  
 `fish-audio/transcribe-1`| Multilingual speech-to-text with word-level timestamps (deprecated; retires December 31, 2026, then served by `transcribe-2-pro`)  
   
-`transcribe-1` needs no language hint. The `language` field in a transcription response echoes what you sent: empty when you sent none, never a detection result (the [ElevenLabs protocol](https://docs.fish.audio/developer-guide/compat/migrate-from-elevenlabs#speech-to-text) echoes `language_code` the same way). For speaker labels, long recordings, and inline emotion cues, use [`transcribe-2-pro`](https://docs.fish.audio/features/speech-to-text) on the same endpoints: send `model="fish-audio/transcribe-2-pro"` on the OpenAI protocol, or `model_id="fish-audio/transcribe-2-pro"` with `diarize=true` on the ElevenLabs protocol to get a speaker on every word.
+`transcribe-1` needs no language hint. The `language` field in a transcription response echoes what you sent: empty when you sent none, never a detection result (the [ElevenLabs protocol](https://docs.fish.audio/developer-guide/compat/migrate-from-elevenlabs#speech-to-text) echoes `language_code` the same way). For speaker labels, long recordings, and inline emotion cues, use [`transcribe-2-pro`](https://docs.fish.audio/features/speech-to-text) on each protocol’s transcription endpoint: send `model="fish-audio/transcribe-2-pro"` on the OpenAI protocol, or `model_id="fish-audio/transcribe-2-pro"` with `diarize=true` on the ElevenLabs protocol to get a speaker on every word.
 
 ## Voices
 
-The examples above use the model’s default voice. To pick a specific one, pass a **voice ID** : browse the [Voice Library](https://docs.fish.audio/overview/platform) and copy the id of any voice, or make your own with [Voice Cloning](https://docs.fish.audio/features/voice-cloning) or [Voice Design](https://docs.fish.audio/features/voice-design). Vendor preset names (`nova`, `echo`, `Rachel`, …) don’t exist here.
+For the model’s default voice, pass `voice=""` (OpenAI, OpenRouter, Groq) or `voice_id="default"` (ElevenLabs). To pick a specific one, pass a **voice ID** : browse the [Voice Library](https://docs.fish.audio/overview/platform) and copy the id of any voice, or make your own with [Voice Cloning](https://docs.fish.audio/features/voice-cloning) or [Voice Design](https://docs.fish.audio/features/voice-design). Vendor preset names (`nova`, `echo`, `Rachel`, …) don’t exist here.
     
     
-    voice="9a9cf47702da476aa4629e2506d4a857"      # OpenAI / OpenRouter / Groq
-    voice_id="9a9cf47702da476aa4629e2506d4a857"   # ElevenLabs
+    # OpenAI / OpenRouter / Groq
+    voice="9a9cf47702da476aa4629e2506d4a857"
+    # ElevenLabs
+    voice_id="9a9cf47702da476aa4629e2506d4a857"
     
 
 ## Going further

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/best-practices/real-time-streaming/
 title: Real-time Voice Streaming - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T16:09:55.603459+00:00
+fetched_at: 2026-12-17T14:31:03.704955+00:00
 ---
 
 # Real-time Voice Streaming - Fish Audio
@@ -194,6 +194,7 @@ Stream text as it’s being written: Install the Python SDK first: `pip install 
 
   * **Normal:** Best quality, higher latency
   * **Balanced:** Good quality, lower latency
+  * **Low:** Earliest first audio on `s3-pro`; on `s3-pro-free`, accepted without error and runs at `balanced` latency
 
 
 

@@ -1,69 +1,174 @@
 ---
 url: https://docs.fish.audio/api-reference/endpoint/openapi-v1/audio-infill/
-title: Audio Infill - Fish Audio
+title: Audio Infill API - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-18T16:38:20.166220+00:00
+fetched_at: 2026-12-17T14:31:03.320573+00:00
 ---
 
-# Audio Infill - Fish Audio
+# Audio Infill API - Fish Audio
 
 > Source: https://docs.fish.audio/api-reference/endpoint/openapi-v1/audio-infill/
 
 cURL
 
-Edit a Take
+Python
+
+TypeScript
+
+Go
     
     
-    curl --request POST \
-      --url https://api.fish.audio/v1/audio/infill \
-      --header 'Authorization: Bearer <token>' \
-      --header 'model: drama-3' \
-      --form 'audio=@take.wav' \
-      --form-string 'transcript=Next, load the wafer into chamber B and run the standard CVD recipe.' \
-      --form 'prefix_frames=45' \
-      --form 'suffix_frames=62' \
-      --form 'format=mp3' \
+    # take.wav: your recording. In it, "A" runs from 2.24 s to 2.64 s.
+    curl --fail --request POST https://api.fish.audio/v1/audio/infill \
+      --header "Authorization: Bearer $FISH_API_KEY" \
+      --header "model: drama-3" \
+      --form "audio=@take.wav" \
+      --form-string "transcript=Next, load the wafer into chamber B and run the standard CVD recipe." \
+      --form "prefix_seconds=2.24" \
+      --form "suffix_seconds=2.64" \
+      --form "format=mp3" \
       --output edited.mp3
+    
+    
+    
+    from pathlib import Path
+    
+    from fishaudio import FishAudio
+    
+    client = FishAudio()  # reads FISH_API_KEY
+    
+    # The SDK has no method for Audio Infill yet; client.request() sends it.
+    # take.wav: your recording. In it, "A" runs from 2.24 s to 2.64 s.
+    response = client.request(
+        "POST",
+        "/v1/audio/infill",
+        files={"audio": Path("take.wav")},
+        form={
+            "transcript": "Next, load the wafer into chamber B and run the standard CVD recipe.",
+            "prefix_seconds": 2.24,
+            "suffix_seconds": 2.64,
+            "format": "mp3",
+        },
+        request_options={"additional_headers": {"model": "drama-3"}},
+    )
+    Path("edited.mp3").write_bytes(response.content)
+    print("Wrote edited.mp3")
+    
+    
+    
+    import { FishAudioClient } from "fish-audio";
+    import { readFile, writeFile } from "node:fs/promises";
+    
+    // Reads FISH_API_KEY from the environment.
+    const client = new FishAudioClient();
+    
+    // The SDK has no method for Audio Infill yet; client.request() sends it.
+    // take.wav: your recording. In it, "A" runs from 2.24 s to 2.64 s.
+    const take = await readFile("take.wav");
+    const { body } = await client
+      .request(
+        "POST",
+        "/v1/audio/infill",
+        {
+          form: {
+            audio: new File([take], "take.wav"),
+            transcript:
+              "Next, load the wafer into chamber B and run the standard CVD recipe.",
+            prefix_seconds: 2.24,
+            suffix_seconds: 2.64,
+            format: "mp3",
+          },
+        },
+        { headers: { model: "drama-3" } }
+      )
+      .withRawResponse();
+    await writeFile("edited.mp3", Buffer.from(body));
+    console.log("Wrote edited.mp3");
+    
+    
+    
+    package main
+    
+    import (
+    	"context"
+    	"fmt"
+    	"log"
+    	"os"
+    
+    	"github.com/fishaudio/fish-audio-go"
+    )
+    
+    func main() {
+    	client := fishaudio.NewClient() // reads FISH_API_KEY
+    	ctx := context.Background()
+    	// The SDK has no method for Audio Infill yet; client.Request sends it.
+    	// take.wav: your recording. In it, "A" runs from 2.24 s to 2.64 s.
+    	take, err := os.Open("take.wav")
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	defer take.Close()
+    	resp, err := client.Request(ctx, "POST", "/v1/audio/infill", &fishaudio.RequestParams{
+    		Form: map[string]any{
+    			"audio":          fishaudio.File{Name: "take.wav", Content: take},
+    			"transcript":     "Next, load the wafer into chamber B and run the standard CVD recipe.",
+    			"prefix_seconds": 2.24,
+    			"suffix_seconds": 2.64,
+    			"format":         "mp3",
+    		},
+    	}, fishaudio.RequestOptions{AdditionalHeaders: map[string]string{"model": "drama-3"}})
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	err = os.WriteFile("edited.mp3", resp.Body, 0o644)
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	fmt.Println("Wrote edited.mp3")
+    }
+    
 
-400
+200
 
-401
+200 Stream
 
-402
+400 Missing transcript
 
-503
+404 No model header
+    
+    
+    Content-Type: audio/mpeg
+    
+    (the whole take as MP3 audio bytes)
+    
+    
+    
+    data: {"type":"start","input_tokens":161,"format":"mp3","sample_rate":44100,"middle_start_seconds":2.229}
+    
+    data: {"type":"audio.delta","audio":"//uQxAAAAAAAAAAAAAAA…"}
+    
+    data: {"type":"done","output_frames":15,"middle_end_seconds":2.926,"total_seconds":5.666}
+    
+    data: [DONE]
+    
     
     
     {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
+      "message": "Failed to deserialize form data: transcript is required: the full text of the take",
+      "status": 400
     }
+    
     
     
     {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
+      "status": 404,
+      "message": "no service on this path serves the requested model"
     }
     
-    
-    {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
-    }
-    
-    
-    {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
-    }
 
 TTS (v1)
 
-# Audio Infill
+# Audio Infill API
 
 Copy pageCopy page
 
@@ -89,55 +194,160 @@ Try it
 
 cURL
 
-Edit a Take
+Python
+
+TypeScript
+
+Go
     
     
-    curl --request POST \
-      --url https://api.fish.audio/v1/audio/infill \
-      --header 'Authorization: Bearer <token>' \
-      --header 'model: drama-3' \
-      --form 'audio=@take.wav' \
-      --form-string 'transcript=Next, load the wafer into chamber B and run the standard CVD recipe.' \
-      --form 'prefix_frames=45' \
-      --form 'suffix_frames=62' \
-      --form 'format=mp3' \
+    # take.wav: your recording. In it, "A" runs from 2.24 s to 2.64 s.
+    curl --fail --request POST https://api.fish.audio/v1/audio/infill \
+      --header "Authorization: Bearer $FISH_API_KEY" \
+      --header "model: drama-3" \
+      --form "audio=@take.wav" \
+      --form-string "transcript=Next, load the wafer into chamber B and run the standard CVD recipe." \
+      --form "prefix_seconds=2.24" \
+      --form "suffix_seconds=2.64" \
+      --form "format=mp3" \
       --output edited.mp3
+    
+    
+    
+    from pathlib import Path
+    
+    from fishaudio import FishAudio
+    
+    client = FishAudio()  # reads FISH_API_KEY
+    
+    # The SDK has no method for Audio Infill yet; client.request() sends it.
+    # take.wav: your recording. In it, "A" runs from 2.24 s to 2.64 s.
+    response = client.request(
+        "POST",
+        "/v1/audio/infill",
+        files={"audio": Path("take.wav")},
+        form={
+            "transcript": "Next, load the wafer into chamber B and run the standard CVD recipe.",
+            "prefix_seconds": 2.24,
+            "suffix_seconds": 2.64,
+            "format": "mp3",
+        },
+        request_options={"additional_headers": {"model": "drama-3"}},
+    )
+    Path("edited.mp3").write_bytes(response.content)
+    print("Wrote edited.mp3")
+    
+    
+    
+    import { FishAudioClient } from "fish-audio";
+    import { readFile, writeFile } from "node:fs/promises";
+    
+    // Reads FISH_API_KEY from the environment.
+    const client = new FishAudioClient();
+    
+    // The SDK has no method for Audio Infill yet; client.request() sends it.
+    // take.wav: your recording. In it, "A" runs from 2.24 s to 2.64 s.
+    const take = await readFile("take.wav");
+    const { body } = await client
+      .request(
+        "POST",
+        "/v1/audio/infill",
+        {
+          form: {
+            audio: new File([take], "take.wav"),
+            transcript:
+              "Next, load the wafer into chamber B and run the standard CVD recipe.",
+            prefix_seconds: 2.24,
+            suffix_seconds: 2.64,
+            format: "mp3",
+          },
+        },
+        { headers: { model: "drama-3" } }
+      )
+      .withRawResponse();
+    await writeFile("edited.mp3", Buffer.from(body));
+    console.log("Wrote edited.mp3");
+    
+    
+    
+    package main
+    
+    import (
+    	"context"
+    	"fmt"
+    	"log"
+    	"os"
+    
+    	"github.com/fishaudio/fish-audio-go"
+    )
+    
+    func main() {
+    	client := fishaudio.NewClient() // reads FISH_API_KEY
+    	ctx := context.Background()
+    	// The SDK has no method for Audio Infill yet; client.Request sends it.
+    	// take.wav: your recording. In it, "A" runs from 2.24 s to 2.64 s.
+    	take, err := os.Open("take.wav")
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	defer take.Close()
+    	resp, err := client.Request(ctx, "POST", "/v1/audio/infill", &fishaudio.RequestParams{
+    		Form: map[string]any{
+    			"audio":          fishaudio.File{Name: "take.wav", Content: take},
+    			"transcript":     "Next, load the wafer into chamber B and run the standard CVD recipe.",
+    			"prefix_seconds": 2.24,
+    			"suffix_seconds": 2.64,
+    			"format":         "mp3",
+    		},
+    	}, fishaudio.RequestOptions{AdditionalHeaders: map[string]string{"model": "drama-3"}})
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	err = os.WriteFile("edited.mp3", resp.Body, 0o644)
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	fmt.Println("Wrote edited.mp3")
+    }
+    
 
-400
+200
 
-401
+200 Stream
 
-402
+400 Missing transcript
 
-503
+404 No model header
+    
+    
+    Content-Type: audio/mpeg
+    
+    (the whole take as MP3 audio bytes)
+    
+    
+    
+    data: {"type":"start","input_tokens":161,"format":"mp3","sample_rate":44100,"middle_start_seconds":2.229}
+    
+    data: {"type":"audio.delta","audio":"//uQxAAAAAAAAAAAAAAA…"}
+    
+    data: {"type":"done","output_frames":15,"middle_end_seconds":2.926,"total_seconds":5.666}
+    
+    data: [DONE]
+    
     
     
     {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
+      "message": "Failed to deserialize form data: transcript is required: the full text of the take",
+      "status": 400
     }
+    
     
     
     {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
+      "status": 404,
+      "message": "no service on this path serves the requested model"
     }
     
-    
-    {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
-    }
-    
-    
-    {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
-    }
 
 Send the request as `multipart/form-data` (file uploads) or `application/msgpack`. You must include the `model: drama-3` header: only `drama-3` serves this endpoint.
 
@@ -222,9 +432,167 @@ Status| When
 `400`| `transcript` is missing or empty; the two shapes are mixed; neither `audio` nor `prefix_audio` is sent; a side of the span is left out or given twice; the span covers the whole take; `suffix_audio` is sent without `prefix_audio`; a frame position is not a whole number; or an audio file can’t be decoded. Read the `message`.  
 `401`| Invalid or missing API key.  
 `402`| No API credit for `drama-3`.  
+`404`| The `model` header is missing or is not `drama-3`.  
 `502`| The model returned no audio for the new span.  
   
 See [Errors](https://docs.fish.audio/api-reference/errors) for the error body and retry guidance.
+
+cURL
+
+Python
+
+TypeScript
+
+Go
+    
+    
+    # take.wav: your recording. In it, "A" runs from 2.24 s to 2.64 s.
+    curl --fail --request POST https://api.fish.audio/v1/audio/infill \
+      --header "Authorization: Bearer $FISH_API_KEY" \
+      --header "model: drama-3" \
+      --form "audio=@take.wav" \
+      --form-string "transcript=Next, load the wafer into chamber B and run the standard CVD recipe." \
+      --form "prefix_seconds=2.24" \
+      --form "suffix_seconds=2.64" \
+      --form "format=mp3" \
+      --output edited.mp3
+    
+    
+    
+    from pathlib import Path
+    
+    from fishaudio import FishAudio
+    
+    client = FishAudio()  # reads FISH_API_KEY
+    
+    # The SDK has no method for Audio Infill yet; client.request() sends it.
+    # take.wav: your recording. In it, "A" runs from 2.24 s to 2.64 s.
+    response = client.request(
+        "POST",
+        "/v1/audio/infill",
+        files={"audio": Path("take.wav")},
+        form={
+            "transcript": "Next, load the wafer into chamber B and run the standard CVD recipe.",
+            "prefix_seconds": 2.24,
+            "suffix_seconds": 2.64,
+            "format": "mp3",
+        },
+        request_options={"additional_headers": {"model": "drama-3"}},
+    )
+    Path("edited.mp3").write_bytes(response.content)
+    print("Wrote edited.mp3")
+    
+    
+    
+    import { FishAudioClient } from "fish-audio";
+    import { readFile, writeFile } from "node:fs/promises";
+    
+    // Reads FISH_API_KEY from the environment.
+    const client = new FishAudioClient();
+    
+    // The SDK has no method for Audio Infill yet; client.request() sends it.
+    // take.wav: your recording. In it, "A" runs from 2.24 s to 2.64 s.
+    const take = await readFile("take.wav");
+    const { body } = await client
+      .request(
+        "POST",
+        "/v1/audio/infill",
+        {
+          form: {
+            audio: new File([take], "take.wav"),
+            transcript:
+              "Next, load the wafer into chamber B and run the standard CVD recipe.",
+            prefix_seconds: 2.24,
+            suffix_seconds: 2.64,
+            format: "mp3",
+          },
+        },
+        { headers: { model: "drama-3" } }
+      )
+      .withRawResponse();
+    await writeFile("edited.mp3", Buffer.from(body));
+    console.log("Wrote edited.mp3");
+    
+    
+    
+    package main
+    
+    import (
+    	"context"
+    	"fmt"
+    	"log"
+    	"os"
+    
+    	"github.com/fishaudio/fish-audio-go"
+    )
+    
+    func main() {
+    	client := fishaudio.NewClient() // reads FISH_API_KEY
+    	ctx := context.Background()
+    	// The SDK has no method for Audio Infill yet; client.Request sends it.
+    	// take.wav: your recording. In it, "A" runs from 2.24 s to 2.64 s.
+    	take, err := os.Open("take.wav")
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	defer take.Close()
+    	resp, err := client.Request(ctx, "POST", "/v1/audio/infill", &fishaudio.RequestParams{
+    		Form: map[string]any{
+    			"audio":          fishaudio.File{Name: "take.wav", Content: take},
+    			"transcript":     "Next, load the wafer into chamber B and run the standard CVD recipe.",
+    			"prefix_seconds": 2.24,
+    			"suffix_seconds": 2.64,
+    			"format":         "mp3",
+    		},
+    	}, fishaudio.RequestOptions{AdditionalHeaders: map[string]string{"model": "drama-3"}})
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	err = os.WriteFile("edited.mp3", resp.Body, 0o644)
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	fmt.Println("Wrote edited.mp3")
+    }
+    
+
+200
+
+200 Stream
+
+400 Missing transcript
+
+404 No model header
+    
+    
+    Content-Type: audio/mpeg
+    
+    (the whole take as MP3 audio bytes)
+    
+    
+    
+    data: {"type":"start","input_tokens":161,"format":"mp3","sample_rate":44100,"middle_start_seconds":2.229}
+    
+    data: {"type":"audio.delta","audio":"//uQxAAAAAAAAAAAAAAA…"}
+    
+    data: {"type":"done","output_frames":15,"middle_end_seconds":2.926,"total_seconds":5.666}
+    
+    data: [DONE]
+    
+    
+    
+    {
+      "message": "Failed to deserialize form data: transcript is required: the full text of the take",
+      "status": 400
+    }
+    
+    
+    
+    {
+      "status": 404,
+      "message": "no service on this path serves the requested model"
+    }
+    
 
 #### Authorizations
 

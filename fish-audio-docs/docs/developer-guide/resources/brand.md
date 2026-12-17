@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/resources/brand/
 title: Brand Guidelines - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:22.790952+00:00
+fetched_at: 2026-12-17T14:31:03.374164+00:00
 ---
 
 # Brand Guidelines - Fish Audio

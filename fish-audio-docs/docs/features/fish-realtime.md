@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/fish-realtime/
 title: Fish Realtime - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T03:02:49.483231+00:00
+fetched_at: 2026-12-17T14:30:58.663895+00:00
 ---
 
 # Fish Realtime - Fish Audio
@@ -31,16 +31,19 @@ Run a full-duplex speech-to-speech voice agent with Realtime1-Mini over one WebS
 
 Copy pageCopy page
 
-**Fish Realtime** runs **Realtime1-Mini** (`realtime-1-mini`), a full-duplex speech-to-speech voice agent, over a single WebSocket. You stream the caller’s audio in; the model hears the caller directly without a separate speech-to-text step, decides when to speak or yield on interruption, responds in a Fish Audio voice, and invokes the function tools you define. To see benchmark results and try live demo calls, visit the [Fish Audio Realtime1-Mini page](https://fish.audio/realtime1-mini/).
+**Fish Realtime** runs **Realtime1-Mini** (`realtime-1-mini`), a full-duplex speech-to-speech voice agent, over a single WebSocket. You stream the caller’s audio in; the model hears the caller directly without a separate speech-to-text step, decides when to speak or yield on interruption, responds in a Fish Audio voice, and invokes the function tools you define. To see benchmark results and try live demo calls, visit the [Fish Audio Realtime1-Mini page](https://fish.audio/realtime1-mini/), or read the [launch announcement](https://fish.audio/blog/fish-audio-realtime1-mini/).
 
 ## Choosing the right voice product
 
-Product| Best for| Model / protocol  
----|---|---  
-**Fish Realtime**|  End-to-end speech-to-speech voice agents over a single WebSocket with minimal integration work| `realtime-1-mini` over OpenAI Realtime API (GA) WebSocket (`wss://api.fish.audio/v1/realtime`)  
-[Duplex API](https://docs.fish.audio/features/duplex-api)| Bringing your own text or audio-native LLM while letting Fish handle turn detection, interruptions, and `live-3` speech| `live-3` over MessagePack WebSocket (`wss://api.fish.audio/v1/duplex/converse`)  
-[Fish Audio Agents](https://docs.fish.audio/agents/overview)| Managed voice agents with configuration, telephony, testing, monitoring, and [realtime mode](https://docs.fish.audio/agents/build/realtime-mode)| Managed platform (supports `realtime-1-mini` and `live-3`)  
+Option| Listen| Think| Speak| Phone and hosting  
+---|---|---|---|---  
+**[Agent Platform](https://docs.fish.audio/agents/overview)** [From $0.0325 / min through Dec 31](https://docs.fish.audio/agents/pricing)| Fish Audio hosts it all. Use our LLM or bring your own.  
+**[Fish Realtime](https://docs.fish.audio/features/fish-realtime)** $1.20 / session hour| Fish Audio: one speech-to-speech model| You  
+**[Duplex API](https://docs.fish.audio/features/duplex-api)** $1.00 / session hour One connection. Turn‑taking included.| Fish AudioYour LLMFish Audio| You  
+**Your own pipeline** [Billed per API](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits) Three APIs you connect.| [Speech to Text](https://docs.fish.audio/features/speech-to-text/realtime)| Your LLM| [Text to Speech](https://docs.fish.audio/features/text-to-speech/realtime)| You  
   
+No backend yet? Start with [Agent Platform](https://docs.fish.audio/agents/overview). Already have an LLM app? Start with the [Duplex API](https://docs.fish.audio/features/duplex-api).
+
 If you only need OpenAI-compatible text to speech and speech to text without a conversational agent or turn detection, see the [OpenAI-compatible Realtime endpoint](https://docs.fish.audio/developer-guide/compat/realtime-protocol) (`/compat/v1/realtime`).
 
 ## Capabilities

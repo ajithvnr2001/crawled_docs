@@ -1,7 +1,7 @@
 {
   "url": "https://docs.fish.audio/features/speech-to-text/realtime/",
   "file": "features/speech-to-text/realtime.md",
-  "title": "Realtime Speech to Text - Fish Audio",
+  "title": "Streaming Speech to Text - Fish Audio",
   "method": "scrapling+scrapegraph",
-  "fetched_at": "2026-12-12T00:41:17.379605+00:00"
+  "fetched_at": "2026-12-17T14:30:58.818337+00:00"
 }

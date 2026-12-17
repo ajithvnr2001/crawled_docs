@@ -2,133 +2,88 @@
 url: https://docs.fish.audio/api-reference/endpoint/model/delete-model/
 title: Delete Model - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-10-17T10:47:18.225775+00:00
+fetched_at: 2026-12-17T14:31:10.917302+00:00
 ---
 
 # Delete Model - Fish Audio
 
 > Source: https://docs.fish.audio/api-reference/endpoint/model/delete-model/
 
-Delete Model
-
 cURL
+
+Python
+
+TypeScript
+
+Go
     
     
-    curl --request DELETE \
-      --url https://api.fish.audio/model/{id} \
-      --header 'Authorization: Bearer <token>'
+    # YOUR_VOICE_ID: the ID of one of your own voices.
+    VOICE_ID=YOUR_VOICE_ID
+    curl --fail --request DELETE \
+      https://api.fish.audio/model/$VOICE_ID \
+      --header "Authorization: Bearer $FISH_API_KEY"
     
     
-    import requests
     
-    url = "https://api.fish.audio/model/{id}"
+    from fishaudio import FishAudio
     
-    headers = {"Authorization": "Bearer <token>"}
+    client = FishAudio()  # reads FISH_API_KEY
     
-    response = requests.delete(url, headers=headers)
-    
-    print(response.text)
-    
-    
-    const options = {method: 'DELETE', headers: {Authorization: 'Bearer <token>'}};
-    
-    fetch('https://api.fish.audio/model/{id}', options)
-      .then(res => res.json())
-      .then(res => console.log(res))
-      .catch(err => console.error(err));
+    # YOUR_VOICE_ID: the ID of one of your own voices.
+    client.voices.delete("YOUR_VOICE_ID")
+    print("Deleted voice")
     
     
-    <?php
     
-    $curl = curl_init();
+    import { FishAudioClient } from "fish-audio";
     
-    curl_setopt_array($curl, [
-      CURLOPT_URL => "https://api.fish.audio/model/{id}",
-      CURLOPT_RETURNTRANSFER => true,
-      CURLOPT_ENCODING => "",
-      CURLOPT_MAXREDIRS => 10,
-      CURLOPT_TIMEOUT => 30,
-      CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-      CURLOPT_CUSTOMREQUEST => "DELETE",
-      CURLOPT_HTTPHEADER => [
-        "Authorization: Bearer <token>"
-      ],
-    ]);
+    // Reads FISH_API_KEY from the environment.
+    const client = new FishAudioClient();
     
-    $response = curl_exec($curl);
-    $err = curl_error($curl);
+    // YOUR_VOICE_ID: the ID of one of your own voices.
+    await client.voices.delete("YOUR_VOICE_ID");
+    console.log("Deleted voice");
     
-    curl_close($curl);
-    
-    if ($err) {
-      echo "cURL Error #:" . $err;
-    } else {
-      echo $response;
-    }
     
     
     package main
     
     import (
+    	"context"
     	"fmt"
-    	"net/http"
-    	"io"
+    	"log"
+    
+    	"github.com/fishaudio/fish-audio-go"
     )
     
     func main() {
-    
-    	url := "https://api.fish.audio/model/{id}"
-    
-    	req, _ := http.NewRequest("DELETE", url, nil)
-    
-    	req.Header.Add("Authorization", "Bearer <token>")
-    
-    	res, _ := http.DefaultClient.Do(req)
-    
-    	defer res.Body.Close()
-    	body, _ := io.ReadAll(res.Body)
-    
-    	fmt.Println(string(body))
-    
+    	client := fishaudio.NewClient() // reads FISH_API_KEY
+    	ctx := context.Background()
+    	// YOUR_VOICE_ID: the ID of one of your own voices.
+    	voiceID := "YOUR_VOICE_ID"
+    	err := client.Voices.Delete(ctx, voiceID)
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	fmt.Println("Deleted voice")
     }
     
-    
-    HttpResponse<String> response = Unirest.delete("https://api.fish.audio/model/{id}")
-      .header("Authorization", "Bearer <token>")
-      .asString();
-    
-    
-    require 'uri'
-    require 'net/http'
-    
-    url = URI("https://api.fish.audio/model/{id}")
-    
-    http = Net::HTTP.new(url.host, url.port)
-    http.use_ssl = true
-    
-    request = Net::HTTP::Delete.new(url)
-    request["Authorization"] = 'Bearer <token>'
-    
-    response = http.request(request)
-    puts response.read_body
 
-401
+204
 
-503
+404
+    
+    
+    No content.
+    
     
     
     {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
+      "status": 404,
+      "message": "Model not found"
     }
     
-    
-    {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
-    }
 
 Voice Models
 
@@ -152,130 +107,161 @@ model
 
 Try it
 
-Delete Model
-
 cURL
+
+Python
+
+TypeScript
+
+Go
     
     
-    curl --request DELETE \
-      --url https://api.fish.audio/model/{id} \
-      --header 'Authorization: Bearer <token>'
+    # YOUR_VOICE_ID: the ID of one of your own voices.
+    VOICE_ID=YOUR_VOICE_ID
+    curl --fail --request DELETE \
+      https://api.fish.audio/model/$VOICE_ID \
+      --header "Authorization: Bearer $FISH_API_KEY"
     
     
-    import requests
     
-    url = "https://api.fish.audio/model/{id}"
+    from fishaudio import FishAudio
     
-    headers = {"Authorization": "Bearer <token>"}
+    client = FishAudio()  # reads FISH_API_KEY
     
-    response = requests.delete(url, headers=headers)
-    
-    print(response.text)
-    
-    
-    const options = {method: 'DELETE', headers: {Authorization: 'Bearer <token>'}};
-    
-    fetch('https://api.fish.audio/model/{id}', options)
-      .then(res => res.json())
-      .then(res => console.log(res))
-      .catch(err => console.error(err));
+    # YOUR_VOICE_ID: the ID of one of your own voices.
+    client.voices.delete("YOUR_VOICE_ID")
+    print("Deleted voice")
     
     
-    <?php
     
-    $curl = curl_init();
+    import { FishAudioClient } from "fish-audio";
     
-    curl_setopt_array($curl, [
-      CURLOPT_URL => "https://api.fish.audio/model/{id}",
-      CURLOPT_RETURNTRANSFER => true,
-      CURLOPT_ENCODING => "",
-      CURLOPT_MAXREDIRS => 10,
-      CURLOPT_TIMEOUT => 30,
-      CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-      CURLOPT_CUSTOMREQUEST => "DELETE",
-      CURLOPT_HTTPHEADER => [
-        "Authorization: Bearer <token>"
-      ],
-    ]);
+    // Reads FISH_API_KEY from the environment.
+    const client = new FishAudioClient();
     
-    $response = curl_exec($curl);
-    $err = curl_error($curl);
+    // YOUR_VOICE_ID: the ID of one of your own voices.
+    await client.voices.delete("YOUR_VOICE_ID");
+    console.log("Deleted voice");
     
-    curl_close($curl);
-    
-    if ($err) {
-      echo "cURL Error #:" . $err;
-    } else {
-      echo $response;
-    }
     
     
     package main
     
     import (
+    	"context"
     	"fmt"
-    	"net/http"
-    	"io"
+    	"log"
+    
+    	"github.com/fishaudio/fish-audio-go"
     )
     
     func main() {
-    
-    	url := "https://api.fish.audio/model/{id}"
-    
-    	req, _ := http.NewRequest("DELETE", url, nil)
-    
-    	req.Header.Add("Authorization", "Bearer <token>")
-    
-    	res, _ := http.DefaultClient.Do(req)
-    
-    	defer res.Body.Close()
-    	body, _ := io.ReadAll(res.Body)
-    
-    	fmt.Println(string(body))
-    
+    	client := fishaudio.NewClient() // reads FISH_API_KEY
+    	ctx := context.Background()
+    	// YOUR_VOICE_ID: the ID of one of your own voices.
+    	voiceID := "YOUR_VOICE_ID"
+    	err := client.Voices.Delete(ctx, voiceID)
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	fmt.Println("Deleted voice")
     }
     
-    
-    HttpResponse<String> response = Unirest.delete("https://api.fish.audio/model/{id}")
-      .header("Authorization", "Bearer <token>")
-      .asString();
-    
-    
-    require 'uri'
-    require 'net/http'
-    
-    url = URI("https://api.fish.audio/model/{id}")
-    
-    http = Net::HTTP.new(url.host, url.port)
-    http.use_ssl = true
-    
-    request = Net::HTTP::Delete.new(url)
-    request["Authorization"] = 'Bearer <token>'
-    
-    response = http.request(request)
-    puts response.read_body
 
-401
+204
 
-503
+404
+    
+    
+    No content.
+    
     
     
     {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
+      "status": 404,
+      "message": "Model not found"
     }
+    
+
+A successful delete returns `204 No Content` with an empty body.
+
+cURL
+
+Python
+
+TypeScript
+
+Go
+    
+    
+    # YOUR_VOICE_ID: the ID of one of your own voices.
+    VOICE_ID=YOUR_VOICE_ID
+    curl --fail --request DELETE \
+      https://api.fish.audio/model/$VOICE_ID \
+      --header "Authorization: Bearer $FISH_API_KEY"
+    
+    
+    
+    from fishaudio import FishAudio
+    
+    client = FishAudio()  # reads FISH_API_KEY
+    
+    # YOUR_VOICE_ID: the ID of one of your own voices.
+    client.voices.delete("YOUR_VOICE_ID")
+    print("Deleted voice")
+    
+    
+    
+    import { FishAudioClient } from "fish-audio";
+    
+    // Reads FISH_API_KEY from the environment.
+    const client = new FishAudioClient();
+    
+    // YOUR_VOICE_ID: the ID of one of your own voices.
+    await client.voices.delete("YOUR_VOICE_ID");
+    console.log("Deleted voice");
+    
+    
+    
+    package main
+    
+    import (
+    	"context"
+    	"fmt"
+    	"log"
+    
+    	"github.com/fishaudio/fish-audio-go"
+    )
+    
+    func main() {
+    	client := fishaudio.NewClient() // reads FISH_API_KEY
+    	ctx := context.Background()
+    	// YOUR_VOICE_ID: the ID of one of your own voices.
+    	voiceID := "YOUR_VOICE_ID"
+    	err := client.Voices.Delete(ctx, voiceID)
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	fmt.Println("Deleted voice")
+    }
+    
+
+204
+
+404
+    
+    
+    No content.
+    
     
     
     {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
+      "status": 404,
+      "message": "Model not found"
     }
+    
 
 #### Authorizations
-
-​
 
 Authorization
 
@@ -288,8 +274,6 @@ required
 Bearer authentication header of the form `Bearer <token>`, where `<token>` is your auth token.
 
 #### Path Parameters
-
-​
 
 id
 

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/instant-voice-cloning/
 title: Instant voice cloning - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:22.857901+00:00
+fetched_at: 2026-12-17T14:31:03.520873+00:00
 ---
 
 # Instant voice cloning - Fish Audio
@@ -56,7 +56,11 @@ Keep your API key secret! Never commit it to version control or share it publicl
 
 ## Recipe
 
-Pass a [`ReferenceAudio`](https://docs.fish.audio/api-reference/sdk/python/types#referenceaudio-objects) (raw audio bytes + an exact transcript) on the `convert` call. Nothing is saved server-side; the clone applies to that request only. Install the Python SDK first: `pip install fish-audio-sdk`.
+Pass a [`ReferenceAudio`](https://docs.fish.audio/api-reference/sdk/python/types#referenceaudio-objects) (raw audio bytes + an exact transcript) on the `convert` call. Nothing is saved server-side; the clone applies to that request only. Install the Python SDK first: `pip install fish-audio-sdk`. Download an 18-second sample clip to run the examples as written, or use your own recording and its transcript:
+    
+    
+    curl -fO https://docs.fish.audio/samples/sample-voice.mp3
+    
 
 Synchronous
 
@@ -71,12 +75,19 @@ JavaScript
     
     client = FishAudio()
     
-    with open("reference.wav", "rb") as f:
+    with open("sample-voice.mp3", "rb") as f:
         audio = client.tts.convert(
             text="This sentence is spoken in the cloned voice.",
             references=[ReferenceAudio(
                 audio=f.read(),
-                text="Exact transcript of what is said in reference.wav.",
+                text=(
+                    "Hello, and thank you for trying Fish Audio. "
+                    "This recording is a short reference sample for "
+                    "voice cloning. It has one speaker, a quiet "
+                    "room, and clear, steady speech, which is all a "
+                    "good clone needs. Upload it, and you will hear "
+                    "new sentences spoken in this same voice."
+                ),
             )],
             model="s3-pro",
         )
@@ -92,12 +103,19 @@ JavaScript
     
     async def main():
         async with AsyncFishAudio() as client:
-            with open("reference.wav", "rb") as f:
+            with open("sample-voice.mp3", "rb") as f:
                 audio = await client.tts.convert(
                     text="This sentence is spoken in the cloned voice.",
                     references=[ReferenceAudio(
                         audio=f.read(),
-                        text="Exact transcript of what is said in reference.wav.",
+                        text=(
+                            "Hello, and thank you for trying Fish Audio. "
+                            "This recording is a short reference sample for "
+                            "voice cloning. It has one speaker, a quiet "
+                            "room, and clear, steady speech, which is all a "
+                            "good clone needs. Upload it, and you will hear "
+                            "new sentences spoken in this same voice."
+                        ),
                     )],
                     model="s3-pro",
                 )
@@ -113,8 +131,8 @@ JavaScript
     const client = new FishAudioClient({ apiKey: process.env.FISH_API_KEY });
     
     const reference = new File(
-      [await readFile("reference.wav")],
-      "reference.wav",
+      [await readFile("sample-voice.mp3")],
+      "sample-voice.mp3",
     );
     
     const stream = await client.textToSpeech.convert(
@@ -123,7 +141,13 @@ JavaScript
         references: [
           {
             audio: reference,
-            text: "Exact transcript of what is said in reference.wav.",
+            text:
+              "Hello, and thank you for trying Fish Audio. " +
+              "This recording is a short reference sample for " +
+              "voice cloning. It has one speaker, a quiet " +
+              "room, and clear, steady speech, which is all a " +
+              "good clone needs. Upload it, and you will hear " +
+              "new sentences spoken in this same voice.",
           },
         ],
         format: "mp3",

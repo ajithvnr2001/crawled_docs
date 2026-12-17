@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/build/voice-language/
 title: Agent Voice & Language - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T03:02:51.461748+00:00
+fetched_at: 2026-12-17T14:31:00.684807+00:00
 ---
 
 # Agent Voice & Language - Fish Audio
@@ -30,7 +30,7 @@ Back to top
 
 
 
-Build
+Voice & Audio
 
 # Agent Voice & Language
 
@@ -239,7 +239,7 @@ empty (default)| Phone support, same as `P2`
 Value| Model| Latency| Notes  
 ---|---|---|---  
 `deepgram:nova-3`| Deepgram Nova-3| ≈0.4 s| Default. Mid-call language switching covers English, Spanish, French, German, Hindi, Russian, Portuguese, Japanese, Italian, and Dutch.  
-`fish_audio:transcribe-stream-1`| Fish Transcribe Stream 1| ≈0.6 s| Fish Audio’s own [realtime recognition](https://docs.fish.audio/features/speech-to-text/realtime). It also decides when the caller has finished speaking and whether an overlap is an interruption or only an acknowledgement. Follows whichever language the caller speaks. Keyterms longer than 32 characters are ignored.  
+`fish_audio:transcribe-stream-1`| Fish Transcribe Stream 1| ≈0.6 s| Fish Audio’s [Streaming Speech to Text](https://docs.fish.audio/features/speech-to-text/realtime). It also decides when the caller has finished speaking and whether an overlap is an interruption or only an acknowledgement. Follows whichever language the caller speaks. Keyterms longer than 32 characters are ignored.  
   
 Choose it with the **Speech recognition** selector in the Builder’s voice section, or via the API:
 
@@ -366,4 +366,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/agents/build/voice-language.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/agents/build/voice-language)
 
-[Create from Template](https://docs.fish.audio/agents/build/create-from-template)[Realtime Mode](https://docs.fish.audio/agents/build/realtime-mode)
+[Create from Template](https://docs.fish.audio/agents/build/create-from-template)[Background Sound & Voice Effect](https://docs.fish.audio/agents/build/background-sound-voice-effect)

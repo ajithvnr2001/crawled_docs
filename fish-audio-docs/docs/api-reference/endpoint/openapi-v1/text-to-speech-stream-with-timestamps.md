@@ -2,248 +2,249 @@
 url: https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech-stream-with-timestamps/
 title: Text to Speech Stream with Timestamps - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:21.538418+00:00
+fetched_at: 2026-12-17T14:31:02.714937+00:00
 ---
 
 # Text to Speech Stream with Timestamps - Fish Audio
 
 > Source: https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech-stream-with-timestamps/
 
-Stream With Timestamps
-
 cURL
+
+Python
+
+TypeScript
+
+Go
     
     
-    curl --no-buffer --request POST \
-      --url https://api.fish.audio/v1/tts/stream/with-timestamp \
-      --header 'Authorization: Bearer <token>' \
-      --header 'Content-Type: application/json' \
-      --header 'model: s3-pro' \
+    # Sarah is a public voice from the Voice Library.
+    # Prints the events as they arrive.
+    curl --fail --no-buffer --request POST \
+      https://api.fish.audio/v1/tts/stream/with-timestamp \
+      --header "Authorization: Bearer $FISH_API_KEY" \
+      --header "Content-Type: application/json" \
+      --header "model: s3-pro" \
       --data '{
-        "text": "[happy] I can’t believe it’s been this long. It feels like forever since we last really talked. I’ve missed hearing your voice, your stories, even the little things you used to say. How have you been? I’ve thought about calling you so many times, but I never knew where to start. Seeing you again now makes me realize just how much I’ve missed you. We have so much to catch up on, and I don’t even know which part of my life to tell you about first.",
-        "format": "opus",
-        "normalize": true,
-        "temperature": 0.9,
-        "chunk_length": 100,
-        "top_p": 0.9,
-        "latency": "balanced",
-        "sample_rate": 48000,
-        "reference_id": "fbe02f8306fc4d3d915e9871722a39d5"
+        "text": "Hello! Welcome to Fish Audio.",
+        "reference_id": "933563129e564b19a115bedd57b7406a",
+        "format": "opus"
       }'
     
     
-    import requests
     
-    url = "https://api.fish.audio/v1/tts/stream/with-timestamp"
+    from pathlib import Path
     
-    payload = {
-        "text": "<string>",
-        "temperature": 0.7,
-        "top_p": 0.7,
-        "references": [
-            {
-                "audio": "<string>",
-                "text": "<string>"
-            }
-        ],
-        "reference_id": "<string>",
-        "prosody": {
-            "speed": 1,
-            "volume": 0,
-            "normalize_loudness": True
-        },
-        "chunk_length": 300,
-        "normalize": True,
-        "language": "en",
-        "format": "mp3",
-        "sample_rate": 123,
-        "mp3_bitrate": 128,
-        "opus_bitrate": -1000,
-        "latency": "balanced",
-        "max_new_tokens": 1024,
-        "repetition_penalty": 1.2,
-        "min_chunk_length": 50,
-        "condition_on_previous_chunks": True,
-        "early_stop_threshold": 1,
-        "features": [],
-        "pronunciation_dictionary": [
-            {
-                "id": "<string>",
-                "version": "<string>"
-            }
-        ]
-    }
-    headers = {
-        "Authorization": "Bearer <token>",
-        "Content-Type": "application/json"
-    }
+    from fishaudio import FishAudio
     
-    response = requests.post(url, json=payload, headers=headers)
+    client = FishAudio()  # reads FISH_API_KEY
     
-    print(response.text)
+    # Sarah is a public voice from the Voice Library.
+    result = client.tts.stream_with_timestamps(
+        text="Hello! Welcome to Fish Audio.",
+        reference_id="933563129e564b19a115bedd57b7406a",
+        model="s3-pro",
+        format="opus",
+    ).collect()
+    Path("speech.opus").write_bytes(result.audio)
+    # Times are on the complete audio's timeline.
+    for segment in result.segments:
+        print(f"{segment.start:.2f}-{segment.end:.2f} s  {segment.text}")
     
     
-    const options = {
-      method: 'POST',
-      headers: {Authorization: 'Bearer <token>', 'Content-Type': 'application/json'},
-      body: JSON.stringify({
-        text: '<string>',
-        temperature: 0.7,
-        top_p: 0.7,
-        references: [{audio: '<string>', text: '<string>'}],
-        reference_id: '<string>',
-        prosody: {speed: 1, volume: 0, normalize_loudness: true},
-        chunk_length: 300,
-        normalize: true,
-        language: 'en',
-        format: 'mp3',
-        sample_rate: 123,
-        mp3_bitrate: 128,
-        opus_bitrate: -1000,
-        latency: 'balanced',
-        max_new_tokens: 1024,
-        repetition_penalty: 1.2,
-        min_chunk_length: 50,
-        condition_on_previous_chunks: true,
-        early_stop_threshold: 1,
-        features: [],
-        pronunciation_dictionary: [{id: '<string>', version: '<string>'}]
-      })
+    
+    import { FishAudioClient } from "fish-audio";
+    import { writeFile } from "node:fs/promises";
+    
+    // Reads FISH_API_KEY from the environment.
+    const client = new FishAudioClient();
+    
+    type Alignment = {
+      segments: { text: string; start: number; end: number }[];
+    };
+    type StreamEvent = {
+      audio_base64: string;
+      alignment: Alignment | null;
+      chunk_seq: number;
+      chunk_audio_offset_sec: number;
     };
     
-    fetch('https://api.fish.audio/v1/tts/stream/with-timestamp', options)
-      .then(res => res.json())
-      .then(res => console.log(res))
-      .catch(err => console.error(err));
+    // The SDK has no method for this endpoint yet; client.request() sends it
+    // and returns the whole event stream once it has ended.
+    // Sarah is a public voice from the Voice Library.
+    const { body } = await client
+      .request(
+        "POST",
+        "/v1/tts/stream/with-timestamp",
+        {
+          body: {
+            text: "Hello! Welcome to Fish Audio.",
+            reference_id: "933563129e564b19a115bedd57b7406a",
+            format: "opus",
+          },
+        },
+        { headers: { model: "s3-pro" } }
+      )
+      .withRawResponse();
     
-    
-    <?php
-    
-    $curl = curl_init();
-    
-    curl_setopt_array($curl, [
-      CURLOPT_URL => "https://api.fish.audio/v1/tts/stream/with-timestamp",
-      CURLOPT_RETURNTRANSFER => true,
-      CURLOPT_ENCODING => "",
-      CURLOPT_MAXREDIRS => 10,
-      CURLOPT_TIMEOUT => 30,
-      CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-      CURLOPT_CUSTOMREQUEST => "POST",
-      CURLOPT_POSTFIELDS => json_encode([
-        'text' => '<string>',
-        'temperature' => 0.7,
-        'top_p' => 0.7,
-        'references' => [
-            [
-                    'audio' => '<string>',
-                    'text' => '<string>'
-            ]
-        ],
-        'reference_id' => '<string>',
-        'prosody' => [
-            'speed' => 1,
-            'volume' => 0,
-            'normalize_loudness' => true
-        ],
-        'chunk_length' => 300,
-        'normalize' => true,
-        'language' => 'en',
-        'format' => 'mp3',
-        'sample_rate' => 123,
-        'mp3_bitrate' => 128,
-        'opus_bitrate' => -1000,
-        'latency' => 'balanced',
-        'max_new_tokens' => 1024,
-        'repetition_penalty' => 1.2,
-        'min_chunk_length' => 50,
-        'condition_on_previous_chunks' => true,
-        'early_stop_threshold' => 1,
-        'features' => [
-            
-        ],
-        'pronunciation_dictionary' => [
-            [
-                    'id' => '<string>',
-                    'version' => '<string>'
-            ]
-        ]
-      ]),
-      CURLOPT_HTTPHEADER => [
-        "Authorization: Bearer <token>",
-        "Content-Type: application/json"
-      ],
-    ]);
-    
-    $response = curl_exec($curl);
-    $err = curl_error($curl);
-    
-    curl_close($curl);
-    
-    if ($err) {
-      echo "cURL Error #:" . $err;
-    } else {
-      echo $response;
+    const audio: Buffer[] = [];
+    // The latest alignment of each text chunk replaces the one before.
+    const latest = new Map<number, StreamEvent>();
+    const text = new TextDecoder().decode(body).replace(/\r\n/g, "\n");
+    for (const frame of text.split("\n\n")) {
+      let name = "message";
+      let data = "";
+      for (const line of frame.split("\n")) {
+        if (line.startsWith("event:")) name = line.slice(6).trim();
+        if (line.startsWith("data:")) data += line.slice(5).trimStart();
+      }
+      if (name === "error") throw new Error(`Stream failed: ${data}`);
+      if (name !== "message" || data === "") continue;
+      const event: StreamEvent = JSON.parse(data);
+      audio.push(Buffer.from(event.audio_base64, "base64"));
+      if (event.alignment !== null) latest.set(event.chunk_seq, event);
     }
+    await writeFile("speech.opus", Buffer.concat(audio));
+    for (const event of latest.values()) {
+      const offset = event.chunk_audio_offset_sec;
+      for (const s of event.alignment!.segments) {
+        const start = (s.start + offset).toFixed(2);
+        const end = (s.end + offset).toFixed(2);
+        console.log(`${start}-${end} s  ${s.text}`);
+      }
+    }
+    
     
     
     package main
     
     import (
+    	"bytes"
+    	"context"
+    	"encoding/base64"
+    	"encoding/json"
     	"fmt"
+    	"log"
+    	"os"
     	"strings"
-    	"net/http"
-    	"io"
+    
+    	"github.com/fishaudio/fish-audio-go"
     )
     
-    func main() {
-    
-    	url := "https://api.fish.audio/v1/tts/stream/with-timestamp"
-    
-    	payload := strings.NewReader("{\n  \"text\": \"<string>\",\n  \"temperature\": 0.7,\n  \"top_p\": 0.7,\n  \"references\": [\n    {\n      \"audio\": \"<string>\",\n      \"text\": \"<string>\"\n    }\n  ],\n  \"reference_id\": \"<string>\",\n  \"prosody\": {\n    \"speed\": 1,\n    \"volume\": 0,\n    \"normalize_loudness\": true\n  },\n  \"chunk_length\": 300,\n  \"normalize\": true,\n  \"language\": \"en\",\n  \"format\": \"mp3\",\n  \"sample_rate\": 123,\n  \"mp3_bitrate\": 128,\n  \"opus_bitrate\": -1000,\n  \"latency\": \"balanced\",\n  \"max_new_tokens\": 1024,\n  \"repetition_penalty\": 1.2,\n  \"min_chunk_length\": 50,\n  \"condition_on_previous_chunks\": true,\n  \"early_stop_threshold\": 1,\n  \"features\": [],\n  \"pronunciation_dictionary\": [\n    {\n      \"id\": \"<string>\",\n      \"version\": \"<string>\"\n    }\n  ]\n}")
-    
-    	req, _ := http.NewRequest("POST", url, payload)
-    
-    	req.Header.Add("Authorization", "Bearer <token>")
-    	req.Header.Add("Content-Type", "application/json")
-    
-    	res, _ := http.DefaultClient.Do(req)
-    
-    	defer res.Body.Close()
-    	body, _ := io.ReadAll(res.Body)
-    
-    	fmt.Println(string(body))
-    
+    type streamEvent struct {
+    	AudioBase64 string `json:"audio_base64"`
+    	Alignment   *struct {
+    		Segments []struct {
+    			Text  string  `json:"text"`
+    			Start float64 `json:"start"`
+    			End   float64 `json:"end"`
+    		} `json:"segments"`
+    	} `json:"alignment"`
+    	ChunkSeq            int     `json:"chunk_seq"`
+    	ChunkAudioOffsetSec float64 `json:"chunk_audio_offset_sec"`
     }
     
+    func main() {
+    	client := fishaudio.NewClient() // reads FISH_API_KEY
+    	ctx := context.Background()
+    	// The SDK has no method for this endpoint yet; client.Request sends it
+    	// and returns the whole event stream once it has ended.
+    	// Sarah is a public voice from the Voice Library.
+    	resp, err := client.Request(ctx, "POST", "/v1/tts/stream/with-timestamp", &fishaudio.RequestParams{
+    		Body: map[string]any{
+    			"text":         "Hello! Welcome to Fish Audio.",
+    			"reference_id": "933563129e564b19a115bedd57b7406a",
+    			"format":       "opus",
+    		},
+    	}, fishaudio.RequestOptions{AdditionalHeaders: map[string]string{"model": "s3-pro"}})
+    	if err != nil {
+    		log.Fatal(err)
+    	}
     
-    HttpResponse<String> response = Unirest.post("https://api.fish.audio/v1/tts/stream/with-timestamp")
-      .header("Authorization", "Bearer <token>")
-      .header("Content-Type", "application/json")
-      .body("{\n  \"text\": \"<string>\",\n  \"temperature\": 0.7,\n  \"top_p\": 0.7,\n  \"references\": [\n    {\n      \"audio\": \"<string>\",\n      \"text\": \"<string>\"\n    }\n  ],\n  \"reference_id\": \"<string>\",\n  \"prosody\": {\n    \"speed\": 1,\n    \"volume\": 0,\n    \"normalize_loudness\": true\n  },\n  \"chunk_length\": 300,\n  \"normalize\": true,\n  \"language\": \"en\",\n  \"format\": \"mp3\",\n  \"sample_rate\": 123,\n  \"mp3_bitrate\": 128,\n  \"opus_bitrate\": -1000,\n  \"latency\": \"balanced\",\n  \"max_new_tokens\": 1024,\n  \"repetition_penalty\": 1.2,\n  \"min_chunk_length\": 50,\n  \"condition_on_previous_chunks\": true,\n  \"early_stop_threshold\": 1,\n  \"features\": [],\n  \"pronunciation_dictionary\": [\n    {\n      \"id\": \"<string>\",\n      \"version\": \"<string>\"\n    }\n  ]\n}")
-      .asString();
+    	var audio bytes.Buffer
+    	// The latest alignment of each text chunk replaces the one before.
+    	latest := map[int]streamEvent{}
+    	order := []int{}
+    	text := strings.ReplaceAll(string(resp.Body), "\r\n", "\n")
+    	for _, frame := range strings.Split(text, "\n\n") {
+    		name, data := "message", ""
+    		for _, line := range strings.Split(frame, "\n") {
+    			if v, ok := strings.CutPrefix(line, "event:"); ok {
+    				name = strings.TrimSpace(v)
+    			}
+    			if v, ok := strings.CutPrefix(line, "data:"); ok {
+    				data += strings.TrimLeft(v, " ")
+    			}
+    		}
+    		if name == "error" {
+    			log.Fatalf("stream failed: %s", data)
+    		}
+    		if name != "message" || data == "" {
+    			continue
+    		}
+    		var event streamEvent
+    		if err := json.Unmarshal([]byte(data), &event); err != nil {
+    			log.Fatal(err)
+    		}
+    		chunk, err := base64.StdEncoding.DecodeString(event.AudioBase64)
+    		if err != nil {
+    			log.Fatal(err)
+    		}
+    		audio.Write(chunk)
+    		if event.Alignment != nil {
+    			if _, seen := latest[event.ChunkSeq]; !seen {
+    				order = append(order, event.ChunkSeq)
+    			}
+    			latest[event.ChunkSeq] = event
+    		}
+    	}
+    	if err := os.WriteFile("speech.opus", audio.Bytes(), 0o644); err != nil {
+    		log.Fatal(err)
+    	}
+    	for _, seq := range order {
+    		event := latest[seq]
+    		for _, s := range event.Alignment.Segments {
+    			start := s.Start + event.ChunkAudioOffsetSec
+    			end := s.End + event.ChunkAudioOffsetSec
+    			fmt.Printf("%.2f-%.2f s  %s\n", start, end, s.Text)
+    		}
+    	}
+    }
     
-    
-    require 'uri'
-    require 'net/http'
-    
-    url = URI("https://api.fish.audio/v1/tts/stream/with-timestamp")
-    
-    http = Net::HTTP.new(url.host, url.port)
-    http.use_ssl = true
-    
-    request = Net::HTTP::Post.new(url)
-    request["Authorization"] = 'Bearer <token>'
-    request["Content-Type"] = 'application/json'
-    request.body = "{\n  \"text\": \"<string>\",\n  \"temperature\": 0.7,\n  \"top_p\": 0.7,\n  \"references\": [\n    {\n      \"audio\": \"<string>\",\n      \"text\": \"<string>\"\n    }\n  ],\n  \"reference_id\": \"<string>\",\n  \"prosody\": {\n    \"speed\": 1,\n    \"volume\": 0,\n    \"normalize_loudness\": true\n  },\n  \"chunk_length\": 300,\n  \"normalize\": true,\n  \"language\": \"en\",\n  \"format\": \"mp3\",\n  \"sample_rate\": 123,\n  \"mp3_bitrate\": 128,\n  \"opus_bitrate\": -1000,\n  \"latency\": \"balanced\",\n  \"max_new_tokens\": 1024,\n  \"repetition_penalty\": 1.2,\n  \"min_chunk_length\": 50,\n  \"condition_on_previous_chunks\": true,\n  \"early_stop_threshold\": 1,\n  \"features\": [],\n  \"pronunciation_dictionary\": [\n    {\n      \"id\": \"<string>\",\n      \"version\": \"<string>\"\n    }\n  ]\n}"
-    
-    response = http.request(request)
-    puts response.read_body
 
 200
 
-First text chunk event with alignment
+400 Unknown reference_id
 
-data: {"audio_base64": "SUQzBAAAAAAA...", "content": "I can’t believe it’s been this long. It feels like forever since we last really talked. I’ve missed hearing your voice, your stories, even the little things you used to say. How have you been? I’ve thought about calling you so many times, but I never knew where to start.", "alignment": {"segments": [{"text": "I", "start": 0.0, "end": 0.16}, {"text": "can't", "start": 0.16, "end": 0.48}, {"text": "believe", "start": 0.48, "end": 0.8}, {"text": "its", "start": 0.8, "end": 1.12}, {"text": "been", "start": 1.2, "end": 1.44}, {"text": "this", "start": 1.44, "end": 1.76}, {"text": "long", "start": 1.76, "end": 2.48}, {"text": "It", "start": 2.56, "end": 2.64}, {"text": "feels", "start": 2.72, "end": 3.04}, {"text": "like", "start": 3.12, "end": 3.28}, {"text": "forever", "start": 3.36, "end": 4.0}, {"text": "since", "start": 4.0, "end": 4.32}, {"text": "we", "start": 4.32, "end": 4.48}, {"text": "last", "start": 4.48, "end": 4.96}, {"text": "really", "start": 4.96, "end": 5.28}, {"text": "talked", "start": 5.28, "end": 5.84}, {"text": "Ive", "start": 6.0, "end": 6.24}, {"text": "missed", "start": 6.24, "end": 6.64}, {"text": "hearing", "start": 6.64, "end": 6.96}, {"text": "your", "start": 6.96, "end": 7.2}, {"text": "voice", "start": 7.2, "end": 7.76}, {"text": "your", "start": 7.76, "end": 7.92}, {"text": "stories", "start": 7.92, "end": 8.48}, {"text": "even", "start": 8.48, "end": 8.72}, {"text": "the", "start": 8.72, "end": 8.8}, {"text": "little", "start": 8.8, "end": 9.2}, {"text": "things", "start": 9.2, "end": 9.52}, {"text": "you", "start": 9.52, "end": 9.68}, {"text": "used", "start": 9.68, "end": 10.0}, {"text": "to", "start": 10.0, "end": 10.08}, {"text": "say", "start": 10.08, "end": 10.64}, {"text": "How", "start": 10.64, "end": 10.96}, {"text": "have", "start": 10.96, "end": 11.12}, {"text": "you", "start": 11.12, "end": 11.36}, {"text": "been", "start": 11.36, "end": 11.92}, {"text": "Ive", "start": 12.0, "end": 12.24}, {"text": "thought", "start": 12.24, "end": 12.48}, {"text": "about", "start": 12.48, "end": 12.8}, {"text": "calling", "start": 12.8, "end": 13.2}, {"text": "you", "start": 13.2, "end": 13.36}, {"text": "so", "start": 13.36, "end": 13.68}, {"text": "many", "start": 13.68, "end": 13.92}, {"text": "times", "start": 13.92, "end": 14.56}, {"text": "but", "start": 14.56, "end": 14.72}, {"text": "I", "start": 14.72, "end": 14.88}, {"text": "never", "start": 14.88, "end": 15.2}, {"text": "knew", "start": 15.2, "end": 15.36}, {"text": "where", "start": 15.36, "end": 15.6}, {"text": "to", "start": 15.6, "end": 15.6}, {"text": "start", "start": 15.68, "end": 16.24}], "audio_duration": 16.24}, "chunk_seq": 0, "chunk_audio_offset_sec": 0.0} 
+400 Missing text
+
+401
+    
+    
+    event: message
+    data: {"audio_base64":"T2dnUwAEgOcBAAAAAADT3CPj…","content":"Hello! Welcome to Fish Audio.","alignment":{"segments":[{"text":"Hello","start":0.0,"end":0.48},{"text":"Welcome","start":0.8,"end":1.28},{"text":"to","start":1.28,"end":1.36},{"text":"Fish","start":1.36,"end":1.76},{"text":"Audio","start":1.76,"end":2.4}],"audio_duration":2.6006349206349206},"chunk_seq":0,"chunk_audio_offset_sec":0.0}
+    
+    
+    
+    {
+      "message": "Reference not found",
+      "status": 400
+    }
+    
+    
+    
+    {
+      "message": "Failed to parse json request body: missing field `text` at line 1 column 51",
+      "status": 400
+    }
+    
+    
+    
+    {
+      "status": 401,
+      "message": "Invalid Token"
+    }
+    
 
 TTS (v1)
 
@@ -275,241 +276,242 @@ with-timestamp
 
 Try it
 
-Stream With Timestamps
-
 cURL
+
+Python
+
+TypeScript
+
+Go
     
     
-    curl --no-buffer --request POST \
-      --url https://api.fish.audio/v1/tts/stream/with-timestamp \
-      --header 'Authorization: Bearer <token>' \
-      --header 'Content-Type: application/json' \
-      --header 'model: s3-pro' \
+    # Sarah is a public voice from the Voice Library.
+    # Prints the events as they arrive.
+    curl --fail --no-buffer --request POST \
+      https://api.fish.audio/v1/tts/stream/with-timestamp \
+      --header "Authorization: Bearer $FISH_API_KEY" \
+      --header "Content-Type: application/json" \
+      --header "model: s3-pro" \
       --data '{
-        "text": "[happy] I can’t believe it’s been this long. It feels like forever since we last really talked. I’ve missed hearing your voice, your stories, even the little things you used to say. How have you been? I’ve thought about calling you so many times, but I never knew where to start. Seeing you again now makes me realize just how much I’ve missed you. We have so much to catch up on, and I don’t even know which part of my life to tell you about first.",
-        "format": "opus",
-        "normalize": true,
-        "temperature": 0.9,
-        "chunk_length": 100,
-        "top_p": 0.9,
-        "latency": "balanced",
-        "sample_rate": 48000,
-        "reference_id": "fbe02f8306fc4d3d915e9871722a39d5"
+        "text": "Hello! Welcome to Fish Audio.",
+        "reference_id": "933563129e564b19a115bedd57b7406a",
+        "format": "opus"
       }'
     
     
-    import requests
     
-    url = "https://api.fish.audio/v1/tts/stream/with-timestamp"
+    from pathlib import Path
     
-    payload = {
-        "text": "<string>",
-        "temperature": 0.7,
-        "top_p": 0.7,
-        "references": [
-            {
-                "audio": "<string>",
-                "text": "<string>"
-            }
-        ],
-        "reference_id": "<string>",
-        "prosody": {
-            "speed": 1,
-            "volume": 0,
-            "normalize_loudness": True
-        },
-        "chunk_length": 300,
-        "normalize": True,
-        "language": "en",
-        "format": "mp3",
-        "sample_rate": 123,
-        "mp3_bitrate": 128,
-        "opus_bitrate": -1000,
-        "latency": "balanced",
-        "max_new_tokens": 1024,
-        "repetition_penalty": 1.2,
-        "min_chunk_length": 50,
-        "condition_on_previous_chunks": True,
-        "early_stop_threshold": 1,
-        "features": [],
-        "pronunciation_dictionary": [
-            {
-                "id": "<string>",
-                "version": "<string>"
-            }
-        ]
-    }
-    headers = {
-        "Authorization": "Bearer <token>",
-        "Content-Type": "application/json"
-    }
+    from fishaudio import FishAudio
     
-    response = requests.post(url, json=payload, headers=headers)
+    client = FishAudio()  # reads FISH_API_KEY
     
-    print(response.text)
+    # Sarah is a public voice from the Voice Library.
+    result = client.tts.stream_with_timestamps(
+        text="Hello! Welcome to Fish Audio.",
+        reference_id="933563129e564b19a115bedd57b7406a",
+        model="s3-pro",
+        format="opus",
+    ).collect()
+    Path("speech.opus").write_bytes(result.audio)
+    # Times are on the complete audio's timeline.
+    for segment in result.segments:
+        print(f"{segment.start:.2f}-{segment.end:.2f} s  {segment.text}")
     
     
-    const options = {
-      method: 'POST',
-      headers: {Authorization: 'Bearer <token>', 'Content-Type': 'application/json'},
-      body: JSON.stringify({
-        text: '<string>',
-        temperature: 0.7,
-        top_p: 0.7,
-        references: [{audio: '<string>', text: '<string>'}],
-        reference_id: '<string>',
-        prosody: {speed: 1, volume: 0, normalize_loudness: true},
-        chunk_length: 300,
-        normalize: true,
-        language: 'en',
-        format: 'mp3',
-        sample_rate: 123,
-        mp3_bitrate: 128,
-        opus_bitrate: -1000,
-        latency: 'balanced',
-        max_new_tokens: 1024,
-        repetition_penalty: 1.2,
-        min_chunk_length: 50,
-        condition_on_previous_chunks: true,
-        early_stop_threshold: 1,
-        features: [],
-        pronunciation_dictionary: [{id: '<string>', version: '<string>'}]
-      })
+    
+    import { FishAudioClient } from "fish-audio";
+    import { writeFile } from "node:fs/promises";
+    
+    // Reads FISH_API_KEY from the environment.
+    const client = new FishAudioClient();
+    
+    type Alignment = {
+      segments: { text: string; start: number; end: number }[];
+    };
+    type StreamEvent = {
+      audio_base64: string;
+      alignment: Alignment | null;
+      chunk_seq: number;
+      chunk_audio_offset_sec: number;
     };
     
-    fetch('https://api.fish.audio/v1/tts/stream/with-timestamp', options)
-      .then(res => res.json())
-      .then(res => console.log(res))
-      .catch(err => console.error(err));
+    // The SDK has no method for this endpoint yet; client.request() sends it
+    // and returns the whole event stream once it has ended.
+    // Sarah is a public voice from the Voice Library.
+    const { body } = await client
+      .request(
+        "POST",
+        "/v1/tts/stream/with-timestamp",
+        {
+          body: {
+            text: "Hello! Welcome to Fish Audio.",
+            reference_id: "933563129e564b19a115bedd57b7406a",
+            format: "opus",
+          },
+        },
+        { headers: { model: "s3-pro" } }
+      )
+      .withRawResponse();
     
-    
-    <?php
-    
-    $curl = curl_init();
-    
-    curl_setopt_array($curl, [
-      CURLOPT_URL => "https://api.fish.audio/v1/tts/stream/with-timestamp",
-      CURLOPT_RETURNTRANSFER => true,
-      CURLOPT_ENCODING => "",
-      CURLOPT_MAXREDIRS => 10,
-      CURLOPT_TIMEOUT => 30,
-      CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-      CURLOPT_CUSTOMREQUEST => "POST",
-      CURLOPT_POSTFIELDS => json_encode([
-        'text' => '<string>',
-        'temperature' => 0.7,
-        'top_p' => 0.7,
-        'references' => [
-            [
-                    'audio' => '<string>',
-                    'text' => '<string>'
-            ]
-        ],
-        'reference_id' => '<string>',
-        'prosody' => [
-            'speed' => 1,
-            'volume' => 0,
-            'normalize_loudness' => true
-        ],
-        'chunk_length' => 300,
-        'normalize' => true,
-        'language' => 'en',
-        'format' => 'mp3',
-        'sample_rate' => 123,
-        'mp3_bitrate' => 128,
-        'opus_bitrate' => -1000,
-        'latency' => 'balanced',
-        'max_new_tokens' => 1024,
-        'repetition_penalty' => 1.2,
-        'min_chunk_length' => 50,
-        'condition_on_previous_chunks' => true,
-        'early_stop_threshold' => 1,
-        'features' => [
-            
-        ],
-        'pronunciation_dictionary' => [
-            [
-                    'id' => '<string>',
-                    'version' => '<string>'
-            ]
-        ]
-      ]),
-      CURLOPT_HTTPHEADER => [
-        "Authorization: Bearer <token>",
-        "Content-Type: application/json"
-      ],
-    ]);
-    
-    $response = curl_exec($curl);
-    $err = curl_error($curl);
-    
-    curl_close($curl);
-    
-    if ($err) {
-      echo "cURL Error #:" . $err;
-    } else {
-      echo $response;
+    const audio: Buffer[] = [];
+    // The latest alignment of each text chunk replaces the one before.
+    const latest = new Map<number, StreamEvent>();
+    const text = new TextDecoder().decode(body).replace(/\r\n/g, "\n");
+    for (const frame of text.split("\n\n")) {
+      let name = "message";
+      let data = "";
+      for (const line of frame.split("\n")) {
+        if (line.startsWith("event:")) name = line.slice(6).trim();
+        if (line.startsWith("data:")) data += line.slice(5).trimStart();
+      }
+      if (name === "error") throw new Error(`Stream failed: ${data}`);
+      if (name !== "message" || data === "") continue;
+      const event: StreamEvent = JSON.parse(data);
+      audio.push(Buffer.from(event.audio_base64, "base64"));
+      if (event.alignment !== null) latest.set(event.chunk_seq, event);
     }
+    await writeFile("speech.opus", Buffer.concat(audio));
+    for (const event of latest.values()) {
+      const offset = event.chunk_audio_offset_sec;
+      for (const s of event.alignment!.segments) {
+        const start = (s.start + offset).toFixed(2);
+        const end = (s.end + offset).toFixed(2);
+        console.log(`${start}-${end} s  ${s.text}`);
+      }
+    }
+    
     
     
     package main
     
     import (
+    	"bytes"
+    	"context"
+    	"encoding/base64"
+    	"encoding/json"
     	"fmt"
+    	"log"
+    	"os"
     	"strings"
-    	"net/http"
-    	"io"
+    
+    	"github.com/fishaudio/fish-audio-go"
     )
     
-    func main() {
-    
-    	url := "https://api.fish.audio/v1/tts/stream/with-timestamp"
-    
-    	payload := strings.NewReader("{\n  \"text\": \"<string>\",\n  \"temperature\": 0.7,\n  \"top_p\": 0.7,\n  \"references\": [\n    {\n      \"audio\": \"<string>\",\n      \"text\": \"<string>\"\n    }\n  ],\n  \"reference_id\": \"<string>\",\n  \"prosody\": {\n    \"speed\": 1,\n    \"volume\": 0,\n    \"normalize_loudness\": true\n  },\n  \"chunk_length\": 300,\n  \"normalize\": true,\n  \"language\": \"en\",\n  \"format\": \"mp3\",\n  \"sample_rate\": 123,\n  \"mp3_bitrate\": 128,\n  \"opus_bitrate\": -1000,\n  \"latency\": \"balanced\",\n  \"max_new_tokens\": 1024,\n  \"repetition_penalty\": 1.2,\n  \"min_chunk_length\": 50,\n  \"condition_on_previous_chunks\": true,\n  \"early_stop_threshold\": 1,\n  \"features\": [],\n  \"pronunciation_dictionary\": [\n    {\n      \"id\": \"<string>\",\n      \"version\": \"<string>\"\n    }\n  ]\n}")
-    
-    	req, _ := http.NewRequest("POST", url, payload)
-    
-    	req.Header.Add("Authorization", "Bearer <token>")
-    	req.Header.Add("Content-Type", "application/json")
-    
-    	res, _ := http.DefaultClient.Do(req)
-    
-    	defer res.Body.Close()
-    	body, _ := io.ReadAll(res.Body)
-    
-    	fmt.Println(string(body))
-    
+    type streamEvent struct {
+    	AudioBase64 string `json:"audio_base64"`
+    	Alignment   *struct {
+    		Segments []struct {
+    			Text  string  `json:"text"`
+    			Start float64 `json:"start"`
+    			End   float64 `json:"end"`
+    		} `json:"segments"`
+    	} `json:"alignment"`
+    	ChunkSeq            int     `json:"chunk_seq"`
+    	ChunkAudioOffsetSec float64 `json:"chunk_audio_offset_sec"`
     }
     
+    func main() {
+    	client := fishaudio.NewClient() // reads FISH_API_KEY
+    	ctx := context.Background()
+    	// The SDK has no method for this endpoint yet; client.Request sends it
+    	// and returns the whole event stream once it has ended.
+    	// Sarah is a public voice from the Voice Library.
+    	resp, err := client.Request(ctx, "POST", "/v1/tts/stream/with-timestamp", &fishaudio.RequestParams{
+    		Body: map[string]any{
+    			"text":         "Hello! Welcome to Fish Audio.",
+    			"reference_id": "933563129e564b19a115bedd57b7406a",
+    			"format":       "opus",
+    		},
+    	}, fishaudio.RequestOptions{AdditionalHeaders: map[string]string{"model": "s3-pro"}})
+    	if err != nil {
+    		log.Fatal(err)
+    	}
     
-    HttpResponse<String> response = Unirest.post("https://api.fish.audio/v1/tts/stream/with-timestamp")
-      .header("Authorization", "Bearer <token>")
-      .header("Content-Type", "application/json")
-      .body("{\n  \"text\": \"<string>\",\n  \"temperature\": 0.7,\n  \"top_p\": 0.7,\n  \"references\": [\n    {\n      \"audio\": \"<string>\",\n      \"text\": \"<string>\"\n    }\n  ],\n  \"reference_id\": \"<string>\",\n  \"prosody\": {\n    \"speed\": 1,\n    \"volume\": 0,\n    \"normalize_loudness\": true\n  },\n  \"chunk_length\": 300,\n  \"normalize\": true,\n  \"language\": \"en\",\n  \"format\": \"mp3\",\n  \"sample_rate\": 123,\n  \"mp3_bitrate\": 128,\n  \"opus_bitrate\": -1000,\n  \"latency\": \"balanced\",\n  \"max_new_tokens\": 1024,\n  \"repetition_penalty\": 1.2,\n  \"min_chunk_length\": 50,\n  \"condition_on_previous_chunks\": true,\n  \"early_stop_threshold\": 1,\n  \"features\": [],\n  \"pronunciation_dictionary\": [\n    {\n      \"id\": \"<string>\",\n      \"version\": \"<string>\"\n    }\n  ]\n}")
-      .asString();
+    	var audio bytes.Buffer
+    	// The latest alignment of each text chunk replaces the one before.
+    	latest := map[int]streamEvent{}
+    	order := []int{}
+    	text := strings.ReplaceAll(string(resp.Body), "\r\n", "\n")
+    	for _, frame := range strings.Split(text, "\n\n") {
+    		name, data := "message", ""
+    		for _, line := range strings.Split(frame, "\n") {
+    			if v, ok := strings.CutPrefix(line, "event:"); ok {
+    				name = strings.TrimSpace(v)
+    			}
+    			if v, ok := strings.CutPrefix(line, "data:"); ok {
+    				data += strings.TrimLeft(v, " ")
+    			}
+    		}
+    		if name == "error" {
+    			log.Fatalf("stream failed: %s", data)
+    		}
+    		if name != "message" || data == "" {
+    			continue
+    		}
+    		var event streamEvent
+    		if err := json.Unmarshal([]byte(data), &event); err != nil {
+    			log.Fatal(err)
+    		}
+    		chunk, err := base64.StdEncoding.DecodeString(event.AudioBase64)
+    		if err != nil {
+    			log.Fatal(err)
+    		}
+    		audio.Write(chunk)
+    		if event.Alignment != nil {
+    			if _, seen := latest[event.ChunkSeq]; !seen {
+    				order = append(order, event.ChunkSeq)
+    			}
+    			latest[event.ChunkSeq] = event
+    		}
+    	}
+    	if err := os.WriteFile("speech.opus", audio.Bytes(), 0o644); err != nil {
+    		log.Fatal(err)
+    	}
+    	for _, seq := range order {
+    		event := latest[seq]
+    		for _, s := range event.Alignment.Segments {
+    			start := s.Start + event.ChunkAudioOffsetSec
+    			end := s.End + event.ChunkAudioOffsetSec
+    			fmt.Printf("%.2f-%.2f s  %s\n", start, end, s.Text)
+    		}
+    	}
+    }
     
-    
-    require 'uri'
-    require 'net/http'
-    
-    url = URI("https://api.fish.audio/v1/tts/stream/with-timestamp")
-    
-    http = Net::HTTP.new(url.host, url.port)
-    http.use_ssl = true
-    
-    request = Net::HTTP::Post.new(url)
-    request["Authorization"] = 'Bearer <token>'
-    request["Content-Type"] = 'application/json'
-    request.body = "{\n  \"text\": \"<string>\",\n  \"temperature\": 0.7,\n  \"top_p\": 0.7,\n  \"references\": [\n    {\n      \"audio\": \"<string>\",\n      \"text\": \"<string>\"\n    }\n  ],\n  \"reference_id\": \"<string>\",\n  \"prosody\": {\n    \"speed\": 1,\n    \"volume\": 0,\n    \"normalize_loudness\": true\n  },\n  \"chunk_length\": 300,\n  \"normalize\": true,\n  \"language\": \"en\",\n  \"format\": \"mp3\",\n  \"sample_rate\": 123,\n  \"mp3_bitrate\": 128,\n  \"opus_bitrate\": -1000,\n  \"latency\": \"balanced\",\n  \"max_new_tokens\": 1024,\n  \"repetition_penalty\": 1.2,\n  \"min_chunk_length\": 50,\n  \"condition_on_previous_chunks\": true,\n  \"early_stop_threshold\": 1,\n  \"features\": [],\n  \"pronunciation_dictionary\": [\n    {\n      \"id\": \"<string>\",\n      \"version\": \"<string>\"\n    }\n  ]\n}"
-    
-    response = http.request(request)
-    puts response.read_body
 
 200
 
-First text chunk event with alignment
+400 Unknown reference_id
 
-data: {"audio_base64": "SUQzBAAAAAAA...", "content": "I can’t believe it’s been this long. It feels like forever since we last really talked. I’ve missed hearing your voice, your stories, even the little things you used to say. How have you been? I’ve thought about calling you so many times, but I never knew where to start.", "alignment": {"segments": [{"text": "I", "start": 0.0, "end": 0.16}, {"text": "can't", "start": 0.16, "end": 0.48}, {"text": "believe", "start": 0.48, "end": 0.8}, {"text": "its", "start": 0.8, "end": 1.12}, {"text": "been", "start": 1.2, "end": 1.44}, {"text": "this", "start": 1.44, "end": 1.76}, {"text": "long", "start": 1.76, "end": 2.48}, {"text": "It", "start": 2.56, "end": 2.64}, {"text": "feels", "start": 2.72, "end": 3.04}, {"text": "like", "start": 3.12, "end": 3.28}, {"text": "forever", "start": 3.36, "end": 4.0}, {"text": "since", "start": 4.0, "end": 4.32}, {"text": "we", "start": 4.32, "end": 4.48}, {"text": "last", "start": 4.48, "end": 4.96}, {"text": "really", "start": 4.96, "end": 5.28}, {"text": "talked", "start": 5.28, "end": 5.84}, {"text": "Ive", "start": 6.0, "end": 6.24}, {"text": "missed", "start": 6.24, "end": 6.64}, {"text": "hearing", "start": 6.64, "end": 6.96}, {"text": "your", "start": 6.96, "end": 7.2}, {"text": "voice", "start": 7.2, "end": 7.76}, {"text": "your", "start": 7.76, "end": 7.92}, {"text": "stories", "start": 7.92, "end": 8.48}, {"text": "even", "start": 8.48, "end": 8.72}, {"text": "the", "start": 8.72, "end": 8.8}, {"text": "little", "start": 8.8, "end": 9.2}, {"text": "things", "start": 9.2, "end": 9.52}, {"text": "you", "start": 9.52, "end": 9.68}, {"text": "used", "start": 9.68, "end": 10.0}, {"text": "to", "start": 10.0, "end": 10.08}, {"text": "say", "start": 10.08, "end": 10.64}, {"text": "How", "start": 10.64, "end": 10.96}, {"text": "have", "start": 10.96, "end": 11.12}, {"text": "you", "start": 11.12, "end": 11.36}, {"text": "been", "start": 11.36, "end": 11.92}, {"text": "Ive", "start": 12.0, "end": 12.24}, {"text": "thought", "start": 12.24, "end": 12.48}, {"text": "about", "start": 12.48, "end": 12.8}, {"text": "calling", "start": 12.8, "end": 13.2}, {"text": "you", "start": 13.2, "end": 13.36}, {"text": "so", "start": 13.36, "end": 13.68}, {"text": "many", "start": 13.68, "end": 13.92}, {"text": "times", "start": 13.92, "end": 14.56}, {"text": "but", "start": 14.56, "end": 14.72}, {"text": "I", "start": 14.72, "end": 14.88}, {"text": "never", "start": 14.88, "end": 15.2}, {"text": "knew", "start": 15.2, "end": 15.36}, {"text": "where", "start": 15.36, "end": 15.6}, {"text": "to", "start": 15.6, "end": 15.6}, {"text": "start", "start": 15.68, "end": 16.24}], "audio_duration": 16.24}, "chunk_seq": 0, "chunk_audio_offset_sec": 0.0} 
+400 Missing text
+
+401
+    
+    
+    event: message
+    data: {"audio_base64":"T2dnUwAEgOcBAAAAAADT3CPj…","content":"Hello! Welcome to Fish Audio.","alignment":{"segments":[{"text":"Hello","start":0.0,"end":0.48},{"text":"Welcome","start":0.8,"end":1.28},{"text":"to","start":1.28,"end":1.36},{"text":"Fish","start":1.36,"end":1.76},{"text":"Audio","start":1.76,"end":2.4}],"audio_duration":2.6006349206349206},"chunk_seq":0,"chunk_audio_offset_sec":0.0}
+    
+    
+    
+    {
+      "message": "Reference not found",
+      "status": 400
+    }
+    
+    
+    
+    {
+      "message": "Failed to parse json request body: missing field `text` at line 1 column 51",
+      "status": 400
+    }
+    
+    
+    
+    {
+      "status": 401,
+      "message": "Invalid Token"
+    }
+    
 
 This endpoint returns `text/event-stream`. Each SSE `message` event contains one JSON payload with a base64-encoded audio chunk.
 
@@ -568,12 +570,12 @@ Each non-null `alignment` contains the current cumulative timing segments for a 
     
     curl --no-buffer --request POST \
       --url https://api.fish.audio/v1/tts/stream/with-timestamp \
-      --header 'Authorization: Bearer <token>' \
+      --header "Authorization: Bearer $FISH_API_KEY" \
       --header 'Content-Type: application/json' \
       --header 'model: s3-pro' \
       --data '{
         "text": "Hello! Welcome to Fish Audio.",
-        "reference_id": "model-id",
+        "reference_id": "933563129e564b19a115bedd57b7406a",
         "format": "opus",
         "latency": "balanced"
       }'
@@ -593,18 +595,20 @@ The stream payload uses standard SSE framing. Parse each `data:` line as JSON, a
     
     import base64
     import json
+    import os
+    
     import requests
     
     response = requests.post(
         "https://api.fish.audio/v1/tts/stream/with-timestamp",
         headers={
-            "Authorization": "Bearer <token>",
+            "Authorization": f"Bearer {os.environ['FISH_API_KEY']}",
             "Content-Type": "application/json",
             "model": "s3-pro",
         },
         json={
             "text": "Hello! Welcome to Fish Audio.",
-            "reference_id": "model-id",
+            "reference_id": "933563129e564b19a115bedd57b7406a",
             "format": "opus",
             "latency": "balanced",
         },
@@ -637,13 +641,13 @@ The stream payload uses standard SSE framing. Parse each `data:` line as JSON, a
       {
         method: "POST",
         headers: {
-          Authorization: "Bearer <token>",
+          Authorization: `Bearer ${process.env.FISH_API_KEY}`,
           "Content-Type": "application/json",
           model: "s3-pro",
         },
         body: JSON.stringify({
           text: "Hello! Welcome to Fish Audio.",
-          reference_id: "model-id",
+          reference_id: "933563129e564b19a115bedd57b7406a",
           format: "opus",
           latency: "balanced",
         }),
@@ -752,6 +756,243 @@ Use `mp3` only when broad playback compatibility is more important than the clea
 
 This endpoint accepts the same TTS request fields as the [Text to Speech API](https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech), including `reference_id`, `references`, `prosody`, `temperature`, `top_p`, `chunk_length`, `format`, and `latency`.
 
+cURL
+
+Python
+
+TypeScript
+
+Go
+    
+    
+    # Sarah is a public voice from the Voice Library.
+    # Prints the events as they arrive.
+    curl --fail --no-buffer --request POST \
+      https://api.fish.audio/v1/tts/stream/with-timestamp \
+      --header "Authorization: Bearer $FISH_API_KEY" \
+      --header "Content-Type: application/json" \
+      --header "model: s3-pro" \
+      --data '{
+        "text": "Hello! Welcome to Fish Audio.",
+        "reference_id": "933563129e564b19a115bedd57b7406a",
+        "format": "opus"
+      }'
+    
+    
+    
+    from pathlib import Path
+    
+    from fishaudio import FishAudio
+    
+    client = FishAudio()  # reads FISH_API_KEY
+    
+    # Sarah is a public voice from the Voice Library.
+    result = client.tts.stream_with_timestamps(
+        text="Hello! Welcome to Fish Audio.",
+        reference_id="933563129e564b19a115bedd57b7406a",
+        model="s3-pro",
+        format="opus",
+    ).collect()
+    Path("speech.opus").write_bytes(result.audio)
+    # Times are on the complete audio's timeline.
+    for segment in result.segments:
+        print(f"{segment.start:.2f}-{segment.end:.2f} s  {segment.text}")
+    
+    
+    
+    import { FishAudioClient } from "fish-audio";
+    import { writeFile } from "node:fs/promises";
+    
+    // Reads FISH_API_KEY from the environment.
+    const client = new FishAudioClient();
+    
+    type Alignment = {
+      segments: { text: string; start: number; end: number }[];
+    };
+    type StreamEvent = {
+      audio_base64: string;
+      alignment: Alignment | null;
+      chunk_seq: number;
+      chunk_audio_offset_sec: number;
+    };
+    
+    // The SDK has no method for this endpoint yet; client.request() sends it
+    // and returns the whole event stream once it has ended.
+    // Sarah is a public voice from the Voice Library.
+    const { body } = await client
+      .request(
+        "POST",
+        "/v1/tts/stream/with-timestamp",
+        {
+          body: {
+            text: "Hello! Welcome to Fish Audio.",
+            reference_id: "933563129e564b19a115bedd57b7406a",
+            format: "opus",
+          },
+        },
+        { headers: { model: "s3-pro" } }
+      )
+      .withRawResponse();
+    
+    const audio: Buffer[] = [];
+    // The latest alignment of each text chunk replaces the one before.
+    const latest = new Map<number, StreamEvent>();
+    const text = new TextDecoder().decode(body).replace(/\r\n/g, "\n");
+    for (const frame of text.split("\n\n")) {
+      let name = "message";
+      let data = "";
+      for (const line of frame.split("\n")) {
+        if (line.startsWith("event:")) name = line.slice(6).trim();
+        if (line.startsWith("data:")) data += line.slice(5).trimStart();
+      }
+      if (name === "error") throw new Error(`Stream failed: ${data}`);
+      if (name !== "message" || data === "") continue;
+      const event: StreamEvent = JSON.parse(data);
+      audio.push(Buffer.from(event.audio_base64, "base64"));
+      if (event.alignment !== null) latest.set(event.chunk_seq, event);
+    }
+    await writeFile("speech.opus", Buffer.concat(audio));
+    for (const event of latest.values()) {
+      const offset = event.chunk_audio_offset_sec;
+      for (const s of event.alignment!.segments) {
+        const start = (s.start + offset).toFixed(2);
+        const end = (s.end + offset).toFixed(2);
+        console.log(`${start}-${end} s  ${s.text}`);
+      }
+    }
+    
+    
+    
+    package main
+    
+    import (
+    	"bytes"
+    	"context"
+    	"encoding/base64"
+    	"encoding/json"
+    	"fmt"
+    	"log"
+    	"os"
+    	"strings"
+    
+    	"github.com/fishaudio/fish-audio-go"
+    )
+    
+    type streamEvent struct {
+    	AudioBase64 string `json:"audio_base64"`
+    	Alignment   *struct {
+    		Segments []struct {
+    			Text  string  `json:"text"`
+    			Start float64 `json:"start"`
+    			End   float64 `json:"end"`
+    		} `json:"segments"`
+    	} `json:"alignment"`
+    	ChunkSeq            int     `json:"chunk_seq"`
+    	ChunkAudioOffsetSec float64 `json:"chunk_audio_offset_sec"`
+    }
+    
+    func main() {
+    	client := fishaudio.NewClient() // reads FISH_API_KEY
+    	ctx := context.Background()
+    	// The SDK has no method for this endpoint yet; client.Request sends it
+    	// and returns the whole event stream once it has ended.
+    	// Sarah is a public voice from the Voice Library.
+    	resp, err := client.Request(ctx, "POST", "/v1/tts/stream/with-timestamp", &fishaudio.RequestParams{
+    		Body: map[string]any{
+    			"text":         "Hello! Welcome to Fish Audio.",
+    			"reference_id": "933563129e564b19a115bedd57b7406a",
+    			"format":       "opus",
+    		},
+    	}, fishaudio.RequestOptions{AdditionalHeaders: map[string]string{"model": "s3-pro"}})
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    
+    	var audio bytes.Buffer
+    	// The latest alignment of each text chunk replaces the one before.
+    	latest := map[int]streamEvent{}
+    	order := []int{}
+    	text := strings.ReplaceAll(string(resp.Body), "\r\n", "\n")
+    	for _, frame := range strings.Split(text, "\n\n") {
+    		name, data := "message", ""
+    		for _, line := range strings.Split(frame, "\n") {
+    			if v, ok := strings.CutPrefix(line, "event:"); ok {
+    				name = strings.TrimSpace(v)
+    			}
+    			if v, ok := strings.CutPrefix(line, "data:"); ok {
+    				data += strings.TrimLeft(v, " ")
+    			}
+    		}
+    		if name == "error" {
+    			log.Fatalf("stream failed: %s", data)
+    		}
+    		if name != "message" || data == "" {
+    			continue
+    		}
+    		var event streamEvent
+    		if err := json.Unmarshal([]byte(data), &event); err != nil {
+    			log.Fatal(err)
+    		}
+    		chunk, err := base64.StdEncoding.DecodeString(event.AudioBase64)
+    		if err != nil {
+    			log.Fatal(err)
+    		}
+    		audio.Write(chunk)
+    		if event.Alignment != nil {
+    			if _, seen := latest[event.ChunkSeq]; !seen {
+    				order = append(order, event.ChunkSeq)
+    			}
+    			latest[event.ChunkSeq] = event
+    		}
+    	}
+    	if err := os.WriteFile("speech.opus", audio.Bytes(), 0o644); err != nil {
+    		log.Fatal(err)
+    	}
+    	for _, seq := range order {
+    		event := latest[seq]
+    		for _, s := range event.Alignment.Segments {
+    			start := s.Start + event.ChunkAudioOffsetSec
+    			end := s.End + event.ChunkAudioOffsetSec
+    			fmt.Printf("%.2f-%.2f s  %s\n", start, end, s.Text)
+    		}
+    	}
+    }
+    
+
+200
+
+400 Unknown reference_id
+
+400 Missing text
+
+401
+    
+    
+    event: message
+    data: {"audio_base64":"T2dnUwAEgOcBAAAAAADT3CPj…","content":"Hello! Welcome to Fish Audio.","alignment":{"segments":[{"text":"Hello","start":0.0,"end":0.48},{"text":"Welcome","start":0.8,"end":1.28},{"text":"to","start":1.28,"end":1.36},{"text":"Fish","start":1.36,"end":1.76},{"text":"Audio","start":1.76,"end":2.4}],"audio_duration":2.6006349206349206},"chunk_seq":0,"chunk_audio_offset_sec":0.0}
+    
+    
+    
+    {
+      "message": "Reference not found",
+      "status": 400
+    }
+    
+    
+    
+    {
+      "message": "Failed to parse json request body: missing field `text` at line 1 column 51",
+      "status": 400
+    }
+    
+    
+    
+    {
+      "status": 401,
+      "message": "Invalid Token"
+    }
+    
+
 #### Authorizations
 
 Authorization
@@ -770,9 +1011,9 @@ model
 
 enum<string>
 
-default:s2.1-pro
+default:s3-pro
 
-Specify which TTS model to use. If omitted or set to an unrecognized value, the request falls back to `s2.1-pro`.
+Specify which TTS model to use. Use `s3-pro-free` for the free developer tier. If omitted or set to an unrecognized value, the request falls back to `s3-pro`.
 
 Available options: 
 
@@ -786,7 +1027,9 @@ Available options:
 
 `drama-3`, 
 
-`s3-pro`
+`s3-pro`, 
+
+`s3-pro-free`
 
 #### Body
 

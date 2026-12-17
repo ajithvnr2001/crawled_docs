@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/compat/capabilities/
 title: Compatibility - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T20:56:43.737713+00:00
+fetched_at: 2026-12-17T14:31:10.988251+00:00
 ---
 
 # Compatibility - Fish Audio
@@ -77,7 +77,7 @@ Requesting a sample rate resamples the audio; a rate the codec doesn’t take is
 
 ### Bitrate snapping
 
-MP3 is encoded at 64, 128, or 192 kbps. An out-of-tier request snaps **up** to the nearest tier (`mp3_32000_32` → 64 kbps at 32 kHz); anything above 192 kbps is a 400. To pick the tier exactly, set it as a Fish-native parameter; a non-tier value there is refused too. Opus bitrate is automatic: requested values are accepted and ignored.
+MP3 is encoded at 64, 128, or 192 kbps. An out-of-tier request snaps **up** to the nearest tier (`mp3_32000_32` → 64 kbps at 32 kHz); anything above 192 kbps is a 400. To pick the tier exactly, set it as a Fish-native parameter; a non-tier value there is refused too. Opus bitrate is automatic by default. To set it, send `X-Fish-Opus-Bitrate` (`24000`, `32000`, `48000` or `64000` bps).
 
 ## What is explicitly refused
 
@@ -203,7 +203,7 @@ curl
 
 Values parse as JSON when possible, and headers win over mapped values. On the native `/v1/tts/live` WebSocket, put native fields in each `start.request` payload rather than in handshake headers: that endpoint reads no `X-Fish-*` header, and a handshake that carries one is refused with a 400. `X-Fish-Model` (or `model` in `provider.options.fish-audio`) selects the speech model, and wins over the request’s own model field. Its value must be an exact Fish speech model name, such as `s3-pro` or `fish-audio/s3-pro`. Any other value, such as a typo, a different case, or a transcription model, is a 400; on the ElevenLabs `stream-input` WebSocket it comes as an error frame when the text is synthesized, not at the handshake. As with `provider.options`, only headers that name a native TTS parameter are sent to Fish Audio. Any other `X-Fish-*` header (`X-Fish-Trace-Id`, …) is not sent: the synthesis runs as usual, and the header is listed in the `Fish-Ignored-Headers` response header (names only, never values). On a WebSocket, the list is on the handshake response; an OpenAI Realtime session can list fewer headers there, as described under On transcription requests. Header names starting with `X-Fish-Edge-` are reserved for Fish Audio’s infrastructure. If you send one, it is dropped without an error and is not listed in `Fish-Ignored-Headers`.
 
-Synthesis on the Compatible APIs defaults to `latency: "low"` (streaming-optimized). For maximum quality on non-interactive workloads, set `X-Fish-Latency: normal` on the synthesis request; your explicit value always wins. `s3-pro-free` gets no `low` default, because low-latency mode is not available on it.
+Synthesis on the Compatible APIs defaults to `latency: "low"` (streaming-optimized). For maximum quality on non-interactive workloads, set `X-Fish-Latency: normal` on the synthesis request; your explicit value always wins. `s3-pro-free` gets no `low` default; sending `latency: "low"` is accepted without error and runs at `balanced` latency.
 
 ### On transcription requests
 

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/ephemeral-tokens/
 title: One-Time Ephemeral Tokens - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:55:12.369763+00:00
+fetched_at: 2026-12-17T14:31:00.259364+00:00
 ---
 
 # One-Time Ephemeral Tokens - Fish Audio
@@ -206,7 +206,7 @@ Node.js (HTTP)
     // Return `token` ("ek-fish-...") to your authenticated client
     
 
-`max_session_duration_seconds` also decides how long a WebSocket session on the token can last. For [realtime speech to text](https://docs.fish.audio/features/speech-to-text/realtime), whose sessions last up to 3 hours, the default of 3,600 seconds ends the session after 1 hour: mint with a value above `10800`, for example `14400`, for the full 3 hours.
+`max_session_duration_seconds` also decides how long a WebSocket session on the token can last. For [Streaming Speech to Text](https://docs.fish.audio/features/speech-to-text/realtime), whose sessions last up to 3 hours, the default of 3,600 seconds ends the session after 1 hour: mint with a value above `10800`, for example `14400`, for the full 3 hours.
 
 ## Step 2: Connect directly from the client
 
@@ -323,6 +323,8 @@ HTTP Status| `x-fish-error-code` header| Meaning
 `403`| `insufficient_scope`| Token (or parent key) does not have the required scope (`x-fish-required-scope`).  
 `503`| `ephemeral_auth_unavailable`| Ephemeral authentication service is temporarily unavailable; retry with backoff.  
   
+The codes for requests made with an API key are in [Errors](https://docs.fish.audio/api-reference/errors#machine-codes).
+
 Expired or already-used tokens are automatically removed after `expires_at`, after which lookups return `invalid_ephemeral_token`. Handle all three `401` ephemeral codes (`invalid_ephemeral_token`, `ephemeral_token_already_used`, `ephemeral_token_expired`) the same way: request a fresh `ek-fish-` token from your backend.
 
 ## Related

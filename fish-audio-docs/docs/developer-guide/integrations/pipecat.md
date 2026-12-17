@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/integrations/pipecat/
 title: Pipecat - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:16.607690+00:00
+fetched_at: 2026-12-17T14:31:03.606634+00:00
 ---
 
 # Pipecat - Fish Audio

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/telephony/transfers/
 title: Voice Agent Call Transfers - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T18:11:18.861540+00:00
+fetched_at: 2026-12-17T14:31:11.391348+00:00
 ---
 
 # Voice Agent Call Transfers - Fish Audio
@@ -157,7 +157,8 @@ Field| Description
 `warm_connected_announcement_mode`| Warm only: a line both hear once connected, after the tone if it is on. `off` (default), `generated` (the agent words it), or `fixed` (says `warm_connected_announcement_message`).  
 `warm_connected_announcement_instructions`| Optional, for `generated`: what the sentence should say, at most 500 characters (UTF-16 code units, so most emoji count as two). [Dynamic variables](https://docs.fish.audio/agents/build/dynamic-variables) are filled in per call.  
 `warm_connected_announcement_message`| The line `fixed` says, with the same limit and variables. A message that is empty once filled in says nothing.  
-`warm_briefing_instructions`| Warm only: what the agent says to your team member before asking them to take the call, replacing the default introduction. Notes from the conversation are always added after it, and [dynamic variables](https://docs.fish.audio/agents/build/dynamic-variables) are filled in per call. At most 1000 characters. See Customizing the briefing.  
+`warm_briefing_type`| Warm `confirm` and `briefing` only: `prompt` (default) treats `warm_briefing_instructions` as instructions the agent turns into its own briefing, `fixed` has the agent say it word for word. See Customizing the briefing.  
+`warm_briefing_instructions`| Warm only: what the agent says to your team member, replacing the default introduction. [Dynamic variables](https://docs.fish.audio/agents/build/dynamic-variables) are filled in per call. At most 1000 characters. See Customizing the briefing.  
 `warm_ring_timeout_seconds`| Warm only: how long the human’s phone rings before the transfer counts as unanswered, in whole seconds from 5 to 120. Default 30. See Timeouts.  
 `warm_confirm_timeout_seconds`| Warm `confirm` and `briefing` only: how long the agent waits after the human answers before giving up, in whole seconds from 10 to 300. Default 60. See Timeouts.  
 `warm_human_detection`| Warm `confirm` and `briefing` only: `true` makes the agent wait for the other side to speak and stop the transfer when voicemail or a phone menu answers. Default `false`. See Waiting for a person to answer.  
@@ -478,7 +479,7 @@ A separate, private consult call rings the destination for up to the ring timeou
 
 The agent briefs the human
 
-The agent greets the human, reads out the caller’s number digit by digit with a pause between groups when the caller ID is known, and relays short third-person notes on who is calling and what they need, generated from the conversation so far. The caller hears none of this. `warm_briefing_instructions` scripts the introduction; see Customizing the briefing. With Wait for a person to answer on, the agent first waits for the other side to speak.
+The agent greets the human, reads out the caller’s number digit by digit with a pause between groups when the caller ID is known, and relays short third-person notes on who is calling and what they need, generated from the conversation so far. The caller hears none of this. `warm_briefing_instructions` scripts the introduction, or with a **Fixed message** is the whole briefing, said word for word; see Customizing the briefing. With Wait for a person to answer on, the agent first waits for the other side to speak.
 
 4
 
@@ -490,7 +491,14 @@ If the human cannot be reached, declines, or the consult call hits voicemail, th
 
 ### Customizing the briefing
 
-By default the agent introduces itself, reads out the caller’s number, relays the notes, and asks whether the person can take the call. A warm destination’s briefing instructions replace that introduction. The notes generated from the conversation and the handoff itself stay as they are: the agent still waits for a yes (or connects right away with `direct`), so the text only has to say what you want relayed and how. The text is rendered with [dynamic variables](https://docs.fish.audio/agents/build/dynamic-variables) when the session starts, so it can carry facts the conversation may not mention. A custom text is spoken as written, so if it should include the caller’s number, put it in yourself with `{{system.caller_number_spoken}}`, which arrives pre-grouped for speech (`+1; 4 1 5; 5 5 5; 0 1 2 3`) so the voice reads it digit by digit in any language; see [Reading a number out loud](https://docs.fish.audio/agents/build/dynamic-variables#reading-a-number-out-loud). Two things to keep in mind. The variables are filled in once, when the session is created, so an order number the caller mentions later reaches the colleague only through the notes. And a withheld caller ID (the carrier sent `anonymous`, no digits, or one of Twilio’s placeholder numbers) renders as an empty string, so write the text to read well without it; `{{system.caller_id_withheld}}` is `"true"` then.
+By default the agent introduces itself, reads out the caller’s number, relays the notes, and asks whether the person can take the call. A warm destination’s **Briefing** text changes that in one of two ways.
+
+Option| What your team member hears  
+---|---  
+**Generated** (`prompt`, default)| A briefing in the agent’s own words. Your text is instructions that replace the default introduction, and the notes generated from the conversation are still added.  
+**Fixed message** (`fixed`)| Your text, word for word. Nothing is added, not even the notes.  
+  
+With **Generated** , the handoff stays as it is, so your text only has to say what you want relayed and how. With a **Fixed message** and `confirm`, the agent waits for your team member’s answer once the text has been said, so end it with a question such as “Can you take the call?” With `briefing`, the caller is connected right after the text. Your team member can’t interrupt a fixed message, and one that is empty once the variables are filled in falls back to Generated. The text is rendered with [dynamic variables](https://docs.fish.audio/agents/build/dynamic-variables) when the session starts, so it can carry facts the conversation may not mention. A custom text is spoken as written, so if it should include the caller’s number, put it in yourself with `{{system.caller_number_spoken}}`, which arrives pre-grouped for speech (`+1; 4 1 5; 5 5 5; 0 1 2 3`) so the voice reads it digit by digit in any language; see [Reading a number out loud](https://docs.fish.audio/agents/build/dynamic-variables#reading-a-number-out-loud). Two things to keep in mind. The variables are filled in once, when the session is created, so an order number the caller mentions later reaches the colleague only through the notes. And a withheld caller ID (the carrier sent `anonymous`, no digits, or one of Twilio’s placeholder numbers) renders as an empty string, so write the text to read well without it; `{{system.caller_id_withheld}}` is `"true"` then.
 
   * Console
 
@@ -499,9 +507,9 @@ By default the agent introduces itself, reads out the caller’s number, relays 
 
 
 
-On the destination card, choosing **Warm** shows a **Briefing instructions** field beneath the handoff choice. Leave it empty to keep the default introduction.
+On the destination card, choosing **Warm** shows a **Briefing** field beneath the handoff choice, with **Generated** and **Fixed message** to choose from. With Generated, leave the field empty to keep the default introduction.
 
-Set `warm_briefing_instructions` on the destination; it is ignored on cold destinations.
+Set `warm_briefing_instructions` on the destination; it is ignored on cold destinations. For a Fixed message, also set `warm_briefing_type` to `fixed`.
 
 Custom briefing
     

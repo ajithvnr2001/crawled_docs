@@ -2,200 +2,136 @@
 url: https://docs.fish.audio/api-reference/endpoint/pronunciation-dictionary/create-dictionary/
 title: Create Dictionary - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-06T15:15:40.082643+00:00
+fetched_at: 2026-12-17T14:31:02.195880+00:00
 ---
 
 # Create Dictionary - Fish Audio
 
 > Source: https://docs.fish.audio/api-reference/endpoint/pronunciation-dictionary/create-dictionary/
 
-Create a pronunciation dictionary
-
 cURL
+
+Python
+
+TypeScript
+
+Go
     
     
-    curl --request POST \
-      --url https://api.fish.audio/v1/pronunciation-dictionaries \
-      --header 'Authorization: Bearer <token>' \
-      --header 'Content-Type: application/json' \
-      --data '
-    {
-      "name": "Product names",
-      "description": "Brand and product pronunciations for support scripts."
-    }
-    '
-    
-    
-    import requests
-    
-    url = "https://api.fish.audio/v1/pronunciation-dictionaries"
-    
-    payload = {
+    curl --fail --request POST \
+      https://api.fish.audio/v1/pronunciation-dictionaries \
+      --header "Authorization: Bearer $FISH_API_KEY" \
+      --header "Content-Type: application/json" \
+      --data '{
         "name": "Product names",
-        "description": "Brand and product pronunciations for support scripts."
-    }
-    headers = {
-        "Authorization": "Bearer <token>",
-        "Content-Type": "application/json"
-    }
-    
-    response = requests.post(url, json=payload, headers=headers)
-    
-    print(response.text)
+        "description": "How to say our product names"
+      }'
     
     
-    const options = {
-      method: 'POST',
-      headers: {Authorization: 'Bearer <token>', 'Content-Type': 'application/json'},
-      body: JSON.stringify({
-        name: 'Product names',
-        description: 'Brand and product pronunciations for support scripts.'
-      })
-    };
     
-    fetch('https://api.fish.audio/v1/pronunciation-dictionaries', options)
-      .then(res => res.json())
-      .then(res => console.log(res))
-      .catch(err => console.error(err));
+    from fishaudio import FishAudio
+    
+    client = FishAudio()  # reads FISH_API_KEY
+    
+    # The SDK has no method for pronunciation dictionaries yet;
+    # client.request() sends the request with your key.
+    response = client.request(
+        "POST",
+        "/v1/pronunciation-dictionaries",
+        body={"name": "Product names", "description": "How to say our product names"},
+    )
+    dictionary = response.json()
+    print(dictionary["id"])
     
     
-    <?php
     
-    $curl = curl_init();
+    import { FishAudioClient } from "fish-audio";
     
-    curl_setopt_array($curl, [
-      CURLOPT_URL => "https://api.fish.audio/v1/pronunciation-dictionaries",
-      CURLOPT_RETURNTRANSFER => true,
-      CURLOPT_ENCODING => "",
-      CURLOPT_MAXREDIRS => 10,
-      CURLOPT_TIMEOUT => 30,
-      CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-      CURLOPT_CUSTOMREQUEST => "POST",
-      CURLOPT_POSTFIELDS => json_encode([
-        'name' => 'Product names',
-        'description' => 'Brand and product pronunciations for support scripts.'
-      ]),
-      CURLOPT_HTTPHEADER => [
-        "Authorization: Bearer <token>",
-        "Content-Type: application/json"
-      ],
-    ]);
+    // Reads FISH_API_KEY from the environment.
+    const client = new FishAudioClient();
     
-    $response = curl_exec($curl);
-    $err = curl_error($curl);
+    // The SDK has no method for pronunciation dictionaries yet;
+    // client.request() sends the request with your key.
+    const data = await client.request<{ id: string; name: string }>(
+      "POST",
+      "/v1/pronunciation-dictionaries",
+      {
+        body: {
+          name: "Product names",
+          description: "How to say our product names",
+        },
+      }
+    );
+    console.log(data.id);
     
-    curl_close($curl);
-    
-    if ($err) {
-      echo "cURL Error #:" . $err;
-    } else {
-      echo $response;
-    }
     
     
     package main
     
     import (
+    	"context"
     	"fmt"
-    	"strings"
-    	"net/http"
-    	"io"
+    	"log"
+    
+    	"github.com/fishaudio/fish-audio-go"
     )
     
     func main() {
-    
-    	url := "https://api.fish.audio/v1/pronunciation-dictionaries"
-    
-    	payload := strings.NewReader("{\n  \"name\": \"Product names\",\n  \"description\": \"Brand and product pronunciations for support scripts.\"\n}")
-    
-    	req, _ := http.NewRequest("POST", url, payload)
-    
-    	req.Header.Add("Authorization", "Bearer <token>")
-    	req.Header.Add("Content-Type", "application/json")
-    
-    	res, _ := http.DefaultClient.Do(req)
-    
-    	defer res.Body.Close()
-    	body, _ := io.ReadAll(res.Body)
-    
-    	fmt.Println(string(body))
-    
+    	client := fishaudio.NewClient() // reads FISH_API_KEY
+    	ctx := context.Background()
+    	// The SDK has no method for pronunciation dictionaries yet;
+    	// client.Request sends the request with your key.
+    	resp, err := client.Request(ctx, "POST", "/v1/pronunciation-dictionaries", &fishaudio.RequestParams{
+    		Body: map[string]any{
+    			"name":        "Product names",
+    			"description": "How to say our product names",
+    		},
+    	})
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	var data struct {
+    		ID string `json:"id"`
+    	}
+    	if err := resp.JSON(&data); err != nil {
+    		log.Fatal(err)
+    	}
+    	fmt.Println(data.ID)
     }
     
-    
-    HttpResponse<String> response = Unirest.post("https://api.fish.audio/v1/pronunciation-dictionaries")
-      .header("Authorization", "Bearer <token>")
-      .header("Content-Type", "application/json")
-      .body("{\n  \"name\": \"Product names\",\n  \"description\": \"Brand and product pronunciations for support scripts.\"\n}")
-      .asString();
-    
-    
-    require 'uri'
-    require 'net/http'
-    
-    url = URI("https://api.fish.audio/v1/pronunciation-dictionaries")
-    
-    http = Net::HTTP.new(url.host, url.port)
-    http.use_ssl = true
-    
-    request = Net::HTTP::Post.new(url)
-    request["Authorization"] = 'Bearer <token>'
-    request["Content-Type"] = 'application/json'
-    request.body = "{\n  \"name\": \"Product names\",\n  \"description\": \"Brand and product pronunciations for support scripts.\"\n}"
-    
-    response = http.request(request)
-    puts response.read_body
 
 201
 
-401
-
-403
-
 422
-
-503
     
     
     {
-      "id": "9b2f5c0d4e6a4f4c8a1d3e5f7a9b0c2d",
+      "id": "6b1f3e8a2c4d4f7e9a0b5c2d8e1f4a37",
       "name": "Product names",
-      "description": "Brand and product pronunciations for support scripts.",
-      "created_at": "2026-11-05T03:21:09Z",
-      "updated_at": "2026-11-05T04:02:44Z",
-      "latest_version_id": "1c3e5a7b9d0f4a2c8e6b4d1f3a5c7e9b",
-      "item_count": 12,
-      "preview_voice_id": "b1a2c3d4e5f60718293a4b5c6d7e8f90",
-      "preview_model": "s2-pro"
+      "description": "How to say our product names",
+      "latest_version_id": null,
+      "item_count": 0,
+      "preview_voice_id": null,
+      "preview_model": null,
+      "created_at": "2026-12-17T10:22:02.856946Z",
+      "updated_at": "2026-12-17T10:22:02.856946Z"
     }
+    
     
     
     {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
+      "status": 422,
+      "message": "name: This field is required",
+      "errors": [
+        {
+          "field": "name",
+          "in": "body",
+          "code": "required",
+          "message": "This field is required"
+        }
+      ]
     }
     
-    
-    {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
-    }
-    
-    
-    {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
-    }
-    
-    
-    {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
-    }
 
 Pronunciation Dictionaries
 
@@ -219,199 +155,257 @@ pronunciation-dictionaries
 
 Try it
 
-Create a pronunciation dictionary
-
 cURL
+
+Python
+
+TypeScript
+
+Go
     
     
-    curl --request POST \
-      --url https://api.fish.audio/v1/pronunciation-dictionaries \
-      --header 'Authorization: Bearer <token>' \
-      --header 'Content-Type: application/json' \
-      --data '
-    {
-      "name": "Product names",
-      "description": "Brand and product pronunciations for support scripts."
-    }
-    '
-    
-    
-    import requests
-    
-    url = "https://api.fish.audio/v1/pronunciation-dictionaries"
-    
-    payload = {
+    curl --fail --request POST \
+      https://api.fish.audio/v1/pronunciation-dictionaries \
+      --header "Authorization: Bearer $FISH_API_KEY" \
+      --header "Content-Type: application/json" \
+      --data '{
         "name": "Product names",
-        "description": "Brand and product pronunciations for support scripts."
-    }
-    headers = {
-        "Authorization": "Bearer <token>",
-        "Content-Type": "application/json"
-    }
-    
-    response = requests.post(url, json=payload, headers=headers)
-    
-    print(response.text)
+        "description": "How to say our product names"
+      }'
     
     
-    const options = {
-      method: 'POST',
-      headers: {Authorization: 'Bearer <token>', 'Content-Type': 'application/json'},
-      body: JSON.stringify({
-        name: 'Product names',
-        description: 'Brand and product pronunciations for support scripts.'
-      })
-    };
     
-    fetch('https://api.fish.audio/v1/pronunciation-dictionaries', options)
-      .then(res => res.json())
-      .then(res => console.log(res))
-      .catch(err => console.error(err));
+    from fishaudio import FishAudio
+    
+    client = FishAudio()  # reads FISH_API_KEY
+    
+    # The SDK has no method for pronunciation dictionaries yet;
+    # client.request() sends the request with your key.
+    response = client.request(
+        "POST",
+        "/v1/pronunciation-dictionaries",
+        body={"name": "Product names", "description": "How to say our product names"},
+    )
+    dictionary = response.json()
+    print(dictionary["id"])
     
     
-    <?php
     
-    $curl = curl_init();
+    import { FishAudioClient } from "fish-audio";
     
-    curl_setopt_array($curl, [
-      CURLOPT_URL => "https://api.fish.audio/v1/pronunciation-dictionaries",
-      CURLOPT_RETURNTRANSFER => true,
-      CURLOPT_ENCODING => "",
-      CURLOPT_MAXREDIRS => 10,
-      CURLOPT_TIMEOUT => 30,
-      CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-      CURLOPT_CUSTOMREQUEST => "POST",
-      CURLOPT_POSTFIELDS => json_encode([
-        'name' => 'Product names',
-        'description' => 'Brand and product pronunciations for support scripts.'
-      ]),
-      CURLOPT_HTTPHEADER => [
-        "Authorization: Bearer <token>",
-        "Content-Type: application/json"
-      ],
-    ]);
+    // Reads FISH_API_KEY from the environment.
+    const client = new FishAudioClient();
     
-    $response = curl_exec($curl);
-    $err = curl_error($curl);
+    // The SDK has no method for pronunciation dictionaries yet;
+    // client.request() sends the request with your key.
+    const data = await client.request<{ id: string; name: string }>(
+      "POST",
+      "/v1/pronunciation-dictionaries",
+      {
+        body: {
+          name: "Product names",
+          description: "How to say our product names",
+        },
+      }
+    );
+    console.log(data.id);
     
-    curl_close($curl);
-    
-    if ($err) {
-      echo "cURL Error #:" . $err;
-    } else {
-      echo $response;
-    }
     
     
     package main
     
     import (
+    	"context"
     	"fmt"
-    	"strings"
-    	"net/http"
-    	"io"
+    	"log"
+    
+    	"github.com/fishaudio/fish-audio-go"
     )
     
     func main() {
-    
-    	url := "https://api.fish.audio/v1/pronunciation-dictionaries"
-    
-    	payload := strings.NewReader("{\n  \"name\": \"Product names\",\n  \"description\": \"Brand and product pronunciations for support scripts.\"\n}")
-    
-    	req, _ := http.NewRequest("POST", url, payload)
-    
-    	req.Header.Add("Authorization", "Bearer <token>")
-    	req.Header.Add("Content-Type", "application/json")
-    
-    	res, _ := http.DefaultClient.Do(req)
-    
-    	defer res.Body.Close()
-    	body, _ := io.ReadAll(res.Body)
-    
-    	fmt.Println(string(body))
-    
+    	client := fishaudio.NewClient() // reads FISH_API_KEY
+    	ctx := context.Background()
+    	// The SDK has no method for pronunciation dictionaries yet;
+    	// client.Request sends the request with your key.
+    	resp, err := client.Request(ctx, "POST", "/v1/pronunciation-dictionaries", &fishaudio.RequestParams{
+    		Body: map[string]any{
+    			"name":        "Product names",
+    			"description": "How to say our product names",
+    		},
+    	})
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	var data struct {
+    		ID string `json:"id"`
+    	}
+    	if err := resp.JSON(&data); err != nil {
+    		log.Fatal(err)
+    	}
+    	fmt.Println(data.ID)
     }
     
-    
-    HttpResponse<String> response = Unirest.post("https://api.fish.audio/v1/pronunciation-dictionaries")
-      .header("Authorization", "Bearer <token>")
-      .header("Content-Type", "application/json")
-      .body("{\n  \"name\": \"Product names\",\n  \"description\": \"Brand and product pronunciations for support scripts.\"\n}")
-      .asString();
-    
-    
-    require 'uri'
-    require 'net/http'
-    
-    url = URI("https://api.fish.audio/v1/pronunciation-dictionaries")
-    
-    http = Net::HTTP.new(url.host, url.port)
-    http.use_ssl = true
-    
-    request = Net::HTTP::Post.new(url)
-    request["Authorization"] = 'Bearer <token>'
-    request["Content-Type"] = 'application/json'
-    request.body = "{\n  \"name\": \"Product names\",\n  \"description\": \"Brand and product pronunciations for support scripts.\"\n}"
-    
-    response = http.request(request)
-    puts response.read_body
 
 201
 
-401
-
-403
-
 422
-
-503
     
     
     {
-      "id": "9b2f5c0d4e6a4f4c8a1d3e5f7a9b0c2d",
+      "id": "6b1f3e8a2c4d4f7e9a0b5c2d8e1f4a37",
       "name": "Product names",
-      "description": "Brand and product pronunciations for support scripts.",
-      "created_at": "2026-11-05T03:21:09Z",
-      "updated_at": "2026-11-05T04:02:44Z",
-      "latest_version_id": "1c3e5a7b9d0f4a2c8e6b4d1f3a5c7e9b",
-      "item_count": 12,
-      "preview_voice_id": "b1a2c3d4e5f60718293a4b5c6d7e8f90",
-      "preview_model": "s2-pro"
+      "description": "How to say our product names",
+      "latest_version_id": null,
+      "item_count": 0,
+      "preview_voice_id": null,
+      "preview_model": null,
+      "created_at": "2026-12-17T10:22:02.856946Z",
+      "updated_at": "2026-12-17T10:22:02.856946Z"
     }
+    
     
     
     {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
+      "status": 422,
+      "message": "name: This field is required",
+      "errors": [
+        {
+          "field": "name",
+          "in": "body",
+          "code": "required",
+          "message": "This field is required"
+        }
+      ]
     }
     
-    
-    {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
-    }
-    
-    
-    {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
-    }
-    
-    
-    {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
-    }
 
 A new dictionary has no rules and no version. [Publish a version](https://docs.fish.audio/api-reference/endpoint/pronunciation-dictionary/create-version) to add rules, then reference the dictionary ID and version ID in your [TTS requests](https://docs.fish.audio/developer-guide/core-features/fine-grained-control/pronunciation-dictionaries#use-a-published-dictionary).
 
-#### Authorizations
+cURL
 
-​
+Python
+
+TypeScript
+
+Go
+    
+    
+    curl --fail --request POST \
+      https://api.fish.audio/v1/pronunciation-dictionaries \
+      --header "Authorization: Bearer $FISH_API_KEY" \
+      --header "Content-Type: application/json" \
+      --data '{
+        "name": "Product names",
+        "description": "How to say our product names"
+      }'
+    
+    
+    
+    from fishaudio import FishAudio
+    
+    client = FishAudio()  # reads FISH_API_KEY
+    
+    # The SDK has no method for pronunciation dictionaries yet;
+    # client.request() sends the request with your key.
+    response = client.request(
+        "POST",
+        "/v1/pronunciation-dictionaries",
+        body={"name": "Product names", "description": "How to say our product names"},
+    )
+    dictionary = response.json()
+    print(dictionary["id"])
+    
+    
+    
+    import { FishAudioClient } from "fish-audio";
+    
+    // Reads FISH_API_KEY from the environment.
+    const client = new FishAudioClient();
+    
+    // The SDK has no method for pronunciation dictionaries yet;
+    // client.request() sends the request with your key.
+    const data = await client.request<{ id: string; name: string }>(
+      "POST",
+      "/v1/pronunciation-dictionaries",
+      {
+        body: {
+          name: "Product names",
+          description: "How to say our product names",
+        },
+      }
+    );
+    console.log(data.id);
+    
+    
+    
+    package main
+    
+    import (
+    	"context"
+    	"fmt"
+    	"log"
+    
+    	"github.com/fishaudio/fish-audio-go"
+    )
+    
+    func main() {
+    	client := fishaudio.NewClient() // reads FISH_API_KEY
+    	ctx := context.Background()
+    	// The SDK has no method for pronunciation dictionaries yet;
+    	// client.Request sends the request with your key.
+    	resp, err := client.Request(ctx, "POST", "/v1/pronunciation-dictionaries", &fishaudio.RequestParams{
+    		Body: map[string]any{
+    			"name":        "Product names",
+    			"description": "How to say our product names",
+    		},
+    	})
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	var data struct {
+    		ID string `json:"id"`
+    	}
+    	if err := resp.JSON(&data); err != nil {
+    		log.Fatal(err)
+    	}
+    	fmt.Println(data.ID)
+    }
+    
+
+201
+
+422
+    
+    
+    {
+      "id": "6b1f3e8a2c4d4f7e9a0b5c2d8e1f4a37",
+      "name": "Product names",
+      "description": "How to say our product names",
+      "latest_version_id": null,
+      "item_count": 0,
+      "preview_voice_id": null,
+      "preview_model": null,
+      "created_at": "2026-12-17T10:22:02.856946Z",
+      "updated_at": "2026-12-17T10:22:02.856946Z"
+    }
+    
+    
+    
+    {
+      "status": 422,
+      "message": "name: This field is required",
+      "errors": [
+        {
+          "field": "name",
+          "in": "body",
+          "code": "required",
+          "message": "This field is required"
+        }
+      ]
+    }
+    
+
+#### Authorizations
 
 Authorization
 
@@ -427,8 +421,6 @@ Bearer authentication header of the form `Bearer <token>`, where `<token>` is yo
 
 application/json
 
-​
-
 name
 
 string
@@ -442,8 +434,6 @@ Required string length: `1 - 128`
 Example:
 
 `"Product names"`
-
-​
 
 description
 
@@ -469,8 +459,6 @@ Document created, URL follows
 
 A pronunciation dictionary owned by the caller's team.
 
-​
-
 id
 
 string
@@ -482,8 +470,6 @@ Stable dictionary identifier.
 Example:
 
 `"9b2f5c0d4e6a4f4c8a1d3e5f7a9b0c2d"`
-
-​
 
 name
 
@@ -497,8 +483,6 @@ Example:
 
 `"Product names"`
 
-​
-
 description
 
 string
@@ -510,8 +494,6 @@ Free-form description shown in the web app.
 Example:
 
 `"Brand and product pronunciations for support scripts."`
-
-​
 
 created_at
 
@@ -525,8 +507,6 @@ Example:
 
 `"2026-11-05T03:21:09Z"`
 
-​
-
 updated_at
 
 string<date-time>
@@ -539,8 +519,6 @@ Example:
 
 `"2026-11-05T04:02:44Z"`
 
-​
-
 latest_version_id
 
 string | null
@@ -550,8 +528,6 @@ Identifier of the latest published version, or null when the dictionary has neve
 Example:
 
 `"1c3e5a7b9d0f4a2c8e6b4d1f3a5c7e9b"`
-
-​
 
 item_count
 
@@ -565,8 +541,6 @@ Example:
 
 `12`
 
-​
-
 preview_voice_id
 
 string | null
@@ -576,8 +550,6 @@ Voice model last used by the dictionary's preview player, or null when it was ne
 Example:
 
 `"b1a2c3d4e5f60718293a4b5c6d7e8f90"`
-
-​
 
 preview_model
 

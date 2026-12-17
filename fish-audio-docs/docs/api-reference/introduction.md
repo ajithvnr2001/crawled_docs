@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/introduction/
 title: Introduction - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:23.372283+00:00
+fetched_at: 2026-12-17T14:31:00.600197+00:00
 ---
 
 # Introduction - Fish Audio
@@ -22,7 +22,7 @@ Back to top
   * Generate Speech
   * Edit Recorded Speech
   * Design a Voice
-  * Real-time Streaming
+  * Streaming and live conversations
   * Rate Limits
 
 
@@ -43,7 +43,7 @@ You can generate a new API key on [Get Started](https://fish.audio/app/developer
 
 ## Quick Start
 
-See our [Quick Start](https://docs.fish.audio/developer-guide/getting-started/quickstart) guide to generate audio in under 2 minutes.
+See our [Quick Start](https://docs.fish.audio/developer-guide/getting-started/quickstart) guide to generate audio in under 5 minutes.
 
 ## Errors
 
@@ -73,9 +73,14 @@ Use our [/v1/audio/infill endpoint](https://docs.fish.audio/api-reference/endpoi
 
 Use our [/v1/voice-design endpoint](https://docs.fish.audio/api-reference/endpoint/openapi-v1/voice-design) to generate candidate voices from a prompt.
 
-## Real-time Streaming
+## Streaming and live conversations
 
-Use our [Python SDK](https://docs.fish.audio/features/text-to-speech/realtime) or [JavaScript SDK](https://docs.fish.audio/features/text-to-speech/realtime) for real-time audio streaming with WebSocket.
+  * [Streaming Text to Speech](https://docs.fish.audio/features/text-to-speech/realtime) returns audio as you send text.
+  * [Streaming Speech to Text](https://docs.fish.audio/features/speech-to-text/realtime) transcribes live audio turn by turn.
+  * [Duplex API](https://docs.fish.audio/features/duplex-api) handles listening and speaking while your LLM writes each reply.
+  * [Fish Realtime](https://docs.fish.audio/features/fish-realtime) uses one model to hear the caller and answer aloud.
+
+The [Python](https://docs.fish.audio/api-reference/sdk/python/overview), [JavaScript](https://docs.fish.audio/api-reference/sdk/javascript/api-reference) and [Go](https://docs.fish.audio/api-reference/sdk/go/client) SDKs open the first three WebSockets for you. Fish Realtime uses the OpenAI Realtime API protocol, so you can connect with an [OpenAI SDK](https://docs.fish.audio/api-reference/endpoint/websocket/realtime#use-the-openai-sdk). The protocols are in the API reference: [WebSocket TTS Streaming](https://docs.fish.audio/api-reference/endpoint/websocket/tts-live), [WebSocket Realtime Speech to Text](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime), [Duplex API Converse](https://docs.fish.audio/api-reference/endpoint/websocket/duplex-api-converse) and [Fish Realtime](https://docs.fish.audio/api-reference/endpoint/websocket/realtime).
 
 ## Rate Limits
 

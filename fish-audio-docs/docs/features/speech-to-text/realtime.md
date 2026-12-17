@@ -1,11 +1,11 @@
 ---
 url: https://docs.fish.audio/features/speech-to-text/realtime/
-title: Realtime Speech to Text - Fish Audio
+title: Streaming Speech to Text - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T00:41:17.379048+00:00
+fetched_at: 2026-12-17T14:30:58.817699+00:00
 ---
 
-# Realtime Speech to Text - Fish Audio
+# Streaming Speech to Text - Fish Audio
 
 > Source: https://docs.fish.audio/features/speech-to-text/realtime/
 
@@ -39,7 +39,7 @@ Back to top
 
 Speech to Text
 
-# Realtime Speech to Text
+# Streaming Speech to Text
 
 Copy pageCopy page
 
@@ -81,7 +81,7 @@ Stream 8 kHz call audio as it arrives. Decode μ-law or A-law audio to 16-bit PC
 
 To transcribe a recording you already have, use [`POST /v1/asr`](https://docs.fish.audio/features/speech-to-text) with `transcribe-2-pro` instead:
 
-| Realtime (`/v1/asr/realtime`)| File (`POST /v1/asr`)  
+| Streaming (`/v1/asr/realtime`)| File (`POST /v1/asr`)  
 ---|---|---  
 Model| `transcribe-stream-2` (recommended) or `transcribe-stream-1`| `transcribe-2-pro` (recommended) or `transcribe-1-pro`  
 Input| Live 16-bit PCM over a WebSocket| A complete audio file (WAV, MP3, Opus, and more)  
@@ -333,7 +333,7 @@ See [ASR pricing](https://docs.fish.audio/developer-guide/models-pricing/pricing
 
 The agent loop: eager replies, interruptions and backchannels.
 
-## Stream speech back
+## Streaming Text to Speech
 
 Speak your agent’s replies with streaming text to speech.
 

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/changelog/
 title: Changelog - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T18:11:17.696857+00:00
+fetched_at: 2026-12-17T14:31:04.537228+00:00
 ---
 
 # Changelog - Fish Audio
@@ -22,6 +22,16 @@ Copy pageCopy page
 Complete release history and version updates for all Fish Audio products
 
 Copy pageCopy page
+
+SDKs: Duplex keyterms and audio-only turns, campaigns
+
+Fish Audio
+
+December 17, 2026
+
+## SDKs: Duplex keyterms and audio-only turns, campaigns
+
+`fish-audio-sdk` 1.18.0 (Python), `fish-audio` 0.17.0 (JavaScript) and `fish-audio-go` 1.12.0 bring the two Duplex API additions of this week and outbound campaigns to the SDKs.Duplex sessions take `turns.transcription: false` for [audio-only turn detection](https://docs.fish.audio/features/duplex-api#audio-only-turns-for-audio-in-llms): the server skips transcription, and `turn.committed` (and `turn.eager`, when you turn it on) carries the offsets of the caller’s audio instead of text. Sessions with transcription on also take [keyterms](https://docs.fish.audio/features/duplex-api#help-fish-recognize-names-and-phrases): pass the list when you open the call, and replace it during the call with `call.set_keyterms()` (Python), `call.setKeyterms()` (JavaScript) or `stream.SetKeyterms()` (Go).In Agents, `agents.campaigns` (Go: `Agents.Campaigns`) runs [outbound campaigns](https://docs.fish.audio/agents/telephony/campaigns): create one, add contacts, then start, pause, resume, stop or export it. `do_not_call` (Python), `doNotCall` (JavaScript) and `DoNotCall` (Go) manage the [do-not-call list](https://docs.fish.audio/agents/telephony/do-not-call). `sessions.delete()` (Go: `Sessions.Delete`) deletes the transcripts, recordings and post-call analysis of 1 to 100 conversations and returns an outcome for each; this cannot be undone, and a deleted session stays listed as `deleted`.In JavaScript and Go, printing the Duplex client no longer shows the API key, and in JavaScript neither does a realtime connection. Upgrade notes for JavaScript: `text` on `turn.eager`, `turn.committed` and `turn.backchannel` is now `string | null`; `WebhookSession` requires `campaign`; and when the key comes from `FISH_API_KEY`, `new FishAudioClient(options)` no longer writes it into `options.apiKey`.[Duplex API with an SDK](https://docs.fish.audio/features/duplex-api#connect-with-an-sdk) | [Campaigns](https://docs.fish.audio/agents/telephony/campaigns) | Release notes: [Python](https://github.com/fishaudio/fish-audio-python/releases/tag/fish-audio-sdk-v1.18.0), [JavaScript](https://github.com/fishaudio/fish-audio-typescript/releases/tag/v0.17.0), [Go](https://github.com/fishaudio/fish-audio-go/releases/tag/v1.12.0)
 
 Duplex API: keyterms for caller transcription
 
@@ -261,7 +271,7 @@ December 2, 2026
 
 ## Fish Audio S3 Pro Free
 
-`s3-pro-free` is the same model as S3 Pro at $0, for testing, prototyping, and development, under fair-use limits and without the TTFA, DPA, and ZDR guarantees available for `s3-pro` under an enterprise agreement. It replaces `s2.1-pro-free`.`latency: "low"` is not available on `s3-pro-free`.Update requests that send `model: s2.1-pro-free` to `model: s3-pro-free`; the request fields and endpoints are the same. For production, use `s3-pro`.[S3 Pro model card](https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro#free-tier-s3-pro-free) | [Pricing](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits)
+`s3-pro-free` is the same model as S3 Pro at $0, for testing, prototyping, and development, under fair-use limits and without the TTFA, DPA, and ZDR guarantees available for `s3-pro` under an enterprise agreement. It replaces `s2.1-pro-free`.On `s3-pro-free`, `latency: "low"` is accepted without error and runs at `balanced` latency.Update requests that send `model: s2.1-pro-free` to `model: s3-pro-free`; the request fields and endpoints are the same. For production, use `s3-pro`.[S3 Pro model card](https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro#free-tier-s3-pro-free) | [Pricing](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits)
 
 Transcribe 2
 

@@ -2,281 +2,147 @@
 url: https://docs.fish.audio/api-reference/endpoint/model/create-model/
 title: Create Model - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-10-17T10:47:18.041832+00:00
+fetched_at: 2026-12-17T14:31:10.740113+00:00
 ---
 
 # Create Model - Fish Audio
 
 > Source: https://docs.fish.audio/api-reference/endpoint/model/create-model/
 
-Create Model for Users via API
-
 cURL
+
+Python
+
+TypeScript
+
+Go
     
     
-    curl --request POST \
-      --url https://api.fish.audio/model \
-      --header 'Authorization: Bearer <token>' \
-      --header 'Content-Type: application/json' \
-      --data '
-    {
-      "type": "tts",
-      "title": "<string>",
-      "train_mode": "fast",
-      "voices": [
-        "<string>"
-      ],
-      "visibility": "private",
-      "description": "<string>",
-      "cover_image": "<string>",
-      "texts": [
-        "<string>"
-      ],
-      "voice_design_signatures": [
-        "<string>"
-      ],
-      "tags": [
-        "<string>"
-      ],
-      "enhance_audio_quality": true,
-      "generate_sample": false
-    }
-    '
+    # 10–30 s of one clear speaker works best.
+    curl --fail --request POST https://api.fish.audio/model \
+      --header "Authorization: Bearer $FISH_API_KEY" \
+      --form type=tts \
+      --form "title=My voice" \
+      --form train_mode=fast \
+      --form visibility=private \
+      --form voices=@speech.mp3
     
     
-    import requests
     
-    url = "https://api.fish.audio/model"
+    from pathlib import Path
     
-    payload = {
-        "type": "tts",
-        "title": "<string>",
-        "train_mode": "fast",
-        "voices": ["<string>"],
-        "visibility": "private",
-        "description": "<string>",
-        "cover_image": "<string>",
-        "texts": ["<string>"],
-        "voice_design_signatures": ["<string>"],
-        "tags": ["<string>"],
-        "enhance_audio_quality": True,
-        "generate_sample": False
-    }
-    headers = {
-        "Authorization": "Bearer <token>",
-        "Content-Type": "application/json"
-    }
+    from fishaudio import FishAudio
     
-    response = requests.post(url, json=payload, headers=headers)
+    client = FishAudio()  # reads FISH_API_KEY
     
-    print(response.text)
+    # 10–30 s of one clear speaker works best.
+    voice = client.voices.create(
+        title="My voice",
+        train_mode="fast",
+        visibility="private",
+        voices=[Path("speech.mp3").read_bytes()],
+    )
+    print(voice.id)
     
     
-    const options = {
-      method: 'POST',
-      headers: {Authorization: 'Bearer <token>', 'Content-Type': 'application/json'},
-      body: JSON.stringify({
-        type: 'tts',
-        title: '<string>',
-        train_mode: 'fast',
-        voices: ['<string>'],
-        visibility: 'private',
-        description: '<string>',
-        cover_image: '<string>',
-        texts: ['<string>'],
-        voice_design_signatures: ['<string>'],
-        tags: ['<string>'],
-        enhance_audio_quality: true,
-        generate_sample: false
-      })
-    };
     
-    fetch('https://api.fish.audio/model', options)
-      .then(res => res.json())
-      .then(res => console.log(res))
-      .catch(err => console.error(err));
+    import { FishAudioClient } from "fish-audio";
+    import { readFile } from "node:fs/promises";
     
+    // Reads FISH_API_KEY from the environment.
+    const client = new FishAudioClient();
     
-    <?php
+    // 10–30 s of one clear speaker works best.
+    const audio = await readFile("speech.mp3");
+    const voice = await client.voices.ivc.create({
+      type: "tts",
+      title: "My voice",
+      train_mode: "fast",
+      visibility: "private",
+      voices: [new File([audio], "speech.mp3")],
+    });
+    console.log(voice._id);
     
-    $curl = curl_init();
-    
-    curl_setopt_array($curl, [
-      CURLOPT_URL => "https://api.fish.audio/model",
-      CURLOPT_RETURNTRANSFER => true,
-      CURLOPT_ENCODING => "",
-      CURLOPT_MAXREDIRS => 10,
-      CURLOPT_TIMEOUT => 30,
-      CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-      CURLOPT_CUSTOMREQUEST => "POST",
-      CURLOPT_POSTFIELDS => json_encode([
-        'type' => 'tts',
-        'title' => '<string>',
-        'train_mode' => 'fast',
-        'voices' => [
-            '<string>'
-        ],
-        'visibility' => 'private',
-        'description' => '<string>',
-        'cover_image' => '<string>',
-        'texts' => [
-            '<string>'
-        ],
-        'voice_design_signatures' => [
-            '<string>'
-        ],
-        'tags' => [
-            '<string>'
-        ],
-        'enhance_audio_quality' => true,
-        'generate_sample' => false
-      ]),
-      CURLOPT_HTTPHEADER => [
-        "Authorization: Bearer <token>",
-        "Content-Type: application/json"
-      ],
-    ]);
-    
-    $response = curl_exec($curl);
-    $err = curl_error($curl);
-    
-    curl_close($curl);
-    
-    if ($err) {
-      echo "cURL Error #:" . $err;
-    } else {
-      echo $response;
-    }
     
     
     package main
     
     import (
+    	"context"
     	"fmt"
-    	"strings"
-    	"net/http"
-    	"io"
+    	"log"
+    	"os"
+    
+    	"github.com/fishaudio/fish-audio-go"
     )
     
     func main() {
-    
-    	url := "https://api.fish.audio/model"
-    
-    	payload := strings.NewReader("{\n  \"type\": \"tts\",\n  \"title\": \"<string>\",\n  \"train_mode\": \"fast\",\n  \"voices\": [\n    \"<string>\"\n  ],\n  \"visibility\": \"private\",\n  \"description\": \"<string>\",\n  \"cover_image\": \"<string>\",\n  \"texts\": [\n    \"<string>\"\n  ],\n  \"voice_design_signatures\": [\n    \"<string>\"\n  ],\n  \"tags\": [\n    \"<string>\"\n  ],\n  \"enhance_audio_quality\": true,\n  \"generate_sample\": false\n}")
-    
-    	req, _ := http.NewRequest("POST", url, payload)
-    
-    	req.Header.Add("Authorization", "Bearer <token>")
-    	req.Header.Add("Content-Type", "application/json")
-    
-    	res, _ := http.DefaultClient.Do(req)
-    
-    	defer res.Body.Close()
-    	body, _ := io.ReadAll(res.Body)
-    
-    	fmt.Println(string(body))
-    
+    	client := fishaudio.NewClient() // reads FISH_API_KEY
+    	ctx := context.Background()
+    	// 10–30 s of one clear speaker works best.
+    	audio, err := os.ReadFile("speech.mp3")
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	params := &fishaudio.CreateVoiceParams{
+    		Title:      "My voice",
+    		TrainMode:  "fast",
+    		Visibility: "private",
+    		Voices:     [][]byte{audio},
+    	}
+    	voice, err := client.Voices.Create(ctx, params)
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	fmt.Println(voice.ID)
     }
     
-    
-    HttpResponse<String> response = Unirest.post("https://api.fish.audio/model")
-      .header("Authorization", "Bearer <token>")
-      .header("Content-Type", "application/json")
-      .body("{\n  \"type\": \"tts\",\n  \"title\": \"<string>\",\n  \"train_mode\": \"fast\",\n  \"voices\": [\n    \"<string>\"\n  ],\n  \"visibility\": \"private\",\n  \"description\": \"<string>\",\n  \"cover_image\": \"<string>\",\n  \"texts\": [\n    \"<string>\"\n  ],\n  \"voice_design_signatures\": [\n    \"<string>\"\n  ],\n  \"tags\": [\n    \"<string>\"\n  ],\n  \"enhance_audio_quality\": true,\n  \"generate_sample\": false\n}")
-      .asString();
-    
-    
-    require 'uri'
-    require 'net/http'
-    
-    url = URI("https://api.fish.audio/model")
-    
-    http = Net::HTTP.new(url.host, url.port)
-    http.use_ssl = true
-    
-    request = Net::HTTP::Post.new(url)
-    request["Authorization"] = 'Bearer <token>'
-    request["Content-Type"] = 'application/json'
-    request.body = "{\n  \"type\": \"tts\",\n  \"title\": \"<string>\",\n  \"train_mode\": \"fast\",\n  \"voices\": [\n    \"<string>\"\n  ],\n  \"visibility\": \"private\",\n  \"description\": \"<string>\",\n  \"cover_image\": \"<string>\",\n  \"texts\": [\n    \"<string>\"\n  ],\n  \"voice_design_signatures\": [\n    \"<string>\"\n  ],\n  \"tags\": [\n    \"<string>\"\n  ],\n  \"enhance_audio_quality\": true,\n  \"generate_sample\": false\n}"
-    
-    response = http.request(request)
-    puts response.read_body
 
 201
-
-401
-
-503
     
     
     {
-      "_id": "<string>",
-      "type": "svc",
-      "title": "<string>",
-      "state": "created",
-      "tags": [
-        "<string>"
-      ],
-      "created_at": "2023-11-07T05:31:56Z",
-      "updated_at": "2023-11-07T05:31:56Z",
-      "visibility": "public",
-      "like_count": 123,
-      "mark_count": 123,
-      "shared_count": 123,
-      "task_count": 123,
-      "author": {
-        "_id": "<string>",
-        "nickname": "<string>",
-        "avatar": "<string>"
-      },
+      "_id": "b8db8869b560486dae07625b67a2faf2",
+      "type": "tts",
+      "title": "My voice",
       "description": "",
-      "cover_image": "",
-      "train_mode": "full",
+      "cover_image": "coverimage/b8db8869b560486dae07625b67a2faf2",
+      "train_mode": "fast",
+      "state": "trained",
+      "tags": [],
       "samples": [],
-      "languages": [],
+      "created_at": "2026-12-17T08:17:21.299784Z",
+      "updated_at": "2026-12-17T08:17:21.299243Z",
+      "languages": [
+        "en"
+      ],
+      "visibility": "private",
       "lock_visibility": false,
       "dmca_taken_down": false,
-      "takedown_category": "dmca",
+      "takedown_category": null,
       "default_text": "",
-      "source": "<string>",
+      "source": "api",
       "licensed": false,
-      "pvc_release_state": "released",
-      "pvc_notice_period_months": 123,
-      "pvc_released_at": "2023-11-07T05:31:56Z",
-      "pvc_retire_requested_at": "2023-11-07T05:31:56Z",
-      "pvc_retire_effective_at": "2023-11-07T05:31:56Z",
-      "quality": {
-        "created_at": "2023-11-07T05:31:56Z",
-        "updated_at": "2023-11-07T05:31:56Z",
-        "audios": [
-          {
-            "filename": "<string>",
-            "duration_ms": 123,
-            "language": "unknown",
-            "quality": {},
-            "quality_passed": false,
-            "quality_reason": ""
-          }
-        ]
-      },
+      "pvc_release_state": null,
+      "pvc_notice_period_months": null,
+      "pvc_released_at": null,
+      "pvc_retire_requested_at": null,
+      "pvc_retire_effective_at": null,
+      "quality": null,
+      "like_count": 0,
+      "mark_count": 0,
+      "shared_count": 0,
+      "task_count": 0,
       "unliked": false,
       "liked": false,
-      "marked": false
+      "marked": false,
+      "author": {
+        "_id": "5e1c7a9f3b2d4c6e8a0f1b3d5c7e9a2b",
+        "nickname": "Your Name",
+        "avatar": ""
+      }
     }
     
-    
-    {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
-    }
-    
-    
-    {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
-    }
 
 Voice Models
 
@@ -296,280 +162,279 @@ model
 
 Try it
 
-Create Model for Users via API
-
 cURL
+
+Python
+
+TypeScript
+
+Go
     
     
-    curl --request POST \
-      --url https://api.fish.audio/model \
-      --header 'Authorization: Bearer <token>' \
-      --header 'Content-Type: application/json' \
-      --data '
-    {
-      "type": "tts",
-      "title": "<string>",
-      "train_mode": "fast",
-      "voices": [
-        "<string>"
-      ],
-      "visibility": "private",
-      "description": "<string>",
-      "cover_image": "<string>",
-      "texts": [
-        "<string>"
-      ],
-      "voice_design_signatures": [
-        "<string>"
-      ],
-      "tags": [
-        "<string>"
-      ],
-      "enhance_audio_quality": true,
-      "generate_sample": false
-    }
-    '
+    # 10–30 s of one clear speaker works best.
+    curl --fail --request POST https://api.fish.audio/model \
+      --header "Authorization: Bearer $FISH_API_KEY" \
+      --form type=tts \
+      --form "title=My voice" \
+      --form train_mode=fast \
+      --form visibility=private \
+      --form voices=@speech.mp3
     
     
-    import requests
     
-    url = "https://api.fish.audio/model"
+    from pathlib import Path
     
-    payload = {
-        "type": "tts",
-        "title": "<string>",
-        "train_mode": "fast",
-        "voices": ["<string>"],
-        "visibility": "private",
-        "description": "<string>",
-        "cover_image": "<string>",
-        "texts": ["<string>"],
-        "voice_design_signatures": ["<string>"],
-        "tags": ["<string>"],
-        "enhance_audio_quality": True,
-        "generate_sample": False
-    }
-    headers = {
-        "Authorization": "Bearer <token>",
-        "Content-Type": "application/json"
-    }
+    from fishaudio import FishAudio
     
-    response = requests.post(url, json=payload, headers=headers)
+    client = FishAudio()  # reads FISH_API_KEY
     
-    print(response.text)
+    # 10–30 s of one clear speaker works best.
+    voice = client.voices.create(
+        title="My voice",
+        train_mode="fast",
+        visibility="private",
+        voices=[Path("speech.mp3").read_bytes()],
+    )
+    print(voice.id)
     
     
-    const options = {
-      method: 'POST',
-      headers: {Authorization: 'Bearer <token>', 'Content-Type': 'application/json'},
-      body: JSON.stringify({
-        type: 'tts',
-        title: '<string>',
-        train_mode: 'fast',
-        voices: ['<string>'],
-        visibility: 'private',
-        description: '<string>',
-        cover_image: '<string>',
-        texts: ['<string>'],
-        voice_design_signatures: ['<string>'],
-        tags: ['<string>'],
-        enhance_audio_quality: true,
-        generate_sample: false
-      })
-    };
     
-    fetch('https://api.fish.audio/model', options)
-      .then(res => res.json())
-      .then(res => console.log(res))
-      .catch(err => console.error(err));
+    import { FishAudioClient } from "fish-audio";
+    import { readFile } from "node:fs/promises";
     
+    // Reads FISH_API_KEY from the environment.
+    const client = new FishAudioClient();
     
-    <?php
+    // 10–30 s of one clear speaker works best.
+    const audio = await readFile("speech.mp3");
+    const voice = await client.voices.ivc.create({
+      type: "tts",
+      title: "My voice",
+      train_mode: "fast",
+      visibility: "private",
+      voices: [new File([audio], "speech.mp3")],
+    });
+    console.log(voice._id);
     
-    $curl = curl_init();
-    
-    curl_setopt_array($curl, [
-      CURLOPT_URL => "https://api.fish.audio/model",
-      CURLOPT_RETURNTRANSFER => true,
-      CURLOPT_ENCODING => "",
-      CURLOPT_MAXREDIRS => 10,
-      CURLOPT_TIMEOUT => 30,
-      CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-      CURLOPT_CUSTOMREQUEST => "POST",
-      CURLOPT_POSTFIELDS => json_encode([
-        'type' => 'tts',
-        'title' => '<string>',
-        'train_mode' => 'fast',
-        'voices' => [
-            '<string>'
-        ],
-        'visibility' => 'private',
-        'description' => '<string>',
-        'cover_image' => '<string>',
-        'texts' => [
-            '<string>'
-        ],
-        'voice_design_signatures' => [
-            '<string>'
-        ],
-        'tags' => [
-            '<string>'
-        ],
-        'enhance_audio_quality' => true,
-        'generate_sample' => false
-      ]),
-      CURLOPT_HTTPHEADER => [
-        "Authorization: Bearer <token>",
-        "Content-Type: application/json"
-      ],
-    ]);
-    
-    $response = curl_exec($curl);
-    $err = curl_error($curl);
-    
-    curl_close($curl);
-    
-    if ($err) {
-      echo "cURL Error #:" . $err;
-    } else {
-      echo $response;
-    }
     
     
     package main
     
     import (
+    	"context"
     	"fmt"
-    	"strings"
-    	"net/http"
-    	"io"
+    	"log"
+    	"os"
+    
+    	"github.com/fishaudio/fish-audio-go"
     )
     
     func main() {
-    
-    	url := "https://api.fish.audio/model"
-    
-    	payload := strings.NewReader("{\n  \"type\": \"tts\",\n  \"title\": \"<string>\",\n  \"train_mode\": \"fast\",\n  \"voices\": [\n    \"<string>\"\n  ],\n  \"visibility\": \"private\",\n  \"description\": \"<string>\",\n  \"cover_image\": \"<string>\",\n  \"texts\": [\n    \"<string>\"\n  ],\n  \"voice_design_signatures\": [\n    \"<string>\"\n  ],\n  \"tags\": [\n    \"<string>\"\n  ],\n  \"enhance_audio_quality\": true,\n  \"generate_sample\": false\n}")
-    
-    	req, _ := http.NewRequest("POST", url, payload)
-    
-    	req.Header.Add("Authorization", "Bearer <token>")
-    	req.Header.Add("Content-Type", "application/json")
-    
-    	res, _ := http.DefaultClient.Do(req)
-    
-    	defer res.Body.Close()
-    	body, _ := io.ReadAll(res.Body)
-    
-    	fmt.Println(string(body))
-    
+    	client := fishaudio.NewClient() // reads FISH_API_KEY
+    	ctx := context.Background()
+    	// 10–30 s of one clear speaker works best.
+    	audio, err := os.ReadFile("speech.mp3")
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	params := &fishaudio.CreateVoiceParams{
+    		Title:      "My voice",
+    		TrainMode:  "fast",
+    		Visibility: "private",
+    		Voices:     [][]byte{audio},
+    	}
+    	voice, err := client.Voices.Create(ctx, params)
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	fmt.Println(voice.ID)
     }
     
-    
-    HttpResponse<String> response = Unirest.post("https://api.fish.audio/model")
-      .header("Authorization", "Bearer <token>")
-      .header("Content-Type", "application/json")
-      .body("{\n  \"type\": \"tts\",\n  \"title\": \"<string>\",\n  \"train_mode\": \"fast\",\n  \"voices\": [\n    \"<string>\"\n  ],\n  \"visibility\": \"private\",\n  \"description\": \"<string>\",\n  \"cover_image\": \"<string>\",\n  \"texts\": [\n    \"<string>\"\n  ],\n  \"voice_design_signatures\": [\n    \"<string>\"\n  ],\n  \"tags\": [\n    \"<string>\"\n  ],\n  \"enhance_audio_quality\": true,\n  \"generate_sample\": false\n}")
-      .asString();
-    
-    
-    require 'uri'
-    require 'net/http'
-    
-    url = URI("https://api.fish.audio/model")
-    
-    http = Net::HTTP.new(url.host, url.port)
-    http.use_ssl = true
-    
-    request = Net::HTTP::Post.new(url)
-    request["Authorization"] = 'Bearer <token>'
-    request["Content-Type"] = 'application/json'
-    request.body = "{\n  \"type\": \"tts\",\n  \"title\": \"<string>\",\n  \"train_mode\": \"fast\",\n  \"voices\": [\n    \"<string>\"\n  ],\n  \"visibility\": \"private\",\n  \"description\": \"<string>\",\n  \"cover_image\": \"<string>\",\n  \"texts\": [\n    \"<string>\"\n  ],\n  \"voice_design_signatures\": [\n    \"<string>\"\n  ],\n  \"tags\": [\n    \"<string>\"\n  ],\n  \"enhance_audio_quality\": true,\n  \"generate_sample\": false\n}"
-    
-    response = http.request(request)
-    puts response.read_body
 
 201
-
-401
-
-503
     
     
     {
-      "_id": "<string>",
-      "type": "svc",
-      "title": "<string>",
-      "state": "created",
-      "tags": [
-        "<string>"
-      ],
-      "created_at": "2023-11-07T05:31:56Z",
-      "updated_at": "2023-11-07T05:31:56Z",
-      "visibility": "public",
-      "like_count": 123,
-      "mark_count": 123,
-      "shared_count": 123,
-      "task_count": 123,
-      "author": {
-        "_id": "<string>",
-        "nickname": "<string>",
-        "avatar": "<string>"
-      },
+      "_id": "b8db8869b560486dae07625b67a2faf2",
+      "type": "tts",
+      "title": "My voice",
       "description": "",
-      "cover_image": "",
-      "train_mode": "full",
+      "cover_image": "coverimage/b8db8869b560486dae07625b67a2faf2",
+      "train_mode": "fast",
+      "state": "trained",
+      "tags": [],
       "samples": [],
-      "languages": [],
+      "created_at": "2026-12-17T08:17:21.299784Z",
+      "updated_at": "2026-12-17T08:17:21.299243Z",
+      "languages": [
+        "en"
+      ],
+      "visibility": "private",
       "lock_visibility": false,
       "dmca_taken_down": false,
-      "takedown_category": "dmca",
+      "takedown_category": null,
       "default_text": "",
-      "source": "<string>",
+      "source": "api",
       "licensed": false,
-      "pvc_release_state": "released",
-      "pvc_notice_period_months": 123,
-      "pvc_released_at": "2023-11-07T05:31:56Z",
-      "pvc_retire_requested_at": "2023-11-07T05:31:56Z",
-      "pvc_retire_effective_at": "2023-11-07T05:31:56Z",
-      "quality": {
-        "created_at": "2023-11-07T05:31:56Z",
-        "updated_at": "2023-11-07T05:31:56Z",
-        "audios": [
-          {
-            "filename": "<string>",
-            "duration_ms": 123,
-            "language": "unknown",
-            "quality": {},
-            "quality_passed": false,
-            "quality_reason": ""
-          }
-        ]
-      },
+      "pvc_release_state": null,
+      "pvc_notice_period_months": null,
+      "pvc_released_at": null,
+      "pvc_retire_requested_at": null,
+      "pvc_retire_effective_at": null,
+      "quality": null,
+      "like_count": 0,
+      "mark_count": 0,
+      "shared_count": 0,
+      "task_count": 0,
       "unliked": false,
       "liked": false,
-      "marked": false
+      "marked": false,
+      "author": {
+        "_id": "5e1c7a9f3b2d4c6e8a0f1b3d5c7e9a2b",
+        "nickname": "Your Name",
+        "avatar": ""
+      }
     }
     
-    
-    {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
-    }
-    
-    
-    {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
-    }
 
 Since this endpoint uploads files, use `multipart/form-data` for regular REST requests. Let your HTTP client set the multipart `Content-Type` boundary automatically.
 
-#### Authorizations
+cURL
 
-​
+Python
+
+TypeScript
+
+Go
+    
+    
+    # 10–30 s of one clear speaker works best.
+    curl --fail --request POST https://api.fish.audio/model \
+      --header "Authorization: Bearer $FISH_API_KEY" \
+      --form type=tts \
+      --form "title=My voice" \
+      --form train_mode=fast \
+      --form visibility=private \
+      --form voices=@speech.mp3
+    
+    
+    
+    from pathlib import Path
+    
+    from fishaudio import FishAudio
+    
+    client = FishAudio()  # reads FISH_API_KEY
+    
+    # 10–30 s of one clear speaker works best.
+    voice = client.voices.create(
+        title="My voice",
+        train_mode="fast",
+        visibility="private",
+        voices=[Path("speech.mp3").read_bytes()],
+    )
+    print(voice.id)
+    
+    
+    
+    import { FishAudioClient } from "fish-audio";
+    import { readFile } from "node:fs/promises";
+    
+    // Reads FISH_API_KEY from the environment.
+    const client = new FishAudioClient();
+    
+    // 10–30 s of one clear speaker works best.
+    const audio = await readFile("speech.mp3");
+    const voice = await client.voices.ivc.create({
+      type: "tts",
+      title: "My voice",
+      train_mode: "fast",
+      visibility: "private",
+      voices: [new File([audio], "speech.mp3")],
+    });
+    console.log(voice._id);
+    
+    
+    
+    package main
+    
+    import (
+    	"context"
+    	"fmt"
+    	"log"
+    	"os"
+    
+    	"github.com/fishaudio/fish-audio-go"
+    )
+    
+    func main() {
+    	client := fishaudio.NewClient() // reads FISH_API_KEY
+    	ctx := context.Background()
+    	// 10–30 s of one clear speaker works best.
+    	audio, err := os.ReadFile("speech.mp3")
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	params := &fishaudio.CreateVoiceParams{
+    		Title:      "My voice",
+    		TrainMode:  "fast",
+    		Visibility: "private",
+    		Voices:     [][]byte{audio},
+    	}
+    	voice, err := client.Voices.Create(ctx, params)
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	fmt.Println(voice.ID)
+    }
+    
+
+201
+    
+    
+    {
+      "_id": "b8db8869b560486dae07625b67a2faf2",
+      "type": "tts",
+      "title": "My voice",
+      "description": "",
+      "cover_image": "coverimage/b8db8869b560486dae07625b67a2faf2",
+      "train_mode": "fast",
+      "state": "trained",
+      "tags": [],
+      "samples": [],
+      "created_at": "2026-12-17T08:17:21.299784Z",
+      "updated_at": "2026-12-17T08:17:21.299243Z",
+      "languages": [
+        "en"
+      ],
+      "visibility": "private",
+      "lock_visibility": false,
+      "dmca_taken_down": false,
+      "takedown_category": null,
+      "default_text": "",
+      "source": "api",
+      "licensed": false,
+      "pvc_release_state": null,
+      "pvc_notice_period_months": null,
+      "pvc_released_at": null,
+      "pvc_retire_requested_at": null,
+      "pvc_retire_effective_at": null,
+      "quality": null,
+      "like_count": 0,
+      "mark_count": 0,
+      "shared_count": 0,
+      "task_count": 0,
+      "unliked": false,
+      "liked": false,
+      "marked": false,
+      "author": {
+        "_id": "5e1c7a9f3b2d4c6e8a0f1b3d5c7e9a2b",
+        "nickname": "Your Name",
+        "avatar": ""
+      }
+    }
+    
+
+#### Authorizations
 
 Authorization
 
@@ -585,8 +450,6 @@ Bearer authentication header of the form `Bearer <token>`, where `<token>` is yo
 
 application/jsonapplication/x-www-form-urlencodedmultipart/form-dataapplication/msgpackapplication/jsonapplication/x-www-form-urlencodedmultipart/form-dataapplication/msgpack
 
-​
-
 type
 
 string
@@ -597,8 +460,6 @@ Model type, tts is for text to speech
 
 Allowed value: `"tts"`
 
-​
-
 title
 
 string
@@ -606,8 +467,6 @@ string
 required
 
 Model title or name
-
-​
 
 train_mode
 
@@ -619,8 +478,6 @@ Model train mode, for TTS model, fast means model instantly available after crea
 
 Allowed value: `"fast"`
 
-​
-
 voices
 
 file[]filefile[]file
@@ -630,8 +487,6 @@ required
 Upload voices files that will be used to tune the model
 
 Required array length: `1 - 20` elements
-
-​
 
 visibility
 
@@ -649,23 +504,17 @@ Available options:
 
 `private`
 
-​
-
 description
 
 string | null
 
 Model description
 
-​
-
 cover_image
 
 file | null
 
 Model cover image, this is required if the model is public
-
-​
 
 texts
 
@@ -675,23 +524,17 @@ Texts corresponding to the voices, if unspecified, ASR will be performed on the 
 
 Maximum array length: `20`
 
-​
-
 voice_design_signatures
 
 string[]stringstring[]string
 
 Signatures from /v1/voice-design candidates, one per voice in the same order. When every uploaded voice verifies, the model is stamped source=voice_design; an invalid signature rejects the request.
 
-​
-
 tags
 
 string[]stringstring[]string
 
 Model tags
-
-​
 
 enhance_audio_quality
 
@@ -701,15 +544,11 @@ default:true
 
 Enhance audio quality
 
-​
-
 generate_sample
 
-boolean
+boolean | null
 
-default:false
-
-Generate default text
+Verified Voice Design uploads reuse the first preview unless false. Other uploads generate a new sample only when true.
 
 #### Response
 
@@ -719,15 +558,11 @@ application/json
 
 Document created, URL follows
 
-​
-
 _id
 
 string
 
 required
-
-​
 
 type
 
@@ -741,15 +576,11 @@ Available options:
 
 `tts`
 
-​
-
 title
 
 string
 
 required
-
-​
 
 state
 
@@ -767,15 +598,11 @@ Available options:
 
 `failed`
 
-​
-
 tags
 
 string[]
 
 required
-
-​
 
 created_at
 
@@ -783,15 +610,11 @@ string<date-time>
 
 required
 
-​
-
 updated_at
 
 string<date-time>
 
 required
-
-​
 
 visibility
 
@@ -807,15 +630,11 @@ Available options:
 
 `private`
 
-​
-
 like_count
 
 integer
 
 required
-
-​
 
 mark_count
 
@@ -823,23 +642,17 @@ integer
 
 required
 
-​
-
 shared_count
 
 integer
 
 required
 
-​
-
 task_count
 
 integer
 
 required
-
-​
 
 author
 
@@ -849,23 +662,17 @@ required
 
 Show child attributes
 
-​
-
 description
 
 string
 
 default:""
 
-​
-
 cover_image
 
 string
 
 default:""
-
-​
 
 train_mode
 
@@ -879,21 +686,15 @@ Available options:
 
 `full`
 
-​
-
 samples
 
 SampleEntity · object[]
 
 Show child attributes
 
-​
-
 languages
 
 string[]
-
-​
 
 lock_visibility
 
@@ -901,15 +702,11 @@ boolean
 
 default:false
 
-​
-
 dmca_taken_down
 
 boolean | null
 
 default:false
-
-​
 
 takedown_category
 
@@ -921,29 +718,21 @@ Available options:
 
 `policy`
 
-​
-
 default_text
 
 string
 
 default:""
 
-​
-
 source
 
 string | null
-
-​
 
 licensed
 
 boolean
 
 default:false
-
-​
 
 pvc_release_state
 
@@ -955,31 +744,21 @@ Available options:
 
 `retiring`
 
-​
-
 pvc_notice_period_months
 
 integer | null
-
-​
 
 pvc_released_at
 
 string<date-time> | null
 
-​
-
 pvc_retire_requested_at
 
 string<date-time> | null
 
-​
-
 pvc_retire_effective_at
 
 string<date-time> | null
-
-​
 
 quality
 
@@ -987,23 +766,17 @@ ModelQualityEntity · object | null
 
 Show child attributes
 
-​
-
 unliked
 
 boolean
 
 default:false
 
-​
-
 liked
 
 boolean
 
 default:false
-
-​
 
 marked
 

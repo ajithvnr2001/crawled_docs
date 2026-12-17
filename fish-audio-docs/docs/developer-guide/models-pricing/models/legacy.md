@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/models-pricing/models/legacy/
 title: Legacy Models - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T00:41:16.869572+00:00
+fetched_at: 2026-12-17T14:31:00.172403+00:00
 ---
 
 # Legacy Models - Fish Audio
@@ -171,14 +171,14 @@ Transcribe 1 is `transcribe-1-pro` for recordings, `transcribe-stream-1` for liv
 
 ### transcribe-stream-1
 
-**`transcribe-stream-1`** is built for cascaded voice agents, where speech recognition feeds a language model and a text-to-speech model speaks the reply. It transcribes live audio turn by turn and detects when the user has finished speaking, so your agent knows when to answer. It is the default model on the realtime WebSocket, `wss://api.fish.audio/v1/asr/realtime`. See [Realtime Speech to Text](https://docs.fish.audio/features/speech-to-text/realtime).
+**`transcribe-stream-1`** is built for cascaded voice agents, where speech recognition feeds a language model and a text-to-speech model speaks the reply. It transcribes live audio turn by turn and detects when the user has finished speaking, so your agent knows when to answer. It is the default model on the realtime WebSocket, `wss://api.fish.audio/v1/asr/realtime`. See [Streaming Speech to Text](https://docs.fish.audio/features/speech-to-text/realtime).
 
 ### Capabilities
 
 Model| Capabilities  
 ---|---  
 `transcribe-1-pro`| Anything from short clips to long recordings (up to 60 minutes), including multi-speaker conversations. Speaker markers in `text`, structured `speaker_turns` with start and end times, speaker-count hints, and inline emotion and vocal-event cues such as `[高兴]` (happy) and `[laughter]` (optional via `tag_audio_events`). Supports optional timestamps.  
-`transcribe-stream-1`| Live audio streamed over the [realtime WebSocket](https://docs.fish.audio/features/speech-to-text/realtime), transcribed turn by turn while people speak. Turn detection for voice agents (eager end of turn, backchannel detection and background awareness), live drafts, conversation context, speaker tags and sound tags. Sessions up to 3 hours.  
+`transcribe-stream-1`| [Streaming Speech to Text](https://docs.fish.audio/features/speech-to-text/realtime) transcribes live audio turn by turn. Turn detection for voice agents (eager end of turn, backchannel detection and background awareness), live drafts, conversation context, speaker tags and sound tags. Sessions up to 3 hours.  
   
 Pro labels speakers with inline `<|speaker:N|>` markers in `text`, alongside emotion cues. A label identifies the same speaker within one response only. When you request timestamps (`ignore_timestamps=false`), Pro also returns `speaker_turns`, a structured list of turns with each turn’s speaker, text, and start and end times, unless you send `diarize=false`. Timestamped `segments` are word-level, contain spoken words without these markers, and do not expose per-segment speaker IDs. See the [multi-speaker response example](https://docs.fish.audio/features/speech-to-text#multi-speaker-conversations) and [Speaker turns](https://docs.fish.audio/features/speech-to-text#speaker-turns). Pro has its own optional request fields: `tag_audio_events`, `diarize`, and the speaker-count hints `num_speakers`, `min_speakers`, and `max_speakers`. Speaker-count hints are applied on a best-effort basis and may have no effect on short recordings. For supported audio formats, file size, and length, see [Input audio](https://docs.fish.audio/features/speech-to-text#input-audio) and [Limits](https://docs.fish.audio/features/speech-to-text#limits). For costs, see [ASR pricing](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#automatic-speech-recognition-asr-models).
 
@@ -201,7 +201,7 @@ Need help? Check out these resources:
   * [API Reference](https://docs.fish.audio/api-reference/introduction) \- Complete API documentation
   * [Create a Voice Clone](https://docs.fish.audio/api-reference/endpoint/model/create-model) \- Create a voice clone model
   * [Generate Speech](https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech) \- Generate realistic speech
-  * [Real-time Streaming](https://docs.fish.audio/features/text-to-speech/realtime) \- WebSocket for real-time streaming
+  * [Streaming Text to Speech](https://docs.fish.audio/features/text-to-speech/realtime) \- Stream audio over HTTP or WebSocket
   * [Discord Community](https://discord.com/invite/dF9Db2Tt3Y) \- Get help from the community
   * [Support Email](mailto:support@fish.audio) \- Contact our support team
 

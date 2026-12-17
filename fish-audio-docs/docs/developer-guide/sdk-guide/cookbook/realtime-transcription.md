@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/cookbook/realtime-transcription/
 title: Transcribe a live audio stream in realtime - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T00:41:17.630589+00:00
+fetched_at: 2026-12-17T14:30:59.425428+00:00
 ---
 
 # Transcribe a live audio stream in realtime - Fish Audio
@@ -846,7 +846,7 @@ Install `aiohttp`, put both files in one folder, run `python relay.py`, and open
 
 ## Related
 
-  * [Realtime Speech to Text](https://docs.fish.audio/features/speech-to-text/realtime)
+  * [Streaming Speech to Text](https://docs.fish.audio/features/speech-to-text/realtime)
   * [Build a realtime voice agent](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/realtime-voice-agent)
   * [WebSocket Realtime Speech to Text reference](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime)
 

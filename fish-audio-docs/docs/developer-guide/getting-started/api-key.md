@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/api-key/
 title: Get Your API Key - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:55:13.409016+00:00
+fetched_at: 2026-12-17T14:31:00.308196+00:00
 ---
 
 # Get Your API Key - Fish Audio
@@ -121,29 +121,16 @@ Use this call, not a voice read, to test a key. Reading public voices (`GET /mod
 
 ## 4\. Make your first request
 
-Install the Python SDK first: `pip install fish-audio-sdk`.
-
-Python
-
-API (curl)
+This saves `welcome.mp3` with `s3-pro`, our recommended model. Requests are billed to your API credit: new developer accounts may receive a one-time free API credit on [Get Started](https://fish.audio/app/developers/get-started/?utm_source=docs&utm_medium=api-key-page&utm_content=signup-credit); otherwise add API credit on [API Billing](https://fish.audio/app/developers/billing/). A Scoped key needs the `tts:write` scope. For Python, JavaScript, Go, and the CLI, see the [Quick Start](https://docs.fish.audio/developer-guide/getting-started/quickstart).
     
     
-    from fishaudio import FishAudio
-    from fishaudio.utils import save
-    
-    client = FishAudio() # reads FISH_API_KEY
-    audio = client.tts.convert(text="Hello from Fish Audio!", model="s3-pro")
-    save(audio, "hello.mp3")
-    
-    
-    
-    
-    curl --request POST https://api.fish.audio/v1/tts \
-      --header "Authorization: Bearer $FISH_API_KEY" \
-      --header "Content-Type: application/json" \
-      --header "model: s3-pro" \
-      --data '{ "text": "Hello from Fish Audio!", "format": "mp3" }' \
-      --output hello.mp3
+    curl https://api.fish.audio/v1/tts \
+      --fail \
+      -H "Authorization: Bearer $FISH_API_KEY" \
+      -H "Content-Type: application/json" \
+      -H "model: s3-pro" \
+      -d '{"text": "Hello! Welcome to Fish Audio.", "format": "mp3"}' \
+      --output welcome.mp3
     
 
 You just generated your first audio. Where to next:

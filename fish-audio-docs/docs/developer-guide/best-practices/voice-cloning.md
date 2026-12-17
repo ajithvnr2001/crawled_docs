@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/best-practices/voice-cloning/
 title: Voice Cloning Best Practices - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:23.191459+00:00
+fetched_at: 2026-12-17T14:31:03.953797+00:00
 ---
 
 # Voice Cloning Best Practices - Fish Audio
@@ -216,4 +216,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/developer-guide/best-practices/voice-cloning.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/developer-guide/best-practices/voice-cloning)
 
-[Discover and reuse a Voice Library voice](https://docs.fish.audio/developer-guide/sdk-guide/cookbook/discover-library-voice)[Emotion & Expression Control](https://docs.fish.audio/developer-guide/best-practices/emotion-control)
+[Emotion & Expression Control](https://docs.fish.audio/developer-guide/best-practices/emotion-control)

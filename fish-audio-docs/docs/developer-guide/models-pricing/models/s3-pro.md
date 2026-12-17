@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro/
 title: S3 Pro - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:15.583084+00:00
+fetched_at: 2026-12-17T14:31:00.003867+00:00
 ---
 
 # S3 Pro - Fish Audio
@@ -60,7 +60,7 @@ To make your first request, follow the [Quick Start](https://docs.fish.audio/dev
 
 ## Free tier: s3-pro-free
 
-`s3-pro-free` is the same model at $0 for testing, prototyping, and development, under fair-use limits and without the TTFA, DPA, and ZDR guarantees available for `s3-pro` under an enterprise agreement. Send `model: s3-pro-free` on the same endpoints as `s3-pro`. `latency: "low"` is not available on `s3-pro-free`. It replaces `s2.1-pro-free`. Use `s3-pro` for production workloads.
+`s3-pro-free` is the same model at $0 for testing, prototyping, and development, under fair-use limits and without the TTFA, DPA, and ZDR guarantees available for `s3-pro` under an enterprise agreement. Send `model: s3-pro-free` on the same endpoints as `s3-pro`. On `s3-pro-free`, `latency: "low"` is accepted without error and runs at `balanced` latency. It replaces `s2.1-pro-free`. Use `s3-pro` for production workloads.
 
 ## Benchmarks
 
@@ -71,7 +71,7 @@ As of December 2026:
   * **[Cekura TTS benchmark](https://benchmarks.cekura.ai/text-to-speech)** : 100% accuracy, a perfect score
   * **Latency** : lower than S2.1-Pro. Median server-side time to first audio is about 40 ms with `latency: "low"` and about 60 ms with the default `latency: "balanced"`, measured at the inference service with one request at a time, excluding network time.
 
-Leaderboard positions change as new models are added. Check the linked pages for current standings.
+Leaderboard positions change as new models are added. Check the linked pages for current standings. Hard-to-read text, read correctly on the first try, with no markup and normalization left at its default (`s3-pro`, Voice Library voice Hannah):
 
 ## Control
 
@@ -133,7 +133,7 @@ The service sets the sampling for `s3-pro`. `temperature`, `top_p`, and `repetit
 
 ## Supported languages
 
-S3 Pro supports 68 languages in four tiers. Language detection is automatic: write your text in the target language.
+S3 Pro supports 68 languages in four tiers. Language detection is automatic: write your text in the target language. One request with four languages in one text, one voice (`s3-pro`, Voice Library voice Hannah):
 
 ### Tier 1: Native (11 languages)
 
@@ -158,7 +158,7 @@ Need help? Check out these resources:
   * [API Reference](https://docs.fish.audio/api-reference/introduction) \- Complete API documentation
   * [Create a Voice Clone](https://docs.fish.audio/api-reference/endpoint/model/create-model) \- Create a voice clone model
   * [Generate Speech](https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech) \- Generate realistic speech
-  * [Real-time Streaming](https://docs.fish.audio/features/text-to-speech/realtime) \- WebSocket for real-time streaming
+  * [Streaming Text to Speech](https://docs.fish.audio/features/text-to-speech/realtime) \- Stream audio over HTTP or WebSocket
   * [Discord Community](https://discord.com/invite/dF9Db2Tt3Y) \- Get help from the community
   * [Support Email](mailto:support@fish.audio) \- Contact our support team
 

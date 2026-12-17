@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/core-features/fine-grained-control/
 title: Fine-grained Control - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:23.063506+00:00
+fetched_at: 2026-12-17T14:31:03.908980+00:00
 ---
 
 # Fine-grained Control - Fish Audio

@@ -2,191 +2,154 @@
 url: https://docs.fish.audio/api-reference/endpoint/pronunciation-dictionary/list-versions/
 title: List Versions - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-11-06T15:15:40.875202+00:00
+fetched_at: 2026-12-17T14:31:01.213532+00:00
 ---
 
 # List Versions - Fish Audio
 
 > Source: https://docs.fish.audio/api-reference/endpoint/pronunciation-dictionary/list-versions/
 
-List versions
-
 cURL
+
+Python
+
+TypeScript
+
+Go
     
     
-    curl --request GET \
-      --url https://api.fish.audio/v1/pronunciation-dictionaries/{dictionary_id}/versions \
-      --header 'Authorization: Bearer <token>'
+    # YOUR_DICTIONARY_ID: the ID of one of your dictionaries.
+    DICTIONARY_ID=YOUR_DICTIONARY_ID
+    curl --fail \
+      https://api.fish.audio/v1/pronunciation-dictionaries/$DICTIONARY_ID/versions \
+      --header "Authorization: Bearer $FISH_API_KEY"
     
     
-    import requests
     
-    url = "https://api.fish.audio/v1/pronunciation-dictionaries/{dictionary_id}/versions"
+    from fishaudio import FishAudio
     
-    headers = {"Authorization": "Bearer <token>"}
+    client = FishAudio()  # reads FISH_API_KEY
     
-    response = requests.get(url, headers=headers)
-    
-    print(response.text)
-    
-    
-    const options = {method: 'GET', headers: {Authorization: 'Bearer <token>'}};
-    
-    fetch('https://api.fish.audio/v1/pronunciation-dictionaries/{dictionary_id}/versions', options)
-      .then(res => res.json())
-      .then(res => console.log(res))
-      .catch(err => console.error(err));
+    # The SDK has no method for pronunciation dictionaries yet;
+    # client.request() sends the request with your key.
+    # YOUR_DICTIONARY_ID: the ID of one of your dictionaries.
+    dictionary_id = "YOUR_DICTIONARY_ID"
+    response = client.request(
+        "GET",
+        f"/v1/pronunciation-dictionaries/{dictionary_id}/versions",
+    )
+    for v in response.json()["versions"]:
+        print(v["id"], v["version_number"], v["item_count"])
     
     
-    <?php
     
-    $curl = curl_init();
+    import { FishAudioClient } from "fish-audio";
     
-    curl_setopt_array($curl, [
-      CURLOPT_URL => "https://api.fish.audio/v1/pronunciation-dictionaries/{dictionary_id}/versions",
-      CURLOPT_RETURNTRANSFER => true,
-      CURLOPT_ENCODING => "",
-      CURLOPT_MAXREDIRS => 10,
-      CURLOPT_TIMEOUT => 30,
-      CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-      CURLOPT_CUSTOMREQUEST => "GET",
-      CURLOPT_HTTPHEADER => [
-        "Authorization: Bearer <token>"
-      ],
-    ]);
+    // Reads FISH_API_KEY from the environment.
+    const client = new FishAudioClient();
     
-    $response = curl_exec($curl);
-    $err = curl_error($curl);
+    type Result = {
+      versions: { id: string; version_number: number; item_count: number }[];
+      has_more: boolean;
+      next_cursor: string | null;
+    };
     
-    curl_close($curl);
-    
-    if ($err) {
-      echo "cURL Error #:" . $err;
-    } else {
-      echo $response;
+    // The SDK has no method for pronunciation dictionaries yet;
+    // client.request() sends the request with your key.
+    // YOUR_DICTIONARY_ID: the ID of one of your dictionaries.
+    const dictionaryId = "YOUR_DICTIONARY_ID";
+    const data = await client.request<Result>(
+      "GET",
+      `/v1/pronunciation-dictionaries/${dictionaryId}/versions`
+    );
+    for (const v of data.versions) {
+      console.log(v.id, v.version_number, v.item_count);
     }
+    
     
     
     package main
     
     import (
+    	"context"
     	"fmt"
-    	"net/http"
-    	"io"
+    	"log"
+    	"net/url"
+    
+    	"github.com/fishaudio/fish-audio-go"
     )
     
     func main() {
-    
-    	url := "https://api.fish.audio/v1/pronunciation-dictionaries/{dictionary_id}/versions"
-    
-    	req, _ := http.NewRequest("GET", url, nil)
-    
-    	req.Header.Add("Authorization", "Bearer <token>")
-    
-    	res, _ := http.DefaultClient.Do(req)
-    
-    	defer res.Body.Close()
-    	body, _ := io.ReadAll(res.Body)
-    
-    	fmt.Println(string(body))
-    
+    	client := fishaudio.NewClient() // reads FISH_API_KEY
+    	ctx := context.Background()
+    	// The SDK has no method for pronunciation dictionaries yet;
+    	// client.Request sends the request with your key.
+    	// YOUR_DICTIONARY_ID: the ID of one of your dictionaries.
+    	dictionaryID := "YOUR_DICTIONARY_ID"
+    	path := "/v1/pronunciation-dictionaries/" + url.PathEscape(dictionaryID) +
+    		"/versions"
+    	resp, err := client.Request(ctx, "GET", path, nil)
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	var data struct {
+    		Versions []struct {
+    			ID            string `json:"id"`
+    			VersionNumber int    `json:"version_number"`
+    			ItemCount     int    `json:"item_count"`
+    		} `json:"versions"`
+    	}
+    	if err := resp.JSON(&data); err != nil {
+    		log.Fatal(err)
+    	}
+    	for _, v := range data.Versions {
+    		fmt.Println(v.ID, v.VersionNumber, v.ItemCount)
+    	}
     }
     
-    
-    HttpResponse<String> response = Unirest.get("https://api.fish.audio/v1/pronunciation-dictionaries/{dictionary_id}/versions")
-      .header("Authorization", "Bearer <token>")
-      .asString();
-    
-    
-    require 'uri'
-    require 'net/http'
-    
-    url = URI("https://api.fish.audio/v1/pronunciation-dictionaries/{dictionary_id}/versions")
-    
-    http = Net::HTTP.new(url.host, url.port)
-    http.use_ssl = true
-    
-    request = Net::HTTP::Get.new(url)
-    request["Authorization"] = 'Bearer <token>'
-    
-    response = http.request(request)
-    puts response.read_body
 
 200
 
-400
-
-401
-
-403
-
 404
-
-422
-
-503
     
     
     {
       "versions": [
         {
-          "id": "1c3e5a7b9d0f4a2c8e6b4d1f3a5c7e9b",
-          "dictionary_id": "9b2f5c0d4e6a4f4c8a1d3e5f7a9b0c2d",
-          "description": "Add the new product names",
-          "created_at": "2026-11-05T04:02:44Z",
-          "version_number": 3,
+          "id": "4a7d9e2b6c1f4b8a8e3d5c7f9a1b2e60",
+          "dictionary_id": "6b1f3e8a2c4d4f7e9a0b5c2d8e1f4a37",
+          "description": "",
+          "version_number": 2,
+          "added_count": 1,
+          "removed_count": 0,
+          "changed_count": 0,
+          "item_count": 3,
+          "created_at": "2026-12-17T10:22:07.536000Z"
+        },
+        {
+          "id": "c8e2a4f6b1d34e5a9c7f0b2d4e6a8c13",
+          "dictionary_id": "6b1f3e8a2c4d4f7e9a0b5c2d8e1f4a37",
+          "description": "",
+          "version_number": 1,
           "added_count": 2,
           "removed_count": 0,
-          "changed_count": 1,
-          "item_count": 12
+          "changed_count": 0,
+          "item_count": 2,
+          "created_at": "2026-12-17T10:22:06.123000Z"
         }
       ],
-      "has_more": true,
-      "next_cursor": "<string>",
-      "total": 2
+      "has_more": false,
+      "next_cursor": null,
+      "total": null
     }
+    
     
     
     {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
+      "status": 404,
+      "message": "Pronunciation dictionary not found"
     }
     
-    
-    {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
-    }
-    
-    
-    {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
-    }
-    
-    
-    {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
-    }
-    
-    
-    {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
-    }
-    
-    
-    {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
-    }
 
 Pronunciation Dictionaries
 
@@ -218,188 +181,291 @@ versions
 
 Try it
 
-List versions
-
 cURL
+
+Python
+
+TypeScript
+
+Go
     
     
-    curl --request GET \
-      --url https://api.fish.audio/v1/pronunciation-dictionaries/{dictionary_id}/versions \
-      --header 'Authorization: Bearer <token>'
+    # YOUR_DICTIONARY_ID: the ID of one of your dictionaries.
+    DICTIONARY_ID=YOUR_DICTIONARY_ID
+    curl --fail \
+      https://api.fish.audio/v1/pronunciation-dictionaries/$DICTIONARY_ID/versions \
+      --header "Authorization: Bearer $FISH_API_KEY"
     
     
-    import requests
     
-    url = "https://api.fish.audio/v1/pronunciation-dictionaries/{dictionary_id}/versions"
+    from fishaudio import FishAudio
     
-    headers = {"Authorization": "Bearer <token>"}
+    client = FishAudio()  # reads FISH_API_KEY
     
-    response = requests.get(url, headers=headers)
-    
-    print(response.text)
-    
-    
-    const options = {method: 'GET', headers: {Authorization: 'Bearer <token>'}};
-    
-    fetch('https://api.fish.audio/v1/pronunciation-dictionaries/{dictionary_id}/versions', options)
-      .then(res => res.json())
-      .then(res => console.log(res))
-      .catch(err => console.error(err));
+    # The SDK has no method for pronunciation dictionaries yet;
+    # client.request() sends the request with your key.
+    # YOUR_DICTIONARY_ID: the ID of one of your dictionaries.
+    dictionary_id = "YOUR_DICTIONARY_ID"
+    response = client.request(
+        "GET",
+        f"/v1/pronunciation-dictionaries/{dictionary_id}/versions",
+    )
+    for v in response.json()["versions"]:
+        print(v["id"], v["version_number"], v["item_count"])
     
     
-    <?php
     
-    $curl = curl_init();
+    import { FishAudioClient } from "fish-audio";
     
-    curl_setopt_array($curl, [
-      CURLOPT_URL => "https://api.fish.audio/v1/pronunciation-dictionaries/{dictionary_id}/versions",
-      CURLOPT_RETURNTRANSFER => true,
-      CURLOPT_ENCODING => "",
-      CURLOPT_MAXREDIRS => 10,
-      CURLOPT_TIMEOUT => 30,
-      CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-      CURLOPT_CUSTOMREQUEST => "GET",
-      CURLOPT_HTTPHEADER => [
-        "Authorization: Bearer <token>"
-      ],
-    ]);
+    // Reads FISH_API_KEY from the environment.
+    const client = new FishAudioClient();
     
-    $response = curl_exec($curl);
-    $err = curl_error($curl);
+    type Result = {
+      versions: { id: string; version_number: number; item_count: number }[];
+      has_more: boolean;
+      next_cursor: string | null;
+    };
     
-    curl_close($curl);
-    
-    if ($err) {
-      echo "cURL Error #:" . $err;
-    } else {
-      echo $response;
+    // The SDK has no method for pronunciation dictionaries yet;
+    // client.request() sends the request with your key.
+    // YOUR_DICTIONARY_ID: the ID of one of your dictionaries.
+    const dictionaryId = "YOUR_DICTIONARY_ID";
+    const data = await client.request<Result>(
+      "GET",
+      `/v1/pronunciation-dictionaries/${dictionaryId}/versions`
+    );
+    for (const v of data.versions) {
+      console.log(v.id, v.version_number, v.item_count);
     }
+    
     
     
     package main
     
     import (
+    	"context"
     	"fmt"
-    	"net/http"
-    	"io"
+    	"log"
+    	"net/url"
+    
+    	"github.com/fishaudio/fish-audio-go"
     )
     
     func main() {
-    
-    	url := "https://api.fish.audio/v1/pronunciation-dictionaries/{dictionary_id}/versions"
-    
-    	req, _ := http.NewRequest("GET", url, nil)
-    
-    	req.Header.Add("Authorization", "Bearer <token>")
-    
-    	res, _ := http.DefaultClient.Do(req)
-    
-    	defer res.Body.Close()
-    	body, _ := io.ReadAll(res.Body)
-    
-    	fmt.Println(string(body))
-    
+    	client := fishaudio.NewClient() // reads FISH_API_KEY
+    	ctx := context.Background()
+    	// The SDK has no method for pronunciation dictionaries yet;
+    	// client.Request sends the request with your key.
+    	// YOUR_DICTIONARY_ID: the ID of one of your dictionaries.
+    	dictionaryID := "YOUR_DICTIONARY_ID"
+    	path := "/v1/pronunciation-dictionaries/" + url.PathEscape(dictionaryID) +
+    		"/versions"
+    	resp, err := client.Request(ctx, "GET", path, nil)
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	var data struct {
+    		Versions []struct {
+    			ID            string `json:"id"`
+    			VersionNumber int    `json:"version_number"`
+    			ItemCount     int    `json:"item_count"`
+    		} `json:"versions"`
+    	}
+    	if err := resp.JSON(&data); err != nil {
+    		log.Fatal(err)
+    	}
+    	for _, v := range data.Versions {
+    		fmt.Println(v.ID, v.VersionNumber, v.ItemCount)
+    	}
     }
     
-    
-    HttpResponse<String> response = Unirest.get("https://api.fish.audio/v1/pronunciation-dictionaries/{dictionary_id}/versions")
-      .header("Authorization", "Bearer <token>")
-      .asString();
-    
-    
-    require 'uri'
-    require 'net/http'
-    
-    url = URI("https://api.fish.audio/v1/pronunciation-dictionaries/{dictionary_id}/versions")
-    
-    http = Net::HTTP.new(url.host, url.port)
-    http.use_ssl = true
-    
-    request = Net::HTTP::Get.new(url)
-    request["Authorization"] = 'Bearer <token>'
-    
-    response = http.request(request)
-    puts response.read_body
 
 200
 
-400
-
-401
-
-403
-
 404
-
-422
-
-503
     
     
     {
       "versions": [
         {
-          "id": "1c3e5a7b9d0f4a2c8e6b4d1f3a5c7e9b",
-          "dictionary_id": "9b2f5c0d4e6a4f4c8a1d3e5f7a9b0c2d",
-          "description": "Add the new product names",
-          "created_at": "2026-11-05T04:02:44Z",
-          "version_number": 3,
+          "id": "4a7d9e2b6c1f4b8a8e3d5c7f9a1b2e60",
+          "dictionary_id": "6b1f3e8a2c4d4f7e9a0b5c2d8e1f4a37",
+          "description": "",
+          "version_number": 2,
+          "added_count": 1,
+          "removed_count": 0,
+          "changed_count": 0,
+          "item_count": 3,
+          "created_at": "2026-12-17T10:22:07.536000Z"
+        },
+        {
+          "id": "c8e2a4f6b1d34e5a9c7f0b2d4e6a8c13",
+          "dictionary_id": "6b1f3e8a2c4d4f7e9a0b5c2d8e1f4a37",
+          "description": "",
+          "version_number": 1,
           "added_count": 2,
           "removed_count": 0,
-          "changed_count": 1,
-          "item_count": 12
+          "changed_count": 0,
+          "item_count": 2,
+          "created_at": "2026-12-17T10:22:06.123000Z"
         }
       ],
-      "has_more": true,
-      "next_cursor": "<string>",
-      "total": 2
+      "has_more": false,
+      "next_cursor": null,
+      "total": null
     }
+    
     
     
     {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
+      "status": 404,
+      "message": "Pronunciation dictionary not found"
     }
+    
+
+cURL
+
+Python
+
+TypeScript
+
+Go
+    
+    
+    # YOUR_DICTIONARY_ID: the ID of one of your dictionaries.
+    DICTIONARY_ID=YOUR_DICTIONARY_ID
+    curl --fail \
+      https://api.fish.audio/v1/pronunciation-dictionaries/$DICTIONARY_ID/versions \
+      --header "Authorization: Bearer $FISH_API_KEY"
+    
+    
+    
+    from fishaudio import FishAudio
+    
+    client = FishAudio()  # reads FISH_API_KEY
+    
+    # The SDK has no method for pronunciation dictionaries yet;
+    # client.request() sends the request with your key.
+    # YOUR_DICTIONARY_ID: the ID of one of your dictionaries.
+    dictionary_id = "YOUR_DICTIONARY_ID"
+    response = client.request(
+        "GET",
+        f"/v1/pronunciation-dictionaries/{dictionary_id}/versions",
+    )
+    for v in response.json()["versions"]:
+        print(v["id"], v["version_number"], v["item_count"])
+    
+    
+    
+    import { FishAudioClient } from "fish-audio";
+    
+    // Reads FISH_API_KEY from the environment.
+    const client = new FishAudioClient();
+    
+    type Result = {
+      versions: { id: string; version_number: number; item_count: number }[];
+      has_more: boolean;
+      next_cursor: string | null;
+    };
+    
+    // The SDK has no method for pronunciation dictionaries yet;
+    // client.request() sends the request with your key.
+    // YOUR_DICTIONARY_ID: the ID of one of your dictionaries.
+    const dictionaryId = "YOUR_DICTIONARY_ID";
+    const data = await client.request<Result>(
+      "GET",
+      `/v1/pronunciation-dictionaries/${dictionaryId}/versions`
+    );
+    for (const v of data.versions) {
+      console.log(v.id, v.version_number, v.item_count);
+    }
+    
+    
+    
+    package main
+    
+    import (
+    	"context"
+    	"fmt"
+    	"log"
+    	"net/url"
+    
+    	"github.com/fishaudio/fish-audio-go"
+    )
+    
+    func main() {
+    	client := fishaudio.NewClient() // reads FISH_API_KEY
+    	ctx := context.Background()
+    	// The SDK has no method for pronunciation dictionaries yet;
+    	// client.Request sends the request with your key.
+    	// YOUR_DICTIONARY_ID: the ID of one of your dictionaries.
+    	dictionaryID := "YOUR_DICTIONARY_ID"
+    	path := "/v1/pronunciation-dictionaries/" + url.PathEscape(dictionaryID) +
+    		"/versions"
+    	resp, err := client.Request(ctx, "GET", path, nil)
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	var data struct {
+    		Versions []struct {
+    			ID            string `json:"id"`
+    			VersionNumber int    `json:"version_number"`
+    			ItemCount     int    `json:"item_count"`
+    		} `json:"versions"`
+    	}
+    	if err := resp.JSON(&data); err != nil {
+    		log.Fatal(err)
+    	}
+    	for _, v := range data.Versions {
+    		fmt.Println(v.ID, v.VersionNumber, v.ItemCount)
+    	}
+    }
+    
+
+200
+
+404
     
     
     {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
+      "versions": [
+        {
+          "id": "4a7d9e2b6c1f4b8a8e3d5c7f9a1b2e60",
+          "dictionary_id": "6b1f3e8a2c4d4f7e9a0b5c2d8e1f4a37",
+          "description": "",
+          "version_number": 2,
+          "added_count": 1,
+          "removed_count": 0,
+          "changed_count": 0,
+          "item_count": 3,
+          "created_at": "2026-12-17T10:22:07.536000Z"
+        },
+        {
+          "id": "c8e2a4f6b1d34e5a9c7f0b2d4e6a8c13",
+          "dictionary_id": "6b1f3e8a2c4d4f7e9a0b5c2d8e1f4a37",
+          "description": "",
+          "version_number": 1,
+          "added_count": 2,
+          "removed_count": 0,
+          "changed_count": 0,
+          "item_count": 2,
+          "created_at": "2026-12-17T10:22:06.123000Z"
+        }
+      ],
+      "has_more": false,
+      "next_cursor": null,
+      "total": null
     }
+    
     
     
     {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
+      "status": 404,
+      "message": "Pronunciation dictionary not found"
     }
     
-    
-    {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
-    }
-    
-    
-    {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
-    }
-    
-    
-    {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
-    }
 
 #### Authorizations
-
-​
 
 Authorization
 
@@ -413,8 +479,6 @@ Bearer authentication header of the form `Bearer <token>`, where `<token>` is yo
 
 #### Path Parameters
 
-​
-
 dictionary_id
 
 string
@@ -423,15 +487,11 @@ required
 
 #### Query Parameters
 
-​
-
 cursor
 
 string | null
 
 Opaque cursor from a previous `next_cursor`.
-
-​
 
 page
 
@@ -441,8 +501,6 @@ integer | null
 
 Required range: `x >= 1`
 
-​
-
 include_total
 
 boolean
@@ -450,8 +508,6 @@ boolean
 default:false
 
 Also count the filtered set on the cursor path.
-
-​
 
 page_size
 
@@ -473,8 +529,6 @@ Request fulfilled, document follows
 
 One page of pronunciation-dictionary versions.
 
-​
-
 versions
 
 PronunciationDictionaryV1VersionEntity · object[]
@@ -485,8 +539,6 @@ Versions in this page, newest published first.
 
 Show child attributes
 
-​
-
 has_more
 
 boolean
@@ -495,15 +547,11 @@ required
 
 Whether another page exists after this one.
 
-​
-
 next_cursor
 
 string | null
 
 Opaque cursor for the next page; pass it as `cursor`. Null when there is no next page.
-
-​
 
 total
 

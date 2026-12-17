@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/resources/agent-quickstart/
 title: Coding Assistant Quickstart - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T03:02:50.643598+00:00
+fetched_at: 2026-12-17T14:30:59.706465+00:00
 ---
 
 # Coding Assistant Quickstart - Fish Audio
@@ -59,6 +59,19 @@ Terminal, shell scripts, and CI with `fa` / `fishaudio`: TTS, ASR, voices, dicti
 
 2
 
+Connect the docs MCP (optional)
+
+The skills carry the core rules; the docs MCP lets your agent search every page of these docs as it works, in every project. In Claude Code:
+    
+    
+    claude mcp add --transport http --scope user \
+      fish-audio-docs https://docs.fish.audio/mcp
+    
+
+For Codex, VS Code, and Cursor, see [Docs MCP](https://docs.fish.audio/developer-guide/resources/coding-agents#docs-mcp).
+
+3
+
 Set your API key
 
 [Create a key](https://docs.fish.audio/developer-guide/getting-started/api-key) and export it; the code your agent writes reads it from the environment:
@@ -67,7 +80,7 @@ Set your API key
     export FISH_API_KEY="your_api_key_here"
     
 
-3
+4
 
 Ask your agent
 
@@ -126,7 +139,7 @@ List / inspect first
 
 ## AI Coding Assistants: full guide
 
-Targeting specific agents, the Fish Audio MCP server, and reading the skills before you install.
+Targeting specific agents, the docs and account MCP servers, and reading the skills before you install.
 
 ## Next steps
 
@@ -227,7 +240,7 @@ High-value URLs by task
 
   * [WebSocket TTS Streaming](https://docs.fish.audio/api-reference/endpoint/websocket/tts-live.md)
   * [Real-time Streaming Best Practices](https://docs.fish.audio/developer-guide/best-practices/real-time-streaming.md)
-  * [Realtime Text to Speech (SDK)](https://docs.fish.audio/features/text-to-speech/realtime.md)
+  * [Streaming Text to Speech (SDK)](https://docs.fish.audio/features/text-to-speech/realtime.md)
   * [LiveKit Integration](https://docs.fish.audio/developer-guide/integrations/livekit.md)
   * [Pipecat Integration](https://docs.fish.audio/developer-guide/integrations/pipecat.md)
 
@@ -245,7 +258,7 @@ Task routing
   * **Generate speech** → Quick Start, the Text to Speech guide, and `POST /v1/tts`.
   * **Transcribe audio** → the Speech to Text guide and `POST /v1/asr` with `model: transcribe-2-pro`.
   * **Clone or manage voices** → Creating Voice Models and the `/model` endpoints.
-  * **Stream audio in real time** → WebSocket TTS Streaming and the realtime guides.
+  * **Stream audio in real time** → WebSocket TTS Streaming, Streaming Text to Speech and Streaming Speech to Text.
   * **Pick a model or estimate cost** → Models Overview and Pricing & Rate Limits.
   * **Run terminal commands, scripts, or CI checks** → CLI Quickstart, CLI Command Reference (`fa api show --schema`), and Voice Agents in CI.
 

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/types/
 title: Types - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T18:11:22.233807+00:00
+fetched_at: 2026-12-17T14:31:06.516673+00:00
 ---
 
 # Types - Fish Audio
@@ -64,6 +64,7 @@ Back to top
     * phone_number
     * sip_uri
     * headers
+    * warm_briefing_type
     * warm_human_detection
     * warm_press_keys
     * warm_consult_uses_agent_settings
@@ -180,6 +181,18 @@ Back to top
   * AgentTestSimulationContextParam Objects
   * AgentToolPreToolSpeechParam Objects
     * message
+  * CallingWindowParam Objects
+    * end
+  * CallingHoursParam Objects
+    * timezone
+    * contact_timezone
+  * CampaignContactInputParam Objects
+    * to_number
+    * metadata
+    * timezone
+    * start_at
+  * CampaignRetryParam Objects
+    * after_seconds
   * ToolHeaderInputParam Objects
     * value
   * WhatsAppSettingsParam Objects
@@ -238,6 +251,7 @@ Back to top
     * phone_number
     * sip_uri
     * headers
+    * warm_briefing_type
     * warm_human_detection
     * warm_press_keys
     * warm_consult_uses_agent_settings
@@ -329,6 +343,9 @@ Back to top
     * previous_version_number
     * changed
   * AgentSessionKeypadMenu Objects
+  * SessionCampaign Objects
+    * attempt
+    * callback
   * AgentSessionSilenceWindow Objects
     * started_at
     * ended_at
@@ -385,8 +402,14 @@ Back to top
     * callback_time_stated
     * silence_duration_seconds
     * silence_saved_amount
+    * deleted_at
+    * campaign
     * silence_windows
     * turns
+  * AgentSessionDeleteOutcome Objects
+    * outcome
+  * AgentSessionDeleteResult Objects
+    * results
   * AgentSessionListenToken Objects
   * AgentSessionTransferRecording Objects
   * AgentSessionSummary Objects
@@ -402,6 +425,8 @@ Back to top
     * callback_time_stated
     * silence_duration_seconds
     * silence_saved_amount
+    * deleted_at
+    * campaign
   * AgentSessionToken Objects
   * AgentTemplateLocaleText Objects
   * AgentTemplateField Objects
@@ -451,6 +476,7 @@ Back to top
     * phone_number
     * sip_uri
     * headers
+    * warm_briefing_type
     * warm_human_detection
     * warm_press_keys
     * warm_consult_uses_agent_settings
@@ -676,6 +702,7 @@ Back to top
     * callback_at
     * caller_number
     * batch_call_id
+    * campaign
     * started_at
     * id
     * branch_id
@@ -699,6 +726,44 @@ Back to top
     * session_id
   * CallLlmFallbackEvent Objects
     * event_id
+  * CallingWindow Objects
+    * end
+  * CallingHours Objects
+    * timezone
+    * contact_timezone
+  * CampaignRetry Objects
+    * after_seconds
+  * CampaignNextCall Objects
+    * at
+    * callback
+  * Campaign Objects
+    * pause_reason
+    * stop_reason
+    * next_call
+  * CampaignCall Objects
+    * voicemail_message_left
+  * CampaignContact Objects
+    * next_attempt_at
+  * CampaignContactSummary Objects
+    * next_attempt_at
+  * CampaignContactRejection Objects
+    * index
+    * contact_id
+    * variables
+  * DoNotCallAddResult Objects
+    * added
+    * already_listed
+    * invalid
+  * DoNotCallEntry Objects
+    * phone_number
+    * source
+    * session_id
+    * created_by
+    * created_at
+  * DoNotCallRemoveResult Objects
+    * removed
+    * not_listed
+    * invalid
   * IntegrationCredential Objects
   * IntegrationOption Objects
   * KnowledgeSource Objects
@@ -935,7 +1000,7 @@ A voice model. Represents a TTS voice that can be used for synthesis. **Attribut
   * `description` \- Detailed description of the voice model
   * `cover_image` \- URL to the voice model’s cover image
   * `train_mode` \- Training mode used. Options: “fast”, “full”
-  * `state` \- Current model state (e.g., “ready”, “training”, “failed”)
+  * `state` \- Current model state. Options: “created”, “training”, “trained”, “failed”
   * `tags` \- List of tags for categorization (e.g., [“male”, “english”, “young”])
   * `samples` \- List of audio samples demonstrating the voice
   * `created_at` \- Timestamp when the model was created
@@ -1005,7 +1070,7 @@ With `mode` `text`, the words the agent says. With `mode` `audio`, what the clip
 
 #### system_prompt
 
-Limited to 64000 tokens (o200k_base), 32000 when `llm.model` is `google/gemma-4-26b-a4b-it`; keeping it under 2000 tokens is recommended for latency and cost.
+Limited to 64000 tokens (o200k_base), 32000 when `llm.model` is `google/gemma-4-26b-a4b-it`, 32000 on `realtime-1-mini` when `mode` is `realtime`; keeping it under 2000 tokens is recommended for latency and cost.
 
 #### first_message_start
 
@@ -1167,17 +1232,21 @@ Destination for type `sip`: the SIP address to transfer the call to, written `si
 
 SIP destinations only: custom SIP headers sent with the transferred call, as an object of header names and values, up to 20. A name starts with `X-` followed by letters, digits and hyphens, at most 64 characters in all, or is `User-to-User`. Names are not case-sensitive and `X-Fish-` names are reserved for headers the platform adds itself. A value is 1 to 1024 printable ASCII characters (128 for `User-to-User`) and can contain dynamic variables such as `{{customer_id}}`, filled in when the session starts. When a value cannot be filled in for a call, for example because a variable has no value and no default, the destination is left out of that call. A warm transfer sends the headers on the call the agent places to the destination. A cold transfer hands them to the caller’s carrier, which decides whether to pass them on.
 
+#### warm_briefing_type
+
+How `warm_briefing_instructions` is used. Applies to warm transfers whose warm_connect is `confirm` or `briefing`, and is ignored for cold transfers and `direct`. `prompt` (the default): the instructions guide the agent, which words the briefing itself and adds what it knows about the call. `fixed`: the instructions, with `{{variable}}` placeholders filled in, are exactly what the agent says to the person who answers, with nothing added. With `briefing`, the caller is connected once it is said. With `confirm`, the agent then waits for the person’s answer and can still tell them more about the call if they ask. When `warm_briefing_instructions` is empty, or only whitespace once placeholders are filled in, `fixed` works like `prompt`. With `warm_press_keys` on and `warm_human_detection` off, the agent first gets through the phone menu and says the instructions once a person answers.
+
 #### warm_human_detection
 
 Applies to warm transfers whose warm_connect is `confirm` or `briefing`, and is ignored for cold transfers and `direct`. When true, once the destination answers, the agent stays silent until the other side speaks, then classifies the pickup. A person is briefed as usual. Voicemail or an IVR (phone menu) ends the transfer as failed. A hold queue or silence keeps the agent waiting until `warm_confirm_timeout_seconds` ends the attempt as unreachable. A failed transfer follows `on_failure`. Leave it off for destinations whose people are only reachable through a phone menu, because the menu stops the transfer.
 
 #### warm_press_keys
 
-Beta. Key presses on the call in which the agent reaches this destination, for a number that an automated phone menu answers before a person does. Applies to warm transfers whose warm_connect is `confirm` or `briefing`, and is ignored for cold transfers and `direct`. It has no effect while warm_human_detection is true, because that setting ends the transfer when a phone menu answers. The time spent in the menu counts toward `warm_confirm_timeout_seconds`, so such a destination usually needs a longer one. Absent means off. The list of destinations is replaced as a whole, so a destination sent without the field has it off.
+Beta. Key presses on the call in which the agent reaches this destination, for a number that an automated phone menu answers before a person does. Applies to warm transfers whose warm_connect is `confirm` or `briefing`, and is ignored for cold transfers and `direct`. It has no effect while warm_human_detection is true, because that setting ends the transfer when a phone menu answers. With warm_briefing_type `fixed`, the agent gets through the menu first and says `warm_briefing_instructions` word for word once a person answers, unless that text is empty or only whitespace once placeholders are filled in, in which case it words the briefing itself as with `prompt`. The time spent in the menu counts toward `warm_confirm_timeout_seconds`, so such a destination usually needs a longer one. Absent means off. The list of destinations is replaced as a whole, so a destination sent without the field has it off.
 
 #### warm_consult_uses_agent_settings
 
-Compatibility option for warm transfers whose warm_connect is `confirm` or `briefing`, ignored for cold transfers and `direct`. Absent or true (recommended): on the call in which the agent briefs the destination, the agent uses the same turn-taking (response timing: `eagerness`, `response_wait_ms` and `response_max_wait_ms`), interruption (`interruption_sensitivity` and `interruption_ignore_phrases`) and language (`voice.speaking_language`) settings as on the call with the caller. False: that call keeps the older fixed behavior. Destinations that existed before this setting were set to false so their behavior did not change. Either way the destination can always interrupt the agent on that call, whatever `interruptible` is set to. A destination sent without the field keeps the value of the existing destination it replaces (same label, else a renamed one with the same phone number or SIP URI) and is true when it is new. Send true to switch a destination to the agent’s settings.
+Compatibility option for warm transfers whose warm_connect is `confirm` or `briefing`, ignored for cold transfers and `direct`. Absent or true (recommended): on the call in which the agent briefs the destination, the agent uses the same turn-taking (response timing: `eagerness`, `response_wait_ms` and `response_max_wait_ms`), interruption (`interruption_sensitivity` and `interruption_ignore_phrases`) and language (`voice.speaking_language`) settings as on the call with the caller. False: that call keeps the older fixed behavior. Destinations that existed before this setting were set to false so their behavior did not change. Either way the destination can interrupt the agent on that call, whatever `interruptible` is set to, except while the agent says `warm_briefing_instructions` word for word under warm_briefing_type `fixed`; talking over that line does not stop it. A destination sent without the field keeps the value of the existing destination it replaces (same label, else a renamed one with the same phone number or SIP URI) and is true when it is new. Send true to switch a destination to the agent’s settings.
 
 #### auth_username
 
@@ -1637,7 +1706,7 @@ Replaces the agent’s `llm.fallback` for this session, same shape and rules. Ea
     class AgentSessionOverridesParam(TypedDict)
     
 
-Wire twin of @fishaudio/agent-protocol `SessionOverrides` (session.ts). Every field must be allow-listed in Agent.overrides_allowed; unauthorized fields fail session creation loudly rather than being silently dropped.
+Agent settings to change for this session only. The agent’s `overrides_allowed` must cover each override; if one is not covered, session creation fails with 400. Without an API key, only `language` and `voice_id` can be overridden.
 
 #### first_message_start
 
@@ -1653,7 +1722,7 @@ Whether the caller can cut the opener off in this session, instead of the agent�
 
 #### system_prompt
 
-Limited to 64000 tokens (o200k_base), 32000 when `llm.model` is `google/gemma-4-26b-a4b-it` (the agent’s), same budget as the configured prompt it replaces.
+Limited to 64000 tokens (o200k_base), 32000 when `llm.model` is `google/gemma-4-26b-a4b-it`, 32000 on `realtime-1-mini` when `mode` is `realtime` (the agent’s), same budget as the configured prompt it replaces.
 
 #### voice_id
 
@@ -1748,6 +1817,66 @@ The run’s platform context switches, the agent config’s `context` section fo
 #### message
 
 What to say. Required, and only used, when `mode` is `static`.
+
+## CallingWindowParam Objects
+    
+    
+    class CallingWindowParam(TypedDict)
+    
+
+Some weekdays, from `start` up to `end` on the local clock.
+
+#### end
+
+Later than `start` on the same day. 24:00 is midnight.
+
+## CallingHoursParam Objects
+    
+    
+    class CallingHoursParam(TypedDict)
+    
+
+#### timezone
+
+The campaign’s time zone, an IANA name.
+
+#### contact_timezone
+
+Which clock each contact’s calling hours are read on. `infer`: the contact’s own `timezone`, else the zones its number can be in, else the campaign’s. `provided`: the contact’s own `timezone`, else the campaign’s. `campaign`: the campaign’s for everyone.
+
+## CampaignContactInputParam Objects
+    
+    
+    class CampaignContactInputParam(TypedDict)
+    
+
+One contact to add. A row that cannot be called is left out and named in `rejected`, so `timezone` and `start_at` are checked row by row.
+
+#### to_number
+
+The number to call, in E.164. Spaces, brackets, dots and dashes in it are dropped.
+
+#### metadata
+
+Returned as is on the session of each call to this contact.
+
+#### timezone
+
+The contact’s time zone, an IANA name.
+
+#### start_at
+
+The contact’s earliest call, with an offset or Z.
+
+## CampaignRetryParam Objects
+    
+    
+    class CampaignRetryParam(TypedDict)
+    
+
+#### after_seconds
+
+Seconds after the call before it ended.
 
 ## ToolHeaderInputParam Objects
     
@@ -2029,17 +2158,21 @@ Destination for type `sip`: the SIP address to transfer the call to, written `si
 
 SIP destinations only: custom SIP headers sent with the transferred call, as an object of header names and values, up to 20. A name starts with `X-` followed by letters, digits and hyphens, at most 64 characters in all, or is `User-to-User`. Names are not case-sensitive and `X-Fish-` names are reserved for headers the platform adds itself. A value is 1 to 1024 printable ASCII characters (128 for `User-to-User`) and can contain dynamic variables such as `{{customer_id}}`, filled in when the session starts. When a value cannot be filled in for a call, for example because a variable has no value and no default, the destination is left out of that call. A warm transfer sends the headers on the call the agent places to the destination. A cold transfer hands them to the caller’s carrier, which decides whether to pass them on.
 
+#### warm_briefing_type
+
+How `warm_briefing_instructions` is used. Applies to warm transfers whose warm_connect is `confirm` or `briefing`, and is ignored for cold transfers and `direct`. `prompt` (the default): the instructions guide the agent, which words the briefing itself and adds what it knows about the call. `fixed`: the instructions, with `{{variable}}` placeholders filled in, are exactly what the agent says to the person who answers, with nothing added. With `briefing`, the caller is connected once it is said. With `confirm`, the agent then waits for the person’s answer and can still tell them more about the call if they ask. When `warm_briefing_instructions` is empty, or only whitespace once placeholders are filled in, `fixed` works like `prompt`. With `warm_press_keys` on and `warm_human_detection` off, the agent first gets through the phone menu and says the instructions once a person answers.
+
 #### warm_human_detection
 
 Applies to warm transfers whose warm_connect is `confirm` or `briefing`, and is ignored for cold transfers and `direct`. When true, once the destination answers, the agent stays silent until the other side speaks, then classifies the pickup. A person is briefed as usual. Voicemail or an IVR (phone menu) ends the transfer as failed. A hold queue or silence keeps the agent waiting until `warm_confirm_timeout_seconds` ends the attempt as unreachable. A failed transfer follows `on_failure`. Leave it off for destinations whose people are only reachable through a phone menu, because the menu stops the transfer.
 
 #### warm_press_keys
 
-Beta. Key presses on the call in which the agent reaches this destination, for a number that an automated phone menu answers before a person does. Applies to warm transfers whose warm_connect is `confirm` or `briefing`, and is ignored for cold transfers and `direct`. It has no effect while warm_human_detection is true, because that setting ends the transfer when a phone menu answers. The time spent in the menu counts toward `warm_confirm_timeout_seconds`, so such a destination usually needs a longer one. Absent means off. The list of destinations is replaced as a whole, so a destination sent without the field has it off.
+Beta. Key presses on the call in which the agent reaches this destination, for a number that an automated phone menu answers before a person does. Applies to warm transfers whose warm_connect is `confirm` or `briefing`, and is ignored for cold transfers and `direct`. It has no effect while warm_human_detection is true, because that setting ends the transfer when a phone menu answers. With warm_briefing_type `fixed`, the agent gets through the menu first and says `warm_briefing_instructions` word for word once a person answers, unless that text is empty or only whitespace once placeholders are filled in, in which case it words the briefing itself as with `prompt`. The time spent in the menu counts toward `warm_confirm_timeout_seconds`, so such a destination usually needs a longer one. Absent means off. The list of destinations is replaced as a whole, so a destination sent without the field has it off.
 
 #### warm_consult_uses_agent_settings
 
-Compatibility option for warm transfers whose warm_connect is `confirm` or `briefing`, ignored for cold transfers and `direct`. Absent or true (recommended): on the call in which the agent briefs the destination, the agent uses the same turn-taking (response timing: `eagerness`, `response_wait_ms` and `response_max_wait_ms`), interruption (`interruption_sensitivity` and `interruption_ignore_phrases`) and language (`voice.speaking_language`) settings as on the call with the caller. False: that call keeps the older fixed behavior. Destinations that existed before this setting were set to false so their behavior did not change. Either way the destination can always interrupt the agent on that call, whatever `interruptible` is set to. A destination sent without the field keeps the value of the existing destination it replaces (same label, else a renamed one with the same phone number or SIP URI) and is true when it is new. Send true to switch a destination to the agent’s settings.
+Compatibility option for warm transfers whose warm_connect is `confirm` or `briefing`, ignored for cold transfers and `direct`. Absent or true (recommended): on the call in which the agent briefs the destination, the agent uses the same turn-taking (response timing: `eagerness`, `response_wait_ms` and `response_max_wait_ms`), interruption (`interruption_sensitivity` and `interruption_ignore_phrases`) and language (`voice.speaking_language`) settings as on the call with the caller. False: that call keeps the older fixed behavior. Destinations that existed before this setting were set to false so their behavior did not change. Either way the destination can interrupt the agent on that call, whatever `interruptible` is set to, except while the agent says `warm_briefing_instructions` word for word under warm_briefing_type `fixed`; talking over that line does not stop it. A destination sent without the field keeps the value of the existing destination it replaces (same label, else a renamed one with the same phone number or SIP URI) and is true when it is new. Send true to switch a destination to the agent’s settings.
 
 #### auth_username
 
@@ -2481,6 +2614,20 @@ Whether the live version moved. False when the target was already live; nothing 
 
 How the keypad menu of an inbound phone call ended. `outcome` is `selected` when the caller chose an option, `no_input` or `no_match` when no attempt got a valid choice (the last one had no input, or input matching no option), and `skipped` when the menu could not run (a resumed conversation or no SIP caller). `value` is what the menu variable received: the chosen option’s value, or the fallback value when the caller never made a valid choice.
 
+## SessionCampaign Objects
+    
+    
+    class SessionCampaign(APIModel)
+    
+
+#### attempt
+
+Which call to this contact this is, from 1.
+
+#### callback
+
+A call to this contact before this one asked to be called back.
+
 ## AgentSessionSilenceWindow Objects
     
     
@@ -2745,7 +2892,7 @@ What the platform measured for one conversation turn. The turn’s messages are 
 
 #### conversation_status
 
-How the conversation went, derived from `status` and `end_reason`. Current values: `active` is still going; `resolved` ended normally, which does not mean the caller’s problem was solved; `escalated` was transferred to a person; `missed` is a call nobody connected to, or one the caller left before the agent started; `error` is a conversation the platform ended because something failed. New values may be added, so treat an unknown value as a status you do not recognise rather than an error. Filter the list with `conversation_status`, which accepts only the values above.
+How the conversation went, derived from `status` and `end_reason`. Current values: `active` is still going; `resolved` ended normally, which does not mean the caller’s problem was solved; `escalated` was transferred to a person; `missed` is a call nobody connected to, or one the caller left before the agent started; `error` is a conversation the platform ended because something failed; `deleted` is a session your team deleted (see `deleted_at`). New values may be added, so treat an unknown value as a status you do not recognise rather than an error. Filter the list with `conversation_status`, which accepts every value above but `deleted`.
 
 #### rejection_reason
 
@@ -2791,6 +2938,14 @@ Seconds of the session that were billed at the silence rate: of every stretch in
 
 What the silence rate took off the session’s bill, in USD as a decimal string with six decimals, for example `0.066500`: the price of silence_duration_seconds at the session’s own agent minute, less what they were billed. Null whenever silence_duration_seconds is null.
 
+#### deleted_at
+
+When your team deleted the session, as an RFC 3339 timestamp in UTC. Null on a session that was not deleted. A deleted session stays in the list and in `total`. Its `conversation_status` is `deleted` and it keeps `session_id`, `agent_id`, `agent_name`, `status`, `source`, `direction`, `created_at` and `campaign`. Every other field is null or empty, and its detail has no items, analysis or recording.
+
+#### campaign
+
+The outbound campaign that placed this call and the contact it called. Null on every other session.
+
 #### silence_windows
 
 The stretches of the session that were billed at the silence rate, oldest first, never overlapping. Each lies inside the seconds billed at the agent rate. Their time adds up to silence_duration_seconds in whole seconds, except for a silence whose position was not recorded, which has no window. Empty when silence_duration_seconds is null.
@@ -2798,6 +2953,26 @@ The stretches of the session that were billed at the silence rate, oldest first,
 #### turns
 
 Per-turn latency, ascending by `turn_id`. Only returned when `include=turns` is set; null otherwise. A turn’s messages and tool calls are in `items` with the same `turn_id`.
+
+## AgentSessionDeleteOutcome Objects
+    
+    
+    class AgentSessionDeleteOutcome(APIModel)
+    
+
+#### outcome
+
+What happened to this session. `deleted`: the session is deleted, by this request or an earlier one. `not_found`: your team has no session with this ID. `in_progress`: the call, or the work that follows it, is still running, so the session was not deleted. Send the request again shortly. `failed`: the session could not be deleted this time and was left unchanged. Treat a value you do not know as not deleted.
+
+## AgentSessionDeleteResult Objects
+    
+    
+    class AgentSessionDeleteResult(APIModel)
+    
+
+#### results
+
+One result per requested session ID, in the order the IDs were first listed.
 
 ## AgentSessionListenToken Objects
     
@@ -2825,7 +3000,7 @@ One list row: lifecycle facts only — the conversation timeline lives on the de
 
 #### conversation_status
 
-How the conversation went, derived from `status` and `end_reason`. Current values: `active` is still going; `resolved` ended normally, which does not mean the caller’s problem was solved; `escalated` was transferred to a person; `missed` is a call nobody connected to, or one the caller left before the agent started; `error` is a conversation the platform ended because something failed. New values may be added, so treat an unknown value as a status you do not recognise rather than an error. Filter the list with `conversation_status`, which accepts only the values above.
+How the conversation went, derived from `status` and `end_reason`. Current values: `active` is still going; `resolved` ended normally, which does not mean the caller’s problem was solved; `escalated` was transferred to a person; `missed` is a call nobody connected to, or one the caller left before the agent started; `error` is a conversation the platform ended because something failed; `deleted` is a session your team deleted (see `deleted_at`). New values may be added, so treat an unknown value as a status you do not recognise rather than an error. Filter the list with `conversation_status`, which accepts every value above but `deleted`.
 
 #### rejection_reason
 
@@ -2871,13 +3046,21 @@ Seconds of the session that were billed at the silence rate: of every stretch in
 
 What the silence rate took off the session’s bill, in USD as a decimal string with six decimals, for example `0.066500`: the price of silence_duration_seconds at the session’s own agent minute, less what they were billed. Null whenever silence_duration_seconds is null.
 
+#### deleted_at
+
+When your team deleted the session, as an RFC 3339 timestamp in UTC. Null on a session that was not deleted. A deleted session stays in the list and in `total`. Its `conversation_status` is `deleted` and it keeps `session_id`, `agent_id`, `agent_name`, `status`, `source`, `direction`, `created_at` and `campaign`. Every other field is null or empty, and its detail has no items, analysis or recording.
+
+#### campaign
+
+The outbound campaign that placed this call and the contact it called. Null on every other session.
+
 ## AgentSessionToken Objects
     
     
     class AgentSessionToken(APIModel)
     
 
-Wire twin of @fishaudio/agent-protocol `SessionToken` (session.ts); keep in sync.
+A created session and what a client needs to join it.
 
 ## AgentTemplateLocaleText Objects
     
@@ -2931,7 +3114,7 @@ With `mode` `text`, the words the agent says. With `mode` `audio`, what the clip
 
 #### system_prompt
 
-Limited to 64000 tokens (o200k_base), 32000 when `llm.model` is `google/gemma-4-26b-a4b-it`; keeping it under 2000 tokens is recommended for latency and cost.
+Limited to 64000 tokens (o200k_base), 32000 when `llm.model` is `google/gemma-4-26b-a4b-it`, 32000 on `realtime-1-mini` when `mode` is `realtime`; keeping it under 2000 tokens is recommended for latency and cost.
 
 #### first_message_start
 
@@ -3103,17 +3286,21 @@ Destination for type `sip`: the SIP address to transfer the call to, written `si
 
 SIP destinations only: custom SIP headers sent with the transferred call, as an object of header names and values, up to 20. A name starts with `X-` followed by letters, digits and hyphens, at most 64 characters in all, or is `User-to-User`. Names are not case-sensitive and `X-Fish-` names are reserved for headers the platform adds itself. A value is 1 to 1024 printable ASCII characters (128 for `User-to-User`) and can contain dynamic variables such as `{{customer_id}}`, filled in when the session starts. When a value cannot be filled in for a call, for example because a variable has no value and no default, the destination is left out of that call. A warm transfer sends the headers on the call the agent places to the destination. A cold transfer hands them to the caller’s carrier, which decides whether to pass them on.
 
+#### warm_briefing_type
+
+How `warm_briefing_instructions` is used. Applies to warm transfers whose warm_connect is `confirm` or `briefing`, and is ignored for cold transfers and `direct`. `prompt` (the default): the instructions guide the agent, which words the briefing itself and adds what it knows about the call. `fixed`: the instructions, with `{{variable}}` placeholders filled in, are exactly what the agent says to the person who answers, with nothing added. With `briefing`, the caller is connected once it is said. With `confirm`, the agent then waits for the person’s answer and can still tell them more about the call if they ask. When `warm_briefing_instructions` is empty, or only whitespace once placeholders are filled in, `fixed` works like `prompt`. With `warm_press_keys` on and `warm_human_detection` off, the agent first gets through the phone menu and says the instructions once a person answers.
+
 #### warm_human_detection
 
 Applies to warm transfers whose warm_connect is `confirm` or `briefing`, and is ignored for cold transfers and `direct`. When true, once the destination answers, the agent stays silent until the other side speaks, then classifies the pickup. A person is briefed as usual. Voicemail or an IVR (phone menu) ends the transfer as failed. A hold queue or silence keeps the agent waiting until `warm_confirm_timeout_seconds` ends the attempt as unreachable. A failed transfer follows `on_failure`. Leave it off for destinations whose people are only reachable through a phone menu, because the menu stops the transfer.
 
 #### warm_press_keys
 
-Beta. Key presses on the call in which the agent reaches this destination, for a number that an automated phone menu answers before a person does. Applies to warm transfers whose warm_connect is `confirm` or `briefing`, and is ignored for cold transfers and `direct`. It has no effect while warm_human_detection is true, because that setting ends the transfer when a phone menu answers. The time spent in the menu counts toward `warm_confirm_timeout_seconds`, so such a destination usually needs a longer one. Absent means off. The list of destinations is replaced as a whole, so a destination sent without the field has it off.
+Beta. Key presses on the call in which the agent reaches this destination, for a number that an automated phone menu answers before a person does. Applies to warm transfers whose warm_connect is `confirm` or `briefing`, and is ignored for cold transfers and `direct`. It has no effect while warm_human_detection is true, because that setting ends the transfer when a phone menu answers. With warm_briefing_type `fixed`, the agent gets through the menu first and says `warm_briefing_instructions` word for word once a person answers, unless that text is empty or only whitespace once placeholders are filled in, in which case it words the briefing itself as with `prompt`. The time spent in the menu counts toward `warm_confirm_timeout_seconds`, so such a destination usually needs a longer one. Absent means off. The list of destinations is replaced as a whole, so a destination sent without the field has it off.
 
 #### warm_consult_uses_agent_settings
 
-Compatibility option for warm transfers whose warm_connect is `confirm` or `briefing`, ignored for cold transfers and `direct`. Absent or true (recommended): on the call in which the agent briefs the destination, the agent uses the same turn-taking (response timing: `eagerness`, `response_wait_ms` and `response_max_wait_ms`), interruption (`interruption_sensitivity` and `interruption_ignore_phrases`) and language (`voice.speaking_language`) settings as on the call with the caller. False: that call keeps the older fixed behavior. Destinations that existed before this setting were set to false so their behavior did not change. Either way the destination can always interrupt the agent on that call, whatever `interruptible` is set to. A destination sent without the field keeps the value of the existing destination it replaces (same label, else a renamed one with the same phone number or SIP URI) and is true when it is new. Send true to switch a destination to the agent’s settings.
+Compatibility option for warm transfers whose warm_connect is `confirm` or `briefing`, ignored for cold transfers and `direct`. Absent or true (recommended): on the call in which the agent briefs the destination, the agent uses the same turn-taking (response timing: `eagerness`, `response_wait_ms` and `response_max_wait_ms`), interruption (`interruption_sensitivity` and `interruption_ignore_phrases`) and language (`voice.speaking_language`) settings as on the call with the caller. False: that call keeps the older fixed behavior. Destinations that existed before this setting were set to false so their behavior did not change. Either way the destination can interrupt the agent on that call, whatever `interruptible` is set to, except while the agent says `warm_briefing_instructions` word for word under warm_briefing_type `fixed`; talking over that line does not stop it. A destination sent without the field keeps the value of the existing destination it replaces (same label, else a renamed one with the same phone number or SIP URI) and is true when it is new. Send true to switch a destination to the agent’s settings.
 
 #### auth_username
 
@@ -4169,6 +4356,10 @@ E.164. An empty string on web sessions and when the number is withheld.
 
 Reserved. Always null today.
 
+#### campaign
+
+The campaign that placed the call. Null on every other session.
+
 #### started_at
 
 UTC with a `Z` suffix. The sessions API writes the same instant with an offset.
@@ -4270,6 +4461,186 @@ The id the call’s session gets once the call connects.
 #### event_id
 
 The same on every endpoint and every retry of this event. Use it to drop duplicates.
+
+## CallingWindow Objects
+    
+    
+    class CallingWindow(APIModel)
+    
+
+Some weekdays, from `start` up to `end` on the local clock.
+
+#### end
+
+Later than `start` on the same day. 24:00 is midnight.
+
+## CallingHours Objects
+    
+    
+    class CallingHours(APIModel)
+    
+
+#### timezone
+
+The campaign’s time zone, an IANA name.
+
+#### contact_timezone
+
+Which clock each contact’s calling hours are read on. `infer`: the contact’s own `timezone`, else the zones its number can be in, else the campaign’s. `provided`: the contact’s own `timezone`, else the campaign’s. `campaign`: the campaign’s for everyone.
+
+## CampaignRetry Objects
+    
+    
+    class CampaignRetry(APIModel)
+    
+
+#### after_seconds
+
+Seconds after the call before it ended.
+
+## CampaignNextCall Objects
+    
+    
+    class CampaignNextCall(APIModel)
+    
+
+#### at
+
+The earliest instant of the call, moved into the calling hours.
+
+#### callback
+
+The contact asked to be called back.
+
+## Campaign Objects
+    
+    
+    class Campaign(APIModel)
+    
+
+#### pause_reason
+
+Paused only: `manual`, or the reason a dial was refused with, as on the phone calls API.
+
+#### stop_reason
+
+Stopped only: `manual` or `end_at_reached`.
+
+#### next_call
+
+Running with no call under way: the call the campaign waits for, the earliest one of the contacts still to call. Null when a contact is due now. Only the list and the read of one campaign work it out.
+
+## CampaignCall Objects
+    
+    
+    class CampaignCall(APIModel)
+    
+
+One call to a contact. The values are the session’s.
+
+#### voicemail_message_left
+
+True when a voicemail answered and the agent said its voicemail message to it. False on a voicemail it hung up on and on every other answered call. Null on a call that was not answered or has not been read yet.
+
+## CampaignContact Objects
+    
+    
+    class CampaignContact(APIModel)
+    
+
+#### next_attempt_at
+
+Pending only: the earliest instant of the next call, moved into the calling hours.
+
+## CampaignContactSummary Objects
+    
+    
+    class CampaignContactSummary(APIModel)
+    
+
+#### next_attempt_at
+
+Pending only: the earliest instant of the next call, moved into the calling hours.
+
+## CampaignContactRejection Objects
+    
+    
+    class CampaignContactRejection(APIModel)
+    
+
+#### index
+
+The row’s position in `contacts`, from 0.
+
+#### contact_id
+
+`duplicate`: the contact already there.
+
+#### variables
+
+`missing_dynamic_variables`: the names.
+
+## DoNotCallAddResult Objects
+    
+    
+    class DoNotCallAddResult(APIModel)
+    
+
+#### added
+
+Numbers put on the list by this request.
+
+#### already_listed
+
+Numbers that were on it already.
+
+#### invalid
+
+Values that are not phone numbers in E.164, as sent.
+
+## DoNotCallEntry Objects
+    
+    
+    class DoNotCallEntry(APIModel)
+    
+
+#### phone_number
+
+The number, in E.164.
+
+#### source
+
+How the number got on the list. `call`: the person asked not to be called again during an outbound call. `manual`: added in the console. `api`: added through this API.
+
+#### session_id
+
+The call the request was made in (`call`).
+
+#### created_by
+
+The user who added it (`manual`).
+
+#### created_at
+
+When it was added, UTC.
+
+## DoNotCallRemoveResult Objects
+    
+    
+    class DoNotCallRemoveResult(APIModel)
+    
+
+#### removed
+
+Numbers taken off the list.
+
+#### not_listed
+
+Numbers that were not on it.
+
+#### invalid
+
+Values that are not phone numbers in E.164, as sent.
 
 ## IntegrationCredential Objects
     
@@ -4999,12 +5370,14 @@ The agent’s voice. **Attributes** :
     class DuplexTurns(_Settings)
     
 
-Which turn events the server sends. Each is False on the server unless set. **Attributes** :
+Turn detection and transcription. The server defaults each flag to False except `transcription`, which defaults to True. In audio-only mode, `audio_start_ms` and `audio_end_ms` measure milliseconds from the first input sample. They include every audio frame the SDK sends, including any silence it adds. To slice your own audio, pass `silence_fill=False` to `converse` and send any silence yourself: your code never sees the silence the SDK adds. **Attributes** :
 
   * `eager` \- `turn.eager` and `turn.resumed`, to start your reply during the caller’s pause
   * `backchannel` \- `turn.backchannel` when the caller says “mm-hm” while the agent speaks
   * `interim` \- `turn.interim` drafts of the caller’s words, for captions
   * `speech_started` \- `turn.speech_started` and `turn.speech_ended`
+  * `transcription` \- Set to False for audio-only turn detection
+  * `eagerness` \- Only with `transcription=False`: with transcription on, the server refuses the session (`invalid_session_start`). “low” waits longer than “default” before ending a turn
 
 
 
@@ -5115,7 +5488,13 @@ The agent’s audio: PCM s16le mono at the output sample rate, silence included.
     class DuplexTurnEagerEvent(_Event)
     
 
-The caller paused and may be done. Start your reply with `for_=eager_id`.
+The caller paused and may be done. Start your reply with `for_=eager_id`. **Attributes** :
+
+  * `text` \- The caller’s words; None when transcription is off
+  * `audio_start_ms` \- Where the turn starts in the caller audio sent, in ms (see `DuplexTurns`); None when transcription is on
+  * `audio_end_ms` \- Where it ends, from the same start; None when transcription is on
+
+
 
 ## DuplexTurnResumedEvent Objects
     
@@ -5133,6 +5512,9 @@ The caller went on speaking: the eager turn will not be committed.
 
 The caller’s turn is final. **Attributes** :
 
+  * `text` \- The caller’s words; None when transcription is off
+  * `audio_start_ms` \- Where the turn starts in the caller audio sent, in ms (see `DuplexTurns`); None when transcription is on
+  * `audio_end_ms` \- Where it ends, from the same start; None when transcription is on
   * `kind` \- “turn”, or “aside” (it should not cancel a committed reply)
   * `approved_eager_id` \- The eager turn this commits, if any: a reply sent for it is released
   * `lead_ms` \- How much earlier the eager reply could start
@@ -5157,7 +5539,11 @@ Sound that was not a turn of the caller’s. **Attributes** :
     class DuplexTurnBackchannelEvent(_Event)
     
 
-The caller acknowledged the agent (“mm-hm”) while it spoke.
+The caller acknowledged the agent (“mm-hm”) while it spoke. **Attributes** :
+
+  * `text` \- The caller’s words; None when transcription is off
+
+
 
 ## DuplexTurnInterimEvent Objects
     
@@ -5173,7 +5559,12 @@ A draft of the caller’s words, for captions.
     class DuplexTurnSpeechStartedEvent(_Event)
     
 
-The server began tracking a caller sound (not necessarily a turn).
+The server began tracking a caller sound (not necessarily a turn). **Attributes** :
+
+  * `at_ms` \- When, on the session’s output clock
+  * `audio_start_ms` \- Where the sound starts in the caller audio sent, in ms (see `DuplexTurns`); None when transcription is on
+
+
 
 ## DuplexTurnSpeechEndedEvent Objects
     

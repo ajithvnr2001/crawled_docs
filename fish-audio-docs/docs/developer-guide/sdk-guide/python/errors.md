@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/sdk-guide/python/errors/
 title: Errors & Retries - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-11T00:26:55.439807+00:00
+fetched_at: 2026-12-17T14:30:59.493392+00:00
 ---
 
 # Errors & Retries - Fish Audio
@@ -23,7 +23,7 @@ Back to top
 
 
 
-Set Up the SDK
+Get Started
 
 # Errors & Retries
 
@@ -163,13 +163,13 @@ On 1.8.0 to 1.9.x, only an `APIError` has them, in its response headers: `e.head
 
 Since 1.13.0, the client sends some calls again by itself:
 
-  * **What:** the reads of `client.agents` (every get and list), the outbound call `client.agents.calls.create()`, and `client.request()` with `GET`. The outbound call keeps the same `Idempotency-Key` on every attempt, so it is placed once.
+  * **What:** the reads of `client.agents` (every get and list), the outbound call `client.agents.calls.create()`, and `client.request()` with `GET`. Since 1.14.0, also `client.voices.list()`, `client.voices.get()`, `client.account.get_credits()` and `client.account.get_package()`. The outbound call keeps the same `Idempotency-Key` on every attempt, so it is placed once.
   * **When:** after a failed connection, a `408`, a `429` or a `5xx`. The outbound call is also sent again after a `409` that says its first attempt is still in progress.
   * **How often:** up to `max_retries` times (2 by default), with exponential backoff. A `Retry-After` of up to 60 seconds is waited for; a longer one is raised, with the wait in `error.retry_after`.
   * **Not retried:** a timeout.
   * **Turn it off:** set `max_retries` in `RequestOptions`; `0` turns it off.
 
-Every other call, such as text-to-speech, speech-to-text, voices and the writes of `client.agents`, is sent once. For a call that is safe to repeat, such as text-to-speech, add your own backoff, typically around `RateLimitError`, `ServerError` and `APIConnectionError` (which includes timeouts):
+Every other call, such as text-to-speech, speech-to-text, voice writes and the other writes of `client.agents`, is sent once. For a call that is safe to repeat, such as text-to-speech, add your own backoff if you accept that a repeated request may be billed twice, typically around `RateLimitError`, `ServerError` and `APIConnectionError` (which includes timeouts):
     
     
     import time
@@ -220,7 +220,7 @@ If you inject your own `httpx_client`, the client-level `timeout` and `base_url`
 ## Related
 
   * [Exceptions API reference](https://docs.fish.audio/api-reference/sdk/python/exceptions)
-  * [Realtime text to speech](https://docs.fish.audio/features/text-to-speech/realtime): an unknown voice, and JavaScript error handling
+  * [Streaming Text to Speech](https://docs.fish.audio/features/text-to-speech/realtime): an unknown voice, and JavaScript error handling
 
 
 

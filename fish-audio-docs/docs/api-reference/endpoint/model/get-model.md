@@ -2,191 +2,146 @@
 url: https://docs.fish.audio/api-reference/endpoint/model/get-model/
 title: Get Model - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-10-17T10:47:18.588796+00:00
+fetched_at: 2026-12-17T14:31:10.602867+00:00
 ---
 
 # Get Model - Fish Audio
 
 > Source: https://docs.fish.audio/api-reference/endpoint/model/get-model/
 
-Get Model
-
 cURL
+
+Python
+
+TypeScript
+
+Go
     
     
-    curl --request GET \
-      --url https://api.fish.audio/model/{id} \
-      --header 'Authorization: Bearer <token>'
+    # Sarah is a public voice from the Voice Library.
+    VOICE_ID=933563129e564b19a115bedd57b7406a
+    curl --fail https://api.fish.audio/model/$VOICE_ID \
+      --header "Authorization: Bearer $FISH_API_KEY"
     
     
-    import requests
     
-    url = "https://api.fish.audio/model/{id}"
+    from fishaudio import FishAudio
     
-    headers = {"Authorization": "Bearer <token>"}
+    client = FishAudio()  # reads FISH_API_KEY
     
-    response = requests.get(url, headers=headers)
-    
-    print(response.text)
-    
-    
-    const options = {method: 'GET', headers: {Authorization: 'Bearer <token>'}};
-    
-    fetch('https://api.fish.audio/model/{id}', options)
-      .then(res => res.json())
-      .then(res => console.log(res))
-      .catch(err => console.error(err));
+    # Sarah is a public voice from the Voice Library.
+    voice_id = "933563129e564b19a115bedd57b7406a"
+    voice = client.voices.get(voice_id)
+    print(voice.title, voice.state, voice.languages)
     
     
-    <?php
     
-    $curl = curl_init();
+    import { FishAudioClient } from "fish-audio";
     
-    curl_setopt_array($curl, [
-      CURLOPT_URL => "https://api.fish.audio/model/{id}",
-      CURLOPT_RETURNTRANSFER => true,
-      CURLOPT_ENCODING => "",
-      CURLOPT_MAXREDIRS => 10,
-      CURLOPT_TIMEOUT => 30,
-      CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-      CURLOPT_CUSTOMREQUEST => "GET",
-      CURLOPT_HTTPHEADER => [
-        "Authorization: Bearer <token>"
-      ],
-    ]);
+    // Reads FISH_API_KEY from the environment.
+    const client = new FishAudioClient();
     
-    $response = curl_exec($curl);
-    $err = curl_error($curl);
+    // Sarah is a public voice from the Voice Library.
+    const voiceId = "933563129e564b19a115bedd57b7406a";
+    const voice = await client.voices.get(voiceId);
+    console.log(voice.title, voice.state, voice.languages);
     
-    curl_close($curl);
-    
-    if ($err) {
-      echo "cURL Error #:" . $err;
-    } else {
-      echo $response;
-    }
     
     
     package main
     
     import (
+    	"context"
     	"fmt"
-    	"net/http"
-    	"io"
+    	"log"
+    
+    	"github.com/fishaudio/fish-audio-go"
     )
     
     func main() {
-    
-    	url := "https://api.fish.audio/model/{id}"
-    
-    	req, _ := http.NewRequest("GET", url, nil)
-    
-    	req.Header.Add("Authorization", "Bearer <token>")
-    
-    	res, _ := http.DefaultClient.Do(req)
-    
-    	defer res.Body.Close()
-    	body, _ := io.ReadAll(res.Body)
-    
-    	fmt.Println(string(body))
-    
+    	client := fishaudio.NewClient() // reads FISH_API_KEY
+    	ctx := context.Background()
+    	// Sarah is a public voice from the Voice Library.
+    	voiceID := "933563129e564b19a115bedd57b7406a"
+    	voice, err := client.Voices.Get(ctx, voiceID)
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	fmt.Println(voice.Title, voice.State, voice.Languages)
     }
     
-    
-    HttpResponse<String> response = Unirest.get("https://api.fish.audio/model/{id}")
-      .header("Authorization", "Bearer <token>")
-      .asString();
-    
-    
-    require 'uri'
-    require 'net/http'
-    
-    url = URI("https://api.fish.audio/model/{id}")
-    
-    http = Net::HTTP.new(url.host, url.port)
-    http.use_ssl = true
-    
-    request = Net::HTTP::Get.new(url)
-    request["Authorization"] = 'Bearer <token>'
-    
-    response = http.request(request)
-    puts response.read_body
 
 200
-
-403
 
 404
     
     
     {
-      "_id": "<string>",
-      "type": "svc",
-      "title": "<string>",
-      "state": "created",
+      "_id": "933563129e564b19a115bedd57b7406a",
+      "type": "tts",
+      "title": "Sarah",
+      "description": "An engaged speaker. ",
+      "cover_image": "coverimage/933563129e564b19a115bedd57b7406a/5b985e15f0",
+      "train_mode": "fast",
+      "state": "trained",
       "tags": [
-        "<string>"
+        "female",
+        "young",
+        "conversational",
+        "narration",
+        "soft",
+        "breathy",
+        "intimate",
+        "gentle",
+        "sincere"
       ],
-      "created_at": "2023-11-07T05:31:56Z",
-      "updated_at": "2023-11-07T05:31:56Z",
+      "samples": [
+        {
+          "title": "Default Sample",
+          "text": "When you're creating something new, there's this beautiful mix of wonder and fear. And it's overwhelming sometimes, and scary, but also incredibly magical. And even though the process isn't perfect, those moments of uncertainty make the whole journey more meaningful and real.",
+          "task_id": "4e204945670c460c86fdab57512cb308",
+          "audio": "https://…r2.cloudflarestorage.com/fish-platform-data/task/4e204945670c460c86fdab57512cb308.mp3?X-Amz-Expires=3600&…"
+        }
+      ],
+      "created_at": "2025-08-09T07:42:04.474000Z",
+      "updated_at": "2026-11-26T05:27:04.040000Z",
+      "languages": [
+        "en"
+      ],
       "visibility": "public",
-      "like_count": 123,
-      "mark_count": 123,
-      "shared_count": 123,
-      "task_count": 123,
-      "author": {
-        "_id": "<string>",
-        "nickname": "<string>",
-        "avatar": "<string>"
-      },
-      "description": "",
-      "cover_image": "",
-      "train_mode": "full",
-      "samples": [],
-      "languages": [],
-      "lock_visibility": false,
+      "lock_visibility": true,
       "dmca_taken_down": false,
-      "takedown_category": "dmca",
-      "default_text": "",
-      "source": "<string>",
+      "takedown_category": null,
+      "default_text": "When you're creating something new, there's this beautiful mix of wonder and fear. It's overwhelming sometimes, and scary… [emphasis] but that's exactly where the magic happens.",
+      "source": "voice_design",
       "licensed": false,
-      "pvc_release_state": "released",
-      "pvc_notice_period_months": 123,
-      "pvc_released_at": "2023-11-07T05:31:56Z",
-      "pvc_retire_requested_at": "2023-11-07T05:31:56Z",
-      "pvc_retire_effective_at": "2023-11-07T05:31:56Z",
-      "quality": {
-        "created_at": "2023-11-07T05:31:56Z",
-        "updated_at": "2023-11-07T05:31:56Z",
-        "audios": [
-          {
-            "filename": "<string>",
-            "duration_ms": 123,
-            "language": "unknown",
-            "quality": {},
-            "quality_passed": false,
-            "quality_reason": ""
-          }
-        ]
-      },
+      "pvc_release_state": null,
+      "pvc_notice_period_months": null,
+      "pvc_released_at": null,
+      "pvc_retire_requested_at": null,
+      "pvc_retire_effective_at": null,
+      "quality": null,
+      "like_count": 9783,
+      "mark_count": 2926,
+      "shared_count": 3272,
+      "task_count": 3033649,
       "unliked": false,
       "liked": false,
-      "marked": false
+      "marked": false,
+      "author": {
+        "_id": "d8b0991f96b44e489422ca2ddf0bd31d",
+        "nickname": "Fish Official",
+        "avatar": "avatars/d8b0991f96b44e489422ca2ddf0bd31d"
+      }
     }
+    
     
     
     {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
+      "status": 404,
+      "message": "Model not found"
     }
     
-    
-    {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
-    }
 
 Voice Models
 
@@ -210,188 +165,275 @@ model
 
 Try it
 
-Get Model
-
 cURL
+
+Python
+
+TypeScript
+
+Go
     
     
-    curl --request GET \
-      --url https://api.fish.audio/model/{id} \
-      --header 'Authorization: Bearer <token>'
+    # Sarah is a public voice from the Voice Library.
+    VOICE_ID=933563129e564b19a115bedd57b7406a
+    curl --fail https://api.fish.audio/model/$VOICE_ID \
+      --header "Authorization: Bearer $FISH_API_KEY"
     
     
-    import requests
     
-    url = "https://api.fish.audio/model/{id}"
+    from fishaudio import FishAudio
     
-    headers = {"Authorization": "Bearer <token>"}
+    client = FishAudio()  # reads FISH_API_KEY
     
-    response = requests.get(url, headers=headers)
-    
-    print(response.text)
-    
-    
-    const options = {method: 'GET', headers: {Authorization: 'Bearer <token>'}};
-    
-    fetch('https://api.fish.audio/model/{id}', options)
-      .then(res => res.json())
-      .then(res => console.log(res))
-      .catch(err => console.error(err));
+    # Sarah is a public voice from the Voice Library.
+    voice_id = "933563129e564b19a115bedd57b7406a"
+    voice = client.voices.get(voice_id)
+    print(voice.title, voice.state, voice.languages)
     
     
-    <?php
     
-    $curl = curl_init();
+    import { FishAudioClient } from "fish-audio";
     
-    curl_setopt_array($curl, [
-      CURLOPT_URL => "https://api.fish.audio/model/{id}",
-      CURLOPT_RETURNTRANSFER => true,
-      CURLOPT_ENCODING => "",
-      CURLOPT_MAXREDIRS => 10,
-      CURLOPT_TIMEOUT => 30,
-      CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-      CURLOPT_CUSTOMREQUEST => "GET",
-      CURLOPT_HTTPHEADER => [
-        "Authorization: Bearer <token>"
-      ],
-    ]);
+    // Reads FISH_API_KEY from the environment.
+    const client = new FishAudioClient();
     
-    $response = curl_exec($curl);
-    $err = curl_error($curl);
+    // Sarah is a public voice from the Voice Library.
+    const voiceId = "933563129e564b19a115bedd57b7406a";
+    const voice = await client.voices.get(voiceId);
+    console.log(voice.title, voice.state, voice.languages);
     
-    curl_close($curl);
-    
-    if ($err) {
-      echo "cURL Error #:" . $err;
-    } else {
-      echo $response;
-    }
     
     
     package main
     
     import (
+    	"context"
     	"fmt"
-    	"net/http"
-    	"io"
+    	"log"
+    
+    	"github.com/fishaudio/fish-audio-go"
     )
     
     func main() {
-    
-    	url := "https://api.fish.audio/model/{id}"
-    
-    	req, _ := http.NewRequest("GET", url, nil)
-    
-    	req.Header.Add("Authorization", "Bearer <token>")
-    
-    	res, _ := http.DefaultClient.Do(req)
-    
-    	defer res.Body.Close()
-    	body, _ := io.ReadAll(res.Body)
-    
-    	fmt.Println(string(body))
-    
+    	client := fishaudio.NewClient() // reads FISH_API_KEY
+    	ctx := context.Background()
+    	// Sarah is a public voice from the Voice Library.
+    	voiceID := "933563129e564b19a115bedd57b7406a"
+    	voice, err := client.Voices.Get(ctx, voiceID)
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	fmt.Println(voice.Title, voice.State, voice.Languages)
     }
     
-    
-    HttpResponse<String> response = Unirest.get("https://api.fish.audio/model/{id}")
-      .header("Authorization", "Bearer <token>")
-      .asString();
-    
-    
-    require 'uri'
-    require 'net/http'
-    
-    url = URI("https://api.fish.audio/model/{id}")
-    
-    http = Net::HTTP.new(url.host, url.port)
-    http.use_ssl = true
-    
-    request = Net::HTTP::Get.new(url)
-    request["Authorization"] = 'Bearer <token>'
-    
-    response = http.request(request)
-    puts response.read_body
 
 200
-
-403
 
 404
     
     
     {
-      "_id": "<string>",
-      "type": "svc",
-      "title": "<string>",
-      "state": "created",
+      "_id": "933563129e564b19a115bedd57b7406a",
+      "type": "tts",
+      "title": "Sarah",
+      "description": "An engaged speaker. ",
+      "cover_image": "coverimage/933563129e564b19a115bedd57b7406a/5b985e15f0",
+      "train_mode": "fast",
+      "state": "trained",
       "tags": [
-        "<string>"
+        "female",
+        "young",
+        "conversational",
+        "narration",
+        "soft",
+        "breathy",
+        "intimate",
+        "gentle",
+        "sincere"
       ],
-      "created_at": "2023-11-07T05:31:56Z",
-      "updated_at": "2023-11-07T05:31:56Z",
+      "samples": [
+        {
+          "title": "Default Sample",
+          "text": "When you're creating something new, there's this beautiful mix of wonder and fear. And it's overwhelming sometimes, and scary, but also incredibly magical. And even though the process isn't perfect, those moments of uncertainty make the whole journey more meaningful and real.",
+          "task_id": "4e204945670c460c86fdab57512cb308",
+          "audio": "https://…r2.cloudflarestorage.com/fish-platform-data/task/4e204945670c460c86fdab57512cb308.mp3?X-Amz-Expires=3600&…"
+        }
+      ],
+      "created_at": "2025-08-09T07:42:04.474000Z",
+      "updated_at": "2026-11-26T05:27:04.040000Z",
+      "languages": [
+        "en"
+      ],
       "visibility": "public",
-      "like_count": 123,
-      "mark_count": 123,
-      "shared_count": 123,
-      "task_count": 123,
-      "author": {
-        "_id": "<string>",
-        "nickname": "<string>",
-        "avatar": "<string>"
-      },
-      "description": "",
-      "cover_image": "",
-      "train_mode": "full",
-      "samples": [],
-      "languages": [],
-      "lock_visibility": false,
+      "lock_visibility": true,
       "dmca_taken_down": false,
-      "takedown_category": "dmca",
-      "default_text": "",
-      "source": "<string>",
+      "takedown_category": null,
+      "default_text": "When you're creating something new, there's this beautiful mix of wonder and fear. It's overwhelming sometimes, and scary… [emphasis] but that's exactly where the magic happens.",
+      "source": "voice_design",
       "licensed": false,
-      "pvc_release_state": "released",
-      "pvc_notice_period_months": 123,
-      "pvc_released_at": "2023-11-07T05:31:56Z",
-      "pvc_retire_requested_at": "2023-11-07T05:31:56Z",
-      "pvc_retire_effective_at": "2023-11-07T05:31:56Z",
-      "quality": {
-        "created_at": "2023-11-07T05:31:56Z",
-        "updated_at": "2023-11-07T05:31:56Z",
-        "audios": [
-          {
-            "filename": "<string>",
-            "duration_ms": 123,
-            "language": "unknown",
-            "quality": {},
-            "quality_passed": false,
-            "quality_reason": ""
-          }
-        ]
-      },
+      "pvc_release_state": null,
+      "pvc_notice_period_months": null,
+      "pvc_released_at": null,
+      "pvc_retire_requested_at": null,
+      "pvc_retire_effective_at": null,
+      "quality": null,
+      "like_count": 9783,
+      "mark_count": 2926,
+      "shared_count": 3272,
+      "task_count": 3033649,
       "unliked": false,
       "liked": false,
-      "marked": false
+      "marked": false,
+      "author": {
+        "_id": "d8b0991f96b44e489422ca2ddf0bd31d",
+        "nickname": "Fish Official",
+        "avatar": "avatars/d8b0991f96b44e489422ca2ddf0bd31d"
+      }
     }
+    
     
     
     {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
+      "status": 404,
+      "message": "Model not found"
     }
+    
+
+cURL
+
+Python
+
+TypeScript
+
+Go
+    
+    
+    # Sarah is a public voice from the Voice Library.
+    VOICE_ID=933563129e564b19a115bedd57b7406a
+    curl --fail https://api.fish.audio/model/$VOICE_ID \
+      --header "Authorization: Bearer $FISH_API_KEY"
+    
+    
+    
+    from fishaudio import FishAudio
+    
+    client = FishAudio()  # reads FISH_API_KEY
+    
+    # Sarah is a public voice from the Voice Library.
+    voice_id = "933563129e564b19a115bedd57b7406a"
+    voice = client.voices.get(voice_id)
+    print(voice.title, voice.state, voice.languages)
+    
+    
+    
+    import { FishAudioClient } from "fish-audio";
+    
+    // Reads FISH_API_KEY from the environment.
+    const client = new FishAudioClient();
+    
+    // Sarah is a public voice from the Voice Library.
+    const voiceId = "933563129e564b19a115bedd57b7406a";
+    const voice = await client.voices.get(voiceId);
+    console.log(voice.title, voice.state, voice.languages);
+    
+    
+    
+    package main
+    
+    import (
+    	"context"
+    	"fmt"
+    	"log"
+    
+    	"github.com/fishaudio/fish-audio-go"
+    )
+    
+    func main() {
+    	client := fishaudio.NewClient() // reads FISH_API_KEY
+    	ctx := context.Background()
+    	// Sarah is a public voice from the Voice Library.
+    	voiceID := "933563129e564b19a115bedd57b7406a"
+    	voice, err := client.Voices.Get(ctx, voiceID)
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	fmt.Println(voice.Title, voice.State, voice.Languages)
+    }
+    
+
+200
+
+404
     
     
     {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
+      "_id": "933563129e564b19a115bedd57b7406a",
+      "type": "tts",
+      "title": "Sarah",
+      "description": "An engaged speaker. ",
+      "cover_image": "coverimage/933563129e564b19a115bedd57b7406a/5b985e15f0",
+      "train_mode": "fast",
+      "state": "trained",
+      "tags": [
+        "female",
+        "young",
+        "conversational",
+        "narration",
+        "soft",
+        "breathy",
+        "intimate",
+        "gentle",
+        "sincere"
+      ],
+      "samples": [
+        {
+          "title": "Default Sample",
+          "text": "When you're creating something new, there's this beautiful mix of wonder and fear. And it's overwhelming sometimes, and scary, but also incredibly magical. And even though the process isn't perfect, those moments of uncertainty make the whole journey more meaningful and real.",
+          "task_id": "4e204945670c460c86fdab57512cb308",
+          "audio": "https://…r2.cloudflarestorage.com/fish-platform-data/task/4e204945670c460c86fdab57512cb308.mp3?X-Amz-Expires=3600&…"
+        }
+      ],
+      "created_at": "2025-08-09T07:42:04.474000Z",
+      "updated_at": "2026-11-26T05:27:04.040000Z",
+      "languages": [
+        "en"
+      ],
+      "visibility": "public",
+      "lock_visibility": true,
+      "dmca_taken_down": false,
+      "takedown_category": null,
+      "default_text": "When you're creating something new, there's this beautiful mix of wonder and fear. It's overwhelming sometimes, and scary… [emphasis] but that's exactly where the magic happens.",
+      "source": "voice_design",
+      "licensed": false,
+      "pvc_release_state": null,
+      "pvc_notice_period_months": null,
+      "pvc_released_at": null,
+      "pvc_retire_requested_at": null,
+      "pvc_retire_effective_at": null,
+      "quality": null,
+      "like_count": 9783,
+      "mark_count": 2926,
+      "shared_count": 3272,
+      "task_count": 3033649,
+      "unliked": false,
+      "liked": false,
+      "marked": false,
+      "author": {
+        "_id": "d8b0991f96b44e489422ca2ddf0bd31d",
+        "nickname": "Fish Official",
+        "avatar": "avatars/d8b0991f96b44e489422ca2ddf0bd31d"
+      }
     }
+    
+    
+    
+    {
+      "status": 404,
+      "message": "Model not found"
+    }
+    
 
 #### Authorizations
-
-​
 
 Authorization
 
@@ -404,8 +446,6 @@ required
 Bearer authentication header of the form `Bearer <token>`, where `<token>` is your auth token.
 
 #### Path Parameters
-
-​
 
 id
 
@@ -421,15 +461,11 @@ application/json
 
 Request fulfilled, document follows
 
-​
-
 _id
 
 string
 
 required
-
-​
 
 type
 
@@ -443,15 +479,11 @@ Available options:
 
 `tts`
 
-​
-
 title
 
 string
 
 required
-
-​
 
 state
 
@@ -469,15 +501,11 @@ Available options:
 
 `failed`
 
-​
-
 tags
 
 string[]
 
 required
-
-​
 
 created_at
 
@@ -485,15 +513,11 @@ string<date-time>
 
 required
 
-​
-
 updated_at
 
 string<date-time>
 
 required
-
-​
 
 visibility
 
@@ -509,15 +533,11 @@ Available options:
 
 `private`
 
-​
-
 like_count
 
 integer
 
 required
-
-​
 
 mark_count
 
@@ -525,23 +545,17 @@ integer
 
 required
 
-​
-
 shared_count
 
 integer
 
 required
 
-​
-
 task_count
 
 integer
 
 required
-
-​
 
 author
 
@@ -551,23 +565,17 @@ required
 
 Show child attributes
 
-​
-
 description
 
 string
 
 default:""
 
-​
-
 cover_image
 
 string
 
 default:""
-
-​
 
 train_mode
 
@@ -581,21 +589,15 @@ Available options:
 
 `full`
 
-​
-
 samples
 
 SampleEntity · object[]
 
 Show child attributes
 
-​
-
 languages
 
 string[]
-
-​
 
 lock_visibility
 
@@ -603,15 +605,11 @@ boolean
 
 default:false
 
-​
-
 dmca_taken_down
 
 boolean | null
 
 default:false
-
-​
 
 takedown_category
 
@@ -623,29 +621,21 @@ Available options:
 
 `policy`
 
-​
-
 default_text
 
 string
 
 default:""
 
-​
-
 source
 
 string | null
-
-​
 
 licensed
 
 boolean
 
 default:false
-
-​
 
 pvc_release_state
 
@@ -657,31 +647,21 @@ Available options:
 
 `retiring`
 
-​
-
 pvc_notice_period_months
 
 integer | null
-
-​
 
 pvc_released_at
 
 string<date-time> | null
 
-​
-
 pvc_retire_requested_at
 
 string<date-time> | null
 
-​
-
 pvc_retire_effective_at
 
 string<date-time> | null
-
-​
 
 quality
 
@@ -689,23 +669,17 @@ ModelQualityEntity · object | null
 
 Show child attributes
 
-​
-
 unliked
 
 boolean
 
 default:false
 
-​
-
 liked
 
 boolean
 
 default:false
-
-​
 
 marked
 

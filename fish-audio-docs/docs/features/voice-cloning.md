@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/voice-cloning/
 title: Voice Cloning - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T20:56:42.448653+00:00
+fetched_at: 2026-12-17T14:30:58.313965+00:00
 ---
 
 # Voice Cloning - Fish Audio
@@ -75,7 +75,15 @@ Keep a speaker’s identity across languages.
 
 ## Quick start
 
-Send one or more audio samples, get back a voice model. Choose your implementation: Install the Python SDK first: `pip install fish-audio-sdk`.
+Send one or more audio samples, get back a voice model. Choose your implementation: Install the Python SDK first: `pip install fish-audio-sdk`. Download an 18-second sample clip to run the examples as written, or use your own recording:
+    
+    
+    curl -fO https://docs.fish.audio/samples/sample-voice.mp3
+    
+
+Transcript of sample-voice.mp3
+
+Hello, and thank you for trying Fish Audio. This recording is a short reference sample for voice cloning. It has one speaker, a quiet room, and clear, steady speech, which is all a good clone needs. Upload it, and you will hear new sentences spoken in this same voice.
 
 Python
 
@@ -88,7 +96,7 @@ JavaScript
     
     client = FishAudio()  # reads FISH_API_KEY
     
-    with open("sample.wav", "rb") as f:
+    with open("sample-voice.mp3", "rb") as f:
         voice = client.voices.create(
             title="My Voice",
             voices=[f.read()],
@@ -107,7 +115,7 @@ JavaScript
       --form "description=Cloned from a studio sample" \
       --form visibility=private \
       --form train_mode=fast \
-      --form voices=@sample.wav
+      --form voices=@sample-voice.mp3
     
     # Returns the new model, including its "_id" and "state".
     
@@ -118,11 +126,11 @@ JavaScript
     
     const client = new FishAudioClient({ apiKey: process.env.FISH_API_KEY });
     
-    const sample = await readFile("reference.wav");
+    const sample = await readFile("sample-voice.mp3");
     
     const voice = await client.voices.ivc.create({
       title: "My Voice",
-      voices: [new File([sample], "reference.wav")],
+      voices: [new File([sample], "sample-voice.mp3")],
       description: "Cloned from a studio sample",
       visibility: "private",
     });

@@ -1,196 +1,168 @@
 ---
 url: https://docs.fish.audio/api-reference/endpoint/openapi-v1/speech-to-text/
-title: Speech to Text - Fish Audio
+title: Speech to Text API - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T00:41:16.975941+00:00
+fetched_at: 2026-12-17T14:31:07.015280+00:00
 ---
 
-# Speech to Text - Fish Audio
+# Speech to Text API - Fish Audio
 
 > Source: https://docs.fish.audio/api-reference/endpoint/openapi-v1/speech-to-text/
 
-Speech to Text
-
 cURL
+
+Python
+
+TypeScript
+
+Go
     
     
-    curl --request POST \
-      --url https://api.fish.audio/v1/asr \
-      --header 'Authorization: Bearer <token>' \
-      --header 'Content-Type: multipart/form-data' \
-      --form audio=@example-file \
-      --form 'language=<string>' \
-      --form ignore_timestamps=true
+    # speech.mp3 from the Text to Speech example.
+    curl --fail --request POST https://api.fish.audio/v1/asr \
+      --header "Authorization: Bearer $FISH_API_KEY" \
+      --header "model: transcribe-2-pro" \
+      --form audio=@speech.mp3 \
+      --form ignore_timestamps=false
     
     
-    import requests
     
-    url = "https://api.fish.audio/v1/asr"
+    from pathlib import Path
     
-    files = { "audio": ("example-file", open("example-file", "rb")) }
-    payload = {
-        "language": "<string>",
-        "ignore_timestamps": "true"
-    }
-    headers = {"Authorization": "Bearer <token>"}
+    from fishaudio import FishAudio
     
-    response = requests.post(url, data=payload, files=files, headers=headers)
+    client = FishAudio()  # reads FISH_API_KEY
     
-    print(response.text)
-    
-    
-    const form = new FormData();
-    form.append('audio', '<string>');
-    form.append('language', '<string>');
-    form.append('ignore_timestamps', 'true');
-    
-    const options = {method: 'POST', headers: {Authorization: 'Bearer <token>'}};
-    
-    options.body = form;
-    
-    fetch('https://api.fish.audio/v1/asr', options)
-      .then(res => res.json())
-      .then(res => console.log(res))
-      .catch(err => console.error(err));
+    # speech.mp3 from the Text to Speech example.
+    result = client.asr.transcribe(
+        audio=Path("speech.mp3").read_bytes(),
+        model="transcribe-2-pro",
+        include_timestamps=True,
+    )
+    print(result.text)
     
     
-    <?php
     
-    $curl = curl_init();
+    import { FishAudioClient } from "fish-audio";
+    import { readFile } from "node:fs/promises";
     
-    curl_setopt_array($curl, [
-      CURLOPT_URL => "https://api.fish.audio/v1/asr",
-      CURLOPT_RETURNTRANSFER => true,
-      CURLOPT_ENCODING => "",
-      CURLOPT_MAXREDIRS => 10,
-      CURLOPT_TIMEOUT => 30,
-      CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-      CURLOPT_CUSTOMREQUEST => "POST",
-      CURLOPT_POSTFIELDS => "-----011000010111000001101001\r\nContent-Disposition: form-data; name=\"audio\"; filename=\"example-file\"\r\nContent-Type: application/octet-stream\r\n\r\n<string>\r\n-----011000010111000001101001\r\nContent-Disposition: form-data; name=\"language\"\r\n\r\n<string>\r\n-----011000010111000001101001\r\nContent-Disposition: form-data; name=\"ignore_timestamps\"\r\n\r\ntrue\r\n-----011000010111000001101001--",
-      CURLOPT_HTTPHEADER => [
-        "Authorization: Bearer <token>",
-        "Content-Type: multipart/form-data"
-      ],
-    ]);
+    // Reads FISH_API_KEY from the environment.
+    const client = new FishAudioClient();
     
-    $response = curl_exec($curl);
-    $err = curl_error($curl);
+    // speech.mp3 from the Text to Speech example.
+    const audio = await readFile("speech.mp3");
+    const result = await client.speechToText.convert({
+      audio: new File([audio], "speech.mp3"),
+      model: "transcribe-2-pro",
+      ignore_timestamps: false,
+    });
+    console.log(result.text);
     
-    curl_close($curl);
-    
-    if ($err) {
-      echo "cURL Error #:" . $err;
-    } else {
-      echo $response;
-    }
     
     
     package main
     
     import (
+    	"context"
     	"fmt"
-    	"strings"
-    	"net/http"
-    	"io"
+    	"log"
+    	"os"
+    
+    	"github.com/fishaudio/fish-audio-go"
     )
     
     func main() {
-    
-    	url := "https://api.fish.audio/v1/asr"
-    
-    	payload := strings.NewReader("-----011000010111000001101001\r\nContent-Disposition: form-data; name=\"audio\"; filename=\"example-file\"\r\nContent-Type: application/octet-stream\r\n\r\n<string>\r\n-----011000010111000001101001\r\nContent-Disposition: form-data; name=\"language\"\r\n\r\n<string>\r\n-----011000010111000001101001\r\nContent-Disposition: form-data; name=\"ignore_timestamps\"\r\n\r\ntrue\r\n-----011000010111000001101001--")
-    
-    	req, _ := http.NewRequest("POST", url, payload)
-    
-    	req.Header.Add("Authorization", "Bearer <token>")
-    
-    	res, _ := http.DefaultClient.Do(req)
-    
-    	defer res.Body.Close()
-    	body, _ := io.ReadAll(res.Body)
-    
-    	fmt.Println(string(body))
-    
+    	client := fishaudio.NewClient() // reads FISH_API_KEY
+    	ctx := context.Background()
+    	// speech.mp3 from the Text to Speech example.
+    	audio, err := os.ReadFile("speech.mp3")
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	params := &fishaudio.TranscribeParams{
+    		Model:             "transcribe-2-pro",
+    		IncludeTimestamps: fishaudio.Bool(true),
+    	}
+    	result, err := client.ASR.Transcribe(
+    		ctx, audio, params,
+    	)
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	fmt.Println(result.Text)
     }
     
-    
-    HttpResponse<String> response = Unirest.post("https://api.fish.audio/v1/asr")
-      .header("Authorization", "Bearer <token>")
-      .body("-----011000010111000001101001\r\nContent-Disposition: form-data; name=\"audio\"; filename=\"example-file\"\r\nContent-Type: application/octet-stream\r\n\r\n<string>\r\n-----011000010111000001101001\r\nContent-Disposition: form-data; name=\"language\"\r\n\r\n<string>\r\n-----011000010111000001101001\r\nContent-Disposition: form-data; name=\"ignore_timestamps\"\r\n\r\ntrue\r\n-----011000010111000001101001--")
-      .asString();
-    
-    
-    require 'uri'
-    require 'net/http'
-    
-    url = URI("https://api.fish.audio/v1/asr")
-    
-    http = Net::HTTP.new(url.host, url.port)
-    http.use_ssl = true
-    
-    request = Net::HTTP::Post.new(url)
-    request["Authorization"] = 'Bearer <token>'
-    request.body = "-----011000010111000001101001\r\nContent-Disposition: form-data; name=\"audio\"; filename=\"example-file\"\r\nContent-Type: application/octet-stream\r\n\r\n<string>\r\n-----011000010111000001101001\r\nContent-Disposition: form-data; name=\"language\"\r\n\r\n<string>\r\n-----011000010111000001101001\r\nContent-Disposition: form-data; name=\"ignore_timestamps\"\r\n\r\ntrue\r\n-----011000010111000001101001--"
-    
-    response = http.request(request)
-    puts response.read_body
 
 200
 
+400
+
 401
-
-402
-
-403
-
-503
     
     
     {
-      "text": "<string>",
-      "duration": 123,
+      "duration": 2.690625,
+      "language": "English",
+      "language_code": "en",
+      "request_id": "fcf92cf2-1fd3-4bef-a385-fd40c135689c",
       "segments": [
         {
-          "text": "<string>",
-          "start": 123,
-          "end": 123
+          "end": 0.56,
+          "start": 0.0,
+          "text": "Hello"
+        },
+        {
+          "end": 1.28,
+          "start": 0.88,
+          "text": "welcome"
+        },
+        {
+          "end": 1.44,
+          "start": 1.36,
+          "text": "to"
+        },
+        {
+          "end": 1.84,
+          "start": 1.44,
+          "text": "Fish"
+        },
+        {
+          "end": 2.4,
+          "start": 1.84,
+          "text": "Audio"
         }
       ],
-      "language_code": "<string>",
-      "language": "<string>"
+      "speaker_turns": [
+        {
+          "end": 2.4,
+          "speaker": "speaker:0",
+          "start": 0.0,
+          "text": "Hello, welcome to Fish Audio."
+        }
+      ],
+      "text": "<|speaker:0|> Hello, welcome to Fish Audio."
     }
+    
     
     
     {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
+      "status": 400,
+      "message": "Invalid audio input: empty audio payload.",
+      "code": "invalid_audio",
+      "request_id": "787b6aff-c4bb-4eb1-a09e-008119589248"
     }
+    
     
     
     {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
+      "status": 401,
+      "message": "Invalid Token"
     }
     
-    
-    {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
-    }
-    
-    
-    {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
-    }
 
 ASR (v1)
 
-# Speech to Text
+# Speech to Text API
 
 Copy pageCopy page
 
@@ -210,184 +182,156 @@ asr
 
 Try it
 
-Speech to Text
-
 cURL
+
+Python
+
+TypeScript
+
+Go
     
     
-    curl --request POST \
-      --url https://api.fish.audio/v1/asr \
-      --header 'Authorization: Bearer <token>' \
-      --header 'Content-Type: multipart/form-data' \
-      --form audio=@example-file \
-      --form 'language=<string>' \
-      --form ignore_timestamps=true
+    # speech.mp3 from the Text to Speech example.
+    curl --fail --request POST https://api.fish.audio/v1/asr \
+      --header "Authorization: Bearer $FISH_API_KEY" \
+      --header "model: transcribe-2-pro" \
+      --form audio=@speech.mp3 \
+      --form ignore_timestamps=false
     
     
-    import requests
     
-    url = "https://api.fish.audio/v1/asr"
+    from pathlib import Path
     
-    files = { "audio": ("example-file", open("example-file", "rb")) }
-    payload = {
-        "language": "<string>",
-        "ignore_timestamps": "true"
-    }
-    headers = {"Authorization": "Bearer <token>"}
+    from fishaudio import FishAudio
     
-    response = requests.post(url, data=payload, files=files, headers=headers)
+    client = FishAudio()  # reads FISH_API_KEY
     
-    print(response.text)
-    
-    
-    const form = new FormData();
-    form.append('audio', '<string>');
-    form.append('language', '<string>');
-    form.append('ignore_timestamps', 'true');
-    
-    const options = {method: 'POST', headers: {Authorization: 'Bearer <token>'}};
-    
-    options.body = form;
-    
-    fetch('https://api.fish.audio/v1/asr', options)
-      .then(res => res.json())
-      .then(res => console.log(res))
-      .catch(err => console.error(err));
+    # speech.mp3 from the Text to Speech example.
+    result = client.asr.transcribe(
+        audio=Path("speech.mp3").read_bytes(),
+        model="transcribe-2-pro",
+        include_timestamps=True,
+    )
+    print(result.text)
     
     
-    <?php
     
-    $curl = curl_init();
+    import { FishAudioClient } from "fish-audio";
+    import { readFile } from "node:fs/promises";
     
-    curl_setopt_array($curl, [
-      CURLOPT_URL => "https://api.fish.audio/v1/asr",
-      CURLOPT_RETURNTRANSFER => true,
-      CURLOPT_ENCODING => "",
-      CURLOPT_MAXREDIRS => 10,
-      CURLOPT_TIMEOUT => 30,
-      CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-      CURLOPT_CUSTOMREQUEST => "POST",
-      CURLOPT_POSTFIELDS => "-----011000010111000001101001\r\nContent-Disposition: form-data; name=\"audio\"; filename=\"example-file\"\r\nContent-Type: application/octet-stream\r\n\r\n<string>\r\n-----011000010111000001101001\r\nContent-Disposition: form-data; name=\"language\"\r\n\r\n<string>\r\n-----011000010111000001101001\r\nContent-Disposition: form-data; name=\"ignore_timestamps\"\r\n\r\ntrue\r\n-----011000010111000001101001--",
-      CURLOPT_HTTPHEADER => [
-        "Authorization: Bearer <token>",
-        "Content-Type: multipart/form-data"
-      ],
-    ]);
+    // Reads FISH_API_KEY from the environment.
+    const client = new FishAudioClient();
     
-    $response = curl_exec($curl);
-    $err = curl_error($curl);
+    // speech.mp3 from the Text to Speech example.
+    const audio = await readFile("speech.mp3");
+    const result = await client.speechToText.convert({
+      audio: new File([audio], "speech.mp3"),
+      model: "transcribe-2-pro",
+      ignore_timestamps: false,
+    });
+    console.log(result.text);
     
-    curl_close($curl);
-    
-    if ($err) {
-      echo "cURL Error #:" . $err;
-    } else {
-      echo $response;
-    }
     
     
     package main
     
     import (
+    	"context"
     	"fmt"
-    	"strings"
-    	"net/http"
-    	"io"
+    	"log"
+    	"os"
+    
+    	"github.com/fishaudio/fish-audio-go"
     )
     
     func main() {
-    
-    	url := "https://api.fish.audio/v1/asr"
-    
-    	payload := strings.NewReader("-----011000010111000001101001\r\nContent-Disposition: form-data; name=\"audio\"; filename=\"example-file\"\r\nContent-Type: application/octet-stream\r\n\r\n<string>\r\n-----011000010111000001101001\r\nContent-Disposition: form-data; name=\"language\"\r\n\r\n<string>\r\n-----011000010111000001101001\r\nContent-Disposition: form-data; name=\"ignore_timestamps\"\r\n\r\ntrue\r\n-----011000010111000001101001--")
-    
-    	req, _ := http.NewRequest("POST", url, payload)
-    
-    	req.Header.Add("Authorization", "Bearer <token>")
-    
-    	res, _ := http.DefaultClient.Do(req)
-    
-    	defer res.Body.Close()
-    	body, _ := io.ReadAll(res.Body)
-    
-    	fmt.Println(string(body))
-    
+    	client := fishaudio.NewClient() // reads FISH_API_KEY
+    	ctx := context.Background()
+    	// speech.mp3 from the Text to Speech example.
+    	audio, err := os.ReadFile("speech.mp3")
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	params := &fishaudio.TranscribeParams{
+    		Model:             "transcribe-2-pro",
+    		IncludeTimestamps: fishaudio.Bool(true),
+    	}
+    	result, err := client.ASR.Transcribe(
+    		ctx, audio, params,
+    	)
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	fmt.Println(result.Text)
     }
     
-    
-    HttpResponse<String> response = Unirest.post("https://api.fish.audio/v1/asr")
-      .header("Authorization", "Bearer <token>")
-      .body("-----011000010111000001101001\r\nContent-Disposition: form-data; name=\"audio\"; filename=\"example-file\"\r\nContent-Type: application/octet-stream\r\n\r\n<string>\r\n-----011000010111000001101001\r\nContent-Disposition: form-data; name=\"language\"\r\n\r\n<string>\r\n-----011000010111000001101001\r\nContent-Disposition: form-data; name=\"ignore_timestamps\"\r\n\r\ntrue\r\n-----011000010111000001101001--")
-      .asString();
-    
-    
-    require 'uri'
-    require 'net/http'
-    
-    url = URI("https://api.fish.audio/v1/asr")
-    
-    http = Net::HTTP.new(url.host, url.port)
-    http.use_ssl = true
-    
-    request = Net::HTTP::Post.new(url)
-    request["Authorization"] = 'Bearer <token>'
-    request.body = "-----011000010111000001101001\r\nContent-Disposition: form-data; name=\"audio\"; filename=\"example-file\"\r\nContent-Type: application/octet-stream\r\n\r\n<string>\r\n-----011000010111000001101001\r\nContent-Disposition: form-data; name=\"language\"\r\n\r\n<string>\r\n-----011000010111000001101001\r\nContent-Disposition: form-data; name=\"ignore_timestamps\"\r\n\r\ntrue\r\n-----011000010111000001101001--"
-    
-    response = http.request(request)
-    puts response.read_body
 
 200
 
+400
+
 401
-
-402
-
-403
-
-503
     
     
     {
-      "text": "<string>",
-      "duration": 123,
+      "duration": 2.690625,
+      "language": "English",
+      "language_code": "en",
+      "request_id": "fcf92cf2-1fd3-4bef-a385-fd40c135689c",
       "segments": [
         {
-          "text": "<string>",
-          "start": 123,
-          "end": 123
+          "end": 0.56,
+          "start": 0.0,
+          "text": "Hello"
+        },
+        {
+          "end": 1.28,
+          "start": 0.88,
+          "text": "welcome"
+        },
+        {
+          "end": 1.44,
+          "start": 1.36,
+          "text": "to"
+        },
+        {
+          "end": 1.84,
+          "start": 1.44,
+          "text": "Fish"
+        },
+        {
+          "end": 2.4,
+          "start": 1.84,
+          "text": "Audio"
         }
       ],
-      "language_code": "<string>",
-      "language": "<string>"
+      "speaker_turns": [
+        {
+          "end": 2.4,
+          "speaker": "speaker:0",
+          "start": 0.0,
+          "text": "Hello, welcome to Fish Audio."
+        }
+      ],
+      "text": "<|speaker:0|> Hello, welcome to Fish Audio."
     }
+    
     
     
     {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
+      "status": 400,
+      "message": "Invalid audio input: empty audio payload.",
+      "code": "invalid_audio",
+      "request_id": "787b6aff-c4bb-4eb1-a09e-008119589248"
     }
+    
     
     
     {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
+      "status": 401,
+      "message": "Invalid Token"
     }
     
-    
-    {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
-    }
-    
-    
-    {
-      "status": 123,
-      "message": "<string>",
-      "reason": "<string>"
-    }
 
 This BETA endpoint transcribes one audio file per request. Send the audio as `multipart/form-data` (a file upload) or `application/msgpack`. Base64-encoded audio in a JSON body is not supported: such a request returns 400 `invalid_audio`.
 
@@ -672,6 +616,157 @@ Other 4xx (not 429)| `upstream_rejected`| Rare: the request was rejected during 
 
 **If you use`transcribe-1`:** its errors are JSON with `status` and `message`. Rely only on these two fields and on the HTTP status. See [Errors](https://docs.fish.audio/api-reference/errors) for retry and SDK exception examples.
 
+cURL
+
+Python
+
+TypeScript
+
+Go
+    
+    
+    # speech.mp3 from the Text to Speech example.
+    curl --fail --request POST https://api.fish.audio/v1/asr \
+      --header "Authorization: Bearer $FISH_API_KEY" \
+      --header "model: transcribe-2-pro" \
+      --form audio=@speech.mp3 \
+      --form ignore_timestamps=false
+    
+    
+    
+    from pathlib import Path
+    
+    from fishaudio import FishAudio
+    
+    client = FishAudio()  # reads FISH_API_KEY
+    
+    # speech.mp3 from the Text to Speech example.
+    result = client.asr.transcribe(
+        audio=Path("speech.mp3").read_bytes(),
+        model="transcribe-2-pro",
+        include_timestamps=True,
+    )
+    print(result.text)
+    
+    
+    
+    import { FishAudioClient } from "fish-audio";
+    import { readFile } from "node:fs/promises";
+    
+    // Reads FISH_API_KEY from the environment.
+    const client = new FishAudioClient();
+    
+    // speech.mp3 from the Text to Speech example.
+    const audio = await readFile("speech.mp3");
+    const result = await client.speechToText.convert({
+      audio: new File([audio], "speech.mp3"),
+      model: "transcribe-2-pro",
+      ignore_timestamps: false,
+    });
+    console.log(result.text);
+    
+    
+    
+    package main
+    
+    import (
+    	"context"
+    	"fmt"
+    	"log"
+    	"os"
+    
+    	"github.com/fishaudio/fish-audio-go"
+    )
+    
+    func main() {
+    	client := fishaudio.NewClient() // reads FISH_API_KEY
+    	ctx := context.Background()
+    	// speech.mp3 from the Text to Speech example.
+    	audio, err := os.ReadFile("speech.mp3")
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	params := &fishaudio.TranscribeParams{
+    		Model:             "transcribe-2-pro",
+    		IncludeTimestamps: fishaudio.Bool(true),
+    	}
+    	result, err := client.ASR.Transcribe(
+    		ctx, audio, params,
+    	)
+    	if err != nil {
+    		log.Fatal(err)
+    	}
+    	fmt.Println(result.Text)
+    }
+    
+
+200
+
+400
+
+401
+    
+    
+    {
+      "duration": 2.690625,
+      "language": "English",
+      "language_code": "en",
+      "request_id": "fcf92cf2-1fd3-4bef-a385-fd40c135689c",
+      "segments": [
+        {
+          "end": 0.56,
+          "start": 0.0,
+          "text": "Hello"
+        },
+        {
+          "end": 1.28,
+          "start": 0.88,
+          "text": "welcome"
+        },
+        {
+          "end": 1.44,
+          "start": 1.36,
+          "text": "to"
+        },
+        {
+          "end": 1.84,
+          "start": 1.44,
+          "text": "Fish"
+        },
+        {
+          "end": 2.4,
+          "start": 1.84,
+          "text": "Audio"
+        }
+      ],
+      "speaker_turns": [
+        {
+          "end": 2.4,
+          "speaker": "speaker:0",
+          "start": 0.0,
+          "text": "Hello, welcome to Fish Audio."
+        }
+      ],
+      "text": "<|speaker:0|> Hello, welcome to Fish Audio."
+    }
+    
+    
+    
+    {
+      "status": 400,
+      "message": "Invalid audio input: empty audio payload.",
+      "code": "invalid_audio",
+      "request_id": "787b6aff-c4bb-4eb1-a09e-008119589248"
+    }
+    
+    
+    
+    {
+      "status": 401,
+      "message": "Invalid Token"
+    }
+    
+
 #### Authorizations
 
 Authorization
@@ -692,7 +787,7 @@ enum<string>
 
 default:transcribe-1
 
-Specify which speech-to-text model to use.
+The speech-to-text model. `transcribe-2-pro` is recommended. `transcribe-1-pro` is the previous Pro model. `transcribe-1` is deprecated and retires on December 31, 2026. If the header is missing or its value is not an exact match, the request is served and billed as `transcribe-1`, without an error. Send it for multipart and MessagePack requests alike; a `model` field in the body is ignored.
 
 Available options: 
 
@@ -712,13 +807,13 @@ file
 
 required
 
-Audio file to be converted to text
+The recording, exactly one per request: a file part in a multipart form, or binary (`bin`) bytes in MessagePack. The format is detected from the contents, not the file name. The Pro models accept WAV, MP3, AAC (including M4A/MP4), FLAC, Ogg (Opus or Vorbis), WebM/Matroska and MOV (the first audio track of a video); `transcribe-1` accepts WAV, MP3, AAC, FLAC and Ogg. AIFF, Core Audio Format, WMA, AMR, AC-3 and raw (headerless) PCM are not supported. Base64 audio in a JSON body is not supported either.
 
 language
 
 string | null
 
-Optional hint. The language is auto-detected regardless; the detected language is returned as `language_code`.
+Optional language hint, such as `en`, `ja` or `es`. An empty multipart value counts as unset. With `transcribe-1-pro`, send a lowercase ISO 639-1 code: the language is detected automatically either way, and the hint does not force the transcript into it. `transcribe-2-pro` passes the hint to the model as guidance and takes ISO 639-1 and ISO 639-3 codes, English language names and locales such as `pt-BR`, in any letter case. A hint that model does not recognize, such as `auto`, is ignored without an error. Send the language that is actually spoken: a wrong hint can change the transcript.
 
 ignore_timestamps
 
@@ -726,7 +821,77 @@ boolean
 
 default:true
 
-Whether to return precise timestamps in the text, this will increase the latency in audio shorter than 30 seconds
+`true` (the default): no timestamps. `false`: return word-level `segments` and, with the Pro models, `speaker_turns`; timestamps add processing time. In multipart forms, any value other than `true` (case-insensitive), including `1` or an empty value, is read as `false`. In MessagePack, send a boolean.
+
+tag_audio_events
+
+boolean
+
+default:true
+
+Pro models only. `true` (the default): bracketed emotion and vocal-event cues such as `[laughter]` stay in `text` and in `speaker_turns`. `false`: the cues are removed. Timestamps, `duration` and billing do not change.
+
+diarize
+
+booleanenum<string>booleanenum<string>
+
+default:auto
+
+Pro models only. `auto` (the default) or `true`: return `speaker_turns` when timestamps are requested, and speaker markers in `text`. `false`: omit `speaker_turns` and the speaker markers in `text`; the rest of the transcript does not change. In multipart forms, send `auto`, `true` or `false`, in any letter case; in MessagePack, a boolean or one of those lowercase strings.
+
+num_speakers
+
+integer | null
+
+Pro models only. The expected number of speakers. Cannot be combined with `min_speakers` or `max_speakers`, or sent with `diarize=false`. Speaker-count hints are best effort: they guide speaker identification on longer recordings and may have no effect on short ones. In multipart forms, digits only; in MessagePack, an integer, not a float or a string.
+
+Required range: `1 <= x <= 4294967295`
+
+min_speakers
+
+integer | null
+
+Pro models only. The lowest number of speakers to expect; must not exceed `max_speakers`. Cannot be sent with `diarize=false`. Best effort, as `num_speakers`.
+
+Required range: `1 <= x <= 4294967295`
+
+max_speakers
+
+integer | null
+
+Pro models only. The highest number of speakers to expect; must not be less than `min_speakers`. Cannot be sent with `diarize=false`. Best effort, as `num_speakers`.
+
+Required range: `1 <= x <= 4294967295`
+
+text_format
+
+enum<string>
+
+default:written
+
+`transcribe-2-pro` only; `transcribe-1-pro` ignores it. How numbers, dates, times and amounts are written, for the whole recording. `written` (the default): in digits and symbols, such as `3:30` or `20%`. `spoken`: in words, as they were said, such as `twenty-five dollars`. With `keyterms`, `spoken` is not always followed; for spoken numbers, send the request without key terms. In multipart forms, any letter case.
+
+Available options: 
+
+`written`, 
+
+`spoken`
+
+verbatim
+
+boolean
+
+default:true
+
+`transcribe-2-pro` only; `transcribe-1-pro` ignores it. `true` (the default): filler words, stutters, repetitions and false starts stay in the transcript. `false`: filler sounds, stutters, accidental repetitions and short false starts are left out; nothing is reworded, and meaningful words and short replies such as `Mm-hmm` stay. In multipart forms, `true` or `false` in any letter case; in MessagePack, a boolean.
+
+keyterms
+
+string[] | null
+
+`transcribe-2-pro` only; `transcribe-1-pro` ignores it. Up to 128 words or short phrases that may be spoken, such as names, products and technical terms, for the transcript to spell as you list them. List only terms likely to occur. In multipart forms, repeat the field once per term; in MessagePack, send an array of strings (`nil` or an empty array means none). Each term, once leading and trailing whitespace is removed and each run of whitespace inside it is read as one space, is at most 50 characters and 8 words; it cannot be empty, contain an ASCII comma, any of `\ < > [ ] { }`, or control and invisible formatting characters (the zero-width non-joiner and joiner aside), or start with `style:`, `format:`, `verbatim:`, `tags:`, `language hint:` or `glossary:` in any letter case. A term listed twice is used once; two that differ only in letter case or character width are refused. All the terms together must fit in the model's limit of 1024 tokens. A term that breaks a rule returns 400 `invalid_parameter`, naming its position (such as `keyterms[3]`). Key terms do not change the price.
+
+Maximum array length: `128`
 
 #### Response
 
@@ -734,7 +899,9 @@ Whether to return precise timestamps in the text, this will increase the latency
 
 application/json
 
-Request fulfilled, document follows
+The transcript. The request is synchronous: the response arrives when the whole file has been transcribed.
+
+A transcript. A field that is not returned is absent from the JSON, never `null`; do not depend on the order of the keys. With `transcribe-1`, rely on `text`, `duration`, `segments`, `language` and `language_code`: speaker markers, `speaker_turns` and `request_id` are features of the Pro models (`transcribe-1-pro`, `transcribe-2-pro`).
 
 text
 
@@ -742,13 +909,15 @@ string
 
 required
 
+The full transcript. With the Pro models it carries inline speaker markers such as `<|speaker:0|>` (none with `diarize=false`) and, unless `tag_audio_events=false`, bracketed emotion and vocal-event cues such as `[laughter]`. Text before the first marker belongs to the first turn, and unless you send `diarize=false`, a transcript without markers comes from one speaker (speaker 0). Do not depend on the exact spacing around markers.
+
 duration
 
 number
 
 required
 
-Duration of the audio in seconds
+Length of the audio in seconds, including silence.
 
 segments
 
@@ -756,19 +925,35 @@ ASRSegment · object[]
 
 required
 
+Word-level timestamps. Empty (`[]`) when `ignore_timestamps` is `true` (the default), when no speech was found, or when timing is temporarily unavailable.
+
+Show child attributes
+
+speaker_turns
+
+ASRSpeakerTurn · object[] | null
+
+Pro models only. The transcript as timed speaker turns, in order. Returned when `ignore_timestamps` is `false` and `diarize` is not `false`, and absent otherwise; `[]` when no speech was found. When you request timestamps, prefer it over parsing the markers in `text`.
+
 Show child attributes
 
 language_code
 
 string | null
 
-Detected language as an ISO 639-1 code (e.g. `en`, `ja`). Omitted if no language is detected.
+The language as a two-letter ISO 639-1 code, such as `en`. Omitted when unknown. If the language cannot be determined and you sent a `language` hint, this reports your hint. With `transcribe-2-pro` it reports the language of a hint the model recognizes, such as `pt` for `pt-BR`, when the transcript agrees with it. A response reports one language, even for a recording that switches languages.
 
 language
 
 string | null
 
-Detected language name (e.g. `English`). For display only; use `language_code` in code.
+The language's English name, such as `English`, for display; use `language_code` in code. With `transcribe-2-pro`, the language of your `language` hint when the model recognizes it and the transcript agrees with it. Omitted when it cannot be determined.
+
+request_id
+
+string | null
+
+Pro models only. A unique ID for this request, also returned in the `x-request-id` response header and in Pro model error bodies. Include it when you contact support.
 
 Was this page helpful?
 
@@ -776,4 +961,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/api-reference/endpoint/openapi-v1/speech-to-text.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/api-reference/endpoint/openapi-v1/speech-to-text)
 
-[Duplex API Converse](https://docs.fish.audio/api-reference/endpoint/websocket/duplex-api-converse)[WebSocket Realtime Speech to Text](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime)
+[Audio Infill](https://docs.fish.audio/api-reference/endpoint/openapi-v1/audio-infill)[WebSocket Realtime Speech to Text](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime)

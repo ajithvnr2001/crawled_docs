@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/api-keys-and-scopes/
 title: API Key Types, Scopes, and Spend Limits - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T20:56:41.930895+00:00
+fetched_at: 2026-12-17T14:31:02.902263+00:00
 ---
 
 # API Key Types, Scopes, and Spend Limits - Fish Audio
@@ -20,7 +20,7 @@ Back to top
   * Inspecting your key programmatically
   * Handling scope and spend errors
     * Inference edge gateway (/v1/tts, /v1/asr, /v1/asr/realtime, /v1/tts/live, /v1/duplex/converse, /v1/voice-design)
-    * Platform API (/v1/auth/tokens, /model/*, /wallet/*, /v1/agent/*, /v1/pronunciation-dictionaries/*)
+    * Platform API (/v1/auth/tokens, /v1/billing/*, /model/*, /wallet/*, /v1/agent/*, /v1/pronunciation-dictionaries/*)
   * Next steps
 
 
@@ -66,7 +66,7 @@ Scope| Category| Covers| Ephemeral-capable| Admin-only
 `agents:write`| Voice Agents| Create, update, publish, roll back, and delete agents, tools, knowledge sources, tests, and phone numbers (also satisfies ending sessions and outbound calls)| No| No  
 `agents:session`| Voice Agents| Start and end live agent sessions (`POST /v1/agent/sessions`, `POST /v1/agent/sessions/{session_id}/end`) and place outbound phone calls| Reserved (gateway routes only; REST `/v1/agent/sessions` uses `sk-fish-`)| No  
 `tokens:mint`| Auth| Mint single-use `ek-fish-` tokens via [`POST /v1/auth/tokens`](https://docs.fish.audio/api-reference/endpoint/apikey/mint-ephemeral-token); must be paired with at least one ephemeral-capable scope| No| No  
-`billing:read`| Admin| Read API credit balance and package usage (`GET /wallet/{user_id}/api-credit`, `GET /wallet/{user_id}/package`)| No| Yes  
+`billing:read`| Admin| Read daily billing usage and cost breakdowns (`GET /v1/billing/usage`), API credit balance (`GET /wallet/{user_id}/api-credit`), and package usage (`GET /wallet/{user_id}/package`)| No| Yes  
 `audit_log:read`| Admin| Pull team audit logs into a SIEM (`GET /v1/audit-logs`); requires Scale, Enterprise, or approved audit-log access| No| Yes  
   
 For browser or mobile voice-agent clients, create a session on your backend with your `sk-fish-` key via `POST /v1/agent/sessions` (which issues its own short-lived client join token); see [Authenticated Sessions](https://docs.fish.audio/agents/deploy/authenticated-sessions).
@@ -125,7 +125,9 @@ HTTP Status| `x-fish-error-code` header| Extra headers| Meaning
 `402`| `api_key_spend_limit_exceeded`| `x-fish-error-source: gateway`| The API key (or ephemeral token’s parent key) reached its USD spend limit.  
 `403`| `insufficient_scope`| `x-fish-error-source: gateway`, `x-fish-required-scope: <scope>`| The scoped key or ephemeral token lacks the scope required by this endpoint.  
   
-### Platform API (`/v1/auth/tokens`, `/model/*`, `/wallet/*`, `/v1/agent/*`, `/v1/pronunciation-dictionaries/*`)
+The other gateway codes, such as `missing_api_key` and `concurrency_exceeded`, are listed in [Errors](https://docs.fish.audio/api-reference/errors#machine-codes).
+
+### Platform API (`/v1/auth/tokens`, `/v1/billing/*`, `/model/*`, `/wallet/*`, `/v1/agent/*`, `/v1/pronunciation-dictionaries/*`)
 
 Platform API scope and spend errors return structured JSON fields (note that `GET /v1/audit-logs` returns `{"status": 403, "message": "This endpoint requires an API key with the audit_log:read scope."}` instead):
 
@@ -168,4 +170,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/developer-guide/getting-started/api-keys-and-scopes.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/developer-guide/getting-started/api-keys-and-scopes)
 
-[Tools](https://docs.fish.audio/overview/mcp/tools)[One-Time Tokens](https://docs.fish.audio/developer-guide/getting-started/ephemeral-tokens)
+[Models and prices](https://docs.fish.audio/overview/mcp/models)[One-Time Tokens](https://docs.fish.audio/developer-guide/getting-started/ephemeral-tokens)

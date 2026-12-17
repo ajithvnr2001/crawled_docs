@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/overview/
 title: Voice Agents Overview - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T18:11:22.432747+00:00
+fetched_at: 2026-12-17T14:31:00.558002+00:00
 ---
 
 # Voice Agents Overview - Fish Audio
@@ -16,6 +16,7 @@ Back to top
   * Three surfaces, one agent
   * From draft to production
   * Capabilities
+  * Choosing the right voice product
 
 
 
@@ -127,6 +128,17 @@ Transcripts, tool timelines, and per-speaker recordings. You choose what each ag
 ## Post-call analysis & webhooks
 
 Automatic summaries, structured data extraction, and success criteria, delivered to your systems via [webhooks](https://docs.fish.audio/agents/monitor/webhooks).
+
+## Choosing the right voice product
+
+Option| Listen| Think| Speak| Phone and hosting  
+---|---|---|---|---  
+**[Agent Platform](https://docs.fish.audio/agents/overview)** [From $0.0325 / min through Dec 31](https://docs.fish.audio/agents/pricing)| Fish Audio hosts it all. Use our LLM or bring your own.  
+**[Fish Realtime](https://docs.fish.audio/features/fish-realtime)** $1.20 / session hour| Fish Audio: one speech-to-speech model| You  
+**[Duplex API](https://docs.fish.audio/features/duplex-api)** $1.00 / session hour One connection. Turn‑taking included.| Fish AudioYour LLMFish Audio| You  
+**Your own pipeline** [Billed per API](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits) Three APIs you connect.| [Speech to Text](https://docs.fish.audio/features/speech-to-text/realtime)| Your LLM| [Text to Speech](https://docs.fish.audio/features/text-to-speech/realtime)| You  
+  
+No backend yet? Start with [Agent Platform](https://docs.fish.audio/agents/overview). Already have an LLM app? Start with the [Duplex API](https://docs.fish.audio/features/duplex-api).
 
 Was this page helpful?
 
