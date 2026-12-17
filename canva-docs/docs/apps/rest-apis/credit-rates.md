@@ -2,7 +2,7 @@
 url: https://www.canva.dev/docs/apps/rest-apis/credit-rates/
 title: Canva REST API credit rates - Canva Developers SDK Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-12-02T07:20:12.706323+00:00
+fetched_at: 2026-12-17T16:07:33.441338+00:00
 ---
 
 # Canva REST API credit rates - Canva Developers SDK Documentation
@@ -71,6 +71,7 @@ The following tables list the credits that each job uses.
 API job| Credits  
 ---|---  
 [Create design autofill job](https://www.canva.dev/docs/apps/rest-apis/reference/autofills/create-design-autofill-job/)| 10 credits per page  
+[Create design generation job](https://www.canva.dev/docs/apps/rest-apis/reference/generations/create-design-generation-job/)| 10 credits per page  
 [Create design resize job](https://www.canva.dev/docs/apps/rest-apis/reference/resizes/create-design-resize-job/)| 1 credit per resize  
 [Create design merge job](https://www.canva.dev/docs/apps/rest-apis/reference/merges/create-design-merge-job/)| 1 credit per merge  
   

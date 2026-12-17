@@ -2,7 +2,7 @@
 url: https://www.canva.dev/docs/audit-logs/setup/
 title: Set up Canva audit logs - Canva Audit Logs Documentation
 method: scrapling+scrapegraph
-fetched_at: 2026-10-21T13:56:56.385630+00:00
+fetched_at: 2026-12-17T16:07:33.372860+00:00
 ---
 
 # Set up Canva audit logs - Canva Audit Logs Documentation
@@ -61,7 +61,7 @@ The AWS S3 bucket and role configuration section of the audit logs settings page
 
 To create an Amazon S3 Bucket for Canva audit logs:
 
-  1. In a new tab or window, sign into the [AWS Management Console⁠(opens in a new tab or window)](https://aws.amazon.com/console/).
+  1. In a new tab or window, sign in to the [AWS Management Console⁠(opens in a new tab or window)](https://aws.amazon.com/console/).
 
   2. Open the [S3 console⁠(opens in a new tab or window)](https://console.aws.amazon.com/s3/).
 
@@ -291,15 +291,28 @@ To save the details of the S3 bucket and IAM Role and start audit logging:
   2. In the section **AWS S3 bucket and role configuration** , add or check the following details:
 
      * **Region** : The region of the AWS S3 bucket. For example: _US East (N.Virginia)_. For a list of AWS regions, visit [AWS Documentation — Amazon Simple Storage Service endpoints and quotas⁠(opens in a new tab or window)](https://docs.aws.amazon.com/general/latest/gr/s3.html#s3_region).
-     * **AWS role ARN** : The Amazon Resource Name [ARN⁠(opens in a new tab or window)](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference-arns.html) of the AWS Role Canva will use to access the S3 bucket. For example: `arn:aws:iam:region:account-id:resource-id`.
+     * **AWS role ARN** : The [Amazon Resource Name (ARN)⁠(opens in a new tab or window)](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference-arns.html) of the IAM role you created for Canva. For example, `arn:aws:iam::123456789012:role/canva-audit-logs-s3-upload-role`.
      * **S3 bucket name** : The name of your Canva audit logs S3 bucket. For example: `my-canva-audit-logs-bucket`.
-     * **S3 key prefix** : An optional [S3 key prefix⁠(opens in a new tab or window)](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-prefixes.html). For example: `bucket/canva/auditlogs`.
+     * **S3 key prefix** : An optional [S3 key prefix⁠(opens in a new tab or window)](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-prefixes.html). For example, `canva/auditlogs`. Prefixes are case-sensitive.
   3. Click **Save**.
 
 
 
 
-If successful, you'll receive and on-screen notification: **AWS S3 bucket and role configuration saved.** If your users are actively using Canva, audit logs will begin arriving in your S3 bucket within a few minutes.
+After you save your settings, you should see **AWS S3 bucket and role configuration saved.** If your users are active in Canva, audit logs should start arriving in your S3 bucket within a few minutes.
+
+## Troubleshoot audit log delivery issues
+
+If audit logs aren't arriving in your S3 bucket, compare your [Canva **Audit logs** settings⁠(opens in a new tab or window)](https://www.canva.com/settings/audit-logs) with your AWS configuration.
+
+  * Check that **S3 bucket name** and **Region** match the bucket in the Amazon S3 console.
+  * Check that **AWS role ARN** matches the [ARN of the IAM role you created for Canva](https://www.canva.dev/docs/audit-logs/setup/#get-the-aws-role-arn).
+  * S3 key prefixes are case-sensitive. For example, if your IAM policy only allows uploads to the `canva` folder, entering `CANVA` in your Canva settings will prevent audit logs from being delivered.
+  * Check that the IAM role has [permission to upload files](https://www.canva.dev/docs/audit-logs/setup/#grant-canva-access-to-the-s3-bucket) (`s3:PutObject`) to that destination.
+
+
+
+If you change any settings in Canva, click **Save**. If audit logs still don't arrive after a few minutes of activity in Canva, [contact Canva Support⁠(opens in a new tab or window)](https://www.canva.com/help/contact-us/).
 
 ## Disconnect from your S3 bucket
 
