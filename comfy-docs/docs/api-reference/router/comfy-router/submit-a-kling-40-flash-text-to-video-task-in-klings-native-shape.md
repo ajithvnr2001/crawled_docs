@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/api-reference/router/comfy-router/submit-a-kling-40-flash-text-to-video-task-in-klings-native-shape/
 title: Submit a Kling 4.0 Flash text-to-video task in Kling's native shape. - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T23:50:03.327576+00:00
+fetched_at: 2026-12-17T14:02:17.133148+00:00
 ---
 
 # Submit a Kling 4.0 Flash text-to-video task in Kling's native shape. - ComfyUI
@@ -200,6 +200,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -241,6 +242,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -282,6 +284,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -323,6 +326,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -364,6 +368,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -405,6 +410,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -446,6 +452,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -487,6 +494,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -528,6 +536,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -569,6 +578,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -829,6 +839,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -870,6 +881,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -911,6 +923,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -952,6 +965,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -993,6 +1007,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -1034,6 +1049,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -1075,6 +1091,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -1116,6 +1133,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -1157,6 +1175,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -1198,6 +1217,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -1279,7 +1299,7 @@ options
 
 object | null
 
-General configuration such as watermark options. `options.callback_url` and `options.external_task_id` are not supported; Comfy Router refuses a request that sets either inside `options`. A top-level `callback_url` or `external_task_id` is not part of this schema and is removed before the request reaches Kling. An explicit null `options` is treated as absent.
+General configuration such as watermark options. `callback_url` and `external_task_id` are not supported: both are removed, at the top level and inside `options`, before the request reaches Kling. Poll by the task id in the submit response. An explicit null `options` is treated as absent.
 
 Show child attributes
 
@@ -1323,4 +1343,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/api-reference/router/comfy-router/submit-a-kling-40-flash-text-to-video-task-in-klings-native-shape.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/api-reference/router/comfy-router/submit-a-kling-40-flash-text-to-video-task-in-klings-native-shape)
 
-[Submit a Kling 4.0 text-to-video task in Kling's native shape.](https://docs.comfy.org/api-reference/router/comfy-router/submit-a-kling-40-text-to-video-task-in-klings-native-shape)[All models](https://docs.comfy.org/development/comfy-router/models)
+[Submit a Kling 4.0 text-to-video task in Kling's native shape.](https://docs.comfy.org/api-reference/router/comfy-router/submit-a-kling-40-text-to-video-task-in-klings-native-shape)

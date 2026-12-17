@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/agent-tools/cli/
 title: Comfy CLI: \u0437\u0430\u043f\u0443\u0441\u043a ComfyUI \u0438\u0437 \u0442\u0435\u0440\u043c\u0438\u043d\u0430\u043b\u0430 - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:48:16.614425+00:00
+fetched_at: 2026-12-17T14:02:06.672043+00:00
 ---
 
 # Comfy CLI: запуск ComfyUI из терминала - ComfyUI
@@ -132,10 +132,10 @@ CLI загружает локальные файлы, отправляет за�
 
 Категория| Примеры  
 ---|---  
-**Изображения**| `flux-pro`, `flux-ultra`, `flux-kontext`, `nano-banana`, `grok`, `grok-edit`, `ideogram-edit`, `dalle`, `recraft`, `stability`  
-**Видео**| `seedance`, `kling`, `luma`, `runway`, `pika`, `vidu`, `hailuo`, `moonvalley`, `grok-video`  
+**Изображения**| `flux-pro`, `flux-ultra`, `flux-2`, `flux-kontext`, `flux-kontext-max`, `nano-banana`, `grok`, `grok-edit`, `ideogram`, `ideogram-edit`, `dalle`, `dalle-edit`, `recraft`, `runway`  
+**Видео**| `seedance`, `kling`, `kling-i2v`, `kling-lipsync`, `hailuo`, `pika`, `pika-i2v`, `vidu`, `vidu-i2v`, `vidu-extend`, `grok-video`, `runway-i2v`  
   
-Выполните `comfy generate list`, чтобы увидеть полный набор в вашем окружении.
+Выполните `comfy generate list`, чтобы увидеть полный набор в вашем окружении. В версии 1.30.0 удалены `luma`, `luma-i2v` и `kling-extend`: провайдеры отключили эти модели. Теперь `comfy generate` отклоняет их с ошибкой неизвестной модели. Для `comfy generate resume` они по-прежнему разрешаются, поэтому задание, запущенное до отключения, всё ещё можно забрать. `moonvalley-t2v` и `moonvalley-i2v` тоже удалены: Moonvalley отключила свой API 2026-11-30, и каждый вызов этих маршрутов промптов отклоняется, хотя `comfy generate` всё ещё принимает псевдоним. Используйте другую модель для видео.
 
 ## Примеры использования
 
@@ -211,12 +211,12 @@ CLI загружает локальные файлы, отправляет за�
 
 Всё, что описано выше, представляет собой краткую сводку для агентов. Полное руководство подробно разбирает каждую команду:
 
-  * `comfy run`, `comfy jobs` и `comfy validate` для полных рабочих процессов
+  * `comfy run`, `comfy jobs` и `comfy workflow validate` для полных рабочих процессов
   * `comfy templates` и редактирование слотов в `comfy workflow`
-  * Обзор `comfy nodes` и `comfy models`
+  * Обзор `comfy nodes` и `comfy model`
   * Конверты `--json` и `comfy --json discover` для агентов
 
-→ [Начало работы с Comfy CLI](https://docs.comfy.org/ru/comfy-cli/getting-started) (полная документация)
+`comfy validate` и `comfy models` — устаревшие псевдонимы `comfy workflow validate` и `comfy model`. → [Начало работы с Comfy CLI](https://docs.comfy.org/ru/comfy-cli/getting-started) (полная документация)
 
 ## Навыки агента
 

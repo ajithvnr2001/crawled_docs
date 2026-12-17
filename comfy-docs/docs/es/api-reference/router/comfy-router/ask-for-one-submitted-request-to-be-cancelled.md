@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/api-reference/router/comfy-router/ask-for-one-submitted-request-to-be-cancelled/
 title: Ask for one submitted request to be cancelled. - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-06T16:13:13.218925+00:00
+fetched_at: 2026-12-17T14:02:16.302004+00:00
 ---
 
 # Ask for one submitted request to be cancelled. - ComfyUI
@@ -142,6 +142,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -183,6 +184,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -224,6 +226,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -265,6 +268,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -312,6 +316,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -353,6 +358,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -394,6 +400,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -604,6 +611,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -645,6 +653,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -686,6 +695,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -727,6 +737,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -774,6 +785,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -815,6 +827,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -856,6 +869,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",

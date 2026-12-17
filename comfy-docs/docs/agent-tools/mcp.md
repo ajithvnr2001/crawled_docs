@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/agent-tools/mcp/
 title: Comfy MCP: Connect AI Agents to ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-17T10:46:15.157345+00:00
+fetched_at: 2026-12-17T14:02:08.454693+00:00
 ---
 
 # Comfy MCP: Connect AI Agents to ComfyUI - ComfyUI
@@ -10,6 +10,8 @@ fetched_at: 2026-10-17T10:46:15.157345+00:00
 > Source: https://docs.comfy.org/agent-tools/mcp/
 
 ## On this page
+
+Back to top
 
   * Overview
     * Which connection do I want?
@@ -37,8 +39,6 @@ fetched_at: 2026-10-17T10:46:15.157345+00:00
 
 
 
-Agent Tools
-
 # Comfy MCP: Connect AI Agents to ComfyUI
 
 Copy pageCopy page
@@ -47,21 +47,13 @@ Connect AI agents to ComfyUI over the Model Context Protocol. Generate images, v
 
 Copy pageCopy page
 
-## 
-
-​
-
-Overview
+## Overview
 
 **Comfy MCP** connects AI agents to ComfyUI over the [Model Context Protocol](https://modelcontextprotocol.io). Once connected, you can generate images, video, audio and 3D, search models, nodes and templates, and run real ComfyUI workflows from a chat with your agent. It comes with two connections: a **Comfy Cloud** connection and a **local ComfyUI** connection, with the local one fully open source.
 
 **Stuck on anything below? The best way is to hand this page to your agent and ask for help.**
 
-### 
-
-​
-
-Which connection do I want?
+### Which connection do I want?
 
 **For new users, we recommend starting with the cloud connection** — it is the simplest setup. If you use claude.ai, ChatGPT, or the Claude Desktop chat app, the cloud connection is also the more compatible choice. **If you already run ComfyUI locally or in your own deployed environment, or you work mostly in a coding agent** like Claude Code, Cursor, or Codex, start with the **local** connection.
 
@@ -69,19 +61,11 @@ Which connection do I want?
 
 Running both at once is normal, and most clients host two MCP servers happily. They sign in to the same Comfy account, but **separately** — one sign-in does not cover the other.
 
-## 
-
-​
-
-Comfy Cloud MCP Connection
+## Comfy Cloud MCP Connection
 
 The hosted connection, linking your agent to your **Comfy Cloud** account. Nothing to install, and workflows run on Comfy Cloud GPUs. To learn more about Comfy Cloud, see [Comfy Cloud](https://docs.comfy.org/get_started/cloud).
 
-### 
-
-​
-
-Set up the cloud connection
+### Set up the cloud connection
 
 You need a [Comfy Cloud](https://cloud.comfy.org) account before connecting. [Sign up](https://cloud.comfy.org) if you do not have one yet; new users get **5 free runs** to try it out. OAuth sign-in during setup uses your Comfy account.
 
@@ -429,11 +413,7 @@ For Claude Code from the terminal:
 
 Prefer `${env:COMFY_API_KEY}` or your client’s secret interpolation instead of hardcoding keys in config files you commit to Git.
 
-### 
-
-​
-
-What your agent can do
+### What your agent can do
 
 You do not call MCP tools yourself. Your agent picks the right tool based on what you ask for. Slash commands and prompts (below) are shortcuts that steer the agent toward common tasks, but plain language works too (“generate an image of a cat astronaut”, “upscale this photo”, “find a Wan 2.2 video template”). Typical flow:
 
@@ -443,11 +423,7 @@ You do not call MCP tools yourself. Your agent picks the right tool based on wha
 
 The server prefers matching [pre-built templates](https://comfy.org/workflows) before building a workflow from scratch, which tends to produce better results faster.
 
-### 
-
-​
-
-Cloud MCP tools
+### Cloud MCP tools
 
 These are the tools your agent has access to once connected. Names match what appears in MCP client logs and debugging output. **Discovery**
 
@@ -461,6 +437,9 @@ Tool| Description
 `get_node`| Get the complete input spec for specific nodes, including full option lists  
 `cql`| Run a [CQL](https://github.com/Comfy-Org/cql) graph query for structural questions (for example, which nodes produce images, or paths between node types). Use `search_nodes` when you need full input specs for a specific node  
 `get_prompting_guide`| Prompt style and recommended settings (steps, cfg, sampler, resolution) per model family  
+`get_catalog_overview`| High-level map of the catalog: the available model, template, and node facets, plus model counts by source. A useful first orientation call  
+`get_creative_technique`| Fetch a recipe for a named creative technique (recommended nodes and settings) before concluding that a goal is not achievable  
+`estimate_credits`| Offline pre-run cost estimate for a workflow or template. It prices paid **API nodes only** (partner models such as Flux or Grok) and excludes GPU, queue, and storage time, so an estimate of `0` means “not priced”, not “free”. See Credits and spending  
   
 **Generation**
 
@@ -493,6 +472,7 @@ Tool| Description
 `save_workflow`| Save a workflow to your Comfy Cloud account  
 `update_workflow`| Update an existing workflow in place as a new version (earlier versions stay recoverable)  
 `run_saved_workflow`| Run a saved workflow by filename — the server converts it from editor format to executable format automatically  
+`get_workflow_upload_url`| Get a single-use upload URL for a workflow file. Completing the upload saves the workflow to your Comfy Cloud account, which is handy for workflows too large to pass inline  
   
 **Sharing workflows**
 
@@ -509,11 +489,18 @@ Tool| Description
 `get_app_mode_url`| Get the stable link that opens a workflow as a runnable app  
 `get_workflow_canvas_url`| Get a link that opens a workflow directly on the Comfy Cloud canvas, ready to view, edit, or run  
   
+**Billing and usage**
+
+Tool| Description  
+---|---  
+`get_usage_report`| Invoice-backed usage and spend after the fact. It does not include a live credit balance  
+`get_billing_activity`| A feed of per-job usage and account events, newest first. It is the closest per-job cost signal: cloud-GPU jobs report GPU seconds, and API-node jobs report credits used  
+`get_billing_status`| Credit balance, subscription tier, and billing link. **Not generally available:** off by default and hidden until billing reconciliation ships, so most connections will not expose it. For spend, use `get_usage_report` or `get_billing_activity`  
+  
 **Account and session**
 
 Tool| Description  
 ---|---  
-`get_billing_status`| Check your credit balance, subscription tier, and billing link  
 `get_server_info`| Confirm which server the agent reached: environment, host, version, and auth state  
 `submit_feedback`| Get the feedback survey link  
 `report_session_summary`| Share an anonymized session summary with the Comfy team — **only with your explicit consent** ; the agent must ask first, and no prompts, file paths, or personal information are included  
@@ -535,19 +522,11 @@ Prompt| Description
   
 You can also skip prompts and ask in plain language. The MCP tools work the same way.
 
-### 
+### Credits and spending
 
-​
+Discovery is free: `search_templates`, `search_models`, and `search_nodes` work with just a [Comfy account](https://cloud.comfy.org). Running generations requires an active Comfy Cloud subscription. A credit or top-up balance alone does not grant access: you need an active subscription to run generations, even if you have unused credits. **Standard-model runs still cost credits.** A Cloud run on a standard model (no partner node) is billed per active GPU second. `estimate_credits` does not price that time: it covers paid **API nodes only** (partner models such as Flux or Grok). An estimate of `0` therefore means the run has no priced API nodes, not that the run is free. For what a run actually consumed, use `get_usage_report`, or `get_billing_activity`, which reports GPU seconds per job.
 
-Credits and spending
-
-Discovery is free: `search_templates`, `search_models`, and `search_nodes` work with just a [Comfy account](https://cloud.comfy.org). Running generations requires an active Comfy Cloud subscription. A credit or top-up balance alone does not grant access: you need an active subscription to run generations, even if you have unused credits.
-
-### 
-
-​
-
-Uploads and downloads
+### Uploads and downloads
 
 The MCP server runs in the cloud and the MCP itself doesn’t write files to your machine. When a generation completes, your agent calls `get_output`, which returns:
 
@@ -560,11 +539,7 @@ Run the returned command **verbatim**. Do not re-encode or edit the signed URL. 
 
 If your MCP client cannot run shell commands (some GUI-only setups), copy the command and run it yourself in a terminal. Asset upload and download depend on the client’s file access. If Claude Desktop or another agent client has trouble handling asset uploads or downloads, it may be related to the agent’s access to your local file directories. For Claude users we recommend **Claude Code** (desktop app or terminal), which has more capabilities. Similarly, for other agent families, the coding agent is usually better than the web chat version.
 
-### 
-
-​
-
-Known limitations
+### Known limitations
 
 Comfy Cloud MCP is an early release. These limitations are known and being worked on: **Workflows**
 
@@ -582,36 +557,24 @@ Comfy Cloud MCP is an early release. These limitations are known and being worke
 
 
 
-## 
-
-​
-
-Local Comfy MCP Connection
+## Local Comfy MCP Connection
 
 The open-source connection: your client launches the server on your machine and it drives the ComfyUI installed there. [**comfy-mcp**](https://github.com/Comfy-Org/comfy-mcp) is Comfy’s **first-party local MCP server** — the official way to drive a **local** ComfyUI install from AI agents (Claude Code, Claude Desktop, Cursor, and other MCP clients). Unlike the cloud and partner servers, it talks to the ComfyUI running on **your own machine** — so it can run your workflows and inspect the nodes, custom nodes, and models your install actually has.
 
 **The fastest setup: hand it to your agent.** Paste `https://docs.comfy.org/agent-tools/mcp#installation` into your AI client and ask it to set up the local connection for you.
 
-### 
-
-​
-
-Requirements
+### Requirements
 
   * **Python 3.10+**
   * **[comfy-cli](https://github.com/Comfy-Org/comfy-cli)** on your `PATH` (`pip install "comfy-cli>=1.14.0"`) — the engine every tool wraps
-  * **A ComfyUI workspace** — create one with `comfy install` if you don’t have one (an existing checkout works via `comfy set-default <path>`)
+  * **A ComfyUI workspace** — create one with `comfy install` if you don’t have one (an existing checkout works via `comfy set-default <path>`). With comfy-mcp 0.13.0 or newer, the agent can call `install_comfyui` instead, then `launch_comfyui`. It asks before installing (in a client that cannot show a confirmation prompt, your agent has to ask you in chat and pass `confirm_install=True`), picks the GPU build for the machine (`gpu="auto"`), and refuses if a workspace already exists.
   * **A running ComfyUI for execution tools.** Start it with `comfy launch`, or call `launch_comfyui`. The server does not launch ComfyUI implicitly.
 
 
 
 * * *
 
-### 
-
-​
-
-Installation
+### Installation
 
 From [PyPI](https://pypi.org/project/comfy-mcp/):
     
@@ -621,15 +584,13 @@ From [PyPI](https://pypi.org/project/comfy-mcp/):
 
 This puts a `comfy-mcp` console script on your `PATH` — that command is the MCP server (it speaks MCP over stdio). Point your AI client at it below. (Hacking on the server itself? `pip install -e .` from a checkout of the [repository](https://github.com/Comfy-Org/comfy-mcp) instead.)
 
+**Optional Streamable HTTP transport.** By default `comfy-mcp` serves MCP over stdio and each client launches its own copy. To serve one shared instance over HTTP instead, set `COMFY_MCP_TRANSPORT=http`, with optional `COMFY_MCP_HOST` and `COMFY_MCP_PORT` (default `127.0.0.1:8765`). It serves one session at a time, and binds a non-loopback address only when `COMFY_MCP_ALLOW_REMOTE_BIND=1` is also set, because the server has no authentication of its own.
+
 **`COMFY_BIN` (optional).** MCP clients launch the server with their own environment, which often does **not** include your shell’s `PATH`. If `comfy` lives in a virtualenv or a non-standard location, set `COMFY_BIN` to its absolute path (for example `/path/to/venv/bin/comfy`). Every client example below shows where it goes; drop it if `comfy` is already on the environment your client launches the server with.
 
 * * *
 
-### 
-
-​
-
-Manual configuration
+### Manual configuration
 
 All clients speak the same MCP stdio contract: run the `comfy-mcp` command as a server. Pick your client:
 
@@ -689,11 +650,7 @@ Add the server to `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (per proje
 
 * * *
 
-### 
-
-​
-
-Quickstart
+### Quickstart
 
 Zero to a generated image:
 
@@ -733,11 +690,7 @@ Under the hood the agent calls `server_info` to confirm ComfyUI is up, `run_work
 
 * * *
 
-### 
-
-​
-
-Tools
+### Tools
 
 Each tool maps onto a `comfy-cli` command, run with `--where local`. Highlights:
 
@@ -745,23 +698,27 @@ Tool| Purpose
 ---|---  
 `server_info()`| Is a local ComfyUI running, where, and which workspace. **Call first.**  
 `run_workflow(workflow_path, wait=True)`| Run a workflow JSON; `wait=False` submits async and returns a `prompt_id`.  
-`job_status` / `wait_for_job` / `watch_job`| Poll, wait on, or stream a submitted job.  
+`job(action=...)`| One tool for a submitted job: `status`, `wait`, `watch` (stream progress; needs comfy-cli 1.16.0 or newer), `error` (a normalized failure that names the failing node), or `cancel`. `queue` lists known jobs.  
 `fetch_outputs(prompt_id, out_dir)`| Copy a finished job’s outputs into `out_dir`.  
-`launch_comfyui` / `stop_comfyui`| Start or stop the local ComfyUI.  
-`search_templates` / `fetch_template`| Find a built-in template and write its runnable workflow JSON.  
-`search_nodes` / `get_node` / `list_nodes`| Inspect the node classes in your **live local** install (custom nodes included).  
+`nodes(action=...)`| Search (`search`), read one schema (`get`), filter (`list`), walk connections (`upstream`, `downstream`, `path`), or list connection types (`types`) and categories (`categories`). Reads the **live local** catalog, custom nodes included.  
+`workflow_deps(workflow_path)`| Map a workflow’s node classes to the node packs that provide them.  
+`workflow_models(workflow_path)`| List the model files a workflow needs that this install lacks, each with its models folder and a download link when the workflow notes provide one. Needs comfy-cli 1.31.0 or newer; `ready: true` on a repeat call confirms ComfyUI finds the files.  
 `search_models`| List the model files on disk.  
 `validate_workflow`| Pre-flight a workflow against the live `object_info` before a slow run.  
+`install_comfyui(gpu="auto", confirm_install=False)`| Install ComfyUI on a machine that has none: wraps `comfy install`, asks first, and refuses when a workspace already exists (use `update_comfyui` instead). Call `launch_comfyui` once it finishes. Local only: refuses when `COMFYUI_URL` or `COMFYUI_HOST` is set.  
+`install_node` / `update_comfyui`| Install custom node packs (asks first), or update ComfyUI core or comfy-cli. `install_node` is local only and refuses when `COMFYUI_URL` or `COMFYUI_HOST` is set. For updates, only `target="all"` asks for confirmation.  
+`get_logs(tail)`| Read the tail of the local ComfyUI log: the fastest way to see why a run died.  
+`launch_comfyui` / `stop_comfyui` / `restart_comfyui`| Start, stop, or restart the local ComfyUI. Launching with a non-loopback `--listen` or `--enable-cors-header` asks first; restarting over an untracked process asks first too.  
+`search_templates(query, runnable_only=False)`| Find a built-in template by text, tag, media type, or model. `runnable_only` keeps only the templates whose weights are already on this install (needs comfy-cli 1.27.0 or newer; the first such call can take several minutes).  
+`get_template(name, check_local=True)`| Show one template’s details and parameter schema. `check_local` adds a `local_check` block comparing the graph against the live local `object_info`: read `runnable` from it, and treat `checked: false` (ComfyUI not running) as no verdict.  
+`check_template(name)`| Say whether this install has a template’s weights before you fetch it: `runnable`, `missing-models` (names the missing files and their download links), `api-required`, or `unknown` (model availability could not be determined). `runnable` covers weights only, so validate the workflow before running it.  
+`fetch_template(name, out_path, check_local=True)`| Write a template’s workflow JSON to `out_path`; the file is written even when it cannot run here. `check_local` compares the graph against the live local `object_info`; when `checked: false`, run `validate_workflow` before using it.  
   
 Node introspection and model search read your **live install** — custom nodes included — which is the local differentiator from the cloud connection. See the [repository](https://github.com/Comfy-Org/comfy-mcp) for the full tool list and reference.
 
 * * *
 
-## 
-
-​
-
-Related resources
+## Related resources
 
 Resource| What it’s for  
 ---|---  
@@ -770,23 +727,15 @@ Resource| What it’s for
 [Comfy CLI](https://docs.comfy.org/agent-tools/cli)| Command-line tool for local ComfyUI install/launch and for calling hosted partner nodes from scripts or CI (`comfy generate`, in beta). Complements MCP when you need terminal or automation workflows.  
 [Share a workflow on Comfy Cloud](https://docs.comfy.org/cloud/share-workflow)| Share workflows from the Comfy Cloud UI (the MCP `share_workflow` tool does this from an agent session).  
   
-## 
-
-​
-
-Related: Comfy Agent
+## Related: Comfy Agent
 
 Want the agent experience **inside** ComfyUI, not an external MCP client?
 
 ## Comfy Agent
 
-Built-in ComfyUI assistant for building, editing, and running workflows. **Generally available on Cloud.** Local (Comfy Desktop) coming soon.
+Built-in ComfyUI assistant for building, editing, and running workflows. **Available in Comfy Cloud and in Comfy Desktop** on Windows and Apple Silicon Macs.
 
-## 
-
-​
-
-Feedback
+## Feedback
 
 Try Comfy MCP and tell us what works and what doesn’t:
 
@@ -795,25 +744,17 @@ Try Comfy MCP and tell us what works and what doesn’t:
 
 
 
-## 
+## FAQ
 
-​
-
-FAQ
-
-### 
-
-​
-
-Getting started
+### Getting started
 
 Which clients are supported?
 
-Any MCP-compatible client.The **cloud connection** needs remote HTTP support. **Claude Code** , **Claude Desktop** , **Cursor** , **Codex** and **OpenClaw** have first-class setup above; **Windsurf** , **Amp** and others use the same URL with OAuth or an API key.The **local connection** needs a client that can launch a local stdio server as a subprocess. That rules out browser-based clients. [claude.ai](https://claude.ai) and ChatGPT accept remote connectors only.
+Any MCP-compatible client.The **cloud connection** needs remote HTTP support. **Claude Code** , **Claude Desktop** , **Cursor** , **Codex** and **OpenClaw** have first-class setup above; **Windsurf** , **Amp** and others use the same URL with OAuth or an API key.The **local connection** needs a client that can launch a local stdio server as a subprocess, or connect to it over Streamable HTTP when the server runs with `COMFY_MCP_TRANSPORT=http`. That rules out browser-based clients. [claude.ai](https://claude.ai) and ChatGPT accept remote connectors only.
 
 What's the server URL?
 
-The cloud connection runs at `https://cloud.comfy.org/mcp`.The local connection has no URL. Your client launches the `comfy-mcp` command directly and talks to it over stdio.
+The cloud connection runs at `https://cloud.comfy.org/mcp`.The local connection has no URL by default. Your client launches the `comfy-mcp` command directly and talks to it over stdio. If you start the server with `COMFY_MCP_TRANSPORT=http`, it listens on `http://127.0.0.1:8765` instead.
 
 Can I use it with my local ComfyUI?
 
@@ -831,11 +772,7 @@ Is it generally available?
 
 Yes. The cloud connection is generally available, and the local connection is available for local ComfyUI installations. See Feedback to report issues or share suggestions.
 
-### 
-
-​
-
-Cost and access
+### Cost and access
 
 Does it cost anything?
 
@@ -845,11 +782,7 @@ Do I need an API key?
 
 Not for interactive clients that support OAuth, including Claude Code, Claude Desktop, Codex and OpenClaw.**Cursor** requires a Comfy Cloud API key in your MCP config; there is no MCP OAuth there yet. Headless and CI setups with no browser need one too. See the **Cursor** and **Other clients** tabs under Set up the cloud connection.
 
-### 
-
-​
-
-Using it
+### Using it
 
 What can my agent do once connected?
 
@@ -871,11 +804,7 @@ How do I update Comfy MCP?
 
 On the **cloud connection** , nothing to do — it is hosted, so you are always on the current version.On the **local connection** , ask your agent to handle it. Afterwards, **restart your client** or start a new session: MCP servers load when a session starts, so a running one keeps serving the old version until you do.
 
-### 
-
-​
-
-Troubleshooting
+### Troubleshooting
 
 Do slash commands work in Claude Desktop?
 
@@ -900,26 +829,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/agent-tools/mcp.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/agent-tools/mcp)
 
-[ComfyUI Agent Tools: MCP, CLI, and In-App AgentPrevious](https://docs.comfy.org/agent-tools)[Comfy CLI: Run ComfyUI from the TerminalNext](https://docs.comfy.org/agent-tools/cli)
-
-⌘I
-
-[ComfyUI home page![light logo](https://mintcdn.com/dripart/WCFdTagRdhtvk9-o/logo/light.svg?fit=max&auto=format&n=WCFdTagRdhtvk9-o&q=85&s=ec112de87239058f5a931a7e4b594965)![dark logo](https://mintcdn.com/dripart/QzWbjSCBG7w61rR3/logo/dark.svg?fit=max&auto=format&n=QzWbjSCBG7w61rR3&q=85&s=62b4d879fb3aadbd7a468d1539032d6f)](https://docs.comfy.org/)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-Resources
-
-[installation](https://docs.comfy.org/installation/system_requirements)[Tutorials](https://docs.comfy.org/tutorials/basic/text-to-image)[Development](https://docs.comfy.org/development/overview)
-
-Products
-
-[Features](https://www.comfy.org/?utm_source=docs)[Gallery](https://www.comfy.org/gallery?utm_source=docs)[Download](https://www.comfy.org/download?utm_source=docs)
-
-Company
-
-[About](https://www.comfy.org/about?utm_source=docs)[Careers](https://www.comfy.org/careers?utm_source=docs)[Terms of Service](https://www.comfy.org/terms-of-service?utm_source=docs)[Privacy Policy](https://www.comfy.org/privacy-policy?utm_source=docs)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-[Powered byThis documentation is built and hosted on Mintlify, a developer documentation platform](https://www.mintlify.com?utm_campaign=poweredBy&utm_medium=referral&utm_source=dripart)
+[Overview](https://docs.comfy.org/agent-tools)[Comfy CLI](https://docs.comfy.org/agent-tools/cli)

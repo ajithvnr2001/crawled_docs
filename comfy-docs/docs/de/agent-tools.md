@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/agent-tools/
 title: ComfyUI-Agent-Tools: MCP, CLI und In-App-Agent - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:44:41.288138+00:00
+fetched_at: 2026-12-17T14:02:08.053897+00:00
 ---
 
 # ComfyUI-Agent-Tools: MCP, CLI und In-App-Agent - ComfyUI
@@ -32,7 +32,7 @@ Verbinden Sie jeden KI-Agenten mit ComfyUI, auf Comfy Cloud oder auf Ihrem eigen
 
 ## Comfy Agent
 
-Integrierter ComfyUI-Assistent zum Erstellen, Bearbeiten und Ausführen von Workflows. **Allgemein verfügbar auf Cloud.** Lokal (Comfy Desktop) demnächst verfügbar.
+Integrierter ComfyUI-Assistent zum Erstellen, Bearbeiten und Ausführen von Workflows. **Verfügbar in Comfy Cloud und in Comfy Desktop** unter Windows und auf Apple-Silicon-Macs.
 
 ## Comfy CLI
 
@@ -53,13 +53,19 @@ Personen, die private Custom Nodes haben.
 Personen, die mit dem lokalen Dateisystem interagieren müssen.| Workflows erstellen und bearbeiten, während Sie den Canvas im Blick haben.  
 **Voraussetzungen**|  Einen eigenen Agenten.  
 Ein aktives Comfy-Cloud-Abonnement.| Einen eigenen Agenten.  
-Eine lokale ComfyUI-Installation.| Ein Comfy-Konto. Keine Warteliste bei Cloud; Comfy Desktop ist demnächst verfügbar.  
-**GPU**|  Cloud-GPUs (keine Hardware-Anforderungen)| Ihre lokale GPU| Heute Cloud-GPUs. Lokale Hardware, sobald Comfy Desktop unterstützt wird.  
+Eine lokale ComfyUI-Installation.| Ein Comfy-Konto. Keine Warteliste bei Cloud. Auch verfügbar in Comfy Desktop unter Windows und auf Apple-Silicon-Macs. Beides erfordert ein positives Guthaben an Comfy Credits ([Was es kostet](https://docs.comfy.org/de/agent-tools/in-app-agent#was-es-kostet)).  
+**GPU**|  Cloud-GPUs (keine Hardware-Anforderungen)| Ihre lokale GPU| Cloud-GPUs oder Ihre lokale GPU in Comfy Desktop.  
 **Modelle**|  Modelle von Comfy Cloud.  
-Sie können eigene Modelle importieren.| Lokal auf Ihren Rechner heruntergeladene Modelle.| Heute Cloud-Modelle. Lokale Modelle, sobald Comfy Desktop unterstützt wird.  
-**Custom Nodes**|  Die auf Comfy Cloud unterstützten Custom Nodes.| Sie können beliebige Custom Nodes installieren.| Heute von Cloud unterstützte Nodes. Jeder lokale Node, sobald Comfy Desktop unterstützt wird.  
+Sie können eigene Modelle importieren.| Lokal auf Ihren Rechner heruntergeladene Modelle.| Comfy-Cloud-Modelle oder Ihre lokalen Modelle in Comfy Desktop.  
+**Custom Nodes**|  Die auf Comfy Cloud unterstützten Custom Nodes.| Sie können beliebige Custom Nodes installieren.| Von Cloud unterstützte Nodes oder jeder lokale Node in Comfy Desktop.  
   
-Beide MCP-Spalten beschreiben **dasselbe Produkt und dieselbe Seite**. Unter [Comfy MCP](https://docs.comfy.org/de/agent-tools/mcp) erfahren Sie, wie Sie sich entscheiden. Sie können beide gleichzeitig verbinden.
+Beide MCP-Spalten beschreiben **dasselbe Produkt und dieselbe Seite**. Unter [Comfy MCP](https://docs.comfy.org/de/agent-tools/mcp) erfahren Sie, wie Sie sich entscheiden. Sie können beide gleichzeitig verbinden. Wo die drei Einstiegspunkte liegen: ![Wo die drei Comfy-Einstiegspunkte liegen: 1 die Agent-Schaltfläche in ComfyUI, 2 der Comfy-MCP-Server in der MCP-Konfiguration eines Clients, 3 comfy generate list in einem Terminal](https://mintcdn.com/dripart/PhnRjO6sjGdGlLA6/images/agent_tools/agent_entrypoints.png?fit=max&auto=format&n=PhnRjO6sjGdGlLA6&q=85&s=2304a7e572076dc0655339a988b47df8)
+
+  1. **Comfy Agent** : Die `Agent`-Schaltfläche oben rechts in ComfyUI öffnet den Chat-Bereich neben der Arbeitsfläche. Siehe [Comfy Agent](https://docs.comfy.org/de/agent-tools/in-app-agent).
+  2. **Comfy MCP** : Fügen Sie den Comfy-MCP-Server zur MCP-Konfiguration Ihres eigenen Agenten hinzu, zum Beispiel Claude Desktop, Claude Code, Cursor oder Codex. Siehe [Comfy MCP](https://docs.comfy.org/de/agent-tools/mcp).
+  3. **Comfy CLI** : Führen Sie `comfy`-Befehle in einem Terminal, einem Skript oder in CI aus, etwa `comfy generate list --partner kling`. Siehe [Comfy CLI](https://docs.comfy.org/de/agent-tools/cli).
+
+
 
 * * *
 

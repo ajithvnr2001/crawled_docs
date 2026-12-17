@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/api-reference/router/comfy-router/submit-a-partner-model-run-to-the-queue-and-return-immediately/
 title: Submit a partner model run to the queue and return immediately. - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-06T16:13:12.242882+00:00
+fetched_at: 2026-12-17T14:02:14.876736+00:00
 ---
 
 # Submit a partner model run to the queue and return immediately. - ComfyUI
@@ -189,6 +189,7 @@ cURL
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -230,6 +231,7 @@ cURL
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -271,6 +273,7 @@ cURL
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -312,6 +315,7 @@ cURL
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -353,6 +357,7 @@ cURL
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -394,6 +399,7 @@ cURL
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -435,6 +441,7 @@ cURL
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -491,6 +498,7 @@ cURL
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -532,6 +540,7 @@ cURL
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -573,6 +582,7 @@ cURL
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -822,6 +832,7 @@ cURL
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -863,6 +874,7 @@ cURL
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -904,6 +916,7 @@ cURL
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -945,6 +958,7 @@ cURL
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -986,6 +1000,7 @@ cURL
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -1027,6 +1042,7 @@ cURL
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -1068,6 +1084,7 @@ cURL
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -1124,6 +1141,7 @@ cURL
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -1165,6 +1183,7 @@ cURL
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -1206,6 +1225,7 @@ cURL
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",

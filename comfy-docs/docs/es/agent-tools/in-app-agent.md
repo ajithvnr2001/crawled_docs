@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/agent-tools/in-app-agent/
 title: Comfy Agent: crea y ejecuta flujos de trabajo de ComfyUI por chat - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-08T14:09:44.726116+00:00
+fetched_at: 2026-12-17T14:02:06.831391+00:00
 ---
 
 # Comfy Agent: crea y ejecuta flujos de trabajo de ComfyUI por chat - ComfyUI
@@ -15,9 +15,11 @@ Volver arriba
 
   * Qué puede hacer
   * Dónde puedes usarlo
+  * Dónde se ofrece el Agente
   * Cuánto cuesta
     * Precio por token
-  * Próximamente en local
+  * Límites de tareas del Agente
+  * En ComfyUI local
   * Elegir qué flujo de trabajo editar
   * Crear y editar flujos de trabajo
   * Validar antes de ejecutar
@@ -26,6 +28,9 @@ Volver arriba
   * Permisos de ejecución
   * Qué puede usar el Agente
   * Detener o cancelar
+  * Poner en cola los mensajes siguientes
+  * Responder a una pregunta del Agente
+  * Aprobar la eliminación de nodos
   * Historial de chat
   * Próximos pasos
   * Retroalimentación
@@ -38,19 +43,15 @@ Comfy Agent
 
 Copiar páginaCopiar página
 
-Usa Comfy Agent para entender, crear, editar y ejecutar flujos de trabajo de ComfyUI. Ya está disponible en Comfy Cloud. Próximamente habrá soporte local para Comfy Desktop.
+Usa Comfy Agent para entender, crear, editar y ejecutar flujos de ComfyUI. Disponible en Comfy Cloud y en Comfy Desktop para tu ComfyUI local.
 
 Copiar páginaCopiar página
 
-**Comfy Agent está disponible de forma general en Comfy Cloud**. El Agente dentro de Comfy Desktop en local llegará próximamente. [Únete a la lista de espera](https://links.comfy.org/agentalpha) para recibir una notificación.
+**Comfy Agent está disponible en Comfy Cloud y en Comfy Desktop** en Windows y en Macs con Apple Silicon. Consulta [Empezar](https://docs.comfy.org/es/agent-tools/in-app-agent-installation) para configurarlo.
 
 Describe lo que quieres directamente en ComfyUI. El Agente planifica, crea y ejecuta flujos de trabajo. Edita el lienzo mientras trabajas y crea a tu lado, codo con codo. Si es tu primera vez, selecciona el icono de información junto al título Comfy Agent para hacer un recorrido breve.
 
-## 
-
-​
-
-Qué puede hacer
+## Qué puede hacer
 
   * Encontrar plantillas, modelos y nodos disponibles en tu entorno de ComfyUI.
   * Crear un flujo de trabajo a partir de una plantilla y personalizar sus prompts y configuraciones.
@@ -65,64 +66,62 @@ Qué puede hacer
 
 
 
-## 
-
-​
-
-Dónde puedes usarlo
+## Dónde puedes usarlo
 
 Dónde usas Comfy Agent| Qué puedes esperar  
 ---|---  
-**Comfy Cloud**|  Disponible de forma general. El Agente, los flujos de trabajo y los recursos usan tu cuenta de Comfy Cloud. No hay ningún paquete local que instalar.  
-**Comfy Desktop**| **Próximamente.** [Únete a la lista de espera](https://links.comfy.org/agentalpha) para recibir un aviso cuando Comfy Agent esté disponible para ComfyUI local, incluidos tus propios modelos y nodos personalizados.  
+**Comfy Cloud**|  El Agente, los flujos de trabajo y los recursos usan tu cuenta de Comfy Cloud. No hay ningún paquete local que instalar.  
+**Comfy Desktop**|  Se ejecuta con tu ComfyUI local, incluidos tu propia GPU, tus modelos y tus nodos personalizados. Disponible en Windows y en Macs con Apple Silicon.  
+**Git o ComfyUI portable**| [Activa el panel del Agente manualmente](https://docs.comfy.org/es/agent-tools/in-app-agent-installation#git-o-comfyui-portable).  
   
 En cualquier caso, las solicitudes del Agente usan los servicios de Comfy a través de la red. Consulta [Datos y privacidad](https://docs.comfy.org/es/agent-tools/in-app-agent-data-privacy). Comfy Agent es independiente de [Comfy MCP](https://docs.comfy.org/es/agent-tools/mcp) y [Comfy CLI](https://docs.comfy.org/es/agent-tools/cli). MCP conecta un cliente de IA externo a Comfy. La CLI es para flujos de trabajo de terminal y de scripts. Comfy Agent funciona en la interfaz de ComfyUI. Para crear tu primera imagen, sigue [Empezar con Comfy Agent](https://docs.comfy.org/es/agent-tools/in-app-agent-installation#crear-tu-primera-imagen).
 
-## 
+## Dónde se ofrece el Agente
 
-​
+ComfyUI también ofrece **Ask agent** junto a las búsquedas sin resultados y junto a los fallos. Al elegir la fila se abre el panel del Agente con ese contexto adjunto, así que no tienes que describirlo otra vez.
 
-Cuánto cuesta
-
-Ahora todos pueden usar tokens iniciales gratis para probar varias conversaciones con Comfy Agent. Después de eso, Comfy Agent cobra del mismo saldo de Comfy Credits que ya usas para las generaciones. Necesitas un saldo positivo en Comfy Credits para seguir usando el Agente, pero no necesariamente necesitas un plan de suscripción. Consulta los [planes de suscripción y recarga](https://www.comfy.org/cloud/pricing?utm_source=docs&utm_campaign=agent) para conocer los detalles de los planes.
-
-### 
-
-​
-
-Precio por token
-
-Modelo| Créditos de entrada / 1K| Créditos de escritura en caché de 5 min / 1K| Créditos de escritura en caché de 1 h / 1K| Créditos por acierto de caché / 1K| Créditos de salida / 1K  
----|---|---|---|---|---  
-Opus 4.8| 1.055| 1.319| 2.110| 0.106| 5.275  
+Dónde aparece| Qué puedes pedir  
+---|---  
+Búsqueda de la biblioteca de nodos| **Ask agent to find and install it** en una instalación local, o **Ask agent to find an alternative** en Comfy Cloud, porque allí no se pueden instalar paquetes de nodos.  
+Cuadro de búsqueda de nodos| La fila **Agent** bajo los resultados, con los mismos dos resultados posibles.  
+Búsqueda de la biblioteca de modelos| **Ask agent to find and download it** en local, o **Ask agent to find a similar model** en Comfy Cloud.  
+Explorador de plantillas sin coincidencias| **Try other words, or ask agent for help**.  
+Una descarga de modelo fallida en la página de una plantilla| Elige **Ask agent about this failure** en el menú **⋯** de la fila que falló, que adjunta el nombre del archivo, la URL y la carpeta de destino.  
+Un trabajo fallido| **Ask agent about this failure** en el menú de la entrada de la cola, o **Ask agent** en los detalles del trabajo.  
   
-## 
+Los errores del flujo de trabajo tienen sus propios botones **Ask agent** , descritos en [Panel derecho](https://docs.comfy.org/es/interface/right-side-panel#preguntar-al-agente-por-los-problemas).
 
-​
+## Cuánto cuesta
 
-Próximamente en local
+Comfy Agent cobra del mismo saldo de Comfy Credits que ya usas para las generaciones. Necesitas un saldo positivo en Comfy Credits para seguir usando el Agente, pero no necesariamente necesitas un plan de suscripción. Consulta los [planes de suscripción y recarga](https://www.comfy.org/cloud/pricing?utm_source=docs&utm_campaign=agent) para conocer los detalles de los planes. Comfy Cloud incluye créditos iniciales gratis para que pruebes varias conversaciones con el Agente. ComfyUI local no tiene créditos gratis para el Agente. Aunque ejecutar flujos de trabajo en tu propia computadora es gratis en Comfy Desktop, ciertas funciones como los Nodos asociados y Comfy Agent usan Comfy Credits porque se ejecutan a través de los servicios en línea de Comfy.
 
-Cuando Comfy Agent llegue a Comfy Desktop, funcionará con tu propia GPU, tus modelos y tus nodos personalizados, y te guiará en la configuración. También irá más allá de lo que hay en Cloud hoy: creará para ti herramientas de edición personalizadas directamente en el lienzo, como una herramienta de enmascaramiento o composición puntual que no tuviste que instalar.
+### Precio por token
 
-## Únete a la lista de espera
+Comfy Cloud tiene un selector de modelo con las opciones a continuación. Comfy Desktop todavía no tiene el selector y usa Claude Sonnet 5.5.
 
-Recibe una notificación cuando Comfy Agent esté disponible para Comfy Desktop.
+Opción| Modelo| Créditos de entrada / 1K| Créditos de escritura en caché de 5 min / 1K| Créditos de escritura en caché de 1 h / 1K| Créditos por acierto de caché / 1K| Créditos de salida / 1K  
+---|---|---|---|---|---|---  
+Default| Claude Sonnet 5.5| 0.422| 0.528| 0.844| 0.021| 2.110  
+Fast| DeepSeek V4.1 Flash| 0.063| -| -| 0.0013| 0.253  
+Claude Sonnet 5.5| Claude Sonnet 5.5| 0.422| 0.528| 0.844| 0.021| 2.110  
+Claude Opus 5.5| Claude Opus 5.5| 0.844| 1.055| 1.688| 0.042| 4.220  
+DeepSeek V4.1 Flash| DeepSeek V4.1 Flash| 0.063| -| -| 0.0013| 0.253  
+  
+## Límites de tareas del Agente
 
-## 
+Cada persona puede ejecutar **4** tareas del Agente a la vez en Standard, Creator, Pro y Team, además del límite del espacio de trabajo: **4** , **6** , **8** y **16** a la vez. Las tareas extra esperan en una cola y empiezan a medida que terminan las anteriores. La [página de precios](https://www.comfy.org/cloud/pricing) muestra los límites de cada plan.
 
-​
+## En ComfyUI local
 
-Elegir qué flujo de trabajo editar
+En Comfy Desktop, el Agente trabaja con tu propia GPU, tus Modelos y tus Nodos Personalizados. Describe un nodo personalizado que necesites y el Agente puede escribirlo y agregarlo a tu flujo de trabajo. Los chats locales y las Habilidades personales permanecen separados de Comfy Cloud.
+
+## Elegir qué flujo de trabajo editar
 
 Usa el selector de flujos de trabajo del panel del Agente para elegir el flujo de trabajo que quieres editar y luego envía tu mensaje. Cambiar a otra pestaña mientras el Agente responde no redirige sus ediciones. El Agente no puede crear ni cambiar de pestaña por sí solo. Para trabajar en otro flujo de trabajo, ábrelo, elígelo en el panel del Agente y envía un mensaje nuevo. El Agente puede leer otro flujo de trabajo abierto o guardado para compararlo, sin cargarlo en la pestaña actual. Por ejemplo:
 
 > Compara este flujo de trabajo con mi flujo de trabajo de retratos y usa aquí las mismas configuraciones del sampler.
 
-## 
-
-​
-
-Crear y editar flujos de trabajo
+## Crear y editar flujos de trabajo
 
 Para un flujo de trabajo nuevo, abre una pestaña de flujo de trabajo en blanco y selecciónala en el panel del Agente. El Agente busca una plantilla coincidente antes de crear el flujo a partir de nodos individuales. Una plantilla incluye un gráfico conectado y un nodo de salida. Para cambiar un flujo de trabajo existente, indica qué parte quieres modificar y qué debe permanecer igual:
 
@@ -132,21 +131,20 @@ Para un flujo de trabajo nuevo, abre una pestaña de flujo de trabajo en blanco 
 
 El Agente construye el flujo en tiempo real en el lienzo mientras tú sigues editando el lienzo.
 
-## 
-
-​
-
-Validar antes de ejecutar
+## Validar antes de ejecutar
 
 El Agente verifica las conexiones de nodos, los nombres de modelos, los valores requeridos y los nodos de salida antes de una ejecución. Separa los errores del flujo de trabajo de las entradas que solo tú puedes proporcionar. Si el flujo de trabajo es válido pero aún necesita una imagen, un video u otra entrada, adjunta el archivo y pídele al Agente que continúe.
 
-## 
+## Trabajar con contenido multimedia
 
-​
+El Agente puede inspeccionar el contenido visible y las dimensiones de una imagen fija. Para video, puede leer la duración, las dimensiones, la frecuencia de cuadros y el formato. Para audio, puede leer la duración, el formato y las pistas de audio. Abre el menú **Añadir al prompt** con el botón **+** a la izquierda de la caja de mensaje, arrastra archivos a la conversación o arrastra un recurso desde el panel de recursos. Puedes añadir imágenes, video, audio, modelos 3D y archivos de texto. ![Menú Añadir al prompt de Comfy Agent: 1 Nodos, 2 Flujos de trabajo, 3 Habilidades, 4 Sube imágenes o archivos](https://mintcdn.com/dripart/XpsVyiZZBDUo1lKv/images/agent_tools/agent_add_to_prompt_menu.png?fit=max&auto=format&n=XpsVyiZZBDUo1lKv&q=85&s=4ff28aeabd1250637477ac3d4bc7f853)
 
-Trabajar con contenido multimedia
+  1. **Nodos** : haz clic en nodos del lienzo para añadirlos a este mensaje.
+  2. **Flujos de trabajo** : añade otro flujo de trabajo abierto o guardado para que el Agente lo lea.
+  3. **Habilidades** : añade una de tus habilidades o una habilidad pública de Comfy a este mensaje. Consulta [Habilidades del Agente](https://docs.comfy.org/es/agent-tools/in-app-agent-skills).
+  4. **Sube imágenes o archivos** : abre un selector de archivos para imágenes, video, audio, modelos 3D y archivos de texto.
 
-El Agente puede inspeccionar el contenido visible y las dimensiones de una imagen fija. Para video, puede leer la duración, las dimensiones, la frecuencia de cuadros y el formato. Para audio, puede leer la duración, el formato y las pistas de audio. Usa **Sube imágenes o archivos** en el menú Añadir al prompt, arrastra archivos a la conversación o arrastra un recurso desde el panel de recursos. Puedes añadir imágenes, video, audio, modelos 3D y archivos de texto. Todo lo que añadas aparece en la bandeja de recursos en la parte superior de la caja de mensaje. Pasa el cursor sobre un elemento para ver el nombre del archivo y, en el caso de imágenes, video y audio, una vista previa más grande. Usa la × para eliminar un elemento. Un recurso que esté en la bandeja se envía con tu mensaje aunque no lo menciones en el texto.
+Todo lo que añadas aparece en la bandeja de recursos en la parte superior de la caja de mensaje. Pasa el cursor sobre un elemento para ver el nombre del archivo y, en el caso de imágenes, video y audio, una vista previa más grande. Usa la × para eliminar un elemento. Un recurso que esté en la bandeja se envía con tu mensaje aunque no lo menciones en el texto. Si una imagen incluye un flujo de trabajo de ComfyUI incrustado, el Agente también recibe ese flujo como un elemento aparte en la bandeja, así que puede abrirlo o editarlo sin que lo exportes. Elimina ese elemento si solo quieres la imagen.
 
 Añadir a la conversación| Preguntar| Resultado  
 ---|---|---  
@@ -157,11 +155,7 @@ Un video y un archivo de audio| “Añade este audio al video.”| Un video con 
   
 La edición de contenido multimedia requiere que las herramientas multimedia estén disponibles en tu instalación. En Cloud, los archivos editados se guardan en tu biblioteca de recursos. El Agente devuelve una vista previa o un enlace al archivo en la conversación.
 
-## 
-
-​
-
-Hacer referencia a nodos, flujos de trabajo y recursos
+## Hacer referencia a nodos, flujos de trabajo y recursos
 
 Escribe `@` en la caja del mensaje para hacer referencia a algo por su nombre en lugar de describirlo:
 
@@ -169,13 +163,14 @@ Escribe `@` en la caja del mensaje para hacer referencia a algo por su nombre en
   * **Flujos de trabajo** : elige otro flujo de trabajo abierto o guardado para que el Agente lo lea y pueda compararlo o reutilizarlo. No carga ese flujo de trabajo en tu pestaña actual.
   * **Recursos** : elige un recurso de la bandeja para hacer referencia a él por su nombre. Puedes hacer referencia al mismo recurso tantas veces como quieras.
 
+El menú **@** enumera lo que puedes referenciar por su nombre: ![Menú @ de Comfy Agent: 1 Nodos, 2 Flujos de trabajo](https://mintcdn.com/dripart/XpsVyiZZBDUo1lKv/images/agent_tools/agent_at_reference_menu.png?fit=max&auto=format&n=XpsVyiZZBDUo1lKv&q=85&s=6c1db64520b49fedbeefaa66335c21e6)
+
+  1. **Nodos** : los nodos del flujo de trabajo actual, por nombre e ID de nodo. Elige uno para referenciarlo en tu mensaje.
+  2. **Flujos de trabajo** : tus otros flujos de trabajo abiertos y guardados, para comparar o reutilizar.
+
 El flujo de trabajo objetivo sigue la pestaña que estás viendo hasta que eliges un objetivo, haces referencia a nodos o envías un mensaje. Hacer referencia a nodos fija ese flujo de trabajo para el resto del chat.
 
-## 
-
-​
-
-Permisos de ejecución
+## Permisos de ejecución
 
 Elige un permiso de ejecución junto a la caja de mensaje:
 
@@ -184,27 +179,32 @@ Elige un permiso de ejecución junto a la caja de mensaje:
 
 Tu elección se aplica en cuanto la seleccionas. En el modo Preguntar, selecciona **Run** en el mensaje de aprobación para iniciar el flujo de trabajo, o **Cancelar** para rechazar esa ejecución. Preguntar y Automático controlan las ejecuciones de flujos de trabajo. El Agente puede editar el flujo de trabajo seleccionado en cualquiera de los dos modos.
 
-## 
-
-​
-
-Qué puede usar el Agente
+## Qué puede usar el Agente
 
 Normalmente, en una sesión de chat, el Agente usa tu mensaje, el flujo de trabajo seleccionado, los nodos seleccionados, los archivos adjuntos y los errores del flujo de trabajo. También puede leer otro flujo de trabajo cuando le pides comparar o reutilizar configuraciones. Además, el Agente también tiene acceso a los flujos de trabajo guardados, los modelos disponibles y los nodos disponibles en el espacio de trabajo actual, así como a los flujos de trabajo de plantilla públicos y a las habilidades públicas o privadas, y todo ello se usará cuando sea necesario. Para conocer el flujo de datos en Cloud y local, el historial de chat y los controles de privacidad, consulta [Datos y privacidad de Comfy Agent](https://docs.comfy.org/es/agent-tools/in-app-agent-data-privacy).
 
-## 
-
-​
-
-Detener o cancelar
+## Detener o cancelar
 
 Selecciona **Stop** en el cuadro de mensaje para detener la respuesta actual del Agente. La ejecución de flujos de trabajo tiene controles independientes en el [área de ejecución y cola](https://docs.comfy.org/es/interface/overview); usa esos controles para administrar un flujo de trabajo ya enviado.
 
-## 
+## Poner en cola los mensajes siguientes
 
-​
+Puedes enviar otro mensaje mientras el Agente sigue trabajando. Los mensajes enviados durante una ejecución esperan sobre el cuadro de mensaje y se ejecutan de uno en uno, en orden. El encabezado muestra cuántos esperan, por ejemplo **2 en cola** , y se contrae cuando necesitas más espacio.
 
-Historial de chat
+  * **Editar** saca un mensaje en espera de la cola y pone su texto en el cuadro de mensaje. Al enviarlo pasa al final de la cola, al cancelar vuelve a su sitio y la ejecución en curso no se detiene.
+  * **Eliminar** quita un mensaje en espera.
+
+![Panel de cola titulado 2 en cola con dos mensajes en espera](https://mintcdn.com/dripart/yuSpbuOUO2BIWleS/images/agent_tools/agent_prompt_queue.png?fit=max&auto=format&n=yuSpbuOUO2BIWleS&q=85&s=11bb0361a8194f0fa5b6ea08e210238b)
+
+## Responder a una pregunta del Agente
+
+Mientras trabaja, el Agente puede detenerse y hacerte una pregunta en el chat. La tarjeta enumera las respuestas posibles y añade una pista cuando la pregunta admite varias. Elige tus opciones y selecciona **Enviar**. Las preguntas de una sola respuesta usan botones de opción; las que admiten varias usan casillas, que se desactivan al llegar al límite. Si la tarjeta ofrece **Otro** , escribe ahí tu propia respuesta. Después de enviar, la tarjeta muestra **Respondido** con tus elecciones. Si el turno termina antes de que respondas, la tarjeta indica que la pregunta se cerró y puedes volver a preguntar en un mensaje nuevo.
+
+## Aprobar la eliminación de nodos
+
+Cuando un cambio elimina nodos, el Agente pide confirmación antes de borrarlos. La tarjeta enumera los nodos por nombre e id, indica cuántos más eliminaría que no aparecen en la lista y muestra los botones **Eliminar** y **Conservar**. No se elimina nada hasta que respondas. Después de elegir, la tarjeta muestra tu respuesta; si el turno termina antes, indica que la solicitud se cerró y los nodos se quedan donde están.
+
+## Historial de chat
 
 Las conversaciones se guardan, así que puedes volver a una anterior en cualquier momento.
 
@@ -213,11 +213,7 @@ Las conversaciones se guardan, así que puedes volver a una anterior en cualquie
 
 Dónde se almacenan las conversaciones depende de tu configuración. Consulta [Historial de chat y sincronización](https://docs.comfy.org/es/agent-tools/in-app-agent-data-privacy#historial-de-chat-y-sincronizaci%C3%B3n).
 
-## 
-
-​
-
-Próximos pasos
+## Próximos pasos
 
 ## Crea tu primera imagen
 
@@ -227,13 +223,9 @@ Crea, ejecuta y revisa un flujo de trabajo de imágenes.
 
 Crea y usa instrucciones reutilizables del agente.
 
-## 
+## Retroalimentación
 
-​
-
-Retroalimentación
-
-Comfy Agent está actualmente en beta. Estamos desarrollando nuevas funciones y corrigiendo problemas de forma activa. Cuéntanos qué funciona y qué no: es la mejor forma de ayudarnos a priorizar lo que debemos construir.
+Comfy Agent está actualmente en beta. Estamos desarrollando nuevas funciones y corrigiendo problemas de forma activa. Cuéntanos qué funciona y qué no: es la mejor forma de ayudarnos a priorizar lo que conviene construir.
 
   * Retroalimentación: <https://links.comfy.org/agentfeedback>
   * Discord: únete a nuestro [servidor](https://discord.com/invite/comfyorg) y encuéntranos en el canal #comfy-agent

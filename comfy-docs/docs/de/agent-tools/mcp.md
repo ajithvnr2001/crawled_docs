@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/agent-tools/mcp/
 title: Comfy MCP: KI-Agenten mit ComfyUI verbinden - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:44:41.547854+00:00
+fetched_at: 2026-12-17T14:02:07.322593+00:00
 ---
 
 # Comfy MCP: KI-Agenten mit ComfyUI verbinden - ComfyUI
@@ -567,7 +567,7 @@ Die Open-Source-Verbindung: Ihr Client startet den Server auf Ihrem Rechner, und
 
   * **Python 3.10+**
   * **[comfy-cli](https://github.com/Comfy-Org/comfy-cli)** in Ihrem `PATH` (`pip install "comfy-cli>=1.14.0"`), die Engine, die jedes Tool umschließt
-  * **Ein ComfyUI-Workspace** : Erstellen Sie einen mit `comfy install`, falls Sie noch keinen haben (ein vorhandener Checkout funktioniert über `comfy set-default <path>`)
+  * **Ein ComfyUI-Workspace** : Erstellen Sie einen mit `comfy install`, falls Sie noch keinen haben (ein vorhandener Checkout funktioniert über `comfy set-default <path>`). Mit comfy-mcp 0.13.0 oder neuer kann der Agent stattdessen `install_comfyui` aufrufen und danach `launch_comfyui`. Er fragt vor der Installation nach (in einem Client, der keine Bestätigungsabfrage anzeigen kann, muss Ihr Agent Sie im Chat fragen und `confirm_install=True` übergeben), wählt den GPU-Build für den Rechner (`gpu="auto"`) und verweigert die Installation, wenn bereits ein Workspace existiert.
   * **Ein laufendes ComfyUI für Ausführungs-Tools.** Starten Sie es mit `comfy launch` oder rufen Sie `launch_comfyui` auf. Der Server startet ComfyUI nicht implizit.
 
 
@@ -583,6 +583,8 @@ Aus [PyPI](https://pypi.org/project/comfy-mcp/):
     
 
 Damit liegt ein `comfy-mcp`-Konsolenskript in Ihrem `PATH`: Dieser Befehl ist der MCP-Server (er spricht MCP über stdio). Verweisen Sie Ihren KI-Client weiter unten darauf. (Sie möchten am Server selbst arbeiten? Dann installieren Sie stattdessen `pip install -e .` aus einem Checkout des [Repository](https://github.com/Comfy-Org/comfy-mcp).)
+
+**Optionaler Streamable-HTTP-Transport.** Standardmäßig stellt `comfy-mcp` MCP über stdio bereit, und jeder Client startet seine eigene Kopie. Um stattdessen eine gemeinsame Instanz über HTTP bereitzustellen, setzen Sie `COMFY_MCP_TRANSPORT=http` und optional `COMFY_MCP_HOST` sowie `COMFY_MCP_PORT` (Standard `127.0.0.1:8765`). Der Server bedient jeweils eine Sitzung und bindet nur dann an eine Nicht-Loopback-Adresse, wenn zusätzlich `COMFY_MCP_ALLOW_REMOTE_BIND=1` gesetzt ist, da er selbst keine Authentifizierung hat.
 
 **`COMFY_BIN` (optional).** MCP-Clients starten den Server mit ihrer eigenen Umgebung, die häufig **nicht** den `PATH` Ihrer Shell enthält. Wenn `comfy` in einer virtuellen Umgebung oder an einem nicht standardisierten Ort liegt, setzen Sie `COMFY_BIN` auf seinen absoluten Pfad (zum Beispiel `/path/to/venv/bin/comfy`). Jedes Client-Beispiel unten zeigt, wo der Eintrag hingehört; lassen Sie ihn weg, wenn `comfy` bereits in der Umgebung liegt, mit der Ihr Client den Server startet.
 
@@ -696,13 +698,21 @@ Tool| Zweck
 ---|---  
 `server_info()`| Läuft ein lokales ComfyUI, wo, und in welchem Workspace. **Zuerst aufrufen.**  
 `run_workflow(workflow_path, wait=True)`| Führt ein Workflow-JSON aus; `wait=False` übergibt asynchron und gibt eine `prompt_id` zurück.  
-`job_status` / `wait_for_job` / `watch_job`| Einen übergebenen Job abfragen, auf ihn warten oder ihn streamen.  
+`job(action=...)`| Ein Werkzeug für einen übergebenen Job: `status`, `wait`, `watch` (Fortschritt als Stream; erfordert comfy-cli 1.16.0 oder neuer), `error` (ein normalisierter Fehler, der den fehlgeschlagenen Node nennt) oder `cancel`. `queue` listet bekannte Jobs auf.  
 `fetch_outputs(prompt_id, out_dir)`| Die Ausgaben eines abgeschlossenen Jobs nach `out_dir` kopieren.  
-`launch_comfyui` / `stop_comfyui`| Das lokale ComfyUI starten oder stoppen.  
-`search_templates` / `fetch_template`| Eine integrierte Vorlage finden und ihr ausführbares Workflow-JSON schreiben.  
-`search_nodes` / `get_node` / `list_nodes`| Die Node-Klassen in Ihrer **live lokalen** Installation prüfen (inklusive Custom Nodes).  
+`nodes(action=...)`| Suchen (`search`), ein Schema lesen (`get`), filtern (`list`), Verbindungen durchlaufen (`upstream`, `downstream`, `path`) oder Verbindungstypen (`types`) und Kategorien (`categories`) auflisten. Liest den **live lokalen** Katalog, inklusive Custom Nodes.  
+`workflow_deps(workflow_path)`| Ordnet die Node-Klassen eines Workflows den Node-Paketen zu, die sie bereitstellen.  
+`workflow_models(workflow_path)`| Listet die Modelldateien auf, die ein Workflow benötigt und dieser Installation fehlen, jeweils mit Modellordner und einem Download-Link, sofern der Workflow einen Link angibt. Erfordert comfy-cli 1.31.0 oder neuer; ein `ready: true` bei einem erneuten Aufruf bestätigt, dass ComfyUI die Dateien findet.  
 `search_models`| Die Modelldateien auf dem Datenträger auflisten.  
 `validate_workflow`| Einen Workflow vor einem langsamen Lauf vorab gegen das live `object_info` prüfen.  
+`install_comfyui(gpu="auto", confirm_install=False)`| Installiert ComfyUI auf einem Rechner, auf dem es noch fehlt: kapselt `comfy install`, fragt vorher nach und lehnt ab, wenn bereits ein Workspace existiert (verwenden Sie stattdessen `update_comfyui`). Rufen Sie danach `launch_comfyui` auf. Nur lokal: lehnt ab, wenn `COMFYUI_URL` oder `COMFYUI_HOST` gesetzt ist.  
+`install_node` / `update_comfyui`| Custom-Node-Pakete installieren (fragt vorher nach) oder ComfyUI-Core bzw. comfy-cli aktualisieren. `install_node` ist nur lokal und lehnt ab, wenn `COMFYUI_URL` oder `COMFYUI_HOST` gesetzt ist. Bei Updates verlangt nur `target="all"` eine Bestätigung.  
+`get_logs(tail)`| Liest das Ende des lokalen ComfyUI-Logs: der schnellste Weg zu sehen, warum ein Lauf abgebrochen ist.  
+`launch_comfyui` / `stop_comfyui` / `restart_comfyui`| Startet, stoppt oder startet das lokale ComfyUI neu. Ein Start mit Nicht-Loopback-`--listen` oder `--enable-cors-header` fragt vorher nach, ebenso ein Neustart über einen nicht verfolgten Prozess.  
+`search_templates(query, runnable_only=False)`| Sucht eine integrierte Vorlage nach Text, Tag, Medientyp oder Modell. `runnable_only` behält nur Vorlagen, deren Gewichte bereits in dieser Installation liegen (erfordert comfy-cli 1.27.0 oder neuer; der erste Aufruf kann mehrere Minuten dauern).  
+`get_template(name, check_local=True)`| Zeigt die Details und das Parameterschema einer Vorlage. `check_local` ergänzt einen `local_check`-Block, der den Graphen mit dem lokalen Live-`object_info` vergleicht: Lesen Sie `runnable` darin, und werten Sie `checked: false` (ComfyUI läuft nicht) als kein Urteil.  
+`check_template(name)`| Sagt vor dem Abruf, ob diese Installation die Gewichte einer Vorlage hat: `runnable`, `missing-models` (nennt die fehlenden Dateien und ihre Download-Links), `api-required` oder `unknown` (Modellverfügbarkeit konnte nicht ermittelt werden). `runnable` prüft nur Gewichte; validieren Sie den Workflow vor dem Ausführen.  
+`fetch_template(name, out_path, check_local=True)`| Schreibt das Workflow-JSON einer Vorlage nach `out_path`; die Datei wird auch geschrieben, wenn sie hier nicht laufen kann. `check_local` vergleicht den Graphen mit dem lokalen Live-`object_info`; bei `checked: false` führen Sie vor der Nutzung `validate_workflow` aus.  
   
 Node-Introspektion und Modellsuche lesen Ihre **live Installation** , inklusive Custom Nodes. Das unterscheidet die lokale von der Cloud-Verbindung. Die vollständige Tool-Liste und Referenz finden Sie im [Repository](https://github.com/Comfy-Org/comfy-mcp).
 
@@ -723,7 +733,7 @@ Sie möchten das Agent-Erlebnis **innerhalb** von ComfyUI und nicht als externen
 
 ## Comfy Agent
 
-Integrierter ComfyUI-Assistent zum Erstellen, Bearbeiten und Ausführen von Workflows. **Allgemein verfügbar in Cloud.** Lokal (Comfy Desktop) demnächst verfügbar.
+Integrierter ComfyUI-Assistent zum Erstellen, Bearbeiten und Ausführen von Workflows. **Verfügbar in Comfy Cloud und in Comfy Desktop** unter Windows und auf Apple-Silicon-Macs.
 
 ## Feedback
 
@@ -740,11 +750,11 @@ Testen Sie Comfy MCP und teilen Sie uns mit, was funktioniert und was nicht:
 
 Welche Clients werden unterstützt?
 
-Jeder MCP-kompatible Client.Die **Cloud-Verbindung** benötigt Unterstützung für Remote-HTTP. **Claude Code** , **Claude Desktop** , **Cursor** , **Codex** und **OpenClaw** haben oben eine eigene Einrichtung; **Windsurf** , **Amp** und andere verwenden dieselbe URL mit OAuth oder einem API-Schlüssel.Die **lokale Verbindung** benötigt einen Client, der einen lokalen stdio-Server als Unterprozess starten kann. Browserbasierte Clients scheiden damit aus. [claude.ai](https://claude.ai) und ChatGPT akzeptieren nur Remote-Konnektoren.
+Jeder MCP-kompatible Client.Die **Cloud-Verbindung** benötigt Unterstützung für Remote-HTTP. **Claude Code** , **Claude Desktop** , **Cursor** , **Codex** und **OpenClaw** haben oben eine eigene Einrichtung; **Windsurf** , **Amp** und andere verwenden dieselbe URL mit OAuth oder einem API-Schlüssel.Die **lokale Verbindung** benötigt einen Client, der einen lokalen stdio-Server als Unterprozess starten oder bei einem Server mit `COMFY_MCP_TRANSPORT=http` über Streamable HTTP verbinden kann. Browserbasierte Clients scheiden damit aus. [claude.ai](https://claude.ai) und ChatGPT akzeptieren nur Remote-Konnektoren.
 
 Wie lautet die Server-URL?
 
-Die Cloud-Verbindung läuft unter `https://cloud.comfy.org/mcp`.Die lokale Verbindung hat keine URL. Ihr Client startet den Befehl `comfy-mcp` direkt und kommuniziert über stdio damit.
+Die Cloud-Verbindung läuft unter `https://cloud.comfy.org/mcp`.Die lokale Verbindung hat standardmäßig keine URL. Ihr Client startet den Befehl `comfy-mcp` direkt und kommuniziert über stdio damit. Wenn Sie den Server mit `COMFY_MCP_TRANSPORT=http` starten, lauscht er stattdessen auf `http://127.0.0.1:8765`.
 
 Kann ich sie mit meinem lokalen ComfyUI verwenden?
 

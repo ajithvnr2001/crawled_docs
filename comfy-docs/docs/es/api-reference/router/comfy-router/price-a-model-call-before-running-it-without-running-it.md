@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/api-reference/router/comfy-router/price-a-model-call-before-running-it-without-running-it/
 title: Price a model call before running it, without running it. - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-06T16:13:13.426559+00:00
+fetched_at: 2026-12-17T14:02:17.009394+00:00
 ---
 
 # Price a model call before running it, without running it. - ComfyUI
@@ -177,6 +177,7 @@ cURL
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -218,6 +219,7 @@ cURL
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -259,6 +261,7 @@ cURL
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -300,6 +303,7 @@ cURL
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -341,6 +345,7 @@ cURL
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -397,6 +402,7 @@ cURL
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -438,6 +444,7 @@ cURL
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -479,6 +486,7 @@ cURL
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -716,6 +724,7 @@ cURL
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -757,6 +766,7 @@ cURL
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -798,6 +808,7 @@ cURL
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -839,6 +850,7 @@ cURL
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -880,6 +892,7 @@ cURL
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -936,6 +949,7 @@ cURL
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -977,6 +991,7 @@ cURL
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -1018,6 +1033,7 @@ cURL
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -1215,7 +1231,7 @@ credits
 
 number<double>
 
-`amount` in Comfy credits using the platform conversion ($1 = 211 credits), rounded to 2 decimals - the figure `X-Comfy-Credits-Used` is expected to carry for an `exact` quote. That header is a rounded post-hoc figure, not a receipt; the settled charge in your workspace's usage and billing records is final.
+`amount` in Comfy credits using the platform conversion ($1 = 211 credits), rounded to 2 decimals - the figure `X-Comfy-Credits-Used` is expected to carry for an `exact` quote of at least 0.005 credits (below that the header keeps up to 6 decimals, so it can carry a non-zero figure where this reads `0`). That header is a rounded post-hoc figure, not a receipt; the settled charge in your workspace's usage and billing records is final.
 
 reason
 

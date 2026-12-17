@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/api-reference/router/comfy-router/read-the-queue-state-of-one-submitted-request/
 title: Read the queue state of one submitted request. - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-06T16:13:14.626961+00:00
+fetched_at: 2026-12-17T14:02:18.611775+00:00
 ---
 
 # Read the queue state of one submitted request. - ComfyUI
@@ -136,7 +136,22 @@ default
       "request_id": "6f1a1a6e-6a53-4a5f-9d3a-2b3b0a1f9c21",
       "status": "IN_QUEUE",
       "queue_position": 3,
-      "error_type": "invalid_input"
+      "error_type": "invalid_input",
+      "upstream_detail": "<string>",
+      "asset_save_status": "saved",
+      "asset_outputs": [
+        {
+          "output_index": 0,
+          "status": "saved",
+          "asset_id": "a1b2c3d4-e5f6-4789-a0b1-c2d3e4f5a6b7",
+          "reason": "output_too_large"
+        }
+      ],
+      "assets": [
+        {
+          "asset_id": "a1b2c3d4-e5f6-4789-a0b1-c2d3e4f5a6b7"
+        }
+      ]
     }
     
     
@@ -145,6 +160,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -186,6 +202,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -227,6 +244,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -268,6 +286,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -309,6 +328,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -350,6 +370,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -391,6 +412,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -595,7 +617,22 @@ default
       "request_id": "6f1a1a6e-6a53-4a5f-9d3a-2b3b0a1f9c21",
       "status": "IN_QUEUE",
       "queue_position": 3,
-      "error_type": "invalid_input"
+      "error_type": "invalid_input",
+      "upstream_detail": "<string>",
+      "asset_save_status": "saved",
+      "asset_outputs": [
+        {
+          "output_index": 0,
+          "status": "saved",
+          "asset_id": "a1b2c3d4-e5f6-4789-a0b1-c2d3e4f5a6b7",
+          "reason": "output_too_large"
+        }
+      ],
+      "assets": [
+        {
+          "asset_id": "a1b2c3d4-e5f6-4789-a0b1-c2d3e4f5a6b7"
+        }
+      ]
     }
     
     
@@ -604,6 +641,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -645,6 +683,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -686,6 +725,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -727,6 +767,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -768,6 +809,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -809,6 +851,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -850,6 +893,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -955,7 +999,7 @@ Example:
 
 application/json
 
-OK - the request's current queue state. `status` is one of the three states; `queue_position` is present while the request is still `IN_QUEUE`; `error_type` is present only on a `COMPLETED` request that failed or was cancelled. `X-Comfy-Credits-Used` is present on a request that completed successfully once its cost is known, with the value the result collect carries.
+OK - the request's current queue state. `status` is one of the three states; `queue_position` is present while the request is still `IN_QUEUE`; `error_type` is present only on a `COMPLETED` request that failed or was cancelled. `X-Comfy-Credits-Used` is present on a request that completed successfully once its cost is known, with the value the result collect carries. `asset_save_status`, `asset_outputs` and `assets` are present only for a request admitted with `persist_outputs: true`; they report the output save and are independent of `status`/`error_type` \- a save that is `failed` or `partial` never changes whether the request itself succeeded - and this is the one read where they stay readable once the collect route has aged the stored result out to `410 result_expired`.
 
 One queued request's current state, composed with the same three URLs the submission returned.
 
@@ -1052,6 +1096,52 @@ Present only on a `COMPLETED` request that did not succeed, carrying the same co
 Example:
 
 `"invalid_input"`
+
+upstream_detail
+
+string
+
+Present only on a `COMPLETED` request whose `error_type` is `invalid_input` or `content_policy_violation` and that stored a reason: the same bounded, sanitized reason the result read answers in `RouterErrorResponse.upstream_detail`, and the same one the synchronous route answers for the same failure. It is answered on every read while the request is retained, except that a request from a zero-data-retention workspace drops it after its first collect. Absent, not null, on every other request, including success, every other bucket and a refusal that stored no reason, so branch on its presence. Provider-authored (or Router's own one-sentence reason for a refusal it raised before dispatch), length-capped at 200 characters and stripped of URLs, hostnames, emails, tokens and id-shaped values; never the raw provider body, and a human-readable hint rather than a machine-parsed value - branch on `error_type` instead.
+
+asset_save_status
+
+enum<string>
+
+Present only on a request admitted with `persist_outputs: true`; absent, not null, on every other request, which asked for no save and has nothing to report here. It and `asset_outputs`/`assets` stay readable for a request whose stored result has since aged out - including one the collect route now answers `410 result_expired` \- so a save's outcome remains visible here after the generated output itself is gone from Comfy. A caller that no longer holds the `request_id` rediscovers it from the history list, `GET /v2/models/requests`, which lists every request submitted with `persist_outputs: true` with these same three fields. A save that is `failed` or `partial` never changes this request's own `status` or `error_type`, the charge, or the stored result.
+
+Available options: 
+
+`pending`, 
+
+`saving`, 
+
+`saved`, 
+
+`failed`, 
+
+`partial`, 
+
+`not_applicable`
+
+Example:
+
+`"saved"`
+
+asset_outputs
+
+object[]
+
+Present only alongside `asset_save_status`, and only once the save has looked at the output document - absent, or empty, while `asset_save_status` is `pending`. One entry per generated output, naming whether that output was saved and, when it was not, a Router-authored reason. Carries the same outputs as `assets` plus that reason.
+
+Show child attributes
+
+assets
+
+object[]
+
+Present only alongside `asset_save_status`. One entry for every output `asset_outputs` reports `saved`, in the same order, naming only the asset id - a convenience for a caller that needs no more than the ids of what was saved. A caller that also needs to know about an output that was not saved reads `asset_outputs` instead.
+
+Show child attributes
 
 Was this page helpful?
 

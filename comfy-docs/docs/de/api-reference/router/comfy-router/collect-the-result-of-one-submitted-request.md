@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/api-reference/router/comfy-router/collect-the-result-of-one-submitted-request/
 title: Collect the result of one submitted request. - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-06T16:13:12.066205+00:00
+fetched_at: 2026-12-17T14:02:14.474813+00:00
 ---
 
 # Collect the result of one submitted request. - ComfyUI
@@ -145,7 +145,22 @@ default
       "request_id": "6f1a1a6e-6a53-4a5f-9d3a-2b3b0a1f9c21",
       "status": "IN_QUEUE",
       "queue_position": 3,
-      "error_type": "invalid_input"
+      "error_type": "invalid_input",
+      "upstream_detail": "<string>",
+      "asset_save_status": "saved",
+      "asset_outputs": [
+        {
+          "output_index": 0,
+          "status": "saved",
+          "asset_id": "a1b2c3d4-e5f6-4789-a0b1-c2d3e4f5a6b7",
+          "reason": "output_too_large"
+        }
+      ],
+      "assets": [
+        {
+          "asset_id": "a1b2c3d4-e5f6-4789-a0b1-c2d3e4f5a6b7"
+        }
+      ]
     }
     
     
@@ -154,6 +169,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -195,6 +211,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -236,6 +253,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -277,6 +295,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -318,6 +337,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -359,6 +379,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -400,6 +421,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -441,6 +463,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -482,6 +505,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -523,7 +547,7 @@ Comfy Router
 
 Seite kopierenSeite kopieren
 
-The collect endpoint. On a request that has finished successfully it returns the partner model’s own native output, byte for byte what the synchronous route’s `200` carries for the same model and the same input - so the two delivery modes produce one result shape and a caller can move between them without a second parser.
+The collect endpoint. On a request that has finished successfully it returns the partner model’s own native output, byte for byte what the synchronous route’s `200` carries for the same model and the same input - so the two delivery modes produce one result shape and a caller can move between them without a second parser. On a request admitted with `persist_outputs: true` that `200` carries no Router field for the output save, for the same reason: the body is never re-enveloped, not even to report it. Read the save’s outcome from `X-Comfy-Asset-Save-Status`/`X-Comfy-Asset-Outputs`/`X-Comfy-Assets` on this same `200`, or from `asset_save_status`/`asset_outputs`/`assets` on the status read, which carries them in its own body and stays readable once this route answers a settled request `410 result_expired`.
 
 Seite kopierenSeite kopieren
 
@@ -691,7 +715,22 @@ default
       "request_id": "6f1a1a6e-6a53-4a5f-9d3a-2b3b0a1f9c21",
       "status": "IN_QUEUE",
       "queue_position": 3,
-      "error_type": "invalid_input"
+      "error_type": "invalid_input",
+      "upstream_detail": "<string>",
+      "asset_save_status": "saved",
+      "asset_outputs": [
+        {
+          "output_index": 0,
+          "status": "saved",
+          "asset_id": "a1b2c3d4-e5f6-4789-a0b1-c2d3e4f5a6b7",
+          "reason": "output_too_large"
+        }
+      ],
+      "assets": [
+        {
+          "asset_id": "a1b2c3d4-e5f6-4789-a0b1-c2d3e4f5a6b7"
+        }
+      ]
     }
     
     
@@ -700,6 +739,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -741,6 +781,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -782,6 +823,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -823,6 +865,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -864,6 +907,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -905,6 +949,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -946,6 +991,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -987,6 +1033,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -1028,6 +1075,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/agent-tools/in-app-agent/
 title: Comfy Agent: Build and Run ComfyUI Workflows in Chat - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-08T14:09:43.452586+00:00
+fetched_at: 2026-12-17T14:02:08.554693+00:00
 ---
 
 # Comfy Agent: Build and Run ComfyUI Workflows in Chat - ComfyUI
@@ -15,9 +15,11 @@ Back to top
 
   * What it can do
   * Where you can use it
+  * Where the Agent is offered
   * What it costs
     * Pricing per token
-  * Coming soon on local
+  * Agent task limits
+  * On local ComfyUI
   * Choose which workflow to edit
   * Build and edit workflows
   * Validate before running
@@ -26,6 +28,9 @@ Back to top
   * Run permissions
   * What the Agent can use
   * Stop or cancel
+  * Queue follow-up messages
+  * Answer a question from the Agent
+  * Approve node deletions
   * Chat history
   * Next steps
   * Feedback
@@ -38,19 +43,15 @@ Comfy Agent
 
 Copy pageCopy page
 
-Use Comfy Agent to understand, build, edit, and run ComfyUI workflows. It is generally available in Comfy Cloud. Local support for Comfy Desktop is coming soon.
+Use Comfy Agent to understand, build, edit, and run ComfyUI workflows. Available in Comfy Cloud and in Comfy Desktop for local ComfyUI.
 
 Copy pageCopy page
 
-**Comfy Agent is generally available in Comfy Cloud**. Agent inside Comfy Desktop on local is coming soon. [Join the waitlist](https://links.comfy.org/agentalpha) to get notified.
+**Comfy Agent is available in Comfy Cloud and in Comfy Desktop** on Windows and Apple Silicon Macs. See [Get started](https://docs.comfy.org/agent-tools/in-app-agent-installation) for setup.
 
 Describe what you want right inside ComfyUI. It plans, builds, and runs workflows. Editing the canvas while you work, it crafts side by side with you. If it’s your first time, select the info icon beside the Comfy Agent title to take a short tour.
 
-## 
-
-​
-
-What it can do
+## What it can do
 
   * Find templates, models, and nodes available in your ComfyUI environment.
   * Build a workflow from a template and customize its prompts and settings.
@@ -65,64 +66,62 @@ What it can do
 
 
 
-## 
-
-​
-
-Where you can use it
+## Where you can use it
 
 Where you use Comfy Agent| What to expect  
 ---|---  
-**Comfy Cloud**|  Generally available. The Agent, workflows, and assets use your Comfy Cloud account. There is no local package to install.  
-**Comfy Desktop**| **Coming soon.** [Join the waitlist](https://links.comfy.org/agentalpha) to get notified when Comfy Agent is available for local ComfyUI, including your own models and custom nodes.  
+**Comfy Cloud**|  The Agent, workflows, and assets use your Comfy Cloud account. There is no local package to install.  
+**Comfy Desktop**|  Runs with your local ComfyUI, including your own GPU, models, and custom nodes. Available on Windows and Apple Silicon Macs.  
+**Git or portable ComfyUI**| [Turn on the Agent panel manually](https://docs.comfy.org/agent-tools/in-app-agent-installation#git-or-portable-comfyui).  
   
 Either way, Agent requests use Comfy services over the network. See [Data and privacy](https://docs.comfy.org/agent-tools/in-app-agent-data-privacy). Comfy Agent is separate from [Comfy MCP](https://docs.comfy.org/agent-tools/mcp) and [Comfy CLI](https://docs.comfy.org/agent-tools/cli). MCP connects an external AI client to Comfy. The CLI is for terminal and script workflows. Comfy Agent works in the ComfyUI interface. To make your first image, follow [Get started with Comfy Agent](https://docs.comfy.org/agent-tools/in-app-agent-installation#make-your-first-image).
 
-## 
+## Where the Agent is offered
 
-​
+ComfyUI also offers **Ask agent** next to searches that come up empty and next to failures. Choosing the row opens the Agent panel with that context attached, so you do not have to describe it again.
 
-What it costs
-
-Free initial tokens are now available for everyone to try several Comfy Agent chats. After that, Comfy Agent charges from the same Comfy Credits pool you already use for generations. You need a positive balance in Comfy Credits to keep running the Agent, but you don’t necessarily need a subscription plan. See the [subscription and top-up plans](https://www.comfy.org/cloud/pricing?utm_source=docs&utm_campaign=agent) for plan details.
-
-### 
-
-​
-
-Pricing per token
-
-Model| Input credits / 1K| 5m Cache Write credits / 1K| 1h Cache Write credits / 1K| Cache Hit credits / 1K| Output credits / 1K  
----|---|---|---|---|---  
-Opus 4.8| 1.055| 1.319| 2.110| 0.106| 5.275  
+Where it appears| What you can ask for  
+---|---  
+Node Library search| **Ask agent to find and install it** on a local install, or **Ask agent to find an alternative** on Comfy Cloud, because node packs cannot be installed there.  
+Node search box| The **Agent** row under the results, with the same two outcomes.  
+Model Library search| **Ask agent to find and download it** locally, or **Ask agent to find a similar model** on Comfy Cloud.  
+Template browser with no matches| **Try other words, or ask agent for help**.  
+A model download that failed on a template page| Choose **Ask agent about this failure** from the **⋯** menu on the failed row, which attaches the file name, URL, and target folder.  
+A failed job| **Ask agent about this failure** in the queue entry’s menu, or **Ask agent** in the job details.  
   
-## 
+Workflow errors have their own **Ask agent** buttons, described in [Right side panel](https://docs.comfy.org/interface/right-side-panel#ask-the-agent-about-issues).
 
-​
+## What it costs
 
-Coming soon on local
+Comfy Agent charges the same Comfy Credits pool you already use for generations. You need a positive Comfy Credits balance to keep running the Agent, but you don’t necessarily need a subscription plan. See the [subscription and top-up plans](https://www.comfy.org/cloud/pricing?utm_source=docs&utm_campaign=agent) for plan details. Comfy Cloud includes free initial credits so you can try a few Agent chats. Local ComfyUI has no free Agent credits. While running workflows on your own computer is free in Comfy Desktop, certain features like Partner Nodes and Comfy Agent use Comfy Credits since they run through Comfy’s online services.
 
-Once Comfy Agent reaches Comfy Desktop, it will work with your own GPU, models, and custom nodes, and walk you through setup. It will also go beyond what’s on Cloud today: building custom editing tools directly on the canvas for you, such as a one-off masking or compositing tool you didn’t have to install.
+### Pricing per token
 
-## Join the waitlist
+Comfy Cloud has a model selector with the options below. Comfy Desktop does not have the selector yet and uses Claude Sonnet 5.5.
 
-Get notified when Comfy Agent is available for Comfy Desktop.
+Option| Model| Input credits / 1K| 5m cache write credits / 1K| 1h cache write credits / 1K| Cache hit credits / 1K| Output credits / 1K  
+---|---|---|---|---|---|---  
+Default| Claude Sonnet 5.5| 0.422| 0.528| 0.844| 0.021| 2.110  
+Fast| DeepSeek V4.1 Flash| 0.063| -| -| 0.0013| 0.253  
+Claude Sonnet 5.5| Claude Sonnet 5.5| 0.422| 0.528| 0.844| 0.021| 2.110  
+Claude Opus 5.5| Claude Opus 5.5| 0.844| 1.055| 1.688| 0.042| 4.220  
+DeepSeek V4.1 Flash| DeepSeek V4.1 Flash| 0.063| -| -| 0.0013| 0.253  
+  
+## Agent task limits
 
-## 
+Each person can run **4** Agent tasks at the same time on Standard, Creator, Pro and Team, on top of the workspace limit of **4** , **6** , **8** and **16** at a time. Extra tasks wait in a queue and start as earlier ones finish. The [pricing page](https://www.comfy.org/cloud/pricing) lists the limits of each plan.
 
-​
+## On local ComfyUI
 
-Choose which workflow to edit
+In Comfy Desktop, the Agent works with your own GPU, models, and custom nodes. Describe a custom node you need and the Agent can write it and add it to your workflow. Local chats and personal skills stay separate from Comfy Cloud.
+
+## Choose which workflow to edit
 
 Use the workflow selector in the Agent panel to choose the workflow to edit, then send your message. Switching to another tab while the Agent is responding does not redirect its edits. The Agent cannot create or switch tabs itself. To work elsewhere, open the other workflow, choose it in the Agent panel, and send a new message. The Agent can read another open or saved workflow for comparison without loading it into the current tab. For example:
 
 > Compare this workflow with my portrait workflow and use the same sampler settings here.
 
-## 
-
-​
-
-Build and edit workflows
+## Build and edit workflows
 
 For a new workflow, open a blank workflow tab and choose it in the Agent panel. The Agent searches for a matching template before building from individual nodes. A template includes a connected graph and an output node. For changes to an existing workflow, name the part you want changed and what should stay the same:
 
@@ -132,21 +131,20 @@ For a new workflow, open a blank workflow tab and choose it in the Agent panel. 
 
 The Agent builds in real time on the canvas while you keep editing the canvas.
 
-## 
-
-​
-
-Validate before running
+## Validate before running
 
 The Agent checks node connections, model names, required values, and output nodes before a run. It separates workflow errors from inputs that only you can provide. If the workflow is valid but still needs an image, video, or other input, attach the file and ask the Agent to continue.
 
-## 
+## Work with media
 
-​
+The Agent can inspect the visible contents and dimensions of a still image. For video, it can read the duration, dimensions, frame rate, and format. For audio, it can read the duration, format, and audio tracks. Open the **Add to prompt** menu with the **+** button at the left of the message box, drag files into the conversation, or drag an asset in from the asset panel. Images, video, audio, 3D models, and text files can all be added. ![Comfy Agent Add to prompt menu: 1 Nodes, 2 Workflows, 3 Skills, 4 Upload images or files](https://mintcdn.com/dripart/XpsVyiZZBDUo1lKv/images/agent_tools/agent_add_to_prompt_menu.png?fit=max&auto=format&n=XpsVyiZZBDUo1lKv&q=85&s=4ff28aeabd1250637477ac3d4bc7f853)
 
-Work with media
+  1. **Nodes** : click nodes on the canvas to add them to this message.
+  2. **Workflows** : add another open or saved workflow so the Agent can read it.
+  3. **Skills** : add one of your own skills or a public Comfy skill to this message. See [Agent skills](https://docs.comfy.org/agent-tools/in-app-agent-skills).
+  4. **Upload images or files** : opens a file picker for images, video, audio, 3D models, and text files.
 
-The Agent can inspect the visible contents and dimensions of a still image. For video, it can read the duration, dimensions, frame rate, and format. For audio, it can read the duration, format, and audio tracks. Use **Upload images or files** in the Add to prompt menu, drag files into the conversation, or drag an asset in from the asset panel. Images, video, audio, 3D models, and text files can all be added. Everything you add appears in the asset tray at the top of the message box. Hover an item to see the file name, and for images, video, and audio a larger preview. Use the × to remove an item. An asset in the tray is sent with your message even when you do not reference it in the text.
+Everything you add appears in the asset tray at the top of the message box. Hover an item to see the file name, and for images, video, and audio a larger preview. Use the × to remove an item. An asset in the tray is sent with your message even when you do not reference it in the text. If an image carries an embedded ComfyUI workflow, the Agent also receives that workflow as a separate item in the tray, so it can open or edit it without you exporting it. Remove that item if you only want the image.
 
 Add to the conversation| Ask| Result  
 ---|---|---  
@@ -157,11 +155,7 @@ A video and an audio file| “Add this audio to the video.”| A video with the 
   
 Media editing requires the media tools to be available in your installation. In Cloud, edited files are saved to your asset library. The Agent returns a preview or file link in the conversation.
 
-## 
-
-​
-
-Reference nodes, workflows, and assets
+## Reference nodes, workflows, and assets
 
 Type `@` in the message box to reference something by name instead of describing it:
 
@@ -169,13 +163,14 @@ Type `@` in the message box to reference something by name instead of describing
   * **Workflows** : pick another open or saved workflow to let the Agent read it for comparison or reuse. It does not load that workflow into your current tab.
   * **Assets** : pick an asset from the tray to reference it by name. You can reference the same asset as many times as you like.
 
+The **@** menu lists what you can reference by name: ![Comfy Agent @ menu: 1 Nodes, 2 Workflows](https://mintcdn.com/dripart/XpsVyiZZBDUo1lKv/images/agent_tools/agent_at_reference_menu.png?fit=max&auto=format&n=XpsVyiZZBDUo1lKv&q=85&s=6c1db64520b49fedbeefaa66335c21e6)
+
+  1. **Nodes** : the nodes in the current workflow, by name and node ID. Choose one to reference it in your message.
+  2. **Workflows** : your other open and saved workflows, to compare against or reuse.
+
 The target workflow follows the tab you are viewing until you choose a target, reference nodes, or send a message. Referencing nodes pins that workflow for the rest of the chat.
 
-## 
-
-​
-
-Run permissions
+## Run permissions
 
 Choose a run permission next to the message box:
 
@@ -184,27 +179,32 @@ Choose a run permission next to the message box:
 
 Your choice takes effect as soon as you select it. In Ask mode, select **Run** in the approval message to start the workflow, or **Cancel** to decline that run. Ask and Auto control workflow runs. The Agent can edit the selected workflow in either mode.
 
-## 
-
-​
-
-What the Agent can use
+## What the Agent can use
 
 Normally in a chat session, the Agent uses your message, selected workflow, selected nodes, attachments, and workflow errors. It can also read another workflow when you ask it to compare or reuse settings. Besides, the agent also has access to the saved workflows, available models and available nodes in the current workspace, as well as public template workflows and public/private skills, which will all be used when needed. For Cloud and local data flow, chat history, and privacy controls, see [Comfy Agent data and privacy](https://docs.comfy.org/agent-tools/in-app-agent-data-privacy).
 
-## 
-
-​
-
-Stop or cancel
+## Stop or cancel
 
 Select **Stop** in the message box to stop the Agent’s current response. Workflow execution has separate controls in the [run and queue area](https://docs.comfy.org/interface/overview); use those to manage a workflow that has already been submitted.
 
-## 
+## Queue follow-up messages
 
-​
+You can send another message while the Agent is still working. Messages sent during a run wait above the message box and run one at a time, in order. The header shows how many are waiting, for example **2 Queued** , and collapses when you want more room.
 
-Chat history
+  * **Edit** takes a waiting message out of the queue and puts its text in the message box. Submitting sends it at the end of the queue, canceling puts it back, and the current run keeps going.
+  * **Delete** removes a waiting message.
+
+![Queue panel headed 2 Queued, listing two waiting messages](https://mintcdn.com/dripart/yuSpbuOUO2BIWleS/images/agent_tools/agent_prompt_queue.png?fit=max&auto=format&n=yuSpbuOUO2BIWleS&q=85&s=11bb0361a8194f0fa5b6ea08e210238b)
+
+## Answer a question from the Agent
+
+While it works, the Agent can pause and ask you a question in the chat. The card lists the answers to choose from, and adds a hint when the question allows several picks. Pick your options, then select **Submit**. A question that needs one answer uses radio buttons; one that allows several picks uses checkboxes, which disable the rest once you reach the limit. If the card offers **Other** , type your own answer there. After you submit, the card shows **Answered** with your choices. If the turn ends before you answer, the card says the question is closed and you can ask again in a new message.
+
+## Approve node deletions
+
+When a change would remove nodes, the Agent asks before it deletes them. The card lists the nodes by name and id, how many more it would remove that are not in the list, and the **Delete** and **Keep** buttons. Nothing is removed until you answer. After you choose, the card shows what you answered; if the turn ends first, it reports that the request was closed and the nodes stay where they are.
+
+## Chat history
 
 Conversations are saved, so you can return to an earlier one at any time.
 
@@ -213,11 +213,7 @@ Conversations are saved, so you can return to an earlier one at any time.
 
 Where conversations are stored depends on your setup. See [Chat history and sync](https://docs.comfy.org/agent-tools/in-app-agent-data-privacy#chat-history-and-sync).
 
-## 
-
-​
-
-Next steps
+## Next steps
 
 ## Make your first image
 
@@ -227,11 +223,7 @@ Build, run, and revise an image workflow.
 
 Create and use reusable Agent instructions.
 
-## 
-
-​
-
-Feedback
+## Feedback
 
 Comfy Agent is currently in beta. We are actively developing new features and fixing issues. Tell us what works and what doesn’t and it is the best way to help us prioritize the right things to build.
 

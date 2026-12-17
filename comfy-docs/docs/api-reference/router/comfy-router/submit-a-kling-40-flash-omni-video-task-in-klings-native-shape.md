@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/api-reference/router/comfy-router/submit-a-kling-40-flash-omni-video-task-in-klings-native-shape/
 title: Submit a Kling 4.0 Flash omni-video task in Kling's native shape. - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T23:50:03.631753+00:00
+fetched_at: 2026-12-17T14:02:18.346923+00:00
 ---
 
 # Submit a Kling 4.0 Flash omni-video task in Kling's native shape. - ComfyUI
@@ -34,8 +34,6 @@ cURL
         "duration": 11
       },
       "options": {
-        "callback_url": "<string>",
-        "external_task_id": "<string>",
         "watermark_info": {
           "enabled": true
         }
@@ -62,11 +60,7 @@ cURL
             "resolution": "720p",
             "duration": 11
         },
-        "options": {
-            "callback_url": "<string>",
-            "external_task_id": "<string>",
-            "watermark_info": { "enabled": True }
-        }
+        "options": { "watermark_info": { "enabled": True } }
     }
     headers = {
         "Authorization": "Bearer <token>",
@@ -92,11 +86,7 @@ cURL
           }
         ],
         settings: {resolution: '720p', duration: 11},
-        options: {
-          callback_url: '<string>',
-          external_task_id: '<string>',
-          watermark_info: {enabled: true}
-        }
+        options: {watermark_info: {enabled: true}}
       })
     };
     
@@ -133,8 +123,6 @@ cURL
             'duration' => 11
         ],
         'options' => [
-            'callback_url' => '<string>',
-            'external_task_id' => '<string>',
             'watermark_info' => [
                     'enabled' => true
             ]
@@ -171,7 +159,7 @@ cURL
     
     	url := "https://api.comfy.org/v2/native/kling/omni-video/kling-4.0-flash"
     
-    	payload := strings.NewReader("{\n  \"contents\": [\n    {\n      \"text\": \"<string>\",\n      \"url\": \"<string>\",\n      \"id\": \"<string>\",\n      \"element_id\": \"<string>\",\n      \"voice_id\": \"<string>\"\n    }\n  ],\n  \"settings\": {\n    \"resolution\": \"720p\",\n    \"duration\": 11\n  },\n  \"options\": {\n    \"callback_url\": \"<string>\",\n    \"external_task_id\": \"<string>\",\n    \"watermark_info\": {\n      \"enabled\": true\n    }\n  }\n}")
+    	payload := strings.NewReader("{\n  \"contents\": [\n    {\n      \"text\": \"<string>\",\n      \"url\": \"<string>\",\n      \"id\": \"<string>\",\n      \"element_id\": \"<string>\",\n      \"voice_id\": \"<string>\"\n    }\n  ],\n  \"settings\": {\n    \"resolution\": \"720p\",\n    \"duration\": 11\n  },\n  \"options\": {\n    \"watermark_info\": {\n      \"enabled\": true\n    }\n  }\n}")
     
     	req, _ := http.NewRequest("POST", url, payload)
     
@@ -191,7 +179,7 @@ cURL
     HttpResponse<String> response = Unirest.post("https://api.comfy.org/v2/native/kling/omni-video/kling-4.0-flash")
       .header("Authorization", "Bearer <token>")
       .header("Content-Type", "application/json")
-      .body("{\n  \"contents\": [\n    {\n      \"text\": \"<string>\",\n      \"url\": \"<string>\",\n      \"id\": \"<string>\",\n      \"element_id\": \"<string>\",\n      \"voice_id\": \"<string>\"\n    }\n  ],\n  \"settings\": {\n    \"resolution\": \"720p\",\n    \"duration\": 11\n  },\n  \"options\": {\n    \"callback_url\": \"<string>\",\n    \"external_task_id\": \"<string>\",\n    \"watermark_info\": {\n      \"enabled\": true\n    }\n  }\n}")
+      .body("{\n  \"contents\": [\n    {\n      \"text\": \"<string>\",\n      \"url\": \"<string>\",\n      \"id\": \"<string>\",\n      \"element_id\": \"<string>\",\n      \"voice_id\": \"<string>\"\n    }\n  ],\n  \"settings\": {\n    \"resolution\": \"720p\",\n    \"duration\": 11\n  },\n  \"options\": {\n    \"watermark_info\": {\n      \"enabled\": true\n    }\n  }\n}")
       .asString();
     
     
@@ -206,7 +194,7 @@ cURL
     request = Net::HTTP::Post.new(url)
     request["Authorization"] = 'Bearer <token>'
     request["Content-Type"] = 'application/json'
-    request.body = "{\n  \"contents\": [\n    {\n      \"text\": \"<string>\",\n      \"url\": \"<string>\",\n      \"id\": \"<string>\",\n      \"element_id\": \"<string>\",\n      \"voice_id\": \"<string>\"\n    }\n  ],\n  \"settings\": {\n    \"resolution\": \"720p\",\n    \"duration\": 11\n  },\n  \"options\": {\n    \"callback_url\": \"<string>\",\n    \"external_task_id\": \"<string>\",\n    \"watermark_info\": {\n      \"enabled\": true\n    }\n  }\n}"
+    request.body = "{\n  \"contents\": [\n    {\n      \"text\": \"<string>\",\n      \"url\": \"<string>\",\n      \"id\": \"<string>\",\n      \"element_id\": \"<string>\",\n      \"voice_id\": \"<string>\"\n    }\n  ],\n  \"settings\": {\n    \"resolution\": \"720p\",\n    \"duration\": 11\n  },\n  \"options\": {\n    \"watermark_info\": {\n      \"enabled\": true\n    }\n  }\n}"
     
     response = http.request(request)
     puts response.read_body
@@ -253,6 +241,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -294,6 +283,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -335,6 +325,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -376,6 +367,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -417,6 +409,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -458,6 +451,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -499,6 +493,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -540,6 +535,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -581,6 +577,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -622,6 +619,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -716,8 +714,6 @@ cURL
         "duration": 11
       },
       "options": {
-        "callback_url": "<string>",
-        "external_task_id": "<string>",
         "watermark_info": {
           "enabled": true
         }
@@ -744,11 +740,7 @@ cURL
             "resolution": "720p",
             "duration": 11
         },
-        "options": {
-            "callback_url": "<string>",
-            "external_task_id": "<string>",
-            "watermark_info": { "enabled": True }
-        }
+        "options": { "watermark_info": { "enabled": True } }
     }
     headers = {
         "Authorization": "Bearer <token>",
@@ -774,11 +766,7 @@ cURL
           }
         ],
         settings: {resolution: '720p', duration: 11},
-        options: {
-          callback_url: '<string>',
-          external_task_id: '<string>',
-          watermark_info: {enabled: true}
-        }
+        options: {watermark_info: {enabled: true}}
       })
     };
     
@@ -815,8 +803,6 @@ cURL
             'duration' => 11
         ],
         'options' => [
-            'callback_url' => '<string>',
-            'external_task_id' => '<string>',
             'watermark_info' => [
                     'enabled' => true
             ]
@@ -853,7 +839,7 @@ cURL
     
     	url := "https://api.comfy.org/v2/native/kling/omni-video/kling-4.0-flash"
     
-    	payload := strings.NewReader("{\n  \"contents\": [\n    {\n      \"text\": \"<string>\",\n      \"url\": \"<string>\",\n      \"id\": \"<string>\",\n      \"element_id\": \"<string>\",\n      \"voice_id\": \"<string>\"\n    }\n  ],\n  \"settings\": {\n    \"resolution\": \"720p\",\n    \"duration\": 11\n  },\n  \"options\": {\n    \"callback_url\": \"<string>\",\n    \"external_task_id\": \"<string>\",\n    \"watermark_info\": {\n      \"enabled\": true\n    }\n  }\n}")
+    	payload := strings.NewReader("{\n  \"contents\": [\n    {\n      \"text\": \"<string>\",\n      \"url\": \"<string>\",\n      \"id\": \"<string>\",\n      \"element_id\": \"<string>\",\n      \"voice_id\": \"<string>\"\n    }\n  ],\n  \"settings\": {\n    \"resolution\": \"720p\",\n    \"duration\": 11\n  },\n  \"options\": {\n    \"watermark_info\": {\n      \"enabled\": true\n    }\n  }\n}")
     
     	req, _ := http.NewRequest("POST", url, payload)
     
@@ -873,7 +859,7 @@ cURL
     HttpResponse<String> response = Unirest.post("https://api.comfy.org/v2/native/kling/omni-video/kling-4.0-flash")
       .header("Authorization", "Bearer <token>")
       .header("Content-Type", "application/json")
-      .body("{\n  \"contents\": [\n    {\n      \"text\": \"<string>\",\n      \"url\": \"<string>\",\n      \"id\": \"<string>\",\n      \"element_id\": \"<string>\",\n      \"voice_id\": \"<string>\"\n    }\n  ],\n  \"settings\": {\n    \"resolution\": \"720p\",\n    \"duration\": 11\n  },\n  \"options\": {\n    \"callback_url\": \"<string>\",\n    \"external_task_id\": \"<string>\",\n    \"watermark_info\": {\n      \"enabled\": true\n    }\n  }\n}")
+      .body("{\n  \"contents\": [\n    {\n      \"text\": \"<string>\",\n      \"url\": \"<string>\",\n      \"id\": \"<string>\",\n      \"element_id\": \"<string>\",\n      \"voice_id\": \"<string>\"\n    }\n  ],\n  \"settings\": {\n    \"resolution\": \"720p\",\n    \"duration\": 11\n  },\n  \"options\": {\n    \"watermark_info\": {\n      \"enabled\": true\n    }\n  }\n}")
       .asString();
     
     
@@ -888,7 +874,7 @@ cURL
     request = Net::HTTP::Post.new(url)
     request["Authorization"] = 'Bearer <token>'
     request["Content-Type"] = 'application/json'
-    request.body = "{\n  \"contents\": [\n    {\n      \"text\": \"<string>\",\n      \"url\": \"<string>\",\n      \"id\": \"<string>\",\n      \"element_id\": \"<string>\",\n      \"voice_id\": \"<string>\"\n    }\n  ],\n  \"settings\": {\n    \"resolution\": \"720p\",\n    \"duration\": 11\n  },\n  \"options\": {\n    \"callback_url\": \"<string>\",\n    \"external_task_id\": \"<string>\",\n    \"watermark_info\": {\n      \"enabled\": true\n    }\n  }\n}"
+    request.body = "{\n  \"contents\": [\n    {\n      \"text\": \"<string>\",\n      \"url\": \"<string>\",\n      \"id\": \"<string>\",\n      \"element_id\": \"<string>\",\n      \"voice_id\": \"<string>\"\n    }\n  ],\n  \"settings\": {\n    \"resolution\": \"720p\",\n    \"duration\": 11\n  },\n  \"options\": {\n    \"watermark_info\": {\n      \"enabled\": true\n    }\n  }\n}"
     
     response = http.request(request)
     puts response.read_body
@@ -935,6 +921,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -976,6 +963,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -1017,6 +1005,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -1058,6 +1047,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -1099,6 +1089,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -1140,6 +1131,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -1181,6 +1173,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -1222,6 +1215,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -1263,6 +1257,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -1304,6 +1299,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -1385,9 +1381,9 @@ Show child attributes
 
 options
 
-object
+object | null
 
-General configuration such as callback address and watermark options.
+General configuration such as watermark options. `callback_url` and `external_task_id` are not supported: both are removed, at the top level and inside `options`, before the request reaches Kling. Poll by the task id in the submit response. An explicit null `options` is treated as absent.
 
 Show child attributes
 

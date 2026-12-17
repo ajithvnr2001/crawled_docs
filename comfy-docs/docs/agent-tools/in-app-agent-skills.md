@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/agent-tools/in-app-agent-skills/
 title: Comfy Agent Skills - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-19T14:35:05.671891+00:00
+fetched_at: 2026-12-17T14:02:08.185453+00:00
 ---
 
 # Comfy Agent Skills - ComfyUI
@@ -11,8 +11,13 @@ fetched_at: 2026-10-19T14:35:05.671891+00:00
 
 ## On this page
 
+Back to top
+
   * What is a personal skill?
   * Create a skill in chat
+  * Manage skills from the agent panel
+  * Skill fields
+  * Size limits
   * Use a skill
   * Update or delete a skill
   * Save an existing skill file
@@ -31,19 +36,11 @@ Use personal and public skills to give Comfy Agent reusable instructions for you
 
 Copy pageCopy page
 
-## 
+## What is a personal skill?
 
-​
+A personal skill is a reusable set of instructions for Comfy Agent. It includes a name, a one-line description of when to use it, and the instructions themselves. Use personal skills to repeat instructions such as “make square images,” “use a white background,” or “check node connections before running.” In Comfy Cloud, personal skills are saved to your account. With a local Agent, they are saved as files on the machine running ComfyUI. Cloud and local skills do not sync. The Agent loads a skill when its description matches your request or when you ask for it by name.
 
-What is a personal skill?
-
-A personal skill is a reusable set of instructions for Comfy Agent. It includes a name, a one-line description of when to use it, and the instructions themselves. Use personal skills to repeat instructions such as “make square images,” “use a white background,” or “check node connections before running.” Personal skills are saved to your account. The Agent loads a skill when its description matches your request or when you ask for it by name.
-
-## 
-
-​
-
-Create a skill in chat
+## Create a skill in chat
 
 Tell the Agent what to save, what to call it, and when it should be used:
 
@@ -51,23 +48,41 @@ Tell the Agent what to save, what to call it, and when it should be used:
 
 The Agent saves the skill for future messages. A new or updated skill takes effect with your next message.
 
-## 
+## Manage skills from the agent panel
 
-​
+The **+** menu in the message box has a **Skills** submenu. It lists your own skills separately from the public ones: ![Comfy Agent + menu with the Skills submenu open: 1 Your skills, 2 Comfy skills](https://mintcdn.com/dripart/_3LLIxHQ69Pid9Qi/images/agent_tools/agent_skills_submenu.png?fit=max&auto=format&n=_3LLIxHQ69Pid9Qi&q=85&s=3817f5e2c932a51edb2f25ebe7c136b4)
 
-Use a skill
+  1. **Your skills** : the skills you saved. A fresh install shows **No skills yet**.
+  2. **Comfy skills** : the public skills, such as **character-design** and **comfy-director**.
+
+Pick an entry to attach that skill to your message. **Manage skills** at the bottom of the submenu opens the Skills screen, where you can add, edit, and delete skills. ![Skills screen in the agent panel](https://mintcdn.com/dripart/yuSpbuOUO2BIWleS/images/agent_tools/agent_skills_panel.png?fit=max&auto=format&n=yuSpbuOUO2BIWleS&q=85&s=0cb6a93d510174c2435056ccbbf1fffc) A skill’s name can’t be changed after it is saved; to rename one, delete it and add it again. Leaving the form without saving keeps what you typed as a draft on this device until you save or discard it.
+
+## Skill fields
+
+Field| Purpose| Rules  
+---|---|---  
+**Name**|  The handle the Agent loads the skill by.| Up to 64 characters, using ASCII letters, digits, `.`, `_` and `-`. The name must be unique, and the names of the built-in skills that always load are reserved.  
+**When to use**|  One line that says when to load the skill. It travels with every message, whether or not the skill is used.| A single line of up to 1,024 characters. Keep it short.  
+**Instructions**|  What the Agent follows once the skill is loaded.| Required.  
+  
+## Size limits
+
+The list shows each skill’s size in bytes. Personal skills share a size budget, and the form refuses a save that would go over it and asks you to remove a skill first.
+
+## Use a skill
 
 Ask for a skill by name:
 
 > Use my product-shot skill to create a studio photo workflow for a red sneaker.
 
-The Agent can also select a skill automatically when your request matches its description.
+The Agent can also select a skill automatically when your request matches its description. To pick one from your list, type `/` in the message box and choose it from the **Skills** section of the menu. ![Comfy Agent slash menu: 1 Comfy skills, 2 character-design](https://mintcdn.com/dripart/PhnRjO6sjGdGlLA6/images/agent_tools/agent_skill_slash_menu.png?fit=max&auto=format&n=PhnRjO6sjGdGlLA6&q=85&s=c88c42b9c53f0b46e0f6f301fe759b10)
 
-## 
+  1. **Comfy skills** : the public skills you can attach with `/`.
+  2. **character-design** : select an entry to attach that skill to your message.
 
-​
 
-Update or delete a skill
+
+## Update or delete a skill
 
 Use the same skill name to replace its instructions:
 
@@ -77,29 +92,17 @@ Delete a skill by name:
 
 > Delete my product-shot skill.
 
-## 
-
-​
-
-Save an existing skill file
+## Save an existing skill file
 
 Paste the contents of your `SKILL.md` file into chat and ask the Agent to save it as a personal skill. The Agent reads its name and description from the header at the top of the file. The saved skill is available from your next message.
 
-## 
-
-​
-
-Use a public skill
+## Use a public skill
 
 Public skills are shared skills anyone can use, not just the ones you created. Ask for a public skill by name or describe what you want to do, and the Agent uses it the same way it uses one of your own:
 
 > Use the product-shot public skill for a red sneaker on a neutral gray background.
 
-## 
-
-​
-
-Built-in guidance and coding-agent skills
+## Built-in guidance and coding-agent skills
 
 Comfy Agent includes guidance for building workflows and choosing models. Personal and public skills add instructions for repeated tasks on top of that guidance. [Skills for coding agents](https://docs.comfy.org/agent-tools/skills) are installed separately in tools such as Claude Code. Installing one there does not add it to Comfy Agent. Keep API keys, passwords, and access tokens out of skill instructions. For data handling, see [Data and privacy](https://docs.comfy.org/agent-tools/in-app-agent-data-privacy#skills-and-guidance).
 
@@ -109,26 +112,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/agent-tools/in-app-agent-skills.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/agent-tools/in-app-agent-skills)
 
-[Get Started with Comfy AgentPrevious](https://docs.comfy.org/agent-tools/in-app-agent-installation)[Comfy Agent Data and PrivacyNext](https://docs.comfy.org/agent-tools/in-app-agent-data-privacy)
-
-⌘I
-
-[ComfyUI home page![light logo](https://mintcdn.com/dripart/WCFdTagRdhtvk9-o/logo/light.svg?fit=max&auto=format&n=WCFdTagRdhtvk9-o&q=85&s=ec112de87239058f5a931a7e4b594965)![dark logo](https://mintcdn.com/dripart/QzWbjSCBG7w61rR3/logo/dark.svg?fit=max&auto=format&n=QzWbjSCBG7w61rR3&q=85&s=62b4d879fb3aadbd7a468d1539032d6f)](https://docs.comfy.org/)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-Resources
-
-[installation](https://docs.comfy.org/installation/system_requirements)[Tutorials](https://docs.comfy.org/tutorials/basic/text-to-image)[Development](https://docs.comfy.org/development/overview)
-
-Products
-
-[Features](https://www.comfy.org/?utm_source=docs)[Gallery](https://www.comfy.org/gallery?utm_source=docs)[Download](https://www.comfy.org/download?utm_source=docs)
-
-Company
-
-[About](https://www.comfy.org/about?utm_source=docs)[Careers](https://www.comfy.org/careers?utm_source=docs)[Terms of Service](https://www.comfy.org/terms-of-service?utm_source=docs)[Privacy Policy](https://www.comfy.org/privacy-policy?utm_source=docs)
-
-[github](https://github.com/Comfy-Org/ComfyUI)[x](https://x.com/ComfyUI)[discord](https://discord.com/invite/comfyorg)[youtube](https://www.youtube.com/@comfyorg)
-
-[Powered byThis documentation is built and hosted on Mintlify, a developer documentation platform](https://www.mintlify.com?utm_campaign=poweredBy&utm_medium=referral&utm_source=dripart)
+[Get started](https://docs.comfy.org/agent-tools/in-app-agent-installation)[Data and privacy](https://docs.comfy.org/agent-tools/in-app-agent-data-privacy)

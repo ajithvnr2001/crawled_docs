@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/agent-tools/cli/
 title: Comfy CLI: ejecuta ComfyUI desde la terminal - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-23T19:03:25.455074+00:00
+fetched_at: 2026-12-17T14:02:07.650065+00:00
 ---
 
 # Comfy CLI: ejecuta ComfyUI desde la terminal - ComfyUI
@@ -132,10 +132,10 @@ Los alias comunes incluyen:
 
 Categoría| Ejemplos  
 ---|---  
-**Imagen**| `flux-pro`, `flux-ultra`, `flux-kontext`, `nano-banana`, `grok`, `grok-edit`, `ideogram-edit`, `dalle`, `recraft`, `stability`  
-**Video**| `seedance`, `kling`, `luma`, `runway`, `pika`, `vidu`, `hailuo`, `moonvalley`, `grok-video`  
+**Imagen**| `flux-pro`, `flux-ultra`, `flux-2`, `flux-kontext`, `flux-kontext-max`, `nano-banana`, `grok`, `grok-edit`, `ideogram`, `ideogram-edit`, `dalle`, `dalle-edit`, `recraft`, `runway`  
+**Video**| `seedance`, `kling`, `kling-i2v`, `kling-lipsync`, `hailuo`, `pika`, `pika-i2v`, `vidu`, `vidu-i2v`, `vidu-extend`, `grok-video`, `runway-i2v`  
   
-Ejecuta `comfy generate list` para ver el conjunto completo en tu entorno.
+Ejecuta `comfy generate list` para ver el conjunto completo en tu entorno. La versión 1.30.0 retiró `luma`, `luma-i2v` y `kling-extend`, porque sus proveedores dieron de baja esos modelos. `comfy generate` ahora los rechaza con el error de modelo desconocido. Siguen resolviéndose en `comfy generate resume`, así que un trabajo iniciado antes de la retirada todavía se puede recoger. `moonvalley-t2v` y `moonvalley-i2v` también están retirados: Moonvalley cerró su API el 2026-11-30 y todas las llamadas a esas rutas de prompt se rechazan, aunque `comfy generate` todavía acepta el alias. Usa otro modelo de video.
 
 ## Ejemplos de uso
 
@@ -211,12 +211,12 @@ Regresa de inmediato con `--async` y continúa después:
 
 Todo lo anterior es el resumen enfocado en agentes. La guía completa recorre cada comando en profundidad:
 
-  * `comfy run`, `comfy jobs` y `comfy validate` para flujos de trabajo completos
+  * `comfy run`, `comfy jobs` y `comfy workflow validate` para flujos de trabajo completos
   * Edición de slots con `comfy templates` y `comfy workflow`
-  * Descubrimiento de `comfy nodes` / `comfy models`
+  * Descubrimiento de `comfy nodes` / `comfy model`
   * Sobres JSON de `--json` y `comfy --json discover` para agentes
 
-→ [Primeros pasos de Comfy CLI](https://docs.comfy.org/es/comfy-cli/getting-started) (documentación completa)
+`comfy validate` y `comfy models` son alias obsoletos de `comfy workflow validate` y `comfy model`. → [Primeros pasos de Comfy CLI](https://docs.comfy.org/es/comfy-cli/getting-started) (documentación completa)
 
 ## Habilidades del agente
 

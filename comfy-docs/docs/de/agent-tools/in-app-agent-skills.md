@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/agent-tools/in-app-agent-skills/
 title: Comfy Agent Skills - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:44:41.628578+00:00
+fetched_at: 2026-12-17T14:02:07.385652+00:00
 ---
 
 # Comfy Agent Skills - ComfyUI
@@ -38,7 +38,7 @@ Seite kopierenSeite kopieren
 
 ## Was ist ein persönlicher Skill?
 
-Ein persönlicher Skill ist eine wiederverwendbare Sammlung von Anweisungen für Comfy Agent. Er enthält einen Namen, eine einzeilige Beschreibung, wann er verwendet werden soll, und die Anweisungen selbst. Verwenden Sie persönliche Skills, um Anweisungen wie „quadratische Bilder erstellen“, „einen weißen Hintergrund verwenden“ oder „Node-Verbindungen vor dem Ausführen prüfen“ wiederzuverwenden. Persönliche Skills werden in Ihrem Konto gespeichert. Der Agent lädt einen Skill, wenn seine Beschreibung zu Ihrer Anfrage passt oder wenn Sie ihn beim Namen nennen.
+Ein persönlicher Skill ist eine wiederverwendbare Sammlung von Anweisungen für Comfy Agent. Er enthält einen Namen, eine einzeilige Beschreibung, wann er verwendet werden soll, und die Anweisungen selbst. Verwenden Sie persönliche Skills, um Anweisungen wie „quadratische Bilder erstellen“, „einen weißen Hintergrund verwenden“ oder „Node-Verbindungen vor dem Ausführen prüfen“ wiederholt zu verwenden. In Comfy Cloud werden persönliche Skills in Ihrem Konto gespeichert. Bei einem lokalen Agent werden sie als Dateien auf dem Rechner gespeichert, auf dem ComfyUI läuft. Cloud- und lokale Skills werden nicht synchronisiert. Der Agent lädt einen Skill, wenn seine Beschreibung zu Ihrer Anfrage passt oder wenn Sie ihn beim Namen nennen.
 
 ## Skill im Chat erstellen
 
@@ -50,7 +50,12 @@ Der Agent speichert den Skill für zukünftige Nachrichten. Ein neuer oder aktua
 
 ## Skills im Agent-Panel verwalten
 
-Das **+** -Menü im Nachrichtenfeld enthält ein Untermenü **Skills** , das Ihre Skills auflistet. Wählen Sie einen Eintrag aus, um ihn an Ihre Nachricht anzuhängen, oder wählen Sie **Skills verwalten** , um die Skills-Ansicht zu öffnen, in der Sie Skills hinzufügen, bearbeiten und löschen können. ![Skills-Ansicht im Agent-Panel](https://mintcdn.com/dripart/yuSpbuOUO2BIWleS/images/agent_tools/agent_skills_panel.png?fit=max&auto=format&n=yuSpbuOUO2BIWleS&q=85&s=0cb6a93d510174c2435056ccbbf1fffc) Der Name eines Skills kann nach dem Speichern nicht mehr geändert werden. Um einen Skill umzubenennen, löschen Sie ihn und fügen ihn erneut hinzu. Wenn Sie das Formular verlassen, ohne zu speichern, bleibt Ihre Eingabe auf diesem Gerät als Entwurf erhalten, bis Sie sie speichern oder verwerfen.
+Das **+** -Menü im Nachrichtenfeld enthält ein Untermenü **Skills** , das Ihre eigenen Skills getrennt von den öffentlichen auflistet: ![+ Menü von Comfy Agent mit geöffnetem Skills-Untermenü: 1 Ihre Skills, 2 Comfy-Skills](https://mintcdn.com/dripart/_3LLIxHQ69Pid9Qi/images/agent_tools/agent_skills_submenu.png?fit=max&auto=format&n=_3LLIxHQ69Pid9Qi&q=85&s=3817f5e2c932a51edb2f25ebe7c136b4)
+
+  1. **Ihre Skills** : die Skills, die Sie gespeichert haben. Bei einer frischen Installation steht hier **No skills yet**.
+  2. **Comfy-Skills** : die öffentlichen Skills, etwa **character-design** und **comfy-director**.
+
+Wählen Sie einen Eintrag, um diesen Skill an Ihre Nachricht anzuhängen. **Skills verwalten** am Ende des Untermenüs öffnet die Skills-Ansicht, in der Sie Skills hinzufügen, bearbeiten und löschen können. ![Skills-Ansicht im Agent-Panel](https://mintcdn.com/dripart/yuSpbuOUO2BIWleS/images/agent_tools/agent_skills_panel.png?fit=max&auto=format&n=yuSpbuOUO2BIWleS&q=85&s=0cb6a93d510174c2435056ccbbf1fffc) Der Name eines Skills kann nach dem Speichern nicht mehr geändert werden. Um einen Skill umzubenennen, löschen Sie ihn und fügen ihn erneut hinzu. Wenn Sie das Formular verlassen, ohne zu speichern, bleibt Ihre Eingabe auf diesem Gerät als Entwurf erhalten, bis Sie sie speichern oder verwerfen.
 
 ## Skill-Felder
 
@@ -62,7 +67,7 @@ Feld| Zweck| Regeln
   
 ## Größenbeschränkungen
 
-Die Liste zeigt die Größe jedes Skills in Byte. Skills teilen sich ein Größenbudget für Ihr Konto. Das Formular lehnt einen Speichervorgang ab, der dieses überschreiten würde, und fordert Sie auf, zuerst einen Skill zu entfernen.
+Die Liste zeigt die Größe jedes Skills in Byte. Persönliche Skills teilen sich ein Größenbudget, und das Formular lehnt einen Speichervorgang ab, der dieses überschreiten würde, und fordert Sie auf, zuerst einen Skill zu entfernen.
 
 ## Skill verwenden
 
@@ -70,7 +75,12 @@ Fragen Sie einen Skill über seinen Namen an:
 
 > Verwenden Sie meinen Product-Shot-Skill, um einen Studiofoto-Workflow für einen roten Sneaker zu erstellen.
 
-Der Agent kann außerdem automatisch einen Skill auswählen, wenn Ihre Anfrage seiner Beschreibung entspricht. Um einen Skill aus Ihrer Liste auszuwählen, geben Sie `/` im Nachrichtenfeld ein und wählen Sie ihn im Abschnitt **Skills** des Menüs aus.
+Der Agent kann außerdem automatisch einen Skill auswählen, wenn Ihre Anfrage seiner Beschreibung entspricht. Um einen Skill aus Ihrer Liste auszuwählen, geben Sie `/` im Nachrichtenfeld ein und wählen Sie ihn im Abschnitt **Skills** des Menüs aus. ![Comfy Agent / Menü: 1 Comfy-Skills, 2 character-design](https://mintcdn.com/dripart/PhnRjO6sjGdGlLA6/images/agent_tools/agent_skill_slash_menu.png?fit=max&auto=format&n=PhnRjO6sjGdGlLA6&q=85&s=c88c42b9c53f0b46e0f6f301fe759b10)
+
+  1. **Comfy-Skills** : öffentliche Skills, die Sie mit `/` anhängen können.
+  2. **character-design** : Wählen Sie einen Eintrag, um diesen Skill an Ihre Nachricht anzuhängen.
+
+
 
 ## Skill aktualisieren oder löschen
 

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/agent-tools/
 title: Herramientas de agente de ComfyUI: MCP, CLI y agente integrado - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-26T14:01:21.428713+00:00
+fetched_at: 2026-12-17T14:02:06.938873+00:00
 ---
 
 # Herramientas de agente de ComfyUI: MCP, CLI y agente integrado - ComfyUI
@@ -32,7 +32,7 @@ Conecta cualquier agente de IA a ComfyUI, ya sea en Comfy Cloud o en tu propia m
 
 ## Comfy Agent
 
-Asistente integrado de ComfyUI para crear, editar y ejecutar flujos de trabajo. **Disponible de forma general en Cloud.** La versión local (Comfy Desktop) estará disponible próximamente.
+Asistente integrado de ComfyUI para crear, editar y ejecutar flujos de trabajo. **Disponible en Comfy Cloud y en Comfy Desktop** (Windows y Mac con Apple Silicon).
 
 ## Comfy CLI
 
@@ -40,11 +40,7 @@ ComfyUI en la terminal. Instala y actualiza ComfyUI, administra modelos y nodos,
 
 * * *
 
-## 
-
-​
-
-¿Cuál debo usar?
+## ¿Cuál debo usar?
 
 | Comfy MCP  
 Conexión con la nube| Comfy MCP  
@@ -57,21 +53,23 @@ Personas que tienen nodos personalizados privados.
 Personas que necesitan interactuar con el sistema de archivos local.| Crear y editar flujos de trabajo mientras ves el lienzo.  
 **Requisitos**|  Tu propio agente.  
 Una suscripción activa a Comfy Cloud.| Tu propio agente.  
-Una instalación local de ComfyUI.| Una cuenta de Comfy. Sin lista de espera en Cloud; Comfy Desktop estará disponible próximamente.  
-**GPU**|  GPU en la nube (sin requisitos de hardware)| Tu GPU local| GPU en la nube hoy. Hardware local cuando llegue el soporte de Comfy Desktop.  
+Una instalación local de ComfyUI.| Una cuenta de Comfy. Sin lista de espera en Cloud. También disponible en Comfy Desktop (Windows y Mac con Apple Silicon). En ambos casos necesitas un saldo positivo de créditos de Comfy ([cuánto cuesta](https://docs.comfy.org/es/agent-tools/in-app-agent#cu%C3%A1nto-cuesta)).  
+**GPU**|  GPU en la nube (sin requisitos de hardware)| Tu GPU local| GPU en la nube, o tu GPU local en Comfy Desktop.  
 **Modelos**|  Modelos de Comfy Cloud.  
-Puedes importar tus propios modelos.| Modelos locales descargados en tu máquina.| Modelos en la nube hoy. Modelos locales cuando llegue el soporte de Comfy Desktop.  
-**Nodos personalizados**|  Los nodos personalizados compatibles con Comfy Cloud.| Puedes instalar cualquier nodo personalizado.| Nodos compatibles con la nube hoy. Cualquier nodo local cuando llegue el soporte de Comfy Desktop.  
+Puedes importar tus propios modelos.| Modelos locales descargados en tu máquina.| Modelos de Comfy Cloud, o tus modelos locales en Comfy Desktop.  
+**Nodos personalizados**|  Los nodos personalizados compatibles con Comfy Cloud.| Puedes instalar cualquier nodo personalizado.| Nodos compatibles con la nube, o cualquier nodo local en Comfy Desktop.  
   
-Ambas columnas de MCP corresponden al **mismo producto y a la misma página**. Consulta [Comfy MCP](https://docs.comfy.org/es/agent-tools/mcp) para elegir una. Puedes conectar ambas a la vez.
+Ambas columnas de MCP corresponden al **mismo producto y a la misma página**. Consulta [Comfy MCP](https://docs.comfy.org/es/agent-tools/mcp) para elegir una. Puedes conectar ambas a la vez. Dónde se ejecuta cada uno: ![Dónde viven los tres puntos de entrada de Comfy: 1 el botón Agent dentro de ComfyUI, 2 el servidor Comfy MCP en la configuración MCP de un cliente, 3 comfy generate list en una terminal](https://mintcdn.com/dripart/PhnRjO6sjGdGlLA6/images/agent_tools/agent_entrypoints.png?fit=max&auto=format&n=PhnRjO6sjGdGlLA6&q=85&s=2304a7e572076dc0655339a988b47df8)
+
+  1. **Comfy Agent** : el botón `Agent` de la esquina superior derecha de ComfyUI abre el panel de chat junto al lienzo. Consulta [Comfy Agent](https://docs.comfy.org/es/agent-tools/in-app-agent).
+  2. **Comfy MCP** : añade el servidor Comfy MCP a la configuración MCP de tu propio agente, por ejemplo Claude Desktop, Claude Code, Cursor o Codex. Consulta [Comfy MCP](https://docs.comfy.org/es/agent-tools/mcp).
+  3. **Comfy CLI** : ejecuta comandos `comfy` en una terminal, un script o CI, como `comfy generate list --partner kling`. Consulta [Comfy CLI](https://docs.comfy.org/es/agent-tools/cli).
+
+
 
 * * *
 
-## 
-
-​
-
-¿Qué es MCP?
+## ¿Qué es MCP?
 
 El **Model Context Protocol (MCP)** es un estándar abierto que permite a los asistentes de IA interactuar con herramientas y servicios externos mediante una interfaz estandarizada. En lugar de que un agente de IA necesite conocer formatos de API personalizados para cada servicio, MCP ofrece una forma uniforme de exponer herramientas. Cuando conectas un servidor MCP a Claude Desktop, Claude Code, Cursor o Amp, el asistente de IA puede:
 

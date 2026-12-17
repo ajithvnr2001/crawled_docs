@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/agent-tools/
 title: \u0418\u043d\u0441\u0442\u0440\u0443\u043c\u0435\u043d\u0442\u044b \u0430\u0433\u0435\u043d\u0442\u043e\u0432 ComfyUI: MCP, CLI \u0438 \u0430\u0433\u0435\u043d\u0442 \u0432 \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0438 - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:48:16.201144+00:00
+fetched_at: 2026-12-17T14:02:06.447894+00:00
 ---
 
 # Инструменты агентов ComfyUI: MCP, CLI и агент в приложении - ComfyUI
@@ -32,7 +32,7 @@ fetched_at: 2026-12-03T08:48:16.201144+00:00
 
 ## Comfy Agent
 
-Встроенный помощник ComfyUI для создания, редактирования и запуска рабочих процессов. **Общедоступен в Cloud.** Локальная версия (Comfy Desktop) скоро будет.
+Встроенный помощник ComfyUI для создания, редактирования и запуска рабочих процессов. **Доступен в Comfy Cloud и в Comfy Desktop** в Windows и на Mac с Apple Silicon.
 
 ## Comfy CLI
 
@@ -53,13 +53,19 @@ ComfyUI в терминале. Установите и обновите ComfyUI,
 Тем, кому нужен доступ к локальной файловой системе.| Создание и редактирование рабочих процессов с просмотром холста.  
 **Требования**|  Собственный агент.  
 Активная подписка Comfy Cloud.| Собственный агент.  
-Локальная установка ComfyUI.| Учётная запись Comfy. В Cloud без листа ожидания; Comfy Desktop скоро будет.  
-**GPU**|  Облачные GPU (без требований к оборудованию)| Ваш локальный GPU| Сегодня облачные GPU. Локальное оборудование после выхода поддержки Comfy Desktop.  
+Локальная установка ComfyUI.| Учётная запись Comfy. В Cloud без листа ожидания. Также доступен в Comfy Desktop в Windows и на Mac с Apple Silicon. В обоих случаях нужен положительный баланс кредитов Comfy ([Сколько это стоит](https://docs.comfy.org/ru/agent-tools/in-app-agent#%D1%81%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE-%D1%8D%D1%82%D0%BE-%D1%81%D1%82%D0%BE%D0%B8%D1%82)).  
+**GPU**|  Облачные GPU (без требований к оборудованию)| Ваш локальный GPU| Облачные GPU или ваш локальный GPU в Comfy Desktop.  
 **Модели**|  Модели Comfy Cloud.  
-Импортируйте собственные модели.| Локальные модели, скачанные на ваш компьютер.| Сегодня облачные модели. Локальные модели после выхода поддержки Comfy Desktop.  
-**Пользовательские узлы**|  Пользовательские узлы, поддерживаемые в Comfy Cloud.| Можно установить любой пользовательский узел.| Сегодня узлы, поддерживаемые в Cloud. Любые локальные узлы после выхода поддержки Comfy Desktop.  
+Импортируйте собственные модели.| Локальные модели, скачанные на ваш компьютер.| Модели Comfy Cloud или ваши локальные модели в Comfy Desktop.  
+**Пользовательские узлы**|  Пользовательские узлы, поддерживаемые в Comfy Cloud.| Можно установить любой пользовательский узел.| Узлы, поддерживаемые в Cloud, или любые локальные узлы в Comfy Desktop.  
   
-Оба столбца MCP относятся к **одному продукту и одной странице**. См. [Comfy MCP](https://docs.comfy.org/ru/agent-tools/mcp), чтобы выбрать вариант. Можно подключить оба одновременно.
+Оба столбца MCP относятся к **одному продукту и одной странице**. См. [Comfy MCP](https://docs.comfy.org/ru/agent-tools/mcp), чтобы выбрать вариант. Можно подключить оба одновременно. Где запускается каждый вариант: ![Где находятся три точки входа Comfy: 1 кнопка Agent в ComfyUI, 2 сервер Comfy MCP в конфигурации MCP клиента, 3 comfy generate list в терминале](https://mintcdn.com/dripart/PhnRjO6sjGdGlLA6/images/agent_tools/agent_entrypoints.png?fit=max&auto=format&n=PhnRjO6sjGdGlLA6&q=85&s=2304a7e572076dc0655339a988b47df8)
+
+  1. **Comfy Agent** : кнопка `Agent` в правом верхнем углу ComfyUI открывает панель чата рядом с холстом. См. [Comfy Agent](https://docs.comfy.org/ru/agent-tools/in-app-agent).
+  2. **Comfy MCP** : добавьте сервер Comfy MCP в MCP-конфигурацию собственного агента, например Claude Desktop, Claude Code, Cursor или Codex. См. [Comfy MCP](https://docs.comfy.org/ru/agent-tools/mcp).
+  3. **Comfy CLI** : запускайте команды `comfy` в терминале, скрипте или CI, например `comfy generate list --partner kling`. См. [Comfy CLI](https://docs.comfy.org/ru/agent-tools/cli).
+
+
 
 * * *
 

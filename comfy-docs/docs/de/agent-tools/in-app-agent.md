@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/agent-tools/in-app-agent/
 title: Comfy Agent: ComfyUI-Workflows im Chat erstellen und ausf\u00fchren - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:44:41.678513+00:00
+fetched_at: 2026-12-17T14:02:07.099782+00:00
 ---
 
 # Comfy Agent: ComfyUI-Workflows im Chat erstellen und ausführen - ComfyUI
@@ -15,10 +15,11 @@ Nach oben
 
   * Was er kann
   * Wo Sie es verwenden können
+  * Wo der Agent angeboten wird
   * Was es kostet
     * Preise pro Token
   * Limits für Agent-Aufgaben
-  * Demnächst lokal verfügbar
+  * In lokalem ComfyUI
   * Workflow zum Bearbeiten auswählen
   * Workflows erstellen und bearbeiten
   * Vor der Ausführung validieren
@@ -42,13 +43,13 @@ Comfy Agent
 
 Seite kopierenSeite kopieren
 
-Mit Comfy Agent erstellen, bearbeiten und ausführen Sie ComfyUI-Workflows. In Comfy Cloud allgemein verfügbar; lokaler Support für Comfy Desktop demnächst.
+Mit Comfy Agent verstehen, erstellen, bearbeiten und ausführen Sie ComfyUI-Workflows. Verfügbar in Comfy Cloud und in Comfy Desktop für lokales ComfyUI.
 
 Seite kopierenSeite kopieren
 
-**Comfy Agent ist in Comfy Cloud allgemein verfügbar**. Der Agent in Comfy Desktop auf lokalen Installationen folgt in Kürze. [Der Warteliste beitreten](https://links.comfy.org/agentalpha), um benachrichtigt zu werden.
+**Comfy Agent ist in Comfy Cloud und in Comfy Desktop verfügbar** , auf Windows und Apple Silicon Macs. Wie Sie die Einrichtung vornehmen, lesen Sie unter [Loslegen](https://docs.comfy.org/de/agent-tools/in-app-agent-installation).
 
-Beschreiben Sie direkt in ComfyUI, was Sie möchten. Der Agent plant, erstellt und führt Workflows aus. Er bearbeitet den Canvas während Sie arbeiten und gestaltet so Seite an Seite mit Ihnen. Wenn Sie zum ersten Mal dabei sind, wählen Sie das Info-Symbol neben dem Titel von Comfy Agent, um eine kurze Tour zu starten.
+Beschreiben Sie direkt in ComfyUI, was Sie möchten. Der Agent plant, erstellt und führt Workflows aus. Er bearbeitet den Canvas, während Sie arbeiten, und gestaltet so Seite an Seite mit Ihnen. Wenn Sie zum ersten Mal dabei sind, wählen Sie das Info-Symbol neben dem Titel von Comfy Agent, um eine kurze Tour zu starten.
 
 ## Was er kann
 
@@ -69,32 +70,50 @@ Beschreiben Sie direkt in ComfyUI, was Sie möchten. Der Agent plant, erstellt u
 
 Wo Sie Comfy Agent verwenden| Was Sie erwartet  
 ---|---  
-**Comfy Cloud**|  Allgemein verfügbar. Agent, Workflows und Assets nutzen Ihr Comfy-Cloud-Konto. Es gibt kein lokales Paket, das Sie installieren müssen.  
-**Comfy Desktop**| **Demnächst verfügbar.** [Der Warteliste beitreten](https://links.comfy.org/agentalpha), um benachrichtigt zu werden, wenn Comfy Agent für lokales ComfyUI verfügbar ist, einschließlich Ihrer eigenen Modelle und Custom Nodes.  
+**Comfy Cloud**|  Agent, Workflows und Assets nutzen Ihr Comfy-Cloud-Konto. Es gibt kein lokales Paket, das Sie installieren müssen.  
+**Comfy Desktop**|  Läuft mit Ihrem lokalen ComfyUI, einschließlich Ihrer eigenen GPU, Modelle und Custom Nodes. Verfügbar unter Windows und auf Apple-Silicon-Macs.  
+**Git oder portables ComfyUI**| [Aktivieren Sie das Agent-Panel manuell](https://docs.comfy.org/de/agent-tools/in-app-agent-installation#git-oder-portables-comfyui).  
   
 In beiden Fällen nutzen Agent-Anfragen Comfy-Dienste über das Netzwerk. Siehe [Daten und Datenschutz](https://docs.comfy.org/de/agent-tools/in-app-agent-data-privacy). Comfy Agent ist unabhängig von [Comfy MCP](https://docs.comfy.org/de/agent-tools/mcp) und [Comfy CLI](https://docs.comfy.org/de/agent-tools/cli). MCP verbindet einen externen KI-Client mit Comfy. Die CLI ist für Terminal- und Skript-Workflows gedacht. Comfy Agent arbeitet in der ComfyUI-Oberfläche. Um Ihr erstes Bild zu erstellen, folgen Sie [Loslegen mit Comfy Agent](https://docs.comfy.org/de/agent-tools/in-app-agent-installation#ihr-erstes-bild-erstellen).
 
+## Wo der Agent angeboten wird
+
+ComfyUI bietet **Ask agent** auch neben Suchen ohne Treffer und neben Fehlern an. Ein Klick auf die Zeile öffnet das Agent-Panel mit diesem Kontext, sodass Sie ihn nicht erneut beschreiben müssen.
+
+Wo es erscheint| Was Sie anfragen können  
+---|---  
+Suche in der Node-Bibliothek| **Ask agent to find and install it** bei einer lokalen Installation oder **Ask agent to find an alternative** in Comfy Cloud, weil sich Node-Pakete dort nicht installieren lassen.  
+Node-Suchfeld| Die Zeile **Agent** unter den Ergebnissen, mit denselben zwei Ausgängen.  
+Suche in der Modellbibliothek| **Ask agent to find and download it** lokal oder **Ask agent to find a similar model** in Comfy Cloud.  
+Vorlagenbrowser ohne Treffer| **Try other words, or ask agent for help**.  
+Fehlgeschlagener Modell-Download auf einer Vorlagenseite| Wählen Sie **Ask agent about this failure** im **⋯** -Menü der fehlgeschlagenen Zeile; Dateiname, URL und Zielordner werden angehängt.  
+Ein fehlgeschlagener Job| **Ask agent about this failure** im Menü des Warteschlangeneintrags oder **Ask agent** in den Job-Details.  
+  
+Workflow-Fehler haben eigene **Ask agent** -Buttons, beschrieben im [Rechten Bereich](https://docs.comfy.org/de/interface/right-side-panel#agent-zu-fehlern-fragen).
+
 ## Was es kostet
 
-Kostenlose Start-Tokens stehen jetzt allen zur Verfügung, um mehrere Comfy Agent-Chats auszuprobieren. Danach berechnet Comfy Agent aus demselben Comfy-Credits-Pool, den Sie bereits für Generierungen nutzen. Sie benötigen ein positives Guthaben in Comfy Credits, um den Agent weiter zu betreiben, aber Sie benötigen nicht unbedingt ein Abonnement. Details zu den Tarifen finden Sie unter [Abonnement- und Aufladepläne](https://www.comfy.org/cloud/pricing?utm_source=docs&utm_campaign=agent).
+Comfy Agent belastet denselben Comfy-Credits-Pool, den Sie bereits für Generierungen nutzen. Sie benötigen ein positives Guthaben in Comfy Credits, um den Agent weiter zu betreiben, aber Sie benötigen nicht unbedingt ein Abonnement. Details zu den Tarifen finden Sie unter [Abonnement- und Aufladepläne](https://www.comfy.org/cloud/pricing?utm_source=docs&utm_campaign=agent). Comfy Cloud enthält kostenlose Start-Credits, damit Sie einige Agent-Chats ausprobieren können. Lokales ComfyUI bietet keine kostenlosen Agent-Credits. Das Ausführen von Workflows auf Ihrem eigenen Computer ist in Comfy Desktop kostenlos, doch bestimmte Funktionen wie Partner-Nodes und Comfy Agent nutzen Comfy Credits, da sie über die Online-Dienste von Comfy laufen.
 
 ### Preise pro Token
 
-Modell| Eingabe-Credits / 1K| 5m Cache-Schreib-Credits / 1K| 1h Cache-Schreib-Credits / 1K| Cache-Treffer-Credits / 1K| Ausgabe-Credits / 1K  
----|---|---|---|---|---  
-Opus 4.8| 1.055| 1.319| 2.110| 0.106| 5.275  
+Comfy Cloud bietet eine Modellauswahl mit den folgenden Optionen. Comfy Desktop hat diese Auswahl noch nicht und verwendet Claude Sonnet 5.5.
+
+Option| Modell| Eingabe-Credits / 1K| 5m Cache-Schreib-Credits / 1K| 1h Cache-Schreib-Credits / 1K| Cache-Treffer-Credits / 1K| Ausgabe-Credits / 1K  
+---|---|---|---|---|---|---  
+Default| Claude Sonnet 5.5| 0.422| 0.528| 0.844| 0.021| 2.110  
+Fast| DeepSeek V4.1 Flash| 0.063| -| -| 0.0013| 0.253  
+Claude Sonnet 5.5| Claude Sonnet 5.5| 0.422| 0.528| 0.844| 0.021| 2.110  
+Claude Opus 5.5| Claude Opus 5.5| 0.844| 1.055| 1.688| 0.042| 4.220  
+DeepSeek V4.1 Flash| DeepSeek V4.1 Flash| 0.063| -| -| 0.0013| 0.253  
   
 ## Limits für Agent-Aufgaben
 
 Jede Person kann auf Standard, Creator, Pro und Team **4** Agent-Aufgaben gleichzeitig ausführen, zusätzlich zum Workspace-Limit von **4** , **6** , **8** bzw. **16** gleichzeitig. Zusätzliche Aufgaben warten in einer Warteschlange und starten, sobald frühere Aufgaben abgeschlossen sind. Die [Preisseite](https://www.comfy.org/cloud/pricing) listet die Limits der einzelnen Pläne auf.
 
-## Demnächst lokal verfügbar
+## In lokalem ComfyUI
 
-Sobald Comfy Agent für Comfy Desktop verfügbar ist, arbeitet es mit Ihrer eigenen GPU, Ihren Modellen und Custom Nodes und führt Sie durch die Einrichtung. Außerdem wird es über das hinausgehen, was heute in der Cloud verfügbar ist: Es erstellt benutzerdefinierte Bearbeitungswerkzeuge direkt auf dem Canvas für Sie, etwa ein einmaliges Maskierungs- oder Compositing-Werkzeug, das Sie nicht installieren mussten.
-
-## Der Warteliste beitreten
-
-Lassen Sie sich benachrichtigen, wenn Comfy Agent für Comfy Desktop verfügbar ist.
+In Comfy Desktop arbeitet der Agent mit Ihrer eigenen GPU, Ihren Modellen und Ihren Custom Nodes. Beschreiben Sie einen Custom Node, den Sie benötigen, und der Agent kann ihn schreiben und Ihrem Workflow hinzufügen. Lokale Chats und persönliche Skills bleiben von Comfy Cloud getrennt.
 
 ## Workflow zum Bearbeiten auswählen
 
@@ -118,7 +137,14 @@ Der Agent prüft Node-Verbindungen, Modellnamen, erforderliche Werte und Ausgabe
 
 ## Mit Medien arbeiten
 
-Der Agent kann die sichtbaren Inhalte und Abmessungen eines Standbilds prüfen. Bei Video kann er Dauer, Abmessungen, Bildrate und Format auslesen. Bei Audio kann er Dauer, Format und Audiospuren auslesen. Verwenden Sie **Bilder oder Dateien hochladen** im Menü „Zum Prompt hinzufügen“, ziehen Sie Dateien in die Unterhaltung oder ziehen Sie ein Asset aus dem Asset-Panel hinein. Bilder, Video, Audio, 3D-Modelle und Textdateien können alle hinzugefügt werden. Alles, was Sie hinzufügen, erscheint in der Asset-Ablage oben im Nachrichtenfeld. Fahren Sie mit der Maus über ein Element, um den Dateinamen zu sehen, und bei Bildern, Video und Audio eine größere Vorschau. Mit dem × entfernen Sie ein Element. Ein Asset in der Ablage wird mit Ihrer Nachricht gesendet, auch wenn Sie es im Text nicht referenzieren. Wenn ein Bild einen eingebetteten ComfyUI-Workflow enthält, erhält der Agent diesen Workflow zusätzlich als separates Element in der Ablage, sodass er ihn öffnen oder bearbeiten kann, ohne dass Sie ihn exportieren müssen. Entfernen Sie dieses Element, wenn Sie nur das Bild möchten.
+Der Agent kann die sichtbaren Inhalte und Abmessungen eines Standbilds prüfen. Bei Video kann er Dauer, Abmessungen, Bildrate und Format auslesen. Bei Audio kann er Dauer, Format und Audiospuren auslesen. Öffnen Sie das Menü **Zum Prompt hinzufügen** mit der Schaltfläche **+** links neben dem Nachrichtenfeld, ziehen Sie Dateien in die Unterhaltung oder ziehen Sie ein Asset aus dem Asset-Panel hinein. Bilder, Video, Audio, 3D-Modelle und Textdateien können alle hinzugefügt werden. ![Menü „Zum Prompt hinzufügen“ von Comfy Agent: 1 Nodes, 2 Workflows, 3 Skills, 4 Bilder oder Dateien hochladen](https://mintcdn.com/dripart/XpsVyiZZBDUo1lKv/images/agent_tools/agent_add_to_prompt_menu.png?fit=max&auto=format&n=XpsVyiZZBDUo1lKv&q=85&s=4ff28aeabd1250637477ac3d4bc7f853)
+
+  1. **Nodes** : Klicken Sie Nodes auf dem Canvas an, um sie dieser Nachricht hinzuzufügen.
+  2. **Workflows** : Fügen Sie einen weiteren geöffneten oder gespeicherten Workflow hinzu, damit der Agent ihn lesen kann.
+  3. **Skills** : Fügen Sie einen eigenen Skill oder einen öffentlichen Comfy-Skill zu dieser Nachricht hinzu. Siehe [Agent-Skills](https://docs.comfy.org/de/agent-tools/in-app-agent-skills).
+  4. **Bilder oder Dateien hochladen** : Öffnet eine Dateiauswahl für Bilder, Video, Audio, 3D-Modelle und Textdateien.
+
+Alles, was Sie hinzufügen, erscheint in der Asset-Ablage oben im Nachrichtenfeld. Fahren Sie mit der Maus über ein Element, um den Dateinamen zu sehen, und bei Bildern, Video und Audio eine größere Vorschau. Mit dem × entfernen Sie ein Element. Ein Asset in der Ablage wird mit Ihrer Nachricht gesendet, auch wenn Sie es im Text nicht referenzieren. Wenn ein Bild einen eingebetteten ComfyUI-Workflow enthält, erhält der Agent diesen Workflow zusätzlich als separates Element in der Ablage, sodass er ihn öffnen oder bearbeiten kann, ohne dass Sie ihn exportieren müssen. Entfernen Sie dieses Element, wenn Sie nur das Bild möchten.
 
 Zur Unterhaltung hinzufügen| Nachfragen| Ergebnis  
 ---|---|---  
@@ -136,6 +162,11 @@ Geben Sie `@` in das Nachrichtenfeld ein, um etwas anhand seines Namens zu refer
   * **Nodes** : Wählen Sie einen Node aus der Liste, oder wählen Sie im Menü „Zum Prompt hinzufügen“ die Option **Nodes** und klicken Sie auf einen oder mehrere Nodes auf dem Canvas. Der Agent liest die referenzierten Nodes als Teil Ihrer Nachricht.
   * **Workflows** : Wählen Sie einen anderen geöffneten oder gespeicherten Workflow aus, damit der Agent ihn zum Vergleich oder zur Wiederverwendung lesen kann. Der Workflow wird nicht in Ihren aktuellen Tab geladen.
   * **Assets** : Wählen Sie ein Asset aus der Asset-Ablage aus, um es anhand seines Namens zu referenzieren. Sie können dasselbe Asset beliebig oft referenzieren.
+
+Das Menü **@** listet auf, was Sie anhand des Namens referenzieren können: ![@-Menü von Comfy Agent: 1 Nodes, 2 Workflows](https://mintcdn.com/dripart/XpsVyiZZBDUo1lKv/images/agent_tools/agent_at_reference_menu.png?fit=max&auto=format&n=XpsVyiZZBDUo1lKv&q=85&s=6c1db64520b49fedbeefaa66335c21e6)
+
+  1. **Nodes** : Die Nodes im aktuellen Workflow, mit Name und Node-ID. Wählen Sie einen aus, um ihn in Ihrer Nachricht zu referenzieren.
+  2. **Workflows** : Ihre anderen geöffneten und gespeicherten Workflows, zum Vergleichen oder Wiederverwenden.
 
 Der Ziel-Workflow folgt dem Tab, den Sie gerade ansehen, bis Sie ein Ziel auswählen, Nodes referenzieren oder eine Nachricht senden. Durch das Referenzieren von Nodes wird dieser Workflow für den Rest des Chats fixiert.
 
@@ -194,7 +225,7 @@ Wiederverwendbare Anweisungen für den Agenten erstellen und nutzen.
 
 ## Feedback
 
-Comfy Agent befindet sich derzeit in der Beta-Phase. Wir entwickeln aktiv neue Funktionen und beheben Probleme. Teilen Sie uns mit, was funktioniert und was nicht. So helfen Sie uns am besten dabei, die richtigen Dinge zu priorisieren, die wir entwickeln sollten.
+Comfy Agent befindet sich derzeit in der Beta-Phase. Wir entwickeln aktiv neue Funktionen und beheben Probleme. Teilen Sie uns mit, was funktioniert und was nicht. Das ist der beste Weg, uns dabei zu helfen, die richtigen Dinge zu priorisieren, die wir entwickeln sollten.
 
   * Feedback: <https://links.comfy.org/agentfeedback>
   * Discord: Treten Sie unserem [Server](https://discord.com/invite/comfyorg) bei und finden Sie uns im Kanal #comfy-agent

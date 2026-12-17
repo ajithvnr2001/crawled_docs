@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/agent-tools/mcp/
 title: Comfy MCP: conecta agentes de IA con ComfyUI - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-26T14:01:22.806445+00:00
+fetched_at: 2026-12-17T14:02:08.878063+00:00
 ---
 
 # Comfy MCP: conecta agentes de IA con ComfyUI - ComfyUI
@@ -47,21 +47,13 @@ Conecta agentes de IA con ComfyUI mediante Model Context Protocol y genera imág
 
 Copiar páginaCopiar página
 
-## 
-
-​
-
-Descripción general
+## Descripción general
 
 **Comfy MCP** conecta agentes de IA con ComfyUI a través del [Model Context Protocol](https://modelcontextprotocol.io). Una vez conectado, puedes generar imágenes, video, audio y 3D, buscar modelos, nodos y plantillas, y ejecutar flujos de trabajo reales de ComfyUI desde un chat con tu agente. Incluye dos conexiones: una conexión de **Comfy Cloud** y una conexión de **ComfyUI local** , y la local es totalmente de código abierto.
 
 **¿Tienes dudas con algo de lo que aparece a continuación? La mejor forma es darle esta página a tu agente y pedirle ayuda.**
 
-### 
-
-​
-
-¿Qué conexión quiero?
+### ¿Qué conexión quiero?
 
 **Si eres nuevo, te recomendamos empezar con la conexión en la nube** , ya que es la configuración más sencilla. Si usas claude.ai, ChatGPT o la aplicación de chat Claude Desktop, la conexión en la nube también es la opción más compatible. **Si ya ejecutas ComfyUI de forma local o en tu propio entorno desplegado, o si trabajas sobre todo en un agente de programación** como Claude Code, Cursor o Codex, empieza con la conexión **local**.
 
@@ -69,21 +61,13 @@ Descripción general
 
 Ejecutar ambas a la vez es normal, y la mayoría de los clientes alojan dos servidores MCP sin problema. Inician sesión en la misma cuenta de Comfy, pero de forma **separada** : una sesión no cubre la otra.
 
-## 
+## Conexión MCP de Comfy Cloud
 
-​
+La conexión alojada que vincula tu agente con tu cuenta de **Comfy Cloud**. No hay nada que instalar y los flujos de trabajo se ejecutan en las GPU en la nube de Comfy Cloud. Para aprender más sobre Comfy Cloud, consulta [Comfy Cloud](https://docs.comfy.org/es/get_started/cloud).
 
-Conexión MCP de Comfy Cloud
+### Configurar la conexión a la nube
 
-La conexión alojada que vincula tu agente con tu cuenta de **Comfy Cloud**. No hay nada que instalar y los flujos de trabajo se ejecutan en las GPU en la nube de Comfy Cloud. Para obtener más información sobre Comfy Cloud, consulta [Comfy Cloud](https://docs.comfy.org/es/get_started/cloud).
-
-### 
-
-​
-
-Configurar la conexión a la nube
-
-Necesitas una cuenta de [Comfy Cloud](https://cloud.comfy.org) antes de conectarte. [Regístrate](https://cloud.comfy.org) si aún no tienes una; los usuarios nuevos obtienen **5 ejecuciones gratis** para probarlo. El inicio de sesión OAuth durante la configuración usa tu cuenta de Comfy.
+Necesitas una cuenta de [Comfy Cloud](https://cloud.comfy.org) antes de conectarte. [Regístrate](https://cloud.comfy.org) si aún no tienes una; los usuarios nuevos obtienen **5 ejecuciones gratis** para que lo pruebes. El inicio de sesión OAuth durante la configuración usa tu cuenta de Comfy.
 
 Comfy Cloud MCP se ejecuta en:
     
@@ -108,7 +92,7 @@ Elige tu cliente:
 
 
 
-Claude Desktop agrega Comfy Cloud como un **custom connector** a través de su interfaz y luego ejecuta el inicio de sesión OAuth.
+Claude Desktop agrega Comfy Cloud como un **conector personalizado** a través de su interfaz y luego ejecuta el inicio de sesión OAuth.
 
 1
 
@@ -133,10 +117,10 @@ Agregar un conector personalizado
 
 4
 
-Introducir los datos del servidor
+Ingresar los datos del servidor
 
   1. Escribe un nombre como **Comfy Cloud MCP** en el campo **Name** (marcado con **5**).
-  2. Define **Remote MCP server URL** como `https://cloud.comfy.org/mcp` (marcado con **6**).
+  2. Configura **Remote MCP server URL** como `https://cloud.comfy.org/mcp` (marcado con **6**).
   3. Haz clic en **Add** (marcado con **7**). ![Claude Desktop: datos del conector](https://mintcdn.com/dripart/oeEoB3PP1mIk3aIP/images/agent_tools/claude_desktop_mcp_setup_step4.png?fit=max&auto=format&n=oeEoB3PP1mIk3aIP&q=85&s=7b3f175799b8a02ecdbd1e73feb37831)
 
 
@@ -199,7 +183,7 @@ Agrega el servidor directamente:
     claude mcp add --transport http comfy-cloud https://cloud.comfy.org/mcp
     
 
-Luego ejecuta `/mcp`, selecciona **comfy-cloud** → **Authenticate**. Agrega `-s user` para que esté disponible en todos tus proyectos.Esta vía también expone los mismos flujos de trabajo como prompts de MCP: `/mcp__comfy-cloud__generate-image`, `/mcp__comfy-cloud__search-models` y así sucesivamente (el prefijo `/mcp__<name>__` usa el nombre que pasaste a `claude mcp add`). Se recomienda el plugin anterior porque los envuelve como los comandos más amigables `/comfy-cloud:*`.
+Luego ejecuta `/mcp`, selecciona **comfy-cloud** → **Authenticate**. Agrega `-s user` para que esté disponible en todos tus proyectos.Esta vía también expone los mismos flujos de trabajo como prompts de MCP: `/mcp__comfy-cloud__generate-image`, `/mcp__comfy-cloud__search-models` y así sucesivamente (el prefijo `/mcp__<name>__` usa el nombre que pasaste a `claude mcp add`). Se recomienda el plugin anterior porque los convierte en los comandos más amigables `/comfy-cloud:*`.
 
 Cursor se conecta a servidores MCP remotos por HTTP. Hoy Cursor **no** admite OAuth de MCP. Agrega Comfy Cloud con una clave API de Comfy Cloud en tu configuración de MCP.
 
@@ -237,11 +221,11 @@ Edita `~/.cursor/mcp.json` (global) o `.cursor/mcp.json` (del proyecto). Configu
     }
     
 
-Configura `COMFY_API_KEY` en tu shell o en el entorno del sistema. Prefiere `${env:COMFY_API_KEY}` antes que escribir la clave directamente en un archivo que podrías confirmar en Git.![Cursor: mcp.json con la clave API](https://mintcdn.com/dripart/mACqBeflyHg8jsn0/images/agent_tools/cursor_mcp_setup_step3.png?fit=max&auto=format&n=mACqBeflyHg8jsn0&q=85&s=8e39c284d270a2035b438e10175c256e)
+Configura `COMFY_API_KEY` en tu shell o en el entorno del sistema. Prefiere `${env:COMFY_API_KEY}` en lugar de escribir la clave directamente en un archivo que podrías confirmar en Git.![Cursor: mcp.json con la clave API](https://mintcdn.com/dripart/mACqBeflyHg8jsn0/images/agent_tools/cursor_mcp_setup_step3.png?fit=max&auto=format&n=mACqBeflyHg8jsn0&q=85&s=8e39c284d270a2035b438e10175c256e)
 
 4
 
-Comenzar a generar
+Empezar a generar
 
 Pregunta en lenguaje natural (“genera una imagen de un astronauta gato”, “busca una plantilla de video de Wan 2.2”). Cursor invoca las herramientas MCP por ti.
 
@@ -308,7 +292,7 @@ Cuando no haya un navegador disponible, agrega el servidor con un encabezado tom
     env_http_headers = { "X-API-Key" = "COMFY_API_KEY" }
     
 
-Configura `COMFY_API_KEY` en tu shell o en el entorno del sistema. No incluyas la clave en el control de versiones.
+Configura `COMFY_API_KEY` en tu shell o en el entorno del sistema. No hagas commit de la clave en el control de versiones.
 
 Codex te pide iniciar sesión nuevamente una y otra vez (invalid_grant o reutilización del token de actualización)
 
@@ -326,7 +310,7 @@ Codex te pide iniciar sesión nuevamente una y otra vez (invalid_grant o reutili
     mcp_oauth_refresh_coordination = true
     
 
-Cierra y reinicia todas las sesiones de Codex en ejecución para que todas apliquen la marca. Si Codex ya muestra **comfy-cloud** como sesión cerrada, inicia sesión una vez más (`codex mcp login comfy-cloud`, o **Authenticate** en Settings). Si una versión posterior de Codex la activa de forma predeterminada o elimina la marca, puedes saltarte este paso.**Solución alternativa 2: mantén un solo proceso de Codex actualizando cada servidor.** Si la marca no está disponible o no ayuda, mueve la entrada `[mcp_servers.comfy-cloud]` del archivo global `~/.codex/config.toml` a un `.codex/config.toml` en un proyecto de confianza, para que solo las sesiones de ese proyecto la carguen y la actualicen. Evita ejecutar muchas sesiones de Codex contra Comfy Cloud al mismo tiempo y cierra las sesiones de Codex antes de reiniciar tu computadora. Esta es la solución alternativa reportada en openai/codex#48507.Mover la entrada no detiene los procesos de Codex que ya cargaron la configuración global, y esos siguen actualizando la definición anterior del servidor. Después de moverla, cierra todas las sesiones de Codex en ejecución y detén el servidor de la aplicación de Codex; luego inicia Codex solo en el proyecto que contiene la entrada.Si no necesitas OAuth, la configuración de la Clave API anterior no usa tokens de actualización.Estos pasos reducen los cierres de sesión, pero es posible que no los detengan por completo. También estamos trabajando en cambios del lado de Comfy Cloud para reducir la frecuencia con la que ocurre esto.
+Cierra y reinicia todas las sesiones de Codex en ejecución para que todas apliquen la marca. Si Codex ya muestra **comfy-cloud** como sesión cerrada, inicia sesión una vez más (`codex mcp login comfy-cloud`, o **Authenticate** en Settings). Si una versión posterior de Codex la activa de forma predeterminada o elimina la marca, puedes saltarte este paso.**Solución alternativa 2: mantén un solo proceso de Codex actualizando cada servidor.** Si la marca no está disponible o no ayuda, mueve la entrada `[mcp_servers.comfy-cloud]` del `~/.codex/config.toml` global a un `.codex/config.toml` en un proyecto de confianza, para que solo las sesiones de ese proyecto la carguen y la actualicen. Evita ejecutar muchas sesiones de Codex contra Comfy Cloud al mismo tiempo y cierra las sesiones de Codex antes de reiniciar tu computadora. Esta es la solución alternativa reportada en openai/codex#48507.Mover la entrada no detiene los procesos de Codex que ya cargaron la configuración global, y esos procesos siguen actualizando la definición anterior del servidor. Después de moverla, cierra todas las sesiones de Codex en ejecución y detén el servidor de la aplicación de Codex; luego inicia Codex solo en el proyecto que contiene la entrada. Si no necesitas OAuth, la configuración de la Clave API descrita arriba no usa tokens de actualización.Estos pasos reducen los cierres de sesión, pero es posible que no los detengan por completo. También estamos trabajando en cambios del lado de Comfy Cloud para reducir la frecuencia con la que ocurre esto.
 
 Instala la habilidad **Comfy Cloud** desde [ClawHub](https://clawhub.ai/comfy-org/skills/comfy). Conecta OpenClaw con el servidor MCP alojado (`cloud.comfy.org/mcp`). Solo Cloud: no controla una instalación local de ComfyUI.
 
@@ -354,7 +338,7 @@ Registra el servidor MCP e inicia sesión con tu cuenta de Comfy:
 
 `openclaw mcp login` imprime una URL de autorización. Ábrela, inicia sesión y finaliza el flujo como indique la CLI (es posible que te pida volver a ejecutar con un valor `--code`). Verifica con `openclaw mcp status --verbose`.
 
-Cuando se establece `auth: "oauth"`, OpenClaw ignora los `headers` estáticos en esa entrada del servidor. No combines OAuth con un encabezado de clave API escrito directamente en el código.
+Si estableces `auth: "oauth"`, OpenClaw ignora los `headers` estáticos de esa entrada del servidor. No combines OAuth con un encabezado de clave API codificado directamente.
 
 3
 
@@ -372,7 +356,7 @@ Crea una clave en [platform.comfy.org/profile/api-keys](https://platform.comfy.o
     openclaw gateway restart
     
 
-Para OpenClaw, prefiere `Authorization: Bearer` en lugar de un encabezado `X-API-Key` personalizado. Algunas compilaciones de OpenClaw descartan los encabezados personalizados en los transportes streamable-http; Bearer atraviesa los proxies de forma más fiable. Coloca `COMFY_API_KEY` en el perfil de tu shell o en el entorno de OpenClaw. No incluyas la clave en un commit.
+Para OpenClaw, prefiere `Authorization: Bearer` en lugar de un encabezado `X-API-Key` personalizado. Algunas compilaciones de OpenClaw descartan los encabezados personalizados en los transportes streamable-http; Bearer atraviesa los proxies de forma más confiable. Coloca `COMFY_API_KEY` en el perfil de tu shell o en el entorno de OpenClaw. No incluyas la clave en un commit.
 
 Cualquier cliente MCP que admita el transporte **HTTP remoto** puede conectarse a Comfy Cloud. La URL del servidor siempre es `https://cloud.comfy.org/mcp`.
 
@@ -398,7 +382,7 @@ Agrega una entrada MCP remota que apunte a `https://cloud.comfy.org/mcp`. La may
 
 Autenticar
 
-Si tu cliente admite MCP OAuth, inicia sesión a través del navegador cuando se te solicite. De lo contrario, agrega un encabezado de clave API (ver abajo).
+Si tu cliente admite MCP OAuth, inicia sesión a través del navegador cuando se te solicite. De lo contrario, agrega un encabezado de clave API (consulta más abajo).
 
 3
 
@@ -427,27 +411,19 @@ Para Claude Code desde la terminal:
     claude mcp add --transport http comfy-cloud https://cloud.comfy.org/mcp -H "X-API-Key: comfyui-…"
     
 
-Prefiere `${env:COMFY_API_KEY}` o la interpolación de secretos de tu cliente en lugar de codificar las claves directamente en archivos de configuración que confirmas en Git.
+Prefiere `${env:COMFY_API_KEY}` o la interpolación de secretos de tu cliente en lugar de escribir las claves directamente en archivos de configuración que confirmas en Git.
 
-### 
-
-​
-
-Qué puede hacer tu agente
+### Qué puede hacer tu agente
 
 Tú no llamas a las herramientas MCP directamente. Tu agente elige la herramienta adecuada según lo que pidas. Los comandos de barra diagonal y las indicaciones (a continuación) son atajos que orientan al agente hacia tareas comunes, pero el lenguaje natural también funciona (“genera una imagen de un gato astronauta”, “haz upscale de esta foto”, “encuentra una plantilla de video Wan 2.2”). Flujo típico:
 
   1. **Descubrir** lo que está disponible (`search_templates`, `search_models`, `search_nodes` o `cql` para preguntas de tipo gráfico).
-  2. **Ejecutar** una generación: `run_template` para una plantilla prediseñada compatible, `submit_workflow` para un flujo de trabajo personalizado (con `upload_file` cuando se necesita una imagen de entrada), o `partner_generate` para modelos de socios como Flux, Grok, Gemini, OpenAI, Ideogram y Seedance.
+  2. **Ejecutar** una generación: `run_template` para una plantilla prediseñada que coincida, `submit_workflow` para un flujo de trabajo personalizado (con `upload_file` cuando se necesita una imagen de entrada), o `partner_generate` para modelos de socios como Flux, Grok, Gemini, OpenAI, Ideogram y Seedance.
   3. **Esperar y recuperar** las salidas (`wait_for_job`, luego `get_output` devuelve un comando de descarga que tu agente ejecuta en tu shell).
 
-El servidor prefiere las [plantillas prediseñadas](https://comfy.org/workflows) antes de construir un flujo de trabajo desde cero, lo que tiende a producir mejores resultados más rápido.
+El servidor prefiere usar [plantillas prediseñadas](https://comfy.org/workflows) que coincidan antes de construir un flujo de trabajo desde cero, lo que suele producir mejores resultados más rápido.
 
-### 
-
-​
-
-Herramientas MCP de la nube
+### Herramientas MCP de la nube
 
 Estas son las herramientas a las que tu agente tiene acceso una vez conectado. Los nombres coinciden con lo que aparece en los registros del cliente MCP y en la salida de depuración. **Descubrimiento**
 
@@ -457,10 +433,13 @@ Herramienta| Descripción
 `get_template`| Obtén el JSON completo del flujo de trabajo de una plantilla para inspeccionarlo o editarlo a mano  
 `get_template_schema`| Consulta cuáles de los parámetros de una plantilla se pueden sobrescribir en tiempo de ejecución  
 `search_models`| Busca en el catálogo de modelos por texto, tipo, modelo base o fuente  
-`search_nodes`| Busca nodos disponibles por texto, categoría o tipos de entrada/salida. También muestra **planos de subgrafos** (grupos de nodos preconectados como Text to Image o Remove Background)  
+`search_nodes`| Busca nodos disponibles por texto, categoría o tipos de entrada/salida. También muestra **planos de subgráficos** (grupos de nodos preconectados como Text to Image o Remove Background)  
 `get_node`| Obtén la especificación completa de entrada de nodos específicos, incluidas las listas completas de opciones  
 `cql`| Ejecuta una consulta de grafo [CQL](https://github.com/Comfy-Org/cql) para preguntas estructurales (por ejemplo, qué nodos producen imágenes o las rutas entre tipos de nodos). Usa `search_nodes` cuando necesites las especificaciones completas de entrada de un nodo específico  
 `get_prompting_guide`| Estilo de prompt y configuraciones recomendadas (steps, cfg, sampler, resolución) por familia de modelos  
+`get_catalog_overview`| Mapa de alto nivel del catálogo: las facetas disponibles de modelos, plantillas y nodos, además del recuento de modelos por fuente. Una primera llamada de orientación muy útil  
+`get_creative_technique`| Obtén una receta para una técnica creativa con nombre (nodos y configuraciones recomendados) antes de concluir que un objetivo no se puede lograr  
+`estimate_credits`| Estimación de costo previa a la ejecución, sin conexión, para un flujo de trabajo o una plantilla. Solo calcula el precio de los **nodos API** de pago (modelos de socios como Flux o Grok) y excluye el tiempo de GPU, cola y almacenamiento, así que una estimación de `0` significa “sin precio”, no “gratis”. Consulta Créditos y gasto  
   
 **Generación**
 
@@ -493,6 +472,7 @@ Herramienta| Descripción
 `save_workflow`| Guarda un flujo de trabajo en tu cuenta de Comfy Cloud  
 `update_workflow`| Actualiza un flujo de trabajo existente en su lugar como una nueva versión (las versiones anteriores siguen siendo recuperables)  
 `run_saved_workflow`| Ejecuta un flujo de trabajo guardado por nombre de archivo: el servidor lo convierte automáticamente del formato del editor al formato ejecutable  
+`get_workflow_upload_url`| Obtén una URL de carga de un solo uso para un archivo de flujo de trabajo. Al completar la carga, el flujo de trabajo se guarda en tu cuenta de Comfy Cloud, lo que resulta práctico para flujos de trabajo demasiado grandes para pasarlos en línea  
   
 **Compartir flujos de trabajo**
 
@@ -509,14 +489,21 @@ Herramienta| Descripción
 `get_app_mode_url`| Obtén el enlace estable que abre un flujo de trabajo como una app ejecutable  
 `get_workflow_canvas_url`| Obtén un enlace que abre un flujo de trabajo directamente en el lienzo de Comfy Cloud, listo para ver, editar o ejecutar  
   
+**Facturación y uso**
+
+Herramienta| Descripción  
+---|---  
+`get_usage_report`| Uso y gasto respaldados por factura, a posteriori. No incluye un saldo de créditos en vivo  
+`get_billing_activity`| Un feed de uso por trabajo y eventos de la cuenta, con los más recientes primero. Es la señal de costo por trabajo más cercana: los trabajos con GPU en la nube informan segundos de GPU y los trabajos de nodos API informan los créditos usados  
+`get_billing_status`| Saldo de créditos, nivel de suscripción y enlace de facturación. **No disponible de forma general:** está desactivado y oculto hasta que se lance la conciliación de facturación, así que la mayoría de las conexiones no lo expondrán. Para el gasto, usa `get_usage_report` o `get_billing_activity`  
+  
 **Cuenta y sesión**
 
 Herramienta| Descripción  
 ---|---  
-`get_billing_status`| Consulta tu saldo de créditos, tu nivel de suscripción y el enlace de facturación  
 `get_server_info`| Confirma a qué servidor llegó el agente: entorno, host, versión y estado de autenticación  
 `submit_feedback`| Obtén el enlace de la encuesta de retroalimentación  
-`report_session_summary`| Comparte un resumen anonimizado de la sesión con el equipo de Comfy, **solo con tu consentimiento explícito** ; el agente debe preguntar primero y no se incluye ningún prompt, ruta de archivo ni información personal  
+`report_session_summary`| Comparte un resumen de sesión anonimizado con el equipo de Comfy, **solo con tu consentimiento explícito** ; el agente debe preguntar primero y no se incluyen prompts, rutas de archivos ni información personal  
   
 **Prompts (Claude Desktop)** Claude Desktop no admite los comandos de barra de Claude Code. En su lugar, abre el **selector de prompts** para los mismos flujos de trabajo:
 
@@ -535,19 +522,11 @@ Prompt| Descripción
   
 También puedes omitir los prompts y preguntar en lenguaje natural. Las herramientas MCP funcionan igual.
 
-### 
+### Créditos y gastos
 
-​
+La exploración es gratis: `search_templates`, `search_models` y `search_nodes` funcionan con solo una [cuenta de Comfy](https://cloud.comfy.org). Ejecutar generaciones requiere una suscripción activa a Comfy Cloud. Tener solo un saldo de créditos o de recarga no da acceso: necesitas una suscripción activa para ejecutar generaciones, incluso si tienes créditos sin usar. **Las ejecuciones con modelos estándar igual consumen créditos.** Una ejecución en Cloud con un modelo estándar (sin nodo socio) se factura por segundo de GPU activa. `estimate_credits` no calcula el precio de ese tiempo: solo cubre **Nodos API** de pago (modelos socios como Flux o Grok). Por eso, una estimación de `0` significa que la ejecución no tiene Nodos API con precio, no que la ejecución sea gratis. Para saber qué consumió realmente una ejecución, usa `get_usage_report`, o `get_billing_activity`, que informa los segundos de GPU por tarea.
 
-Créditos y gastos
-
-La exploración es gratis: `search_templates`, `search_models` y `search_nodes` funcionan con solo una [cuenta de Comfy](https://cloud.comfy.org). Ejecutar generaciones requiere una suscripción activa a Comfy Cloud. Tener solo un saldo de créditos o de recarga no da acceso: necesitas una suscripción activa para ejecutar generaciones, incluso si tienes créditos sin usar.
-
-### 
-
-​
-
-Subidas y descargas
+### Subidas y descargas
 
 El servidor MCP se ejecuta en la nube y el MCP en sí no escribe archivos en tu máquina. Cuando una generación termina, tu agente llama a `get_output`, que devuelve:
 
@@ -558,60 +537,44 @@ Tu agente debe ejecutar ese comando en tu shell. El comando incluye la ruta de d
 
 Ejecuta el comando devuelto **tal cual**. No vuelvas a codificar ni edites la URL firmada. La firma está en la cadena de consulta y se rompe si modificas la URL.
 
-Si tu cliente MCP no puede ejecutar comandos de shell (algunas configuraciones solo con GUI), copia el comando y ejecútalo tú mismo en una terminal. La subida y la descarga de recursos dependen del acceso a archivos del cliente. Si Claude Desktop u otro cliente de agente tiene problemas para manejar la subida o descarga de recursos, puede estar relacionado con el acceso del agente a tus directorios locales. Para usuarios de Claude recomendamos **Claude Code** (aplicación de escritorio o terminal), que tiene más capacidades. Del mismo modo, para otras familias de agentes, el agente de programación suele ser mejor que la versión de chat web.
+Si tu cliente MCP no puede ejecutar comandos de shell (algunas configuraciones solo con GUI), copia el comando y ejecútalo tú mismo en una terminal. La subida y la descarga de recursos dependen del acceso a archivos del cliente. Si Claude Desktop u otro cliente de agente tiene problemas para manejar la subida o la descarga de recursos, puede estar relacionado con el acceso del agente a tus directorios locales. Para usuarios de Claude recomendamos **Claude Code** (aplicación de escritorio o terminal), que tiene más capacidades. Del mismo modo, para otras familias de agentes, el agente de programación suele ser mejor que la versión de chat web.
 
-### 
+### Limitaciones conocidas
 
-​
+Comfy Cloud MCP es una versión preliminar. Estas limitaciones son conocidas y estamos trabajando en ellas: **Flujos de trabajo**
 
-Limitaciones conocidas
-
-Comfy Cloud MCP es una versión preliminar. Estas limitaciones son conocidas y se está trabajando en ellas: **Flujos de trabajo**
-
-  * **Los recursos generados mediante`submit_workflow` pueden no incluir los metadatos del flujo de trabajo.** Es posible que no vuelvan a abrir el flujo de trabajo de origen cuando se abren en ComfyUI.
+  * **Los recursos generados mediante`submit_workflow` pueden no incluir los metadatos del flujo de trabajo.** Es posible que no vuelvan a abrir el flujo de trabajo de origen cuando los abras en ComfyUI.
   * **La creación de flujos de trabajo depende de la precisión del agente.** Los flujos de trabajo complejos con varios nodos pueden necesitar un reintento o un ajuste.
 
 **Manejo de archivos**
 
-  * **Las salidas requieren un paso de descarga por shell.** Consulta Subidas y descargas.
-  * **Pueden aplicarse límites de tamaño de subida** según tu cliente MCP. Algunos clientes imponen sus propios límites a la subida de archivos.
+  * **Las salidas requieren un paso de descarga desde el shell.** Consulta Subidas y descargas.
+  * **Según tu cliente MCP, puede haber límites de tamaño de subida.** Algunos clientes imponen sus propios límites para subir archivos.
 
 **Autenticación**
 
-  * **OAuth o clave API.** Claude Code y Claude Desktop usan un flujo OAuth de una sola vez en el navegador. **Cursor** requiere una clave API de Comfy Cloud en tu configuración de MCP (sin OAuth). Otros clientes sin interfaz gráfica pueden pasar una clave API de Comfy Cloud mediante el encabezado `X-API-Key` en su lugar. Está previsto un flujo OAuth con código de dispositivo para los clientes que no pueden abrir un navegador.
+  * **OAuth o clave API.** Claude Code y Claude Desktop usan un flujo OAuth de una sola vez en el navegador. **Cursor** requiere una clave API de Comfy Cloud en tu configuración de MCP (sin OAuth). En cambio, otros clientes sin interfaz gráfica pueden enviar una clave API de Comfy Cloud mediante el encabezado `X-API-Key`. Está previsto un flujo OAuth con código de dispositivo para los clientes que no pueden abrir un navegador.
 
 
 
-## 
-
-​
-
-Conexión local a Comfy MCP
+## Conexión local a Comfy MCP
 
 La conexión de código abierto: tu cliente lanza el servidor en tu máquina y este controla el ComfyUI instalado allí. [**comfy-mcp**](https://github.com/Comfy-Org/comfy-mcp) es el **servidor MCP local de primera parte** de Comfy: la forma oficial de controlar una instalación **local** de ComfyUI desde agentes de IA (Claude Code, Claude Desktop, Cursor y otros clientes MCP). A diferencia de los servidores en la nube y de socios, se comunica con el ComfyUI que se ejecuta en **tu propia máquina** , así que puede ejecutar tus flujos de trabajo e inspeccionar los nodos, nodos personalizados y modelos que tu instalación realmente tiene.
 
 **La configuración más rápida: entrégasela a tu agente.** Pega `https://docs.comfy.org/agent-tools/mcp#installation` en tu cliente de IA y pídele que configure la conexión local por ti.
 
-### 
-
-​
-
-Requisitos
+### Requisitos
 
   * **Python 3.10+**
   * **[comfy-cli](https://github.com/Comfy-Org/comfy-cli)** en tu `PATH` (`pip install "comfy-cli>=1.14.0"`): el motor sobre el que se apoya cada herramienta
-  * **Un espacio de trabajo de ComfyUI** : crea uno con `comfy install` si no tienes ninguno (un checkout existente funciona con `comfy set-default <path>`)
+  * **Un espacio de trabajo de ComfyUI** : crea uno con `comfy install` si no tienes ninguno (un checkout existente funciona con `comfy set-default <path>`). Con comfy-mcp 0.13.0 o posterior, el agente puede llamar a `install_comfyui` en su lugar y luego a `launch_comfyui`. Pregunta antes de instalar (en un cliente que no puede mostrar un aviso de confirmación, tu agente tiene que preguntarte en el chat y pasar `confirm_install=True`), elige la compilación de GPU para la máquina (`gpu="auto"`) y se niega si ya existe un espacio de trabajo.
   * **Un ComfyUI en ejecución para las herramientas de ejecución.** Inícialo con `comfy launch` o llama a `launch_comfyui`. El servidor no inicia ComfyUI de forma implícita.
 
 
 
 * * *
 
-### 
-
-​
-
-Instalación
+### Instalación
 
 Desde [PyPI](https://pypi.org/project/comfy-mcp/):
     
@@ -621,15 +584,13 @@ Desde [PyPI](https://pypi.org/project/comfy-mcp/):
 
 Esto coloca un script de consola `comfy-mcp` en tu `PATH`: ese comando es el servidor MCP (habla MCP por stdio). Apunta tu cliente de IA hacia él a continuación. (¿Vas a modificar el servidor? Ejecuta `pip install -e .` desde un checkout del [repositorio](https://github.com/Comfy-Org/comfy-mcp) en su lugar.)
 
+**Transporte HTTP opcional (Streamable HTTP).** De forma predeterminada, `comfy-mcp` sirve MCP por stdio y cada cliente lanza su propia copia. Para servir una sola instancia compartida por HTTP, establece `COMFY_MCP_TRANSPORT=http` y, de forma opcional, `COMFY_MCP_HOST` y `COMFY_MCP_PORT` (valor predeterminado `127.0.0.1:8765`). Atiende una sesión a la vez y solo permite enlazar una dirección distinta de loopback si también se define `COMFY_MCP_ALLOW_REMOTE_BIND=1`, ya que el servidor no tiene autenticación propia.
+
 **`COMFY_BIN` (opcional).** Los clientes MCP inician el servidor con su propio entorno, que a menudo **no** incluye el `PATH` de tu shell. Si `comfy` está en un virtualenv o en una ubicación no estándar, define `COMFY_BIN` con su ruta absoluta (por ejemplo `/path/to/venv/bin/comfy`). Todos los ejemplos de cliente a continuación muestran dónde va; omítelo si `comfy` ya está en el entorno con el que tu cliente inicia el servidor.
 
 * * *
 
-### 
-
-​
-
-Configuración manual
+### Configuración manual
 
 Todos los clientes hablan el mismo contrato MCP por stdio: ejecutan el comando `comfy-mcp` como servidor. Elige tu cliente:
 
@@ -689,11 +650,7 @@ Agrega el servidor a `~/.cursor/mcp.json` (global) o a `.cursor/mcp.json` (por p
 
 * * *
 
-### 
-
-​
-
-Inicio rápido
+### Inicio rápido
 
 De cero a una imagen generada:
 
@@ -733,11 +690,7 @@ Internamente, el agente llama a `server_info` para confirmar que ComfyUI está a
 
 * * *
 
-### 
-
-​
-
-Herramientas
+### Herramientas
 
 Cada herramienta se corresponde con un comando de `comfy-cli`, ejecutado con `--where local`. Lo más destacado:
 
@@ -745,23 +698,27 @@ Herramienta| Propósito
 ---|---  
 `server_info()`| Si hay un ComfyUI local en ejecución, dónde está y con qué espacio de trabajo. **Llámala primero.**  
 `run_workflow(workflow_path, wait=True)`| Ejecuta un flujo de trabajo JSON; `wait=False` lo envía de forma asíncrona y devuelve un `prompt_id`.  
-`job_status` / `wait_for_job` / `watch_job`| Consulta, espera o transmite un trabajo enviado.  
+`job(action=...)`| Una sola herramienta para un trabajo enviado: `status`, `wait`, `watch` (progreso en streaming; requiere comfy-cli 1.16.0 o posterior), `error` (un fallo normalizado que indica el nodo que falló) o `cancel`. `queue` lista los trabajos conocidos.  
 `fetch_outputs(prompt_id, out_dir)`| Copia las salidas de un trabajo finalizado en `out_dir`.  
-`launch_comfyui` / `stop_comfyui`| Inicia o detiene el ComfyUI local.  
-`search_templates` / `fetch_template`| Busca una plantilla integrada y escribe su flujo de trabajo JSON ejecutable.  
-`search_nodes` / `get_node` / `list_nodes`| Inspecciona las clases de nodo en tu instalación **local activa** (incluidos los nodos personalizados).  
+`nodes(action=...)`| Busca (`search`), lee un esquema (`get`), filtra (`list`), recorre conexiones (`upstream`, `downstream`, `path`) o lista tipos de conexión (`types`) y categorías (`categories`). Lee el catálogo **local activo** , incluidos los nodos personalizados.  
+`workflow_deps(workflow_path)`| Asigna las clases de nodo de un flujo de trabajo a los paquetes de nodos que las proporcionan.  
+`workflow_models(workflow_path)`| Enumera los archivos de modelo que necesita un flujo de trabajo y que faltan en esta instalación, con la carpeta de modelos y un enlace de descarga cuando el flujo de trabajo lo incluye. Requiere comfy-cli 1.31.0 o posterior; un `ready: true` en una llamada repetida confirma que ComfyUI encuentra los archivos.  
 `search_models`| Lista los archivos de modelo en el disco.  
 `validate_workflow`| Verifica previamente un flujo de trabajo contra el `object_info` activo antes de una ejecución lenta.  
+`install_comfyui(gpu="auto", confirm_install=False)`| Instala ComfyUI en una máquina que no lo tiene: envuelve `comfy install`, pregunta antes y se niega si ya existe un espacio de trabajo (usa `update_comfyui` en su lugar). Llama a `launch_comfyui` cuando termine. Solo local: se niega si `COMFYUI_URL` o `COMFYUI_HOST` está definido.  
+`install_node` / `update_comfyui`| Instala paquetes de nodos personalizados (pregunta antes) o actualiza el núcleo de ComfyUI o comfy-cli. `install_node` es solo local y se niega si `COMFYUI_URL` o `COMFYUI_HOST` está definido. En las actualizaciones, solo `target="all"` pide confirmación.  
+`get_logs(tail)`| Lee el final del registro del ComfyUI local: la forma más rápida de ver por qué murió una ejecución.  
+`launch_comfyui` / `stop_comfyui` / `restart_comfyui`| Inicia, detiene o reinicia el ComfyUI local. Iniciar con `--listen` fuera de loopback o con `--enable-cors-header` pide confirmación antes, igual que reiniciar sobre un proceso no rastreado.  
+`search_templates(query, runnable_only=False)`| Busca una plantilla integrada por texto, etiqueta, tipo de medio o modelo. `runnable_only` deja solo las plantillas cuyos pesos ya están en esta instalación (requiere comfy-cli 1.27.0 o posterior; la primera llamada puede tardar varios minutos).  
+`get_template(name, check_local=True)`| Muestra los detalles y el esquema de parámetros de una plantilla. `check_local` añade un bloque `local_check` que compara el grafo con el `object_info` local en vivo: lee `runnable` en él y trata `checked: false` (ComfyUI no está en ejecución) como sin veredicto.  
+`check_template(name)`| Indica si esta instalación ya tiene los pesos de una plantilla antes de obtenerla: `runnable`, `missing-models` (nombra los archivos que faltan y sus enlaces de descarga), `api-required` o `unknown` (no se pudo determinar la disponibilidad de los modelos). `runnable` solo comprueba los pesos; valida el flujo de trabajo antes de ejecutarlo.  
+`fetch_template(name, out_path, check_local=True)`| Escribe el JSON de flujo de trabajo de una plantilla en `out_path`; el archivo se escribe aunque no se pueda ejecutar aquí. `check_local` compara el grafo con el `object_info` local en vivo; si es `checked: false`, ejecuta `validate_workflow` antes de usarlo.  
   
 La introspección de nodos y la búsqueda de modelos leen tu **instalación activa** , incluidos los nodos personalizados, que es lo que diferencia a la conexión local de la conexión en la nube. Consulta el [repositorio](https://github.com/Comfy-Org/comfy-mcp) para ver la lista completa de herramientas y la referencia.
 
 * * *
 
-## 
-
-​
-
-Recursos relacionados
+## Recursos relacionados
 
 Recurso| Para qué sirve  
 ---|---  
@@ -770,23 +727,15 @@ Recurso| Para qué sirve
 [Comfy CLI](https://docs.comfy.org/es/agent-tools/cli)| Herramienta de línea de comandos para instalar e iniciar ComfyUI de forma local y para llamar nodos asociados alojados desde scripts o CI (`comfy generate`, en beta). Complementa a MCP cuando necesitas flujos de trabajo de terminal o de automatización.  
 [Compartir un flujo de trabajo en Comfy Cloud](https://docs.comfy.org/es/cloud/share-workflow)| Comparte flujos de trabajo desde la interfaz de Comfy Cloud (la herramienta `share_workflow` de MCP hace esto desde una sesión de agente).  
   
-## 
-
-​
-
-Relacionado: Comfy Agent
+## Relacionado: Comfy Agent
 
 ¿Quieres la experiencia del agente **dentro de** ComfyUI, en lugar de un cliente MCP externo?
 
 ## Comfy Agent
 
-Asistente integrado de ComfyUI para crear, editar y ejecutar flujos de trabajo. **Disponible de forma general en Cloud.** La versión local (Comfy Desktop) estará disponible próximamente.
+Asistente integrado de ComfyUI para crear, editar y ejecutar flujos de trabajo. **Disponible en Comfy Cloud y en Comfy Desktop** (Windows y Mac con Apple Silicon).
 
-## 
-
-​
-
-Comentarios
+## Comentarios
 
 Prueba Comfy MCP y cuéntanos qué funciona y qué no:
 
@@ -795,25 +744,17 @@ Prueba Comfy MCP y cuéntanos qué funciona y qué no:
 
 
 
-## 
+## FAQ
 
-​
-
-FAQ
-
-### 
-
-​
-
-Primeros pasos
+### Primeros pasos
 
 ¿Qué clientes son compatibles?
 
-Cualquier cliente compatible con MCP.La **conexión en la nube** necesita soporte HTTP remoto. **Claude Code** , **Claude Desktop** , **Cursor** , **Codex** y **OpenClaw** tienen una configuración específica más arriba; **Windsurf** , **Amp** y otros usan la misma URL con OAuth o una clave API.La **conexión local** necesita un cliente que pueda lanzar un servidor stdio local como subproceso. Eso descarta a los clientes basados en navegador. [claude.ai](https://claude.ai) y ChatGPT solo aceptan conectores remotos.
+Cualquier cliente compatible con MCP.La **conexión en la nube** necesita soporte HTTP remoto. **Claude Code** , **Claude Desktop** , **Cursor** , **Codex** y **OpenClaw** tienen una configuración específica más arriba; **Windsurf** , **Amp** y otros usan la misma URL con OAuth o una clave API.La **conexión local** necesita un cliente que pueda lanzar un servidor stdio local como subproceso, o que pueda conectarse por Streamable HTTP cuando el servidor se ejecuta con `COMFY_MCP_TRANSPORT=http`. Eso descarta a los clientes basados en navegador. [claude.ai](https://claude.ai) y ChatGPT solo aceptan conectores remotos.
 
 ¿Cuál es la URL del servidor?
 
-La conexión en la nube funciona en `https://cloud.comfy.org/mcp`.La conexión local no tiene URL. Tu cliente ejecuta el comando `comfy-mcp` directamente y se comunica con él por stdio.
+La conexión en la nube funciona en `https://cloud.comfy.org/mcp`.La conexión local no tiene URL de forma predeterminada. Tu cliente ejecuta el comando `comfy-mcp` directamente y se comunica con él por stdio. Si inicias el servidor con `COMFY_MCP_TRANSPORT=http`, escucha en `http://127.0.0.1:8765` en su lugar.
 
 ¿Puedo usarlo con mi ComfyUI local?
 
@@ -831,11 +772,7 @@ Pregúntale a tu agente. Lee tu hardware antes de iniciar algo pesado.En una **M
 
 Sí. La conexión en la nube está disponible de forma general y la conexión local está disponible para instalaciones locales de ComfyUI. Consulta Retroalimentación para reportar problemas o compartir sugerencias.
 
-### 
-
-​
-
-Costo y acceso
+### Costo y acceso
 
 ¿Tiene algún costo?
 
@@ -845,11 +782,7 @@ La exploración es gratis en ambas conexiones: buscar plantillas, modelos y nodo
 
 No en los clientes interactivos que admiten OAuth, incluidos Claude Code, Claude Desktop, Codex y OpenClaw.**Cursor** requiere una clave API de Comfy Cloud en tu configuración de MCP; allí todavía no hay OAuth de MCP. Las configuraciones headless y de CI sin navegador también la necesitan. Consulta las pestañas **Cursor** y **Otros clientes** en Configurar la conexión en la nube.
 
-### 
-
-​
-
-Uso
+### Uso
 
 ¿Qué puede hacer mi agente una vez conectado?
 
@@ -871,11 +804,7 @@ Solo pregúntale a tu agente. Con ambas conexiones agregadas, indica dónde quie
 
 En la **conexión en la nube** , no hay nada que hacer: está alojada, así que siempre tienes la versión actual.En la **conexión local** , pide a tu agente que se encargue. Después, **reinicia tu cliente** o inicia una sesión nueva: los servidores MCP se cargan al iniciar una sesión, así que uno en ejecución sigue sirviendo la versión anterior hasta que lo hagas.
 
-### 
-
-​
-
-Solución de problemas
+### Solución de problemas
 
 ¿Los comandos de barra funcionan en Claude Desktop?
 

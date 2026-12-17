@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/api-reference/router/comfy-router/poll-kling-tasks-submitted-on-the-native-pass-through/
 title: Poll Kling tasks submitted on the native pass-through. - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-06T16:13:08.764293+00:00
+fetched_at: 2026-12-17T14:02:17.649524+00:00
 ---
 
 # Poll Kling tasks submitted on the native pass-through. - ComfyUI
@@ -180,6 +180,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -221,6 +222,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -262,6 +264,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -303,6 +306,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -344,6 +348,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -385,6 +390,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -426,6 +432,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -467,6 +474,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -508,7 +516,7 @@ Comfy Router
 
 Copy pageCopy page
 
-Polls tasks submitted on `/v2/native/kling/...` and answers in Kling’s own query response shape. Pass the task ids the submits returned (`data.id`) in `task_ids`; a task can only be polled by the account that submitted it, and only here. `external_task_ids` is refused, because `external_task_id` is never forwarded on submit. When the poll returns a task finished, `X-Comfy-Credits-Used` carries the credits Comfy charges for it at the Kling 4.0 Router list price. It is absent whenever no cost is reported (an unfinished task, for one), and absent means “not reported”, not “free”. This pass-through is enabled per workspace; where it is not enabled the route answers `404`.
+Polls tasks submitted on `/v2/native/kling/...` and answers in Kling’s own query response shape. Pass the task ids the submits returned (`data.id`) in `task_ids`; a task can only be polled by the account that submitted it, and only here. `external_task_ids` is refused, because `external_task_id` is never forwarded on submit. When the poll returns a task finished, `X-Comfy-Credits-Used` carries the credits Comfy charges for it at the Router list price of the model that was submitted: a Kling 4.0 task at the Kling 4.0 Router list price, and a Kling 4.0 Flash task at the Kling 4.0 Flash Router list price. It is absent whenever no cost is reported (an unfinished task, for one), and absent means “not reported”, not “free”. Kling’s own `billing` details (Kling’s cost, not Comfy’s price) are never returned. A finished poll of a Kling 4.0 task or a Kling 4.0 Flash task that carries the header also carries one entry in the finished task’s `billing` array (`data[0].billing`): `{"charge_type": "cash", "cash_type": "balance", "currency": "USD", "list_price": "<n.nn>", "comfy_credits": "<n.nn>"}`. `comfy_credits` is the same figure as that response’s `X-Comfy-Credits-Used`, written to two decimal places. `list_price` is the task’s total at Kling’s published rate, in USD, for display only; it is `""` when that total cannot be computed from the request alone. There is no `amount` or `package_type`. The entry is left off when the credits figure is not available. `X-Comfy-Credits-Used` remains the source of truth for the charge. A poll without the header has no `billing` array. This pass-through is enabled per workspace; where it is not enabled the route answers `404`.
 
 Copy pageCopy page
 
@@ -703,6 +711,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -744,6 +753,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -785,6 +795,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -826,6 +837,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -867,6 +879,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -908,6 +921,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -949,6 +963,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -990,6 +1005,7 @@ default
       "error_type": "invalid_input",
       "upstream_detail": "<string>",
       "refusal_subject": "<string>",
+      "refusal_category": "<string>",
       "budget": {
         "scope_kind": "<string>",
         "resets_at": "2023-11-07T05:31:56Z",
@@ -1091,4 +1107,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/api-reference/router/comfy-router/poll-kling-tasks-submitted-on-the-native-pass-through.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/api-reference/router/comfy-router/poll-kling-tasks-submitted-on-the-native-pass-through)
 
-[Submit a Kling 4.0 omni-video task in Kling's native shape.](https://docs.comfy.org/api-reference/router/comfy-router/submit-a-kling-40-omni-video-task-in-klings-native-shape)[Submit a Kling 4.0 text-to-video task in Kling's native shape.](https://docs.comfy.org/api-reference/router/comfy-router/submit-a-kling-40-text-to-video-task-in-klings-native-shape)
+[Submit a Kling 4.0 Flash omni-video task in Kling's native shape.](https://docs.comfy.org/api-reference/router/comfy-router/submit-a-kling-40-flash-omni-video-task-in-klings-native-shape)[Submit a Kling 4.0 text-to-video task in Kling's native shape.](https://docs.comfy.org/api-reference/router/comfy-router/submit-a-kling-40-text-to-video-task-in-klings-native-shape)

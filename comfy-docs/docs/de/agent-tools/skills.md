@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/agent-tools/skills/
 title: Comfy Skills f\u00fcr Coding-Agents - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:44:41.708572+00:00
+fetched_at: 2026-12-17T14:02:06.886148+00:00
 ---
 
 # Comfy Skills für Coding-Agents - ComfyUI
@@ -17,20 +17,24 @@ Agent-Skills und Plugins für Comfy, veröffentlicht über das Comfy-Skills-Repo
 
 Seite kopierenSeite kopieren
 
-[**Comfy Skills**](https://github.com/Comfy-Org/comfy-skills) ist die Heimat der Skills und Plugins für Coding-Agents. Skills sind paketiertes Wissen, das ein Agent bei Bedarf lädt: Modell-Guidance, Workflow-Muster und fertige Befehle. Das Repository beherbergt:
+[**Comfy Skills**](https://github.com/Comfy-Org/comfy-skills) ist die Heimat der Skills und Plugins für Coding-Agents. Skills sind paketiertes Wissen, das ein Agent bei Bedarf lädt: Modell-Guidance, Workflow-Muster und fertige Befehle. Der Marketplace enthält drei Plugins:
 
-  * **Claude Code Plugins** : zum Beispiel **comfy-cloud** , das die Comfy Cloud MCP-Verbindung und die Slash-Befehle `/comfy-cloud:*` mit einer einzigen Installation hinzufügt.
-  * **Agent-Skills** : gezielte Anweisungen für bestimmte Aufgaben, etwa aktuelle Modell-Empfehlungen und Know-how zum Erstellen von Workflows, die bei Modelländerungen aktuell gehalten werden.
-  * **Community-Beiträge** : Skills und Plugins aus der Comfy-Community.
-
-So verwenden Sie es in Claude Code:
+Plugin| Was es hinzufügt  
+---|---  
+**comfy-cloud**|  Die gehostete Comfy Cloud MCP-Verbindung, dazu Agent Skills für Chat, Cowork und Claude Code sowie die Slash-Befehle `/comfy-cloud:*`.  
+**comfy-local**|  Die stdio-MCP-Verbindung zu Ihrer eigenen ComfyUI-Installation, gestartet über `comfy-cli`, plus Slash-Befehle zum Erzeugen von Bildern und Videos, zum Durchsuchen von Templates, Modellen und Nodes und zum Melden des `comfy-cli`-Projektstatus.  
+**comfy-sdk**|  Guidance zum Erstellen von Apps mit dem Comfy SDK und Comfy Router. Kein MCP-Server.  
+  
+Installieren Sie die benötigten Plugins in Claude Code:
     
     
     /plugin marketplace add Comfy-Org/comfy-skills
     /plugin install comfy-cloud@comfy-skills
+    /plugin install comfy-local@comfy-skills
+    /plugin install comfy-sdk@comfy-skills
     
 
-Die Slash-Befehle des Plugins und Details zur Einrichtung finden Sie unter [Comfy MCP](https://docs.comfy.org/de/agent-tools/mcp).
+**comfy-local** startet seinen Server mit `uvx`, daher muss `uv` im PATH liegen, und es braucht eine bereits laufende ComfyUI: ComfyUI wird nicht implizit gestartet. Wenn die ComfyUI auf diesem Rechner ist, starten Sie sie mit `comfy launch` oder lassen Sie den Agent `launch_comfyui` aufrufen, und bestätigen Sie sie mit `server_info`, bevor Sie etwas ausführen. `comfy launch` und `launch_comfyui` starten nur die lokale ComfyUI. Bei einer Remote-ComfyUI über `COMFYUI_URL` oder `COMFYUI_HOST` starten Sie sie auf dem entfernten Host selbst. `server_info` meldet dann das Ziel, ohne es zu prüfen. Jobs, die auf dieser ComfyUI ausgeführt werden, laufen auf dieser entfernten ComfyUI und nicht auf Ihrer eigenen Maschine. Aufrufe von Partner-Modellen verbrauchen weiterhin Credits. Das Repository beherbergt außerdem **Agent-Skills** (gezielte Anweisungen für bestimmte Aufgaben, etwa aktuelle Modell-Empfehlungen und Know-how zum Erstellen von Workflows) und **Community-Beiträge**. Die Slash-Befehle des comfy-cloud-Plugins und Details zur Einrichtung finden Sie unter [Comfy MCP](https://docs.comfy.org/de/agent-tools/mcp); die Werkzeugliste des lokalen Servers in der [lokalen Comfy-MCP-Verbindung](https://docs.comfy.org/de/agent-tools/mcp#local-comfy-mcp-connection).
 
 War diese Seite hilfreich?
 
