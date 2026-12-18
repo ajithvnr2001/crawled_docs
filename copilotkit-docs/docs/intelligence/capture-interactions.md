@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/intelligence/capture-interactions/
 title: Capture interactions
 method: scrapling+scrapegraph
-fetched_at: 2026-12-14T18:56:46.723831+00:00
+fetched_at: 2026-12-18T09:23:24.125764+00:00
 ---
 
 # Capture interactions

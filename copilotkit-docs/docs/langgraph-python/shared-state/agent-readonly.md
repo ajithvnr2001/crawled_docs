@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/langgraph-python/shared-state/agent-readonly/
 title: Agent Read-Only Context
 method: scrapling+scrapegraph
-fetched_at: 2026-12-14T18:56:47.001345+00:00
+fetched_at: 2026-12-18T09:23:22.948700+00:00
 ---
 
 # Agent Read-Only Context

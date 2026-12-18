@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/cloudflare-agents/prebuilt-components/sidebar/
 title: CopilotSidebar
 method: scrapling+scrapegraph
-fetched_at: 2026-12-14T18:56:57.034341+00:00
+fetched_at: 2026-12-18T09:23:30.355641+00:00
 ---
 
 # CopilotSidebar

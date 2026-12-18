@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/crewai-crews/programmatic-control/
 title: Programmatic Control
 method: scrapling+scrapegraph
-fetched_at: 2026-12-14T18:56:50.410806+00:00
+fetched_at: 2026-12-18T09:23:25.361914+00:00
 ---
 
 # Programmatic Control

@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/ms-agent-python/
 title: Introduction
 method: scrapling+scrapegraph
-fetched_at: 2026-12-13T17:21:57.077225+00:00
+fetched_at: 2026-12-18T09:23:34.431795+00:00
 ---
 
 # Introduction

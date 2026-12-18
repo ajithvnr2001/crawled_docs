@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/google-adk/shared-state/agent-readonly/
 title: Agent Read-Only Context
 method: scrapling+scrapegraph
-fetched_at: 2026-12-14T18:56:48.815716+00:00
+fetched_at: 2026-12-18T09:23:24.488715+00:00
 ---
 
 # Agent Read-Only Context

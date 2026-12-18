@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/langgraph-python/threads-import/
 title: Add AG-UI Streams to LangGraph Threads
 method: scrapling+scrapegraph
-fetched_at: 2026-12-14T18:57:08.398990+00:00
+fetched_at: 2026-12-18T09:23:35.592873+00:00
 ---
 
 # Add AG-UI Streams to LangGraph Threads

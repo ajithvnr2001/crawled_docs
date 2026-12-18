@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/cloudflare-agents/prebuilt-components/chat/
 title: CopilotChat
 method: scrapling+scrapegraph
-fetched_at: 2026-12-14T18:56:56.819546+00:00
+fetched_at: 2026-12-18T09:23:30.549428+00:00
 ---
 
 # CopilotChat

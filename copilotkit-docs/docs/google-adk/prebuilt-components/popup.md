@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/google-adk/prebuilt-components/popup/
 title: CopilotPopup
 method: scrapling+scrapegraph
-fetched_at: 2026-12-14T18:56:48.767099+00:00
+fetched_at: 2026-12-18T09:23:25.117401+00:00
 ---
 
 # CopilotPopup

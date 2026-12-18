@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/langgraph-python/prebuilt-components/sidebar/
 title: CopilotSidebar
 method: scrapling+scrapegraph
-fetched_at: 2026-12-14T18:56:46.808920+00:00
+fetched_at: 2026-12-18T09:23:23.725687+00:00
 ---
 
 # CopilotSidebar

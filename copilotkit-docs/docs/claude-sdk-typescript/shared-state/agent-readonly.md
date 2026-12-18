@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/claude-sdk-typescript/shared-state/agent-readonly/
 title: Agent Read-Only Context
 method: scrapling+scrapegraph
-fetched_at: 2026-12-14T18:56:57.083723+00:00
+fetched_at: 2026-12-18T09:23:30.639393+00:00
 ---
 
 # Agent Read-Only Context

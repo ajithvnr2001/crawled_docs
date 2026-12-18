@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/llamaindex/shared-state/workflow-execution/
 title: State Inputs and Outputs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-14T18:57:07.615437+00:00
+fetched_at: 2026-12-18T09:23:35.127481+00:00
 ---
 
 # State Inputs and Outputs

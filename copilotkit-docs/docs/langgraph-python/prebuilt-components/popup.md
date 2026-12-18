@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/langgraph-python/prebuilt-components/popup/
 title: CopilotPopup
 method: scrapling+scrapegraph
-fetched_at: 2026-12-14T18:56:46.946024+00:00
+fetched_at: 2026-12-18T09:23:23.683595+00:00
 ---
 
 # CopilotPopup

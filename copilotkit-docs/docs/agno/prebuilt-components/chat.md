@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/agno/prebuilt-components/chat/
 title: CopilotChat
 method: scrapling+scrapegraph
-fetched_at: 2026-12-14T18:57:06.733671+00:00
+fetched_at: 2026-12-18T09:23:33.440533+00:00
 ---
 
 # CopilotChat

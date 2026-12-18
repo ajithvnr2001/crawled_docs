@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/agno/prebuilt-components/sidebar/
 title: CopilotSidebar
 method: scrapling+scrapegraph
-fetched_at: 2026-12-14T18:57:06.475520+00:00
+fetched_at: 2026-12-18T09:23:33.398933+00:00
 ---
 
 # CopilotSidebar

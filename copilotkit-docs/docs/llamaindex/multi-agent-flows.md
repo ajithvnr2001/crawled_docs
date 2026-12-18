@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/llamaindex/multi-agent-flows/
 title: Multi-Agent Flows
 method: scrapling+scrapegraph
-fetched_at: 2026-12-14T18:57:08.183271+00:00
+fetched_at: 2026-12-18T09:23:34.984883+00:00
 ---
 
 # Multi-Agent Flows

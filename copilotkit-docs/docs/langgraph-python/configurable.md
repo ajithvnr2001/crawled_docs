@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/langgraph-python/configurable/
 title: Configurable
 method: scrapling+scrapegraph
-fetched_at: 2026-12-14T18:57:08.746207+00:00
+fetched_at: 2026-12-18T09:23:35.868457+00:00
 ---
 
 # Configurable

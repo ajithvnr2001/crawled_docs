@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/langgraph-typescript/
 title: LangChain
 method: scrapling+scrapegraph
-fetched_at: 2026-12-14T18:57:08.311414+00:00
+fetched_at: 2026-12-18T09:23:35.216167+00:00
 ---
 
 # LangChain

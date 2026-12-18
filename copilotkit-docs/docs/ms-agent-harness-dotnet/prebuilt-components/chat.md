@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/ms-agent-harness-dotnet/prebuilt-components/chat/
 title: CopilotChat
 method: scrapling+scrapegraph
-fetched_at: 2026-12-13T17:22:03.009991+00:00
+fetched_at: 2026-12-18T09:23:19.411932+00:00
 ---
 
 # CopilotChat

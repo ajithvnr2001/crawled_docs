@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/claude-sdk-typescript/prebuilt-components/popup/
 title: CopilotPopup
 method: scrapling+scrapegraph
-fetched_at: 2026-12-14T18:57:05.043470+00:00
+fetched_at: 2026-12-18T09:23:30.688595+00:00
 ---
 
 # CopilotPopup

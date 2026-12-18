@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/llamaindex/shared-state/agent-readonly/
 title: Agent Read-Only Context
 method: scrapling+scrapegraph
-fetched_at: 2026-12-14T18:56:42.549849+00:00
+fetched_at: 2026-12-18T09:23:21.429661+00:00
 ---
 
 # Agent Read-Only Context

@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/agno/programmatic-control/
 title: Programmatic Control
 method: scrapling+scrapegraph
-fetched_at: 2026-12-14T18:57:06.852491+00:00
+fetched_at: 2026-12-18T09:23:32.851895+00:00
 ---
 
 # Programmatic Control

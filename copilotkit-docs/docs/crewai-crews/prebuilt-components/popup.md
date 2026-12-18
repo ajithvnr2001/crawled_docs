@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/crewai-crews/prebuilt-components/popup/
 title: CopilotPopup
 method: scrapling+scrapegraph
-fetched_at: 2026-12-14T18:56:51.234643+00:00
+fetched_at: 2026-12-18T09:23:25.453545+00:00
 ---
 
 # CopilotPopup

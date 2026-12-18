@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/cloudflare-agents/programmatic-control/
 title: Programmatic Control
 method: scrapling+scrapegraph
-fetched_at: 2026-12-14T18:56:51.160655+00:00
+fetched_at: 2026-12-18T09:23:30.507173+00:00
 ---
 
 # Programmatic Control

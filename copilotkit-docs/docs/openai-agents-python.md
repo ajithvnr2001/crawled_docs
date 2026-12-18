@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/openai-agents-python/
 title: OpenAI Agents SDK
 method: scrapling+scrapegraph
-fetched_at: 2026-12-13T17:21:53.658456+00:00
+fetched_at: 2026-12-18T09:23:34.349991+00:00
 ---
 
 # OpenAI Agents SDK

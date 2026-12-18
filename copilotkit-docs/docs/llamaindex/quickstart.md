@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/llamaindex/quickstart/
 title: Quickstart
 method: scrapling+scrapegraph
-fetched_at: 2026-12-14T18:57:07.776549+00:00
+fetched_at: 2026-12-18T09:23:35.066743+00:00
 ---
 
 # Quickstart

@@ -2,7 +2,7 @@
 url: https://docs.copilotkit.ai/llamaindex/
 title: Introduction
 method: scrapling+scrapegraph
-fetched_at: 2026-12-14T18:57:08.069864+00:00
+fetched_at: 2026-12-18T09:23:35.175433+00:00
 ---
 
 # Introduction
