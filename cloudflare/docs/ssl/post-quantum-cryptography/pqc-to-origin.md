@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-to-origin/
 title: Post-quantum between Cloudflare and origin servers \u00b7 Cloudflare SSL/TLS docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T21:23:50.957200+00:00
+fetched_at: 2026-12-18T07:53:59.394355+00:00
 ---
 
 # Post-quantum between Cloudflare and origin servers · Cloudflare SSL/TLS docs
@@ -18,13 +18,13 @@ fetched_at: 2026-12-15T21:23:50.957200+00:00
 
 # Post-quantum between Cloudflare and origin servers
 
-Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPost-quantum key agreement ClientHello from Cloudflare Set upPost-quantum signatures Requirements Generate an ML-DSA certificate authority and leaf certificate Set up Authenticated Origin Pulls with an ML-DSA client certificate Set up Custom Origin Trust Store with an ML-DSA CA Verify end-to-end Avoid downgrades
 
 This page covers post-quantum cryptography on the TLS connection between Cloudflare's edge and your origin server. Cloudflare supports both post-quantum key agreement (X25519MLKEM768) and post-quantum signatures (ML-DSA via Authenticated Origin Pulls and Custom Origin Trust Store) on this connection.
 
-If you would prefer to connect your origin to Cloudflare without managing certificates on a publicly exposed TLS endpoint, [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/) is another option for post-quantum origin connections. Cloudflare Tunnel uses post-quantum key agreement on the TLS connection between `cloudflared` and Cloudflare's network. Post-quantum signatures are not yet used for authentication on that path.
+If you prefer to connect your origin to Cloudflare without managing certificates on a publicly exposed TLS endpoint, [Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/) is another option. All tunnel connections use post-quantum key agreement by default, and [ML-DSA-44 certificate authentication](https://developers.cloudflare.com/tunnel/configuration/#post-quantum-authentication-beta) is available in beta.
 
 ## Post-quantum key agreement
 

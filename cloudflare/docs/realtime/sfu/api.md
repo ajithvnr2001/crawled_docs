@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/sfu/api/
 title: Connection API \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T16:34:58.207567+00:00
+fetched_at: 2026-12-18T07:54:00.561303+00:00
 ---
 
 # Connection API · Cloudflare Realtime docs
@@ -18,9 +18,9 @@ fetched_at: 2026-12-10T16:34:58.207567+00:00
 
 # Connection API
 
-Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewCreate an applicationSession and track operations Correlate session creation Inspect a sessionDataChannel operationsWebSocket adapter operationsBatch resource operationsHandle responses and negotiationNetwork connectivityLearn with an example
+OverviewCreate an applicationSession and track operations Correlate session creation Inspect a sessionDataChannel operationsWebSocket adapter operationsSIP operationsBatch resource operationsHandle responses and negotiationNetwork connectivityLearn with an example
 
 Use the Connection API to manage a Realtime SFU application's media resources. Your backend sends authenticated HTTPS requests, while endpoints exchange media and DataChannels with the SFU over WebRTC.
 
@@ -37,7 +37,37 @@ To implement a connection, follow the [browser and backend recipes](https://deve
 
 ## Create an application
 
-Create an SFU app in the dashboard or through the [Cloudflare account API](https://developers.cloudflare.com/api/resources/calls/subresources/sfu/methods/create/). App creation uses your Cloudflare account authorization. The Connection API uses the resulting SFU App ID and App Secret.
+App creation uses your Cloudflare account authorization. The Connection API uses the resulting SFU App ID and App Secret.
+
+Run the [Cloudflare CLI](https://developers.cloudflare.com/cf/get-started/) in a private terminal:
+
+npmyarnpnpm
+    
+    
+    npx cf realtime sfu apps create --name my-app
+    
+    
+    yarn cf realtime sfu apps create --name my-app
+    
+    
+    pnpm cf realtime sfu apps create --name my-app
+
+The output includes the App ID as `uid` and the App Secret as `secret`.
+
+Use a Cloudflare API token with **Realtime** or **Realtime Admin** permission to [create an SFU app](https://developers.cloudflare.com/api/realtime/sfu/apps/methods/create/). Send `POST /accounts/{account_id}/realtime/sfu_apps` to the Cloudflare account API with this body:
+    
+    
+    {
+    	"name": "my-app"
+    }
+
+Read the App ID from `result.uid` and the App Secret from `result.secret`.
+
+In the Cloudflare dashboard, select your account and go to **Realtime** > **Serverless SFU**. Create an app and save the **App ID** and **App Secret**.
+
+[ Go to **Serverless SFU** ↗ ](https://dash.cloudflare.com/?to=/:account/realtime/sfu)
+
+Save the App Secret when you create the app. Keep it on your backend, never in browser code.
 
 The [quickstart](https://developers.cloudflare.com/realtime/sfu/get-started/) shows this setup with a Worker backend.
 
@@ -123,6 +153,10 @@ Close adapters | `POST /apps/{appId}/adapters/websocket/close`
   
 The [WebSocket adapter reference](https://developers.cloudflare.com/realtime/sfu/features/media-transport-adapters/websocket-adapter/) covers formats, request limits, partial success, reconnect, and close behavior.
 
+## SIP operations
+
+Use the [SIP API](https://developers.cloudflare.com/realtime/sfu/features/sip/api/) to manage dial-in addresses at `/apps/{appId}/sip/configs` and control calls at `/apps/{appId}/sip/calls/{callId}`. The `callId` comes from a [signed webhook](https://developers.cloudflare.com/realtime/sfu/features/sip/webhooks/), not from a WebRTC session. To connect the caller to an existing publication, follow [Receive a call](https://developers.cloudflare.com/realtime/sfu/features/sip/receive-a-call/).
+
 ## Batch resource operations
 
 Track and DataChannel create, update, and close operations accept multiple entries in their `tracks` or `dataChannels` array. For example, publish camera and microphone tracks together, or request several publications in one receiving-session call. Each batch targets the session in the request URL.
@@ -143,7 +177,7 @@ Configure endpoint ICE, STUN, and TURN as part of [connection preparation](https
 
 [Run the video room](https://developers.cloudflare.com/realtime/sfu/get-started/) to follow backend session and track operations. The [DataChannel example ↗︎](https://github.com/cloudflare/realtime-examples/tree/main/echo-datachannels#api-and-lifecycle) shows the same API boundary in a small local Node.js server.
 
-[PreviousCustom video room](https://developers.cloudflare.com/realtime/sfu/examples/video-room/)[NextOverview](https://developers.cloudflare.com/realtime/sfu/observability/)
+[PreviousPhone dial-in](https://developers.cloudflare.com/realtime/sfu/examples/phone-dial-in/)[NextOverview](https://developers.cloudflare.com/realtime/sfu/observability/)
 
 Was this helpful?
 

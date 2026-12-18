@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/tunnel-with-firewall/
 title: Tunnel with firewall \u00b7 Cloudflare One docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:38.180737+00:00
+fetched_at: 2026-12-18T07:54:00.126326+00:00
 ---
 
 # Tunnel with firewall · Cloudflare One docs
@@ -22,7 +22,7 @@ NetworksConnectors[Cloudflare Tunnel](https://developers.cloudflare.com/cloudfla
 
 # Tunnel with firewall
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewPorts Required for tunnel operation Region US Region FedRAMP High OptionalFirewall configuration Cloud VM firewall OS firewallTest connectivity Test with dig Test with PowerShell
 
@@ -102,7 +102,11 @@ IPv4 | IPv6 | Port | Protocols
   
 ### Optional
 
-Opening port `443` enables some optional features. Failure to allow these connections may prompt a log error, but `cloudflared` will still run correctly.
+Opening port `443` enables some optional features. Failure to allow these connections may prompt a log error, but `cloudflared` will still run correctly. However, access to `api.cftunnel.com` is required when running `cloudflared` with `--pq` for the ML-DSA certificate beta.
+
+#### `api.cftunnel.com`
+
+Required when `cloudflared` runs with [`--pq`](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/run-parameters/#post-quantum) (or `--post-quantum`). `cloudflared` uses this endpoint to retrieve tunnel bootstrap metadata and the [ML-DSA ↗︎](https://csrc.nist.gov/pubs/fips/204/final) trust anchor. Allow outbound TCP connections over HTTPS on port `443`.
 
 #### `api.cloudflare.com`
 

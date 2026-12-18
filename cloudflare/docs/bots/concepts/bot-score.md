@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/bots/concepts/bot-score/
 title: Bot scores \u00b7 Cloudflare bot solutions docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:05:32.995548+00:00
+fetched_at: 2026-12-18T07:53:57.412629+00:00
 ---
 
 # Bot scores · Cloudflare bot solutions docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:05:32.995548+00:00
 
 # Bot scores
 
-Last updated Aug 26, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/bots/concepts/bot-score/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBot groupingsHow Cloudflare generates bot scores Heuristics Machine learning Anomaly detection JavaScript detections Cloudflare service Not computed Notes on detection
 
@@ -64,36 +64,36 @@ The Heuristics engine gives automated requests a score of 1 for high-confidence,
 
 Catches sophisticated bots by analyzing request features across billions of daily requests. Produces most scores between 2 and 99.
 
-The **Machine Learning (ML)** engine accounts for the majority of all detections, distinguishing between human and bot traffic. This approach leverages our global network, which proxies billions of requests daily, to identify both automated and human traffic.
+**Adaptive Intelligence** is Cloudflare's machine learning engine, and it accounts for the majority of all bot detections. It distinguishes between human and automated traffic using large volumes of anonymized data from across Cloudflare's global network, which proxies billions of requests daily.
 
-The ML system uses a supervised machine learning methodology to determine the final Bot Score (1–99).
+The engine uses supervised machine learning to determine the final bot score (1–99):
 
-The core model relies on the following process:
-
-  * Input Variables (X): Various request features (headers, session characteristics, and browser signals) collected from traffic across the Cloudflare network.
-  * Output Variable (Y): The predicted probability that a client is human (such as the probability of successfully solving a Challenge). This probability is mapped to the final 1–99 Bot Score.
+  * **Input variables (X):** Request features, including headers, session characteristics, and browser signals, collected from traffic across the Cloudflare network.
+  * **Output variable (Y):** The predicted probability that a client is human, mapped to the final 1–99 bot score.
 
 
 
-We constantly train the ML engine on a periodic basis using vast, anonymized data to ensure it remains accurate and adapts to new threats. Customers can analyze the request features used by these models via their own logs, such as Cloudflare [Logpull](https://developers.cloudflare.com/logs/logpull/) or [Logpush](https://developers.cloudflare.com/logs/logpush/).
+You can analyze the request features this model uses in your own logs, through [Logpull](https://developers.cloudflare.com/logs/logpull/) or [Logpush](https://developers.cloudflare.com/logs/logpush/).
+
+Earlier models shipped as fixed versions, months or years apart. Adaptive Intelligence retrains more frequently, so it responds to new attack patterns as they emerge instead of on a fixed schedule.
+
+Model updates do not change your WAF rules, challenge flows, or Bot Management configuration. However, bot scores can shift as the model learns, so periodically review rules that use bot score to confirm they still work as intended.
 
 ### Anomaly detection
 
-Detects outlier requests by comparing traffic against a learned baseline for your specific site.
+Score source used by newer behavioral detections, such as scraping and account takeover detections (previously also used by the retired legacy Anomaly Detection engine).
 
-Deprecation notice
+Retired
 
-Cloudflare is deprecating the Anomaly Detection engine and is not onboarding new customers. Future behavioral detections will cover the same detection areas.
+Cloudflare has retired the legacy **Anomaly Detection (AD)** engine, and it is no longer available to enable on Enterprise zones. The **Anomaly detection** (`Behavioral Analysis`) score source remains active for newer behavioral detections, such as scraping and account takeover detections.
 
-The **Anomaly Detection (AD)** engine is an optional detection engine that uses a form of unsupervised learning. Cloudflare records a baseline of your domain's traffic and uses the baseline to intelligently detect outlier requests. This approach is user agent-agnostic and can be turned on or off by your account team.
-
-Cloudflare does not recommend AD for domains that use [Cloudflare for SaaS](https://developers.cloudflare.com/cloudflare-for-platforms/cloudflare-for-saas/security/certificate-management/) or expect large amounts of API traffic. The AD engine immediately gives automated requests a score of one.
+The legacy **Anomaly Detection (AD)** engine used unsupervised learning to record a baseline of a domain's traffic and assign a bot score of `1` to outlier requests. To get the latest detection coverage, turn on **Auto-update machine learning** under **Security** > **Settings** > **Bot Management** > **Configurations** for [Adaptive Intelligence](https://developers.cloudflare.com/bots/concepts/bot-detection-engines/#adaptive-intelligence-business-and-enterprise).
 
 ### JavaScript detections
 
 Catches headless browsers (browsers controlled by software, with no visible window or human operator) and other automation tools.
 
-The [**JavaScript Detections (JSD)**](https://developers.cloudflare.com/bots/additional-configurations/javascript-detections/) engine identifies headless browsers and other malicious fingerprints. This engine performs a lightweight, invisible JavaScript injection on the client side of any request while honoring our [strict privacy standards ↗︎](https://www.cloudflare.com/privacypolicy/). We do not collect any personally identifiable information during the process. The JSD engine either blocks, challenges, or passes requests to other engines.
+The [**JavaScript Detections (JSD)**](https://developers.cloudflare.com/cloudflare-challenges/challenge-types/javascript-detections/) engine identifies headless browsers and other malicious fingerprints. This engine performs a lightweight, invisible JavaScript injection on the client side of any request while honoring our [strict privacy standards ↗︎](https://www.cloudflare.com/privacypolicy/). We do not collect any personally identifiable information during the process. The JSD engine either blocks, challenges, or passes requests to other engines.
 
 JSD is enabled by default but completely optional. To adjust your settings, open the Bot Management Configuration page from **Security** > **Bots**.
 

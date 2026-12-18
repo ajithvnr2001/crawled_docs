@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/pages/platform/known-issues/
 title: Known issues \u00b7 Cloudflare Pages docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T08:12:48.199992+00:00
+fetched_at: 2026-12-18T07:53:59.006989+00:00
 ---
 
 # Known issues · Cloudflare Pages docs
@@ -18,9 +18,9 @@ fetched_at: 2026-12-17T08:12:48.199992+00:00
 
 # Known issues
 
-Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewBuilds and deploymentGit configurationBuild configurationCustom DomainsBrowser Integrity Check on PagesPages FunctionsEnable Access on your *.pages.dev domainDelete a project with a high number of deploymentsUse Pages as Origin in Cloudflare Load Balancer
+OverviewBuilds and deploymentGit configurationBuild configurationCustom DomainsBrowser Integrity Check on PagesPages FunctionsEnable Access on your *.pages.dev domainUse Pages as Origin in Cloudflare Load Balancer
 
 Here are some known bugs and issues with Cloudflare Pages:
 
@@ -155,134 +155,6 @@ Caution
 If you do not configure an Access policy for your custom domain, an Access authentication will render but not work for your custom domain visitors. If your Pages project has a custom domain, make sure to add an Access policy as described above in steps 10 through 13 to avoid any authentication issues.
 
 If you have an issue that you do not see listed, let the team know in the Cloudflare Workers Discord. Get your invite at [discord.cloudflare.com ↗︎](https://discord.cloudflare.com), and share your bug report in the #pages-general channel.
-
-## Delete a project with a high number of deployments
-
-You may not be able to delete your Pages project if it has a high number (over 100) of deployments. The Cloudflare team is tracking this issue.
-
-As a workaround, [set up the Cloudflare CLI](https://developers.cloudflare.com/cf/get-started/) (`cf`) and use it to delete deployments individually. Once your project has 100 or fewer deployments, you can delete it.
-    
-    
-    cf pages deployments delete <DEPLOYMENT_ID> --project-name <PROJECT_NAME>
-
-Use `--force` to skip confirmation and `--allow-aliased` to allow deletion of deployments with aliases.
-
-To delete deployments in bulk, save and run the script for your shell with your project name. The Bash script also requires `jq`. To set how many deletions run at once, pass a second argument in Bash or use `-Throttle` in PowerShell (default: `5`).
-
-Both scripts keep the active production deployment, including one restored by a rollback. They delete preview and older production deployments in batches. If a script cannot identify the active deployment, it stops before deleting anything. If a deletion fails, it stops after the current batch.
-
-Caution
-
-These scripts permanently delete deployments, including potential rollback targets. Pause automatic deployments and avoid manual deployments or rollbacks while the script runs.
-    
-    
-    #!/usr/bin/env bash
-    set -euo pipefail
-    
-    project="${1:?usage: $0 <project-name> [parallelism]}"
-    parallel="${2:-5}"
-    
-    project_data=$(cf pages get "$project")
-    prod_id=$(jq -r '.canonical_deployment.id | strings' <<<"$project_data")
-    if [ -z "$prod_id" ]; then
-        echo "Cannot identify the active production deployment for '$project'. Nothing was deleted." >&2
-        exit 1
-    fi
-    
-    echo "Production: $prod_id"
-    deleted=0
-    
-    while :; do
-        deployments=$(cf pages deployments list \
-            --project-name "$project" --page 1 --per-page 25)
-    
-        to_delete=$(jq -r --arg keep "$prod_id" '.[] | select(.id != $keep) | .id' <<<"$deployments")
-        if [ -z "$to_delete" ]; then
-            break
-        fi
-    
-        count=$(printf '%s\n' "$to_delete" | wc -l | tr -d ' ')
-        echo "Deleting batch of $count deployments..."
-    
-        failed=$(printf '%s\n' "$to_delete" | xargs -P "$parallel" -I{} \
-            sh -c 'cf pages deployments delete "$1" --project-name "$2" --force --allow-aliased >/dev/null \
-                   || echo "$1"' _ {} "$project")
-    
-        if [ -n "$failed" ]; then
-            echo "The following deployments failed to delete:" >&2
-            printf '%s\n' "$failed" >&2
-            exit 1
-        fi
-    
-        deleted=$((deleted + count))
-    done
-    
-    if [ "$deleted" -eq 0 ]; then
-        echo "Nothing to delete. Production: $prod_id"
-    else
-        echo "Done. Deleted $deleted deployments. Kept production: $prod_id"
-    fi
-    
-    
-    param(
-        [Parameter(Mandatory=$true)][string]$ProjectName,
-        [int]$Throttle = 5
-    )
-    
-    $ErrorActionPreference = "Stop"
-    
-    $projectJson = cf pages get $ProjectName
-    if ($LASTEXITCODE -ne 0) {
-        throw "Failed to retrieve the Pages project '$ProjectName'."
-    }
-    
-    $prodId = ($projectJson | ConvertFrom-Json).canonical_deployment.id
-    if ($prodId -isnot [string] -or [string]::IsNullOrWhiteSpace($prodId)) {
-        throw "Cannot identify the active production deployment for '$ProjectName'. Nothing was deleted."
-    }
-    
-    Write-Output "Production: $prodId"
-    $deleted = 0
-    
-    while ($true) {
-        $deploymentsJson = cf pages deployments list `
-            --project-name $ProjectName --page 1 --per-page 25
-        if ($LASTEXITCODE -ne 0) {
-            throw "Failed to list deployments for '$ProjectName'."
-        }
-    
-        $deployments = $deploymentsJson | ConvertFrom-Json
-        $toDelete = @($deployments | Where-Object { $_.id -ne $prodId })
-        if ($toDelete.Count -eq 0) {
-            break
-        }
-    
-        Write-Output "Deleting batch of $($toDelete.Count) deployments..."
-    
-        $results = @($toDelete | ForEach-Object -Parallel {
-            $id = $_.id
-            $output = cf pages deployments delete $id `
-                --project-name $using:ProjectName --force --allow-aliased 2>&1
-            if ($LASTEXITCODE -ne 0) {
-                [pscustomobject]@{ Id = $id; Output = $output -join "`n" }
-            }
-        } -ThrottleLimit $Throttle)
-    
-        if ($results.Count -gt 0) {
-            foreach ($failure in $results) {
-                [Console]::Error.WriteLine("Failed to delete $($failure.Id): $($failure.Output)")
-            }
-            exit 1
-        }
-    
-        $deleted += $toDelete.Count
-    }
-    
-    if ($deleted -eq 0) {
-        Write-Output "Nothing to delete. Production: $prodId"
-    } else {
-        Write-Output "Done. Deleted $deleted deployments. Kept production: $prodId"
-    }
 
 ## Use Pages as Origin in Cloudflare Load Balancer
 

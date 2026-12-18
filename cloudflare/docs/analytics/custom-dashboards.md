@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/analytics/custom-dashboards/
 title: Custom dashboards \u00b7 Cloudflare Analytics docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-04T08:48:17.786179+00:00
+fetched_at: 2026-12-18T07:53:58.972791+00:00
 ---
 
 # Custom dashboards · Cloudflare Analytics docs
@@ -17,7 +17,7 @@ fetched_at: 2026-11-04T08:48:17.786179+00:00
 
 # Custom dashboards
 
-Last updated Nov 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWhat you can doAvailabilityPermissionsGet started Start from a template Build from scratchCreate charts Natural language prompts Manual configuration Chart typesDashboard filtersWorkers Observability dataLog Explorer dataManage dashboardsFurther analysis
 
@@ -37,7 +37,7 @@ Investigate incidents so that when something goes wrong, you can create focused 
 
 ## Availability
 
-Custom Dashboards are available to all Cloudflare customers. Each account can have up to 100 dashboards.
+Custom Dashboards are available to all Cloudflare customers. Each account can have up to 100 dashboards, including dashboards saved from a Worker's [**Metrics** tab](https://developers.cloudflare.com/workers/observability/metrics-and-analytics/#customize-the-metrics-tab).
 
 ## Permissions
 

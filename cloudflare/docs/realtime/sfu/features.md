@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/sfu/features/
 title: Features \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:14:35.580554+00:00
+fetched_at: 2026-12-18T07:54:00.441378+00:00
 ---
 
 # Features · Cloudflare Realtime docs
@@ -18,13 +18,14 @@ fetched_at: 2026-10-08T07:14:35.580554+00:00
 
 # Features
 
-Last updated Sep 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/realtime/sfu/features/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-Use DataChannels for application messages, simulcast for multiple video qualities, and media adapters to connect external services.
+Use DataChannels for application messages, simulcast for multiple video qualities, and media adapters to connect external services. With [SIP dial-in](https://developers.cloudflare.com/realtime/sfu/features/sip/), you can receive phone calls and choose the audio each caller hears.
 
   * [DataChannels](https://developers.cloudflare.com/realtime/sfu/features/datachannels/)
   * [Simulcast](https://developers.cloudflare.com/realtime/sfu/features/simulcast/)
   * [Media transport adapters](https://developers.cloudflare.com/realtime/sfu/features/media-transport-adapters/)
+  * [SIP dial-in](https://developers.cloudflare.com/realtime/sfu/features/sip/)
 
 
 

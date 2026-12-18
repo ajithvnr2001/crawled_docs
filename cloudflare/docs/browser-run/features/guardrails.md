@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/browser-run/features/guardrails/
 title: Guardrails \u00b7 Cloudflare Browser Run docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-11T09:01:01.476669+00:00
+fetched_at: 2026-12-18T07:53:57.592084+00:00
 ---
 
 # Guardrails · Cloudflare Browser Run docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-11T09:01:01.476669+00:00
 
 # Guardrails
 
-Last updated Nov 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewSet up guardrails Check policy requirements Start a guarded session with Puppeteer REST APIAdd allowed hostnamesUse a domain set Allow common CDN hostnames Use a hosted hostname listBlock all web requestsVerify blocked requestsUse guardrails with Live View
 
@@ -110,7 +110,7 @@ src/index.tsts
 
 ### REST API
 
-Use the REST API to acquire a guarded session outside Workers. This request assumes `$ACCOUNT_ID` is set and `$CLOUDFLARE_API_TOKEN` has Browser Rendering Write permission.
+Use the REST API to acquire a guarded session outside Workers. This request assumes `$ACCOUNT_ID` is set and `$CLOUDFLARE_API_TOKEN` has the `Browser Run - Edit` permission.
     
     
     curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-run/devtools/browser" \

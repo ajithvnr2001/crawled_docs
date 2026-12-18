@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/cache/debugging/
 title: Debugging \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-21T09:24:31.308169+00:00
+fetched_at: 2026-12-18T07:53:59.069544+00:00
 ---
 
 # Debugging · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-11-21T09:24:31.308169+00:00
 
 # Debugging
 
-Last updated Nov 21, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewInspect Cf-Cache-StatusMy Worker runs on every requestMy Worker runs even after the first requestMy cache hit rate dropped after a deploymentMy cache still serves old content after a deploymentMy cache never updates after content changesTwo callers receive each other's cached responsesCf-Cache-Status: UPDATING appears constantlyCf-Cache-Status: UPDATING never appearsCf-Cache-Status: STALE appears unexpectedlyMy response is larger than the size limitI need more visibility
 
@@ -194,12 +194,12 @@ Beyond the `Cf-Cache-Status` response header and per-invocation cache-hit inform
 [ Go to **Workers & Pages** ↗ ](https://dash.cloudflare.com/?to=/:account/workers-and-pages)
   2. Select your Worker.
 
-  3. Go to **Metrics** and find the cache analytics.
+  3. Go to **Metrics** and find the **Cache** section.
 
 
 
 
-Cache analytics show how your Worker's cached traffic behaves over time, which helps you confirm whether caching is working across all requests rather than one request at a time. Refer to [Workers metrics](https://developers.cloudflare.com/workers/observability/metrics-and-analytics/#workers-metrics) for more on the **Metrics** page.
+Cache analytics show how your Worker's cached traffic behaves over time, which helps you confirm whether caching is working across all requests rather than one request at a time. For more information, refer to [Cache metrics](https://developers.cloudflare.com/workers/observability/metrics-and-analytics/#cache).
 
 [PreviousExamples](https://developers.cloudflare.com/workers/cache/examples/)[NextLimitations](https://developers.cloudflare.com/workers/cache/limitations/)
 

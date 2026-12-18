@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/artifacts/guides/fork-from-templates/
 title: Fork repositories from templates \u00b7 Cloudflare Artifacts docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T16:35:01.130776+00:00
+fetched_at: 2026-12-18T07:54:01.385217+00:00
 ---
 
 # Fork repositories from templates · Cloudflare Artifacts docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-10T16:35:01.130776+00:00
 
 # Fork repositories from templates
 
-Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you begin1\. Store your templates2\. Create an empty repo for the customer3\. Shallow fork the template4\. Give the customer accessHandle retries and errorsKeep several copies of popular templatesPlan for large templates
 
@@ -39,7 +39,7 @@ For templates, use shallow fork. The customer gets exactly the template version 
 ## Before you begin
 
   * Use a [Cloudflare API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) with **Artifacts** > **Edit**.
-  * Keep templates and customer repos in the same account and the same [jurisdiction](https://developers.cloudflare.com/artifacts/guides/data-localization/). They can be in different [namespaces](https://developers.cloudflare.com/artifacts/concepts/namespaces/).
+  * Keep templates and customer repos in the same account. They can be in different [namespaces](https://developers.cloudflare.com/artifacts/concepts/namespaces/) and [jurisdictions](https://developers.cloudflare.com/artifacts/guides/data-localization/).
 
 
     

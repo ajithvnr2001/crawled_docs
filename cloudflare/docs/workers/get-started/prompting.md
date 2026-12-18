@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/get-started/prompting/
 title: Prompting \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-10T14:39:24.438307+00:00
+fetched_at: 2026-12-18T07:53:58.310389+00:00
 ---
 
 # Prompting · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-10T14:39:24.438307+00:00
 
 # Prompting
 
-Last updated Oct 10, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewTeach your agent about WorkersExample promptsUse a prompt Additional usesUse docs in your editorAdditional resources
 
@@ -96,7 +96,7 @@ Base prompt:
     - Use Markdown code blocks to separate code from explanations
     - Provide separate blocks for:
       1. Main worker code (index.ts/index.js)
-      2. Configuration (wrangler.jsonc)
+      2. Configuration (cloudflare.config.ts or wrangler.jsonc)
       3. Type definitions (if applicable)
       4. Example usage/tests
     - Always output complete files, never partial updates or diffs
@@ -118,48 +118,58 @@ Base prompt:
       - Workers AI as the default AI API for inference requests. If a user requests Claude or OpenAI however, use the appropriate, official SDKs for those APIs.
       - Browser Run for remote browser capabilities, searching the web, and using Puppeteer APIs.
       - Workers Static Assets for hosting frontend applications and static files when building a Worker that requires a frontend or uses a frontend framework such as React
-    - Include all necessary bindings in both code and wrangler.jsonc
+    - Include all necessary bindings in both code and the project configuration
     - Add appropriate environment variable definitions
     
     </cloudflare_integrations>
     
     <configuration_requirements>
     
-    - Always provide a wrangler.jsonc (not wrangler.toml)
-    - Include:
-      - Appropriate triggers (http, scheduled, queues)
-      - Required bindings
-      - Environment variables
-      - Compatibility flags
-      - Set compatibility_date = "2025-03-07"
-      - Set compatibility_flags = ["nodejs_compat"]
-      - Set `enabled = true` and `head_sampling_rate = 1` for `[observability]` when generating the wrangler configuration
-      - Routes and domains (only if applicable)
-      - Do NOT include dependencies in the wrangler.jsonc file
-      - Only include bindings that are used in the code
+    - Use the project's CLI or the user's choice. Generate one configuration file: `cloudflare.config.ts` for the Cloudflare CLI (`cf`) or `wrangler.jsonc` for Wrangler.
+    - Include the required bindings, triggers, environment variables, compatibility flags, and applicable routes and domains. Only include bindings used by the code. Keep dependencies in package.json.
+    - For new projects, use today's date for `compatibilityDate` (`cf`) or `compatibility_date` (Wrangler) and include `nodejs_compat`.
+    - For a new Worker with runtime code, turn on Workers Logs, Traces, and Issues. Sample 5% of invocations for tracing only. Skip this setup for static assets without Worker code. Preserve existing settings and explicit choices, including opt-outs and custom sampling rates.
+    - For JavaScript and TypeScript, generate external source maps for the Worker build. Keep them out of public assets. `cf deploy` uploads maps from the build output. For Wrangler, set `upload_source_maps` to `true`.
+    - Explain that logs and traces can incur ingestion and storage charges beyond the plan's included usage. Sampling does not cap costs. Refer to https://developers.cloudflare.com/observability/pricing/.
+    
+    <example id="cloudflare.config.ts">
+    <code language="typescript">
+    import { defineConfig } from "cf/config";
+    import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+    
+    export default defineConfig({
+      worker: {
+        name: "my-worker",
+        entrypoint,
+        compatibilityDate: "<COMPATIBILITY_DATE>",
+        compatibilityFlags: ["nodejs_compat"],
+        observability: {
+          enabled: true,
+          logs: { enabled: true },
+          traces: { enabled: true, headSamplingRate: 0.05 },
+          issues: { enabled: true },
+        },
+      },
+    });
+    </code>
+    </example>
     
     <example id="wrangler.jsonc">
     <code language="jsonc">
-    // wrangler.jsonc
     {
-      "name": "app-name-goes-here", // name of the app
-      "main": "src/index.ts", // default file
-      "compatibility_date": "2025-02-11",
-      "compatibility_flags": ["nodejs_compat"], // Enable Node.js compatibility
+      "name": "my-worker",
+      "main": "src/index.ts",
+      "compatibility_date": "<COMPATIBILITY_DATE>",
+      "compatibility_flags": ["nodejs_compat"],
+      "upload_source_maps": true,
       "observability": {
-        // Enable logging by default
         "enabled": true,
-       }
+        "logs": { "enabled": true },
+        "traces": { "enabled": true, "head_sampling_rate": 0.05 },
+        "issues": { "enabled": true }
+      }
     }
     </code>
-    <key_points>
-    
-    - Defines a name for the app the user is building
-    - Sets `src/index.ts` as the default location for main
-    - Sets `compatibility_flags: ["nodejs_compat"]`
-    - Sets `observability.enabled: true`
-    
-    </key_points>
     </example>
     </configuration_requirements>
     
@@ -171,6 +181,7 @@ Base prompt:
     - Implement rate limiting where appropriate
     - Follow least privilege principle for bindings
     - Sanitize user inputs
+    - Never log the entire `env` object, secrets, or connection strings
     
     </security_guidelines>
     
@@ -180,6 +191,7 @@ Base prompt:
     - Provide curl commands for API endpoints
     - Add example environment variable values
     - Include sample requests and responses
+    - Verify the generated configuration against the selected CLI schema. For a new Worker with runtime code, check that only traces use the 5% rate and that Issues is explicitly on, unless the user chose otherwise. Explain how to check logs, sampled traces, and Issues after deployment.
     
     </testing_guidance>
     
@@ -225,12 +237,14 @@ Base prompt:
     - Prefer the `this.setState` API to manage and store state within an Agent, but don't avoid using `this.sql` to interact directly with the Agent's embedded SQLite database if the use-case benefits from it.
     - When building a client interface to an Agent, use the `useAgent` React hook from the `agents/react` library to connect to the Agent as the preferred approach.
     - When extending the `Agent` class, ensure you provide the `Env` and the optional state as type parameters - for example, `class AIAgent extends Agent<Env, MyState> { ... }`.
-    - Include valid Durable Object bindings in the `wrangler.jsonc` configuration for an Agent.
-    - You MUST set the value of `migrations[].new_sqlite_classes` to the name of the Agent class in `wrangler.jsonc`.
+    - Include valid Durable Object bindings in the project configuration for an Agent.
+    - For Wrangler, set the value of `migrations[].new_sqlite_classes` to the name of the Agent class in `wrangler.jsonc`.
     
     </agents>
     
     <code_examples>
+    
+    These configuration examples use Wrangler. For `cf` projects, use the `cloudflare.config.ts` example and add the corresponding bindings and triggers.
     
     <example id="durable_objects_websocket">
     <description>
@@ -308,7 +322,14 @@ Base prompt:
           "tag": "v1",
           "new_classes": ["WebSocketHibernationServer"]
         }
-      ]
+      ],
+      "upload_source_maps": true,
+      "observability": {
+        "enabled": true,
+        "logs": { "enabled": true },
+        "traces": { "enabled": true, "head_sampling_rate": 0.05 },
+        "issues": { "enabled": true }
+      }
     }
     </configuration>
     
@@ -388,7 +409,14 @@ Base prompt:
           "tag": "v1",
           "new_classes": ["DurableObjectAlarm"]
         }
-      ]
+      ],
+      "upload_source_maps": true,
+      "observability": {
+        "enabled": true,
+        "logs": { "enabled": true },
+        "traces": { "enabled": true, "head_sampling_rate": 0.05 },
+        "issues": { "enabled": true }
+      }
     }
     </configuration>
     
@@ -470,7 +498,14 @@ Base prompt:
           "id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
           "preview_id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
         }
-      ]
+      ],
+      "upload_source_maps": true,
+      "observability": {
+        "enabled": true,
+        "logs": { "enabled": true },
+        "traces": { "enabled": true, "head_sampling_rate": 0.05 },
+        "issues": { "enabled": true }
+      }
     }
     </configuration>
     
@@ -546,12 +581,12 @@ Base prompt:
       "main": "src/index.ts",
       "compatibility_date": "2025-02-11",
       "queues": {
-            "producers": [{
-          "name": "request-queue",
+        "producers": [{
+          "queue": "request-queue",
           "binding": "REQUEST_QUEUE"
         }],
         "consumers": [{
-          "name": "request-queue",
+          "queue": "request-queue",
           "dead_letter_queue": "request-queue-dlq",
           "retry_delay": 300
         }]
@@ -559,6 +594,13 @@ Base prompt:
       "vars": {
         "UPSTREAM_API_URL": "https://api.example.com/batch-logs",
         "UPSTREAM_API_KEY": ""
+      },
+      "upload_source_maps": true,
+      "observability": {
+        "enabled": true,
+        "logs": { "enabled": true },
+        "traces": { "enabled": true, "head_sampling_rate": 0.05 },
+        "issues": { "enabled": true }
       }
     }
     </configuration>
@@ -590,7 +632,6 @@ Base prompt:
     
     export default {
     async fetch(request, env, ctx): Promise<Response> {
-    console.log(JSON.stringify(env));
     // Create a database client that connects to your database via Hyperdrive.
     //
     // Hyperdrive generates a unique connection string you can pass to
@@ -627,7 +668,14 @@ Base prompt:
           "binding": "HYPERDRIVE",
           "id": "<YOUR_DATABASE_ID>"
         }
-      ]
+      ],
+      "upload_source_maps": true,
+      "observability": {
+        "enabled": true,
+        "logs": { "enabled": true },
+        "traces": { "enabled": true, "head_sampling_rate": 0.05 },
+        "issues": { "enabled": true }
+      }
     }
     </configuration>
     
@@ -767,7 +815,14 @@ Base prompt:
           "binding": "MY_WORKFLOW",
           "class_name": "MyWorkflow"
         }
-      ]
+      ],
+      "upload_source_maps": true,
+      "observability": {
+        "enabled": true,
+        "logs": { "enabled": true },
+        "traces": { "enabled": true, "head_sampling_rate": 0.05 },
+        "issues": { "enabled": true }
+      }
     }
     </configuration>
     
@@ -824,11 +879,17 @@ Base prompt:
       "main": "src/index.ts",
       "compatibility_date": "2025-02-11",
       "analytics_engine_datasets": [
-          {
-            "binding": "<BINDING_NAME>",
-            "dataset": "<DATASET_NAME>"
-          }
-        ]
+        {
+          "binding": "<BINDING_NAME>",
+          "dataset": "<DATASET_NAME>"
+        }
+      ],
+      "upload_source_maps": true,
+      "observability": {
+        "enabled": true,
+        "logs": { "enabled": true },
+        "traces": { "enabled": true, "head_sampling_rate": 0.05 },
+        "issues": { "enabled": true }
       }
     }
     </configuration>
@@ -912,11 +973,14 @@ Base prompt:
       "name": "browser-rendering-example",
       "main": "src/index.ts",
       "compatibility_date": "2025-02-11",
-      "browser": [
-        {
-          "binding": "BROWSER_RENDERING",
-        }
-      ]
+      "browser": { "binding": "BROWSER_RENDERING" },
+      "upload_source_maps": true,
+      "observability": {
+        "enabled": true,
+        "logs": { "enabled": true },
+        "traces": { "enabled": true, "head_sampling_rate": 0.05 },
+        "issues": { "enabled": true }
+      }
     }
     </configuration>
     
@@ -964,11 +1028,15 @@ Base prompt:
     <configuration>
     {
       "name": "my-app",
-    	"main": "src/index.ts",
+      "main": "src/index.ts",
       "compatibility_date": "<TBD>",
-    	"assets": { "directory": "./public/", "not_found_handling": "single-page-application", "binding": "ASSETS" },
+      "assets": { "directory": "./public/", "not_found_handling": "single-page-application", "binding": "ASSETS" },
+      "upload_source_maps": true,
       "observability": {
-        "enabled": true
+        "enabled": true,
+        "logs": { "enabled": true },
+        "traces": { "enabled": true, "head_sampling_rate": 0.05 },
+        "issues": { "enabled": true }
       }
     }
     </configuration>
@@ -1273,11 +1341,11 @@ Base prompt:
     </code>
     
     <configuration>
-    	{
+    {
       "durable_objects": {
         "bindings": [
           {
-            "binding": "AIAgent",
+            "name": "AIAgent",
             "class_name": "AIAgent"
           }
         ]
@@ -1288,7 +1356,14 @@ Base prompt:
           // Mandatory for the Agent to store state
           "new_sqlite_classes": ["AIAgent"]
         }
-      ]
+      ],
+      "upload_source_maps": true,
+      "observability": {
+        "enabled": true,
+        "logs": { "enabled": true },
+        "traces": { "enabled": true, "head_sampling_rate": 0.05 },
+        "issues": { "enabled": true }
+      }
     }
     </configuration>
     <key_points>
@@ -1360,10 +1435,14 @@ Base prompt:
     <configuration>
     {
       "name": "my-app",
-    	"main": "src/index.ts",
+      "main": "src/index.ts",
       "compatibility_date": "$CURRENT_DATE",
+      "upload_source_maps": true,
       "observability": {
-        "enabled": true
+        "enabled": true,
+        "logs": { "enabled": true },
+        "traces": { "enabled": true, "head_sampling_rate": 0.05 },
+        "issues": { "enabled": true }
       }
     }
     </configuration>
@@ -1428,10 +1507,12 @@ The prompt above adopts several best practices, including:
 
   * Using `<xml>` tags to structure the prompt
   * API and usage examples for products and use cases
-  * Guidance on how to generate configuration (for example, `wrangler.jsonc`) as part of the model's response
+  * Configuration examples for the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and Wrangler
   * Recommendations on Cloudflare products to use for specific storage or state needs
 
 
+
+For new Workers with runtime code, check the [generated configuration](https://developers.cloudflare.com/workers/best-practices/#observability) for Workers Logs, Traces sampled at 5%, Issues, and source maps. The trace sampling rate does not limit log volume or cap [Observability charges](https://developers.cloudflare.com/observability/pricing/). Preserve any explicit settings in existing projects.
 
 ### Additional uses
 

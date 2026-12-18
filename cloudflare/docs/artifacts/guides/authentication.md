@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/artifacts/guides/authentication/
 title: Authentication \u00b7 Cloudflare Artifacts docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:01.454645+00:00
+fetched_at: 2026-12-18T07:54:01.196216+00:00
 ---
 
 # Authentication · Cloudflare Artifacts docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-08T12:58:01.454645+00:00
 
 # Authentication
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewCompare auth methodsAuthenticate the Workers bindingAuthenticate the REST APIAuthenticate the Git protocol
 
@@ -35,9 +35,10 @@ Interface | Authenticate with | Permissions or scopes | Use for
 Workers binding | Configured `artifacts` binding | Local simulation needs no Cloudflare credentials. Remote development and deployment require Cloudflare CLI (`cf`) or Wrangler authentication. | Worker code that calls `env.ARTIFACTS`  
 CLI (`cf` or Wrangler) | `cf auth login`, `wrangler login`, or `CLOUDFLARE_API_TOKEN` | **Artifacts** > **Read** for read commands and **Artifacts** > **Edit** for write commands. | Control-plane CLI operations  
 REST API | Cloudflare API token in `Authorization: Bearer ...` | **Artifacts** > **Read** for read routes and **Artifacts** > **Edit** for write routes. | Control-plane HTTP requests  
+REST API (browser `/content` routes) | Repo-scoped Artifacts token in `Authorization: Bearer ...` | `read` or `write` (attenuated to read-only) | Browser and client-side read-only HTTP requests with CORS  
 Git protocol | Repo-scoped Artifacts token | `read` for clone, fetch, and pull. `write` for push. | Standard Git over HTTPS  
   
-Cloudflare API tokens authenticate control-plane access. Repo-scoped Artifacts tokens authenticate Git access.
+Cloudflare API tokens authenticate control-plane access. Repo-scoped Artifacts tokens authenticate Git and [browser `/content`](https://developers.cloudflare.com/artifacts/api/rest-api/#browser-and-cors-access) access.
 
 ## Authenticate the Workers binding
 
@@ -60,7 +61,7 @@ cloudflare.config.tsts
     	name: "artifacts-worker",
     	entrypoint,
     	// Set this to today's date
-    	compatibilityDate: "2026-12-08",
+    	compatibilityDate: "2026-12-18",
     	env: {
     		ARTIFACTS: bindings.artifacts({ namespace: "default" }),
     	},
@@ -76,7 +77,7 @@ Wrangler
       "main": "src/index.ts",
       "upload_source_maps": true,
       // Set this to today's date
-      "compatibility_date": "2026-12-08",
+      "compatibility_date": "2026-12-18",
       "artifacts": [
         {
           "binding": "ARTIFACTS",
@@ -90,7 +91,7 @@ Wrangler
     main = "src/index.ts"
     upload_source_maps = true
     # Set this to today's date
-    compatibility_date = "2026-12-08"
+    compatibility_date = "2026-12-18"
     
     [[artifacts]]
     binding = "ARTIFACTS"

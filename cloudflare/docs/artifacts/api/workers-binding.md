@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/artifacts/api/workers-binding/
 title: Workers binding \u00b7 Artifacts \u00b7 Cloudflare Artifacts docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:01.783146+00:00
+fetched_at: 2026-12-18T07:54:01.355591+00:00
 ---
 
 # Workers binding · Artifacts · Cloudflare Artifacts docs
@@ -18,9 +18,9 @@ fetched_at: 2026-12-08T12:58:01.783146+00:00
 
 # Workers binding
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewConfigure the bindingNamespace methods create(name, opts?) get(name) list(opts?) import(params) delete(name)Repository capability methods info() createToken(scope?, ttl?) listTokens() revokeToken(tokenOrId) fork(name, opts?) log(opts?) readCommit(hash) readTree(hash) readBlob(hash) readFile(args)Worker exampleGenerated typesNext steps
+OverviewConfigure the bindingNamespace methods create(name, opts?) get(name) list(opts?) import(params) delete(name)Repository capability methods info() createToken(scope?, ttl?) listTokens() revokeToken(tokenOrId) fork(name, opts?) log(opts?) listRefs(opts?) readCommit(hash) readTree(opts?) / readTree(hash) readBlob(hash) readFile(args)Worker exampleGenerated typesNext steps
 
 Use the Artifacts Workers binding to create, import, inspect, fork, and delete repos directly from your Worker. The Artifacts binding returns disposable repository capabilities that support metadata lookup, token management, Git object inspection, path-based file reads, commit history, and forking.
 
@@ -45,7 +45,7 @@ cloudflare.config.tsts
       	name: "artifacts-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-08",
+      	compatibilityDate: "2026-12-18",
       	env: {
       		ARTIFACTS: bindings.artifacts({
       			namespace: "default", // replace with your Artifacts namespace
@@ -451,6 +451,53 @@ Unlike `create()` and `import()`, `repo.createToken()` returns a structured resu
     	return history;
     }
 
+### `listRefs(opts?)`
+
+  * `opts.prefix` `string` optional — Filter refs by full ref prefix starting with `refs/` (for example, `refs/heads/` or `refs/tags/`), up to 256 UTF-8 bytes.
+  * `opts.limit` `number` optional (default: 100, maximum: 100)
+  * `opts.cursor` `Cursor` optional — Pagination cursor returned by a previous `listRefs()` call. Must be paired with the same `prefix`.
+  * Returns `Promise<ArtifactsListRefsResult>`
+
+
+
+`listRefs()` returns `head` (the symbolic `HEAD` target and its current SHA-1 hash, or `null` for an unborn repository) and `refs` in ascending UTF-8 order. Annotated tags that peel to a commit include `peeledHash`.
+    
+    
+    async function listBranches(artifacts) {
+    	using repo = await artifacts.get("starter-repo");
+    	const result = await repo.listRefs({
+    		prefix: "refs/heads/",
+    		limit: 50,
+    	});
+    
+    	return {
+    		head: result.head,
+    		branches: result.refs.map((ref) => ({
+    			name: ref.shortName,
+    			hash: ref.hash,
+    		})),
+    		nextCursor: result.cursor ?? null,
+    	};
+    }
+    
+    
+    async function listBranches(artifacts: Artifacts) {
+    	using repo = await artifacts.get("starter-repo");
+    	const result = await repo.listRefs({
+    		prefix: "refs/heads/",
+    		limit: 50,
+    	});
+    
+    	return {
+    		head: result.head,
+    		branches: result.refs.map((ref) => ({
+    			name: ref.shortName,
+    			hash: ref.hash,
+    		})),
+    		nextCursor: result.cursor ?? null,
+    	};
+    }
+
 ### `readCommit(hash)`
 
   * `hash` `string` required — Commit SHA-1 hash.
@@ -458,7 +505,7 @@ Unlike `create()` and `import()`, `repo.createToken()` returns a structured resu
 
 
 
-`readCommit()` returns `null` if the commit does not exist.
+`readCommit()` returns `null` if the object does not exist or is not a commit (for example, a tree, blob, or tag).
     
     
     async function readCommit(artifacts, hash) {
@@ -472,23 +519,78 @@ Unlike `create()` and `import()`, `repo.createToken()` returns a structured resu
     	return await repo.readCommit(hash);
     }
 
-### `readTree(hash)`
+### `readTree(opts?)` / `readTree(hash)`
 
-  * `hash` `string` required — Tree SHA-1 hash.
-  * Returns `Promise<ArtifactsTreeEntry[] | null>`
+`readTree()` has two overloads:
+
+  * **Path and ref lookup (`readTree(opts?)`)**: resolves a directory at a ref and optional path, with optional recursion, depth bounds, blob sizes, and cursor pagination. 
+    * `opts.ref` `string` optional (default: "HEAD") — Branch, tag, or commit SHA-1.
+    * `opts.path` `string` optional (default: "") — Repository-relative directory path.
+    * `opts.recursive` `boolean` optional (default: false) — Descend into subdirectories.
+    * `opts.limit` `number` optional (default: 1000, maximum: 1000)
+    * `opts.maxDepth` `number` optional (default: 64, maximum: 64) — Maximum directory depth when `recursive` is `true`.
+    * `opts.cursor` `Cursor` optional — Pagination cursor pinned to the resolved `treeHash` from the first page.
+    * Returns `Promise<ArtifactsTreeListing | null>` — Returns `null` if the ref or path does not exist, or if `path` points to a non-directory entry. File entries (`blob`, `exec`, `symlink`) include uncompressed byte `size` when available.
+  * **Direct object lookup (`readTree(hash)`)**: lists immediate entries of a Git tree or commit object. 
+    * `hash` `string` required — Lowercase, 40-character tree or commit SHA-1 hash. Commit hashes resolve to the commit's root tree.
+    * Returns `Promise<ArtifactsTreeEntry[] | null>` — Returns `null` if the object does not exist. Throws `INVALID_INPUT` if `hash` identifies a blob or tag.
 
 
-
-`readTree()` returns only the tree's immediate children. It returns `null` if the tree does not exist.
     
     
-    async function readTree(artifacts, hash) {
+    async function listDirectory(artifacts) {
+    	using repo = await artifacts.get("starter-repo");
+    
+    	// List files under src/ at main recursively
+    	const listing = await repo.readTree({
+    		ref: "main",
+    		path: "src",
+    		recursive: true,
+    		limit: 100,
+    	});
+    
+    	if (listing === null) {
+    		return null;
+    	}
+    
+    	return {
+    		treeHash: listing.treeHash,
+    		truncated: listing.truncated,
+    		entries: listing.entries,
+    		nextCursor: listing.cursor ?? null,
+    	};
+    }
+    
+    async function readTreeByHash(artifacts, hash) {
     	using repo = await artifacts.get("starter-repo");
     	return await repo.readTree(hash);
     }
     
     
-    async function readTree(artifacts: Artifacts, hash: string) {
+    async function listDirectory(artifacts: Artifacts) {
+    	using repo = await artifacts.get("starter-repo");
+    
+    	// List files under src/ at main recursively
+    	const listing = await repo.readTree({
+    		ref: "main",
+    		path: "src",
+    		recursive: true,
+    		limit: 100,
+    	});
+    
+    	if (listing === null) {
+    		return null;
+    	}
+    
+    	return {
+    		treeHash: listing.treeHash,
+    		truncated: listing.truncated,
+    		entries: listing.entries,
+    		nextCursor: listing.cursor ?? null,
+    	};
+    }
+    
+    async function readTreeByHash(artifacts: Artifacts, hash: string) {
     	using repo = await artifacts.get("starter-repo");
     	return await repo.readTree(hash);
     }

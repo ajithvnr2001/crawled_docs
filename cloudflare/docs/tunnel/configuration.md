@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/tunnel/configuration/
 title: Configuration \u00b7 Cloudflare Docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T02:58:51.826904+00:00
+fetched_at: 2026-12-18T07:53:58.922228+00:00
 ---
 
 # Configuration · Cloudflare Docs
@@ -17,9 +17,9 @@ fetched_at: 2026-12-04T02:58:51.826904+00:00
 
 # Configuration
 
-Last updated Dec 3, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewReplicas and high availability Deploy a replicaFirewall rules Required portsRun parametersOrigin parametersPermissions
+OverviewReplicas and high availability Deploy a replicaPost-quantum authentication (beta)Firewall rules Required portsRun parametersOrigin parametersPermissions
 
 This page covers the most common configuration options for `cloudflared` tunnels, including high availability, firewall rules, and runtime parameters.
 
@@ -95,6 +95,29 @@ Note
 
 For intelligent traffic steering, failover logic, or health alerts, use [Cloudflare Load Balancing](https://developers.cloudflare.com/tunnel/concepts/routing/#load-balancing) instead of replicas.
 
+## Post-quantum authentication (beta)
+
+All Cloudflare Tunnel connections use TLS 1.3 with [X25519MLKEM768 key agreement](https://developers.cloudflare.com/ssl/post-quantum-cryptography/#hybrid-key-agreement) by default. This hybrid key agreement protects tunnel traffic against [harvest-now, decrypt-later attacks ↗︎](https://en.wikipedia.org/wiki/Harvest_now,_decrypt_later). By default, `cloudflared` prefers X25519MLKEM768 and falls back to classical encryption if a connection issue occurs.
+
+Starting with [`cloudflared` version 2026.12.2 ↗︎](https://github.com/cloudflare/cloudflared/releases/tag/2026.12.2), you can also authenticate Cloudflare tunnel endpoints with [ML-DSA-44 certificates ↗︎](https://csrc.nist.gov/pubs/fips/204/final). To opt in to the beta:
+
+  1. [Update](https://developers.cloudflare.com/tunnel/guides/update-cloudflared/) every `cloudflared` replica to version 2026.12.2 or later.
+
+  2. Allow outbound HTTPS connections to `api.cftunnel.com` on port `443`, as described in Firewall rules.
+
+  3. Start each replica with the `--pq` flag:
+         
+         cloudflared tunnel run --pq --token <TUNNEL_TOKEN>
+
+
+
+
+[`--pq`](https://developers.cloudflare.com/tunnel/reference/run-parameters/#post-quantum) is an alias for [`--post-quantum`](https://developers.cloudflare.com/tunnel/reference/run-parameters/#post-quantum). You can also set `TUNNEL_POST_QUANTUM=true`. When this setting is active, `cloudflared` authenticates the Cloudflare tunnel endpoint using a certificate signed by Cloudflare's private [ML-DSA-44 ↗︎](https://csrc.nist.gov/pubs/fips/204/final) certificate authority. It also requires post-quantum key agreement and does not permit classical key-exchange fallback.
+
+WebPKI dependency
+
+Post-quantum authentication protects the tunnel connection after `cloudflared` establishes trust. Downloading `cloudflared` and retrieving the [ML-DSA ↗︎](https://csrc.nist.gov/pubs/fips/204/final) trust anchor at startup still use certificates from the [public WebPKI ↗︎](https://blog.cloudflare.com/pq-ca-with-mtcs/). These bootstrap steps are not yet post-quantum authenticated because browsers and operating systems do not yet trust [Merkle Tree Certificates ↗︎](https://datatracker.ietf.org/doc/draft-ietf-plants-merkle-tree-certs/).
+
 ## Firewall rules
 
 `cloudflared` connects outbound to Cloudflare on port `7844`. Your firewall must allow egress to the following destinations. Block all ingress traffic for a positive security model — only the services in your tunnel configuration will be exposed.
@@ -158,10 +181,11 @@ Hostname | Port | Protocols
   
 Optional port 443 destinations
 
-Opening port `443` enables optional features like software auto-updates and Access JWT validation. `cloudflared` runs correctly without these connections.
+Opening port `443` enables optional features like software auto-updates and Access JWT validation. `cloudflared` runs correctly without these connections, except `api.cftunnel.com`, which is required when `--pq` is active.
 
 Destination | Purpose  
 ---|---  
+`api.cftunnel.com` | Tunnel bootstrap and ML-DSA trust anchor retrieval  
 `api.cloudflare.com` | Software update checks  
 `update.argotunnel.com` | Software update checks  
 `github.com` | Download latest release  

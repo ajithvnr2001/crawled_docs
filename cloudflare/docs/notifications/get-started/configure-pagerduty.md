@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/notifications/get-started/configure-pagerduty/
 title: Configure PagerDuty \u00b7 Cloudflare Notifications docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-14T17:01:18.564148+00:00
+fetched_at: 2026-12-18T07:54:00.879568+00:00
 ---
 
 # Configure PagerDuty · Cloudflare Notifications docs
@@ -18,9 +18,9 @@ fetched_at: 2026-12-14T17:01:18.564148+00:00
 
 # Configure PagerDuty
 
-Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewIntegration benefitsHow it worksRequirementsSupportConnect PagerDuty Attach PagerDuty to an alert Add services or upgrade a legacy connectionDisconnect PagerDuty Remove the integration in PagerDuty
+OverviewIntegration benefitsHow it worksRequirementsSupportConnect PagerDuty Troubleshoot the connection Attach PagerDuty to an alert Add services or upgrade a legacy connectionDisconnect PagerDuty Remove the integration in PagerDuty
 
 Note
 
@@ -50,7 +50,8 @@ Before you connect PagerDuty, confirm you have the following:
 
   * **Cloudflare plan** : At least one zone on a Business or Enterprise plan.
   * **Cloudflare permissions** : A Cloudflare user with permission to view and edit notifications, such as the **Super Administrator** or **Administrator** role.
-  * **PagerDuty account** : A [PagerDuty account ↗︎](https://www.pagerduty.com/sign-up/) with permission to authorize the Cloudflare app and add integrations to the target services. If the Cloudflare app is not installed on your PagerDuty account, a PagerDuty Admin or Account Owner must install or approve it first.
+  * **PagerDuty account** : A [PagerDuty account ↗︎](https://www.pagerduty.com/sign-up/) with permission to authorize the Cloudflare app and add integrations to the target services.
+  * **Cloudflare app installed in PagerDuty** : A PagerDuty Admin or Account Owner must [install the Cloudflare app ↗︎](https://app.pagerduty.com/oauth-apps/PLKKNCR) on your PagerDuty account once. After that, any user on the account can connect. Refer to [PagerDuty scoped OAuth apps ↗︎](https://docs.pagerduty.com/integrations/apps/scoped-oauth-apps) for details.
 
 
 
@@ -62,25 +63,31 @@ If you need help configuring or troubleshooting this integration, contact Cloudf
 
 You have 15 minutes to authorize Cloudflare in PagerDuty, and another 15 minutes after you return to the dashboard to connect your services.
 
-  1. In the Cloudflare dashboard, go to **Alerts** > **Destinations**.
+  1. [Install the Cloudflare app ↗︎](https://app.pagerduty.com/oauth-apps/PLKKNCR) on your PagerDuty account. You only need to do this once per PagerDuty account. If you are not a PagerDuty Admin or Account Owner, open the link, select **Copy install link** , and send it to an admin. If the app is already installed, skip this step.
+
+  2. In the Cloudflare dashboard, go to **Alerts** > **Destinations**.
 
 [ Go to **Alerts** ↗ ](https://dash.cloudflare.com/?to=/:account/notifications)
-  2. Select **Create destination**.
+  3. Select **Create destination**.
 
-  3. Select **Incident Management** , then select **PagerDuty**.
+  4. Select **Incident Management** , then select **PagerDuty**.
 
-  4. Select **Connect**. Your browser redirects to PagerDuty.
+  5. Select **Connect**. Your browser redirects to PagerDuty.
 
-  5. Log in to your PagerDuty account and approve access for Cloudflare. PagerDuty redirects you back to the **Choose PagerDuty services** page in the Cloudflare dashboard.
+  6. Log in to your PagerDuty account and approve access for Cloudflare. PagerDuty redirects you back to the **Choose PagerDuty services** page in the Cloudflare dashboard.
 
-  6. Select the PagerDuty services that should receive Cloudflare alerts. Use **Search services** to filter by name. You can select up to 50 services at a time, and services already linked to your account show **Connected**.
+  7. Select the PagerDuty services that should receive Cloudflare alerts. Use **Search services** to filter by name. You can select up to 50 services at a time, and services already linked to your account show **Connected**.
 
-  7. Select **Connect**.
+  8. Select **Connect**.
 
 
 
 
 Your browser returns to the **Destinations** page, where your connected PagerDuty services appear. In PagerDuty, Cloudflare adds a **Cloudflare Notifications** integration to each selected service.
+
+### Troubleshoot the connection
+
+If the dashboard shows **PagerDuty app not installed** , or **PagerDuty connection cancelled** with "Access to PagerDuty was not approved, so nothing was connected.", the Cloudflare app is probably not installed on your PagerDuty account yet, or the PagerDuty user denied access. [Install the Cloudflare app ↗︎](https://app.pagerduty.com/oauth-apps/PLKKNCR), or ask a PagerDuty Admin or Account Owner to install it, then connect again.
 
 ### Attach PagerDuty to an alert
 

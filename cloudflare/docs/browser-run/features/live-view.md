@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/browser-run/features/live-view/
 title: Live View \u00b7 Cloudflare Browser Run docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T21:23:49.550476+00:00
+fetched_at: 2026-12-18T07:53:57.635861+00:00
 ---
 
 # Live View · Cloudflare Browser Run docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-15T21:23:49.550476+00:00
 
 # Live View
 
-Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAccess Live View Cloudflare dashboard Generated URL (any browser) Native Chrome DevTools (Chrome only)View a new sessionView an existing sessionGenerate a Live View URL Set parameters REST API CDP
 
@@ -67,7 +67,7 @@ URL validity
 
 The `devtoolsFrontendUrl` is valid for five minutes by default. This is the deadline for starting a connection, not the duration of an established connection or browser session. Set `expiresInMs` when generating a custom URL to change the deadline, up to one hour. If the URL expires before you connect, generate a new one. An established connection remains active while the browser session is alive.
 
-The API examples in the following sections assume `$ACCOUNT_ID` is set and `$CLOUDFLARE_API_TOKEN` has Browser Rendering Write permission.
+The API examples in the following sections assume `$ACCOUNT_ID` is set and `$CLOUDFLARE_API_TOKEN` has the `Browser Run - Edit` permission.
 
 ## View a new session
 

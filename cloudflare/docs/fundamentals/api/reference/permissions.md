@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/fundamentals/api/reference/permissions/
 title: API token permissions \u00b7 Cloudflare Fundamentals docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-27T10:39:59.539609+00:00
+fetched_at: 2026-12-18T07:53:57.900610+00:00
 ---
 
 # API token permissions · Cloudflare Fundamentals docs
@@ -22,7 +22,7 @@ Cloudflare's API
 
 # API token permissions
 
-Last updated Nov 26, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewUser permissionsAccount permissionsZone permissions
 
@@ -191,6 +191,8 @@ DNS Firewall Read | Grants read access to [DNS Firewall](https://developers.clou
 DNS Firewall Edit | Grants write access to [DNS Firewall](https://developers.cloudflare.com/dns/dns-firewall/).  
 Email Routing Addresses Read | Grants read access to [Email Routing Addresses](https://developers.cloudflare.com/email-service/configuration/email-routing-addresses/).  
 Email Routing Addresses Edit | Grants write access to [Email Routing Addresses](https://developers.cloudflare.com/email-service/configuration/email-routing-addresses/).  
+Email Sending Read | Grants read access to [Email Sending](https://developers.cloudflare.com/email-service/).  
+Email Sending Edit | Grants write access to [Email Sending](https://developers.cloudflare.com/email-service/).  
 Hyperdrive Read | Grants read access to [Hyperdrive](https://developers.cloudflare.com/hyperdrive/).  
 Hyperdrive Edit | Grants write access to [Hyperdrive](https://developers.cloudflare.com/hyperdrive/).  
 Intel Read | Grants read access to [Intel](https://developers.cloudflare.com/security-center/intel-apis/).  
@@ -367,6 +369,8 @@ DNS Firewall Read | Grants read access to [DNS Firewall](https://developers.clou
 DNS Firewall Write | Grants write access to [DNS Firewall](https://developers.cloudflare.com/dns/dns-firewall/).  
 Email Routing Addresses Read | Grants read access to [Email Routing Addresses](https://developers.cloudflare.com/email-service/configuration/email-routing-addresses/).  
 Email Routing Addresses Write | Grants write access to [Email Routing Addresses](https://developers.cloudflare.com/email-service/configuration/email-routing-addresses/).  
+Email Sending Read | Grants read access to [Email Sending](https://developers.cloudflare.com/email-service/).  
+Email Sending Write | Grants write access to [Email Sending](https://developers.cloudflare.com/email-service/).  
 Hyperdrive Read | Grants read access to [Hyperdrive](https://developers.cloudflare.com/hyperdrive/).  
 Hyperdrive Write | Grants write access to [Hyperdrive](https://developers.cloudflare.com/hyperdrive/).  
 Intel Read | Grants read access to [Intel](https://developers.cloudflare.com/security-center/intel-apis/).  

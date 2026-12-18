@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/sfu/platform/limits/
 title: Limits, timeouts, and quotas \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T16:34:57.567211+00:00
+fetched_at: 2026-12-18T07:53:59.603246+00:00
 ---
 
 # Limits, timeouts, and quotas · Cloudflare Realtime docs
@@ -22,9 +22,9 @@ fetched_at: 2026-12-10T16:34:57.567211+00:00
 
 # Limits, timeouts, and quotas
 
-Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewAPI and resource limitsInactivity timeoutPeerConnection requirementsAdapter recoverySupported codecsUsage allowance
+OverviewAPI and resource limitsInactivity timeoutPeerConnection requirementsAdapter recoverySupported codecsSIP dial-inUsage allowance
 
 These limits apply to Realtime SFU resources. Application limits such as room admission or a device's viewer cap are separate policies.
 
@@ -77,6 +77,25 @@ Video | H.264, H.265, VP8, VP9, AV1
 Audio | Opus, G.711 A-law, G.711 µ-law  
   
 Endpoint support varies by WebRTC implementation. WebSocket adapters have their own [format and direction constraints](https://developers.cloudflare.com/realtime/sfu/features/media-transport-adapters/websocket-adapter/#supported-media-and-directions), including PCM audio and JPEG video output.
+
+## SIP dial-in
+
+These limits apply to [incoming SIP calls](https://developers.cloudflare.com/realtime/sfu/features/sip/). For RealtimeKit meeting policies, refer to [RealtimeKit dial-in limits](https://developers.cloudflare.com/realtime/realtimekit/platform/limits/#sip-dial-in).
+
+Resource or condition | Limit  
+---|---  
+Dial-in addresses per SFU app | 10 by default. Check `maxConfigsPerApp` when you [list configurations](https://developers.cloudflare.com/realtime/sfu/features/sip/api/#list-configurations).  
+Caller audio mix | Up to 32 distinct audio tracks from the same app, excluding the caller's own track  
+Time to accept or reject | 30 seconds by default, unless the caller hangs up sooner  
+Time for the provider to acknowledge an answer | 32 seconds  
+Previous SIP password after rotation | Up to seven days. The default is immediate expiry.  
+[Webhook delivery](https://developers.cloudflare.com/realtime/sfu/features/sip/webhooks/#delivery-retries) | Up to three attempts in 20 seconds, with a five-second timeout per attempt  
+  
+The SIP connection requires TLS signaling and unencrypted G.711 audio over RTP. Refer to [provider requirements](https://developers.cloudflare.com/realtime/sfu/features/sip/providers/) for codecs, ports, and network routing.
+
+The SFU does not place outbound calls, register phones, or expose keypad events to your backend. SIP `INFO` requests for dual-tone multi-frequency (DTMF) digits and `REFER` requests for call transfers return `405 Method Not Allowed`.
+
+During the beta, an SFU upgrade can interrupt an active SIP call. The caller must dial again.
 
 ## Usage allowance
 

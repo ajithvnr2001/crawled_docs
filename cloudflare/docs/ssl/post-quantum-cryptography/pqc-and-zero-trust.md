@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-and-zero-trust/
 title: Post-quantum cryptography in Cloudflare One \u00b7 Cloudflare SSL/TLS docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-13T08:48:10.313829+00:00
+fetched_at: 2026-12-18T07:53:59.271918+00:00
 ---
 
 # Post-quantum cryptography in Cloudflare One · Cloudflare SSL/TLS docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-13T08:48:10.313829+00:00
 
 # Post-quantum cryptography in Cloudflare One
 
-Last updated Oct 12, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBrowser to self-hosted applicationCloudflare One ClientCloudflare IPsecCloudflare IPsec with third-party devicesSecure Web Gateway
 
@@ -69,7 +69,7 @@ If the user and origin server are geographically distant, then the user's traffi
 
 **3\. Cloudflare Tunnel**
 
-Customers establish a [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/) from their data center or public cloud — where their corporate web application is hosted — to Cloudflare's network. This tunnel is secured using TLS 1.3 with post-quantum key agreement.
+Customers establish a [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/) from their data center or public cloud — where their corporate web application is hosted — to Cloudflare's network. All tunnel connections use TLS 1.3 with post-quantum key agreement by default, and [ML-DSA-44 certificate authentication](https://developers.cloudflare.com/tunnel/configuration/#post-quantum-authentication-beta) is available in beta.
 
 This configuration provides end-to-end post-quantum protection for browser access to corporate HTTPS applications without requiring customers to upgrade the security of the applications themselves.
 
@@ -91,7 +91,7 @@ The traffic then travels across Cloudflare's global network over TLS 1.3 with hy
 
 **3\. Cloudflare Tunnel**
 
-[Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/) supports post-quantum key agreement.
+All [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/) connections use post-quantum key agreement by default, with [ML-DSA-44 certificate authentication](https://developers.cloudflare.com/tunnel/configuration/#post-quantum-authentication-beta) available in beta.
 
 With this network configuration, traffic is encapsulated in tunnels protected with post-quantum encryption without requiring individual upgrades of networks or applications. This provides comprehensive protection for any protocol that can be sent through these tunnels, not just for HTTPS.
 

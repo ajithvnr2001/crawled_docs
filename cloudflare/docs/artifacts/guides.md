@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/artifacts/guides/
 title: Guides \u00b7 Cloudflare Artifacts docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-17T10:23:33.881041+00:00
+fetched_at: 2026-12-18T07:54:01.403877+00:00
 ---
 
 # Guides · Cloudflare Artifacts docs
@@ -18,14 +18,16 @@ fetched_at: 2026-11-17T10:23:33.881041+00:00
 
 # Guides
 
-Last updated Nov 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-Guides for local development and deployed Artifacts, including authentication, imports, and mounting large repos within sandboxes.
+Guides for local development and deployed Artifacts, including building repository UIs with the Artifacts SDK, authentication, imports, and mounting large repos within sandboxes.
 
   * [Authentication](https://developers.cloudflare.com/artifacts/guides/authentication/)
   * [Local development](https://developers.cloudflare.com/artifacts/guides/local-development/)
+  * [Artifacts SDK](https://developers.cloudflare.com/artifacts/guides/artifacts-sdk/)
   * [Import repositories](https://developers.cloudflare.com/artifacts/guides/import-repositories/)
   * [ArtifactFS](https://developers.cloudflare.com/artifacts/guides/artifact-fs/)
+  * [Fork repositories from templates](https://developers.cloudflare.com/artifacts/guides/fork-from-templates/)
   * [Event subscriptions](https://developers.cloudflare.com/artifacts/guides/event-subscriptions/)
   * [Build and deploy Artifacts repos](https://developers.cloudflare.com/artifacts/guides/build-and-deploy-on-push/)
   * [Data localization](https://developers.cloudflare.com/artifacts/guides/data-localization/)

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/ssl/post-quantum-cryptography/
 title: Post-quantum cryptography (PQC) \u00b7 Cloudflare SSL/TLS docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-08T12:58:26.549483+00:00
+fetched_at: 2026-12-18T07:53:59.475103+00:00
 ---
 
 # Post-quantum cryptography (PQC) · Cloudflare SSL/TLS docs
@@ -17,7 +17,7 @@ fetched_at: 2026-12-08T12:58:26.549483+00:00
 
 # Post-quantum cryptography (PQC)
 
-Last updated Dec 7, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewThree building blocks of TLS Hybrid key agreement Post-quantum signaturesThree connections in the life of a request 1\. Visitor to Cloudflare 2\. Internal connections 3\. Cloudflare to your originProtect corporate network traffic
 
@@ -66,7 +66,7 @@ A hybrid key agreement lays the groundwork as more and more clients adopt post-q
 
 Recent advances in quantum hardware and algorithms have accelerated the timeline on which a cryptographically relevant quantum computer might exist, which in turn elevates the priority of migrating authentication (signatures) to post-quantum algorithms. Refer to [Cloudflare will be fully post-quantum in 2027 ↗︎](https://blog.cloudflare.com/project-quantum-leap/) for context.
 
-Cloudflare has deployed support for [ML-DSA ↗︎](https://csrc.nist.gov/pubs/fips/204/final), the post-quantum digital signature algorithm selected by NIST (FIPS 204). Today this support covers authentication on the connection between Cloudflare and your origin server (see [PQC to your origin](https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-to-origin/#post-quantum-signatures)). Post-quantum authentication on the connection from the visitor to Cloudflare's edge and for internal Cloudflare connections is still under development. Refer to [PQC in Cloudflare products](https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/) for the products that support ML-DSA today.
+Cloudflare is adopting [ML-DSA ↗︎](https://csrc.nist.gov/pubs/fips/204/final), the post-quantum digital signature algorithm selected by NIST in [FIPS 204 ↗︎](https://csrc.nist.gov/pubs/fips/204/final), for authentication, certificates, and signatures. Today this support covers authentication on the connection between Cloudflare and your origin server (refer to [PQC to your origin](https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-to-origin/#post-quantum-signatures)). [ML-DSA-44 certificate authentication](https://developers.cloudflare.com/tunnel/configuration/#post-quantum-authentication-beta) is also available in beta for [Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/) connections from [`cloudflared` 2026.12.2 ↗︎](https://github.com/cloudflare/cloudflared/releases/tag/2026.12.2) or later. Post-quantum authentication on the connection from the visitor to Cloudflare's edge and for internal Cloudflare connections is still under development. Refer to [PQC in Cloudflare products](https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-cloudflare-products/) for the products that support ML-DSA today.
 
 For background on the post-quantum signature landscape, refer to [A look at the latest post-quantum signature standardization candidates ↗︎](https://blog.cloudflare.com/another-look-at-pq-signatures/).
 
@@ -100,7 +100,7 @@ As announced in [September 2023 ↗︎](https://blog.cloudflare.com/post-quantum
 
 ### 3\. Cloudflare to your origin
 
-Finally, Cloudflare also supports hybrid key agreements when connecting to origins. In this case, post-quantum secured connections will depend on the origin servers also supporting PQC. Customers can also configure connections to origin servers via [PQ Cloudflare Tunnel](https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-and-zero-trust/).
+Finally, Cloudflare also supports hybrid key agreements when connecting to origins. In this case, post-quantum secured connections will depend on the origin servers also supporting PQC. Customers can also connect to origin servers using [Cloudflare Tunnel](https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-and-zero-trust/), which uses post-quantum key agreement by default and supports [ML-DSA-44 certificate authentication](https://developers.cloudflare.com/tunnel/configuration/#post-quantum-authentication-beta) in beta with the [`--pq`](https://developers.cloudflare.com/tunnel/reference/run-parameters/#post-quantum) (or `--post-quantum`) flag.
 
 Refer to [Post-quantum cryptography between Cloudflare and origin servers](https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-to-origin/) for details.
 

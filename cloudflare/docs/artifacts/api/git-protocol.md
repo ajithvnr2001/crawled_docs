@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/artifacts/api/git-protocol/
 title: Git protocol \u00b7 Cloudflare Artifacts docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:36.629086+00:00
+fetched_at: 2026-12-18T07:54:01.158367+00:00
 ---
 
 # Git protocol · Cloudflare Artifacts docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-09T14:29:36.629086+00:00
 
 # Git protocol
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAuthentication Token format Git extraHeader parameter HTTPS remote with Basic authProtocol supportToken scopes
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/sfu/examples/
 title: Examples \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:14:34.894585+00:00
+fetched_at: 2026-12-18T07:54:00.190844+00:00
 ---
 
 # Examples · Cloudflare Realtime docs
@@ -18,7 +18,7 @@ fetched_at: 2026-10-08T07:14:34.894585+00:00
 
 # Examples
 
-Last updated Sep 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/realtime/sfu/examples/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBuild an applicationLearn a specific featureSource and status
 
@@ -42,6 +42,10 @@ Connect speech-to-text and text-to-speech services through WebSocket adapters.
 
 Start with two browser participants, then inspect presence, discovery, and media lifecycle.
 
+### [Phone dial-in](https://developers.cloudflare.com/realtime/sfu/examples/phone-dial-in/)
+
+Join a shared line in your browser, answer an incoming phone call, and test audio in both directions.
+
 The [video-room quickstart](https://developers.cloudflare.com/realtime/sfu/get-started/) is the default introduction to publishing and receiving media. The application examples are experimental; their guides identify integration work and known limitations.
 
 ## Learn a specific feature
@@ -58,7 +62,7 @@ The DataChannel example is intended for localhost. The JPEG example requires app
 
 Browse the [Realtime examples repository ↗︎](https://github.com/cloudflare/realtime-examples) for complete source, component guides, and declared checks. The catalog distinguishes maintained, experimental, and legacy examples. Legacy entries are historical or educational references with documented limitations.
 
-[PreviousWebSocket](https://developers.cloudflare.com/realtime/sfu/features/media-transport-adapters/websocket-adapter/)[NextEmbedded devices](https://developers.cloudflare.com/realtime/sfu/examples/embedded-devices/)
+[PreviousSIP API](https://developers.cloudflare.com/realtime/sfu/features/sip/api/)[NextEmbedded devices](https://developers.cloudflare.com/realtime/sfu/examples/embedded-devices/)
 
 Was this helpful?
 

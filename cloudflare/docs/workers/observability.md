@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/observability/
 title: Observability \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T21:23:52.973371+00:00
+fetched_at: 2026-12-18T07:53:59.121137+00:00
 ---
 
 # Observability · Cloudflare Workers docs
@@ -17,7 +17,7 @@ fetched_at: 2026-12-15T21:23:52.973371+00:00
 
 # Observability
 
-Last updated Dec 14, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewLogsTracesIssuesMetrics and analyticsQuery BuilderExporting dataDebuggingAdditional resources
 
@@ -53,7 +53,7 @@ Send Workers Trace Event Logs to supported destinations like a lakehouse on R2 v
 
 ## Metrics and analytics
 
-[Metrics and analytics](https://developers.cloudflare.com/workers/observability/metrics-and-analytics/) let you monitor your Worker's health with built-in metrics including request counts, error rates, CPU time, wall time, and execution duration. View metrics per Worker or aggregated across all Workers on a zone.
+[Metrics and analytics](https://developers.cloudflare.com/workers/observability/metrics-and-analytics/) let you monitor your Worker's health with built-in metrics including invocations, error rates, CPU time, wall time, startup time, and garbage collection. View metrics per Worker or aggregated across all Workers on a zone.
 
 ## Query Builder
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/
 title: SQLite-backed Durable Object Storage \u00b7 Cloudflare Durable Objects docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:21.430618+00:00
+fetched_at: 2026-12-18T07:53:58.090716+00:00
 ---
 
 # SQLite-backed Durable Object Storage · Cloudflare Durable Objects docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-09T14:29:21.430618+00:00
 
 # SQLite-backed Durable Object Storage
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewAccess storageSQL API exec databaseSizePITR (Point In Time Recovery) API getCurrentBookmark getBookmarkForTime onNextSessionRestoreBookmarkExport a SQLite databaseSynchronous KV API get put delete listAsynchronous KV API get put delete listAlarms getAlarm setAlarm deleteAlarmOther deleteAll transactionSync transaction syncStorage properties sqlRelated resources
 
@@ -434,6 +434,8 @@ This method returns a special bookmark representing the point in time immediatel
     ctx.storage.onNextSessionRestoreBookmark(bookmark)
 
 ## Export a SQLite database
+
+You need at least [`Editor` access](https://developers.cloudflare.com/workers/authorization/durable-objects/) to the Worker that implements the Durable Object.
 
 Use the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/) to download a SQLite-backed Durable Object's database as a single `.sqlite` file without waking the object:
     

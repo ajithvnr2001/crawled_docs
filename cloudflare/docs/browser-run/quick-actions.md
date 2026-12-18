@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/browser-run/quick-actions/
 title: Quick Actions \u00b7 Cloudflare Browser Run docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-09T14:29:45.413020+00:00
+fetched_at: 2026-12-18T07:53:57.183769+00:00
 ---
 
 # Quick Actions · Cloudflare Browser Run docs
@@ -17,7 +17,7 @@ fetched_at: 2026-12-09T14:29:45.413020+00:00
 
 # Quick Actions
 
-Last updated Dec 8, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewBefore you begin REST API Workers binding Test Quick Actions locally
 
@@ -41,7 +41,7 @@ The following are the available options:
   * [/json - Capture structured data using AI](https://developers.cloudflare.com/browser-run/quick-actions/json-endpoint/)
   * [/links - Retrieve links from a webpage](https://developers.cloudflare.com/browser-run/quick-actions/links-endpoint/)
   * [/crawl - Crawl web content](https://developers.cloudflare.com/browser-run/quick-actions/crawl-endpoint/)
-  * [Reference](https://developers.cloudflare.com/api/resources/browser_rendering/)
+  * [Reference](https://developers.cloudflare.com/api/browser-run/)
 
 
 
@@ -56,6 +56,15 @@ Use Quick Actions when you need a fast, simple way to perform common browser tas
 To use Quick Actions via the REST API, [create a custom API Token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) with the following permissions:
 
   * `Browser Run - Edit`
+
+
+
+Browser Rendering names and paths
+
+Browser Run was previously called Browser Rendering. The rename did not change permissions or endpoints:
+
+  * `Browser Run - Edit` is the same permission as `Browser Rendering - Edit`. The [API reference](https://developers.cloudflare.com/api/resources/browser_rendering/) lists it as `Browser Rendering Write`. Existing tokens with the old name keep working.
+  * Both `/accounts/{account_id}/browser-run/` and `/accounts/{account_id}/browser-rendering/` accept requests. Use `/browser-run/` for new code. The API reference still shows `/browser-rendering/`.
 
 
 
@@ -78,7 +87,7 @@ cloudflare.config.tsts
       	name: "my-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-09",
+      	compatibilityDate: "2026-12-18",
       	env: {
       		BROWSER: bindings.browser(),
       	},
@@ -92,7 +101,7 @@ Wrangler
     	"name": "my-worker",
     	"main": "src/index.ts",
     	// Set this to today's date
-    	"compatibility_date": "2026-12-09",
+    	"compatibility_date": "2026-12-18",
     	"browser": {
     		"binding": "BROWSER"
     	}
@@ -102,7 +111,7 @@ Wrangler
     name = "my-worker"
     main = "src/index.ts"
     # Set this to today's date
-    compatibility_date = "2026-12-09"
+    compatibility_date = "2026-12-18"
     
     [browser]
     binding = "BROWSER"
@@ -137,7 +146,7 @@ cloudflare.config.tsts
       	name: "my-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-09",
+      	compatibilityDate: "2026-12-18",
       	env: {
       		BROWSER: bindings.browser({ dev: { remote: true } }),
       	},
@@ -151,7 +160,7 @@ Wrangler
     	"name": "my-worker",
     	"main": "src/index.ts",
     	// Set this to today's date
-    	"compatibility_date": "2026-12-09",
+    	"compatibility_date": "2026-12-18",
     	"browser": {
     		"binding": "BROWSER",
     		"remote": true
@@ -162,7 +171,7 @@ Wrangler
     name = "my-worker"
     main = "src/index.ts"
     # Set this to today's date
-    compatibility_date = "2026-12-09"
+    compatibility_date = "2026-12-18"
     
     [browser]
     binding = "BROWSER"

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/realtimekit/platform/limits/
 title: Limits \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-20T06:57:43.443838+00:00
+fetched_at: 2026-12-18T07:54:00.845156+00:00
 ---
 
 # Limits · Cloudflare Realtime docs
@@ -22,11 +22,11 @@ fetched_at: 2026-10-20T06:57:43.443838+00:00
 
 # Limits
 
-Last updated Oct 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewAPI rate limitsSDK rate limitsData retention
+OverviewAPI rate limitsSDK rate limitsSIP dial-inData retention
 
-RealtimeKit applies limits to API requests and SDK operations. Use these values when designing your application.
+RealtimeKit applies limits to API requests, SDK operations, and SIP dial-in. Use these values when designing your application.
 
 ## API rate limits
 
@@ -53,6 +53,17 @@ Fetch connected meetings (`getConnectedMeetings()`) | 60 invocations per minute
 Fetch meeting participants (`getAllJoinedPeers()`) | 10 invocations per minute  
 Update participant permissions (`updatePermissions()`) | 1,000 invocations per minute  
   
+## SIP dial-in
+
+These limits apply to [phone callers in a RealtimeKit meeting](https://developers.cloudflare.com/realtime/realtimekit/sip-dial-in/):
+
+Condition | Limit  
+---|---  
+Audio mix for each phone caller | Up to 32 tracks. RealtimeKit gives unmuted tracks priority.  
+Time without another participant in the meeting | RealtimeKit disconnects the caller after 60 seconds. Other phone callers, recorders, livestreamers, and people in the waiting room do not count.  
+  
+For shared protocol, codec, and deployment limits, refer to [SIP dial-in limits](https://developers.cloudflare.com/realtime/sfu/platform/limits/#sip-dial-in).
+
 ## Data retention
 
 For the retention periods for recordings, chat, transcripts, analytics, and webhook logs, refer to [Data retention](https://developers.cloudflare.com/realtime/realtimekit/platform/data-retention/).

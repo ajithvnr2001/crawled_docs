@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/artifacts/api/rest-api/
 title: REST API \u00b7 Artifacts \u00b7 Cloudflare Artifacts docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-10T16:35:01.330013+00:00
+fetched_at: 2026-12-18T07:54:01.073674+00:00
 ---
 
 # REST API · Artifacts · Cloudflare Artifacts docs
@@ -18,9 +18,9 @@ fetched_at: 2026-12-10T16:35:01.330013+00:00
 
 # REST API
 
-Last updated Dec 9, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewBase URL and authenticationShared typesNamespaces Create a namespace List namespaces Get a namespace Delete a namespaceRepos Create a repo List repos Get a repo Delete a repo Fork a repo Shallow fork a repo Import a public HTTPS remoteRepo content Read commit history Read a commit Read a tree Read a blob Read a file Read a raw fileTokens List tokens for a repo Create a token Revoke a tokenErrorsNext steps
+OverviewBase URL and authenticationShared typesNamespaces Create a namespace List namespaces Get a namespace Delete a namespaceRepos Create a repo List repos Get a repo Delete a repo Fork a repo Shallow fork a repo Import a public HTTPS remoteRepo content Browser and CORS access List refs Read commit history Read a commit List a tree by ref and path Read a tree by hash Read a blob Read a file Read a raw fileTokens List tokens for a repo Create a token Revoke a tokenErrorsNext steps
 
 Use the Artifacts REST API to manage repos, remotes, forks, imports, and tokens from external systems.
 
@@ -42,7 +42,7 @@ Route paths below are shown relative to `/accounts/$ACCOUNT_ID`. Curl examples u
 
 Token types
 
-Cloudflare API tokens authenticate REST control-plane routes. Repo tokens authenticate Git operations against the returned `remote` URL.
+Cloudflare API tokens authenticate REST control-plane routes. Repo tokens authenticate Git operations against the returned `remote` URL and read-only browser requests to the `/content` routes.
 
 The following examples assume:
     
@@ -520,7 +520,7 @@ The request returns `201 Created` for a new fork. Repeating the same request ret
 
 Status | Meaning  
 ---|---  
-`400` | The body is invalid, the source is in a different [jurisdiction](https://developers.cloudflare.com/artifacts/guides/data-localization/), or the commit has more than 250,000 files and folders.  
+`400` | The body is invalid, or the commit has more than 250,000 files and folders.  
 `404` | The source repo, the commit, or the target repo does not exist.  
 `409` | The target repo is not empty, for example because it already holds a different fork.  
 `413` | The copy would exceed the target repo's storage limit.  
@@ -585,7 +585,130 @@ If a repo exists but is still importing or forking, this route can return `409 C
 
 ## Repo content
 
-These routes read Git objects and files from an existing repo. Object routes use immutable Git SHA-1 hashes. File routes resolve a path at a branch, tag, or commit hash.
+These routes read Git refs, objects, trees, and files from an existing repo. Object routes use immutable Git SHA-1 hashes. Ref, path-based tree, and file routes resolve mutable branches, tags, or commit hashes.
+
+You can call every route in this section either from a server using the Cloudflare API base URL (`$ARTIFACTS_BASE_URL/repos/$ARTIFACTS_REPO/...`) and a Cloudflare API token, or directly from a browser using the CORS-enabled `/content` base URL and a repo-scoped Bearer token.
+
+### Browser and CORS access
+
+To read repository content directly from browsers, SPAs, or client apps without exposing a Cloudflare API token, send read-only requests to the `/content` base URL on your Git remote host:
+    
+    
+    https://<ACCOUNT_ID>.artifacts.cloudflare.net/content/<namespace>/<repo>
+
+When developing locally with Miniflare, Wrangler, or Vite, the local simulator serves the same `/content/<namespace>/<repo>` routes on the loopback origin returned in `repo.remote` (for example, `http://127.0.0.1:<port>/content/<namespace>/<repo>`).
+    
+    
+    const response = await fetch(
+    	`https://${accountId}.artifacts.cloudflare.net/content/${namespace}/${repo}/tree?ref=main&recursive=true`,
+    	{
+    		headers: {
+    			Authorization: `Bearer ${repoReadToken}`,
+    		},
+    	},
+    );
+    
+    const { result, result_info } = await response.json();
+    
+    
+    const response = await fetch(
+    	`https://${accountId}.artifacts.cloudflare.net/content/${namespace}/${repo}/tree?ref=main&recursive=true`,
+    	{
+    		headers: {
+    			Authorization: `Bearer ${repoReadToken}`,
+    		},
+    	},
+    );
+    
+    const { result, result_info } = await response.json();
+
+  * **Authentication** : Pass a repo-scoped `Authorization: Bearer <token>` header minted via the [Workers binding](https://developers.cloudflare.com/artifacts/api/workers-binding/#createtokenscope-ttl), REST API, or [CLI](https://developers.cloudflare.com/artifacts/api/cli-commands/). Both `read` and `write` tokens are accepted (`write` tokens are attenuated to read-only). Cookies, HTTP Basic auth, and query-string tokens are not supported.
+  * **Methods** : `GET`, `HEAD`, and `OPTIONS` only. Other methods return `405 Method Not Allowed` with `Allow: GET, HEAD, OPTIONS`.
+  * **Routes** : All eight read routes below (`refs`, `log`, `commit/:hash`, `tree`, `tree/:hash`, `blob/:hash`, `file`, and `raw/:ref/:path`) accept the same query parameters and return the same response shapes on both base URLs.
+
+
+
+Because requests are authenticated per repository, responses never use public shared caching:
+
+Request type | `Cache-Control`  
+---|---  
+Immutable reads (object-hash routes, commit-SHA `/file`, `/raw`, `/tree`, cursor-pinned `/tree` pages, and full/root commit-SHA `/log` pages) | `private, max-age=31536000, immutable`  
+Mutable ref reads (branches, tags, `HEAD`, and `/refs`) | `no-cache`  
+  
+CORS response headers
+
+Every `/content` response — including `OPTIONS` preflights (`204 No Content`), redirects, and JSON error envelopes — includes these headers. `Access-Control-Allow-Credentials` is never emitted.
+
+Header | Value  
+---|---  
+`Access-Control-Allow-Origin` | `*`  
+`Access-Control-Allow-Methods` | `GET, HEAD, OPTIONS`  
+`Access-Control-Allow-Headers` | `Authorization, If-None-Match, X-Artifacts-Preview`  
+`Access-Control-Expose-Headers` | `ETag, Content-Length, Content-Type, Retry-After, X-Artifacts-Truncated`  
+`Access-Control-Max-Age` | `86400`  
+`Vary` | `Authorization`  
+  
+### List refs
+
+Route: `GET /artifacts/namespaces/:namespace/repos/:name/refs?prefix=&limit=&cursor=`
+
+Lists the repository's symbolic `HEAD` and refs in ascending UTF-8 order. Annotated tags that peel to a commit include `peeled_hash`.
+
+Query parameters:
+
+  * `prefix` `string` optional — Filter refs by full ref prefix starting with `refs/` (for example, `refs/heads/` or `refs/tags/`), up to 256 UTF-8 bytes.
+  * `limit` `number` optional (default: 100, max: 100)
+  * `cursor` `Cursor` optional — Pagination cursor returned in `result_info.cursor`. Must be paired with the same `prefix`.
+
+
+
+Response type:
+    
+    
+    export type GitRefKind = "branch" | "tag" | "other";
+    
+    export interface GitRefEntry {
+    	name: string;
+    	short_name: string;
+    	kind: GitRefKind;
+    	hash: string;
+    	peeled_hash?: string;
+    }
+    
+    export interface ListRefsResult {
+    	head: {
+    		target: string;
+    		hash: string | null;
+    	};
+    	refs: GitRefEntry[];
+    }
+    
+    export type ListRefsResponse = ApiEnvelope<ListRefsResult>;
+    
+    
+    curl "$ARTIFACTS_BASE_URL/repos/$ARTIFACTS_REPO/refs?prefix=refs/heads/&limit=50" \
+      --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+    
+    
+    {
+    	"result": {
+    		"head": {
+    			"target": "refs/heads/main",
+    			"hash": "9f2c1e7a4b8d3f6e0a1c5b9d2e7f4a8c3b6d1e0f"
+    		},
+    		"refs": [
+    			{
+    				"name": "refs/heads/main",
+    				"short_name": "main",
+    				"kind": "branch",
+    				"hash": "9f2c1e7a4b8d3f6e0a1c5b9d2e7f4a8c3b6d1e0f"
+    			}
+    		]
+    	},
+    	"success": true,
+    	"errors": [],
+    	"messages": []
+    }
 
 ### Read commit history
 
@@ -598,14 +721,83 @@ Route: `GET /artifacts/namespaces/:namespace/repos/:name/log?ref=&limit=&offset=
 ### Read a commit
 
 Route: `GET /artifacts/namespaces/:namespace/repos/:name/commit/:hash`
+
+Returns `404` if the hash is missing or does not identify a commit.
     
     
     curl "$ARTIFACTS_BASE_URL/repos/$ARTIFACTS_REPO/commit/$COMMIT_HASH" \
       --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
 
-### Read a tree
+### List a tree by ref and path
+
+Route: `GET /artifacts/namespaces/:namespace/repos/:name/tree?ref=&path=&recursive=&limit=&max_depth=&cursor=`
+
+Resolves a directory at a ref and optional path, returning entries with relative `path` and uncompressed byte `size` on file entries (`blob`, `exec`, `symlink`). When `truncated` is `true`, the response also includes the `X-Artifacts-Truncated: true` header.
+
+Query parameters:
+
+  * `ref` `string` optional (default: "HEAD") — Branch, tag, or commit SHA-1.
+  * `path` `string` optional (default: "") — Repository-relative directory path.
+  * `recursive` `"true" | "false" | "1" | "0"` optional (default: "false") — Descend into subdirectories.
+  * `limit` `number` optional (default: 1000, max: 1000)
+  * `max_depth` `number` optional (default: 64, max: 64) — Maximum directory depth when `recursive` is enabled.
+  * `cursor` `Cursor` optional — Pagination cursor returned in `result_info.cursor`, pinned to the resolved `tree_hash`.
+
+
+
+Response type:
+    
+    
+    export interface TreePathEntry {
+    	name: string;
+    	path: string;
+    	mode: string;
+    	hash: string;
+    	type: "tree" | "blob" | "symlink" | "gitlink" | "exec";
+    	size?: number;
+    }
+    
+    export interface TreeListingResult {
+    	tree_hash: string;
+    	path: string;
+    	truncated: boolean;
+    	incomplete?: boolean;
+    	entries: TreePathEntry[];
+    }
+    
+    export type TreeListingResponse = ApiEnvelope<TreeListingResult>;
+    
+    
+    curl "$ARTIFACTS_BASE_URL/repos/$ARTIFACTS_REPO/tree?ref=main&path=src&recursive=true&limit=100" \
+      --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+    
+    
+    {
+    	"result": {
+    		"tree_hash": "6402f7b7d13f21915d85d8ec2cd1e3faa1082ca8",
+    		"path": "src",
+    		"truncated": false,
+    		"entries": [
+    			{
+    				"name": "index.ts",
+    				"path": "index.ts",
+    				"mode": "100644",
+    				"hash": "a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2",
+    				"type": "blob",
+    				"size": 512
+    			}
+    		]
+    	},
+    	"success": true,
+    	"errors": [],
+    	"messages": []
+    }
+
+### Read a tree by hash
 
 Route: `GET /artifacts/namespaces/:namespace/repos/:name/tree/:hash`
+
+Accepts a 40-character tree or commit SHA-1 hash. Commit hashes resolve to the commit's root tree. Blob or tag hashes return `422` (`INVALID_INPUT`).
     
     
     curl "$ARTIFACTS_BASE_URL/repos/$ARTIFACTS_REPO/tree/$TREE_HASH" \
@@ -643,7 +835,7 @@ Returns file bytes with a sniffed `Content-Type`.
 
 ## Tokens
 
-These tokens are for Git routes. They do not authenticate REST API requests.
+These tokens authenticate Git routes and read-only `/content` browser routes. They do not authenticate `api.cloudflare.com` control-plane requests.
 
 ### List tokens for a repo
 

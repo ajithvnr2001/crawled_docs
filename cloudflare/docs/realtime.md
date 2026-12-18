@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/
 title: Overview \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-20T06:57:47.602596+00:00
+fetched_at: 2026-12-18T07:54:00.679604+00:00
 ---
 
 # Overview · Cloudflare Realtime docs
@@ -16,7 +16,7 @@ fetched_at: 2026-10-20T06:57:47.602596+00:00
 
 # Cloudflare Realtime
 
-Last updated Oct 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWhat you can buildRealtime primitivesFrequently asked questions Should I use RealtimeKit or Realtime SFU? How does TURN fit into WebRTC? For webinars, should I use RealtimeKit or Stream Live?Next steps
 
@@ -31,6 +31,8 @@ Build live applications where people, AI systems, and devices communicate in rea
 [RealtimeKitIn-app meetingsAdd audio or video calls to your web or mobile app with prebuilt screens and controls.View guide](https://developers.cloudflare.com/realtime/realtimekit/quickstart/)[RealtimeKitVirtual classroomsSet instructor and student permissions, then split a class into breakout rooms. Record or transcribe sessions when needed.View guide](https://developers.cloudflare.com/realtime/realtimekit/humans/ui-kit/breakout-rooms/)[RealtimeKitLive eventsAdd reactions, chat, and polls to a live event.View guide](https://developers.cloudflare.com/realtime/realtimekit/webinar/)[Realtime SFUEmbedded devicesSend audio and telemetry from an ESP32 to browsers, with controls for one authorized operator. Use the same design for robot gateways.View guide](https://developers.cloudflare.com/realtime/sfu/examples/embedded-devices/)[Realtime SFUCloud gamingStream a game from a Container to browsers, then send keyboard and pointer input back over DataChannels.View guide](https://developers.cloudflare.com/realtime/sfu/examples/cloud-gaming/)[Realtime SFUAI audio pipelinesTranscribe microphone audio with Workers AI, then send generated speech to browsers through WebSocket media adapters.View guide](https://developers.cloudflare.com/realtime/sfu/examples/ai-audio/)
 
 ## Realtime primitives
+
+To connect a phone number, [receive SIP calls in your application](https://developers.cloudflare.com/realtime/sfu/features/sip/) or [add phone dial-in to a RealtimeKit meeting](https://developers.cloudflare.com/realtime/realtimekit/sip-dial-in/).
 
 ### [Cloudflare TURN](https://developers.cloudflare.com/realtime/turn/)
 

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/sfu/observability/
 title: Observability \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-14T08:45:55.190379+00:00
+fetched_at: 2026-12-18T07:54:00.323439+00:00
 ---
 
 # Observability · Cloudflare Realtime docs
@@ -18,13 +18,15 @@ fetched_at: 2026-11-14T08:45:55.190379+00:00
 
 # Observability
 
-Last updated Nov 13, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewRecord useful contextCheck the failing layerInspect browser media statisticsHandle lifecycle failuresLearn with an example
 
 Separate application requests, WebRTC connection state, and media delivery when diagnosing an SFU integration. A successful backend response does not by itself prove that media is arriving.
 
 For a returned API error, use the [Error codes reference](https://developers.cloudflare.com/realtime/sfu/observability/error-codes/) to interpret the response and choose the next action.
+
+For incoming phone calls, [troubleshoot SIP dial-in](https://developers.cloudflare.com/realtime/sfu/observability/sip/) to distinguish provider, webhook, and audio problems.
 
 ## Record useful context
 

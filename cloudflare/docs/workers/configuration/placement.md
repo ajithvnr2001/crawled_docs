@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/workers/configuration/placement/
 title: Placement \u00b7 Cloudflare Workers docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T08:12:47.518247+00:00
+fetched_at: 2026-12-18T07:53:59.230934+00:00
 ---
 
 # Placement · Cloudflare Workers docs
@@ -18,7 +18,7 @@ fetched_at: 2026-12-17T08:12:47.518247+00:00
 
 # Placement
 
-Last updated Dec 16, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewUnderstand placementEnable Smart Placement Enable smart placement Check placement status Review request duration analyticsConfigure explicit Placement Hints Specify a cloud region Specify a host endpoint List supported regionsPlacement behavior Review limitations cf-placement headerMultiple Workers Example: Edge authentication with a placed back-end Durable ObjectsScheduled handlers (Cron Triggers)
 
@@ -70,7 +70,7 @@ Smart Placement automatically analyzes your Worker's traffic patterns and places
 
 
 
-Smart Placement is enabled on a per-Worker basis. Once enabled, it analyzes the [request duration](https://developers.cloudflare.com/workers/observability/metrics-and-analytics/#request-duration) of the Worker in different Cloudflare locations on a regular basis.
+Smart Placement is enabled on a per-Worker basis. Once enabled, it analyzes the request duration of the Worker in different Cloudflare locations on a regular basis.
 
 For each candidate location, Smart Placement considers the Worker's performance and the network latency added by forwarding the request. If a candidate location is significantly faster, the request is forwarded there. Otherwise, the Worker runs in the default location closest to the request.
 
@@ -135,7 +135,36 @@ _(not present)_ | The Worker has not been analyzed yet. It runs in the default l
 
 Once Smart Placement is enabled, data about request duration is collected. Request duration is measured at the data center closest to the end user. By default, 1% of requests are not routed with Smart Placement to serve as a baseline for comparison.
 
-View your Worker's [request duration analytics](https://developers.cloudflare.com/workers/observability/metrics-and-analytics/#request-duration) to measure the impact of Smart Placement.
+To measure the impact of Smart Placement, query the `workerPlacementAdaptiveGroups` dataset with the [GraphQL Analytics API](https://developers.cloudflare.com/analytics/graphql-api/). The `placementUsed` dimension shows whether Smart Placement routed each request. The following query returns the P90 request duration by client data center, with and without Smart Placement:
+    
+    
+    query GetWorkerPlacementPerformance(
+      $accountTag: String!
+      $scriptName: String
+      $datetimeStart: Time
+      $datetimeEnd: Time
+    ) {
+      viewer {
+        accounts(filter: { accountTag: $accountTag }) {
+          workerPlacementAdaptiveGroups(
+            limit: 10000
+            filter: {
+              scriptName: $scriptName
+              datetime_geq: $datetimeStart
+              datetime_leq: $datetimeEnd
+            }
+          ) {
+            quantiles {
+              requestDurationP90
+            }
+            dimensions {
+              placementUsed
+              clientColoCode
+            }
+          }
+        }
+      }
+    }
 
 ## Configure explicit Placement Hints
 
@@ -336,7 +365,7 @@ cloudflare.config.tsts
       	name: "app-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-16",
+      	compatibilityDate: "2026-12-18",
       	workersDev: false,
       	placement: {
       		region: "aws:us-east-1",
@@ -483,7 +512,7 @@ cloudflare.config.tsts
       	name: "my-cron-worker",
       	entrypoint,
       	// Set this to today's date
-      	compatibilityDate: "2026-12-16",
+      	compatibilityDate: "2026-12-18",
       	workersDev: false,
       	placement: {
       		region: "aws:us-east-1",

@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/browser-run/cdp/mcp-clients/
 title: Using with MCP clients (CDP) \u00b7 Cloudflare Browser Run docs
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T21:23:50.017484+00:00
+fetched_at: 2026-12-18T07:53:57.986847+00:00
 ---
 
 # Using with MCP clients (CDP) · Cloudflare Browser Run docs
@@ -18,13 +18,13 @@ fetched_at: 2026-12-15T21:23:50.017484+00:00
 
 # Using with MCP clients (CDP)
 
-Last updated Dec 15, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 18, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWhat is MCP?PrerequisitesConfigure your MCP client Claude Desktop and Claude Code OpenCode CursorExample usageHow it worksAdditional resourcesTroubleshooting
 
 You can use the CDP endpoints with AI coding agents through the [Model Context Protocol (MCP) ↗︎](https://modelcontextprotocol.io/). The [chrome-devtools-mcp ↗︎](https://github.com/ChromeDevTools/chrome-devtools-mcp) package provides an MCP server that allows AI assistants to control and inspect browser sessions.
 
-Before you begin, [create a custom API Token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) with `Browser Rendering - Edit` permission.
+Before you begin, [create a custom API Token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) with `Browser Run - Edit` permission.
 
 ## What is MCP?
 
@@ -34,7 +34,7 @@ The Model Context Protocol (MCP) is an open protocol that enables AI assistants 
 
   * Node.js v20.19 or newer
   * An MCP-compatible AI client (for example, Claude Desktop, Claude Code, Cursor, OpenCode)
-  * A Browser Run API token with `Browser Rendering - Edit` permissions
+  * A Browser Run API token with `Browser Run - Edit` permissions
 
 
 

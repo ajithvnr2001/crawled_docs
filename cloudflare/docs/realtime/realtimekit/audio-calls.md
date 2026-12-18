@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/realtimekit/audio-calls/
 title: Audio Only Calls \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-20T06:57:46.855166+00:00
+fetched_at: 2026-12-18T07:54:00.615933+00:00
 ---
 
 # Audio Only Calls · Cloudflare Realtime docs
@@ -18,11 +18,13 @@ fetched_at: 2026-10-20T06:57:46.855166+00:00
 
 # Audio Only Calls
 
-Last updated Oct 19, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewHow Audio Calls WorkPricingBuilding Audio Experiences UI Kit Core SDK
 
 RealtimeKit supports voice calls, allowing you to build audio-only experiences such as audio rooms, support lines, or community hangouts. In these meetings, participants use their microphones and hear others, but cannot use their camera. Voice meetings reduce bandwidth requirements and focus on audio communication.
+
+To let people join a live meeting by phone, [set up SIP dial-in](https://developers.cloudflare.com/realtime/realtimekit/sip-dial-in/).
 
 ## How Audio Calls Work
 

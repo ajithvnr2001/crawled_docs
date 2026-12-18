@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/realtime/sfu/
 title: Overview \u00b7 Cloudflare Realtime docs
 method: scrapling+scrapegraph
-fetched_at: 2026-10-08T07:14:33.881305+00:00
+fetched_at: 2026-12-18T07:54:00.789208+00:00
 ---
 
 # Overview · Cloudflare Realtime docs
@@ -17,7 +17,7 @@ fetched_at: 2026-10-08T07:14:33.881305+00:00
 
 # Realtime SFU
 
-Last updated Sep 22, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/realtime/sfu/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
 OverviewWhat you can buildHow the pieces fit togetherChoose a starting point
 
@@ -82,6 +82,7 @@ The backend holds the SFU App Secret and manages application state and permissio
 You want to | Start with  
 ---|---  
 Run a working application | [Get started](https://developers.cloudflare.com/realtime/sfu/get-started/)  
+Connect incoming phone calls to your application | [SIP dial-in](https://developers.cloudflare.com/realtime/sfu/features/sip/)  
 Understand connections, publications, and subscriptions | [Sessions and tracks](https://developers.cloudflare.com/realtime/sfu/concepts/sessions-tracks/)  
 Implement your own media or messaging endpoint | [Connection patterns](https://developers.cloudflare.com/realtime/sfu/get-started/connection-patterns/)  
 Add messages, video quality selection, or a media adapter | [Features](https://developers.cloudflare.com/realtime/sfu/features/)  
@@ -92,7 +93,7 @@ For a coding agent, start with the [SFU documentation index](https://developers.
 
 The [examples collection](https://developers.cloudflare.com/realtime/sfu/examples/) identifies each application's requirements and limitations. Refer to [pricing](https://developers.cloudflare.com/realtime/sfu/platform/pricing/) and [limits](https://developers.cloudflare.com/realtime/sfu/platform/limits/) when planning your integration.
 
-[PreviousLegal](https://developers.cloudflare.com/realtime/realtimekit/legal/)[NextOverview](https://developers.cloudflare.com/realtime/sfu/get-started/)
+[PreviousLegal](https://developers.cloudflare.com/realtime/realtimekit/platform/legal/)[NextOverview](https://developers.cloudflare.com/realtime/sfu/get-started/)
 
 Was this helpful?
 

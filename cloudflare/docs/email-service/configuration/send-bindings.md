@@ -2,7 +2,7 @@
 url: https://developers.cloudflare.com/email-service/configuration/send-bindings/
 title: Send bindings \u00b7 Cloudflare Email Service docs
 method: scrapling+scrapegraph
-fetched_at: 2026-11-30T11:17:35.185089+00:00
+fetched_at: 2026-12-18T07:53:58.118808+00:00
 ---
 
 # Send bindings · Cloudflare Email Service docs
@@ -18,9 +18,9 @@ fetched_at: 2026-11-30T11:17:35.185089+00:00
 
 # Send bindings
 
-Last updated Nov 29, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
+Last updated Dec 17, 2026|Copy as Markdown|[View as Markdown](https://developers.cloudflare.com/index.md)|[Agent setup](https://developers.cloudflare.com/agent-setup/)
 
-OverviewBinding typesNext steps
+OverviewBinding typesAPI token permissionsNext steps
 
 When you add a `send_email` binding to a Worker, you can restrict its sender and recipient addresses. The following Wrangler configuration variants apply these restrictions. For the binding API, refer to the [Email Sending Workers API](https://developers.cloudflare.com/email-service/api/send-emails/workers-api/).
 
@@ -81,6 +81,10 @@ A send to a recipient outside `destination_address` or `allowed_destination_addr
     [[send_email]]
     name = "RESTRICTED_EMAIL"
     allowed_sender_addresses = [ "noreply@yourdomain.com", "support@yourdomain.com" ]
+
+## API token permissions
+
+Deploying a Worker with a `send_email` binding does not need an Email Sending permission on the [API token](https://developers.cloudflare.com/fundamentals/api/reference/permissions/). The permissions that deploy any Worker, such as **Workers Scripts Edit** , are enough for every binding type on this page. The deploy also does not check that sender addresses belong to an onboarded domain, so check them in your configuration before you deploy.
 
 ## Next steps
 
