@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/compat/migrate-from-groq/
 title: Migrate from Groq - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T16:09:54.597286+00:00
+fetched_at: 2026-12-18T14:10:28.623212+00:00
 ---
 
 # Migrate from Groq - Fish Audio
@@ -51,6 +51,8 @@ Node
     
     import Groq from "groq-sdk";
     
+    // Without this check, the SDK would send your GROQ_API_KEY to Fish Audio.
+    if (!process.env.FISH_API_KEY) throw new Error("Set FISH_API_KEY to your Fish Audio API key.");
     const client = new Groq({
       apiKey: process.env.FISH_API_KEY,
       baseURL: "https://api.fish.audio/compat",

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/overview/platform/
 title: Platform (Web App) - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-11T00:26:56.119257+00:00
+fetched_at: 2026-12-18T14:10:29.388552+00:00
 ---
 
 # Platform (Web App) - Fish Audio
@@ -57,7 +57,7 @@ Generate cinematic sound effects from a text prompt.
 
 Generate music from a description.
 
-## Audio Separation
+## Stem Splitter
 
 Split audio into stems (e.g. vocals and background).
 
@@ -89,9 +89,9 @@ Create, preview, and publish reusable pronunciation rules. Follow the [dictionar
 
 ## Produce projects
 
-## Story Studio
+## Audiobooks
 
-Assemble multi-speaker, long-form audio (audiobooks, dialogue, and narration) in a project editor.
+Assemble multi-speaker, long-form audio (audiobooks, dialogue, and narration) in a project editor. Formerly Story Studio.
 
 ## Library & history
 
@@ -99,9 +99,9 @@ Assemble multi-speaker, long-form audio (audiobooks, dialogue, and narration) in
 
 Find, replay, and download everything you’ve generated.
 
-## My Library
+## Asset Library
 
-Your saved audio, models, and collections.
+Your uploaded and generated audio, images, and video, organized in folders.
 
 ## Account & billing
 

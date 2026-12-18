@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/fish-realtime/
 title: Fish Realtime - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:30:58.663895+00:00
+fetched_at: 2026-12-18T14:10:27.038643+00:00
 ---
 
 # Fish Realtime - Fish Audio
@@ -37,10 +37,10 @@ Copy pageCopy page
 
 Option| Listen| Think| Speak| Phone and hosting  
 ---|---|---|---|---  
-**[Agent Platform](https://docs.fish.audio/agents/overview)** [From $0.0325 / min through Dec 31](https://docs.fish.audio/agents/pricing)| Fish Audio hosts it all. Use our LLM or bring your own.  
-**[Fish Realtime](https://docs.fish.audio/features/fish-realtime)** $1.20 / session hour| Fish Audio: one speech-to-speech model| You  
-**[Duplex API](https://docs.fish.audio/features/duplex-api)** $1.00 / session hour One connection. Turn‑taking included.| Fish AudioYour LLMFish Audio| You  
-**Your own pipeline** [Billed per API](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits) Three APIs you connect.| [Speech to Text](https://docs.fish.audio/features/speech-to-text/realtime)| Your LLM| [Text to Speech](https://docs.fish.audio/features/text-to-speech/realtime)| You  
+**[Agent Platform](https://docs.fish.audio/agents/overview)** [From $0.0325 / min through Dec 31](https://docs.fish.audio/agents/pricing) ListenThinkSpeakPhone and hosting| Fish Audio hosts it all. Use our LLM or bring your own.  
+**[Fish Realtime](https://docs.fish.audio/features/fish-realtime)** $1.20 / session hour ListenThinkSpeakPhone and hosting| Fish Audio: one speech-to-speech model| You  
+**[Duplex API](https://docs.fish.audio/features/duplex-api)** $1.00 / session hour One connection. Turn‑taking included. ListenThinkSpeakPhone and hosting| Fish AudioYour LLMFish Audio| You  
+**Your own pipeline** [Billed per API](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits) Three APIs you connect. ListenThinkSpeakPhone and hosting| [Speech to Text](https://docs.fish.audio/features/speech-to-text/realtime)| Your LLM| [Text to Speech](https://docs.fish.audio/features/text-to-speech/realtime)| You  
   
 No backend yet? Start with [Agent Platform](https://docs.fish.audio/agents/overview). Already have an LLM app? Start with the [Duplex API](https://docs.fish.audio/features/duplex-api).
 
@@ -68,13 +68,20 @@ Open one WebSocket connection per conversation to `wss://api.fish.audio/v1/realt
 
 ## Pricing
 
-`realtime-1-mini` costs $1.20 per session hour ($0.00033333 per second), billed from `session.created` until the WebSocket closes (rounded up to the next whole second once per session). Connections that fail before `session.created` are not billed.
+  * **WebSocket (`wss://api.fish.audio/v1/realtime`)**: `realtime-1-mini` costs $1.20 per session hour ($0.00033333 per second), billed from `session.created` until the WebSocket closes (rounded up to the next whole second once per session). Connections that fail before `session.created` are not billed.
+  * **Chat Completions (`POST /v1/chat/completions`)**: use `realtime-1-mini` with any OpenAI SDK and pay per token ($1.00 / 1M uncached text input, $0.15 / 1M cached prefix input, $8.00 / 1M uncached audio input, $3.00 / 1M text output including reasoning, $20.00 / 1M audio output—about $1.20 per call-hour on typical multi-turn voice calls). See [Chat Completions (Realtime1-Mini)](https://docs.fish.audio/api-reference/endpoint/openapi-v1/chat-completions).
+
+
 
 ## Next steps
 
-## API Reference & Quickstart
+## WebSocket API Reference & Quickstart
 
 Run the Python and Node.js quickstarts and inspect the full session schema, client/server events, and differences from OpenAI Realtime.
+
+## Chat Completions API Reference
+
+Call `realtime-1-mini` via `POST /v1/chat/completions` with any OpenAI SDK, automatic prefix caching, and 5-bucket per-token pricing.
 
 ## Realtime Mode in Agents
 
@@ -83,10 +90,6 @@ Use `realtime-1-mini` inside Fish Audio Agents with built-in telephony, knowledg
 ## Ephemeral Tokens
 
 Mint time-limited session tokens for browser and mobile Realtime clients.
-
-## Duplex API
-
-Bring your own LLM with `live-3` turn detection, backchannels, and streamed speech.
 
 Was this page helpful?
 

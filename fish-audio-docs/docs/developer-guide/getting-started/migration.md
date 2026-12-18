@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/migration/
 title: Migrate to Fish Audio - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:31:10.489781+00:00
+fetched_at: 2026-12-18T14:10:27.536432+00:00
 ---
 
 # Migrate to Fish Audio - Fish Audio
@@ -77,6 +77,8 @@ Vercel AI SDK
     import { createOpenAI } from "@ai-sdk/openai";
     import fs from "node:fs";
     
+    // Without this check, the SDK would send your OPENAI_API_KEY to Fish Audio.
+    if (!process.env.FISH_API_KEY) throw new Error("Set FISH_API_KEY to your Fish Audio API key.");
     const openai = createOpenAI({
       baseURL: "https://api.fish.audio/compat/v1",
       apiKey: process.env.FISH_API_KEY,

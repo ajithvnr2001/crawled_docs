@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/self-hosting/requirements/
 title: Requirements - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T20:56:45.486446+00:00
+fetched_at: 2026-12-18T14:10:26.375199+00:00
 ---
 
 # Requirements - Fish Audio
@@ -50,7 +50,7 @@ Traffic| Requirement
 Install| Access to the Fish Audio registry, to pull the images and, on Helm, the chart. For a site with no outbound access, see [Air-gapped deployments](https://docs.fish.audio/developer-guide/self-hosting/air-gapped).  
 Billing| Online reaches `api.fish.audio` over HTTPS. Networked Ledger reaches a storage bucket Fish Audio provides, named on the deployment’s page. Air-gapped needs no outbound access. Allow this traffic without TLS inspection: a deployment that cannot sync its license for a week stops serving.  
 Voice sync| Text to speech only. Optional, and on for an Online All-in-One. The deployment downloads voices from Fish Audio over HTTPS.  
-Inbound| Your own ingress, load balancer, or private endpoint, with DNS and TLS in place before production traffic. For speech to text, every proxy on the way must allow 200 MiB uploads, 20-minute responses, and hour-long WebSocket sessions.  
+Inbound| Your own ingress, load balancer, or private endpoint, with DNS and TLS in place before production traffic. For speech to text, every proxy on the way must allow 200 MiB uploads, 20-minute responses, and WebSocket sessions of up to three hours.  
   
 ## Platform-specific requirements
 
@@ -79,6 +79,7 @@ S2.1 Pro| 32 vCPU; 48 to 64 recommended| 128 GiB; 192 recommended| 100 GB
 S3 Pro| 32 vCPU| 128 GiB; 192 recommended| 140 GB  
 `transcribe-1-pro`| 40 vCPU| 256 GiB| The image, with about 31 GB of weights  
 `transcribe-stream-1`| 40 vCPU| 320 GiB| The image, with about 44 GB of weights  
+`transcribe-stream-2`| 40 vCPU| 320 GiB| The image, with about 44 GB of weights  
   
 Loading the image from a file instead of pulling it needs room for the archive as well.
 

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/javascript/api-reference/
 title: JavaScript SDK Reference - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:31:04.399198+00:00
+fetched_at: 2026-12-18T14:10:20.303248+00:00
 ---
 
 # JavaScript SDK Reference - Fish Audio
@@ -94,7 +94,7 @@ Complete reference for the Fish Audio JavaScript and TypeScript SDK (fish-audio 
 
 Copy pageCopy page
 
-This page describes `fish-audio` 0.17.0. Release notes are on [GitHub](https://github.com/fishaudio/fish-audio-typescript/releases/tag/v0.17.0).
+This page describes `fish-audio` 0.18.0. Release notes are on [GitHub](https://github.com/fishaudio/fish-audio-typescript/releases/tag/v0.18.0).
 
 ## Install
     
@@ -166,7 +166,7 @@ Voice and User reads, Agents reads and `request()` with `GET`| A failed connecti
 `textToSpeech.convert()`, `speechToText.convert()`, `voices.ivc.create()`, `voices.update()` and `voices.delete()`| Only `408`, `429` or `5xx`. If the connection fails before a status arrives, the SDK does not send the write again.  
 Other Agents writes, `auth.tokens.create()` and `request()` with any other method| Never, even if you set `maxRetries`.  
   
-If a proxy returns `503` after the API created a voice, a retry can create a second voice. Set `maxRetries: 0` if you want the SDK to send the write only once. The SDK can retry an HTTP `408`, but it never retries its own timeout or a cancellation. If the connection breaks while the SDK reads a `503` body, it can still retry that status. If the body times out, it throws the status error with a `FishAudioTimeoutError` as `cause`. The SDK uses exponential backoff by default. **A`Retry-After` over 60 seconds fails at once** with the status error and the wait in `error.retryAfter`. The same limit applies when the SDK uses `X-RateLimit-Reset` instead. The SDK honors waits of 60 seconds or less. For the five writes that retry only on status, a `retry_after` in the body alone sets `error.retryAfter` but does not set the wait. This example sends the request once and waits up to 30 seconds for the response headers.
+A request made with a one-time `ek-fish-` token is sent once, whatever `maxRetries` says, because the API spends the token on the first attempt (since 0.17.1). If a proxy returns `503` after the API created a voice, a retry can create a second voice. Set `maxRetries: 0` if you want the SDK to send the write only once. The SDK can retry an HTTP `408`, but it never retries its own timeout or a cancellation. If the connection breaks while the SDK reads a `503` body, it can still retry that status. If the body times out, it throws the status error with a `FishAudioTimeoutError` as `cause`. The SDK uses exponential backoff by default. **A`Retry-After` over 60 seconds fails at once** with the status error and the wait in `error.retryAfter`. The same limit applies when the SDK uses `X-RateLimit-Reset` instead. The SDK honors waits of 60 seconds or less. For the five writes that retry only on status, a `retry_after` in the body alone sets `error.retryAfter` but does not set the wait. This example sends the request once and waits up to 30 seconds for the response headers.
     
     
     const audio = await fishAudio.textToSpeech.convert(
@@ -253,7 +253,7 @@ Transcribe live audio over a WebSocket, turn by turn, with `transcribe-stream-2`
     }
     
     const stream = fishAudio.speechToText.convertRealtime(
-      { sample_rate: 16000, drafts: true, diarize: false },
+      { model: "transcribe-stream-2", sample_rate: 16000, drafts: true, diarize: false },
       audioChunks(),
     );
     
@@ -380,7 +380,10 @@ Leaving the loop early, or calling `stream.close()`, closes the connection. When
     }
     
     const controller = new AbortController();
-    const stream = fishAudio.speechToText.convertRealtime({ diarize: false }, microphone(controller.signal));
+    const stream = fishAudio.speechToText.convertRealtime(
+      { model: "transcribe-stream-2", diarize: false },
+      microphone(controller.signal),
+    );
     try {
       for await (const event of stream) {
         if (event.type === "committed") console.log(event.text);
@@ -448,7 +451,7 @@ Mints a one-time `ek-fish-` token (`POST /v1/auth/tokens`), so a browser, mobile
     
 
 Parameters: `request` (`CreateEphemeralTokenParams`: `scopes`, `ttl_seconds?`, `max_session_duration_seconds?`, `allowed_origins?`, `end_user_id?`), `requestOptions?`   
-Returns: `EphemeralToken` (`token`, `token_id`, `expires_at`, `expires_in`, `scopes`, `single_use`, `max_session_duration_seconds`) In Node.js, `console.log` of the result hides the token; `.withRawResponse()` also gives the response headers. Each token works for one request or one WebSocket connection, so a client made with one as `apiKey` should set `maxRetries: 0`. How a browser uses the token: [One-Time Tokens](https://docs.fish.audio/developer-guide/getting-started/ephemeral-tokens#step-2-connect-directly-from-the-client).
+Returns: `EphemeralToken` (`token`, `token_id`, `expires_at`, `expires_in`, `scopes`, `single_use`, `max_session_duration_seconds`) In Node.js, `console.log` of the result hides the token; `.withRawResponse()` also gives the response headers. Each token works for one request or one WebSocket connection, also when that request fails, so the SDK sends a request made with a token once, whatever `maxRetries` says (since 0.17.1; on earlier releases set `maxRetries: 0`). To retry, mint a new token. How a browser uses the token: [One-Time Tokens](https://docs.fish.audio/developer-guide/getting-started/ephemeral-tokens#step-2-connect-directly-from-the-client).
 
 ## Voices
 

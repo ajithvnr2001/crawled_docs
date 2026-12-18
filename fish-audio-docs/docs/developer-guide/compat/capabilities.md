@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/compat/capabilities/
 title: Compatibility - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:31:10.988251+00:00
+fetched_at: 2026-12-18T14:10:29.658956+00:00
 ---
 
 # Compatibility - Fish Audio
@@ -108,7 +108,33 @@ Protocol fields with no Fish counterpart are filled with neutral constants; don�
 
 ## Reaching Fish-native parameters
 
-The full native TTS parameter set (`temperature`, `top_p`, `chunk_length`, `latency`, `normalize`, `prosody`, reference audio) is reachable on **synthesis endpoints** , in two ways. One exception: **reference audio is not available on the timestamped ElevenLabs endpoints** (`…/with-timestamps`, `…/stream/with-timestamps`, the `stream-input` WebSocket): a 400 on the REST variants, an in-band error frame at flush time on the WebSocket.
+The full native TTS parameter set (`temperature`, `top_p`, `chunk_length`, `latency`, `normalize`, `prosody`, reference audio) is reachable on **synthesis endpoints** , in two ways. One exception: **reference audio is not available on the timestamped ElevenLabs endpoints** (`…/with-timestamps`, `…/stream/with-timestamps`, the `stream-input` WebSocket): a 400 on the REST variants, an in-band error frame at flush time on the WebSocket. The Python and Node examples below use an OpenAI SDK client pointed at Fish Audio, as in [Migrate from OpenAI](https://docs.fish.audio/developer-guide/compat/migrate-from-openai):
+
+Python
+
+Node
+    
+    
+    import os
+    
+    from openai import OpenAI
+    
+    client = OpenAI(
+        base_url="https://api.fish.audio/compat/v1",
+        api_key=os.environ["FISH_API_KEY"],
+    )
+    
+    
+    
+    import OpenAI from "openai";
+    
+    // Without this check, the SDK would send your OPENAI_API_KEY to Fish Audio.
+    if (!process.env.FISH_API_KEY) throw new Error("Set FISH_API_KEY to your Fish Audio API key.");
+    const client = new OpenAI({
+      baseURL: "https://api.fish.audio/compat/v1",
+      apiKey: process.env.FISH_API_KEY,
+    });
+    
 
 ### `provider.options` in the request body
 
@@ -159,7 +185,7 @@ Inline `references` (base64 audio plus its transcript) enable zero-shot voice cl
 
 ### `X-Fish-*` request headers
 
-On every synthesis endpoint (OpenAI `POST /v1/audio/speech` and chat synthesis, the ElevenLabs text-to-speech endpoints, and OpenAI Realtime synthesis sessions, including their WebSocket handshakes), an `X-Fish-<Param>` header sets the corresponding native TTS field:
+On every synthesis endpoint (OpenAI `POST /compat/v1/audio/speech` and chat synthesis, the ElevenLabs text-to-speech endpoints, and OpenAI Realtime synthesis sessions, including their WebSocket handshakes), an `X-Fish-<Param>` header sets the corresponding native TTS field:
 
 Code examples (Python · Node · curl)
 
@@ -207,7 +233,7 @@ Synthesis on the Compatible APIs defaults to `latency: "low"` (streaming-optimiz
 
 ### On transcription requests
 
-Set `X-Fish-*` headers on each synthesis request, not as a client’s default headers. Headers that do reach a transcription request are read by the rules below, on OpenAI `POST /v1/audio/transcriptions`, chat requests with audio input, ElevenLabs speech to text (REST and realtime), and OpenAI Realtime transcription. On the OpenAI protocol, `provider.options.fish-audio` follows the same rules.
+Set `X-Fish-*` headers on each synthesis request, not as a client’s default headers. Headers that do reach a transcription request are read by the rules below, on OpenAI `POST /compat/v1/audio/transcriptions`, chat requests with audio input, ElevenLabs speech to text (REST and realtime), and OpenAI Realtime transcription. On the OpenAI protocol, `provider.options.fish-audio` follows the same rules.
 
 Sent on a transcription request| Result  
 ---|---  

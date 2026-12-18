@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/voice-cloning/
 title: Voice Cloning - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:30:58.313965+00:00
+fetched_at: 2026-12-18T14:10:28.110523+00:00
 ---
 
 # Voice Cloning - Fish Audio
@@ -215,12 +215,17 @@ Python
     
     client = FishAudio()
     
-    with open("reference.wav", "rb") as f:
+    with open("sample-voice.mp3", "rb") as f:
         audio = client.tts.convert(
             text="This will sound like the reference voice.",
             references=[ReferenceAudio(
                 audio=f.read(),
-                text="The exact words spoken in the reference clip.",
+                # the exact words spoken in the reference clip
+                text="Hello, and thank you for trying Fish Audio. This "
+                "recording is a short reference sample for voice cloning. "
+                "It has one speaker, a quiet room, and clear, steady "
+                "speech, which is all a good clone needs. Upload it, and "
+                "you will hear new sentences spoken in this same voice.",
             )],
         )
     
@@ -236,7 +241,7 @@ Python
     
     voice = client.voices.create(
         title="My Voice",
-        voices=[open("sample.wav", "rb").read()],
+        voices=[open("sample-voice.mp3", "rb").read()],
         enhance_audio_quality=True,
     )
     
@@ -250,7 +255,9 @@ A new model reports a `state` field that moves from `created` to `trained` (or `
 Python
     
     
-    voice = client.voices.create(title="My Voice", voices=[sample])
+    voice = client.voices.create(
+        title="My Voice", voices=[open("sample-voice.mp3", "rb").read()]
+    )
     print(voice.state)  # "trained"
     
 

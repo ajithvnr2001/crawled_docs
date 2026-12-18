@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/endpoint/websocket/realtime/
 title: Fish Realtime - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:31:00.905928+00:00
+fetched_at: 2026-12-18T14:10:29.226485+00:00
 ---
 
 # Fish Realtime - Fish Audio
@@ -424,7 +424,7 @@ What the example does, in the order a real client needs it:
 
 ## Use the OpenAI SDK
 
-You can also connect with an official OpenAI SDK: set the base URL to `https://api.fish.audio/v1`, pass your Fish Audio API key, and use the model `realtime-1-mini`. These samples completed a turn against the Realtime API with `openai` 3.68.0 (Python), `openai` 7.74.0 (Node.js), and `openai-go` v3.111.0 on December 14, 2026. The session behaves as this page describes, including the differences from OpenAI Realtime. This example lets the agent speak first, prints what it says, and saves its speech to `reply.pcm` (16-bit PCM, mono, 24 kHz). It stops with an error if the server sends an `error` event. Install the SDK:
+You can also connect with an official OpenAI SDK: set the base URL to `https://api.fish.audio/v1`, pass your Fish Audio API key, and use the model `realtime-1-mini`. These samples completed a turn against the Realtime API with `openai` 3.68.0 (Python), `openai` 7.74.0 (Node.js), and `openai-go` v3.111.0 on December 14, 2026. The session behaves as this page describes, including the differences from OpenAI Realtime. This example lets the agent speak first, prints what it says, and saves its speech to `reply.pcm` (16-bit PCM, mono, 24 kHz). It stops with an error if the server sends an `error` event or the response does not complete. Install the SDK:
 
   * Python: `pip install "openai[realtime]"`, then run `python realtime_openai.py`.
   * Node.js: `npm install openai ws`, save the example as `realtime-openai.mjs`, then run `node realtime-openai.mjs`.
@@ -470,7 +470,11 @@ Go
                         raise SystemExit(f"\n[error {event.error.code}] {event.error.message}")
                     elif event.type == "response.done":
                         print(f"\n[response {event.response.status}]")
+                        if event.response.status != "completed":
+                            raise SystemExit(1)
                         break
+                else:
+                    raise SystemExit("\n[closed before the response completed]")
     
     
     asyncio.run(main())
@@ -487,6 +491,7 @@ Go
     const client = new OpenAI({ apiKey, baseURL: "https://api.fish.audio/v1" });
     const rt = await OpenAIRealtimeWS.create(client, { model: "realtime-1-mini" });
     const audio = [];
+    let done = false;
     
     rt.socket.on("open", () => {
       rt.send({
@@ -511,9 +516,16 @@ Go
       rt.close();
     });
     rt.on("response.done", event => {
+      done = true;
       console.log(`\n[response ${event.response.status}]`);
+      if (event.response.status !== "completed") process.exitCode = 1;
       writeFileSync("reply.pcm", Buffer.concat(audio)); // 16-bit PCM, mono, 24 kHz
       rt.close();
+    });
+    rt.socket.on("close", () => {
+      if (done) return;
+      console.error("\n[closed before the response completed]");
+      process.exitCode = 1;
     });
     
     
@@ -590,6 +602,9 @@ Go
     			log.Fatalf("\n[error %s] %s", e.Error.Code, e.Error.Message)
     		case realtime.ResponseDoneEvent:
     			fmt.Printf("\n[response %s]\n", e.Response.Status)
+    			if e.Response.Status != "completed" {
+    				log.Fatal("the response did not complete")
+    			}
     			return
     		}
     	}
@@ -926,4 +941,4 @@ YesNo
 
 [Suggest edits](https://github.com/fishaudio/docs/edit/main/api-reference/endpoint/websocket/realtime.mdx)[Raise issue](https://github.com/fishaudio/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/api-reference/endpoint/websocket/realtime)
 
-[Duplex API Converse](https://docs.fish.audio/api-reference/endpoint/websocket/duplex-api-converse)[Voice Design](https://docs.fish.audio/api-reference/endpoint/openapi-v1/voice-design)
+[Duplex API Converse](https://docs.fish.audio/api-reference/endpoint/websocket/duplex-api-converse)[Chat Completions (Realtime1-Mini)](https://docs.fish.audio/api-reference/endpoint/openapi-v1/chat-completions)

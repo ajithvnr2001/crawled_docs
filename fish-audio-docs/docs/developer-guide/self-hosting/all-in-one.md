@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/self-hosting/all-in-one/
 title: All-in-One container - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:19.070302+00:00
+fetched_at: 2026-12-18T14:10:27.176016+00:00
 ---
 
 # All-in-One container - Fish Audio
@@ -54,7 +54,7 @@ In Networked Ledger and Air-gapped, any non-empty bearer token is accepted and r
 
 ## Capacity
 
-Each container admits a bounded load. Beyond it, requests queue and latency climbs; a `transcribe-stream-1` container refuses new sessions (429) instead. Your deployment guide gives the limits for your model; validate latency and error rate before you change them.
+Each container admits a bounded load. Beyond it, requests queue and latency climbs; a `transcribe-stream-1` or `transcribe-stream-2` container refuses new sessions (429) instead. Your deployment guide gives the limits for your model; validate latency and error rate before you change them.
 
 ## Next steps
 

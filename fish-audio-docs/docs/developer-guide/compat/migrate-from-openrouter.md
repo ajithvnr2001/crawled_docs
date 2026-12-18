@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/compat/migrate-from-openrouter/
 title: Migrate from OpenRouter - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T16:09:54.142656+00:00
+fetched_at: 2026-12-18T14:10:27.455831+00:00
 ---
 
 # Migrate from OpenRouter - Fish Audio
@@ -37,6 +37,8 @@ Configure the client once. `serverURL` takes the `/api/v1` prefix:
     
     import { OpenRouter } from "@openrouter/sdk";
     
+    // Without this check, the SDK would send your OPENROUTER_API_KEY to Fish Audio.
+    if (!process.env.FISH_API_KEY) throw new Error("Set FISH_API_KEY to your Fish Audio API key.");
     const client = new OpenRouter({
       apiKey: process.env.FISH_API_KEY,
       serverURL: "https://api.fish.audio/compat/api/v1",
@@ -69,7 +71,7 @@ Feature| Supported
 ---|---  
 Text to speech (streamed)| ✓  
 Speech to text + word timestamps| ✓  
-Model catalog (full schema)| ✓  
+Model catalog| ✓ (not with the OpenRouter SDKs)  
 `temperature` / `top_p` / `repetition_penalty`| ✓ (top level)  
 `input_references` (stateless cloning)| ✓  
 Chat-modality audio & Realtime| via the OpenAI SDK  
@@ -157,6 +159,8 @@ Python
 curl
     
     
+    import fs from "node:fs";
+    
     const audio = fs.readFileSync("hello.mp3");
     
     const result = await client.stt.createTranscriptionMultipart({
@@ -203,8 +207,11 @@ Python
 curl
     
     
-    const page = await client.models.list({});
-    const ids = page.result.data.map(m => m.id);
+    // The OpenRouter SDK's models.list() rejects this catalog (see below).
+    const res = await fetch("https://api.fish.audio/compat/api/v1/models");
+    if (!res.ok) throw new Error(await res.text());
+    const { data } = (await res.json()) as { data: { id: string }[] };
+    const ids = data.map(m => m.id);
     // ["fish-audio/s3-pro", "fish-audio/s3-pro-free", ...]
     
     
@@ -227,7 +234,7 @@ curl
     curl https://api.fish.audio/compat/api/v1/models
     
 
-Entries validate against the OpenRouter `Model` schema: **every required field is present, and the ones with no Fish counterpart are explicitly`null` rather than missing**, so SDK model validation passes and `model.context_length` reads as `None`/`null` instead of raising. Four fields are always `null`: `context_length`, `default_parameters`, `per_request_limits`, and `supported_voices`. Six optional ones (`alias_target`, `benchmarks`, `expiration_date`, `hugging_face_id`, `knowledge_cutoff`, and `reasoning`) are simply absent; don’t write code that expects the key to exist. Filter with `output_modalities=speech` or `text` to list one direction only.
+Entries follow the OpenRouter `Model` schema, except that they have no `endpoints` list. Fields with no Fish counterpart are explicitly `null` rather than missing, so `model.context_length` reads as `None`/`null` instead of raising. Because `endpoints` is missing, `models.list()` in the OpenRouter SDKs fails with `ResponseValidationError` (checked with `@openrouter/sdk` 1.5.250 and `openrouter` 1.3.316 for Python on December 17, 2026): read the catalog with plain HTTP, as in the Node tab, or with the OpenAI SDK. Four fields are always `null`: `context_length`, `default_parameters`, `per_request_limits`, and `supported_voices`. Six optional ones (`alias_target`, `benchmarks`, `expiration_date`, `hugging_face_id`, `knowledge_cutoff`, and `reasoning`) are simply absent; don’t write code that expects the key to exist. Filter with `output_modalities=speech` or `text` to list one direction only.
 
 ## Error handling
 

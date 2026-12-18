@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/quickstart/
 title: Voice Agents Quickstart - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T18:11:22.559060+00:00
+fetched_at: 2026-12-18T14:10:30.508578+00:00
 ---
 
 # Voice Agents Quickstart - Fish Audio
@@ -29,7 +29,7 @@ Create a voice agent and have your first conversation in minutes
 
 Copy pageCopy page
 
-Build a voice agent and talk to it in a few minutes. Use the console for a no-code path, or do everything over the API and reach your agent on the phone or on your own page. **Prerequisites**
+Build a voice agent and talk to it in a few minutes. Use the [console](https://fish.ai/app) for a no-code path, or do everything over the API and reach your agent on the phone or on your own page. **Prerequisites**
 
   * A Fish Audio account.
   * Every account starts with a $5 trial balance. It pays for web, phone, and API sessions at the normal rates, including token-billed LLMs. After that, usage is billed per second against your API credit.
@@ -38,7 +38,7 @@ Build a voice agent and talk to it in a few minutes. Use the console for a no-co
 
 ## Build with a coding assistant
 
-Working in Claude Code, Codex, Cursor, or another coding assistant? Create a key on the [API keys](https://fish.audio/app/agents/api-keys?new=1) page and add it to your project’s `.env` file as `FISH_API_KEY=...`. Then paste this prompt. The assistant asks what your agent should do, follows the API path on this page, and gives you a link to a demo you can talk to.
+Working in Claude Code, Codex, Cursor, or another coding assistant? Create a key on the [API keys](https://fish.ai/app/api-keys?new=1) page and add it to your project’s `.env` file as `FISH_API_KEY=...`. Then paste this prompt. The assistant asks what your agent should do, follows the API path on this page, and gives you a link to a demo you can talk to.
 
 Prompt
     
@@ -75,7 +75,7 @@ Writing Python or JavaScript? The [quickstart with the SDKs](https://docs.fish.a
 
 Create an agent
 
-Go to [Agents](https://fish.audio/app/agents) and click **New agent**. Give it a name. You land in the Builder immediately.
+Go to [Agents](https://fish.ai/app/agents) and click **New agent**. Give it a name. You land in the Builder immediately.
 
 2
 
@@ -113,7 +113,7 @@ Your agent is live. Choose how people reach it.
 
 Get an API key
 
-Create a key on the [API keys](https://fish.audio/app/agents/api-keys?new=1) page of the console and copy it. The key is shown once. Keep it on your server and out of browsers and apps.
+Create a key on the [API keys](https://fish.ai/app/api-keys?new=1) page of the console and copy it. The key is shown once. Keep it on your server and out of browsers and apps.
 
 Set the key
     
@@ -269,7 +269,7 @@ Place a test call in the console. It takes no code and no phone number, so it is
 Print the link to your agent
     
     
-    echo "https://fish.audio/app/agents/$AGENT_ID"
+    echo "https://fish.ai/app/agents/$AGENT_ID"
     
 
 Open the link. Agents created over the API appear in the console like any other. Click **Test call** in the top bar. Your browser asks for the microphone, then you are talking to your agent.A test call is a preview for you. It runs the agent’s draft, which right after publishing matches the published version. To put the agent in front of your users, use **Phone** or **Your own page**. See [Preview calls](https://docs.fish.audio/agents/test/preview-calls).

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/text-to-speech/
 title: Text to Speech Guide - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:30:58.425225+00:00
+fetched_at: 2026-12-18T14:10:26.972143+00:00
 ---
 
 # Text to Speech Guide - Fish Audio
@@ -334,15 +334,23 @@ To use audio and timings while they arrive, call `tts.stream_with_timestamps()`.
 
 ### Instant voice cloning (reference audio)
 
-Instead of a saved `reference_id`, pass raw audio plus its transcript to clone a voice on the fly, with no training step. Best with a clean 10–30s sample.
+Instead of a saved `reference_id`, pass raw audio plus its transcript to clone a voice on the fly, with no training step. Best with a clean 10–30s sample. To run the example as written, download the [voice cloning sample clip](https://docs.fish.audio/features/voice-cloning#quick-start): `curl -fO https://docs.fish.audio/samples/sample-voice.mp3`.
     
     
     from fishaudio.types import ReferenceAudio
     
-    with open("sample.wav", "rb") as f:
+    with open("sample-voice.mp3", "rb") as f:
         audio = client.tts.convert(
             text="Spoken in the reference voice.",
-            references=[ReferenceAudio(audio=f.read(), text="Transcript of the sample.")],
+            references=[ReferenceAudio(
+                audio=f.read(),
+                # the exact words spoken in the sample
+                text="Hello, and thank you for trying Fish Audio. This "
+                "recording is a short reference sample for voice cloning. "
+                "It has one speaker, a quiet room, and clear, steady "
+                "speech, which is all a good clone needs. Upload it, and "
+                "you will hear new sentences spoken in this same voice.",
+            )],
         )
     
 

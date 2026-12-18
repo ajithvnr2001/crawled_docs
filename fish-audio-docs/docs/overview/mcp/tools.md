@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/overview/mcp/tools/
 title: MCP Tools - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:30:58.134558+00:00
+fetched_at: 2026-12-18T14:10:29.538095+00:00
 ---
 
 # MCP Tools - Fish Audio
@@ -18,7 +18,7 @@ Back to top
   * Sound effects
   * File uploads
   * Images and video
-  * Story Studio
+  * Audiobooks
   * Asset library
   * Account and feedback
 
@@ -97,9 +97,9 @@ Tool| What it does| Read-only| Charges credits
 `get_generation_result`| Get terminal media results and billing; this may reconcile provider state.| Yes|   
 `list_media_generations`| List this account’s latest image and video generations in a workspace, newest first.| Yes|   
   
-## Story Studio
+## Audiobooks
 
-A project holds chapters, and chapters hold blocks (a paragraph or heading), each with its own voice. These tools edit the same projects as the [Story Studio editor](https://fish.audio/app/story-studio), and edits show up in an open editor. Importing and editing are free; audio [costs credits](https://docs.fish.audio/overview/mcp#credits), and the agent quotes it first. A block needs new audio when it has none or its text, voice, or settings changed. If a block is changed back to an earlier version, `studio_generate` reuses that audio for free. No tool deletes projects or chapters; delete them in the editor. A [voice acting](https://fish.audio/app/voice-acting) project is made of scenes, lines, and roles. `studio_import_script` reads a script into a draft for you to review, and `studio_create_project` then creates the project from it. `studio_perform` and `studio_retake` record lines with Drama 3, quoting the credits first. `studio_share` creates a public link where anyone who has it can listen to an export and comment line by line.
+A project holds chapters, and chapters hold blocks (a paragraph or heading), each with its own voice. These tools edit the same projects as the [Audiobooks editor](https://fish.audio/app/audiobooks), and edits show up in an open editor. Audiobooks was formerly called Story Studio. The tool descriptions still use the old name, and the tool names start with `studio_`. Importing and editing are free; audio [costs credits](https://docs.fish.audio/overview/mcp#credits), and the agent quotes it first. A block needs new audio when it has none or its text, voice, or settings changed. If a block is changed back to an earlier version, `studio_generate` reuses that audio for free. No tool deletes projects or chapters; delete them in the editor. A [voice acting](https://fish.audio/app/voice-acting) project is made of scenes, lines, and roles. `studio_import_script` reads a script into a draft for you to review, and `studio_create_project` then creates the project from it. `studio_perform` and `studio_retake` record lines with Drama 3, quoting the credits first. `studio_share` creates a public link where anyone who has it can listen to an export and comment line by line.
 
 Tool| What it does| Read-only| Charges credits  
 ---|---|---|---  

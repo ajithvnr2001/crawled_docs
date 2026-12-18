@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/models-pricing/models/transcribe-2/
 title: Transcribe 2 - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:30:59.598467+00:00
+fetched_at: 2026-12-18T14:10:27.622958+00:00
 ---
 
 # Transcribe 2 - Fish Audio
@@ -43,7 +43,7 @@ Launch price, through December 31, 2026| $0.06 / audio hour| $0.12 / session hou
 Price from January 1, 2027| $0.16 / audio hour| $0.26 / session hour  
 Follows| `transcribe-1-pro`| `transcribe-stream-1`  
   
-Write the model name exactly as shown. A file request without it, or with any other value, is served and billed as `transcribe-1`; a realtime connection without it, or with any other well-formed name, gets `transcribe-stream-1`. See [Pricing & Rate Limits](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#automatic-speech-recognition-asr-models).
+Write the model name exactly as shown. A file request without it, or with a name that is not one of the file models, is served and billed as `transcribe-1` through December 31, 2026, and as `transcribe-2-pro` after that; a realtime connection without it, or with any other well-formed name, gets `transcribe-stream-1`. This holds for the two names on each other’s endpoint too: `transcribe-stream-2` sent to `POST /v1/asr`, or `transcribe-2-pro` sent to the realtime WebSocket, is served by that endpoint’s default model, without an error. A file response does not name the model that served it; a live session names it in `session_started.config.model`. See [Pricing & Rate Limits](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#automatic-speech-recognition-asr-models).
 
 ## transcribe-2-pro
 

@@ -323,3 +323,4 @@
 {"url": "https://docs.fish.audio/api-reference/endpoint/agent/disable-tool-signing/", "file": "api-reference/endpoint/agent/disable-tool-signing.md", "title": "Disable Voice Agent Tool Signing - Fish Audio", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.fish.audio/overview/mcp/models/", "file": "overview/mcp/models.md", "title": "MCP image and video models - Fish Audio", "method": "scrapling+scrapegraph"}
 {"url": "https://docs.fish.audio/api-reference/endpoint/agent/rotate-tool-signing-secret/", "file": "api-reference/endpoint/agent/rotate-tool-signing-secret.md", "title": "Rotate Voice Agent Tool Signing Secret - Fish Audio", "method": "scrapling+scrapegraph"}
+{"url": "https://docs.fish.audio/api-reference/endpoint/openapi-v1/chat-completions/", "file": "api-reference/endpoint/openapi-v1/chat-completions.md", "title": "Chat Completions (Realtime1-Mini) - Fish Audio", "method": "scrapling+scrapegraph"}

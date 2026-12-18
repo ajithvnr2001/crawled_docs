@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/compat/migrate-from-openai/
 title: Migrate from OpenAI TTS to Fish Audio - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-07T20:56:45.616678+00:00
+fetched_at: 2026-12-18T14:10:28.758204+00:00
 ---
 
 # Migrate from OpenAI TTS to Fish Audio - Fish Audio
@@ -52,6 +52,8 @@ Node
     
     import OpenAI from "openai";
     
+    // Without this check, the SDK would send your OPENAI_API_KEY to Fish Audio.
+    if (!process.env.FISH_API_KEY) throw new Error("Set FISH_API_KEY to your Fish Audio API key.");
     const client = new OpenAI({
       baseURL: "https://api.fish.audio/compat/v1",
       apiKey: process.env.FISH_API_KEY,
@@ -73,7 +75,7 @@ Voice library listing| –
   
 ## Text to speech
 
-`POST /v1/audio/speech` These samples use `fish-audio/s3-pro`; the OpenAI model names below map to `fish-audio/s2.1-pro`.
+`POST /compat/v1/audio/speech` These samples use `fish-audio/s3-pro`; the OpenAI model names below map to `fish-audio/s2.1-pro`.
 
 Python
 
@@ -140,7 +142,7 @@ Your existing model names carry over: `tts-1`, `tts-1-hd`, and `gpt-4o-mini-tts`
 
 ## Transcription
 
-`POST /v1/audio/transcriptions`
+`POST /compat/v1/audio/transcriptions` To run the examples as written, download the 10-second [sample clip](https://docs.fish.audio/features/speech-to-text#quick-start): `curl -fO https://docs.fish.audio/samples/sample-speech.mp3`.
 
 Python
 
@@ -151,7 +153,7 @@ curl
     
     tr = client.audio.transcriptions.create(
         model="fish-audio/transcribe-2-pro",
-        file=open("meeting.wav", "rb"),
+        file=open("sample-speech.mp3", "rb"),
         response_format="verbose_json",  # json | verbose_json | text | srt | vtt
         timestamp_granularities=["word"],
     )
@@ -162,7 +164,7 @@ curl
     
     const tr = await client.audio.transcriptions.create({
       model: "fish-audio/transcribe-2-pro",
-      file: fs.createReadStream("meeting.wav"),
+      file: fs.createReadStream("sample-speech.mp3"),
       response_format: "verbose_json", // json | verbose_json | text | srt | vtt
       timestamp_granularities: ["word"],
     });
@@ -172,7 +174,7 @@ curl
     curl https://api.fish.audio/compat/v1/audio/transcriptions \
       -H "Authorization: Bearer $FISH_API_KEY" \
       -F model=fish-audio/transcribe-2-pro \
-      -F file=@meeting.wav \
+      -F file=@sample-speech.mp3 \
       -F response_format=verbose_json \
       -F 'timestamp_granularities[]=word'
     
@@ -181,11 +183,11 @@ curl
 
 In `verbose_json`, the Whisper-engine internals (`avg_logprob`, `no_speech_prob`, `compression_ratio`, `temperature`) are neutral constants; don’t build quality filters on them.
 
-The OpenAI SDK’s `client.audio.translations` has no counterpart here: `POST /v1/audio/translations` is a 404. Transcribe in the source language and translate the text downstream.
+The OpenAI SDK’s `client.audio.translations` has no counterpart here: `POST /compat/v1/audio/translations` is a 404. Transcribe in the source language and translate the text downstream.
 
 ## Chat-modality audio
 
-`POST /v1/chat/completions` serves TTS and STT in the chat-completions shape, for SDKs and frameworks that only speak chat: LangChain, Vercel AI SDK, and similar. For **speech output** , request the audio modality; the last user message’s text is synthesized:
+`POST /compat/v1/chat/completions` serves TTS and STT in the chat-completions shape, for SDKs and frameworks that only speak chat: LangChain, Vercel AI SDK, and similar. For **speech output** , request the audio modality; the last user message’s text is synthesized:
 
 Python
 
@@ -234,12 +236,13 @@ With `stream: true` the audio arrives over SSE in base64 chunks that are safe to
 
 ## Realtime WebSocket
 
-`wss://api.fish.audio/compat/v1/realtime?model=fish-audio/s3-pro` The SDK derives the WebSocket URL from the same client:
+`wss://api.fish.audio/compat/v1/realtime?model=fish-audio/s3-pro` The SDK derives the WebSocket URL from the same client. In Node.js it needs the `ws` package: `npm install openai ws`.
     
     
     import OpenAI from "openai";
     import { OpenAIRealtimeWS } from "openai/beta/realtime/ws";
     
+    if (!process.env.FISH_API_KEY) throw new Error("Set FISH_API_KEY to your Fish Audio API key.");
     const client = new OpenAI({
       baseURL: "https://api.fish.audio/compat/v1",
       apiKey: process.env.FISH_API_KEY,
@@ -260,6 +263,10 @@ With `stream: true` the audio arrives over SSE in base64 chunks that are safe to
       rt.send({ type: "response.create" });
     });
     rt.on("response.output_audio.delta", ev => playChunk(ev.delta));
+    rt.on("response.done", ev => {
+      if (ev.response.status !== "completed") process.exitCode = 1;
+      rt.close();
+    });
     
 
 The essentials: the endpoint speaks the Realtime **GA** event names, you drive turn detection yourself (`input_audio_buffer.commit` ends an utterance; server-side VAD is refused, not ignored), and transcription runs over the same socket or in a dedicated transcription session. The full event list, format and voice rules, and transcription-session handshakes are in the [Realtime protocol reference](https://docs.fish.audio/developer-guide/compat/realtime-protocol).
@@ -278,7 +285,7 @@ Errors map to your SDK’s typed exceptions (`AuthenticationError`, `RateLimitEr
     }
     
 
-Errors from the Fish Audio API keep their original status (for example 402 when your account is out of credit) and carry `type: "provider_error"` plus `"metadata": {"provider_name": "fish-audio"}`. Errors from the compatibility layer itself carry no `metadata`. Rate limits return 429 with a `Retry-After` header. Authentication produces both kinds, and the `type` tells you which problem you have. No key, or a header that can’t be parsed, is a 401 with `type: "authentication_error"` and no `metadata`: nothing was checked against your account. A key that fails validation is a 401 with `type: "provider_error"` and `metadata.provider_name: "fish-audio"`: the key itself is invalid. Both surface as your SDK’s `AuthenticationError`. `GET /v1/models` is unauthenticated and answers even without a key, so it is not a way to check whether a key is valid.
+Errors from the Fish Audio API keep their original status (for example 402 when your account is out of credit) and carry `type: "provider_error"` plus `"metadata": {"provider_name": "fish-audio"}`. Errors from the compatibility layer itself carry no `metadata`. Rate limits return 429 with a `Retry-After` header. Authentication produces both kinds, and the `type` tells you which problem you have. No key, or a header that can’t be parsed, is a 401 with `type: "authentication_error"` and no `metadata`: nothing was checked against your account. A key that fails validation is a 401 with `type: "provider_error"` and `metadata.provider_name: "fish-audio"`: the key itself is invalid. Both surface as your SDK’s `AuthenticationError`. `GET /compat/v1/models` is unauthenticated and answers even without a key, so it is not a way to check whether a key is valid.
 
 ## Going further
 

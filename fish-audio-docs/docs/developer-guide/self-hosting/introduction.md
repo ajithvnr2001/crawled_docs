@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/self-hosting/introduction/
 title: Introduction - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:18.940479+00:00
+fetched_at: 2026-12-18T14:10:27.118828+00:00
 ---
 
 # Introduction - Fish Audio
@@ -79,7 +79,7 @@ Data sovereignty| Text, audio, transcripts, and reference voices stay inside you
 
   * **Text to speech** with S2.1 Pro, Drama 3, or S3 Pro, over [HTTP](https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech) and [WebSocket streaming](https://docs.fish.audio/api-reference/endpoint/websocket/tts-live).
   * **Reference voices.** A request that names a voice by `reference_id` uses that voice’s archive on the deployment. Your team’s fish.audio voices and Fish Audio’s official voices get there by hand, or over HTTPS through the optional voice sync. The hosted voice library is never read at request time.
-  * **Speech to text** : recordings with `transcribe-1-pro` over [`POST /v1/asr`](https://docs.fish.audio/api-reference/endpoint/openapi-v1/speech-to-text), and live audio with `transcribe-stream-1` over the [realtime WebSocket](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime).
+  * **Speech to text** : recordings with `transcribe-1-pro` over [`POST /v1/asr`](https://docs.fish.audio/api-reference/endpoint/openapi-v1/speech-to-text), and live audio with `transcribe-stream-2` or `transcribe-stream-1` over the [realtime WebSocket](https://docs.fish.audio/api-reference/endpoint/websocket/asr-realtime).
   * **Timestamps** , optional, where the model offers them: [word and segment timestamps](https://docs.fish.audio/api-reference/endpoint/openapi-v1/text-to-speech-stream-with-timestamps) for text to speech, and word timings for speech to text.
 
 Other Fish Audio products are hosted-only unless your agreement says otherwise.

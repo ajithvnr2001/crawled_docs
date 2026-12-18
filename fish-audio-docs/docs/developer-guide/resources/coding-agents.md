@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/resources/coding-agents/
 title: AI Coding Assistants - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:30:59.772546+00:00
+fetched_at: 2026-12-18T14:10:30.077566+00:00
 ---
 
 # AI Coding Assistants - Fish Audio
@@ -163,7 +163,7 @@ Claude Code, Codex, and VS Code add the server for every project. In Cursor, add
 
 ### Account MCP
 
-With the [account MCP server](https://docs.fish.audio/overview/mcp) at `https://api.fish.audio/mcp`, your agent works in your account: it can search the voice library, clone voices, generate speech, transcribe audio, create images and videos, and produce Story Studio projects (OAuth sign-in, no API key). See the [MCP server guide](https://docs.fish.audio/overview/mcp) for client setup and the [tool list](https://docs.fish.audio/overview/mcp/tools) for what the agent can call.
+With the [account MCP server](https://docs.fish.audio/overview/mcp) at `https://api.fish.audio/mcp`, your agent works in your account: it can search the voice library, clone voices, generate speech, transcribe audio, create images and videos, and produce Audiobooks projects (OAuth sign-in, no API key). See the [MCP server guide](https://docs.fish.audio/overview/mcp) for client setup and the [tool list](https://docs.fish.audio/overview/mcp/tools) for what the agent can call.
 
 This site also exposes [llms.txt](https://docs.fish.audio/llms.txt) and [llms-full.txt](https://docs.fish.audio/llms-full.txt) for agents that fetch docs directly.
 

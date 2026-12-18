@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/pricing/
 title: Voice Agents Pricing & Limits - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:31:01.272721+00:00
+fetched_at: 2026-12-18T14:10:30.280474+00:00
 ---
 
 # Voice Agents Pricing & Limits - Fish Audio
@@ -54,10 +54,12 @@ These charges apply while a web session, a phone call, or a [preview call](https
 Charge| Price  
 ---|---  
 Conversation| $0.035 per minute through December 31, 2026, then $0.07  
+Silence| $0.0035 per minute after 10 seconds without speech  
 Phone surcharge| +$0.01 per minute (+$0.04 to a toll-free number)  
 LLM usage| Included on the basic LLMs, by token on the others  
   
   * **Conversation** covers speech recognition, the agent’s voice, the basic LLMs, knowledge base retrieval, tool calls, and [post-call analysis](https://docs.fish.audio/agents/monitor/post-call-analysis). The Growth and Scale plans have a lower rate. A call admitted on burst costs $0.12 per minute on every plan.
+  * **Silence** is billed at a lower rate. Once neither side has spoken for 10 seconds, the rest of that silence costs 5% of your plan’s standard rate: $0.0035 per minute on Pay as you go and Starter, $0.0034 on Growth, $0.00325 on Scale, and $0.006 for calls on burst. The discount through December 31, 2026 doesn’t apply to silence, and the phone surcharge is still charged. Enterprise contracts set their own silence rate.
   * **Phone surcharge** is added on calls through a purchased number, and not on imported SIP numbers or WhatsApp calls. See Phone calls.
   * **LLM usage** depends on the model your agent runs. See LLM models.
 
@@ -126,7 +128,7 @@ LLM tokens| The agent’s, the simulated user’s, and the judge’s, each at th
   * An agent on a [custom LLM](https://docs.fish.audio/agents/build/custom-llm) endpoint carries no charge for its own tokens.
   * A run that ends in **Error** or is cancelled before starting is not charged. Every repeat of a test is a run of its own.
 
-With no conversation rate to cover them, the basic models are billed on their tokens in Simulation tests, at rates set by the LLM providers like every other model. The result of each run shows what it was charged, and the [Agents billing page](https://fish.audio/app/agents/billing) lists the platform fee and each participant’s tokens.
+With no conversation rate to cover them, the basic models are billed on their tokens in Simulation tests, at rates set by the LLM providers like every other model. The result of each run shows what it was charged, and the [Agents billing page](https://fish.ai/app/billing) lists the platform fee and each participant’s tokens.
 
 ## Trial balance
 
@@ -136,7 +138,7 @@ Every account starts with a one-time **$5 trial balance** , about 140 minutes of
   * **Every charge draws on it first.** Only what the trial balance does not cover is charged to your API credit.
   * **A session can start on any model** , token-billed ones included, as long as the trial balance or your API credit is above zero. The same goes for running Simulation tests.
 
-The [Agents billing page](https://fish.audio/app/agents/billing) shows how much of the trial balance is left, and the Agents home page shows it as a usage meter.
+The [Agents billing page](https://fish.ai/app/billing) shows how much of the trial balance is left, and the Agents home page shows it as a usage meter.
 
 ## Plans
 
@@ -174,7 +176,7 @@ A concurrent call, also called a line, is one conversation in progress. A line i
 
   * **What uses a line.** A web or app session from the moment it is created, an outbound call from the moment it is dialed, and an inbound phone or WhatsApp call once there is a line to answer it on. A session nobody joins gives its line back after 60 seconds.
   * **What does not.** [Preview calls](https://docs.fish.audio/agents/test/preview-calls) in the Builder, of which a team can run two at a time, and [Simulation tests](https://docs.fish.audio/agents/test/agent-tests#simulation-tests).
-  * **More lines.** Move to a larger plan, or add lines to your plan at $8 per line per month. Free accounts cannot add lines. The [Agents billing page](https://fish.audio/app/agents/billing) shows the lines in use and your limit.
+  * **More lines.** Move to a larger plan, or add lines to your plan at $8 per line per month. Free accounts cannot add lines. The [Agents billing page](https://fish.ai/app/billing) shows the lines in use and your limit.
   * **Earlier limits.** A team that had a higher limit before plans were introduced keeps it.
 
 With every line in use, what happens to a new call depends on how it arrives.
@@ -186,7 +188,7 @@ Outbound call| Refused with `429` and the reason `concurrency_limit_exceeded`
 Inbound phone call| Rings for up to 30 seconds while the platform waits for a line. If none frees up, a spoken message says that all lines are busy and the call ends  
 Inbound WhatsApp call| Declined right away  
   
-Both `429` answers carry `retry_after`, the seconds to wait before trying again. Session creation on a [public agent](https://docs.fish.audio/agents/deploy/public-agents#rate-limiting) is also rate limited per visitor IP and per agent. **Burst** keeps admitting calls above your limit, up to three times the limit. A call admitted on burst bills its conversation at $0.12 per minute, and its other charges stay the same. Turn burst on from the [Agents billing page](https://fish.audio/app/agents/billing). Free accounts cannot use burst.
+Both `429` answers carry `retry_after`, the seconds to wait before trying again. Session creation on a [public agent](https://docs.fish.audio/agents/deploy/public-agents#rate-limiting) is also rate limited per visitor IP and per agent. **Burst** keeps admitting calls above your limit, up to three times the limit. A call admitted on burst bills its conversation at $0.12 per minute, and its other charges stay the same. Turn burst on from the [Agents billing page](https://fish.ai/app/billing). Free accounts cannot use burst.
 
 ### Phone numbers
 
@@ -204,7 +206,7 @@ Usage is charged to your **API credit** , the same prepaid balance as the Fish A
   * Simulation test runs are charged when they finish.
   * Number rental is charged daily.
 
-Every charge is listed on the [Agents billing page](https://fish.audio/app/agents/billing).
+Every charge is listed on the [Agents billing page](https://fish.ai/app/billing).
 
 ## Examples
 

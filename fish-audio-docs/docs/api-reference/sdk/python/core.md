@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/core/
 title: Core - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:31:06.671290+00:00
+fetched_at: 2026-12-18T14:10:17.185827+00:00
 ---
 
 # Core - Fish Audio
@@ -13,15 +13,6 @@ fetched_at: 2026-12-17T14:31:06.671290+00:00
 
 Back to top
 
-  * fishaudio.core.models
-    * HIDDEN
-  * APIModel Objects
-    * to_dict
-    * one_of
-    * json_object
-    * no_content
-    * parse_items
-    * parse
   * fishaudio.core.retry
     * Retry
     * MAX_RETRY_AFTER
@@ -34,13 +25,34 @@ Back to top
     * to_httpx_ws_kwargs
     * httpx_ws_kwargs
     * disconnect_message
+  * fishaudio.core.request_options
+  * RequestOptions Objects
+    * __init__
+    * get_timeout
+  * RequestOptionsDict Objects
+    * RequestOptionsLike
+    * as_request_options
+    * option_name
   * fishaudio.core.pagination
   * Page Objects
     * to_dict
   * AsyncPage Objects
     * to_dict
   * AsyncPager Objects
-  * fishaudio.core.omit
+  * fishaudio.core.models
+    * HIDDEN
+  * APIModel Objects
+    * to_dict
+    * one_of
+    * json_object
+    * no_content
+    * parse_items
+    * parse
+  * fishaudio.core.batches
+  * BatchWait Objects
+    * wait
+  * AsyncBatchWait Objects
+    * wait
   * fishaudio.core.client_wrapper
     * FileInput
     * MsgpackField
@@ -66,19 +78,6 @@ Back to top
     * send_list
     * client
     * close
-  * fishaudio.core.batches
-  * BatchWait Objects
-    * wait
-  * AsyncBatchWait Objects
-    * wait
-  * fishaudio.core.request_options
-  * RequestOptions Objects
-    * __init__
-    * get_timeout
-  * RequestOptionsDict Objects
-    * RequestOptionsLike
-    * as_request_options
-    * option_name
   * fishaudio.core.iterators
   * AudioStream Objects
     * __init__
@@ -100,6 +99,7 @@ Back to top
     * segments
     * aclose
     * collect
+  * fishaudio.core.omit
 
 
 
@@ -110,71 +110,6 @@ Reference
 Copy pageCopy page
 
 Copy pageCopy page
-
-# fishaudio.core.models
-
-Response models that accept whatever the API sends.
-
-#### HIDDEN
-
-How a credential in a response is shown when the model is printed.
-
-## APIModel Objects
-    
-    
-    class APIModel(BaseModel)
-    
-
-A response object of the API. The API can add fields and values at any time, so nothing it sends is refused: a field this version of the SDK does not know is an attribute too, a value of another type than declared is kept as it was sent, and a missing field is None.
-
-#### to_dict
-    
-    
-    def to_dict() -> dict[str, Any]
-    
-
-The JSON object exactly as the API sent it, as a new dict.
-
-#### one_of
-    
-    
-    def one_of(key: str, models: Mapping[str, type[APIModel]]) -> PlainValidator
-    
-
-Validate an object as the model that its `key` field names. An object of a kind this version does not know becomes a plain `APIModel`.
-
-#### json_object
-    
-    
-    def json_object(response: httpx.Response) -> dict[str, Any]
-    
-
-The response’s JSON object. Raises `APIError` for any other body.
-
-#### no_content
-    
-    
-    def no_content(response: httpx.Response) -> None
-    
-
-Check the answer of an operation without a result: no body, or JSON. Anything else, such as a proxy’s sign-in page, is not the API’s answer and raises `APIError`.
-
-#### parse_items
-    
-    
-    def parse_items(response: httpx.Response, data: dict[str, Any], key: str,
-                    model: type[M]) -> list[M]
-    
-
-Each item of the list `data[key]` as `model`; one that is not an object is kept. A page without that list is not the API’s answer.
-
-#### parse
-    
-    
-    def parse(response: httpx.Response, model: type[M]) -> M
-    
-
-The response’s JSON object as `model`.
 
 # fishaudio.core.retry
 
@@ -259,6 +194,107 @@ The httpx-ws connect arguments for `ws_options`, or for the defaults when it is 
 
 The error text for a connection that closed with `code` and `reason` while the SDK still expected messages.
 
+# fishaudio.core.request_options
+
+Request-level options for API calls.
+
+## RequestOptions Objects
+    
+    
+    class RequestOptions()
+    
+
+Options that can be provided on a per-request basis to override client defaults. Every call that takes `request_options` also takes them as a plain dict with the same names, such as `request_options={"timeout": 30}`. The ElevenLabs Python SDK names three of the options differently. They are accepted here too, as arguments and as dict keys, with the same effect: `timeout_in_seconds` for `timeout`, `additional_query_parameters` for `additional_query_params` and `additional_body_parameters` for `additional_body_params`. Both names of one option together raise ValueError, also when one is None; a dict key that is neither name of an option (such as ElevenLabs’ `chunk_size`) raises TypeError. **Attributes** :
+
+  * `timeout` \- Override the client’s default timeout (in seconds). It limits each wait of an attempt (to connect, to send, for the next bytes of the response), not the whole call
+  * `max_retries` \- How many times to send the request again after a failed connection, a 408, a 429 or a 5xx. Only calls that are safe to repeat use it: the reads of `client.agents`, its outbound call and campaign create (each with an idempotency key), `account.get_package`, `account.get_credits`, `voices.list`, `voices.get` and `client.request` with GET. The outbound call and campaign create are also sent again on a 409 whose reason is `idempotency_key_conflict`. For all of these it defaults to 2. Every other call is sent once, whatever this says; to retry one, catch the error and call again, or pass the client an `httpx_client` whose transport retries, for example `FishAudio(httpx_client=httpx.Client(timeout=240.0, transport=httpx.HTTPTransport(retries=3)))`; with `AsyncFishAudio` use `httpx.AsyncClient` and `httpx.AsyncHTTPTransport`. A client you pass in keeps its own timeout, which is 5 seconds if you set none. httpx retries only failed connection attempts, not error responses.
+  * `additional_headers` \- Additional headers to include in the request
+  * `additional_query_params` \- Additional query parameters to include. They replace a parameter of the call with the same name
+  * `additional_body_params` \- Additional top-level fields of the JSON, form or MessagePack body, such as one this version of the SDK does not have yet. They replace a field of the call with the same name. On the MessagePack calls (`tts.convert`, `tts.stream`, `tts.convert_with_timestamps`, `tts.stream_with_timestamps` and `asr.transcribe`), TTS `references` are encoded as the `references` argument is, so audio stays binary; an ASR field is bytes or a binary file (sent as binary), or a str, int, float or bool. A value that cannot be sent raises TypeError before the request, naming the field. A GET takes none: it raises TypeError
+
+**Example** :
+    
+    
+    client.tts.convert(text="Hello", request_options=RequestOptions(timeout=30))
+    
+    # The same, as a dict, with the ElevenLabs name
+    client.tts.convert(text="Hello", request_options={"timeout_in_seconds": 30})
+    
+
+#### __init__
+    
+    
+    def __init__(*,
+                 timeout: Optional[float] = OMIT,
+                 max_retries: Optional[int] = None,
+                 additional_headers: Optional[dict[str, str]] = None,
+                 additional_query_params: Optional[dict[str, str]] = OMIT,
+                 additional_body_params: Optional[dict[str, Any]] = OMIT,
+                 timeout_in_seconds: Optional[float] = OMIT,
+                 additional_query_parameters: Optional[dict[str, Any]] = OMIT,
+                 additional_body_parameters: Optional[dict[str, Any]] = OMIT)
+    
+
+**Arguments** :
+
+  * `timeout` \- See the class
+  * `max_retries` \- See the class
+  * `additional_headers` \- See the class
+  * `additional_query_params` \- See the class
+  * `additional_body_params` \- See the class
+  * `timeout_in_seconds` \- The ElevenLabs name of `timeout`
+  * `additional_query_parameters` \- The ElevenLabs name of `additional_query_params`
+  * `additional_body_parameters` \- The ElevenLabs name of `additional_body_params`
+
+**Raises** :
+
+  * `ValueError` \- If both names of one option are given, None included
+
+
+
+#### get_timeout
+    
+    
+    def get_timeout() -> Optional[httpx.Timeout]
+    
+
+Convert timeout to httpx.Timeout if set.
+
+## RequestOptionsDict Objects
+    
+    
+    class RequestOptionsDict(TypedDict)
+    
+
+`RequestOptions` as a plain dict, with our names or the ElevenLabs names (one of each pair), as every call that takes `request_options` accepts it.
+
+#### RequestOptionsLike
+
+What a `request_options` argument takes: a `RequestOptions`, or a dict with our names or the ElevenLabs names. `RequestOptionsDict` lists the keys for autocomplete; any mapping, such as a dict stored in a variable or one typed with the ElevenLabs `RequestOptions`, is accepted too.
+
+#### as_request_options
+    
+    
+    def as_request_options(
+            request_options: Optional[RequestOptionsLike]
+    ) -> Optional[RequestOptions]
+    
+
+`request_options` as a `RequestOptions`: a mapping is converted, with our names or the ElevenLabs names. Anything else is returned as it is. **Raises** :
+
+  * `TypeError` \- For a key of a mapping that is not an option
+  * `ValueError` \- If both names of one option are given
+
+
+
+#### option_name
+    
+    
+    def option_name(options: Any, option: str) -> str
+    
+
+The name the caller gave `option` of `options` under: ours or the ElevenLabs one.
+
 # fishaudio.core.pagination
 
 Pages of list operations.
@@ -317,9 +353,140 @@ The JSON object exactly as the API sent it, as a new dict.
 
 A list call of the async client: `await` it for one page, or loop over it with `async for` to get every item. Nothing is sent before that.
 
-# fishaudio.core.omit
+# fishaudio.core.models
 
-OMIT sentinel for distinguishing None from not-provided parameters.
+Response models that accept whatever the API sends.
+
+#### HIDDEN
+
+How a credential in a response is shown when the model is printed.
+
+## APIModel Objects
+    
+    
+    class APIModel(BaseModel)
+    
+
+A response object of the API. The API can add fields and values at any time, so nothing it sends is refused: a field this version of the SDK does not know is an attribute too, a value of another type than declared is kept as it was sent, and a missing field is None.
+
+#### to_dict
+    
+    
+    def to_dict() -> dict[str, Any]
+    
+
+The JSON object exactly as the API sent it, as a new dict.
+
+#### one_of
+    
+    
+    def one_of(key: str, models: Mapping[str, type[APIModel]]) -> PlainValidator
+    
+
+Validate an object as the model that its `key` field names. An object of a kind this version does not know becomes a plain `APIModel`.
+
+#### json_object
+    
+    
+    def json_object(response: httpx.Response) -> dict[str, Any]
+    
+
+The response’s JSON object. Raises `APIError` for any other body.
+
+#### no_content
+    
+    
+    def no_content(response: httpx.Response) -> None
+    
+
+Check the answer of an operation without a result: no body, or JSON. Anything else, such as a proxy’s sign-in page, is not the API’s answer and raises `APIError`.
+
+#### parse_items
+    
+    
+    def parse_items(response: httpx.Response, data: dict[str, Any], key: str,
+                    model: type[M]) -> list[M]
+    
+
+Each item of the list `data[key]` as `model`; one that is not an object is kept. A page without that list is not the API’s answer.
+
+#### parse
+    
+    
+    def parse(response: httpx.Response, model: type[M]) -> M
+    
+
+The response’s JSON object as `model`.
+
+# fishaudio.core.batches
+
+`client.agents.tests.batches.wait`, the one method of `client.agents` that is not an operation of the API. The generated clients inherit it.
+
+## BatchWait Objects
+    
+    
+    class BatchWait()
+    
+
+#### wait
+    
+    
+    def wait(
+            agent_id: str,
+            batch_id: str,
+            *,
+            timeout: float = 1800,
+            poll_interval: float = 3,
+            request_options: Optional[RequestOptionsLike] = None
+    ) -> "AgentTestBatch"
+    
+
+Wait until every run of a test batch has finished, and return the batch with its counts and its runs. A completed batch is not a passed one: compare `passed` with `run_count`. **Arguments** :
+
+  * `agent_id` \- The agent the batch belongs to
+  * `batch_id` \- The batch, from `batches.create`
+  * `timeout` \- Seconds after which it stops asking. A request under way is not cut off; `request_options` has the timeout of each
+  * `poll_interval` \- Seconds between two requests
+  * `request_options` \- Request-level overrides for each request
+
+**Raises** :
+
+  * `BatchTimeoutError` \- If the batch is still running after `timeout`. It goes on running: call `wait` again, or `batches.cancel` to drop the runs that have not started
+
+
+
+## AsyncBatchWait Objects
+    
+    
+    class AsyncBatchWait()
+    
+
+#### wait
+    
+    
+    async def wait(
+            agent_id: str,
+            batch_id: str,
+            *,
+            timeout: float = 1800,
+            poll_interval: float = 3,
+            request_options: Optional[RequestOptionsLike] = None
+    ) -> "AgentTestBatch"
+    
+
+Wait until every run of a test batch has finished, and return the batch with its counts and its runs. A completed batch is not a passed one: compare `passed` with `run_count`. **Arguments** :
+
+  * `agent_id` \- The agent the batch belongs to
+  * `batch_id` \- The batch, from `batches.create`
+  * `timeout` \- Seconds after which it stops asking. A request under way is not cut off; `request_options` has the timeout of each
+  * `poll_interval` \- Seconds between two requests
+  * `request_options` \- Request-level overrides for each request
+
+**Raises** :
+
+  * `BatchTimeoutError` \- If the batch is still running after `timeout`. It goes on running: call `wait` again, or `batches.cancel` to drop the runs that have not started
+
+
 
 # fishaudio.core.client_wrapper
 
@@ -633,177 +800,6 @@ Get underlying httpx.AsyncClient for advanced usage (e.g., WebSockets).
 
 Close the HTTP client, unless it was supplied.
 
-# fishaudio.core.batches
-
-`client.agents.tests.batches.wait`, the one method of `client.agents` that is not an operation of the API. The generated clients inherit it.
-
-## BatchWait Objects
-    
-    
-    class BatchWait()
-    
-
-#### wait
-    
-    
-    def wait(
-            agent_id: str,
-            batch_id: str,
-            *,
-            timeout: float = 1800,
-            poll_interval: float = 3,
-            request_options: Optional[RequestOptionsLike] = None
-    ) -> "AgentTestBatch"
-    
-
-Wait until every run of a test batch has finished, and return the batch with its counts and its runs. A completed batch is not a passed one: compare `passed` with `run_count`. **Arguments** :
-
-  * `agent_id` \- The agent the batch belongs to
-  * `batch_id` \- The batch, from `batches.create`
-  * `timeout` \- Seconds after which it stops asking. A request under way is not cut off; `request_options` has the timeout of each
-  * `poll_interval` \- Seconds between two requests
-  * `request_options` \- Request-level overrides for each request
-
-**Raises** :
-
-  * `BatchTimeoutError` \- If the batch is still running after `timeout`. It goes on running: call `wait` again, or `batches.cancel` to drop the runs that have not started
-
-
-
-## AsyncBatchWait Objects
-    
-    
-    class AsyncBatchWait()
-    
-
-#### wait
-    
-    
-    async def wait(
-            agent_id: str,
-            batch_id: str,
-            *,
-            timeout: float = 1800,
-            poll_interval: float = 3,
-            request_options: Optional[RequestOptionsLike] = None
-    ) -> "AgentTestBatch"
-    
-
-Wait until every run of a test batch has finished, and return the batch with its counts and its runs. A completed batch is not a passed one: compare `passed` with `run_count`. **Arguments** :
-
-  * `agent_id` \- The agent the batch belongs to
-  * `batch_id` \- The batch, from `batches.create`
-  * `timeout` \- Seconds after which it stops asking. A request under way is not cut off; `request_options` has the timeout of each
-  * `poll_interval` \- Seconds between two requests
-  * `request_options` \- Request-level overrides for each request
-
-**Raises** :
-
-  * `BatchTimeoutError` \- If the batch is still running after `timeout`. It goes on running: call `wait` again, or `batches.cancel` to drop the runs that have not started
-
-
-
-# fishaudio.core.request_options
-
-Request-level options for API calls.
-
-## RequestOptions Objects
-    
-    
-    class RequestOptions()
-    
-
-Options that can be provided on a per-request basis to override client defaults. Every call that takes `request_options` also takes them as a plain dict with the same names, such as `request_options={"timeout": 30}`. The ElevenLabs Python SDK names three of the options differently. They are accepted here too, as arguments and as dict keys, with the same effect: `timeout_in_seconds` for `timeout`, `additional_query_parameters` for `additional_query_params` and `additional_body_parameters` for `additional_body_params`. Both names of one option together raise ValueError, also when one is None; a dict key that is neither name of an option (such as ElevenLabs’ `chunk_size`) raises TypeError. **Attributes** :
-
-  * `timeout` \- Override the client’s default timeout (in seconds). It limits each wait of an attempt (to connect, to send, for the next bytes of the response), not the whole call
-  * `max_retries` \- How many times to send the request again after a failed connection, a 408, a 429 or a 5xx. Only calls that are safe to repeat use it: the reads of `client.agents`, its outbound call and campaign create (each with an idempotency key), `account.get_package`, `account.get_credits`, `voices.list`, `voices.get` and `client.request` with GET. They default to 2. Every other call is sent once, whatever this says; to retry one, catch the error and call again, or pass the client an `httpx_client` whose transport retries, for example `FishAudio(httpx_client=httpx.Client(timeout=240.0, transport=httpx.HTTPTransport(retries=3)))`; with `AsyncFishAudio` use `httpx.AsyncClient` and `httpx.AsyncHTTPTransport`. A client you pass in keeps its own timeout, which is 5 seconds if you set none. httpx retries only failed connection attempts, not error responses.
-  * `additional_headers` \- Additional headers to include in the request
-  * `additional_query_params` \- Additional query parameters to include. They replace a parameter of the call with the same name
-  * `additional_body_params` \- Additional top-level fields of the JSON, form or MessagePack body, such as one this version of the SDK does not have yet. They replace a field of the call with the same name. On the MessagePack calls (`tts.convert`, `tts.stream`, `tts.convert_with_timestamps`, `tts.stream_with_timestamps` and `asr.transcribe`), TTS `references` are encoded as the `references` argument is, so audio stays binary; an ASR field is bytes or a binary file (sent as binary), or a str, int, float or bool. A value that cannot be sent raises TypeError before the request, naming the field. A GET takes none: it raises TypeError
-
-**Example** :
-    
-    
-    client.tts.convert(text="Hello", request_options=RequestOptions(timeout=30))
-    
-    # The same, as a dict, with the ElevenLabs name
-    client.tts.convert(text="Hello", request_options={"timeout_in_seconds": 30})
-    
-
-#### __init__
-    
-    
-    def __init__(*,
-                 timeout: Optional[float] = OMIT,
-                 max_retries: Optional[int] = None,
-                 additional_headers: Optional[dict[str, str]] = None,
-                 additional_query_params: Optional[dict[str, str]] = OMIT,
-                 additional_body_params: Optional[dict[str, Any]] = OMIT,
-                 timeout_in_seconds: Optional[float] = OMIT,
-                 additional_query_parameters: Optional[dict[str, Any]] = OMIT,
-                 additional_body_parameters: Optional[dict[str, Any]] = OMIT)
-    
-
-**Arguments** :
-
-  * `timeout` \- See the class
-  * `max_retries` \- See the class
-  * `additional_headers` \- See the class
-  * `additional_query_params` \- See the class
-  * `additional_body_params` \- See the class
-  * `timeout_in_seconds` \- The ElevenLabs name of `timeout`
-  * `additional_query_parameters` \- The ElevenLabs name of `additional_query_params`
-  * `additional_body_parameters` \- The ElevenLabs name of `additional_body_params`
-
-**Raises** :
-
-  * `ValueError` \- If both names of one option are given, None included
-
-
-
-#### get_timeout
-    
-    
-    def get_timeout() -> Optional[httpx.Timeout]
-    
-
-Convert timeout to httpx.Timeout if set.
-
-## RequestOptionsDict Objects
-    
-    
-    class RequestOptionsDict(TypedDict)
-    
-
-`RequestOptions` as a plain dict, with our names or the ElevenLabs names (one of each pair), as every call that takes `request_options` accepts it.
-
-#### RequestOptionsLike
-
-What a `request_options` argument takes: a `RequestOptions`, or a dict with our names or the ElevenLabs names. `RequestOptionsDict` lists the keys for autocomplete; any mapping, such as a dict stored in a variable or one typed with the ElevenLabs `RequestOptions`, is accepted too.
-
-#### as_request_options
-    
-    
-    def as_request_options(
-            request_options: Optional[RequestOptionsLike]
-    ) -> Optional[RequestOptions]
-    
-
-`request_options` as a `RequestOptions`: a mapping is converted, with our names or the ElevenLabs names. Anything else is returned as it is. **Raises** :
-
-  * `TypeError` \- For a key of a mapping that is not an option
-  * `ValueError` \- If both names of one option are given
-
-
-
-#### option_name
-    
-    
-    def option_name(options: Any, option: str) -> str
-    
-
-The name the caller gave `option` of `options` under: ours or the ElevenLabs one.
-
 # fishaudio.core.iterators
 
 Audio stream wrappers with collection utilities.
@@ -1098,6 +1094,10 @@ Read the whole stream and return the complete audio with its timings. Call this 
   * `RuntimeError` \- If iteration has already started
 
 
+
+# fishaudio.core.omit
+
+OMIT sentinel for distinguishing None from not-provided parameters.
 
 Was this page helpful?
 

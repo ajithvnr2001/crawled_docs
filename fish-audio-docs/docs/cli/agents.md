@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/cli/agents/
 title: Manage Voice Agents - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T18:11:19.463524+00:00
+fetched_at: 2026-12-18T14:10:29.873151+00:00
 ---
 
 # Manage Voice Agents - Fish Audio
@@ -198,7 +198,7 @@ Inspect `fa agent list-agent-versions "$agent_id" --json`. Find the row where `i
 
 ## Connect Google Calendar
 
-If Google Calendar is available in [Integrations](https://fish.audio/app/agents/integrations/), authorize it there first. Check the provider tools and select a connection in the agent’s workspace.
+If Google Calendar is available in [Integrations](https://fish.ai/app/integrations), authorize it there first. Check the provider tools and select a connection in the agent’s workspace.
     
     
     fa agent list-integration-providers --json

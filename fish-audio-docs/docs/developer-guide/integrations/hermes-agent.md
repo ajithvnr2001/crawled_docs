@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/integrations/hermes-agent/
 title: Hermes Agent - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:31:00.372605+00:00
+fetched_at: 2026-12-18T14:10:29.989241+00:00
 ---
 
 # Hermes Agent - Fish Audio
@@ -193,7 +193,7 @@ Under host plugin isolation (`plugins.isolation: host`), the `hermes fish` termi
 
   * **Billing** : Synthesis, transcription, voice cloning, and voice design are billed to your Fish Audio API credits (see [Pricing & Rate Limits](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits)). `fish_settings`, `fish_account`, `fish_pronunciations`, `/fish setup`, `/fish status`, `/fish balance`, and `hermes fish doctor --no-synth` do not incur Fish Audio charges.
   * **Approvals** : Cloning or deleting voices and deleting pronunciation dictionaries or historical versions from chat go through Hermes’s approval gate. On the Desktop **Voices** page, you confirm speaker consent and deletions directly on the page.
-  * **Plugin vs. MCP server** : This plugin authenticates with a developer API key (billed to API credits) and registers Fish Audio as Hermes’s speech and transcription provider. For Story Studio projects, image generation, or video generation billed to web app plan credits over OAuth, connect the [Fish Audio MCP server](https://docs.fish.audio/overview/mcp) instead (`hermes mcp add fish-audio --url https://api.fish.audio/mcp --auth oauth --connect-timeout 180` on Hermes 0.21.7 or newer).
+  * **Plugin vs. MCP server** : This plugin authenticates with a developer API key (billed to API credits) and registers Fish Audio as Hermes’s speech and transcription provider. For Audiobooks projects, image generation, or video generation billed to web app plan credits over OAuth, connect the [Fish Audio MCP server](https://docs.fish.audio/overview/mcp) instead (`hermes mcp add fish-audio --url https://api.fish.audio/mcp --auth oauth --connect-timeout 180` on Hermes 0.21.7 or newer).
 
 
 

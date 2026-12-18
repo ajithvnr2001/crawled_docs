@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/resources/
 title: Resources - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:31:05.887312+00:00
+fetched_at: 2026-12-18T14:10:19.503864+00:00
 ---
 
 # Resources - Fish Audio
@@ -13,58 +13,42 @@ fetched_at: 2026-12-17T14:31:05.887312+00:00
 
 Back to top
 
-  * fishaudio.resources.voices
-  * VoicesClient Objects
+  * fishaudio.resources.agents.deployments
+  * AgentsDeploymentsClient Objects
     * list
-    * get
+  * AsyncAgentsDeploymentsClient Objects
+    * list
+  * fishaudio.resources.agents.tests_folders
+  * AgentsTestsFoldersClient Objects
+    * list
     * create
     * update
     * delete
-  * AsyncVoicesClient Objects
+  * AsyncAgentsTestsFoldersClient Objects
     * list
-    * get
     * create
     * update
     * delete
-  * fishaudio.resources.agents.tests_runs
-  * AgentsTestsRunsClient Objects
+  * fishaudio.resources.agents.campaigns_contacts
+  * AgentsCampaignsContactsClient Objects
     * list
+    * add
     * get
-  * AsyncAgentsTestsRunsClient Objects
-    * list
-    * get
-  * fishaudio.resources.agents.tests
-  * AgentsTestsClient Objects
-    * list
-    * create
-    * get
-    * update
     * delete
-    * attach
-    * detach
-  * AsyncAgentsTestsClient Objects
+    * clear
+  * AsyncAgentsCampaignsContactsClient Objects
     * list
-    * create
+    * add
     * get
-    * update
     * delete
-    * attach
-    * detach
-  * fishaudio.resources.agents.phone_numbers
-  * AgentsPhoneNumbersClient Objects
+    * clear
+  * fishaudio.resources.agents.templates
+  * AgentsTemplatesClient Objects
     * list
-    * create
     * get
-    * update
-    * delete
-    * update_sip_config
-  * AsyncAgentsPhoneNumbersClient Objects
+  * AsyncAgentsTemplatesClient Objects
     * list
-    * create
     * get
-    * update
-    * delete
-    * update_sip_config
   * fishaudio.resources.agents.tools
   * AgentsToolsClient Objects
     * list
@@ -88,23 +72,101 @@ Back to top
     * rotate_signing_secret
     * delete_previous_signing_secret
     * list_agents
+  * fishaudio.resources.agents.tests
+  * AgentsTestsClient Objects
+    * list
+    * create
+    * get
+    * update
+    * delete
+    * attach
+    * detach
+  * AsyncAgentsTestsClient Objects
+    * list
+    * create
+    * get
+    * update
+    * delete
+    * attach
+    * detach
+  * fishaudio.resources.agents.background_sounds
+  * AgentsBackgroundSoundsClient Objects
+    * list
+    * create
+    * delete
+    * get_preview
+  * AsyncAgentsBackgroundSoundsClient Objects
+    * list
+    * create
+    * delete
+    * get_preview
   * fishaudio.resources.agents
-  * fishaudio.resources.agents.tests_folders
-  * AgentsTestsFoldersClient Objects
+  * fishaudio.resources.agents.campaigns
+  * AgentsCampaignsClient Objects
     * list
     * create
+    * get
     * update
     * delete
-  * AsyncAgentsTestsFoldersClient Objects
+    * start
+    * pause
+    * resume
+    * stop
+    * export
+  * AsyncAgentsCampaignsClient Objects
     * list
     * create
+    * get
     * update
     * delete
-  * fishaudio.resources.agents.deployments
-  * AgentsDeploymentsClient Objects
+    * start
+    * pause
+    * resume
+    * stop
+    * export
+  * fishaudio.resources.agents.versions
+  * AgentsVersionsClient Objects
     * list
-  * AsyncAgentsDeploymentsClient Objects
+    * get
+    * update
+    * rollback
+  * AsyncAgentsVersionsClient Objects
     * list
+    * get
+    * update
+    * rollback
+  * fishaudio.resources.agents.agents
+  * AgentsClient Objects
+    * list
+    * create
+    * get
+    * update
+    * delete
+    * get_widget
+    * clone
+    * test_custom_llm
+    * publish
+  * AsyncAgentsClient Objects
+    * list
+    * create
+    * get
+    * update
+    * delete
+    * get_widget
+    * clone
+    * test_custom_llm
+    * publish
+  * fishaudio.resources.agents.whatsapp_accounts
+  * AgentsWhatsappAccountsClient Objects
+    * list
+    * create
+    * get
+    * delete
+  * AsyncAgentsWhatsappAccountsClient Objects
+    * list
+    * create
+    * get
+    * delete
   * fishaudio.resources.agents.knowledge_sources
   * AgentsKnowledgeSourcesClient Objects
     * list
@@ -120,11 +182,70 @@ Back to top
     * update
     * delete
     * list_agents
+  * fishaudio.resources.agents.calls
+  * AgentsCallsClient Objects
+    * create
+  * AsyncAgentsCallsClient Objects
+    * create
+  * fishaudio.resources.agents.integrations_providers
+  * AgentsIntegrationsProvidersClient Objects
+    * list
+  * AsyncAgentsIntegrationsProvidersClient Objects
+    * list
+  * fishaudio.resources.agents.phone_numbers
+  * AgentsPhoneNumbersClient Objects
+    * list
+    * create
+    * get
+    * update
+    * delete
+    * update_sip_config
+  * AsyncAgentsPhoneNumbersClient Objects
+    * list
+    * create
+    * get
+    * update
+    * delete
+    * update_sip_config
+  * fishaudio.resources.agents.tests_tools
+  * AgentsTestsToolsClient Objects
+    * list
+  * AsyncAgentsTestsToolsClient Objects
+    * list
+  * fishaudio.resources.agents.knowledge
+  * AgentsKnowledgeClient Objects
+  * AsyncAgentsKnowledgeClient Objects
+  * fishaudio.resources.agents.tests_runs
+  * AgentsTestsRunsClient Objects
+    * list
+    * get
+  * AsyncAgentsTestsRunsClient Objects
+    * list
+    * get
+  * fishaudio.resources.agents.disclosure_clips
+  * AgentsDisclosureClipsClient Objects
+    * list
+    * create
+    * delete
+  * AsyncAgentsDisclosureClipsClient Objects
+    * list
+    * create
+    * delete
+  * fishaudio.resources.agents.integrations
+  * AgentsIntegrationsClient Objects
+  * AsyncAgentsIntegrationsClient Objects
   * fishaudio.resources.agents.llm_models
   * AgentsLlmModelsClient Objects
     * list
   * AsyncAgentsLlmModelsClient Objects
     * list
+  * fishaudio.resources.agents.config
+  * AgentsConfigClient Objects
+    * get
+    * update
+  * AsyncAgentsConfigClient Objects
+    * get
+    * update
   * fishaudio.resources.agents.tests_batches
   * AgentsTestsBatchesClient Objects
     * list
@@ -138,72 +259,6 @@ Back to top
     * get
     * update
     * cancel
-  * fishaudio.resources.agents.tests_settings
-  * AgentsTestsSettingsClient Objects
-    * get
-    * update
-  * AsyncAgentsTestsSettingsClient Objects
-    * get
-    * update
-  * fishaudio.resources.agents.integrations_connections
-  * AgentsIntegrationsConnectionsClient Objects
-    * list
-    * create
-    * get
-    * update
-    * delete
-    * attach
-    * detach
-    * update_credentials
-  * AsyncAgentsIntegrationsConnectionsClient Objects
-    * list
-    * create
-    * get
-    * update
-    * delete
-    * attach
-    * detach
-    * update_credentials
-  * fishaudio.resources.agents.knowledge_folders
-  * AgentsKnowledgeFoldersClient Objects
-    * list
-    * create
-    * update
-    * delete
-  * AsyncAgentsKnowledgeFoldersClient Objects
-    * list
-    * create
-    * update
-    * delete
-  * fishaudio.resources.agents.campaigns_contacts
-  * AgentsCampaignsContactsClient Objects
-    * list
-    * add
-    * get
-    * delete
-    * clear
-  * AsyncAgentsCampaignsContactsClient Objects
-    * list
-    * add
-    * get
-    * delete
-    * clear
-  * fishaudio.resources.agents.tests_tools
-  * AgentsTestsToolsClient Objects
-    * list
-  * AsyncAgentsTestsToolsClient Objects
-    * list
-  * fishaudio.resources.agents.background_sounds
-  * AgentsBackgroundSoundsClient Objects
-    * list
-    * create
-    * delete
-    * get_preview
-  * AsyncAgentsBackgroundSoundsClient Objects
-    * list
-    * create
-    * delete
-    * get_preview
   * fishaudio.resources.agents.do_not_call
   * AgentsDoNotCallClient Objects
     * list
@@ -234,136 +289,48 @@ Back to top
     * get_recording
     * rerun_analysis
     * delete
-  * fishaudio.resources.agents.whatsapp_accounts
-  * AgentsWhatsappAccountsClient Objects
+  * fishaudio.resources.agents.integrations_connections
+  * AgentsIntegrationsConnectionsClient Objects
     * list
     * create
     * get
+    * update
     * delete
-  * AsyncAgentsWhatsappAccountsClient Objects
+    * attach
+    * detach
+    * update_credentials
+  * AsyncAgentsIntegrationsConnectionsClient Objects
     * list
     * create
     * get
+    * update
     * delete
-  * fishaudio.resources.agents.integrations_providers
-  * AgentsIntegrationsProvidersClient Objects
-    * list
-  * AsyncAgentsIntegrationsProvidersClient Objects
-    * list
-  * fishaudio.resources.agents.integrations
-  * AgentsIntegrationsClient Objects
-  * AsyncAgentsIntegrationsClient Objects
+    * attach
+    * detach
+    * update_credentials
   * fishaudio.resources.agents.phone_numbers_available
   * AgentsPhoneNumbersAvailableClient Objects
     * list
   * AsyncAgentsPhoneNumbersAvailableClient Objects
     * list
-  * fishaudio.resources.agents.versions
-  * AgentsVersionsClient Objects
-    * list
-    * get
-    * update
-    * rollback
-  * AsyncAgentsVersionsClient Objects
-    * list
-    * get
-    * update
-    * rollback
-  * fishaudio.resources.agents.disclosure_clips
-  * AgentsDisclosureClipsClient Objects
+  * fishaudio.resources.agents.knowledge_folders
+  * AgentsKnowledgeFoldersClient Objects
     * list
     * create
-    * delete
-  * AsyncAgentsDisclosureClipsClient Objects
-    * list
-    * create
-    * delete
-  * fishaudio.resources.agents.campaigns
-  * AgentsCampaignsClient Objects
-    * list
-    * create
-    * get
     * update
     * delete
-    * start
-    * pause
-    * resume
-    * stop
-    * export
-  * AsyncAgentsCampaignsClient Objects
+  * AsyncAgentsKnowledgeFoldersClient Objects
     * list
     * create
-    * get
     * update
     * delete
-    * start
-    * pause
-    * resume
-    * stop
-    * export
-  * fishaudio.resources.agents.knowledge
-  * AgentsKnowledgeClient Objects
-  * AsyncAgentsKnowledgeClient Objects
-  * fishaudio.resources.agents.templates
-  * AgentsTemplatesClient Objects
-    * list
-    * get
-  * AsyncAgentsTemplatesClient Objects
-    * list
-    * get
-  * fishaudio.resources.agents.agents
-  * AgentsClient Objects
-    * list
-    * create
+  * fishaudio.resources.agents.tests_settings
+  * AgentsTestsSettingsClient Objects
     * get
     * update
-    * delete
-    * get_widget
-    * clone
-    * test_custom_llm
-    * publish
-  * AsyncAgentsClient Objects
-    * list
-    * create
+  * AsyncAgentsTestsSettingsClient Objects
     * get
     * update
-    * delete
-    * get_widget
-    * clone
-    * test_custom_llm
-    * publish
-  * fishaudio.resources.agents.calls
-  * AgentsCallsClient Objects
-    * create
-  * AsyncAgentsCallsClient Objects
-    * create
-  * fishaudio.resources.agents.config
-  * AgentsConfigClient Objects
-    * get
-    * update
-  * AsyncAgentsConfigClient Objects
-    * get
-    * update
-  * fishaudio.resources.tts
-  * TTSClient Objects
-    * stream
-    * convert
-    * stream_with_timestamps
-    * convert_with_timestamps
-    * stream_websocket
-  * AsyncTTSClient Objects
-    * stream
-    * convert
-    * stream_with_timestamps
-    * convert_with_timestamps
-    * stream_websocket
-  * fishaudio.resources.auth
-  * AuthTokensClient Objects
-    * create
-  * AsyncAuthTokensClient Objects
-    * create
-  * AuthClient Objects
-  * AsyncAuthClient Objects
   * fishaudio.resources.duplex
   * DuplexStream Objects
     * reply_text
@@ -379,6 +346,13 @@ Back to top
     * resume_listening
   * DuplexClient Objects
   * AsyncDuplexClient Objects
+  * fishaudio.resources.auth
+  * AuthTokensClient Objects
+    * create
+  * AsyncAuthTokensClient Objects
+    * create
+  * AuthClient Objects
+  * AsyncAuthClient Objects
   * fishaudio.resources.realtime
     * sync_text_source
     * async_text_source
@@ -403,20 +377,19 @@ Back to top
     * closing_after_outcome
     * iter_websocket_audio
     * aiter_websocket_audio
-  * fishaudio.resources.account
-  * AccountClient Objects
-    * get_credits
-    * get_package
-  * AsyncAccountClient Objects
-    * get_credits
-    * get_package
-  * fishaudio.resources.asr
-  * ASRClient Objects
-    * transcribe
-    * stream_websocket
-  * AsyncASRClient Objects
-    * transcribe
-    * stream_websocket
+  * fishaudio.resources.voices
+  * VoicesClient Objects
+    * list
+    * get
+    * create
+    * update
+    * delete
+  * AsyncVoicesClient Objects
+    * list
+    * get
+    * create
+    * update
+    * delete
   * fishaudio.resources.asr_realtime
     * encode_config
     * encode_message
@@ -435,6 +408,33 @@ Back to top
     * add_context
     * configure
     * keepalive
+  * fishaudio.resources.tts
+  * TTSClient Objects
+    * stream
+    * convert
+    * stream_with_timestamps
+    * convert_with_timestamps
+    * stream_websocket
+  * AsyncTTSClient Objects
+    * stream
+    * convert
+    * stream_with_timestamps
+    * convert_with_timestamps
+    * stream_websocket
+  * fishaudio.resources.asr
+  * ASRClient Objects
+    * transcribe
+    * stream_websocket
+  * AsyncASRClient Objects
+    * transcribe
+    * stream_websocket
+  * fishaudio.resources.account
+  * AccountClient Objects
+    * get_credits
+    * get_package
+  * AsyncAccountClient Objects
+    * get_credits
+    * get_package
 
 
 
@@ -446,414 +446,94 @@ Copy pageCopy page
 
 Copy pageCopy page
 
-# fishaudio.resources.voices
+# fishaudio.resources.agents.deployments
 
-Voice management namespace client.
+`client.agents.deployments`.
 
-## VoicesClient Objects
+## AgentsDeploymentsClient Objects
     
     
-    class VoicesClient()
-    
-
-Synchronous voice management operations.
-
-#### list
-    
-    
-    def list(
-        *,
-        page_size: int = 10,
-        page_number: int = 1,
-        title: Optional[str] = OMIT,
-        tags: Optional[Union[builtins.list[str], str]] = OMIT,
-        self_only: bool = False,
-        author_id: Optional[str] = OMIT,
-        language: Optional[Union[builtins.list[str], str]] = OMIT,
-        title_language: Optional[Union[builtins.list[str], str]] = OMIT,
-        sort_by: Optional[str] = OMIT,
-        request_options: Optional[RequestOptionsLike] = None
-    ) -> PaginatedResponse[Voice]
+    class AgentsDeploymentsClient()
     
 
-List available voices/models. Sent again after a lost connection, 408, 429 or 5xx, at most `request_options.max_retries` times (2 by default). **Arguments** :
-
-  * `page_size` \- Number of results per page
-  * `page_number` \- Page number (1-indexed)
-  * `title` \- Search term, matched against title, description and tags (with `self_only`, the title only)
-  * `tags` \- Filter by tags (single tag or list)
-  * `self_only` \- Only return user’s own voices
-  * `author_id` \- Filter by author ID
-  * `language` \- Filter by language(s)
-  * `title_language` \- Filter by title language(s)
-  * `sort_by` \- “score” (best match first in a title search of the public library, which then gives at most 200 matches), “task_count” (most used first) or “created_at” (newest first). Default: “score” when `title` is given without `self_only` or `author_id`, else “task_count”
-  * `request_options` \- Request-level overrides
-
-**Returns** : One page of voices, with the paging fields of the response. Read `total` as a count only when `total_is_exact` is True; request the next page while `has_more` is True **Example** :
-    
-    
-    client = FishAudio(api_key="...")
-    
-    # List your own voices, one page at a time
-    page_number = 1
-    while True:
-        voices = client.voices.list(
-            self_only=True, page_size=20, page_number=page_number
-        )
-        for voice in voices.items:
-            print(f"{voice.title}: {voice.id}")
-        if not voices.has_more:
-            break
-        page_number += 1
-    
-    # total is a count only when total_is_exact is True
-    if voices.total_is_exact:
-        print(f"{voices.total} voices")
-    
-    # Search by title, best match first
-    narrators = client.voices.list(title="narrator")
-    
-    # Filter by tags
-    tagged = client.voices.list(tags=["male", "english"])
-    
-
-#### get
-    
-    
-    def get(voice_id: str,
-            *,
-            request_options: Optional[RequestOptionsLike] = None) -> Voice
-    
-
-Get voice by ID. Sent again after a lost connection, 408, 429 or 5xx, at most `request_options.max_retries` times (2 by default). **Arguments** :
-
-  * `voice_id` \- Voice model ID
-  * `request_options` \- Request-level overrides
-
-**Returns** : Voice model details **Example** :
-    
-    
-    client = FishAudio(api_key="...")
-    voice = client.voices.get("voice_id_here")
-    print(voice.title, voice.description)
-    
-
-#### create
-    
-    
-    def create(*,
-               title: str,
-               voices: builtins.list[bytes],
-               description: Optional[str] = OMIT,
-               texts: Optional[builtins.list[str]] = OMIT,
-               tags: Optional[builtins.list[str]] = OMIT,
-               cover_image: Optional[bytes] = OMIT,
-               visibility: Visibility = "private",
-               train_mode: str = "fast",
-               enhance_audio_quality: bool = True,
-               request_options: Optional[RequestOptionsLike] = None) -> Voice
-    
-
-Create/clone a new voice. The SDK never sends it again itself, also not after a lost connection, 408, 429 or 5xx, whatever `request_options.max_retries` says: the API may have processed it. An `httpx_client` of your own that follows redirects, runs an auth flow or has a transport that retries can still send it again below the SDK. When the connection breaks or times out after the request may have reached the API, the `APIConnectionError` message ends with “The API may have created the voice: list your voices before you create it again, or you may get two.” **Arguments** :
-
-  * `title` \- Voice model name
-  * `voices` \- List of audio file bytes for training
-  * `description` \- Voice description
-  * `texts` \- Transcripts for voice samples
-  * `tags` \- Tags for categorization
-  * `cover_image` \- Cover image bytes
-  * `visibility` \- Visibility setting (public, unlist, private)
-  * `train_mode` \- Training mode (currently only “fast” supported)
-  * `enhance_audio_quality` \- Whether to enhance audio quality
-  * `request_options` \- Request-level overrides
-
-**Returns** : Created voice model **Example** :
-    
-    
-    client = FishAudio(api_key="...")
-    
-    with open("voice1.wav", "rb") as f1, open("voice2.wav", "rb") as f2:
-        voice = client.voices.create(
-            title="My Voice",
-            voices=[f1.read(), f2.read()],
-            description="Custom voice clone",
-            tags=["custom", "english"]
-        )
-    print(f"Created: {voice.id}")
-    
-
-#### update
-    
-    
-    def update(voice_id: str,
-               *,
-               title: Optional[str] = OMIT,
-               description: Optional[str] = OMIT,
-               cover_image: Optional[bytes] = OMIT,
-               visibility: Optional[Visibility] = OMIT,
-               tags: Optional[builtins.list[str]] = OMIT,
-               request_options: Optional[RequestOptionsLike] = None) -> None
-    
-
-Update voice metadata. The SDK never sends it again itself, also not after a lost connection, 408, 429 or 5xx, whatever `request_options.max_retries` says: the API may have processed it. An `httpx_client` of your own that follows redirects, runs an auth flow or has a transport that retries can still send it again below the SDK. When the connection breaks or times out after the request may have reached the API, the `APIConnectionError` message ends with “The API may have applied the change; sending it again is safe.” **Arguments** :
-
-  * `voice_id` \- Voice model ID
-  * `title` \- New title
-  * `description` \- New description
-  * `cover_image` \- New cover image bytes
-  * `visibility` \- New visibility setting
-  * `tags` \- New tags
-  * `request_options` \- Request-level overrides
-
-**Example** :
-    
-    
-    client = FishAudio(api_key="...")
-    client.voices.update(
-        "voice_id_here",
-        title="Updated Title",
-        visibility="public"
-    )
-    
-
-#### delete
-    
-    
-    def delete(voice_id: str,
-               *,
-               request_options: Optional[RequestOptionsLike] = None) -> None
-    
-
-Delete a voice. The SDK never sends it again itself, also not after a lost connection, 408, 429 or 5xx, whatever `request_options.max_retries` says: the API may have processed it. An `httpx_client` of your own that follows redirects, runs an auth flow or has a transport that retries can still send it again below the SDK. When the connection breaks or times out after the request may have reached the API, the `APIConnectionError` message ends with “It may already be deleted; sending it again is safe, and returns 404 if it was.” **Arguments** :
-
-  * `voice_id` \- Voice model ID
-  * `request_options` \- Request-level overrides
-
-**Example** :
-    
-    
-    client = FishAudio(api_key="...")
-    client.voices.delete("voice_id_here")
-    
-
-## AsyncVoicesClient Objects
-    
-    
-    class AsyncVoicesClient()
-    
-
-Asynchronous voice management operations.
-
-#### list
-    
-    
-    async def list(
-        *,
-        page_size: int = 10,
-        page_number: int = 1,
-        title: Optional[str] = OMIT,
-        tags: Optional[Union[builtins.list[str], str]] = OMIT,
-        self_only: bool = False,
-        author_id: Optional[str] = OMIT,
-        language: Optional[Union[builtins.list[str], str]] = OMIT,
-        title_language: Optional[Union[builtins.list[str], str]] = OMIT,
-        sort_by: Optional[str] = OMIT,
-        request_options: Optional[RequestOptionsLike] = None
-    ) -> PaginatedResponse[Voice]
-    
-
-List available voices/models (async). See sync version for details.
-
-#### get
-    
-    
-    async def get(voice_id: str,
-                  *,
-                  request_options: Optional[RequestOptionsLike] = None) -> Voice
-    
-
-Get voice by ID (async). See sync version for details.
-
-#### create
-    
-    
-    async def create(
-            *,
-            title: str,
-            voices: builtins.list[bytes],
-            description: Optional[str] = OMIT,
-            texts: Optional[builtins.list[str]] = OMIT,
-            tags: Optional[builtins.list[str]] = OMIT,
-            cover_image: Optional[bytes] = OMIT,
-            visibility: Visibility = "private",
-            train_mode: str = "fast",
-            enhance_audio_quality: bool = True,
-            request_options: Optional[RequestOptionsLike] = None) -> Voice
-    
-
-Create/clone a new voice (async). See sync version for details.
-
-#### update
-    
-    
-    async def update(voice_id: str,
-                     *,
-                     title: Optional[str] = OMIT,
-                     description: Optional[str] = OMIT,
-                     cover_image: Optional[bytes] = OMIT,
-                     visibility: Optional[Visibility] = OMIT,
-                     tags: Optional[builtins.list[str]] = OMIT,
-                     request_options: Optional[RequestOptionsLike] = None) -> None
-    
-
-Update voice metadata (async). See sync version for details.
-
-#### delete
-    
-    
-    async def delete(voice_id: str,
-                     *,
-                     request_options: Optional[RequestOptionsLike] = None) -> None
-    
-
-Delete a voice (async). See sync version for details.
-
-# fishaudio.resources.agents.tests_runs
-
-`client.agents.tests.runs`.
-
-## AgentsTestsRunsClient Objects
-    
-    
-    class AgentsTestsRunsClient()
-    
-
-Synchronous operations of `client.agents.tests.runs`.
+Synchronous operations of `client.agents.deployments`.
 
 #### list
     
     
     def list(
+            agent_id: str,
+            *,
+            cursor: str = OMIT,
+            page: int = OMIT,
+            include_total: bool = OMIT,
+            page_size: int = OMIT,
+            request_options: Optional[RequestOptions] = None
+    ) -> Page[AgentDeployment]
+    
+
+Every change of the agent’s live version, newest first: each publish that created a version and each rollback. Use it to see what was live when, and who or what moved it (`source`: `console`, `api`, or `unknown` for changes from before deployments were recorded). Paginate with `cursor` (from `next_cursor`) or `page`; the two are mutually exclusive. **Arguments** :
+
+  * `page` \- 1-based page number; mutually exclusive with cursor.
+  * `request_options` \- Request-level overrides
+
+
+
+## AsyncAgentsDeploymentsClient Objects
+    
+    
+    class AsyncAgentsDeploymentsClient()
+    
+
+Asynchronous operations of `client.agents.deployments`.
+
+#### list
+    
+    
+    def list(
+        agent_id: str,
         *,
-        agent_id: str = OMIT,
-        test_id: str = OMIT,
-        batch_id: str = OMIT,
-        status: Union[Literal["queued", "running", "passed", "failed", "error",
-                              "cancelled"], str] = OMIT,
-        test_type: Union[Literal["next_reply", "tool", "simulation"], str] = OMIT,
         cursor: str = OMIT,
         page: int = OMIT,
         include_total: bool = OMIT,
         page_size: int = OMIT,
         request_options: Optional[RequestOptions] = None
-    ) -> Page[AgentTestRunSummary]
+    ) -> AsyncPager[AgentDeployment]
     
 
-Your team’s test runs, newest first, filtered by agent, test, batch, status or test type. `status` takes one value, so `status=error` lists the runs that ended in an error and leaves out the `cancelled` ones. Items leave out the conversation and the judge’s output. Fetch one run with `GET /v1/agent/test-runs/{run_id}` for those. Paginate with `cursor` (follow `next_cursor` while `has_more` is true) or with `page` for offset pagination with a `total` count. The two are mutually exclusive. **Arguments** :
+Every change of the agent’s live version, newest first: each publish that created a version and each rollback. Use it to see what was live when, and who or what moved it (`source`: `console`, `api`, or `unknown` for changes from before deployments were recorded). Paginate with `cursor` (from `next_cursor`) or `page`; the two are mutually exclusive. **Arguments** :
 
-  * `page` \- 1-based page number, mutually exclusive with cursor.
+  * `page` \- 1-based page number; mutually exclusive with cursor.
   * `request_options` \- Request-level overrides
 
 
 
-#### get
+# fishaudio.resources.agents.tests_folders
+
+`client.agents.tests.folders`.
+
+## AgentsTestsFoldersClient Objects
     
     
-    def get(run_id: str,
-            *,
-            request_options: Optional[RequestOptions] = None) -> AgentTestRun
+    class AgentsTestsFoldersClient()
     
 
-Fetch one test run. Runs start `queued` and end `passed`, `failed`, `error` or `cancelled`. A simulation run takes minutes, so poll until it finishes. A `cancelled` run never started because its batch was cancelled first. It has no `started_at`, its `finished_at` is the time of the cancel, and it is not billed. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-## AsyncAgentsTestsRunsClient Objects
-    
-    
-    class AsyncAgentsTestsRunsClient()
-    
-
-Asynchronous operations of `client.agents.tests.runs`.
+Synchronous operations of `client.agents.tests.folders`.
 
 #### list
     
     
-    def list(
-        *,
-        agent_id: str = OMIT,
-        test_id: str = OMIT,
-        batch_id: str = OMIT,
-        status: Union[Literal["queued", "running", "passed", "failed", "error",
-                              "cancelled"], str] = OMIT,
-        test_type: Union[Literal["next_reply", "tool", "simulation"], str] = OMIT,
-        cursor: str = OMIT,
-        page: int = OMIT,
-        include_total: bool = OMIT,
-        page_size: int = OMIT,
-        request_options: Optional[RequestOptions] = None
-    ) -> AsyncPager[AgentTestRunSummary]
+    def list(*,
+             cursor: str = OMIT,
+             page: int = OMIT,
+             include_total: bool = OMIT,
+             page_size: int = OMIT,
+             request_options: Optional[RequestOptions] = None) -> Page[TestFolder]
     
 
-Your team’s test runs, newest first, filtered by agent, test, batch, status or test type. `status` takes one value, so `status=error` lists the runs that ended in an error and leaves out the `cancelled` ones. Items leave out the conversation and the judge’s output. Fetch one run with `GET /v1/agent/test-runs/{run_id}` for those. Paginate with `cursor` (follow `next_cursor` while `has_more` is true) or with `page` for offset pagination with a `total` count. The two are mutually exclusive. **Arguments** :
+List your team’s test folders across all workspaces, newest first. A folder holds tests, one level deep, and is shared by every agent of its workspace. Folder names are unique per workspace, so two workspaces can each have a “Billing” folder. Tell them apart by `workspace_id`. Paginate with `cursor` (follow `next_cursor` while `has_more` is true) or with `page` for offset pagination with a `total` count. The two are mutually exclusive. To list the tests in a folder, call `GET /v1/agent/tests?folder_id=<folder_id>`, and pass `include_total=true` there for a count. **Arguments** :
 
-  * `page` \- 1-based page number, mutually exclusive with cursor.
-  * `request_options` \- Request-level overrides
-
-
-
-#### get
-    
-    
-    async def get(
-            run_id: str,
-            *,
-            request_options: Optional[RequestOptions] = None) -> AgentTestRun
-    
-
-Fetch one test run. Runs start `queued` and end `passed`, `failed`, `error` or `cancelled`. A simulation run takes minutes, so poll until it finishes. A `cancelled` run never started because its batch was cancelled first. It has no `started_at`, its `finished_at` is the time of the cancel, and it is not billed. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-# fishaudio.resources.agents.tests
-
-`client.agents.tests`.
-
-## AgentsTestsClient Objects
-    
-    
-    class AgentsTestsClient()
-    
-
-Synchronous operations of `client.agents.tests`.
-
-#### list
-    
-    
-    def list(
-        *,
-        search: str = OMIT,
-        agent_id: str = OMIT,
-        folder_id: str = OMIT,
-        test_type: Union[Literal["next_reply", "tool", "simulation"], str] = OMIT,
-        cursor: str = OMIT,
-        page: int = OMIT,
-        include_total: bool = OMIT,
-        page_size: int = OMIT,
-        request_options: Optional[RequestOptions] = None
-    ) -> Page[AgentTestSummary]
-    
-
-List your team’s tests, newest first. Filter with `agent_id` to see the tests attached to one agent, and with `folder_id` to see the tests in one test folder. Tests outside any folder have a null `folder_id`. Paginate with `cursor` (follow `next_cursor` while `has_more` is true) or with `page` for offset pagination with a `total` count. The two are mutually exclusive. **Arguments** :
-
-  * `search` \- Case-insensitive match on name.
-  * `agent_id` \- Only tests attached to this agent.
-  * `folder_id` \- Only tests in this test folder. `root` or an empty value does not filter. An id that is not a folder lists nothing.
-  * `page` \- 1-based page number, mutually exclusive with cursor.
+  * `page` \- 1-based page number; mutually exclusive with cursor.
   * `request_options` \- Request-level overrides
 
 
@@ -863,46 +543,12 @@ List your team’s tests, newest first. Filter with `agent_id` to see the tests 
     
     def create(*,
                name: str,
-               test_type: Union[Literal["next_reply", "tool", "simulation"],
-                                str] = OMIT,
-               folder_id: Optional[str] = OMIT,
-               conversation: Sequence[AgentTestMessageParam] = OMIT,
-               expectation: str = OMIT,
-               success_examples: Sequence[str] = OMIT,
-               failure_examples: Sequence[str] = OMIT,
-               referenced_tool: Optional[AgentTestReferencedToolParam] = OMIT,
-               tool_parameters: Sequence[AgentTestToolParameterParam] = OMIT,
-               verify_absence: bool = OMIT,
-               simulation: Optional[AgentTestSimulationConfigParam] = OMIT,
-               channel: Optional[Union[Literal["web_voice", "phone_inbound",
-                                               "phone_outbound"], str]] = OMIT,
-               dynamic_variables: Mapping[str, Union[str, int, float,
-                                                     bool]] = OMIT,
-               judge: Optional[AgentTestJudgeParam] = OMIT,
-               agent_ids: Sequence[str] = OMIT,
-               request_options: Optional[RequestOptions] = None) -> AgentTest
+               request_options: Optional[RequestOptions] = None) -> TestFolder
     
 
-Create a test: `next_reply` judges the agent’s next reply against an expectation, `tool` checks the tool the agent calls next, and `simulation` lets a simulated user hold a whole conversation that is scored against success conditions. Pass `agent_ids` to attach the test right away. `channel` sets the channel a `next_reply` or `tool` test plays. The body of `GET /v1/agent/tests/{test_id}` posts back as is, so tests can be exported and imported. Tool references use your workspace’s tool ids (list them with `GET /v1/agent/agents/{agent_id}/test-tools`), so an export imports cleanly within the same team and needs its tool ids remapped elsewhere. System tools go by their tool name, the same in every team. `folder_id` puts the test in a test folder of the workspace it is created in. An id that is no folder there, as in an export from another team, is ignored and the test is created outside any folder. **Arguments** :
+Create a folder in the API key owner’s default workspace. Returns 409 if that workspace already has a folder with the same name (compared exactly, case-sensitive). Put tests in it by passing `folder_id` when you create or update them. A test is in one folder at most. **Arguments** :
 
-  * `folder_id` \- The test folder to put the test in (`/v1/agent/test-folders`). null, an empty value and `root` all mean outside any folder. An id that is not a folder of the workspace the test is created in is ignored, and the test is created outside any folder.
-  * `channel` \- The channel a `next_reply` or `tool` test plays, `web_voice` when left out. The agent speaks and has the tools as on that channel: client tools on `web_voice` only, `_transfer_call` on the two phone channels, `_press_keys` and `_skip_turn` on `phone_outbound`. A `tool` test cannot reference a tool its channel lacks. A `simulation` test has its own in `simulation.channel`.
-  * `judge` \- The judge of a `next_reply` or `simulation` test. Null follows the workspace’s Tests settings (`GET /v1/agent/test-settings`). A `tool` test has no judge, it is null there.
-  * `agent_ids` \- Agents to attach the test to. They must all be in one workspace, and the test is created there. Without agents the test goes into the API key owner’s default workspace.
-  * `request_options` \- Request-level overrides
-
-
-
-#### get
-    
-    
-    def get(test_id: str,
-            *,
-            request_options: Optional[RequestOptions] = None) -> AgentTest
-    
-
-Fetch one test’s full definition. The body is also the export format: post it to `POST /v1/agent/tests` to create a copy. **Arguments** :
-
+  * `name` \- 1-120 characters after leading and trailing whitespace is removed (a blank name is rejected). Unique within the workspace, case-sensitive.
   * `request_options` \- Request-level overrides
 
 
@@ -910,34 +556,15 @@ Fetch one test’s full definition. The body is also the export format: post it 
 #### update
     
     
-    def update(test_id: str,
+    def update(folder_id: str,
                *,
-               name: Optional[str] = OMIT,
-               test_type: Optional[Union[Literal["next_reply", "tool",
-                                                 "simulation"], str]] = OMIT,
-               folder_id: Optional[str] = OMIT,
-               conversation: Optional[Sequence[AgentTestMessageParam]] = OMIT,
-               expectation: Optional[str] = OMIT,
-               success_examples: Optional[Sequence[str]] = OMIT,
-               failure_examples: Optional[Sequence[str]] = OMIT,
-               referenced_tool: Optional[AgentTestReferencedToolParam] = OMIT,
-               tool_parameters: Optional[
-                   Sequence[AgentTestToolParameterParam]] = OMIT,
-               verify_absence: Optional[bool] = OMIT,
-               simulation: Optional[AgentTestSimulationConfigParam] = OMIT,
-               channel: Optional[Union[Literal["web_voice", "phone_inbound",
-                                               "phone_outbound"], str]] = OMIT,
-               dynamic_variables: Optional[Mapping[str, Union[str, int, float,
-                                                              bool]]] = OMIT,
-               judge: Optional[AgentTestJudgeParam] = OMIT,
-               request_options: Optional[RequestOptions] = None) -> AgentTest
+               name: str,
+               request_options: Optional[RequestOptions] = None) -> TestFolder
     
 
-Patch test fields. Omitted fields keep their value and null is rejected, except `referenced_tool: null`, which turns a `tool` test into a check that the agent calls no tool at all, and `folder_id: null`, which takes the test out of its folder. A request that only sends `folder_id` moves the test and leaves its `updated_at`. Attach and detach agents with `PUT` and `DELETE /v1/agent/agents/{agent_id}/tests/{test_id}`. **Arguments** :
+Rename a folder. The name must be free within the folder’s own workspace (409 otherwise). Renaming a folder to its current name succeeds. **Arguments** :
 
-  * `folder_id` \- The test folder to put the test in (`/v1/agent/test-folders`). null, an empty value and `root` all mean outside any folder. Leave it out to keep the test where it is. A folder that does not exist is a 404.
-  * `channel` \- The channel a `next_reply` or `tool` test plays. `null` puts it back on `web_voice`.
-  * `judge` \- The judge of a `next_reply` or `simulation` test. Null follows the workspace’s Tests settings (`GET /v1/agent/test-settings`). A `tool` test has no judge, it is null there. Left out, the test keeps its judge.
+  * `name` \- 1-120 characters after leading and trailing whitespace is removed (a blank name is rejected). Unique within the workspace, case-sensitive.
   * `request_options` \- Request-level overrides
 
 
@@ -945,78 +572,41 @@ Patch test fields. Omitted fields keep their value and null is rejected, except 
 #### delete
     
     
-    def delete(test_id: str,
+    def delete(folder_id: str,
                *,
                request_options: Optional[RequestOptions] = None) -> None
     
 
-Delete a test and detach it from every agent. Its past runs stay readable. **Arguments** :
+Delete a folder, empty or not. The tests inside it are not deleted. They are taken out of the folder (`folder_id` becomes null) and stay attached to their agents. **Arguments** :
 
   * `request_options` \- Request-level overrides
 
 
 
-#### attach
+## AsyncAgentsTestsFoldersClient Objects
     
     
-    def attach(agent_id: str,
-               test_id: str,
-               *,
-               request_options: Optional[RequestOptions] = None) -> None
+    class AsyncAgentsTestsFoldersClient()
     
 
-Attach a test to an agent so the agent’s test runs include it. Attaching an attached test does nothing. The agent and the test must be in the same workspace. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-#### detach
-    
-    
-    def detach(agent_id: str,
-               test_id: str,
-               *,
-               request_options: Optional[RequestOptions] = None) -> None
-    
-
-Detach a test from an agent. The test itself stays in your library. Detaching a test that is not attached does nothing. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-## AsyncAgentsTestsClient Objects
-    
-    
-    class AsyncAgentsTestsClient()
-    
-
-Asynchronous operations of `client.agents.tests`.
+Asynchronous operations of `client.agents.tests.folders`.
 
 #### list
     
     
     def list(
         *,
-        search: str = OMIT,
-        agent_id: str = OMIT,
-        folder_id: str = OMIT,
-        test_type: Union[Literal["next_reply", "tool", "simulation"], str] = OMIT,
         cursor: str = OMIT,
         page: int = OMIT,
         include_total: bool = OMIT,
         page_size: int = OMIT,
         request_options: Optional[RequestOptions] = None
-    ) -> AsyncPager[AgentTestSummary]
+    ) -> AsyncPager[TestFolder]
     
 
-List your team’s tests, newest first. Filter with `agent_id` to see the tests attached to one agent, and with `folder_id` to see the tests in one test folder. Tests outside any folder have a null `folder_id`. Paginate with `cursor` (follow `next_cursor` while `has_more` is true) or with `page` for offset pagination with a `total` count. The two are mutually exclusive. **Arguments** :
+List your team’s test folders across all workspaces, newest first. A folder holds tests, one level deep, and is shared by every agent of its workspace. Folder names are unique per workspace, so two workspaces can each have a “Billing” folder. Tell them apart by `workspace_id`. Paginate with `cursor` (follow `next_cursor` while `has_more` is true) or with `page` for offset pagination with a `total` count. The two are mutually exclusive. To list the tests in a folder, call `GET /v1/agent/tests?folder_id=<folder_id>`, and pass `include_total=true` there for a count. **Arguments** :
 
-  * `search` \- Case-insensitive match on name.
-  * `agent_id` \- Only tests attached to this agent.
-  * `folder_id` \- Only tests in this test folder. `root` or an empty value does not filter. An id that is not a folder lists nothing.
-  * `page` \- 1-based page number, mutually exclusive with cursor.
+  * `page` \- 1-based page number; mutually exclusive with cursor.
   * `request_options` \- Request-level overrides
 
 
@@ -1027,45 +617,12 @@ List your team’s tests, newest first. Filter with `agent_id` to see the tests 
     async def create(
             *,
             name: str,
-            test_type: Union[Literal["next_reply", "tool", "simulation"],
-                             str] = OMIT,
-            folder_id: Optional[str] = OMIT,
-            conversation: Sequence[AgentTestMessageParam] = OMIT,
-            expectation: str = OMIT,
-            success_examples: Sequence[str] = OMIT,
-            failure_examples: Sequence[str] = OMIT,
-            referenced_tool: Optional[AgentTestReferencedToolParam] = OMIT,
-            tool_parameters: Sequence[AgentTestToolParameterParam] = OMIT,
-            verify_absence: bool = OMIT,
-            simulation: Optional[AgentTestSimulationConfigParam] = OMIT,
-            channel: Optional[Union[Literal["web_voice", "phone_inbound",
-                                            "phone_outbound"], str]] = OMIT,
-            dynamic_variables: Mapping[str, Union[str, int, float, bool]] = OMIT,
-            judge: Optional[AgentTestJudgeParam] = OMIT,
-            agent_ids: Sequence[str] = OMIT,
-            request_options: Optional[RequestOptions] = None) -> AgentTest
+            request_options: Optional[RequestOptions] = None) -> TestFolder
     
 
-Create a test: `next_reply` judges the agent’s next reply against an expectation, `tool` checks the tool the agent calls next, and `simulation` lets a simulated user hold a whole conversation that is scored against success conditions. Pass `agent_ids` to attach the test right away. `channel` sets the channel a `next_reply` or `tool` test plays. The body of `GET /v1/agent/tests/{test_id}` posts back as is, so tests can be exported and imported. Tool references use your workspace’s tool ids (list them with `GET /v1/agent/agents/{agent_id}/test-tools`), so an export imports cleanly within the same team and needs its tool ids remapped elsewhere. System tools go by their tool name, the same in every team. `folder_id` puts the test in a test folder of the workspace it is created in. An id that is no folder there, as in an export from another team, is ignored and the test is created outside any folder. **Arguments** :
+Create a folder in the API key owner’s default workspace. Returns 409 if that workspace already has a folder with the same name (compared exactly, case-sensitive). Put tests in it by passing `folder_id` when you create or update them. A test is in one folder at most. **Arguments** :
 
-  * `folder_id` \- The test folder to put the test in (`/v1/agent/test-folders`). null, an empty value and `root` all mean outside any folder. An id that is not a folder of the workspace the test is created in is ignored, and the test is created outside any folder.
-  * `channel` \- The channel a `next_reply` or `tool` test plays, `web_voice` when left out. The agent speaks and has the tools as on that channel: client tools on `web_voice` only, `_transfer_call` on the two phone channels, `_press_keys` and `_skip_turn` on `phone_outbound`. A `tool` test cannot reference a tool its channel lacks. A `simulation` test has its own in `simulation.channel`.
-  * `judge` \- The judge of a `next_reply` or `simulation` test. Null follows the workspace’s Tests settings (`GET /v1/agent/test-settings`). A `tool` test has no judge, it is null there.
-  * `agent_ids` \- Agents to attach the test to. They must all be in one workspace, and the test is created there. Without agents the test goes into the API key owner’s default workspace.
-  * `request_options` \- Request-level overrides
-
-
-
-#### get
-    
-    
-    async def get(test_id: str,
-                  *,
-                  request_options: Optional[RequestOptions] = None) -> AgentTest
-    
-
-Fetch one test’s full definition. The body is also the export format: post it to `POST /v1/agent/tests` to create a copy. **Arguments** :
-
+  * `name` \- 1-120 characters after leading and trailing whitespace is removed (a blank name is rejected). Unique within the workspace, case-sensitive.
   * `request_options` \- Request-level overrides
 
 
@@ -1074,34 +631,15 @@ Fetch one test’s full definition. The body is also the export format: post it 
     
     
     async def update(
-            test_id: str,
+            folder_id: str,
             *,
-            name: Optional[str] = OMIT,
-            test_type: Optional[Union[Literal["next_reply", "tool", "simulation"],
-                                      str]] = OMIT,
-            folder_id: Optional[str] = OMIT,
-            conversation: Optional[Sequence[AgentTestMessageParam]] = OMIT,
-            expectation: Optional[str] = OMIT,
-            success_examples: Optional[Sequence[str]] = OMIT,
-            failure_examples: Optional[Sequence[str]] = OMIT,
-            referenced_tool: Optional[AgentTestReferencedToolParam] = OMIT,
-            tool_parameters: Optional[
-                Sequence[AgentTestToolParameterParam]] = OMIT,
-            verify_absence: Optional[bool] = OMIT,
-            simulation: Optional[AgentTestSimulationConfigParam] = OMIT,
-            channel: Optional[Union[Literal["web_voice", "phone_inbound",
-                                            "phone_outbound"], str]] = OMIT,
-            dynamic_variables: Optional[Mapping[str, Union[str, int, float,
-                                                           bool]]] = OMIT,
-            judge: Optional[AgentTestJudgeParam] = OMIT,
-            request_options: Optional[RequestOptions] = None) -> AgentTest
+            name: str,
+            request_options: Optional[RequestOptions] = None) -> TestFolder
     
 
-Patch test fields. Omitted fields keep their value and null is rejected, except `referenced_tool: null`, which turns a `tool` test into a check that the agent calls no tool at all, and `folder_id: null`, which takes the test out of its folder. A request that only sends `folder_id` moves the test and leaves its `updated_at`. Attach and detach agents with `PUT` and `DELETE /v1/agent/agents/{agent_id}/tests/{test_id}`. **Arguments** :
+Rename a folder. The name must be free within the folder’s own workspace (409 otherwise). Renaming a folder to its current name succeeds. **Arguments** :
 
-  * `folder_id` \- The test folder to put the test in (`/v1/agent/test-folders`). null, an empty value and `root` all mean outside any folder. Leave it out to keep the test where it is. A folder that does not exist is a 404.
-  * `channel` \- The channel a `next_reply` or `tool` test plays. `null` puts it back on `web_voice`.
-  * `judge` \- The judge of a `next_reply` or `simulation` test. Null follows the workspace’s Tests settings (`GET /v1/agent/test-settings`). A `tool` test has no judge, it is null there. Left out, the test keeps its judge.
+  * `name` \- 1-120 characters after leading and trailing whitespace is removed (a blank name is rejected). Unique within the workspace, case-sensitive.
   * `request_options` \- Request-level overrides
 
 
@@ -1109,108 +647,76 @@ Patch test fields. Omitted fields keep their value and null is rejected, except 
 #### delete
     
     
-    async def delete(test_id: str,
+    async def delete(folder_id: str,
                      *,
                      request_options: Optional[RequestOptions] = None) -> None
     
 
-Delete a test and detach it from every agent. Its past runs stay readable. **Arguments** :
+Delete a folder, empty or not. The tests inside it are not deleted. They are taken out of the folder (`folder_id` becomes null) and stay attached to their agents. **Arguments** :
 
   * `request_options` \- Request-level overrides
 
 
 
-#### attach
+# fishaudio.resources.agents.campaigns_contacts
+
+`client.agents.campaigns.contacts`.
+
+## AgentsCampaignsContactsClient Objects
     
     
-    async def attach(agent_id: str,
-                     test_id: str,
-                     *,
-                     request_options: Optional[RequestOptions] = None) -> None
+    class AgentsCampaignsContactsClient()
     
 
-Attach a test to an agent so the agent’s test runs include it. Attaching an attached test does nothing. The agent and the test must be in the same workspace. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-#### detach
-    
-    
-    async def detach(agent_id: str,
-                     test_id: str,
-                     *,
-                     request_options: Optional[RequestOptions] = None) -> None
-    
-
-Detach a test from an agent. The test itself stays in your library. Detaching a test that is not attached does nothing. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-# fishaudio.resources.agents.phone_numbers
-
-`client.agents.phone_numbers`.
-
-## AgentsPhoneNumbersClient Objects
-    
-    
-    class AgentsPhoneNumbersClient()
-    
-
-Synchronous operations of `client.agents.phone_numbers`.
+Synchronous operations of `client.agents.campaigns.contacts`.
 
 #### list
     
     
     def list(
+        campaign_id: str,
         *,
-        phone_number: str = OMIT,
-        agent_id: str = OMIT,
-        cursor: str = OMIT,
-        page: int = OMIT,
-        include_total: bool = OMIT,
+        status: Union[
+            Literal[
+                "pending",
+                "in_progress",
+                "reached",
+                "not_reached",
+                "do_not_call",
+                "invalid",
+                "removed",
+                "canceled",
+            ],
+            str,
+        ] = OMIT,
+        to_number: str = OMIT,
         page_size: int = OMIT,
+        cursor: str = OMIT,
         request_options: Optional[RequestOptions] = None
-    ) -> Page[PhoneNumberSummary]
+    ) -> Page[CampaignContactSummary]
     
 
-List your team’s phone numbers, newest first. Released numbers are gone for good and never appear. Look an id up by E.164 with `phone_number`, or filter with `agent_id` to see one agent’s numbers. Paginate with `cursor` (follow `next_cursor` while `has_more` is true) or with `page` for offset pagination with a `total` count — the two are mutually exclusive. **Arguments** :
+A campaign’s contacts in the order they were added, each with its last call. **Arguments** :
 
-  * `phone_number` \- Exact E.164 match, e.g. +14155550123.
-  * `agent_id` \- Only numbers bound to this agent.
-  * `page` \- 1-based page number; mutually exclusive with cursor.
+  * `to_number` \- A whole number in E.164 or its first digits.
+  * `cursor` \- `next_cursor` of the page before.
   * `request_options` \- Request-level overrides
 
 
 
-#### create
+#### add
     
     
-    def create(*,
-               provider: Literal["twilio", "sip"],
-               phone_number: str,
-               label: str = OMIT,
-               agent_id: Optional[str] = OMIT,
-               inbound_auth_username: str = OMIT,
-               inbound_auth_password: str = OMIT,
-               inbound_allowed_addresses: Sequence[str] = OMIT,
-               termination_uri: str = OMIT,
-               termination_transport: Union[Literal["auto", "udp", "tcp", "tls"],
-                                            str] = OMIT,
-               termination_auth_username: str = OMIT,
-               termination_auth_password: str = OMIT,
-               termination_headers: Mapping[str, str] = OMIT,
-               request_options: Optional[RequestOptions] = None) -> PhoneNumber
+    def add(
+        campaign_id: str,
+        *,
+        contacts: Sequence[CampaignContactInputParam],
+        request_options: Optional[RequestOptions] = None
+    ) -> CampaignContactsAddResult
     
 
-`provider` discriminates two variants. `twilio` buys a number from the managed inventory: it lands in your default workspace, any `agent_id` you bind must live there too, and billing is the monthly price charged in daily slices; the first day is charged before anything is bought (402 costs you nothing) and the daily run advances it from there. `sip` imports a number you already own at your carrier: point your trunk’s origination at our SIP host, provide inbound authentication (digest and/or source CIDRs) and optionally a termination host so the number can place calls; nothing is rented and there is no monthly fee. Either way, 409 means the number is already on the platform, and 502 means the provider or trunk provisioning refused. Nothing is charged and no number is added, so pick another number or correct the trunk settings and try again. If the provider did not answer, the number can stay in `error` with `status_reason` `provisioning_failed`, and releasing it cleans up. 403 with `reason: phone_number_limit_reached` means your team already holds as many numbers as it may. An account that has never added credit holds one. **Arguments** :
+Add up to 10,000 contacts. A row that cannot be called is left out and comes back in `rejected` with its reason, and the others are added. A number already in the campaign is rejected as `duplicate`, so sending the same rows again is safe. **Arguments** :
 
-  * `provider` \- `twilio` buys from the managed inventory (supports call transfer); `sip` imports a number you already own at your carrier; see the `sip` request variant.
-  * `phone_number` \- E.164 number from `GET /v1/agent/available-phone-numbers`, e.g. +14155550123.
-  * `agent_id` \- Bind an agent to answer inbound calls right away.
   * `request_options` \- Request-level overrides
 
 
@@ -1218,38 +724,14 @@ List your team’s phone numbers, newest first. Released numbers are gone for go
 #### get
     
     
-    def get(phone_number_id: str,
+    def get(campaign_id: str,
+            contact_id: str,
             *,
-            request_options: Optional[RequestOptions] = None) -> PhoneNumber
+            request_options: Optional[RequestOptions] = None) -> CampaignContact
     
 
-Fetch one phone number, including its current agent binding and provisioning status. **Arguments** :
+One contact with every call placed to it. **Arguments** :
 
-  * `request_options` \- Request-level overrides
-
-
-
-#### update
-    
-    
-    def update(phone_number_id: str,
-               *,
-               label: Optional[str] = OMIT,
-               agent_id: Optional[str] = OMIT,
-               transfer_caller_id: Optional[Union[Literal["agent_number",
-                                                          "original_caller"],
-                                                  str]] = OMIT,
-               retry_caller_id_sync: bool = OMIT,
-               whatsapp_settings: Optional[WhatsAppSettingsParam] = OMIT,
-               request_options: Optional[RequestOptions] = None) -> PhoneNumber
-    
-
-Change the label and/or repoint the number at another agent — the deployment-pipeline move (rebind from the staging agent to the production one). Send `agent_id: null` to unbind; unbound numbers ring busy. The agent must live in the number’s workspace. Rebinding is a routing-table update resolved on the next inbound call; nothing about the number itself is reprovisioned. Managed `twilio` numbers also accept `transfer_caller_id`, which picks the number a transfer target sees (cold and warm alike), and `retry_caller_id_sync` to re-apply it after a failed synchronization. Read `caller_id_sync_status` on the response. Imported `sip` numbers return 409 for either field because their carrier owns the setting. Every field here is a number setting, not agent config: changes apply from the next call without publishing, and publishing or rolling back the agent never changes them. Cold-transfer caller ID applies once `caller_id_sync_status` is `synced`. `whatsapp` numbers also accept `whatsapp_settings`, a partial object of the four switches: `calling_enabled`, `messaging_enabled`, `audio_reply_enabled` and `typing_indicator_enabled`. A key you send changes, a key you omit or send as `null` stays, and the field itself cannot be `null`. Changing `calling_enabled` is also applied at Meta: 409 while the WhatsApp account is not `active`, 502 when Meta refuses or cannot be reached. Other number types return 409 for `whatsapp_settings`, and an unknown key returns 422. When one request carries the switches and `label` or `agent_id`, everything is checked first and the switches are applied before the label and binding, so a failure at Meta leaves all of them unchanged. **Arguments** :
-
-  * `agent_id` \- Agent that answers this number’s inbound calls. Explicit null unbinds; omit the field to keep the current binding.
-  * `transfer_caller_id` \- Managed `twilio` numbers only: the caller ID a transfer target sees, `agent_number` (this number) or `original_caller` (the caller’s own number). Applies to cold and warm transfers. It is a number setting, not agent config: no publish is needed and agent rollbacks leave it alone. Warm transfers follow it from the next call, cold transfers once `caller_id_sync_status` is `synced`. The deprecated boolean `cold_transfer_use_original_caller` is still accepted in its place.
-  * `retry_caller_id_sync` \- Re-apply the current caller ID policy after a failed synchronization.
-  * `whatsapp_settings` \- `whatsapp` numbers only: a partial object of switches (`calling_enabled`, `messaging_enabled`, `audio_reply_enabled`, `typing_indicator_enabled`). Keys you send change, keys you omit or send as `null` stay. Turning calling on or off is also applied at Meta. The field itself cannot be `null`; omit it to change no switch.
   * `request_options` \- Request-level overrides
 
 
@@ -1257,99 +739,87 @@ Change the label and/or repoint the number at another agent — the deployment-p
 #### delete
     
     
-    def delete(phone_number_id: str,
+    def delete(campaign_id: str,
+               contact_id: str,
                *,
                request_options: Optional[RequestOptions] = None) -> None
     
 
-Release a number back to the provider’s inventory and stop its daily billing. This is irreversible: anyone — including other platforms — can buy the number afterwards, so callers who saved it may reach a stranger. The number disappears from this API immediately. 409 while a SIP config update of an imported number is still running, retry shortly. **Arguments** :
+Place no more calls to a contact. A contact whose call is in progress is removed when that call ends. **Arguments** :
 
   * `request_options` \- Request-level overrides
 
 
 
-#### update_sip_config
+#### clear
     
     
-    def update_sip_config(
-            phone_number_id: str,
-            *,
-            inbound_auth_username: str = OMIT,
-            inbound_auth_password: str = OMIT,
-            inbound_allowed_addresses: Sequence[str] = OMIT,
-            termination_uri: str = OMIT,
-            termination_transport: Union[Literal["auto", "udp", "tcp", "tls"],
-                                         str] = OMIT,
-            termination_auth_username: str = OMIT,
-            termination_auth_password: str = OMIT,
-            termination_headers: Mapping[str, str] = OMIT,
-            request_options: Optional[RequestOptions] = None) -> PhoneNumber
+    def clear(campaign_id: str,
+              *,
+              request_options: Optional[RequestOptions] = None) -> None
     
 
-Replace the trunk configuration of an imported `sip` number in place: rotate digest credentials, change the allowed source addresses, or add, update and remove the termination host and its custom SIP headers. Send the complete desired configuration; an empty password beside a set username keeps the stored one. Trunk ids are stable across updates, so calls in flight are not affected. 409 for numbers that are not `sip` imports or not active. **Arguments** :
+Remove every contact of a draft campaign. **Arguments** :
 
   * `request_options` \- Request-level overrides
 
 
 
-## AsyncAgentsPhoneNumbersClient Objects
+## AsyncAgentsCampaignsContactsClient Objects
     
     
-    class AsyncAgentsPhoneNumbersClient()
+    class AsyncAgentsCampaignsContactsClient()
     
 
-Asynchronous operations of `client.agents.phone_numbers`.
+Asynchronous operations of `client.agents.campaigns.contacts`.
 
 #### list
     
     
     def list(
+        campaign_id: str,
         *,
-        phone_number: str = OMIT,
-        agent_id: str = OMIT,
-        cursor: str = OMIT,
-        page: int = OMIT,
-        include_total: bool = OMIT,
+        status: Union[
+            Literal[
+                "pending",
+                "in_progress",
+                "reached",
+                "not_reached",
+                "do_not_call",
+                "invalid",
+                "removed",
+                "canceled",
+            ],
+            str,
+        ] = OMIT,
+        to_number: str = OMIT,
         page_size: int = OMIT,
+        cursor: str = OMIT,
         request_options: Optional[RequestOptions] = None
-    ) -> AsyncPager[PhoneNumberSummary]
+    ) -> AsyncPager[CampaignContactSummary]
     
 
-List your team’s phone numbers, newest first. Released numbers are gone for good and never appear. Look an id up by E.164 with `phone_number`, or filter with `agent_id` to see one agent’s numbers. Paginate with `cursor` (follow `next_cursor` while `has_more` is true) or with `page` for offset pagination with a `total` count — the two are mutually exclusive. **Arguments** :
+A campaign’s contacts in the order they were added, each with its last call. **Arguments** :
 
-  * `phone_number` \- Exact E.164 match, e.g. +14155550123.
-  * `agent_id` \- Only numbers bound to this agent.
-  * `page` \- 1-based page number; mutually exclusive with cursor.
+  * `to_number` \- A whole number in E.164 or its first digits.
+  * `cursor` \- `next_cursor` of the page before.
   * `request_options` \- Request-level overrides
 
 
 
-#### create
+#### add
     
     
-    async def create(
-            *,
-            provider: Literal["twilio", "sip"],
-            phone_number: str,
-            label: str = OMIT,
-            agent_id: Optional[str] = OMIT,
-            inbound_auth_username: str = OMIT,
-            inbound_auth_password: str = OMIT,
-            inbound_allowed_addresses: Sequence[str] = OMIT,
-            termination_uri: str = OMIT,
-            termination_transport: Union[Literal["auto", "udp", "tcp", "tls"],
-                                         str] = OMIT,
-            termination_auth_username: str = OMIT,
-            termination_auth_password: str = OMIT,
-            termination_headers: Mapping[str, str] = OMIT,
-            request_options: Optional[RequestOptions] = None) -> PhoneNumber
+    async def add(
+        campaign_id: str,
+        *,
+        contacts: Sequence[CampaignContactInputParam],
+        request_options: Optional[RequestOptions] = None
+    ) -> CampaignContactsAddResult
     
 
-`provider` discriminates two variants. `twilio` buys a number from the managed inventory: it lands in your default workspace, any `agent_id` you bind must live there too, and billing is the monthly price charged in daily slices; the first day is charged before anything is bought (402 costs you nothing) and the daily run advances it from there. `sip` imports a number you already own at your carrier: point your trunk’s origination at our SIP host, provide inbound authentication (digest and/or source CIDRs) and optionally a termination host so the number can place calls; nothing is rented and there is no monthly fee. Either way, 409 means the number is already on the platform, and 502 means the provider or trunk provisioning refused. Nothing is charged and no number is added, so pick another number or correct the trunk settings and try again. If the provider did not answer, the number can stay in `error` with `status_reason` `provisioning_failed`, and releasing it cleans up. 403 with `reason: phone_number_limit_reached` means your team already holds as many numbers as it may. An account that has never added credit holds one. **Arguments** :
+Add up to 10,000 contacts. A row that cannot be called is left out and comes back in `rejected` with its reason, and the others are added. A number already in the campaign is rejected as `duplicate`, so sending the same rows again is safe. **Arguments** :
 
-  * `provider` \- `twilio` buys from the managed inventory (supports call transfer); `sip` imports a number you already own at your carrier; see the `sip` request variant.
-  * `phone_number` \- E.164 number from `GET /v1/agent/available-phone-numbers`, e.g. +14155550123.
-  * `agent_id` \- Bind an agent to answer inbound calls right away.
   * `request_options` \- Request-level overrides
 
 
@@ -1357,39 +827,15 @@ List your team’s phone numbers, newest first. Released numbers are gone for go
 #### get
     
     
-    async def get(phone_number_id: str,
-                  *,
-                  request_options: Optional[RequestOptions] = None) -> PhoneNumber
-    
-
-Fetch one phone number, including its current agent binding and provisioning status. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-#### update
-    
-    
-    async def update(
-            phone_number_id: str,
+    async def get(
+            campaign_id: str,
+            contact_id: str,
             *,
-            label: Optional[str] = OMIT,
-            agent_id: Optional[str] = OMIT,
-            transfer_caller_id: Optional[Union[Literal["agent_number",
-                                                       "original_caller"],
-                                               str]] = OMIT,
-            retry_caller_id_sync: bool = OMIT,
-            whatsapp_settings: Optional[WhatsAppSettingsParam] = OMIT,
-            request_options: Optional[RequestOptions] = None) -> PhoneNumber
+            request_options: Optional[RequestOptions] = None) -> CampaignContact
     
 
-Change the label and/or repoint the number at another agent — the deployment-pipeline move (rebind from the staging agent to the production one). Send `agent_id: null` to unbind; unbound numbers ring busy. The agent must live in the number’s workspace. Rebinding is a routing-table update resolved on the next inbound call; nothing about the number itself is reprovisioned. Managed `twilio` numbers also accept `transfer_caller_id`, which picks the number a transfer target sees (cold and warm alike), and `retry_caller_id_sync` to re-apply it after a failed synchronization. Read `caller_id_sync_status` on the response. Imported `sip` numbers return 409 for either field because their carrier owns the setting. Every field here is a number setting, not agent config: changes apply from the next call without publishing, and publishing or rolling back the agent never changes them. Cold-transfer caller ID applies once `caller_id_sync_status` is `synced`. `whatsapp` numbers also accept `whatsapp_settings`, a partial object of the four switches: `calling_enabled`, `messaging_enabled`, `audio_reply_enabled` and `typing_indicator_enabled`. A key you send changes, a key you omit or send as `null` stays, and the field itself cannot be `null`. Changing `calling_enabled` is also applied at Meta: 409 while the WhatsApp account is not `active`, 502 when Meta refuses or cannot be reached. Other number types return 409 for `whatsapp_settings`, and an unknown key returns 422. When one request carries the switches and `label` or `agent_id`, everything is checked first and the switches are applied before the label and binding, so a failure at Meta leaves all of them unchanged. **Arguments** :
+One contact with every call placed to it. **Arguments** :
 
-  * `agent_id` \- Agent that answers this number’s inbound calls. Explicit null unbinds; omit the field to keep the current binding.
-  * `transfer_caller_id` \- Managed `twilio` numbers only: the caller ID a transfer target sees, `agent_number` (this number) or `original_caller` (the caller’s own number). Applies to cold and warm transfers. It is a number setting, not agent config: no publish is needed and agent rollbacks leave it alone. Warm transfers follow it from the next call, cold transfers once `caller_id_sync_status` is `synced`. The deprecated boolean `cold_transfer_use_original_caller` is still accepted in its place.
-  * `retry_caller_id_sync` \- Re-apply the current caller ID policy after a failed synchronization.
-  * `whatsapp_settings` \- `whatsapp` numbers only: a partial object of switches (`calling_enabled`, `messaging_enabled`, `audio_reply_enabled`, `typing_indicator_enabled`). Keys you send change, keys you omit or send as `null` stay. Turning calling on or off is also applied at Meta. The field itself cannot be `null`; omit it to change no switch.
   * `request_options` \- Request-level overrides
 
 
@@ -1397,36 +843,106 @@ Change the label and/or repoint the number at another agent — the deployment-p
 #### delete
     
     
-    async def delete(phone_number_id: str,
+    async def delete(campaign_id: str,
+                     contact_id: str,
                      *,
                      request_options: Optional[RequestOptions] = None) -> None
     
 
-Release a number back to the provider’s inventory and stop its daily billing. This is irreversible: anyone — including other platforms — can buy the number afterwards, so callers who saved it may reach a stranger. The number disappears from this API immediately. 409 while a SIP config update of an imported number is still running, retry shortly. **Arguments** :
+Place no more calls to a contact. A contact whose call is in progress is removed when that call ends. **Arguments** :
 
   * `request_options` \- Request-level overrides
 
 
 
-#### update_sip_config
+#### clear
     
     
-    async def update_sip_config(
-            phone_number_id: str,
-            *,
-            inbound_auth_username: str = OMIT,
-            inbound_auth_password: str = OMIT,
-            inbound_allowed_addresses: Sequence[str] = OMIT,
-            termination_uri: str = OMIT,
-            termination_transport: Union[Literal["auto", "udp", "tcp", "tls"],
-                                         str] = OMIT,
-            termination_auth_username: str = OMIT,
-            termination_auth_password: str = OMIT,
-            termination_headers: Mapping[str, str] = OMIT,
-            request_options: Optional[RequestOptions] = None) -> PhoneNumber
+    async def clear(campaign_id: str,
+                    *,
+                    request_options: Optional[RequestOptions] = None) -> None
     
 
-Replace the trunk configuration of an imported `sip` number in place: rotate digest credentials, change the allowed source addresses, or add, update and remove the termination host and its custom SIP headers. Send the complete desired configuration; an empty password beside a set username keeps the stored one. Trunk ids are stable across updates, so calls in flight are not affected. 409 for numbers that are not `sip` imports or not active. **Arguments** :
+Remove every contact of a draft campaign. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+# fishaudio.resources.agents.templates
+
+`client.agents.templates`.
+
+## AgentsTemplatesClient Objects
+    
+    
+    class AgentsTemplatesClient()
+    
+
+Synchronous operations of `client.agents.templates`.
+
+#### list
+    
+    
+    def list(
+        *,
+        request_options: Optional[RequestOptions] = None
+    ) -> Page[AgentTemplateSummary]
+    
+
+List the agent templates the platform has published, ordered by their position in the console’s gallery, then by key. Templates are the same for every team. Each carries its name, description and tags in every UI language it has, and the conversation languages it has content in. Read one with `GET /v1/agent/templates/{key}` for the rest. Unlike the other lists, this one is not paginated: the templates are a small set the platform maintains, and the response has no cursor. Every published template is in `templates`. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### get
+    
+    
+    def get(key: str,
+            *,
+            request_options: Optional[RequestOptions] = None) -> AgentTemplate
+    
+
+Read one published agent template in full: the fields to fill in, its text in every UI language it has, and for each conversation language the agent config and the simulation tests an agent made from it has. Nothing is chosen for the caller, no language is asked for. Each `config` is in the shape of the body of `PATCH /v1/agent/agents/{agent_id}/config` and holds only the settings the template sets. Settings that request does not take are not in it. A key that is not a template, or not published, is a 404. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+## AsyncAgentsTemplatesClient Objects
+    
+    
+    class AsyncAgentsTemplatesClient()
+    
+
+Asynchronous operations of `client.agents.templates`.
+
+#### list
+    
+    
+    def list(
+        *,
+        request_options: Optional[RequestOptions] = None
+    ) -> AsyncPager[AgentTemplateSummary]
+    
+
+List the agent templates the platform has published, ordered by their position in the console’s gallery, then by key. Templates are the same for every team. Each carries its name, description and tags in every UI language it has, and the conversation languages it has content in. Read one with `GET /v1/agent/templates/{key}` for the rest. Unlike the other lists, this one is not paginated: the templates are a small set the platform maintains, and the response has no cursor. Every published template is in `templates`. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### get
+    
+    
+    async def get(
+            key: str,
+            *,
+            request_options: Optional[RequestOptions] = None) -> AgentTemplate
+    
+
+Read one published agent template in full: the fields to fill in, its text in every UI language it has, and for each conversation language the agent config and the simulation tests an agent made from it has. Nothing is chosen for the caller, no language is asked for. Each `config` is in the shape of the body of `PATCH /v1/agent/agents/{agent_id}/config` and holds only the settings the template sets. Settings that request does not take are not in it. A key that is not a template, or not published, is a 404. **Arguments** :
 
   * `request_options` \- Request-level overrides
 
@@ -1888,36 +1404,41 @@ Every agent whose draft configuration references this tool — the pre-flight ch
 
 
 
-# fishaudio.resources.agents
+# fishaudio.resources.agents.tests
 
-`client.agents`.
+`client.agents.tests`.
 
-# fishaudio.resources.agents.tests_folders
-
-`client.agents.tests.folders`.
-
-## AgentsTestsFoldersClient Objects
+## AgentsTestsClient Objects
     
     
-    class AgentsTestsFoldersClient()
+    class AgentsTestsClient()
     
 
-Synchronous operations of `client.agents.tests.folders`.
+Synchronous operations of `client.agents.tests`.
 
 #### list
     
     
-    def list(*,
-             cursor: str = OMIT,
-             page: int = OMIT,
-             include_total: bool = OMIT,
-             page_size: int = OMIT,
-             request_options: Optional[RequestOptions] = None) -> Page[TestFolder]
+    def list(
+        *,
+        search: str = OMIT,
+        agent_id: str = OMIT,
+        folder_id: str = OMIT,
+        test_type: Union[Literal["next_reply", "tool", "simulation"], str] = OMIT,
+        cursor: str = OMIT,
+        page: int = OMIT,
+        include_total: bool = OMIT,
+        page_size: int = OMIT,
+        request_options: Optional[RequestOptions] = None
+    ) -> Page[AgentTestSummary]
     
 
-List your team’s test folders across all workspaces, newest first. A folder holds tests, one level deep, and is shared by every agent of its workspace. Folder names are unique per workspace, so two workspaces can each have a “Billing” folder. Tell them apart by `workspace_id`. Paginate with `cursor` (follow `next_cursor` while `has_more` is true) or with `page` for offset pagination with a `total` count. The two are mutually exclusive. To list the tests in a folder, call `GET /v1/agent/tests?folder_id=<folder_id>`, and pass `include_total=true` there for a count. **Arguments** :
+List your team’s tests, newest first. Filter with `agent_id` to see the tests attached to one agent, and with `folder_id` to see the tests in one test folder. Tests outside any folder have a null `folder_id`. Paginate with `cursor` (follow `next_cursor` while `has_more` is true) or with `page` for offset pagination with a `total` count. The two are mutually exclusive. **Arguments** :
 
-  * `page` \- 1-based page number; mutually exclusive with cursor.
+  * `search` \- Case-insensitive match on name.
+  * `agent_id` \- Only tests attached to this agent.
+  * `folder_id` \- Only tests in this test folder. `root` or an empty value does not filter. An id that is not a folder lists nothing.
+  * `page` \- 1-based page number, mutually exclusive with cursor.
   * `request_options` \- Request-level overrides
 
 
@@ -1927,12 +1448,46 @@ List your team’s test folders across all workspaces, newest first. A folder ho
     
     def create(*,
                name: str,
-               request_options: Optional[RequestOptions] = None) -> TestFolder
+               test_type: Union[Literal["next_reply", "tool", "simulation"],
+                                str] = OMIT,
+               folder_id: Optional[str] = OMIT,
+               conversation: Sequence[AgentTestMessageParam] = OMIT,
+               expectation: str = OMIT,
+               success_examples: Sequence[str] = OMIT,
+               failure_examples: Sequence[str] = OMIT,
+               referenced_tool: Optional[AgentTestReferencedToolParam] = OMIT,
+               tool_parameters: Sequence[AgentTestToolParameterParam] = OMIT,
+               verify_absence: bool = OMIT,
+               simulation: Optional[AgentTestSimulationConfigParam] = OMIT,
+               channel: Optional[Union[Literal["web_voice", "phone_inbound",
+                                               "phone_outbound"], str]] = OMIT,
+               dynamic_variables: Mapping[str, Union[str, int, float,
+                                                     bool]] = OMIT,
+               judge: Optional[AgentTestJudgeParam] = OMIT,
+               agent_ids: Sequence[str] = OMIT,
+               request_options: Optional[RequestOptions] = None) -> AgentTest
     
 
-Create a folder in the API key owner’s default workspace. Returns 409 if that workspace already has a folder with the same name (compared exactly, case-sensitive). Put tests in it by passing `folder_id` when you create or update them. A test is in one folder at most. **Arguments** :
+Create a test: `next_reply` judges the agent’s next reply against an expectation, `tool` checks the tool the agent calls next, and `simulation` lets a simulated user hold a whole conversation that is scored against success conditions. Pass `agent_ids` to attach the test right away. `channel` sets the channel a `next_reply` or `tool` test plays. The body of `GET /v1/agent/tests/{test_id}` posts back as is, so tests can be exported and imported. Tool references use your workspace’s tool ids (list them with `GET /v1/agent/agents/{agent_id}/test-tools`), so an export imports cleanly within the same team and needs its tool ids remapped elsewhere. System tools go by their tool name, the same in every team. `folder_id` puts the test in a test folder of the workspace it is created in. An id that is no folder there, as in an export from another team, is ignored and the test is created outside any folder. **Arguments** :
 
-  * `name` \- 1-120 characters after leading and trailing whitespace is removed (a blank name is rejected). Unique within the workspace, case-sensitive.
+  * `folder_id` \- The test folder to put the test in (`/v1/agent/test-folders`). null, an empty value and `root` all mean outside any folder. An id that is not a folder of the workspace the test is created in is ignored, and the test is created outside any folder.
+  * `channel` \- The channel a `next_reply` or `tool` test plays, `web_voice` when left out. The agent speaks and has the tools as on that channel: client tools on `web_voice` only, `_transfer_call` on the two phone channels, `_press_keys` and `_skip_turn` on `phone_outbound`. A `tool` test cannot reference a tool its channel lacks. A `simulation` test has its own in `simulation.channel`.
+  * `judge` \- The judge of a `next_reply` or `simulation` test. Null follows the workspace’s Tests settings (`GET /v1/agent/test-settings`). A `tool` test has no judge, it is null there.
+  * `agent_ids` \- Agents to attach the test to. They must all be in one workspace, and the test is created there. Without agents the test goes into the API key owner’s default workspace.
+  * `request_options` \- Request-level overrides
+
+
+
+#### get
+    
+    
+    def get(test_id: str,
+            *,
+            request_options: Optional[RequestOptions] = None) -> AgentTest
+    
+
+Fetch one test’s full definition. The body is also the export format: post it to `POST /v1/agent/tests` to create a copy. **Arguments** :
+
   * `request_options` \- Request-level overrides
 
 
@@ -1940,15 +1495,34 @@ Create a folder in the API key owner’s default workspace. Returns 409 if that 
 #### update
     
     
-    def update(folder_id: str,
+    def update(test_id: str,
                *,
-               name: str,
-               request_options: Optional[RequestOptions] = None) -> TestFolder
+               name: Optional[str] = OMIT,
+               test_type: Optional[Union[Literal["next_reply", "tool",
+                                                 "simulation"], str]] = OMIT,
+               folder_id: Optional[str] = OMIT,
+               conversation: Optional[Sequence[AgentTestMessageParam]] = OMIT,
+               expectation: Optional[str] = OMIT,
+               success_examples: Optional[Sequence[str]] = OMIT,
+               failure_examples: Optional[Sequence[str]] = OMIT,
+               referenced_tool: Optional[AgentTestReferencedToolParam] = OMIT,
+               tool_parameters: Optional[
+                   Sequence[AgentTestToolParameterParam]] = OMIT,
+               verify_absence: Optional[bool] = OMIT,
+               simulation: Optional[AgentTestSimulationConfigParam] = OMIT,
+               channel: Optional[Union[Literal["web_voice", "phone_inbound",
+                                               "phone_outbound"], str]] = OMIT,
+               dynamic_variables: Optional[Mapping[str, Union[str, int, float,
+                                                              bool]]] = OMIT,
+               judge: Optional[AgentTestJudgeParam] = OMIT,
+               request_options: Optional[RequestOptions] = None) -> AgentTest
     
 
-Rename a folder. The name must be free within the folder’s own workspace (409 otherwise). Renaming a folder to its current name succeeds. **Arguments** :
+Patch test fields. Omitted fields keep their value and null is rejected, except `referenced_tool: null`, which turns a `tool` test into a check that the agent calls no tool at all, and `folder_id: null`, which takes the test out of its folder. A request that only sends `folder_id` moves the test and leaves its `updated_at`. Attach and detach agents with `PUT` and `DELETE /v1/agent/agents/{agent_id}/tests/{test_id}`. **Arguments** :
 
-  * `name` \- 1-120 characters after leading and trailing whitespace is removed (a blank name is rejected). Unique within the workspace, case-sensitive.
+  * `folder_id` \- The test folder to put the test in (`/v1/agent/test-folders`). null, an empty value and `root` all mean outside any folder. Leave it out to keep the test where it is. A folder that does not exist is a 404.
+  * `channel` \- The channel a `next_reply` or `tool` test plays. `null` puts it back on `web_voice`.
+  * `judge` \- The judge of a `next_reply` or `simulation` test. Null follows the workspace’s Tests settings (`GET /v1/agent/test-settings`). A `tool` test has no judge, it is null there. Left out, the test keeps its judge.
   * `request_options` \- Request-level overrides
 
 
@@ -1956,41 +1530,78 @@ Rename a folder. The name must be free within the folder’s own workspace (409 
 #### delete
     
     
-    def delete(folder_id: str,
+    def delete(test_id: str,
                *,
                request_options: Optional[RequestOptions] = None) -> None
     
 
-Delete a folder, empty or not. The tests inside it are not deleted. They are taken out of the folder (`folder_id` becomes null) and stay attached to their agents. **Arguments** :
+Delete a test and detach it from every agent. Its past runs stay readable. **Arguments** :
 
   * `request_options` \- Request-level overrides
 
 
 
-## AsyncAgentsTestsFoldersClient Objects
+#### attach
     
     
-    class AsyncAgentsTestsFoldersClient()
+    def attach(agent_id: str,
+               test_id: str,
+               *,
+               request_options: Optional[RequestOptions] = None) -> None
     
 
-Asynchronous operations of `client.agents.tests.folders`.
+Attach a test to an agent so the agent’s test runs include it. Attaching an attached test does nothing. The agent and the test must be in the same workspace. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### detach
+    
+    
+    def detach(agent_id: str,
+               test_id: str,
+               *,
+               request_options: Optional[RequestOptions] = None) -> None
+    
+
+Detach a test from an agent. The test itself stays in your library. Detaching a test that is not attached does nothing. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+## AsyncAgentsTestsClient Objects
+    
+    
+    class AsyncAgentsTestsClient()
+    
+
+Asynchronous operations of `client.agents.tests`.
 
 #### list
     
     
     def list(
         *,
+        search: str = OMIT,
+        agent_id: str = OMIT,
+        folder_id: str = OMIT,
+        test_type: Union[Literal["next_reply", "tool", "simulation"], str] = OMIT,
         cursor: str = OMIT,
         page: int = OMIT,
         include_total: bool = OMIT,
         page_size: int = OMIT,
         request_options: Optional[RequestOptions] = None
-    ) -> AsyncPager[TestFolder]
+    ) -> AsyncPager[AgentTestSummary]
     
 
-List your team’s test folders across all workspaces, newest first. A folder holds tests, one level deep, and is shared by every agent of its workspace. Folder names are unique per workspace, so two workspaces can each have a “Billing” folder. Tell them apart by `workspace_id`. Paginate with `cursor` (follow `next_cursor` while `has_more` is true) or with `page` for offset pagination with a `total` count. The two are mutually exclusive. To list the tests in a folder, call `GET /v1/agent/tests?folder_id=<folder_id>`, and pass `include_total=true` there for a count. **Arguments** :
+List your team’s tests, newest first. Filter with `agent_id` to see the tests attached to one agent, and with `folder_id` to see the tests in one test folder. Tests outside any folder have a null `folder_id`. Paginate with `cursor` (follow `next_cursor` while `has_more` is true) or with `page` for offset pagination with a `total` count. The two are mutually exclusive. **Arguments** :
 
-  * `page` \- 1-based page number; mutually exclusive with cursor.
+  * `search` \- Case-insensitive match on name.
+  * `agent_id` \- Only tests attached to this agent.
+  * `folder_id` \- Only tests in this test folder. `root` or an empty value does not filter. An id that is not a folder lists nothing.
+  * `page` \- 1-based page number, mutually exclusive with cursor.
   * `request_options` \- Request-level overrides
 
 
@@ -2001,12 +1612,45 @@ List your team’s test folders across all workspaces, newest first. A folder ho
     async def create(
             *,
             name: str,
-            request_options: Optional[RequestOptions] = None) -> TestFolder
+            test_type: Union[Literal["next_reply", "tool", "simulation"],
+                             str] = OMIT,
+            folder_id: Optional[str] = OMIT,
+            conversation: Sequence[AgentTestMessageParam] = OMIT,
+            expectation: str = OMIT,
+            success_examples: Sequence[str] = OMIT,
+            failure_examples: Sequence[str] = OMIT,
+            referenced_tool: Optional[AgentTestReferencedToolParam] = OMIT,
+            tool_parameters: Sequence[AgentTestToolParameterParam] = OMIT,
+            verify_absence: bool = OMIT,
+            simulation: Optional[AgentTestSimulationConfigParam] = OMIT,
+            channel: Optional[Union[Literal["web_voice", "phone_inbound",
+                                            "phone_outbound"], str]] = OMIT,
+            dynamic_variables: Mapping[str, Union[str, int, float, bool]] = OMIT,
+            judge: Optional[AgentTestJudgeParam] = OMIT,
+            agent_ids: Sequence[str] = OMIT,
+            request_options: Optional[RequestOptions] = None) -> AgentTest
     
 
-Create a folder in the API key owner’s default workspace. Returns 409 if that workspace already has a folder with the same name (compared exactly, case-sensitive). Put tests in it by passing `folder_id` when you create or update them. A test is in one folder at most. **Arguments** :
+Create a test: `next_reply` judges the agent’s next reply against an expectation, `tool` checks the tool the agent calls next, and `simulation` lets a simulated user hold a whole conversation that is scored against success conditions. Pass `agent_ids` to attach the test right away. `channel` sets the channel a `next_reply` or `tool` test plays. The body of `GET /v1/agent/tests/{test_id}` posts back as is, so tests can be exported and imported. Tool references use your workspace’s tool ids (list them with `GET /v1/agent/agents/{agent_id}/test-tools`), so an export imports cleanly within the same team and needs its tool ids remapped elsewhere. System tools go by their tool name, the same in every team. `folder_id` puts the test in a test folder of the workspace it is created in. An id that is no folder there, as in an export from another team, is ignored and the test is created outside any folder. **Arguments** :
 
-  * `name` \- 1-120 characters after leading and trailing whitespace is removed (a blank name is rejected). Unique within the workspace, case-sensitive.
+  * `folder_id` \- The test folder to put the test in (`/v1/agent/test-folders`). null, an empty value and `root` all mean outside any folder. An id that is not a folder of the workspace the test is created in is ignored, and the test is created outside any folder.
+  * `channel` \- The channel a `next_reply` or `tool` test plays, `web_voice` when left out. The agent speaks and has the tools as on that channel: client tools on `web_voice` only, `_transfer_call` on the two phone channels, `_press_keys` and `_skip_turn` on `phone_outbound`. A `tool` test cannot reference a tool its channel lacks. A `simulation` test has its own in `simulation.channel`.
+  * `judge` \- The judge of a `next_reply` or `simulation` test. Null follows the workspace’s Tests settings (`GET /v1/agent/test-settings`). A `tool` test has no judge, it is null there.
+  * `agent_ids` \- Agents to attach the test to. They must all be in one workspace, and the test is created there. Without agents the test goes into the API key owner’s default workspace.
+  * `request_options` \- Request-level overrides
+
+
+
+#### get
+    
+    
+    async def get(test_id: str,
+                  *,
+                  request_options: Optional[RequestOptions] = None) -> AgentTest
+    
+
+Fetch one test’s full definition. The body is also the export format: post it to `POST /v1/agent/tests` to create a copy. **Arguments** :
+
   * `request_options` \- Request-level overrides
 
 
@@ -2015,15 +1659,34 @@ Create a folder in the API key owner’s default workspace. Returns 409 if that 
     
     
     async def update(
-            folder_id: str,
+            test_id: str,
             *,
-            name: str,
-            request_options: Optional[RequestOptions] = None) -> TestFolder
+            name: Optional[str] = OMIT,
+            test_type: Optional[Union[Literal["next_reply", "tool", "simulation"],
+                                      str]] = OMIT,
+            folder_id: Optional[str] = OMIT,
+            conversation: Optional[Sequence[AgentTestMessageParam]] = OMIT,
+            expectation: Optional[str] = OMIT,
+            success_examples: Optional[Sequence[str]] = OMIT,
+            failure_examples: Optional[Sequence[str]] = OMIT,
+            referenced_tool: Optional[AgentTestReferencedToolParam] = OMIT,
+            tool_parameters: Optional[
+                Sequence[AgentTestToolParameterParam]] = OMIT,
+            verify_absence: Optional[bool] = OMIT,
+            simulation: Optional[AgentTestSimulationConfigParam] = OMIT,
+            channel: Optional[Union[Literal["web_voice", "phone_inbound",
+                                            "phone_outbound"], str]] = OMIT,
+            dynamic_variables: Optional[Mapping[str, Union[str, int, float,
+                                                           bool]]] = OMIT,
+            judge: Optional[AgentTestJudgeParam] = OMIT,
+            request_options: Optional[RequestOptions] = None) -> AgentTest
     
 
-Rename a folder. The name must be free within the folder’s own workspace (409 otherwise). Renaming a folder to its current name succeeds. **Arguments** :
+Patch test fields. Omitted fields keep their value and null is rejected, except `referenced_tool: null`, which turns a `tool` test into a check that the agent calls no tool at all, and `folder_id: null`, which takes the test out of its folder. A request that only sends `folder_id` moves the test and leaves its `updated_at`. Attach and detach agents with `PUT` and `DELETE /v1/agent/agents/{agent_id}/tests/{test_id}`. **Arguments** :
 
-  * `name` \- 1-120 characters after leading and trailing whitespace is removed (a blank name is rejected). Unique within the workspace, case-sensitive.
+  * `folder_id` \- The test folder to put the test in (`/v1/agent/test-folders`). null, an empty value and `root` all mean outside any folder. Leave it out to keep the test where it is. A folder that does not exist is a 404.
+  * `channel` \- The channel a `next_reply` or `tool` test plays. `null` puts it back on `web_voice`.
+  * `judge` \- The judge of a `next_reply` or `simulation` test. Null follows the workspace’s Tests settings (`GET /v1/agent/test-settings`). A `tool` test has no judge, it is null there. Left out, the test keeps its judge.
   * `request_options` \- Request-level overrides
 
 
@@ -2031,57 +1694,589 @@ Rename a folder. The name must be free within the folder’s own workspace (409 
 #### delete
     
     
-    async def delete(folder_id: str,
+    async def delete(test_id: str,
                      *,
                      request_options: Optional[RequestOptions] = None) -> None
     
 
-Delete a folder, empty or not. The tests inside it are not deleted. They are taken out of the folder (`folder_id` becomes null) and stay attached to their agents. **Arguments** :
+Delete a test and detach it from every agent. Its past runs stay readable. **Arguments** :
 
   * `request_options` \- Request-level overrides
 
 
 
-# fishaudio.resources.agents.deployments
-
-`client.agents.deployments`.
-
-## AgentsDeploymentsClient Objects
+#### attach
     
     
-    class AgentsDeploymentsClient()
+    async def attach(agent_id: str,
+                     test_id: str,
+                     *,
+                     request_options: Optional[RequestOptions] = None) -> None
     
 
-Synchronous operations of `client.agents.deployments`.
+Attach a test to an agent so the agent’s test runs include it. Attaching an attached test does nothing. The agent and the test must be in the same workspace. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### detach
+    
+    
+    async def detach(agent_id: str,
+                     test_id: str,
+                     *,
+                     request_options: Optional[RequestOptions] = None) -> None
+    
+
+Detach a test from an agent. The test itself stays in your library. Detaching a test that is not attached does nothing. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+# fishaudio.resources.agents.background_sounds
+
+`client.agents.background_sounds`.
+
+## AgentsBackgroundSoundsClient Objects
+    
+    
+    class AgentsBackgroundSoundsClient()
+    
+
+Synchronous operations of `client.agents.background_sounds`.
 
 #### list
     
     
     def list(
-            agent_id: str,
-            *,
-            cursor: str = OMIT,
-            page: int = OMIT,
-            include_total: bool = OMIT,
-            page_size: int = OMIT,
-            request_options: Optional[RequestOptions] = None
-    ) -> Page[AgentDeployment]
+        *,
+        request_options: Optional[RequestOptions] = None
+    ) -> Page[AgentBackgroundSound]
     
 
-Every change of the agent’s live version, newest first: each publish that created a version and each rollback. Use it to see what was live when, and who or what moved it (`source`: `console`, `api`, or `unknown` for changes from before deployments were recorded). Paginate with `cursor` (from `next_cursor`) or `page`; the two are mutually exclusive. **Arguments** :
+List your team’s uploaded background-ambience clips, newest first. Select one with `voice.background_sound.custom_asset_id` (preset `custom`) on an agent’s config. **Arguments** :
 
-  * `page` \- 1-based page number; mutually exclusive with cursor.
   * `request_options` \- Request-level overrides
 
 
 
-## AsyncAgentsDeploymentsClient Objects
+#### create
     
     
-    class AsyncAgentsDeploymentsClient()
+    def create(*,
+               file: FileInput,
+               request_options: Optional[RequestOptions] = None
+               ) -> AgentBackgroundSound
     
 
-Asynchronous operations of `client.agents.deployments`.
+Upload an mp3/wav/ogg/m4a clip, up to 10 MB and 300 seconds. Send `multipart/form-data` with the file in `file`. The returned id is what `voice.background_sound.custom_asset_id` names. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### delete
+    
+    
+    def delete(asset_id: str,
+               *,
+               request_options: Optional[RequestOptions] = None) -> None
+    
+
+Deletes the clip. An agent still naming it in `voice.background_sound.custom_asset_id` falls back to silence for that ambience at its next session rather than failing the call. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### get_preview
+    
+    
+    def get_preview(
+        asset_id: str,
+        *,
+        request_options: Optional[RequestOptions] = None
+    ) -> AgentBackgroundSoundPreview
+    
+
+Get a short-lived URL to play or download an uploaded clip. The URL points to the audio as it plays in calls: transcoded to mono Ogg/Opus and loudness-normalized, not your original upload. It works until `expires_at`, unless the clip is deleted first; after `expires_at`, call this again for a fresh one. Treat the URL as a secret and keep it out of logs. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+## AsyncAgentsBackgroundSoundsClient Objects
+    
+    
+    class AsyncAgentsBackgroundSoundsClient()
+    
+
+Asynchronous operations of `client.agents.background_sounds`.
+
+#### list
+    
+    
+    def list(
+        *,
+        request_options: Optional[RequestOptions] = None
+    ) -> AsyncPager[AgentBackgroundSound]
+    
+
+List your team’s uploaded background-ambience clips, newest first. Select one with `voice.background_sound.custom_asset_id` (preset `custom`) on an agent’s config. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### create
+    
+    
+    async def create(*,
+                     file: FileInput,
+                     request_options: Optional[RequestOptions] = None
+                     ) -> AgentBackgroundSound
+    
+
+Upload an mp3/wav/ogg/m4a clip, up to 10 MB and 300 seconds. Send `multipart/form-data` with the file in `file`. The returned id is what `voice.background_sound.custom_asset_id` names. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### delete
+    
+    
+    async def delete(asset_id: str,
+                     *,
+                     request_options: Optional[RequestOptions] = None) -> None
+    
+
+Deletes the clip. An agent still naming it in `voice.background_sound.custom_asset_id` falls back to silence for that ambience at its next session rather than failing the call. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### get_preview
+    
+    
+    async def get_preview(
+        asset_id: str,
+        *,
+        request_options: Optional[RequestOptions] = None
+    ) -> AgentBackgroundSoundPreview
+    
+
+Get a short-lived URL to play or download an uploaded clip. The URL points to the audio as it plays in calls: transcoded to mono Ogg/Opus and loudness-normalized, not your original upload. It works until `expires_at`, unless the clip is deleted first; after `expires_at`, call this again for a fresh one. Treat the URL as a secret and keep it out of logs. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+# fishaudio.resources.agents
+
+`client.agents`.
+
+# fishaudio.resources.agents.campaigns
+
+`client.agents.campaigns`.
+
+## AgentsCampaignsClient Objects
+    
+    
+    class AgentsCampaignsClient()
+    
+
+Synchronous operations of `client.agents.campaigns`.
+
+#### list
+    
+    
+    def list(*,
+             workspace_id: str = OMIT,
+             agent_id: str = OMIT,
+             phone_number_id: str = OMIT,
+             status: str = OMIT,
+             page_size: int = OMIT,
+             cursor: str = OMIT,
+             request_options: Optional[RequestOptions] = None) -> Page[Campaign]
+    
+
+Your team’s campaigns with their counts, newest first. **Arguments** :
+
+  * `workspace_id` \- Only the campaigns of this workspace.
+  * `agent_id` \- Only the campaigns of this agent.
+  * `phone_number_id` \- Only the campaigns calling from this number.
+  * `status` \- Only campaigns in these statuses, comma separated.
+  * `cursor` \- `next_cursor` of the page before.
+  * `request_options` \- Request-level overrides
+
+
+
+#### create
+    
+    
+    def create(*,
+               name: str,
+               agent_id: str,
+               phone_number_ids: Sequence[str],
+               calling_hours: CallingHoursParam,
+               start_at: Optional[str] = OMIT,
+               end_at: Optional[str] = OMIT,
+               retries: Optional[Sequence[CampaignRetryParam]] = OMIT,
+               max_concurrency: Optional[int] = OMIT,
+               voicemail_message_on: Union[Literal["last_call", "every_call"],
+                                           str] = OMIT,
+               default_dynamic_variables: Optional[Mapping[str,
+                                                           Union[str, int, float,
+                                                                 bool]]] = OMIT,
+               idempotency_key: Optional[str] = None,
+               request_options: Optional[RequestOptions] = None) -> Campaign
+    
+
+Create an outbound campaign as a draft. It calls nobody until it is started. The campaign belongs to the workspace of its phone number, and its agent has to be in that workspace. **Arguments** :
+
+  * `phone_number_ids` \- The number the campaign calls from. One for now.
+  * `start_at` \- The earliest call. Null starts as soon as `start` is called.
+  * `end_at` \- No call is placed after it, and the campaign stops.
+  * `retries` \- The redials after the first call, in order. Omitted: 1 hour, 1 day and 3 days. An empty list: no redial.
+  * `max_concurrency` \- Calls of this campaign in progress at once. Omitted: half of the team’s lines.
+  * `idempotency_key` \- Your own key for this request. For 24 hours, the same key with the same body returns what the first request created instead of acting again; with a changed body it is refused (422, reason `idempotency_key_reuse`). So reuse it with the same arguments when you repeat the call yourself, for example after a timeout; after 24 hours, check whether the first request took effect before you send it again. By default each call gets a new one, which the SDK’s own retries share.
+  * `request_options` \- Request-level overrides
+
+
+
+#### get
+    
+    
+    def get(campaign_id: str,
+            *,
+            request_options: Optional[RequestOptions] = None) -> Campaign
+    
+
+One campaign with its counts. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### update
+    
+    
+    def update(campaign_id: str,
+               *,
+               name: Optional[str] = OMIT,
+               agent_id: Optional[str] = OMIT,
+               phone_number_ids: Optional[Sequence[str]] = OMIT,
+               start_at: Optional[str] = OMIT,
+               end_at: Optional[str] = OMIT,
+               calling_hours: Optional[CallingHoursParam] = OMIT,
+               retries: Optional[Sequence[CampaignRetryParam]] = OMIT,
+               max_concurrency: Optional[int] = OMIT,
+               voicemail_message_on: Optional[Union[Literal["last_call",
+                                                            "every_call"],
+                                                    str]] = OMIT,
+               default_dynamic_variables: Optional[Mapping[str,
+                                                           Union[str, int, float,
+                                                                 bool]]] = OMIT,
+               request_options: Optional[RequestOptions] = None) -> Campaign
+    
+
+Change the fields sent. A draft takes any of them. A scheduled, running or completed campaign takes `name`, `max_concurrency` and `voicemail_message_on`. A paused one also takes `agent_id`, `phone_number_ids` and `default_dynamic_variables`. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### delete
+    
+    
+    def delete(campaign_id: str,
+               *,
+               request_options: Optional[RequestOptions] = None) -> None
+    
+
+Delete a draft, completed or stopped campaign and its contacts. The sessions of its calls stay. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### start
+    
+    
+    def start(campaign_id: str,
+              *,
+              request_options: Optional[RequestOptions] = None) -> Campaign
+    
+
+Start a draft. It runs at once, or is scheduled when `start_at` is still ahead. Calling it again changes nothing. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### pause
+    
+    
+    def pause(campaign_id: str,
+              *,
+              request_options: Optional[RequestOptions] = None) -> Campaign
+    
+
+Place no new calls. Calls in progress finish. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### resume
+    
+    
+    def resume(campaign_id: str,
+               *,
+               request_options: Optional[RequestOptions] = None) -> Campaign
+    
+
+Dial again. A campaign the platform paused is checked first and stays paused, with its reason, while the cause still holds. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### stop
+    
+    
+    def stop(campaign_id: str,
+             *,
+             request_options: Optional[RequestOptions] = None) -> Campaign
+    
+
+End the campaign for good: contacts still waiting are canceled, and calls in progress finish. A stopped campaign cannot be resumed. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### export
+    
+    
+    def export(campaign_id: str,
+               *,
+               request_options: Optional[RequestOptions] = None) -> str
+    
+
+Every contact as a CSV row: its number, status, calls and next call, its own variables as `var.` columns, and the post-call analysis of its last answered call. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+## AsyncAgentsCampaignsClient Objects
+    
+    
+    class AsyncAgentsCampaignsClient()
+    
+
+Asynchronous operations of `client.agents.campaigns`.
+
+#### list
+    
+    
+    def list(
+            *,
+            workspace_id: str = OMIT,
+            agent_id: str = OMIT,
+            phone_number_id: str = OMIT,
+            status: str = OMIT,
+            page_size: int = OMIT,
+            cursor: str = OMIT,
+            request_options: Optional[RequestOptions] = None
+    ) -> AsyncPager[Campaign]
+    
+
+Your team’s campaigns with their counts, newest first. **Arguments** :
+
+  * `workspace_id` \- Only the campaigns of this workspace.
+  * `agent_id` \- Only the campaigns of this agent.
+  * `phone_number_id` \- Only the campaigns calling from this number.
+  * `status` \- Only campaigns in these statuses, comma separated.
+  * `cursor` \- `next_cursor` of the page before.
+  * `request_options` \- Request-level overrides
+
+
+
+#### create
+    
+    
+    async def create(*,
+                     name: str,
+                     agent_id: str,
+                     phone_number_ids: Sequence[str],
+                     calling_hours: CallingHoursParam,
+                     start_at: Optional[str] = OMIT,
+                     end_at: Optional[str] = OMIT,
+                     retries: Optional[Sequence[CampaignRetryParam]] = OMIT,
+                     max_concurrency: Optional[int] = OMIT,
+                     voicemail_message_on: Union[Literal["last_call",
+                                                         "every_call"],
+                                                 str] = OMIT,
+                     default_dynamic_variables: Optional[Mapping[str, Union[
+                         str, int, float, bool]]] = OMIT,
+                     idempotency_key: Optional[str] = None,
+                     request_options: Optional[RequestOptions] = None) -> Campaign
+    
+
+Create an outbound campaign as a draft. It calls nobody until it is started. The campaign belongs to the workspace of its phone number, and its agent has to be in that workspace. **Arguments** :
+
+  * `phone_number_ids` \- The number the campaign calls from. One for now.
+  * `start_at` \- The earliest call. Null starts as soon as `start` is called.
+  * `end_at` \- No call is placed after it, and the campaign stops.
+  * `retries` \- The redials after the first call, in order. Omitted: 1 hour, 1 day and 3 days. An empty list: no redial.
+  * `max_concurrency` \- Calls of this campaign in progress at once. Omitted: half of the team’s lines.
+  * `idempotency_key` \- Your own key for this request. For 24 hours, the same key with the same body returns what the first request created instead of acting again; with a changed body it is refused (422, reason `idempotency_key_reuse`). So reuse it with the same arguments when you repeat the call yourself, for example after a timeout; after 24 hours, check whether the first request took effect before you send it again. By default each call gets a new one, which the SDK’s own retries share.
+  * `request_options` \- Request-level overrides
+
+
+
+#### get
+    
+    
+    async def get(campaign_id: str,
+                  *,
+                  request_options: Optional[RequestOptions] = None) -> Campaign
+    
+
+One campaign with its counts. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### update
+    
+    
+    async def update(campaign_id: str,
+                     *,
+                     name: Optional[str] = OMIT,
+                     agent_id: Optional[str] = OMIT,
+                     phone_number_ids: Optional[Sequence[str]] = OMIT,
+                     start_at: Optional[str] = OMIT,
+                     end_at: Optional[str] = OMIT,
+                     calling_hours: Optional[CallingHoursParam] = OMIT,
+                     retries: Optional[Sequence[CampaignRetryParam]] = OMIT,
+                     max_concurrency: Optional[int] = OMIT,
+                     voicemail_message_on: Optional[Union[Literal["last_call",
+                                                                  "every_call"],
+                                                          str]] = OMIT,
+                     default_dynamic_variables: Optional[Mapping[str, Union[
+                         str, int, float, bool]]] = OMIT,
+                     request_options: Optional[RequestOptions] = None) -> Campaign
+    
+
+Change the fields sent. A draft takes any of them. A scheduled, running or completed campaign takes `name`, `max_concurrency` and `voicemail_message_on`. A paused one also takes `agent_id`, `phone_number_ids` and `default_dynamic_variables`. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### delete
+    
+    
+    async def delete(campaign_id: str,
+                     *,
+                     request_options: Optional[RequestOptions] = None) -> None
+    
+
+Delete a draft, completed or stopped campaign and its contacts. The sessions of its calls stay. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### start
+    
+    
+    async def start(campaign_id: str,
+                    *,
+                    request_options: Optional[RequestOptions] = None) -> Campaign
+    
+
+Start a draft. It runs at once, or is scheduled when `start_at` is still ahead. Calling it again changes nothing. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### pause
+    
+    
+    async def pause(campaign_id: str,
+                    *,
+                    request_options: Optional[RequestOptions] = None) -> Campaign
+    
+
+Place no new calls. Calls in progress finish. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### resume
+    
+    
+    async def resume(campaign_id: str,
+                     *,
+                     request_options: Optional[RequestOptions] = None) -> Campaign
+    
+
+Dial again. A campaign the platform paused is checked first and stays paused, with its reason, while the cause still holds. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### stop
+    
+    
+    async def stop(campaign_id: str,
+                   *,
+                   request_options: Optional[RequestOptions] = None) -> Campaign
+    
+
+End the campaign for good: contacts still waiting are canceled, and calls in progress finish. A stopped campaign cannot be resumed. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### export
+    
+    
+    async def export(campaign_id: str,
+                     *,
+                     request_options: Optional[RequestOptions] = None) -> str
+    
+
+Every contact as a CSV row: its number, status, calls and next call, its own variables as `var.` columns, and the post-call analysis of its last answered call. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+# fishaudio.resources.agents.versions
+
+`client.agents.versions`.
+
+## AgentsVersionsClient Objects
+    
+    
+    class AgentsVersionsClient()
+    
+
+Synchronous operations of `client.agents.versions`.
 
 #### list
     
@@ -2094,12 +2289,749 @@ Asynchronous operations of `client.agents.deployments`.
         include_total: bool = OMIT,
         page_size: int = OMIT,
         request_options: Optional[RequestOptions] = None
-    ) -> AsyncPager[AgentDeployment]
+    ) -> Page[AgentVersionSummary]
     
 
-Every change of the agent’s live version, newest first: each publish that created a version and each rollback. Use it to see what was live when, and who or what moved it (`source`: `console`, `api`, or `unknown` for changes from before deployments were recorded). Paginate with `cursor` (from `next_cursor`) or `page`; the two are mutually exclusive. **Arguments** :
+The publish history, newest first. The version with `is_live: true` is what new sessions run; after a rollback it is not necessarily the highest version_number. Compare a version’s config_hash with the draft’s to detect unpublished changes. A version published before a change in how the hash is computed keeps the hash it froze with; a publish that finds the draft unchanged realigns the live version’s hash instead of creating an identical version. Superseded versions keep their frozen hash. **Arguments** :
 
   * `page` \- 1-based page number; mutually exclusive with cursor.
+  * `request_options` \- Request-level overrides
+
+
+
+#### get
+    
+    
+    def get(agent_id: str,
+            version_number: int,
+            *,
+            request_options: Optional[RequestOptions] = None) -> AgentVersion
+    
+
+One published version with its full frozen configuration snapshot — including the current live version. Secrets inside the snapshot are redacted the same way as the draft config. The snapshot equals the draft it froze, except `config.updated_at`, which is the publish time. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### update
+    
+    
+    def update(
+            agent_id: str,
+            version_number: int,
+            *,
+            version_title: Optional[str] = OMIT,
+            version_description: Optional[str] = OMIT,
+            request_options: Optional[RequestOptions] = None
+    ) -> AgentVersionSummary
+    
+
+Change the title and description of a published version, including the live one. Only the labels change: the frozen configuration and its `config_hash` stay as they were. An explicit `null` clears a label, an omitted field keeps its value, and `{}` changes nothing. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### rollback
+    
+    
+    def rollback(
+            agent_id: str,
+            version_number: int,
+            *,
+            expected_live_version: int = OMIT,
+            reason: str = OMIT,
+            request_options: Optional[RequestOptions] = None
+    ) -> AgentRollbackResult
+    
+
+Make a published version the live one: the version new sessions run. The target can be older or newer than the current live version, so the same call switches back to the latest version after a rollback. Nothing is created and the draft is not touched: it keeps its current content, including unpublished edits (`GET /config` shows a `config_hash` different from the live version’s if they differ). Sessions in progress keep the version they started on; new sessions and incoming calls use the target at once. Agent-level settings (name, description, public access, allowed origins, overridable fields) and data retention are not part of a version and do not move. Publishing after a rollback publishes the draft: if it differs from the live version, a new version is created with the next version_number. The response is `version` (the live version, `is_live: true`), `previous_version_number` and `changed`. If the target is already live, nothing is written and `changed` is `false`. Every change is recorded: see List Deployments. The body is optional:
+
+  * `expected_live_version` switches only while that is the live version number. Take it from List Agent Versions. Otherwise the call returns 409 with `reason: "live_changed"` and `live_version_number`. Nothing is written.
+  * `reason` is stored on the deployment record.
+
+409 with `reason: "missing_references"` means the target version uses something that no longer exists: a knowledge source’s pinned revision or an integration connection (deleted). A deleted knowledge source does not block the rollback: the version keeps using it until the next publish. `missing` lists each as `{type, id}`. Restore it or choose another version; the live version stays. **Arguments** :
+
+  * `expected_live_version` \- Switch only while this is the live version number. Otherwise 409 with reason `live_changed` and nothing is written.
+  * `reason` \- Why the live version is moving. Kept on the deployment record.
+  * `request_options` \- Request-level overrides
+
+
+
+## AsyncAgentsVersionsClient Objects
+    
+    
+    class AsyncAgentsVersionsClient()
+    
+
+Asynchronous operations of `client.agents.versions`.
+
+#### list
+    
+    
+    def list(
+        agent_id: str,
+        *,
+        cursor: str = OMIT,
+        page: int = OMIT,
+        include_total: bool = OMIT,
+        page_size: int = OMIT,
+        request_options: Optional[RequestOptions] = None
+    ) -> AsyncPager[AgentVersionSummary]
+    
+
+The publish history, newest first. The version with `is_live: true` is what new sessions run; after a rollback it is not necessarily the highest version_number. Compare a version’s config_hash with the draft’s to detect unpublished changes. A version published before a change in how the hash is computed keeps the hash it froze with; a publish that finds the draft unchanged realigns the live version’s hash instead of creating an identical version. Superseded versions keep their frozen hash. **Arguments** :
+
+  * `page` \- 1-based page number; mutually exclusive with cursor.
+  * `request_options` \- Request-level overrides
+
+
+
+#### get
+    
+    
+    async def get(
+            agent_id: str,
+            version_number: int,
+            *,
+            request_options: Optional[RequestOptions] = None) -> AgentVersion
+    
+
+One published version with its full frozen configuration snapshot — including the current live version. Secrets inside the snapshot are redacted the same way as the draft config. The snapshot equals the draft it froze, except `config.updated_at`, which is the publish time. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### update
+    
+    
+    async def update(
+            agent_id: str,
+            version_number: int,
+            *,
+            version_title: Optional[str] = OMIT,
+            version_description: Optional[str] = OMIT,
+            request_options: Optional[RequestOptions] = None
+    ) -> AgentVersionSummary
+    
+
+Change the title and description of a published version, including the live one. Only the labels change: the frozen configuration and its `config_hash` stay as they were. An explicit `null` clears a label, an omitted field keeps its value, and `{}` changes nothing. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### rollback
+    
+    
+    async def rollback(
+            agent_id: str,
+            version_number: int,
+            *,
+            expected_live_version: int = OMIT,
+            reason: str = OMIT,
+            request_options: Optional[RequestOptions] = None
+    ) -> AgentRollbackResult
+    
+
+Make a published version the live one: the version new sessions run. The target can be older or newer than the current live version, so the same call switches back to the latest version after a rollback. Nothing is created and the draft is not touched: it keeps its current content, including unpublished edits (`GET /config` shows a `config_hash` different from the live version’s if they differ). Sessions in progress keep the version they started on; new sessions and incoming calls use the target at once. Agent-level settings (name, description, public access, allowed origins, overridable fields) and data retention are not part of a version and do not move. Publishing after a rollback publishes the draft: if it differs from the live version, a new version is created with the next version_number. The response is `version` (the live version, `is_live: true`), `previous_version_number` and `changed`. If the target is already live, nothing is written and `changed` is `false`. Every change is recorded: see List Deployments. The body is optional:
+
+  * `expected_live_version` switches only while that is the live version number. Take it from List Agent Versions. Otherwise the call returns 409 with `reason: "live_changed"` and `live_version_number`. Nothing is written.
+  * `reason` is stored on the deployment record.
+
+409 with `reason: "missing_references"` means the target version uses something that no longer exists: a knowledge source’s pinned revision or an integration connection (deleted). A deleted knowledge source does not block the rollback: the version keeps using it until the next publish. `missing` lists each as `{type, id}`. Restore it or choose another version; the live version stays. **Arguments** :
+
+  * `expected_live_version` \- Switch only while this is the live version number. Otherwise 409 with reason `live_changed` and nothing is written.
+  * `reason` \- Why the live version is moving. Kept on the deployment record.
+  * `request_options` \- Request-level overrides
+
+
+
+# fishaudio.resources.agents.agents
+
+`client.agents`.
+
+## AgentsClient Objects
+    
+    
+    class AgentsClient()
+    
+
+Synchronous operations of `client.agents`.
+
+#### list
+    
+    
+    def list(*,
+             search: str = OMIT,
+             include_archived: bool = OMIT,
+             publication_state: Union[Literal["all", "live", "draft"], str] = OMIT,
+             cursor: str = OMIT,
+             page: int = OMIT,
+             include_total: bool = OMIT,
+             page_size: int = OMIT,
+             request_options: Optional[RequestOptions] = None) -> Page[Agent]
+    
+
+List your team’s agents, newest first. Paginate with `cursor` (follow `next_cursor` while `has_more` is true) or with `page` for offset pagination with a `total` count — the two are mutually exclusive. **Arguments** :
+
+  * `search` \- Case-insensitive match on name and description.
+  * `publication_state` \- `live` = has a published version; `draft` = never published.
+  * `page` \- 1-based page number (offset pagination). Returns total; mutually exclusive with cursor.
+  * `include_total` \- Also count the filtered set on the cursor path.
+  * `request_options` \- Request-level overrides
+
+
+
+#### create
+    
+    
+    def create(*,
+               name: str,
+               expected_workspace_id: Optional[str] = OMIT,
+               import_id: Optional[str] = OMIT,
+               description: str = OMIT,
+               template: Optional[AgentCreateTemplateParam] = OMIT,
+               config: Optional[AgentConfigPatchParam] = OMIT,
+               avatar: Optional[Union[AgentOrbAvatarParam,
+                                      AgentImageAvatarParam]] = OMIT,
+               request_options: Optional[RequestOptions] = None) -> Agent
+    
+
+Create an agent, optionally with its full initial configuration inline — one call provisions a ready-to-publish agent. The agent starts as a draft: publish it before creating sessions with it. Send `template` to start from a published template (see `GET /v1/agent/templates`). The config is laid in this order, each layer over the one before it, the way `PATCH /v1/agent/agents/{agent_id}/config` applies a body: the platform defaults, the template’s config in `template.language` (`en` when omitted), then the `config` of this request. A setting you send in `config` replaces the template’s setting; a list replaces the whole list; `variables.defaults` replaces the whole map; the objects `llm.custom`, `llm.fallback` and `webhooks.conversation_init` are replaced whole. The values in `template.fields` are then written into `variables.defaults` one key at a time, over any default of the same name; an optional field you leave out is written as an empty string, so its `{{placeholder}}` renders as empty text instead of being read out as written. The result goes through the same checks as a `config` sent without a template, before anything is created. The agent records the template’s key and current version, which every read of the agent returns as `template`. A create that fails leaves no agent behind. Errors: 422 when the template does not exist or is not published, has no content in the language (the message lists the languages it has), when `fields` has a key the template does not declare or leaves a required field out or blank, and when the laid config is not valid. 409 when `template.version` is sent and is not the template’s current version (the message has the current one); only the latest version is supported for now, and earlier versions will be supported later. The console adds a few rules of its own when it creates an agent from a template: it sets `voice.speaking_language` and the summary language to the conversation language, switches `voice.engine` to `fish_tts` for a language Live 3 does not support, picks a voice for the language when the template names none, sets `first_message_mode` to `fixed` when there is a first message and no mode, and fills in `company_name`-like fields. This endpoint does not: write what you want in `config`. For example, a template used in `zh` without `voice.speaking_language` set in `config` makes an agent that listens and speaks in the default `en`. The template’s test cases are not created either; take them from the template and create them with `POST /v1/agent/tests`. **Arguments** :
+
+  * `expected_workspace_id` \- Guard creation against a changed default workspace. A mismatch returns 409 before writing.
+  * `import_id` \- Optional random 32-character lowercase hex transfer ID. Reuse for retries. Only one agent can be created for this ID per team. Replays return 409. After a timeout, GET the first 32 hex digits of SHA-256 of the UTF-8 string agent-import-v1:{team_id}:{import_id} as the agent ID and verify the draft.
+  * `template` \- Start from a published template. The agent’s config is laid in this order, each layer over the one before: the platform defaults, the template’s `config` in `template.language`, then this request’s `config` (a setting you send replaces the template’s setting, a list replaces the whole list, `variables.defaults` replaces the whole map, and `llm.custom`, `llm.fallback` and `webhooks.conversation_init` are replaced whole; a `null` means what it means in the config PATCH, which is to leave the template’s value except where the PATCH clears the setting). The field values in `template.fields` are written into `variables.defaults` last, key by key. The result goes through the same checks as a `config` sent without a template, before anything is created. The agent records `{key, version}` and returns it as `template`. The console’s own rules (speaking language, engine, voice, opener mode, summary language) are not added: write them in `config`. The template’s test cases are not created.
+  * `config` \- Optional initial draft configuration, applied atop the platform defaults (and atop the template’s config, when `template` is sent); one call provisions a fully configured agent.
+  * `avatar` \- Optional custom avatar for the agent: either a two-color gradient orb or an HTTPS image URL. Omit or send null for the default avatar.
+  * `request_options` \- Request-level overrides
+
+
+
+#### get
+    
+    
+    def get(agent_id: str,
+            *,
+            request_options: Optional[RequestOptions] = None) -> Agent
+    
+
+Fetch one agent’s profile fields. The draft configuration lives at `GET /v1/agent/agents/{agent_id}/config`. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### update
+    
+    
+    def update(agent_id: str,
+               *,
+               name: Optional[str] = OMIT,
+               description: Optional[str] = OMIT,
+               status: Optional[Union[Literal["active", "archived"], str]] = OMIT,
+               public_enabled: Optional[bool] = OMIT,
+               allowed_origins: Optional[Sequence[str]] = OMIT,
+               restrict_origins: Optional[bool] = OMIT,
+               overrides_allowed: Optional[Sequence[Union[
+                   Literal[
+                       "first_message",
+                       "system_prompt",
+                       "voice_id",
+                       "language",
+                       "asr.model",
+                       "llm.fallback",
+                   ],
+                   str,
+               ]]] = OMIT,
+               avatar: Optional[Union[AgentOrbAvatarParam,
+                                      AgentImageAvatarParam]] = OMIT,
+               request_options: Optional[RequestOptions] = None) -> Agent
+    
+
+Update agent-level fields (name, description, status, public access and session-override policy). Omitted fields keep their value. Conversation behavior — voice, prompt, recording and the rest — is draft configuration: use `PATCH /v1/agent/agents/{agent_id}/config`. **Arguments** :
+
+  * `public_enabled` \- Allow keyless session creation from the browser SDK. Any origin can start a session unless restrict_origins is true.
+  * `allowed_origins` \- Origins that may start public sessions while restrict_origins is true. Setting this without restrict_origins on an agent that never chose it turns the restriction on.
+  * `restrict_origins` \- Limit public access to allowed_origins. With an empty list, every public request is rejected.
+  * `overrides_allowed` \- Which session-creation overrides callers may use. An empty list rejects all overrides.
+  * `avatar` \- Custom avatar for the agent: either a two-color gradient orb or an HTTPS image URL. Omit to keep the current value; send null to reset to the default avatar.
+  * `request_options` \- Request-level overrides
+
+
+
+#### delete
+    
+    
+    def delete(agent_id: str,
+               *,
+               request_options: Optional[RequestOptions] = None) -> None
+    
+
+Delete an agent together with its configuration and version history. Its private knowledge sources (scope `agent`) are deleted (archived) with it and no longer appear in the knowledge source list. Existing session records are retained. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### get_widget
+    
+    
+    def get_widget(
+            agent_id: str,
+            *,
+            request_options: Optional[RequestOptions] = None) -> AgentWidget
+    
+
+Unauthenticated display configuration for the embeddable `<fish-agent>` widget. Only agents published as public are reachable. When the agent restricts origins, the request `Origin` must match its allowed origins, the same gate as anonymous session creation. Attributes set on the embed tag override every field returned here. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### clone
+    
+    
+    def clone(agent_id: str,
+              *,
+              name: str = OMIT,
+              request_options: Optional[RequestOptions] = None) -> Agent
+    
+
+Copy an agent into a new draft agent in the same workspace. The body is optional: `name` (1 to 120 characters, like Create Agent) names the copy; other fields are rejected with 422. Without a name the copy is named `<name> copy`, with the source name cut to 115 characters so the name stays within 120 and still ends in ` copy`; if that would be identical to the source’s own name, the copy is named `<name> copy 2` (cut the same way). The copy keeps the source’s description. It takes the source’s draft configuration (including secrets, tools, integration connections and the data retention setting) and any workspace knowledge sources. It starts unpublished: publish it before creating sessions with it. Public access, allowed origins and session overrides start at their defaults. Not copied: the version history, agent-private knowledge sources, phone numbers and tests. An archived source agent is a 404. Rename the copy with `PATCH /v1/agent/agents/{agent_id}`. **Arguments** :
+
+  * `name` \- Name of the copy. Omitted, the copy is named `<source name> copy`.
+  * `request_options` \- Request-level overrides
+
+
+
+#### test_custom_llm
+    
+    
+    def test_custom_llm(agent_id: str,
+                        *,
+                        request_options: Optional[RequestOptions] = None
+                        ) -> AgentCustomLLMTestResult
+    
+
+Check that the agent’s saved custom LLM works. Fish sends one streamed chat-completions turn to the endpoint saved in the draft’s `llm.custom`, using its `base_url`, `model`, API key and headers, with the draft’s system prompt, a fixed user message and the draft’s tools, and reports what came back. There is no request body. The test reads the draft, so a change saved with `PATCH /v1/agent/agents/{agent_id}/config` can be tested right away. Calls use the published version: publish once the test passes. To test a different endpoint, save it to `llm.custom` first. An agent with no custom LLM, or one saved without an API key, returns 422. Any request body field also returns 422. Problems with your endpoint (unreachable or blocked host, timeout, a non-2xx status, a reply that is not a server-sent-event stream) are not HTTP errors: the call returns 200 and `error` says what went wrong. To branch on the outcome, read `type` and `reason`: they use the same values as `llm_endpoint_errors` in the session detail, so an error found here is the one you would see on a call. `error` stays as a readable explanation. The test sends one turn and does not retry. Fish waits for the response headers for the endpoint’s `llm.custom.response_timeout_ms`, 10 seconds when it is not set. The first content then has up to 10 seconds more, and the test gives up at the sum of the two, 20 seconds by default. The test does not apply `llm.fallback`: with mode `manual` a call gives the endpoint `llm.fallback.primary.ttft_timeout_ms` to produce its first token, which can be shorter than what passes here. It reads at most 256 KB of the response and does not follow redirects. The API key and your custom headers are never written to logs or echoed back; where your endpoint’s reply quotes them, they are masked in `error`. Each team can make 30 of these calls per minute; the 31st within the same minute returns 429 and the count starts again the next minute. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### publish
+    
+    
+    def publish(
+            agent_id: str,
+            *,
+            version_title: str = OMIT,
+            version_description: str = OMIT,
+            expected_config_hash: str = OMIT,
+            config: AgentConfigPatchParam = OMIT,
+            request_options: Optional[RequestOptions] = None
+    ) -> AgentPublishResult
+    
+
+Freeze the current draft into an immutable version and make it the live configuration for new sessions. Each new version gets the next version_number. If the draft already matches the live version, no version is created and the live version comes back with `created: false`. A publish that creates a version is recorded, see List Deployments. The response describes what was published:
+
+  * `version_number` and `config_hash` identify the version.
+  * `config` is the configuration exactly as published. Check your read-back against it, not against the request you sent.
+  * `created` tells whether this call made a new version.
+
+Publishing copies the draft as it is stored. It does not change any field. Writes do normalize some values, see Update Draft Config. The body is optional:
+
+  * `expected_config_hash` publishes only while the draft still has that config_hash. Take it from Get Draft Config or Update Draft Config. On a mismatch the call returns 409 with `reason: "draft_changed"` and the draft’s current `config_hash`. Nothing is written.
+  * `config` applies draft changes first, in the same shape as Update Draft Config. The changes and the publish are one atomic step. If either fails, the draft stays as it was.
+  * With both, `expected_config_hash` is checked against the draft before `config` is applied.
+  * `version_title` and `version_description` label a new version.
+
+**Arguments** :
+
+  * `version_title` \- Optional label shown in the version history.
+  * `version_description` \- Optional longer note for audit and rollback context.
+  * `expected_config_hash` \- Publish only while the draft has this config_hash. Otherwise 409 with reason `draft_changed` and nothing is written.
+  * `config` \- Draft changes to apply before publishing, same shape as Update Draft Config. The write and the publish succeed or fail together.
+  * `request_options` \- Request-level overrides
+
+
+
+## AsyncAgentsClient Objects
+    
+    
+    class AsyncAgentsClient()
+    
+
+Asynchronous operations of `client.agents`.
+
+#### list
+    
+    
+    def list(
+            *,
+            search: str = OMIT,
+            include_archived: bool = OMIT,
+            publication_state: Union[Literal["all", "live", "draft"], str] = OMIT,
+            cursor: str = OMIT,
+            page: int = OMIT,
+            include_total: bool = OMIT,
+            page_size: int = OMIT,
+            request_options: Optional[RequestOptions] = None) -> AsyncPager[Agent]
+    
+
+List your team’s agents, newest first. Paginate with `cursor` (follow `next_cursor` while `has_more` is true) or with `page` for offset pagination with a `total` count — the two are mutually exclusive. **Arguments** :
+
+  * `search` \- Case-insensitive match on name and description.
+  * `publication_state` \- `live` = has a published version; `draft` = never published.
+  * `page` \- 1-based page number (offset pagination). Returns total; mutually exclusive with cursor.
+  * `include_total` \- Also count the filtered set on the cursor path.
+  * `request_options` \- Request-level overrides
+
+
+
+#### create
+    
+    
+    async def create(*,
+                     name: str,
+                     expected_workspace_id: Optional[str] = OMIT,
+                     import_id: Optional[str] = OMIT,
+                     description: str = OMIT,
+                     template: Optional[AgentCreateTemplateParam] = OMIT,
+                     config: Optional[AgentConfigPatchParam] = OMIT,
+                     avatar: Optional[Union[AgentOrbAvatarParam,
+                                            AgentImageAvatarParam]] = OMIT,
+                     request_options: Optional[RequestOptions] = None) -> Agent
+    
+
+Create an agent, optionally with its full initial configuration inline — one call provisions a ready-to-publish agent. The agent starts as a draft: publish it before creating sessions with it. Send `template` to start from a published template (see `GET /v1/agent/templates`). The config is laid in this order, each layer over the one before it, the way `PATCH /v1/agent/agents/{agent_id}/config` applies a body: the platform defaults, the template’s config in `template.language` (`en` when omitted), then the `config` of this request. A setting you send in `config` replaces the template’s setting; a list replaces the whole list; `variables.defaults` replaces the whole map; the objects `llm.custom`, `llm.fallback` and `webhooks.conversation_init` are replaced whole. The values in `template.fields` are then written into `variables.defaults` one key at a time, over any default of the same name; an optional field you leave out is written as an empty string, so its `{{placeholder}}` renders as empty text instead of being read out as written. The result goes through the same checks as a `config` sent without a template, before anything is created. The agent records the template’s key and current version, which every read of the agent returns as `template`. A create that fails leaves no agent behind. Errors: 422 when the template does not exist or is not published, has no content in the language (the message lists the languages it has), when `fields` has a key the template does not declare or leaves a required field out or blank, and when the laid config is not valid. 409 when `template.version` is sent and is not the template’s current version (the message has the current one); only the latest version is supported for now, and earlier versions will be supported later. The console adds a few rules of its own when it creates an agent from a template: it sets `voice.speaking_language` and the summary language to the conversation language, switches `voice.engine` to `fish_tts` for a language Live 3 does not support, picks a voice for the language when the template names none, sets `first_message_mode` to `fixed` when there is a first message and no mode, and fills in `company_name`-like fields. This endpoint does not: write what you want in `config`. For example, a template used in `zh` without `voice.speaking_language` set in `config` makes an agent that listens and speaks in the default `en`. The template’s test cases are not created either; take them from the template and create them with `POST /v1/agent/tests`. **Arguments** :
+
+  * `expected_workspace_id` \- Guard creation against a changed default workspace. A mismatch returns 409 before writing.
+  * `import_id` \- Optional random 32-character lowercase hex transfer ID. Reuse for retries. Only one agent can be created for this ID per team. Replays return 409. After a timeout, GET the first 32 hex digits of SHA-256 of the UTF-8 string agent-import-v1:{team_id}:{import_id} as the agent ID and verify the draft.
+  * `template` \- Start from a published template. The agent’s config is laid in this order, each layer over the one before: the platform defaults, the template’s `config` in `template.language`, then this request’s `config` (a setting you send replaces the template’s setting, a list replaces the whole list, `variables.defaults` replaces the whole map, and `llm.custom`, `llm.fallback` and `webhooks.conversation_init` are replaced whole; a `null` means what it means in the config PATCH, which is to leave the template’s value except where the PATCH clears the setting). The field values in `template.fields` are written into `variables.defaults` last, key by key. The result goes through the same checks as a `config` sent without a template, before anything is created. The agent records `{key, version}` and returns it as `template`. The console’s own rules (speaking language, engine, voice, opener mode, summary language) are not added: write them in `config`. The template’s test cases are not created.
+  * `config` \- Optional initial draft configuration, applied atop the platform defaults (and atop the template’s config, when `template` is sent); one call provisions a fully configured agent.
+  * `avatar` \- Optional custom avatar for the agent: either a two-color gradient orb or an HTTPS image URL. Omit or send null for the default avatar.
+  * `request_options` \- Request-level overrides
+
+
+
+#### get
+    
+    
+    async def get(agent_id: str,
+                  *,
+                  request_options: Optional[RequestOptions] = None) -> Agent
+    
+
+Fetch one agent’s profile fields. The draft configuration lives at `GET /v1/agent/agents/{agent_id}/config`. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### update
+    
+    
+    async def update(agent_id: str,
+                     *,
+                     name: Optional[str] = OMIT,
+                     description: Optional[str] = OMIT,
+                     status: Optional[Union[Literal["active", "archived"],
+                                            str]] = OMIT,
+                     public_enabled: Optional[bool] = OMIT,
+                     allowed_origins: Optional[Sequence[str]] = OMIT,
+                     restrict_origins: Optional[bool] = OMIT,
+                     overrides_allowed: Optional[Sequence[Union[
+                         Literal[
+                             "first_message",
+                             "system_prompt",
+                             "voice_id",
+                             "language",
+                             "asr.model",
+                             "llm.fallback",
+                         ],
+                         str,
+                     ]]] = OMIT,
+                     avatar: Optional[Union[AgentOrbAvatarParam,
+                                            AgentImageAvatarParam]] = OMIT,
+                     request_options: Optional[RequestOptions] = None) -> Agent
+    
+
+Update agent-level fields (name, description, status, public access and session-override policy). Omitted fields keep their value. Conversation behavior — voice, prompt, recording and the rest — is draft configuration: use `PATCH /v1/agent/agents/{agent_id}/config`. **Arguments** :
+
+  * `public_enabled` \- Allow keyless session creation from the browser SDK. Any origin can start a session unless restrict_origins is true.
+  * `allowed_origins` \- Origins that may start public sessions while restrict_origins is true. Setting this without restrict_origins on an agent that never chose it turns the restriction on.
+  * `restrict_origins` \- Limit public access to allowed_origins. With an empty list, every public request is rejected.
+  * `overrides_allowed` \- Which session-creation overrides callers may use. An empty list rejects all overrides.
+  * `avatar` \- Custom avatar for the agent: either a two-color gradient orb or an HTTPS image URL. Omit to keep the current value; send null to reset to the default avatar.
+  * `request_options` \- Request-level overrides
+
+
+
+#### delete
+    
+    
+    async def delete(agent_id: str,
+                     *,
+                     request_options: Optional[RequestOptions] = None) -> None
+    
+
+Delete an agent together with its configuration and version history. Its private knowledge sources (scope `agent`) are deleted (archived) with it and no longer appear in the knowledge source list. Existing session records are retained. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### get_widget
+    
+    
+    async def get_widget(
+            agent_id: str,
+            *,
+            request_options: Optional[RequestOptions] = None) -> AgentWidget
+    
+
+Unauthenticated display configuration for the embeddable `<fish-agent>` widget. Only agents published as public are reachable. When the agent restricts origins, the request `Origin` must match its allowed origins, the same gate as anonymous session creation. Attributes set on the embed tag override every field returned here. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### clone
+    
+    
+    async def clone(agent_id: str,
+                    *,
+                    name: str = OMIT,
+                    request_options: Optional[RequestOptions] = None) -> Agent
+    
+
+Copy an agent into a new draft agent in the same workspace. The body is optional: `name` (1 to 120 characters, like Create Agent) names the copy; other fields are rejected with 422. Without a name the copy is named `<name> copy`, with the source name cut to 115 characters so the name stays within 120 and still ends in ` copy`; if that would be identical to the source’s own name, the copy is named `<name> copy 2` (cut the same way). The copy keeps the source’s description. It takes the source’s draft configuration (including secrets, tools, integration connections and the data retention setting) and any workspace knowledge sources. It starts unpublished: publish it before creating sessions with it. Public access, allowed origins and session overrides start at their defaults. Not copied: the version history, agent-private knowledge sources, phone numbers and tests. An archived source agent is a 404. Rename the copy with `PATCH /v1/agent/agents/{agent_id}`. **Arguments** :
+
+  * `name` \- Name of the copy. Omitted, the copy is named `<source name> copy`.
+  * `request_options` \- Request-level overrides
+
+
+
+#### test_custom_llm
+    
+    
+    async def test_custom_llm(agent_id: str,
+                              *,
+                              request_options: Optional[RequestOptions] = None
+                              ) -> AgentCustomLLMTestResult
+    
+
+Check that the agent’s saved custom LLM works. Fish sends one streamed chat-completions turn to the endpoint saved in the draft’s `llm.custom`, using its `base_url`, `model`, API key and headers, with the draft’s system prompt, a fixed user message and the draft’s tools, and reports what came back. There is no request body. The test reads the draft, so a change saved with `PATCH /v1/agent/agents/{agent_id}/config` can be tested right away. Calls use the published version: publish once the test passes. To test a different endpoint, save it to `llm.custom` first. An agent with no custom LLM, or one saved without an API key, returns 422. Any request body field also returns 422. Problems with your endpoint (unreachable or blocked host, timeout, a non-2xx status, a reply that is not a server-sent-event stream) are not HTTP errors: the call returns 200 and `error` says what went wrong. To branch on the outcome, read `type` and `reason`: they use the same values as `llm_endpoint_errors` in the session detail, so an error found here is the one you would see on a call. `error` stays as a readable explanation. The test sends one turn and does not retry. Fish waits for the response headers for the endpoint’s `llm.custom.response_timeout_ms`, 10 seconds when it is not set. The first content then has up to 10 seconds more, and the test gives up at the sum of the two, 20 seconds by default. The test does not apply `llm.fallback`: with mode `manual` a call gives the endpoint `llm.fallback.primary.ttft_timeout_ms` to produce its first token, which can be shorter than what passes here. It reads at most 256 KB of the response and does not follow redirects. The API key and your custom headers are never written to logs or echoed back; where your endpoint’s reply quotes them, they are masked in `error`. Each team can make 30 of these calls per minute; the 31st within the same minute returns 429 and the count starts again the next minute. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### publish
+    
+    
+    async def publish(
+            agent_id: str,
+            *,
+            version_title: str = OMIT,
+            version_description: str = OMIT,
+            expected_config_hash: str = OMIT,
+            config: AgentConfigPatchParam = OMIT,
+            request_options: Optional[RequestOptions] = None
+    ) -> AgentPublishResult
+    
+
+Freeze the current draft into an immutable version and make it the live configuration for new sessions. Each new version gets the next version_number. If the draft already matches the live version, no version is created and the live version comes back with `created: false`. A publish that creates a version is recorded, see List Deployments. The response describes what was published:
+
+  * `version_number` and `config_hash` identify the version.
+  * `config` is the configuration exactly as published. Check your read-back against it, not against the request you sent.
+  * `created` tells whether this call made a new version.
+
+Publishing copies the draft as it is stored. It does not change any field. Writes do normalize some values, see Update Draft Config. The body is optional:
+
+  * `expected_config_hash` publishes only while the draft still has that config_hash. Take it from Get Draft Config or Update Draft Config. On a mismatch the call returns 409 with `reason: "draft_changed"` and the draft’s current `config_hash`. Nothing is written.
+  * `config` applies draft changes first, in the same shape as Update Draft Config. The changes and the publish are one atomic step. If either fails, the draft stays as it was.
+  * With both, `expected_config_hash` is checked against the draft before `config` is applied.
+  * `version_title` and `version_description` label a new version.
+
+**Arguments** :
+
+  * `version_title` \- Optional label shown in the version history.
+  * `version_description` \- Optional longer note for audit and rollback context.
+  * `expected_config_hash` \- Publish only while the draft has this config_hash. Otherwise 409 with reason `draft_changed` and nothing is written.
+  * `config` \- Draft changes to apply before publishing, same shape as Update Draft Config. The write and the publish succeed or fail together.
+  * `request_options` \- Request-level overrides
+
+
+
+# fishaudio.resources.agents.whatsapp_accounts
+
+`client.agents.whatsapp_accounts`.
+
+## AgentsWhatsappAccountsClient Objects
+    
+    
+    class AgentsWhatsappAccountsClient()
+    
+
+Synchronous operations of `client.agents.whatsapp_accounts`.
+
+#### list
+    
+    
+    def list(
+            *,
+            request_options: Optional[RequestOptions] = None
+    ) -> Page[WhatsAppAccount]
+    
+
+The WhatsApp accounts of your team across all its workspaces, newest first, each with its connected numbers. Disconnected accounts are not listed. The list is not paginated. `webhook_callback_url` is repeated at the top level and on every account. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### create
+    
+    
+    def create(
+            *,
+            app_id: str,
+            app_secret: str,
+            waba_id: str,
+            phone_number_id: str,
+            access_token: str,
+            label: str = OMIT,
+            agent_id: Optional[str] = OMIT,
+            pin: Optional[str] = OMIT,
+            request_options: Optional[RequestOptions] = None) -> WhatsAppAccount
+    
+
+Connect one WhatsApp Business number through your own Meta app. The number and its account are created in your default workspace, and any `agent_id` you bind must live there too. Fish checks that the access token belongs to your app and carries both WhatsApp permissions, reads the number from Meta, subscribes your app to the WABA’s webhooks and turns calling on. If Meta refuses to turn calling on (for example before Business Verification), the number is still connected with `calling_enabled: false` and the reason in its `status_detail`. A second number of the same WABA joins the existing account and replaces its stored credentials with the ones you send. The response is the account with its numbers. To finish, enter its `webhook_callback_url` and `webhook_verify_token` in your Meta app’s WhatsApp webhook settings; once Meta has verified them, `webhook_verified_at` becomes non-null (poll `GET /v1/agent/whatsapp-accounts/{account_id}`). `app_secret` and `access_token` are write-only and never returned. Errors: 422 when the credentials are wrong (the app secret, a token that belongs to another app, a missing WhatsApp permission or an expired token; the message carries Meta’s reason, never the token); 409 when the number is already connected to the platform or the WABA is connected in another workspace; 403 with `reason: phone_number_limit_reached` when your team holds as many numbers as it may; 404 when `agent_id` is not an agent of your default workspace; 502 when Meta cannot be reached, times out or fails (also while it checks your credentials, so nothing is known about them: retry later), or refuses a later step. Nothing is stored on any of them. **Arguments** :
+
+  * `app_id` \- Id of your Meta app (the one whose webhook you will configure).
+  * `app_secret` \- Secret of your Meta app. Write-only: stored encrypted, used to verify Meta’s webhook signatures, never returned.
+  * `waba_id` \- Id of the WhatsApp Business Account (WABA) the number belongs to.
+  * `phone_number_id` \- Meta’s id of the phone number to connect.
+  * `access_token` \- System User access token issued for your Meta app, with the `whatsapp_business_management` and `whatsapp_business_messaging` permissions. Write-only: stored encrypted, never returned.
+  * `label` \- Label of the number. Defaults to the verified business name.
+  * `agent_id` \- Agent to bind to the number. It must live in your default workspace, where the account is created.
+  * `pin` \- Six-digit two-step verification PIN. Send it only when the number still needs to be registered for the Cloud API.
+  * `request_options` \- Request-level overrides
+
+
+
+#### get
+    
+    
+    def get(account_id: str,
+            *,
+            request_options: Optional[RequestOptions] = None) -> WhatsAppAccount
+    
+
+Fetch one WhatsApp account with its connected numbers. Poll it after connecting to watch `webhook_verified_at`: it turns from `null` to a timestamp once Meta has verified the callback URL and verify token you entered in your Meta app’s webhook settings. 404 for an account that does not exist, belongs to another team, or was disconnected. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### delete
+    
+    
+    def delete(account_id: str,
+               *,
+               request_options: Optional[RequestOptions] = None) -> None
+    
+
+Disconnect a WhatsApp account: every number under it is released at once and the account is revoked (its WABA subscription is cancelled and both stored secrets are erased). This cannot be undone: to use the numbers again, connect them anew. The account and its numbers disappear from this API immediately. 404 for an account that does not exist, belongs to another team, or was already disconnected. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+## AsyncAgentsWhatsappAccountsClient Objects
+    
+    
+    class AsyncAgentsWhatsappAccountsClient()
+    
+
+Asynchronous operations of `client.agents.whatsapp_accounts`.
+
+#### list
+    
+    
+    def list(
+        *,
+        request_options: Optional[RequestOptions] = None
+    ) -> AsyncPager[WhatsAppAccount]
+    
+
+The WhatsApp accounts of your team across all its workspaces, newest first, each with its connected numbers. Disconnected accounts are not listed. The list is not paginated. `webhook_callback_url` is repeated at the top level and on every account. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### create
+    
+    
+    async def create(
+            *,
+            app_id: str,
+            app_secret: str,
+            waba_id: str,
+            phone_number_id: str,
+            access_token: str,
+            label: str = OMIT,
+            agent_id: Optional[str] = OMIT,
+            pin: Optional[str] = OMIT,
+            request_options: Optional[RequestOptions] = None) -> WhatsAppAccount
+    
+
+Connect one WhatsApp Business number through your own Meta app. The number and its account are created in your default workspace, and any `agent_id` you bind must live there too. Fish checks that the access token belongs to your app and carries both WhatsApp permissions, reads the number from Meta, subscribes your app to the WABA’s webhooks and turns calling on. If Meta refuses to turn calling on (for example before Business Verification), the number is still connected with `calling_enabled: false` and the reason in its `status_detail`. A second number of the same WABA joins the existing account and replaces its stored credentials with the ones you send. The response is the account with its numbers. To finish, enter its `webhook_callback_url` and `webhook_verify_token` in your Meta app’s WhatsApp webhook settings; once Meta has verified them, `webhook_verified_at` becomes non-null (poll `GET /v1/agent/whatsapp-accounts/{account_id}`). `app_secret` and `access_token` are write-only and never returned. Errors: 422 when the credentials are wrong (the app secret, a token that belongs to another app, a missing WhatsApp permission or an expired token; the message carries Meta’s reason, never the token); 409 when the number is already connected to the platform or the WABA is connected in another workspace; 403 with `reason: phone_number_limit_reached` when your team holds as many numbers as it may; 404 when `agent_id` is not an agent of your default workspace; 502 when Meta cannot be reached, times out or fails (also while it checks your credentials, so nothing is known about them: retry later), or refuses a later step. Nothing is stored on any of them. **Arguments** :
+
+  * `app_id` \- Id of your Meta app (the one whose webhook you will configure).
+  * `app_secret` \- Secret of your Meta app. Write-only: stored encrypted, used to verify Meta’s webhook signatures, never returned.
+  * `waba_id` \- Id of the WhatsApp Business Account (WABA) the number belongs to.
+  * `phone_number_id` \- Meta’s id of the phone number to connect.
+  * `access_token` \- System User access token issued for your Meta app, with the `whatsapp_business_management` and `whatsapp_business_messaging` permissions. Write-only: stored encrypted, never returned.
+  * `label` \- Label of the number. Defaults to the verified business name.
+  * `agent_id` \- Agent to bind to the number. It must live in your default workspace, where the account is created.
+  * `pin` \- Six-digit two-step verification PIN. Send it only when the number still needs to be registered for the Cloud API.
+  * `request_options` \- Request-level overrides
+
+
+
+#### get
+    
+    
+    async def get(
+            account_id: str,
+            *,
+            request_options: Optional[RequestOptions] = None) -> WhatsAppAccount
+    
+
+Fetch one WhatsApp account with its connected numbers. Poll it after connecting to watch `webhook_verified_at`: it turns from `null` to a timestamp once Meta has verified the callback URL and verify token you entered in your Meta app’s webhook settings. 404 for an account that does not exist, belongs to another team, or was disconnected. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### delete
+    
+    
+    async def delete(account_id: str,
+                     *,
+                     request_options: Optional[RequestOptions] = None) -> None
+    
+
+Disconnect a WhatsApp account: every number under it is released at once and the account is revoked (its WABA subscription is cancelled and both stored secrets are erased). This cannot be undone: to use the numbers again, connect them anew. The account and its numbers disappear from this API immediately. 404 for an account that does not exist, belongs to another team, or was already disconnected. **Arguments** :
+
   * `request_options` \- Request-level overrides
 
 
@@ -2342,6 +3274,714 @@ Every agent that references this source in its draft or live version’s configu
 
 
 
+# fishaudio.resources.agents.calls
+
+`client.agents.calls`.
+
+## AgentsCallsClient Objects
+    
+    
+    class AgentsCallsClient()
+    
+
+Synchronous operations of `client.agents.calls`.
+
+#### create
+    
+    
+    def create(*,
+               agent_id: str,
+               phone_number_id: str,
+               to_number: str,
+               dynamic_variables: Optional[Mapping[str, Union[str, int, float,
+                                                              bool]]] = OMIT,
+               overrides: Optional[AgentSessionOverridesParam] = OMIT,
+               metadata: Optional[Mapping[str, Any]] = OMIT,
+               llm_extra_body: Optional[Mapping[str, Any]] = OMIT,
+               sip_headers: Optional[Mapping[str, str]] = OMIT,
+               idempotency_key: Optional[str] = None,
+               request_options: Optional[RequestOptions] = None) -> PhoneCall
+    
+
+Place an outbound call from one of your phone numbers. Platform numbers dial US, Canada or Japan destinations, and a domestic trunk 0 after +81 (e.g. +81080…) is accepted and normalized to E.164 (+8180…). Imported SIP numbers dial through their own termination and may attach custom INVITE headers with `sip_headers`. Returns immediately with the session queued for dialing. Subscribe to the `phone_call.dial_finished` webhook or poll `GET /v1/agent/sessions/{session_id}` for the dial outcome and the leg’s `sip_call_id`. Ringing is never billed: metering starts when the callee answers. Errors carry a machine-readable `reason` (e.g. `destination_not_allowed`, `insufficient_credit`, `concurrency_limit_exceeded`). **Arguments** :
+
+  * `phone_number_id` \- The team-owned number to dial from (twilio provider only).
+  * `to_number` \- Destination in E.164, e.g. +14155550123.
+  * `sip_headers` \- Custom SIP headers for this call’s INVITE, imported SIP numbers only. Same rules as the number’s termination_headers, and merged over them.
+  * `idempotency_key` \- Your own key for this request. For 24 hours, the same key with the same body returns what the first request created instead of acting again; with a changed body it is refused (422, reason `idempotency_key_reuse`). So reuse it with the same arguments when you repeat the call yourself, for example after a timeout; after 24 hours, check whether the first request took effect before you send it again. By default each call gets a new one, which the SDK’s own retries share.
+  * `request_options` \- Request-level overrides
+
+
+
+## AsyncAgentsCallsClient Objects
+    
+    
+    class AsyncAgentsCallsClient()
+    
+
+Asynchronous operations of `client.agents.calls`.
+
+#### create
+    
+    
+    async def create(
+            *,
+            agent_id: str,
+            phone_number_id: str,
+            to_number: str,
+            dynamic_variables: Optional[Mapping[str, Union[str, int, float,
+                                                           bool]]] = OMIT,
+            overrides: Optional[AgentSessionOverridesParam] = OMIT,
+            metadata: Optional[Mapping[str, Any]] = OMIT,
+            llm_extra_body: Optional[Mapping[str, Any]] = OMIT,
+            sip_headers: Optional[Mapping[str, str]] = OMIT,
+            idempotency_key: Optional[str] = None,
+            request_options: Optional[RequestOptions] = None) -> PhoneCall
+    
+
+Place an outbound call from one of your phone numbers. Platform numbers dial US, Canada or Japan destinations, and a domestic trunk 0 after +81 (e.g. +81080…) is accepted and normalized to E.164 (+8180…). Imported SIP numbers dial through their own termination and may attach custom INVITE headers with `sip_headers`. Returns immediately with the session queued for dialing. Subscribe to the `phone_call.dial_finished` webhook or poll `GET /v1/agent/sessions/{session_id}` for the dial outcome and the leg’s `sip_call_id`. Ringing is never billed: metering starts when the callee answers. Errors carry a machine-readable `reason` (e.g. `destination_not_allowed`, `insufficient_credit`, `concurrency_limit_exceeded`). **Arguments** :
+
+  * `phone_number_id` \- The team-owned number to dial from (twilio provider only).
+  * `to_number` \- Destination in E.164, e.g. +14155550123.
+  * `sip_headers` \- Custom SIP headers for this call’s INVITE, imported SIP numbers only. Same rules as the number’s termination_headers, and merged over them.
+  * `idempotency_key` \- Your own key for this request. For 24 hours, the same key with the same body returns what the first request created instead of acting again; with a changed body it is refused (422, reason `idempotency_key_reuse`). So reuse it with the same arguments when you repeat the call yourself, for example after a timeout; after 24 hours, check whether the first request took effect before you send it again. By default each call gets a new one, which the SDK’s own retries share.
+  * `request_options` \- Request-level overrides
+
+
+
+# fishaudio.resources.agents.integrations_providers
+
+`client.agents.integrations.providers`.
+
+## AgentsIntegrationsProvidersClient Objects
+    
+    
+    class AgentsIntegrationsProvidersClient()
+    
+
+Synchronous operations of `client.agents.integrations.providers`.
+
+#### list
+    
+    
+    def list(
+        *,
+        request_options: Optional[RequestOptions] = None
+    ) -> Page[IntegrationProvider]
+    
+
+List the third-party providers an agent can connect to (calendars today): how each one authenticates, what the token form asks for, the tools it adds to an agent and the options it offers. A provider with a `credential` takes a pasted token; one without it connects through OAuth in the dashboard. The catalogue is short, so it comes back in one page: `has_more` is always false. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+## AsyncAgentsIntegrationsProvidersClient Objects
+    
+    
+    class AsyncAgentsIntegrationsProvidersClient()
+    
+
+Asynchronous operations of `client.agents.integrations.providers`.
+
+#### list
+    
+    
+    def list(
+        *,
+        request_options: Optional[RequestOptions] = None
+    ) -> AsyncPager[IntegrationProvider]
+    
+
+List the third-party providers an agent can connect to (calendars today): how each one authenticates, what the token form asks for, the tools it adds to an agent and the options it offers. A provider with a `credential` takes a pasted token; one without it connects through OAuth in the dashboard. The catalogue is short, so it comes back in one page: `has_more` is always false. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+# fishaudio.resources.agents.phone_numbers
+
+`client.agents.phone_numbers`.
+
+## AgentsPhoneNumbersClient Objects
+    
+    
+    class AgentsPhoneNumbersClient()
+    
+
+Synchronous operations of `client.agents.phone_numbers`.
+
+#### list
+    
+    
+    def list(
+        *,
+        phone_number: str = OMIT,
+        agent_id: str = OMIT,
+        cursor: str = OMIT,
+        page: int = OMIT,
+        include_total: bool = OMIT,
+        page_size: int = OMIT,
+        request_options: Optional[RequestOptions] = None
+    ) -> Page[PhoneNumberSummary]
+    
+
+List your team’s phone numbers, newest first. Released numbers are gone for good and never appear. Look an id up by E.164 with `phone_number`, or filter with `agent_id` to see one agent’s numbers. Paginate with `cursor` (follow `next_cursor` while `has_more` is true) or with `page` for offset pagination with a `total` count — the two are mutually exclusive. **Arguments** :
+
+  * `phone_number` \- Exact E.164 match, e.g. +14155550123.
+  * `agent_id` \- Only numbers bound to this agent.
+  * `page` \- 1-based page number; mutually exclusive with cursor.
+  * `request_options` \- Request-level overrides
+
+
+
+#### create
+    
+    
+    def create(*,
+               provider: Literal["twilio", "sip"],
+               phone_number: str,
+               label: str = OMIT,
+               agent_id: Optional[str] = OMIT,
+               inbound_auth_username: str = OMIT,
+               inbound_auth_password: str = OMIT,
+               inbound_allowed_addresses: Sequence[str] = OMIT,
+               termination_uri: str = OMIT,
+               termination_transport: Union[Literal["auto", "udp", "tcp", "tls"],
+                                            str] = OMIT,
+               termination_auth_username: str = OMIT,
+               termination_auth_password: str = OMIT,
+               termination_headers: Mapping[str, str] = OMIT,
+               request_options: Optional[RequestOptions] = None) -> PhoneNumber
+    
+
+`provider` discriminates two variants. `twilio` buys a number from the managed inventory: it lands in your default workspace, any `agent_id` you bind must live there too, and its monthly fee is paid in advance. A whole month is charged before anything is bought (402 costs you nothing). From the next calendar month on the fee is charged on the 1st (UTC), the first time only for the part of that month the purchase has not paid. `sip` imports a number you already own at your carrier: point your trunk’s origination at our SIP host, provide inbound authentication (digest and/or source CIDRs) and optionally a termination host so the number can place calls; nothing is rented and there is no monthly fee. Either way, 409 means the number is already on the platform, and 502 means the provider or trunk provisioning refused. Nothing is charged and no number is added, so pick another number or correct the trunk settings and try again. If the provider did not answer, the number can stay in `error` with `status_reason` `provisioning_failed`, and releasing it cleans up. 403 with `reason: phone_number_limit_reached` means your team already holds as many numbers as it may. An account that has never added credit holds one. **Arguments** :
+
+  * `provider` \- `twilio` buys from the managed inventory (supports call transfer); `sip` imports a number you already own at your carrier; see the `sip` request variant.
+  * `phone_number` \- E.164 number from `GET /v1/agent/available-phone-numbers`, e.g. +14155550123.
+  * `agent_id` \- Bind an agent to answer inbound calls right away.
+  * `request_options` \- Request-level overrides
+
+
+
+#### get
+    
+    
+    def get(phone_number_id: str,
+            *,
+            request_options: Optional[RequestOptions] = None) -> PhoneNumber
+    
+
+Fetch one phone number, including its current agent binding and provisioning status. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### update
+    
+    
+    def update(phone_number_id: str,
+               *,
+               label: Optional[str] = OMIT,
+               agent_id: Optional[str] = OMIT,
+               transfer_caller_id: Optional[Union[Literal["agent_number",
+                                                          "original_caller"],
+                                                  str]] = OMIT,
+               retry_caller_id_sync: bool = OMIT,
+               whatsapp_settings: Optional[WhatsAppSettingsParam] = OMIT,
+               request_options: Optional[RequestOptions] = None) -> PhoneNumber
+    
+
+Change the label and/or repoint the number at another agent — the deployment-pipeline move (rebind from the staging agent to the production one). Send `agent_id: null` to unbind; unbound numbers ring busy. The agent must live in the number’s workspace. Rebinding is a routing-table update resolved on the next inbound call; nothing about the number itself is reprovisioned. Managed `twilio` numbers also accept `transfer_caller_id`, which picks the number a transfer target sees (cold and warm alike), and `retry_caller_id_sync` to re-apply it after a failed synchronization. Read `caller_id_sync_status` on the response. Imported `sip` numbers return 409 for either field because their carrier owns the setting. Every field here is a number setting, not agent config: changes apply from the next call without publishing, and publishing or rolling back the agent never changes them. Cold-transfer caller ID applies once `caller_id_sync_status` is `synced`. `whatsapp` numbers also accept `whatsapp_settings`, a partial object of the four switches: `calling_enabled`, `messaging_enabled`, `audio_reply_enabled` and `typing_indicator_enabled`. A key you send changes, a key you omit or send as `null` stays, and the field itself cannot be `null`. Changing `calling_enabled` is also applied at Meta: 409 while the WhatsApp account is not `active`, 502 when Meta refuses or cannot be reached. Other number types return 409 for `whatsapp_settings`, and an unknown key returns 422. When one request carries the switches and `label` or `agent_id`, everything is checked first and the switches are applied before the label and binding, so a failure at Meta leaves all of them unchanged. **Arguments** :
+
+  * `agent_id` \- Agent that answers this number’s inbound calls. Explicit null unbinds; omit the field to keep the current binding.
+  * `transfer_caller_id` \- Managed `twilio` numbers only: the caller ID a transfer target sees, `agent_number` (this number) or `original_caller` (the caller’s own number). Applies to cold and warm transfers. It is a number setting, not agent config: no publish is needed and agent rollbacks leave it alone. Warm transfers follow it from the next call, cold transfers once `caller_id_sync_status` is `synced`. The deprecated boolean `cold_transfer_use_original_caller` is still accepted in its place.
+  * `retry_caller_id_sync` \- Re-apply the current caller ID policy after a failed synchronization.
+  * `whatsapp_settings` \- `whatsapp` numbers only: a partial object of switches (`calling_enabled`, `messaging_enabled`, `audio_reply_enabled`, `typing_indicator_enabled`). Keys you send change, keys you omit or send as `null` stay. Turning calling on or off is also applied at Meta. The field itself cannot be `null`; omit it to change no switch.
+  * `request_options` \- Request-level overrides
+
+
+
+#### delete
+    
+    
+    def delete(phone_number_id: str,
+               *,
+               request_options: Optional[RequestOptions] = None) -> None
+    
+
+Release a number back to the provider’s inventory and stop its monthly fee. What was already paid is not refunded. This is irreversible: anyone — including other platforms — can buy the number afterwards, so callers who saved it may reach a stranger. The number disappears from this API immediately. 409 while a SIP config update of an imported number is still running, retry shortly. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### update_sip_config
+    
+    
+    def update_sip_config(
+            phone_number_id: str,
+            *,
+            inbound_auth_username: str = OMIT,
+            inbound_auth_password: str = OMIT,
+            inbound_allowed_addresses: Sequence[str] = OMIT,
+            termination_uri: str = OMIT,
+            termination_transport: Union[Literal["auto", "udp", "tcp", "tls"],
+                                         str] = OMIT,
+            termination_auth_username: str = OMIT,
+            termination_auth_password: str = OMIT,
+            termination_headers: Mapping[str, str] = OMIT,
+            request_options: Optional[RequestOptions] = None) -> PhoneNumber
+    
+
+Replace the trunk configuration of an imported `sip` number in place: rotate digest credentials, change the allowed source addresses, or add, update and remove the termination host and its custom SIP headers. Send the complete desired configuration; an empty password beside a set username keeps the stored one. Trunk ids are stable across updates, so calls in flight are not affected. 409 for numbers that are not `sip` imports or not active. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+## AsyncAgentsPhoneNumbersClient Objects
+    
+    
+    class AsyncAgentsPhoneNumbersClient()
+    
+
+Asynchronous operations of `client.agents.phone_numbers`.
+
+#### list
+    
+    
+    def list(
+        *,
+        phone_number: str = OMIT,
+        agent_id: str = OMIT,
+        cursor: str = OMIT,
+        page: int = OMIT,
+        include_total: bool = OMIT,
+        page_size: int = OMIT,
+        request_options: Optional[RequestOptions] = None
+    ) -> AsyncPager[PhoneNumberSummary]
+    
+
+List your team’s phone numbers, newest first. Released numbers are gone for good and never appear. Look an id up by E.164 with `phone_number`, or filter with `agent_id` to see one agent’s numbers. Paginate with `cursor` (follow `next_cursor` while `has_more` is true) or with `page` for offset pagination with a `total` count — the two are mutually exclusive. **Arguments** :
+
+  * `phone_number` \- Exact E.164 match, e.g. +14155550123.
+  * `agent_id` \- Only numbers bound to this agent.
+  * `page` \- 1-based page number; mutually exclusive with cursor.
+  * `request_options` \- Request-level overrides
+
+
+
+#### create
+    
+    
+    async def create(
+            *,
+            provider: Literal["twilio", "sip"],
+            phone_number: str,
+            label: str = OMIT,
+            agent_id: Optional[str] = OMIT,
+            inbound_auth_username: str = OMIT,
+            inbound_auth_password: str = OMIT,
+            inbound_allowed_addresses: Sequence[str] = OMIT,
+            termination_uri: str = OMIT,
+            termination_transport: Union[Literal["auto", "udp", "tcp", "tls"],
+                                         str] = OMIT,
+            termination_auth_username: str = OMIT,
+            termination_auth_password: str = OMIT,
+            termination_headers: Mapping[str, str] = OMIT,
+            request_options: Optional[RequestOptions] = None) -> PhoneNumber
+    
+
+`provider` discriminates two variants. `twilio` buys a number from the managed inventory: it lands in your default workspace, any `agent_id` you bind must live there too, and its monthly fee is paid in advance. A whole month is charged before anything is bought (402 costs you nothing). From the next calendar month on the fee is charged on the 1st (UTC), the first time only for the part of that month the purchase has not paid. `sip` imports a number you already own at your carrier: point your trunk’s origination at our SIP host, provide inbound authentication (digest and/or source CIDRs) and optionally a termination host so the number can place calls; nothing is rented and there is no monthly fee. Either way, 409 means the number is already on the platform, and 502 means the provider or trunk provisioning refused. Nothing is charged and no number is added, so pick another number or correct the trunk settings and try again. If the provider did not answer, the number can stay in `error` with `status_reason` `provisioning_failed`, and releasing it cleans up. 403 with `reason: phone_number_limit_reached` means your team already holds as many numbers as it may. An account that has never added credit holds one. **Arguments** :
+
+  * `provider` \- `twilio` buys from the managed inventory (supports call transfer); `sip` imports a number you already own at your carrier; see the `sip` request variant.
+  * `phone_number` \- E.164 number from `GET /v1/agent/available-phone-numbers`, e.g. +14155550123.
+  * `agent_id` \- Bind an agent to answer inbound calls right away.
+  * `request_options` \- Request-level overrides
+
+
+
+#### get
+    
+    
+    async def get(phone_number_id: str,
+                  *,
+                  request_options: Optional[RequestOptions] = None) -> PhoneNumber
+    
+
+Fetch one phone number, including its current agent binding and provisioning status. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### update
+    
+    
+    async def update(
+            phone_number_id: str,
+            *,
+            label: Optional[str] = OMIT,
+            agent_id: Optional[str] = OMIT,
+            transfer_caller_id: Optional[Union[Literal["agent_number",
+                                                       "original_caller"],
+                                               str]] = OMIT,
+            retry_caller_id_sync: bool = OMIT,
+            whatsapp_settings: Optional[WhatsAppSettingsParam] = OMIT,
+            request_options: Optional[RequestOptions] = None) -> PhoneNumber
+    
+
+Change the label and/or repoint the number at another agent — the deployment-pipeline move (rebind from the staging agent to the production one). Send `agent_id: null` to unbind; unbound numbers ring busy. The agent must live in the number’s workspace. Rebinding is a routing-table update resolved on the next inbound call; nothing about the number itself is reprovisioned. Managed `twilio` numbers also accept `transfer_caller_id`, which picks the number a transfer target sees (cold and warm alike), and `retry_caller_id_sync` to re-apply it after a failed synchronization. Read `caller_id_sync_status` on the response. Imported `sip` numbers return 409 for either field because their carrier owns the setting. Every field here is a number setting, not agent config: changes apply from the next call without publishing, and publishing or rolling back the agent never changes them. Cold-transfer caller ID applies once `caller_id_sync_status` is `synced`. `whatsapp` numbers also accept `whatsapp_settings`, a partial object of the four switches: `calling_enabled`, `messaging_enabled`, `audio_reply_enabled` and `typing_indicator_enabled`. A key you send changes, a key you omit or send as `null` stays, and the field itself cannot be `null`. Changing `calling_enabled` is also applied at Meta: 409 while the WhatsApp account is not `active`, 502 when Meta refuses or cannot be reached. Other number types return 409 for `whatsapp_settings`, and an unknown key returns 422. When one request carries the switches and `label` or `agent_id`, everything is checked first and the switches are applied before the label and binding, so a failure at Meta leaves all of them unchanged. **Arguments** :
+
+  * `agent_id` \- Agent that answers this number’s inbound calls. Explicit null unbinds; omit the field to keep the current binding.
+  * `transfer_caller_id` \- Managed `twilio` numbers only: the caller ID a transfer target sees, `agent_number` (this number) or `original_caller` (the caller’s own number). Applies to cold and warm transfers. It is a number setting, not agent config: no publish is needed and agent rollbacks leave it alone. Warm transfers follow it from the next call, cold transfers once `caller_id_sync_status` is `synced`. The deprecated boolean `cold_transfer_use_original_caller` is still accepted in its place.
+  * `retry_caller_id_sync` \- Re-apply the current caller ID policy after a failed synchronization.
+  * `whatsapp_settings` \- `whatsapp` numbers only: a partial object of switches (`calling_enabled`, `messaging_enabled`, `audio_reply_enabled`, `typing_indicator_enabled`). Keys you send change, keys you omit or send as `null` stay. Turning calling on or off is also applied at Meta. The field itself cannot be `null`; omit it to change no switch.
+  * `request_options` \- Request-level overrides
+
+
+
+#### delete
+    
+    
+    async def delete(phone_number_id: str,
+                     *,
+                     request_options: Optional[RequestOptions] = None) -> None
+    
+
+Release a number back to the provider’s inventory and stop its monthly fee. What was already paid is not refunded. This is irreversible: anyone — including other platforms — can buy the number afterwards, so callers who saved it may reach a stranger. The number disappears from this API immediately. 409 while a SIP config update of an imported number is still running, retry shortly. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### update_sip_config
+    
+    
+    async def update_sip_config(
+            phone_number_id: str,
+            *,
+            inbound_auth_username: str = OMIT,
+            inbound_auth_password: str = OMIT,
+            inbound_allowed_addresses: Sequence[str] = OMIT,
+            termination_uri: str = OMIT,
+            termination_transport: Union[Literal["auto", "udp", "tcp", "tls"],
+                                         str] = OMIT,
+            termination_auth_username: str = OMIT,
+            termination_auth_password: str = OMIT,
+            termination_headers: Mapping[str, str] = OMIT,
+            request_options: Optional[RequestOptions] = None) -> PhoneNumber
+    
+
+Replace the trunk configuration of an imported `sip` number in place: rotate digest credentials, change the allowed source addresses, or add, update and remove the termination host and its custom SIP headers. Send the complete desired configuration; an empty password beside a set username keeps the stored one. Trunk ids are stable across updates, so calls in flight are not affected. 409 for numbers that are not `sip` imports or not active. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+# fishaudio.resources.agents.tests_tools
+
+`client.agents.tests.tools`.
+
+## AgentsTestsToolsClient Objects
+    
+    
+    class AgentsTestsToolsClient()
+    
+
+Synchronous operations of `client.agents.tests.tools`.
+
+#### list
+    
+    
+    def list(
+            agent_id: str,
+            *,
+            request_options: Optional[RequestOptions] = None
+    ) -> Page[AgentTestTool]
+    
+
+The tools a test can reference for this agent, exactly what a conversation on its draft offers. Use these ids in a test’s tool mocks, assertions and `referenced_tool`, including integration tools such as `google_calendar:create_event` and the system tools the agent has turned on, such as `_end_call`. A system tool can be checked but never mocked. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+## AsyncAgentsTestsToolsClient Objects
+    
+    
+    class AsyncAgentsTestsToolsClient()
+    
+
+Asynchronous operations of `client.agents.tests.tools`.
+
+#### list
+    
+    
+    def list(
+        agent_id: str,
+        *,
+        request_options: Optional[RequestOptions] = None
+    ) -> AsyncPager[AgentTestTool]
+    
+
+The tools a test can reference for this agent, exactly what a conversation on its draft offers. Use these ids in a test’s tool mocks, assertions and `referenced_tool`, including integration tools such as `google_calendar:create_event` and the system tools the agent has turned on, such as `_end_call`. A system tool can be checked but never mocked. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+# fishaudio.resources.agents.knowledge
+
+`client.agents.knowledge`.
+
+## AgentsKnowledgeClient Objects
+    
+    
+    class AgentsKnowledgeClient()
+    
+
+Synchronous operations of `client.agents.knowledge`.
+
+## AsyncAgentsKnowledgeClient Objects
+    
+    
+    class AsyncAgentsKnowledgeClient()
+    
+
+Asynchronous operations of `client.agents.knowledge`.
+
+# fishaudio.resources.agents.tests_runs
+
+`client.agents.tests.runs`.
+
+## AgentsTestsRunsClient Objects
+    
+    
+    class AgentsTestsRunsClient()
+    
+
+Synchronous operations of `client.agents.tests.runs`.
+
+#### list
+    
+    
+    def list(
+        *,
+        agent_id: str = OMIT,
+        test_id: str = OMIT,
+        batch_id: str = OMIT,
+        status: Union[Literal["queued", "running", "passed", "failed", "error",
+                              "cancelled"], str] = OMIT,
+        test_type: Union[Literal["next_reply", "tool", "simulation"], str] = OMIT,
+        cursor: str = OMIT,
+        page: int = OMIT,
+        include_total: bool = OMIT,
+        page_size: int = OMIT,
+        request_options: Optional[RequestOptions] = None
+    ) -> Page[AgentTestRunSummary]
+    
+
+Your team’s test runs, newest first, filtered by agent, test, batch, status or test type. `status` takes one value, so `status=error` lists the runs that ended in an error and leaves out the `cancelled` ones. Items leave out the conversation and the judge’s output. Fetch one run with `GET /v1/agent/test-runs/{run_id}` for those. Paginate with `cursor` (follow `next_cursor` while `has_more` is true) or with `page` for offset pagination with a `total` count. The two are mutually exclusive. **Arguments** :
+
+  * `page` \- 1-based page number, mutually exclusive with cursor.
+  * `request_options` \- Request-level overrides
+
+
+
+#### get
+    
+    
+    def get(run_id: str,
+            *,
+            request_options: Optional[RequestOptions] = None) -> AgentTestRun
+    
+
+Fetch one test run. Runs start `queued` and end `passed`, `failed`, `error` or `cancelled`. A simulation run takes minutes, so poll until it finishes. A `cancelled` run never started because its batch was cancelled first. It has no `started_at`, its `finished_at` is the time of the cancel, and it is not billed. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+## AsyncAgentsTestsRunsClient Objects
+    
+    
+    class AsyncAgentsTestsRunsClient()
+    
+
+Asynchronous operations of `client.agents.tests.runs`.
+
+#### list
+    
+    
+    def list(
+        *,
+        agent_id: str = OMIT,
+        test_id: str = OMIT,
+        batch_id: str = OMIT,
+        status: Union[Literal["queued", "running", "passed", "failed", "error",
+                              "cancelled"], str] = OMIT,
+        test_type: Union[Literal["next_reply", "tool", "simulation"], str] = OMIT,
+        cursor: str = OMIT,
+        page: int = OMIT,
+        include_total: bool = OMIT,
+        page_size: int = OMIT,
+        request_options: Optional[RequestOptions] = None
+    ) -> AsyncPager[AgentTestRunSummary]
+    
+
+Your team’s test runs, newest first, filtered by agent, test, batch, status or test type. `status` takes one value, so `status=error` lists the runs that ended in an error and leaves out the `cancelled` ones. Items leave out the conversation and the judge’s output. Fetch one run with `GET /v1/agent/test-runs/{run_id}` for those. Paginate with `cursor` (follow `next_cursor` while `has_more` is true) or with `page` for offset pagination with a `total` count. The two are mutually exclusive. **Arguments** :
+
+  * `page` \- 1-based page number, mutually exclusive with cursor.
+  * `request_options` \- Request-level overrides
+
+
+
+#### get
+    
+    
+    async def get(
+            run_id: str,
+            *,
+            request_options: Optional[RequestOptions] = None) -> AgentTestRun
+    
+
+Fetch one test run. Runs start `queued` and end `passed`, `failed`, `error` or `cancelled`. A simulation run takes minutes, so poll until it finishes. A `cancelled` run never started because its batch was cancelled first. It has no `started_at`, its `finished_at` is the time of the cancel, and it is not billed. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+# fishaudio.resources.agents.disclosure_clips
+
+`client.agents.disclosure_clips`.
+
+## AgentsDisclosureClipsClient Objects
+    
+    
+    class AgentsDisclosureClipsClient()
+    
+
+Synchronous operations of `client.agents.disclosure_clips`.
+
+#### list
+    
+    
+    def list(
+        *,
+        request_options: Optional[RequestOptions] = None
+    ) -> Page[AgentDisclosureClip]
+    
+
+List your team’s uploaded disclosure clips, newest first. Select one with `prompt.disclosure.audio_asset_id` (mode `audio`) on an agent’s config. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### create
+    
+    
+    def create(*,
+               file: FileInput,
+               request_options: Optional[RequestOptions] = None
+               ) -> AgentDisclosureClip
+    
+
+Upload a recording of your disclosure as an mp3/wav/ogg/m4a clip, up to 10 MB and 90 seconds. Send `multipart/form-data` with the file in `file`. The returned id is what `prompt.disclosure.audio_asset_id` names. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### delete
+    
+    
+    def delete(asset_id: str,
+               *,
+               request_options: Optional[RequestOptions] = None) -> None
+    
+
+Deletes the clip. An agent still naming it in `prompt.disclosure.audio_asset_id` says no disclosure from its next session on, rather than failing the call. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+## AsyncAgentsDisclosureClipsClient Objects
+    
+    
+    class AsyncAgentsDisclosureClipsClient()
+    
+
+Asynchronous operations of `client.agents.disclosure_clips`.
+
+#### list
+    
+    
+    def list(
+        *,
+        request_options: Optional[RequestOptions] = None
+    ) -> AsyncPager[AgentDisclosureClip]
+    
+
+List your team’s uploaded disclosure clips, newest first. Select one with `prompt.disclosure.audio_asset_id` (mode `audio`) on an agent’s config. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### create
+    
+    
+    async def create(*,
+                     file: FileInput,
+                     request_options: Optional[RequestOptions] = None
+                     ) -> AgentDisclosureClip
+    
+
+Upload a recording of your disclosure as an mp3/wav/ogg/m4a clip, up to 10 MB and 90 seconds. Send `multipart/form-data` with the file in `file`. The returned id is what `prompt.disclosure.audio_asset_id` names. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### delete
+    
+    
+    async def delete(asset_id: str,
+                     *,
+                     request_options: Optional[RequestOptions] = None) -> None
+    
+
+Deletes the clip. An agent still naming it in `prompt.disclosure.audio_asset_id` says no disclosure from its next session on, rather than failing the call. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+# fishaudio.resources.agents.integrations
+
+`client.agents.integrations`.
+
+## AgentsIntegrationsClient Objects
+    
+    
+    class AgentsIntegrationsClient()
+    
+
+Synchronous operations of `client.agents.integrations`.
+
+## AsyncAgentsIntegrationsClient Objects
+    
+    
+    class AsyncAgentsIntegrationsClient()
+    
+
+Asynchronous operations of `client.agents.integrations`.
+
 # fishaudio.resources.agents.llm_models
 
 `client.agents.llm_models`.
@@ -2386,6 +4026,153 @@ Asynchronous operations of `client.agents.llm_models`.
 
 List the LLMs your team can set as `llm.model` on an agent’s config, each with its token rates and a reference latency. The rates are set by the LLM providers and change when a provider changes its pricing. The response carries the rates in force now. **Arguments** :
 
+  * `request_options` \- Request-level overrides
+
+
+
+# fishaudio.resources.agents.config
+
+`client.agents.config`.
+
+## AgentsConfigClient Objects
+    
+    
+    class AgentsConfigClient()
+    
+
+Synchronous operations of `client.agents.config`.
+
+#### get
+    
+    
+    def get(agent_id: str,
+            *,
+            request_options: Optional[RequestOptions] = None) -> AgentConfig
+    
+
+Read the agent’s current draft configuration — the state the next publish will freeze. Sessions run the live version (`is_live: true` in the versions endpoints), not the draft, and after a rollback the live version is not necessarily the newest one. Webhook signing secrets are write-only and reported as `has_secret`. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### update
+    
+    
+    def update(agent_id: str,
+               *,
+               mode: Optional[Union[Literal["pipeline", "realtime"], str]] = OMIT,
+               prompt: Optional[AgentPromptPatchParam] = OMIT,
+               voice: Optional[AgentVoicePatchParam] = OMIT,
+               asr: Optional[AgentAsrPatchParam] = OMIT,
+               conversation: Optional[AgentConversationPatchParam] = OMIT,
+               tools: Optional[AgentToolsPatchParam] = OMIT,
+               webhooks: Optional[AgentWebhooksPatchParam] = OMIT,
+               knowledge_base: Optional[AgentKnowledgeBasePatchParam] = OMIT,
+               analysis: Optional[AgentAnalysisPatchParam] = OMIT,
+               guardrails: Optional[AgentGuardrailsPatchParam] = OMIT,
+               context: Optional[AgentContextPatchParam] = OMIT,
+               llm: Optional[AgentLLMPatchParam] = OMIT,
+               variables: Optional[AgentVariablesPatchParam] = OMIT,
+               request_options: Optional[RequestOptions] = None) -> AgentConfig
+    
+
+Patch the draft configuration section by section; omitted sections keep their value. Changes only affect live sessions after the next publish. `prompt.system_prompt` is limited to 64000 tokens, 32000 when `llm.model` is `google/gemma-4-26b-a4b-it` or the agent runs `realtime-1-mini` in realtime mode (422 beyond); keeping it under 2000 tokens is recommended for latency and cost. `voice.voice_id` accepts any public voice model id. `voice.speaking_language` accepts any of the 52 supported ISO 639-1 codes (the same set the console offers, see the Voice & language docs); anything else is 422. `voice.expressive` (default `true`) enables richer expressive delivery (emotion steering, laughter and sounds, pauses); off keeps the standard delivery. The `asr` section configures speech recognition. `asr.model` picks the model when `voice.engine` is `fish_tts`: `fish_audio:transcribe-stream-2` or `fish_audio:transcribe-stream-1` (Fish realtime recognition, which also decides end of turn and whether the caller is interrupting), or `deepgram:nova-3`. Under `live3`, speech recognition is managed automatically by the platform. Its former id `fish_audio:transcribe-1-pro-realtime` is still accepted and reads back as `fish_audio:transcribe-stream-1`. `asr.multilingual` (default `false`) lets recognition follow callers who switch language mid-call, off tells the recognizer to expect `voice.speaking_language` (models other than `deepgram:nova-3` may still transcribe clear speech in another language). `asr.strict_language` (default `false`) enforces `voice.speaking_language` whatever `asr.multilingual` says: speech recognized as another language reaches the agent as `[unintelligible speech]`. Language is detected per utterance, so a short or heavily accented phrase in the speaking language can occasionally be detected as another language and replaced too. Only enable it when you explicitly need to stop the agent from understanding other languages. `asr.keyterms` is a recognition vocabulary of up to 50 plain terms (brand names, product terms, personal names), each at most 100 characters with no commas or semicolons. `[]` clears it and 20-50 focused terms work best. `voice.background_sound` sets a looping ambience the worker mixes under the agent’s voice: `preset` is `off` (default) or one of `office`, `call_center`, `restaurant`, `cafe`, `city_street`, `phone_line`, `phone_line_digital`, `custom`. `volume` (0-1, default 0.15) is the ambience’s gain relative to the voice. `custom_asset_id` names a clip uploaded through `POST /v1/agent/background-sounds`; required with `preset: "custom"`, refused otherwise (422). Replaces the whole object; an explicit null resets it to off. `tool_ids` and `knowledge_source_ids` replace their attachment lists wholesale and every id must resolve, else 422. The `knowledge_sources` list a config read returns under `knowledge_base` is read-only (422 if sent): drop it before sending a read `knowledge_base` back. `llm.custom` points the agent at your own OpenAI-compatible endpoint; mutually exclusive with `llm.model`, cleared with an explicit null. Its `response_timeout_ms` (1000-60000, default 10000 ms, i.e. 10 seconds, when not set) is how long each request waits for the endpoint to start its response; omitted, the stored value is kept. `llm.fallback` sets what the agent tries after its model fails: `platform` (default), `manual` (`models` in order, 1 to 3) or `off`. In `manual`, each model and `primary` (the agent’s own model) take optional `ttft_timeout_ms` (500-30000, default 5000 ms, i.e. 5 seconds, when not set) and `total_timeout_ms` (1000-120000, at least `ttft_timeout_ms` when both are set, no limit when not set), and the first model can set `parallel.kick_in_ms` (300-10000, default 1500) to run alongside the agent’s own model. The response is the draft as stored, which can differ from the request:
+
+  * Every field comes back. Omitted fields keep their value or default.
+  * `asr.keyterms` and `voice.pronunciation_dictionary_ids` are trimmed and de-duplicated in order. `tool_ids` is de-duplicated in order.
+  * A tool that was archived drops out of `tool_ids` at the next tools write.
+  * `conversation.interruption_ignore_phrases` collapses inner spaces and drops case-insensitive duplicates.
+  * `conversation.timezone`, transfer phone numbers and transfer text fields are trimmed.
+  * `conversation.eagerness` and `conversation.response_wait_ms` move together. The wait wins when both are sent, and the tier is derived from it.
+  * `conversation.response_max_wait_ms: 0` reads back as `null` (automatic).
+  * `conversation.backchannel` keeps the fields you omit. `strength: null` goes back to the speech engine’s own setting.
+  * `conversation.reengage` keeps the fields you omit, and `conversation.reengage.schedule` reads back as `conversation.reengage.steps`.
+  * `conversation` also returns `reengage_enabled`, copied from `reengage.enabled`. It is deprecated.
+  * `knowledge_base.enabled` becomes `true` when you attach sources and omit it.
+  * `llm.custom.base_url` drops a trailing `/` and `/chat/completions`. `llm.custom.model` is trimmed. Setting `llm.custom` resets `llm.model` to the platform default.
+  * Secrets read back as `has_secret`, and `llm.custom.api_key` as `null`.
+  * `voice.voice_id` reads back as the name while the agent speaks one of the `live3` voices. Switching `voice.engine` to `fish_tts` returns it to the agent’s Voice Library voice, and switching back to `live3` restores the name. A new agent, and one still on the default voice when it switches to `live3`, starts on `clara`.
+  * `voice.live3_voice` is deprecated and mirrors that name capitalized (`Clara`), `null` when `voice.voice_id` is a Voice Library voice.
+  * `voice` also returns `keyterms`, `multilingual_asr` and `asr_model` copied from `asr`. They are deprecated.
+  * `config_hash` and `updated_at` are set by the server.
+
+Compare against this response, or against `config_hash`, rather than the request body. Publishing never rewrites these values. **Arguments** :
+
+  * `mode` \- What runs the agent’s voice calls. pipeline, the default, chains the agent’s speech recognition (asr), language model (llm) and speech model (voice.engine). realtime (preview) puts Fish Audio’s realtime voice model, realtime-1-mini, on the call. One model listens, takes turns, writes the replies and speaks them in the agent’s voice (voice.voice_id), with the agent’s prompt and tools. Under realtime the agent keeps its llm, asr, voice.engine, voice.tts_model and turn-taking settings. They do not act on a realtime call and run the agent’s text conversations, its tests and the calls the realtime model does not take. It runs sessions in every language. A call it cannot take runs as pipeline with the agent’s text-to-speech model. Knowledge base documents are not used on realtime calls.
+  * `variables` \- Default values for the {{placeholders}} in the configured text, used when the session supplies none (the map replaces as a whole), and on_missing for a placeholder with neither: keep leaves it as written (default), empty renders it as empty text, reject refuses the session.
+  * `request_options` \- Request-level overrides
+
+
+
+## AsyncAgentsConfigClient Objects
+    
+    
+    class AsyncAgentsConfigClient()
+    
+
+Asynchronous operations of `client.agents.config`.
+
+#### get
+    
+    
+    async def get(agent_id: str,
+                  *,
+                  request_options: Optional[RequestOptions] = None) -> AgentConfig
+    
+
+Read the agent’s current draft configuration — the state the next publish will freeze. Sessions run the live version (`is_live: true` in the versions endpoints), not the draft, and after a rollback the live version is not necessarily the newest one. Webhook signing secrets are write-only and reported as `has_secret`. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### update
+    
+    
+    async def update(
+            agent_id: str,
+            *,
+            mode: Optional[Union[Literal["pipeline", "realtime"], str]] = OMIT,
+            prompt: Optional[AgentPromptPatchParam] = OMIT,
+            voice: Optional[AgentVoicePatchParam] = OMIT,
+            asr: Optional[AgentAsrPatchParam] = OMIT,
+            conversation: Optional[AgentConversationPatchParam] = OMIT,
+            tools: Optional[AgentToolsPatchParam] = OMIT,
+            webhooks: Optional[AgentWebhooksPatchParam] = OMIT,
+            knowledge_base: Optional[AgentKnowledgeBasePatchParam] = OMIT,
+            analysis: Optional[AgentAnalysisPatchParam] = OMIT,
+            guardrails: Optional[AgentGuardrailsPatchParam] = OMIT,
+            context: Optional[AgentContextPatchParam] = OMIT,
+            llm: Optional[AgentLLMPatchParam] = OMIT,
+            variables: Optional[AgentVariablesPatchParam] = OMIT,
+            request_options: Optional[RequestOptions] = None) -> AgentConfig
+    
+
+Patch the draft configuration section by section; omitted sections keep their value. Changes only affect live sessions after the next publish. `prompt.system_prompt` is limited to 64000 tokens, 32000 when `llm.model` is `google/gemma-4-26b-a4b-it` or the agent runs `realtime-1-mini` in realtime mode (422 beyond); keeping it under 2000 tokens is recommended for latency and cost. `voice.voice_id` accepts any public voice model id. `voice.speaking_language` accepts any of the 52 supported ISO 639-1 codes (the same set the console offers, see the Voice & language docs); anything else is 422. `voice.expressive` (default `true`) enables richer expressive delivery (emotion steering, laughter and sounds, pauses); off keeps the standard delivery. The `asr` section configures speech recognition. `asr.model` picks the model when `voice.engine` is `fish_tts`: `fish_audio:transcribe-stream-2` or `fish_audio:transcribe-stream-1` (Fish realtime recognition, which also decides end of turn and whether the caller is interrupting), or `deepgram:nova-3`. Under `live3`, speech recognition is managed automatically by the platform. Its former id `fish_audio:transcribe-1-pro-realtime` is still accepted and reads back as `fish_audio:transcribe-stream-1`. `asr.multilingual` (default `false`) lets recognition follow callers who switch language mid-call, off tells the recognizer to expect `voice.speaking_language` (models other than `deepgram:nova-3` may still transcribe clear speech in another language). `asr.strict_language` (default `false`) enforces `voice.speaking_language` whatever `asr.multilingual` says: speech recognized as another language reaches the agent as `[unintelligible speech]`. Language is detected per utterance, so a short or heavily accented phrase in the speaking language can occasionally be detected as another language and replaced too. Only enable it when you explicitly need to stop the agent from understanding other languages. `asr.keyterms` is a recognition vocabulary of up to 50 plain terms (brand names, product terms, personal names), each at most 100 characters with no commas or semicolons. `[]` clears it and 20-50 focused terms work best. `voice.background_sound` sets a looping ambience the worker mixes under the agent’s voice: `preset` is `off` (default) or one of `office`, `call_center`, `restaurant`, `cafe`, `city_street`, `phone_line`, `phone_line_digital`, `custom`. `volume` (0-1, default 0.15) is the ambience’s gain relative to the voice. `custom_asset_id` names a clip uploaded through `POST /v1/agent/background-sounds`; required with `preset: "custom"`, refused otherwise (422). Replaces the whole object; an explicit null resets it to off. `tool_ids` and `knowledge_source_ids` replace their attachment lists wholesale and every id must resolve, else 422. The `knowledge_sources` list a config read returns under `knowledge_base` is read-only (422 if sent): drop it before sending a read `knowledge_base` back. `llm.custom` points the agent at your own OpenAI-compatible endpoint; mutually exclusive with `llm.model`, cleared with an explicit null. Its `response_timeout_ms` (1000-60000, default 10000 ms, i.e. 10 seconds, when not set) is how long each request waits for the endpoint to start its response; omitted, the stored value is kept. `llm.fallback` sets what the agent tries after its model fails: `platform` (default), `manual` (`models` in order, 1 to 3) or `off`. In `manual`, each model and `primary` (the agent’s own model) take optional `ttft_timeout_ms` (500-30000, default 5000 ms, i.e. 5 seconds, when not set) and `total_timeout_ms` (1000-120000, at least `ttft_timeout_ms` when both are set, no limit when not set), and the first model can set `parallel.kick_in_ms` (300-10000, default 1500) to run alongside the agent’s own model. The response is the draft as stored, which can differ from the request:
+
+  * Every field comes back. Omitted fields keep their value or default.
+  * `asr.keyterms` and `voice.pronunciation_dictionary_ids` are trimmed and de-duplicated in order. `tool_ids` is de-duplicated in order.
+  * A tool that was archived drops out of `tool_ids` at the next tools write.
+  * `conversation.interruption_ignore_phrases` collapses inner spaces and drops case-insensitive duplicates.
+  * `conversation.timezone`, transfer phone numbers and transfer text fields are trimmed.
+  * `conversation.eagerness` and `conversation.response_wait_ms` move together. The wait wins when both are sent, and the tier is derived from it.
+  * `conversation.response_max_wait_ms: 0` reads back as `null` (automatic).
+  * `conversation.backchannel` keeps the fields you omit. `strength: null` goes back to the speech engine’s own setting.
+  * `conversation.reengage` keeps the fields you omit, and `conversation.reengage.schedule` reads back as `conversation.reengage.steps`.
+  * `conversation` also returns `reengage_enabled`, copied from `reengage.enabled`. It is deprecated.
+  * `knowledge_base.enabled` becomes `true` when you attach sources and omit it.
+  * `llm.custom.base_url` drops a trailing `/` and `/chat/completions`. `llm.custom.model` is trimmed. Setting `llm.custom` resets `llm.model` to the platform default.
+  * Secrets read back as `has_secret`, and `llm.custom.api_key` as `null`.
+  * `voice.voice_id` reads back as the name while the agent speaks one of the `live3` voices. Switching `voice.engine` to `fish_tts` returns it to the agent’s Voice Library voice, and switching back to `live3` restores the name. A new agent, and one still on the default voice when it switches to `live3`, starts on `clara`.
+  * `voice.live3_voice` is deprecated and mirrors that name capitalized (`Clara`), `null` when `voice.voice_id` is a Voice Library voice.
+  * `voice` also returns `keyterms`, `multilingual_asr` and `asr_model` copied from `asr`. They are deprecated.
+  * `config_hash` and `updated_at` are set by the server.
+
+Compare against this response, or against `config_hash`, rather than the request body. Publishing never rewrites these values. **Arguments** :
+
+  * `mode` \- What runs the agent’s voice calls. pipeline, the default, chains the agent’s speech recognition (asr), language model (llm) and speech model (voice.engine). realtime (preview) puts Fish Audio’s realtime voice model, realtime-1-mini, on the call. One model listens, takes turns, writes the replies and speaks them in the agent’s voice (voice.voice_id), with the agent’s prompt and tools. Under realtime the agent keeps its llm, asr, voice.engine, voice.tts_model and turn-taking settings. They do not act on a realtime call and run the agent’s text conversations, its tests and the calls the realtime model does not take. It runs sessions in every language. A call it cannot take runs as pipeline with the agent’s text-to-speech model. Knowledge base documents are not used on realtime calls.
+  * `variables` \- Default values for the {{placeholders}} in the configured text, used when the session supplies none (the map replaces as a whole), and on_missing for a placeholder with neither: keep leaves it as written (default), empty renders it as empty text, reject refuses the session.
   * `request_options` \- Request-level overrides
 
 
@@ -2591,956 +4378,6 @@ Name a batch, rename it, or remove its name with `name` set to null. The name is
     
 
 Cancel the runs of a batch that have not started. Send no body. Runs in status `queued` end as `cancelled`, with the time of the cancel as their `finished_at`, and are not billed. Runs in progress are not interrupted. They finish with their result and are billed, and the batch turns `completed` once they have. The answer is the batch with its counts after the cancel and an empty `runs`. Cancelling a batch that has completed, or that has no queued run left, changes nothing and answers 200. Cancelled runs are counted in the batch’s `cancelled`, not in `errors`, so a gate on a batch’s counts has to look at `cancelled` as well. A batch that was cancelled before anything failed has `failed` and `errors` both 0. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-# fishaudio.resources.agents.tests_settings
-
-`client.agents.tests.settings`.
-
-## AgentsTestsSettingsClient Objects
-    
-    
-    class AgentsTestsSettingsClient()
-    
-
-Synchronous operations of `client.agents.tests.settings`.
-
-#### get
-    
-    
-    def get(*,
-            workspace_id: str = OMIT,
-            request_options: Optional[RequestOptions] = None) -> AgentTestSettings
-    
-
-Get the Tests settings of a workspace, the defaults every test in it uses unless the test sets its own. `judge` judges the Single Turn and Simulation tests without a `judge` of their own. **Arguments** :
-
-  * `workspace_id` \- The workspace whose settings to use. Required when your team has more than one workspace.
-  * `request_options` \- Request-level overrides
-
-
-
-#### update
-    
-    
-    def update(
-            *,
-            judge: Optional[AgentTestJudgeParam] = OMIT,
-            workspace_id: str = OMIT,
-            request_options: Optional[RequestOptions] = None) -> AgentTestSettings
-    
-
-Change the Tests settings of a workspace. Only the fields you send change. A test run picks its judge when it starts, so runs already started keep the judge they started with. **Arguments** :
-
-  * `judge` \- Null goes back to the platform default. Left out, unchanged.
-  * `workspace_id` \- The workspace whose settings to use. Required when your team has more than one workspace.
-  * `request_options` \- Request-level overrides
-
-
-
-## AsyncAgentsTestsSettingsClient Objects
-    
-    
-    class AsyncAgentsTestsSettingsClient()
-    
-
-Asynchronous operations of `client.agents.tests.settings`.
-
-#### get
-    
-    
-    async def get(
-            *,
-            workspace_id: str = OMIT,
-            request_options: Optional[RequestOptions] = None) -> AgentTestSettings
-    
-
-Get the Tests settings of a workspace, the defaults every test in it uses unless the test sets its own. `judge` judges the Single Turn and Simulation tests without a `judge` of their own. **Arguments** :
-
-  * `workspace_id` \- The workspace whose settings to use. Required when your team has more than one workspace.
-  * `request_options` \- Request-level overrides
-
-
-
-#### update
-    
-    
-    async def update(
-            *,
-            judge: Optional[AgentTestJudgeParam] = OMIT,
-            workspace_id: str = OMIT,
-            request_options: Optional[RequestOptions] = None) -> AgentTestSettings
-    
-
-Change the Tests settings of a workspace. Only the fields you send change. A test run picks its judge when it starts, so runs already started keep the judge they started with. **Arguments** :
-
-  * `judge` \- Null goes back to the platform default. Left out, unchanged.
-  * `workspace_id` \- The workspace whose settings to use. Required when your team has more than one workspace.
-  * `request_options` \- Request-level overrides
-
-
-
-# fishaudio.resources.agents.integrations_connections
-
-`client.agents.integrations.connections`.
-
-## AgentsIntegrationsConnectionsClient Objects
-    
-    
-    class AgentsIntegrationsConnectionsClient()
-    
-
-Synchronous operations of `client.agents.integrations.connections`.
-
-#### list
-    
-    
-    def list(
-        *,
-        provider_key: str = OMIT,
-        cursor: str = OMIT,
-        page: int = OMIT,
-        include_total: bool = OMIT,
-        page_size: int = OMIT,
-        request_options: Optional[RequestOptions] = None
-    ) -> Page[IntegrationConnection]
-    
-
-List your team’s integration connections across all workspaces, newest first. Each connection says which workspace it lives in and which agents have it attached (`used_by`, counted within the connection’s own workspace). Credentials are never returned. Filter with `provider_key`. Paginate with `cursor` (follow `next_cursor` while `has_more` is true) or with `page` for offset pagination with a `total` count — the two are mutually exclusive. **Arguments** :
-
-  * `provider_key` \- Only connections of this provider, e.g. `calcom`.
-  * `page` \- 1-based page number; mutually exclusive with cursor.
-  * `request_options` \- Request-level overrides
-
-
-
-#### create
-    
-    
-    def create(
-            *,
-            credential: str,
-            provider_key: str,
-            name: Optional[str] = OMIT,
-            options: Optional[Mapping[str, Any]] = OMIT,
-            request_options: Optional[RequestOptions] = None
-    ) -> IntegrationConnection
-    
-
-Connect a provider with a token you paste: Cal.com or Calendly. Fish checks the token with the provider first, read-only, and stores it encrypted only if the check passes. The connection is created in the default workspace of the API key’s owner and comes back without the token. Only providers that take a token can be created here: Cal.com and Calendly. Google Calendar connects through OAuth; connect it in the dashboard (asking for it here returns 422 with reason `oauth_provider`). A `provider_key` Fish does not know also returns 422, as does a token the provider refuses: the response carries `reason` (for example `not_connected` or `missing_scope`) and a `message` you can show. Each team can make 30 of these calls per minute; the 31st within the same minute returns 429 and the count starts again the next minute. **Arguments** :
-
-  * `provider_key` \- `calcom` or `calendly`. `google_calendar` connects through OAuth in the dashboard.
-  * `request_options` \- Request-level overrides
-
-
-
-#### get
-    
-    
-    def get(connection_id: str,
-            *,
-            request_options: Optional[RequestOptions] = None
-            ) -> IntegrationConnection
-    
-
-Fetch one integration connection of your team: its status, the account it belongs to, its settings and the agents that have it attached. Credentials are never returned. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-#### update
-    
-    
-    def update(
-            connection_id: str,
-            *,
-            name: Optional[str] = OMIT,
-            settings: Optional[Mapping[str, Any]] = OMIT,
-            request_options: Optional[RequestOptions] = None
-    ) -> IntegrationConnection
-    
-
-Rename a connection or change its settings. Leave a field out to keep its value; sending `null` is a 422. `settings` is merged into the stored settings key by key rather than replacing them. A setting the provider knows is checked: a value of the wrong kind or out of range is a 422. A setting key the provider does not know is not rejected; it is stored as sent and has no effect on the connection’s tools. Renaming also updates the connection name shown in the draft config of every agent that has it attached; published versions keep the name they were published with. Works on any of your team’s connections, including Google Calendar ones connected in the dashboard. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-#### delete
-    
-    
-    def delete(connection_id: str,
-               *,
-               request_options: Optional[RequestOptions] = None) -> None
-    
-
-Delete a connection. It is refused with 409 while any agent’s draft config still has it attached; detach it from those agents first (the 409 names them). A connection that only a published version still uses can be deleted, but calls on that version can no longer use its tools, and rolling back to it is refused with 409\. The provider token is not revoked for connections created with a pasted token; revoke it at the provider. Deleting is permanent. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-#### attach
-    
-    
-    def attach(
-        connection_id: str,
-        agent_id: str,
-        *,
-        enabled_tools: Optional[Sequence[str]] = OMIT,
-        confirm_before_write: Optional[bool] = OMIT,
-        pre_tool_speech: Optional[AgentIntegrationPreToolSpeechParam] = OMIT,
-        settings: Optional[Mapping[str, Any]] = OMIT,
-        request_options: Optional[RequestOptions] = None
-    ) -> AgentIntegrationAttachment
-    
-
-Attach a connection to an agent, or change the settings of an attachment the agent already has. The agent must be in the connection’s workspace, otherwise it is a 404 “Agent not found”. A new attachment starts from defaults for the fields you leave out: the provider’s default tools enabled, `confirm_before_write` true and `pre_tool_speech` `{"mode": "auto"}`. For an existing attachment only the fields you send change; `settings` is merged into the stored settings. Send `{}` to attach with all defaults. A null value is rejected (omit the field to keep it), and so are unknown tool names and `pre_tool_speech.mode: "static"`. This writes the agent’s draft, like the config PATCH: calls use the attachment after you publish the agent. The draft’s `config_hash` changes, so a publish that still sends the earlier `expected_config_hash` gets a 409\. Read what an agent has attached from `tools.integrations` in its config. **Arguments** :
-
-  * `pre_tool_speech` \- What the caller hears as one of this attachment’s tools starts, one setting for all of them. `auto` (the default for a new attachment): the platform decides for each call whether a line is worth saying, and the model writes the line when one is said. `off`: nothing (what an attachment made before this field reads as).
-  * `request_options` \- Request-level overrides
-
-
-
-#### detach
-    
-    
-    def detach(connection_id: str,
-               agent_id: str,
-               *,
-               request_options: Optional[RequestOptions] = None) -> None
-    
-
-Remove a connection from an agent’s draft. It is a 404 when the agent does not have the connection attached (“Integration is not attached to this agent”), or when the agent is not in the connection’s workspace. This writes the agent’s draft: published versions keep the attachment until you publish again. The draft’s `config_hash` changes, so a publish that still sends the earlier `expected_config_hash` gets a 409. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-#### update_credentials
-    
-    
-    def update_credentials(
-            connection_id: str,
-            *,
-            credential: str,
-            request_options: Optional[RequestOptions] = None
-    ) -> IntegrationConnection
-    
-
-Swap the token of a Cal.com or Calendly connection in place. The connection keeps its id and stays attached to its agents. Fish checks the new token with the provider first, read-only: it must belong to the same provider account, otherwise the call returns 422 with reason `account_mismatch` and the old token stays. A Google Calendar connection has no token to replace: it returns 422 with reason `oauth_connection`; reconnect it in the dashboard. A connection of another team returns 404. Each team can make 30 of these calls per minute; the 31st within the same minute returns 429 and the count starts again the next minute. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-## AsyncAgentsIntegrationsConnectionsClient Objects
-    
-    
-    class AsyncAgentsIntegrationsConnectionsClient()
-    
-
-Asynchronous operations of `client.agents.integrations.connections`.
-
-#### list
-    
-    
-    def list(
-        *,
-        provider_key: str = OMIT,
-        cursor: str = OMIT,
-        page: int = OMIT,
-        include_total: bool = OMIT,
-        page_size: int = OMIT,
-        request_options: Optional[RequestOptions] = None
-    ) -> AsyncPager[IntegrationConnection]
-    
-
-List your team’s integration connections across all workspaces, newest first. Each connection says which workspace it lives in and which agents have it attached (`used_by`, counted within the connection’s own workspace). Credentials are never returned. Filter with `provider_key`. Paginate with `cursor` (follow `next_cursor` while `has_more` is true) or with `page` for offset pagination with a `total` count — the two are mutually exclusive. **Arguments** :
-
-  * `provider_key` \- Only connections of this provider, e.g. `calcom`.
-  * `page` \- 1-based page number; mutually exclusive with cursor.
-  * `request_options` \- Request-level overrides
-
-
-
-#### create
-    
-    
-    async def create(
-            *,
-            credential: str,
-            provider_key: str,
-            name: Optional[str] = OMIT,
-            options: Optional[Mapping[str, Any]] = OMIT,
-            request_options: Optional[RequestOptions] = None
-    ) -> IntegrationConnection
-    
-
-Connect a provider with a token you paste: Cal.com or Calendly. Fish checks the token with the provider first, read-only, and stores it encrypted only if the check passes. The connection is created in the default workspace of the API key’s owner and comes back without the token. Only providers that take a token can be created here: Cal.com and Calendly. Google Calendar connects through OAuth; connect it in the dashboard (asking for it here returns 422 with reason `oauth_provider`). A `provider_key` Fish does not know also returns 422, as does a token the provider refuses: the response carries `reason` (for example `not_connected` or `missing_scope`) and a `message` you can show. Each team can make 30 of these calls per minute; the 31st within the same minute returns 429 and the count starts again the next minute. **Arguments** :
-
-  * `provider_key` \- `calcom` or `calendly`. `google_calendar` connects through OAuth in the dashboard.
-  * `request_options` \- Request-level overrides
-
-
-
-#### get
-    
-    
-    async def get(connection_id: str,
-                  *,
-                  request_options: Optional[RequestOptions] = None
-                  ) -> IntegrationConnection
-    
-
-Fetch one integration connection of your team: its status, the account it belongs to, its settings and the agents that have it attached. Credentials are never returned. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-#### update
-    
-    
-    async def update(
-            connection_id: str,
-            *,
-            name: Optional[str] = OMIT,
-            settings: Optional[Mapping[str, Any]] = OMIT,
-            request_options: Optional[RequestOptions] = None
-    ) -> IntegrationConnection
-    
-
-Rename a connection or change its settings. Leave a field out to keep its value; sending `null` is a 422. `settings` is merged into the stored settings key by key rather than replacing them. A setting the provider knows is checked: a value of the wrong kind or out of range is a 422. A setting key the provider does not know is not rejected; it is stored as sent and has no effect on the connection’s tools. Renaming also updates the connection name shown in the draft config of every agent that has it attached; published versions keep the name they were published with. Works on any of your team’s connections, including Google Calendar ones connected in the dashboard. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-#### delete
-    
-    
-    async def delete(connection_id: str,
-                     *,
-                     request_options: Optional[RequestOptions] = None) -> None
-    
-
-Delete a connection. It is refused with 409 while any agent’s draft config still has it attached; detach it from those agents first (the 409 names them). A connection that only a published version still uses can be deleted, but calls on that version can no longer use its tools, and rolling back to it is refused with 409\. The provider token is not revoked for connections created with a pasted token; revoke it at the provider. Deleting is permanent. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-#### attach
-    
-    
-    async def attach(
-        connection_id: str,
-        agent_id: str,
-        *,
-        enabled_tools: Optional[Sequence[str]] = OMIT,
-        confirm_before_write: Optional[bool] = OMIT,
-        pre_tool_speech: Optional[AgentIntegrationPreToolSpeechParam] = OMIT,
-        settings: Optional[Mapping[str, Any]] = OMIT,
-        request_options: Optional[RequestOptions] = None
-    ) -> AgentIntegrationAttachment
-    
-
-Attach a connection to an agent, or change the settings of an attachment the agent already has. The agent must be in the connection’s workspace, otherwise it is a 404 “Agent not found”. A new attachment starts from defaults for the fields you leave out: the provider’s default tools enabled, `confirm_before_write` true and `pre_tool_speech` `{"mode": "auto"}`. For an existing attachment only the fields you send change; `settings` is merged into the stored settings. Send `{}` to attach with all defaults. A null value is rejected (omit the field to keep it), and so are unknown tool names and `pre_tool_speech.mode: "static"`. This writes the agent’s draft, like the config PATCH: calls use the attachment after you publish the agent. The draft’s `config_hash` changes, so a publish that still sends the earlier `expected_config_hash` gets a 409\. Read what an agent has attached from `tools.integrations` in its config. **Arguments** :
-
-  * `pre_tool_speech` \- What the caller hears as one of this attachment’s tools starts, one setting for all of them. `auto` (the default for a new attachment): the platform decides for each call whether a line is worth saying, and the model writes the line when one is said. `off`: nothing (what an attachment made before this field reads as).
-  * `request_options` \- Request-level overrides
-
-
-
-#### detach
-    
-    
-    async def detach(connection_id: str,
-                     agent_id: str,
-                     *,
-                     request_options: Optional[RequestOptions] = None) -> None
-    
-
-Remove a connection from an agent’s draft. It is a 404 when the agent does not have the connection attached (“Integration is not attached to this agent”), or when the agent is not in the connection’s workspace. This writes the agent’s draft: published versions keep the attachment until you publish again. The draft’s `config_hash` changes, so a publish that still sends the earlier `expected_config_hash` gets a 409. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-#### update_credentials
-    
-    
-    async def update_credentials(
-            connection_id: str,
-            *,
-            credential: str,
-            request_options: Optional[RequestOptions] = None
-    ) -> IntegrationConnection
-    
-
-Swap the token of a Cal.com or Calendly connection in place. The connection keeps its id and stays attached to its agents. Fish checks the new token with the provider first, read-only: it must belong to the same provider account, otherwise the call returns 422 with reason `account_mismatch` and the old token stays. A Google Calendar connection has no token to replace: it returns 422 with reason `oauth_connection`; reconnect it in the dashboard. A connection of another team returns 404. Each team can make 30 of these calls per minute; the 31st within the same minute returns 429 and the count starts again the next minute. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-# fishaudio.resources.agents.knowledge_folders
-
-`client.agents.knowledge.folders`.
-
-## AgentsKnowledgeFoldersClient Objects
-    
-    
-    class AgentsKnowledgeFoldersClient()
-    
-
-Synchronous operations of `client.agents.knowledge.folders`.
-
-#### list
-    
-    
-    def list(
-            *,
-            cursor: str = OMIT,
-            page: int = OMIT,
-            include_total: bool = OMIT,
-            page_size: int = OMIT,
-            request_options: Optional[RequestOptions] = None
-    ) -> Page[KnowledgeFolder]
-    
-
-List your team’s knowledge folders across all workspaces, newest first. Folder names are unique per workspace, so two workspaces can each have a “Support” folder: tell them apart by `workspace_id`. Paginate with `cursor` (follow `next_cursor` while `has_more` is true) or with `page` for offset pagination with a `total` count — the two are mutually exclusive. To list the sources in a folder, call `GET /v1/agent/knowledge-sources?folder_id=<folder_id>`; pass `include_total=true` there for a count. **Arguments** :
-
-  * `page` \- 1-based page number; mutually exclusive with cursor.
-  * `request_options` \- Request-level overrides
-
-
-
-#### create
-    
-    
-    def create(
-            *,
-            name: str,
-            request_options: Optional[RequestOptions] = None) -> KnowledgeFolder
-    
-
-Create a folder in the API key owner’s default workspace. Returns 409 if that workspace already has a folder with the same name (compared exactly, case-sensitive). Put knowledge sources in it by passing `folder_id` when you create or update them. **Arguments** :
-
-  * `name` \- 1-120 characters after leading and trailing whitespace is removed (a blank name is rejected). Unique within the workspace, case-sensitive.
-  * `request_options` \- Request-level overrides
-
-
-
-#### update
-    
-    
-    def update(
-            folder_id: str,
-            *,
-            name: str,
-            request_options: Optional[RequestOptions] = None) -> KnowledgeFolder
-    
-
-Rename a folder. The name must be free within the folder’s own workspace (409 otherwise); renaming a folder to its current name succeeds. **Arguments** :
-
-  * `name` \- 1-120 characters after leading and trailing whitespace is removed (a blank name is rejected). Unique within the workspace, case-sensitive.
-  * `request_options` \- Request-level overrides
-
-
-
-#### delete
-    
-    
-    def delete(folder_id: str,
-               *,
-               request_options: Optional[RequestOptions] = None) -> None
-    
-
-Delete a folder, empty or not. The knowledge sources inside it are not deleted: they are taken out of the folder (`folder_id` becomes null). **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-## AsyncAgentsKnowledgeFoldersClient Objects
-    
-    
-    class AsyncAgentsKnowledgeFoldersClient()
-    
-
-Asynchronous operations of `client.agents.knowledge.folders`.
-
-#### list
-    
-    
-    def list(
-        *,
-        cursor: str = OMIT,
-        page: int = OMIT,
-        include_total: bool = OMIT,
-        page_size: int = OMIT,
-        request_options: Optional[RequestOptions] = None
-    ) -> AsyncPager[KnowledgeFolder]
-    
-
-List your team’s knowledge folders across all workspaces, newest first. Folder names are unique per workspace, so two workspaces can each have a “Support” folder: tell them apart by `workspace_id`. Paginate with `cursor` (follow `next_cursor` while `has_more` is true) or with `page` for offset pagination with a `total` count — the two are mutually exclusive. To list the sources in a folder, call `GET /v1/agent/knowledge-sources?folder_id=<folder_id>`; pass `include_total=true` there for a count. **Arguments** :
-
-  * `page` \- 1-based page number; mutually exclusive with cursor.
-  * `request_options` \- Request-level overrides
-
-
-
-#### create
-    
-    
-    async def create(
-            *,
-            name: str,
-            request_options: Optional[RequestOptions] = None) -> KnowledgeFolder
-    
-
-Create a folder in the API key owner’s default workspace. Returns 409 if that workspace already has a folder with the same name (compared exactly, case-sensitive). Put knowledge sources in it by passing `folder_id` when you create or update them. **Arguments** :
-
-  * `name` \- 1-120 characters after leading and trailing whitespace is removed (a blank name is rejected). Unique within the workspace, case-sensitive.
-  * `request_options` \- Request-level overrides
-
-
-
-#### update
-    
-    
-    async def update(
-            folder_id: str,
-            *,
-            name: str,
-            request_options: Optional[RequestOptions] = None) -> KnowledgeFolder
-    
-
-Rename a folder. The name must be free within the folder’s own workspace (409 otherwise); renaming a folder to its current name succeeds. **Arguments** :
-
-  * `name` \- 1-120 characters after leading and trailing whitespace is removed (a blank name is rejected). Unique within the workspace, case-sensitive.
-  * `request_options` \- Request-level overrides
-
-
-
-#### delete
-    
-    
-    async def delete(folder_id: str,
-                     *,
-                     request_options: Optional[RequestOptions] = None) -> None
-    
-
-Delete a folder, empty or not. The knowledge sources inside it are not deleted: they are taken out of the folder (`folder_id` becomes null). **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-# fishaudio.resources.agents.campaigns_contacts
-
-`client.agents.campaigns.contacts`.
-
-## AgentsCampaignsContactsClient Objects
-    
-    
-    class AgentsCampaignsContactsClient()
-    
-
-Synchronous operations of `client.agents.campaigns.contacts`.
-
-#### list
-    
-    
-    def list(
-        campaign_id: str,
-        *,
-        status: Union[
-            Literal[
-                "pending",
-                "in_progress",
-                "reached",
-                "not_reached",
-                "do_not_call",
-                "invalid",
-                "removed",
-                "canceled",
-            ],
-            str,
-        ] = OMIT,
-        to_number: str = OMIT,
-        page_size: int = OMIT,
-        cursor: str = OMIT,
-        request_options: Optional[RequestOptions] = None
-    ) -> Page[CampaignContactSummary]
-    
-
-A campaign’s contacts in the order they were added, each with its last call. **Arguments** :
-
-  * `to_number` \- A whole number in E.164 or its first digits.
-  * `cursor` \- `next_cursor` of the page before.
-  * `request_options` \- Request-level overrides
-
-
-
-#### add
-    
-    
-    def add(
-        campaign_id: str,
-        *,
-        contacts: Sequence[CampaignContactInputParam],
-        request_options: Optional[RequestOptions] = None
-    ) -> CampaignContactsAddResult
-    
-
-Add up to 10,000 contacts. A row that cannot be called is left out and comes back in `rejected` with its reason, and the others are added. A number already in the campaign is rejected as `duplicate`, so sending the same rows again is safe. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-#### get
-    
-    
-    def get(campaign_id: str,
-            contact_id: str,
-            *,
-            request_options: Optional[RequestOptions] = None) -> CampaignContact
-    
-
-One contact with every call placed to it. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-#### delete
-    
-    
-    def delete(campaign_id: str,
-               contact_id: str,
-               *,
-               request_options: Optional[RequestOptions] = None) -> None
-    
-
-Place no more calls to a contact. A contact whose call is in progress is removed when that call ends. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-#### clear
-    
-    
-    def clear(campaign_id: str,
-              *,
-              request_options: Optional[RequestOptions] = None) -> None
-    
-
-Remove every contact of a draft campaign. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-## AsyncAgentsCampaignsContactsClient Objects
-    
-    
-    class AsyncAgentsCampaignsContactsClient()
-    
-
-Asynchronous operations of `client.agents.campaigns.contacts`.
-
-#### list
-    
-    
-    def list(
-        campaign_id: str,
-        *,
-        status: Union[
-            Literal[
-                "pending",
-                "in_progress",
-                "reached",
-                "not_reached",
-                "do_not_call",
-                "invalid",
-                "removed",
-                "canceled",
-            ],
-            str,
-        ] = OMIT,
-        to_number: str = OMIT,
-        page_size: int = OMIT,
-        cursor: str = OMIT,
-        request_options: Optional[RequestOptions] = None
-    ) -> AsyncPager[CampaignContactSummary]
-    
-
-A campaign’s contacts in the order they were added, each with its last call. **Arguments** :
-
-  * `to_number` \- A whole number in E.164 or its first digits.
-  * `cursor` \- `next_cursor` of the page before.
-  * `request_options` \- Request-level overrides
-
-
-
-#### add
-    
-    
-    async def add(
-        campaign_id: str,
-        *,
-        contacts: Sequence[CampaignContactInputParam],
-        request_options: Optional[RequestOptions] = None
-    ) -> CampaignContactsAddResult
-    
-
-Add up to 10,000 contacts. A row that cannot be called is left out and comes back in `rejected` with its reason, and the others are added. A number already in the campaign is rejected as `duplicate`, so sending the same rows again is safe. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-#### get
-    
-    
-    async def get(
-            campaign_id: str,
-            contact_id: str,
-            *,
-            request_options: Optional[RequestOptions] = None) -> CampaignContact
-    
-
-One contact with every call placed to it. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-#### delete
-    
-    
-    async def delete(campaign_id: str,
-                     contact_id: str,
-                     *,
-                     request_options: Optional[RequestOptions] = None) -> None
-    
-
-Place no more calls to a contact. A contact whose call is in progress is removed when that call ends. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-#### clear
-    
-    
-    async def clear(campaign_id: str,
-                    *,
-                    request_options: Optional[RequestOptions] = None) -> None
-    
-
-Remove every contact of a draft campaign. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-# fishaudio.resources.agents.tests_tools
-
-`client.agents.tests.tools`.
-
-## AgentsTestsToolsClient Objects
-    
-    
-    class AgentsTestsToolsClient()
-    
-
-Synchronous operations of `client.agents.tests.tools`.
-
-#### list
-    
-    
-    def list(
-            agent_id: str,
-            *,
-            request_options: Optional[RequestOptions] = None
-    ) -> Page[AgentTestTool]
-    
-
-The tools a test can reference for this agent, exactly what a conversation on its draft offers. Use these ids in a test’s tool mocks, assertions and `referenced_tool`, including integration tools such as `google_calendar:create_event` and the system tools the agent has turned on, such as `_end_call`. A system tool can be checked but never mocked. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-## AsyncAgentsTestsToolsClient Objects
-    
-    
-    class AsyncAgentsTestsToolsClient()
-    
-
-Asynchronous operations of `client.agents.tests.tools`.
-
-#### list
-    
-    
-    def list(
-        agent_id: str,
-        *,
-        request_options: Optional[RequestOptions] = None
-    ) -> AsyncPager[AgentTestTool]
-    
-
-The tools a test can reference for this agent, exactly what a conversation on its draft offers. Use these ids in a test’s tool mocks, assertions and `referenced_tool`, including integration tools such as `google_calendar:create_event` and the system tools the agent has turned on, such as `_end_call`. A system tool can be checked but never mocked. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-# fishaudio.resources.agents.background_sounds
-
-`client.agents.background_sounds`.
-
-## AgentsBackgroundSoundsClient Objects
-    
-    
-    class AgentsBackgroundSoundsClient()
-    
-
-Synchronous operations of `client.agents.background_sounds`.
-
-#### list
-    
-    
-    def list(
-        *,
-        request_options: Optional[RequestOptions] = None
-    ) -> Page[AgentBackgroundSound]
-    
-
-List your team’s uploaded background-ambience clips, newest first. Select one with `voice.background_sound.custom_asset_id` (preset `custom`) on an agent’s config. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-#### create
-    
-    
-    def create(*,
-               file: FileInput,
-               request_options: Optional[RequestOptions] = None
-               ) -> AgentBackgroundSound
-    
-
-Upload an mp3/wav/ogg/m4a clip, up to 10 MB and 300 seconds. Send `multipart/form-data` with the file in `file`. The returned id is what `voice.background_sound.custom_asset_id` names. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-#### delete
-    
-    
-    def delete(asset_id: str,
-               *,
-               request_options: Optional[RequestOptions] = None) -> None
-    
-
-Deletes the clip. An agent still naming it in `voice.background_sound.custom_asset_id` falls back to silence for that ambience at its next session rather than failing the call. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-#### get_preview
-    
-    
-    def get_preview(
-        asset_id: str,
-        *,
-        request_options: Optional[RequestOptions] = None
-    ) -> AgentBackgroundSoundPreview
-    
-
-Get a short-lived URL to play or download an uploaded clip. The URL points to the audio as it plays in calls: transcoded to mono Ogg/Opus and loudness-normalized, not your original upload. It works until `expires_at`, unless the clip is deleted first; after `expires_at`, call this again for a fresh one. Treat the URL as a secret and keep it out of logs. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-## AsyncAgentsBackgroundSoundsClient Objects
-    
-    
-    class AsyncAgentsBackgroundSoundsClient()
-    
-
-Asynchronous operations of `client.agents.background_sounds`.
-
-#### list
-    
-    
-    def list(
-        *,
-        request_options: Optional[RequestOptions] = None
-    ) -> AsyncPager[AgentBackgroundSound]
-    
-
-List your team’s uploaded background-ambience clips, newest first. Select one with `voice.background_sound.custom_asset_id` (preset `custom`) on an agent’s config. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-#### create
-    
-    
-    async def create(*,
-                     file: FileInput,
-                     request_options: Optional[RequestOptions] = None
-                     ) -> AgentBackgroundSound
-    
-
-Upload an mp3/wav/ogg/m4a clip, up to 10 MB and 300 seconds. Send `multipart/form-data` with the file in `file`. The returned id is what `voice.background_sound.custom_asset_id` names. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-#### delete
-    
-    
-    async def delete(asset_id: str,
-                     *,
-                     request_options: Optional[RequestOptions] = None) -> None
-    
-
-Deletes the clip. An agent still naming it in `voice.background_sound.custom_asset_id` falls back to silence for that ambience at its next session rather than failing the call. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-#### get_preview
-    
-    
-    async def get_preview(
-        asset_id: str,
-        *,
-        request_options: Optional[RequestOptions] = None
-    ) -> AgentBackgroundSoundPreview
-    
-
-Get a short-lived URL to play or download an uploaded clip. The URL points to the audio as it plays in calls: transcoded to mono Ogg/Opus and loudness-normalized, not your original upload. It works until `expires_at`, unless the clip is deleted first; after `expires_at`, call this again for a fresh one. Treat the URL as a secret and keep it out of logs. **Arguments** :
 
   * `request_options` \- Request-level overrides
 
@@ -4074,29 +4911,36 @@ Delete sessions of your team together with their transcript, recording and post-
 
 
 
-# fishaudio.resources.agents.whatsapp_accounts
+# fishaudio.resources.agents.integrations_connections
 
-`client.agents.whatsapp_accounts`.
+`client.agents.integrations.connections`.
 
-## AgentsWhatsappAccountsClient Objects
+## AgentsIntegrationsConnectionsClient Objects
     
     
-    class AgentsWhatsappAccountsClient()
+    class AgentsIntegrationsConnectionsClient()
     
 
-Synchronous operations of `client.agents.whatsapp_accounts`.
+Synchronous operations of `client.agents.integrations.connections`.
 
 #### list
     
     
     def list(
-            *,
-            request_options: Optional[RequestOptions] = None
-    ) -> Page[WhatsAppAccount]
+        *,
+        provider_key: str = OMIT,
+        cursor: str = OMIT,
+        page: int = OMIT,
+        include_total: bool = OMIT,
+        page_size: int = OMIT,
+        request_options: Optional[RequestOptions] = None
+    ) -> Page[IntegrationConnection]
     
 
-The WhatsApp accounts of your team across all its workspaces, newest first, each with its connected numbers. Disconnected accounts are not listed. The list is not paginated. `webhook_callback_url` is repeated at the top level and on every account. **Arguments** :
+List your team’s integration connections across all workspaces, newest first. Each connection says which workspace it lives in and which agents have it attached (`used_by`, counted within the connection’s own workspace). Credentials are never returned. Filter with `provider_key`. Paginate with `cursor` (follow `next_cursor` while `has_more` is true) or with `page` for offset pagination with a `total` count — the two are mutually exclusive. **Arguments** :
 
+  * `provider_key` \- Only connections of this provider, e.g. `calcom`.
+  * `page` \- 1-based page number; mutually exclusive with cursor.
   * `request_options` \- Request-level overrides
 
 
@@ -4106,27 +4950,17 @@ The WhatsApp accounts of your team across all its workspaces, newest first, each
     
     def create(
             *,
-            app_id: str,
-            app_secret: str,
-            waba_id: str,
-            phone_number_id: str,
-            access_token: str,
-            label: str = OMIT,
-            agent_id: Optional[str] = OMIT,
-            pin: Optional[str] = OMIT,
-            request_options: Optional[RequestOptions] = None) -> WhatsAppAccount
+            credential: str,
+            provider_key: str,
+            name: Optional[str] = OMIT,
+            options: Optional[Mapping[str, Any]] = OMIT,
+            request_options: Optional[RequestOptions] = None
+    ) -> IntegrationConnection
     
 
-Connect one WhatsApp Business number through your own Meta app. The number and its account are created in your default workspace, and any `agent_id` you bind must live there too. Fish checks that the access token belongs to your app and carries both WhatsApp permissions, reads the number from Meta, subscribes your app to the WABA’s webhooks and turns calling on. If Meta refuses to turn calling on (for example before Business Verification), the number is still connected with `calling_enabled: false` and the reason in its `status_detail`. A second number of the same WABA joins the existing account and replaces its stored credentials with the ones you send. The response is the account with its numbers. To finish, enter its `webhook_callback_url` and `webhook_verify_token` in your Meta app’s WhatsApp webhook settings; once Meta has verified them, `webhook_verified_at` becomes non-null (poll `GET /v1/agent/whatsapp-accounts/{account_id}`). `app_secret` and `access_token` are write-only and never returned. Errors: 422 when the credentials are wrong (the app secret, a token that belongs to another app, a missing WhatsApp permission or an expired token; the message carries Meta’s reason, never the token); 409 when the number is already connected to the platform or the WABA is connected in another workspace; 403 with `reason: phone_number_limit_reached` when your team holds as many numbers as it may; 404 when `agent_id` is not an agent of your default workspace; 502 when Meta cannot be reached, times out or fails (also while it checks your credentials, so nothing is known about them: retry later), or refuses a later step. Nothing is stored on any of them. **Arguments** :
+Connect a provider with a token you paste: Cal.com or Calendly. Fish checks the token with the provider first, read-only, and stores it encrypted only if the check passes. The connection is created in the default workspace of the API key’s owner and comes back without the token. Only providers that take a token can be created here: Cal.com and Calendly. Google Calendar connects through OAuth; connect it in the dashboard (asking for it here returns 422 with reason `oauth_provider`). A `provider_key` Fish does not know also returns 422, as does a token the provider refuses: the response carries `reason` (for example `not_connected` or `missing_scope`) and a `message` you can show. Each team can make 30 of these calls per minute; the 31st within the same minute returns 429 and the count starts again the next minute. **Arguments** :
 
-  * `app_id` \- Id of your Meta app (the one whose webhook you will configure).
-  * `app_secret` \- Secret of your Meta app. Write-only: stored encrypted, used to verify Meta’s webhook signatures, never returned.
-  * `waba_id` \- Id of the WhatsApp Business Account (WABA) the number belongs to.
-  * `phone_number_id` \- Meta’s id of the phone number to connect.
-  * `access_token` \- System User access token issued for your Meta app, with the `whatsapp_business_management` and `whatsapp_business_messaging` permissions. Write-only: stored encrypted, never returned.
-  * `label` \- Label of the number. Defaults to the verified business name.
-  * `agent_id` \- Agent to bind to the number. It must live in your default workspace, where the account is created.
-  * `pin` \- Six-digit two-step verification PIN. Send it only when the number still needs to be registered for the Cloud API.
+  * `provider_key` \- `calcom` or `calendly`. `google_calendar` connects through OAuth in the dashboard.
   * `request_options` \- Request-level overrides
 
 
@@ -4134,12 +4968,31 @@ Connect one WhatsApp Business number through your own Meta app. The number and i
 #### get
     
     
-    def get(account_id: str,
+    def get(connection_id: str,
             *,
-            request_options: Optional[RequestOptions] = None) -> WhatsAppAccount
+            request_options: Optional[RequestOptions] = None
+            ) -> IntegrationConnection
     
 
-Fetch one WhatsApp account with its connected numbers. Poll it after connecting to watch `webhook_verified_at`: it turns from `null` to a timestamp once Meta has verified the callback URL and verify token you entered in your Meta app’s webhook settings. 404 for an account that does not exist, belongs to another team, or was disconnected. **Arguments** :
+Fetch one integration connection of your team: its status, the account it belongs to, its settings and the agents that have it attached. Credentials are never returned. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### update
+    
+    
+    def update(
+            connection_id: str,
+            *,
+            name: Optional[str] = OMIT,
+            settings: Optional[Mapping[str, Any]] = OMIT,
+            request_options: Optional[RequestOptions] = None
+    ) -> IntegrationConnection
+    
+
+Rename a connection or change its settings. Leave a field out to keep its value; sending `null` is a 422. `settings` is merged into the stored settings key by key rather than replacing them. A setting the provider knows is checked: a value of the wrong kind or out of range is a 422. A setting key the provider does not know is not rejected; it is stored as sent and has no effect on the connection’s tools. Renaming also updates the connection name shown in the draft config of every agent that has it attached; published versions keep the name they were published with. Works on any of your team’s connections, including Google Calendar ones connected in the dashboard. **Arguments** :
 
   * `request_options` \- Request-level overrides
 
@@ -4148,36 +5001,97 @@ Fetch one WhatsApp account with its connected numbers. Poll it after connecting 
 #### delete
     
     
-    def delete(account_id: str,
+    def delete(connection_id: str,
                *,
                request_options: Optional[RequestOptions] = None) -> None
     
 
-Disconnect a WhatsApp account: every number under it is released at once and the account is revoked (its WABA subscription is cancelled and both stored secrets are erased). This cannot be undone: to use the numbers again, connect them anew. The account and its numbers disappear from this API immediately. 404 for an account that does not exist, belongs to another team, or was already disconnected. **Arguments** :
+Delete a connection. It is refused with 409 while any agent’s draft config still has it attached; detach it from those agents first (the 409 names them). A connection that only a published version still uses can be deleted, but calls on that version can no longer use its tools, and rolling back to it is refused with 409\. The provider token is not revoked for connections created with a pasted token; revoke it at the provider. Deleting is permanent. **Arguments** :
 
   * `request_options` \- Request-level overrides
 
 
 
-## AsyncAgentsWhatsappAccountsClient Objects
+#### attach
     
     
-    class AsyncAgentsWhatsappAccountsClient()
+    def attach(
+        connection_id: str,
+        agent_id: str,
+        *,
+        enabled_tools: Optional[Sequence[str]] = OMIT,
+        confirm_before_write: Optional[bool] = OMIT,
+        pre_tool_speech: Optional[AgentIntegrationPreToolSpeechParam] = OMIT,
+        settings: Optional[Mapping[str, Any]] = OMIT,
+        request_options: Optional[RequestOptions] = None
+    ) -> AgentIntegrationAttachment
     
 
-Asynchronous operations of `client.agents.whatsapp_accounts`.
+Attach a connection to an agent, or change the settings of an attachment the agent already has. The agent must be in the connection’s workspace, otherwise it is a 404 “Agent not found”. A new attachment starts from defaults for the fields you leave out: the provider’s default tools enabled, `confirm_before_write` true and `pre_tool_speech` `{"mode": "auto"}`. For an existing attachment only the fields you send change; `settings` is merged into the stored settings. Send `{}` to attach with all defaults. A null value is rejected (omit the field to keep it), and so are unknown tool names and `pre_tool_speech.mode: "static"`. This writes the agent’s draft, like the config PATCH: calls use the attachment after you publish the agent. The draft’s `config_hash` changes, so a publish that still sends the earlier `expected_config_hash` gets a 409\. Read what an agent has attached from `tools.integrations` in its config. **Arguments** :
+
+  * `pre_tool_speech` \- What the caller hears as one of this attachment’s tools starts, one setting for all of them. `auto` (the default for a new attachment): the platform decides for each call whether a line is worth saying, and the model writes the line when one is said. `off`: nothing (what an attachment made before this field reads as).
+  * `request_options` \- Request-level overrides
+
+
+
+#### detach
+    
+    
+    def detach(connection_id: str,
+               agent_id: str,
+               *,
+               request_options: Optional[RequestOptions] = None) -> None
+    
+
+Remove a connection from an agent’s draft. It is a 404 when the agent does not have the connection attached (“Integration is not attached to this agent”), or when the agent is not in the connection’s workspace. This writes the agent’s draft: published versions keep the attachment until you publish again. The draft’s `config_hash` changes, so a publish that still sends the earlier `expected_config_hash` gets a 409. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### update_credentials
+    
+    
+    def update_credentials(
+            connection_id: str,
+            *,
+            credential: str,
+            request_options: Optional[RequestOptions] = None
+    ) -> IntegrationConnection
+    
+
+Swap the token of a Cal.com or Calendly connection in place. The connection keeps its id and stays attached to its agents. Fish checks the new token with the provider first, read-only: it must belong to the same provider account, otherwise the call returns 422 with reason `account_mismatch` and the old token stays. A Google Calendar connection has no token to replace: it returns 422 with reason `oauth_connection`; reconnect it in the dashboard. A connection of another team returns 404. Each team can make 30 of these calls per minute; the 31st within the same minute returns 429 and the count starts again the next minute. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+## AsyncAgentsIntegrationsConnectionsClient Objects
+    
+    
+    class AsyncAgentsIntegrationsConnectionsClient()
+    
+
+Asynchronous operations of `client.agents.integrations.connections`.
 
 #### list
     
     
     def list(
         *,
+        provider_key: str = OMIT,
+        cursor: str = OMIT,
+        page: int = OMIT,
+        include_total: bool = OMIT,
+        page_size: int = OMIT,
         request_options: Optional[RequestOptions] = None
-    ) -> AsyncPager[WhatsAppAccount]
+    ) -> AsyncPager[IntegrationConnection]
     
 
-The WhatsApp accounts of your team across all its workspaces, newest first, each with its connected numbers. Disconnected accounts are not listed. The list is not paginated. `webhook_callback_url` is repeated at the top level and on every account. **Arguments** :
+List your team’s integration connections across all workspaces, newest first. Each connection says which workspace it lives in and which agents have it attached (`used_by`, counted within the connection’s own workspace). Credentials are never returned. Filter with `provider_key`. Paginate with `cursor` (follow `next_cursor` while `has_more` is true) or with `page` for offset pagination with a `total` count — the two are mutually exclusive. **Arguments** :
 
+  * `provider_key` \- Only connections of this provider, e.g. `calcom`.
+  * `page` \- 1-based page number; mutually exclusive with cursor.
   * `request_options` \- Request-level overrides
 
 
@@ -4187,27 +5101,17 @@ The WhatsApp accounts of your team across all its workspaces, newest first, each
     
     async def create(
             *,
-            app_id: str,
-            app_secret: str,
-            waba_id: str,
-            phone_number_id: str,
-            access_token: str,
-            label: str = OMIT,
-            agent_id: Optional[str] = OMIT,
-            pin: Optional[str] = OMIT,
-            request_options: Optional[RequestOptions] = None) -> WhatsAppAccount
+            credential: str,
+            provider_key: str,
+            name: Optional[str] = OMIT,
+            options: Optional[Mapping[str, Any]] = OMIT,
+            request_options: Optional[RequestOptions] = None
+    ) -> IntegrationConnection
     
 
-Connect one WhatsApp Business number through your own Meta app. The number and its account are created in your default workspace, and any `agent_id` you bind must live there too. Fish checks that the access token belongs to your app and carries both WhatsApp permissions, reads the number from Meta, subscribes your app to the WABA’s webhooks and turns calling on. If Meta refuses to turn calling on (for example before Business Verification), the number is still connected with `calling_enabled: false` and the reason in its `status_detail`. A second number of the same WABA joins the existing account and replaces its stored credentials with the ones you send. The response is the account with its numbers. To finish, enter its `webhook_callback_url` and `webhook_verify_token` in your Meta app’s WhatsApp webhook settings; once Meta has verified them, `webhook_verified_at` becomes non-null (poll `GET /v1/agent/whatsapp-accounts/{account_id}`). `app_secret` and `access_token` are write-only and never returned. Errors: 422 when the credentials are wrong (the app secret, a token that belongs to another app, a missing WhatsApp permission or an expired token; the message carries Meta’s reason, never the token); 409 when the number is already connected to the platform or the WABA is connected in another workspace; 403 with `reason: phone_number_limit_reached` when your team holds as many numbers as it may; 404 when `agent_id` is not an agent of your default workspace; 502 when Meta cannot be reached, times out or fails (also while it checks your credentials, so nothing is known about them: retry later), or refuses a later step. Nothing is stored on any of them. **Arguments** :
+Connect a provider with a token you paste: Cal.com or Calendly. Fish checks the token with the provider first, read-only, and stores it encrypted only if the check passes. The connection is created in the default workspace of the API key’s owner and comes back without the token. Only providers that take a token can be created here: Cal.com and Calendly. Google Calendar connects through OAuth; connect it in the dashboard (asking for it here returns 422 with reason `oauth_provider`). A `provider_key` Fish does not know also returns 422, as does a token the provider refuses: the response carries `reason` (for example `not_connected` or `missing_scope`) and a `message` you can show. Each team can make 30 of these calls per minute; the 31st within the same minute returns 429 and the count starts again the next minute. **Arguments** :
 
-  * `app_id` \- Id of your Meta app (the one whose webhook you will configure).
-  * `app_secret` \- Secret of your Meta app. Write-only: stored encrypted, used to verify Meta’s webhook signatures, never returned.
-  * `waba_id` \- Id of the WhatsApp Business Account (WABA) the number belongs to.
-  * `phone_number_id` \- Meta’s id of the phone number to connect.
-  * `access_token` \- System User access token issued for your Meta app, with the `whatsapp_business_management` and `whatsapp_business_messaging` permissions. Write-only: stored encrypted, never returned.
-  * `label` \- Label of the number. Defaults to the verified business name.
-  * `agent_id` \- Agent to bind to the number. It must live in your default workspace, where the account is created.
-  * `pin` \- Six-digit two-step verification PIN. Send it only when the number still needs to be registered for the Cloud API.
+  * `provider_key` \- `calcom` or `calendly`. `google_calendar` connects through OAuth in the dashboard.
   * `request_options` \- Request-level overrides
 
 
@@ -4215,13 +5119,31 @@ Connect one WhatsApp Business number through your own Meta app. The number and i
 #### get
     
     
-    async def get(
-            account_id: str,
-            *,
-            request_options: Optional[RequestOptions] = None) -> WhatsAppAccount
+    async def get(connection_id: str,
+                  *,
+                  request_options: Optional[RequestOptions] = None
+                  ) -> IntegrationConnection
     
 
-Fetch one WhatsApp account with its connected numbers. Poll it after connecting to watch `webhook_verified_at`: it turns from `null` to a timestamp once Meta has verified the callback URL and verify token you entered in your Meta app’s webhook settings. 404 for an account that does not exist, belongs to another team, or was disconnected. **Arguments** :
+Fetch one integration connection of your team: its status, the account it belongs to, its settings and the agents that have it attached. Credentials are never returned. **Arguments** :
+
+  * `request_options` \- Request-level overrides
+
+
+
+#### update
+    
+    
+    async def update(
+            connection_id: str,
+            *,
+            name: Optional[str] = OMIT,
+            settings: Optional[Mapping[str, Any]] = OMIT,
+            request_options: Optional[RequestOptions] = None
+    ) -> IntegrationConnection
+    
+
+Rename a connection or change its settings. Leave a field out to keep its value; sending `null` is a 422. `settings` is merged into the stored settings key by key rather than replacing them. A setting the provider knows is checked: a value of the wrong kind or out of range is a 422. A setting key the provider does not know is not rejected; it is stored as sent and has no effect on the connection’s tools. Renaming also updates the connection name shown in the draft config of every agent that has it attached; published versions keep the name they were published with. Works on any of your team’s connections, including Google Calendar ones connected in the dashboard. **Arguments** :
 
   * `request_options` \- Request-level overrides
 
@@ -4230,86 +5152,70 @@ Fetch one WhatsApp account with its connected numbers. Poll it after connecting 
 #### delete
     
     
-    async def delete(account_id: str,
+    async def delete(connection_id: str,
                      *,
                      request_options: Optional[RequestOptions] = None) -> None
     
 
-Disconnect a WhatsApp account: every number under it is released at once and the account is revoked (its WABA subscription is cancelled and both stored secrets are erased). This cannot be undone: to use the numbers again, connect them anew. The account and its numbers disappear from this API immediately. 404 for an account that does not exist, belongs to another team, or was already disconnected. **Arguments** :
+Delete a connection. It is refused with 409 while any agent’s draft config still has it attached; detach it from those agents first (the 409 names them). A connection that only a published version still uses can be deleted, but calls on that version can no longer use its tools, and rolling back to it is refused with 409\. The provider token is not revoked for connections created with a pasted token; revoke it at the provider. Deleting is permanent. **Arguments** :
 
   * `request_options` \- Request-level overrides
 
 
 
-# fishaudio.resources.agents.integrations_providers
-
-`client.agents.integrations.providers`.
-
-## AgentsIntegrationsProvidersClient Objects
+#### attach
     
     
-    class AgentsIntegrationsProvidersClient()
-    
-
-Synchronous operations of `client.agents.integrations.providers`.
-
-#### list
-    
-    
-    def list(
+    async def attach(
+        connection_id: str,
+        agent_id: str,
         *,
+        enabled_tools: Optional[Sequence[str]] = OMIT,
+        confirm_before_write: Optional[bool] = OMIT,
+        pre_tool_speech: Optional[AgentIntegrationPreToolSpeechParam] = OMIT,
+        settings: Optional[Mapping[str, Any]] = OMIT,
         request_options: Optional[RequestOptions] = None
-    ) -> Page[IntegrationProvider]
+    ) -> AgentIntegrationAttachment
     
 
-List the third-party providers an agent can connect to (calendars today): how each one authenticates, what the token form asks for, the tools it adds to an agent and the options it offers. A provider with a `credential` takes a pasted token; one without it connects through OAuth in the dashboard. The catalogue is short, so it comes back in one page: `has_more` is always false. **Arguments** :
+Attach a connection to an agent, or change the settings of an attachment the agent already has. The agent must be in the connection’s workspace, otherwise it is a 404 “Agent not found”. A new attachment starts from defaults for the fields you leave out: the provider’s default tools enabled, `confirm_before_write` true and `pre_tool_speech` `{"mode": "auto"}`. For an existing attachment only the fields you send change; `settings` is merged into the stored settings. Send `{}` to attach with all defaults. A null value is rejected (omit the field to keep it), and so are unknown tool names and `pre_tool_speech.mode: "static"`. This writes the agent’s draft, like the config PATCH: calls use the attachment after you publish the agent. The draft’s `config_hash` changes, so a publish that still sends the earlier `expected_config_hash` gets a 409\. Read what an agent has attached from `tools.integrations` in its config. **Arguments** :
+
+  * `pre_tool_speech` \- What the caller hears as one of this attachment’s tools starts, one setting for all of them. `auto` (the default for a new attachment): the platform decides for each call whether a line is worth saying, and the model writes the line when one is said. `off`: nothing (what an attachment made before this field reads as).
+  * `request_options` \- Request-level overrides
+
+
+
+#### detach
+    
+    
+    async def detach(connection_id: str,
+                     agent_id: str,
+                     *,
+                     request_options: Optional[RequestOptions] = None) -> None
+    
+
+Remove a connection from an agent’s draft. It is a 404 when the agent does not have the connection attached (“Integration is not attached to this agent”), or when the agent is not in the connection’s workspace. This writes the agent’s draft: published versions keep the attachment until you publish again. The draft’s `config_hash` changes, so a publish that still sends the earlier `expected_config_hash` gets a 409. **Arguments** :
 
   * `request_options` \- Request-level overrides
 
 
 
-## AsyncAgentsIntegrationsProvidersClient Objects
+#### update_credentials
     
     
-    class AsyncAgentsIntegrationsProvidersClient()
-    
-
-Asynchronous operations of `client.agents.integrations.providers`.
-
-#### list
-    
-    
-    def list(
-        *,
-        request_options: Optional[RequestOptions] = None
-    ) -> AsyncPager[IntegrationProvider]
+    async def update_credentials(
+            connection_id: str,
+            *,
+            credential: str,
+            request_options: Optional[RequestOptions] = None
+    ) -> IntegrationConnection
     
 
-List the third-party providers an agent can connect to (calendars today): how each one authenticates, what the token form asks for, the tools it adds to an agent and the options it offers. A provider with a `credential` takes a pasted token; one without it connects through OAuth in the dashboard. The catalogue is short, so it comes back in one page: `has_more` is always false. **Arguments** :
+Swap the token of a Cal.com or Calendly connection in place. The connection keeps its id and stays attached to its agents. Fish checks the new token with the provider first, read-only: it must belong to the same provider account, otherwise the call returns 422 with reason `account_mismatch` and the old token stays. A Google Calendar connection has no token to replace: it returns 422 with reason `oauth_connection`; reconnect it in the dashboard. A connection of another team returns 404. Each team can make 30 of these calls per minute; the 31st within the same minute returns 429 and the count starts again the next minute. **Arguments** :
 
   * `request_options` \- Request-level overrides
 
 
-
-# fishaudio.resources.agents.integrations
-
-`client.agents.integrations`.
-
-## AgentsIntegrationsClient Objects
-    
-    
-    class AgentsIntegrationsClient()
-    
-
-Synchronous operations of `client.agents.integrations`.
-
-## AsyncAgentsIntegrationsClient Objects
-    
-    
-    class AsyncAgentsIntegrationsClient()
-    
-
-Asynchronous operations of `client.agents.integrations`.
 
 # fishaudio.resources.agents.phone_numbers_available
 
@@ -4375,50 +5281,50 @@ Search the purchasable number inventory. Buy an entry with `POST /v1/agent/phone
 
 
 
-# fishaudio.resources.agents.versions
+# fishaudio.resources.agents.knowledge_folders
 
-`client.agents.versions`.
+`client.agents.knowledge.folders`.
 
-## AgentsVersionsClient Objects
+## AgentsKnowledgeFoldersClient Objects
     
     
-    class AgentsVersionsClient()
+    class AgentsKnowledgeFoldersClient()
     
 
-Synchronous operations of `client.agents.versions`.
+Synchronous operations of `client.agents.knowledge.folders`.
 
 #### list
     
     
     def list(
-        agent_id: str,
-        *,
-        cursor: str = OMIT,
-        page: int = OMIT,
-        include_total: bool = OMIT,
-        page_size: int = OMIT,
-        request_options: Optional[RequestOptions] = None
-    ) -> Page[AgentVersionSummary]
+            *,
+            cursor: str = OMIT,
+            page: int = OMIT,
+            include_total: bool = OMIT,
+            page_size: int = OMIT,
+            request_options: Optional[RequestOptions] = None
+    ) -> Page[KnowledgeFolder]
     
 
-The publish history, newest first. The version with `is_live: true` is what new sessions run; after a rollback it is not necessarily the highest version_number. Compare a version’s config_hash with the draft’s to detect unpublished changes. A version published before a change in how the hash is computed keeps the hash it froze with; a publish that finds the draft unchanged realigns the live version’s hash instead of creating an identical version. Superseded versions keep their frozen hash. **Arguments** :
+List your team’s knowledge folders across all workspaces, newest first. Folder names are unique per workspace, so two workspaces can each have a “Support” folder: tell them apart by `workspace_id`. Paginate with `cursor` (follow `next_cursor` while `has_more` is true) or with `page` for offset pagination with a `total` count — the two are mutually exclusive. To list the sources in a folder, call `GET /v1/agent/knowledge-sources?folder_id=<folder_id>`; pass `include_total=true` there for a count. **Arguments** :
 
   * `page` \- 1-based page number; mutually exclusive with cursor.
   * `request_options` \- Request-level overrides
 
 
 
-#### get
+#### create
     
     
-    def get(agent_id: str,
-            version_number: int,
+    def create(
             *,
-            request_options: Optional[RequestOptions] = None) -> AgentVersion
+            name: str,
+            request_options: Optional[RequestOptions] = None) -> KnowledgeFolder
     
 
-One published version with its full frozen configuration snapshot — including the current live version. Secrets inside the snapshot are redacted the same way as the draft config. The snapshot equals the draft it froze, except `config.updated_at`, which is the publish time. **Arguments** :
+Create a folder in the API key owner’s default workspace. Returns 409 if that workspace already has a folder with the same name (compared exactly, case-sensitive). Put knowledge sources in it by passing `folder_id` when you create or update them. **Arguments** :
 
+  * `name` \- 1-120 characters after leading and trailing whitespace is removed (a blank name is rejected). Unique within the workspace, case-sensitive.
   * `request_options` \- Request-level overrides
 
 
@@ -4427,88 +5333,73 @@ One published version with its full frozen configuration snapshot — including 
     
     
     def update(
-            agent_id: str,
-            version_number: int,
+            folder_id: str,
             *,
-            version_title: Optional[str] = OMIT,
-            version_description: Optional[str] = OMIT,
-            request_options: Optional[RequestOptions] = None
-    ) -> AgentVersionSummary
+            name: str,
+            request_options: Optional[RequestOptions] = None) -> KnowledgeFolder
     
 
-Change the title and description of a published version, including the live one. Only the labels change: the frozen configuration and its `config_hash` stay as they were. An explicit `null` clears a label, an omitted field keeps its value, and `{}` changes nothing. **Arguments** :
+Rename a folder. The name must be free within the folder’s own workspace (409 otherwise); renaming a folder to its current name succeeds. **Arguments** :
+
+  * `name` \- 1-120 characters after leading and trailing whitespace is removed (a blank name is rejected). Unique within the workspace, case-sensitive.
+  * `request_options` \- Request-level overrides
+
+
+
+#### delete
+    
+    
+    def delete(folder_id: str,
+               *,
+               request_options: Optional[RequestOptions] = None) -> None
+    
+
+Delete a folder, empty or not. The knowledge sources inside it are not deleted: they are taken out of the folder (`folder_id` becomes null). **Arguments** :
 
   * `request_options` \- Request-level overrides
 
 
 
-#### rollback
+## AsyncAgentsKnowledgeFoldersClient Objects
     
     
-    def rollback(
-            agent_id: str,
-            version_number: int,
-            *,
-            expected_live_version: int = OMIT,
-            reason: str = OMIT,
-            request_options: Optional[RequestOptions] = None
-    ) -> AgentRollbackResult
+    class AsyncAgentsKnowledgeFoldersClient()
     
 
-Make a published version the live one: the version new sessions run. The target can be older or newer than the current live version, so the same call switches back to the latest version after a rollback. Nothing is created and the draft is not touched: it keeps its current content, including unpublished edits (`GET /config` shows a `config_hash` different from the live version’s if they differ). Sessions in progress keep the version they started on; new sessions and incoming calls use the target at once. Agent-level settings (name, description, public access, allowed origins, overridable fields) and data retention are not part of a version and do not move. Publishing after a rollback publishes the draft: if it differs from the live version, a new version is created with the next version_number. The response is `version` (the live version, `is_live: true`), `previous_version_number` and `changed`. If the target is already live, nothing is written and `changed` is `false`. Every change is recorded: see List Deployments. The body is optional:
-
-  * `expected_live_version` switches only while that is the live version number. Take it from List Agent Versions. Otherwise the call returns 409 with `reason: "live_changed"` and `live_version_number`. Nothing is written.
-  * `reason` is stored on the deployment record.
-
-409 with `reason: "missing_references"` means the target version uses something that no longer exists: a knowledge source’s pinned revision or an integration connection (deleted). A deleted knowledge source does not block the rollback: the version keeps using it until the next publish. `missing` lists each as `{type, id}`. Restore it or choose another version; the live version stays. **Arguments** :
-
-  * `expected_live_version` \- Switch only while this is the live version number. Otherwise 409 with reason `live_changed` and nothing is written.
-  * `reason` \- Why the live version is moving. Kept on the deployment record.
-  * `request_options` \- Request-level overrides
-
-
-
-## AsyncAgentsVersionsClient Objects
-    
-    
-    class AsyncAgentsVersionsClient()
-    
-
-Asynchronous operations of `client.agents.versions`.
+Asynchronous operations of `client.agents.knowledge.folders`.
 
 #### list
     
     
     def list(
-        agent_id: str,
         *,
         cursor: str = OMIT,
         page: int = OMIT,
         include_total: bool = OMIT,
         page_size: int = OMIT,
         request_options: Optional[RequestOptions] = None
-    ) -> AsyncPager[AgentVersionSummary]
+    ) -> AsyncPager[KnowledgeFolder]
     
 
-The publish history, newest first. The version with `is_live: true` is what new sessions run; after a rollback it is not necessarily the highest version_number. Compare a version’s config_hash with the draft’s to detect unpublished changes. A version published before a change in how the hash is computed keeps the hash it froze with; a publish that finds the draft unchanged realigns the live version’s hash instead of creating an identical version. Superseded versions keep their frozen hash. **Arguments** :
+List your team’s knowledge folders across all workspaces, newest first. Folder names are unique per workspace, so two workspaces can each have a “Support” folder: tell them apart by `workspace_id`. Paginate with `cursor` (follow `next_cursor` while `has_more` is true) or with `page` for offset pagination with a `total` count — the two are mutually exclusive. To list the sources in a folder, call `GET /v1/agent/knowledge-sources?folder_id=<folder_id>`; pass `include_total=true` there for a count. **Arguments** :
 
   * `page` \- 1-based page number; mutually exclusive with cursor.
   * `request_options` \- Request-level overrides
 
 
 
-#### get
+#### create
     
     
-    async def get(
-            agent_id: str,
-            version_number: int,
+    async def create(
             *,
-            request_options: Optional[RequestOptions] = None) -> AgentVersion
+            name: str,
+            request_options: Optional[RequestOptions] = None) -> KnowledgeFolder
     
 
-One published version with its full frozen configuration snapshot — including the current live version. Secrets inside the snapshot are redacted the same way as the draft config. The snapshot equals the draft it froze, except `config.updated_at`, which is the publish time. **Arguments** :
+Create a folder in the API key owner’s default workspace. Returns 409 if that workspace already has a folder with the same name (compared exactly, case-sensitive). Put knowledge sources in it by passing `folder_id` when you create or update them. **Arguments** :
 
+  * `name` \- 1-120 characters after leading and trailing whitespace is removed (a blank name is rejected). Unique within the workspace, case-sensitive.
   * `request_options` \- Request-level overrides
 
 
@@ -4517,85 +5408,15 @@ One published version with its full frozen configuration snapshot — including 
     
     
     async def update(
-            agent_id: str,
-            version_number: int,
+            folder_id: str,
             *,
-            version_title: Optional[str] = OMIT,
-            version_description: Optional[str] = OMIT,
-            request_options: Optional[RequestOptions] = None
-    ) -> AgentVersionSummary
+            name: str,
+            request_options: Optional[RequestOptions] = None) -> KnowledgeFolder
     
 
-Change the title and description of a published version, including the live one. Only the labels change: the frozen configuration and its `config_hash` stay as they were. An explicit `null` clears a label, an omitted field keeps its value, and `{}` changes nothing. **Arguments** :
+Rename a folder. The name must be free within the folder’s own workspace (409 otherwise); renaming a folder to its current name succeeds. **Arguments** :
 
-  * `request_options` \- Request-level overrides
-
-
-
-#### rollback
-    
-    
-    async def rollback(
-            agent_id: str,
-            version_number: int,
-            *,
-            expected_live_version: int = OMIT,
-            reason: str = OMIT,
-            request_options: Optional[RequestOptions] = None
-    ) -> AgentRollbackResult
-    
-
-Make a published version the live one: the version new sessions run. The target can be older or newer than the current live version, so the same call switches back to the latest version after a rollback. Nothing is created and the draft is not touched: it keeps its current content, including unpublished edits (`GET /config` shows a `config_hash` different from the live version’s if they differ). Sessions in progress keep the version they started on; new sessions and incoming calls use the target at once. Agent-level settings (name, description, public access, allowed origins, overridable fields) and data retention are not part of a version and do not move. Publishing after a rollback publishes the draft: if it differs from the live version, a new version is created with the next version_number. The response is `version` (the live version, `is_live: true`), `previous_version_number` and `changed`. If the target is already live, nothing is written and `changed` is `false`. Every change is recorded: see List Deployments. The body is optional:
-
-  * `expected_live_version` switches only while that is the live version number. Take it from List Agent Versions. Otherwise the call returns 409 with `reason: "live_changed"` and `live_version_number`. Nothing is written.
-  * `reason` is stored on the deployment record.
-
-409 with `reason: "missing_references"` means the target version uses something that no longer exists: a knowledge source’s pinned revision or an integration connection (deleted). A deleted knowledge source does not block the rollback: the version keeps using it until the next publish. `missing` lists each as `{type, id}`. Restore it or choose another version; the live version stays. **Arguments** :
-
-  * `expected_live_version` \- Switch only while this is the live version number. Otherwise 409 with reason `live_changed` and nothing is written.
-  * `reason` \- Why the live version is moving. Kept on the deployment record.
-  * `request_options` \- Request-level overrides
-
-
-
-# fishaudio.resources.agents.disclosure_clips
-
-`client.agents.disclosure_clips`.
-
-## AgentsDisclosureClipsClient Objects
-    
-    
-    class AgentsDisclosureClipsClient()
-    
-
-Synchronous operations of `client.agents.disclosure_clips`.
-
-#### list
-    
-    
-    def list(
-        *,
-        request_options: Optional[RequestOptions] = None
-    ) -> Page[AgentDisclosureClip]
-    
-
-List your team’s uploaded disclosure clips, newest first. Select one with `prompt.disclosure.audio_asset_id` (mode `audio`) on an agent’s config. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-#### create
-    
-    
-    def create(*,
-               file: FileInput,
-               request_options: Optional[RequestOptions] = None
-               ) -> AgentDisclosureClip
-    
-
-Upload a recording of your disclosure as an mp3/wav/ogg/m4a clip, up to 10 MB and 90 seconds. Send `multipart/form-data` with the file in `file`. The returned id is what `prompt.disclosure.audio_asset_id` names. **Arguments** :
-
+  * `name` \- 1-120 characters after leading and trailing whitespace is removed (a blank name is rejected). Unique within the workspace, case-sensitive.
   * `request_options` \- Request-level overrides
 
 
@@ -4603,341 +5424,40 @@ Upload a recording of your disclosure as an mp3/wav/ogg/m4a clip, up to 10 MB an
 #### delete
     
     
-    def delete(asset_id: str,
-               *,
-               request_options: Optional[RequestOptions] = None) -> None
-    
-
-Deletes the clip. An agent still naming it in `prompt.disclosure.audio_asset_id` says no disclosure from its next session on, rather than failing the call. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-## AsyncAgentsDisclosureClipsClient Objects
-    
-    
-    class AsyncAgentsDisclosureClipsClient()
-    
-
-Asynchronous operations of `client.agents.disclosure_clips`.
-
-#### list
-    
-    
-    def list(
-        *,
-        request_options: Optional[RequestOptions] = None
-    ) -> AsyncPager[AgentDisclosureClip]
-    
-
-List your team’s uploaded disclosure clips, newest first. Select one with `prompt.disclosure.audio_asset_id` (mode `audio`) on an agent’s config. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-#### create
-    
-    
-    async def create(*,
-                     file: FileInput,
-                     request_options: Optional[RequestOptions] = None
-                     ) -> AgentDisclosureClip
-    
-
-Upload a recording of your disclosure as an mp3/wav/ogg/m4a clip, up to 10 MB and 90 seconds. Send `multipart/form-data` with the file in `file`. The returned id is what `prompt.disclosure.audio_asset_id` names. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-#### delete
-    
-    
-    async def delete(asset_id: str,
+    async def delete(folder_id: str,
                      *,
                      request_options: Optional[RequestOptions] = None) -> None
     
 
-Deletes the clip. An agent still naming it in `prompt.disclosure.audio_asset_id` says no disclosure from its next session on, rather than failing the call. **Arguments** :
+Delete a folder, empty or not. The knowledge sources inside it are not deleted: they are taken out of the folder (`folder_id` becomes null). **Arguments** :
 
   * `request_options` \- Request-level overrides
 
 
 
-# fishaudio.resources.agents.campaigns
+# fishaudio.resources.agents.tests_settings
 
-`client.agents.campaigns`.
+`client.agents.tests.settings`.
 
-## AgentsCampaignsClient Objects
+## AgentsTestsSettingsClient Objects
     
     
-    class AgentsCampaignsClient()
+    class AgentsTestsSettingsClient()
     
 
-Synchronous operations of `client.agents.campaigns`.
-
-#### list
-    
-    
-    def list(*,
-             workspace_id: str = OMIT,
-             agent_id: str = OMIT,
-             phone_number_id: str = OMIT,
-             status: str = OMIT,
-             page_size: int = OMIT,
-             cursor: str = OMIT,
-             request_options: Optional[RequestOptions] = None) -> Page[Campaign]
-    
-
-Your team’s campaigns with their counts, newest first. **Arguments** :
-
-  * `workspace_id` \- Only the campaigns of this workspace.
-  * `agent_id` \- Only the campaigns of this agent.
-  * `phone_number_id` \- Only the campaigns calling from this number.
-  * `status` \- Only campaigns in these statuses, comma separated.
-  * `cursor` \- `next_cursor` of the page before.
-  * `request_options` \- Request-level overrides
-
-
-
-#### create
-    
-    
-    def create(*,
-               name: str,
-               agent_id: str,
-               phone_number_ids: Sequence[str],
-               calling_hours: CallingHoursParam,
-               start_at: Optional[str] = OMIT,
-               end_at: Optional[str] = OMIT,
-               retries: Optional[Sequence[CampaignRetryParam]] = OMIT,
-               max_concurrency: Optional[int] = OMIT,
-               voicemail_message_on: Union[Literal["last_call", "every_call"],
-                                           str] = OMIT,
-               default_dynamic_variables: Optional[Mapping[str,
-                                                           Union[str, int, float,
-                                                                 bool]]] = OMIT,
-               idempotency_key: Optional[str] = None,
-               request_options: Optional[RequestOptions] = None) -> Campaign
-    
-
-Create an outbound campaign as a draft. It calls nobody until it is started. The campaign belongs to the workspace of its phone number, and its agent has to be in that workspace. **Arguments** :
-
-  * `phone_number_ids` \- The number the campaign calls from. One for now.
-  * `start_at` \- The earliest call. Null starts as soon as `start` is called.
-  * `end_at` \- No call is placed after it, and the campaign stops.
-  * `retries` \- The redials after the first call, in order. Omitted: 1 hour, 1 day and 3 days. An empty list: no redial.
-  * `max_concurrency` \- Calls of this campaign in progress at once. Omitted: half of the team’s lines.
-  * `idempotency_key` \- Your own key for this request. The API acts once per key, so reuse it when you repeat the call yourself, for example after a timeout. By default each call gets a new one, which the SDK’s own retries share.
-  * `request_options` \- Request-level overrides
-
-
+Synchronous operations of `client.agents.tests.settings`.
 
 #### get
     
     
-    def get(campaign_id: str,
-            *,
-            request_options: Optional[RequestOptions] = None) -> Campaign
-    
-
-One campaign with its counts. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-#### update
-    
-    
-    def update(campaign_id: str,
-               *,
-               name: Optional[str] = OMIT,
-               agent_id: Optional[str] = OMIT,
-               phone_number_ids: Optional[Sequence[str]] = OMIT,
-               start_at: Optional[str] = OMIT,
-               end_at: Optional[str] = OMIT,
-               calling_hours: Optional[CallingHoursParam] = OMIT,
-               retries: Optional[Sequence[CampaignRetryParam]] = OMIT,
-               max_concurrency: Optional[int] = OMIT,
-               voicemail_message_on: Optional[Union[Literal["last_call",
-                                                            "every_call"],
-                                                    str]] = OMIT,
-               default_dynamic_variables: Optional[Mapping[str,
-                                                           Union[str, int, float,
-                                                                 bool]]] = OMIT,
-               request_options: Optional[RequestOptions] = None) -> Campaign
-    
-
-Change the fields sent. A draft takes any of them. A scheduled, running or completed campaign takes `name`, `max_concurrency` and `voicemail_message_on`. A paused one also takes `agent_id`, `phone_number_ids` and `default_dynamic_variables`. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-#### delete
-    
-    
-    def delete(campaign_id: str,
-               *,
-               request_options: Optional[RequestOptions] = None) -> None
-    
-
-Delete a draft, completed or stopped campaign and its contacts. The sessions of its calls stay. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-#### start
-    
-    
-    def start(campaign_id: str,
-              *,
-              request_options: Optional[RequestOptions] = None) -> Campaign
-    
-
-Start a draft. It runs at once, or is scheduled when `start_at` is still ahead. Calling it again changes nothing. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-#### pause
-    
-    
-    def pause(campaign_id: str,
-              *,
-              request_options: Optional[RequestOptions] = None) -> Campaign
-    
-
-Place no new calls. Calls in progress finish. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-#### resume
-    
-    
-    def resume(campaign_id: str,
-               *,
-               request_options: Optional[RequestOptions] = None) -> Campaign
-    
-
-Dial again. A campaign the platform paused is checked first and stays paused, with its reason, while the cause still holds. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-#### stop
-    
-    
-    def stop(campaign_id: str,
-             *,
-             request_options: Optional[RequestOptions] = None) -> Campaign
-    
-
-End the campaign for good: contacts still waiting are canceled, and calls in progress finish. A stopped campaign cannot be resumed. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-#### export
-    
-    
-    def export(campaign_id: str,
-               *,
-               request_options: Optional[RequestOptions] = None) -> str
-    
-
-Every contact as a CSV row: its number, status, calls and next call, its own variables as `var.` columns, and the post-call analysis of its last answered call. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-## AsyncAgentsCampaignsClient Objects
-    
-    
-    class AsyncAgentsCampaignsClient()
-    
-
-Asynchronous operations of `client.agents.campaigns`.
-
-#### list
-    
-    
-    def list(
-            *,
+    def get(*,
             workspace_id: str = OMIT,
-            agent_id: str = OMIT,
-            phone_number_id: str = OMIT,
-            status: str = OMIT,
-            page_size: int = OMIT,
-            cursor: str = OMIT,
-            request_options: Optional[RequestOptions] = None
-    ) -> AsyncPager[Campaign]
+            request_options: Optional[RequestOptions] = None) -> AgentTestSettings
     
 
-Your team’s campaigns with their counts, newest first. **Arguments** :
+Get the Tests settings of a workspace, the defaults every test in it uses unless the test sets its own. `judge` judges the Single Turn and Simulation tests without a `judge` of their own. **Arguments** :
 
-  * `workspace_id` \- Only the campaigns of this workspace.
-  * `agent_id` \- Only the campaigns of this agent.
-  * `phone_number_id` \- Only the campaigns calling from this number.
-  * `status` \- Only campaigns in these statuses, comma separated.
-  * `cursor` \- `next_cursor` of the page before.
-  * `request_options` \- Request-level overrides
-
-
-
-#### create
-    
-    
-    async def create(*,
-                     name: str,
-                     agent_id: str,
-                     phone_number_ids: Sequence[str],
-                     calling_hours: CallingHoursParam,
-                     start_at: Optional[str] = OMIT,
-                     end_at: Optional[str] = OMIT,
-                     retries: Optional[Sequence[CampaignRetryParam]] = OMIT,
-                     max_concurrency: Optional[int] = OMIT,
-                     voicemail_message_on: Union[Literal["last_call",
-                                                         "every_call"],
-                                                 str] = OMIT,
-                     default_dynamic_variables: Optional[Mapping[str, Union[
-                         str, int, float, bool]]] = OMIT,
-                     idempotency_key: Optional[str] = None,
-                     request_options: Optional[RequestOptions] = None) -> Campaign
-    
-
-Create an outbound campaign as a draft. It calls nobody until it is started. The campaign belongs to the workspace of its phone number, and its agent has to be in that workspace. **Arguments** :
-
-  * `phone_number_ids` \- The number the campaign calls from. One for now.
-  * `start_at` \- The earliest call. Null starts as soon as `start` is called.
-  * `end_at` \- No call is placed after it, and the campaign stops.
-  * `retries` \- The redials after the first call, in order. Omitted: 1 hour, 1 day and 3 days. An empty list: no redial.
-  * `max_concurrency` \- Calls of this campaign in progress at once. Omitted: half of the team’s lines.
-  * `idempotency_key` \- Your own key for this request. The API acts once per key, so reuse it when you repeat the call yourself, for example after a timeout. By default each call gets a new one, which the SDK’s own retries share.
-  * `request_options` \- Request-level overrides
-
-
-
-#### get
-    
-    
-    async def get(campaign_id: str,
-                  *,
-                  request_options: Optional[RequestOptions] = None) -> Campaign
-    
-
-One campaign with its counts. **Arguments** :
-
+  * `workspace_id` \- The workspace whose settings to use. Required when your team has more than one workspace.
   * `request_options` \- Request-level overrides
 
 
@@ -4945,285 +5465,41 @@ One campaign with its counts. **Arguments** :
 #### update
     
     
-    async def update(campaign_id: str,
-                     *,
-                     name: Optional[str] = OMIT,
-                     agent_id: Optional[str] = OMIT,
-                     phone_number_ids: Optional[Sequence[str]] = OMIT,
-                     start_at: Optional[str] = OMIT,
-                     end_at: Optional[str] = OMIT,
-                     calling_hours: Optional[CallingHoursParam] = OMIT,
-                     retries: Optional[Sequence[CampaignRetryParam]] = OMIT,
-                     max_concurrency: Optional[int] = OMIT,
-                     voicemail_message_on: Optional[Union[Literal["last_call",
-                                                                  "every_call"],
-                                                          str]] = OMIT,
-                     default_dynamic_variables: Optional[Mapping[str, Union[
-                         str, int, float, bool]]] = OMIT,
-                     request_options: Optional[RequestOptions] = None) -> Campaign
-    
-
-Change the fields sent. A draft takes any of them. A scheduled, running or completed campaign takes `name`, `max_concurrency` and `voicemail_message_on`. A paused one also takes `agent_id`, `phone_number_ids` and `default_dynamic_variables`. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-#### delete
-    
-    
-    async def delete(campaign_id: str,
-                     *,
-                     request_options: Optional[RequestOptions] = None) -> None
-    
-
-Delete a draft, completed or stopped campaign and its contacts. The sessions of its calls stay. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-#### start
-    
-    
-    async def start(campaign_id: str,
-                    *,
-                    request_options: Optional[RequestOptions] = None) -> Campaign
-    
-
-Start a draft. It runs at once, or is scheduled when `start_at` is still ahead. Calling it again changes nothing. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-#### pause
-    
-    
-    async def pause(campaign_id: str,
-                    *,
-                    request_options: Optional[RequestOptions] = None) -> Campaign
-    
-
-Place no new calls. Calls in progress finish. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-#### resume
-    
-    
-    async def resume(campaign_id: str,
-                     *,
-                     request_options: Optional[RequestOptions] = None) -> Campaign
-    
-
-Dial again. A campaign the platform paused is checked first and stays paused, with its reason, while the cause still holds. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-#### stop
-    
-    
-    async def stop(campaign_id: str,
-                   *,
-                   request_options: Optional[RequestOptions] = None) -> Campaign
-    
-
-End the campaign for good: contacts still waiting are canceled, and calls in progress finish. A stopped campaign cannot be resumed. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-#### export
-    
-    
-    async def export(campaign_id: str,
-                     *,
-                     request_options: Optional[RequestOptions] = None) -> str
-    
-
-Every contact as a CSV row: its number, status, calls and next call, its own variables as `var.` columns, and the post-call analysis of its last answered call. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-# fishaudio.resources.agents.knowledge
-
-`client.agents.knowledge`.
-
-## AgentsKnowledgeClient Objects
-    
-    
-    class AgentsKnowledgeClient()
-    
-
-Synchronous operations of `client.agents.knowledge`.
-
-## AsyncAgentsKnowledgeClient Objects
-    
-    
-    class AsyncAgentsKnowledgeClient()
-    
-
-Asynchronous operations of `client.agents.knowledge`.
-
-# fishaudio.resources.agents.templates
-
-`client.agents.templates`.
-
-## AgentsTemplatesClient Objects
-    
-    
-    class AgentsTemplatesClient()
-    
-
-Synchronous operations of `client.agents.templates`.
-
-#### list
-    
-    
-    def list(
-        *,
-        request_options: Optional[RequestOptions] = None
-    ) -> Page[AgentTemplateSummary]
-    
-
-List the agent templates the platform has published, ordered by their position in the console’s gallery, then by key. Templates are the same for every team. Each carries its name, description and tags in every UI language it has, and the conversation languages it has content in. Read one with `GET /v1/agent/templates/{key}` for the rest. Unlike the other lists, this one is not paginated: the templates are a small set the platform maintains, and the response has no cursor. Every published template is in `templates`. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-#### get
-    
-    
-    def get(key: str,
+    def update(
             *,
-            request_options: Optional[RequestOptions] = None) -> AgentTemplate
+            judge: Optional[AgentTestJudgeParam] = OMIT,
+            workspace_id: str = OMIT,
+            request_options: Optional[RequestOptions] = None) -> AgentTestSettings
     
 
-Read one published agent template in full: the fields to fill in, its text in every UI language it has, and for each conversation language the agent config and the simulation tests an agent made from it has. Nothing is chosen for the caller, no language is asked for. Each `config` is in the shape of the body of `PATCH /v1/agent/agents/{agent_id}/config` and holds only the settings the template sets. Settings that request does not take are not in it. A key that is not a template, or not published, is a 404. **Arguments** :
+Change the Tests settings of a workspace. Only the fields you send change. A test run picks its judge when it starts, so runs already started keep the judge they started with. **Arguments** :
 
+  * `judge` \- Null goes back to the platform default. Left out, unchanged.
+  * `workspace_id` \- The workspace whose settings to use. Required when your team has more than one workspace.
   * `request_options` \- Request-level overrides
 
 
 
-## AsyncAgentsTemplatesClient Objects
+## AsyncAgentsTestsSettingsClient Objects
     
     
-    class AsyncAgentsTemplatesClient()
+    class AsyncAgentsTestsSettingsClient()
     
 
-Asynchronous operations of `client.agents.templates`.
-
-#### list
-    
-    
-    def list(
-        *,
-        request_options: Optional[RequestOptions] = None
-    ) -> AsyncPager[AgentTemplateSummary]
-    
-
-List the agent templates the platform has published, ordered by their position in the console’s gallery, then by key. Templates are the same for every team. Each carries its name, description and tags in every UI language it has, and the conversation languages it has content in. Read one with `GET /v1/agent/templates/{key}` for the rest. Unlike the other lists, this one is not paginated: the templates are a small set the platform maintains, and the response has no cursor. Every published template is in `templates`. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
+Asynchronous operations of `client.agents.tests.settings`.
 
 #### get
     
     
     async def get(
-            key: str,
             *,
-            request_options: Optional[RequestOptions] = None) -> AgentTemplate
+            workspace_id: str = OMIT,
+            request_options: Optional[RequestOptions] = None) -> AgentTestSettings
     
 
-Read one published agent template in full: the fields to fill in, its text in every UI language it has, and for each conversation language the agent config and the simulation tests an agent made from it has. Nothing is chosen for the caller, no language is asked for. Each `config` is in the shape of the body of `PATCH /v1/agent/agents/{agent_id}/config` and holds only the settings the template sets. Settings that request does not take are not in it. A key that is not a template, or not published, is a 404. **Arguments** :
+Get the Tests settings of a workspace, the defaults every test in it uses unless the test sets its own. `judge` judges the Single Turn and Simulation tests without a `judge` of their own. **Arguments** :
 
-  * `request_options` \- Request-level overrides
-
-
-
-# fishaudio.resources.agents.agents
-
-`client.agents`.
-
-## AgentsClient Objects
-    
-    
-    class AgentsClient()
-    
-
-Synchronous operations of `client.agents`.
-
-#### list
-    
-    
-    def list(*,
-             search: str = OMIT,
-             include_archived: bool = OMIT,
-             publication_state: Union[Literal["all", "live", "draft"], str] = OMIT,
-             cursor: str = OMIT,
-             page: int = OMIT,
-             include_total: bool = OMIT,
-             page_size: int = OMIT,
-             request_options: Optional[RequestOptions] = None) -> Page[Agent]
-    
-
-List your team’s agents, newest first. Paginate with `cursor` (follow `next_cursor` while `has_more` is true) or with `page` for offset pagination with a `total` count — the two are mutually exclusive. **Arguments** :
-
-  * `search` \- Case-insensitive match on name and description.
-  * `publication_state` \- `live` = has a published version; `draft` = never published.
-  * `page` \- 1-based page number (offset pagination). Returns total; mutually exclusive with cursor.
-  * `include_total` \- Also count the filtered set on the cursor path.
-  * `request_options` \- Request-level overrides
-
-
-
-#### create
-    
-    
-    def create(*,
-               name: str,
-               expected_workspace_id: Optional[str] = OMIT,
-               import_id: Optional[str] = OMIT,
-               description: str = OMIT,
-               template: Optional[AgentCreateTemplateParam] = OMIT,
-               config: Optional[AgentConfigPatchParam] = OMIT,
-               avatar: Optional[Union[AgentOrbAvatarParam,
-                                      AgentImageAvatarParam]] = OMIT,
-               request_options: Optional[RequestOptions] = None) -> Agent
-    
-
-Create an agent, optionally with its full initial configuration inline — one call provisions a ready-to-publish agent. The agent starts as a draft: publish it before creating sessions with it. Send `template` to start from a published template (see `GET /v1/agent/templates`). The config is laid in this order, each layer over the one before it, the way `PATCH /v1/agent/agents/{agent_id}/config` applies a body: the platform defaults, the template’s config in `template.language` (`en` when omitted), then the `config` of this request. A setting you send in `config` replaces the template’s setting; a list replaces the whole list; `variables.defaults` replaces the whole map; the objects `llm.custom`, `llm.fallback` and `webhooks.conversation_init` are replaced whole. The values in `template.fields` are then written into `variables.defaults` one key at a time, over any default of the same name; an optional field you leave out is written as an empty string, so its `{{placeholder}}` renders as empty text instead of being read out as written. The result goes through the same checks as a `config` sent without a template, before anything is created. The agent records the template’s key and current version, which every read of the agent returns as `template`. A create that fails leaves no agent behind. Errors: 422 when the template does not exist or is not published, has no content in the language (the message lists the languages it has), when `fields` has a key the template does not declare or leaves a required field out or blank, and when the laid config is not valid. 409 when `template.version` is sent and is not the template’s current version (the message has the current one); only the latest version is supported for now, and earlier versions will be supported later. The console adds a few rules of its own when it creates an agent from a template: it sets `voice.speaking_language` and the summary language to the conversation language, switches `voice.engine` to `fish_tts` for a language Live 3 does not support, picks a voice for the language when the template names none, sets `first_message_mode` to `fixed` when there is a first message and no mode, and fills in `company_name`-like fields. This endpoint does not: write what you want in `config`. For example, a template used in `zh` without `voice.speaking_language` set in `config` makes an agent that listens and speaks in the default `en`. The template’s test cases are not created either; take them from the template and create them with `POST /v1/agent/tests`. **Arguments** :
-
-  * `expected_workspace_id` \- Guard creation against a changed default workspace. A mismatch returns 409 before writing.
-  * `import_id` \- Optional random 32-character lowercase hex transfer ID. Reuse for retries. Only one agent can be created for this ID per team. Replays return 409. After a timeout, GET the first 32 hex digits of SHA-256 of the UTF-8 string agent-import-v1:{team_id}:{import_id} as the agent ID and verify the draft.
-  * `template` \- Start from a published template. The agent’s config is laid in this order, each layer over the one before: the platform defaults, the template’s `config` in `template.language`, then this request’s `config` (a setting you send replaces the template’s setting, a list replaces the whole list, `variables.defaults` replaces the whole map, and `llm.custom`, `llm.fallback` and `webhooks.conversation_init` are replaced whole; a `null` means what it means in the config PATCH, which is to leave the template’s value except where the PATCH clears the setting). The field values in `template.fields` are written into `variables.defaults` last, key by key. The result goes through the same checks as a `config` sent without a template, before anything is created. The agent records `{key, version}` and returns it as `template`. The console’s own rules (speaking language, engine, voice, opener mode, summary language) are not added: write them in `config`. The template’s test cases are not created.
-  * `config` \- Optional initial draft configuration, applied atop the platform defaults (and atop the template’s config, when `template` is sent); one call provisions a fully configured agent.
-  * `avatar` \- Optional custom avatar for the agent: either a two-color gradient orb or an HTTPS image URL. Omit or send null for the default avatar.
-  * `request_options` \- Request-level overrides
-
-
-
-#### get
-    
-    
-    def get(agent_id: str,
-            *,
-            request_options: Optional[RequestOptions] = None) -> Agent
-    
-
-Fetch one agent’s profile fields. The draft configuration lives at `GET /v1/agent/agents/{agent_id}/config`. **Arguments** :
-
+  * `workspace_id` \- The workspace whose settings to use. Required when your team has more than one workspace.
   * `request_options` \- Request-level overrides
 
 
@@ -5231,568 +5507,913 @@ Fetch one agent’s profile fields. The draft configuration lives at `GET /v1/ag
 #### update
     
     
-    def update(agent_id: str,
-               *,
-               name: Optional[str] = OMIT,
-               description: Optional[str] = OMIT,
-               status: Optional[Union[Literal["active", "archived"], str]] = OMIT,
-               public_enabled: Optional[bool] = OMIT,
-               allowed_origins: Optional[Sequence[str]] = OMIT,
-               restrict_origins: Optional[bool] = OMIT,
-               overrides_allowed: Optional[Sequence[Union[
-                   Literal[
-                       "first_message",
-                       "system_prompt",
-                       "voice_id",
-                       "language",
-                       "asr.model",
-                       "llm.fallback",
-                   ],
-                   str,
-               ]]] = OMIT,
-               avatar: Optional[Union[AgentOrbAvatarParam,
-                                      AgentImageAvatarParam]] = OMIT,
-               request_options: Optional[RequestOptions] = None) -> Agent
-    
-
-Update agent-level fields (name, description, status, public access and session-override policy). Omitted fields keep their value. Conversation behavior — voice, prompt, recording and the rest — is draft configuration: use `PATCH /v1/agent/agents/{agent_id}/config`. **Arguments** :
-
-  * `public_enabled` \- Allow keyless session creation from the browser SDK. Any origin can start a session unless restrict_origins is true.
-  * `allowed_origins` \- Origins that may start public sessions while restrict_origins is true. Setting this without restrict_origins on an agent that never chose it turns the restriction on.
-  * `restrict_origins` \- Limit public access to allowed_origins. With an empty list, every public request is rejected.
-  * `overrides_allowed` \- Which session-creation overrides callers may use. An empty list rejects all overrides.
-  * `avatar` \- Custom avatar for the agent: either a two-color gradient orb or an HTTPS image URL. Omit to keep the current value; send null to reset to the default avatar.
-  * `request_options` \- Request-level overrides
-
-
-
-#### delete
-    
-    
-    def delete(agent_id: str,
-               *,
-               request_options: Optional[RequestOptions] = None) -> None
-    
-
-Delete an agent together with its configuration and version history. Its private knowledge sources (scope `agent`) are deleted (archived) with it and no longer appear in the knowledge source list. Existing session records are retained. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-#### get_widget
-    
-    
-    def get_widget(
-            agent_id: str,
+    async def update(
             *,
-            request_options: Optional[RequestOptions] = None) -> AgentWidget
+            judge: Optional[AgentTestJudgeParam] = OMIT,
+            workspace_id: str = OMIT,
+            request_options: Optional[RequestOptions] = None) -> AgentTestSettings
     
 
-Unauthenticated display configuration for the embeddable `<fish-agent>` widget. Only agents published as public are reachable. When the agent restricts origins, the request `Origin` must match its allowed origins, the same gate as anonymous session creation. Attributes set on the embed tag override every field returned here. **Arguments** :
+Change the Tests settings of a workspace. Only the fields you send change. A test run picks its judge when it starts, so runs already started keep the judge they started with. **Arguments** :
 
+  * `judge` \- Null goes back to the platform default. Left out, unchanged.
+  * `workspace_id` \- The workspace whose settings to use. Required when your team has more than one workspace.
   * `request_options` \- Request-level overrides
 
 
 
-#### clone
+# fishaudio.resources.duplex
+
+Duplex API Converse sessions over WebSocket (`/v1/duplex/converse`). The protocol is described at <https://docs.fish.audio/features/duplex-api>; the rules every SDK follows are in <https://github.com/fishaudio/fish-audio-python/blob/main/docs/dev/realtime/duplex-converse.md>. The connection, the bounded close and the stream classes are the realtime speech-to-text client’s.
+
+## DuplexStream Objects
     
     
-    def clone(agent_id: str,
-              *,
-              name: str = OMIT,
-              request_options: Optional[RequestOptions] = None) -> Agent
+    class DuplexStream(_SyncSessionStream[DuplexEvent])
     
 
-Copy an agent into a new draft agent in the same workspace. The body is optional: `name` (1 to 120 characters, like Create Agent) names the copy; other fields are rejected with 422. Without a name the copy is named `<name> copy`, with the source name cut to 115 characters so the name stays within 120 and still ends in ` copy`; if that would be identical to the source’s own name, the copy is named `<name> copy 2` (cut the same way). The copy keeps the source’s description. It takes the source’s draft configuration (including secrets, tools, integration connections and the data retention setting) and any workspace knowledge sources. It starts unpublished: publish it before creating sessions with it. Public access, allowed origins and session overrides start at their defaults. Not copied: the version history, agent-private knowledge sources, phone numbers and tests. An archived source agent is a 404. Rename the copy with `PATCH /v1/agent/agents/{agent_id}`. **Arguments** :
+A Duplex API Converse session (sync). Iterate it for the server’s events; the first is `session.started`. The connection opens on the first iteration. The SDK reads your audio source on a background thread from `session.started` on, and fills gaps in it with silence unless you turned that off. When the source ends, the session closes normally and the loop ends after the server’s last events. `close()` ends the session at once, from any thread, and so does leaving a `with` block; a bare `break` does not, so use `with`. Read the events from one thread at a time, and do not wait on slow work (an LLM call, a tool) in the loop: server audio never stops, and a late read delays `reply.interrupted`. Run that work on another thread. The senders can be called from any thread once `session.started` has arrived; before it and after the end they raise `DuplexError`. The SDK cannot interrupt an audio source that is blocked waiting for audio: make it end, or yield regularly, so the thread can exit.
 
-  * `name` \- Name of the copy. Omitted, the copy is named `<source name> copy`.
-  * `request_options` \- Request-level overrides
-
-
-
-#### test_custom_llm
+#### reply_text
     
     
-    def test_custom_llm(agent_id: str,
-                        *,
-                        request_options: Optional[RequestOptions] = None
-                        ) -> AgentCustomLLMTestResult
+    def reply_text(reply_id: str,
+                   text: str,
+                   *,
+                   for_: Optional[str] = None,
+                   flush: bool = False,
+                   last: bool = False) -> None
     
 
-Check that the agent’s saved custom LLM works. Fish sends one streamed chat-completions turn to the endpoint saved in the draft’s `llm.custom`, using its `base_url`, `model`, API key and headers, with the draft’s system prompt, a fixed user message and the draft’s tools, and reports what came back. There is no request body. The test reads the draft, so a change saved with `PATCH /v1/agent/agents/{agent_id}/config` can be tested right away. Calls use the published version: publish once the test passes. To test a different endpoint, save it to `llm.custom` first. An agent with no custom LLM, or one saved without an API key, returns 422. Any request body field also returns 422. Problems with your endpoint (unreachable or blocked host, timeout, a non-2xx status, a reply that is not a server-sent-event stream) are not HTTP errors: the call returns 200 and `error` says what went wrong. To branch on the outcome, read `type` and `reason`: they use the same values as `llm_endpoint_errors` in the session detail, so an error found here is the one you would see on a call. `error` stays as a readable explanation. The test sends one turn and does not retry. Fish waits for the response headers for the endpoint’s `llm.custom.response_timeout_ms`, 10 seconds when it is not set. The first content then has up to 10 seconds more, and the test gives up at the sum of the two, 20 seconds by default. The test does not apply `llm.fallback`: with mode `manual` a call gives the endpoint `llm.fallback.primary.ttft_timeout_ms` to produce its first token, which can be shorter than what passes here. It reads at most 256 KB of the response and does not follow redirects. The API key and your custom headers are never written to logs or echoed back; where your endpoint’s reply quotes them, they are masked in `error`. Each team can make 30 of these calls per minute; the 31st within the same minute returns 429 and the count starts again the next minute. **Arguments** :
+Send reply text for the agent to speak. **Arguments** :
 
-  * `request_options` \- Request-level overrides
+  * `reply_id` \- Your ID for the reply, 1 to 64 characters. A new one preempts the reply being spoken
+  * `text` \- The next piece of the reply; may be "" with `flush` or `last`
+  * `for_` \- The `eager_id` or `turn_id` this reply answers. Sent on the reply’s first frame only, so passing the same value every time is safe; a different value on a later frame raises
+  * `flush` \- Speak the text so far without ending the reply
+  * `last` \- This is the end of the reply
+
+**Raises** :
+
+  * `DuplexError` \- If the text is over the session’s `max_text_bytes` or `for_` differs from the reply’s first frame (nothing is sent; the session goes on), or the session is not open
 
 
 
-#### publish
+#### cancel_reply
     
     
-    def publish(
-            agent_id: str,
-            *,
-            version_title: str = OMIT,
-            version_description: str = OMIT,
-            expected_config_hash: str = OMIT,
-            config: AgentConfigPatchParam = OMIT,
-            request_options: Optional[RequestOptions] = None
-    ) -> AgentPublishResult
+    def cancel_reply(reply_id: str) -> None
     
 
-Freeze the current draft into an immutable version and make it the live configuration for new sessions. Each new version gets the next version_number. If the draft already matches the live version, no version is created and the live version comes back with `created: false`. A publish that creates a version is recorded, see List Deployments. The response describes what was published:
+Cancel a reply that is being spoken or held.
 
-  * `version_number` and `config_hash` identify the version.
-  * `config` is the configuration exactly as published. Check your read-back against it, not against the request you sent.
-  * `created` tells whether this call made a new version.
-
-Publishing copies the draft as it is stored. It does not change any field. Writes do normalize some values, see Update Draft Config. The body is optional:
-
-  * `expected_config_hash` publishes only while the draft still has that config_hash. Take it from Get Draft Config or Update Draft Config. On a mismatch the call returns 409 with `reason: "draft_changed"` and the draft’s current `config_hash`. Nothing is written.
-  * `config` applies draft changes first, in the same shape as Update Draft Config. The changes and the publish are one atomic step. If either fails, the draft stays as it was.
-  * With both, `expected_config_hash` is checked against the draft before `config` is applied.
-  * `version_title` and `version_description` label a new version.
-
-**Arguments** :
-
-  * `version_title` \- Optional label shown in the version history.
-  * `version_description` \- Optional longer note for audit and rollback context.
-  * `expected_config_hash` \- Publish only while the draft has this config_hash. Otherwise 409 with reason `draft_changed` and nothing is written.
-  * `config` \- Draft changes to apply before publishing, same shape as Update Draft Config. The write and the publish succeed or fail together.
-  * `request_options` \- Request-level overrides
-
-
-
-## AsyncAgentsClient Objects
+#### set_keyterms
     
     
-    class AsyncAgentsClient()
+    def set_keyterms(keyterms: Sequence[str]) -> None
     
 
-Asynchronous operations of `client.agents`.
+Send a new list of the caller’s transcription hints, which replaces the whole list. Pass an empty list to clear them. The server sends no acknowledgement: an update it refuses (invalid or too frequent) comes back later among the events, as a recoverable `error` event with the code `invalid_message`, not as an exception of this call, and the previous list stays. With `turns.transcription` off the server ignores the terms.
 
-#### list
+#### pause_listening
     
     
-    def list(
-            *,
-            search: str = OMIT,
-            include_archived: bool = OMIT,
-            publication_state: Union[Literal["all", "live", "draft"], str] = OMIT,
-            cursor: str = OMIT,
-            page: int = OMIT,
-            include_total: bool = OMIT,
-            page_size: int = OMIT,
-            request_options: Optional[RequestOptions] = None) -> AsyncPager[Agent]
+    def pause_listening() -> None
     
 
-List your team’s agents, newest first. Paginate with `cursor` (follow `next_cursor` while `has_more` is true) or with `page` for offset pagination with a `total` count — the two are mutually exclusive. **Arguments** :
+Stop listening to the caller (hold, keypad entry). The silence fill stops; audio your source yields is still sent, so gate the source if it must not transmit. The server’s idle limit is 300 s while paused.
 
-  * `search` \- Case-insensitive match on name and description.
-  * `publication_state` \- `live` = has a published version; `draft` = never published.
-  * `page` \- 1-based page number (offset pagination). Returns total; mutually exclusive with cursor.
-  * `include_total` \- Also count the filtered set on the cursor path.
-  * `request_options` \- Request-level overrides
+#### resume_listening
+    
+    
+    def resume_listening() -> None
+    
+
+Listen to the caller again.
+
+## AsyncDuplexStream Objects
+    
+    
+    class AsyncDuplexStream(_AsyncSessionStream[DuplexEvent])
+    
+
+A Duplex API Converse session (async). Iterate it with `async for`; the first event is `session.started`. The connection opens on the first iteration. The SDK reads your audio source in a task from `session.started` on, and fills gaps in it with silence unless you turned that off. When the source ends, the session closes normally and the loop ends after the server’s last events. `aclose()` ends the session at once, and so does leaving an `async with` block (a bare `break` does not, so use `async with`), and cancelling the task that reads: the `CancelledError` is raised there. Read from one task at a time. Up to 256 events wait for a slow reader; beyond that the SDK stops reading from the server. Server audio never stops, so do not await slow work (an LLM call, a tool) in the loop: start it with `asyncio.create_task` and keep reading.
+
+#### reply_text
+    
+    
+    async def reply_text(reply_id: str,
+                         text: str,
+                         *,
+                         for_: Optional[str] = None,
+                         flush: bool = False,
+                         last: bool = False) -> None
+    
+
+Send reply text for the agent to speak. See `DuplexStream.reply_text`. **Raises** :
+
+  * `DuplexError` \- If the text is over the session’s `max_text_bytes` or `for_` differs from the reply’s first frame (nothing is sent; the session goes on), or the session is not open
 
 
+
+#### cancel_reply
+    
+    
+    async def cancel_reply(reply_id: str) -> None
+    
+
+Cancel a reply that is being spoken or held.
+
+#### set_keyterms
+    
+    
+    async def set_keyterms(keyterms: Sequence[str]) -> None
+    
+
+Send a new list of the caller’s transcription hints, which replaces the whole list. Pass an empty list to clear them. The server sends no acknowledgement: an update it refuses (invalid or too frequent) comes back later among the events, as a recoverable `error` event with the code `invalid_message`, not as an exception of this call, and the previous list stays. With `turns.transcription` off the server ignores the terms.
+
+#### pause_listening
+    
+    
+    async def pause_listening() -> None
+    
+
+Stop listening to the caller (hold, keypad entry). The silence fill stops; audio your source yields is still sent, so gate the source if it must not transmit. The server’s idle limit is 300 s while paused.
+
+#### resume_listening
+    
+    
+    async def resume_listening() -> None
+    
+
+Listen to the caller again.
+
+## DuplexClient Objects
+    
+    
+    class DuplexClient()
+    
+
+Duplex API Converse (sync).
+
+## AsyncDuplexClient Objects
+    
+    
+    class AsyncDuplexClient()
+    
+
+Duplex API Converse (async).
+
+# fishaudio.resources.auth
+
+`client.auth`: tokens for clients that must not hold an API key.
+
+## AuthTokensClient Objects
+    
+    
+    class AuthTokensClient()
+    
+
+Synchronous operations of `client.auth.tokens`.
 
 #### create
     
     
-    async def create(*,
-                     name: str,
-                     expected_workspace_id: Optional[str] = OMIT,
-                     import_id: Optional[str] = OMIT,
-                     description: str = OMIT,
-                     template: Optional[AgentCreateTemplateParam] = OMIT,
-                     config: Optional[AgentConfigPatchParam] = OMIT,
-                     avatar: Optional[Union[AgentOrbAvatarParam,
-                                            AgentImageAvatarParam]] = OMIT,
-                     request_options: Optional[RequestOptions] = None) -> Agent
-    
-
-Create an agent, optionally with its full initial configuration inline — one call provisions a ready-to-publish agent. The agent starts as a draft: publish it before creating sessions with it. Send `template` to start from a published template (see `GET /v1/agent/templates`). The config is laid in this order, each layer over the one before it, the way `PATCH /v1/agent/agents/{agent_id}/config` applies a body: the platform defaults, the template’s config in `template.language` (`en` when omitted), then the `config` of this request. A setting you send in `config` replaces the template’s setting; a list replaces the whole list; `variables.defaults` replaces the whole map; the objects `llm.custom`, `llm.fallback` and `webhooks.conversation_init` are replaced whole. The values in `template.fields` are then written into `variables.defaults` one key at a time, over any default of the same name; an optional field you leave out is written as an empty string, so its `{{placeholder}}` renders as empty text instead of being read out as written. The result goes through the same checks as a `config` sent without a template, before anything is created. The agent records the template’s key and current version, which every read of the agent returns as `template`. A create that fails leaves no agent behind. Errors: 422 when the template does not exist or is not published, has no content in the language (the message lists the languages it has), when `fields` has a key the template does not declare or leaves a required field out or blank, and when the laid config is not valid. 409 when `template.version` is sent and is not the template’s current version (the message has the current one); only the latest version is supported for now, and earlier versions will be supported later. The console adds a few rules of its own when it creates an agent from a template: it sets `voice.speaking_language` and the summary language to the conversation language, switches `voice.engine` to `fish_tts` for a language Live 3 does not support, picks a voice for the language when the template names none, sets `first_message_mode` to `fixed` when there is a first message and no mode, and fills in `company_name`-like fields. This endpoint does not: write what you want in `config`. For example, a template used in `zh` without `voice.speaking_language` set in `config` makes an agent that listens and speaks in the default `en`. The template’s test cases are not created either; take them from the template and create them with `POST /v1/agent/tests`. **Arguments** :
-
-  * `expected_workspace_id` \- Guard creation against a changed default workspace. A mismatch returns 409 before writing.
-  * `import_id` \- Optional random 32-character lowercase hex transfer ID. Reuse for retries. Only one agent can be created for this ID per team. Replays return 409. After a timeout, GET the first 32 hex digits of SHA-256 of the UTF-8 string agent-import-v1:{team_id}:{import_id} as the agent ID and verify the draft.
-  * `template` \- Start from a published template. The agent’s config is laid in this order, each layer over the one before: the platform defaults, the template’s `config` in `template.language`, then this request’s `config` (a setting you send replaces the template’s setting, a list replaces the whole list, `variables.defaults` replaces the whole map, and `llm.custom`, `llm.fallback` and `webhooks.conversation_init` are replaced whole; a `null` means what it means in the config PATCH, which is to leave the template’s value except where the PATCH clears the setting). The field values in `template.fields` are written into `variables.defaults` last, key by key. The result goes through the same checks as a `config` sent without a template, before anything is created. The agent records `{key, version}` and returns it as `template`. The console’s own rules (speaking language, engine, voice, opener mode, summary language) are not added: write them in `config`. The template’s test cases are not created.
-  * `config` \- Optional initial draft configuration, applied atop the platform defaults (and atop the template’s config, when `template` is sent); one call provisions a fully configured agent.
-  * `avatar` \- Optional custom avatar for the agent: either a two-color gradient orb or an HTTPS image URL. Omit or send null for the default avatar.
-  * `request_options` \- Request-level overrides
-
-
-
-#### get
-    
-    
-    async def get(agent_id: str,
-                  *,
-                  request_options: Optional[RequestOptions] = None) -> Agent
-    
-
-Fetch one agent’s profile fields. The draft configuration lives at `GET /v1/agent/agents/{agent_id}/config`. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-#### update
-    
-    
-    async def update(agent_id: str,
-                     *,
-                     name: Optional[str] = OMIT,
-                     description: Optional[str] = OMIT,
-                     status: Optional[Union[Literal["active", "archived"],
-                                            str]] = OMIT,
-                     public_enabled: Optional[bool] = OMIT,
-                     allowed_origins: Optional[Sequence[str]] = OMIT,
-                     restrict_origins: Optional[bool] = OMIT,
-                     overrides_allowed: Optional[Sequence[Union[
-                         Literal[
-                             "first_message",
-                             "system_prompt",
-                             "voice_id",
-                             "language",
-                             "asr.model",
-                             "llm.fallback",
-                         ],
-                         str,
-                     ]]] = OMIT,
-                     avatar: Optional[Union[AgentOrbAvatarParam,
-                                            AgentImageAvatarParam]] = OMIT,
-                     request_options: Optional[RequestOptions] = None) -> Agent
-    
-
-Update agent-level fields (name, description, status, public access and session-override policy). Omitted fields keep their value. Conversation behavior — voice, prompt, recording and the rest — is draft configuration: use `PATCH /v1/agent/agents/{agent_id}/config`. **Arguments** :
-
-  * `public_enabled` \- Allow keyless session creation from the browser SDK. Any origin can start a session unless restrict_origins is true.
-  * `allowed_origins` \- Origins that may start public sessions while restrict_origins is true. Setting this without restrict_origins on an agent that never chose it turns the restriction on.
-  * `restrict_origins` \- Limit public access to allowed_origins. With an empty list, every public request is rejected.
-  * `overrides_allowed` \- Which session-creation overrides callers may use. An empty list rejects all overrides.
-  * `avatar` \- Custom avatar for the agent: either a two-color gradient orb or an HTTPS image URL. Omit to keep the current value; send null to reset to the default avatar.
-  * `request_options` \- Request-level overrides
-
-
-
-#### delete
-    
-    
-    async def delete(agent_id: str,
-                     *,
-                     request_options: Optional[RequestOptions] = None) -> None
-    
-
-Delete an agent together with its configuration and version history. Its private knowledge sources (scope `agent`) are deleted (archived) with it and no longer appear in the knowledge source list. Existing session records are retained. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-#### get_widget
-    
-    
-    async def get_widget(
-            agent_id: str,
+    def create(
             *,
-            request_options: Optional[RequestOptions] = None) -> AgentWidget
+            scopes: Sequence[str],
+            ttl_seconds: int = OMIT,
+            max_session_duration_seconds: int = OMIT,
+            allowed_origins: Optional[Sequence[str]] = OMIT,
+            end_user_id: Optional[str] = OMIT,
+            request_options: Optional[RequestOptionsLike] = None
+    ) -> EphemeralToken
     
 
-Unauthenticated display configuration for the embeddable `<fish-agent>` widget. Only agents published as public are reachable. When the agent restricts origins, the request `Origin` must match its allowed origins, the same gate as anonymous session creation. Attributes set on the embed tag override every field returned here. **Arguments** :
+Mint a one-time `ek-fish-` token for a browser, mobile or desktop client, so it connects to Fish Audio without your API key. Call it on your server, with a Scoped API key that has `tokens:mint` and every scope in `scopes`; a Classic key gets `PermissionError` (403, `classic_key_cannot_mint`). Each token works for one request or one WebSocket connection. The SDK never sends it again. **Arguments** :
 
+  * `scopes` \- What the token may do: `tts:write`, `stt:write`, `voice_design:write`, `realtime:write` or `agents:session`
+  * `ttl_seconds` \- Seconds the token can wait to be used, 30 to 900. The API’s default is 900
+  * `max_session_duration_seconds` \- Seconds a WebSocket session on the token can last, 60 to 14400. The API’s default is 3600
+  * `allowed_origins` \- Browser origins the token works from, such as `https://app.example.com`. Leave it out for a client that sends no `Origin` header, such as a mobile app
+  * `end_user_id` \- Your identifier for the end user, for audit
   * `request_options` \- Request-level overrides
 
-
-
-#### clone
+**Returns** : The token, with `headers` of the response **Example** :
     
     
-    async def clone(agent_id: str,
-                    *,
-                    name: str = OMIT,
-                    request_options: Optional[RequestOptions] = None) -> Agent
+    client = FishAudio(api_key="...")  # a Scoped key with tokens:mint
+    minted = client.auth.tokens.create(
+        scopes=["stt:write"],
+        ttl_seconds=120,
+        allowed_origins=["https://app.example.com"],
+    )
+    # Hand minted.token to the browser.
     
 
-Copy an agent into a new draft agent in the same workspace. The body is optional: `name` (1 to 120 characters, like Create Agent) names the copy; other fields are rejected with 422. Without a name the copy is named `<name> copy`, with the source name cut to 115 characters so the name stays within 120 and still ends in ` copy`; if that would be identical to the source’s own name, the copy is named `<name> copy 2` (cut the same way). The copy keeps the source’s description. It takes the source’s draft configuration (including secrets, tools, integration connections and the data retention setting) and any workspace knowledge sources. It starts unpublished: publish it before creating sessions with it. Public access, allowed origins and session overrides start at their defaults. Not copied: the version history, agent-private knowledge sources, phone numbers and tests. An archived source agent is a 404. Rename the copy with `PATCH /v1/agent/agents/{agent_id}`. **Arguments** :
-
-  * `name` \- Name of the copy. Omitted, the copy is named `<source name> copy`.
-  * `request_options` \- Request-level overrides
-
-
-
-#### test_custom_llm
+## AsyncAuthTokensClient Objects
     
     
-    async def test_custom_llm(agent_id: str,
-                              *,
-                              request_options: Optional[RequestOptions] = None
-                              ) -> AgentCustomLLMTestResult
+    class AsyncAuthTokensClient()
     
 
-Check that the agent’s saved custom LLM works. Fish sends one streamed chat-completions turn to the endpoint saved in the draft’s `llm.custom`, using its `base_url`, `model`, API key and headers, with the draft’s system prompt, a fixed user message and the draft’s tools, and reports what came back. There is no request body. The test reads the draft, so a change saved with `PATCH /v1/agent/agents/{agent_id}/config` can be tested right away. Calls use the published version: publish once the test passes. To test a different endpoint, save it to `llm.custom` first. An agent with no custom LLM, or one saved without an API key, returns 422. Any request body field also returns 422. Problems with your endpoint (unreachable or blocked host, timeout, a non-2xx status, a reply that is not a server-sent-event stream) are not HTTP errors: the call returns 200 and `error` says what went wrong. To branch on the outcome, read `type` and `reason`: they use the same values as `llm_endpoint_errors` in the session detail, so an error found here is the one you would see on a call. `error` stays as a readable explanation. The test sends one turn and does not retry. Fish waits for the response headers for the endpoint’s `llm.custom.response_timeout_ms`, 10 seconds when it is not set. The first content then has up to 10 seconds more, and the test gives up at the sum of the two, 20 seconds by default. The test does not apply `llm.fallback`: with mode `manual` a call gives the endpoint `llm.fallback.primary.ttft_timeout_ms` to produce its first token, which can be shorter than what passes here. It reads at most 256 KB of the response and does not follow redirects. The API key and your custom headers are never written to logs or echoed back; where your endpoint’s reply quotes them, they are masked in `error`. Each team can make 30 of these calls per minute; the 31st within the same minute returns 429 and the count starts again the next minute. **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-
-
-#### publish
-    
-    
-    async def publish(
-            agent_id: str,
-            *,
-            version_title: str = OMIT,
-            version_description: str = OMIT,
-            expected_config_hash: str = OMIT,
-            config: AgentConfigPatchParam = OMIT,
-            request_options: Optional[RequestOptions] = None
-    ) -> AgentPublishResult
-    
-
-Freeze the current draft into an immutable version and make it the live configuration for new sessions. Each new version gets the next version_number. If the draft already matches the live version, no version is created and the live version comes back with `created: false`. A publish that creates a version is recorded, see List Deployments. The response describes what was published:
-
-  * `version_number` and `config_hash` identify the version.
-  * `config` is the configuration exactly as published. Check your read-back against it, not against the request you sent.
-  * `created` tells whether this call made a new version.
-
-Publishing copies the draft as it is stored. It does not change any field. Writes do normalize some values, see Update Draft Config. The body is optional:
-
-  * `expected_config_hash` publishes only while the draft still has that config_hash. Take it from Get Draft Config or Update Draft Config. On a mismatch the call returns 409 with `reason: "draft_changed"` and the draft’s current `config_hash`. Nothing is written.
-  * `config` applies draft changes first, in the same shape as Update Draft Config. The changes and the publish are one atomic step. If either fails, the draft stays as it was.
-  * With both, `expected_config_hash` is checked against the draft before `config` is applied.
-  * `version_title` and `version_description` label a new version.
-
-**Arguments** :
-
-  * `version_title` \- Optional label shown in the version history.
-  * `version_description` \- Optional longer note for audit and rollback context.
-  * `expected_config_hash` \- Publish only while the draft has this config_hash. Otherwise 409 with reason `draft_changed` and nothing is written.
-  * `config` \- Draft changes to apply before publishing, same shape as Update Draft Config. The write and the publish succeed or fail together.
-  * `request_options` \- Request-level overrides
-
-
-
-# fishaudio.resources.agents.calls
-
-`client.agents.calls`.
-
-## AgentsCallsClient Objects
-    
-    
-    class AgentsCallsClient()
-    
-
-Synchronous operations of `client.agents.calls`.
-
-#### create
-    
-    
-    def create(*,
-               agent_id: str,
-               phone_number_id: str,
-               to_number: str,
-               dynamic_variables: Optional[Mapping[str, Union[str, int, float,
-                                                              bool]]] = OMIT,
-               overrides: Optional[AgentSessionOverridesParam] = OMIT,
-               metadata: Optional[Mapping[str, Any]] = OMIT,
-               llm_extra_body: Optional[Mapping[str, Any]] = OMIT,
-               sip_headers: Optional[Mapping[str, str]] = OMIT,
-               idempotency_key: Optional[str] = None,
-               request_options: Optional[RequestOptions] = None) -> PhoneCall
-    
-
-Place an outbound call from one of your phone numbers. Platform numbers dial US, Canada or Japan destinations, and a domestic trunk 0 after +81 (e.g. +81080…) is accepted and normalized to E.164 (+8180…). Imported SIP numbers dial through their own termination and may attach custom INVITE headers with `sip_headers`. Returns immediately with the session queued for dialing. Subscribe to the `phone_call.dial_finished` webhook or poll `GET /v1/agent/sessions/{session_id}` for the dial outcome and the leg’s `sip_call_id`. Ringing is never billed: metering starts when the callee answers. Errors carry a machine-readable `reason` (e.g. `destination_not_allowed`, `insufficient_credit`, `concurrency_limit_exceeded`). **Arguments** :
-
-  * `phone_number_id` \- The team-owned number to dial from (twilio provider only).
-  * `to_number` \- Destination in E.164, e.g. +14155550123.
-  * `sip_headers` \- Custom SIP headers for this call’s INVITE, imported SIP numbers only. Same rules as the number’s termination_headers, and merged over them.
-  * `idempotency_key` \- Your own key for this request. The API acts once per key, so reuse it when you repeat the call yourself, for example after a timeout. By default each call gets a new one, which the SDK’s own retries share.
-  * `request_options` \- Request-level overrides
-
-
-
-## AsyncAgentsCallsClient Objects
-    
-    
-    class AsyncAgentsCallsClient()
-    
-
-Asynchronous operations of `client.agents.calls`.
+Asynchronous operations of `client.auth.tokens`.
 
 #### create
     
     
     async def create(
             *,
-            agent_id: str,
-            phone_number_id: str,
-            to_number: str,
-            dynamic_variables: Optional[Mapping[str, Union[str, int, float,
-                                                           bool]]] = OMIT,
-            overrides: Optional[AgentSessionOverridesParam] = OMIT,
-            metadata: Optional[Mapping[str, Any]] = OMIT,
-            llm_extra_body: Optional[Mapping[str, Any]] = OMIT,
-            sip_headers: Optional[Mapping[str, str]] = OMIT,
-            idempotency_key: Optional[str] = None,
-            request_options: Optional[RequestOptions] = None) -> PhoneCall
+            scopes: Sequence[str],
+            ttl_seconds: int = OMIT,
+            max_session_duration_seconds: int = OMIT,
+            allowed_origins: Optional[Sequence[str]] = OMIT,
+            end_user_id: Optional[str] = OMIT,
+            request_options: Optional[RequestOptionsLike] = None
+    ) -> EphemeralToken
     
 
-Place an outbound call from one of your phone numbers. Platform numbers dial US, Canada or Japan destinations, and a domestic trunk 0 after +81 (e.g. +81080…) is accepted and normalized to E.164 (+8180…). Imported SIP numbers dial through their own termination and may attach custom INVITE headers with `sip_headers`. Returns immediately with the session queued for dialing. Subscribe to the `phone_call.dial_finished` webhook or poll `GET /v1/agent/sessions/{session_id}` for the dial outcome and the leg’s `sip_call_id`. Ringing is never billed: metering starts when the callee answers. Errors carry a machine-readable `reason` (e.g. `destination_not_allowed`, `insufficient_credit`, `concurrency_limit_exceeded`). **Arguments** :
+Mint a one-time `ek-fish-` token for a browser, mobile or desktop client, so it connects to Fish Audio without your API key (async). Call it on your server, with a Scoped API key that has `tokens:mint` and every scope in `scopes`; a Classic key gets `PermissionError` (403, `classic_key_cannot_mint`). Each token works for one request or one WebSocket connection. The SDK never sends it again. **Arguments** :
 
-  * `phone_number_id` \- The team-owned number to dial from (twilio provider only).
-  * `to_number` \- Destination in E.164, e.g. +14155550123.
-  * `sip_headers` \- Custom SIP headers for this call’s INVITE, imported SIP numbers only. Same rules as the number’s termination_headers, and merged over them.
-  * `idempotency_key` \- Your own key for this request. The API acts once per key, so reuse it when you repeat the call yourself, for example after a timeout. By default each call gets a new one, which the SDK’s own retries share.
+  * `scopes` \- What the token may do: `tts:write`, `stt:write`, `voice_design:write`, `realtime:write` or `agents:session`
+  * `ttl_seconds` \- Seconds the token can wait to be used, 30 to 900. The API’s default is 900
+  * `max_session_duration_seconds` \- Seconds a WebSocket session on the token can last, 60 to 14400. The API’s default is 3600
+  * `allowed_origins` \- Browser origins the token works from, such as `https://app.example.com`. Leave it out for a client that sends no `Origin` header, such as a mobile app
+  * `end_user_id` \- Your identifier for the end user, for audit
   * `request_options` \- Request-level overrides
 
-
-
-# fishaudio.resources.agents.config
-
-`client.agents.config`.
-
-## AgentsConfigClient Objects
+**Returns** : The token, with `headers` of the response **Example** :
     
     
-    class AgentsConfigClient()
+    client = AsyncFishAudio(api_key="...")  # a Scoped key with tokens:mint
+    minted = await client.auth.tokens.create(
+        scopes=["stt:write"],
+        ttl_seconds=120,
+        allowed_origins=["https://app.example.com"],
+    )
+    # Hand minted.token to the browser.
     
 
-Synchronous operations of `client.agents.config`.
+## AuthClient Objects
+    
+    
+    class AuthClient()
+    
+
+Synchronous operations of `client.auth`.
+
+## AsyncAuthClient Objects
+    
+    
+    class AsyncAuthClient()
+    
+
+Asynchronous operations of `client.auth`.
+
+# fishaudio.resources.realtime
+
+Real-time text-to-speech sessions over WebSocket (`tts.stream_websocket`). How a session ends is decided in one place: `record()`. Whatever sees the end first (the server’s `finish` or `error`, the connection breaking, the text source failing, the caller stopping) records it there, at the moment it sees it, and that first outcome is what the caller gets. Anything that goes wrong afterwards, while closing, is logged and never raised.
+
+#### sync_text_source
+    
+    
+    def sync_text_source(text_stream: Any) -> Iterable[TextItem]
+    
+
+The text source of a sync stream, checked before connecting. **Raises** :
+
+  * `TypeError` \- `text_stream` cannot be iterated with `for`
+
+
+
+#### async_text_source
+    
+    
+    def async_text_source(text_stream: Any) -> AsyncIterable[TextItem]
+    
+
+The text source of an async stream, checked before connecting. A sync iterable is refused rather than read on the event loop, where a generator that waits for its next text would block every other task. **Raises** :
+
+  * `TypeError` \- `text_stream` cannot be iterated with `async for`
+
+
+
+## AsyncTTSSession Objects
+    
+    
+    class AsyncTTSSession()
+    
+
+One text-to-speech session: connect, send the text, receive the audio. httpx-ws keeps an anyio task group open while the connection is open, and a task group must be left by the task that entered it. An async generator cannot promise that (Python finalizes an abandoned one from another task), so the connection lives in `run()`, one task the SDK owns. The caller’s generator only reads the audio and the outcome.
+
+#### record
+    
+    
+    def record(error: Optional[BaseException]) -> None
+    
+
+Record how the session ends: None for a normal end. The first one wins. `error` is recorded as it is: the SDK’s own errors are given the trace id where they are built (`_own`), and an exception of the caller’s text source is never written to.
+
+#### stop
+    
+    
+    def stop() -> None
+    
+
+The caller closed the stream: end now; nothing more is handed out.
+
+#### next_audio
+    
+    
+    async def next_audio() -> Optional[bytes]
+    
+
+The next audio chunk; None at the end; raises the recorded error.
+
+#### start
+    
+    
+    def start() -> None
+    
+
+Start the task that owns the connection. The task copies the caller’s context, so a tracing span reaches the handshake as before.
+
+#### aclose
+    
+    
+    async def aclose() -> None
+    
+
+Stop, if nothing else has ended the session, and wait for the close (bounded). Whatever is still closing after the wait goes on in the background.
+
+#### run
+    
+    
+    async def run() -> None
+    
+
+Owns the connection, from connect to close.
+
+## SyncTTSSession Objects
+    
+    
+    class SyncTTSSession()
+    
+
+The sync stream: the caller’s thread reads, an executor thread sends. A sync generator is closed in the thread that closes it, so the connection can stay in the caller’s generator. The receive loop polls so that a text source that fails while the server is silent is noticed. Order between the two threads: the outcome is whichever is recorded first. Audio the caller’s thread has read is always handed out before it.
+
+#### connected
+    
+    
+    def connected(ws: WebSocketSession) -> None
+    
+
+Called once the handshake is accepted, before anything is sent.
+
+#### record
+    
+    
+    def record(error: Optional[BaseException]) -> None
+    
+
+Record how the session ends: None for a normal end. The first one wins. `error` is recorded as it is (see `AsyncTTSSession.record`).
+
+#### stop
+    
+    
+    def stop() -> None
+    
+
+The caller closed the stream, possibly from another thread. The reading loop ends at its next check (within `_POLL_SECONDS`) without an error, and hands out nothing more.
+
+#### send
+    
+    
+    def send(ws: WebSocketSession) -> None
+    
+
+The sender thread.
+
+## StopRequest Objects
+    
+    
+    class StopRequest()
+    
+
+`close()` of a stream, passed to the session it runs. Set from any thread or task. A session made after the request ends at once; one made before is stopped by the request.
+
+#### detach
+    
+    
+    def detach() -> None
+    
+
+The session is over: a stream kept afterwards keeps nothing of it.
+
+## TTSAudioStream Objects
+    
+    
+    class TTSAudioStream(Generator[bytes, None, None])
+    
+
+The audio of a realtime TTS session (sync), as returned by `stream_websocket`. A generator, with one addition: `close()` can be called from any thread.
+
+#### close
+    
+    
+    def close() -> None
+    
+
+Stop the session and close the connection. Safe to call more than once, and from any thread. Called while another thread is waiting for audio, it returns at once; that loop stops waiting within a quarter second (or once a handshake in progress finishes), ends without an error and closes the connection itself. Audio that arrives after the call is not handed out.
+
+## AsyncTTSAudioStream Objects
+    
+    
+    class AsyncTTSAudioStream(AsyncGenerator[bytes, None])
+    
+
+The audio of a realtime TTS session (async), as returned by `stream_websocket`. An async generator, with one addition: `aclose()` can be awaited from another task, also while a read is waiting.
+
+#### aclose
+    
+    
+    async def aclose() -> None
+    
+
+Stop the session and close the connection. Safe to call more than once. Awaited from another task while a read is waiting, it ends that read without an error. It returns once the session has stopped and its connection has closed, or, when the server is not reading, after the same bounded wait (about 1.5 s) as leaving the loop: the close then finishes in the background.
+
+#### closing_after_outcome
+    
+    
+    @contextlib.contextmanager
+    def closing_after_outcome(
+        connection: AbstractContextManager[WebSocketSession]
+    ) -> Generator[WebSocketSession, None, None]
+    
+
+Enter a sync connection; an error while leaving it never replaces the outcome. By the time the connection is left the stream has ended one way or another, so a failure while closing is logged instead.
+
+#### iter_websocket_audio
+    
+    
+    def iter_websocket_audio(ws: Any) -> Iterator[bytes]
+    
+
+Process WebSocket audio messages (sync). Deprecated. Receives messages from WebSocket, yields audio chunks, handles errors. Unknown events are ignored and iteration continues. **Arguments** :
+
+  * `ws` \- WebSocket connection from httpx_ws.connect_ws
+
+**Yields** : Audio bytes **Raises** :
+
+  * `WebSocketError` \- On disconnect or error finish event; a message larger than `WebSocketOptions.max_message_size_bytes` gives one that names that option
+
+
+
+#### aiter_websocket_audio
+    
+    
+    def aiter_websocket_audio(ws: Any) -> AsyncIterator[bytes]
+    
+
+Process WebSocket audio messages (async). Deprecated. Receives messages from WebSocket, yields audio chunks, handles errors. Unknown events are ignored and iteration continues. **Arguments** :
+
+  * `ws` \- WebSocket connection from httpx_ws.aconnect_ws
+
+**Yields** : Audio bytes **Raises** :
+
+  * `WebSocketError` \- On disconnect or error finish event; a message larger than `WebSocketOptions.max_message_size_bytes` gives one that names that option
+
+
+
+# fishaudio.resources.voices
+
+Voice management namespace client.
+
+## VoicesClient Objects
+    
+    
+    class VoicesClient()
+    
+
+Synchronous voice management operations.
+
+#### list
+    
+    
+    def list(
+        *,
+        page_size: int = 10,
+        page_number: int = 1,
+        title: Optional[str] = OMIT,
+        tags: Optional[Union[builtins.list[str], str]] = OMIT,
+        self_only: bool = False,
+        author_id: Optional[str] = OMIT,
+        language: Optional[Union[builtins.list[str], str]] = OMIT,
+        title_language: Optional[Union[builtins.list[str], str]] = OMIT,
+        sort_by: Optional[str] = OMIT,
+        request_options: Optional[RequestOptionsLike] = None
+    ) -> PaginatedResponse[Voice]
+    
+
+List available voices/models. Sent again after a lost connection, 408, 429 or 5xx, at most `request_options.max_retries` times (2 by default). **Arguments** :
+
+  * `page_size` \- Number of results per page
+  * `page_number` \- Page number (1-indexed)
+  * `title` \- Search term, matched against title, description and tags (with `self_only`, the title only)
+  * `tags` \- Filter by tags (single tag or list)
+  * `self_only` \- Only return user’s own voices
+  * `author_id` \- Filter by author ID
+  * `language` \- Filter by language(s)
+  * `title_language` \- Filter by title language(s)
+  * `sort_by` \- “score” (best match first in a title search of the public library, which then gives at most 200 matches), “task_count” (most used first) or “created_at” (newest first). Default: “score” when `title` is given without `self_only` or `author_id`, else “task_count”
+  * `request_options` \- Request-level overrides
+
+**Returns** : One page of voices, with the paging fields of the response. Read `total` as a count only when `total_is_exact` is True; request the next page while `has_more` is True **Example** :
+    
+    
+    client = FishAudio(api_key="...")
+    
+    # List your own voices, one page at a time
+    page_number = 1
+    while True:
+        voices = client.voices.list(
+            self_only=True, page_size=20, page_number=page_number
+        )
+        for voice in voices.items:
+            print(f"{voice.title}: {voice.id}")
+        if not voices.has_more:
+            break
+        page_number += 1
+    
+    # total is a count only when total_is_exact is True
+    if voices.total_is_exact:
+        print(f"{voices.total} voices")
+    
+    # Search by title, best match first
+    narrators = client.voices.list(title="narrator")
+    
+    # Filter by tags
+    tagged = client.voices.list(tags=["male", "english"])
+    
 
 #### get
     
     
-    def get(agent_id: str,
+    def get(voice_id: str,
             *,
-            request_options: Optional[RequestOptions] = None) -> AgentConfig
+            request_options: Optional[RequestOptionsLike] = None) -> Voice
     
 
-Read the agent’s current draft configuration — the state the next publish will freeze. Sessions run the live version (`is_live: true` in the versions endpoints), not the draft, and after a rollback the live version is not necessarily the newest one. Webhook signing secrets are write-only and reported as `has_secret`. **Arguments** :
+Get voice by ID. Sent again after a lost connection, 408, 429 or 5xx, at most `request_options.max_retries` times (2 by default). **Arguments** :
 
+  * `voice_id` \- Voice model ID
   * `request_options` \- Request-level overrides
 
+**Returns** : Voice model details **Example** :
+    
+    
+    client = FishAudio(api_key="...")
+    voice = client.voices.get("voice_id_here")
+    print(voice.title, voice.description)
+    
 
+#### create
+    
+    
+    def create(*,
+               title: str,
+               voices: builtins.list[bytes],
+               description: Optional[str] = OMIT,
+               texts: Optional[builtins.list[str]] = OMIT,
+               tags: Optional[builtins.list[str]] = OMIT,
+               cover_image: Optional[bytes] = OMIT,
+               visibility: Visibility = "private",
+               train_mode: str = "fast",
+               enhance_audio_quality: bool = True,
+               request_options: Optional[RequestOptionsLike] = None) -> Voice
+    
+
+Create/clone a new voice. The SDK never sends it again itself, also not after a lost connection, 408, 429 or 5xx, whatever `request_options.max_retries` says: the API may have processed it. An `httpx_client` of your own that follows redirects, runs an auth flow or has a transport that retries can still send it again below the SDK. When the connection breaks or times out after the request may have reached the API, the `APIConnectionError` message ends with “The API may have created the voice: list your voices before you create it again, or you may get two.” **Arguments** :
+
+  * `title` \- Voice model name
+  * `voices` \- List of audio file bytes for training
+  * `description` \- Voice description
+  * `texts` \- Transcripts for voice samples
+  * `tags` \- Tags for categorization
+  * `cover_image` \- Cover image bytes
+  * `visibility` \- Visibility setting (public, unlist, private)
+  * `train_mode` \- Training mode (currently only “fast” supported)
+  * `enhance_audio_quality` \- Whether to enhance audio quality
+  * `request_options` \- Request-level overrides
+
+**Returns** : Created voice model **Example** :
+    
+    
+    client = FishAudio(api_key="...")
+    
+    with open("voice1.wav", "rb") as f1, open("voice2.wav", "rb") as f2:
+        voice = client.voices.create(
+            title="My Voice",
+            voices=[f1.read(), f2.read()],
+            description="Custom voice clone",
+            tags=["custom", "english"]
+        )
+    print(f"Created: {voice.id}")
+    
 
 #### update
     
     
-    def update(agent_id: str,
+    def update(voice_id: str,
                *,
-               mode: Optional[Union[Literal["pipeline", "realtime"], str]] = OMIT,
-               prompt: Optional[AgentPromptPatchParam] = OMIT,
-               voice: Optional[AgentVoicePatchParam] = OMIT,
-               asr: Optional[AgentAsrPatchParam] = OMIT,
-               conversation: Optional[AgentConversationPatchParam] = OMIT,
-               tools: Optional[AgentToolsPatchParam] = OMIT,
-               webhooks: Optional[AgentWebhooksPatchParam] = OMIT,
-               knowledge_base: Optional[AgentKnowledgeBasePatchParam] = OMIT,
-               analysis: Optional[AgentAnalysisPatchParam] = OMIT,
-               guardrails: Optional[AgentGuardrailsPatchParam] = OMIT,
-               context: Optional[AgentContextPatchParam] = OMIT,
-               llm: Optional[AgentLLMPatchParam] = OMIT,
-               variables: Optional[AgentVariablesPatchParam] = OMIT,
-               request_options: Optional[RequestOptions] = None) -> AgentConfig
+               title: Optional[str] = OMIT,
+               description: Optional[str] = OMIT,
+               cover_image: Optional[bytes] = OMIT,
+               visibility: Optional[Visibility] = OMIT,
+               tags: Optional[builtins.list[str]] = OMIT,
+               request_options: Optional[RequestOptionsLike] = None) -> None
     
 
-Patch the draft configuration section by section; omitted sections keep their value. Changes only affect live sessions after the next publish. `prompt.system_prompt` is limited to 64000 tokens, 32000 when `llm.model` is `google/gemma-4-26b-a4b-it` or the agent runs `realtime-1-mini` in realtime mode (422 beyond); keeping it under 2000 tokens is recommended for latency and cost. `voice.voice_id` accepts any public voice model id. `voice.speaking_language` accepts any of the 52 supported ISO 639-1 codes (the same set the console offers, see the Voice & language docs); anything else is 422. `voice.expressive` (default `true`) enables richer expressive delivery (emotion steering, laughter and sounds, pauses); off keeps the standard delivery. The `asr` section configures speech recognition. `asr.model` picks the model when `voice.engine` is `fish_tts`: `fish_audio:transcribe-stream-2` or `fish_audio:transcribe-stream-1` (Fish realtime recognition, which also decides end of turn and whether the caller is interrupting), or `deepgram:nova-3`. Under `live3`, speech recognition is managed automatically by the platform. Its former id `fish_audio:transcribe-1-pro-realtime` is still accepted and reads back as `fish_audio:transcribe-stream-1`. `asr.multilingual` (default `false`) lets recognition follow callers who switch language mid-call, off tells the recognizer to expect `voice.speaking_language` (models other than `deepgram:nova-3` may still transcribe clear speech in another language). `asr.strict_language` (default `false`) enforces `voice.speaking_language` whatever `asr.multilingual` says: speech recognized as another language reaches the agent as `[unintelligible speech]`. Language is detected per utterance, so a short or heavily accented phrase in the speaking language can occasionally be detected as another language and replaced too. Only enable it when you explicitly need to stop the agent from understanding other languages. `asr.keyterms` is a recognition vocabulary of up to 50 plain terms (brand names, product terms, personal names), each at most 100 characters with no commas or semicolons. `[]` clears it and 20-50 focused terms work best. `voice.background_sound` sets a looping ambience the worker mixes under the agent’s voice: `preset` is `off` (default) or one of `office`, `call_center`, `restaurant`, `cafe`, `city_street`, `phone_line`, `phone_line_digital`, `custom`. `volume` (0-1, default 0.15) is the ambience’s gain relative to the voice. `custom_asset_id` names a clip uploaded through `POST /v1/agent/background-sounds`; required with `preset: "custom"`, refused otherwise (422). Replaces the whole object; an explicit null resets it to off. `tool_ids` and `knowledge_source_ids` replace their attachment lists wholesale and every id must resolve, else 422. The `knowledge_sources` list a config read returns under `knowledge_base` is read-only (422 if sent): drop it before sending a read `knowledge_base` back. `llm.custom` points the agent at your own OpenAI-compatible endpoint; mutually exclusive with `llm.model`, cleared with an explicit null. Its `response_timeout_ms` (1000-60000, default 10000 ms, i.e. 10 seconds, when not set) is how long each request waits for the endpoint to start its response; omitted, the stored value is kept. `llm.fallback` sets what the agent tries after its model fails: `platform` (default), `manual` (`models` in order, 1 to 3) or `off`. In `manual`, each model and `primary` (the agent’s own model) take optional `ttft_timeout_ms` (500-30000, default 5000 ms, i.e. 5 seconds, when not set) and `total_timeout_ms` (1000-120000, at least `ttft_timeout_ms` when both are set, no limit when not set), and the first model can set `parallel.kick_in_ms` (300-10000, default 1500) to run alongside the agent’s own model. The response is the draft as stored, which can differ from the request:
+Update voice metadata. The SDK never sends it again itself, also not after a lost connection, 408, 429 or 5xx, whatever `request_options.max_retries` says: the API may have processed it. An `httpx_client` of your own that follows redirects, runs an auth flow or has a transport that retries can still send it again below the SDK. When the connection breaks or times out after the request may have reached the API, the `APIConnectionError` message ends with “The API may have applied the change; sending it again is safe.” **Arguments** :
 
-  * Every field comes back. Omitted fields keep their value or default.
-  * `asr.keyterms` and `voice.pronunciation_dictionary_ids` are trimmed and de-duplicated in order. `tool_ids` is de-duplicated in order.
-  * A tool that was archived drops out of `tool_ids` at the next tools write.
-  * `conversation.interruption_ignore_phrases` collapses inner spaces and drops case-insensitive duplicates.
-  * `conversation.timezone`, transfer phone numbers and transfer text fields are trimmed.
-  * `conversation.eagerness` and `conversation.response_wait_ms` move together. The wait wins when both are sent, and the tier is derived from it.
-  * `conversation.response_max_wait_ms: 0` reads back as `null` (automatic).
-  * `conversation.backchannel` keeps the fields you omit. `strength: null` goes back to the speech engine’s own setting.
-  * `conversation.reengage` keeps the fields you omit, and `conversation.reengage.schedule` reads back as `conversation.reengage.steps`.
-  * `conversation` also returns `reengage_enabled`, copied from `reengage.enabled`. It is deprecated.
-  * `knowledge_base.enabled` becomes `true` when you attach sources and omit it.
-  * `llm.custom.base_url` drops a trailing `/` and `/chat/completions`. `llm.custom.model` is trimmed. Setting `llm.custom` resets `llm.model` to the platform default.
-  * Secrets read back as `has_secret`, and `llm.custom.api_key` as `null`.
-  * `voice.voice_id` reads back as the name while the agent speaks one of the `live3` voices. Switching `voice.engine` to `fish_tts` returns it to the agent’s Voice Library voice, and switching back to `live3` restores the name. A new agent, and one still on the default voice when it switches to `live3`, starts on `clara`.
-  * `voice.live3_voice` is deprecated and mirrors that name capitalized (`Clara`), `null` when `voice.voice_id` is a Voice Library voice.
-  * `voice` also returns `keyterms`, `multilingual_asr` and `asr_model` copied from `asr`. They are deprecated.
-  * `config_hash` and `updated_at` are set by the server.
-
-Compare against this response, or against `config_hash`, rather than the request body. Publishing never rewrites these values. **Arguments** :
-
-  * `mode` \- What runs the agent’s voice calls. pipeline, the default, chains the agent’s speech recognition (asr), language model (llm) and speech model (voice.engine). realtime (preview) puts Fish Audio’s realtime voice model, realtime-1-mini, on the call. One model listens, takes turns, writes the replies and speaks them in the agent’s voice (voice.voice_id), with the agent’s prompt and tools. Under realtime the agent keeps its llm, asr, voice.engine, voice.tts_model and turn-taking settings. They do not act on a realtime call and run the agent’s text conversations, its tests and the calls the realtime model does not take. It runs sessions in every language. A call it cannot take runs as pipeline with the agent’s text-to-speech model. Knowledge base documents are not used on realtime calls.
-  * `variables` \- Default values for the {{placeholders}} in the configured text, used when the session supplies none (the map replaces as a whole), and on_missing for a placeholder with neither: keep leaves it as written (default), empty renders it as empty text, reject refuses the session.
+  * `voice_id` \- Voice model ID
+  * `title` \- New title
+  * `description` \- New description
+  * `cover_image` \- New cover image bytes
+  * `visibility` \- New visibility setting
+  * `tags` \- New tags
   * `request_options` \- Request-level overrides
 
-
-
-## AsyncAgentsConfigClient Objects
+**Example** :
     
     
-    class AsyncAgentsConfigClient()
+    client = FishAudio(api_key="...")
+    client.voices.update(
+        "voice_id_here",
+        title="Updated Title",
+        visibility="public"
+    )
     
 
-Asynchronous operations of `client.agents.config`.
+#### delete
+    
+    
+    def delete(voice_id: str,
+               *,
+               request_options: Optional[RequestOptionsLike] = None) -> None
+    
+
+Delete a voice. The SDK never sends it again itself, also not after a lost connection, 408, 429 or 5xx, whatever `request_options.max_retries` says: the API may have processed it. An `httpx_client` of your own that follows redirects, runs an auth flow or has a transport that retries can still send it again below the SDK. When the connection breaks or times out after the request may have reached the API, the `APIConnectionError` message ends with “It may already be deleted; sending it again is safe, and returns 404 if it was.” **Arguments** :
+
+  * `voice_id` \- Voice model ID
+  * `request_options` \- Request-level overrides
+
+**Example** :
+    
+    
+    client = FishAudio(api_key="...")
+    client.voices.delete("voice_id_here")
+    
+
+## AsyncVoicesClient Objects
+    
+    
+    class AsyncVoicesClient()
+    
+
+Asynchronous voice management operations.
+
+#### list
+    
+    
+    async def list(
+        *,
+        page_size: int = 10,
+        page_number: int = 1,
+        title: Optional[str] = OMIT,
+        tags: Optional[Union[builtins.list[str], str]] = OMIT,
+        self_only: bool = False,
+        author_id: Optional[str] = OMIT,
+        language: Optional[Union[builtins.list[str], str]] = OMIT,
+        title_language: Optional[Union[builtins.list[str], str]] = OMIT,
+        sort_by: Optional[str] = OMIT,
+        request_options: Optional[RequestOptionsLike] = None
+    ) -> PaginatedResponse[Voice]
+    
+
+List available voices/models (async). See sync version for details.
 
 #### get
     
     
-    async def get(agent_id: str,
+    async def get(voice_id: str,
                   *,
-                  request_options: Optional[RequestOptions] = None) -> AgentConfig
+                  request_options: Optional[RequestOptionsLike] = None) -> Voice
     
 
-Read the agent’s current draft configuration — the state the next publish will freeze. Sessions run the live version (`is_live: true` in the versions endpoints), not the draft, and after a rollback the live version is not necessarily the newest one. Webhook signing secrets are write-only and reported as `has_secret`. **Arguments** :
+Get voice by ID (async). See sync version for details.
 
-  * `request_options` \- Request-level overrides
+#### create
+    
+    
+    async def create(
+            *,
+            title: str,
+            voices: builtins.list[bytes],
+            description: Optional[str] = OMIT,
+            texts: Optional[builtins.list[str]] = OMIT,
+            tags: Optional[builtins.list[str]] = OMIT,
+            cover_image: Optional[bytes] = OMIT,
+            visibility: Visibility = "private",
+            train_mode: str = "fast",
+            enhance_audio_quality: bool = True,
+            request_options: Optional[RequestOptionsLike] = None) -> Voice
+    
 
-
+Create/clone a new voice (async). See sync version for details.
 
 #### update
     
     
-    async def update(
-            agent_id: str,
-            *,
-            mode: Optional[Union[Literal["pipeline", "realtime"], str]] = OMIT,
-            prompt: Optional[AgentPromptPatchParam] = OMIT,
-            voice: Optional[AgentVoicePatchParam] = OMIT,
-            asr: Optional[AgentAsrPatchParam] = OMIT,
-            conversation: Optional[AgentConversationPatchParam] = OMIT,
-            tools: Optional[AgentToolsPatchParam] = OMIT,
-            webhooks: Optional[AgentWebhooksPatchParam] = OMIT,
-            knowledge_base: Optional[AgentKnowledgeBasePatchParam] = OMIT,
-            analysis: Optional[AgentAnalysisPatchParam] = OMIT,
-            guardrails: Optional[AgentGuardrailsPatchParam] = OMIT,
-            context: Optional[AgentContextPatchParam] = OMIT,
-            llm: Optional[AgentLLMPatchParam] = OMIT,
-            variables: Optional[AgentVariablesPatchParam] = OMIT,
-            request_options: Optional[RequestOptions] = None) -> AgentConfig
+    async def update(voice_id: str,
+                     *,
+                     title: Optional[str] = OMIT,
+                     description: Optional[str] = OMIT,
+                     cover_image: Optional[bytes] = OMIT,
+                     visibility: Optional[Visibility] = OMIT,
+                     tags: Optional[builtins.list[str]] = OMIT,
+                     request_options: Optional[RequestOptionsLike] = None) -> None
     
 
-Patch the draft configuration section by section; omitted sections keep their value. Changes only affect live sessions after the next publish. `prompt.system_prompt` is limited to 64000 tokens, 32000 when `llm.model` is `google/gemma-4-26b-a4b-it` or the agent runs `realtime-1-mini` in realtime mode (422 beyond); keeping it under 2000 tokens is recommended for latency and cost. `voice.voice_id` accepts any public voice model id. `voice.speaking_language` accepts any of the 52 supported ISO 639-1 codes (the same set the console offers, see the Voice & language docs); anything else is 422. `voice.expressive` (default `true`) enables richer expressive delivery (emotion steering, laughter and sounds, pauses); off keeps the standard delivery. The `asr` section configures speech recognition. `asr.model` picks the model when `voice.engine` is `fish_tts`: `fish_audio:transcribe-stream-2` or `fish_audio:transcribe-stream-1` (Fish realtime recognition, which also decides end of turn and whether the caller is interrupting), or `deepgram:nova-3`. Under `live3`, speech recognition is managed automatically by the platform. Its former id `fish_audio:transcribe-1-pro-realtime` is still accepted and reads back as `fish_audio:transcribe-stream-1`. `asr.multilingual` (default `false`) lets recognition follow callers who switch language mid-call, off tells the recognizer to expect `voice.speaking_language` (models other than `deepgram:nova-3` may still transcribe clear speech in another language). `asr.strict_language` (default `false`) enforces `voice.speaking_language` whatever `asr.multilingual` says: speech recognized as another language reaches the agent as `[unintelligible speech]`. Language is detected per utterance, so a short or heavily accented phrase in the speaking language can occasionally be detected as another language and replaced too. Only enable it when you explicitly need to stop the agent from understanding other languages. `asr.keyterms` is a recognition vocabulary of up to 50 plain terms (brand names, product terms, personal names), each at most 100 characters with no commas or semicolons. `[]` clears it and 20-50 focused terms work best. `voice.background_sound` sets a looping ambience the worker mixes under the agent’s voice: `preset` is `off` (default) or one of `office`, `call_center`, `restaurant`, `cafe`, `city_street`, `phone_line`, `phone_line_digital`, `custom`. `volume` (0-1, default 0.15) is the ambience’s gain relative to the voice. `custom_asset_id` names a clip uploaded through `POST /v1/agent/background-sounds`; required with `preset: "custom"`, refused otherwise (422). Replaces the whole object; an explicit null resets it to off. `tool_ids` and `knowledge_source_ids` replace their attachment lists wholesale and every id must resolve, else 422. The `knowledge_sources` list a config read returns under `knowledge_base` is read-only (422 if sent): drop it before sending a read `knowledge_base` back. `llm.custom` points the agent at your own OpenAI-compatible endpoint; mutually exclusive with `llm.model`, cleared with an explicit null. Its `response_timeout_ms` (1000-60000, default 10000 ms, i.e. 10 seconds, when not set) is how long each request waits for the endpoint to start its response; omitted, the stored value is kept. `llm.fallback` sets what the agent tries after its model fails: `platform` (default), `manual` (`models` in order, 1 to 3) or `off`. In `manual`, each model and `primary` (the agent’s own model) take optional `ttft_timeout_ms` (500-30000, default 5000 ms, i.e. 5 seconds, when not set) and `total_timeout_ms` (1000-120000, at least `ttft_timeout_ms` when both are set, no limit when not set), and the first model can set `parallel.kick_in_ms` (300-10000, default 1500) to run alongside the agent’s own model. The response is the draft as stored, which can differ from the request:
+Update voice metadata (async). See sync version for details.
 
-  * Every field comes back. Omitted fields keep their value or default.
-  * `asr.keyterms` and `voice.pronunciation_dictionary_ids` are trimmed and de-duplicated in order. `tool_ids` is de-duplicated in order.
-  * A tool that was archived drops out of `tool_ids` at the next tools write.
-  * `conversation.interruption_ignore_phrases` collapses inner spaces and drops case-insensitive duplicates.
-  * `conversation.timezone`, transfer phone numbers and transfer text fields are trimmed.
-  * `conversation.eagerness` and `conversation.response_wait_ms` move together. The wait wins when both are sent, and the tier is derived from it.
-  * `conversation.response_max_wait_ms: 0` reads back as `null` (automatic).
-  * `conversation.backchannel` keeps the fields you omit. `strength: null` goes back to the speech engine’s own setting.
-  * `conversation.reengage` keeps the fields you omit, and `conversation.reengage.schedule` reads back as `conversation.reengage.steps`.
-  * `conversation` also returns `reengage_enabled`, copied from `reengage.enabled`. It is deprecated.
-  * `knowledge_base.enabled` becomes `true` when you attach sources and omit it.
-  * `llm.custom.base_url` drops a trailing `/` and `/chat/completions`. `llm.custom.model` is trimmed. Setting `llm.custom` resets `llm.model` to the platform default.
-  * Secrets read back as `has_secret`, and `llm.custom.api_key` as `null`.
-  * `voice.voice_id` reads back as the name while the agent speaks one of the `live3` voices. Switching `voice.engine` to `fish_tts` returns it to the agent’s Voice Library voice, and switching back to `live3` restores the name. A new agent, and one still on the default voice when it switches to `live3`, starts on `clara`.
-  * `voice.live3_voice` is deprecated and mirrors that name capitalized (`Clara`), `null` when `voice.voice_id` is a Voice Library voice.
-  * `voice` also returns `keyterms`, `multilingual_asr` and `asr_model` copied from `asr`. They are deprecated.
-  * `config_hash` and `updated_at` are set by the server.
+#### delete
+    
+    
+    async def delete(voice_id: str,
+                     *,
+                     request_options: Optional[RequestOptionsLike] = None) -> None
+    
 
-Compare against this response, or against `config_hash`, rather than the request body. Publishing never rewrites these values. **Arguments** :
+Delete a voice (async). See sync version for details.
 
-  * `mode` \- What runs the agent’s voice calls. pipeline, the default, chains the agent’s speech recognition (asr), language model (llm) and speech model (voice.engine). realtime (preview) puts Fish Audio’s realtime voice model, realtime-1-mini, on the call. One model listens, takes turns, writes the replies and speaks them in the agent’s voice (voice.voice_id), with the agent’s prompt and tools. Under realtime the agent keeps its llm, asr, voice.engine, voice.tts_model and turn-taking settings. They do not act on a realtime call and run the agent’s text conversations, its tests and the calls the realtime model does not take. It runs sessions in every language. A call it cannot take runs as pipeline with the agent’s text-to-speech model. Knowledge base documents are not used on realtime calls.
-  * `variables` \- Default values for the {{placeholders}} in the configured text, used when the session supplies none (the map replaces as a whole), and on_missing for a placeholder with neither: keep leaves it as written (default), empty renders it as empty text, reject refuses the session.
-  * `request_options` \- Request-level overrides
+# fishaudio.resources.asr_realtime
+
+Realtime speech-to-text sessions over WebSocket.
+
+#### encode_config
+    
+    
+    def encode_config(config: ASRRealtimeConfig) -> bytes
+    
+
+Pack the `config` message that opens a session.
+
+#### encode_message
+    
+    
+    def encode_message(item: Union[bytes, ASRRealtimeControl]) -> bytes
+    
+
+Pack an audio chunk or a control message for the wire.
+
+#### decode_event
+    
+    
+    def decode_event(message: bytes) -> Optional[ASRRealtimeEvent]
+    
+
+Parse a server message. Returns None for message types this SDK does not know.
+
+## ASRRealtimeStream Objects
+    
+    
+    class ASRRealtimeStream(_SyncSessionStream[ASRRealtimeEvent])
+    
+
+A realtime speech-to-text session (sync). Iterate it for the server’s events. The connection opens on the first iteration and closes when the session ends, when an error is raised, or when you leave the loop early. Use it as a context manager (or call `close()`) if you keep a reference to it after leaving the loop. The audio stream is read on a background thread. When the session ends before the audio does, that thread stops as soon as the audio stream yields its next chunk, and closes the stream if it is a generator. The SDK cannot interrupt an audio stream that is blocked waiting for audio (for example a microphone read with no timeout): make your audio source end, or yield regularly, so the thread can exit. Closing does not wait for a server that has stopped reading: a write that is still pending after half a second is interrupted by cutting the connection, without a close frame. Read the events from one thread at a time. `close()` can be called from any thread, for example a timer that enforces a deadline: a loop running in another thread then ends without an error, within a quarter second (or once a handshake or write in progress finishes), and the events that arrived after the call are not delivered. Once `close()` has been called, the loop ends without an error, whatever ends the session. The control methods send a message at the current position in the audio stream; they can be called from any thread once `session_started` has been received.
+
+#### send
+    
+    
+    def send(message: ASRRealtimeControl) -> None
+    
+
+Send a control message. **Raises** :
+
+  * `WebSocketError` \- If the session is not open (not started yet, or closed)
 
 
+
+#### finalize
+    
+    
+    def finalize() -> None
+    
+
+Commit the current turn now (push-to-talk: the button was released).
+
+#### agent_speaking
+    
+    
+    def agent_speaking(speaking: bool) -> None
+    
+
+Tell the server that your voice agent started or stopped speaking.
+
+#### add_context
+    
+    
+    def add_context(items: list[ASRContextItem],
+                    *,
+                    reset_history: bool = False) -> None
+    
+
+Add conversation context, typically each line your agent speaks.
+
+#### configure
+    
+    
+    def configure(*,
+                  turn_detection: Optional[ASRTurnDetection] = None,
+                  results: Optional[ASRResults] = None,
+                  terms: Optional[list[str]] = None) -> None
+    
+
+Change settings during the session. The server answers with a configured event.
+
+#### keepalive
+    
+    
+    def keepalive() -> None
+    
+
+Keep an idle session open. Rarely needed: WebSocket pings count as activity.
+
+## AsyncASRRealtimeStream Objects
+    
+    
+    class AsyncASRRealtimeStream(_AsyncSessionStream[ASRRealtimeEvent])
+    
+
+A realtime speech-to-text session (async). Iterate it with `async for` for the server’s events. The connection opens on the first iteration and closes when the session ends, when an error is raised, or when you leave the loop early. Use it as an async context manager (or call `aclose()`) if you keep a reference to it after leaving the loop. Closing cancels the task that reads the audio stream and closes the stream if it is an async generator. Up to 256 events are buffered for a consumer that reads slowly; beyond that the session stops reading from the server until the consumer catches up. Read the events from one task at a time: a read started while another is waiting raises `RuntimeError`. A read that was cancelled (for example by `asyncio.wait_for`) loses nothing; just read again. The control methods send a message at the current position in the audio stream; they can be awaited once `session_started` has been received. Keep reading: when you stop, the SDK buffers a few hundred events and then stops reading from the connection, which also stops it answering keepalive pings. A consumer that stays stalled past the keepalive timeout (20 s by default, see `ws_options`) while events keep arriving loses the connection.
+
+#### send
+    
+    
+    async def send(message: ASRRealtimeControl) -> None
+    
+
+Send a control message. **Raises** :
+
+  * `WebSocketError` \- If the session is not open (not started yet, or closed)
+
+
+
+#### finalize
+    
+    
+    async def finalize() -> None
+    
+
+Commit the current turn now (push-to-talk: the button was released).
+
+#### agent_speaking
+    
+    
+    async def agent_speaking(speaking: bool) -> None
+    
+
+Tell the server that your voice agent started or stopped speaking.
+
+#### add_context
+    
+    
+    async def add_context(items: list[ASRContextItem],
+                          *,
+                          reset_history: bool = False) -> None
+    
+
+Add conversation context, typically each line your agent speaks.
+
+#### configure
+    
+    
+    async def configure(*,
+                        turn_detection: Optional[ASRTurnDetection] = None,
+                        results: Optional[ASRResults] = None,
+                        terms: Optional[list[str]] = None) -> None
+    
+
+Change settings during the session. The server answers with a configured event.
+
+#### keepalive
+    
+    
+    async def keepalive() -> None
+    
+
+Keep an idle session open. Rarely needed: WebSocket pings count as activity.
 
 # fishaudio.resources.tts
 
@@ -6444,583 +7065,6 @@ Stream text and receive audio in real-time via WebSocket (async). Perfect for co
             await f.write(audio_chunk)
     
 
-# fishaudio.resources.auth
-
-`client.auth`: tokens for clients that must not hold an API key.
-
-## AuthTokensClient Objects
-    
-    
-    class AuthTokensClient()
-    
-
-Synchronous operations of `client.auth.tokens`.
-
-#### create
-    
-    
-    def create(
-            *,
-            scopes: Sequence[str],
-            ttl_seconds: int = OMIT,
-            max_session_duration_seconds: int = OMIT,
-            allowed_origins: Optional[Sequence[str]] = OMIT,
-            end_user_id: Optional[str] = OMIT,
-            request_options: Optional[RequestOptionsLike] = None
-    ) -> EphemeralToken
-    
-
-Mint a one-time `ek-fish-` token for a browser, mobile or desktop client, so it connects to Fish Audio without your API key. Call it on your server, with a Scoped API key that has `tokens:mint` and every scope in `scopes`; a Classic key gets `PermissionError` (403, `classic_key_cannot_mint`). Each token works for one request or one WebSocket connection. The SDK never sends it again. **Arguments** :
-
-  * `scopes` \- What the token may do: `tts:write`, `stt:write`, `voice_design:write`, `realtime:write` or `agents:session`
-  * `ttl_seconds` \- Seconds the token can wait to be used, 30 to 900. The API’s default is 900
-  * `max_session_duration_seconds` \- Seconds a WebSocket session on the token can last, 60 to 14400. The API’s default is 3600
-  * `allowed_origins` \- Browser origins the token works from, such as `https://app.example.com`. Leave it out for a client that sends no `Origin` header, such as a mobile app
-  * `end_user_id` \- Your identifier for the end user, for audit
-  * `request_options` \- Request-level overrides
-
-**Returns** : The token, with `headers` of the response **Example** :
-    
-    
-    client = FishAudio(api_key="...")  # a Scoped key with tokens:mint
-    minted = client.auth.tokens.create(
-        scopes=["stt:write"],
-        ttl_seconds=120,
-        allowed_origins=["https://app.example.com"],
-    )
-    # Hand minted.token to the browser.
-    
-
-## AsyncAuthTokensClient Objects
-    
-    
-    class AsyncAuthTokensClient()
-    
-
-Asynchronous operations of `client.auth.tokens`.
-
-#### create
-    
-    
-    async def create(
-            *,
-            scopes: Sequence[str],
-            ttl_seconds: int = OMIT,
-            max_session_duration_seconds: int = OMIT,
-            allowed_origins: Optional[Sequence[str]] = OMIT,
-            end_user_id: Optional[str] = OMIT,
-            request_options: Optional[RequestOptionsLike] = None
-    ) -> EphemeralToken
-    
-
-Mint a one-time `ek-fish-` token for a browser, mobile or desktop client, so it connects to Fish Audio without your API key (async). Call it on your server, with a Scoped API key that has `tokens:mint` and every scope in `scopes`; a Classic key gets `PermissionError` (403, `classic_key_cannot_mint`). Each token works for one request or one WebSocket connection. The SDK never sends it again. **Arguments** :
-
-  * `scopes` \- What the token may do: `tts:write`, `stt:write`, `voice_design:write`, `realtime:write` or `agents:session`
-  * `ttl_seconds` \- Seconds the token can wait to be used, 30 to 900. The API’s default is 900
-  * `max_session_duration_seconds` \- Seconds a WebSocket session on the token can last, 60 to 14400. The API’s default is 3600
-  * `allowed_origins` \- Browser origins the token works from, such as `https://app.example.com`. Leave it out for a client that sends no `Origin` header, such as a mobile app
-  * `end_user_id` \- Your identifier for the end user, for audit
-  * `request_options` \- Request-level overrides
-
-**Returns** : The token, with `headers` of the response **Example** :
-    
-    
-    client = AsyncFishAudio(api_key="...")  # a Scoped key with tokens:mint
-    minted = await client.auth.tokens.create(
-        scopes=["stt:write"],
-        ttl_seconds=120,
-        allowed_origins=["https://app.example.com"],
-    )
-    # Hand minted.token to the browser.
-    
-
-## AuthClient Objects
-    
-    
-    class AuthClient()
-    
-
-Synchronous operations of `client.auth`.
-
-## AsyncAuthClient Objects
-    
-    
-    class AsyncAuthClient()
-    
-
-Asynchronous operations of `client.auth`.
-
-# fishaudio.resources.duplex
-
-Duplex API Converse sessions over WebSocket (`/v1/duplex/converse`). The protocol is described at <https://docs.fish.audio/features/duplex-api>; the rules every SDK follows are in <https://github.com/fishaudio/fish-audio-python/blob/main/docs/dev/realtime/duplex-converse.md>. The connection, the bounded close and the stream classes are the realtime speech-to-text client’s.
-
-## DuplexStream Objects
-    
-    
-    class DuplexStream(_SyncSessionStream[DuplexEvent])
-    
-
-A Duplex API Converse session (sync). Iterate it for the server’s events; the first is `session.started`. The connection opens on the first iteration. The SDK reads your audio source on a background thread from `session.started` on, and fills gaps in it with silence unless you turned that off. When the source ends, the session closes normally and the loop ends after the server’s last events. `close()` ends the session at once, from any thread, and so does leaving a `with` block; a bare `break` does not, so use `with`. Read the events from one thread at a time, and do not wait on slow work (an LLM call, a tool) in the loop: server audio never stops, and a late read delays `reply.interrupted`. Run that work on another thread. The senders can be called from any thread once `session.started` has arrived; before it and after the end they raise `DuplexError`. The SDK cannot interrupt an audio source that is blocked waiting for audio: make it end, or yield regularly, so the thread can exit.
-
-#### reply_text
-    
-    
-    def reply_text(reply_id: str,
-                   text: str,
-                   *,
-                   for_: Optional[str] = None,
-                   flush: bool = False,
-                   last: bool = False) -> None
-    
-
-Send reply text for the agent to speak. **Arguments** :
-
-  * `reply_id` \- Your ID for the reply, 1 to 64 characters. A new one preempts the reply being spoken
-  * `text` \- The next piece of the reply; may be "" with `flush` or `last`
-  * `for_` \- The `eager_id` or `turn_id` this reply answers. Sent on the reply’s first frame only, so passing the same value every time is safe; a different value on a later frame raises
-  * `flush` \- Speak the text so far without ending the reply
-  * `last` \- This is the end of the reply
-
-**Raises** :
-
-  * `DuplexError` \- If the text is over the session’s `max_text_bytes` or `for_` differs from the reply’s first frame (nothing is sent; the session goes on), or the session is not open
-
-
-
-#### cancel_reply
-    
-    
-    def cancel_reply(reply_id: str) -> None
-    
-
-Cancel a reply that is being spoken or held.
-
-#### set_keyterms
-    
-    
-    def set_keyterms(keyterms: Sequence[str]) -> None
-    
-
-Replace the caller’s transcription hints. Pass an empty list to clear them.
-
-#### pause_listening
-    
-    
-    def pause_listening() -> None
-    
-
-Stop listening to the caller (hold, keypad entry). The silence fill stops; audio your source yields is still sent, so gate the source if it must not transmit. The server’s idle limit is 300 s while paused.
-
-#### resume_listening
-    
-    
-    def resume_listening() -> None
-    
-
-Listen to the caller again.
-
-## AsyncDuplexStream Objects
-    
-    
-    class AsyncDuplexStream(_AsyncSessionStream[DuplexEvent])
-    
-
-A Duplex API Converse session (async). Iterate it with `async for`; the first event is `session.started`. The connection opens on the first iteration. The SDK reads your audio source in a task from `session.started` on, and fills gaps in it with silence unless you turned that off. When the source ends, the session closes normally and the loop ends after the server’s last events. `aclose()` ends the session at once, and so does leaving an `async with` block (a bare `break` does not, so use `async with`), and cancelling the task that reads: the `CancelledError` is raised there. Read from one task at a time. Up to 256 events wait for a slow reader; beyond that the SDK stops reading from the server. Server audio never stops, so do not await slow work (an LLM call, a tool) in the loop: start it with `asyncio.create_task` and keep reading.
-
-#### reply_text
-    
-    
-    async def reply_text(reply_id: str,
-                         text: str,
-                         *,
-                         for_: Optional[str] = None,
-                         flush: bool = False,
-                         last: bool = False) -> None
-    
-
-Send reply text for the agent to speak. See `DuplexStream.reply_text`. **Raises** :
-
-  * `DuplexError` \- If the text is over the session’s `max_text_bytes` or `for_` differs from the reply’s first frame (nothing is sent; the session goes on), or the session is not open
-
-
-
-#### cancel_reply
-    
-    
-    async def cancel_reply(reply_id: str) -> None
-    
-
-Cancel a reply that is being spoken or held.
-
-#### set_keyterms
-    
-    
-    async def set_keyterms(keyterms: Sequence[str]) -> None
-    
-
-Replace the caller’s transcription hints. Pass an empty list to clear them.
-
-#### pause_listening
-    
-    
-    async def pause_listening() -> None
-    
-
-Stop listening to the caller (hold, keypad entry). The silence fill stops; audio your source yields is still sent, so gate the source if it must not transmit. The server’s idle limit is 300 s while paused.
-
-#### resume_listening
-    
-    
-    async def resume_listening() -> None
-    
-
-Listen to the caller again.
-
-## DuplexClient Objects
-    
-    
-    class DuplexClient()
-    
-
-Duplex API Converse (sync).
-
-## AsyncDuplexClient Objects
-    
-    
-    class AsyncDuplexClient()
-    
-
-Duplex API Converse (async).
-
-# fishaudio.resources.realtime
-
-Real-time text-to-speech sessions over WebSocket (`tts.stream_websocket`). How a session ends is decided in one place: `record()`. Whatever sees the end first (the server’s `finish` or `error`, the connection breaking, the text source failing, the caller stopping) records it there, at the moment it sees it, and that first outcome is what the caller gets. Anything that goes wrong afterwards, while closing, is logged and never raised.
-
-#### sync_text_source
-    
-    
-    def sync_text_source(text_stream: Any) -> Iterable[TextItem]
-    
-
-The text source of a sync stream, checked before connecting. **Raises** :
-
-  * `TypeError` \- `text_stream` cannot be iterated with `for`
-
-
-
-#### async_text_source
-    
-    
-    def async_text_source(text_stream: Any) -> AsyncIterable[TextItem]
-    
-
-The text source of an async stream, checked before connecting. A sync iterable is refused rather than read on the event loop, where a generator that waits for its next text would block every other task. **Raises** :
-
-  * `TypeError` \- `text_stream` cannot be iterated with `async for`
-
-
-
-## AsyncTTSSession Objects
-    
-    
-    class AsyncTTSSession()
-    
-
-One text-to-speech session: connect, send the text, receive the audio. httpx-ws keeps an anyio task group open while the connection is open, and a task group must be left by the task that entered it. An async generator cannot promise that (Python finalizes an abandoned one from another task), so the connection lives in `run()`, one task the SDK owns. The caller’s generator only reads the audio and the outcome.
-
-#### record
-    
-    
-    def record(error: Optional[BaseException]) -> None
-    
-
-Record how the session ends: None for a normal end. The first one wins. `error` is recorded as it is: the SDK’s own errors are given the trace id where they are built (`_own`), and an exception of the caller’s text source is never written to.
-
-#### stop
-    
-    
-    def stop() -> None
-    
-
-The caller closed the stream: end now; nothing more is handed out.
-
-#### next_audio
-    
-    
-    async def next_audio() -> Optional[bytes]
-    
-
-The next audio chunk; None at the end; raises the recorded error.
-
-#### start
-    
-    
-    def start() -> None
-    
-
-Start the task that owns the connection. The task copies the caller’s context, so a tracing span reaches the handshake as before.
-
-#### aclose
-    
-    
-    async def aclose() -> None
-    
-
-Stop, if nothing else has ended the session, and wait for the close (bounded). Whatever is still closing after the wait goes on in the background.
-
-#### run
-    
-    
-    async def run() -> None
-    
-
-Owns the connection, from connect to close.
-
-## SyncTTSSession Objects
-    
-    
-    class SyncTTSSession()
-    
-
-The sync stream: the caller’s thread reads, an executor thread sends. A sync generator is closed in the thread that closes it, so the connection can stay in the caller’s generator. The receive loop polls so that a text source that fails while the server is silent is noticed. Order between the two threads: the outcome is whichever is recorded first. Audio the caller’s thread has read is always handed out before it.
-
-#### connected
-    
-    
-    def connected(ws: WebSocketSession) -> None
-    
-
-Called once the handshake is accepted, before anything is sent.
-
-#### record
-    
-    
-    def record(error: Optional[BaseException]) -> None
-    
-
-Record how the session ends: None for a normal end. The first one wins. `error` is recorded as it is (see `AsyncTTSSession.record`).
-
-#### stop
-    
-    
-    def stop() -> None
-    
-
-The caller closed the stream, possibly from another thread. The reading loop ends at its next check (within `_POLL_SECONDS`) without an error, and hands out nothing more.
-
-#### send
-    
-    
-    def send(ws: WebSocketSession) -> None
-    
-
-The sender thread.
-
-## StopRequest Objects
-    
-    
-    class StopRequest()
-    
-
-`close()` of a stream, passed to the session it runs. Set from any thread or task. A session made after the request ends at once; one made before is stopped by the request.
-
-#### detach
-    
-    
-    def detach() -> None
-    
-
-The session is over: a stream kept afterwards keeps nothing of it.
-
-## TTSAudioStream Objects
-    
-    
-    class TTSAudioStream(Generator[bytes, None, None])
-    
-
-The audio of a realtime TTS session (sync), as returned by `stream_websocket`. A generator, with one addition: `close()` can be called from any thread.
-
-#### close
-    
-    
-    def close() -> None
-    
-
-Stop the session and close the connection. Safe to call more than once, and from any thread. Called while another thread is waiting for audio, it returns at once; that loop stops waiting within a quarter second (or once a handshake in progress finishes), ends without an error and closes the connection itself. Audio that arrives after the call is not handed out.
-
-## AsyncTTSAudioStream Objects
-    
-    
-    class AsyncTTSAudioStream(AsyncGenerator[bytes, None])
-    
-
-The audio of a realtime TTS session (async), as returned by `stream_websocket`. An async generator, with one addition: `aclose()` can be awaited from another task, also while a read is waiting.
-
-#### aclose
-    
-    
-    async def aclose() -> None
-    
-
-Stop the session and close the connection. Safe to call more than once. Awaited from another task while a read is waiting, it ends that read without an error. It returns once the session has stopped and its connection has closed, or, when the server is not reading, after the same bounded wait (about 1.5 s) as leaving the loop: the close then finishes in the background.
-
-#### closing_after_outcome
-    
-    
-    @contextlib.contextmanager
-    def closing_after_outcome(
-        connection: AbstractContextManager[WebSocketSession]
-    ) -> Generator[WebSocketSession, None, None]
-    
-
-Enter a sync connection; an error while leaving it never replaces the outcome. By the time the connection is left the stream has ended one way or another, so a failure while closing is logged instead.
-
-#### iter_websocket_audio
-    
-    
-    def iter_websocket_audio(ws: Any) -> Iterator[bytes]
-    
-
-Process WebSocket audio messages (sync). Deprecated. Receives messages from WebSocket, yields audio chunks, handles errors. Unknown events are ignored and iteration continues. **Arguments** :
-
-  * `ws` \- WebSocket connection from httpx_ws.connect_ws
-
-**Yields** : Audio bytes **Raises** :
-
-  * `WebSocketError` \- On disconnect or error finish event; a message larger than `WebSocketOptions.max_message_size_bytes` gives one that names that option
-
-
-
-#### aiter_websocket_audio
-    
-    
-    def aiter_websocket_audio(ws: Any) -> AsyncIterator[bytes]
-    
-
-Process WebSocket audio messages (async). Deprecated. Receives messages from WebSocket, yields audio chunks, handles errors. Unknown events are ignored and iteration continues. **Arguments** :
-
-  * `ws` \- WebSocket connection from httpx_ws.aconnect_ws
-
-**Yields** : Audio bytes **Raises** :
-
-  * `WebSocketError` \- On disconnect or error finish event; a message larger than `WebSocketOptions.max_message_size_bytes` gives one that names that option
-
-
-
-# fishaudio.resources.account
-
-Account namespace client for billing and credits.
-
-## AccountClient Objects
-    
-    
-    class AccountClient()
-    
-
-Synchronous account operations.
-
-#### get_credits
-    
-    
-    def get_credits(
-            *,
-            check_free_credit: Optional[bool] = OMIT,
-            request_options: Optional[RequestOptionsLike] = None) -> Credits
-    
-
-Get API credit balance. Sent again after a lost connection, 408, 429 or 5xx, at most `request_options.max_retries` times (2 by default). **Arguments** :
-
-  * `check_free_credit` \- Whether to check free credit availability
-  * `request_options` \- Request-level overrides
-
-**Returns** : Credits information **Example** :
-    
-    
-    client = FishAudio(api_key="...")
-    credits = client.account.get_credits()
-    print(f"Available credits: {float(credits.credit)}")
-    
-    # Check free credit availability
-    credits = client.account.get_credits(check_free_credit=True)
-    if credits.has_free_credit:
-        print("Free credits available!")
-    
-
-#### get_package
-    
-    
-    def get_package(*,
-                    request_options: Optional[RequestOptionsLike] = None
-                    ) -> Package
-    
-
-Get package information. Sent again after a lost connection, 408, 429 or 5xx, at most `request_options.max_retries` times (2 by default). **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-**Returns** : Package information **Example** :
-    
-    
-    client = FishAudio(api_key="...")
-    package = client.account.get_package()
-    print(f"Balance: {package.balance}/{package.total}")
-    
-
-## AsyncAccountClient Objects
-    
-    
-    class AsyncAccountClient()
-    
-
-Asynchronous account operations.
-
-#### get_credits
-    
-    
-    async def get_credits(
-            *,
-            check_free_credit: Optional[bool] = OMIT,
-            request_options: Optional[RequestOptionsLike] = None) -> Credits
-    
-
-Get API credit balance (async). Sent again after a lost connection, 408, 429 or 5xx, at most `request_options.max_retries` times (2 by default). **Arguments** :
-
-  * `check_free_credit` \- Whether to check free credit availability
-  * `request_options` \- Request-level overrides
-
-**Returns** : Credits information **Example** :
-    
-    
-    client = AsyncFishAudio(api_key="...")
-    credits = await client.account.get_credits()
-    print(f"Available credits: {float(credits.credit)}")
-    
-    # Check free credit availability
-    credits = await client.account.get_credits(check_free_credit=True)
-    if credits.has_free_credit:
-        print("Free credits available!")
-    
-
-#### get_package
-    
-    
-    async def get_package(*,
-                          request_options: Optional[RequestOptionsLike] = None
-                          ) -> Package
-    
-
-Get package information (async). Sent again after a lost connection, 408, 429 or 5xx, at most `request_options.max_retries` times (2 by default). **Arguments** :
-
-  * `request_options` \- Request-level overrides
-
-**Returns** : Package information **Example** :
-    
-    
-    client = AsyncFishAudio(api_key="...")
-    package = await client.account.get_package()
-    print(f"Balance: {package.balance}/{package.total}")
-    
-
 # fishaudio.resources.asr
 
 ASR (Automatic Speech Recognition) namespace client.
@@ -7158,20 +7202,31 @@ Stream audio and receive transcripts in real-time via WebSocket. Audio is divide
     
     # Final transcript of each turn (diarize=False: no <|speaker:0|> tags)
     for event in client.asr.stream_websocket(
-        audio_chunks(), sample_rate=16000, diarize=False
+        audio_chunks(),
+        model="transcribe-stream-2",
+        sample_rate=16000,
+        diarize=False,
     ):
         if event.type == "committed":
             print(event.text)
     
     # Live captions: drafts while the turn is open, then the final text
-    for event in client.asr.stream_websocket(audio_chunks(), drafts=True):
+    for event in client.asr.stream_websocket(
+        audio_chunks(), model="transcribe-stream-2", drafts=True
+    ):
         if event.type == "draft":
             print("...", event.text)
         elif event.type == "committed":
             print(event.text)
     
-    # Voice agent: answer the user's turns, and tell the server while you speak
-    with client.asr.stream_websocket(audio_chunks(), eager=True) as stream:
+    # Voice agent: answer the user's turns, and tell the server while you speak.
+    # microphone_chunks() is your own live audio source: an iterator of PCM
+    # chunks like audio_chunks(), which, unlike a file, goes on while the agent
+    # replies. When the audio ends, the session closes and agent_speaking()
+    # can raise WebSocketError.
+    with client.asr.stream_websocket(
+        microphone_chunks(), model="transcribe-stream-2", eager=True
+    ) as stream:
         for event in stream:
             if event.type == "committed" and event.user_turn:
                 stream.agent_speaking(True)
@@ -7312,183 +7367,150 @@ Stream audio and receive transcripts in real-time via WebSocket (async). Audio i
     
     # Final transcript of each turn (diarize=False: no <|speaker:0|> tags)
     async for event in client.asr.stream_websocket(
-        audio_chunks(), sample_rate=16000, diarize=False
+        audio_chunks(),
+        model="transcribe-stream-2",
+        sample_rate=16000,
+        diarize=False,
     ):
         if event.type == "committed":
             print(event.text)
     
     # Live captions: drafts while the turn is open, then the final text
-    async for event in client.asr.stream_websocket(audio_chunks(), drafts=True):
+    async for event in client.asr.stream_websocket(
+        audio_chunks(), model="transcribe-stream-2", drafts=True
+    ):
         if event.type == "draft":
             print("...", event.text)
         elif event.type == "committed":
             print(event.text)
     
-    # Voice agent: answer the user's turns, and tell the server while you speak
-    async with client.asr.stream_websocket(audio_chunks(), eager=True) as stream:
+    # Voice agent: answer the user's turns, and tell the server while you speak.
+    # microphone_chunks() is your own live audio source: an async iterator of
+    # PCM chunks like audio_chunks(), which, unlike a file, goes on while the agent
+    # replies. When the audio ends, the session closes and agent_speaking()
+    # can raise WebSocketError.
+    async with client.asr.stream_websocket(
+        microphone_chunks(), model="transcribe-stream-2", eager=True
+    ) as stream:
         async for event in stream:
             if event.type == "committed" and event.user_turn:
                 await stream.agent_speaking(True)
                 ...  # reply, then await stream.agent_speaking(False)
     
 
-# fishaudio.resources.asr_realtime
+# fishaudio.resources.account
 
-Realtime speech-to-text sessions over WebSocket.
+Account namespace client for billing and credits.
 
-#### encode_config
+## AccountClient Objects
     
     
-    def encode_config(config: ASRRealtimeConfig) -> bytes
-    
-
-Pack the `config` message that opens a session.
-
-#### encode_message
-    
-    
-    def encode_message(item: Union[bytes, ASRRealtimeControl]) -> bytes
+    class AccountClient()
     
 
-Pack an audio chunk or a control message for the wire.
+Synchronous account operations.
 
-#### decode_event
+#### get_credits
     
     
-    def decode_event(message: bytes) -> Optional[ASRRealtimeEvent]
-    
-
-Parse a server message. Returns None for message types this SDK does not know.
-
-## ASRRealtimeStream Objects
-    
-    
-    class ASRRealtimeStream(_SyncSessionStream[ASRRealtimeEvent])
+    def get_credits(
+            *,
+            check_free_credit: Optional[bool] = OMIT,
+            request_options: Optional[RequestOptionsLike] = None) -> Credits
     
 
-A realtime speech-to-text session (sync). Iterate it for the server’s events. The connection opens on the first iteration and closes when the session ends, when an error is raised, or when you leave the loop early. Use it as a context manager (or call `close()`) if you keep a reference to it after leaving the loop. The audio stream is read on a background thread. When the session ends before the audio does, that thread stops as soon as the audio stream yields its next chunk, and closes the stream if it is a generator. The SDK cannot interrupt an audio stream that is blocked waiting for audio (for example a microphone read with no timeout): make your audio source end, or yield regularly, so the thread can exit. Closing does not wait for a server that has stopped reading: a write that is still pending after half a second is interrupted by cutting the connection, without a close frame. Read the events from one thread at a time. `close()` can be called from any thread, for example a timer that enforces a deadline: a loop running in another thread then ends without an error, within a quarter second (or once a handshake or write in progress finishes), and the events that arrived after the call are not delivered. Once `close()` has been called, the loop ends without an error, whatever ends the session. The control methods send a message at the current position in the audio stream; they can be called from any thread once `session_started` has been received.
+Get API credit balance. Sent again after a lost connection, 408, 429 or 5xx, at most `request_options.max_retries` times (2 by default). **Arguments** :
 
-#### send
+  * `check_free_credit` \- Whether to check free credit availability
+  * `request_options` \- Request-level overrides
+
+**Returns** : Credits information **Example** :
     
     
-    def send(message: ASRRealtimeControl) -> None
+    client = FishAudio(api_key="...")
+    credits = client.account.get_credits()
+    print(f"Available credits: {float(credits.credit)}")
     
-
-Send a control message. **Raises** :
-
-  * `WebSocketError` \- If the session is not open (not started yet, or closed)
-
-
-
-#### finalize
-    
-    
-    def finalize() -> None
+    # Check free credit availability
+    credits = client.account.get_credits(check_free_credit=True)
+    if credits.has_free_credit:
+        print("Free credits available!")
     
 
-Commit the current turn now (push-to-talk: the button was released).
-
-#### agent_speaking
+#### get_package
     
     
-    def agent_speaking(speaking: bool) -> None
-    
-
-Tell the server that your voice agent started or stopped speaking.
-
-#### add_context
-    
-    
-    def add_context(items: list[ASRContextItem],
-                    *,
-                    reset_history: bool = False) -> None
+    def get_package(*,
+                    request_options: Optional[RequestOptionsLike] = None
+                    ) -> Package
     
 
-Add conversation context, typically each line your agent speaks.
+Get package information. Sent again after a lost connection, 408, 429 or 5xx, at most `request_options.max_retries` times (2 by default). **Arguments** :
 
-#### configure
-    
-    
-    def configure(*,
-                  turn_detection: Optional[ASRTurnDetection] = None,
-                  results: Optional[ASRResults] = None,
-                  terms: Optional[list[str]] = None) -> None
-    
+  * `request_options` \- Request-level overrides
 
-Change settings during the session. The server answers with a configured event.
-
-#### keepalive
+**Returns** : Package information **Example** :
     
     
-    def keepalive() -> None
+    client = FishAudio(api_key="...")
+    package = client.account.get_package()
+    print(f"Balance: {package.balance}/{package.total}")
     
 
-Keep an idle session open. Rarely needed: WebSocket pings count as activity.
-
-## AsyncASRRealtimeStream Objects
+## AsyncAccountClient Objects
     
     
-    class AsyncASRRealtimeStream(_AsyncSessionStream[ASRRealtimeEvent])
+    class AsyncAccountClient()
     
 
-A realtime speech-to-text session (async). Iterate it with `async for` for the server’s events. The connection opens on the first iteration and closes when the session ends, when an error is raised, or when you leave the loop early. Use it as an async context manager (or call `aclose()`) if you keep a reference to it after leaving the loop. Closing cancels the task that reads the audio stream and closes the stream if it is an async generator. Up to 256 events are buffered for a consumer that reads slowly; beyond that the session stops reading from the server until the consumer catches up. Read the events from one task at a time: a read started while another is waiting raises `RuntimeError`. A read that was cancelled (for example by `asyncio.wait_for`) loses nothing; just read again. The control methods send a message at the current position in the audio stream; they can be awaited once `session_started` has been received. Keep reading: when you stop, the SDK buffers a few hundred events and then stops reading from the connection, which also stops it answering keepalive pings. A consumer that stays stalled past the keepalive timeout (20 s by default, see `ws_options`) while events keep arriving loses the connection.
+Asynchronous account operations.
 
-#### send
+#### get_credits
     
     
-    async def send(message: ASRRealtimeControl) -> None
-    
-
-Send a control message. **Raises** :
-
-  * `WebSocketError` \- If the session is not open (not started yet, or closed)
-
-
-
-#### finalize
-    
-    
-    async def finalize() -> None
+    async def get_credits(
+            *,
+            check_free_credit: Optional[bool] = OMIT,
+            request_options: Optional[RequestOptionsLike] = None) -> Credits
     
 
-Commit the current turn now (push-to-talk: the button was released).
+Get API credit balance (async). Sent again after a lost connection, 408, 429 or 5xx, at most `request_options.max_retries` times (2 by default). **Arguments** :
 
-#### agent_speaking
-    
-    
-    async def agent_speaking(speaking: bool) -> None
-    
+  * `check_free_credit` \- Whether to check free credit availability
+  * `request_options` \- Request-level overrides
 
-Tell the server that your voice agent started or stopped speaking.
-
-#### add_context
+**Returns** : Credits information **Example** :
     
     
-    async def add_context(items: list[ASRContextItem],
-                          *,
-                          reset_history: bool = False) -> None
+    client = AsyncFishAudio(api_key="...")
+    credits = await client.account.get_credits()
+    print(f"Available credits: {float(credits.credit)}")
     
-
-Add conversation context, typically each line your agent speaks.
-
-#### configure
-    
-    
-    async def configure(*,
-                        turn_detection: Optional[ASRTurnDetection] = None,
-                        results: Optional[ASRResults] = None,
-                        terms: Optional[list[str]] = None) -> None
+    # Check free credit availability
+    credits = await client.account.get_credits(check_free_credit=True)
+    if credits.has_free_credit:
+        print("Free credits available!")
     
 
-Change settings during the session. The server answers with a configured event.
+#### get_package
+    
+    
+    async def get_package(*,
+                          request_options: Optional[RequestOptionsLike] = None
+                          ) -> Package
+    
 
-#### keepalive
-    
-    
-    async def keepalive() -> None
-    
+Get package information (async). Sent again after a lost connection, 408, 429 or 5xx, at most `request_options.max_retries` times (2 by default). **Arguments** :
 
-Keep an idle session open. Rarely needed: WebSocket pings count as activity.
+  * `request_options` \- Request-level overrides
+
+**Returns** : Package information **Example** :
+    
+    
+    client = AsyncFishAudio(api_key="...")
+    package = await client.account.get_package()
+    print(f"Balance: {package.balance}/{package.total}")
+    
 
 Was this page helpful?
 

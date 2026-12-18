@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/features/speech-to-text/
 title: Speech to Text Guide - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:30:59.006862+00:00
+fetched_at: 2026-12-18T14:10:28.329784+00:00
 ---
 
 # Speech to Text Guide - Fish Audio
@@ -13,7 +13,7 @@ fetched_at: 2026-12-17T14:30:59.006862+00:00
 
 Back to top
 
-  * Choose an ASR model
+  * Choose a recording model
   * When to use it
   * Quick start
   * Read the timestamps
@@ -47,11 +47,18 @@ Speech to Text
 
 Copy pageCopy page
 
-Transcribe audio with transcribe-2-pro (recommended) or transcribe-1-pro, including word-level timestamps, speaker turns for multi-speaker conversations, long recordings, emotion cues, and key terms
+Speech to text has two recommended models: transcribe-2-pro for recordings and transcribe-stream-2 for live audio. This guide covers recordings: word-level timestamps, speaker turns for multi-speaker conversations, long recordings, emotion cues, and key terms
 
 Copy pageCopy page
 
-Turn spoken audio into text with `transcribe-2-pro`, Fish Audio’s recommended automatic speech recognition (ASR) model. Send an audio file to `POST /v1/asr` with the header `model: transcribe-2-pro` to receive a transcript, its duration, and optional word-level timestamps. Pro handles multi-speaker conversations and recordings up to 60 minutes: it marks speakers inline in the transcript, returns a structured list of speaker turns when you request timestamps, and keeps emotion and vocal-event cues. `transcribe-2-pro` returns the same response format and also lets you choose how numbers are written, keep or leave out filler sounds, and list key terms; see transcribe-2-pro options. To transcribe live audio as people speak, with turn detection for voice agents, see [Streaming Speech to Text](https://docs.fish.audio/features/speech-to-text/realtime).
+Fish Audio recommends two speech-to-text models, one for each job. They are separate models, each on its own endpoint, not one model with a streaming mode. Pick the one that matches where your audio comes from:
+
+Your audio| Use  
+---|---  
+A recording you already have, up to 60 minutes| `transcribe-2-pro` on `POST /v1/asr`. This page.  
+Audio arriving live: a microphone, a call, a voice agent| `transcribe-stream-2` on `wss://api.fish.audio/v1/asr/realtime`. See [Streaming Speech to Text](https://docs.fish.audio/features/speech-to-text/realtime).  
+  
+This page covers recordings. Send an audio file to `POST /v1/asr` with the header `model: transcribe-2-pro` to receive a transcript, its duration, and optional word-level timestamps. Pro handles multi-speaker conversations and recordings up to 60 minutes: it marks speakers inline in the transcript, returns a structured list of speaker turns when you request timestamps, and keeps emotion and vocal-event cues. `transcribe-2-pro` returns the same response format as `transcribe-1-pro` and also lets you choose how numbers are written, keep or leave out filler sounds, and list key terms; see transcribe-2-pro options.
 
 ## Use it in the web app
 
@@ -65,7 +72,7 @@ Every parameter for `POST /v1/asr`.
 
 Captions, batch transcription, and more.
 
-## Choose an ASR model
+## Choose a recording model
 
 Model| Use it for  
 ---|---  
@@ -73,7 +80,7 @@ Model| Use it for
 `transcribe-1-pro`| Short clips, multi-speaker conversations, and long recordings (up to 60 minutes). Speaker markers and speaker turns, with emotion and vocal-event cues preserved.  
 `transcribe-1`| Deprecated, retiring on December 31, 2026 (see [Migrate from transcribe-1](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-transcribe-1)). General transcription of short recordings. Also used when the `model` header is missing or does not match.  
   
-`transcribe-1-pro` and `transcribe-2-pro` are the Pro models. Select the model with the **`model` HTTP header**, and send `model: transcribe-2-pro` (or `model: transcribe-1-pro`) with every request; `model` is not a form or body field. Write the value exactly, in lowercase. If the header is missing, or its value is not an exact match (for example `Transcribe-1-Pro`, `transcribe-2pro`, or `transcribe-2`), the request is served and billed as `transcribe-1`, and no error is returned; `text_format`, `verbatim`, and `keyterms` are then ignored. If you expected a Pro model but the transcript has no speaker markers and you did not send `diarize=false`, check the header. See [ASR pricing](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#automatic-speech-recognition-asr-models) for usage costs. The Pro models accept these fields; `text_format`, `verbatim`, and `keyterms` are for `transcribe-2-pro` only, and `transcribe-1-pro` ignores them:
+`transcribe-1-pro` and `transcribe-2-pro` are the Pro models. Select the model with the **`model` HTTP header**, and send `model: transcribe-2-pro` (or `model: transcribe-1-pro`) with every request; `model` is not a form or body field. Write the value exactly, in lowercase. If the header is missing, or its value is not an exact match (for example `Transcribe-1-Pro`, `transcribe-2pro`, or `transcribe-2`), the request is served and billed as `transcribe-1` through December 31, 2026, and no error is returned; `text_format`, `verbatim`, and `keyterms` are then ignored. From January 1, 2027, such requests are served and billed as `transcribe-2-pro` (see [Migrate from transcribe-1](https://docs.fish.audio/developer-guide/models-pricing/migrate-from-transcribe-1)). The response does not name the model that served it: if you expected a Pro model but the transcript has no speaker markers and you did not send `diarize=false`, check the header. This endpoint does not serve `transcribe-stream-2`, the live model: sent here, it counts as a name that does not match. See [ASR pricing](https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits#automatic-speech-recognition-asr-models) for usage costs. The Pro models accept these fields; `text_format`, `verbatim`, and `keyterms` are for `transcribe-2-pro` only, and `transcribe-1-pro` ignores them:
 
 Field| Purpose  
 ---|---  
@@ -101,7 +108,7 @@ Use Pro to transcribe multi-speaker recordings for summaries and search.
 
 ## Voice commands & notes
 
-Turn short utterances into text your app can act on.
+Turn short recorded clips into text your app can act on.
 
 ## Accessibility
 
@@ -182,6 +189,9 @@ Python
 
 API (curl)
     
+    
+    with open("sample-speech.mp3", "rb") as f:
+        audio_bytes = f.read()
     
     result = client.asr.transcribe(
         audio=audio_bytes,
@@ -500,7 +510,7 @@ API (curl)
     
     # Provide a language hint
     result = client.asr.transcribe(
-        audio=audio_bytes, language="zh", model="transcribe-2-pro"
+        audio=audio_bytes, language="en", model="transcribe-2-pro"
     )
     
     
@@ -510,8 +520,8 @@ API (curl)
     curl --request POST https://api.fish.audio/v1/asr \
       --header "Authorization: Bearer $FISH_API_KEY" \
       --header "model: transcribe-2-pro" \
-      --form audio=@speech.wav \
-      --form language=zh
+      --form audio=@sample-speech.mp3 \
+      --form language=en
     
 
 ### Input audio
@@ -555,7 +565,7 @@ Each request returns only when the whole file has been transcribed. Processing t
     });
     
     const form = new FormData();
-    form.append("audio", new Blob([await readFile("meeting.mp3")]), "meeting.mp3");
+    form.append("audio", new Blob([await readFile("sample-speech.mp3")]), "sample-speech.mp3");
     form.append("ignore_timestamps", "false");
     
     const response = await fetch("https://api.fish.audio/v1/asr", {
@@ -630,7 +640,7 @@ The Python SDK ships an async client with the same surface, useful when you’re
     
     async def main():
         client = AsyncFishAudio()  # reads FISH_API_KEY
-        with open("speech.wav", "rb") as f:
+        with open("sample-speech.mp3", "rb") as f:
             result = await client.asr.transcribe(
                 audio=f.read(),
                 model="transcribe-2-pro",
@@ -659,7 +669,7 @@ To run several files in parallel, gather the coroutines:
             for clip in clips
         ])
     
-    for result in asyncio.run(transcribe_all(["speech.wav"])):
+    for result in asyncio.run(transcribe_all(["sample-speech.mp3"])):
         print(result.text)
     
 
@@ -672,7 +682,7 @@ To run several files in parallel, gather the coroutines:
     import httpx
     import ormsgpack
     
-    with open("speech.wav", "rb") as f:
+    with open("sample-speech.mp3", "rb") as f:
         audio = f.read()
     
     payload = {"audio": audio, "language": "en", "ignore_timestamps": False}
@@ -702,7 +712,7 @@ The response is the same as for multipart: `text`, `duration` (seconds), `segmen
 
 ## Streaming Speech to Text
 
-Transcribe live audio over a WebSocket with turn detection.
+Transcribe live audio with `transcribe-stream-2`, a separate model with turn detection.
 
 ## Generate speech
 

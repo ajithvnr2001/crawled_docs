@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/getting-started/api-keys-and-scopes/
 title: API Key Types, Scopes, and Spend Limits - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:31:02.902263+00:00
+fetched_at: 2026-12-18T14:10:29.759690+00:00
 ---
 
 # API Key Types, Scopes, and Spend Limits - Fish Audio
@@ -52,14 +52,14 @@ Use **Scoped** keys for production workloads and any backend that mints [ephemer
 
 ## API key scopes
 
-Every scoped API key carries one or more flat `resource:action` scopes. Compatible API endpoints (such as `/v1/audio/speech`, `/v1/audio/transcriptions`, and `/v1/chat/completions`) require the scope of their underlying inference product (`tts:write` for speech/chat, `stt:write` for transcriptions).
+Every scoped API key carries one or more flat `resource:action` scopes. Compatible API endpoints (such as `/compat/v1/audio/speech`, `/compat/v1/audio/transcriptions`, and `/compat/v1/chat/completions`) require the scope of their underlying inference product (`tts:write` for speech/chat, `stt:write` for transcriptions). The Fish Realtime endpoint `POST /v1/chat/completions` (Realtime1-Mini) is separate from the compatible chat endpoint and requires `realtime:write`.
 
 Scope| Category| Covers| Ephemeral-capable| Admin-only  
 ---|---|---|---|---  
 `tts:write`| Inference| `POST /v1/tts`, `POST /v1/tts/stream/with-timestamp`, `POST /v1/audio/infill`, `WS /v1/tts/live`, `WS /v1/tts/live/with-timestamp`, pronunciation previews, compatible speech/chat endpoints, and reading individual voice models (`GET /model/{id}`) or pronunciation dictionaries| Yes| No  
 `stt:write`| Inference| `POST /v1/asr`, `WS /v1/asr/realtime`, and compatible transcription endpoints| Yes| No  
 `voice_design:write`| Inference| `POST /v1/voice-design`| Yes| No  
-`realtime:write`| Inference| `WS /v1/duplex/converse`, realtime inference endpoints under `/v1/realtime`, and realtime TTS backends| Yes| No  
+`realtime:write`| Inference| `WS /v1/duplex/converse`, `POST /v1/chat/completions` (Realtime1-Mini), realtime inference endpoints under `/v1/realtime`, and realtime TTS backends| Yes| No  
 `models:read`| Models| List and inspect voice models (`GET /model`, `GET /model/{id}`) and read pronunciation dictionaries| No| No  
 `models:write`| Models| Create, update, and delete voice models (`POST /model`, `PATCH /model/{id}`, `DELETE /model/{id}`) and write pronunciation dictionaries| No| No  
 `agents:read`| Voice Agents| Read agents, versions, deployments, tools, knowledge sources, tests, phone numbers, sessions, and recordings| No| No  

@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/overview/platform/create-voice/professional-voice-clone/
 title: Professional Voice Clone - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-10-17T10:47:41.648630+00:00
+fetched_at: 2026-12-18T14:10:29.319477+00:00
 ---
 
 # Professional Voice Clone - Fish Audio
@@ -10,6 +10,8 @@ fetched_at: 2026-10-17T10:47:41.648630+00:00
 > Source: https://docs.fish.audio/overview/platform/create-voice/professional-voice-clone/
 
 ## On this page
+
+Back to top
 
   * Before you begin
   * Open Professional Voice Clone
@@ -34,11 +36,7 @@ Professional Voice Clone (PVC) builds a studio-quality voice from recordings you
 
 Looking to make an original character voice instead? See [Voice Design](https://docs.fish.audio/overview/platform/create-voice/voice-design).
 
-## 
-
-​
-
-Before you begin
+## Before you begin
 
 You must have permission to clone the voice: you own it, or you have the speaker’s consent. You confirm this before you release the voice.
 
@@ -49,11 +47,7 @@ You must have permission to clone the voice: you own it, or you have the speaker
 
 
 
-## 
-
-​
-
-Open Professional Voice Clone
+## Open Professional Voice Clone
 
 Go to [fish.audio/app/create-voice](https://fish.audio/app/create-voice) and choose **Professional Voice Clone**. In the **Create Professional Voice Clone?** dialog, click **Confirm**. Fish Audio creates the clone and opens its workspace.
 
@@ -61,11 +55,7 @@ Go to [fish.audio/app/create-voice](https://fish.audio/app/create-voice) and cho
 
 If you already have an unfinished draft, the dialog also offers **Continue draft**. If you have used all your slots, a dialog asks you to upgrade your plan.
 
-## 
-
-​
-
-Create the clone
+## Create the clone
 
 1
 
@@ -134,17 +124,13 @@ In the **Release Voice** dialog:
 
   * **Visibility:** choose **Public** or **Unlisted**.
   * **Notice Period:** choose **1 year** , **2 years** (recommended), or **3 years**. After release, the voice stays available to the people who use it until the notice period ends. You can extend the notice period later, but you cannot shorten it.
-  * **Payouts:** your earnings go to your team wallet. To withdraw them, the team owner connects Stripe in **Team settings → Wallet**. You can do this at any time after you release the voice.
+  * **Payouts:** your earnings go to your team wallet. To withdraw them, the team owner clicks **Connect Stripe** on the **Wallet** card of the [Team](https://fish.audio/app/team-dashboard) page. You can do this at any time after you release the voice.
 
 Read the list of settings that you cannot change after release (training materials, voice owner, billing method, visibility, and Platform/API availability). You also cannot shorten the notice period, but you can extend it. Tick the confirmation box and click **Release Voice**.
 
 ![The Release Voice dialog with Earn from your voice, the locked settings, Visibility, Notice Period, Payouts, and the confirmation box](https://mintcdn.com/hanabiaiinc/6nZflHKinqKTig96/images/platform/create-voice/pvc-07-release.png?fit=max&auto=format&n=6nZflHKinqKTig96&q=85&s=88833fc758ac070369070e539366310b)
 
-## 
-
-​
-
-After release
+## After release
 
 On the voice page, open the **More actions** (…) menu and click **Edit Release** to see the **Release status**. From there you can:
 
@@ -153,11 +139,7 @@ On the voice page, open the **More actions** (…) menu and click **Edit Release
 
 
 
-## 
-
-​
-
-Resume a clone in progress
+## Resume a clone in progress
 
 The Create Voice hub lists your clones below the method cards:
 
@@ -169,11 +151,7 @@ The Create Voice hub lists your clones below the method cards:
 
 
 
-## 
-
-​
-
-Troubleshooting
+## Troubleshooting
 
 Professional Voice Clone is not included in the Free plan
 

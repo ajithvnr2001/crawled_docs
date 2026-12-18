@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/test/agent-tests/
 title: Agent Tests - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T18:11:23.672438+00:00
+fetched_at: 2026-12-18T14:10:30.694269+00:00
 ---
 
 # Agent Tests - Fish Audio
@@ -714,7 +714,7 @@ Everything on this page is also available over the REST API with an [API key](ht
 
 ## Billing
 
-Each Simulation run that ends in **Pass** or **Fail** is charged a platform fee of $0.003 per agent reply, plus the LLM tokens of the agent, the simulated user, and the judge. A fixed first message is not counted as a reply, a generated one is. Runs that end in **Error** and runs cancelled before starting are not charged, and every repeat is a run of its own. The basic models are billed on their tokens in Simulation tests, see [Pricing](https://docs.fish.audio/agents/pricing#simulation-tests). Runs draw on the trial balance first, then your API credit, and each one is listed on the [Agents billing page](https://fish.audio/app/agents/billing): the reply fee, then the tokens of each participant by model and token category with their rates. The test name on each line opens that run’s result. Over the API, a run’s `usage.cost_usd` is what it was charged, `0` for a run that is not charged, and two fields show what it adds up to: `usage.platform_fee` gives the rate per reply and the fee, and `usage.llm` has one entry per participant and model with its amount and the tokens and cost of each token category (input, cached input, cache writes, output). The charge is usually settled as soon as the run ends, and until then `usage.cost_usd` and `usage.platform_fee` are `null` and `usage.llm` is empty. Running a Simulation test needs the trial balance or your API credit above zero: otherwise the Builder and [Run Tests](https://docs.fish.audio/api-reference/endpoint/agent/run-tests) refuse it with a 402, and a queued run that finds the balance used up ends in **Error** without being charged.
+Each Simulation run that ends in **Pass** or **Fail** is charged a platform fee of $0.003 per agent reply, plus the LLM tokens of the agent, the simulated user, and the judge. A fixed first message is not counted as a reply, a generated one is. Runs that end in **Error** and runs cancelled before starting are not charged, and every repeat is a run of its own. The basic models are billed on their tokens in Simulation tests, see [Pricing](https://docs.fish.audio/agents/pricing#simulation-tests). Runs draw on the trial balance first, then your API credit, and each one is listed on the [Agents billing page](https://fish.ai/app/billing): the reply fee, then the tokens of each participant by model and token category with their rates. The test name on each line opens that run’s result. Over the API, a run’s `usage.cost_usd` is what it was charged, `0` for a run that is not charged, and two fields show what it adds up to: `usage.platform_fee` gives the rate per reply and the fee, and `usage.llm` has one entry per participant and model with its amount and the tokens and cost of each token category (input, cached input, cache writes, output). The charge is usually settled as soon as the run ends, and until then `usage.cost_usd` and `usage.platform_fee` are `null` and `usage.llm` is empty. Running a Simulation test needs the trial balance or your API credit above zero: otherwise the Builder and [Run Tests](https://docs.fish.audio/api-reference/endpoint/agent/run-tests) refuse it with a 402, and a queued run that finds the balance used up ends in **Error** without being charged.
 
 ## Limits
 

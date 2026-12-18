@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/overview/
 title: Overview - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:31:04.791433+00:00
+fetched_at: 2026-12-18T14:10:19.791180+00:00
 ---
 
 # Overview - Fish Audio
@@ -338,7 +338,11 @@ The Pro models also take `num_speakers`, `min_speakers` and `max_speakers` (spea
     client = FishAudio()
     # diarize=False gives plain text; by default it starts with a speaker tag: "<|speaker:0|> Hello."
     for event in client.asr.stream_websocket(
-        audio_chunks(), sample_rate=16000, drafts=True, diarize=False
+        audio_chunks(),
+        model="transcribe-stream-2",
+        sample_rate=16000,
+        drafts=True,
+        diarize=False,
     ):
         if event.type == "draft":  # live text of the open turn, not final
             print("...", event.text)
@@ -346,7 +350,7 @@ The Pro models also take `num_speakers`, `min_speakers` and `max_speakers` (spea
             print(event.text)
     
 
-`transcribe-stream-2` is the default; pass `model="transcribe-stream-1"` for the earlier model. `transcribe-stream-2` also takes `text_format`, the style for numbers, amounts and times: `"written"` (the default, “$25 at 3:30 PM”) or `"spoken"` (“twenty-five dollars at three thirty PM”). `transcribe-stream-1` refuses `text_format`. Two more options are `transcribe-stream-2` only:
+The examples name `transcribe-stream-2`. It is this SDK’s default since 1.12.0, but the API itself serves a session that names no model with `transcribe-stream-1`, so naming it keeps copied code on the same model everywhere. Pass `model="transcribe-stream-1"` for the earlier model. `transcribe-stream-2` also takes `text_format`, the style for numbers, amounts and times: `"written"` (the default, “$25 at 3:30 PM”) or `"spoken"` (“twenty-five dollars at three thirty PM”). `transcribe-stream-1` refuses `text_format`. Two more options are `transcribe-stream-2` only:
 
   * `primary_speaker=True` transcribes the person speaking to your agent and leaves out other voices in the background. `transcribe-stream-1` refuses it.
   * `language_hints=["en"]` names the language you expect, so accented speech is transcribed in the right language. The server currently takes one language code; more than one, or a code it does not support, ends the session with an `invalid_config` error. `transcribe-stream-1` ignores it without an error.
@@ -376,7 +380,7 @@ A problem the session survives, such as a message the server cannot use, arrives
     transcript = []
     try:
         with client.asr.stream_websocket(
-            audio_chunks(), sample_rate=16000, diarize=False
+            audio_chunks(), model="transcribe-stream-2", sample_rate=16000, diarize=False
         ) as stream:
             for event in stream:
                 if event.type == "committed":
@@ -403,14 +407,16 @@ The client’s `timeout` covers HTTP requests and the WebSocket handshake, not a
     # AsyncFishAudio; audio is an async iterator of bytes
     async def transcribe(async_client, audio):
         async with asyncio.timeout(60):
-            async with async_client.asr.stream_websocket(audio) as stream:
+            async with async_client.asr.stream_websocket(
+                audio, model="transcribe-stream-2"
+            ) as stream:
                 async for event in stream:
                     ...
     
     
     # FishAudio; audio is an iterator of bytes
     def transcribe_sync(client, audio):
-        with client.asr.stream_websocket(audio) as stream:
+        with client.asr.stream_websocket(audio, model="transcribe-stream-2") as stream:
             timer = threading.Timer(60, stream.close)
             timer.start()
             try:

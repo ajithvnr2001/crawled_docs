@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/go/client/
 title: Client - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:31:07.742663+00:00
+fetched_at: 2026-12-18T14:10:17.927045+00:00
 ---
 
 # Client - Fish Audio
@@ -283,7 +283,7 @@ The default model, s3-pro, is billed. With no API credit, set Model: fishaudio.M
         DefaultTimeout = 240 * time.Second
     
         // Version is the SDK version.
-        Version = "1.12.0" // x-release-please-version
+        Version = "1.13.0" // x-release-please-version
     )
     
 
@@ -868,6 +868,18 @@ ASRResponse contains the result of speech-to-text transcription.
         // non-nil empty slice means it looked for speakers and found no speech;
         // re-encoding with encoding/json does not keep that difference.
         SpeakerTurns []ASRSpeakerTurn `json:"speaker_turns,omitempty"`
+        // Language is the English name of the transcript's language, such as
+        // "English", for display; use LanguageCode in code. Empty if the API did
+        // not return one.
+        Language string `json:"language,omitempty"`
+        // LanguageCode is the transcript's language as a two-letter ISO 639-1
+        // code, such as "en": the detected language, or the request's Language
+        // hint when none was detected. With transcribe-2-pro, a hint the model
+        // recognizes is reported as its language, such as "pt" for "pt-BR", when
+        // the transcript agrees with it. A response reports one language, even
+        // for a recording that switches languages. Empty if the API did not
+        // return one.
+        LanguageCode string `json:"language_code,omitempty"`
         // RequestID identifies this request; quote it when reporting a problem
         // with a transcription. Empty if the API did not return one.
         RequestID string `json:"request_id,omitempty"`
@@ -953,6 +965,7 @@ StreamWebSocket opens a realtime speech-to-text session and streams audio to it.
     
     audio := make(chan []byte)
     stream, err := client.ASR.StreamWebSocket(ctx, audio, &fishaudio.ASRRealtimeParams{
+        Model:   fishaudio.ASRModelTranscribeStream2,
         Results: &fishaudio.ASRResults{Drafts: fishaudio.Bool(true), Diarize: fishaudio.Bool(false)},
     }, nil)
     if err != nil {
@@ -2225,7 +2238,7 @@ ResumeListening starts listening again (listen.resume). After a pause, the silen
     func (s *DuplexStream) SetKeyterms(ctx context.Context, keyterms []string) error
     
 
-SetKeyterms replaces the caller’s transcription hints (session.keyterms). A nil or empty slice clears them. The context can cancel the wait for the writer. Once the writer accepts the frame, the call waits for its result.
+SetKeyterms sends a new list of the caller’s transcription hints (session.keyterms), which replaces the whole list. A nil or empty slice clears them. The context can cancel the wait for the writer. Once the writer accepts the frame, the call waits for the result of the write. The server sends no acknowledgement: an update it refuses (invalid or too frequent) comes back later among the events, as a recoverable *DuplexErrorEvent with the Code “invalid_message”, not as the error of this call, and the previous list stays. With turns.transcription off the server ignores the terms.
 
 ## type DuplexTextRules
 
@@ -2696,10 +2709,11 @@ PaginatedResponse is one page of a list, such as Voices.List. The paging fields 
     
     type PaginatedResponse[T any] struct {
         // Total is the number of items in this result, only when TotalIsExact
-        // points to true (a title search of the public library keeps at most its
-        // 200 best matches, and counts those). Otherwise it is a paging hint, not
-        // a count: when you browse the public voice library it stops at about
-        // 1,000 (for example 1020 with PageSize 30), however many voices match.
+        // points to true (a title search of the public library sorted by "score"
+        // keeps at most its 200 best matches, and counts those). Otherwise it is a
+        // paging hint, not a count: when you browse the public voice library, or
+        // search it sorted by "task_count", it stops at about 1,000 (for example
+        // 1020 with PageSize 30), however many voices match.
         Total int `json:"total"`
         // Items are the items of this page.
         Items []T `json:"items"`

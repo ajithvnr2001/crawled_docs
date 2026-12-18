@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/build/configuration/
 title: Voice Agent Configuration - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T18:11:23.497921+00:00
+fetched_at: 2026-12-18T14:10:31.221781+00:00
 ---
 
 # Voice Agent Configuration - Fish Audio
@@ -231,7 +231,7 @@ Turn it off if callers should be able to interrupt the agent within those 3 seco
 
 `conversation.max_duration_seconds` (60–3600, default `1800`) ends the session automatically when the limit is reached.
 
-[Preview calls](https://docs.fish.audio/agents/test/preview-calls) in the Builder are capped at 10 minutes or this setting, whichever is lower.
+[Preview calls](https://docs.fish.audio/agents/test/preview-calls) in the Builder end at this limit too.
 
 ### Recording
 

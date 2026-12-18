@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/overview/mcp/
 title: MCP Server - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:30:58.190812+00:00
+fetched_at: 2026-12-18T14:10:26.784152+00:00
 ---
 
 # MCP Server - Fish Audio
@@ -28,11 +28,11 @@ MCP Server
 
 Copy pageCopy page
 
-Connect Claude, Cursor, or another MCP client to your Fish Audio account for voices, speech, images, video, and Story Studio
+Connect Claude, Cursor, or another MCP client to your Fish Audio account for voices, speech, images, video, and Audiobooks
 
 Copy pageCopy page
 
-The Fish Audio Account MCP server lets your AI assistant browse the voice library, clone voices, generate speech, transcribe audio, generate or edit images and videos, and produce multi-speaker [Story Studio](https://fish.audio/app/story-studio) projects. The MCP shortcuts in the **Copy page** menu connect to [Docs MCP](https://docs.fish.audio/developer-guide/resources/coding-agents#docs-mcp) for documentation searches. To create media in your account, use the connection options below.
+The Fish Audio Account MCP server lets your AI assistant browse the voice library, clone voices, generate speech, transcribe audio, generate or edit images and videos, and produce multi-speaker [Audiobooks](https://fish.audio/app/audiobooks) projects. The MCP shortcuts in the **Copy page** menu connect to [Docs MCP](https://docs.fish.audio/developer-guide/resources/coding-agents#docs-mcp) for documentation searches. To create media in your account, use the connection options below.
 
   * Connect to `https://api.fish.audio/mcp` over Streamable HTTP.
   * Sign in with your Fish Audio account through OAuth in the browser and choose the team the connection can access.
@@ -51,6 +51,8 @@ The Fish Audio Account MCP server lets your AI assistant browse the voice librar
   * Cursor
 
   * Codex CLI
+
+  * Antigravity CLI
 
   * OpenClaw
 
@@ -88,6 +90,14 @@ Cursor prompts you to sign in on first use.
     
 
 Codex opens the browser sign-in when it adds the server. If it doesn’t, run `codex mcp login fish-audio`. Verify with `codex mcp list`.
+
+[Install Antigravity CLI](https://antigravity.google/docs/getting-started/?tab=cli). If you haven’t signed in to Google yet, run `agy login`. Then add Fish Audio in your terminal.
+    
+    
+    agy mcp add --type http fish-audio https://api.fish.audio/mcp
+    
+
+Start `agy` and enter `/mcp`. Select `fish-audio`, press Enter, and choose **Authenticate**. In your browser, select your Fish Audio team and approve access. If prompted, paste the authorization code into the CLI’s authorization prompt.
 
 With the Gateway running, add the server in your terminal and sign in through your browser.
     
@@ -132,7 +142,7 @@ The [tools reference](https://docs.fish.audio/overview/mcp/tools) lists what eac
   * [Speech and transcription](https://docs.fish.audio/overview/mcp/tools#speech-and-transcription): text to speech and speech to text
   * [File uploads](https://docs.fish.audio/overview/mcp/tools#file-uploads): local files for transcription, cloning, and generation
   * [Images and video](https://docs.fish.audio/overview/mcp/tools#images-and-video): [model IDs and reference prices](https://docs.fish.audio/overview/mcp/models), estimates, and generation
-  * [Story Studio](https://docs.fish.audio/overview/mcp/tools#story-studio): long-form, multi-speaker audio projects
+  * [Audiobooks](https://docs.fish.audio/overview/mcp/tools#audiobooks): long-form, multi-speaker audio projects
   * [Asset library](https://docs.fish.audio/overview/mcp/tools#asset-library): saved files, folders, and avatars
   * [Account and feedback](https://docs.fish.audio/overview/mcp/tools#account-and-feedback): credits, workspaces, and feedback to Fish Audio
 
@@ -149,11 +159,11 @@ Workspace checks and estimates are free. Generation and transcription use the se
 Tool or area| Cost  
 ---|---  
 Speech (`text_to_speech`)| 1 credit per UTF-8 byte of text, audio tags included  
-Story Studio audio (`studio_generate`, `studio_export`)| 1 credit per UTF-8 byte of text; blocks with up-to-date audio are free  
+Audiobooks audio (`studio_generate`, `studio_export`)| 1 credit per UTF-8 byte of text; blocks with up-to-date audio are free  
 Transcription (`speech_to_text`)| By length of audio; `flash` costs less than `pro`  
 Images and video| The price in the estimate  
   
-In UTF-8, English letters, digits, and basic punctuation are one byte each, and most Chinese, Japanese, and Korean characters are three. Voice search and cloning, uploads, Story Studio import and editing, estimates and quotes, and the asset library are free. Speech and Story Studio audio in another team’s [professional voice clone](https://docs.fish.audio/overview/platform/create-voice/professional-voice-clone) cost double, and failed generations are refunded.
+In UTF-8, English letters, digits, and basic punctuation are one byte each, and most Chinese, Japanese, and Korean characters are three. Voice search and cloning, uploads, Audiobooks import and editing, estimates and quotes, and the asset library are free. Speech and Audiobooks audio cost double with a [verified voice](https://docs.fish.audio/overview/platform/create-voice/professional-voice-clone) from the Voice Library that your team didn’t create, and failed generations are refunded.
 
 ## Good to know
 
@@ -162,13 +172,13 @@ In UTF-8, English letters, digits, and basic punctuation are one byte each, and 
   * Local files for transcription or cloning go to temporary storage that is deleted after 7 days, while files you upload as inputs for image or video generation are kept in your workspace.
   * The agent asks you to approve an image or video estimate before it generates; if the credit price changes before it submits, nothing is charged and the agent asks you again.
   * Every account sees the same tools, and plan requirements are checked when a tool runs.
-  * Video (including lip sync and talking avatars) needs a Plus plan or higher, and Story Studio export needs a paid plan.
+  * Video (including lip sync and talking avatars) needs a Plus plan or higher, and Audiobooks export needs a paid plan.
   * Free plans limit how many images you can generate, and your [plan](https://fish.audio/app/billing) sets how many private or unlisted voices you can keep.
   * The estimate or quote tells you when a request is over your plan, before anything is charged.
   * New voice clones are unlisted by default, so anyone with the voice ID can use them; ask for a private voice to keep one to your workspace.
   * Generated audio, images, and videos are returned as permanent links that anyone with the link can open.
   * A connection is bound to the team you chose at sign-in. To change teams, disconnect and sign in again with the new team.
-  * Voice, speech, transcription, and Story Studio tools use your team’s default workspace, while image, video, and asset library tools use the workspace you choose (`list_my_workspaces` lists them).
+  * Voice, speech, transcription, and Audiobooks tools use your team’s default workspace, while image, video, and asset library tools use the workspace you choose (`list_my_workspaces` lists them).
   * Tools can change between releases; reconnect your client to refresh its tool list.
 
 

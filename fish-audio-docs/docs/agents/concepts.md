@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/concepts/
 title: Voice Agents Core Concepts - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T03:02:51.396564+00:00
+fetched_at: 2026-12-18T14:10:30.976818+00:00
 ---
 
 # Voice Agents Core Concepts - Fish Audio
@@ -50,7 +50,7 @@ List your team's agents
       --header "Authorization: Bearer $FISH_API_KEY"
     
 
-Create keys under [API keys](https://fish.audio/app/api-keys/) in the console.
+Create keys under [API keys](https://fish.ai/app/api-keys) in the console.
 
 ## Agents
 

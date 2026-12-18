@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/utils/
 title: Utils - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-12T00:41:18.883276+00:00
+fetched_at: 2026-12-18T14:10:17.286886+00:00
 ---
 
 # Utils - Fish Audio
@@ -13,12 +13,12 @@ fetched_at: 2026-12-12T00:41:18.883276+00:00
 
 Back to top
 
+  * fishaudio.utils.stream
+    * stream
   * fishaudio.utils.play
     * play
   * fishaudio.utils.save
     * save
-  * fishaudio.utils.stream
-    * stream
 
 
 
@@ -29,6 +29,41 @@ Reference
 Copy pageCopy page
 
 Copy pageCopy page
+
+# fishaudio.utils.stream
+
+Audio streaming utility.
+
+#### stream
+    
+    
+    def stream(audio_stream: Iterable[bytes]) -> bytes
+    
+
+Stream audio in real-time while playing it with mpv. This function plays the audio as it’s being generated and simultaneously captures it to return the complete audio buffer. **Arguments** :
+
+  * `audio_stream` \- Audio byte chunks, such as `client.tts.stream(...)`
+
+**Returns** : Complete audio bytes, once mpv has exited at the end of playback If the loop is interrupted (Ctrl-C, an error from `audio_stream`, or mpv exiting early), playback stops at once: mpv is terminated, killed if it has not exited within a second, and the original exception is raised. **Raises** :
+
+  * `DependencyError` \- If mpv is not installed
+
+**Examples** :
+    
+    
+    from fishaudio import FishAudio, stream
+    
+    client = FishAudio(api_key="...")
+    
+    # Stream and play in real-time, get complete audio. The with block
+    # closes the response even if playback fails (mpv missing, say).
+    with client.tts.stream(text="Hello world") as audio_stream:
+        complete_audio = stream(audio_stream)
+    
+    # Save the captured audio
+    with open("output.mp3", "wb") as f:
+        f.write(complete_audio)
+    
 
 # fishaudio.utils.play
 
@@ -99,41 +134,6 @@ Save audio to a file. **Arguments** :
     # Works with iterators too
     audio_stream = client.tts.convert(text="Another example")
     save(audio_stream, "another.mp3")
-    
-
-# fishaudio.utils.stream
-
-Audio streaming utility.
-
-#### stream
-    
-    
-    def stream(audio_stream: Iterable[bytes]) -> bytes
-    
-
-Stream audio in real-time while playing it with mpv. This function plays the audio as it’s being generated and simultaneously captures it to return the complete audio buffer. **Arguments** :
-
-  * `audio_stream` \- Audio byte chunks, such as `client.tts.stream(...)`
-
-**Returns** : Complete audio bytes, once mpv has exited at the end of playback If the loop is interrupted (Ctrl-C, an error from `audio_stream`, or mpv exiting early), playback stops at once: mpv is terminated, killed if it has not exited within a second, and the original exception is raised. **Raises** :
-
-  * `DependencyError` \- If mpv is not installed
-
-**Examples** :
-    
-    
-    from fishaudio import FishAudio, stream
-    
-    client = FishAudio(api_key="...")
-    
-    # Stream and play in real-time, get complete audio. The with block
-    # closes the response even if playback fails (mpv missing, say).
-    with client.tts.stream(text="Hello world") as audio_stream:
-        complete_audio = stream(audio_stream)
-    
-    # Save the captured audio
-    with open("output.mp3", "wb") as f:
-        f.write(complete_audio)
     
 
 Was this page helpful?

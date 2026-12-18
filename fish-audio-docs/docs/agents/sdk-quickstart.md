@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/sdk-quickstart/
 title: Voice Agents Quickstart with the SDKs - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T18:11:22.364997+00:00
+fetched_at: 2026-12-18T14:10:30.825068+00:00
 ---
 
 # Voice Agents Quickstart with the SDKs - Fish Audio
@@ -29,7 +29,7 @@ Copy pageCopy page
 
 Create an agent, put it live, start a conversation, and read what was said, from your own server with the Python, JavaScript or Go SDK. The SDKs call the same [Agents API](https://docs.fish.audio/api-reference/endpoint/agent/create-agent) as the [API quickstart](https://docs.fish.audio/agents/quickstart), with typed requests and responses, and they retry failed reads for you. **Prerequisites**
 
-  * A Fish Audio account and an API key from the [API keys](https://fish.audio/app/agents/api-keys?new=1) page. Keep the key on your server and out of browsers and apps. A key limited to [scopes](https://docs.fish.audio/developer-guide/getting-started/api-keys-and-scopes) needs `agents:read`, `agents:write` and `agents:session` for this page.
+  * A Fish Audio account and an API key from the [API keys](https://fish.ai/app/api-keys?new=1) page. Keep the key on your server and out of browsers and apps. A key limited to [scopes](https://docs.fish.audio/developer-guide/getting-started/api-keys-and-scopes) needs `agents:read`, `agents:write` and `agents:session` for this page.
   * Python 3.9 or later, Node.js 20 or later, or Go 1.22 or later.
 
 

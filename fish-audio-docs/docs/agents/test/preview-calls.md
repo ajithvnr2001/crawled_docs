@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/agents/test/preview-calls/
 title: Voice Agent Preview Calls - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:31:11.538567+00:00
+fetched_at: 2026-12-18T14:10:30.373557+00:00
 ---
 
 # Voice Agent Preview Calls - Fish Audio
@@ -87,7 +87,7 @@ Control| Behavior
 ---|---  
 Mute| Toggles your microphone without ending the call  
 End call| Ends the call and returns the panel to its ready state  
-Timer| Shows elapsed time; preview calls are capped at 10 minutes (600 seconds), or the agent’s configured maximum call duration, whichever is lower  
+Timer| Shows elapsed time; preview calls end at the agent’s configured maximum call duration  
   
 ## Drafts, not published versions
 

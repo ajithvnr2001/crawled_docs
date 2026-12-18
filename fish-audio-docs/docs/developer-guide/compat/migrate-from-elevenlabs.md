@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/compat/migrate-from-elevenlabs/
 title: Migrate from ElevenLabs to Fish Audio - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:31:11.495280+00:00
+fetched_at: 2026-12-18T14:10:28.939000+00:00
 ---
 
 # Migrate from ElevenLabs to Fish Audio - Fish Audio
@@ -74,6 +74,8 @@ Node
     
     import { ElevenLabsClient } from "@elevenlabs/elevenlabs-js";
     
+    // Without this check, the SDK would send your ELEVENLABS_API_KEY to Fish Audio.
+    if (!process.env.FISH_API_KEY) throw new Error("Set FISH_API_KEY to your Fish Audio API key.");
     const client = new ElevenLabsClient({
       baseUrl: "https://api.fish.audio/compat/elevenlabs",
       apiKey: process.env.FISH_API_KEY, // sent as the standard xi-api-key header
@@ -184,9 +186,11 @@ An `output_format` that is invalid on its face (`ulaw_*`, or a name that can’t
 
 `text` is typed `Iterator[str]`. A plain string does run (the SDK re-chunks it character by character), but a generator is what the signature asks for: you yield text as it becomes available, rather than having it all up front.
 
-Pass both `model_id` and `voice_settings` explicitly with `convert_realtime`. Both default to the SDK’s `OMIT` sentinel (`Ellipsis`), and each fails its own way: `model_id` goes into the handshake URL as the literal string `model_id=Ellipsis` and comes back a 400, while `voice_settings` opens the socket fine and then raises `AttributeError` as the first frame is serialized. Both are quirks of the SDK itself.The same SDK force-upgrades `http://` base URLs to `wss://`, so it cannot be pointed at a plaintext endpoint, including a local test proxy.
+With `elevenlabs` older than 2.67.0, pass both `model_id` and `voice_settings` explicitly with `convert_realtime`. In those releases both default to the SDK’s `OMIT` sentinel (`Ellipsis`), and each fails its own way: `model_id` goes into the handshake URL as the literal string `model_id=Ellipsis` and comes back a 400, while `voice_settings` opens the socket fine and then raises `AttributeError` as the first frame is serialized. Both are quirks of the SDK itself, fixed in 2.67.0.The same SDK force-upgrades `http://` base URLs to `wss://`, so it cannot be pointed at a plaintext endpoint, including a local test proxy.
 
 ### Speech to text
+
+To run the examples as written, download the 10-second [sample clip](https://docs.fish.audio/features/speech-to-text#quick-start): `curl -fO https://docs.fish.audio/samples/sample-speech.mp3`.
 
 Python
 
@@ -196,18 +200,18 @@ curl
     
     
     result = client.speech_to_text.convert(
-        file=open("meeting.wav", "rb"),
+        file=open("sample-speech.mp3", "rb"),
         model_id="fish-audio/transcribe-2-pro",  # scribe_v1 uses the default model
-        language_code="zh",
+        language_code="en",
     )
     
     
     
     import fs from "node:fs";
     
-    const buf = fs.readFileSync("meeting.wav");
+    const buf = fs.readFileSync("sample-speech.mp3");
     const result = await client.speechToText.convert({
-      file: new File([buf], "meeting.wav"),
+      file: new File([buf], "sample-speech.mp3"),
       modelId: "fish-audio/transcribe-2-pro", // scribe_v1 uses the default model
     });
     console.log(result.text);
@@ -217,7 +221,7 @@ curl
     curl https://api.fish.audio/compat/elevenlabs/v1/speech-to-text \
       -H "xi-api-key: $FISH_API_KEY" \
       -F model_id=fish-audio/transcribe-2-pro \
-      -F file=@meeting.wav
+      -F file=@sample-speech.mp3
     
 
 The response matches the official shape: `text`, plus `words` entries of `type: "word"` and `type: "spacing"`. Word granularity is the default, so those entries come back whether or not you pass `timestamps_granularity="word"`; `timestamps_granularity="character"` is not supported and returns a 400. Two fields are constants, not measurements; don’t build quality gates on them:

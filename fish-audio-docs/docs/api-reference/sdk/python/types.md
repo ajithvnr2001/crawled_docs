@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/api-reference/sdk/python/types/
 title: Types - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-17T14:31:06.516673+00:00
+fetched_at: 2026-12-18T14:10:21.253297+00:00
 ---
 
 # Types - Fish Audio
@@ -13,193 +13,6 @@ fetched_at: 2026-12-17T14:31:06.516673+00:00
 
 Back to top
 
-  * fishaudio.types.voices
-  * Sample Objects
-  * Author Objects
-  * Voice Objects
-  * fishaudio.types.agents
-  * fishaudio.types.agents.params
-  * AgentAsrPatchParam Objects
-    * strict_language
-  * AgentDisclosurePatchParam Objects
-    * mode
-    * text
-    * voice_id
-    * speed
-    * audio_asset_id
-  * AgentPromptPatchParam Objects
-    * system_prompt
-    * first_message_start
-    * first_message_max_wait_ms
-    * first_message_interruptible
-    * disclosure
-  * AgentBackgroundSoundParam Objects
-  * AgentVoicePatchParam Objects
-    * voice_id
-    * engine
-    * live3_prompt
-    * effect
-    * background_sound
-  * AgentBackchannelPatchParam Objects
-    * enabled
-    * strength
-  * AgentReengageStepPatchParam Objects
-    * after_seconds
-    * message
-  * AgentReengageSchedulePatchParam Objects
-    * first_seconds
-    * interval_seconds
-    * count
-    * messages
-  * AgentReengagePatchParam Objects
-    * enabled
-    * steps
-    * exhausted_action
-    * exhausted_after_seconds
-    * schedule
-  * AgentTransferPressKeysPatchParam Objects
-    * enabled
-    * instructions
-  * AgentTransferDestinationPatchParam Objects
-    * phone_number
-    * sip_uri
-    * headers
-    * warm_briefing_type
-    * warm_human_detection
-    * warm_press_keys
-    * warm_consult_uses_agent_settings
-    * auth_username
-    * auth_password
-  * AgentVoicemailDetectionPatchParam Objects
-    * enabled
-    * action
-    * message_mode
-    * message
-  * AgentOutboundPatchParam Objects
-    * voicemail_detection
-  * AgentEchoGuardPatchParam Objects
-    * web_voice
-    * phone_inbound
-    * phone_outbound
-  * AgentTurnDetectorPatchParam Objects
-    * model
-  * AgentConversationPatchParam Objects
-    * interruption_sensitivity
-    * backchannel
-    * reengage
-    * hangup_farewell_mode
-    * hangup_farewell_message
-    * echo_guard
-    * turn_detector
-  * PressKeysPatchParam Objects
-    * enabled
-  * SystemToolsPatchParam Objects
-    * press_keys
-  * AgentToolsPatchParam Objects
-    * tool_ids
-  * ConversationInitWebhookParam Objects
-    * secret
-    * keep_previous_secret_for_seconds
-    * timeout_seconds
-  * PostCallWebhookParam Objects
-    * secret
-    * keep_previous_secret_for_seconds
-  * AgentWebhooksPatchParam Objects
-    * conversation_init
-    * post_call
-  * AgentKnowledgeBasePatchParam Objects
-    * enabled
-    * knowledge_source_ids
-  * AgentLLMCustomConfigParam Objects
-    * api_key
-    * headers
-    * response_timeout_ms
-  * AgentLLMParallelParam Objects
-    * kick_in_ms
-  * AgentLLMFallbackModelParam Objects
-    * custom
-    * ttft_timeout_ms
-    * total_timeout_ms
-    * parallel
-  * AgentLLMTimeoutsParam Objects
-    * ttft_timeout_ms
-    * total_timeout_ms
-  * AgentLLMFallbackParam Objects
-    * models
-    * primary
-  * AgentLLMPatchParam Objects
-    * custom
-    * fallback
-  * AgentConfigPatchParam Objects
-    * mode
-    * variables
-  * AgentCreateTemplateParam Objects
-    * key
-    * version
-    * language
-    * fields
-  * AgentImageAvatarParam Objects
-    * url
-  * AgentIntegrationPreToolSpeechParam Objects
-  * AgentOrbAvatarParam Objects
-    * color_1
-    * color_2
-  * AgentSessionContextParam Objects
-    * current_time
-  * AgentSessionAsrOverridesParam Objects
-    * model
-  * AgentLLMCustomParam Objects
-    * api_key
-    * headers
-    * response_timeout_ms
-  * AgentLLMFallbackModelPayloadParam Objects
-    * custom
-    * ttft_timeout_ms
-    * total_timeout_ms
-    * parallel
-  * AgentLLMFallbackPayloadParam Objects
-    * models
-    * primary
-  * AgentSessionLlmOverridesParam Objects
-    * fallback
-  * AgentSessionOverridesParam Objects
-    * first_message_start
-    * first_message_max_wait_ms
-    * first_message_interruptible
-    * system_prompt
-    * voice_id
-  * AgentTestJudgeParam Objects
-    * model
-    * reasoning_level
-  * AgentTestReferencedToolParam Objects
-  * AgentTestSuccessConditionParam Objects
-  * AgentTestParamMatcherParam Objects
-  * AgentTestToolCallAssertionParam Objects
-  * AgentTestSimulationAssertionsParam Objects
-  * AgentTestToolMockParam Objects
-  * AgentTestToolMocksParam Objects
-  * AgentTestSimulationContextParam Objects
-  * AgentToolPreToolSpeechParam Objects
-    * message
-  * CallingWindowParam Objects
-    * end
-  * CallingHoursParam Objects
-    * timezone
-    * contact_timezone
-  * CampaignContactInputParam Objects
-    * to_number
-    * metadata
-    * timezone
-    * start_at
-  * CampaignRetryParam Objects
-    * after_seconds
-  * ToolHeaderInputParam Objects
-    * value
-  * WhatsAppSettingsParam Objects
-    * calling_enabled
-    * messaging_enabled
-    * audio_reply_enabled
-    * typing_indicator_enabled
   * fishaudio.types.agents.responses
   * AgentOrbAvatar Objects
     * color_1
@@ -250,11 +63,16 @@ Back to top
   * AgentTransferDestination Objects
     * phone_number
     * sip_uri
+    * post_dial_digits
     * headers
     * warm_briefing_type
     * warm_human_detection
     * warm_press_keys
     * warm_consult_uses_agent_settings
+    * warm_connected_tone
+    * warm_connected_announcement_mode
+    * warm_connected_announcement_instructions
+    * warm_connected_announcement_message
     * auth_username
   * AgentOutboundVoicemailConfig Objects
   * AgentVoicemailDetectionConfig Objects
@@ -475,11 +293,16 @@ Back to top
   * AgentTransferDestinationPatch Objects
     * phone_number
     * sip_uri
+    * post_dial_digits
     * headers
     * warm_briefing_type
     * warm_human_detection
     * warm_press_keys
     * warm_consult_uses_agent_settings
+    * warm_connected_tone
+    * warm_connected_announcement_mode
+    * warm_connected_announcement_instructions
+    * warm_connected_announcement_message
     * auth_username
     * auth_password
   * AgentVoicemailDetectionPatch Objects
@@ -731,6 +554,7 @@ Back to top
   * CallingHours Objects
     * timezone
     * contact_timezone
+    * excluded_dates
   * CampaignRetry Objects
     * after_seconds
   * CampaignNextCall Objects
@@ -853,29 +677,195 @@ Back to top
     * webhook_verified_at
     * phone_numbers
     * WebhookPayload
-  * fishaudio.types.shared
-  * PaginatedResponse Objects
-    * warn_if_deprecated_model
-    * warn_if_no_asr_model
-  * fishaudio.types.tts
-  * ReferenceAudio Objects
-  * Prosody Objects
-    * from_speed_override
-  * TTSConfig Objects
-  * TTSRequest Objects
-  * StartEvent Objects
-  * TextEvent Objects
-  * FlushEvent Objects
-  * CloseEvent Objects
-  * TTSTimestampSegment Objects
-  * TTSAlignment Objects
-  * TTSTimestampEvent Objects
-    * segments
-  * TTSTimestampResult Objects
+  * fishaudio.types.agents.params
+  * AgentAsrPatchParam Objects
+    * strict_language
+  * AgentDisclosurePatchParam Objects
+    * mode
+    * text
+    * voice_id
+    * speed
+    * audio_asset_id
+  * AgentPromptPatchParam Objects
+    * system_prompt
+    * first_message_start
+    * first_message_max_wait_ms
+    * first_message_interruptible
+    * disclosure
+  * AgentBackgroundSoundParam Objects
+  * AgentVoicePatchParam Objects
+    * voice_id
+    * engine
+    * live3_prompt
+    * effect
+    * background_sound
+  * AgentBackchannelPatchParam Objects
+    * enabled
+    * strength
+  * AgentReengageStepPatchParam Objects
+    * after_seconds
+    * message
+  * AgentReengageSchedulePatchParam Objects
+    * first_seconds
+    * interval_seconds
+    * count
+    * messages
+  * AgentReengagePatchParam Objects
+    * enabled
+    * steps
+    * exhausted_action
+    * exhausted_after_seconds
+    * schedule
+  * AgentTransferPressKeysPatchParam Objects
+    * enabled
+    * instructions
+  * AgentTransferDestinationPatchParam Objects
+    * phone_number
+    * sip_uri
+    * post_dial_digits
     * headers
-  * fishaudio.types.auth
-  * EphemeralToken Objects
+    * warm_briefing_type
+    * warm_human_detection
+    * warm_press_keys
+    * warm_consult_uses_agent_settings
+    * warm_connected_tone
+    * warm_connected_announcement_mode
+    * warm_connected_announcement_instructions
+    * warm_connected_announcement_message
+    * auth_username
+    * auth_password
+  * AgentVoicemailDetectionPatchParam Objects
+    * enabled
+    * action
+    * message_mode
+    * message
+  * AgentOutboundPatchParam Objects
+    * voicemail_detection
+  * AgentEchoGuardPatchParam Objects
+    * web_voice
+    * phone_inbound
+    * phone_outbound
+  * AgentTurnDetectorPatchParam Objects
+    * model
+  * AgentConversationPatchParam Objects
+    * interruption_sensitivity
+    * backchannel
+    * reengage
+    * hangup_farewell_mode
+    * hangup_farewell_message
+    * echo_guard
+    * turn_detector
+  * PressKeysPatchParam Objects
+    * enabled
+  * SystemToolsPatchParam Objects
+    * press_keys
+  * AgentToolsPatchParam Objects
+    * tool_ids
+  * ConversationInitWebhookParam Objects
+    * secret
+    * keep_previous_secret_for_seconds
+    * timeout_seconds
+  * PostCallWebhookParam Objects
+    * secret
+    * keep_previous_secret_for_seconds
+  * AgentWebhooksPatchParam Objects
+    * conversation_init
+    * post_call
+  * AgentKnowledgeBasePatchParam Objects
+    * enabled
+    * knowledge_source_ids
+  * AgentLLMCustomConfigParam Objects
+    * api_key
     * headers
+    * response_timeout_ms
+  * AgentLLMParallelParam Objects
+    * kick_in_ms
+  * AgentLLMFallbackModelParam Objects
+    * custom
+    * ttft_timeout_ms
+    * total_timeout_ms
+    * parallel
+  * AgentLLMTimeoutsParam Objects
+    * ttft_timeout_ms
+    * total_timeout_ms
+  * AgentLLMFallbackParam Objects
+    * models
+    * primary
+  * AgentLLMPatchParam Objects
+    * custom
+    * fallback
+  * AgentConfigPatchParam Objects
+    * mode
+    * variables
+  * AgentCreateTemplateParam Objects
+    * key
+    * version
+    * language
+    * fields
+  * AgentImageAvatarParam Objects
+    * url
+  * AgentIntegrationPreToolSpeechParam Objects
+  * AgentOrbAvatarParam Objects
+    * color_1
+    * color_2
+  * AgentSessionContextParam Objects
+    * current_time
+  * AgentSessionAsrOverridesParam Objects
+    * model
+  * AgentLLMCustomParam Objects
+    * api_key
+    * headers
+    * response_timeout_ms
+  * AgentLLMFallbackModelPayloadParam Objects
+    * custom
+    * ttft_timeout_ms
+    * total_timeout_ms
+    * parallel
+  * AgentLLMFallbackPayloadParam Objects
+    * models
+    * primary
+  * AgentSessionLlmOverridesParam Objects
+    * fallback
+  * AgentSessionOverridesParam Objects
+    * first_message_start
+    * first_message_max_wait_ms
+    * first_message_interruptible
+    * system_prompt
+    * voice_id
+  * AgentTestJudgeParam Objects
+    * model
+    * reasoning_level
+  * AgentTestReferencedToolParam Objects
+  * AgentTestSuccessConditionParam Objects
+  * AgentTestParamMatcherParam Objects
+  * AgentTestToolCallAssertionParam Objects
+  * AgentTestSimulationAssertionsParam Objects
+  * AgentTestToolMockParam Objects
+  * AgentTestToolMocksParam Objects
+  * AgentTestSimulationContextParam Objects
+  * AgentToolPreToolSpeechParam Objects
+    * message
+  * CallingWindowParam Objects
+    * end
+  * CallingHoursParam Objects
+    * timezone
+    * contact_timezone
+    * excluded_dates
+  * CampaignContactInputParam Objects
+    * to_number
+    * metadata
+    * timezone
+    * start_at
+  * CampaignRetryParam Objects
+    * after_seconds
+  * ToolHeaderInputParam Objects
+    * value
+  * WhatsAppSettingsParam Objects
+    * calling_enabled
+    * messaging_enabled
+    * audio_reply_enabled
+    * typing_indicator_enabled
+  * fishaudio.types.agents
   * fishaudio.types.duplex
   * DuplexAudioConfig Objects
   * DuplexVoice Objects
@@ -906,15 +896,17 @@ Back to top
   * DuplexErrorEvent Objects
   * DuplexUnknownEvent Objects
     * DuplexEvent
-  * fishaudio.types.account
-  * Credits Objects
-  * Package Objects
-  * fishaudio.types.asr
-  * ASRSegment Objects
-  * SpeakerTurn Objects
-  * ASRResponse Objects
-    * duration
+  * fishaudio.types.shared
+  * PaginatedResponse Objects
+    * warn_if_deprecated_model
+    * warn_if_no_asr_model
+  * fishaudio.types.auth
+  * EphemeralToken Objects
     * headers
+  * fishaudio.types.voices
+  * Sample Objects
+  * Author Objects
+  * Voice Objects
   * fishaudio.types.asr_realtime
   * ASRTurnDetection Objects
   * ASRResults Objects
@@ -942,6 +934,31 @@ Back to top
   * ASRErrorEvent Objects
   * ASRSessionStats Objects
   * ASRSessionDoneEvent Objects
+  * fishaudio.types.tts
+  * ReferenceAudio Objects
+  * Prosody Objects
+    * from_speed_override
+  * TTSConfig Objects
+  * TTSRequest Objects
+  * StartEvent Objects
+  * TextEvent Objects
+  * FlushEvent Objects
+  * CloseEvent Objects
+  * TTSTimestampSegment Objects
+  * TTSAlignment Objects
+  * TTSTimestampEvent Objects
+    * segments
+  * TTSTimestampResult Objects
+    * headers
+  * fishaudio.types.asr
+  * ASRSegment Objects
+  * SpeakerTurn Objects
+  * ASRResponse Objects
+    * duration
+    * headers
+  * fishaudio.types.account
+  * Credits Objects
+  * Package Objects
 
 
 
@@ -952,967 +969,6 @@ Reference
 Copy pageCopy page
 
 Copy pageCopy page
-
-# fishaudio.types.voices
-
-Voice and model management types.
-
-## Sample Objects
-    
-    
-    class Sample(BaseModel)
-    
-
-A sample audio for a voice model. **Attributes** :
-
-  * `title` \- Title/name of the audio sample
-  * `text` \- Transcription of the spoken content in the sample
-  * `task_id` \- Unique identifier for the sample task
-  * `audio` \- URL or path to the audio file
-
-
-
-## Author Objects
-    
-    
-    class Author(BaseModel)
-    
-
-Voice model author information. **Attributes** :
-
-  * `id` \- Unique author identifier
-  * `nickname` \- Author’s display name
-  * `avatar` \- URL to author’s avatar image
-
-
-
-## Voice Objects
-    
-    
-    class Voice(BaseModel)
-    
-
-A voice model. Represents a TTS voice that can be used for synthesis. **Attributes** :
-
-  * `id` \- Unique voice model identifier (use as reference_id in TTS)
-  * `type` \- Model type. Options: “svc” (singing voice conversion), “tts” (text-to-speech)
-  * `title` \- Voice model title/name
-  * `description` \- Detailed description of the voice model
-  * `cover_image` \- URL to the voice model’s cover image
-  * `train_mode` \- Training mode used. Options: “fast”, “full”
-  * `state` \- Current model state. Options: “created”, “training”, “trained”, “failed”
-  * `tags` \- List of tags for categorization (e.g., [“male”, “english”, “young”])
-  * `samples` \- List of audio samples demonstrating the voice
-  * `created_at` \- Timestamp when the model was created
-  * `updated_at` \- Timestamp when the model was last updated
-  * `languages` \- List of supported language codes (e.g., [“en”, “zh”])
-  * `visibility` \- Model visibility. Options: “public”, “private”, “unlist”
-  * `lock_visibility` \- Whether visibility setting is locked
-  * `like_count` \- Number of likes the model has received
-  * `mark_count` \- Number of bookmarks/favorites
-  * `shared_count` \- Number of times the model has been shared
-  * `task_count` \- Number of times the model has been used for generation
-  * `liked` \- Whether the current user has liked this model. Default: False
-  * `marked` \- Whether the current user has bookmarked this model. Default: False
-  * `author` \- Information about the voice model’s creator
-
-
-
-# fishaudio.types.agents
-
-Types of `client.agents`.
-
-# fishaudio.types.agents.params
-
-What the methods of `client.agents` take: plain dicts.
-
-## AgentAsrPatchParam Objects
-    
-    
-    class AgentAsrPatchParam(TypedDict)
-    
-
-#### strict_language
-
-Enforces voice.speaking_language whatever multilingual says: speech recognized as another language reaches the agent as [unintelligible speech]. Language is detected per utterance, so a short or heavily accented phrase in the speaking language can occasionally be detected as another language and replaced too. With deepgram:nova-3, speech in another language is usually not transcribed at all. Only enable it when you explicitly need to stop the agent from understanding other languages.
-
-## AgentDisclosurePatchParam Objects
-    
-    
-    class AgentDisclosurePatchParam(TypedDict)
-    
-
-#### mode
-
-`off` (default): no notice. `text`: the agent says `text`. `audio`: the clip named by `audio_asset_id` is played.
-
-#### text
-
-With `mode` `text`, the words the agent says. With `mode` `audio`, what the clip says, which is what the transcript shows. Takes `{{variables}}` like `first_message`. Required when `mode` is `text` or `audio`. Up to 2,000 characters.
-
-#### voice_id
-
-`text` mode: the voice the notice is said in. A Voice Library voice or one of your clones by id, or one of the live3 speech model’s own voices by its lowercase name (clara, nora, owen, marco, milo, jonah, harper, patricia, maddie, ethan, tyler, brianna), whatever `voice.engine` is: the notice is then said in that voice’s Voice Library counterpart. `null` (default): the agent’s voice.
-
-#### speed
-
-`text` mode: speaking rate of the notice, 0.5 to 2.0. It takes the place of `voice.speed` for the notice, it does not multiply it. `null` (default): `voice.speed`.
-
-#### audio_asset_id
-
-`audio` mode: the id of a clip uploaded through `POST /v1/agent/disclosure-clips`. Required when `mode` is `audio`. If the clip is deleted, the agent says no notice until another clip is set.
-
-## AgentPromptPatchParam Objects
-    
-    
-    class AgentPromptPatchParam(TypedDict)
-    
-
-#### system_prompt
-
-Limited to 64000 tokens (o200k_base), 32000 when `llm.model` is `google/gemma-4-26b-a4b-it`, 32000 on `realtime-1-mini` when `mode` is `realtime`; keeping it under 2000 tokens is recommended for latency and cost.
-
-#### first_message_start
-
-When the opener plays. `agent_first` (default): the agent speaks as soon as the call connects. `wait_for_caller`: the agent waits for the caller to speak first and plays the opener anyway once `first_message_max_wait_ms` has passed. `wait_for_caller` needs a `fixed` or `prompt` opener: with `first_message_mode` `off` the write is rejected with 422, and the stored values stay as they were. With a `fixed` opener the agent speaks after the caller does, or when the wait runs out; with a `prompt` opener it answers what the caller said first.
-
-#### first_message_max_wait_ms
-
-Milliseconds (1000-5000, default 3000) a `wait_for_caller` agent waits before it speaks anyway. Stored but has no effect while `first_message_start` is `agent_first`.
-
-#### first_message_interruptible
-
-Whether the caller can cut the opener off. `true`: interruptible. `false`: protected, the opener always plays to the end and what the caller says meanwhile is dropped, not answered afterwards. `null` or omitted (default): interruptible, the same as `true`. It does not follow `conversation.interruptible`. Reads always return `true` or `false`.
-
-#### disclosure
-
-A notice the agent says before its opening line on voice conversations, for example that the call is recorded or that the caller is talking to an AI. It is said word for word and cannot be interrupted: what the caller says over it is dropped and not answered afterwards. With `first_message_start` `wait_for_caller` it is said right before the opening line, once the wait is over. Text conversations do not send it. Patched field by field: a field left out keeps its value, and every field stays stored when `mode` changes.
-
-## AgentBackgroundSoundParam Objects
-    
-    
-    class AgentBackgroundSoundParam(TypedDict)
-    
-
-Write shape: replaces voice.background_sound as a whole (AgentVoicePatch null resets to the default). Strict, unlike the read model: a bad pairing 422s instead of silently falling back.
-
-## AgentVoicePatchParam Objects
-    
-    
-    class AgentVoicePatchParam(TypedDict)
-    
-
-#### voice_id
-
-The agent’s voice: a Voice Library voice or one of your clones by id, or with engine live3 one of the speech model’s own voices by its lowercase name (clara, nora, owen, marco, milo, jonah, harper, patricia, and for the DT situation maddie, ethan, tyler, brianna). A name is rejected while the engine is fish_tts. When a session of an agent on one of the names runs on Fish TTS (a language other than English, or the speech model unavailable), it speaks a Voice Library counterpart of that voice.
-
-#### engine
-
-Speech engine. live3 (the default for new agents) puts the Fish full-duplex speech model on the call: it listens while it speaks and takes turns on its own. It speaks English, and in a Voice Library voice or a clone also Japanese, Chinese, Korean, Spanish, French, German and Portuguese (ja, zh, ko, es, fr, de, pt). The speech model’s own voices are English: an agent on one of them runs sessions in another language on fish_tts, and so does every agent for a session in a language outside these eight. fish_tts speaks the model’s text through Fish TTS in the agent’s voice, and is what agents from before the engine existed run. While the engine is live3, speech recognition is managed automatically by the platform, and switching to live3 turns asr.multilingual on unless the same patch sets it. An agent still on the default voice also starts on the speech model’s voice Clara at the switch, unless it had one of the speech model’s voices before or the same patch picks a voice. An agent with a voice of its own keeps speaking it.
-
-#### live3_prompt
-
-live3 only. The situation the speech model speaks in: P2 (phone support), DT (drive-thru) or AIR (airline). Empty: the default. Ignored on fish_tts.
-
-#### effect
-
-How the agent’s voice sounds on web calls (the console test call, the widget, the SDK). none (default): the clean voice. phone: a handset line, the 300 to 3400 Hz band with the codec’s grain. intercom: a small overdriven speaker, as at a drive-thru order post or a door intercom. Phone and WhatsApp calls already sound like a line and ignore it.
-
-#### background_sound
-
-A looping ambience the worker mixes under the agent’s voice. volume is the ambience’s gain relative to the agent’s voice, 0–1 (default 0.15). custom_asset_id names an uploaded clip (POST /agent/background-sounds) and is required with preset “custom”, refused otherwise. Replaces the whole object; null resets to off.
-
-## AgentBackchannelPatchParam Objects
-    
-    
-    class AgentBackchannelPatchParam(TypedDict)
-    
-
-#### enabled
-
-Whether the agent backchannels. Default true. false turns them off: the agent may still add one now and then, and the first sound after the caller stops can come a little later.
-
-#### strength
-
-How readily the agent backchannels, a whole number from 1 (rarely) to 10 (at nearly every pause). null (default): the speech engine’s own setting, 6 on live3. Send null to go back to it. Not used while enabled is false.
-
-## AgentReengageStepPatchParam Objects
-    
-    
-    class AgentReengageStepPatchParam(TypedDict)
-    
-
-#### after_seconds
-
-Seconds of silence, counted from the end of what the agent last said, before this follow-up, 3 to 600 seconds.
-
-#### message
-
-Text the agent says word for word as this follow-up, at most 500 characters. `{{variable}}` placeholders are filled in for each session. "" (default) lets the agent word the follow-up itself.
-
-## AgentReengageSchedulePatchParam Objects
-    
-    
-    class AgentReengageSchedulePatchParam(TypedDict)
-    
-
-Evenly spaced follow-ups, expanded into reengage.steps on write.
-
-#### first_seconds
-
-Seconds of silence, counted from the end of what the agent last said, before the first follow-up, 3 to 600 seconds.
-
-#### interval_seconds
-
-Seconds of silence after one follow-up before the next, 3 to 600 seconds.
-
-#### count
-
-How many follow-ups, 1 to 10.
-
-#### messages
-
-Texts the agent says word for word, one per follow-up in order, at most `count` items, each with the limits of a step’s message. With fewer items than `count` the last one repeats. Omit it and the agent words every follow-up itself.
-
-## AgentReengagePatchParam Objects
-    
-    
-    class AgentReengagePatchParam(TypedDict)
-    
-
-#### enabled
-
-Whether the agent follows up when the caller stays silent (default false). `steps` sets when and what it says. Turning this off keeps the steps.
-
-#### steps
-
-The follow-ups the agent makes while the caller stays silent, in order, 1 to 10 steps. Used only while `enabled` is true. A new agent starts with two steps, after 8 and 10 seconds. When the caller speaks, the sequence starts over from the first step. Agents created before these settings existed keep their earlier behavior until changed: follow-ups after 5 and 10 seconds, then a hangup 10 seconds later. Replaces the whole list. Cannot be sent together with `schedule`.
-
-#### exhausted_action
-
-What happens when the last follow-up goes unanswered. `wait` (what a new agent starts with): the agent stays quiet until hangup_after_seconds ends the call. `hangup`: the agent hangs up after `exhausted_after_seconds` more seconds of silence. hangup_farewell_mode applies to either hangup. Agents created before this setting existed are on `hangup` until changed.
-
-#### exhausted_after_seconds
-
-Seconds of silence after the last follow-up before the agent hangs up, 3 to 600 seconds (default 10). Used only when `exhausted_action` is `hangup`.
-
-#### schedule
-
-Shorthand for evenly spaced follow-ups, accepted on writes only and never returned. It replaces `steps` with `count` steps (the first after `first_seconds`, each later one after `interval_seconds`) and sets `exhausted_after_seconds` to `interval_seconds` unless the same request sets it. `exhausted_action` stays as it is. Cannot be sent together with `steps`.
-
-## AgentTransferPressKeysPatchParam Objects
-    
-    
-    class AgentTransferPressKeysPatchParam(TypedDict)
-    
-
-#### enabled
-
-When true, on the call to this destination the agent can press phone keys to get through the menu (`_press_keys`), and stay silent while the menu or a hold message plays (`_skip_turn`), before it briefs the person who answers. It works the same whether the caller’s own call is inbound or outbound, and does not depend on `tools.system_tools.press_keys`.
-
-#### instructions
-
-How to get through this number’s phone menu, written for the agent, such as `Press 2 for billing, then enter extension 204.` Optional, at most 500 characters. `{{variable}}` placeholders are filled in for each session. Without it the agent picks keys from the destination’s label and description and from what the caller asked for. Used only while enabled is true, and kept when it is false.
-
-## AgentTransferDestinationPatchParam Objects
-    
-    
-    class AgentTransferDestinationPatchParam(TypedDict)
-    
-
-#### phone_number
-
-Destination in E.164, for type `phone`. Calls through a number bought on the platform can only be transferred to the supported countries. A number in another country is dialed by your own carrier, so it needs an imported SIP number: any imported number for a cold transfer, one with termination configured for a warm transfer. Without such a number in the team the write is rejected. On a call through any other number the destination is left out, and the agent cannot transfer to it.
-
-#### sip_uri
-
-Destination for type `sip`: the SIP address to transfer the call to, written `sip:user@host[:port][;transport=udp|tcp|tls]`, for example `sip:support@pbx.example.com`. The host must be a public domain name or IP address, and a `sips:` URI uses TLS. The URI holds only the address, in at most 512 characters: a password, headers or any other parameter is rejected, so use `auth_username` and `auth_password` for credentials and `headers` for SIP headers. Dynamic variables are not supported in the URI.
-
-#### headers
-
-SIP destinations only: custom SIP headers sent with the transferred call, as an object of header names and values, up to 20. A name starts with `X-` followed by letters, digits and hyphens, at most 64 characters in all, or is `User-to-User`. Names are not case-sensitive and `X-Fish-` names are reserved for headers the platform adds itself. A value is 1 to 1024 printable ASCII characters (128 for `User-to-User`) and can contain dynamic variables such as `{{customer_id}}`, filled in when the session starts. When a value cannot be filled in for a call, for example because a variable has no value and no default, the destination is left out of that call. A warm transfer sends the headers on the call the agent places to the destination. A cold transfer hands them to the caller’s carrier, which decides whether to pass them on.
-
-#### warm_briefing_type
-
-How `warm_briefing_instructions` is used. Applies to warm transfers whose warm_connect is `confirm` or `briefing`, and is ignored for cold transfers and `direct`. `prompt` (the default): the instructions guide the agent, which words the briefing itself and adds what it knows about the call. `fixed`: the instructions, with `{{variable}}` placeholders filled in, are exactly what the agent says to the person who answers, with nothing added. With `briefing`, the caller is connected once it is said. With `confirm`, the agent then waits for the person’s answer and can still tell them more about the call if they ask. When `warm_briefing_instructions` is empty, or only whitespace once placeholders are filled in, `fixed` works like `prompt`. With `warm_press_keys` on and `warm_human_detection` off, the agent first gets through the phone menu and says the instructions once a person answers.
-
-#### warm_human_detection
-
-Applies to warm transfers whose warm_connect is `confirm` or `briefing`, and is ignored for cold transfers and `direct`. When true, once the destination answers, the agent stays silent until the other side speaks, then classifies the pickup. A person is briefed as usual. Voicemail or an IVR (phone menu) ends the transfer as failed. A hold queue or silence keeps the agent waiting until `warm_confirm_timeout_seconds` ends the attempt as unreachable. A failed transfer follows `on_failure`. Leave it off for destinations whose people are only reachable through a phone menu, because the menu stops the transfer.
-
-#### warm_press_keys
-
-Beta. Key presses on the call in which the agent reaches this destination, for a number that an automated phone menu answers before a person does. Applies to warm transfers whose warm_connect is `confirm` or `briefing`, and is ignored for cold transfers and `direct`. It has no effect while warm_human_detection is true, because that setting ends the transfer when a phone menu answers. With warm_briefing_type `fixed`, the agent gets through the menu first and says `warm_briefing_instructions` word for word once a person answers, unless that text is empty or only whitespace once placeholders are filled in, in which case it words the briefing itself as with `prompt`. The time spent in the menu counts toward `warm_confirm_timeout_seconds`, so such a destination usually needs a longer one. Absent means off. The list of destinations is replaced as a whole, so a destination sent without the field has it off.
-
-#### warm_consult_uses_agent_settings
-
-Compatibility option for warm transfers whose warm_connect is `confirm` or `briefing`, ignored for cold transfers and `direct`. Absent or true (recommended): on the call in which the agent briefs the destination, the agent uses the same turn-taking (response timing: `eagerness`, `response_wait_ms` and `response_max_wait_ms`), interruption (`interruption_sensitivity` and `interruption_ignore_phrases`) and language (`voice.speaking_language`) settings as on the call with the caller. False: that call keeps the older fixed behavior. Destinations that existed before this setting were set to false so their behavior did not change. Either way the destination can interrupt the agent on that call, whatever `interruptible` is set to, except while the agent says `warm_briefing_instructions` word for word under warm_briefing_type `fixed`; talking over that line does not stop it. A destination sent without the field keeps the value of the existing destination it replaces (same label, else a renamed one with the same phone number or SIP URI) and is true when it is new. Send true to switch a destination to the agent’s settings.
-
-#### auth_username
-
-SIP destinations in `warm` mode only: the digest username the destination’s SIP server asks for. The agent places the call to a warm destination itself and answers the server’s 401 or 407 challenge with this username and the stored password. A response that carries it means a password is stored. A `cold` destination sent with it is rejected: a cold transfer hands the call to the caller’s carrier, which dials the destination and never has the credentials. Send null or an empty string to remove the credentials. A destination sent without the field keeps the credentials of the existing destination it replaces (same label, else a renamed one with the same SIP URI) while it stays a warm SIP destination on the same host and port, and loses them otherwise.
-
-#### auth_password
-
-Write-only digest password that goes with `auth_username`. It is stored encrypted and no response ever returns it. Omit it, or send an empty string, to keep the password already stored for a destination with the same SIP host and port and the same `auth_username`. It is required when the destination is new or its host, port or username changed. Sending the password that is already stored changes nothing. A new password takes effect on calls once the agent is published.
-
-## AgentVoicemailDetectionPatchParam Objects
-    
-    
-    class AgentVoicemailDetectionPatchParam(TypedDict)
-    
-
-#### enabled
-
-Whether the agent detects voicemail on outbound phone calls. Default false.
-
-#### action
-
-What the agent does when the call reaches voicemail. `hang_up` (default) ends the call without leaving a message. `leave_message` waits for the greeting to finish, leaves a message and then ends the call. `message_mode` sets how the message is made.
-
-#### message_mode
-
-How the voicemail message is made. It only matters when `action` is `leave_message`. With `generated` the agent’s model writes a short message when the voicemail is recognized, and follows what the system prompt says to leave on a voicemail if it says anything. With `fixed` the agent says `message` word for word. A `fixed` mode with an empty `message` leaves a generated message. Omitted means `generated`, and a read leaves the field out at `generated`.
-
-#### message
-
-The message the agent says word for word in the `fixed` message_mode, at most 2000 characters. A `message` sent without `message_mode: "fixed"` is stored but not said. `{{variable}}` placeholders are filled in for each call. On a call where one of them has no value, or where the text is blank once they are filled in, the agent hangs up without leaving a message. Kept when `message_mode` is `generated` or `action` is `hang_up`. "" clears it, and an empty message is left out of what a read returns.
-
-## AgentOutboundPatchParam Objects
-    
-    
-    class AgentOutboundPatchParam(TypedDict)
-    
-
-#### voicemail_detection
-
-Voicemail detection on outbound phone calls. When it is on and the call reaches a voicemail greeting, the agent does what `action` says. A call screener, a phone menu or a hold queue is not voicemail and does not trigger it. Inbound calls and web and API sessions ignore it. Fields you leave out keep their value.
-
-## AgentEchoGuardPatchParam Objects
-    
-    
-    class AgentEchoGuardPatchParam(TypedDict)
-    
-
-#### web_voice
-
-Voice calls in a browser or app (web widget, SDK, test calls). Null uses the default (on).
-
-#### phone_inbound
-
-Inbound phone calls. Null uses the default (on).
-
-#### phone_outbound
-
-Outbound phone calls. Null uses the default (off).
-
-## AgentTurnDetectorPatchParam Objects
-    
-    
-    class AgentTurnDetectorPatchParam(TypedDict)
-    
-
-#### model
-
-The model that judges the end of the caller’s turn. `fish` is Fish Audio’s turn detection model. It waits for the end of the caller’s thought, so a caller who pauses between two sentences or between groups of digits is less often answered in the middle. `legacy` is the earlier model. It answers sooner after a sentence that sounds complete. The default is `fish`. An account whose agents ran the earlier model before this setting existed has `legacy` as its default, so they behave as they did. An agent that never set the model reads the default, and a new agent is created with it.
-
-## AgentConversationPatchParam Objects
-    
-    
-    class AgentConversationPatchParam(TypedDict)
-    
-
-#### interruption_sensitivity
-
-How much caller speech counts as an interruption while the agent speaks. With `low` the agent stops only for a firm, worded interjection and talks through background noise and short acknowledgements. `balanced` (default) interrupts on normal speech. With `high` the agent stops on the caller’s first word. With `immediate` the agent stops at the caller’s first sound, so backchannels such as “okay” and “yeah” stop it too, and it picks up where it stopped when the caller was only backchanneling or did not take the turn. `immediate` is only available to teams it has been enabled for, other teams get a 403 when they set it.
-
-#### backchannel
-
-The agent’s backchannels: a short “mm-hmm” or “okay” when the caller pauses. Applies to speech engines that backchannel, which is live3 today, and is ignored on the others. Fields you leave out keep their value.
-
-#### reengage
-
-Silence follow-ups: whether the agent speaks up while the caller stays silent, when, what it says, and what happens after the last follow-up. Fields you send replace the stored value, fields you leave out are kept.
-
-#### hangup_farewell_mode
-
-What the agent says before a silence hangup. `off` (default) hangs up without a word, `generated` says a short goodbye, `fixed` says hangup_farewell_message. A `fixed` mode with an empty message falls back to `generated`. If the caller speaks during the goodbye, the call goes on.
-
-#### hangup_farewell_message
-
-The goodbye said verbatim in the `fixed` hangup_farewell_mode, at most 500 characters. `{{variable}}` placeholders are filled in for each session. "" clears it.
-
-#### echo_guard
-
-Echo guard. For the first 3 seconds after the agent first starts talking in a call, the caller cannot interrupt it and anything the caller says while the agent is talking is not heard. This stops the agent’s own voice, echoing back from a speakerphone or laptop, from cutting it off. Per channel: true on, false off, null uses the default (on for web_voice and phone_inbound, off for phone_outbound). Channels you send replace the stored value, null on a channel resets it to the default, channels you leave out are kept. null resets every channel.
-
-#### turn_detector
-
-Turn detector: how the agent decides the caller has finished speaking, so it can answer. Applies to agents whose `voice.engine` is `fish_tts`. It has no effect when `asr.model` is a Fish realtime model (`fish_audio:transcribe-stream-1` or `fish_audio:transcribe-stream-2`), which detects the end of the turn itself. Fields you send replace the stored values, fields you leave out are kept. null on a field, or for the whole object, goes back to the default, which the response reports.
-
-## PressKeysPatchParam Objects
-    
-    
-    class PressKeysPatchParam(TypedDict)
-    
-
-#### enabled
-
-When true, the agent gets two tools on outbound phone calls. `_press_keys` presses phone keys to get through an automated phone menu, and `_skip_turn` stays silent for a turn while a menu or a hold message plays. An agent test on the `phone_outbound` channel has them as well. Inbound calls and web and API sessions ignore it.
-
-## SystemToolsPatchParam Objects
-    
-    
-    class SystemToolsPatchParam(TypedDict)
-    
-
-#### press_keys
-
-Beta. Key presses on outbound phone calls, for calls that reach an automated phone menu before a person. The fields sent are written, the others stay as they are.
-
-## AgentToolsPatchParam Objects
-    
-    
-    class AgentToolsPatchParam(TypedDict)
-    
-
-#### tool_ids
-
-Replaces the attached tool set wholesale. Every id must be an existing tool in the agent’s workspace, else 422.
-
-## ConversationInitWebhookParam Objects
-    
-    
-    class ConversationInitWebhookParam(TypedDict)
-    
-
-#### secret
-
-Optional HMAC-SHA256 signing secret (X-Fish-Webhook-Signature). Write-only: reads report `has_secret` instead of the value. Omit it (or send null) to keep the secret already stored for the same url; send an empty string to remove it.
-
-#### keep_previous_secret_for_seconds
-
-Secret rotation. When `secret` replaces the stored secret, the replaced one keeps signing as a second `v1` for this many seconds (at most 7 days), so your endpoint can switch without dropping a delivery. Omit it to switch at once. With the secret kept, 0 ends an open rotation window and any other value is ignored. Takes effect after the next publish.
-
-#### timeout_seconds
-
-How long the platform waits for the endpoint before connecting the call without variables.
-
-## PostCallWebhookParam Objects
-    
-    
-    class PostCallWebhookParam(TypedDict)
-    
-
-#### secret
-
-Optional HMAC-SHA256 signing secret (X-Fish-Webhook-Signature). Write-only: reads report `has_secret` instead of the value. Omit it (or send null) to keep the secret already stored for the same url; send an empty string to remove it.
-
-#### keep_previous_secret_for_seconds
-
-Secret rotation. When `secret` replaces the stored secret, the replaced one keeps signing as a second `v1` for this many seconds (at most 7 days), so your endpoint can switch without dropping a delivery. Omit it to switch at once. With the secret kept, 0 ends an open rotation window and any other value is ignored. Takes effect after the next publish.
-
-## AgentWebhooksPatchParam Objects
-    
-    
-    class AgentWebhooksPatchParam(TypedDict)
-    
-
-#### conversation_init
-
-Pre-call webhook for inbound phone calls: called while the call is being set up; the response’s dynamic_variables render into the published prompt before the agent speaks. An explicit null removes it. Takes effect after the next publish.
-
-#### post_call
-
-Up to 5 endpoints, each receiving every post-call event. Replaces the configured list wholesale; a single object is still accepted and is stored as a one-element list, and null (or an empty list) clears every endpoint. URLs must be unique.
-
-## AgentKnowledgeBasePatchParam Objects
-    
-    
-    class AgentKnowledgeBasePatchParam(TypedDict)
-    
-
-#### enabled
-
-Whether the agent retrieves from its attached sources. Defaults to true when omitted alongside a non-empty knowledge_source_ids; send false explicitly to attach sources without using them yet.
-
-#### knowledge_source_ids
-
-Replaces the attached knowledge sources wholesale. Every id must be an existing knowledge source visible to the agent, else 422: a workspace knowledge source, or this agent’s own private one. Another agent’s private knowledge source is refused. Leaving a private id out only unmounts it from the draft; it is not deleted. To delete it, use `DELETE /v1/agent/knowledge-sources/{source_id}`. The read-only knowledge_sources field returned by GET is not accepted here: remove it before sending a GET knowledge_base back.
-
-## AgentLLMCustomConfigParam Objects
-    
-    
-    class AgentLLMCustomConfigParam(TypedDict)
-    
-
-#### api_key
-
-Sent to your endpoint as the Authorization bearer token; write-only, reads return null. Required when introducing `custom`; omit to keep the stored key when updating.
-
-#### headers
-
-Extra headers sent on every request to your endpoint, such as `x-vercel-protection-bypass`. Reads return the stored map. Omit to keep the stored headers, `{}` clears them.
-
-#### response_timeout_ms
-
-Milliseconds each request waits for your endpoint to start its response (the response headers, not the first token), 1000 to 60000. Past it the request fails as a `timeout` and is sent once more; once the response has started nothing limits it. Default 10000 (10 seconds). Omit to keep the stored value; send 10000 to go back to the default. With `llm.fallback.mode` `manual` the endpoint’s `llm.fallback.primary.ttft_timeout_ms` applies instead.
-
-## AgentLLMParallelParam Objects
-    
-    
-    class AgentLLMParallelParam(TypedDict)
-    
-
-#### kick_in_ms
-
-The agent’s own model keeps the reply if its first token comes within this many milliseconds; past it, this fallback’s reply is used. The other request is cancelled.
-
-## AgentLLMFallbackModelParam Objects
-    
-    
-    class AgentLLMFallbackModelParam(TypedDict)
-    
-
-#### custom
-
-A customer endpoint, with the same rules as `llm.custom`. Omit `api_key` to keep the stored key of the fallback with the same `base_url` and `model`.
-
-#### ttft_timeout_ms
-
-Milliseconds the model gets to start its reply (first text or tool call). Past it, the reply moves to the next fallback model. Not set: defaults to 5000 ms (5 seconds).
-
-#### total_timeout_ms
-
-Milliseconds the model gets to finish its reply. Past it, a reply nothing of which was spoken yet moves to the next fallback model; one already being spoken fails like any failed reply. At least `ttft_timeout_ms` when both are set. Not set: no limit.
-
-#### parallel
-
-First entry only: request this model together with the agent’s own model. Both requests bill their tokens.
-
-## AgentLLMTimeoutsParam Objects
-    
-    
-    class AgentLLMTimeoutsParam(TypedDict)
-    
-
-The agent’s own model’s timeouts, write model. Unset ttft_timeout_ms = 5000 ms (5 seconds); unset total_timeout_ms = no limit. The two are compared only when both are set.
-
-#### ttft_timeout_ms
-
-Milliseconds the model gets to start its reply (first text or tool call). Past it, the reply moves to the next fallback model. Not set: defaults to 5000 ms (5 seconds).
-
-#### total_timeout_ms
-
-Milliseconds the model gets to finish its reply. Past it, a reply nothing of which was spoken yet moves to the next fallback model; one already being spoken fails like any failed reply. At least `ttft_timeout_ms` when both are set. Not set: no limit.
-
-## AgentLLMFallbackParam Objects
-    
-    
-    class AgentLLMFallbackParam(TypedDict)
-    
-
-#### models
-
-Fallback models in order, 1 to 3. Only with mode `manual`.
-
-#### primary
-
-The agent’s own model’s timeouts. Only with mode `manual`.
-
-## AgentLLMPatchParam Objects
-    
-    
-    class AgentLLMPatchParam(TypedDict)
-    
-
-#### custom
-
-Your own OpenAI-compatible endpoint; mutually exclusive with `model`, explicit null reverts to the platform model. It has no fallback by default: if it keeps failing, the call ends. To have other models answer, set `fallback` to mode `manual` with `models`.
-
-#### fallback
-
-What the agent tries after its model fails. `platform` (default): the platform’s built-in fallback for platform models, none for `custom`. `manual`: `models` in order. `off`: no other model. Replaces the whole fallback; null means `platform`.
-
-## AgentConfigPatchParam Objects
-    
-    
-    class AgentConfigPatchParam(TypedDict)
-    
-
-#### mode
-
-What runs the agent’s voice calls. pipeline, the default, chains the agent’s speech recognition (asr), language model (llm) and speech model (voice.engine). realtime (preview) puts Fish Audio’s realtime voice model, realtime-1-mini, on the call. One model listens, takes turns, writes the replies and speaks them in the agent’s voice (voice.voice_id), with the agent’s prompt and tools. Under realtime the agent keeps its llm, asr, voice.engine, voice.tts_model and turn-taking settings. They do not act on a realtime call and run the agent’s text conversations, its tests and the calls the realtime model does not take. It runs sessions in every language. A call it cannot take runs as pipeline with the agent’s text-to-speech model. Knowledge base documents are not used on realtime calls.
-
-#### variables
-
-Default values for the {{placeholders}} in the configured text, used when the session supplies none (the map replaces as a whole), and on_missing for a placeholder with neither: keep leaves it as written (default), empty renders it as empty text, reject refuses the session.
-
-## AgentCreateTemplateParam Objects
-    
-    
-    class AgentCreateTemplateParam(TypedDict)
-    
-
-The template to start a new agent from. The server lays the template’s config for one conversation language under the request’s `config`, and records the template on the agent.
-
-#### key
-
-Key of a published template, as `GET /v1/agent/templates` lists it. An unknown or unpublished key is a 422.
-
-#### version
-
-The template version you read. Optional. Only the latest version is supported for now: when sent it must equal the template’s current version, else 409 with the current version in the message. Reading and creating from an earlier version will be supported later.
-
-#### language
-
-The conversation language whose content of the template is used. Default `"en"`. A language the template has no content in is a 422 that lists the ones it has.
-
-#### fields
-
-Values for the fields the template declares (`GET /v1/agent/templates/{key}` lists them), by field key. A key the template does not declare is a 422, and so is a required field that is missing or only whitespace. Each value is written into `config.variables.defaults` under its key, over the default of the same name; an optional field left out is written as an empty string, so its `{{placeholder}}` renders as empty text.
-
-## AgentImageAvatarParam Objects
-    
-    
-    class AgentImageAvatarParam(TypedDict)
-    
-
-#### url
-
-HTTPS image URL displayed in place of the default avatar (`https://` only, no embedded credentials or whitespace, up to 2,048 characters).
-
-## AgentIntegrationPreToolSpeechParam Objects
-    
-    
-    class AgentIntegrationPreToolSpeechParam(TypedDict)
-    
-
-An integration attachment’s setting, the same shape as a tool’s so both can grow the same options. No `static`: there is no line to say.
-
-## AgentOrbAvatarParam Objects
-    
-    
-    class AgentOrbAvatarParam(TypedDict)
-    
-
-#### color_1
-
-Primary orb gradient color as a 6-digit hex value (e.g. `7cc4ff`).
-
-#### color_2
-
-Secondary orb gradient color as a 6-digit hex value (e.g. `0a3f8f`).
-
-## AgentSessionContextParam Objects
-    
-    
-    class AgentSessionContextParam(TypedDict)
-    
-
-Per-session overrides of the agent’s context switches (the config’s `context` section). A switch left out follows the agent.
-
-#### current_time
-
-Whether the agent knows the current date and time in this session. Omit it to follow the agent’s `context.current_time`. `false` withholds both from this session, `true` injects them even when the agent has them off.
-
-## AgentSessionAsrOverridesParam Objects
-    
-    
-    class AgentSessionAsrOverridesParam(TypedDict)
-    
-
-Per-session subset of the agent config’s asr section, same field names.
-
-#### model
-
-Speech recognition model for this session, same values as the agent’s `asr.model`.
-
-## AgentLLMCustomParam Objects
-    
-    
-    class AgentLLMCustomParam(TypedDict)
-    
-
-Write model: full base_url policy + caps; stored values come only from here.
-
-#### api_key
-
-Sent to your endpoint as the Authorization bearer token; write-only, reads return null. Required when introducing `custom`; omit to keep the stored key when updating.
-
-#### headers
-
-Extra headers sent on every request to your endpoint, such as `x-vercel-protection-bypass`. Reads return the stored map. Omit to keep the stored headers, `{}` clears them.
-
-#### response_timeout_ms
-
-Milliseconds each request waits for your endpoint to start its response (the response headers, not the first token), 1000 to 60000. Past it the request fails as a `timeout` and is sent once more; once the response has started nothing limits it. Default 10000 (10 seconds). Omit to keep the stored value; send 10000 to go back to the default. With `llm.fallback.mode` `manual` the endpoint’s `llm.fallback.primary.ttft_timeout_ms` applies instead.
-
-## AgentLLMFallbackModelPayloadParam Objects
-    
-    
-    class AgentLLMFallbackModelPayloadParam(TypedDict)
-    
-
-One fallback, write model: `model` or `custom`, under the same rules as llm.model / llm.custom.
-
-#### custom
-
-A customer endpoint, with the same rules as `llm.custom`. Omit `api_key` to keep the stored key of the fallback with the same `base_url` and `model`.
-
-#### ttft_timeout_ms
-
-Milliseconds the model gets to start its reply (first text or tool call). Past it, the reply moves to the next fallback model. Not set: defaults to 5000 ms (5 seconds).
-
-#### total_timeout_ms
-
-Milliseconds the model gets to finish its reply. Past it, a reply nothing of which was spoken yet moves to the next fallback model; one already being spoken fails like any failed reply. At least `ttft_timeout_ms` when both are set. Not set: no limit.
-
-#### parallel
-
-First entry only: request this model together with the agent’s own model. Both requests bill their tokens.
-
-## AgentLLMFallbackPayloadParam Objects
-    
-    
-    class AgentLLMFallbackPayloadParam(TypedDict)
-    
-
-Replaces the whole fallback: `mode` and `models` travel together.
-
-#### models
-
-Fallback models in order, 1 to 3. Only with mode `manual`.
-
-#### primary
-
-The agent’s own model’s timeouts. Only with mode `manual`.
-
-## AgentSessionLlmOverridesParam Objects
-    
-    
-    class AgentSessionLlmOverridesParam(TypedDict)
-    
-
-Per-session subset of the agent config’s llm section, same field names.
-
-#### fallback
-
-Replaces the agent’s `llm.fallback` for this session, same shape and rules. Each `custom` entry needs its `api_key`.
-
-## AgentSessionOverridesParam Objects
-    
-    
-    class AgentSessionOverridesParam(TypedDict)
-    
-
-Agent settings to change for this session only. The agent’s `overrides_allowed` must cover each override; if one is not covered, session creation fails with 400. Without an API key, only `language` and `voice_id` can be overridden.
-
-#### first_message_start
-
-When the opener plays in this session instead of the agent’s `prompt.first_message_start`: `agent_first` or `wait_for_caller`. Rides the same `first_message` override switch. `wait_for_caller` is rejected with 422 when the agent’s opener is off and the session brings no `first_message` or `first_message_prompt`.
-
-#### first_message_max_wait_ms
-
-Milliseconds (1000-5000) a `wait_for_caller` session waits before it speaks anyway, instead of the agent’s `prompt.first_message_max_wait_ms`.
-
-#### first_message_interruptible
-
-Whether the caller can cut the opener off in this session, instead of the agent’s `prompt.first_message_interruptible`. `false` protects it: it always plays to the end and what the caller says meanwhile is dropped. Omit it or send `null` to keep the agent’s value.
-
-#### system_prompt
-
-Limited to 64000 tokens (o200k_base), 32000 when `llm.model` is `google/gemma-4-26b-a4b-it`, 32000 on `realtime-1-mini` when `mode` is `realtime` (the agent’s), same budget as the configured prompt it replaces.
-
-#### voice_id
-
-The voice this session speaks instead of the agent’s: a Voice Library voice or one of your clones by id, or one of the live3 speech model’s own voices by its lowercase name (clara, nora, …). A name on a session that runs on Fish TTS speaks the Voice Library counterpart of that voice.
-
-## AgentTestJudgeParam Objects
-    
-    
-    class AgentTestJudgeParam(TypedDict)
-    
-
-The model that judges a `next_reply` or `simulation` test, and how much it reasons before its verdict.
-
-#### model
-
-One of the models `GET /v1/agent/llm-models` lists with `test_judge`.
-
-#### reasoning_level
-
-One of the levels `test_judge.reasoning_levels` lists for the model. Null reasons at the model’s default level.
-
-## AgentTestReferencedToolParam Objects
-    
-    
-    class AgentTestReferencedToolParam(TypedDict)
-    
-
-Tool the runner should (or should not) observe on the next turn. A webhook or client tool is referenced by its library id, an integration tool by “<provider_key>:<tool_name>” (for example “google_calendar:create_event”), a system tool by its tool name (for example “_end_call”). `name` may be left out for a system tool.
-
-## AgentTestSuccessConditionParam Objects
-    
-    
-    class AgentTestSuccessConditionParam(TypedDict)
-    
-
-One natural-language criterion the judge scores on the whole conversation.
-
-## AgentTestParamMatcherParam Objects
-    
-    
-    class AgentTestParamMatcherParam(TypedDict)
-    
-
-How one tool argument is compared: exact string equality, a regular expression searched in the value, or mere presence. Regexes are JavaScript without flags, mock conditions run in the runtime as written and assertions are translated to Python for scoring.
-
-## AgentTestToolCallAssertionParam Objects
-    
-    
-    class AgentTestToolCallAssertionParam(TypedDict)
-    
-
-The agent must have called this tool, optionally with matching arguments, between min_calls and max_calls times (calls that match).
-
-## AgentTestSimulationAssertionsParam Objects
-    
-    
-    class AgentTestSimulationAssertionsParam(TypedDict)
-    
-
-Deterministic checks run before the judge, no LLM involved.
-
-## AgentTestToolMockParam Objects
-    
-    
-    class AgentTestToolMockParam(TypedDict)
-    
-
-A canned result for one library or integration tool, optionally gated on the call arguments. A system tool takes no mock.
-
-## AgentTestToolMocksParam Objects
-    
-    
-    class AgentTestToolMocksParam(TypedDict)
-    
-
-all: every tool answers from a mock, except real_tools, which run for real. selected: only the listed tools do, the rest follow fallback. none: every tool hits its real endpoint.
-
-## AgentTestSimulationContextParam Objects
-    
-    
-    class AgentTestSimulationContextParam(TypedDict)
-    
-
-The run’s platform context switches, the agent config’s `context` section for a test. Off so a date pinned in the prompt holds.
-
-## AgentToolPreToolSpeechParam Objects
-    
-    
-    class AgentToolPreToolSpeechParam(TypedDict)
-    
-
-#### message
-
-What to say. Required, and only used, when `mode` is `static`.
-
-## CallingWindowParam Objects
-    
-    
-    class CallingWindowParam(TypedDict)
-    
-
-Some weekdays, from `start` up to `end` on the local clock.
-
-#### end
-
-Later than `start` on the same day. 24:00 is midnight.
-
-## CallingHoursParam Objects
-    
-    
-    class CallingHoursParam(TypedDict)
-    
-
-#### timezone
-
-The campaign’s time zone, an IANA name.
-
-#### contact_timezone
-
-Which clock each contact’s calling hours are read on. `infer`: the contact’s own `timezone`, else the zones its number can be in, else the campaign’s. `provided`: the contact’s own `timezone`, else the campaign’s. `campaign`: the campaign’s for everyone.
-
-## CampaignContactInputParam Objects
-    
-    
-    class CampaignContactInputParam(TypedDict)
-    
-
-One contact to add. A row that cannot be called is left out and named in `rejected`, so `timezone` and `start_at` are checked row by row.
-
-#### to_number
-
-The number to call, in E.164. Spaces, brackets, dots and dashes in it are dropped.
-
-#### metadata
-
-Returned as is on the session of each call to this contact.
-
-#### timezone
-
-The contact’s time zone, an IANA name.
-
-#### start_at
-
-The contact’s earliest call, with an offset or Z.
-
-## CampaignRetryParam Objects
-    
-    
-    class CampaignRetryParam(TypedDict)
-    
-
-#### after_seconds
-
-Seconds after the call before it ended.
-
-## ToolHeaderInputParam Objects
-    
-    
-    class ToolHeaderInputParam(TypedDict)
-    
-
-A header on the PATCH request: same as the create payload except that `value` may be null.
-
-#### value
-
-Header value, always present. A string sets the value (up to 4000 characters, may contain `{{variables}}`); an empty string clears it; null keeps the value already stored for the header with the same name (case-insensitive) and kind, so a header read back from Get Tool with `value: null` can be sent back unchanged. null is accepted only for write-only headers: the credential kinds (authorization_bearer / authorization_basic) and custom headers whose name looks like a credential (containing auth, token, secret, password, cookie, signature, credential, bearer, jwt, api-key or a standalone key). Returns 422 when null is sent for any other header, when the same name appears twice alongside a null, or when no stored header has that name and kind.
-
-## WhatsAppSettingsParam Objects
-    
-    
-    class WhatsAppSettingsParam(TypedDict)
-    
-
-Partial update of a WhatsApp number’s switches: a key you send changes, a key you omit (or send as `null`) keeps its value.
-
-#### calling_enabled
-
-Turn calling on or off. Also applied at Meta, so it can fail with 502, and returns 409 while the WhatsApp account is not `active`.
-
-#### messaging_enabled
-
-Turn text-message replies on or off.
-
-#### audio_reply_enabled
-
-Reply with voice notes (`true`) or text (`false`).
-
-#### typing_indicator_enabled
-
-Show or hide the typing indicator.
 
 # fishaudio.types.agents.responses
 
@@ -2154,6 +1210,10 @@ Destination in E.164, for type `phone`. Calls through a number bought on the pla
 
 Destination for type `sip`: the SIP address to transfer the call to, written `sip:user@host[:port][;transport=udp|tcp|tls]`, for example `sip:support@pbx.example.com`. The host must be a public domain name or IP address, and a `sips:` URI uses TLS. The URI holds only the address, in at most 512 characters: a password, headers or any other parameter is rejected, so use `auth_username` and `auth_password` for credentials and `headers` for SIP headers. Dynamic variables are not supported in the URI.
 
+#### post_dial_digits
+
+Keys pressed once the destination answers, to reach an extension behind a main number or to get through a fixed phone menu, such as `204` or `ww1w204#`. Optional, for `phone` and `sip` destinations. Allowed: `0-9`, `*`, `#`, `w` (a half-second pause) and `W` (a one-second pause), at most 32 of them. A custom dynamic variable such as `{{extension}}` is filled in for each session; system variables are not supported. The value as written, variables included, is at most 100 characters and holds at most 4 variables, each occurrence of a repeated variable counted. When a session has no usable value for it (missing, empty, or not keys once filled in), a transfer to this destination is refused on that session and the agent tells the caller; with `variables.on_missing` set to `reject`, a missing value refuses the session like any other variable. Pressed on warm transfers only: a cold transfer saves it but presses nothing. With `warm_human_detection` on, and always for `direct`, the transfer counts as answered only once a person speaks after the keys: see `warm_human_detection`. Do not put sensitive values in it, because it travels with the call setup. Empty or absent means no keys.
+
 #### headers
 
 SIP destinations only: custom SIP headers sent with the transferred call, as an object of header names and values, up to 20. A name starts with `X-` followed by letters, digits and hyphens, at most 64 characters in all, or is `User-to-User`. Names are not case-sensitive and `X-Fish-` names are reserved for headers the platform adds itself. A value is 1 to 1024 printable ASCII characters (128 for `User-to-User`) and can contain dynamic variables such as `{{customer_id}}`, filled in when the session starts. When a value cannot be filled in for a call, for example because a variable has no value and no default, the destination is left out of that call. A warm transfer sends the headers on the call the agent places to the destination. A cold transfer hands them to the caller’s carrier, which decides whether to pass them on.
@@ -2164,7 +1224,7 @@ How `warm_briefing_instructions` is used. Applies to warm transfers whose warm_c
 
 #### warm_human_detection
 
-Applies to warm transfers whose warm_connect is `confirm` or `briefing`, and is ignored for cold transfers and `direct`. When true, once the destination answers, the agent stays silent until the other side speaks, then classifies the pickup. A person is briefed as usual. Voicemail or an IVR (phone menu) ends the transfer as failed. A hold queue or silence keeps the agent waiting until `warm_confirm_timeout_seconds` ends the attempt as unreachable. A failed transfer follows `on_failure`. Leave it off for destinations whose people are only reachable through a phone menu, because the menu stops the transfer.
+Applies to warm transfers whose warm_connect is `confirm` or `briefing`, and is ignored for cold transfers and `direct`. When true, once the destination answers, the agent stays silent until the other side speaks, then classifies the pickup. A person is briefed as usual. Voicemail or an IVR (phone menu) ends the transfer as failed. A hold queue or silence keeps the agent waiting until `warm_confirm_timeout_seconds` ends the attempt as unreachable. With `post_dial_digits` set, the main number answers first, so the transfer counts as answered only once a person speaks after the keys: hold messages and ringing before that keep the agent silent and waiting. `warm_ring_timeout_seconds`, counted from the dial, bounds that wait and ends it as no answer; `warm_confirm_timeout_seconds` starts when the person speaks. A `direct` destination with `post_dial_digits` always waits this way, then joins the caller once the person has spoken and paused for 1.5 seconds without saying more. If the person keeps talking, the caller is joined about 3 seconds after the person is first heard, once what they said so far has been checked (up to about 3 seconds more). Voicemail or an IVR recognized while it waits fails the transfer instead. A failed transfer follows `on_failure`. Leave it off for destinations whose people are only reachable through a phone menu, because the menu stops the transfer.
 
 #### warm_press_keys
 
@@ -2173,6 +1233,22 @@ Beta. Key presses on the call in which the agent reaches this destination, for a
 #### warm_consult_uses_agent_settings
 
 Compatibility option for warm transfers whose warm_connect is `confirm` or `briefing`, ignored for cold transfers and `direct`. Absent or true (recommended): on the call in which the agent briefs the destination, the agent uses the same turn-taking (response timing: `eagerness`, `response_wait_ms` and `response_max_wait_ms`), interruption (`interruption_sensitivity` and `interruption_ignore_phrases`) and language (`voice.speaking_language`) settings as on the call with the caller. False: that call keeps the older fixed behavior. Destinations that existed before this setting were set to false so their behavior did not change. Either way the destination can interrupt the agent on that call, whatever `interruptible` is set to, except while the agent says `warm_briefing_instructions` word for word under warm_briefing_type `fixed`; talking over that line does not stop it. A destination sent without the field keeps the value of the existing destination it replaces (same label, else a renamed one with the same phone number or SIP URI) and is true when it is new. Send true to switch a destination to the agent’s settings.
+
+#### warm_connected_tone
+
+Warm transfers only (all three `warm_connect` options), ignored for cold transfers. When true, the caller and the person at the destination both hear a built-in tone of about one second the moment the destination is connected into the caller’s call. Independent of `warm_connected_announcement_mode`: both can be on, and then the tone plays first and the announcement follows. Default false: no tone. Kept when the transfer is switched to cold, and has no effect there.
+
+#### warm_connected_announcement_mode
+
+Warm transfers only (all three `warm_connect` options), ignored for cold transfers. A line the agent says, in its own voice, to the caller and the person at the destination right after they are connected, played once and not interruptible, after which the agent leaves. Independent of `warm_connected_tone`: when both are on, the tone plays first and this line follows. `off` (default): no line. `generated`: the agent writes one short line in the caller’s language telling both sides who they are connected with and why, starting when the transfer starts; `warm_connected_announcement_instructions` can replace what the line says. `fixed`: the agent says `warm_connected_announcement_message` word for word. The line plays only once its voice is ready, and nothing replaces it: when they connect it is checked once, and with `warm_connected_tone` on it is checked again when the tone ends, so a line that becomes ready during the tone still follows it. Not ready by then (not yet written, or its voice failed): only the tone plays if `warm_connected_tone` is on, otherwise nothing plays. A value outside these three is rejected. Kept when the transfer is switched to cold, and has no effect there.
+
+#### warm_connected_announcement_instructions
+
+Used when `warm_connected_announcement_mode` is `generated`: optional instructions for what the line says, for example “Call them our billing team.” They replace the default instructions about what to say (who the caller is connected with, about what); the rules stay the same: one short sentence, in the caller’s language, no greeting or question. Empty (default) uses the default instructions. At most 500 characters (counted in UTF-16 code units; most emoji count as two), with surrounding whitespace removed. It can contain dynamic variables such as `{{team_name}}`, filled in when the session starts, and an unknown `{{system.*}}` variable is rejected. Stored apart from `warm_connected_announcement_message` and kept when the mode changes; no effect on cold transfers.
+
+#### warm_connected_announcement_message
+
+Used when `warm_connected_announcement_mode` is `fixed`: the line the agent says word for word to the caller and the destination when they are connected, at most 500 characters (counted in UTF-16 code units; most emoji count as two), with surrounding whitespace removed. It can contain dynamic variables such as `{{team_name}}`, filled in when the session starts, and an unknown `{{system.*}}` variable is rejected. A line that is empty once filled in plays nothing, as if the mode were `off`. Stored apart from `warm_connected_announcement_instructions` and kept when the mode changes; no effect on cold transfers.
 
 #### auth_username
 
@@ -3282,6 +2358,10 @@ Destination in E.164, for type `phone`. Calls through a number bought on the pla
 
 Destination for type `sip`: the SIP address to transfer the call to, written `sip:user@host[:port][;transport=udp|tcp|tls]`, for example `sip:support@pbx.example.com`. The host must be a public domain name or IP address, and a `sips:` URI uses TLS. The URI holds only the address, in at most 512 characters: a password, headers or any other parameter is rejected, so use `auth_username` and `auth_password` for credentials and `headers` for SIP headers. Dynamic variables are not supported in the URI.
 
+#### post_dial_digits
+
+Keys pressed once the destination answers, to reach an extension behind a main number or to get through a fixed phone menu, such as `204` or `ww1w204#`. Optional, for `phone` and `sip` destinations. Allowed: `0-9`, `*`, `#`, `w` (a half-second pause) and `W` (a one-second pause), at most 32 of them. A custom dynamic variable such as `{{extension}}` is filled in for each session; system variables are not supported. The value as written, variables included, is at most 100 characters and holds at most 4 variables, each occurrence of a repeated variable counted. When a session has no usable value for it (missing, empty, or not keys once filled in), a transfer to this destination is refused on that session and the agent tells the caller; with `variables.on_missing` set to `reject`, a missing value refuses the session like any other variable. Pressed on warm transfers only: a cold transfer saves it but presses nothing. With `warm_human_detection` on, and always for `direct`, the transfer counts as answered only once a person speaks after the keys: see `warm_human_detection`. Do not put sensitive values in it, because it travels with the call setup. Empty or absent means no keys.
+
 #### headers
 
 SIP destinations only: custom SIP headers sent with the transferred call, as an object of header names and values, up to 20. A name starts with `X-` followed by letters, digits and hyphens, at most 64 characters in all, or is `User-to-User`. Names are not case-sensitive and `X-Fish-` names are reserved for headers the platform adds itself. A value is 1 to 1024 printable ASCII characters (128 for `User-to-User`) and can contain dynamic variables such as `{{customer_id}}`, filled in when the session starts. When a value cannot be filled in for a call, for example because a variable has no value and no default, the destination is left out of that call. A warm transfer sends the headers on the call the agent places to the destination. A cold transfer hands them to the caller’s carrier, which decides whether to pass them on.
@@ -3292,7 +2372,7 @@ How `warm_briefing_instructions` is used. Applies to warm transfers whose warm_c
 
 #### warm_human_detection
 
-Applies to warm transfers whose warm_connect is `confirm` or `briefing`, and is ignored for cold transfers and `direct`. When true, once the destination answers, the agent stays silent until the other side speaks, then classifies the pickup. A person is briefed as usual. Voicemail or an IVR (phone menu) ends the transfer as failed. A hold queue or silence keeps the agent waiting until `warm_confirm_timeout_seconds` ends the attempt as unreachable. A failed transfer follows `on_failure`. Leave it off for destinations whose people are only reachable through a phone menu, because the menu stops the transfer.
+Applies to warm transfers whose warm_connect is `confirm` or `briefing`, and is ignored for cold transfers and `direct`. When true, once the destination answers, the agent stays silent until the other side speaks, then classifies the pickup. A person is briefed as usual. Voicemail or an IVR (phone menu) ends the transfer as failed. A hold queue or silence keeps the agent waiting until `warm_confirm_timeout_seconds` ends the attempt as unreachable. With `post_dial_digits` set, the main number answers first, so the transfer counts as answered only once a person speaks after the keys: hold messages and ringing before that keep the agent silent and waiting. `warm_ring_timeout_seconds`, counted from the dial, bounds that wait and ends it as no answer; `warm_confirm_timeout_seconds` starts when the person speaks. A `direct` destination with `post_dial_digits` always waits this way, then joins the caller once the person has spoken and paused for 1.5 seconds without saying more. If the person keeps talking, the caller is joined about 3 seconds after the person is first heard, once what they said so far has been checked (up to about 3 seconds more). Voicemail or an IVR recognized while it waits fails the transfer instead. A failed transfer follows `on_failure`. Leave it off for destinations whose people are only reachable through a phone menu, because the menu stops the transfer.
 
 #### warm_press_keys
 
@@ -3301,6 +2381,22 @@ Beta. Key presses on the call in which the agent reaches this destination, for a
 #### warm_consult_uses_agent_settings
 
 Compatibility option for warm transfers whose warm_connect is `confirm` or `briefing`, ignored for cold transfers and `direct`. Absent or true (recommended): on the call in which the agent briefs the destination, the agent uses the same turn-taking (response timing: `eagerness`, `response_wait_ms` and `response_max_wait_ms`), interruption (`interruption_sensitivity` and `interruption_ignore_phrases`) and language (`voice.speaking_language`) settings as on the call with the caller. False: that call keeps the older fixed behavior. Destinations that existed before this setting were set to false so their behavior did not change. Either way the destination can interrupt the agent on that call, whatever `interruptible` is set to, except while the agent says `warm_briefing_instructions` word for word under warm_briefing_type `fixed`; talking over that line does not stop it. A destination sent without the field keeps the value of the existing destination it replaces (same label, else a renamed one with the same phone number or SIP URI) and is true when it is new. Send true to switch a destination to the agent’s settings.
+
+#### warm_connected_tone
+
+Warm transfers only (all three `warm_connect` options), ignored for cold transfers. When true, the caller and the person at the destination both hear a built-in tone of about one second the moment the destination is connected into the caller’s call. Independent of `warm_connected_announcement_mode`: both can be on, and then the tone plays first and the announcement follows. Default false: no tone. Kept when the transfer is switched to cold, and has no effect there.
+
+#### warm_connected_announcement_mode
+
+Warm transfers only (all three `warm_connect` options), ignored for cold transfers. A line the agent says, in its own voice, to the caller and the person at the destination right after they are connected, played once and not interruptible, after which the agent leaves. Independent of `warm_connected_tone`: when both are on, the tone plays first and this line follows. `off` (default): no line. `generated`: the agent writes one short line in the caller’s language telling both sides who they are connected with and why, starting when the transfer starts; `warm_connected_announcement_instructions` can replace what the line says. `fixed`: the agent says `warm_connected_announcement_message` word for word. The line plays only once its voice is ready, and nothing replaces it: when they connect it is checked once, and with `warm_connected_tone` on it is checked again when the tone ends, so a line that becomes ready during the tone still follows it. Not ready by then (not yet written, or its voice failed): only the tone plays if `warm_connected_tone` is on, otherwise nothing plays. A value outside these three is rejected. Kept when the transfer is switched to cold, and has no effect there.
+
+#### warm_connected_announcement_instructions
+
+Used when `warm_connected_announcement_mode` is `generated`: optional instructions for what the line says, for example “Call them our billing team.” They replace the default instructions about what to say (who the caller is connected with, about what); the rules stay the same: one short sentence, in the caller’s language, no greeting or question. Empty (default) uses the default instructions. At most 500 characters (counted in UTF-16 code units; most emoji count as two), with surrounding whitespace removed. It can contain dynamic variables such as `{{team_name}}`, filled in when the session starts, and an unknown `{{system.*}}` variable is rejected. Stored apart from `warm_connected_announcement_message` and kept when the mode changes; no effect on cold transfers.
+
+#### warm_connected_announcement_message
+
+Used when `warm_connected_announcement_mode` is `fixed`: the line the agent says word for word to the caller and the destination when they are connected, at most 500 characters (counted in UTF-16 code units; most emoji count as two), with surrounding whitespace removed. It can contain dynamic variables such as `{{team_name}}`, filled in when the session starts, and an unknown `{{system.*}}` variable is rejected. A line that is empty once filled in plays nothing, as if the mode were `off`. Stored apart from `warm_connected_announcement_instructions` and kept when the mode changes; no effect on cold transfers.
 
 #### auth_username
 
@@ -4488,6 +3584,10 @@ The campaign’s time zone, an IANA name.
 
 Which clock each contact’s calling hours are read on. `infer`: the contact’s own `timezone`, else the zones its number can be in, else the campaign’s. `provided`: the contact’s own `timezone`, else the campaign’s. `campaign`: the campaign’s for everyone.
 
+#### excluded_dates
+
+Dates no call is placed on, each written YYYY-MM-DD and read on the same clock as the windows.
+
 ## CampaignRetry Objects
     
     
@@ -4850,7 +3950,7 @@ Why the last synchronization failed; empty otherwise.
 
 #### status_reason
 
-Why the number is in `error`, `null` in every other status. `out_of_credit` means the API credit balance could not pay the number’s daily fee, so the number is suspended and refuses calls. Top up API credit and it resumes by itself. A number left unpaid for 30 days is released, see `unpaid_release_at`. The team’s owner and admins get an email when the number is suspended, a week before its release, and once it was released. `provisioning_failed` means buying or importing the number did not finish and it cannot take calls. Release it, then buy or import the number again. `released_by_carrier` means the carrier took the number back, so it can no longer place or take calls, and its daily fee has stopped. Release it and buy another number. More values may be added, so treat an unknown one as a generic error.
+Why the number is in `error`, `null` in every other status. `out_of_credit` means the API credit balance could not pay the number’s monthly fee, so the number is suspended and refuses calls. Top up API credit and it resumes by itself. A number left unpaid for 30 days is released, see `unpaid_release_at`. The team’s owner and admins get an email when the number is suspended, a week before its release, and once it was released. `provisioning_failed` means buying or importing the number did not finish and it cannot take calls. Release it, then buy or import the number again. `released_by_carrier` means the carrier took the number back, so it can no longer place or take calls, and its monthly fee has stopped. Release it and buy another number. More values may be added, so treat an unknown one as a generic error.
 
 #### unpaid_release_at
 
@@ -4932,7 +4032,7 @@ Why the last synchronization failed; empty otherwise.
 
 #### status_reason
 
-Why the number is in `error`, `null` in every other status. `out_of_credit` means the API credit balance could not pay the number’s daily fee, so the number is suspended and refuses calls. Top up API credit and it resumes by itself. A number left unpaid for 30 days is released, see `unpaid_release_at`. The team’s owner and admins get an email when the number is suspended, a week before its release, and once it was released. `provisioning_failed` means buying or importing the number did not finish and it cannot take calls. Release it, then buy or import the number again. `released_by_carrier` means the carrier took the number back, so it can no longer place or take calls, and its daily fee has stopped. Release it and buy another number. More values may be added, so treat an unknown one as a generic error.
+Why the number is in `error`, `null` in every other status. `out_of_credit` means the API credit balance could not pay the number’s monthly fee, so the number is suspended and refuses calls. Top up API credit and it resumes by itself. A number left unpaid for 30 days is released, see `unpaid_release_at`. The team’s owner and admins get an email when the number is suspended, a week before its release, and once it was released. `provisioning_failed` means buying or importing the number did not finish and it cannot take calls. Release it, then buy or import the number again. `released_by_carrier` means the carrier took the number back, so it can no longer place or take calls, and its monthly fee has stopped. Release it and buy another number. More values may be added, so treat an unknown one as a generic error.
 
 #### unpaid_release_at
 
@@ -5032,306 +4132,925 @@ The account’s connected numbers, newest first.
 
 The payload of a webhook. Compare `event` to find out which one it is.
 
-# fishaudio.types.shared
+# fishaudio.types.agents.params
 
-Shared types used across the SDK.
+What the methods of `client.agents` take: plain dicts.
 
-## PaginatedResponse Objects
+## AgentAsrPatchParam Objects
     
     
-    class PaginatedResponse(BaseModel, Generic[T])
+    class AgentAsrPatchParam(TypedDict)
     
 
-One page of a list, such as `voices.list()`. The paging fields after `items` are None when the response does not include them. **Attributes** :
+#### strict_language
 
-  * `total` \- The number of items in this result, only when `total_is_exact` is True (a title search of the public library keeps at most its 200 best matches, and counts those). Otherwise it is a paging hint, not a count: when you browse the public voice library it stops at about 1,000 (for example 1020 with `page_size=30`), however many voices match.
-  * `items` \- The items of this page
-  * `has_more` \- Whether you can request the next page. False on the last page you can reach, even when more items match (see `window_limited`). Use it, not `total`, to stop paging: go on only while it is True. None when the response does not say.
-  * `total_is_exact` \- True when `total` is the exact number of items in this result.
-  * `window_limited` \- True when items of this result lie past the window that paging can reach (see `max_offset`), or when this page starts at or past `max_offset`. To reach them, narrow the query, for example with `title`.
-  * `max_offset` \- A page must start before this zero-based item offset; a page that starts at or past it has no items. None when the list sets no such limit.
-  * `accessible_upper_bound` \- The most items you can reach by paging with this page size. None when the list sets no such limit.
+Enforces voice.speaking_language whatever multilingual says: speech recognized as another language reaches the agent as [unintelligible speech]. Language is detected per utterance, so a short or heavily accented phrase in the speaking language can occasionally be detected as another language and replaced too. With deepgram:nova-3, speech in another language is usually not transcribed at all. Only enable it when you explicitly need to stop the agent from understanding other languages.
 
-
-
-#### warn_if_deprecated_model
+## AgentDisclosurePatchParam Objects
     
     
-    def warn_if_deprecated_model(
-            model: Optional[str],
-            deprecated: Mapping[str, str] = DEPRECATED_TTS_MODELS) -> None
+    class AgentDisclosurePatchParam(TypedDict)
     
 
-Emit a FutureWarning if `model` is a key of `deprecated`. `deprecated` maps the deprecated models of one API to their messages: DEPRECATED_TTS_MODELS (the default) or DEPRECATED_ASR_MODELS. FutureWarning, unlike DeprecationWarning, is shown by default in any module, so applications that call the SDK see it. The warning is attributed to the line that called the SDK method (for an async method, the line that awaited it), so Python’s warning filters decide how often it is shown: by default once per such line, so a loop does not repeat it. A coroutine scheduled with asyncio.create_task or gather runs from asyncio’s own code, so its warning is attributed there and shown once in all.
+#### mode
 
-#### warn_if_no_asr_model
+`off` (default): no notice. `text`: the agent says `text`. `audio`: the clip named by `audio_asset_id` is played.
+
+#### text
+
+With `mode` `text`, the words the agent says. With `mode` `audio`, what the clip says, which is what the transcript shows. Takes `{{variables}}` like `first_message`. Required when `mode` is `text` or `audio`. Up to 2,000 characters.
+
+#### voice_id
+
+`text` mode: the voice the notice is said in. A Voice Library voice or one of your clones by id, or one of the live3 speech model’s own voices by its lowercase name (clara, nora, owen, marco, milo, jonah, harper, patricia, maddie, ethan, tyler, brianna), whatever `voice.engine` is: the notice is then said in that voice’s Voice Library counterpart. `null` (default): the agent’s voice.
+
+#### speed
+
+`text` mode: speaking rate of the notice, 0.5 to 2.0. It takes the place of `voice.speed` for the notice, it does not multiply it. `null` (default): `voice.speed`.
+
+#### audio_asset_id
+
+`audio` mode: the id of a clip uploaded through `POST /v1/agent/disclosure-clips`. Required when `mode` is `audio`. If the clip is deleted, the agent says no notice until another clip is set.
+
+## AgentPromptPatchParam Objects
     
     
-    def warn_if_no_asr_model(model: Optional[str]) -> None
+    class AgentPromptPatchParam(TypedDict)
     
 
-Emit a FutureWarning when a transcription is sent without a model. `model` is the value the request sends; None or an empty string means none, and the API then runs the request on its default model. Attributed to the line that called the SDK method, as warn_if_deprecated_model is, so Python’s warning filters decide how often it is shown: by default once per such line; under an “error” filter it raises on every call, before the request is sent.
+#### system_prompt
 
-# fishaudio.types.tts
+Limited to 64000 tokens (o200k_base), 32000 when `llm.model` is `google/gemma-4-26b-a4b-it`, 32000 on `realtime-1-mini` when `mode` is `realtime`; keeping it under 2000 tokens is recommended for latency and cost.
 
-TTS-related types.
+#### first_message_start
 
-## ReferenceAudio Objects
+When the opener plays. `agent_first` (default): the agent speaks as soon as the call connects. `wait_for_caller`: the agent waits for the caller to speak first and plays the opener anyway once `first_message_max_wait_ms` has passed. `wait_for_caller` needs a `fixed` or `prompt` opener: with `first_message_mode` `off` the write is rejected with 422, and the stored values stay as they were. With a `fixed` opener the agent speaks after the caller does, or when the wait runs out; with a `prompt` opener it answers what the caller said first.
+
+#### first_message_max_wait_ms
+
+Milliseconds (1000-5000, default 3000) a `wait_for_caller` agent waits before it speaks anyway. Stored but has no effect while `first_message_start` is `agent_first`.
+
+#### first_message_interruptible
+
+Whether the caller can cut the opener off. `true`: interruptible. `false`: protected, the opener always plays to the end and what the caller says meanwhile is dropped, not answered afterwards. `null` or omitted (default): interruptible, the same as `true`. It does not follow `conversation.interruptible`. Reads always return `true` or `false`.
+
+#### disclosure
+
+A notice the agent says before its opening line on voice conversations, for example that the call is recorded or that the caller is talking to an AI. It is said word for word and cannot be interrupted: what the caller says over it is dropped and not answered afterwards. With `first_message_start` `wait_for_caller` it is said right before the opening line, once the wait is over. Text conversations do not send it. Patched field by field: a field left out keeps its value, and every field stays stored when `mode` changes.
+
+## AgentBackgroundSoundParam Objects
     
     
-    class ReferenceAudio(BaseModel)
+    class AgentBackgroundSoundParam(TypedDict)
     
 
-Reference audio for voice cloning/style. **Attributes** :
+Write shape: replaces voice.background_sound as a whole (AgentVoicePatch null resets to the default). Strict, unlike the read model: a bad pairing 422s instead of silently falling back.
 
-  * `audio` \- Audio file bytes for the reference sample
-  * `text` \- Transcription of what is spoken in the reference audio. Should match exactly what’s spoken and include punctuation for proper prosody.
-
-
-
-## Prosody Objects
+## AgentVoicePatchParam Objects
     
     
-    class Prosody(BaseModel)
+    class AgentVoicePatchParam(TypedDict)
     
 
-Speech prosody settings (speed and volume). **Attributes** :
+#### voice_id
 
-  * `speed` \- Speech speed multiplier. Range: 0.5-2.0. Default: 1.0. For example, 1.5 = 50% faster, 0.8 = 20% slower
-  * `volume` \- Volume adjustment in decibels. Range: -20.0 to 20.0. Default: 0.0 (no change). Positive values increase volume, negative values decrease it.
+The agent’s voice: a Voice Library voice or one of your clones by id, or with engine live3 one of the speech model’s own voices by its lowercase name (clara, nora, owen, marco, milo, jonah, harper, patricia, and for the DT situation maddie, ethan, tyler, brianna). A name is rejected while the engine is fish_tts. When a session of an agent on one of the names runs on Fish TTS (a language other than English, or the speech model unavailable), it speaks a Voice Library counterpart of that voice.
 
+#### engine
 
+Speech engine. live3 (the default for new agents) puts the Fish full-duplex speech model on the call: it listens while it speaks and takes turns on its own. It speaks English, and in a Voice Library voice or a clone also Japanese, Chinese, Korean, Spanish, French, German and Portuguese (ja, zh, ko, es, fr, de, pt). The speech model’s own voices are English: an agent on one of them runs sessions in another language on fish_tts, and so does every agent for a session in a language outside these eight. fish_tts speaks the model’s text through Fish TTS in the agent’s voice, and is what agents from before the engine existed run. While the engine is live3, speech recognition is managed automatically by the platform, and switching to live3 turns asr.multilingual on unless the same patch sets it. An agent still on the default voice also starts on the speech model’s voice Clara at the switch, unless it had one of the speech model’s voices before or the same patch picks a voice. An agent with a voice of its own keeps speaking it.
 
-#### from_speed_override
+#### live3_prompt
+
+live3 only. The situation the speech model speaks in: P2 (phone support), DT (drive-thru) or AIR (airline). Empty: the default. Ignored on fish_tts.
+
+#### effect
+
+How the agent’s voice sounds on web calls (the console test call, the widget, the SDK). none (default): the clean voice. phone: a handset line, the 300 to 3400 Hz band with the codec’s grain. intercom: a small overdriven speaker, as at a drive-thru order post or a door intercom. Phone and WhatsApp calls already sound like a line and ignore it.
+
+#### background_sound
+
+A looping ambience the worker mixes under the agent’s voice. volume is the ambience’s gain relative to the agent’s voice, 0–1 (default 0.15). custom_asset_id names an uploaded clip (POST /agent/background-sounds) and is required with preset “custom”, refused otherwise. Replaces the whole object; null resets to off.
+
+## AgentBackchannelPatchParam Objects
     
     
-    @classmethod
-    def from_speed_override(cls,
-                            speed: float,
-                            base: Optional["Prosody"] = None) -> "Prosody"
+    class AgentBackchannelPatchParam(TypedDict)
     
 
-Create Prosody with speed override, preserving volume from base. **Arguments** :
+#### enabled
 
-  * `speed` \- Speed value to use
-  * `base` \- Base prosody to preserve volume from (if any)
+Whether the agent backchannels. Default true. false turns them off: the agent may still add one now and then, and the first sound after the caller stops can come a little later.
 
-**Returns** : New Prosody instance with overridden speed
+#### strength
 
-## TTSConfig Objects
+How readily the agent backchannels, a whole number from 1 (rarely) to 10 (at nearly every pause). null (default): the speech engine’s own setting, 6 on live3. Send null to go back to it. Not used while enabled is false.
+
+## AgentReengageStepPatchParam Objects
     
     
-    class TTSConfig(BaseModel)
+    class AgentReengageStepPatchParam(TypedDict)
     
 
-TTS generation configuration. Reusable configuration for text-to-speech requests. Create once, use multiple times. All parameters have sensible defaults. **Attributes** :
+#### after_seconds
 
-  * `format` \- Audio output format. Options: “mp3”, “wav”, “pcm”, “opus”. Default: “mp3”
-  * `sample_rate` \- Audio sample rate in Hz. If None, uses format-specific default.
-  * `mp3_bitrate` \- MP3 bitrate in kbps. Options: 64, 128, 192. Default: 128
-  * `opus_bitrate` \- Opus bitrate in kbps. Options: -1000 (automatic), 24, 32, 48, 64. Defaults to -1000, the same as the API
-  * `normalize` \- Whether to normalize/clean the input text. Default: True
-  * `language` \- BCP-47 tag of the text’s language, such as “en”, “es-MX” or “zh-CN”. Only changes how text normalization spells out numbers, dates, units and symbols (and word-timestamp alignment); it does not change the voice or accent. Sent as given; the API checks it. Default: None (not sent, the API detects the language of each chunk)
-  * `chunk_length` \- Characters per generation chunk. Range: 100-300. Default: 200. Lower values = faster initial response, higher values = better quality
-  * `latency` \- Generation mode. Options: “normal” (higher quality), “balanced” (faster), “low” (earlier first audio on s3-pro). Default: “balanced”
-  * `reference_id` \- Voice model ID from fish.audio (e.g., “802e3bc2b27e49c2995d23ef70e6ac89”). Find IDs in voice URLs or via voices.list()
-  * `references` \- List of reference audio samples for instant voice cloning. Default: []
-  * `prosody` \- Speech speed and volume settings. Default: None (uses natural prosody)
-  * `top_p` \- Nucleus sampling parameter for token selection. Range: 0.0-1.0. Default: 0.7
-  * `temperature` \- Randomness in generation. Range: 0.0-1.0. Default: 0.7. Higher = more varied, lower = more consistent
-  * `max_new_tokens` \- Maximum number of tokens to generate. Default: 1024
-  * `repetition_penalty` \- Penalty for repeated tokens. Default: 1.2
-  * `min_chunk_length` \- Minimum chunk length for generation. Default: 50
-  * `condition_on_previous_chunks` \- Whether to condition generation on previous chunks. Default: True
-  * `early_stop_threshold` \- Threshold for early stopping. Default: 1.0
+Seconds of silence, counted from the end of what the agent last said, before this follow-up, 3 to 600 seconds.
 
+#### message
 
+Text the agent says word for word as this follow-up, at most 500 characters. `{{variable}}` placeholders are filled in for each session. "" (default) lets the agent word the follow-up itself.
 
-## TTSRequest Objects
+## AgentReengageSchedulePatchParam Objects
     
     
-    class TTSRequest(BaseModel)
+    class AgentReengageSchedulePatchParam(TypedDict)
     
 
-Request parameters for text-to-speech generation. This model is used internally for WebSocket streaming. For the HTTP API, parameters are passed directly to methods. **Attributes** :
+Evenly spaced follow-ups, expanded into reengage.steps on write.
 
-  * `text` \- Text to synthesize into speech
-  * `chunk_length` \- Characters per generation chunk. Range: 100-300. Default: 200
-  * `format` \- Audio output format. Options: “mp3”, “wav”, “pcm”, “opus”. Default: “mp3”
-  * `sample_rate` \- Audio sample rate in Hz. If None, uses format-specific default
-  * `mp3_bitrate` \- MP3 bitrate in kbps. Options: 64, 128, 192. Default: 128
-  * `opus_bitrate` \- Opus bitrate in kbps. Options: -1000 (automatic), 24, 32, 48, 64. Defaults to -1000, the same as the API
-  * `references` \- List of reference audio samples for voice cloning. Default: []
-  * `reference_id` \- Voice model ID for using a specific voice. Default: None
-  * `normalize` \- Whether to normalize/clean the input text. Default: True
-  * `language` \- BCP-47 tag of the text’s language for text normalization. Defaults to None, which leaves the field out of the request
-  * `latency` \- Generation mode. Options: “normal”, “balanced”. Default: “balanced” “low” is also accepted; it gives earlier first audio on s3-pro.
-  * `prosody` \- Speech speed and volume settings. Default: None
-  * `top_p` \- Nucleus sampling for token selection. Range: 0.0-1.0. Default: 0.7
-  * `temperature` \- Randomness in generation. Range: 0.0-1.0. Default: 0.7
-  * `max_new_tokens` \- Maximum number of tokens to generate. Default: 1024
-  * `repetition_penalty` \- Penalty for repeated tokens. Default: 1.2
-  * `min_chunk_length` \- Minimum chunk length for generation. Default: 50
-  * `condition_on_previous_chunks` \- Whether to condition generation on previous chunks. Default: True
-  * `early_stop_threshold` \- Threshold for early stopping. Default: 1.0
+#### first_seconds
 
+Seconds of silence, counted from the end of what the agent last said, before the first follow-up, 3 to 600 seconds.
 
+#### interval_seconds
 
-## StartEvent Objects
+Seconds of silence after one follow-up before the next, 3 to 600 seconds.
+
+#### count
+
+How many follow-ups, 1 to 10.
+
+#### messages
+
+Texts the agent says word for word, one per follow-up in order, at most `count` items, each with the limits of a step’s message. With fewer items than `count` the last one repeats. Omit it and the agent words every follow-up itself.
+
+## AgentReengagePatchParam Objects
     
     
-    class StartEvent(BaseModel)
+    class AgentReengagePatchParam(TypedDict)
     
 
-WebSocket start event to initiate TTS streaming. **Attributes** :
+#### enabled
 
-  * `event` \- Event type identifier, always “start”
-  * `request` \- TTS configuration for the streaming session
+Whether the agent follows up when the caller stays silent (default false). `steps` sets when and what it says. Turning this off keeps the steps.
 
+#### steps
 
+The follow-ups the agent makes while the caller stays silent, in order, 1 to 10 steps. Used only while `enabled` is true. A new agent starts with two steps, after 8 and 10 seconds. When the caller speaks, the sequence starts over from the first step. Agents created before these settings existed keep their earlier behavior until changed: follow-ups after 5 and 10 seconds, then a hangup 10 seconds later. Replaces the whole list. Cannot be sent together with `schedule`.
 
-## TextEvent Objects
+#### exhausted_action
+
+What happens when the last follow-up goes unanswered. `wait` (what a new agent starts with): the agent stays quiet until hangup_after_seconds ends the call. `hangup`: the agent hangs up after `exhausted_after_seconds` more seconds of silence. hangup_farewell_mode applies to either hangup. Agents created before this setting existed are on `hangup` until changed.
+
+#### exhausted_after_seconds
+
+Seconds of silence after the last follow-up before the agent hangs up, 3 to 600 seconds (default 10). Used only when `exhausted_action` is `hangup`.
+
+#### schedule
+
+Shorthand for evenly spaced follow-ups, accepted on writes only and never returned. It replaces `steps` with `count` steps (the first after `first_seconds`, each later one after `interval_seconds`) and sets `exhausted_after_seconds` to `interval_seconds` unless the same request sets it. `exhausted_action` stays as it is. Cannot be sent together with `steps`.
+
+## AgentTransferPressKeysPatchParam Objects
     
     
-    class TextEvent(BaseModel)
+    class AgentTransferPressKeysPatchParam(TypedDict)
     
 
-WebSocket event to send a text chunk for synthesis. **Attributes** :
+#### enabled
 
-  * `event` \- Event type identifier, always “text”
-  * `text` \- Text chunk to synthesize
+When true, on the call to this destination the agent can press phone keys to get through the menu (`_press_keys`), and stay silent while the menu or a hold message plays (`_skip_turn`), before it briefs the person who answers. It works the same whether the caller’s own call is inbound or outbound, and does not depend on `tools.system_tools.press_keys`.
 
+#### instructions
 
+How to get through this number’s phone menu, written for the agent, such as `Press 2 for billing, then enter extension 204.` Optional, at most 500 characters. `{{variable}}` placeholders are filled in for each session. Without it the agent picks keys from the destination’s label and description and from what the caller asked for. Used only while enabled is true, and kept when it is false.
 
-## FlushEvent Objects
+## AgentTransferDestinationPatchParam Objects
     
     
-    class FlushEvent(BaseModel)
+    class AgentTransferDestinationPatchParam(TypedDict)
     
 
-WebSocket event to force immediate audio generation from buffered text. Use this to ensure all buffered text is synthesized without waiting for more input. **Attributes** :
+#### phone_number
 
-  * `event` \- Event type identifier, always “flush”
+Destination in E.164, for type `phone`. Calls through a number bought on the platform can only be transferred to the supported countries. A number in another country is dialed by your own carrier, so it needs an imported SIP number: any imported number for a cold transfer, one with termination configured for a warm transfer. Without such a number in the team the write is rejected. On a call through any other number the destination is left out, and the agent cannot transfer to it.
 
+#### sip_uri
 
+Destination for type `sip`: the SIP address to transfer the call to, written `sip:user@host[:port][;transport=udp|tcp|tls]`, for example `sip:support@pbx.example.com`. The host must be a public domain name or IP address, and a `sips:` URI uses TLS. The URI holds only the address, in at most 512 characters: a password, headers or any other parameter is rejected, so use `auth_username` and `auth_password` for credentials and `headers` for SIP headers. Dynamic variables are not supported in the URI.
 
-## CloseEvent Objects
-    
-    
-    class CloseEvent(BaseModel)
-    
+#### post_dial_digits
 
-WebSocket event to end the streaming session. **Attributes** :
-
-  * `event` \- Event type identifier, always “stop”
-
-
-
-## TTSTimestampSegment Objects
-    
-    
-    class TTSTimestampSegment(BaseModel)
-    
-
-Timing of one piece of text (usually a word) in generated speech. **Attributes** :
-
-  * `text` \- The text covered by this entry. Punctuation is not included, and languages written without spaces are split per character.
-  * `start` \- Start time in seconds
-  * `end` \- End time in seconds
-
-
-
-## TTSAlignment Objects
-    
-    
-    class TTSAlignment(BaseModel)
-    
-
-Timing snapshot for one text chunk. **Attributes** :
-
-  * `segments` \- Timing entries produced so far, with times measured from the start of the chunk’s audio
-  * `audio_duration` \- Seconds of the chunk’s audio rendered so far
-
-
-
-## TTSTimestampEvent Objects
-    
-    
-    class TTSTimestampEvent(BaseModel)
-    
-
-One event from a text-to-speech stream with timestamps. Audio and timing travel together but are not aligned to each other: `audio` is the next piece of the audio file, while `alignment` is the newest timing snapshot for the text chunk `chunk_seq`. Each snapshot replaces the earlier one for the same chunk. The stream objects do this bookkeeping for you and expose the result as `segments`. **Attributes** :
-
-  * `audio` \- Next audio bytes. Join them in arrival order to get the complete audio. May be empty on a closing event that only corrects timings.
-  * `content` \- Text of the chunk that `alignment` describes. Long input is split into several chunks.
-  * `alignment` \- Newest timing snapshot for chunk `chunk_seq`, or None when there is none yet or the API cannot time this text
-  * `chunk_seq` \- Index of the text chunk that `content` and `alignment` describe
-  * `chunk_audio_offset_sec` \- Where that chunk starts in the complete audio, in seconds
-
-
-
-#### segments
-    
-    
-    @property
-    def segments() -> list[TTSTimestampSegment]
-    
-
-This event’s snapshot with times measured from the start of the complete audio.
-
-## TTSTimestampResult Objects
-    
-    
-    class TTSTimestampResult(BaseModel)
-    
-
-Complete audio together with the timing of its text. The API cannot always time the text, for example when it contains no words (only punctuation or a sound tag such as “[sigh]”). The audio is complete in that case too, but `segments` is empty and `duration` is None. Parts of a long text can also be missing from `segments` for the same reason. **Attributes** :
-
-  * `audio` \- Complete audio as bytes
-  * `segments` \- Timing entries (usually words) in speaking order, with times in seconds from the start of `audio`. Empty when the API returned no timings.
-  * `duration` \- Length of `audio` in seconds as reported by the API, or None when the API did not report it. The API reports it together with the timings, so it is None when the end of the audio has no timings. It is never measured from `audio`; decode the audio if you need its length in that case.
-
-
+Keys pressed once the destination answers, to reach an extension behind a main number or to get through a fixed phone menu, such as `204` or `ww1w204#`. Optional, for `phone` and `sip` destinations. Allowed: `0-9`, `*`, `#`, `w` (a half-second pause) and `W` (a one-second pause), at most 32 of them. A custom dynamic variable such as `{{extension}}` is filled in for each session; system variables are not supported. The value as written, variables included, is at most 100 characters and holds at most 4 variables, each occurrence of a repeated variable counted. When a session has no usable value for it (missing, empty, or not keys once filled in), a transfer to this destination is refused on that session and the agent tells the caller; with `variables.on_missing` set to `reject`, a missing value refuses the session like any other variable. Pressed on warm transfers only: a cold transfer saves it but presses nothing. With `warm_human_detection` on, and always for `direct`, the transfer counts as answered only once a person speaks after the keys: see `warm_human_detection`. Do not put sensitive values in it, because it travels with the call setup. Empty or absent means no keys.
 
 #### headers
+
+SIP destinations only: custom SIP headers sent with the transferred call, as an object of header names and values, up to 20. A name starts with `X-` followed by letters, digits and hyphens, at most 64 characters in all, or is `User-to-User`. Names are not case-sensitive and `X-Fish-` names are reserved for headers the platform adds itself. A value is 1 to 1024 printable ASCII characters (128 for `User-to-User`) and can contain dynamic variables such as `{{customer_id}}`, filled in when the session starts. When a value cannot be filled in for a call, for example because a variable has no value and no default, the destination is left out of that call. A warm transfer sends the headers on the call the agent places to the destination. A cold transfer hands them to the caller’s carrier, which decides whether to pass them on.
+
+#### warm_briefing_type
+
+How `warm_briefing_instructions` is used. Applies to warm transfers whose warm_connect is `confirm` or `briefing`, and is ignored for cold transfers and `direct`. `prompt` (the default): the instructions guide the agent, which words the briefing itself and adds what it knows about the call. `fixed`: the instructions, with `{{variable}}` placeholders filled in, are exactly what the agent says to the person who answers, with nothing added. With `briefing`, the caller is connected once it is said. With `confirm`, the agent then waits for the person’s answer and can still tell them more about the call if they ask. When `warm_briefing_instructions` is empty, or only whitespace once placeholders are filled in, `fixed` works like `prompt`. With `warm_press_keys` on and `warm_human_detection` off, the agent first gets through the phone menu and says the instructions once a person answers.
+
+#### warm_human_detection
+
+Applies to warm transfers whose warm_connect is `confirm` or `briefing`, and is ignored for cold transfers and `direct`. When true, once the destination answers, the agent stays silent until the other side speaks, then classifies the pickup. A person is briefed as usual. Voicemail or an IVR (phone menu) ends the transfer as failed. A hold queue or silence keeps the agent waiting until `warm_confirm_timeout_seconds` ends the attempt as unreachable. With `post_dial_digits` set, the main number answers first, so the transfer counts as answered only once a person speaks after the keys: hold messages and ringing before that keep the agent silent and waiting. `warm_ring_timeout_seconds`, counted from the dial, bounds that wait and ends it as no answer; `warm_confirm_timeout_seconds` starts when the person speaks. A `direct` destination with `post_dial_digits` always waits this way, then joins the caller once the person has spoken and paused for 1.5 seconds without saying more. If the person keeps talking, the caller is joined about 3 seconds after the person is first heard, once what they said so far has been checked (up to about 3 seconds more). Voicemail or an IVR recognized while it waits fails the transfer instead. A failed transfer follows `on_failure`. Leave it off for destinations whose people are only reachable through a phone menu, because the menu stops the transfer.
+
+#### warm_press_keys
+
+Beta. Key presses on the call in which the agent reaches this destination, for a number that an automated phone menu answers before a person does. Applies to warm transfers whose warm_connect is `confirm` or `briefing`, and is ignored for cold transfers and `direct`. It has no effect while warm_human_detection is true, because that setting ends the transfer when a phone menu answers. With warm_briefing_type `fixed`, the agent gets through the menu first and says `warm_briefing_instructions` word for word once a person answers, unless that text is empty or only whitespace once placeholders are filled in, in which case it words the briefing itself as with `prompt`. The time spent in the menu counts toward `warm_confirm_timeout_seconds`, so such a destination usually needs a longer one. Absent means off. The list of destinations is replaced as a whole, so a destination sent without the field has it off.
+
+#### warm_consult_uses_agent_settings
+
+Compatibility option for warm transfers whose warm_connect is `confirm` or `briefing`, ignored for cold transfers and `direct`. Absent or true (recommended): on the call in which the agent briefs the destination, the agent uses the same turn-taking (response timing: `eagerness`, `response_wait_ms` and `response_max_wait_ms`), interruption (`interruption_sensitivity` and `interruption_ignore_phrases`) and language (`voice.speaking_language`) settings as on the call with the caller. False: that call keeps the older fixed behavior. Destinations that existed before this setting were set to false so their behavior did not change. Either way the destination can interrupt the agent on that call, whatever `interruptible` is set to, except while the agent says `warm_briefing_instructions` word for word under warm_briefing_type `fixed`; talking over that line does not stop it. A destination sent without the field keeps the value of the existing destination it replaces (same label, else a renamed one with the same phone number or SIP URI) and is true when it is new. Send true to switch a destination to the agent’s settings.
+
+#### warm_connected_tone
+
+Warm transfers only (all three `warm_connect` options), ignored for cold transfers. When true, the caller and the person at the destination both hear a built-in tone of about one second the moment the destination is connected into the caller’s call. Independent of `warm_connected_announcement_mode`: both can be on, and then the tone plays first and the announcement follows. Default false: no tone. Kept when the transfer is switched to cold, and has no effect there.
+
+#### warm_connected_announcement_mode
+
+Warm transfers only (all three `warm_connect` options), ignored for cold transfers. A line the agent says, in its own voice, to the caller and the person at the destination right after they are connected, played once and not interruptible, after which the agent leaves. Independent of `warm_connected_tone`: when both are on, the tone plays first and this line follows. `off` (default): no line. `generated`: the agent writes one short line in the caller’s language telling both sides who they are connected with and why, starting when the transfer starts; `warm_connected_announcement_instructions` can replace what the line says. `fixed`: the agent says `warm_connected_announcement_message` word for word. The line plays only once its voice is ready, and nothing replaces it: when they connect it is checked once, and with `warm_connected_tone` on it is checked again when the tone ends, so a line that becomes ready during the tone still follows it. Not ready by then (not yet written, or its voice failed): only the tone plays if `warm_connected_tone` is on, otherwise nothing plays. A value outside these three is rejected. Kept when the transfer is switched to cold, and has no effect there.
+
+#### warm_connected_announcement_instructions
+
+Used when `warm_connected_announcement_mode` is `generated`: optional instructions for what the line says, for example “Call them our billing team.” They replace the default instructions about what to say (who the caller is connected with, about what); the rules stay the same: one short sentence, in the caller’s language, no greeting or question. Empty (default) uses the default instructions. At most 500 characters (counted in UTF-16 code units; most emoji count as two), with surrounding whitespace removed. It can contain dynamic variables such as `{{team_name}}`, filled in when the session starts, and an unknown `{{system.*}}` variable is rejected. Stored apart from `warm_connected_announcement_message` and kept when the mode changes; no effect on cold transfers.
+
+#### warm_connected_announcement_message
+
+Used when `warm_connected_announcement_mode` is `fixed`: the line the agent says word for word to the caller and the destination when they are connected, at most 500 characters (counted in UTF-16 code units; most emoji count as two), with surrounding whitespace removed. It can contain dynamic variables such as `{{team_name}}`, filled in when the session starts, and an unknown `{{system.*}}` variable is rejected. A line that is empty once filled in plays nothing, as if the mode were `off`. Stored apart from `warm_connected_announcement_instructions` and kept when the mode changes; no effect on cold transfers.
+
+#### auth_username
+
+SIP destinations in `warm` mode only: the digest username the destination’s SIP server asks for. The agent places the call to a warm destination itself and answers the server’s 401 or 407 challenge with this username and the stored password. A response that carries it means a password is stored. A `cold` destination sent with it is rejected: a cold transfer hands the call to the caller’s carrier, which dials the destination and never has the credentials. Send null or an empty string to remove the credentials. A destination sent without the field keeps the credentials of the existing destination it replaces (same label, else a renamed one with the same SIP URI) while it stays a warm SIP destination on the same host and port, and loses them otherwise.
+
+#### auth_password
+
+Write-only digest password that goes with `auth_username`. It is stored encrypted and no response ever returns it. Omit it, or send an empty string, to keep the password already stored for a destination with the same SIP host and port and the same `auth_username`. It is required when the destination is new or its host, port or username changed. Sending the password that is already stored changes nothing. A new password takes effect on calls once the agent is published.
+
+## AgentVoicemailDetectionPatchParam Objects
     
     
-    @property
-    def headers() -> httpx.Headers
+    class AgentVoicemailDetectionPatchParam(TypedDict)
     
 
-Headers of the HTTP response, for example `x-fish-trace-id`. Empty on a model that was created without a response.
+#### enabled
 
-# fishaudio.types.auth
+Whether the agent detects voicemail on outbound phone calls. Default false.
 
-Types of `client.auth`.
+#### action
 
-## EphemeralToken Objects
+What the agent does when the call reaches voicemail. `hang_up` (default) ends the call without leaving a message. `leave_message` waits for the greeting to finish, leaves a message and then ends the call. `message_mode` sets how the message is made.
+
+#### message_mode
+
+How the voicemail message is made. It only matters when `action` is `leave_message`. With `generated` the agent’s model writes a short message when the voicemail is recognized, and follows what the system prompt says to leave on a voicemail if it says anything. With `fixed` the agent says `message` word for word. A `fixed` mode with an empty `message` leaves a generated message. Omitted means `generated`, and a read leaves the field out at `generated`.
+
+#### message
+
+The message the agent says word for word in the `fixed` message_mode, at most 2000 characters. A `message` sent without `message_mode: "fixed"` is stored but not said. `{{variable}}` placeholders are filled in for each call. On a call where one of them has no value, or where the text is blank once they are filled in, the agent hangs up without leaving a message. Kept when `message_mode` is `generated` or `action` is `hang_up`. "" clears it, and an empty message is left out of what a read returns.
+
+## AgentOutboundPatchParam Objects
     
     
-    class EphemeralToken(APIModel)
+    class AgentOutboundPatchParam(TypedDict)
     
 
-A one-time `ek-fish-` token, minted for a browser, mobile or desktop client to connect to Fish Audio directly. The token is shown masked when the object is printed or logged; the `token` attribute holds the value to hand to the client. **Attributes** :
+#### voicemail_detection
 
-  * `token` \- The token (`ek-fish-...`). The API returns it once
-  * `token_id` \- Identifier of the token (`etk_...`), not secret
-  * `expires_at` \- When the token can no longer be redeemed (UTC, ISO 8601)
-  * `expires_in` \- Seconds from minting until `expires_at`
-  * `scopes` \- The scopes the token carries
-  * `single_use` \- Whether the token is used up by its first request or connection
-  * `max_session_duration_seconds` \- How long a WebSocket session on the token can last
+Voicemail detection on outbound phone calls. When it is on and the call reaches a voicemail greeting, the agent does what `action` says. A call screener, a phone menu or a hold queue is not voicemail and does not trigger it. Inbound calls and web and API sessions ignore it. Fields you leave out keep their value.
 
+## AgentEchoGuardPatchParam Objects
+    
+    
+    class AgentEchoGuardPatchParam(TypedDict)
+    
 
+#### web_voice
+
+Voice calls in a browser or app (web widget, SDK, test calls). Null uses the default (on).
+
+#### phone_inbound
+
+Inbound phone calls. Null uses the default (on).
+
+#### phone_outbound
+
+Outbound phone calls. Null uses the default (off).
+
+## AgentTurnDetectorPatchParam Objects
+    
+    
+    class AgentTurnDetectorPatchParam(TypedDict)
+    
+
+#### model
+
+The model that judges the end of the caller’s turn. `fish` is Fish Audio’s turn detection model. It waits for the end of the caller’s thought, so a caller who pauses between two sentences or between groups of digits is less often answered in the middle. `legacy` is the earlier model. It answers sooner after a sentence that sounds complete. The default is `fish`. An account whose agents ran the earlier model before this setting existed has `legacy` as its default, so they behave as they did. An agent that never set the model reads the default, and a new agent is created with it.
+
+## AgentConversationPatchParam Objects
+    
+    
+    class AgentConversationPatchParam(TypedDict)
+    
+
+#### interruption_sensitivity
+
+How much caller speech counts as an interruption while the agent speaks. With `low` the agent stops only for a firm, worded interjection and talks through background noise and short acknowledgements. `balanced` (default) interrupts on normal speech. With `high` the agent stops on the caller’s first word. With `immediate` the agent stops at the caller’s first sound, so backchannels such as “okay” and “yeah” stop it too, and it picks up where it stopped when the caller was only backchanneling or did not take the turn. `immediate` is only available to teams it has been enabled for, other teams get a 403 when they set it.
+
+#### backchannel
+
+The agent’s backchannels: a short “mm-hmm” or “okay” when the caller pauses. Applies to speech engines that backchannel, which is live3 today, and is ignored on the others. Fields you leave out keep their value.
+
+#### reengage
+
+Silence follow-ups: whether the agent speaks up while the caller stays silent, when, what it says, and what happens after the last follow-up. Fields you send replace the stored value, fields you leave out are kept.
+
+#### hangup_farewell_mode
+
+What the agent says before a silence hangup. `off` (default) hangs up without a word, `generated` says a short goodbye, `fixed` says hangup_farewell_message. A `fixed` mode with an empty message falls back to `generated`. If the caller speaks during the goodbye, the call goes on.
+
+#### hangup_farewell_message
+
+The goodbye said verbatim in the `fixed` hangup_farewell_mode, at most 500 characters. `{{variable}}` placeholders are filled in for each session. "" clears it.
+
+#### echo_guard
+
+Echo guard. For the first 3 seconds after the agent first starts talking in a call, the caller cannot interrupt it and anything the caller says while the agent is talking is not heard. This stops the agent’s own voice, echoing back from a speakerphone or laptop, from cutting it off. Per channel: true on, false off, null uses the default (on for web_voice and phone_inbound, off for phone_outbound). Channels you send replace the stored value, null on a channel resets it to the default, channels you leave out are kept. null resets every channel.
+
+#### turn_detector
+
+Turn detector: how the agent decides the caller has finished speaking, so it can answer. Applies to agents whose `voice.engine` is `fish_tts`. It has no effect when `asr.model` is a Fish realtime model (`fish_audio:transcribe-stream-1` or `fish_audio:transcribe-stream-2`), which detects the end of the turn itself. Fields you send replace the stored values, fields you leave out are kept. null on a field, or for the whole object, goes back to the default, which the response reports.
+
+## PressKeysPatchParam Objects
+    
+    
+    class PressKeysPatchParam(TypedDict)
+    
+
+#### enabled
+
+When true, the agent gets two tools on outbound phone calls. `_press_keys` presses phone keys to get through an automated phone menu, and `_skip_turn` stays silent for a turn while a menu or a hold message plays. An agent test on the `phone_outbound` channel has them as well. Inbound calls and web and API sessions ignore it.
+
+## SystemToolsPatchParam Objects
+    
+    
+    class SystemToolsPatchParam(TypedDict)
+    
+
+#### press_keys
+
+Beta. Key presses on outbound phone calls, for calls that reach an automated phone menu before a person. The fields sent are written, the others stay as they are.
+
+## AgentToolsPatchParam Objects
+    
+    
+    class AgentToolsPatchParam(TypedDict)
+    
+
+#### tool_ids
+
+Replaces the attached tool set wholesale. Every id must be an existing tool in the agent’s workspace, else 422.
+
+## ConversationInitWebhookParam Objects
+    
+    
+    class ConversationInitWebhookParam(TypedDict)
+    
+
+#### secret
+
+Optional HMAC-SHA256 signing secret (X-Fish-Webhook-Signature). Write-only: reads report `has_secret` instead of the value. Omit it (or send null) to keep the secret already stored for the same url; send an empty string to remove it.
+
+#### keep_previous_secret_for_seconds
+
+Secret rotation. When `secret` replaces the stored secret, the replaced one keeps signing as a second `v1` for this many seconds (at most 7 days), so your endpoint can switch without dropping a delivery. Omit it to switch at once. With the secret kept, 0 ends an open rotation window and any other value is ignored. Takes effect after the next publish.
+
+#### timeout_seconds
+
+How long the platform waits for the endpoint before connecting the call without variables.
+
+## PostCallWebhookParam Objects
+    
+    
+    class PostCallWebhookParam(TypedDict)
+    
+
+#### secret
+
+Optional HMAC-SHA256 signing secret (X-Fish-Webhook-Signature). Write-only: reads report `has_secret` instead of the value. Omit it (or send null) to keep the secret already stored for the same url; send an empty string to remove it.
+
+#### keep_previous_secret_for_seconds
+
+Secret rotation. When `secret` replaces the stored secret, the replaced one keeps signing as a second `v1` for this many seconds (at most 7 days), so your endpoint can switch without dropping a delivery. Omit it to switch at once. With the secret kept, 0 ends an open rotation window and any other value is ignored. Takes effect after the next publish.
+
+## AgentWebhooksPatchParam Objects
+    
+    
+    class AgentWebhooksPatchParam(TypedDict)
+    
+
+#### conversation_init
+
+Pre-call webhook for inbound phone calls: called while the call is being set up; the response’s dynamic_variables render into the published prompt before the agent speaks. An explicit null removes it. Takes effect after the next publish.
+
+#### post_call
+
+Up to 5 endpoints, each receiving every post-call event. Replaces the configured list wholesale; a single object is still accepted and is stored as a one-element list, and null (or an empty list) clears every endpoint. URLs must be unique.
+
+## AgentKnowledgeBasePatchParam Objects
+    
+    
+    class AgentKnowledgeBasePatchParam(TypedDict)
+    
+
+#### enabled
+
+Whether the agent retrieves from its attached sources. Defaults to true when omitted alongside a non-empty knowledge_source_ids; send false explicitly to attach sources without using them yet.
+
+#### knowledge_source_ids
+
+Replaces the attached knowledge sources wholesale. Every id must be an existing knowledge source visible to the agent, else 422: a workspace knowledge source, or this agent’s own private one. Another agent’s private knowledge source is refused. Leaving a private id out only unmounts it from the draft; it is not deleted. To delete it, use `DELETE /v1/agent/knowledge-sources/{source_id}`. The read-only knowledge_sources field returned by GET is not accepted here: remove it before sending a GET knowledge_base back.
+
+## AgentLLMCustomConfigParam Objects
+    
+    
+    class AgentLLMCustomConfigParam(TypedDict)
+    
+
+#### api_key
+
+Sent to your endpoint as the Authorization bearer token; write-only, reads return null. Required when introducing `custom`; omit to keep the stored key when updating.
 
 #### headers
+
+Extra headers sent on every request to your endpoint, such as `x-vercel-protection-bypass`. Reads return the stored map. Omit to keep the stored headers, `{}` clears them.
+
+#### response_timeout_ms
+
+Milliseconds each request waits for your endpoint to start its response (the response headers, not the first token), 1000 to 60000. Past it the request fails as a `timeout` and is sent once more; once the response has started nothing limits it. Default 10000 (10 seconds). Omit to keep the stored value; send 10000 to go back to the default. With `llm.fallback.mode` `manual` the endpoint’s `llm.fallback.primary.ttft_timeout_ms` applies instead.
+
+## AgentLLMParallelParam Objects
     
     
-    @property
-    def headers() -> httpx.Headers
+    class AgentLLMParallelParam(TypedDict)
     
 
-Headers of the HTTP response. Empty on a model that was created without a response.
+#### kick_in_ms
+
+The agent’s own model keeps the reply if its first token comes within this many milliseconds; past it, this fallback’s reply is used. The other request is cancelled.
+
+## AgentLLMFallbackModelParam Objects
+    
+    
+    class AgentLLMFallbackModelParam(TypedDict)
+    
+
+#### custom
+
+A customer endpoint, with the same rules as `llm.custom`. Omit `api_key` to keep the stored key of the fallback with the same `base_url` and `model`.
+
+#### ttft_timeout_ms
+
+Milliseconds the model gets to start its reply (first text or tool call). Past it, the reply moves to the next fallback model. Not set: defaults to 5000 ms (5 seconds).
+
+#### total_timeout_ms
+
+Milliseconds the model gets to finish its reply. Past it, a reply nothing of which was spoken yet moves to the next fallback model; one already being spoken fails like any failed reply. At least `ttft_timeout_ms` when both are set. Not set: no limit.
+
+#### parallel
+
+First entry only: request this model together with the agent’s own model. Both requests bill their tokens.
+
+## AgentLLMTimeoutsParam Objects
+    
+    
+    class AgentLLMTimeoutsParam(TypedDict)
+    
+
+The agent’s own model’s timeouts, write model. Unset ttft_timeout_ms = 5000 ms (5 seconds); unset total_timeout_ms = no limit. The two are compared only when both are set.
+
+#### ttft_timeout_ms
+
+Milliseconds the model gets to start its reply (first text or tool call). Past it, the reply moves to the next fallback model. Not set: defaults to 5000 ms (5 seconds).
+
+#### total_timeout_ms
+
+Milliseconds the model gets to finish its reply. Past it, a reply nothing of which was spoken yet moves to the next fallback model; one already being spoken fails like any failed reply. At least `ttft_timeout_ms` when both are set. Not set: no limit.
+
+## AgentLLMFallbackParam Objects
+    
+    
+    class AgentLLMFallbackParam(TypedDict)
+    
+
+#### models
+
+Fallback models in order, 1 to 3. Only with mode `manual`.
+
+#### primary
+
+The agent’s own model’s timeouts. Only with mode `manual`.
+
+## AgentLLMPatchParam Objects
+    
+    
+    class AgentLLMPatchParam(TypedDict)
+    
+
+#### custom
+
+Your own OpenAI-compatible endpoint; mutually exclusive with `model`, explicit null reverts to the platform model. It has no fallback by default: if it keeps failing, the call ends. To have other models answer, set `fallback` to mode `manual` with `models`.
+
+#### fallback
+
+What the agent tries after its model fails. `platform` (default): the platform’s built-in fallback for platform models, none for `custom`. `manual`: `models` in order. `off`: no other model. Replaces the whole fallback; null means `platform`.
+
+## AgentConfigPatchParam Objects
+    
+    
+    class AgentConfigPatchParam(TypedDict)
+    
+
+#### mode
+
+What runs the agent’s voice calls. pipeline, the default, chains the agent’s speech recognition (asr), language model (llm) and speech model (voice.engine). realtime (preview) puts Fish Audio’s realtime voice model, realtime-1-mini, on the call. One model listens, takes turns, writes the replies and speaks them in the agent’s voice (voice.voice_id), with the agent’s prompt and tools. Under realtime the agent keeps its llm, asr, voice.engine, voice.tts_model and turn-taking settings. They do not act on a realtime call and run the agent’s text conversations, its tests and the calls the realtime model does not take. It runs sessions in every language. A call it cannot take runs as pipeline with the agent’s text-to-speech model. Knowledge base documents are not used on realtime calls.
+
+#### variables
+
+Default values for the {{placeholders}} in the configured text, used when the session supplies none (the map replaces as a whole), and on_missing for a placeholder with neither: keep leaves it as written (default), empty renders it as empty text, reject refuses the session.
+
+## AgentCreateTemplateParam Objects
+    
+    
+    class AgentCreateTemplateParam(TypedDict)
+    
+
+The template to start a new agent from. The server lays the template’s config for one conversation language under the request’s `config`, and records the template on the agent.
+
+#### key
+
+Key of a published template, as `GET /v1/agent/templates` lists it. An unknown or unpublished key is a 422.
+
+#### version
+
+The template version you read. Optional. Only the latest version is supported for now: when sent it must equal the template’s current version, else 409 with the current version in the message. Reading and creating from an earlier version will be supported later.
+
+#### language
+
+The conversation language whose content of the template is used. Default `"en"`. A language the template has no content in is a 422 that lists the ones it has.
+
+#### fields
+
+Values for the fields the template declares (`GET /v1/agent/templates/{key}` lists them), by field key. A key the template does not declare is a 422, and so is a required field that is missing or only whitespace. Each value is written into `config.variables.defaults` under its key, over the default of the same name; an optional field left out is written as an empty string, so its `{{placeholder}}` renders as empty text.
+
+## AgentImageAvatarParam Objects
+    
+    
+    class AgentImageAvatarParam(TypedDict)
+    
+
+#### url
+
+HTTPS image URL displayed in place of the default avatar (`https://` only, no embedded credentials or whitespace, up to 2,048 characters).
+
+## AgentIntegrationPreToolSpeechParam Objects
+    
+    
+    class AgentIntegrationPreToolSpeechParam(TypedDict)
+    
+
+An integration attachment’s setting, the same shape as a tool’s so both can grow the same options. No `static`: there is no line to say.
+
+## AgentOrbAvatarParam Objects
+    
+    
+    class AgentOrbAvatarParam(TypedDict)
+    
+
+#### color_1
+
+Primary orb gradient color as a 6-digit hex value (e.g. `7cc4ff`).
+
+#### color_2
+
+Secondary orb gradient color as a 6-digit hex value (e.g. `0a3f8f`).
+
+## AgentSessionContextParam Objects
+    
+    
+    class AgentSessionContextParam(TypedDict)
+    
+
+Per-session overrides of the agent’s context switches (the config’s `context` section). A switch left out follows the agent.
+
+#### current_time
+
+Whether the agent knows the current date and time in this session. Omit it to follow the agent’s `context.current_time`. `false` withholds both from this session, `true` injects them even when the agent has them off.
+
+## AgentSessionAsrOverridesParam Objects
+    
+    
+    class AgentSessionAsrOverridesParam(TypedDict)
+    
+
+Per-session subset of the agent config’s asr section, same field names.
+
+#### model
+
+Speech recognition model for this session, same values as the agent’s `asr.model`.
+
+## AgentLLMCustomParam Objects
+    
+    
+    class AgentLLMCustomParam(TypedDict)
+    
+
+Write model: full base_url policy + caps; stored values come only from here.
+
+#### api_key
+
+Sent to your endpoint as the Authorization bearer token; write-only, reads return null. Required when introducing `custom`; omit to keep the stored key when updating.
+
+#### headers
+
+Extra headers sent on every request to your endpoint, such as `x-vercel-protection-bypass`. Reads return the stored map. Omit to keep the stored headers, `{}` clears them.
+
+#### response_timeout_ms
+
+Milliseconds each request waits for your endpoint to start its response (the response headers, not the first token), 1000 to 60000. Past it the request fails as a `timeout` and is sent once more; once the response has started nothing limits it. Default 10000 (10 seconds). Omit to keep the stored value; send 10000 to go back to the default. With `llm.fallback.mode` `manual` the endpoint’s `llm.fallback.primary.ttft_timeout_ms` applies instead.
+
+## AgentLLMFallbackModelPayloadParam Objects
+    
+    
+    class AgentLLMFallbackModelPayloadParam(TypedDict)
+    
+
+One fallback, write model: `model` or `custom`, under the same rules as llm.model / llm.custom.
+
+#### custom
+
+A customer endpoint, with the same rules as `llm.custom`. Omit `api_key` to keep the stored key of the fallback with the same `base_url` and `model`.
+
+#### ttft_timeout_ms
+
+Milliseconds the model gets to start its reply (first text or tool call). Past it, the reply moves to the next fallback model. Not set: defaults to 5000 ms (5 seconds).
+
+#### total_timeout_ms
+
+Milliseconds the model gets to finish its reply. Past it, a reply nothing of which was spoken yet moves to the next fallback model; one already being spoken fails like any failed reply. At least `ttft_timeout_ms` when both are set. Not set: no limit.
+
+#### parallel
+
+First entry only: request this model together with the agent’s own model. Both requests bill their tokens.
+
+## AgentLLMFallbackPayloadParam Objects
+    
+    
+    class AgentLLMFallbackPayloadParam(TypedDict)
+    
+
+Replaces the whole fallback: `mode` and `models` travel together.
+
+#### models
+
+Fallback models in order, 1 to 3. Only with mode `manual`.
+
+#### primary
+
+The agent’s own model’s timeouts. Only with mode `manual`.
+
+## AgentSessionLlmOverridesParam Objects
+    
+    
+    class AgentSessionLlmOverridesParam(TypedDict)
+    
+
+Per-session subset of the agent config’s llm section, same field names.
+
+#### fallback
+
+Replaces the agent’s `llm.fallback` for this session, same shape and rules. Each `custom` entry needs its `api_key`.
+
+## AgentSessionOverridesParam Objects
+    
+    
+    class AgentSessionOverridesParam(TypedDict)
+    
+
+Agent settings to change for this session only. The agent’s `overrides_allowed` must cover each override; if one is not covered, session creation fails with 400. Without an API key, only `language` and `voice_id` can be overridden.
+
+#### first_message_start
+
+When the opener plays in this session instead of the agent’s `prompt.first_message_start`: `agent_first` or `wait_for_caller`. Rides the same `first_message` override switch. `wait_for_caller` is rejected with 422 when the agent’s opener is off and the session brings no `first_message` or `first_message_prompt`.
+
+#### first_message_max_wait_ms
+
+Milliseconds (1000-5000) a `wait_for_caller` session waits before it speaks anyway, instead of the agent’s `prompt.first_message_max_wait_ms`.
+
+#### first_message_interruptible
+
+Whether the caller can cut the opener off in this session, instead of the agent’s `prompt.first_message_interruptible`. `false` protects it: it always plays to the end and what the caller says meanwhile is dropped. Omit it or send `null` to keep the agent’s value.
+
+#### system_prompt
+
+Limited to 64000 tokens (o200k_base), 32000 when `llm.model` is `google/gemma-4-26b-a4b-it`, 32000 on `realtime-1-mini` when `mode` is `realtime` (the agent’s), same budget as the configured prompt it replaces.
+
+#### voice_id
+
+The voice this session speaks instead of the agent’s: a Voice Library voice or one of your clones by id, or one of the live3 speech model’s own voices by its lowercase name (clara, nora, …). A name on a session that runs on Fish TTS speaks the Voice Library counterpart of that voice.
+
+## AgentTestJudgeParam Objects
+    
+    
+    class AgentTestJudgeParam(TypedDict)
+    
+
+The model that judges a `next_reply` or `simulation` test, and how much it reasons before its verdict.
+
+#### model
+
+One of the models `GET /v1/agent/llm-models` lists with `test_judge`.
+
+#### reasoning_level
+
+One of the levels `test_judge.reasoning_levels` lists for the model. Null reasons at the model’s default level.
+
+## AgentTestReferencedToolParam Objects
+    
+    
+    class AgentTestReferencedToolParam(TypedDict)
+    
+
+Tool the runner should (or should not) observe on the next turn. A webhook or client tool is referenced by its library id, an integration tool by “<provider_key>:<tool_name>” (for example “google_calendar:create_event”), a system tool by its tool name (for example “_end_call”). `name` may be left out for a system tool.
+
+## AgentTestSuccessConditionParam Objects
+    
+    
+    class AgentTestSuccessConditionParam(TypedDict)
+    
+
+One natural-language criterion the judge scores on the whole conversation.
+
+## AgentTestParamMatcherParam Objects
+    
+    
+    class AgentTestParamMatcherParam(TypedDict)
+    
+
+How one tool argument is compared: exact string equality, a regular expression searched in the value, or mere presence. Regexes are JavaScript without flags, mock conditions run in the runtime as written and assertions are translated to Python for scoring.
+
+## AgentTestToolCallAssertionParam Objects
+    
+    
+    class AgentTestToolCallAssertionParam(TypedDict)
+    
+
+The agent must have called this tool, optionally with matching arguments, between min_calls and max_calls times (calls that match).
+
+## AgentTestSimulationAssertionsParam Objects
+    
+    
+    class AgentTestSimulationAssertionsParam(TypedDict)
+    
+
+Deterministic checks run before the judge, no LLM involved.
+
+## AgentTestToolMockParam Objects
+    
+    
+    class AgentTestToolMockParam(TypedDict)
+    
+
+A canned result for one library or integration tool, optionally gated on the call arguments. A system tool takes no mock.
+
+## AgentTestToolMocksParam Objects
+    
+    
+    class AgentTestToolMocksParam(TypedDict)
+    
+
+all: every tool answers from a mock, except real_tools, which run for real. selected: only the listed tools do, the rest follow fallback. none: every tool hits its real endpoint.
+
+## AgentTestSimulationContextParam Objects
+    
+    
+    class AgentTestSimulationContextParam(TypedDict)
+    
+
+The run’s platform context switches, the agent config’s `context` section for a test. Off so a date pinned in the prompt holds.
+
+## AgentToolPreToolSpeechParam Objects
+    
+    
+    class AgentToolPreToolSpeechParam(TypedDict)
+    
+
+#### message
+
+What to say. Required, and only used, when `mode` is `static`.
+
+## CallingWindowParam Objects
+    
+    
+    class CallingWindowParam(TypedDict)
+    
+
+Some weekdays, from `start` up to `end` on the local clock.
+
+#### end
+
+Later than `start` on the same day. 24:00 is midnight.
+
+## CallingHoursParam Objects
+    
+    
+    class CallingHoursParam(TypedDict)
+    
+
+#### timezone
+
+The campaign’s time zone, an IANA name.
+
+#### contact_timezone
+
+Which clock each contact’s calling hours are read on. `infer`: the contact’s own `timezone`, else the zones its number can be in, else the campaign’s. `provided`: the contact’s own `timezone`, else the campaign’s. `campaign`: the campaign’s for everyone.
+
+#### excluded_dates
+
+Dates no call is placed on, each written YYYY-MM-DD and read on the same clock as the windows.
+
+## CampaignContactInputParam Objects
+    
+    
+    class CampaignContactInputParam(TypedDict)
+    
+
+One contact to add. A row that cannot be called is left out and named in `rejected`, so `timezone` and `start_at` are checked row by row.
+
+#### to_number
+
+The number to call, in E.164. Spaces, brackets, dots and dashes in it are dropped.
+
+#### metadata
+
+Returned as is on the session of each call to this contact.
+
+#### timezone
+
+The contact’s time zone, an IANA name.
+
+#### start_at
+
+The contact’s earliest call, with an offset or Z.
+
+## CampaignRetryParam Objects
+    
+    
+    class CampaignRetryParam(TypedDict)
+    
+
+#### after_seconds
+
+Seconds after the call before it ended.
+
+## ToolHeaderInputParam Objects
+    
+    
+    class ToolHeaderInputParam(TypedDict)
+    
+
+A header on the PATCH request: same as the create payload except that `value` may be null.
+
+#### value
+
+Header value, always present. A string sets the value (up to 4000 characters, may contain `{{variables}}`); an empty string clears it; null keeps the value already stored for the header with the same name (case-insensitive) and kind, so a header read back from Get Tool with `value: null` can be sent back unchanged. null is accepted only for write-only headers: the credential kinds (authorization_bearer / authorization_basic) and custom headers whose name looks like a credential (containing auth, token, secret, password, cookie, signature, credential, bearer, jwt, api-key or a standalone key). Returns 422 when null is sent for any other header, when the same name appears twice alongside a null, or when no stored header has that name and kind.
+
+## WhatsAppSettingsParam Objects
+    
+    
+    class WhatsAppSettingsParam(TypedDict)
+    
+
+Partial update of a WhatsApp number’s switches: a key you send changes, a key you omit (or send as `null`) keeps its value.
+
+#### calling_enabled
+
+Turn calling on or off. Also applied at Meta, so it can fail with 502, and returns 409 while the WhatsApp account is not `active`.
+
+#### messaging_enabled
+
+Turn text-message replies on or off.
+
+#### audio_reply_enabled
+
+Reply with voice notes (`true`) or text (`false`).
+
+#### typing_indicator_enabled
+
+Show or hide the typing indicator.
+
+# fishaudio.types.agents
+
+Types of `client.agents`.
 
 # fishaudio.types.duplex
 
@@ -5660,101 +5379,67 @@ An event of a type this SDK version does not know. `type` is always “unknown�
 
 Any event of a Duplex session; tell them apart by `type`.
 
-# fishaudio.types.account
+# fishaudio.types.shared
 
-Account-related types (credits, packages, etc.).
+Shared types used across the SDK.
 
-## Credits Objects
+## PaginatedResponse Objects
     
     
-    class Credits(BaseModel)
+    class PaginatedResponse(BaseModel, Generic[T])
     
 
-User’s API credit balance. **Attributes** :
+One page of a list, such as `voices.list()`. The paging fields after `items` are None when the response does not include them. **Attributes** :
 
-  * `id` \- Unique credits record identifier
-  * `user_id` \- User identifier
-  * `credit` \- Current credit balance (decimal for precise accounting)
-  * `created_at` \- Timestamp when the credits record was created
-  * `updated_at` \- Timestamp when the credits were last updated
-  * `has_phone_sha256` \- Whether the user has a verified phone number. Optional
-  * `has_free_credit` \- Whether the user has received free credits. Optional
+  * `total` \- The number of items in this result, only when `total_is_exact` is True (a title search of the public library sorted by `"score"` keeps at most its 200 best matches, and counts those). Otherwise it is a paging hint, not a count: when you browse the public voice library, or search it sorted by `"task_count"`, it stops at about 1,000 (for example 1020 with `page_size=30`), however many voices match.
+  * `items` \- The items of this page
+  * `has_more` \- Whether you can request the next page. False on the last page you can reach, even when more items match (see `window_limited`). Use it, not `total`, to stop paging: go on only while it is True. None when the response does not say.
+  * `total_is_exact` \- True when `total` is the exact number of items in this result.
+  * `window_limited` \- True when items of this result lie past the window that paging can reach (see `max_offset`), or when this page starts at or past `max_offset`. To reach them, narrow the query, for example with `title`.
+  * `max_offset` \- A page must start before this zero-based item offset; a page that starts at or past it has no items. None when the list sets no such limit.
+  * `accessible_upper_bound` \- The most items you can reach by paging with this page size. None when the list sets no such limit.
 
 
 
-## Package Objects
+#### warn_if_deprecated_model
     
     
-    class Package(BaseModel)
+    def warn_if_deprecated_model(
+            model: Optional[str],
+            deprecated: Mapping[str, str] = DEPRECATED_TTS_MODELS) -> None
     
 
-User’s prepaid package information. **Attributes** :
+Emit a FutureWarning if `model` is a key of `deprecated`. `deprecated` maps the deprecated models of one API to their messages: DEPRECATED_TTS_MODELS (the default) or DEPRECATED_ASR_MODELS. FutureWarning, unlike DeprecationWarning, is shown by default in any module, so applications that call the SDK see it. The warning is attributed to the line that called the SDK method (for an async method, the line that awaited it), so Python’s warning filters decide how often it is shown: by default once per such line, so a loop does not repeat it. A coroutine scheduled with asyncio.create_task or gather runs from asyncio’s own code, so its warning is attributed there and shown once in all.
 
-  * `id` \- Unique package identifier
-  * `user_id` \- User identifier
-  * `type` \- Package type identifier
-  * `total` \- Total units in the package
-  * `balance` \- Remaining units in the package
-  * `created_at` \- Timestamp when the package was purchased
-  * `updated_at` \- Timestamp when the package was last updated
-  * `finished_at` \- Timestamp when the package was fully consumed. None if still active
-
-
-
-# fishaudio.types.asr
-
-ASR (Automatic Speech Recognition) related types.
-
-## ASRSegment Objects
+#### warn_if_no_asr_model
     
     
-    class ASRSegment(BaseModel)
+    def warn_if_no_asr_model(model: Optional[str]) -> None
     
 
-A timestamped segment of transcribed text. **Attributes** :
+Emit a FutureWarning when a transcription is sent without a model. `model` is the value the request sends; None or an empty string means none, and the API then runs the request on its default model. Attributed to the line that called the SDK method, as warn_if_deprecated_model is, so Python’s warning filters decide how often it is shown: by default once per such line; under an “error” filter it raises on every call, before the request is sent.
 
-  * `text` \- The transcribed text for this segment
-  * `start` \- Segment start time in seconds
-  * `end` \- Segment end time in seconds
+# fishaudio.types.auth
 
+Types of `client.auth`.
 
-
-## SpeakerTurn Objects
+## EphemeralToken Objects
     
     
-    class SpeakerTurn(BaseModel)
+    class EphemeralToken(APIModel)
     
 
-A stretch of the transcript spoken by one speaker. **Attributes** :
+A one-time `ek-fish-` token, minted for a browser, mobile or desktop client to connect to Fish Audio directly. The token is shown masked when the object is printed or logged; the `token` attribute holds the value to hand to the client. **Attributes** :
 
-  * `speaker` \- Speaker label (e.g., “speaker:0”). Labels identify speakers within one response only
-  * `text` \- What the speaker said in this turn, without inline speaker markers
-  * `start` \- Turn start time in seconds
-  * `end` \- Turn end time in seconds
-
-
-
-## ASRResponse Objects
-    
-    
-    class ASRResponse(BaseModel)
-    
-
-Response from speech-to-text transcription. **Attributes** :
-
-  * `text` \- Complete transcription of the entire audio
-  * `duration` \- Total audio duration in seconds
-  * `segments` \- List of timestamped text segments. Empty if include_timestamps=False
-  * `language` \- Display name of the transcript’s language (e.g., “English”). None if not returned
-  * `language_code` \- Language code of the transcript (e.g., “en”): the detected language, or the requested language if none was detected. None if not returned
-  * `request_id` \- Identifier of this request; quote it when reporting a problem with the request. None if not returned
-  * `speaker_turns` \- Speaker turns in order, with times in seconds. Returned only by models with speaker diarization, and only if include_timestamps=True; empty if no speech was found. None otherwise
+  * `token` \- The token (`ek-fish-...`). The API returns it once
+  * `token_id` \- Identifier of the token (`etk_...`), not secret
+  * `expires_at` \- When the token can no longer be redeemed (UTC, ISO 8601)
+  * `expires_in` \- Seconds from minting until `expires_at`
+  * `scopes` \- The scopes the token carries
+  * `single_use` \- Whether the token is used up by its first request or connection
+  * `max_session_duration_seconds` \- How long a WebSocket session on the token can last
 
 
-
-#### duration
-
-Duration in seconds
 
 #### headers
     
@@ -5763,7 +5448,72 @@ Duration in seconds
     def headers() -> httpx.Headers
     
 
-Headers of the HTTP response, for example `x-fish-trace-id`. Empty on a model that was created without a response.
+Headers of the HTTP response. Empty on a model that was created without a response.
+
+# fishaudio.types.voices
+
+Voice and model management types.
+
+## Sample Objects
+    
+    
+    class Sample(BaseModel)
+    
+
+A sample audio for a voice model. **Attributes** :
+
+  * `title` \- Title/name of the audio sample
+  * `text` \- Transcription of the spoken content in the sample
+  * `task_id` \- Unique identifier for the sample task
+  * `audio` \- URL or path to the audio file
+
+
+
+## Author Objects
+    
+    
+    class Author(BaseModel)
+    
+
+Voice model author information. **Attributes** :
+
+  * `id` \- Unique author identifier
+  * `nickname` \- Author’s display name
+  * `avatar` \- URL to author’s avatar image
+
+
+
+## Voice Objects
+    
+    
+    class Voice(BaseModel)
+    
+
+A voice model. Represents a TTS voice that can be used for synthesis. **Attributes** :
+
+  * `id` \- Unique voice model identifier (use as reference_id in TTS)
+  * `type` \- Model type. Options: “svc” (singing voice conversion), “tts” (text-to-speech)
+  * `title` \- Voice model title/name
+  * `description` \- Detailed description of the voice model
+  * `cover_image` \- URL to the voice model’s cover image
+  * `train_mode` \- Training mode used. Options: “fast”, “full”
+  * `state` \- Current model state. Options: “created”, “training”, “trained”, “failed”
+  * `tags` \- List of tags for categorization (e.g., [“male”, “english”, “young”])
+  * `samples` \- List of audio samples demonstrating the voice
+  * `created_at` \- Timestamp when the model was created
+  * `updated_at` \- Timestamp when the model was last updated
+  * `languages` \- List of supported language codes (e.g., [“en”, “zh”])
+  * `visibility` \- Model visibility. Options: “public”, “private”, “unlist”
+  * `lock_visibility` \- Whether visibility setting is locked
+  * `like_count` \- Number of likes the model has received
+  * `mark_count` \- Number of bookmarks/favorites
+  * `shared_count` \- Number of times the model has been shared
+  * `task_count` \- Number of times the model has been used for generation
+  * `liked` \- Whether the current user has liked this model. Default: False
+  * `marked` \- Whether the current user has bookmarked this model. Default: False
+  * `author` \- Information about the voice model’s creator
+
+
 
 # fishaudio.types.asr_realtime
 
@@ -6174,6 +5924,342 @@ The session ended normally. Always the last event. **Attributes** :
   * `type` \- Event type identifier, always “session_done”
   * `seq` \- Sequence number
   * `stats` \- Totals for the session
+
+
+
+# fishaudio.types.tts
+
+TTS-related types.
+
+## ReferenceAudio Objects
+    
+    
+    class ReferenceAudio(BaseModel)
+    
+
+Reference audio for voice cloning/style. **Attributes** :
+
+  * `audio` \- Audio file bytes for the reference sample
+  * `text` \- Transcription of what is spoken in the reference audio. Should match exactly what’s spoken and include punctuation for proper prosody.
+
+
+
+## Prosody Objects
+    
+    
+    class Prosody(BaseModel)
+    
+
+Speech prosody settings (speed, volume and loudness normalization). **Attributes** :
+
+  * `speed` \- Speech speed multiplier. Range: 0.5-2.0. Default: 1.0. For example, 1.5 = 50% faster, 0.8 = 20% slower
+  * `volume` \- Volume adjustment in decibels. Range: -20.0 to 20.0. Default: 0.0 (no change). Positive values increase volume, negative values decrease it.
+  * `normalize_loudness` \- Whether the API evens out the loudness of the output. None (the default) leaves it out, and the API normalizes; False turns it off. It applies on s3-pro and the S2 family; s1 accepts it with no effect.
+
+
+
+#### from_speed_override
+    
+    
+    @classmethod
+    def from_speed_override(cls,
+                            speed: float,
+                            base: Optional["Prosody"] = None) -> "Prosody"
+    
+
+Create Prosody with speed override, preserving the rest of base. **Arguments** :
+
+  * `speed` \- Speed value to use
+  * `base` \- Base prosody to preserve volume and normalize_loudness from (if any)
+
+**Returns** : New Prosody instance with overridden speed
+
+## TTSConfig Objects
+    
+    
+    class TTSConfig(BaseModel)
+    
+
+TTS generation configuration. Reusable configuration for text-to-speech requests. Create once, use multiple times. All parameters have sensible defaults. **Attributes** :
+
+  * `format` \- Audio output format. Options: “mp3”, “wav”, “pcm”, “opus”. Default: “mp3”
+  * `sample_rate` \- Audio sample rate in Hz. If None, uses format-specific default.
+  * `mp3_bitrate` \- MP3 bitrate in kbps. Options: 64, 128, 192. Default: 128
+  * `opus_bitrate` \- Opus bitrate in kbps. Options: -1000 (automatic), 24, 32, 48, 64. Defaults to -1000, the same as the API
+  * `normalize` \- Whether to normalize/clean the input text. Default: True
+  * `language` \- BCP-47 tag of the text’s language, such as “en”, “es-MX” or “zh-CN”. Only changes how text normalization spells out numbers, dates, units and symbols (and word-timestamp alignment); it does not change the voice or accent. Sent as given; the API checks it. Default: None (not sent, the API detects the language of each chunk)
+  * `chunk_length` \- Characters per generation chunk. Range: 100-300. Default: 200. Lower values = faster initial response, higher values = better quality
+  * `latency` \- Generation mode. Options: “normal” (higher quality), “balanced” (faster), “low” (earlier first audio on s3-pro). Default: “balanced”
+  * `reference_id` \- Voice model ID from fish.audio (e.g., “802e3bc2b27e49c2995d23ef70e6ac89”). Find IDs in voice URLs or via voices.list()
+  * `references` \- List of reference audio samples for instant voice cloning. Default: []
+  * `prosody` \- Speech speed, volume and loudness normalization. Default: None (uses natural prosody)
+  * `top_p` \- Nucleus sampling parameter for token selection. Range: 0.0-1.0. Default: 0.7
+  * `temperature` \- Randomness in generation. Range: 0.0-1.0. Default: 0.7. Higher = more varied, lower = more consistent
+  * `max_new_tokens` \- Maximum number of tokens to generate. Default: 1024
+  * `repetition_penalty` \- Penalty for repeated tokens. Default: 1.2
+  * `min_chunk_length` \- Minimum chunk length for generation. Default: 50
+  * `condition_on_previous_chunks` \- Whether to condition generation on previous chunks. Default: True
+  * `early_stop_threshold` \- Threshold for early stopping. Default: 1.0
+
+
+
+## TTSRequest Objects
+    
+    
+    class TTSRequest(BaseModel)
+    
+
+Request parameters for text-to-speech generation. This model is used internally for WebSocket streaming. For the HTTP API, parameters are passed directly to methods. **Attributes** :
+
+  * `text` \- Text to synthesize into speech
+  * `chunk_length` \- Characters per generation chunk. Range: 100-300. Default: 200
+  * `format` \- Audio output format. Options: “mp3”, “wav”, “pcm”, “opus”. Default: “mp3”
+  * `sample_rate` \- Audio sample rate in Hz. If None, uses format-specific default
+  * `mp3_bitrate` \- MP3 bitrate in kbps. Options: 64, 128, 192. Default: 128
+  * `opus_bitrate` \- Opus bitrate in kbps. Options: -1000 (automatic), 24, 32, 48, 64. Defaults to -1000, the same as the API
+  * `references` \- List of reference audio samples for voice cloning. Default: []
+  * `reference_id` \- Voice model ID for using a specific voice. Default: None
+  * `normalize` \- Whether to normalize/clean the input text. Default: True
+  * `language` \- BCP-47 tag of the text’s language for text normalization. Defaults to None, which leaves the field out of the request
+  * `latency` \- Generation mode. Options: “normal”, “balanced”. Default: “balanced” “low” is also accepted; it gives earlier first audio on s3-pro.
+  * `prosody` \- Speech speed, volume and loudness normalization. Default: None
+  * `top_p` \- Nucleus sampling for token selection. Range: 0.0-1.0. Default: 0.7
+  * `temperature` \- Randomness in generation. Range: 0.0-1.0. Default: 0.7
+  * `max_new_tokens` \- Maximum number of tokens to generate. Default: 1024
+  * `repetition_penalty` \- Penalty for repeated tokens. Default: 1.2
+  * `min_chunk_length` \- Minimum chunk length for generation. Default: 50
+  * `condition_on_previous_chunks` \- Whether to condition generation on previous chunks. Default: True
+  * `early_stop_threshold` \- Threshold for early stopping. Default: 1.0
+
+
+
+## StartEvent Objects
+    
+    
+    class StartEvent(BaseModel)
+    
+
+WebSocket start event to initiate TTS streaming. **Attributes** :
+
+  * `event` \- Event type identifier, always “start”
+  * `request` \- TTS configuration for the streaming session
+
+
+
+## TextEvent Objects
+    
+    
+    class TextEvent(BaseModel)
+    
+
+WebSocket event to send a text chunk for synthesis. **Attributes** :
+
+  * `event` \- Event type identifier, always “text”
+  * `text` \- Text chunk to synthesize
+
+
+
+## FlushEvent Objects
+    
+    
+    class FlushEvent(BaseModel)
+    
+
+WebSocket event to force immediate audio generation from buffered text. Use this to ensure all buffered text is synthesized without waiting for more input. **Attributes** :
+
+  * `event` \- Event type identifier, always “flush”
+
+
+
+## CloseEvent Objects
+    
+    
+    class CloseEvent(BaseModel)
+    
+
+WebSocket event to end the streaming session. **Attributes** :
+
+  * `event` \- Event type identifier, always “stop”
+
+
+
+## TTSTimestampSegment Objects
+    
+    
+    class TTSTimestampSegment(BaseModel)
+    
+
+Timing of one piece of text (usually a word) in generated speech. **Attributes** :
+
+  * `text` \- The text covered by this entry. Punctuation is not included, and languages written without spaces are split per character.
+  * `start` \- Start time in seconds
+  * `end` \- End time in seconds
+
+
+
+## TTSAlignment Objects
+    
+    
+    class TTSAlignment(BaseModel)
+    
+
+Timing snapshot for one text chunk. **Attributes** :
+
+  * `segments` \- Timing entries produced so far, with times measured from the start of the chunk’s audio
+  * `audio_duration` \- Seconds of the chunk’s audio rendered so far
+
+
+
+## TTSTimestampEvent Objects
+    
+    
+    class TTSTimestampEvent(BaseModel)
+    
+
+One event from a text-to-speech stream with timestamps. Audio and timing travel together but are not aligned to each other: `audio` is the next piece of the audio file, while `alignment` is the newest timing snapshot for the text chunk `chunk_seq`. Each snapshot replaces the earlier one for the same chunk. The stream objects do this bookkeeping for you and expose the result as `segments`. **Attributes** :
+
+  * `audio` \- Next audio bytes. Join them in arrival order to get the complete audio. May be empty on a closing event that only corrects timings.
+  * `content` \- Text of the chunk that `alignment` describes. Long input is split into several chunks.
+  * `alignment` \- Newest timing snapshot for chunk `chunk_seq`, or None when there is none yet or the API cannot time this text
+  * `chunk_seq` \- Index of the text chunk that `content` and `alignment` describe
+  * `chunk_audio_offset_sec` \- Where that chunk starts in the complete audio, in seconds
+
+
+
+#### segments
+    
+    
+    @property
+    def segments() -> list[TTSTimestampSegment]
+    
+
+This event’s snapshot with times measured from the start of the complete audio.
+
+## TTSTimestampResult Objects
+    
+    
+    class TTSTimestampResult(BaseModel)
+    
+
+Complete audio together with the timing of its text. The API cannot always time the text, for example when it contains no words (only punctuation or a sound tag such as “[sigh]”). The audio is complete in that case too, but `segments` is empty and `duration` is None. Parts of a long text can also be missing from `segments` for the same reason. **Attributes** :
+
+  * `audio` \- Complete audio as bytes
+  * `segments` \- Timing entries (usually words) in speaking order, with times in seconds from the start of `audio`. Empty when the API returned no timings.
+  * `duration` \- Length of `audio` in seconds as reported by the API, or None when the API did not report it. The API reports it together with the timings, so it is None when the end of the audio has no timings. It is never measured from `audio`; decode the audio if you need its length in that case.
+
+
+
+#### headers
+    
+    
+    @property
+    def headers() -> httpx.Headers
+    
+
+Headers of the HTTP response, for example `x-fish-trace-id`. Empty on a model that was created without a response.
+
+# fishaudio.types.asr
+
+ASR (Automatic Speech Recognition) related types.
+
+## ASRSegment Objects
+    
+    
+    class ASRSegment(BaseModel)
+    
+
+A timestamped segment of transcribed text. **Attributes** :
+
+  * `text` \- The transcribed text for this segment
+  * `start` \- Segment start time in seconds
+  * `end` \- Segment end time in seconds
+
+
+
+## SpeakerTurn Objects
+    
+    
+    class SpeakerTurn(BaseModel)
+    
+
+A stretch of the transcript spoken by one speaker. **Attributes** :
+
+  * `speaker` \- Speaker label (e.g., “speaker:0”). Labels identify speakers within one response only
+  * `text` \- What the speaker said in this turn, without inline speaker markers
+  * `start` \- Turn start time in seconds
+  * `end` \- Turn end time in seconds
+
+
+
+## ASRResponse Objects
+    
+    
+    class ASRResponse(BaseModel)
+    
+
+Response from speech-to-text transcription. **Attributes** :
+
+  * `text` \- Complete transcription of the entire audio
+  * `duration` \- Total audio duration in seconds
+  * `segments` \- List of timestamped text segments. Empty if include_timestamps=False
+  * `language` \- Display name of the transcript’s language (e.g., “English”). None if not returned
+  * `language_code` \- Language code of the transcript (e.g., “en”): the detected language, or the requested language if none was detected. None if not returned
+  * `request_id` \- Identifier of this request; quote it when reporting a problem with the request. None if not returned
+  * `speaker_turns` \- Speaker turns in order, with times in seconds. Returned only by models with speaker diarization, and only if include_timestamps=True; empty if no speech was found. None otherwise
+
+
+
+#### duration
+
+Duration in seconds
+
+#### headers
+    
+    
+    @property
+    def headers() -> httpx.Headers
+    
+
+Headers of the HTTP response, for example `x-fish-trace-id`. Empty on a model that was created without a response.
+
+# fishaudio.types.account
+
+Account-related types (credits, packages, etc.).
+
+## Credits Objects
+    
+    
+    class Credits(BaseModel)
+    
+
+User’s API credit balance. **Attributes** :
+
+  * `id` \- Unique credits record identifier
+  * `user_id` \- User identifier
+  * `credit` \- Current credit balance (decimal for precise accounting)
+  * `created_at` \- Timestamp when the credits record was created
+  * `updated_at` \- Timestamp when the credits were last updated
+  * `has_phone_sha256` \- Whether the user has a verified phone number. Optional
+  * `has_free_credit` \- Whether the user has received free credits. Optional
+
+
+
+## Package Objects
+    
+    
+    class Package(BaseModel)
+    
+
+User’s prepaid package information. **Attributes** :
+
+  * `id` \- Unique package identifier
+  * `user_id` \- User identifier
+  * `type` \- Package type identifier
+  * `total` \- Total units in the package
+  * `balance` \- Remaining units in the package
+  * `created_at` \- Timestamp when the package was purchased
+  * `updated_at` \- Timestamp when the package was last updated
+  * `finished_at` \- Timestamp when the package was fully consumed. None if still active
 
 
 

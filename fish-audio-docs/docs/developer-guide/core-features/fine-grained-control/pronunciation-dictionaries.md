@@ -2,7 +2,7 @@
 url: https://docs.fish.audio/developer-guide/core-features/fine-grained-control/pronunciation-dictionaries/
 title: Pronunciation Dictionaries - Fish Audio
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T09:16:20.255820+00:00
+fetched_at: 2026-12-18T14:10:30.187276+00:00
 ---
 
 # Pronunciation Dictionaries - Fish Audio
@@ -185,7 +185,7 @@ After publishing a dictionary, pass its dictionary ID and version ID in `pronunc
       --output speech.mp3
     
 
-`reference_id` selects the voice; it is separate from the dictionary ID. Find a voice ID in the [Voice Library](https://fish.audio/app/discovery). Always send an explicit `version`. Use the copied version ID, not the display number such as `V1` or the string `latest`. Publishing a new version does not automatically update existing requests.
+`reference_id` selects the voice; it is separate from the dictionary ID. Find a voice ID in the [Voice Library](https://fish.audio/app/voice-library). Always send an explicit `version`. Use the copied version ID, not the display number such as `V1` or the string `latest`. Publishing a new version does not automatically update existing requests.
 
 ## Inline Dictionaries
 
