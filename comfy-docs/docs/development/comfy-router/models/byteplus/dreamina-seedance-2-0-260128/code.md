@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/byteplus/dreamina-seedance-2-0-260128/code/
 title: Use Dreamina Seedance 2.0 260128 with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-28T16:01:10.245985+00:00
+fetched_at: 2026-12-18T13:42:55.665577+00:00
 ---
 
 # Use Dreamina Seedance 2.0 260128 with Comfy Router - ComfyUI
@@ -205,7 +205,7 @@ This model is served by Comfy Router directly unless the request names another p
   * **Comfy** (default): `POST https://api.comfy.org/v2/models/byteplus/dreamina-seedance-2-0-260128`
   * **fal** , as `fal/fal-seedance-2.0`: `POST https://api.comfy.org/v2/models/byteplus/dreamina-seedance-2-0-260128?model_provider=fal`
   * **Higgsfield** , as `higgsfield/higgsfield-seedance-2.0`: `POST https://api.comfy.org/v2/models/byteplus/dreamina-seedance-2-0-260128?model_provider=higgsfield`
-    * Limits: 4–15 seconds (default 5)
+    * Limits: 480p, 720p; 4–15 seconds (default 5)
     * Fallback: if Higgsfield fails, the request retries once on BytePlus (the default provider). Send `fallback_provider=false` to opt out. Rejected inputs and BYOK requests don’t fall back.
   * **Pika** , as `pika/pika-seedance-2.0`: `POST https://api.comfy.org/v2/models/byteplus/dreamina-seedance-2-0-260128?model_provider=pika`
     * Limits: aspect ratio 16:9, 4:3, 1:1, 3:4, 9:16, 21:9 or adaptive
@@ -377,7 +377,7 @@ resolution
 
 string
 
-Video resolution. Seedance 2.5, 2.0, 2.0 fast & 2.0 mini, 1.0 lite default: 720p. Seedance 1.0 pro & pro-fast default: 1080p. Note: Seedance 2.0, 2.0 fast & 2.0 mini do not support 1080p. Seedance 2.5 supports 480p, 720p, 1080p, and 4k.Possible values: `480p`, `720p`, `1080p`, `4k`
+Video resolution. Seedance 2.5, 2.0, 2.0 fast & 2.0 mini, 1.0 lite default: 720p. Seedance 1.0 pro & pro-fast default: 1080p. Note: Seedance 2.0 supports 480p, 720p, 1080p and 4k. Seedance 2.0 fast & 2.0 mini support 480p and 720p only. Seedance 2.5 supports 480p, 720p, 1080p and 4k. Seedance 2.5 flash supports 480p and 720p only.Possible values: `480p`, `720p`, `1080p`, `4k`
 
 return_last_frame
 
@@ -584,7 +584,7 @@ For the video generation model, the number of input tokens is not calculated and
 
 ## Before you ship
 
-The SDKs create an `Idempotency-Key` and reuse it for automatic retries. For manual retries, reuse the original key. Router can hold the connection for up to 10 minutes. When a request fails, Router sends an `X-Comfy-Error-Type` response header explaining why. A `422` means Router rejected the input before calling the provider, and a `413` means the request body was larger than Router accepts. Download generated assets promptly because [result URLs can expire](https://docs.comfy.org/development/comfy-router/reference#result-assets). Any size limit named in a field description above is the provider’s own bound on that field, quoted from the provider’s specification. Router applies a separate cap to the whole request body, which base64-encoded media counts against: see [request body size](https://docs.comfy.org/development/comfy-router/limitations#request-bodies-are-capped). This page documents one partner model called through Comfy Router. The same `comfy-sdk` / `@comfyorg/sdk` package also ships a second client, for running a whole ComfyUI workflow graph on Comfy Cloud: `Comfy(api_key=...)` / `new Comfy({ apiKey })`, with `client.workflows`, `client.assets` and `client.jobs`. See [Comfy SDKs](https://docs.comfy.org/development/api-development/sdks).
+The SDKs create an `Idempotency-Key` and reuse it for automatic retries. For manual retries, reuse the original key. Router can hold the connection for up to 10 minutes. When a request fails, Router sends an `X-Comfy-Error-Type` response header explaining why. A `422` means Router rejected the input before calling the provider, and a `413` means the request body was larger than Router accepts. Download generated assets promptly because [result URLs can expire](https://docs.comfy.org/development/comfy-router/reference#result-assets). Any size limit named in a field description above is the provider’s own bound on that field, quoted from the provider’s specification. Router applies a separate cap to the whole request body, which base64-encoded media counts against: see [request body size](https://docs.comfy.org/development/comfy-router/limitations#request-bodies-are-capped). This page documents one partner model called through Comfy Router. The same `comfy-sdk` / `@comfyorg/sdk` package also ships a second client, for running a whole ComfyUI workflow graph on Comfy Cloud: `Comfy(api_key=...)` / `new Comfy({ apiKey })`, with `client.workflows`, `client.assets` and `client.jobs`. See [Comfy SDKs](https://docs.comfy.org/development/api-development/sdks). For this model’s price and how it compares with other models, see [router.comfy.org/pricing](https://router.comfy.org/pricing/).
 
 ## Headers
 
@@ -604,4 +604,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/development/comfy-router/models/byteplus/dreamina-seedance-2-0-260128/code.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/development/comfy-router/models/byteplus/dreamina-seedance-2-0-260128/code)
 
-[Video Edit Replace Background](https://docs.comfy.org/development/comfy-router/models/bria/video-edit-replace-background/code)[Dreamina Seedance 2.0 Fast 260128](https://docs.comfy.org/development/comfy-router/models/byteplus/dreamina-seedance-2-0-fast-260128/code)
+[Dola Seed TTS 3.0](https://docs.comfy.org/development/comfy-router/models/byteplus/dola-seed-tts-3-0/code)[Dreamina Seedance 2.0 Fast 260128](https://docs.comfy.org/development/comfy-router/models/byteplus/dreamina-seedance-2-0-fast-260128/code)

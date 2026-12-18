@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/development/comfy-router/models/wavespeed/flashvsr/code/
 title: \u0418\u0441\u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u044c Flashvsr \u0441 Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-03T08:49:05.274770+00:00
+fetched_at: 2026-12-18T13:43:00.135048+00:00
 ---
 
 # Использовать Flashvsr с Comfy Router - ComfyUI
@@ -18,8 +18,8 @@ fetched_at: 2026-12-03T08:49:05.274770+00:00
     * Входы
     * Выходы
   * Примеры
-    * Вход
-    * Выход
+    * Входы
+    * Выходы
   * Перед публикацией
 
 
@@ -34,15 +34,15 @@ WaveSpeed
 
 Копировать страницуКопировать страницу
 
-Справочник по API для `wavespeed/flashvsr`, предоставляемый Comfy Router от WaveSpeed. **Вход:** Видео · **Выход:** Видео
+Справочник по API для `wavespeed/flashvsr`, предоставляемой Comfy Router от WaveSpeed. **Вход:** Видео · **Выход:** Видео
 
 ## Быстрый старт
 
-Создайте ключ в [вашем рабочем пространстве Comfy](https://platform.comfy.org/profile/api-keys?onboarding=router) и экспортируйте его как `COMFY_API_KEY`. Фрагменты для Python и TypeScript используют Comfy SDK (`pip install comfy-sdk` и `npm install @comfyorg/sdk`); фрагмент cURL это тот же вызов напрямую по HTTP. **ID модели:** `wavespeed/flashvsr` **Эндпоинт:** `POST https://api.comfy.org/v2/models/wavespeed/flashvsr`
+Создайте ключ в [вашем рабочем пространстве Comfy](https://platform.comfy.org/profile/api-keys?onboarding=router) и экспортируйте его как `COMFY_API_KEY`. Фрагменты кода на Python и TypeScript используют Comfy SDK (`pip install comfy-sdk` и `npm install @comfyorg/sdk`); фрагмент cURL выполняет тот же вызов через обычный HTTP. **ID модели:** `wavespeed/flashvsr` **Эндпоинт:** `POST https://api.comfy.org/v2/models/wavespeed/flashvsr`
 
   * Дождаться результата
 
-  * Поставить в очередь и получить позже
+  * Поставить в очередь и забрать позже
 
 
 
@@ -57,12 +57,12 @@ cURL
     from comfy_sdk import Comfy
     
     # Читает COMFY_API_KEY из переменных окружения.
-    # SDK автоматически создаёт ключ идемпотентности и переиспользует его для автоматических повторов.
+    # SDK автоматически создает ключ идемпотентности и повторно использует его при автоматических повторных попытках.
     with Comfy() as client:
         result = client.models.run(
             "wavespeed/flashvsr",
             {
-                "duration": 4,
+                "duration": 30,
                 "target_resolution": "1080p",
                 "video": "https://samplelib.com/mp4/sample-30s.mp4",
             },
@@ -75,9 +75,9 @@ cURL
     import { comfy } from "@comfyorg/sdk";
     
     // Читает COMFY_API_KEY из переменных окружения.
-    // SDK автоматически создаёт ключ идемпотентности и переиспользует его для автоматических повторов.
+    // SDK автоматически создает ключ идемпотентности и повторно использует его при автоматических повторных попытках.
     const { data } = await comfy.models.run("wavespeed/flashvsr", {
-      duration: 4,
+      duration: 30,
       target_resolution: "1080p",
       video: "https://samplelib.com/mp4/sample-30s.mp4",
     });
@@ -90,10 +90,10 @@ cURL
       -H "X-API-Key: $COMFY_API_KEY" \
       -H "Idempotency-Key: $(uuidgen)" \
       -H "Content-Type: application/json" \
-      -d "{\"duration\": 4, \"target_resolution\": \"1080p\", \"video\": \"https://samplelib.com/mp4/sample-30s.mp4\"}"
+      -d "{\"duration\": 30, \"target_resolution\": \"1080p\", \"video\": \"https://samplelib.com/mp4/sample-30s.mp4\"}"
     
 
-То же тело запроса, отправленное на `POST https://api.comfy.org/v2/models/wavespeed/flashvsr/requests`. Router отвечает `201` с `request_id`, как только запуск принят, а результат забирается, когда он готов, из этого процесса или из другого. [Доставка через очередь](https://docs.comfy.org/ru/development/comfy-router/queue) описывает статус, отмену и получение результата.
+То же тело запроса, отправленное на `POST https://api.comfy.org/v2/models/wavespeed/flashvsr/requests`. Router возвращает `201` с `request_id`, как только запуск принят, а результат можно получить, когда он будет готов, из этого процесса или из другого. [Доставка через очередь](https://docs.comfy.org/ru/development/comfy-router/queue) описывает статус, отмену и получение результатов.
 
 Python
 
@@ -106,13 +106,13 @@ cURL
     from comfy_sdk import AsyncComfy
     
     # Читает COMFY_API_KEY из переменных окружения.
-    # Каждый вызов submit() создаёт собственный Idempotency-Key и переиспользует его для автоматических повторов.
+    # Каждый вызов submit() создаёт собственный Idempotency-Key и переиспользует его при автоматических повторах.
     async def main():
         async with AsyncComfy() as client:
             handle = await client.models.submit(
                 "wavespeed/flashvsr",
                 {
-                    "duration": 4,
+                    "duration": 30,
                     "target_resolution": "1080p",
                     "video": "https://samplelib.com/mp4/sample-30s.mp4",
                 },
@@ -123,7 +123,7 @@ cURL
             async for update in handle.iter_events():
                 print(update.status, update.queue_position)
     
-            # Собственный ответ провайдера, то же значение, которое возвращает models.run().
+            # Собственный payload провайдера, то же значение, которое возвращает models.run().
             # Запрос, завершившийся ошибкой или отменённый, вызывает здесь типизированную ошибку Router.
             result = await handle.get()
     
@@ -136,9 +136,9 @@ cURL
     import { comfy } from "@comfyorg/sdk";
     
     // Читает COMFY_API_KEY из переменных окружения.
-    // Каждый вызов submit() создаёт собственный Idempotency-Key и переиспользует его для автоматических повторов.
+    // Каждый вызов submit() создаёт собственный Idempotency-Key и переиспользует его при автоматических повторах.
     const handle = await comfy.models.submit("wavespeed/flashvsr", {
-      duration: 4,
+      duration: 30,
       target_resolution: "1080p",
       video: "https://samplelib.com/mp4/sample-30s.mp4",
     });
@@ -161,14 +161,14 @@ cURL
       -H "X-API-Key: $COMFY_API_KEY" \
       -H "Idempotency-Key: $(uuidgen)" \
       -H "Content-Type: application/json" \
-      -d "{\"duration\": 4, \"target_resolution\": \"1080p\", \"video\": \"https://samplelib.com/mp4/sample-30s.mp4\"}"
+      -d "{\"duration\": 30, \"target_resolution\": \"1080p\", \"video\": \"https://samplelib.com/mp4/sample-30s.mp4\"}"
     
-    # 2. Опрашивайте, пока статус не станет COMPLETED, выдерживая указанное в каждом ответе число секунд Retry-After.
+    # 2. Опрашивайте, пока статус не станет COMPLETED, выдерживая Retry-After секунд, указанные в каждом ответе.
     REQUEST_ID="<request_id from the 201 body>"
     curl -i https://api.comfy.org/v2/models/wavespeed/flashvsr/requests/$REQUEST_ID/status \
       -H "X-API-Key: $COMFY_API_KEY"
     
-    # 3. Получение. 200 с нативным выводом модели, 202 с телом статуса, пока он ещё выполняется.
+    # 3. Получение. 200 с нативным выводом модели, 202 с телом статуса, пока запрос ещё выполняется.
     curl https://api.comfy.org/v2/models/wavespeed/flashvsr/requests/$REQUEST_ID \
       -H "X-API-Key: $COMFY_API_KEY"
     
@@ -191,7 +191,7 @@ string
 
 по умолчанию:"\"1080p\""
 
-Целевое разрешение, до которого выполняется upscale.Возможные значения: `720p`, `1080p`, `2k`, `4k`
+Целевое разрешение для upscale.Возможные значения: `720p`, `1080p`, `2k`, `4k`
 
 video
 
@@ -199,9 +199,9 @@ string
 
 обязательно
 
-Видео для upscale. Это может быть URL на видеофайл или видео в кодировке base64.
+Видео для апскейла. Может быть URL-адресом видеофайла или видео в кодировке base64.
 
-Сгенерировано из схемы, которую Router отдаёт по адресу `GET /v2/models/wavespeed/flashvsr/openapi.json`, того же документа, с которым он сверяет вызов, прежде чем запрос дойдёт до провайдера.
+Сгенерировано из схемы, которую Router предоставляет по `GET /v2/models/wavespeed/flashvsr/openapi.json`; это тот же документ, по которому он проверяет вызов до того, как запрос достигнет провайдера.
 
 ### Выходы
 
@@ -209,7 +209,7 @@ code
 
 integer
 
-Собственный код статуса конверта WavespeedAI, повторяющий HTTP-статус (200 в документе, который описывает эта схема). Некоторые ошибки Wavespeed сообщает здесь, а не в транспортном статусе.
+Собственный код статуса конверта WavespeedAI, повторяющий HTTP-статус (200 в документе, который описывает эта схема). Wavespeed сообщает здесь о некоторых сбоях, а не в статусе транспорта.
 
 data
 
@@ -221,25 +221,25 @@ data.created_at
 
 string
 
-Отметка времени в формате ISO-8601, когда Wavespeed создал предсказание.
+Отметка времени в формате ISO-8601, когда Wavespeed создал прогноз.
 
 data.error
 
 string
 
-Причина ошибки в свободной форме от Wavespeed; пустая строка, если ошибки нет. Предсказание, которое действительно завершилось ошибкой, приходит вызывающему Router как ошибка Comfy Router, а не как этот документ.
+Причина сбоя от Wavespeed в виде текста произвольной формы; пустая строка, если причины нет. Предсказание, которое действительно завершилось сбоем, передаётся вызывающему коду Router как ошибка Comfy Router, а не как этот документ.
 
 data.id
 
 string
 
-Идентификатор предсказания в Wavespeed, которое Router отправил и опрашивал.
+Идентификатор Wavespeed для прогноза, который Router отправил и опрашивал.
 
 data.model
 
 string
 
-Идентификатор модели Wavespeed, на которой выполнялось предсказание.
+Идентификатор модели Wavespeed, на которой выполнялся прогноз.
 
 data.outputs
 
@@ -247,7 +247,7 @@ string[]
 
 обязательно
 
-Завершённая генерация. В документе, который возвращает Router, присутствует и не пуст; этот список И ЕСТЬ результат. Каждый элемент: URL на сгенерированное содержимое (MP4 для `wavespeed/flashvsr`, изображение для двух upscale-моделей) или, для двух идентификаторов изображений, когда в запросе задан `enable_base64_output`, сами байты в кодировке base64. Ссылки принадлежат Wavespeed и истекают.
+Завершённая генерация. Присутствует и не пусто в документе, который возвращает Router; этот список И ЕСТЬ результат. Каждый элемент — это URL на сгенерированное содержимое (MP4 для `wavespeed/flashvsr`, изображение для двух апскейлеров) или, для двух идентификаторов изображений, когда в запросе задан `enable_base64_output`, сами байты в кодировке base64. Ссылки принадлежат Wavespeed и истекают.
 
 data.status
 
@@ -255,7 +255,7 @@ string
 
 обязательно
 
-Терминальное состояние предсказания в том виде, как его записал Wavespeed. Здесь оно не сужено до перечисления: Router передаёт значение без изменений, а классификатор опроса приводит его к нижнему регистру перед сравнением, поэтому успех может законно прийти как `completed`, `succeeded`, `success` или `done` в любом регистре.
+Конечное состояние прогноза в том виде, как его записал Wavespeed. Здесь оно не сужено до перечисления: Router пересылает значение без изменений, а классификатор опроса приводит его к нижнему регистру перед сравнением, поэтому успех может законно прийти как `completed`, `succeeded`, `success` или `done`, в любом регистре.
 
 data.timings
 
@@ -267,7 +267,7 @@ data.timings.inference
 
 integer
 
-Время вывода в миллисекундах. Это число Wavespeed, а не списанная сумма Comfy.
+Время вывода в миллисекундах. Это значение Wavespeed, а не списание средств Comfy.
 
 data.urls
 
@@ -285,21 +285,21 @@ message
 
 string
 
-Сообщение статуса конверта, например `success`.
+Сообщение о статусе конверта, например `success`.
 
 ## Примеры
 
-### Вход
+### Входы
     
     
     {
-      "duration": 4,
+      "duration": 30,
       "target_resolution": "1080p",
       "video": "https://samplelib.com/mp4/sample-30s.mp4"
     }
     
 
-### Выход
+### Выходы
     
     
     {
@@ -322,7 +322,7 @@ string
 
 ## Перед публикацией
 
-SDK создают `Idempotency-Key` и переиспользуют его для автоматических повторов. При ручных повторах используйте исходный ключ. Router может удерживать соединение до 10 минут. Когда запрос завершается ошибкой, Router отправляет заголовок ответа `X-Comfy-Error-Type` с объяснением причины. Код `422` означает, что Router отклонил вход до вызова провайдера, а `413` означает, что тело запроса оказалось больше, чем Router принимает. Скачивайте сгенерированные ассеты своевременно, поскольку [URL результатов могут истекать](https://docs.comfy.org/ru/development/comfy-router/reference#%D0%B0%D1%81%D1%81%D0%B5%D1%82%D1%8B-%D1%80%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82%D0%BE%D0%B2). Любое ограничение размера, указанное в описании поля выше, это собственный предел провайдера для этого поля, приведённый из спецификации провайдера. Router применяет отдельное ограничение ко всему телу запроса, в которое засчитываются медиа в base64: см. [размер тела запроса](https://docs.comfy.org/ru/development/comfy-router/limitations#request-bodies-are-capped). Эта страница описывает одну партнёрскую модель, вызываемую через Comfy Router. Тот же пакет `comfy-sdk` / `@comfyorg/sdk` также поставляется со вторым клиентом для запуска целого графа рабочего процесса ComfyUI на Comfy Cloud: `Comfy(api_key=...)` / `new Comfy({ apiKey })`, с `client.workflows`, `client.assets` и `client.jobs`. См. [Comfy SDKs](https://docs.comfy.org/ru/development/api-development/sdks).
+SDK создают `Idempotency-Key` и переиспользуют его для автоматических повторов. При ручных повторах используйте исходный ключ. Router может удерживать соединение до 10 минут. Когда запрос завершается ошибкой, Router отправляет заголовок ответа `X-Comfy-Error-Type` с объяснением причины. Код `422` означает, что Router отклонил вход до вызова провайдера, а `413` означает, что тело запроса оказалось больше, чем Router принимает. Скачивайте сгенерированные ассеты своевременно, поскольку [URL результатов могут истекать](https://docs.comfy.org/ru/development/comfy-router/reference#%D0%B0%D1%81%D1%81%D0%B5%D1%82%D1%8B-%D1%80%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82%D0%BE%D0%B2). Любое ограничение размера, указанное в описании поля выше, это собственный предел провайдера для этого поля, приведённый из спецификации провайдера. Router применяет отдельное ограничение ко всему телу запроса, в которое засчитываются медиа в base64: см. [размер тела запроса](https://docs.comfy.org/ru/development/comfy-router/limitations#request-bodies-are-capped). Эта страница описывает одну партнёрскую модель, вызываемую через Comfy Router. Тот же пакет `comfy-sdk` / `@comfyorg/sdk` также поставляется со вторым клиентом для запуска целого графа рабочего процесса ComfyUI на Comfy Cloud: `Comfy(api_key=...)` / `new Comfy({ apiKey })`, с `client.workflows`, `client.assets` и `client.jobs`. См. [Comfy SDKs](https://docs.comfy.org/ru/development/api-development/sdks). Цену этой модели и её сравнение с другими моделями см. на странице [router.comfy.org/pricing](https://router.comfy.org/pricing/).
 
 ## Заголовки
 

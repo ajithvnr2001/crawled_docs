@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/elevenlabs/eleven-multilingual-v2/code/
 title: Use Eleven Multilingual V2 with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-11-13T15:12:20.611385+00:00
+fetched_at: 2026-12-18T13:43:10.438374+00:00
 ---
 
 # Use Eleven Multilingual V2 with Comfy Router - ComfyUI
@@ -317,6 +317,12 @@ default:"true"
 
 Boosts similarity to the original speaker. Requires higher computational load.
 
+output_format
+
+string
+
+Optional ElevenLabs output format, for example `mp3_44100_128` or `pcm_44100`. Router sends it to ElevenLabs as the `output_format` query parameter and removes it from the forwarded body. Omit it for ElevenLabs’ default.
+
 voice_id
 
 string
@@ -352,7 +358,7 @@ Binary body: raw bytes rather than a JSON document, returned as `*/*`, so there 
 
 ## Before you ship
 
-The SDKs create an `Idempotency-Key` and reuse it for automatic retries. For manual retries, reuse the original key. Router can hold the connection for up to 10 minutes. When a request fails, Router sends an `X-Comfy-Error-Type` response header explaining why. A `422` means Router rejected the input before calling the provider, and a `413` means the request body was larger than Router accepts. Download generated assets promptly because [result URLs can expire](https://docs.comfy.org/development/comfy-router/reference#result-assets). Any size limit named in a field description above is the provider’s own bound on that field, quoted from the provider’s specification. Router applies a separate cap to the whole request body, which base64-encoded media counts against: see [request body size](https://docs.comfy.org/development/comfy-router/limitations#request-bodies-are-capped). This page documents one partner model called through Comfy Router. The same `comfy-sdk` / `@comfyorg/sdk` package also ships a second client, for running a whole ComfyUI workflow graph on Comfy Cloud: `Comfy(api_key=...)` / `new Comfy({ apiKey })`, with `client.workflows`, `client.assets` and `client.jobs`. See [Comfy SDKs](https://docs.comfy.org/development/api-development/sdks).
+The SDKs create an `Idempotency-Key` and reuse it for automatic retries. For manual retries, reuse the original key. Router can hold the connection for up to 10 minutes. When a request fails, Router sends an `X-Comfy-Error-Type` response header explaining why. A `422` means Router rejected the input before calling the provider, and a `413` means the request body was larger than Router accepts. Download generated assets promptly because [result URLs can expire](https://docs.comfy.org/development/comfy-router/reference#result-assets). Any size limit named in a field description above is the provider’s own bound on that field, quoted from the provider’s specification. Router applies a separate cap to the whole request body, which base64-encoded media counts against: see [request body size](https://docs.comfy.org/development/comfy-router/limitations#request-bodies-are-capped). This page documents one partner model called through Comfy Router. The same `comfy-sdk` / `@comfyorg/sdk` package also ships a second client, for running a whole ComfyUI workflow graph on Comfy Cloud: `Comfy(api_key=...)` / `new Comfy({ apiKey })`, with `client.workflows`, `client.assets` and `client.jobs`. See [Comfy SDKs](https://docs.comfy.org/development/api-development/sdks). For this model’s price and how it compares with other models, see [router.comfy.org/pricing](https://router.comfy.org/pricing/).
 
 ## Headers
 
@@ -372,4 +378,4 @@ YesNo
 
 [Suggest edits](https://github.com/comfy-org/docs/edit/main/development/comfy-router/models/elevenlabs/eleven-multilingual-v2/code.mdx)[Raise issue](https://github.com/comfy-org/docs/issues/new?title=Issue%20on%20docs&body=Path:%20/development/comfy-router/models/elevenlabs/eleven-multilingual-v2/code)
 
-[Seedream 5.5 261028](https://docs.comfy.org/development/comfy-router/models/byteplus/seedream-5-5-261028/code)[Eleven Sfx V2](https://docs.comfy.org/development/comfy-router/models/elevenlabs/eleven-sfx-v2/code)
+[Swing Sketch](https://docs.comfy.org/development/comfy-router/models/cartwheel/swing-sketch/code)[Eleven Sfx V2](https://docs.comfy.org/development/comfy-router/models/elevenlabs/eleven-sfx-v2/code)

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/veo/veo-3-1-generate-001/code/
 title: Use Veo 3.1 Generate 001 with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T17:51:50.672282+00:00
+fetched_at: 2026-12-18T13:43:07.577210+00:00
 ---
 
 # Use Veo 3.1 Generate 001 with Comfy Router - ComfyUI
@@ -389,7 +389,9 @@ parameters.durationSeconds
 
 number
 
-Target duration of the generated video in seconds. Veo 2: 5-8. Veo 3/3.1: 4, 6, or 8. Default: 8
+default:"8"
+
+Target duration of the generated video in seconds: 4, 6 or 8. Default: 8, which is forwarded when the field is omitted.Possible values: `4`, `6`, `8`
 
 parameters.enhancePrompt
 

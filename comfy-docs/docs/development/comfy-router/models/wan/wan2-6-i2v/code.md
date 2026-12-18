@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/wan/wan2-6-i2v/code/
 title: Use Wan 2.6 I2V with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T17:51:46.280811+00:00
+fetched_at: 2026-12-18T13:43:06.292808+00:00
 ---
 
 # Use Wan 2.6 I2V with Comfy Router - ComfyUI
@@ -343,6 +343,12 @@ The duration of the video generated, in seconds:
 
 
 
+parameters.dynamic_range
+
+string
+
+Dynamic range of the generated video, for happywan-prime: sdr (the upstream default) or hdr. hdr is supported only at resolution 4K and bills at the 4K HDR rate. This proxy returns 400 for any other value, and for hdr on any other model or resolution.Possible values: `sdr`, `hdr`
+
 parameters.prompt_extend
 
 boolean
@@ -367,9 +373,10 @@ Resolution level. Supported values vary by model:
   * wan2.6 models (t2v, i2v, r2v): 720P, 1080P only (no 480P support)
   * wan2.7 models (i2v, t2v, r2v, videoedit): 720P, 1080P (default 1080P)
   * wan3.0-video, wan3.0-video-prime: 480P, 720P, 1080P (upstream default 1080P)
-  * happywan, happywan-prime: 480P, 720P, 1080P (upstream default 1080P)
+  * happywan: 480P, 720P, 1080P (upstream default 1080P)
+  * happywan-prime: 480P, 720P, 1080P, 4K (upstream default 1080P)
   * happyhorse-1.0-* (t2v, i2v, r2v, video-edit): 720P, 1080P
-  * happyhorse-1.1-* (t2v, i2v, r2v): 480P, 720P, 1080P This proxy rejects video generation requests that provide neither resolution nor size, because the resolution tier selects the billing rate. It upper-cases resolution before checking it and forwards the upper-cased value, returns 400 for a value outside this enum, and returns 400 for 480P (whether sent as resolution or as a 480P size) on the wan2.6, wan2.7 and happyhorse-1.0 models listed above as having no 480P. Possible values: `480P`, `720P`, `1080P`
+  * happyhorse-1.1-* (t2v, i2v, r2v): 480P, 720P, 1080P This proxy rejects video generation requests that provide neither resolution nor size, because the resolution tier selects the billing rate. It upper-cases resolution before checking it and forwards the upper-cased value, returns 400 for a value outside this enum, and returns 400 for 480P (whether sent as resolution or as a 480P size) on the wan2.6, wan2.7 and happyhorse-1.0 models listed above as having no 480P. It returns 400 for 4K on every model except happywan-prime, and for 4K sent together with size. Possible values: `480P`, `720P`, `1080P`, `4K`
 
 
 
@@ -396,7 +403,7 @@ parameters.size
 
 string
 
-Video resolution in format width _height. Supported resolutions vary by model: For wan2.5 T2V: 480P (480_ 832, 832 _480, 624_ 624), 720P, 1080P sizes For wan2.6 T2V/R2V (no 480P): 720P: 1280 _720, 720_ 1280, 960 _960, 1088_ 832, 832 _1088 1080P: 1920_ 1080, 1080 _1920, 1440_ 1440, 1632 _1248, 1248_ 1632 When both size and resolution are sent, size selects the billed tier, and resolution must still be a value this proxy accepts for the model. A 480P size returns 400 on every model the resolution description lists as having no 480P.
+Video resolution in format width _height. Supported resolutions vary by model: For wan2.5 T2V: 480P (480_ 832, 832 _480, 624_ 624), 720P, 1080P sizes For wan2.6 T2V/R2V (no 480P): 720P: 1280 _720, 720_ 1280, 960 _960, 1088_ 832, 832 _1088 1080P: 1920_ 1080, 1080 _1920, 1440_ 1440, 1632 _1248, 1248_ 1632 When both size and resolution are sent, size selects the billed tier, and resolution must still be a value this proxy accepts for the model. A 480P size returns 400 on every model the resolution description lists as having no 480P. wan2.5-t2v-preview, wan2.6-t2v and wan2.6-r2v render from size alone (the provider defaults it to 1920 _1080 and ignores resolution), so a request to one of them that sends resolution without size is forwarded with the tier’s landscape size: 832_ 480, 1280 _720 or 1920_ 1080\. Every other model renders from resolution alone, so this proxy forwards resolution as the billed tier, including the tier of a size sent beside or instead of it.
 
 parameters.watermark
 

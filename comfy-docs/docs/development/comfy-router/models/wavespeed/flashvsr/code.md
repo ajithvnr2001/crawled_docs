@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/wavespeed/flashvsr/code/
 title: Use Flashvsr with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-16T17:51:45.117953+00:00
+fetched_at: 2026-12-18T13:43:03.842100+00:00
 ---
 
 # Use Flashvsr with Comfy Router - ComfyUI
@@ -62,7 +62,7 @@ cURL
         result = client.models.run(
             "wavespeed/flashvsr",
             {
-                "duration": 4,
+                "duration": 30,
                 "target_resolution": "1080p",
                 "video": "https://samplelib.com/mp4/sample-30s.mp4",
             },
@@ -77,7 +77,7 @@ cURL
     // Reads COMFY_API_KEY from the environment.
     // The SDK automatically creates an idempotency key and reuses it for automatic retries.
     const { data } = await comfy.models.run("wavespeed/flashvsr", {
-      duration: 4,
+      duration: 30,
       target_resolution: "1080p",
       video: "https://samplelib.com/mp4/sample-30s.mp4",
     });
@@ -90,7 +90,7 @@ cURL
       -H "X-API-Key: $COMFY_API_KEY" \
       -H "Idempotency-Key: $(uuidgen)" \
       -H "Content-Type: application/json" \
-      -d "{\"duration\": 4, \"target_resolution\": \"1080p\", \"video\": \"https://samplelib.com/mp4/sample-30s.mp4\"}"
+      -d "{\"duration\": 30, \"target_resolution\": \"1080p\", \"video\": \"https://samplelib.com/mp4/sample-30s.mp4\"}"
     
 
 The same body, sent to `POST https://api.comfy.org/v2/models/wavespeed/flashvsr/requests`. Router answers `201` with a `request_id` as soon as the run is admitted, and the result is collected once it is ready, from this process or another one. [Queued delivery](https://docs.comfy.org/development/comfy-router/queue) walks through status, cancellation and collection.
@@ -112,7 +112,7 @@ cURL
             handle = await client.models.submit(
                 "wavespeed/flashvsr",
                 {
-                    "duration": 4,
+                    "duration": 30,
                     "target_resolution": "1080p",
                     "video": "https://samplelib.com/mp4/sample-30s.mp4",
                 },
@@ -138,7 +138,7 @@ cURL
     // Reads COMFY_API_KEY from the environment.
     // Each submit() call mints its own Idempotency-Key and reuses it for automatic retries.
     const handle = await comfy.models.submit("wavespeed/flashvsr", {
-      duration: 4,
+      duration: 30,
       target_resolution: "1080p",
       video: "https://samplelib.com/mp4/sample-30s.mp4",
     });
@@ -161,7 +161,7 @@ cURL
       -H "X-API-Key: $COMFY_API_KEY" \
       -H "Idempotency-Key: $(uuidgen)" \
       -H "Content-Type: application/json" \
-      -d "{\"duration\": 4, \"target_resolution\": \"1080p\", \"video\": \"https://samplelib.com/mp4/sample-30s.mp4\"}"
+      -d "{\"duration\": 30, \"target_resolution\": \"1080p\", \"video\": \"https://samplelib.com/mp4/sample-30s.mp4\"}"
     
     # 2. Poll until status is COMPLETED, waiting the Retry-After seconds each response names.
     REQUEST_ID="<request_id from the 201 body>"
@@ -293,7 +293,7 @@ Envelope status message, for example `success`.
     
     
     {
-      "duration": 4,
+      "duration": 30,
       "target_resolution": "1080p",
       "video": "https://samplelib.com/mp4/sample-30s.mp4"
     }

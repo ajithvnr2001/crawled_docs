@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/development/comfy-router/models/byteplus/dreamina-seedance-2-0-mini/code/
 title: Dreamina Seedance 2.0 Mini mit Comfy Router verwenden - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-04T15:45:01.210004+00:00
+fetched_at: 2026-12-18T13:42:56.502097+00:00
 ---
 
 # Dreamina Seedance 2.0 Mini mit Comfy Router verwenden - ComfyUI
@@ -30,15 +30,15 @@ BytePlus
 
 Seite kopierenSeite kopieren
 
-byteplus/dreamina-seedance-2-0-mini über Comfy Router aufrufen: Endpoint, Anfrageform und die Antwort, die Router zurückgibt.
+Rufen Sie byteplus/dreamina-seedance-2-0-mini über Comfy Router auf: Endpunkt, Anfrageform und die Antwort, die Router zurückgibt.
 
 Seite kopierenSeite kopieren
 
-API-Referenz für `byteplus/dreamina-seedance-2-0-mini`, bereitgestellt von Comfy Router über BytePlus. **Eingabe:** Text, Bild, Video, Audio · **Ausgabe:** Video + Audio
+API-Referenz für `byteplus/dreamina-seedance-2-0-mini`, bereitgestellt über Comfy Router von BytePlus. **Eingabe:** Text, Bild, Video, Audio · **Ausgabe:** Video + Audio
 
 ## Schnellstart
 
-Erstellen Sie einen Schlüssel in [Ihrem Comfy Workspace](https://platform.comfy.org/profile/api-keys?onboarding=router) und exportieren Sie ihn als `COMFY_API_KEY`. Die Python- und TypeScript-Snippets verwenden die Comfy SDKs (`pip install comfy-sdk` und `npm install @comfyorg/sdk`); das cURL-Snippet ist derselbe Aufruf über reines HTTP. **Modell-ID:** `byteplus/dreamina-seedance-2-0-mini` **Endpunkt:** `POST https://api.comfy.org/v2/models/byteplus/dreamina-seedance-2-0-mini`
+Erstellen Sie einen Schlüssel in [Ihrem Comfy-Workspace](https://platform.comfy.org/profile/api-keys?onboarding=router) und exportieren Sie ihn als `COMFY_API_KEY`. Die Python- und TypeScript-Snippets verwenden die Comfy SDKs (`pip install comfy-sdk` und `npm install @comfyorg/sdk`); das cURL-Snippet ist derselbe Aufruf über reines HTTP. **Modell-ID:** `byteplus/dreamina-seedance-2-0-mini` **Endpunkt:** `POST https://api.comfy.org/v2/models/byteplus/dreamina-seedance-2-0-mini`
 
   * Auf das Ergebnis warten
 
@@ -57,7 +57,7 @@ cURL
     from comfy_sdk import Comfy
     
     # Liest COMFY_API_KEY aus der Umgebung.
-    # Das SDK erstellt automatisch einen Idempotency-Key und verwendet ihn bei automatischen Wiederholungsversuchen erneut.
+    # Das SDK erstellt automatisch einen Idempotenzschlüssel und verwendet ihn bei automatischen Wiederholungen erneut.
     with Comfy() as client:
         result = client.models.run(
             "byteplus/dreamina-seedance-2-0-mini",
@@ -81,7 +81,7 @@ cURL
     import { comfy } from "@comfyorg/sdk";
     
     // Liest COMFY_API_KEY aus der Umgebung.
-    // Das SDK erstellt automatisch einen Idempotency-Key und verwendet ihn bei automatischen Wiederholungsversuchen erneut.
+    // Das SDK erstellt automatisch einen Idempotenzschlüssel und verwendet ihn bei automatischen Wiederholungen erneut.
     const { data } = await comfy.models.run("byteplus/dreamina-seedance-2-0-mini", {
       content: [
         {
@@ -105,7 +105,7 @@ cURL
       -d "{\"content\": [{\"text\":\"A red fox trotting through a snowy pine forest\",\"type\":\"text\"}], \"duration\": 5, \"ratio\": \"16:9\", \"resolution\": \"720p\"}"
     
 
-Derselbe Body, gesendet an `POST https://api.comfy.org/v2/models/byteplus/dreamina-seedance-2-0-mini/requests`. Router antwortet mit `201` und einer `request_id`, sobald der Lauf angenommen wurde, und das Ergebnis wird abgeholt, sobald es bereit ist, aus diesem Prozess oder einem anderen. [Zustellung über die Warteschlange](https://docs.comfy.org/de/development/comfy-router/queue) behandelt Status, Abbruch und Abholung.
+Derselbe Body, gesendet an `POST https://api.comfy.org/v2/models/byteplus/dreamina-seedance-2-0-mini/requests`. Router antwortet mit `201` und einer `request_id`, sobald die Ausführung angenommen wurde, und das Ergebnis wird, sobald es bereit ist, von diesem oder einem anderen Prozess abgeholt. [Lieferung über die Warteschlange](https://docs.comfy.org/de/development/comfy-router/queue) erläutert Status, Abbruch und Abruf.
 
 Python
 
@@ -118,7 +118,7 @@ cURL
     from comfy_sdk import AsyncComfy
     
     # Liest COMFY_API_KEY aus der Umgebung.
-    # Jeder submit()-Aufruf erzeugt einen eigenen Idempotency-Key und verwendet ihn bei automatischen Wiederholungsversuchen erneut.
+    # Jeder submit()-Aufruf erzeugt seinen eigenen Idempotency-Key und verwendet ihn bei automatischen Wiederholungen erneut.
     async def main():
         async with AsyncComfy() as client:
             handle = await client.models.submit(
@@ -135,9 +135,9 @@ cURL
                     "resolution": "720p",
                 },
             )
-            print("request_id:", handle.request_id)  # zusammen mit der Model ID alles, was ein anderer Prozess braucht
+            print("request_id:", handle.request_id)  # zusammen mit der Modell-ID alles, was ein anderer Prozess benötigt
     
-            # Abfragen, bis die Anfrage abgeschlossen ist, und dabei das vom Server genannte Retry-After abwarten.
+            # Wiederholt abfragen, bis die Anfrage abgeschlossen ist; dabei die vom Server angegebene Retry-After-Zeit abwarten.
             async for update in handle.iter_events():
                 print(update.status, update.queue_position)
     
@@ -154,7 +154,7 @@ cURL
     import { comfy } from "@comfyorg/sdk";
     
     // Liest COMFY_API_KEY aus der Umgebung.
-    // Jeder submit()-Aufruf erzeugt einen eigenen Idempotency-Key und verwendet ihn bei automatischen Wiederholungsversuchen erneut.
+    // Jeder submit()-Aufruf erzeugt seinen eigenen Idempotency-Key und verwendet ihn bei automatischen Wiederholungen erneut.
     const handle = await comfy.models.submit("byteplus/dreamina-seedance-2-0-mini", {
       content: [
         {
@@ -166,33 +166,33 @@ cURL
       ratio: "16:9",
       resolution: "720p",
     });
-    console.log("requestId:", handle.requestId); // zusammen mit der Model ID alles, was ein anderer Prozess braucht
+    console.log("requestId:", handle.requestId); // zusammen mit der Modell-ID alles, was ein anderer Prozess benötigt
     
-    // Abfragen, bis die Anfrage abgeschlossen ist, und dabei das vom Server genannte Retry-After abwarten.
+    // Wiederholt abfragen, bis die Anfrage abgeschlossen ist; dabei die vom Server angegebene Retry-After-Zeit abwarten.
     for await (const update of handle.events()) {
       console.log(update.status, update.queuePosition);
     }
     
-    // Dasselbe Ergebnis, das models.run() zurückgibt. Eine fehlgeschlagene oder abgebrochene Anfrage wird hier abgelehnt.
+    // Dasselbe Ergebnis, das models.run() zurückgibt. Eine fehlgeschlagene oder abgebrochene Anfrage wird hier zurückgewiesen.
     const result = await handle.get();
     
     console.log(result.data);
     
     
     
-    # 1. Absenden. Router antwortet mit 201 und request_id, status_url, response_url und cancel_url.
+    # 1. Absenden. Der Router antwortet mit 201 sowie request_id, status_url, response_url und cancel_url.
     curl https://api.comfy.org/v2/models/byteplus/dreamina-seedance-2-0-mini/requests \
       -H "X-API-Key: $COMFY_API_KEY" \
       -H "Idempotency-Key: $(uuidgen)" \
       -H "Content-Type: application/json" \
       -d "{\"content\": [{\"text\":\"A red fox trotting through a snowy pine forest\",\"type\":\"text\"}], \"duration\": 5, \"ratio\": \"16:9\", \"resolution\": \"720p\"}"
     
-    # 2. Abfragen, bis der Status COMPLETED ist, und dabei die in jeder Antwort genannten Retry-After-Sekunden abwarten.
+    # 2. Abfragen, bis der Status COMPLETED lautet; dabei jeweils die in der Antwort angegebenen Retry-After-Sekunden abwarten.
     REQUEST_ID="<request_id from the 201 body>"
     curl -i https://api.comfy.org/v2/models/byteplus/dreamina-seedance-2-0-mini/requests/$REQUEST_ID/status \
       -H "X-API-Key: $COMFY_API_KEY"
     
-    # 3. Abholen. 200 mit der nativen Ausgabe des Modells, 202 mit dem Status-Body, solange es noch läuft.
+    # 3. Abrufen. 200 mit der nativen Ausgabe des Modells, 202 mit dem Status-Body, solange die Ausführung noch läuft.
     curl https://api.comfy.org/v2/models/byteplus/dreamina-seedance-2-0-mini/requests/$REQUEST_ID \
       -H "X-API-Key: $COMFY_API_KEY"
     
@@ -205,7 +205,7 @@ callback_url
 
 string (uri)
 
-Wird ignoriert. Aus Kompatibilität mit der Anfrageform von BytePlus akzeptiert, aber vor dem Absenden der Aufgabe entfernt, sodass nie ein Callback gesendet wird; fragen Sie stattdessen die Route für den Aufgabenstatus ab, um das Ergebnis zu erhalten.Format: `uri`
+Ignoriert. Wird aus Kompatibilität mit der BytePlus-Anfrageform akzeptiert, jedoch VOR der Übermittlung der Aufgabe entfernt, sodass nie ein Callback gesendet wird; rufen Sie stattdessen die Route für den Aufgabenstatus ab, um das Ergebnis zu erhalten.Format: `uri`
 
 content
 
@@ -213,13 +213,13 @@ object[]
 
 erforderlich
 
-Der Eingabeinhalt, aus dem das Modell ein Video generiert
+Der Eingabeinhalt für das Modell zum Generieren eines Videos
 
 content[].audio_url
 
 object
 
-Eingabe-Audioobjekt. Nur Seedance 2.5, 2.0, 2.0 fast und 2.0 mini unterstützen Audioeingaben. Seedance 2.0, 2.0 fast und 2.0 mini können Audio nicht allein verwenden: Sie müssen mindestens 1 Bild oder Video enthalten; Seedance 2.5 unterstützt reine Audioeingaben.
+Audio-Eingabeobjekt. Nur Seedance 2.5, 2.0, 2.0 fast und 2.0 mini unterstützen die Eingabe von Audio. Seedance 2.0, 2.0 fast und 2.0 mini können Audio nicht allein verwenden; sie müssen mindestens 1 Bild oder Video enthalten. Seedance 2.5 unterstützt reine Audioeingabe.
 
 content[].audio_url.url
 
@@ -233,7 +233,7 @@ content[].draft_task
 
 object
 
-Nur Seedance 2.5. Die Draft-Aufgabe, die als finales Video gerendert werden soll. Sie muss das einzige Inhaltselement sein. Das finale Video übernimmt Prompt, Eingabe-Assets, Dauer, Seitenverhältnis, Seed, generate_audio und omni_reference_task_type der Draft-Aufgabe; senden Sie diese nicht erneut. Legen Sie die Auflösung in dieser Anfrage für die Ausgabestufe des finalen Videos fest, einschließlich 4k; wenn sie weggelassen wird, ist das finale Video 1080p.
+Nur Seedance 2.5. Der Draft-Task, der als finales Video gerendert werden soll. Er muss das einzige Inhaltselement sein. Das finale Video übernimmt den Prompt, die Eingabe-Assets, die Dauer, das Seitenverhältnis, den Seed, generate_audio und omni_reference_task_type des Draft-Tasks; senden Sie diese nicht erneut. Legen Sie die Auflösung für diese Anfrage auf der Ausgabestufe des finalen Videos fest, einschließlich 4k; wenn sie weggelassen wird, ist das finale Video 1080p.
 
 content[].draft_task.id
 
@@ -241,7 +241,7 @@ string
 
 erforderlich
 
-Die Aufgaben-ID, die beim Erstellen des Draft-Videos mit `draft` = `true` zurückgegeben wird.
+Die Task-ID, die zurückgegeben wird, wenn das Draft-Video mit `draft` auf `true` gesetzt erstellt wurde.
 
 content[].image_url
 
@@ -253,19 +253,19 @@ string
 
 erforderlich
 
-Bildinhalt für die Generierung von Bild zu Video (wenn type „image_url“ ist) Bild-URL: Stellen Sie sicher, dass die Bild-URL erreichbar ist. Base64-kodierter Inhalt: Das Format muss data:image/<format>;base64,<content> sein Asset-ID: Format asset://<ASSET_ID>
+Bildinhalt für die Bild-zu-Video-Generierung (wenn type „image_url“ ist) Bild-URL: Stellen Sie sicher, dass die Bild-URL erreichbar ist. Base64-kodierter Inhalt: Das Format muss data:image/<format>;base64,<content> sein Asset-ID: Format asset://<ASSET_ID>
 
 content[].role
 
 string
 
-Die Rolle/Position des Inhaltselements. Für Bilder: first_frame, last_frame oder reference_image. Für Videos: reference_video (nur Seedance 2.5, 2.0, 2.0 fast und 2.0 mini). Für Audio: reference_audio (nur Seedance 2.5, 2.0, 2.0 fast und 2.0 mini).Mögliche Werte: `first_frame`, `last_frame`, `reference_image`, `reference_video`, `reference_audio`
+Die Rolle bzw. Position des Inhaltselements. Für Bilder: first_frame, last_frame oder reference_image. Für Videos: reference_video (nur Seedance 2.5, 2.0, 2.0 fast & 2.0 mini). Für Audio: reference_audio (nur Seedance 2.5, 2.0, 2.0 fast & 2.0 mini).Mögliche Werte: `first_frame`, `last_frame`, `reference_image`, `reference_video`, `reference_audio`
 
 content[].text
 
 string
 
-Die Eingabetextinformationen für das Modell. Enthält den Text-Prompt und optionale Parameter.Text-Prompt (erforderlich): Beschreibung des zu generierenden Videos mit chinesischen und englischen Zeichen.Parameter (optional): Fügen Sie nach dem Text-Prompt —[parameters] hinzu, um die Videospezifikationen zu steuern:
+Die Texteingabeinformationen für das Modell. Enthält den Text-Prompt und optionale Parameter.Text-Prompt (erforderlich): Beschreibung des zu generierenden Videos mit chinesischen und englischen Zeichen.Parameter (optional): Fügen Sie nach dem Text-Prompt —[parameters] hinzu, um die Videospezifikationen zu steuern:
 
   * —resolution (—rs): 480p, 720p, 1080p (Standard: 720p)
   * —ratio (—rt): 21:9, 16:9, 4:3, 1:1, 3:4, 9:16, 9:21, adaptive (Standard: 16:9 oder adaptive)
@@ -275,7 +275,7 @@ Die Eingabetextinformationen für das Modell. Enthält den Text-Prompt und optio
   * —seed (—seed): -1 bis 2^32-1 (Standard: -1)
   * —camerafixed (—cf): true/false (Standard: false)
 
-Beispiel: „A beautiful landscape —ratio 16:9 —resolution 720p —duration 5“Schutzgrenze auf Comfy-Seite, keine Vorgabe von BytePlus. BytePlus veröffentlicht kein Limit für die Textlänge und akzeptierte im Test 40.000 Zeichen (2026-09-17). Gezählt werden Zeichen, nicht Bytes, daher kann ein Multi-Byte-Prompt bei der Übertragung ein Vielfaches dieser Größe haben. Die Grenze betrifft nur dieses eine Feld, nicht die Anfrage: `content` ist ein Array, und das Body-Limit pro Anfrage begrenzt das gesamte Dokument. Comfy Router (/v2/models/byteplus/{model}) ist die Schnittstelle, die es durchsetzt; bei einem direkten v1-/proxy-Aufruf antwortet stattdessen der eigene Validator von BytePlus. Der Wert ist weit über dem realen Verkehrsaufkommen angesetzt, damit er nie über einen echten Prompt entscheidet. Erhöhen Sie ihn, wenn ein Aufrufer mehr benötigt.
+Beispiel: „A beautiful landscape —ratio 16:9 —resolution 720p —duration 5“Comfy-seitige Schutzmaßnahme, keine BytePlus-Beschränkung. BytePlus veröffentlicht kein Textlängenlimit und akzeptierte im Test 40.000 Zeichen (2026-09-17). Es zählt Zeichen, nicht Bytes, daher kann ein Multi-Byte-Prompt bei der Übertragung mehrere Male diese Größe haben. Es begrenzt dieses eine Feld, nicht die Anfrage: `content` ist ein Array, und das Body-Limit pro Anfrage begrenzt das gesamte Dokument. Comfy Router (/v2/models/byteplus/{model}) ist die Oberfläche, die es durchsetzt; bei einem direkten Aufruf an v1 /proxy antwortet stattdessen BytePlus’ eigener Validator. Der Wert ist weit über dem realen Verkehr angesetzt, sodass er niemals über einen echten Prompt entscheidet; erhöhen Sie ihn, wenn ein Aufrufer mehr benötigt.
 
 content[].type
 
@@ -289,7 +289,7 @@ content[].video_url
 
 object
 
-Eingabe-Videoobjekt. Nur Seedance 2.5, 2.0, 2.0 fast und 2.0 mini unterstützen Videoeingaben.
+Eingabe ist ein Video-Objekt. Nur Seedance 2.5, 2.0, 2.0 fast & 2.0 mini unterstützen Videoeingaben.
 
 content[].video_url.url
 
@@ -297,7 +297,7 @@ string
 
 erforderlich
 
-Video-URL oder Asset-ID. Video-URL: Öffentliche URL des Videos (mp4, mov). Asset-ID: Format asset://<ASSET_ID>
+Video-URL oder Asset-ID.Video URL: Öffentliche URL des Videos (mp4, mov).Asset ID: Format asset://<ASSET_ID>
 
 draft
 
@@ -305,7 +305,7 @@ boolean
 
 Standard:"false"
 
-Nur Seedance 2.5. Generiert ein 480p-Draft-Video; die Auflösung muss 480p sein. Übergeben Sie die zurückgegebene Aufgaben-ID in einem `draft_task`-Inhaltselement, um das finale Video zu rendern. Diese Anfrage legt die Auflösung des finalen Videos fest, einschließlich 4k; wenn die Auflösung weggelassen wird, ist das finale Video 1080p. Die Aufgaben-ID des Drafts bleibt 7 Tage gültig.
+Nur Seedance 2.5. Erzeugt ein 480p-Draft-Video; die Auflösung muss 480p betragen. Übergeben Sie die zurückgegebene Task-ID in einem `draft_task`-Inhaltselement, um das finale Video zu rendern. Diese Anfrage legt die Auflösung des finalen Videos fest, einschließlich 4k; wird keine Auflösung angegeben, ist das finale Video 1080p. Die Draft-Task-ID bleibt 7 Tage lang gültig.
 
 duration
 
@@ -317,7 +317,7 @@ execution_expires_after
 
 integer
 
-Zeitlimit für die Aufgabe in Sekunden. Standard 172800 (48h). Bereich: [3600, 259200].Bereich: `3600` bis `259200`
+Timeout-Schwellenwert für Aufgaben in Sekunden. Standard: 172800 (48h). Bereich: [3600, 259200].Bereich: `3600` bis `259200`
 
 generate_audio
 
@@ -325,19 +325,19 @@ boolean
 
 Standard:"true"
 
-Unterstützt von Seedance 2.5, 2.0, 2.0 fast und 2.0 mini. Ob das generierte Video Audio enthält, das mit dem Bild synchronisiert ist. true: Das Modell gibt ein Video mit synchronisiertem Audio aus. false: Das Modell gibt ein stummes Video aus.Bei Modellen, die dies unterstützen, wird die generierte Audiospur vom Anbieter getrennt vom Video inhaltlich geprüft; eine Ablehnung wird als `content_policy_violation` gemeldet und kann, da sich das Audio bei jedem Lauf unterscheidet, bei einer Eingabe, die der Anbieter ansonsten akzeptiert, sporadisch auftreten. Senden Sie `false` für ein stummes Video, wenn das passiert; dies hilft nur, wenn das Audio die abgelehnte Modalität war, die eine synchrone Router-Antwort als `refusal_subject: output_audio` benennt (eine in der Warteschlange befindliche Anfrage identifiziert sie noch nicht). Ein finales Rendering von Seedance 2.5 übernimmt `generate_audio` von seiner Draft-Aufgabe; erstellen Sie die Draft-Aufgabe daher stattdessen mit `false` neu.
+Unterstützt von Seedance 2.5, 2.0, 2.0 fast und 2.0 mini. Gibt an, ob das generierte Video Audio enthält, das mit den Bildern synchronisiert ist. true: Das Modell gibt ein Video mit synchronisiertem Audio aus. false: Das Modell gibt ein stummes Video aus. Bei Modellen, die dies unterstützen, wird die generierte Audiospur vom Anbieter getrennt vom Video inhaltlich geprüft. Eine Ablehnung wird dort als `content_policy_violation` gemeldet und kann, da sich das Audio bei jedem Durchlauf unterscheidet, bei einer Eingabe, die der Anbieter ansonsten akzeptiert, sporadisch auftreten. Senden Sie in diesem Fall `false` für ein stummes Video. Dies hilft nur, wenn das Audio die abgelehnte Modalität war, die eine synchrone Router-Antwort als `refusal_subject: output_audio` benennt (eine in Warteschlange stehende Anfrage identifiziert sie noch nicht). Ein finaler Render von Seedance 2.5 übernimmt `generate_audio` von seiner Draft-Aufgabe, daher sollten Sie den Draft stattdessen mit `false` neu erstellen.
 
 model
 
 string
 
-Die ID des aufzurufenden Modells. Unterstützte Modelle: seedance-1-0-pro-250528, seedance-1-0-pro-fast-251015, dreamina-seedance-2-0-260128, dreamina-seedance-2-0-fast-260128, dreamina-seedance-2-0-mini und dreamina-seedance-2-5-260628. Ein direkter v1-Aufruf von POST /proxy/byteplus/api/v3/contents/generations/tasks MUSS sie angeben: Der Proxy lehnt jeden anderen Wert sowie einen ausgelassenen Wert mit einem 400 ab. Sie ist NICHT in der `required`-Liste dieses Schemas, weil Comfy Router sie aus dem `{model}`-Pfadsegment von /v2/models/byteplus/{model} füllt; ein Router-Aufrufer lässt sie daher aus.
+Die ID des Modells, das aufgerufen werden soll. Unterstützte Modelle: seedance-1-0-pro-250528, seedance-1-0-pro-fast-251015, dreamina-seedance-2-0-260128, dreamina-seedance-2-0-fast-260128, dreamina-seedance-2-0-mini und dreamina-seedance-2-5-260628. Ein direkter v1-Aufruf an `POST /proxy/byteplus/api/v3/contents/generations/tasks` MUSS sie angeben: Der Proxy lehnt jeden anderen Wert sowie einen fehlenden Wert mit einem 400 ab. Sie steht NICHT in der Liste `required` dieses Schemas, weil Comfy Router sie aus dem Pfadsegment `{model}` von /v2/models/byteplus/{model} füllt; daher lässt ein Aufrufer über den Router sie weg.
 
 omni_reference_task_type
 
 string
 
-Nur Seedance 2.5. Die Aufgabe, für die die Referenzmedien verwendet werden. Ausgelassen bedeutet automatisch: Das Modell leitet die Aufgabe aus dem Prompt und den Referenzmedien ab; eine Einstellung, die seiner Auslegung widerspricht (etwa `duration` oder `ratio` bei etwas, das es als Bearbeitung liest), wird erst aufgelöst, nachdem die Generierung begonnen hat, die kostenpflichtig ist. reference: Erzeugt ein neues Video mit der angeforderten `duration`, gesteuert durch die Referenzbilder, -videos und -audios. edit: Ändert das verbundene Referenzvideo. Die Ausgabe behält die eigene Länge und das Seitenverhältnis des Quellclips bei, senden Sie daher `duration: -1` und lassen Sie `ratio` aus (oder senden Sie `adaptive`). extend: Setzt das Referenzvideo fort. Die Ausgabe ist nur das neu generierte Segment mit der angeforderten `duration`; ihr Seitenverhältnis folgt dem Clip. Ein expliziter Wert wird vom Anbieter beim Absenden validiert (`InvalidParameter.TaskTypeConstraint` / `TaskTypeMismatch`), sodass ein Wert, der nicht zur Anfrage passt, vor Beginn der Generierung fehlschlägt und nicht abgerechnet wird; im automatischen Modus gibt es keine solche Prüfung. Diese Prüfung erfolgt nur auf dem nativen BytePlus-Zweig: Ein alternativer Anbieterzweig (beim Fallback oder ausgewählt mit `model_provider`) hat kein Aufgaben-Typ-Feld, verwirft den Wert, und dieser Anbieter leitet die Aufgabe selbst ab, wie im automatischen Modus. Das Verwerfen wird in `X-Comfy-Router-Dropped-Params` offengelegt, in der Antwort der synchronen Ausführungsroute und beim `201` des Absendens in die Warteschlange. Die Route mit Warteschlange hat keinen Fallback und erreicht einen alternativen Zweig daher nur über `model_provider`.Mögliche Werte: `reference`, `edit`, `extend`
+Nur Seedance 2.5. Die Aufgabe, für die die Referenzmedien verwendet werden. Ohne Angabe gilt auto: Das Modell leitet die Aufgabe aus dem Prompt und den Referenzmedien ab, und eine Einstellung, die dieser Auslegung widerspricht (etwa `duration` oder `ratio` bei etwas, das es als Bearbeitung interpretiert), wird erst aufgelöst, nachdem die Generierung begonnen hat, die abgerechnet wird. reference: Generiert ein neues Video mit der angeforderten `duration`, gesteuert durch die Referenzbilder, Referenzvideos und das Referenzaudio. edit: Ändert das verbundene Referenzvideo. Die Ausgabe behält die eigene Länge und das Seitenverhältnis des Quellclips, senden Sie also `duration: -1` und lassen Sie `ratio` weg (oder senden Sie `adaptive`). extend: Setzt das Referenzvideo fort. Die Ausgabe ist nur das neu generierte Segment mit der angeforderten `duration`; ihr Seitenverhältnis folgt dem Clip. Ein expliziter Wert wird vom Anbieter beim Absenden validiert (`InvalidParameter.TaskTypeConstraint` / `TaskTypeMismatch`), sodass ein Wert, der nicht zur Anfrage passt, vor Beginn der Generierung fehlschlägt und nicht abgerechnet wird; bei auto gibt es keine solche Prüfung. Diese Prüfung läuft nur auf dem nativen BytePlus-Zweig: Ein alternativer Anbieterzweig (bei Fallback oder mit `model_provider` gewählt) hat kein Feld für den Aufgabentyp, verwirft den Wert, und dieser Anbieter leitet die Aufgabe selbst ab, wie bei auto. Das Verwerfen wird in `X-Comfy-Router-Dropped-Params` offengelegt, in der Antwort der synchronen Ausführungsroute und beim `201` des Absendens in die Warteschlange. Die Route mit Warteschlange hat keinen Fallback, sodass sie einen alternativen Zweig nur über `model_provider` erreicht.Mögliche Werte: `reference`, `edit`, `extend`
 
 output_format
 
@@ -345,19 +345,19 @@ string
 
 Standard:"\"mp4\""
 
-Nur Seedance 2.5. Containerformat des Ausgabevideos. mp4: Allzweck-Container (H.264/AAC, yuv420p) mit breiter Kompatibilität und kleinerer Dateigröße. mov: Professioneller Container (H.264 High 4:4:4 Predictive/PCM, yuv444p) mit hoher Farbpräzision, geeignet für die Postproduktion; größere Dateigröße.Mögliche Werte: `mp4`, `mov`
+Nur für Seedance 2.5. Containerformat des Ausgabevideos. mp4: Allgemeines Containerformat (H.264/AAC, yuv420p) mit breiter Kompatibilität und kleinerer Dateigröße. mov: Professionelles Containerformat (H.264 High 4:4:4 Predictive/PCM, yuv444p) mit hoher Farbpräzision, geeignet für die Postproduktion; größere Dateigröße.Mögliche Werte: `mp4`, `mov`
 
 ratio
 
 string
 
-Seitenverhältnis des generierten Videos. Standard für Seedance 2.0, 2.0 fast und 2.0 mini: adaptive. Generierung von Seedance 2.5 mit erstem Frame / erstem und letztem Frame: Die Ausgabe folgt dem Seitenverhältnis des ersten Frames, daher wird nur `adaptive` (oder das Auslassen des Felds) akzeptiert; ein konkretes Seitenverhältnis wird vor dem Versand mit einem 400 abgelehnt. Seedance 2.0 akzeptiert in diesen Modi ein konkretes Seitenverhältnis.Mögliche Werte: `16:9`, `4:3`, `1:1`, `3:4`, `9:16`, `21:9`, `9:21`, `adaptive`
+Seitenverhältnis des generierten Videos. Standard für Seedance 2.0, 2.0 fast & 2.0 mini: adaptive.Seedance 2.5: Generierung mit erstem Frame / mit erstem und letztem Frame. Die Ausgabe folgt dem Seitenverhältnis des ersten Frames, daher wird nur `adaptive` (oder das Weglassen des Feldes) akzeptiert; ein konkretes Seitenverhältnis wird vor dem Dispatch mit einem 400 abgelehnt. Seedance 2.0 akzeptiert in diesen Modi ein konkretes Seitenverhältnis.Mögliche Werte: `16:9`, `4:3`, `1:1`, `3:4`, `9:16`, `21:9`, `9:21`, `adaptive`
 
 resolution
 
 string
 
-Videoauflösung. Standard für Seedance 2.5, 2.0, 2.0 fast und 2.0 mini, 1.0 lite: 720p. Standard für Seedance 1.0 pro und pro-fast: 1080p. Hinweis: Seedance 2.0, 2.0 fast und 2.0 mini unterstützen 1080p nicht. Seedance 2.5 unterstützt 480p, 720p, 1080p und 4k.Mögliche Werte: `480p`, `720p`, `1080p`, `4k`
+Videoauflösung. Standard für Seedance 2.5, 2.0, 2.0 fast & 2.0 mini, 1.0 lite: 720p. Standard für Seedance 1.0 pro & pro-fast: 1080p. Hinweis: Seedance 2.0 unterstützt 480p, 720p, 1080p und 4k. Seedance 2.0 fast & 2.0 mini unterstützen nur 480p und 720p. Seedance 2.5 unterstützt 480p, 720p, 1080p und 4k. Seedance 2.5 flash unterstützt nur 480p und 720p.Mögliche Werte: `480p`, `720p`, `1080p`, `4k`
 
 return_last_frame
 
@@ -365,19 +365,19 @@ boolean
 
 Standard:"false"
 
-Ob das Bild des letzten Frames des generierten Videos zurückgegeben wird. true: Gibt das Bild des letzten Frames des generierten Videos zurück. Nachdem Sie diesen Parameter auf true gesetzt haben, können Sie das Bild des letzten Frames abrufen, indem Sie die Informationen zu einer Video-Generierungsaufgabe abfragen. Das Bild des letzten Frames liegt im PNG-Format vor, seine Pixelbreite und -höhe entsprechen denen des generierten Videos, und es enthält keine Wasserzeichen. Mit diesem Parameter können mehrere aufeinanderfolgende Videos generiert werden: Der letzte Frame des zuvor generierten Videos wird als erster Frame der nächsten Videoaufgabe verwendet, wodurch sich schnell mehrere aufeinanderfolgende Videos generieren lassen. false: Gibt das Bild des letzten Frames des generierten Videos nicht zurück.
+Gibt an, ob das Bild des letzten Frames des generierten Videos zurückgegeben werden soll. true: Gibt das Bild des letzten Frames des generierten Videos zurück. Nachdem Sie diesen Parameter auf true gesetzt haben, können Sie das Bild des letzten Frames abrufen, indem Sie „Querying the information about a video generation task“ aufrufen. Das Bild des letzten Frames liegt im PNG-Format vor, seine Pixelbreite und -höhe entsprechen denen des generierten Videos, und es enthält keine Wasserzeichen. Mit diesem Parameter können Sie mehrere aufeinanderfolgende Videos generieren: Der letzte Frame des zuvor generierten Videos wird als erster Frame der nächsten Videoaufgabe verwendet, sodass sich mehrere aufeinanderfolgende Videos schnell generieren lassen. false: Gibt das Bild des letzten Frames des generierten Videos nicht zurück.
 
 seed
 
 integer
 
-Ganzzahliger Seed zur Steuerung der Zufälligkeit. Bereich: [-1, 2^32-1]. -1 verwendet einen zufälligen Seed.Bereich: `-1` bis `4294967295`
+Ganzzahliger Seed zur Steuerung der Zufälligkeit. Reichweite: [-1, 2^32-1]. -1 verwendet einen zufälligen Seed.Bereich: `-1` bis `4294967295`
 
 service_tier
 
 string
 
-Service-Tier für die Verarbeitung. Seedance 2.5, 2.0 und 2.0 fast unterstützen flex (Offline-Inferenz) nicht.Mögliche Werte: `default`, `flex`
+Service-Tier für die Verarbeitung. Seedance 2.5, 2.0 & 2.0 fast unterstützen flex nicht (Offline-Inferenz).Mögliche Werte: `default`, `flex`
 
 watermark
 
@@ -387,7 +387,7 @@ Standard:"false"
 
 Ob das generierte Video ein Wasserzeichen enthält.
 
-Generiert aus dem Schema, das Router unter `GET /v2/models/byteplus/dreamina-seedance-2-0-mini/openapi.json` bereitstellt, demselben Dokument, gegen das er einen Aufruf validiert, bevor die Anfrage den Anbieter erreicht.
+Generiert aus dem Schema, das Router unter `GET /v2/models/byteplus/dreamina-seedance-2-0-mini/openapi.json` bereitstellt, demselben Dokument, gegen das Router einen Aufruf validiert, bevor die Anfrage den Anbieter erreicht.
 
 ### Ausgaben
 
@@ -395,55 +395,55 @@ content
 
 object
 
-Die Ausgabe nach Abschluss der Video-Generierungsaufgabe. Sie enthält die Download-URL des ausgegebenen Videos und, sofern BytePlus eine liefert, die Download-URL seines letzten Frames. Sowohl `video_url` als auch `last_frame_url` werden auf den Comfy-Speicher RE-HOSTED; jedes andere Feld hier stammt von BytePlus selbst. Nullable: BytePlus löscht die URLs 24 Stunden nach der Aufgabe, und ein erfolgreiches Dokument, das danach abgefragt wird, kann `content` fehlend oder null enthalten.
+Die Ausgabe, nachdem die Aufgabe zur Videoerstellung abgeschlossen ist. Sie enthält die Download-URL des ausgegebenen Videos und, sofern BytePlus eine zurückgibt, die Download-URL seines letzten Frames. Sowohl `video_url` als auch `last_frame_url` werden auf den Comfy-Speicher RE-HOSTED; alle anderen Felder hier stammen von BytePlus selbst. Kann null sein: BytePlus löscht die URLs 24 Stunden nach der Aufgabe, und ein erfolgreich abgeschlossenes Dokument, das danach abgefragt wird, kann `content` als fehlend oder null enthalten.
 
 content.last_frame_url
 
 string
 
-Download-URL für den letzten Frame des generierten Videos, zurückgegeben, wenn die Anfrage `return_last_frame` gesetzt hat. Leiten Sie das Bildformat nicht aus dieser URL ab: BytePlus dokumentiert den letzten Frame auf der Anfrageseite als PNG, Router re-hostet die Bytes, die es erhält, und bestimmt den Typ anhand des Content-Type des Upstream oder eines Content-Sniffings, und `image/jpeg` ist nur der letzte Rückfall, wenn beides fehlschlägt. Router re-hostet den letzten Frame auf den Comfy-Speicher und schreibt dieses Feld um, sodass es normalerweise eine von Comfy signierte URL ist, die bis zu 24 Stunden gültig ist. Sie wird beim Erzeugen für 24 Stunden signiert und aus einem 23-Stunden-Memo erneut ausgeliefert, sodass eine spätere Abfrage eine URL mit nur noch einer Stunde Restlaufzeit zurückgeben kann. Konnte das Re-Hosting nicht durchgeführt werden, behält das Feld stattdessen die URL von BytePlus, die BytePlus 24 Stunden nach der Aufgabe löscht. In beiden Fällen läuft der Link ab, daher sollten Sie den Frame herunterladen, anstatt die URL zu speichern.
+Download-URL für das letzte Frame des generierten Videos, die zurückgegeben wird, wenn die Anfrage `return_last_frame` gesetzt hat. Leiten Sie das Bildformat nicht aus dieser URL ab: BytePlus dokumentiert das letzte Frame auf der Anfrageseite als PNG, Router hostet die ihm gelieferten Bytes erneut und bestimmt ihren Typ anhand des Content-Type des Upstreams oder eines Content-Sniffs, und `image/jpeg` ist nur der letzte Ausweg, wenn beides fehlschlägt. Router hostet das letzte Frame erneut auf den Comfy-Speicher und schreibt dieses Feld um, sodass es normalerweise eine von Comfy signierte URL ist, die bis zu 24 Stunden gültig ist: Beim Ausstellen wird sie für 24 Stunden signiert und aus einem 23-Stunden-Memo erneut abgespielt, sodass eine spätere Abfrage eine URL zurückgeben kann, der nur noch eine Stunde bleibt. Wenn das erneute Hosten nicht durchgeführt werden konnte, behält das Feld stattdessen BytePlus’ eigene URL, die BytePlus 24 Stunden nach der Aufgabe löscht. So oder so läuft der Link ab; laden Sie das Frame daher herunter, statt die URL zu speichern.
 
 content.output_format
 
 string
 
-Containerformat des generierten Videos (mp4 oder mov), wenn BytePlus es innerhalb von `content` verschachtelt. Seedance-Modelle geben es häufiger als GESCHWISTERFELD AUF OBERSTER EBENE von `content` zurück. Siehe das Feld `output_format` auf oberster Ebene. Router liest, welches der beiden vorhanden ist.
+Containerformat des generierten Videos (mp4 oder mov), wenn BytePlus es in `content` einbettet. Seedance-Modelle geben es häufiger als Geschwisterelement auf oberster Ebene von `content` zurück: Siehe das Feld `output_format` auf oberster Ebene. Router liest, welches der beiden vorhanden ist.
 
 content.upstream_expires_at
 
 string (date-time)
 
-RFC 3339-Zeitpunkt, zu dem die Upstream-URLs nicht mehr funktionieren: der früheste Signierzeitpunkt plus die Gültigkeit, die die URLs selbst tragen, nie später als das `updated_at` der Aufgabe plus 24 Stunden (die von BytePlus dokumentierte URL-Lebensdauer), wenn `updated_at` vorhanden ist; andernfalls das `updated_at` der Aufgabe plus 24 Stunden. Nur vorhanden, wenn `upstream_video_url` oder `upstream_last_frame_url` vorhanden ist, und ausgelassen, wenn keine der beiden Quellen eine Zeit liefert. Unabhängig von der Lebensdauer der re-hosteten `video_url` / `last_frame_url`.Format: `date-time`
+RFC-3339-Zeit, zu der die Upstream-URLs nicht mehr funktionieren: die früheste Signierzeit plus die Gültigkeit, die die URLs selbst mitführen, nie später als `updated_at` der Aufgabe plus 24 Stunden (die von BytePlus dokumentierte URL-Lebensdauer), wenn `updated_at` vorhanden ist; andernfalls `updated_at` der Aufgabe plus 24 Stunden. Nur vorhanden, wenn `upstream_video_url` oder `upstream_last_frame_url` vorhanden ist, und ausgelassen, wenn keine der beiden Quellen eine Zeit liefert. Unabhängig von der Lebensdauer der erneut gehosteten `video_url` / `last_frame_url`.Format: `date-time`
 
 content.upstream_last_frame_url
 
 string
 
-Die eigene Download-URL von BytePlus für den letzten Frame, bytegenau neben der re-hosteten `last_frame_url` zurückgegeben, zu denselben Bedingungen wie `upstream_video_url`: nur für Workspaces, die dem zugestimmt haben, nur für Seedance 2.x, fehlend, sobald BytePlus sie löscht, und bis `upstream_expires_at` ein Bearer-Credential.
+Die eigene Download-URL von BytePlus für das letzte Frame, Byte für Byte neben der neu gehosteten `last_frame_url` zurückgegeben, zu denselben Bedingungen wie `upstream_video_url`: nur für Opt-in-Workspaces, nur Seedance 2.x, fehlt, sobald BytePlus sie entfernt, und ein Bearer-Credential bis `upstream_expires_at`.
 
 content.upstream_video_url
 
 string
 
-Die eigene Download-URL von BytePlus für das ausgegebene Video, bytegenau neben der re-hosteten `video_url` zurückgegeben. NUR für Seedance 2.x-Aufgaben vorhanden, die von einem Workspace abgefragt werden, für den Comfy serverseitig zugestimmt hat (es gibt keinen Anfrageparameter); für alle anderen fehlend, auch für ein Credential, das keinem Workspace zugeordnet werden kann (etwa ein älterer API-Schlüssel ohne Workspace-Bindung), und fehlend, sobald BytePlus seine URLs 24 Stunden nach der Generierung löscht. Es handelt sich um eine vorsignierte Objektspeicher-URL und damit um ein Bearer-Credential: Jeder, der sie besitzt, kann das Video bis zum Ablauf herunterladen, behandeln Sie sie also wie ein Geheimnis. Sie läuft zum Zeitpunkt `upstream_expires_at` ab, und bei Seedance 2.5 begrenzt BytePlus sie auf 100 Downloads, von denen Routers eigenes Re-Hosting einen verbraucht.
+BytePlus’ eigene URL zum Herunterladen des Ausgabevideos, Byte für Byte neben der neu gehosteten `video_url` zurückgegeben. Nur vorhanden bei Seedance 2.x-Aufgaben, die von einem Workspace abgefragt werden, für den Comfy serverseitig eingewilligt hat (es gibt keinen Anfrageparameter); für alle anderen nicht vorhanden, einschließlich bei Zugangsdaten, die keinem Workspace zugeordnet werden können (etwa ein älterer API-Schlüssel, der nicht auf einen Workspace beschränkt ist), und nicht mehr vorhanden, sobald BytePlus seine URLs 24 Stunden nach der Generierung löscht. Es handelt sich um eine vorab signierte Objektspeicher-URL und damit um ein Bearer-Credential: Wer sie besitzt, kann das Video bis zu ihrem Ablauf herunterladen. Behandeln Sie sie daher wie ein Geheimnis. Sie läuft bei `upstream_expires_at` ab, und bei Seedance 2.5 begrenzt BytePlus sie auf 100 Herunterladungen, wovon eine das eigene Re-Hosting von Router verbraucht.
 
 content.video_url
 
 string
 
-Download-URL für das ausgegebene Video. Router re-hostet das Video auf den Comfy-Speicher und schreibt dieses Feld um, sodass es normalerweise eine von Comfy signierte URL ist, die bis zu 24 Stunden gültig ist. Sie wird beim Erzeugen für 24 Stunden signiert und aus einem 23-Stunden-Memo erneut ausgeliefert, sodass eine spätere Abfrage eine URL mit nur noch einer Stunde Restlaufzeit zurückgeben kann. Konnte das Re-Hosting nicht durchgeführt werden, behält das Feld stattdessen die URL von BytePlus, die BytePlus 24 Stunden nach der Aufgabe löscht und bei manchen Modellen auf 100 Downloads begrenzt. In beiden Fällen läuft der Link ab, daher sollten Sie das Video herunterladen, anstatt die URL zu speichern.
+Download-URL für das Ausgabevideo. Der Router hostet das Video erneut im Comfy-Speicher und schreibt dieses Feld um. Daher ist es normalerweise eine von Comfy signierte URL, die bis zu 24 Stunden gültig ist. Sie wird beim Erzeugen für 24 Stunden signiert und aus einem 23-Stunden-Memo erneut ausgeliefert, sodass eine spätere Abfrage eine URL mit nur noch einer Stunde Restgültigkeit zurückgeben kann. Konnte das erneute Hosten nicht durchgeführt werden, behält das Feld stattdessen BytePlus’ eigene URL. BytePlus löscht diese 24 Stunden nach der Aufgabe und begrenzt sie bei einigen Modellen auf 100 Downloads. In beiden Fällen läuft der Link ab. Laden Sie das Video daher herunter, anstatt die URL zu speichern.
 
 created_at
 
 integer
 
-Der Zeitpunkt, zu dem die Aufgabe erstellt wurde. Der Wert ist ein UNIX-Zeitstempel in Sekunden.
+Die Zeit, zu der die Aufgabe erstellt wurde. Der Wert ist ein UNIX-Zeitstempel in Sekunden.
 
 duration
 
 number
 
-Die Dauer des generierten Videos in Sekunden. Sie wird als Zahl und nicht als Integer deklariert, weil BytePlus hier nicht konsistent ist: Bei Videoaufgaben wurden ganze Sekunden beobachtet, während andere BytePlus-Oberflächen Bruchteile von Sekunden melden. Ein Client darf daher keinen ganzzahligen Wert annehmen. Dies ist BytePlus’ eigenes Feld; es wird bei erfolgreichen Videoaufgaben zurückgegeben und unverändert weitergegeben.
+Die Dauer des generierten Videos in Sekunden. Sie ist als Zahl und nicht als Integer deklariert, da BytePlus in diesem Punkt nicht konsistent ist: Bei Video-Aufgaben wurden ganzzahlige Sekunden beobachtet, und verwandte BytePlus-Oberflächen melden gebrochene Dauern. Ein Client darf daher keinen ganzzahligen Wert annehmen. BytePlus’ eigenes Feld, das bei erfolgreichen Video-Aufgaben zurückgegeben und unverändert weitergegeben wird.
 
 error
 
@@ -455,7 +455,7 @@ error.code
 
 string
 
-Fehlercode des Upstream ModelArk. SensitiveContentDetected, InputTextSensitiveContentDetected, InputImageSensitiveContentDetected, InputVideoSensitiveContentDetected, InputAudioSensitiveContentDetected, OutputTextSensitiveContentDetected, OutputImageSensitiveContentDetected, OutputVideoSensitiveContentDetected und OutputAudioSensitiveContentDetected kennzeichnen Ablehnungen durch die Inhaltsrichtlinie. Eine Familie kann einen durch Punkt getrennten Grund haben, etwa InputImageSensitiveContentDetected.PrivacyInformation, OutputVideoSensitiveContentDetected.PolicyViolation oder OutputImageSensitiveContentDetected.DeepFake. Dies ist eine offene Zeichenkette, kein Enum: Andere Codes beschreiben Validierungs- und Anbieterfehler. Router erkennt Richtlinienfamilien in HTTP-400-Fehlerumschlägen und in HTTP-200-Antworten zu fehlgeschlagenen Aufgaben, ohne Transportfehler zu überschreiben.
+Upstream-Fehlercode von ModelArk. SensitiveContentDetected, InputTextSensitiveContentDetected, InputImageSensitiveContentDetected, InputVideoSensitiveContentDetected, InputAudioSensitiveContentDetected, OutputTextSensitiveContentDetected, OutputImageSensitiveContentDetected, OutputVideoSensitiveContentDetected und OutputAudioSensitiveContentDetected kennzeichnen Ablehnungen aufgrund von Inhaltsrichtlinien. Eine Familie kann einen durch Punkte getrennten Grund haben, wie InputImageSensitiveContentDetected.PrivacyInformation, OutputVideoSensitiveContentDetected.PolicyViolation oder OutputImageSensitiveContentDetected.DeepFake. Dies ist eine offene Zeichenkette, kein Enum: Andere Codes beschreiben Validierungs- und Anbieterfehler. Der Router erkennt Richtlinienfamilien in HTTP-400-Fehlerhüllen und HTTP-200-Antworten auf fehlgeschlagene Aufgaben, ohne Transportfehler zu überschreiben.
 
 error.message
 
@@ -467,31 +467,31 @@ id
 
 string
 
-Die ID der Aufgabe zur Videogenerierung
+Die ID der Video-Generierungsaufgabe
 
 model
 
 string
 
-Der Name und die Version des Modells, das von der Aufgabe verwendet wurde
+Name und Version des von der Aufgabe verwendeten Modells
 
 output_format
 
 string
 
-Containerformat des generierten Videos (mp4 oder mov), zurückgegeben auf der OBERSTEN EBENE als Geschwisterfeld von `content`. Genau dort liefert die Seedance-Video-Task-Abfrage den Wert zurück. Es ist BytePlus’ eigenes Feld und wird unverändert weitergegeben.
+Containerformat des generierten Videos (mp4 oder mov), zurückgegeben auf der OBERSTEN EBENE als Geschwister von `content`: Dort gibt die Abfrage des Seedance-Video-Tasks das Containerformat zurück. Ein eigenes Feld von BytePlus, unverändert weitergegeben.
 
 resolution
 
 string
 
-Die Auflösung des generierten Videos, zum Beispiel `1080p`. BytePlus’ eigenes Feld, das bei erfolgreichen Video-Aufgaben zurückgegeben und unverändert weitergegeben wird.
+Die Auflösung des generierten Videos, zum Beispiel `1080p`. Ein eigenes Feld von BytePlus, das bei erfolgreichen Video-Aufgaben zurückgegeben und unverändert weitergegeben wird.
 
 seed
 
 integer
 
-Der tatsächlich für die Aufgabe verwendete Generierungs-Seed. BytePlus’ eigenes Feld, das bei erfolgreichen Video-Aufgaben zurückgegeben und unverändert weitergegeben wird.Format: `int64`
+Der tatsächlich für die Aufgabe verwendete Seed der Generierung. Das eigene Feld von BytePlus, das bei erfolgreichen Video-Aufgaben zurückgegeben und unverändert weitergereicht wird.Format: `int64`
 
 status
 
@@ -503,7 +503,7 @@ updated_at
 
 integer
 
-Der Zeitpunkt, zu dem die Aufgabe zuletzt aktualisiert wurde. Der Wert ist ein UNIX-Zeitstempel in Sekunden.
+Die Zeit, zu der die Aufgabe zuletzt aktualisiert wurde. Der Wert ist ein UNIX-Zeitstempel in Sekunden.
 
 usage
 
@@ -521,7 +521,7 @@ usage.total_tokens
 
 integer
 
-Beim Video-Generierungsmodell wird die Anzahl der Eingabe-Tokens nicht berechnet und ist standardmäßig 0. Daher gilt: total_tokens = completion_tokens.
+Für das Modell zur Videogenerierung wird die Anzahl der Eingabe-Tokens nicht berechnet und beträgt standardmäßig 0. Daher gilt: total_tokens = completion_tokens.
 
 ## Beispiele
 
@@ -564,7 +564,7 @@ Beim Video-Generierungsmodell wird die Anzahl der Eingabe-Tokens nicht berechnet
 
 ## Bevor Sie live gehen
 
-Die SDKs erstellen einen `Idempotency-Key` und verwenden ihn bei automatischen Wiederholungsversuchen erneut. Bei manuellen Wiederholungsversuchen sollten Sie den ursprünglichen Schlüssel wiederverwenden. Router kann die Verbindung bis zu 10 Minuten lang offen halten. Wenn eine Anfrage fehlschlägt, sendet Router einen Response-Header `X-Comfy-Error-Type`, der den Grund erklärt. Ein `422` bedeutet, dass Router die Eingabe abgelehnt hat, bevor der Anbieter aufgerufen wurde, und ein `413` bedeutet, dass der Request-Body größer war, als Router akzeptiert. Laden Sie generierte Assets zeitnah herunter, da [Ergebnis-URLs ablaufen können](https://docs.comfy.org/de/development/comfy-router/reference#result-assets). Jede oben in einer Feldbeschreibung genannte Größenbeschränkung ist die eigene Obergrenze des Anbieters für dieses Feld, zitiert aus der Spezifikation des Anbieters. Router wendet eine separate Obergrenze auf den gesamten Request-Body an, gegen die auch base64-kodierte Medien zählen: siehe [Größe des Request-Bodys](https://docs.comfy.org/de/development/comfy-router/limitations#request-bodies-are-capped). Diese Seite dokumentiert ein Partner-Modell, das über Comfy Router aufgerufen wird. Dasselbe Paket `comfy-sdk` / `@comfyorg/sdk` enthält außerdem einen zweiten Client, mit dem Sie einen kompletten ComfyUI-Workflow-Graph auf Comfy Cloud ausführen: `Comfy(api_key=...)` / `new Comfy({ apiKey })`, mit `client.workflows`, `client.assets` und `client.jobs`. Siehe [Comfy SDKs](https://docs.comfy.org/de/development/api-development/sdks).
+Die SDKs erstellen einen `Idempotency-Key` und verwenden ihn bei automatischen Wiederholungsversuchen erneut. Bei manuellen Wiederholungsversuchen sollten Sie den ursprünglichen Schlüssel wiederverwenden. Router kann die Verbindung bis zu 10 Minuten lang offen halten. Wenn eine Anfrage fehlschlägt, sendet Router einen Response-Header `X-Comfy-Error-Type`, der den Grund erklärt. Ein `422` bedeutet, dass Router die Eingabe abgelehnt hat, bevor der Anbieter aufgerufen wurde, und ein `413` bedeutet, dass der Request-Body größer war, als Router akzeptiert. Laden Sie generierte Assets zeitnah herunter, da [Ergebnis-URLs ablaufen können](https://docs.comfy.org/de/development/comfy-router/reference#result-assets). Jede oben in einer Feldbeschreibung genannte Größenbeschränkung ist die eigene Obergrenze des Anbieters für dieses Feld, zitiert aus der Spezifikation des Anbieters. Router wendet eine separate Obergrenze auf den gesamten Request-Body an, gegen die auch base64-kodierte Medien zählen: siehe [Größe des Request-Bodys](https://docs.comfy.org/de/development/comfy-router/limitations#request-bodies-are-capped). Diese Seite dokumentiert ein Partner-Modell, das über Comfy Router aufgerufen wird. Dasselbe Paket `comfy-sdk` / `@comfyorg/sdk` enthält außerdem einen zweiten Client, mit dem Sie einen kompletten ComfyUI-Workflow-Graph auf Comfy Cloud ausführen: `Comfy(api_key=...)` / `new Comfy({ apiKey })`, mit `client.workflows`, `client.assets` und `client.jobs`. Siehe [Comfy SDKs](https://docs.comfy.org/de/development/api-development/sdks). Den Preis dieses Modells und den Vergleich mit anderen Modellen finden Sie unter [router.comfy.org/pricing](https://router.comfy.org/pricing/).
 
 ## Headers
 

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/development/comfy-router/models/black-forest-labs/flux-video-upscale/code/
 title: Use FLUX Video Upscale with Comfy Router - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-10-31T13:26:42.600506+00:00
+fetched_at: 2026-12-18T13:43:10.338264+00:00
 ---
 
 # Use FLUX Video Upscale with Comfy Router - ComfyUI
@@ -36,11 +36,7 @@ Copy pageCopy page
 
 API Reference for FLUX Video Upscale. FLUX Video Upscale is Black Forest Labs’ video upscaler: send a video, get a higher-resolution version back. **Input:** Video · **Output:** Video
 
-## 
-
-​
-
-Quick start
+## Quick start
 
 Create a key in [your Comfy workspace](https://platform.comfy.org/profile/api-keys?onboarding=router) and export it as `COMFY_API_KEY`. The Python and TypeScript snippets use the Comfy SDKs (`pip install comfy-sdk` and `npm install @comfyorg/sdk`); the cURL snippet is the same call over raw HTTP. **Model ID:** `bfl/video-upscale-v1` **Endpoint:** `POST https://api.comfy.org/v2/models/bfl/video-upscale-v1`
 
@@ -185,19 +181,9 @@ cURL
       -H "X-API-Key: $COMFY_API_KEY"
     
 
-## 
+## Schema
 
-​
-
-Schema
-
-### 
-
-​
-
-Input
-
-​
+### Input
 
 creativity
 
@@ -207,8 +193,6 @@ default:"1"
 
 0 preserves the source precisely and sharpens it; 1 allows creative detail enhancement, which does not strictly preserve faces or products.Range: `0` to `1`
 
-​
-
 input_video
 
 string
@@ -217,15 +201,11 @@ required
 
 Video to upscale, either an HTTP(S) URL or a base64-encoded MP4. At most 20 seconds of source footage, 50MB and 2560x1440 (3.7 megapixels) per frame; downscale a larger source before submitting it.
 
-​
-
 prompt
 
 string
 
 Optional description of the clip’s content, steering the enhanced detail. Leave empty for a neutral upscale.
-
-​
 
 safety_tolerance
 
@@ -235,8 +215,6 @@ default:"2"
 
 Tolerance level for prompt and output frame moderation, 0 being most strict.Range: `0` to `4`
 
-​
-
 upscale_factor
 
 number
@@ -245,39 +223,15 @@ default:"2"
 
 Output scaling relative to the source resolution. The output preserves the source aspect ratio and is capped at roughly 14.4 megapixels per frame, so very large sources scale by less than the requested factor. There is no resolution option; to target 2K (2560x1440) or 4K (3840x2160), divide the target height by the source height. A 720p source reaches 2K at 2 and 4K at 3; a 1080p source reaches 4K at 2 but cannot reach 2K, which needs 1.33.Range: `1.5` to `3`Format: `float`
 
-​
-
-webhook_secret
-
-string
-
-Optional secret for webhook signature verification.
-
-​
-
-webhook_url
-
-string (uri)
-
-URL to receive webhook notifications.Format: `uri`
-
 Generated from the schema Router serves at `GET /v2/models/bfl/video-upscale-v1/openapi.json`, the same document it validates a call against before the request reaches the provider.
 
-### 
-
-​
-
-Output
-
-​
+### Output
 
 cost
 
 number
 
 Provider-reported cost in credits, populated once the task is Ready.Format: `float`
-
-​
 
 id
 
@@ -287,15 +241,11 @@ required
 
 BFL task identifier.
 
-​
-
 progress
 
 number
 
 Optional generation progress reported by BFL.Range: `0` to `1`Format: `float`
-
-​
 
 result
 
@@ -305,15 +255,11 @@ required
 
 The finished generation. Not nullable here: this component’s `required` entry is a promise that a `200` carries the result, and a nullable `result` would reduce it to a key-presence check.
 
-​
-
 result.cost
 
 number
 
 Provider-reported cost of the generation. This is BFL’s number, not the Comfy charge.Format: `double`
-
-​
 
 result.duration
 
@@ -321,15 +267,11 @@ number
 
 Provider-reported generation duration in seconds.Format: `double`
 
-​
-
 result.end_time
 
 number
 
 Provider-reported completion time of the generation, in seconds since the Unix epoch. `double` for the same reason as `start_time`.Format: `double`
-
-​
 
 result.prompt
 
@@ -337,15 +279,11 @@ string
 
 The prompt the generation actually ran, after any prompt upsampling.
 
-​
-
 result.sample
 
 string (uri)
 
 Signed URL for the generated asset. Router re-hosts the asset onto Comfy storage and rewrites this field, so it is normally a Comfy-hosted URL valid for up to 24 hours - signed for 24 hours when minted, and replayed from a 23-hour memo, so a later poll can hand back one with as little as an hour left; a leaf whose re-host could not be performed keeps BFL’s own short-lived delivery URL instead - roughly two hours for video, roughly ten minutes for images. Either way the link expires, so download the asset rather than storing the URL.Format: `uri`
-
-​
 
 result.seed
 
@@ -353,15 +291,11 @@ integer
 
 The seed the generation used, whether supplied or chosen by the provider. Declared `int64` because BFL returns seeds above 2^31 (e.g. 2784347701), which an unformatted `integer` generates as a 32-bit field in many SDK generators.Format: `int64`
 
-​
-
 result.start_time
 
 number
 
 Provider-reported start time of the generation, in seconds since the Unix epoch. `double`, not `float`: float32 spacing near a present-day epoch value is ~128 seconds, which collapses a whole generation’s span to a single decoded value.Format: `double`
-
-​
 
 status
 
@@ -371,17 +305,9 @@ required
 
 Task status: Pending, Reasoning, Generating, Ready, Request Moderated, Content Moderated, Error, or Task not found.
 
-## 
+## Examples
 
-​
-
-Examples
-
-### 
-
-​
-
-Input
+### Input
     
     
     {
@@ -391,11 +317,7 @@ Input
     }
     
 
-### 
-
-​
-
-Output
+### Output
     
     
     {
@@ -409,13 +331,9 @@ Output
 
 `result.sample` is normally a Comfy-hosted signed URL, valid for up to 24 hours from creation. A replay can return an older URL, and an asset that could not be re-hosted keeps its shorter-lived provider URL. Download the MP4 promptly rather than storing the link.
 
-## 
+## Before you ship
 
-​
-
-Before you ship
-
-The SDKs create an `Idempotency-Key` and reuse it for automatic retries. For manual retries, reuse the original key. Router can hold the connection for up to 10 minutes. When a request fails, Router sends an `X-Comfy-Error-Type` response header explaining why. A `422` means Router rejected the input before calling the provider, and a `413` means the request body was larger than Router accepts. Download generated assets promptly because [result URLs can expire](https://docs.comfy.org/development/comfy-router/reference#result-assets). Any size limit named in a field description above is the provider’s own bound on that field, quoted from the provider’s specification. Router applies a separate cap to the whole request body, which base64-encoded media counts against: see [request body size](https://docs.comfy.org/development/comfy-router/limitations#request-bodies-are-capped). This page documents one partner model called through Comfy Router. The same `comfy-sdk` / `@comfyorg/sdk` package also ships a second client, for running a whole ComfyUI workflow graph on Comfy Cloud: `Comfy(api_key=...)` / `new Comfy({ apiKey })`, with `client.workflows`, `client.assets` and `client.jobs`. See [Comfy SDKs](https://docs.comfy.org/development/api-development/sdks).
+The SDKs create an `Idempotency-Key` and reuse it for automatic retries. For manual retries, reuse the original key. Router can hold the connection for up to 10 minutes. When a request fails, Router sends an `X-Comfy-Error-Type` response header explaining why. A `422` means Router rejected the input before calling the provider, and a `413` means the request body was larger than Router accepts. Download generated assets promptly because [result URLs can expire](https://docs.comfy.org/development/comfy-router/reference#result-assets). Any size limit named in a field description above is the provider’s own bound on that field, quoted from the provider’s specification. Router applies a separate cap to the whole request body, which base64-encoded media counts against: see [request body size](https://docs.comfy.org/development/comfy-router/limitations#request-bodies-are-capped). This page documents one partner model called through Comfy Router. The same `comfy-sdk` / `@comfyorg/sdk` package also ships a second client, for running a whole ComfyUI workflow graph on Comfy Cloud: `Comfy(api_key=...)` / `new Comfy({ apiKey })`, with `client.workflows`, `client.assets` and `client.jobs`. See [Comfy SDKs](https://docs.comfy.org/development/api-development/sdks). For this model’s price and how it compares with other models, see [router.comfy.org/pricing](https://router.comfy.org/pricing/).
 
 ## Headers
 
