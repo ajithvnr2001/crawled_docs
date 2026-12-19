@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/registry/api-reference/registry/create-comfy-nodes-for-certain-node/
 title: create comfy-nodes for certain node - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:20:01.793754+00:00
+fetched_at: 2026-12-19T13:00:23.748343+00:00
 ---
 
 # create comfy-nodes for certain node - ComfyUI

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/registry/api-reference/registry/list-comfy-nodes-for-node-version/
 title: list comfy-nodes for node version - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:20:05.912336+00:00
+fetched_at: 2026-12-19T13:00:27.660804+00:00
 ---
 
 # list comfy-nodes for node version - ComfyUI

@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/registry/api-reference/registry/delete-a-specific-personal-access-token/
 title: Delete a specific personal access token - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:20:04.070541+00:00
+fetched_at: 2026-12-19T13:00:26.112780+00:00
 ---
 
 # Delete a specific personal access token - ComfyUI

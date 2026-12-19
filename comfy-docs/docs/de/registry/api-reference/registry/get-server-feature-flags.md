@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/de/registry/api-reference/registry/get-server-feature-flags/
 title: Get server feature flags - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:20:05.305857+00:00
+fetched_at: 2026-12-19T13:00:26.941207+00:00
 ---
 
 # Get server feature flags - ComfyUI

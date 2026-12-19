@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/ru/registry/api-reference/registry/retrieve-all-publishers-for-a-given-user/
 title: Retrieve all publishers for a given user - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:20:04.785401+00:00
+fetched_at: 2026-12-19T13:00:26.304629+00:00
 ---
 
 # Retrieve all publishers for a given user - ComfyUI

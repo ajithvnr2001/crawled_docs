@@ -2,7 +2,7 @@
 url: https://docs.comfy.org/es/registry/api-reference/registry/get-specify-comfy-node-based-on-its-id/
 title: get specify comfy-node based on its id - ComfyUI
 method: scrapling+scrapegraph
-fetched_at: 2026-12-15T03:20:08.800232+00:00
+fetched_at: 2026-12-19T13:00:31.801292+00:00
 ---
 
 # get specify comfy-node based on its id - ComfyUI
